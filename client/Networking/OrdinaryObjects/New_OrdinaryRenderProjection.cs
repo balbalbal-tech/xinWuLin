@@ -225,11 +225,12 @@ public sealed class New_OrdinaryRenderScope
         if(AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_attribute_scope");
         var update=AttributeCodec.Decode(packet,ObjectPropertyType.Player);
         if(update.Guid.TypeId!=11||update.Guid.ServerId!=0||update.Guid.Uid==0||update.Guid==Hero)throw new InvalidDataException("remote_attribute_identity");
-        var mask=update.Mask!.Value.Span;
-        // NEW supported-mask domain. Validate every mask byte/value before one atomic apply.
-        if(packet.Opcode==84)
+        // Keep the existing finite slot domain. Original86/87 are raw writes
+        // without property-change notifications; these overlays emit no events.
+        if(packet.Opcode is 84 or 86)
         {
-            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==1?6:i==2?64:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
+            if(update.Mask is { } mask32)
+                for(int i=0;i<mask32.Length;i++)if((mask32.Span[i] & ~(i==1?6:i==2?64:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
             int? speed=null,turn=null,flags=null;
             foreach(var value in update.Values)
             {
@@ -241,9 +242,10 @@ public sealed class New_OrdinaryRenderScope
             }
             Registry.ApplyMoveSpeed32(update.Guid,speed,turn,flags);
         }
-        else if(packet.Opcode==85)
+        else if(packet.Opcode is 85 or 87)
         {
-            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==0?24:0))!=0)throw new InvalidDataException("remote_attribute64_mask");
+            if(update.Mask is { } mask64)
+                for(int i=0;i<mask64.Length;i++)if((mask64.Span[i] & ~(i==0?24:0))!=0)throw new InvalidDataException("remote_attribute64_mask");
             long? hp=null,max=null;
             foreach(var value in update.Values)
             {

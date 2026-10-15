@@ -185,7 +185,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || RequireGodotPresentation && packet.Opcode == 69 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || (EnableOwnerHpAdmission || EnableTwoPlayer) && packet.Opcode is 86 or 87 || EnableOrdinaryCreature && packet.Opcode is 63 or 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || RequireGodotPresentation && packet.Opcode == 69 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode is 86 or 87 || EnableOrdinaryCreature && packet.Opcode is 63 or 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -508,7 +508,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 else if(packet.Opcode==106)equipment.ApplySwap(MobileWorldCodec.DecodeInventorySwap(packet));
                 else equipment.Acknowledge(packet);
                 return;
-            case 86 or 87 when EnableTwoPlayer || EnableOwnerHpAdmission:
+            case 86 or 87 when (EnableTwoPlayer || EnableOwnerHpAdmission) && new PacketReader(packet.Payload).Guid() == (_worldOwner?.Hero ?? default):
                 // Original single-property consumers write raw state without the
                 // masked84/85 notification path. No synthetic masked packet.
                 var singleUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Hero);
@@ -540,21 +540,24 @@ public sealed class MobileBootstrapClient : IDisposable
                 if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
                     Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes,_renamedObjects);
                 return;
-            case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
+            case 84 or 85 or 86 or 87 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
                 if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_remote_attributes_scope");
                 playerAttributes.ReceiveRemoteAttributes(packet);return;
-            case 84 when EnableOrdinaryCreature:
+            case 84 or 86 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } speedScope || !speedScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_creature_speed_scope");
                 var speedUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Creature);
                 // NEW finite support: reject every mask bit except rawF32 slots9 and10,
                 // including padding bits. Decode the whole packet before any write.
-                var speedMask = speedUpdate.Mask!.Value.Span;
-                if (speedMask[0] != 0 || (speedMask[1] & ~6) != 0 || speedMask[2] != 0 || speedMask[3] != 0)
-                    throw new InvalidDataException("mobile_creature_speed_mask");
+                if (speedUpdate.Mask is { } speedMaskMemory)
+                {
+                    var speedMask = speedMaskMemory.Span;
+                    if (speedMask[0] != 0 || (speedMask[1] & ~6) != 0 || speedMask[2] != 0 || speedMask[3] != 0)
+                        throw new InvalidDataException("mobile_creature_speed_mask");
+                } // Original86 is one raw write and has no masked notification path.
                 int? speedBits = null, turnBits = null;
                 foreach (var value in speedUpdate.Values)
                 {
@@ -566,7 +569,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 }
                 speedScope.ApplyMoveSpeed32(speedUpdate.Guid, speedBits, turnBits);
                 return;
-            case 85 when EnableOrdinaryCreature:
+            case 85 or 87 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } healthScope || !healthScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_creature_health_scope");
