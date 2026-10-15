@@ -155,6 +155,9 @@ public sealed class Recovered_CheckerRoutingSource
     }
 
     private ulong Recovered_ResolvePoolLeaf(ulong pool, int signedIndex)
+        => Recovered_ResolvePoolLeaf(memory, pool, signedIndex);
+
+    public static ulong Recovered_ResolvePoolLeaf(IRecovered_CheckerRawMemory memory, ulong pool, int signedIndex)
     {
         // 0x4bb42e (NPC) / 0x4d4f3c (owner): same exact source leaf algorithm.
         if (signedIndex < 0) return 0;
