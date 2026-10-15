@@ -155,7 +155,23 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false, bool remotePlayer=false)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; this.remotePlayer=remotePlayer; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial,remotePlayer);RememberPathHeading(initial.Body.Locatable.Direction);} }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero),remotePlayer):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = playerFlagsOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
+    {
+        var decoded=MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero);
+        var next=allowPath?OrdinaryPathState.From82(decoded,remotePlayer):null;
+        // Original remote82 replaces PathMove fields but does not Abort the independent Smooth component.
+        // Carry only its captured correction scalars, never old points/cursor/turn target.
+        if(remotePlayer && path is { HasSmoothSync: true } old)
+        {
+            next ??= OrdinaryPathState.Empty(true);
+            next.CopySmoothSyncFrom(old);
+        }
+        wire=bytes;path=next;PathHeadingDegrees=null;
+        moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
+        relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
+        if(!remotePlayer){StopTarget=null;StopCorrectionActive=false;} // Existing NEW NPC replacement policy.
+        if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction);
+        RefreshCount++;
+    }
     internal void ApplyPath(OrdinaryPathPacket packet,bool start)
     {
         if(!Alive)throw new InvalidOperationException("ordinary_creation_retired");
@@ -173,7 +189,7 @@ public sealed class New_OrdinaryObject
     {if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
     internal void AdvancePath(float seconds)
     {
-        if(!Alive||path is null)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
+        if(!Alive||path is null||remotePlayer&&!path.Running)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
         var transform=path.Advance(seconds,current.Body.Locatable.Position,current.Body.Locatable.Direction,
             BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
         relocation=transform;RememberPathHeading(transform.Direction);
@@ -326,6 +342,9 @@ internal sealed class OrdinaryPathState
     private bool adjusting,turning;
     private readonly bool instantTurn; // NEW fixed remote-player profile policy; not inferred from prototype.
     private System.Numerics.Vector3 turnTarget;
+    internal bool HasSmoothSync => adjusting;
+    internal void CopySmoothSyncFrom(OrdinaryPathState previous)
+    { adjusting=previous.adjusting;adjustTime=previous.adjustTime;scale=previous.scale; }
     internal bool Moving {get;private set;}=true;
     internal bool Running => Moving || turning;
     internal uint Count=>count;
