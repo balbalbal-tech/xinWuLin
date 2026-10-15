@@ -1,0 +1,13 @@
+using Jianxia2.MobileWorldProtocol;
+int n=0;void Check(bool v,string s){if(!v)throw new Exception(s);n++;Console.WriteLine("PASS "+s);}
+void Reject(Action a,string s){try{a();throw new Exception("accepted "+s);}catch(ProtocolException){Check(true,s);}}
+var v=new MobileMovementProof(.25f,4,0x12345678,[new(new(1,2,3),new(-1,0,0),.25f)]);
+var p=MobileWorldCodec.EncodeMovementProof(v);
+var golden=Convert.FromHexString("0000803E00008040785634120000803F0000004000004040000080BF00000000000000000000803E");
+Check(p.Opcode==54&&p.Payload.SequenceEqual(golden),"independent40B golden no count");var decoded=MobileWorldCodec.DecodeMovementProof(new(54,golden));Check(decoded.Fragments[0]==v.Fragments[0]&&decoded.SpeedEpoch==v.SpeedEpoch,"decode fields raw order");
+var two=v with{TotalCostSeconds=.5f,Fragments=[v.Fragments[0],v.Fragments[0]]};Check(MobileWorldCodec.EncodeMovementProof(two).Payload.Length==68,"two fragments68B");
+var zero=v with{TotalCostSeconds=0,MoveSpeed=0,Fragments=[new(default,default,0)]};Check(MobileWorldCodec.DecodeMovementProof(MobileWorldCodec.EncodeMovementProof(zero)).MoveSpeed==0,"zero cost and speed permitted");
+Reject(()=>MobileWorldCodec.DecodeMovementProof(new(54,golden[..11])),"truncated header");Reject(()=>MobileWorldCodec.DecodeMovementProof(new(54,golden[..^1])),"partial fragment");Reject(()=>MobileWorldCodec.DecodeMovementProof(new(54,golden.Concat(new byte[]{0}).ToArray())),"trailing byte");Reject(()=>MobileWorldCodec.DecodeMovementProof(new(54,golden[..12])),"source never emits empty batch");Reject(()=>MobileWorldCodec.DecodeMovementProof(new(7,golden)),"wrong opcode");
+Reject(()=>MobileWorldCodec.EncodeMovementProof(v with{MoveSpeed=float.NaN}),"NEW finite scalar");Reject(()=>MobileWorldCodec.EncodeMovementProof(v with{Fragments=[new(new(float.PositiveInfinity,0,0),default,0)]}),"NEW finite vector");Reject(()=>MobileWorldCodec.EncodeMovementProof(v with{TotalCostSeconds=-1}),"NEW nonnegative cost");
+var max=v with{Fragments=Enumerable.Repeat(v.Fragments[0],256).ToArray()};Check(MobileWorldCodec.DecodeMovementProof(MobileWorldCodec.EncodeMovementProof(max)).Fragments.Count==256,"NEW256 bound inclusive");Reject(()=>MobileWorldCodec.EncodeMovementProof(v with{Fragments=Enumerable.Repeat(v.Fragments[0],257).ToArray()}),"NEW257 rejected");Reject(()=>MobileWorldCodec.DecodeMovementProof(MobileWorldCodec.EncodeMovementProof(max),new(MaxCollectionCount:10)),"configured collection bound");
+Check(MobileWorldCodec.DecodeMovementProof(MobileWorldCodec.EncodeMovementProof(v with{TotalCostSeconds=1})).TotalCostSeconds==1,"codec preserves total without unproved server verdict");Console.WriteLine($"PASS {n} movement proof codec checks");
