@@ -1,5 +1,6 @@
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+using Jianxia2.MobileAttributeProtocol;
 using Packet = Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.OrdinaryObjects;
 
@@ -55,7 +56,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
                 !string.IsNullOrEmpty(interactive.TextAppearance) || !string.IsNullOrEmpty(p.Slogan) || p.GuildId != 0 ||
                 !string.IsNullOrEmpty(p.GuildName) || p.GuildTitle != 0 || !string.IsNullOrEmpty(p.GuildNickname) ||
                 p.EquippedTitleId != 0 || p.TitleUsesNickname || !string.IsNullOrEmpty(p.TitleNickname)) throw Invalid("player_state");
-            if(remote && (body.Values32[9]!=BitConverter.SingleToInt32Bits(4f)||body.Values32[10]!=0||unit.Move.IsMoving||unit.Move.IsTurning))throw Invalid("remote_movement_policy");
+            if(remote && (unit.Move.IsMoving||unit.Move.IsTurning))throw Invalid("remote_movement_policy");
             return new(message.Guid, OrdinaryAssetContract.Male1011, loc.Position, NameOf(p.Name), unit.IsDead,
                 remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null);
         }
@@ -164,6 +165,38 @@ public sealed class New_OrdinaryRenderScope
     {
         if(!AllowPathMotion||AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1)||!Registry.Active)throw new InvalidOperationException("ordinary_path_scope");
         return Registry.ApplyPath(packet,start);
+    }
+    internal void ReceiveRemoteAttributes(Packet packet)
+    {
+        if(AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_attribute_scope");
+        var update=AttributeCodec.Decode(packet,ObjectPropertyType.Player);
+        if(update.Guid.TypeId!=11||update.Guid.ServerId!=0||update.Guid.Uid==0||update.Guid==Hero)throw new InvalidDataException("remote_attribute_identity");
+        var mask=update.Mask!.Value.Span;
+        // NEW supported-mask domain. Validate every mask byte/value before one atomic apply.
+        if(packet.Opcode==84)
+        {
+            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==1?6:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
+            int? speed=null,turn=null;
+            foreach(var value in update.Values)
+            {
+                int bits=value.AsSigned32();float v=BitConverter.Int32BitsToSingle(bits);
+                if(!float.IsFinite(v)||v<0)throw new InvalidDataException("remote_attribute32_value");
+                if(value.Index==9)speed=bits;else if(value.Index==10)turn=bits;else throw new InvalidDataException("remote_attribute32_slot");
+            }
+            Registry.ApplyMoveSpeed32(update.Guid,speed,turn);
+        }
+        else if(packet.Opcode==85)
+        {
+            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==0?24:0))!=0)throw new InvalidDataException("remote_attribute64_mask");
+            long? hp=null,max=null;
+            foreach(var value in update.Values)
+            {
+                if(value.RawBits>int.MaxValue)throw new InvalidDataException("remote_attribute64_value");
+                if(value.Index==3)hp=(long)value.RawBits;else if(value.Index==4)max=(long)value.RawBits;else throw new InvalidDataException("remote_attribute64_slot");
+            }
+            Registry.ApplyHealth64(update.Guid,hp,max);
+        }
+        else throw new InvalidDataException("remote_attribute_opcode");
     }
     internal void ReceiveRemoteMotion(Packet packet)
     {

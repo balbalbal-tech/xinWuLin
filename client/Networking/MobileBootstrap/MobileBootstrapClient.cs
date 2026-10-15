@@ -415,6 +415,11 @@ public sealed class MobileBootstrapClient : IDisposable
                 lifeReader.EnsureEnd(); // NEW strict malformed/trailing guard before effects.
                 lifeScope.ApplyDead(lifeGuid, packet.Opcode == 171);
                 return;
+            case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
+                if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_remote_attributes_scope");
+                playerAttributes.ReceiveRemoteAttributes(packet);return;
             case 84 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } speedScope || !speedScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
