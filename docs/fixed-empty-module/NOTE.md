@@ -1,0 +1,9 @@
+# Verified empty Lua module
+
+The fixed original `script/ksgvn/define/define_award.lua` is genuinely zero bytes: Git blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. It is included by the actual autoexec dependency chain. No whitespace or replacement source is inserted.
+
+Original GS root load takes the file size at F6551A, allocates size+4, checks the read count equals size, and calls F65240. F65258 checks length==0; F6525E returns success=1 immediately. The interpreter is not called for that empty source. The adapter now accepts a successful source callback with zero bytes and returns zero Lua results at this same boundary. Missing/error callbacks still fail, oversized sources still fail, and existing Include visited/Import identity/cache logic is unchanged.
+
+Driver 51232 completed exit0 with native zero diagnostics and .NET Debug zero warnings/errors. The actual empty original was included twice and imported twice; source reads were exactly two across those distinct operations, root reuse made no extra read, and existing variables remained unchanged. Missing source and failed-owner reuse were rejected. This closes the zero-file blocker only; complete autoexec construction remains unfinished.
+
+The two production preimages are the official GBK loader managed source and the official PackItemId e82e7caf C successor. Existing MkTime, TabFile and PackItemId includes remain intact. Windows needs no new translation unit or exports; no Windows execution is claimed. Run the published test with the fixed_module_lua library built: `dotnet run --project tests/FixedEmptyModule -- tests/FixedEmptyModule/data/define_award.lua`. The validation console linked the same production bytes directly; the published test project uses the normal BusinessScripts project.

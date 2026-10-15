@@ -57,7 +57,7 @@ public sealed partial class New_FixedLuaModuleLoader : IDisposable
             byte[] name=new byte[(int)length];Marshal.Copy(path,name,0,name.Length);
             if(name.Any(b=>b==0))throw new NotSupportedException("module_dependency_path_domain");
             byte[] bytes=_read(name);
-            if(bytes.Length==0||(nuint)bytes.Length>capacity)throw new InvalidDataException("module_source_budget");
+            if((nuint)bytes.Length>capacity)throw new InvalidDataException("module_source_budget");
             Marshal.Copy(bytes,0,output,bytes.Length);written=(nuint)bytes.Length;return 0;
         }
         catch(Exception ex){_failure=ex;return 1;}
