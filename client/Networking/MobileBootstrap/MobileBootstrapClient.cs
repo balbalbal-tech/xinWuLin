@@ -703,9 +703,19 @@ public sealed class MobileBootstrapClient : IDisposable
         // this map must cancel that queued 45 before a later leave/reselect.
         _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload), _movementScope.Token); return true;
     }
+    private bool CanStartLocalPath()
+    {
+        // Original AutoWay.RunAutoFindWay rejects dead Heroes; ClickOnRoad also
+        // rejects Unit.IsOutOfMove (mobile I32[13], not native PC flags).
+        // This profile admits these states in82 but no self aura/death updates.
+        // Do not infer death from HP or apply the start gate to terminal49.
+        return Phase == MobileBootstrapPhase.InMap &&
+            _objects.TryGetValue(HeroGuid, out var current) && current.Body is HeroCreateBody hero &&
+            !hero.Unit.IsDead && (unchecked((uint)hero.Values32[13]) & 117512160u) == 0;
+    }
     public bool RequestOnePath(Vector3f target)
     {
-        if (Phase != MobileBootstrapPhase.InMap || OnePath?.TryWalk(target) is not { } packet) return false;
+        if (!CanStartLocalPath() || OnePath?.TryWalk(target) is not { } packet) return false;
         QueueMovement(packet); return true;
     }
     public bool RequestOnePathStop()
@@ -715,7 +725,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     public bool RequestRepeatedPath(Vector3f target)
     {
-        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.TryWalk(target) is null) return false;
+        if (!CanStartLocalPath() || RepeatedPath?.TryWalk(target) is null) return false;
         QueueRepeatedBatch(); return true;
     }
     public bool RequestRepeatedStop()
