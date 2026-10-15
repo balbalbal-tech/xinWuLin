@@ -35,6 +35,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Address=AllocatePlayerAddress();
             bytes=new byte[NewPlayerRepresentedExtent];known=new BitArray(bytes.Length);
             ConstructCheckerStorage();
+            ConstructSaveOwnerStorage();
             // NEW metric admission mapping of actual pool membership. This does
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));

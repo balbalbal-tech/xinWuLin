@@ -152,10 +152,10 @@ public sealed partial class BusinessServer
         var projection=options.Projection;
         if(MobileCrossMapEnabled)
         {
-            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1));
+            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
             ActivateMobilePortalMap(options.MobileMapId);
         }
-        else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1);}
+        else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);}
         else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
         // Static fixture remains first. The opt-in idle player is appended only
         // between visits; no neighbor AOI, AI or alternate NPC update stage.
@@ -209,6 +209,8 @@ public sealed partial class BusinessServer
         // sampler below, so no NPC receives two updates from two region loops.
         _mobileCore=new(_mobileClock,new KSubWorldSet(Array.Empty<WorldLoop>()));
     }
+    // Read lazily at actual Prepare, after Start initialized Core and before accept.
+    private uint ReadMobileSaveOwnerFrame()=>checked((uint)(_mobileCore??throw new InvalidOperationException("mobile_core_not_initialized")).Frame);
     private void StartMobileBootstrapLoop()
     {
         if(_mobileCore is null)return;

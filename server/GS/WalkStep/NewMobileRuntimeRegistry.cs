@@ -15,6 +15,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     private readonly Entry?[] roots; // root slot zero remains invalid
     private readonly Player?[] players;
     private readonly MetricNavigation? navigation;
+    private readonly Func<uint>? readSaveOwnerFrame;
     public NewMobileAdmissionMode Mode {get;}
     private bool IsMetric=>Mode is NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1;
     private string MetricDefinition=>NewMobileMetricProfile.DefinitionFor(navigation!.Map,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
@@ -50,8 +51,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     }
     public NewMobileRuntimeRegistry(int capacity=1)
     {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];rootSlots=new Recovered_NpcFreshConstruction?[2];roots=new Entry?[2];slotGenerations=new long[2];Mode=NewMobileAdmissionMode.IdleV1;}
-    public NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode=NewMobileAdmissionMode.MetricV1,int capacity=1)
-    {if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)throw new ArgumentOutOfRangeException(nameof(capacity),"NEW two-slot admission is opt-in repeated-profile only.");if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));players=new Player?[capacity+1];rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;}
+    public NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode=NewMobileAdmissionMode.MetricV1,int capacity=1,Func<uint>? readSaveOwnerFrame=null)
+    {if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)throw new ArgumentOutOfRangeException(nameof(capacity),"NEW two-slot admission is opt-in repeated-profile only.");if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));this.readSaveOwnerFrame=readSaveOwnerFrame;players=new Player?[capacity+1];rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;}
     public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
     {
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
@@ -79,7 +80,15 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
             var handle=new NewMobileRuntimeHandle(this,input,slot,nextGeneration,checked((uint)serial));
             var player=new Player(playerSlot,IsMetric);
-            if(IsMetric)player.BindCheckerOwnerForNewAdmission();
+            try
+            {
+                if(IsMetric)
+                {
+                    if(readSaveOwnerFrame is not null)player.BindSaveOwnerForNewAdmission(readSaveOwnerFrame);
+                    player.BindCheckerOwnerForNewAdmission();
+                }
+            }
+            catch {player.RetireCanonical();throw;} // NEW failed unpublished allocation cleanup, no slot was reserved.
             int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
             int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
             int cx=(x-originX)/32,cy=(y-originY)/32;

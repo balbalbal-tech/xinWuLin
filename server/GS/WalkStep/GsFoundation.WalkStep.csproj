@@ -16,4 +16,5 @@
   <ItemGroup><ProjectReference Include="../../../runtime/MobileMetric/Jianxia2.MobileMetric.csproj" /><ProjectReference Include="../NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj" /><Compile Include="*.cs" /><Compile Include="../IdleContinuation/*.cs" Link="IdleContinuation/%(Filename)%(Extension)" /><ProjectReference Include="../HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj" /><ProjectReference Include="$(GsWalkDispatchProject)" /><ProjectReference Include="$(GsMovementProbeProject)" /><ProjectReference Include="$(GsMovementOccupancyProject)" /></ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup><ProjectReference Include="../RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../PlayerCallbackBinding/GsFoundation.PlayerCallbackBinding.csproj" /></ItemGroup>
 </Project>
