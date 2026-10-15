@@ -1,0 +1,1651 @@
+Prize_ID	Type	Value_1	Value_2	Value_3	Value_4	Value_5	Value_6	Remark	
+奖励&Action ID	类型							Type：Trigger（触发器，参数填CreateTrigger对应参数(type, triggerid, customid, nTriggerTeamType 只在type=0生效,默认参数=1 )，填这个还要填trigger表。一般用于Action。）	
+1	Exp	343000						Exp（给经验，用"Lv"代表玩家等级，可以填公式）	
+2	Item	2,95,639,1	果树的种子					Item（给予物品，值1填入AddItem对应参数，值2填入物品名称）	
+3	Trigger	0	1301					Tv（任务变量，第1个值为变量ID，第2个值为变量值，值3如果不填表示值2为增量值，填1表示值2为绝对值。）	
+4	Item	2,95,638,1	奇异香囊					Money（给钱，单位：铜）	
+5	Trigger	0	1302					TaskNext（接取下一个任务ID，用于没有from_npc情况）	
+6	Tv	1034	1					CrNpc（创建npc：模板，npc名，数量，npc脚本（后两个可不填））	
+7	Tv	1034	2					ChangeNpc（改变对话npc为战斗npc，不用填值）	
+8	Tv	1034	3					Rand（随机任务。任务ID，概率）	
+9	CrNpc	被禁锢的亡魂	被禁锢的亡魂	1	\script\西南区\玉融峰\npc\npc_wanghun.lua			Script(执行某个脚本某个函数)	
+10	ChangeNpc							Activity（增加活跃度，后面1个参数，是活跃度的ID）	
+11	Item	2,95,646,1	窥心镜					EMPoint（增加公共任务进度积分，4个参数分别为章，节，任务index，值）	
+12	Rand	34;35;36;37;38;39	100;100;100;100;100;100					TvBit（任务变量位，第1个值为变量ID，第2个值为第几位，值3为值0或1。）	
+13	Rand	40;41;42;43;44;45	100;100;100;100;100;100						
+14	Item	2,95,586,1	龙纹刻板【头部1级】						
+15	Item	2,95,589,1	凤纹刻板【衣服1级】						
+16	Item	2,95,592,1	虎纹刻板【下装1级】						
+17	Item	2,95,595,2	花纹刻板【首饰1级】						
+18	Trigger	0	1301					天阴刺客	
+19	Trigger	0	1302					石精	
+20	Trigger	0	1303					心魔	
+21	Trigger	0	1304					五色旗使	
+22	Tv	2828	1	1					
+23	Tv	2828	0	1					
+24	Tv	2829	1	1					
+25	Tv	2829	0	1					
+26	Script	\script\西南区\玉融峰\npc\sjzx_head.lua	sjzx_give_award						
+27	Tv	2821	10						
+28	Tv	2822	10						
+29	Tv	1034	10	1					
+30	Tv	1034	20	1					
+31	Tv	1034	23	1					
+32	Tv	1034	24	1					
+33	Tv	1034	25	1					
+34	Item	2,95,652,1	天阴教密信						
+35	Tv	1034	26	1					
+36	Tv	1034	27	1					
+37	Tv	1034	28	1					
+38	Tv	1034	29	1					
+101	Item	2,95,651,1,1	赏善罚恶令						
+102	Rand							随机任务入口随机几率	
+103	Item	2,95,653,1,1	物资订单						
+104	Item	2,95,654,1,1	武林盟密报						
+105	Exp	10000						E档次奖励1	
+106	Score	100						E档次奖励2	
+107	Exp	20000						D档次奖励1	
+108	Score	200						D档次奖励2	
+109	Exp	40000						C档次奖励1	
+110	Score	400						C档次奖励2	
+111	Exp	100000						B档次奖励1	
+112	Score	800						B档次奖励2	
+113	Money	300000						B档次附加奖励1	
+114	Item	2,0,109,1,4	蓬莱仙露					B档次附加奖励2	
+115	Money	300000						B档次附加奖励3	
+116	Money	300000						B档次附加奖励4	
+117	Money	300000						B档次附加奖励5，7	
+118	Item	2,100,45,1,4	天门金文虎符					B档次附加奖励6	
+119	Item	2,201,12,1,1	镏金					C档次附加奖励1	
+120	Money	300000						B档次附加奖励8	
+121	Exp	400000						A档次奖励1	
+122	Score	2000						A档次奖励2	
+123	Money	1200000						A档次附加奖励1	
+124	Money	500000						A档次附加奖励2	
+125	Money	500000						A档次附加奖励3	
+126	Item	2,95,585,1,4	大修真要诀					A档次附加奖励4	
+127	Money	800000						A档次附加奖励5	
+128	Money	100000						A档次附加奖励6	
+129	Exp	1000000						S档次奖励1	
+130	Score	4000						S档次奖励2	
+131	Item	2,1,1009,1,4	陨铁精石					S档次附加奖励1	
+132	Script	\script\tong\npc_handanxin.lua	hdx_loop_award					环任务奖励	
+133	Rand	103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118;119;120;121;122;123;124;125;126;127;128;129;130;131;132;133;134;135;136;137;138;139;140;141;142;143;144;145;146;147;148;149;150;151;152;153;154;155;156;157;158;159;160;161;162;163;164;165;166;167;168;169;170;171;172;173;174;175;176;177;178;179;180;181;182;183;184;185;186;187;188;189;190;191;192;193;194;195;196;197;198;199;200;201;202;203;204;205;206;207;208;209;210;211;212;213;214;215;216;217;218;219;220;221;222;223;224;225;226;227;228;229;230;231;232;233;234;235;236;237	1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;900;500;500;500;500;500;500;500;500;500;500;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1750;1750;1750;1750;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;1000;500;500;500;500;500;500;500;500;400;400;400;400;400;400;400;400;400;400;400;400;400;400;400;100;100;100;100;100;125;125;125;125;9;9;9;9;8;8;8;8;8;8;8;8					帮派任务随机几率	
+134	Trigger	0	1501					朔北枪王	
+135	Trigger	0	1502					残阳刀客	
+136	Trigger	0	1503					漠北圣拳	
+137	Trigger	0	1504					倭国刀客	
+138	Trigger	0	1505					明教奸细	
+139	Trigger	0	1506					西北烟汉	
+140	Trigger	0	1507					明教叛徒	
+141	Trigger	0	1508					暗日使	
+142	Trigger	0	1509					明月使	
+143	Trigger	0	1510					关外高手	
+144	Trigger	0	1511					倭国海盗	
+145	Trigger	0	1512					波斯妖姬	
+146	Trigger	0	1513					西域悍妇	
+147	Trigger	0	1514					一品堂密使	
+148	Trigger	0	1515					七色童子	
+149	Trigger	0	1516					蚩火教高手	
+150	Trigger	0	1517					灰鬃狐	
+151	Trigger	0	1518					阴爪蛇妇	
+152	Trigger	0	1519					一品堂暗杀使	
+153	Trigger	0	1520					一品堂暗杀使	
+154	Trigger	0	1521					盗墓人	
+155	Trigger	0	1522					赤炼火狐	
+156	Trigger	0	1523					兵马俑武卫	
+157	Trigger	0	1524					箫仙子	
+158	Trigger	0	1525					山熊	
+159	Trigger	0	1526					裂岩螭龙	
+160	Trigger	0	1527					持弓兵马俑	
+161	Trigger	0	1528					兵马俑侍卫	
+162	Trigger	0	1529					乌麟蛟	
+163	Trigger	0	1530					剑仙子	
+164	Trigger	0	1531					笛仙子	
+165	Trigger	0	1532					持戈兵马俑	
+166	Trigger	0	1533					琴仙子	
+167	Trigger	0	1534					裂岩螭龙	
+168	Trigger	0	1535					雪猿	
+169	Trigger	0	1536					地狱恶鬼	
+170	Trigger	0	1537					江湖混混	
+171	Trigger	0	1538					天阴教密探	
+172	Trigger	0	1539					天阴教杀手	
+173	Trigger	0	1540					蜀山巨猿	
+174	Trigger	0	1541					九霞散人	
+175	Trigger	0	1542					黄龙客	
+176	Trigger	0	1543					昆仑剑客	
+177	Trigger	0	1544					无常侍从	
+178	Trigger	0	1545					水神祭祀	
+179	Trigger	0	1546					火神祭祀	
+180	Trigger	0	1547					千魂统帅	
+181	Trigger	0	1548					百鬼魔将	
+182	Trigger	0	1549					威天虫王	
+183	Trigger	0	1550					圣天蛇王	
+184	Trigger	0	1551					煞天猪王	
+185	Trigger	0	1552					仁侠韩世猛	
+186	Trigger	0	1553					义侠耿云飞	
+187	Trigger	0	1554					礼侠辛清冉	
+188	Trigger	0	1555					智侠百晓生	
+189	Trigger	0	1556					信侠梁尚玉	
+190	Tv	2841	0	1					
+191	Tv	2841	10						
+192	Tv	1035	1						
+193	Exp	Lv*Lv*Lv							
+194	Item	2,95,772,1,1	精韵						
+195	Item	2,95,771,1	斑斓猛虎						
+196	Item	2,95,774,1	需炼化的物资						
+197	Tv	369	-1000						
+198	Item	0,105,10116,1,1,-1,-1,-1,-1,-1,-1	吉祥黄金虎（黄）						
+199	Tv	1035	14	1					
+200	Tv	1035	1	1					
+210	Tv	3215	1	1					
+211	Tv	3215	0	1					
+212	Item	2,95,823,1	词牌-春暖花开						
+213	Item	2,95,828,1	给师师的信	2505600					
+214	Item	2,95,823,2	词牌-春暖花开						
+215	Tv	3216	1	1					
+216	Tv	3216	0	1					
+217	Item	2,95,824,1	词牌-春回大地						
+218	Item	2,95,829,1	商人随身物	2505600					
+219	Item	2,95,824,2	词牌-春回大地						
+220	Item	2,95,830,1	雷胜的信物	2505600					
+221	Tv	3217	1	1					
+222	Tv	3217	0	1					
+223	Item	2,95,824,17	词牌-春回大地						
+224	Item	2,95,824,25	词牌-春回大地						
+225	Rand	240;241;242;243;244	15;10;15;20;20						
+226	Rand	245;246;247;248;249;250	15;15;5;20;15;15						
+227	Rand	251;252;253;254;255;256;257	15;10;15;10;10;15;10						
+228	Trigger	0	1557					章伟刚	
+229	Trigger	0	1558					恶吏	
+230	Trigger	0	1559					捕快	
+231	Trigger	0	1560					伏牛山大王	
+232	Trigger	0	1561					蚩火刀客	
+233	Trigger	0	1562					蚩火使者	
+234	Trigger	0	1563					宋军死士	
+235	Trigger	0	1564					宋刀兵	
+236	Trigger	0	1565					上古火麒麟	
+237	Trigger	0	1566					半蝶人	
+238	Script	\script\online\2011\qingming\normalfang_item.lua	NoramlFangDo						
+239	Script	\script\online\2011\qingming\herofang_item.lua	HeroFangDo						
+240	Script	\script\online\2011\qingming\kingfang_item.lua	KingFangDo						
+241	Tv	3359	1						
+242	Trigger	0	1567						
+243	Exp	10							
+244	Item	0,0,10015,1,1,-1,-1,-1,-1,-1,-1	侠少护腕						
+245	Money	50							
+246	Exp	20							
+247	Exp	40							
+248	Exp	80							
+249	Exp	160							
+250	Exp	300							
+251	Exp	500							
+252	Money	500							
+253	Item	2,96,1,1	新手上衣包						
+254	Item	0,102,45,1,1,-1,-1,-1,-1,-1,-1	新手玉佩						
+255	Item	1,0,2,20	金创散						
+256	Item	2,96,79,1	新手头饰包						
+257	Tv	3360	1						
+258	Item	2,96,80,1	少林派外装包						
+259	Item	0,3,10005,1,1,-1,-1,-1,-1,-1,-1	戒刀						
+260	Item	0,5,10003,1,1,-1,-1,-1,-1,-1,-1	水火棍						
+261	Item	0,0,10001,1,1,-1,-1,-1,-1,-1,-1	飞鱼手						
+262	Item	0,8,10008,1,1,-1,-1,-1,-1,-1,-1	锡杖						
+263	Tv	3361	1						
+264	Item	2,96,4,1	武当派外装包						
+265	Item	0,2,10002,1,1,-1,-1,-1,-1,-1,-1	灵蛇剑						
+266	Item	0,9,10007,1,1,-1,-1,-1,-1,-1,-1	判官笔						
+267	Tv	3362	1						
+268	Item	0,10,10006,1,1,-1,-1,-1,-1,-1,-1	玉韵琴						
+269	Item	2,96,5,1	峨嵋派外装包						
+270	Tv	3363	1						
+271	Item	2,96,6,1	杨门外装包						
+272	Item	0,6,10009,1,1,-1,-1,-1,-1,-1,-1	铁枪						
+273	Item	0,4,10010,1,1,4,65,4,66	竹木弓						
+274	Tv	3364	1						
+276	Item	2,0,6,1	铁锹						
+277	Item	2,96,7,1	唐门外装包						
+278	Item	0,1,10004,1,1,-1,-1,-1,-1,-1,-1	柳叶刀						
+279	Item	2,11,0,999	暗器						
+280	Tv	3365	1						
+281	Item	2,96,8,1	丐帮外装包						
+282	Tv	3366	1						
+283	Item	2,96,9,1	五毒教外装包						
+284	Item	0,7,10012,1,1,-1,-1,-1,-1,-1,-1	柳叶双刀						
+285	Item	0,11,10011,1,1,-1,-1,-1,-1,-1,-1	黑铁爪						
+286	Tv	3367	1						
+287	Item	2,0,780,4	火盅						
+288	Item	2,0,786,1	秘制烈酒						
+289	Item	2,0,785,1	秘制烧鸡						
+290	Item	2,0,781,1	清净火种						
+291	Item	2,0,782,1	光明火种						
+292	Item	2,0,783,1	大力火种						
+293	Item	2,0,784,1	智慧火种						
+294	Item	2,96,10,1	明教外装包						
+295	Tv	3368	1						
+296	Item	2,0,779,1	天师符						
+297	Item	2,96,101,1	昆仑派外装包						
+298	Item	2,96,102,1	翠烟门外装包						
+299	Item	0,13,10014,1,1,-1,-1,-1,-1,-1,-1	白羽						
+300	Item	0,12,10013,1,1,-1,-1,-1,-1,-1,-1	短笛						
+301	Tv	3353	1						
+302	Trigger	0	1567					流氓	
+303	Trigger	0	1568					无赖	
+304	Trigger	0	1569					小土狼	
+305	Trigger	0	1570					小青狼	
+306	Item	2,96,11,1	铲子						
+307	Item	2,0,47,1	觅踪金甲蛊						
+308	Tv	3354	1						
+309	Trigger	0	1571					剑客	
+310	Trigger	0	1572					刀侠	
+311	Item	2,96,14,1	联络烟火						
+312	Trigger	0	1573					梁山眼线	
+313	Trigger	0	1574					梁山暗贼	
+314	Trigger	0	1575					梁山路匪	
+315	Item	2,96,52,1	断魂砂的解药						
+318	Item	2,96,15,1	牵魂箫						
+320	Tv	3355	1						
+321	Item	2,0,204,1	虎骨岷山丹						
+324	Tv	3356	1						
+325	Trigger	0	1576					黑鸦	
+326	Trigger	0	1577					饿狼	
+328	Trigger	0	1578					恶吏	
+329	Trigger	0	1579					捕快	
+330	Item	2,96,18,1	金砖						
+332	Trigger	0	1580					矮汉	
+333	Trigger	0	1581					泼妇河东狮	
+334	Trigger	0	1582					恶吏	
+335	Item	2,96,20,1	木笛						
+338	Trigger	0	1583				吸血蝙蝠		
+339	Trigger	0	1584				刀王		
+340	Tv	3357	1						
+341	Trigger	0	1585				剑煞		
+342	Trigger	0	1586				名枪客		
+343	Item	2,0,62,1	西夏密信						
+344	Trigger	0	1587				宋刀兵		
+345	Trigger	0	1588				宋军死士		
+347	Trigger	0	1589				毒药箱		
+348	Trigger	0	1590				幻武刀者		
+349	Trigger	0	1591				幻武剑者		
+350	Tv	3358	1						
+351	Item	2,96,22,1	太极图						
+353	Item	2,96,23,1	天堃笔						
+354	Item	2,96,24,1	宝轮扇						
+357	Trigger	0	1592					辽箭兵	
+358	Trigger	0	1593					辽枪兵	
+359	Trigger	0	1594					辽刀兵	
+360	Item	2,0,211,1	天灵破邪珠						
+362	Item	2,0,248,1	地图						
+364	Item	2,0,70,2	火药						
+366	Trigger	0	1595					岗哨一	
+367	Trigger	0	1596					岗哨二	
+368	Trigger	0	1597					粮草	
+369	Item	2,0,70,1	火药						
+371	Item	2,0,210,3	破咒水						
+372	Trigger	0	1598					西夏咒师	
+373	Trigger	0	1599					西夏咒师	
+374	Trigger	0	1600					西夏咒师	
+376	Trigger	0	1601					伏牛山大王	
+377	Item	2,1,110,1	山河社稷图碎片						
+378	Trigger	0	1602					一品堂刺客	
+379	Trigger	0	1603					落魄的山贼	
+381	Trigger	0	1604					萧寒	
+382	Trigger	0	1605					九尾银狐	
+383	Trigger	0	1606					九头金凤	
+384	Trigger	0	1607					木子钢	
+385	Trigger	0	1608					木子铭	
+386	Trigger	0	1609					西夏将领北堂玉	
+387	Trigger	0	1610					西夏将领西门秋	
+388	Trigger	0	1611					西夏将领东方桓	
+389	Trigger	0	1612					野利霸岩	
+390	Tv	3369	1						
+391	Trigger	0	1613					江湖宵小	
+392	Trigger	0	1614					独臂	
+393	Trigger	0	1615					残腿	
+394	Trigger	0	1616					非常道人	
+395	Command	AddPop(1,200)						六扇门声望增加200	
+396	Item	2,96,29,1	神酿醉半仙						
+398	Command	AddPop(1,800)						六扇门声望增加800	
+399	Item	2,96,30,1	神秘烟火						
+400	Item	2,96,31,1	截获的密信						
+401	Trigger	0	1617					六扇门叛徒吴小小	
+403	Tv	3370	1						
+404	Trigger	0	1618					流氓	
+405	Trigger	0	1619					无赖	
+406	Trigger	0	1620					铁甲虫	
+407	Item	2,0,77,1	狼骨酒						
+409	Item	2,96,43,1	给范仲淹的信						
+411	Trigger	0	1621					马猴	
+412	Item	2,1,12,15	烧酒						
+413	Item	2,96,37,1	锁妖锺的右半部						
+414	Trigger	0	1622					女剑客	
+415	Trigger	0	1623					乌蒙部少女	
+416	Trigger	0	1624					乌蒙勇士	
+419	Item	2,0,84,1	锁妖锺						
+420	Item	2,0,85,25	腐尸的冤魂						
+421	Item	2,0,86,15	行尸的冤魂						
+422	Item	2,96,41,1	冰心诀						
+423	Item	2,0,90,1	信纸一						
+424	Item	2,0,91,1	信纸二						
+425	Item	2,0,89,1	信封						
+426	Item	2,96,40,1	冰莲						
+427	Item	2,0,92,1	信纸三						
+428	Trigger	0	1625					女剑侠	
+429	Trigger	0	1626					宋万	
+430	Trigger	0	1627					李立	
+431	Trigger	0	1628					顾大嫂	
+432	Item	2,0,93,1	信纸四						
+433	Trigger	0	1629					猎户	
+434	Item	2,0,94,8	铜质碎片						
+436	Trigger	0	1630					刀绝	
+437	Trigger	0	1631					剑狂	
+438	Trigger	0	1632					陈飞扬	
+439	Item	2,96,45,1	陈飞扬的遗书						
+441	Trigger	0	1633					眼镜蛇	
+442	Trigger	0	1634					女剑侠	
+443	Trigger	0	1635					千里镖	
+444	Item	2,96,46,1	五灵轮						
+445	Trigger	0	1636					灵狐	
+446	Item	2,96,53,1	白泽灵兽						
+448	Trigger	0	1637					骷髅枪手	
+449	Trigger	0	1638					骷髅刀手	
+450	Trigger	0	1639					天杀	
+451	Trigger	0	1640					地杀	
+454	Trigger	0	1641						
+455	Trigger	0	1642					宋刀兵	
+456	Trigger	0	1643					宋军死士	
+457	Trigger	0	1644					冰怪	
+458	Trigger	0	1645					冤魂	
+459	Trigger	0	1646					游魂	
+460	Item	2,96,51,1	积满妖气的锁妖锺						
+461	Trigger	0	1647					幽冥鬼王	
+464	Trigger	0	1648					武陵山秋蓉	
+465	Item	2,96,55,1	黄瓶解药						
+466	Item	2,96,57,1	红瓶解药						
+467	Item	2,96,59,1	蓝瓶解药						
+468	Trigger	0	1649						
+469	Trigger	0	1650						
+470	Trigger	0	1651						
+471	Tv	3371	1						
+472	Trigger	0	1652					摩呼罗迦	
+473	Trigger	0	1653					南镇墓将军	
+474	Trigger	0	1654					西镇墓将军	
+475	Trigger	0	1655					北镇墓将军	
+476	Command	AddPop(2,500)						镖局声望增加500点	
+650	Trigger	0	1656					盗墓人	
+477	Trigger	0	1657					药人	
+478	Trigger	0	1658					爪王	
+479	Trigger	0	1659					非常道人	
+480	Trigger	0	1660					镖局奸细李尘风	
+481	Tv	3372	1						
+482	Command	AddPop(3,500)						商会联盟声望增加500点	
+483	Trigger	0	1661					蚩火教高手	
+484	Item	2,96,34,1	神秘藏宝图						
+485	ChangeNpc								
+486	Tv	3373	1						
+487	Trigger	0	1662					蚩火长老	
+488	Trigger	0	1663					蚩火教总坛主	
+489	Trigger	0	1664					西域悍妇	
+490	Item	2,0,692,1	六扇门烟火						
+492	Item	2,0,693,1	押送路线图						
+494	Trigger	0	1665					虬须大汉	
+495	Item	2,0,757,1	孤魂樽						
+497	Trigger	0	1666					怨魂之王	
+498	Item	2,0,717,1	非常道符						
+499	Trigger	0	1667					明教叛徒	
+500	Trigger	0	1668					一品堂暗杀使	
+501	Trigger	0	1669					断臂	
+502	Trigger	0	1670					残腿	
+503	Item	2,0,710,2	金丝面罩						
+505	Item	2,0,710,1	金丝面罩						
+507	Tv	3374	1						
+508	Trigger	0	1671					流氓	
+509	Trigger	0	1672					无赖	
+510	Trigger	0	1673					青嵩	
+511	Trigger	0	1674					葛根	
+512	Trigger	0	1675					佩兰	
+513	Trigger	0	1676					连翘	
+514	Trigger	0	1677					金银花	
+515	Trigger	0	1678					门派练功木桩	
+516	Item	2,0,38,1	模糊的字条						
+517	Trigger	0	1679					毒蜈蚣	
+518	Trigger	0	1680					章伟刚	
+519	Trigger	0	1681					毒蚊	
+520	Trigger	0	1682					狐狸	
+521	Trigger	0	1683					蚩火黑教徒	
+522	Item	2,96,63,1	新鲜的鹿肉						
+523	Item	2,96,64,1	香喷喷的鹿肉						
+524	Item	2,0,45,1	虎骨灵粉						
+525	Trigger	0	1684					草寇	
+526	Trigger	0	1685					蚩火黑教徒	
+527	Item	2,96,65,1	软凤甲						
+528	Trigger	0	1686					九头金凤	
+529	Trigger	0	1687					驭毒阴姬	
+530	Trigger	0	1688					天阴武士	
+531	Trigger	0	1689					天阴箭手	
+532	Item	2,0,302,1	天蟾化毒膏						
+533	Trigger	0	1231					西北烟汉	
+534	Trigger	0	1232					兵马俑护卫	
+535	Trigger	0	1692					兵马俑统领	
+536	Trigger	0	1693					鹰王	
+537	Item	2,96,66,1	千机九变						
+538	Trigger	0	1694					倭国刀客	
+539	Trigger	0	1695					蚩火教长老	
+540	Trigger	0	1696					蚩火长老	
+541	Trigger	0	1697					蚩火教主	
+542	Trigger	0	1698					叛军卫士	
+543	Trigger	0	1699					段承恩	
+544	Trigger	0	1792					段王爷	
+545	Item	2,96,74,1	龙须						
+546	Item	2,96,75,1	凤发						
+547	Trigger	0	1701					西守墓将军	
+548	Trigger	0	1702					东守墓将军	
+549	Trigger	0	1703					南守墓将军	
+550	Trigger	0	1704					北守墓将军	
+551	Trigger	0	1705					药人	
+552	Item	2,0,724,1	孙方仁的采药包裹						
+553	Trigger	0	1706					药人草	
+554	Item	2,0,725,1	烈阳水						
+555	Item	2,0,728,1	伪造的药人药方						
+556	Trigger	0	1707					药王	
+557	Trigger	0	1708					非常道人	
+558	Trigger	0	1709					娃娃杀手	
+559	Item	2,0,730,1	迷魂冰糖葫芦						
+560	Trigger	0	1710					车轮霸王	
+561	Trigger	0	1711					蚩火赤教徒	
+562	Item	2,96,81,1	蚩火教通信烟火						
+563	Trigger	0	1712					蚩火教雷堂主	
+564	Item	2,0,105,1	神秘地图						
+565	Item	2,96,106,1	锄头						
+566	Item	2,0,106,1	神秘宝物						
+567	Item	2,0,101,1	与妻书						
+568	Trigger	0	1713					苗岭巡寨	
+569	Trigger	0	1714					苗岭族长	
+570	Trigger	0	1715					幽魂之王	
+571	Trigger	0	1716					枪神	
+572	Trigger	0	1717					捕快	
+573	Item	2,0,147,1	空瓶子						
+574	Trigger	0	1718					苍猿之王	
+575	Trigger	0	1719					萧寒	
+576	Exp	1240							
+577	Exp	3350							
+578	Exp	6280							
+579	Exp	11400							
+580	Exp	21000							
+581	Exp	26500							
+582	Exp	59600							
+583	Exp	110000							
+584	Item	2,96,20,1	木笛						
+									
+586	Item	2,0,59,1	神秘铭牌						
+587	Trigger	0	1719					萧寒	
+588	Item	2,0,57,20	丢失的货物						
+589	Item	2,0,58,1	暮雪山庄令牌						
+590	Item	2,0,63,1	一品堂徽章						
+591	Trigger	0	1720						
+592	Tv	3375	1						
+593	Exp	162700							
+594	Trigger	0	1721					蚩火教徒	
+595	Trigger	0	1722					蚩火使者	
+596	Trigger	0	1723					狱火狂人	
+597	Trigger	0	1724					毒蜈蚣	
+598	Trigger	0	1725					血鳞毒蟒	
+599	Trigger	0	1687					驭毒阴姬	
+600	Trigger	0	1726					蚩火赤教徒	
+601	Trigger	0	1727					苗岭力士	
+602	Item	2,0,367,1	力士信哨						
+603	Item	2,0,369,1	苗岭的信						
+604	Trigger	0	1728					机关铜人	
+605	Exp	349100							
+606	Trigger	0	1729					苗岭土司	
+607	Trigger	0	1730					剑魂	
+608	Trigger	0	1731					流寇	
+609	Trigger	0	1732					灰熊	
+610	Trigger	0	1733					迦楼罗	
+611	Trigger	0	1734					树怪	
+612	Trigger	0	1735					虫怪	
+613	Trigger	0	1801					东海水族	
+614	Trigger	0	1802					东海水族士兵	
+615	Item	2,96,88,1	断魄丸						
+616	Command	AddPop(1,150)						六扇门声望增加150点	
+617	Exp	256000							
+618	Money	5000							
+619	Command	AddPop(2,200)						镖局声望增加200点	
+620	Command	AddPop(3,200)						商会声望增加200点	
+621	Exp	728100							
+622	Trigger	0	1738					莽寇	
+623	Item	2,0,84,1	锁妖锺						
+624	Trigger	0	1739					阴邪之魂	
+625	Trigger	0	1740					异族箭手	
+626	Trigger	0	1741					异族武士	
+627	Trigger	0	1742					异族小头目	
+628	Trigger	0	1743					外族弓手	
+629	Trigger	0	1744					外族杀手	
+630	Item	2,0,3,1	大辽通关令						
+631	Item	2,96,97,1	倭国秘宝						
+632	Exp	1496500							
+633	Trigger	0	1745					蚩火使者	
+634	Trigger	0	1746					毒蝠	
+635	Trigger	0	1747					蚩火僧恶	
+636	Trigger	0	1748					夜叉	
+637	Money	100000							
+638	Trigger	0	1749					冰心女	
+639	Item	2,96,100,1	10金的货款						
+640	Trigger	0	1750					傀儡毒人	
+641	Trigger	0	1751					蚩火长老	
+642	Trigger	0	1752					蚩火大长老	
+643	Trigger	0	1753					蚩火护法	
+644	Trigger	0	1754					摩呼罗迦	
+645	Trigger	0	1755					叛军卫士	
+646	Trigger	0	1756					叛军巡逻	
+647	Trigger	0	1757					段承恩	
+648	Item	2,0,381,1	先皇诏书						
+649	Item	2,96,95,1	外族集结号角						
+651	Item	2,0,714,1	罗庚						
+652	Item	2,0,713,4	断水杵						
+653	Item	2,0,715,1	破风槌						
+654	Item	2,96,81,1	玄天玉						
+655	Item	2,96,76,1	宝象战甲						
+656	Item	2,96,71,1	邪天罡经						
+657	Tv	3378	0	1					
+658	Trigger	0	391					飞贼	
+659	Script	\script\task\global_task\trigger.lua	Create_XT_trigger						
+660	Script	\script\task\global_task\trigger.lua	Create_LH_Trigger						
+661	Trigger	0	409					暮雪剑客	
+662	Script	\script\task\global_task\trigger.lua	Create_JXQK_Trigger						
+663	Script	\script\task\global_task\trigger.lua	Create_DBSS_Trigger						
+664	Script	\script\task\global_task\trigger.lua	Create_DHF_Trigger						
+665	Script	\script\task\global_task\trigger.lua	Create_NJK_Trigger						
+666	Script	\script\task\global_task\trigger.lua	Create_WMBSN_Trigger						
+667	Item	2,94,7,1	师门第3套首饰包						
+668	Item	2,94,8,1	师门第3套衣服包						
+669	Item	2,95,1158,1	师门第3套武器包						
+670	Item	2,95,1159,1	师门四套头饰包						
+671	Item	2,95,1160,1	师门四套上衣包						
+672	Item	2,95,1161,1	师门四套下装包						
+673	Item	2,95,1162,1	师门四套武器包						
+674	Item	2,95,1163,1	师门四套首饰包						
+675	Command	AddPop(0,1000)						枢密院声望增加1000	
+676	Command	AddPop(0,2500)						枢密院声望增加2500	
+677	Command	AddPop(0,6000)						枢密院声望增加6000	
+678	Exp	690							
+679	Exp	3750							
+680	Exp	7000							
+681	Exp	12600							
+682	Exp	23350							
+683	Exp	24700							
+684	Exp	52200							
+685	Exp	100400							
+686	Exp	2770000							
+687	Exp	10778000							
+688	Item	2,95,1150,1	师门一套头饰包						
+689	Item	2,95,1151,1	师门一套上衣包						
+690	Item	2,95,1152,1	师门一套下装包						
+691	Item	2,95,1153,1	师门一套武器包						
+692	Item	2,95,1154,1	师门二套头饰包						
+693	Item	2,95,1155,1	师门二套上衣包						
+694	Item	2,95,1156,1	师门二套下装包						
+695	Item	2,95,1157,1	师门二套武器包						
+696	Item	2,94,5,1	师门第3套裤子包						
+697	Item	2,94,6,1	师门第3套帽子包						
+698	Item	2,96,19,1	字据						
+699	Item	2,96,82,1	苗岭圣物						
+700	Item	2,0,365,1	药血						
+701	Item	2,96,103,1	毒血鼎						
+702	Item	2,96,11,1	铲子						
+703	Item	2,96,97,1	倭国秘宝						
+704	Item	2,0,5,1	腊八粥						
+705	Item	0,105,10,1	杨门初级战马						
+706	Trigger	0	1806					新手练功木桩	
+707	Command	LearnSkill(9)							
+708	Command	LearnSkill(7)							
+709	Command	LearnSkill(5)							
+710	Command	LearnSkill(6)							
+711	Command	LearnSkill(75)							
+712	Command	LearnSkill(76)							
+713	Command	LearnSkill(90)							
+714	Command	LearnSkill(91)							
+715	Command	LearnSkill(720)							
+716	Command	LearnSkill(733)							
+717	Command	LearnSkill(58)							
+718	Command	LearnSkill(60)							
+719	Command	LearnSkill(103)							
+720	Command	LearnSkill(104)							
+721	Command	LearnSkill(114)							
+722	Command	LearnSkill(115)							
+723	Command	LearnSkill(364)							
+724	Command	LearnSkill(365)							
+725	Command	LearnSkill(13)							
+726	Command	LearnSkill(14)							
+727	Command	LearnSkill(347)							
+728	Command	LearnSkill(351)							
+729	Command	LearnSkill(4)							
+730	Command	LearnSkill(1017)							
+731	Command	LearnSkill(1018)							
+732	Command	LearnSkill(1020)							
+733	Command	LearnSkill(3)							
+734	Command	LearnSkill(1053)							
+735	Command	LearnSkill(1054)							
+736	Command	LearnSkill(8)							
+737	Command	LearnSkill(1083)							
+738	Command	LearnSkill(1084)							
+739	Command	LearnSkill(1131)							
+740	Command	LearnSkill(1132)							
+741	Command	LearnSkill(15)							
+742	Command	LearnSkill(1165)							
+743	Command	LearnSkill(1166)							
+744	Command	LearnSkill(1167)							
+745	Command	LearnSkill(16)							
+746	Command	LearnSkill(1217)							
+747	Command	LearnSkill(1218)							
+748	Command	LearnSkill(1219)							
+749	Command	LearnSkill(2)							
+750	Item	2,0,373,1	凤凰翎						
+751	Item	2,96,87,1	神秘信件						
+752	CrNpc	阴邪之魂	阴邪之魂	1					
+753	Item	2,96,94,1	异族集结号角						
+754	Item	2,96,96,1	秘宝藏宝图						
+755	Trigger	0	1820					莽寇	
+756	Trigger	0	1821					黑风剑客	
+757	Command	SummonNpc("紫貂","紫色小貂")							
+758	Command	KillFollower()							
+759	Command	SetPlayerRoute(2)						设置流派为少林俗家	
+760	Command	SetPlayerRoute(3)						设置流派为少林禅僧	
+761	Command	SetPlayerRoute(4)						设置流派为少林武僧	
+762	Command	SetPlayerRoute(6)						设置流派为唐门	
+763	Command	SetPlayerRoute(8)						设置流派为峨嵋佛家	
+764	Command	SetPlayerRoute(9)						设置流派为峨嵋俗家	
+765	Command	SetPlayerRoute(11)						设置流派为丐帮净衣	
+766	Command	SetPlayerRoute(12)						设置流派为丐帮污衣	
+767	Command	SetPlayerRoute(14)						设置流派为武当道家	
+768	Command	SetPlayerRoute(15)						设置流派为武当俗家	
+769	Command	SetPlayerRoute(17)						设置流派为杨门枪骑	
+770	Command	SetPlayerRoute(18)						设置流派为杨门弓骑	
+771	Command	SetPlayerRoute(20)						设置流派为五毒邪侠	
+772	Command	SetPlayerRoute(21)						设置流派为五毒蛊师	
+773	Command	SetPlayerRoute(23)						设置流派为昆仑天师	
+774	Command	SetPlayerRoute(25)						设置流派为明教圣战	
+775	Command	SetPlayerRoute(26)						设置流派为明教阵兵	
+776	Command	SetPlayerRoute(27)						设置流派为明教血人	
+777	Command	SetPlayerRoute(29)						设置流派为翠烟舞仙	
+778	Command	SetPlayerRoute(30)						设置流派为翠烟灵女	
+779	Command	LearnSkill(21)							
+780	Command	LearnSkill(22)							
+781	Command	LearnSkill(23)							
+782	Command	ResetProperty()						重置潜能点	
+783	Command	SetPlayerFaction(1)						设置门派为少林	
+784	Command	SetPlayerFaction(5)						设置门派为唐门	
+785	Command	SetPlayerFaction(3)						设置门派为峨嵋	
+786	Command	SetPlayerFaction(4)						设置门派为丐帮	
+787	Command	SetPlayerFaction(2)						设置门派为武当	
+788	Command	SetPlayerFaction(6)						设置门派为杨门	
+789	Command	SetPlayerFaction(7)						设置门派为五毒	
+790	Command	SetPlayerFaction(8)						设置门派为昆仑	
+791	Command	SetPlayerFaction(9)						设置门派为明教	
+792	Command	SetPlayerFaction(10)						设置门派为翠烟	
+793	Command	LearnSkill(33)							
+794	Command	LearnSkill(34)							
+795	Command	LearnSkill(45)							
+796	Command	LearnSkill(46)							
+797	Command	LearnSkill(125)							
+798	Command	LearnSkill(126)							
+799	Command	LearnSkill(147)							
+800	Command	LearnSkill(148)							
+801	Script	\script\task\global_task\trigger.lua	Create_WMYS_Trigger						
+802	Script	\script\task\global_task\trigger.lua	Create_HWDZ_Trigger						
+803	Script	\script\task\global_task\trigger.lua	Create_TS_Trigger						
+804	Script	\script\task\global_task\trigger.lua	Create_YPTMS_LP_Trigger						
+805	Script	\script\task\global_task\trigger.lua	Create_YPTMS_PB_Trigger						
+806	Script	\script\task\global_task\trigger.lua	Create_GYGS_SY_Trigger						
+807	Script	\script\task\global_task\trigger.lua	Create_GYGS_MY_Trigger						
+808	Script	\script\task\global_task\trigger.lua	Create_GMYH_DC_Trigger						
+809	Script	\script\task\global_task\trigger.lua	Create_MJJX_Trigger						
+810	Script	\script\task\global_task\trigger.lua	Create_YPTMS_Trigger						
+811	Script	\script\task\global_task\trigger.lua	Create_PJXL_Trigger						
+812	Script	\script\task\global_task\trigger.lua	Create_DWY_Trigger						
+813	Script	\script\task\global_task\trigger.lua	Create_YRC_Trigger						
+814	Script	\script\task\global_task\trigger.lua	Create_WMZR_Trigger						
+815	Script	\script\task\global_task\trigger.lua	Create_WMBYS_Trigger						
+816	Script	\script\task\global_task\trigger.lua	Create_WMBYS2_Trigger						
+817	Script	\script\task\global_task\trigger.lua	Create_WMBSN_Trigger						
+818	Script	\script\task\global_task\trigger.lua	Create_WMBZR_Trigger						
+819	Trigger	0	1799					蚩火长老	
+820	Trigger	0	1800					虫怪王	
+821	Trigger	0	1803					东海水族士兵	
+822	Trigger	0	1804					蚩火刀客	
+823	Trigger	0	1805					苍猿	
+824	Function	\script\task\global_task\trigger.lua	CallCHDK()						
+825	Trigger	0	1809					江湖宵小	
+826	Trigger	0	1807					江湖宵小	
+827	Trigger	0	1808					日坛护法	
+828	Trigger	0	1810					蚩火教高手	
+829	Command	SummonNpc("大理二皇子","大理二皇子")							
+830	Command	SummonNpc("昆仑男弟子","昆仑弟子")							
+831	CrNpc	倭寇1	倭国刀客	4					
+832	Trigger	0	1811						
+833	CrNpc	鬼将军任务	鬼将军	1					
+834	ChangeNpc								
+835	Command	AddTitle(60,1)							
+836	ChangeNpc								
+837	Item	2,0,64,1	神秘药物						
+838	ChangeNpc								
+839	Item	2,0,691,1	一品堂邀请函						
+840	Item	2,96,67,1	蚩火教密令						
+841	Command	AddTitle(60,2)							
+842	Command	AddTitle(60,4)							
+843	Item	2,0,385,1	蛊经						
+844	Item	2,0,1063,1	神木王鼎						
+845	Item	2,15,10,999	箭簇						
+846	Item	2,20,1,1	白貂						
+847	CrNpc	行尸召唤	行尸	3					
+848	Trigger	0	1812						
+849	Command	SummonNpc("小趴趴熊","白泽灵兽")							
+850	Command	SummonNpc("趴趴熊","白泽灵兽")							
+851	Item	2,96,105,1	师门推荐信						
+852	Command	KillFollower()							
+853	Trigger	0	1814						
+854	Command	SummonNpc("金枪兵","饶麟")							
+855	Command	SummonNpc("董迦明","董迦明")							
+856	Item	2,0,40,1	章伟刚的密函						
+857	Command	SummonNpc("暮雪山庄家丁","暮雪山庄家丁")							
+858	Trigger	0	1817					蚩火刀客	
+859	Item	2,97,212,1	燕云剑戈军需包						
+860	Item	2,96,100,2	10金的货款						
+861	Tv	3402	0	1					
+862	Tv	3413	0	1					
+863	Tv	3414	0	1					
+864	Tv	3423	0	1					
+865	Tv	3415	0	1					
+866	Tv	3403	0	1					
+867	Tv	3407	0	1					
+868	Tv	3405	0	1					
+869	Tv	3406	0	1					
+870	Tv	3404	0	1					
+871	Tv	3408	0	1					
+872	Tv	3422	0	1					
+873	Tv	3409	0	1					
+874	Tv	3429	0	1					
+875	Tv	3434	0	1					
+876	Tv	3410	0	1					
+877	Tv	3411	0	1					
+878	Tv	3416	0	1					
+879	Tv	3419	0	1					
+880	Tv	3412	0	1					
+881	Tv	3430	0	1					
+882	Tv	3433	0	1					
+883	Tv	3424	0	1					
+884	Tv	3425	0	1					
+885	Tv	3426	0	1					
+886	Tv	3427	0	1					
+887	Tv	3428	0	1					
+901	Stat	MainTask_QZ1B	1						
+902	Stat	MainTask_QZ1E	1						
+903	Stat	MainTask_QZ2B	1						
+904	Stat	MainTask_QZ2E	1						
+905	Stat	MainTask_QZ3B	1						
+906	Stat	MainTask_QZ3E	1						
+907	Stat	MainTask_QZ4B	1						
+908	Stat	MainTask_QZ4E	1						
+909	Stat	MainTask_QZ5B	1						
+910	Stat	MainTask_QZ5E	1						
+911	Stat	MainTask_QZ6B	1						
+912	Stat	MainTask_QZ6E	1						
+913	Stat	MainTask_QZ7B	1						
+914	Stat	MainTask_QZ7E	1						
+915	Stat	MainTask_QZ8B	1						
+916	Stat	MainTask_QZ8E	1						
+917	Stat	MainTask_BJ1B	1						
+918	Stat	MainTask_BJ1E	1						
+919	Stat	MainTask_BJ2B	1						
+920	Stat	MainTask_BJ2E	1						
+921	Stat	MainTask_BJ3B	1						
+922	Stat	MainTask_BJ3E	1						
+923	Stat	MainTask_BJ4B	1						
+924	Stat	MainTask_BJ4E	1						
+925	Stat	MainTask_BJ5B	1						
+926	Stat	MainTask_BJ5E	1						
+927	Stat	MainTask_BJ6B	1						
+928	Stat	MainTask_BJ6E	1						
+929	Stat	MainTask_BJ7B	1						
+930	Stat	MainTask_BJ7E	1						
+931	Stat	MainTask_BJ8B	1						
+932	Stat	MainTask_BJ8E	1						
+933	Stat	MainTask_CD1B	1						
+934	Stat	MainTask_CD1E	1						
+935	Stat	MainTask_CD2B	1						
+936	Stat	MainTask_CD2E	1						
+937	Stat	MainTask_CD3B	1						
+938	Stat	MainTask_CD3E	1						
+939	Stat	MainTask_CD4B	1						
+940	Stat	MainTask_CD4E	1						
+941	Stat	MainTask_CD5B	1						
+942	Stat	MainTask_CD5E	1						
+943	Stat	MainTask_CD6B	1						
+944	Stat	MainTask_CD6E	1						
+945	Stat	MainTask_CD7B	1						
+946	Stat	MainTask_CD7E	1						
+947	Stat	MainTask_CD8B	1						
+948	Stat	MainTask_CD8E	1						
+949	Stat	MainTask_DL1B	1						
+950	Stat	MainTask_DL21B	1						
+951	Stat	MainTask_DL41B	1						
+952	Stat	MainTask_DL61B	1						
+953	Stat	MainTask_DL81B	1						
+954	Stat	MainTask_DL2E	1						
+955	Stat	MainTask_DL3E	1						
+956	Stat	MainTask_DL4E	1						
+957	Stat	MainTask_XB1B	1						
+958	Stat	MainTask_XB21B	1						
+959	Stat	MainTask_XB41B	1						
+960	Stat	MainTask_XB61B	1						
+961	Stat	MainTask_XB81B	1						
+962	Stat	MainTask_XB1E	1						
+963	Stat	MainTask_XB2E	1						
+964	Stat	MainTask_New1B	1						
+965	Stat	MainTask_New6B	1						
+966	Stat	MainTask_New11B	1						
+967	Stat	MainTask_New16B	1						
+968	Stat	MainTask_New21B	1						
+969	Stat	MainTask_SL_B	1						
+970	Stat	MainTask_WD_B	1						
+971	Stat	MainTask_EM_B	1						
+972	Stat	MainTask_YM_B	1						
+973	Stat	MainTask_TM_B	1						
+974	Stat	MainTask_GB_B	1						
+975	Stat	MainTask_WuDu_B	1						
+976	Stat	MainTask_MJ_B	1						
+977	Stat	MainTask_KL_B	1						
+978	Stat	MainTask_CY_B	1						
+979	Stat	MainTask_MenPai2E	1						
+980	Stat	MainTask_MenPai3E	1						
+981	Stat	MainTask_MenPai4E	1						
+982	Stat	MainTask_MenPai6E	1						
+983	Stat	MainTask_MenPai8E	1						
+984	Stat	MainTask_MenPai9E	1						
+985	Stat	MainTask_MenPai11E	1						
+986	Stat	MainTask_MenPai12E	1						
+987	Stat	MainTask_MenPai14E	1						
+988	Stat	MainTask_MenPai15E	1						
+989	Stat	MainTask_MenPai17E	1						
+990	Stat	MainTask_MenPai18E	1						
+991	Stat	MainTask_MenPai20E	1						
+992	Stat	MainTask_MenPai21E	1						
+993	Stat	MainTask_MenPai23E	1						
+994	Stat	MainTask_MenPai25E	1						
+995	Stat	MainTask_MenPai26E	1						
+996	Stat	MainTask_MenPai27E	1						
+997	Stat	MainTask_MenPai29E	1						
+998	Stat	MainTask_MenPai30E	1						
+999	Stat	PopChuShi_LiuShanMen	1						
+1000	Stat	PopChuShi_BiaoJu	1						
+1001	Stat	PopChuShi_ShangHui	1						
+1002	Stat	PopRiChang_LiuShanMen1B	1						
+1003	Stat	PopRiChang_LiuShanMen2B	1						
+1004	Stat	PopRiChang_LiuShanMen3B	1						
+1005	Stat	PopRiChang_LiuShanMen4B	1						
+1006	Stat	PopRiChang_BiaoJu1B	1						
+1007	Stat	PopRiChang_BiaoJu2B	1						
+1008	Stat	PopRiChang_BiaoJu3B	1						
+1009	Stat	PopRiChang_BiaoJu4B	1						
+1010	Stat	PopRiChang_ShangHui1B	1						
+1011	Stat	PopRiChang_ShangHui2B	1						
+1012	Stat	PopRiChang_ShangHui3B	1						
+1013	Stat	PopRiChang_ShangHui4B	1						
+1014	Stat	PopRiChang_LiuShanMen1E	1						
+1015	Stat	PopRiChang_LiuShanMen2E	1						
+1016	Stat	PopRiChang_LiuShanMen3E	1						
+1017	Stat	PopRiChang_LiuShanMen4E	1						
+1018	Stat	PopRiChang_BiaoJu1E	1						
+1019	Stat	PopRiChang_BiaoJu2E	1						
+1020	Stat	PopRiChang_BiaoJu3E	1						
+1021	Stat	PopRiChang_BiaoJu4E	1						
+1022	Stat	PopRiChang_ShangHui1E	1						
+1023	Stat	PopRiChang_ShangHui2E	1						
+1024	Stat	PopRiChang_ShangHui3E	1						
+1025	Stat	PopRiChang_ShangHui4E	1					叛军卫士	
+1026	Trigger	0	1813					叛军卫士	
+1027	Command	SetTask(1029,GetTime())							
+1028	Tv	3419	0	1					
+1029	Command	SetTask(336,GetTask(336)+4000)						获得4000点师门贡献度	
+1030	Tv	3420	0	1					
+1031	Tv	3421	0	1					
+1032	Trigger	0	1815					蚩火长老	
+1033	Item	0,105,1,1,1,-1,-1,-1,-1,-1,-1						红鬃马	
+1034	Command	OpenPop(0)						枢密院声望开启	
+1035	Trigger	0	1816					老虎	
+1036	Tv	3432	0	1					
+1037	Tv	3431	0	1					
+1038	Rand	62;63;64;65	100;100;100;100						
+1039	Tv	3540	1						
+1040	Trigger	0	1851					雷堂武卫	
+1041	Trigger	0	1852					须弥僧	
+1042	Trigger	0	1853					临潢密探	
+1043	Trigger	0	1854					灵水窃贼	
+1044	Trigger	0	1855					高原牦牛	
+1045	Trigger	0	1856					叛乱部族	
+1046	Rand	67;68;69;70	100;100;100;100						
+1047	Item	2,97,41,2	折冲社表彰信						
+1048	Trigger	0	1857					吐蕃密探	
+1049	Trigger	0	1858					铜头机关兽	
+1051	Item	2,97,25,1	长老手信						
+1052	Item	2,97,27,1	神秘玉佩						
+1053	Tv	3377	0	1				西域纵横	
+1054	Trigger	0	1822					黑衣人1	
+1055	Trigger	0	1823					黑衣人2	
+1056	Trigger	0	1824					黑衣人3	
+1057	Trigger	0	1825					黑衣人4	
+1058	Trigger	0	1826					禾卡甘	
+1059	Trigger	0	1827					少林大弟子	
+1060	Trigger	0	1828					武当大师兄	
+1061	Trigger	0	1829					云无崖	
+1062	Trigger	0	1830					辰坛教众	
+1063	Trigger	0	1831					辰坛统领	
+1064	Trigger	0	1832					月坛术士	
+1065	Command	SummonNpc("少门主","少门主")							
+1066	Command	OpenPop(4)						开启武林盟声望	
+1067	Item	2,95,936,1	武林盟表彰信						
+1068	Item	2,97,935,1	武林盟信物						
+1069	Trigger	0	1864					阵亡英魂	
+1070	Trigger	0	1865					天阴巫祝	
+1071	Trigger	0	1866					落雷之兽	
+1072	Trigger	0	1867					皇族将领	
+1073	Trigger	0	1868					长毛象	
+1074	Money	15000							
+1075	Item	2,95,936,4	武林盟表彰信						
+1076	Exp	810000							
+1077	Trigger	0	1869					流浪道人展翔	
+1078	Trigger	0	1870					眼镜蛇	
+1079	Trigger	0	1871					蛊蛇	
+1080	Rand	72;73;74;75	100;100;100;100						
+1081	Trigger	0	1863					临潢铁卫	
+1082	Command	OpenPop(3)						开启商会声望	
+1083	Command	SummonNpc("中原明门武士","林元昊")							
+1084	Command	OpenPop(1)						开启六扇门声望	
+1085	Command	OpenPop(2)						开启镖局声望	
+1086	Tv	3440	1						
+1087	Tv	3441	1						
+1101	Trigger	0	4041					火堂武卫	
+1102	Trigger	0	1860					镔铁死士	
+1103	Trigger	0	1861					质子叛军	
+1104	Trigger	0	1862					质子将领	
+1088	Exp	1944000							
+1089	Item	2,0,398,1	般若树种						
+1090	Item	2,0,141,1	消劫散						
+1091	Item	2,95,740,5,4	皓月碎片						
+1092	Item	2,1,270,3	白驹丸						
+1093	Tv	3303	340						
+1094	Tv	2735	340						
+1095	Tv	3458	1						
+1096	Tv	3459	1						
+1097	Tv	3460	1						
+1098	Tv	3359	21	1					
+1099	Tv	3359	20	1					
+1100	Tv	3443	0	1				太一塔	
+1105	Command	SummonNpc("唐门门人新","柳纵云")							
+1107	Exp	1024000							
+1108	Item	2,201,1,1,4	星辰碎片						
+1109	Item	2,96,109,1	五行星宿包						
+1110	Exp	2560000							
+1111	Exp	5120000							
+1112	Exp	102400000							
+1113	Item	2,96,110,1	初级五行石包裹						
+1114	Tv	1428	6	1					
+1115	Activity	15							
+1280	Command	LearnSkill(17)							
+6100	Stat	PopChushi_DaMingFuB	1						
+6101	Stat	PopChushi_DaMingFuE	1						
+6102	Stat	PopChushi_ZiLuoShanB	1						
+6103	Stat	PopChushi_ZiLuoShanE	1						
+6104	Stat	PopChushi_WuXiangZongB	1						
+6105	Stat	PopChushi_WuXiangZongE	1						
+6106	Stat	PopRiChang_ZiLuoShan1B	1						
+6107	Stat	PopRiChang_ZiLuoShan2B	1						
+6108	Stat	PopRiChang_ZiLuoShan3B	1						
+6109	Stat	PopChongFu_ZiLuoShanB	1						
+6110	Stat	PopRiChang_DaMingFu1B	1						
+6111	Stat	PopRiChang_DaMingFu2B	1						
+6112	Stat	PopRiChang_DaMingFu3B	1						
+6113	Stat	PopChongFu_DaMingFuB	1						
+6114	Stat	PopRiChang_WuXiangZong1B	1						
+6115	Stat	PopRiChang_WuXiangZong2B	1						
+6116	Stat	PopRiChang_WuXiangZong3B	1						
+6117	Stat	PopRiChang_WuXiangZongB	1						
+6118	Stat	PopRiChang_ZiLuoShan1E	1						
+6119	Stat	PopRiChang_ZiLuoShan2E	1						
+6120	Stat	PopRiChang_ZiLuoShan3E	1						
+6121	Stat	PopChongFu_ZiLuoShanE	1						
+6122	Stat	PopRiChang_DaMingFu1E	1						
+6123	Stat	PopRiChang_DaMingFu2E	1						
+6124	Stat	PopRiChang_DaMingFu3E	1						
+6125	Stat	PopChongFu_DaMingFuE	1						
+6126	Stat	PopRiChang_WuXiangZong1E	1						
+6127	Stat	PopRiChang_WuXiangZong2E	1						
+6128	Stat	PopRiChang_WuXiangZong3E	1						
+6129	Stat	PopChongFu_WuXiangZongE	1						
+6130	Stat	XinShou_1	1						
+6131	Stat	XinShou_2	1						
+6132	Stat	XinShou_3	1						
+6133	Stat	XinShou_4	1						
+6134	Stat	XinShou_5	1						
+6135	Stat	XinShou_6	1						
+6136	Stat	XinShou_7	1						
+6000	Trigger	0	6000					辽国刺客精英	
+6001	Trigger	0	6001					辽国刺客	
+6002	Item	2,96,115,1	辽国路线图						
+6003	Trigger	0	6002					辽国高手	
+6004	Command	AddPop(6,500)						增加大名府声望	
+6005	Tv	3514	0	1					
+6006	Tv	3510	0	1					
+6007	Tv	3477	0	1					
+6008	Tv	3515	0	1					
+6009	Tv	3516	0	1					
+6010	Command	AddPop(7,500)						增加紫罗山声望	
+6011	Trigger	0	6003					辽国军官	
+6012	Trigger	0	6004					异族武士	
+6013	Trigger	0	6005					异族箭手	
+6014	Script	\script\pop\2012\yanwulingpai_npc.lua							
+6015	Tv	3517	0	1					
+6016	Tv	3518	0	1					
+6017	Command	AddPop(8,500)						增加无相宗声望	
+6018	Command	SummonNpc("绝影","塞北双鹰虞默山")							
+6019	Trigger	0	6006					风堂武卫	
+6020	Trigger	0	6007					辽国细作	
+6021	Command	AddPop(6,100)							
+6022	Command	AddPop(6,150)							
+6023	Command	AddPop(7,100)							
+6024	Command	AddPop(7,150)							
+6025	Command	AddPop(8,100)							
+6026	Command	AddPop(8,150)							
+6027	Command	AddPop(6,70)							
+6028	Command	AddPop(7,70)							
+6029	Command	AddPop(8,70)							
+6030	Item	2,96,114,1	大名府信哨						
+6031	Tv	3514	0	1					
+6032	Item	2,96,132,1	紫罗山圣物						
+6033	Trigger	0	6008					灵犀子	
+6034	Exp	20000							
+6035	Item	2,96,136,1	无相宗烟火						
+6036	Tv	3517	0	1					
+6037	Tv	3494	0	1					
+6038	Item	2,96,117,1	笛子						
+6039	Trigger	0	6009						
+6040	Trigger	0	6010					风堂武卫	
+6041	Trigger	0	6012					无相宗左护法	
+6042	Trigger	0	6011					十大门派弟子	
+6043	Trigger	0	1872					宋军死士	
+6044	Trigger	0	1873					天阴教徒	
+6045	Tv	3521	0	1					
+6046	Tv	3513	0	1					
+6047	Trigger	0	6013					少林派弟子	
+6048	Trigger	0	6014					武当派弟子	
+6049	Trigger	0	6015					明教弟子	
+6050	Tv	3522	0	1					
+6051	Exp	70							
+6052	Exp	200							
+6053	Trigger	0	6016					天阴死卫	
+6054	Exp	650							
+6055	Tv	3547	0	1					
+6056	Command	SetFightState(1)							
+6057	Command	SetFightState(0)							
+6058	Command	SetPlayerRoute(31)							
+6059	Command	SetPlayerRoute(32)							
+6060	Command	LearnSkill(1873)							
+6061	Command	LearnSkill(1872)							
+6062	Command	LearnSkill(1875)							
+6063	Command	LearnSkill(1885)							
+6064	Command	LearnSkill(1886)							
+6065	Command	LearnSkill(1887)							
+6066	Item	2,201,21,1	炼剑炉						
+6067	Item	2,20,100,1	灵剑						
+6068	Trigger	0	6017					红莲山贼	
+6069	Tv	3526	1						
+6070	Tv	3527	1						
+6071	Tv	3528	1						
+6072	Tv	3511	0	1					
+6073	Rand	76	100						
+6074	Rand	77	100						
+6075	Rand	78	100						
+6076	SetPlayerFaction(0)								
+6077	Item	0,14,10016,1,1,-1,-1,-1,-1,-1,-1	游侠匕首						
+4001	Trigger	0	4001					落雷之兽	
+4002	Exp	900000							
+4003	Trigger	0	4002					阵亡英魂	
+4004	Trigger	0	4003					天阴巫祝	
+4005	Item	2,93,6,1	完颜阿骨打的大铁铲						
+4006	Trigger	0	4004					临潢铁卫	
+4007	Item	2,93,7,5	黄龙铁券						
+4008	Tv	3535	0						
+4009	Trigger	0	4005					雪山剑客	
+4010	Trigger	0	4006					天池白猿	
+4011	Item								
+4012	Trigger	0	4007					火堂苍鹰	
+4013	Item	2,93,13,1	舍利之匣						
+4014	Item	2,93,4,1	徐沛的血书						
+4015	TaskNext	1076							
+4016	TaskNext	1081							
+4017	TaskNext	1074							
+4018	Item	2,93,12,1	百晓生的亲笔信						
+4019	Trigger	0	4009					拜火教流风使者	
+4020	Command	OpenPop(9)							
+4021	Trigger	0	4010					辽国斥候	
+4022	Trigger	0	4011					风堂武卫	
+4023	Trigger	0	4012					云中虎贲	
+4024	Trigger	0	4013					萧伏海	
+4025	Trigger	0	4008					迷途百姓	
+4026	Tv	3532	0						
+4027	Item	2,93,16,1	折冲号角						
+4028	Trigger	0	4014					邪雀	
+4029	CrNpc	愤怒的李纲	李纲	1					
+4030	Trigger	0	4015					虎翼骁骑	
+4031	Trigger	0	4016					龙骧死士	
+4032	Item	2,93,17,1	焚风						
+4033	Trigger	0	4017					龙骧死士	
+4034	Trigger	0	4018					耶律成	
+4035	Item	2,93,18,1	惊雷						
+4036	Trigger	0	4019					虎翼骁骑	
+4037	Trigger	0	4020					韩元亮	
+4038	Trigger	0	4021					假冒的凌烟弟子	
+4039	Trigger	0	4022					假冒的凌烟弟子	
+4040	Trigger	0	4023					秃鹫	
+4041	Trigger	0	4024					魏青	
+4042	Trigger	0	4025					司徒伯玉	
+4043	Trigger	0	4026					萧竹	
+4044	Trigger	0	4027					李望仙	
+4045	Trigger	0	4028					天阴护莲人	
+4046	Trigger	0	4029					铁头机关兽	
+4047	Item	2,93,19,1	镜心玦						
+4048	Trigger	0	4030					苏铁生	
+4049	Trigger	0	4031					天阴神匠	
+4050	Trigger	0	4032					杜鹃	
+4051	Trigger	0	4033					青枭	
+4052	Trigger	0	4034					金身圣徒	
+4053	Trigger	0	4035					莫汉达尔	
+4054	Trigger	0	4036					莫尔巴图	
+4055	TaskNext	1086							
+4056	Trigger	0	4037					灵水窃贼	
+4057	Tv	3535	0						
+4058	Item	2,93,21,1	乾坤吸心石						
+4059	Tv	3533	0						
+4060	Trigger	0	4045					西夏武士	
+4061	Trigger	0	4038					卓玛	
+4062	Trigger	0	4039					灰袍苏海崖	
+4063	Item	2,93,22,1	不灭真火						
+4064	Tv	3536	0						
+4065	Trigger	0	4040					临潢密探	
+4066	Item	2,93,25,5	陷阱						
+4067	Trigger	0	4041					火堂武卫	
+4068	Trigger	0	4042					天阴精锐刺客	
+4069	Trigger	0	4043					吐蕃密探	
+4070	Item	2,93,26,1	有毒的机关兽						
+4071	Trigger	0	4044					邪甲师方全安	
+4072	Tv	3600	0						
+4073	Tv	3600	1						
+4074	Tv	3600	2						
+4075	Tv	3600	3						
+4076	Trigger	0	1876					雷堂武卫	
+4077	Script	\script\task\2012_newtask\task_action_funcs.lua	add_sfx						
+4078	Command	SetCurrentNpcSFX(PIdx2NpcIdx(PlayerIndex),993,1,1)							
+4079	Trigger	0	4046					伏梦	
+4080	Item	2,93,39,1	红玉髓						
+4081	Item	2,93,40,1	般若波罗密多心经						
+4082	Item	2,93,42,1	黯霜						
+4083	Trigger	0	4047					天阴巫祝	
+4084	Item	2,93,44,1	紫晶矿						
+4085	Item	2,93,45,1	龙玉环						
+4086	Item	2,93,46,1	凤玉环						
+4087	Item	2,93,50,1	沈玉寒的画像						
+4088	Item	2,93,48,1	沈清漪的画像						
+4089	Tv	3292	0						
+4090	Item	2,93,51,1	无名剑谱						
+4091	Trigger	0	4048					红莲山贼	
+4092	Trigger	0	4049					龙骧死士	
+4093	Trigger	0	4050					虎翼骁骑	
+4094	Trigger	0	4051					风堂武卫	
+4095	Item	2,93,55,1	赤子断续膏						
+4096	Item	2,93,35,1	天香玉露						
+4097	Item	2,93,57,1	大藏经						
+4098	Item	2,93,36,1	狼牙饰品						
+4099	Item	2,93,47,1	凌霄阁账本						
+4100	Item	2,93,63,1	墨染银驹						
+4101	Item	0,105,126,1,4,-1,-1,-1,-1,-1,-1	蹑云						
+4102	Item	2,93,64,1	飞絮青冥外装包						
+4103	Item	2,93,65,1	铁意凌风外装包						
+4104	Item	2,93,66,1	红绡金麟外装包						
+4105	Item	2,93,58,1	《恨无常》						
+4106	Item	2,93,59,1	《殇情曲》						
+4107	Item	2,93,60,1	《望舒谱》						
+4108	Item	2,93,61,1	《子夜歌》						
+4109	Item	2,93,62,1	《相见欢》						
+9000	Rand	241;242;243;244;245;246;247;248	12;12;14;12;5;5;20;20						
+9001	Tv	3112	1						
+9002	Item	2,95,1924,3	清明银铭牌						
+9003	Item	2,95,828,1	给师师的信						
+9004	Item	2,95,1924,5	清明银铭牌						
+9005	Item	2,95,1950,1	凤雕佩						
+9006	Item	2,95,1951,1	凰纹簪						
+9007	Rand	250;251;252;253;254;255;256;257	12;12;12;10;20;4;20;10						
+9008	Tv	3064	1						
+9009	Item	2,95,1330,1	精致杨柳枝						
+9010	Item	2,95,829,1	商人随身物						
+9011	Item	2,95,1330,2	精致杨柳枝						
+9012	Item	2,95,830,1	雷胜的信物						
+9013	Item	2,95,833,1	老者骨灰盒						
+9014	Rand	259;260;85;86;87;88;89;90	13;15;13;11;15;15;13;5						
+9015	Tv	3065	1						
+9016	Item	2,95,1330,9	精致杨柳枝						
+9017	Item	2,95,1330,10	精致杨柳枝						
+9018	Item	2,95,1330,12	精致杨柳枝						
+9019	Item	2,95,1330,20	精致杨柳枝						
+9020	Tv	3114	1						
+9021	Trigger	0	1558					恶吏	
+9022	Trigger	0	1559					捕快	
+9023	Trigger	0	1560					伏牛山大王	
+9024	Trigger	0	1561					蚩火刀客	
+9025	Trigger	0	1562					蚩火使者	
+9026	Trigger	0	1563					宋军死士	
+9027	Trigger	0	1564					宋刀兵	
+9028	Trigger	0	1565					上古火麒麟	
+9029	Trigger	0	1566					半蝶人	
+9030	Script	\script\online\2012\qingming\zhaohunfan_item.lua							
+9031	Script	\script\online\2012\qingming\zhaohunfan_item.lua							
+9032	Script	\script\online\2012\qingming\zhaohunfan_item.lua							
+9033	Tsdl								
+9034	Stat	holiday_2_3_26	1						
+9035	Stat	holiday_2_1_5	1						
+9036	Stat	holiday_2_1_6	1						
+9037	Item	2,95,1925,10	甘泉水						
+9038	Item	2,95,1925,15	甘泉水						
+4110	Tv	3744	0	1					
+4111	Tv	3744	1	1					
+4112	Command	OnAchEvent(2,3744)							
+4113	Command	OnAchEvent(2,3721)							
+4114	Tv	3721	1						
+4115	Item	2,93,2,1	金凤流苏						
+4116	Trigger	0	4052					天阴东阵法机关	
+4117	Trigger	0	4053					天阴北阵法机关	
+4118	Trigger	0	4054					天阴南阵法机关	
+4119	Trigger	0	4055					天阴西阵法机关	
+4120	Command	KillFollower()							
+9039	Item	2,95,1502,25	太一铁券						
+9040	Item	2,95,208,100	聚义令						
+9041	Item	2,95,621,50	通天令牌						
+9042	Item	2,92,9,400,4	璀璨脉气						
+9043	Item	2,95,621,25	通天令牌						
+9044	Item	2,92,8,2,4	混沌脉气						
+9045	Item	2,92,9,200,4	璀璨脉气						
+9046	Item	2,92,9,100,4	璀璨脉气						
+9047	Exp	1458000							
+9048	Exp	3645000							
+9050	Trigger	0	4056		0			天阴西南守阵精英	
+9051	Trigger	0	4057		0			辽国密探	
+9052	Trigger	0	4058		0			蚩火长老	
+9053	Trigger	0	4059		0			波斯妖姬	
+9054	Trigger	0	4060		0			地狱恶鬼	
+9055	Trigger	0	4061		0			关外高手	
+9056	Trigger	0	4062		0			兵马俑武卫	
+9057	Trigger	0	4063		0			兵马俑侍卫	
+9058	Trigger	0	4064		0			辽国斥候	
+9059	Trigger	0	4065		0			红莲山贼	
+9060	Trigger	0	4066		0			石人	
+9061	Trigger	0	4067		0			铁头机关兽	
+9062	Trigger	0	4068		0			持弓兵马俑	
+9063	Trigger	0	4069		0			雪猿	
+9064	Trigger	0	4070		0			秃鹫	
+9065	Trigger	0	4071		0			天阴护莲人	
+9066	Trigger	0	4072		0			兵马俑亲卫	
+9067	Trigger	0	4073		0			赤炼火狐	
+9068	Trigger	0	4074		0			倭国刀客	
+9069	Trigger	0	4075		0			杜鹃	
+9070	Stat	StateChess2_1	1						
+9071	Stat	StateChess2_2	1						
+9072	Stat	StateChess2_3	1						
+9073	Stat	StateChess2_4	1						
+9074	Stat	StateChess2_5	1						
+9075	Stat	StateChess2_6	1						
+9076	Command	AddMstPtByParam(3)							
+9077	Command	AddMstPtByParam(5)							
+9078	YinQuan	5							
+5000	Exp	975000							
+5001	Trigger	0	4076				辽国探子		
+5002	Trigger	0	4077				海东青		
+5003	Trigger	0	4078				巴图鲁		
+5004	Trigger	0	4079				辽国捕鹰使者		
+5005	Item	2,111,2,1	奏折						
+5006	Item	2,111,3,1	卧龙洞一层情报						
+5007	Item	2,111,4,1	卧龙洞二层情报						
+5008	Item	2,111,5,1	卧龙洞三层情报						
+5009	Trigger	0	4080				侦查木偶		
+5010	Trigger	0	4081				卧龙洞恶僧		
+5011	Trigger	0	4082				朱界光		
+5012	Trigger	0	4083				天阴教暗使		
+5013	Trigger	0	4084				天阴教传信使		
+5014	Item	2,111,6,1	神秘锦盒						
+5015	Item	2,111,7,1	致红印教主信						
+5017	Command	AddPop(9,25)						会宁府声望	
+5018	Command	AddPop(9,50)						会宁府声望	
+5019	Command	AddPop(9,150)						会宁府声望	
+5020	Command	AddPop(10,25)						麒麟斋声望	
+5021	Command	AddPop(10,50)						麒麟斋声望	
+5022	Command	AddPop(10,150)						麒麟斋声望	
+5023	ChangeNpc								
+5024	Trigger	0	4085				阿不罕		
+5025	Item	2,111,8,1	颜氏信哨						
+5026	Item	2,111,6,1	神秘锦盒						
+5027	Item	2,111,9,1	致红印教主信						
+5028	Item	2,111,10,1	龙战苍穹军需包						
+5029	Command	AddPop(9,100)						会宁府声望	
+5030	Command	AddPop(10,100)						麒麟斋声望	
+5031	Money	20000							
+5035	Skill	20	1						
+5036	Skill	20	0						
+5037	Timer	72	809	1					
+5038	Timer	72	809	0					
+5039	Model	完颜宗翰							
+5040	Script	\script\pop\2013\random_task.lua	random_task						
+5041	Command	OpenPop(9)						会宁府声望开启	
+5042	Command	OpenPop(10)						麒麟斋声望开启	
+5043	Tv	4000	0	1					
+5044	Tv	4001	0	1					
+5045	Tv	4002	0	1					
+5046	Model								
+5047	Stat	huining1	1						
+5048	Stat	huining2	1						
+5049	Stat	qilin1	1						
+5050	Stat	qilin2	1						
+5051	Stat	pophuining1	1						
+5052	Stat	pophuining2	1						
+5053	Stat	pophuining3	1						
+5054	Stat	pophuining4	1						
+5055	Stat	pophuining5	1						
+5056	Stat	pophuining6	1						
+5057	Stat	pophuining7	1						
+5058	Stat	popqilin1	1						
+5059	Stat	popqilin2	1						
+5060	Stat	popqilin3	1						
+5061	Stat	popqilin4	1						
+5062	Stat	popqilin5	1						
+5063	Stat	popqilin6	1						
+5064	Stat	popqilin7	1						
+5065	Exp	5000000							
+5066	Exp	10000000							
+5067	Exp	1000000							
+5068	Money	100000							
+5069	Money	200000							
+5070	Item	2,111,46,2	侠义之证						
+5071	Stat	zhulu	1						
+5072	Stat	ziyuan	1						
+5073	Tv	4212	0					锦囊妙计	
+5074	Item	2,111,48,1	锦囊						
+5075	Item	2,111,51,1	风媒信哨						
+5076	Tv	4213	1	1				侠客令主	
+5077	Tv	4214	1	1				完璧归赵	
+5078	Tv	4211	0	1				多方打听	
+5079	Trigger	0	4120				金身圣徒		
+5080	Trigger	0	4121				诡秘天阴教徒		
+5081	Trigger	0	4122				野猪		
+5082	Trigger	0	4123				雪猿		
+5083	Trigger	0	4124				明教叛徒		
+5084	Trigger	0	4125				老虎		
+5085	Trigger	0	4126				一品堂暗杀使		
+5086	Trigger	0	4127				毒甲虫		
+5087	Trigger	0	4128				毒蜈蚣		
+5088	Trigger	0	4129				兵马俑护卫		
+5089	Trigger	0	4130				外族杀手		
+5090	Item	2,111,53,1	麒麟斋武学秘经						
+5091	Item	2,111,54,1	推荐信						
+5092	Item	2,111,56,1	六度集经						
+5093	Item	2,111,57,1	鸳鸯五珍脍						
+5094	Tv	4061	1	1					
+5095	Script	\script\misc\change_route.lua	set_original_route						
+5096	Item	2,111,77,1	峨眉第三套师门外装包						
+5097	Item	2,111,78,1	丐帮第三套师门外装包						
+5098	Item	2,111,79,1	武当第三套师门外装包						
+5099	Item	2,111,80,1	翠烟第三套师门外装包						
+5100	Item	2,111,81,1	杨门第三套师门外装包						
+5101	Item	2,111,82,1	少林第三套师门外装包						
+5102	Item	2,111,83,1	明教第三套师门外装包						
+5103	Item	2,111,84,1	五毒第三套师门外装包						
+5104	Item	2,111,85,1	唐门第三套师门外装包						
+5105	Item	2,111,86,1	昆仑第三套师门外装包						
+5106	Item	2,111,59,1	兄弟四海						
+5107	Item	2,111,60,1	振臂高呼						
+5108	Item	2,95,1913,2	1000点银券兑换券						
+5109	Item	0,200,40,1	神行宝典						
+5110	Stat	hg_rw_xdsh	1						
+5111	Stat	hg_rw_zbgg	1						
+5112	Stat	hg_rw_xgtx	1						
+5113	Exp	2500000							
+5114	Modify	official_point	500						
+5115	Item	2,95,3461,50,4	灵能石						
+5116	Exp	200000							
+5117	Script	\script\misc\official\official_task.lua	finishTask	1					
+5118	Item	2,95,1456,190,4	幸运令牌						
+5119	Item	2,95,1456,48,4	幸运令牌						
+5120	Trigger	0	4145				持戈兵马俑		
+5121	Trigger	0	4146				持弓兵马俑		
+5122	Trigger	0	4147				笛仙子		
+5123	Trigger	0	4148				剑仙子		
+5124	Trigger	0	4149				裂岩螭龙		
+5125	Trigger	0	4150				赤炼火狐		
+5126	Trigger	0	4151				雪猿		
+5127	Trigger	0	4152				地狱恶鬼		
+5128	Trigger	0	4153				兵马俑武卫		
+5129	Trigger	0	4154				兵马俑侍卫		
+5130	Trigger	0	4155				山熊		
+5131	Trigger	0	4156				七色童子		
+5132	Trigger	0	4157				外族杀手		
+5133	Trigger	0	4158				外族弓手		
+5134	Trigger	0	4159				叛军卫士		
+5135	Trigger	0	4160				叛军巡逻		
+5136	Trigger	0	4161				蚩火长老		
+5137	Trigger	0	4162				蚩火护法		
+5138	Trigger	0	4163				蚩火教高手		
+5139	Trigger	0	4164				盗墓人		
+5140	Trigger	0	4165				迷途百姓		
+5141	Trigger	0	4166				辽国斥候		
+5142	Trigger	0	4167				风堂武卫		
+5143	Trigger	0	4168				云中虎贲		
+5144	Trigger	0	4169				龙骧死士		
+5145	Trigger	0	4170				假冒的凌烟弟子		
+5146	Trigger	0	4171				秃鹫		
+5147	Trigger	0	4172				红莲山贼		
+5148	Trigger	0	4173				天阴护莲人		
+5149	Trigger	0	4174				铁头机关兽		
+5150	Trigger	0	4175				金身圣徒		
+5151	Script	\script\misc\official\official_task.lua	finishTask	2					
+5152	Script	\script\misc\official\official_task.lua	finishTask	3					
+5153	Stat	wz_quest_finish_1 	1						
+5154	Stat	wz_quest_finish_2 	1						
+5155	Stat	wz_quest_finish_3 	1						
+5156	Stat	wz_quest_finish_4 	1						
+5157	Script	\script\misc\official\official_task.lua	finishTask	4					
+5158	Exp	900000							
+5159	Money	50000							
+5160	Item		神秘信函						
+5161	Item		六扇门信烟						
+5162	Item		歃血露						
+5163	Item		沾血的令牌						
+5164	Item		竹哨						
+5165	Item		完整的地图						
+5166	Command	OpenPop(13)						开启大理寺声望	
+5167	Command	AddPop(13,200)						增加大理寺声望	
+5168	Command	OpenPop(14)						开启神仙府声望	
+5169	Command	AddPop(14,200)						增加神仙府声望	
+5170	Command	OpenPop(15)						开启故衣会声望	
+5171	Command	AddPop(15,200)						增加故衣会声望	
+5172	Item	2,150,11,1	草药						
+5173	Item	2,150,13,1	顾希的信件						
+5174	Item	2,150,14,1	商会物资						
+5175	Item	2,150,15,1	响箭						
+5176	Item	2,150,10,1	故衣会货物						
+5177	Trigger	0	6020					红莲山贼	
+5178	Trigger	0	6021					红莲强盗首领	
+5179	Item	2,150,5,1	竹哨						
+5180	Item	2,150,8,1	完整地图						
+5181	Tv	4373	0	1				正确回答其情公子的话	
+5182	Tv	4374	0	1				正确回答其情公子的话	
+5183	Trigger	0	6022					葬雪城颜希尹	
+5184	Trigger	0	6023					红莲山贼	
+5185	ChangeNpc								
+5186	Trigger	0	6024					天阴护莲人	
+5187	Item	2,150,2,1	六扇门信烟						
+5188	Item	2,150,3,1	歃血露						
+5189	Trigger	0	6019					凶手	
+5190	Tv	4370	0	1				正确分析尸体上的疑点	
+5191	Tv	4371	0	1				正确回答李君节的问题	
+5192	Tv	4372	0	1				正确梳理你对整个案件的观点	
+5193	Item	2,150,1,1	神秘信函						
+5194	Tv	4376	0	1				伪装成袁飞云的样子	
+5195	Item	2,150,16,1	易容包						
+5196	Item	2,150,17,1	给小桃叶的信件						
+5197	Model								
+5198	Exp	1250000							
+5199	Exp	2500000							
+5200	Exp	5000000							
+5201	Exp	10000000							
+5202	Money	100000							
+5203	Command	OpenPop(16)						开启蜀汉声望	
+5204	Command	AddPop(16,50)						增加蜀汉声望	
+5205	Command	AddPop(16,100)						增加蜀汉声望	
+5206	Command	AddPop(16,200)						增加蜀汉声望	
+5207	Item	2,95,4410,1	成都太守的信						
+5208	Item	2,95,4412,1	隐士的手书						
+5209	Item	2,95,4413,1	刻有神秘图案的玉						
+5210	Trigger	山贼喽啰	6026				山贼喽啰		
+5211	Trigger	山贼精英	6027				山贼精英		
+5212	Trigger	山贼首领	6028				山贼首领		
+5213	Item	2,95,4417,1	蜀汉秘志1						
+5214	Item	2,95,4425,1	蜀汉军需包						
+5215	EMPoint	1	1	1	1				
+5216	EMPoint	1	1	2	1				
+5217	EMPoint	1	1	3	1				
+5218	Tv	4565	1						
+5219	EMPoint	1	2	1	1				
+5220	EMPoint	1	2	2	1				
+5221	EMPoint	1	2	3	1				
+5222	EMPoint	1	2	4	1				
+5223	Item	2,160,1,1	百姓的礼物						
+5224	Trigger	强盗	6029				强盗		
+5225	Trigger	灰兔	6030				灰兔		
+5226	Item	2,160,4,1	南宫慧的信件						
+5227	Item	2,95,4419,1	蜀汉秘志3						
+5228	Item	2,160,9,1	苏木						
+5229	Item	2,160,10,1	朱砂						
+5230	Item	2,160,5,20	麻线						
+5231	Item	2,160,6,20	香烛						
+5232	Item	2,160,7,1	人参						
+5233	Item	2,160,8,1	孤本						
+5234	Item	2,160,11,1	一本残破的古籍						
+5235	Item	2,160,12,100	商品银票						
+5236	Trigger	山贼喽啰	6031				山贼喽啰		
+5237	TvBit	4570	1	1					
+5238	TvBit	4570	2	1					
+5239	TvBit	4570	3	1					
+5240	TvBit	4570	4	1					
+5241	TvBit	4570	5	1					
+5242	TvBit	4570	6	1					
+5243	TvBit	4570	5	0					
+5244	TvBit	4570	6	0					
+5245	Script	\script\missions\exploration_mode\chapter1\section2\business.lua	onBusiness						
+5246	Script	\script\missions\exploration_mode\chapter1\section2\expressage.lua	onExpressage						
+5247	Script	\script\missions\exploration_mode\chapter1\section2\business.lua	onCancelTask						
+5248	Script	\script\missions\exploration_mode\chapter1\section2\expressage.lua	onCancelTask						
+5249	Command	AddPop(16,20)						增加蜀汉声望	
+5250	Script	\script\missions\exploration_mode\chapter1\section2\business.lua	onFinishTask						
+5251	Script	\script\missions\exploration_mode\chapter1\section2\expressage.lua	onFinishTask						
+5252	TvBit	4570	1	0					
+5253	TvBit	4570	2	0					
+5254	TvBit	4570	3	0					
+5255	TvBit	4570	4	0					
+5256	Item	2,160,17,1	密信						
+5257	Exp	1330000							
+5258	Command	AddPop(16,120)						增加蜀汉声望	
+5259	Command	AddPop(16,180)						增加蜀汉声望	
+5260	Item	2,160,18,1	线索图						
+5261	EMPoint	1	3	1	1				
+5262	EMPoint	1	3	2	1				
+5263	EMPoint	1	3	3	1				
+5264	Item	2,160,21,1	神秘人的钱袋						
+5265	Item	2,96,42,1	特殊的药水						
+5266	Rand	1892;1893;1894;1895	1;1;1;1					剧情模式1-3节第二个日常任务随机几率	
+5267	Item	2,160,22,1	后蜀疑云记录志						
+5268	Item	2,102,8,1	秋若水的信						
+5269	Item	2,95,4421,1	蜀汉秘志5						
+5270	Script	\script\missions\exploration_mode\chapter1\section3\item\history_book.lua	add_history_piece						
+5271	Tv	4600	1						
+5272	TvBit	4580	3	1					
+5273	TvBit	4580	2	0					
+5274	Script	\script\lib\globalfunctions.lua	gf_OnAchEvent	4600				检测同心阵主线成就	
+5275	Item	2,95,4423,1	蜀汉秘志7						
+5276	Command	AddPop(16,100)						增加蜀汉声望	
+5277	EMPoint	1	4	1	1				
+5278	Rand	1927;1928	1;1					剧情模式1-4节日常任务1随机几率	
+5279	Rand	1930;1929	1;1					剧情模式1-4节日常任务3随机几率	
+5280	Rand	1931;1932;1933	1;1;1					剧情模式1-4节日常任务2随机几率	
+5281	Rand	1920;1921;1922	1;1;1					剧情模式1-3节第二个日常任务随机几率（无声望限制）	
+5282	Trigger	城门机关	6034				摧毁城门机关		
+5283	Trigger	左岗哨	6032				摧毁左岗哨		
+5284	Trigger	右岗哨	6033				摧毁右岗哨		
+5285	Trigger	守城士兵	6035				击杀2守城士兵		
+5286	Trigger	五行使者-水	6036				击杀一个五行使者		
+5287	Trigger	五行使者-金	6037				击杀一个五行使者		预留
+5288	Trigger	五行使者-土	6038				击杀一个五行使者		预留
+5289	Trigger	五行使者-火	6039				击杀一个五行使者		预留
+5290	Trigger	五行使者-木	6040				击杀一个五行使者		预留
+5291	Trigger	嗜血罗刹	6041				击杀嗜血罗刹		
+5292	TvBit	4624	1	1					
+5293	TvBit	4624	2	1					
+5294	TvBit	4624	3	1					
+5295	Item	2,160,25,1	断剑						
+5296	Trigger	刀兵	6042				刀兵		
+5297	Trigger	枪兵	6043				枪兵		
+5298	Trigger	弩兵	6044				弩兵		
+5299	Trigger	少年杨无痕	6045				少年杨无痕		
+5300	Trigger	隐居高人	6046				杨无痕		
+5301	Command	OpenPop(17)						开启中原声望	
+5302	Command	AddPop(17,50)						增加中原声望	
+5303	Command	AddPop(17,100)						增加中原声望	
+5304	EMPoint	2	1	1	1				
+5305	EMPoint	2	1	2	1				
+5306	EMPoint	2	1	3	1				
+5307	Item	2,160,31,1	中原秘志1						
+5308	Trigger	山贼喽啰	6047				山贼喽啰		
+5309	Item	2,160,40,1	蜀汉篇第一节声望令牌						
+5310	Item	2,160,41,1	蜀汉篇第二节声望令牌						
+5311	Item	2,160,42,1	蜀汉篇第三节声望令牌						
+5312	Item	2,160,43,1	蜀汉篇第四节声望令牌						
+5313	Item	2,160,29,1	服输证明						
+5314	Item	2,160,30,1	认可证明						
+5315	Item	2,160,44,1	家书						
+5316	Script	\script\missions\exploration_mode\chapter2\section2\npc\follower.lua	create_follower						
+5317	Item	2,160,45,1	训练书						
+5318	Item	2,160,39,5	中原信物						
+5319	Item	2,160,39,10	中原信物						
+5320	Trigger	展鸿	6048				击败展鸿		
+5321	Trigger	敌军将领	6049				击杀敌军将领		
+5322	Item	0,200,41,1,4	采集工具包						
+5323	Item	2,95,1885,1,4	江湖经验丹						
+5324	Script	\script\global\state_chess.lua	scExtraAwardBelowMeridian						
+5325	Exp	1250000							
+5326	Item	2,102,216,1	杨门信物						
+5327	Item	2,102,222,1	四级沧海遗珠（未鉴定）						
+5328	Exp	3000000							
+5329	Item	2,0,2002,20	残渣						
+5330	Trigger	天阴圣地残破药人	6050				天阴圣地残破药人		
+5331	Item	2,0,2002,1	残渣						
+5332	Exp	3000000							
+5333	Trigger	辽国斥候	6051				辽国斥候		
+5334	Trigger	天阴圣地巫师	6052				天阴圣地巫师		
+5335	Trigger	天阴圣地破败药人	6053				天阴圣地破败药人		
+5336	Trigger	天阴圣地剑士	6054				天阴圣地剑士		
+5337	Trigger	天阴圣地监察司	6055				天阴圣地监察司		
+5338	Exp	5000000							
+5339	Item	2,102,387,1	苏羽馨的信物						
+5340	Item	2,102,376,1	4级兵魄匣（未鉴定）						
+5341	Item	2,95,1159,1	师门四套头饰包						
+5342	Item	2,95,1160,1	师门四套上衣包						
+5343	Item	2,95,1161,1	师门四套下装包						
+5344	Item	2,95,1162,1	师门四套武器包						
+5345	Item	2,95,1163,1	师门四套首饰包						
+5346	Item								
+5347	Item								
