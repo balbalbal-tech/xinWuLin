@@ -1,0 +1,11 @@
+# Fixed original-byte dependency paths
+
+`CreateFixedByteCatalog` accepts a caller-supplied finite original-byte source catalog. Lua dependency path bytes pass directly to that catalog; they are not decoded as UTF-8 or re-encoded. The original native path hash, ASCII case/slash handling, Include visited markers, Import ownership and all VM lifecycle rules are unchanged. The existing string-source constructor still rejects non-ASCII dependency paths. Public `Load(string)` still supports ASCII root paths only; this change does not yet add a non-ASCII root-load API or arbitrary filesystem resolution.
+
+The only production modification is New_FixedLuaModuleLoader.cs, based on the official ref11 source SHA256 6e97bef83626829b2879d59c7d2f6fb8fc55746a7a79ecc5c0d124cd7b009638. The successful-Load `_loadedRoots.TryAdd` is preserved. No native C or Windows build file changes are required.
+
+Driver 48551 exited 0 with Debug 0 warnings/errors. The test used the complete original `\script\online\春节活动\newyear_head.lua` (1795 bytes, Git blob fa8f88bf5d2a553e12c1b07c0678cd42c5ecc245, SHA256 b2619639b19e7e8d8089400397e7559aa3e90215ee6dbccc708bf315b4042d06). A finite harness includes that exact GBK path twice, verifies the original constants/function declaration, and checks the original source was requested once. Its original Import executes the full verified globalfunctions dependency graph with real shared global-value and INI owners: 23 actual modules including the harness. The native DLL was the previously verified offlinelive 69844 build; no native rebuild or business function invocation occurred.
+
+The test's first five arguments are the existing fixed-module test resource directories/file; its sixth is tests/FixedGbkCatalog/data/newyear_head.lua. It requires the existing fixed_module_lua native library. Original Lua bytes are protected by local .gitattributes and checked before use.
+
+This is an independent byte-path feature result. The separate autoexec construction experiment remains incomplete: driver 83179 reached the original line 9 but failed on the then-unlisted nationality dependency. That failed root is not counted as successful here, and no oldSys registration completion is claimed.
