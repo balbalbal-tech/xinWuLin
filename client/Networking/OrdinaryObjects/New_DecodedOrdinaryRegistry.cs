@@ -30,11 +30,11 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if(!entries.TryGetValue(packet.Guid,out var entity))return false;
         RequireCurrent(entity);entity.ApplyPath(packet,start);return true;
     }
-    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw)
+    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw, int? turnRaw = null)
     {
         CheckActive();
         if (!entries.TryGetValue(guid, out var entity)) return false;
-        RequireCurrent(entity); entity.ApplyMoveSpeed32(raw); return true;
+        RequireCurrent(entity); entity.ApplyMoveSpeed32(raw, turnRaw); return true;
     }
     public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
     {
@@ -127,7 +127,7 @@ public sealed class New_OrdinaryObject
     public Vector3f? StopTarget { get; private set; }
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
-    private int? moveSpeedOverlay;
+    private int? moveSpeedOverlay, turnSpeedOverlay;
     private readonly bool allowPath;
     private OrdinaryPathState? path;
     public bool PathMoving => path is { Running: true } && !Snapshot().Body.Unit.IsDead;
@@ -147,7 +147,7 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial);RememberPathHeading(initial.Body.Locatable.Direction);} }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero)):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
+    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero)):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
     internal void ApplyPath(OrdinaryPathPacket packet,bool start)
     {
         if(!Alive)throw new InvalidOperationException("ordinary_creation_retired");
@@ -170,10 +170,11 @@ public sealed class New_OrdinaryObject
             BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
         relocation=transform;RememberPathHeading(transform.Direction);
     }
-    internal void ApplyMoveSpeed32(int? raw)
+    internal void ApplyMoveSpeed32(int? raw, int? turnRaw)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         if (raw.HasValue) moveSpeedOverlay = raw.Value;
+        if (turnRaw.HasValue) turnSpeedOverlay = turnRaw.Value;
         // Existing217 keeps its captured speed; the next217 reads this snapshot.
     }
     internal void ApplyHealth64(long? health, long? maximum)
@@ -241,6 +242,7 @@ public sealed class New_OrdinaryObject
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
         if(allowPath) result.Body.Unit.Move=path?.SnapshotMove() ?? new UnitMove();
         if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
+        if (turnSpeedOverlay.HasValue) result.Body.Values32[10] = turnSpeedOverlay.Value;
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
         if (deadOverlay.HasValue) result.Body.Unit.IsDead = deadOverlay.Value;

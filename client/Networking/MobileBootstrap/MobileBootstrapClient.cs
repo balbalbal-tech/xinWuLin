@@ -411,21 +411,21 @@ public sealed class MobileBootstrapClient : IDisposable
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_creature_speed_scope");
                 var speedUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Creature);
-                // NEW finite support: reject every mask bit except rawF32 slot9,
+                // NEW finite support: reject every mask bit except rawF32 slots9 and10,
                 // including padding bits. Decode the whole packet before any write.
                 var speedMask = speedUpdate.Mask!.Value.Span;
-                if (speedMask[0] != 0 || (speedMask[1] & ~2) != 0 || speedMask[2] != 0 || speedMask[3] != 0)
+                if (speedMask[0] != 0 || (speedMask[1] & ~6) != 0 || speedMask[2] != 0 || speedMask[3] != 0)
                     throw new InvalidDataException("mobile_creature_speed_mask");
-                int? speedBits = null;
+                int? speedBits = null, turnBits = null;
                 foreach (var value in speedUpdate.Values)
                 {
                     int raw = unchecked((int)(uint)value.RawBits);
                     float speed = BitConverter.Int32BitsToSingle(raw);
-                    if (value.Index != 9 || !float.IsFinite(speed) || speed < 0)
+                    if ((value.Index != 9 && value.Index != 10) || !float.IsFinite(speed) || speed < 0)
                         throw new InvalidDataException("mobile_creature_speed_value");
-                    speedBits = raw;
+                    if (value.Index == 9) speedBits = raw; else turnBits = raw;
                 }
-                speedScope.ApplyMoveSpeed32(speedUpdate.Guid, speedBits);
+                speedScope.ApplyMoveSpeed32(speedUpdate.Guid, speedBits, turnBits);
                 return;
             case 85 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } healthScope || !healthScope.Registry.Active ||

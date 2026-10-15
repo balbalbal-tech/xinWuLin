@@ -98,13 +98,15 @@ public sealed class New_OrdinaryRenderScope
         else throw new InvalidDataException("ordinary_opcode");
     }
     // Already decoded once by the facade. This is not a second wire ingress.
-    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw)
+    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw, int? turnRaw = null)
     {
         if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
             throw new InvalidOperationException("ordinary_speed_scope");
         if (raw.HasValue && (!float.IsFinite(BitConverter.Int32BitsToSingle(raw.Value)) || BitConverter.Int32BitsToSingle(raw.Value) < 0))
             throw new InvalidDataException("ordinary_speed_range");
-        return Registry.ApplyMoveSpeed32(guid, raw);
+        if (turnRaw.HasValue && (!float.IsFinite(BitConverter.Int32BitsToSingle(turnRaw.Value)) || BitConverter.Int32BitsToSingle(turnRaw.Value) < 0))
+            throw new InvalidDataException("ordinary_turn_speed_range");
+        return Registry.ApplyMoveSpeed32(guid, raw, turnRaw);
     }
     public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
     {
