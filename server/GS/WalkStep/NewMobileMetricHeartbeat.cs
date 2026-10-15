@@ -203,7 +203,7 @@ public sealed partial class FiniteWalkAuthority
   {
    Check(s,visit);var q=popped??throw new InvalidOperationException("Missing popped stop.");
    if(q.Kind!=1 || !MetricAction.TryStop(authority.metric!,new(authority.metric!.Lifetime,authority.MetricSequence(q.Token),1),out var plan,out _))throw new InvalidOperationException("Invalid metric stop plan.");
-   var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewStop(s,mark);authority.CommitMetric(plan!,fence);mark("NEW.metric.stop");
+   var fence=authority.ValidateMetricPlan(plan!);authority.ApplyMetricSourceStop(mark);authority.CommitMetric(plan!,fence);mark("NEW.metric.stop");
   }
   public void ApplyForcedStop(WalkState s,object visit,Action<string> mark)
   {
@@ -212,7 +212,7 @@ public sealed partial class FiniteWalkAuthority
    if(!authority.metricRepeated && authority.metricToken==ulong.MaxValue)throw new OverflowException("Metric stop sequence exhausted.");
    ulong sequence=authority.metricRepeated?authority.MetricSequence(0):++authority.metricToken;
    if(!MetricAction.TryStop(authority.metric!,new(authority.metric!.Lifetime,sequence,1),out var plan,out var code))throw new InvalidOperationException(code);
-   var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewStop(s,mark);authority.CommitMetric(plan!,fence);
+   var fence=authority.ValidateMetricPlan(plan!);authority.ApplyMetricSourceStop(mark);authority.CommitMetric(plan!,fence);
   }
   public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark,bool notificationAllowed)
   {
@@ -242,7 +242,7 @@ public sealed partial class FiniteWalkAuthority
    }
    if(!MetricAction.TryAcceptedCallback(authority.metric!,new(authority.metric!.Lifetime,checked((ulong)frame.Context.Frame)),out var plan,out var code))throw new InvalidOperationException(code);
    var fence=authority.ValidateMetricPlan(plan!);
-   if(plan!.BecameIdle)WalkDispatcher.NewStop(s,mark);
+   if(plan!.BecameIdle)authority.ApplyMetricSourceStop(mark);
    if(plan.DistanceConsumed>0)s.Data=s.Data with {Flags1448=Known<int>.Of(s.Data.Flags1448.Value|0x1000000)};
    authority.CommitMetric(plan,fence);mark("NEW.metric.accepted-callback");return plan.BecameIdle?ActionStatus.Stopped:ActionStatus.NewMetricAdvanced;
   }
