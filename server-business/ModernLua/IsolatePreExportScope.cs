@@ -13,7 +13,7 @@ public sealed record IsolatePreExportSnapshot(IReadOnlyList<IsolateInitReceipt> 
 
 // NEW owned single-process routing for four actual registration-stage VMs.
 // No public Fire/Watch API and no claim that step2/3 or all exports completed.
-public sealed class IsolatePreExportScope:IDisposable
+public sealed partial class IsolatePreExportScope:IDisposable
 {
     private sealed class Module(int id,string path,byte[] source)
     {
@@ -25,16 +25,19 @@ public sealed class IsolatePreExportScope:IDisposable
     private readonly List<Module> _modules=[];private readonly List<IsolateInitReceipt> _receipts=[];private readonly List<IsolateInitWatch> _watches=[];
     private readonly RecoveredEventCenterStatistics _statistics=new();private PlayerEventDefinitions? _center;
     private Module? _current;private bool _disposed,_exporting,_completed;private Exception? _failure;
-    public IsolatePreExportScope(string directory,Func<long> readInitializationTime)
+    public IsolatePreExportScope(string directory,Func<long> readInitializationTime):this(directory,readInitializationTime,false){}
+    public static IsolatePreExportScope CreateFullExport(string directory,Func<long> readInitializationTime)=>new(directory,readInitializationTime,true);
+    private IsolatePreExportScope(string directory,Func<long> readInitializationTime,bool fullBatch)
     {
+        _fullBatch=fullBatch;
         try
         {
             if(Native.Version()!=1)throw new InvalidOperationException("isolate_init_native_version");
             _center=new(directory,readInitializationTime);_center.PrepareWatchSupport(VerifiedArmoryWatcherEntry.Read(directory).Center);
-            byte[] support=VerifiedIsolateInitSupport.Read(directory);
+            byte[] support=[..VerifiedIsolateInitSupport.Read(directory),..VerifiedIsolateInitSupport.Steps(directory)];
             byte[] debug=[..Encoding.ASCII.GetBytes("\ngDebug="),..VerifiedGDebugEntry.Read(directory),..Encoding.ASCII.GetBytes("\n")];
             _center.PreparePreExport([..debug,..VerifiedIsolateInitSupport.Center(directory)],RecordFiltered);
-            var export=VerifiedExportGDebugEntry.Read(directory);
+            var export=fullBatch?VerifiedExportModuleEntry.Read(directory):VerifiedExportGDebugEntry.Read(directory);
             _modules.Add(new(1,VerifiedExportGDebugEntry.ModulePath,[..support,..VerifiedIsolateInitSupport.ExportConfiguration(directory),..export.ExportModule]));
             _modules.Add(new(2,VerifiedBaseHandlerRegistrationEntry.ModulePath,[..support,..VerifiedBaseHandlerRegistrationEntry.Read(directory)]));
             _modules.Add(new(3,VerifiedArmoryWatcherEntry.ModulePath,[..support,..VerifiedIsolateInitSupport.Armory(directory)]));
@@ -45,12 +48,13 @@ public sealed class IsolatePreExportScope:IDisposable
                 m.Handle=new(Native.Create(m.Callback,IntPtr.Zero,2*1024*1024,200000));if(m.Handle.IsInvalid)throw new InvalidOperationException("isolate_init_create");
                 _current=m;Check(m,Native.Load(m.Handle,m.Source,(nuint)m.Source.Length));Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
                 Check(m,Native.Inspect(m.Handle,out int count,out int executes));
-                if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?2:0))throw new InvalidOperationException("isolate_init_receipt_disagreement");
+                if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?(fullBatch?3:2):0))throw new InvalidOperationException("isolate_init_receipt_disagreement");
                 _receipts.Add(new(_identity,m.Identity,m.Path,m.Id,count,"PreStep1Registration"));_current=null;
             }
-            GuardReceipts();_current=_modules[0];_exporting=true;
-            try{Check(_current,Native.Export(_current.Handle));}finally{_exporting=false;_current=null;}
-            var stored=_center.InspectPreExport();if(stored.AccessCode!=_modules[0].Access||stored.Expression=="nil"||_statistics.Total!=1||_statistics.Filtered!=1)
+            GuardReceipts();
+            if(fullBatch) RunFullExportSteps();
+            else {_current=_modules[0];_exporting=true;try{Check(_current,Native.Export(_current.Handle));}finally{_exporting=false;_current=null;}}
+            var stored=_center.InspectPreExport();if(stored.AccessCode!=_modules[0].Access||stored.Expression=="nil"||_statistics.Total!=(fullBatch?3UL:1UL)||_statistics.Filtered!=(fullBatch?3UL:1UL))
                 throw new InvalidOperationException("isolate_gdebug_export_incomplete");
             _completed=true;
         }
@@ -63,7 +67,7 @@ public sealed class IsolatePreExportScope:IDisposable
     }
     private void RecordFiltered()
     {
-        GuardReceipts();if(!_exporting||_current!=_modules[0]||_statistics.Total!=0)throw new InvalidOperationException("isolate_fire_phase");
+        GuardReceipts();if(!_exporting||_current!=_modules[0]||_settingKey is null||!AllowedExportKey(_settingKey)||!_filteredKeys.Add(_settingKey))throw new InvalidOperationException("isolate_fire_phase");
         _statistics.Record(1);
     }
     private int OnCall(Module m,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr c,nuint cn,IntPtr d,nuint dn,out long result)
@@ -82,9 +86,9 @@ public sealed class IsolatePreExportScope:IDisposable
                 if(m.Initialized||m.Access!=null||A!=m.Id.ToString(CultureInfo.InvariantCulture))throw new InvalidOperationException("isolate_hash_identity");
                 uint hash=RecoveredString2Hash.Compute(Encoding.ASCII.GetBytes(A));m.Access=hash.ToString(CultureInfo.InvariantCulture);result=hash;return 0;
             }
-            GuardReceipts();if(!_exporting||m.Id!=1||A!="gDebug")throw new InvalidOperationException("isolate_export_route");
+            GuardReceipts();if(!_exporting||m.Id!=1||!AllowedExportKey(A))throw new InvalidOperationException("isolate_export_route");
             if(op==3){if(B!=m.Access||C.Length!=0)throw new InvalidOperationException("isolate_access_code");_center!.SetPreExport(false,A,B,C);result=1;return 0;}
-            if(op==4){if(C!=m.Access)throw new InvalidOperationException("isolate_access_owner");_center!.SetPreExport(true,A,B,C);result=1;return 0;}
+            if(op==4){if(C!=m.Access)throw new InvalidOperationException("isolate_access_owner");_settingKey=A;try{_center!.SetPreExport(true,A,B,C);}finally{_settingKey=null;}result=1;return 0;}
             throw new NotSupportedException("isolate_host_operation");
         }catch(Exception ex){_failure=ex;return 1;}
     }
@@ -94,7 +98,7 @@ public sealed class IsolatePreExportScope:IDisposable
     {
         lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(!_completed)throw new InvalidOperationException("isolate_preexport_incomplete");GuardReceipts();
             foreach(Module m in _modules){Check(m,Native.Inspect(m.Handle,out int n,out _));if(n!=m.WatchCount)throw new InvalidOperationException("isolate_watch_changed");}
-            var stored=_center!.InspectPreExport();return new(_receipts.ToArray(),_watches.ToArray(),_center.InspectInitCounts(),_statistics.Snapshot(),stored.AccessCode,stored.Expression,true,false,false);}
+            var stored=_center!.InspectPreExport();return new(_receipts.ToArray(),_watches.ToArray(),_center.InspectInitCounts(),_statistics.Snapshot(),stored.AccessCode,stored.Expression,true,_fullExportCompleted,false);}
     }
     public void Dispose(){lock(_gate){if(_disposed)return;if(_current!=null&&_completed)throw new InvalidOperationException("isolate_active_dispose");_disposed=true;foreach(Module m in _modules){m.Handle?.Dispose();GC.KeepAlive(m.Callback);}_center?.Dispose();_statistics.Dispose();_receipts.Clear();_watches.Clear();}}
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int Callback(IntPtr context,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr c,nuint cn,IntPtr d,nuint dn,out long value);

@@ -38,8 +38,23 @@ public sealed partial class PlayerEventDefinitions
         lock(_gate){Guard();if(!_preExportSupport)throw new InvalidOperationException("preexport_support_missing");byte[] access=new byte[128],data=new byte[8192];Check(PreExportNative.Inspect(_handle,access,data));
             return (Encoding.UTF8.GetString(access,0,Array.IndexOf(access,(byte)0)),Encoding.UTF8.GetString(data,0,Array.IndexOf(data,(byte)0)));}
     }
+    internal (string AccessCode,byte[] Expression) InspectStoredGdata(string name)
+    {
+        lock(_gate){Guard();if(!_preExportSupport)throw new InvalidOperationException("preexport_support_missing");byte[] access=new byte[128],data=new byte[8192];Check(PreExportNative.InspectKey(_handle,name,access,data));
+            return (Encoding.ASCII.GetString(access,0,Array.IndexOf(access,(byte)0)),data.AsSpan(0,Array.IndexOf(data,(byte)0)).ToArray());}
+    }
+    internal byte[] GetStoredGdata(string name,string path)
+    {
+        lock(_gate){Guard();if(!_preExportSupport)throw new InvalidOperationException("preexport_support_missing");
+            byte[] expression=InspectStoredGdata(name).Expression,code=new byte[8192];
+            Check(GdataNative.Get(_handle,name,path,code,(nuint)code.Length,out nuint length));
+            byte[] expected=[..Encoding.ASCII.GetBytes(name+" = "),..expression];
+            if(length!=(nuint)expected.Length||!code.AsSpan(0,(int)length).SequenceEqual(expected))throw new InvalidOperationException("gdata_current_storage_disagreement");
+            return code.AsSpan(0,(int)length).ToArray();}
+    }
     private static class PreExportNative
     {
+        [DllImport("business_lua",EntryPoint="event_lua_preexport_inspect_key",CallingConvention=CallingConvention.Cdecl)]internal static extern int InspectKey(Handle vm,[MarshalAs(UnmanagedType.LPUTF8Str)]string name,[Out]byte[] access,[Out]byte[] data);
         [DllImport("business_lua",EntryPoint="event_lua_register_string_watch",CallingConvention=CallingConvention.Cdecl)]internal static extern int Register(Handle vm,[MarshalAs(UnmanagedType.LPUTF8Str)]string name,[MarshalAs(UnmanagedType.LPUTF8Str)]string path,[MarshalAs(UnmanagedType.LPUTF8Str)]string function,[MarshalAs(UnmanagedType.LPUTF8Str)]string? parameter);
         [DllImport("business_lua",EntryPoint="event_lua_preexport_support",CallingConvention=CallingConvention.Cdecl)]internal static extern int Support(Handle vm,byte[] source,nuint length);
         [DllImport("business_lua",EntryPoint="event_lua_preexport_set",CallingConvention=CallingConvention.Cdecl)]internal static extern int Set(Handle vm,int data,[MarshalAs(UnmanagedType.LPUTF8Str)]string name,[MarshalAs(UnmanagedType.LPUTF8Str)]string value,[MarshalAs(UnmanagedType.LPUTF8Str)]string access);

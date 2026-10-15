@@ -12,6 +12,11 @@ internal static class VerifiedIsolateInitSupport
         byte[] init=Replace(Lines(task,53,134),"for k,v in tClear do","for k,v in pairs(tClear) do");
         return [..Lines(isolate,51,66),..Lines(isolate,76,96),..Lines(task,248,248),..init,..Lines(isolate,296,312)];
     }
+    internal static byte[] Steps(string directory)
+    {
+        byte[] isolate=Pinned(directory,"isolate_base.lua","a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2");
+        return [..Lines(isolate,155,157),..Replace(Lines(isolate,159,175),"for k,v in tBatch do","for k,v in pairs(tBatch) do"),..Lines(isolate,286,293),..Lines(isolate,313,347)];
+    }
     internal static byte[] Armory(string directory)
     {return Replace(Pinned(directory,"armory.lua","fde4a654ba1ff12724070877d589feb61da56d0a3fc4e02a32958b035b914646"),"Include(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_base.lua\")","-- actual common support already loaded");}
     internal static byte[] ExportConfiguration(string directory)

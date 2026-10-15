@@ -12,12 +12,13 @@
 #define EXPORT __attribute__((visibility("default")))
 #endif
 typedef int (*isolate_callback)(void *,int,const char *,size_t,const char *,size_t,const char *,size_t,const char *,size_t,int64_t *);
-typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes;char path[256],error[512];} isolate_lua;
+typedef int (*import_callback)(void *,const char *,size_t,const char *,size_t,char *,size_t,size_t *);
+typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes,step,step_running,imports,import_optional_reads;import_callback get_import;void *import_context;char path[256],error[512];} isolate_lua;
 static isolate_lua *owner(lua_State *L){return *(isolate_lua **)lua_getextraspace(L);}
 static void *allocate(void *ud,void *p,size_t old,size_t n){isolate_lua *r=ud;if(!p)old=0;if(!n){free(p);r->used-=old;return NULL;}if(n>r->limit||r->used-old>r->limit-n)return NULL;void *q=realloc(p,n);if(q)r->used=r->used-old+n;return q;}
 static void hook(lua_State *L,lua_Debug *ar){(void)ar;isolate_lua *r=owner(L);r->remaining-=100;if(r->remaining<=0)luaL_error(L,"isolate_instruction_budget");}
 static void capture(isolate_lua *r,int status){const char *s=lua_type(r->L,-1)==LUA_TSTRING?lua_tostring(r->L,-1):"non_string_error";snprintf(r->error,sizeof r->error,"lua_status_%d: %.460s",status,s);}
-static int unknown(lua_State *L){const char *s=lua_tostring(L,2);const char *optional[]={"on_init","AcivityBase","t_isolate_task_list","t_isolate_batch_export_gdata"};if(s)for(int i=0;i<4;i++)if(!strcmp(s,optional[i])){lua_pushnil(L);return 1;}return luaL_error(L,"isolate_unsupported_global: %s",s?s:"nonstring");}
+static int unknown(lua_State *L){const char *s=lua_tostring(L,2);const char *optional[]={"on_init","AcivityBase","t_isolate_task_list","t_isolate_batch_export_gdata","on_export_gdata","on_import_gdata","t_isolate_batch_import_gdata"};if(s)for(int i=0;i<7;i++)if(!strcmp(s,optional[i])){if(!strcmp(s,"on_import_gdata")&&owner(L)->step_running==2)owner(L)->import_optional_reads++;lua_pushnil(L);return 1;}return luaL_error(L,"isolate_unsupported_global: %s",s?s:"nonstring");}
 static int next_pair(lua_State *L){luaL_checktype(L,1,LUA_TTABLE);lua_settop(L,2);return lua_next(L,1)?2:0;}
 static int pairs_fn(lua_State *L){luaL_checktype(L,1,LUA_TTABLE);lua_pushcfunction(L,next_pair);lua_pushvalue(L,1);lua_pushnil(L);return 3;}
 static int type_fn(lua_State *L){luaL_checkany(L,1);lua_pushstring(L,luaL_typename(L,1));return 1;}
@@ -44,15 +45,24 @@ static int host_fn(lua_State *L){
 }
 static int execute_fn(lua_State *L){
     isolate_lua *r=owner(L);size_t n;const char *s=luaL_checklstring(L,1,&n);
-    if(lua_gettop(L)!=1||!r->active||r->initialized||r->executes>=2||n>65536||memchr(s,0,n))return luaL_error(L,"isolate_local_compile_phase");
-    const char *prefix=r->executes==0?"gVal2String=":"gDebug=";if(n<strlen(prefix)||memcmp(s,prefix,strlen(prefix)))return luaL_error(L,"isolate_local_compile_key");
+    if(lua_gettop(L)!=1||!r->active||r->initialized||r->executes>=3||n>65536||memchr(s,0,n))return luaL_error(L,"isolate_local_compile_phase");
+    const char *prefix=r->executes==0?"gVal2String=":r->executes==1?"gDebug=":"gInherit=";if(n<strlen(prefix)||memcmp(s,prefix,strlen(prefix)))return luaL_error(L,"isolate_local_compile_key");
     int status=luaL_loadbufferx(L,s,n,"@verified-export-local","t");if(status!=LUA_OK)return lua_error(L);lua_call(L,0,0);r->executes++;lua_pushinteger(L,1);return 1;
+}
+static int meta_fn(lua_State *L){luaL_checktype(L,1,LUA_TTABLE);luaL_checktype(L,2,LUA_TTABLE);lua_settop(L,2);lua_setmetatable(L,1);return 1;}
+static int get_import_fn(lua_State *L){
+    isolate_lua *r=owner(L);size_t n,t,length=0;const char *name=luaL_checklstring(L,1,&n),*target=luaL_checklstring(L,2,&t);char code[8192];
+    if(lua_gettop(L)!=2||!r->active||r->step_running!=2||!r->get_import||r->imports||n!=6||memcmp(name,"gDebug",6)||t!=strlen(r->path)||memcmp(target,r->path,t))return luaL_error(L,"isolate_import_route");
+    int status=r->get_import(r->import_context,name,n,target,t,code,sizeof code,&length);
+    if(status||length<9||length>sizeof code||memcmp(code,"gDebug = ",9)||memchr(code,0,length))return luaL_error(L,"isolate_import_response");
+    status=luaL_loadbufferx(L,code,length,"@owned-gdata-step2","t");if(status!=LUA_OK)return lua_error(L);lua_call(L,0,0);r->imports++;lua_pushinteger(L,1);return 1;
 }
 static int environment(lua_State *L){
     const char *names[]={"pairs","type","tostring","getn","error","assert","ExecuteScript"};lua_CFunction fns[]={pairs_fn,type_fn,text_fn,length_fn,error_fn,assert_fn,execute_fn};
     for(int i=0;i<7;i++){lua_pushcfunction(L,fns[i]);lua_setglobal(L,names[i]);}
     const char *host[]={"WatchEvent","String2Hash","SetGdataAccessCode","SetGdata"};for(int i=0;i<4;i++){lua_pushinteger(L,i+1);lua_pushcclosure(L,host_fn,1);lua_setglobal(L,host[i]);}
     luaopen_string(L);const char *source[]={"format","sub","gsub"},*dest[]={"format","strsub","gsub"};for(int i=0;i<3;i++){lua_getfield(L,-1,source[i]);lua_setglobal(L,dest[i]);}lua_pop(L,1);
+    lua_pushcfunction(L,meta_fn);lua_setglobal(L,"setmetatable");lua_pushcfunction(L,get_import_fn);lua_setglobal(L,"GetGdata");
     lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);lua_newtable(L);lua_setfield(L,LUA_REGISTRYINDEX,"watch_refs");
     lua_pushglobaltable(L);lua_newtable(L);lua_pushcfunction(L,unknown);lua_setfield(L,-2,"__index");lua_setmetatable(L,-2);lua_pop(L,1);return 0;
 }
@@ -84,3 +94,38 @@ static int export_debug(lua_State *L){lua_getglobal(L,"__export_verified_gdebug"
 EXPORT int isolate_init_export_gdebug(isolate_lua *r){if(!r||r->active||r->initialized!=1||r->id!=1||r->exported||r->executes!=2)return -1;r->exported=-1;int status=protect(r,export_debug);if(status==LUA_OK)r->exported=1;return status;}
 EXPORT const char *isolate_init_error(isolate_lua *r){return r?r->error:"invalid_isolate_vm";}
 EXPORT void isolate_init_close(isolate_lua *r){if(r){lua_close(r->L);free(r);}}
+
+EXPORT int isolate_init_import_callback(isolate_lua *r,import_callback cb,void *context){
+    if(!r||r->active||r->initialized!=1||r->step!=1||r->get_import||!cb)return -1;
+    r->get_import=cb;r->import_context=context;return 0;
+}
+static int run_step(lua_State *L){
+    isolate_lua *r=owner(L);lua_getglobal(L,"IsolateBase");lua_getfield(L,-1,"__on_isolate_step_init");lua_pushvalue(L,-2);lua_pushinteger(L,r->step_running);lua_pushinteger(L,3);lua_call(L,3,0);return 0;
+}
+EXPORT int isolate_init_step(isolate_lua *r,int step){
+    if(!r||r->active||r->initialized!=1||step<1||step>2||r->step!=step-1||(step==1&&(r->exported||(r->id==1&&r->executes!=3)))||(step==2&&!r->get_import))return -1;
+    r->step_running=step;int status=protect(r,run_step);r->step_running=0;r->step=status==LUA_OK?step:-1;return status;
+}
+static int inspect_step(lua_State *L){
+    isolate_lua *r=owner(L);if(r->step<1||r->step>2)return luaL_error(L,"isolate_step_unavailable");
+    if(r->step==1){lua_pushglobaltable(L);lua_pushliteral(L,"t_isolate_batch_export_gdata");lua_rawget(L,-2);if(!lua_isnil(L,-1))return luaL_error(L,"isolate_export_batch_not_consumed");}
+    if(r->step==2){
+        if(r->imports!=1||r->import_optional_reads!=1)return luaL_error(L,"isolate_import_stage_incomplete");
+        lua_getglobal(L,"gDebug");luaL_checktype(L,-1,LUA_TTABLE);const char *keys[]={"is_debug","show_msg","show_debug_msg"};
+        for(int i=0;i<3;i++){lua_getfield(L,-1,keys[i]);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_import_function");lua_pop(L,1);}
+        lua_getfield(L,-1,"is_debug");lua_pushvalue(L,-2);lua_call(L,1,1);if(luaL_checkinteger(L,-1)!=0)return luaL_error(L,"isolate_import_value");
+    }
+    return 0;
+}
+EXPORT int isolate_init_step_inspect(isolate_lua *r,int *step,int *imports){
+    if(!r||r->active||r->initialized!=1||!step||!imports)return -1;
+    int status=protect(r,inspect_step);if(status==LUA_OK){*step=r->step;*imports=r->imports;}return status;
+}
+static int inspect_inherit(lua_State *L){
+    lua_getglobal(L,"gInherit");lua_newtable(L);int base=lua_gettop(L);lua_pushinteger(L,7);lua_setfield(L,base,"scalar");lua_newtable(L);lua_pushinteger(L,11);lua_setfield(L,-2,"inner");lua_setfield(L,base,"nested");
+    lua_pushvalue(L,-2);lua_pushvalue(L,base);lua_call(L,1,1);int derived=lua_gettop(L);if(!lua_istable(L,derived)||lua_rawequal(L,base,derived))return luaL_error(L,"inherit_root_identity");
+    lua_getfield(L,base,"nested");lua_getfield(L,derived,"nested");if(!lua_istable(L,-1)||lua_rawequal(L,-1,-2))return luaL_error(L,"inherit_nested_identity");lua_pop(L,2);
+    lua_pushinteger(L,9);lua_setfield(L,base,"scalar");lua_getfield(L,derived,"scalar");if(luaL_checkinteger(L,-1)!=9)return luaL_error(L,"inherit_closure_fallback");lua_pop(L,1);
+    lua_getfield(L,derived,"nested");lua_getfield(L,-1,"inner");if(luaL_checkinteger(L,-1)!=11)return luaL_error(L,"inherit_nested_value");return 0;
+}
+EXPORT int isolate_init_inspect_inherit(isolate_lua *r){if(!r||r->active||r->initialized!=1||r->id!=1||r->executes!=3)return -1;return protect(r,inspect_inherit);}
