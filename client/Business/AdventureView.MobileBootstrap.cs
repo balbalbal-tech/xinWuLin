@@ -265,6 +265,7 @@ internal partial class AdventureView
     {
         if (!HeroReady || _player is null || _camera is null) return;
         ApplyMobileMotion(_mobileMotion);
+        SyncMobileSelfHealth();
         Vector3 focus = _player.Position;
         _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
     }
