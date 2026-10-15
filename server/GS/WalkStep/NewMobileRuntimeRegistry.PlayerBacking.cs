@@ -39,6 +39,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Address=slot.Address;dataLease=slot.Claim(this);data=slot.Children!;bytes=dataLease.Bytes(this);known=dataLease.Known(this);
             try
             {
+            ConstructCompanionStorage();
             ConstructTeamStorage();
             ConstructEventSwitchStorage();
             ConstructMissionStorage();
@@ -58,7 +59,7 @@ public sealed partial class NewMobileRuntimeRegistry
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));
             // Existing explicit metric-profile observations now share this store.
-            foreach(int offset in new[]{0x6008,0x6010,0x8720c,0x8721c,0x5b20,0x5b24})Put32(offset,0);
+            foreach(int offset in new[]{0x6008,0x6010,0x8720c,0x8721c})Put32(offset,0);
             }
             catch{RetireCanonical();throw;}
         }
@@ -70,7 +71,8 @@ public sealed partial class NewMobileRuntimeRegistry
         internal uint Flags8721C=>bytes is null?legacyFlags8721C:checked((uint)Read(0x8721c,4));
         internal uint Control5B20=>bytes is null?0:checked((uint)Read(0x5b20,4));
         internal uint Control5B24=>bytes is null?0:checked((uint)Read(0x5b24,4));
-        internal readonly byte Companion=255;
+        // Legacy idle projection only; canonical Players read the source-known byte.
+        internal byte Companion=>bytes is null?(byte)255:checked((byte)Read(0x5b2c,1));
         private void Live()
         {if(bytes is null||known is null||retired||dataLease is null)throw new InvalidOperationException("NEW metric Player backing is unavailable or retired.");dataLease.RequireCurrent(this);}
         private void Range(int offset,int width)
