@@ -6,6 +6,7 @@
 #include "lua.h"
 #include "lauxlib.h"
 #include "lualib.h"
+#include "owned_script_execution.h"
 #if defined(_WIN32)
 #define EXPORT __declspec(dllexport)
 #else
@@ -58,7 +59,11 @@ static int get_import_fn(lua_State *L){
     if(lua_gettop(L)!=2||!r->active||r->step_running!=2||!r->get_import||r->imports||n!=6||memcmp(name,"gDebug",6)||t!=strlen(r->path)||memcmp(target,r->path,t))return luaL_error(L,"isolate_import_route");
     int status=r->get_import(r->import_context,name,n,target,t,code,sizeof code,&length);
     if(status||length<9||length>sizeof code||memcmp(code,"gDebug = ",9)||memchr(code,0,length))return luaL_error(L,"isolate_import_response");
-    status=luaL_loadbufferx(L,code,length,"@owned-gdata-step2","t");if(status!=LUA_OK)return lua_error(L);lua_call(L,0,0);r->imports++;lua_pushinteger(L,1);return 1;
+    /* Same target VM is still inside its qualified GetGdata call. Execute the
+       actual center-produced code with the common SendScript2VM execution leaf.
+       NEW initialization policy: unlike native Send's log/nil result, a failed
+       required import is propagated and the phase cannot be marked complete. */
+    status=owned_script_execute_text(L,code,length,"@owned-gdata-step2");if(status!=LUA_OK)return lua_error(L);r->imports++;lua_pushinteger(L,1);return 1;
 }
 static int environment(lua_State *L){
     const char *names[]={"pairs","type","tostring","getn","error","assert","ExecuteScript"};lua_CFunction fns[]={pairs_fn,type_fn,text_fn,length_fn,error_fn,assert_fn,execute_fn};

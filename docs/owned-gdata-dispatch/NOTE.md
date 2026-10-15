@@ -1,0 +1,11 @@
+# Shared owned-VM text execution leaf
+
+The existing real four-VM step2 GetGdata consumer now uses the same text-compile/protected-call leaf as the isolated SendScript2VM bridge. It runs in the exact target Lua state already inside its qualified GetGdata frame, after the existing same-scope/current-module/path checks and actual center expression delivery. No new center, target, subscription or global context is invented. The header is compiled privately into each respective native library; no lua_State crosses DLLs.
+
+On success the helper leaves the caller's stack height unchanged. Compile or Lua execution failure leaves its actual error object on top; reached Lua mutations remain. Isolate construction deliberately propagates that error through its outer protected call and cannot mark import complete: this is the existing NEW initialization safety policy, stricter than original E75F5C SendScript2VM's log/no-results behavior. The standalone Send API still records the error, restores its saved stack and returns normally, allowing original watcher dispatch-call counters and later watches to proceed. Only text chunks are accepted.
+
+Source finding: GdataImpl:get_gdata only sends the current stored assignment. isolate_batch_import performs GetGdata then watch registration, but these four current modules have no batch entries; their shared step2 GetGdata("gDebug") does not register a watch. Current event_gdata_change count remains0. Original native D6DA36 zero-watch Fire calls D6EC60(1) and returns without Lua fire_event; that path is unchanged, avoiding invented Lua fire counters. Actual nonzero business Fire still requires future APIs and full stage qualification.
+
+Both Windows builders pass absolute C file paths and their Lua source include directory; quoted owned_script_execution.h resolves beside each C file in server-business/ModernLua/native. No build script or loader path change is necessary. Windows execution is not claimed.
+
+Validation: driver47967 naturally exited0. Both Debug builds report0 warnings/errors; actual four-VM full-export/step2 test21 checks PASS, existing actual Fire target test18 checks PASS. Native libraries built locally; no Windows execution. Existing tests/resources are unchanged validation inputs.
