@@ -66,7 +66,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     internal sealed record DeathNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,
         ObjGuid Guid,InstGuid Instance,string Name,OrdinaryNpcDeathEvent Source);
-    internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,NewMobileMetricSnapshot Snapshot);
+    internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,int CommandKind,NewMobileMetricSnapshot Snapshot);
     private long lastDeathTransition;
     private long revision = 1;
     private bool live = true;
@@ -75,7 +75,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal object CreationIdentity => creation;
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -85,7 +85,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;
         movement=new(0,walkDemo?4:0,0,0,0);
-        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null);
+        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
     internal static Template ReadTemplate(string path,uint mapId=25)
@@ -152,7 +152,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
                 throw new InvalidOperationException("ordinary_death_transition_identity");
             lastDeathTransition=e.Transition; // No retry/replay after the committed source event.
             onDeath?.Invoke(new(this,creation,regionOwner,Guid,instance,configuration.Name,e));
-        },m=>onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,m)));
+        },(kind,m)=>onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,kind,m)));
         if(ReadResources()!=before||runtime.CaptureMotion()?.State.Revision!=motionRevision)revision++;
     }
 

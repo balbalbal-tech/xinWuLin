@@ -36,8 +36,8 @@ public static class MobileBootstrapLaunch
     /// Absence of all mobile options preserves the existing ordinary CLI.</summary>
     public static MobileBootstrapOptions? Parse(string[] args)
     {
-        if(!args.Any(a=>a.StartsWith("--mobile-bootstrap",StringComparison.Ordinal)||a is "--mobile-map" or "--mobile-navigation"))return null;
-        string[] allowed=["--mobile-bootstrap-profile","--mobile-bootstrap-projection","--business-data","--maps","--data-dir","--adventure-navigation","--port","--mobile-map","--mobile-navigation"];
+        if(!args.Any(a=>a.StartsWith("--mobile-bootstrap",StringComparison.Ordinal)||a is "--mobile-map" or "--mobile-navigation" or "--mobile-npc-stop-after-steps"))return null;
+        string[] allowed=["--mobile-bootstrap-profile","--mobile-bootstrap-projection","--business-data","--maps","--data-dir","--adventure-navigation","--port","--mobile-map","--mobile-navigation","--mobile-npc-stop-after-steps"];
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
         {
@@ -47,18 +47,24 @@ public static class MobileBootstrapLaunch
                 throw new ArgumentException("missing_option_value:"+key);
             if(!values.TryAdd(key,args[i+1]))throw new ArgumentException("duplicate_option:"+key);
         }
-        foreach(string key in allowed.Where(k=>k is not ("--port" or "--mobile-map" or "--mobile-navigation")))
+        foreach(string key in allowed.Where(k=>k is not ("--port" or "--mobile-map" or "--mobile-navigation" or "--mobile-npc-stop-after-steps")))
             if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
         if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile or RepeatedProfile or OrdinaryCreatureProfile or OrdinaryCreatureRepeatedProfile or CrossMapProfile or NpcWalkDemoProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
         if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
             throw new ArgumentException("mobile_bootstrap_invalid_port");
         uint map=values.TryGetValue("--mobile-map",out var selectedMap)?selectedMap switch {"25"=>25u,"8"=>8u,_=>throw new ArgumentException("mobile_map_unsupported")}:25u;
         _=MobileMapDefinition.Resolve(map);
+        int? stopSteps=null;
+        if(values.TryGetValue("--mobile-npc-stop-after-steps",out var stopText))
+        {
+            if(stopText!="2" || values["--mobile-bootstrap-profile"]!=NpcWalkDemoProfile || map!=25)throw new ArgumentException("mobile_npc_stop_requires_walk_demo_steps2");
+            stopSteps=2;
+        }
         string? navigation=values.GetValueOrDefault("--mobile-navigation");
         if(map==8 && (values["--mobile-bootstrap-profile"] is not (RepeatedProfile or OrdinaryCreatureRepeatedProfile or CrossMapProfile)||string.IsNullOrWhiteSpace(navigation)))throw new ArgumentException("mobile_map8_repeated_navigation_required");
         if(values["--mobile-bootstrap-profile"]==CrossMapProfile&&string.IsNullOrWhiteSpace(navigation))throw new ArgumentException("mobile_portal_both_navigation_required");
         if(values["--mobile-bootstrap-profile"]!=CrossMapProfile&&map==25&&navigation is not null)throw new ArgumentException("mobile_map25_navigation_override_forbidden");
-        return new(ReadProjection(values["--mobile-bootstrap-projection"]),MobileMapId:map,MobileNavigationPath:navigation,Audience:values["--mobile-bootstrap-profile"]==NpcWalkDemoProfile?MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission:values["--mobile-bootstrap-profile"]==CrossMapProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureRepeatedProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
+        return new(ReadProjection(values["--mobile-bootstrap-projection"]),MobileMapId:map,MobileNavigationPath:navigation,NpcStopAfterSteps:stopSteps,Audience:values["--mobile-bootstrap-profile"]==NpcWalkDemoProfile?MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission:values["--mobile-bootstrap-profile"]==CrossMapProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureRepeatedProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
     }
 
     public static MobileBootstrapProjection ReadProjection(string path)

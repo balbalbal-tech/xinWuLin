@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null);
 
 public sealed partial class BusinessServer
 {
@@ -102,6 +102,8 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.NpcStopAfterSteps is not null && (mobile.NpcStopAfterSteps!=2 || mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission || mobile.MobileMapId!=25))
+            throw new InvalidDataException("mobile_npc_stop_requires_walk_demo_steps2");
         bool cross=mobile.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission;
         var map=MobileMapDefinition.Resolve(mobile.MobileMapId,cross);
         if(map.MobileMapId==8 && (mobile.Audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission)||string.IsNullOrWhiteSpace(mobile.MobileNavigationPath)))throw new InvalidDataException("mobile_map8_repeated_navigation_required");
@@ -144,7 +146,7 @@ public sealed partial class BusinessServer
         if(MobileOrdinaryCreatureEnabled && (MobileMap.AllowsOrdinaryCreature||MobileCrossMapEnabled))
         {
             Console.WriteLine(MobileNpcWalkDemoEnabled
-                ? "NEW NPC walk-demo: actual nav/FIFO one westward metre; metric4/18 policy, fixed HP, no native occupancy or native speed conversion; map25 only."
+                ? $"NEW NPC walk-demo: actual nav/FIFO one westward metre; metric4/18 policy, fixed HP, no native occupancy or native speed conversion; map25 only. Stop scenario: {(options.NpcStopAfterSteps==2 ? "queue command1 after two committed movement callbacks" : "disabled, complete route")}."
                 : MobileOrdinaryCreatureRepeatedEnabled
                 ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
                 : "NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
@@ -172,7 +174,7 @@ public sealed partial class BusinessServer
             {
                 _mobileOrdinaryRegionOwner=new object();
                 _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
-                    projection.NativeX,projection.NativeY,projection.NativeDirection64,playerRegistry:_mobileRegistry,walkNavigation:MobileNpcWalkDemoEnabled?_mobileMetricNavigation:null);
+                    projection.NativeX,projection.NativeY,projection.NativeDirection64,playerRegistry:_mobileRegistry,walkNavigation:MobileNpcWalkDemoEnabled?_mobileMetricNavigation:null,stopAfterSteps:options.NpcStopAfterSteps);
                 subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
             }
         }
@@ -270,7 +272,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false)=>(ordinaryCreatureMotion&&op is (215 or 216))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false)=>(ordinaryCreatureMotion&&op is (215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {

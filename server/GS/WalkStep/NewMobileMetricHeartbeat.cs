@@ -46,7 +46,7 @@ public sealed partial class FiniteWalkAuthority
  private ulong? metricRouteToken;
  private AcceptedCoreFrame? metricFrame;
  private readonly List<NewMobileMetricEvent> metricEvents=new();
- private Action<NewMobileMetricSnapshot>? metricEstablishedCallback;
+ private Action<int,NewMobileMetricSnapshot>? metricEstablishedCallback;
  internal void BindMetric(MetricNavigation navigation,MetricLifetime lifetime,MetricPoint point,MetricFacing facing,uint speedEpoch,bool repeated=false)
  {
   lock(state.Gate)
@@ -153,7 +153,7 @@ public sealed partial class FiniteWalkAuthority
   return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
    (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy);
  }
- public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<NewMobileMetricSnapshot>? onEstablished=null)
+ public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<int,NewMobileMetricSnapshot>? onEstablished=null)
  {
   lock(state.Gate)
   {
@@ -220,7 +220,9 @@ public sealed partial class FiniteWalkAuthority
   public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark)
   {
    Check(s,visit);var m=authority.metric!;authority.metricEvents.Add(new("established",++authority.metricEventIdentity,m.Position,m.Facing));mark("NEW.metric.establishment-event-before-callback");
-   authority.metricEstablishedCallback?.Invoke(authority.CaptureMetricCore());
+   int kind=popped?.Kind??throw new InvalidOperationException("Established event lacks the actual popped command.");
+   if(kind is not (1 or 2) || !s.Data.C.IsKnown || s.Data.C.Value.KindAt0x00!=kind)throw new InvalidOperationException("Established command identity changed.");
+   authority.metricEstablishedCallback?.Invoke(kind,authority.CaptureMetricCore());
   }
   public ActionStatus ApplySelectedWalk(AcceptedCoreFrame frame,WalkState s,object visit,Action<string> mark)
   {

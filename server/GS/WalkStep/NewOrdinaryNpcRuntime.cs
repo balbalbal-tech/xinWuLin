@@ -26,17 +26,22 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     private readonly ulong address;
     private bool disposed,blocked,walkQueued;
     private readonly bool walkDemo;
+    private readonly int? stopAfterSteps;
+    private int committedWalkSteps;
+    private bool stopQueued;
     private MetricPoint walkTarget;
     private long lastFrame,completed;
     private FiniteHeartbeatResult? lastResult;
     private static long serial;
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
-    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null)
+    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
         this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
+        if(stopAfterSteps is not null && (stopAfterSteps!=2 || !walkDemo))throw new ArgumentException("Controlled stop requires the walk demo and exactly two steps.");
+        this.stopAfterSteps=stopAfterSteps;
         long id=Interlocked.Increment(ref serial);
         address=checked((ulong)id*0x10000UL); // NEW logical address for actual self-relative headers.
         int originX=nativeX/512*512,originY=nativeY/1024*1024,cx=(nativeX-originX)/32,cy=(nativeY-originY)/32;
@@ -104,7 +109,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
         }
     }
-    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null,Action<NewMobileMetricSnapshot>? onWalk=null)
+    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null,Action<int,NewMobileMetricSnapshot>? onWalk=null)
     {
         ArgumentNullException.ThrowIfNull(frame);
         lock(gate)
@@ -115,6 +120,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             var before=authority.Snapshot();lastFrame=frame.Context.Frame;
             var observations=new FiniteHeartbeatObservations{RootLifetime=root,ExpectedRevision=before.RootRevision,
                 Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)};
+            var previousMetric=walkDemo?authority.CaptureMetricOwned().State:null;
             if(walkDemo)lastResult=authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,observations,onWalk).Heartbeat;
             else lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,observations,e=>
                 {
@@ -122,7 +128,23 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
                         throw new InvalidOperationException("ordinary_death_root_identity");
                     onDeath?.Invoke(e);
                 });
-            if(lastResult.FullHeartbeatCompleted)completed++;
+            if(lastResult.FullHeartbeatCompleted)
+            {
+                completed++;
+                if(stopAfterSteps is {} limit && !stopQueued && previousMetric is not null)
+                {
+                    var current=authority.CaptureMetricOwned().State;
+                    // NEW optional gameplay rule. Count only actual committed movement,
+                    // then enqueue; the NEXT source dispatch owns the stop/event.
+                    if(current.Position!=previousMetric.Position)committedWalkSteps++;
+                    if(committedWalkSteps==limit && current.Moving)
+                    {
+                        var queued=authority.QueueMetric(1,current.Position,true);
+                        if(!queued.Accepted)throw new InvalidOperationException("ordinary_stop_demo_queue:"+queued.Code);
+                        stopQueued=true;
+                    }
+                }
+            }
             else blocked=true; // Preserve source prefix, contain only this NPC. Sampling remains live.
             return lastResult;
         }
