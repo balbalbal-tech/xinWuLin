@@ -61,6 +61,8 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $Config = @{}
+$MobileNpcDialogueTest = $false
+$MobileNpcDialogue = $false
 
 function Resolve-RepeatedFile([string]$Value, [string]$Label) {
     $Value = $Value.Trim().Trim('"')
@@ -153,6 +155,9 @@ function Start-RepeatedServer {
             Write-Host 'EXPERIMENTAL: idle-only same Player/NPC portal transfer; original immediate13 and gameplay map events deferred.' -ForegroundColor Yellow
             $HostArguments += @('--mobile-bounded-portal-lifetime', 'true')
         }
+        if ($MobileNpcDialogueTest) {
+            $HostArguments += @('--mobile-npc-dialogue-test', 'true')
+        }
         if ($EquipmentCrossMap) {
             Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
             Write-Host 'Six saved appearance-only items follow their character across the existing portal. I or F4 opens the inventory; transfer closes the old inventory scope.'
@@ -227,6 +232,7 @@ function Start-RepeatedClient {
         if ($TwoPlayerCrossMap) { $ClientArguments += '--mobile-two-player-crossmap-v1' }
         if ($EquipmentPreview) { $ClientArguments += '--mobile-equipment-preview-v1' }
         if ($EquipmentCrossMap) { $ClientArguments += '--mobile-equipment-crossmap-v1' }
+        if ($MobileNpcDialogue) { $ClientArguments += '--mobile-npc-dialogue-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
@@ -249,6 +255,26 @@ try {
             }
         }
     }
+    # Optional JSON booleans are strict: the string "false" must never enable a feature.
+    if (Test-Path -LiteralPath $ConfigPath) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue')) {
+            $property = $saved.PSObject.Properties[$key]
+            if ($null -ne $property) {
+                if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
+                Set-Variable -Name $key -Value $property.Value
+            }
+        }
+    }
+    if ($Target -eq 'Server' -and $MobileNpcDialogueTest) {
+        if (-not $EquipmentCrossMap -or -not $BoundedPortalLifetime) {
+            throw 'MobileNpcDialogueTest requires Start-MobileEquipmentCrossMap-BoundedExperimental-Server.bat; other server launchers do not enable NPC RPC.'
+        }
+        Write-Host 'NPC RPC TEST server enabled: fixed LiFengShou Lua only; original date/KMis chain is not enabled. No NPC UI or automatic request.' -ForegroundColor Yellow
+    } elseif ($Target -eq 'Server') { Write-Host 'NPC RPC TEST server disabled (default). Set JSON MobileNpcDialogueTest=true only for the bounded equipment cross-map server.' }
+    if ($Target -eq 'Client' -and $MobileNpcDialogue) {
+        if (-not $EquipmentCrossMap) { throw 'MobileNpcDialogue requires Start-MobileEquipmentCrossMap-Client.bat.' }
+        Write-Host 'NPC RPC TEST client facade enabled; server separately requires MobileNpcDialogueTest=true. No NPC UI or automatic request.' -ForegroundColor Yellow
+    } elseif ($Target -eq 'Client') { Write-Host 'NPC RPC TEST client disabled (default). JSON MobileNpcDialogue controls only this client.' }
     Write-Host "Profile: $Profile"
     Write-Host "EXPERIMENTAL repeated movement | $Target | repository: $Root | port: $Port" -ForegroundColor Yellow
     if ($Target -eq 'Server') { Start-RepeatedServer } else {
