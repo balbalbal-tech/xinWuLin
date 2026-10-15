@@ -68,6 +68,35 @@ public sealed class MobileAttributeState
         }
         finally{applying=false;}
     }
+    // Original86/87 are direct raw writes: unlike84/85 they do not broadcast
+    // property-change notifications. Keep the existing finite Hero slot domain.
+    public void ApplyHeroSingleLimited(AttributeUpdate update)
+    {
+        ArgumentNullException.ThrowIfNull(update);
+        if (!Active || applying) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
+        if (Schema != ObjectPropertyType.Hero || update.ObjectType != Schema ||
+            update.Guid != Scope.Guid || update.Opcode is not (86 or 87))
+            throw new InvalidDataException("attribute_scope_or_schema");
+        _ = AttributeCodec.Encode(update); // Exact one value, no mask, full raw width.
+        var value = update.Values[0];
+        if (update.Opcode == 86)
+        {
+            if (values32 is null || value.Index is not (9 or 10))
+                throw new InvalidDataException("hero_single_attribute32_slot");
+            int raw = value.AsSigned32();
+            float speed = BitConverter.Int32BitsToSingle(raw);
+            if (!float.IsFinite(speed) || speed < 0)
+                throw new InvalidDataException("hero_attribute_speed");
+            values32[value.Index] = raw;
+        }
+        else
+        {
+            if (value.Index is not (3 or 4) || values32 is null && value.Index != 3 || value.RawBits > int.MaxValue)
+                throw new InvalidDataException("hero_single_attribute64_slot_or_value");
+            values[value.Index] = value.RawBits;
+        }
+        AppliedMessages++;
+    }
     public void Retire() => Active=false;
     public void Apply(AttributeUpdate update)
     {

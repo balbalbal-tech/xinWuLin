@@ -185,7 +185,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || RequireGodotPresentation && packet.Opcode == 69 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 63 or 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || RequireGodotPresentation && packet.Opcode == 69 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || (EnableOwnerHpAdmission || EnableTwoPlayer) && packet.Opcode is 86 or 87 || EnableOrdinaryCreature && packet.Opcode is 63 or 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -502,6 +502,22 @@ public sealed class MobileBootstrapClient : IDisposable
                 else if(packet.Opcode==102)equipment.ApplyCreate(MobileWorldCodec.DecodeInventoryCreate(packet));
                 else if(packet.Opcode==106)equipment.ApplySwap(MobileWorldCodec.DecodeInventorySwap(packet));
                 else equipment.Acknowledge(packet);
+                return;
+            case 86 or 87 when EnableTwoPlayer || EnableOwnerHpAdmission:
+                // Original single-property consumers write raw state without the
+                // masked84/85 notification path. No synthetic masked packet.
+                var singleUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Hero);
+                if (!WorldOwnerCurrent || singleUpdate.Guid != _worldOwner!.Hero)
+                    throw new InvalidDataException("mobile_hero_single_attributes_owner");
+                if (EnableTwoPlayer && Phase is MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading) return;
+                if (Phase != MobileBootstrapPhase.InMap || Presentation.Hero is not { } singleHero ||
+                    HeroAttributes is not { Active: true } singleAttributes ||
+                    singleAttributes.Scope.FacadeId != InstanceId || singleAttributes.Scope.ConnectionGeneration != ConnectionGeneration ||
+                    singleAttributes.Scope.MapEpoch != ScopeEpoch || !ReferenceEquals(singleAttributes.Scope.CreationIdentity, singleHero) ||
+                    !_objects.TryGetValue(HeroGuid, out var singleObject) || singleObject.Body is not HeroCreateBody)
+                    throw new InvalidDataException("mobile_hero_single_attributes_creation");
+                singleAttributes.ApplyHeroSingleLimited(singleUpdate);
+                Presentation = new(Presentation.Map, true, singleHero, Presentation.Npcs, singleAttributes, _renamedObjects);
                 return;
             case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid()==(_worldOwner?.Hero ?? default):
                 var selfUpdate=AttributeCodec.Decode(packet,ObjectPropertyType.Hero);
