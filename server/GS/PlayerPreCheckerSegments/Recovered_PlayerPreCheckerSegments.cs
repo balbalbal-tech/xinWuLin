@@ -35,6 +35,11 @@ public sealed class New_PlayerSegmentMemory : IRecovered_CheckerRawMemory,
         Task = task ?? throw new ArgumentNullException(nameof(task));
         Configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
         this.external = external ?? throw new ArgumentNullException(nameof(external));
+        if (external is New_PlayerSystemDate date)
+        {
+            date.RequireDisjoint(task.Address, Recovered_PlayerTaskStorage.RepresentedExtent);
+            date.RequireDisjoint(configuration.Address, Recovered_PlayerTaskConfiguration.RepresentedExtent);
+        }
         shared = new(task, configuration, new CallbackView(external));
     }
     private sealed class CallbackView(IExternal_PlayerSegmentStorage source) : IExternal_PlayerCallbackMemory
