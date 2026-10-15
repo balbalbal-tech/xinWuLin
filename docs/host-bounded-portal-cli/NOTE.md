@@ -2,6 +2,12 @@
 
 Default remains false. Existing ordinary/combat modes and existing batch launchers are unchanged. This new flag is admitted only by the equipment two-player crossmap CLI profile; all other profiles reject it, including an explicitly false flag. Values must be exactly `true` or `false`. Parsing rejects illegal combinations before save-directory preparation or socket startup.
 
+## Double-click entry
+
+Double-click `Start-MobileEquipmentCrossMap-BoundedExperimental-Server.bat` to explicitly enable this experiment. Clients continue to use `Start-MobileEquipmentCrossMap-Client.bat`. The new server BAT passes the existing script's `-Target Server -EquipmentCrossMap -BoundedPortalLifetime`; ordinary, combat and existing equipment server BAT defaults stay unchanged.
+
+This entry is idle-only: walk to the portal and let movement finish. Original immediate13 and gameplay map events remain deferred. The window pauses on exit so startup failures remain visible. It retains the existing quoted script-relative paths and64-bit PowerShell selection. Static argument/path/error-exit checks passed; Windows desktop execution was not performed.
+
 Use the existing Windows script from the repository root:
 
 ```powershell
