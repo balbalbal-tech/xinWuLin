@@ -174,7 +174,7 @@ public sealed partial class BusinessServer
             int capacity=MobileTwoPlayersEnabled?2:1;
             if(MobileBoundedPortalLifetimeEnabled)
             {
-                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity);
+                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:3);
                 Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
             }
             foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool is{} pool

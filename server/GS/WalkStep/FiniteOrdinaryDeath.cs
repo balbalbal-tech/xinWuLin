@@ -21,15 +21,17 @@ public sealed partial class FiniteWalkAuthority
     private bool ordinaryDeathEnabled,ordinaryOccupancyRemoved;
     private Recovered_NpcFreshConstruction?[]? ordinaryNpcSlots;
     private NewMobileRuntimeRegistry? ordinaryPlayers;
+    private Func<bool>? ordinaryActualPoolResolves;
     private long ordinaryDeathNotifications;
-    internal void NewBindOrdinaryDeathDomain(Recovered_NpcFreshConstruction expected,Recovered_NpcFreshConstruction?[] slots,NewMobileRuntimeRegistry? players)
+    internal void NewBindOrdinaryDeathDomain(Recovered_NpcFreshConstruction expected,Recovered_NpcFreshConstruction?[] slots,NewMobileRuntimeRegistry? players,Func<bool>? actualPoolResolves=null)
     {
         lock(state.Gate)
         {
             RefuseReentry();RequireLiveHeldBinding();
             if(metric is not null || !ReferenceEquals(expected,heldRoot)||slots.Length!=2||slots[0] is not null||!ReferenceEquals(slots[1],expected))
                 throw new InvalidOperationException("Exact ordinary managed slot required.");
-            ordinaryNpcSlots=slots;ordinaryPlayers=players;ordinaryDeathEnabled=true;
+            if(actualPoolResolves is not null&&!actualPoolResolves())throw new InvalidOperationException("Exact actual ordinary NPC pool membership required.");
+            ordinaryActualPoolResolves=actualPoolResolves;ordinaryNpcSlots=slots;ordinaryPlayers=players;ordinaryDeathEnabled=true;
         }
     }
     internal (int Action,int Duration,bool Occupancy,long Notifications,bool Dead) NewInspectOrdinaryDeath()
@@ -70,7 +72,7 @@ public sealed partial class FiniteWalkAuthority
     }
     private void PreflightOrdinaryDeath()
     {
-        DeathNeed(ordinaryNpcSlots is {Length:2} && ordinaryNpcSlots[0] is null && ReferenceEquals(ordinaryNpcSlots[1],heldRoot),0x5e1774,"Actual managed NPC slot changed");
+        DeathNeed((ordinaryActualPoolResolves?.Invoke()??true) && ordinaryNpcSlots is {Length:2} && ordinaryNpcSlots[0] is null && ReferenceEquals(ordinaryNpcSlots[1],heldRoot),0x5e1774,"Actual managed NPC slot changed");
         DeathNeed(ordinaryPlayers is not null && ordinaryPlayers.NewOrdinaryRewardPlayerZeroIsEmpty(),0x4cc7ed,"Actual metric player slot0 is unavailable or occupied");
         DeathNeed(state.Data.OwnerIndex==Known<int>.Of(0)&&state.Data.Flags138==Known<int>.Of(0)&&state.Data.Kind15C==Known<int>.Of(0)&&state.Data.Action140==Known<int>.Of(0)&&
             state.Data.Callback148==Known<ulong>.Of(0x5bc85e)&&state.Data.Callback150==Known<long>.Of(0),0x5b6bfe,"Exact living ordinary kind0 action pair required");
@@ -164,5 +166,6 @@ public sealed partial class NewMobileRuntimeRegistry
 {
     // Actual current Metric player slot, not an assumed null global/native pool.
     internal bool NewOrdinaryRewardPlayerZeroIsEmpty()
-    {lock(gate)return !disposed&&IsMetric&&players.Length==2&&players[0] is null;}
+    {lock(gate)return !disposed&&IsMetric&&playerPoolState is {} pool&&!pool.Disposed&&
+        ReferenceEquals(players,pool.Players)&&players.Length>0&&players[0] is null&&pool.Slots[0] is null&&pool.Reservations[0] is null;}
 }

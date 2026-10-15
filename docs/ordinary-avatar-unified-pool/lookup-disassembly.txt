@@ -1,0 +1,131 @@
+
+/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>:
+  4bb42e:	55                   	push   %rbp
+  4bb42f:	48 89 e5             	mov    %rsp,%rbp
+  4bb432:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4bb436:	89 75 f4             	mov    %esi,-0xc(%rbp)
+  4bb439:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  4bb43d:	78 25                	js     4bb464 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x950>
+  4bb43f:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4bb443:	8b 40 08             	mov    0x8(%rax),%eax
+  4bb446:	3b 45 f4             	cmp    -0xc(%rbp),%eax
+  4bb449:	7e 19                	jle    4bb464 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x950>
+  4bb44b:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4bb44f:	48 8b 00             	mov    (%rax),%rax
+  4bb452:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  4bb455:	48 63 d2             	movslq %edx,%rdx
+  4bb458:	48 c1 e2 03          	shl    $0x3,%rdx
+  4bb45c:	48 01 d0             	add    %rdx,%rax
+  4bb45f:	48 8b 00             	mov    (%rax),%rax
+  4bb462:	eb 05                	jmp    4bb469 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x955>
+  4bb464:	b8 00 00 00 00       	mov    $0x0,%eax
+  4bb469:	c9                   	leave
+  4bb46a:	c3                   	ret
+
+/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005e17cc <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xafefe>:
+  5e17cc:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  5e17cf:	48 8b 45 88          	mov    -0x78(%rbp),%rax
+  5e17d3:	48 63 d2             	movslq %edx,%rdx
+  5e17d6:	48 83 c2 1c          	add    $0x1c,%rdx
+  5e17da:	8b 54 90 08          	mov    0x8(%rax,%rdx,4),%edx
+  5e17de:	48 8b 05 e3 cc 8a 01 	mov    0x18acce3(%rip),%rax        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  5e17e5:	48 8b 80 e8 a9 12 00 	mov    0x12a9e8(%rax),%rax
+  5e17ec:	89 d6                	mov    %edx,%esi
+  5e17ee:	48 89 c7             	mov    %rax,%rdi
+  5e17f1:	e8 38 9c ed ff       	call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>
+  5e17f6:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  5e17fa:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  5e17ff:	0f 84 31 01 00 00    	je     5e1936 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb0068>
+  5e1805:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  5e1809:	8b 80 5c 01 00 00    	mov    0x15c(%rax),%eax
+  5e180f:	83 f8 0d             	cmp    $0xd,%eax
+  5e1812:	0f 85 1e 01 00 00    	jne    5e1936 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb0068>
+  5e1818:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  5e181c:	8b 90 e8 00 00 00    	mov    0xe8(%rax),%edx
+  5e1822:	48 8b 05 9f cc 8a 01 	mov    0x18acc9f(%rip),%rax        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  5e1829:	48 8b 80 e8 a9 12 00 	mov    0x12a9e8(%rax),%rax
+  5e1830:	89 d6                	mov    %edx,%esi
+  5e1832:	48 89 c7             	mov    %rax,%rdi
+  5e1835:	e8 f4 9b ed ff       	call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>
+  5e183a:	48 89 45 d8          	mov    %rax,-0x28(%rbp)
+  5e183e:	48 83 7d d8 00       	cmpq   $0x0,-0x28(%rbp)
+  5e1843:	74 21                	je     5e1866 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xaff98>
+
+/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005ae3ee <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7cb20>:
+  5ae3ee:	55                   	push   %rbp
+  5ae3ef:	48 89 e5             	mov    %rsp,%rbp
+  5ae3f2:	48 83 ec 10          	sub    $0x10,%rsp
+  5ae3f6:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  5ae3fa:	89 75 f4             	mov    %esi,-0xc(%rbp)
+  5ae3fd:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  5ae401:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  5ae404:	89 50 0c             	mov    %edx,0xc(%rax)
+  5ae407:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  5ae40b:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  5ae40e:	89 90 08 01 00 00    	mov    %edx,0x108(%rax)
+  5ae414:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  5ae418:	48 8b 55 f8          	mov    -0x8(%rbp),%rdx
+  5ae41c:	48 81 c2 18 01 00 00 	add    $0x118,%rdx
+  5ae423:	48 89 c6             	mov    %rax,%rsi
+  5ae426:	48 89 d7             	mov    %rdx,%rdi
+  5ae429:	e8 1a ba 03 00       	call   5e9e48 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb857a>
+  5ae42e:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  5ae432:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  5ae435:	89 90 d8 14 00 00    	mov    %edx,0x14d8(%rax)
+  5ae43b:	c9                   	leave
+  5ae43c:	c3                   	ret
+  5ae43d:	90                   	nop
+  5ae43e:	55                   	push   %rbp
+  5ae43f:	48 89 e5             	mov    %rsp,%rbp
+  5ae442:	48 83 ec 30          	sub    $0x30,%rsp
+  5ae446:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  5ae44a:	c7 45 f8 00 00 00 00 	movl   $0x0,-0x8(%rbp)
+  5ae451:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  5ae455:	c6 80 58 01 00 00 00 	movb   $0x0,0x158(%rax)
+  5ae45c:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  5ae460:	48 8b 90 f0 12 00 00 	mov    0x12f0(%rax),%rdx
+  5ae467:	48 89 55 e0          	mov    %rdx,-0x20(%rbp)
+  5ae46b:	48 8b 90 f8 12 00 00 	mov    0x12f8(%rax),%rdx
+  5ae472:	48 89 55 e8          	mov    %rdx,-0x18(%rbp)
+  5ae476:	48 8b 80 00 13 00 00 	mov    0x1300(%rax),%rax
+  5ae47d:	48                   	rex.W
+  5ae47e:	89                   	.byte 0x89
+
+/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004d4878 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157fe>:
+  4d4878:	55                   	push   %rbp
+  4d4879:	48 89 e5             	mov    %rsp,%rbp
+  4d487c:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4d4880:	89 75 f4             	mov    %esi,-0xc(%rbp)
+  4d4883:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4d4887:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  4d488a:	89 50 08             	mov    %edx,0x8(%rax)
+  4d488d:	c9                   	leave
+  4d488e:	c3                   	ret
+  4d488f:	90                   	nop
+  4d4890:	55                   	push   %rbp
+  4d4891:	48 89 e5             	mov    %rsp,%rbp
+  4d4894:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4d4898:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4d489c:	8b 40 08             	mov    0x8(%rax),%eax
+  4d489f:	c9                   	leave
+  4d48a0:	c3                   	ret

@@ -3,9 +3,8 @@ namespace Jianxia2.Server.GS.WalkStep;
 
 public sealed partial class NewMobileRuntimeRegistry
 {
-    // NEW bounded membership for player avatars created by these registries.
-    // Ordinary NPC runtimes are not registered here. This is not the GS global
-    // NPC pool and does not reproduce its allocation/free-list implementation.
+    // NEW bounded actual NPC membership. Opt-in shared registries also register
+    // ordinary roots in this same table. This is not the original GS allocator.
     private sealed class AvatarNpcReservation(NewMobileRuntimeRegistry registry,int index)
     {
         internal NewMobileRuntimeRegistry Registry=registry;
@@ -13,17 +12,21 @@ public sealed partial class NewMobileRuntimeRegistry
         internal Recovered_NpcFreshConstruction? Root;
         internal string? Identity;
         internal uint SourceId;
+        internal bool Ordinary;
     }
     private sealed class AvatarNpcPoolState
     {
         private readonly object gate;
         private readonly AvatarNpcReservation?[] members;
+        internal bool HasOrdinaryOwner(NewMobileRuntimeRegistry registry)
+        {RequireGate();return members.Any(x=>x?.Ordinary==true&&ReferenceEquals(x.Registry,registry));}
+        internal int OrdinaryCount {get {RequireGate();return members.Count(x=>x?.Ordinary==true);}}
         internal int Count=>members.Length; // source-style exclusive upper bound, slot0 invalid
         internal bool HasReservations {get {RequireGate();return members.Any(x=>x is not null);}}
         internal AvatarNpcPoolState(object gate,int capacity)
         {
             this.gate=gate??throw new ArgumentNullException(nameof(gate));
-            if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
+            if(capacity is <1 or >5)throw new ArgumentOutOfRangeException(nameof(capacity));
             members=new AvatarNpcReservation?[checked(capacity+1)];
         }
         internal AvatarNpcReservation Acquire(NewMobileRuntimeRegistry registry,int? preferredIndex=null)
@@ -47,6 +50,8 @@ public sealed partial class NewMobileRuntimeRegistry
             RequireExact(reservation,registry);ArgumentNullException.ThrowIfNull(root);ArgumentException.ThrowIfNullOrWhiteSpace(identity);
             if(reservation.Root is not null||reservation.Identity is not null||root.CurrentIndexAt0c!=reservation.Index||root.CurrentIdentityAt08==0)
                 throw new InvalidOperationException("Exact unbound player-avatar NPC reservation required.");
+            if(members.Any(x=>x?.Root is not null && x.SourceId==root.CurrentIdentityAt08))
+                throw new InvalidOperationException("Duplicate live NPC source identity.");
             // Check every read before committing membership. No copy of the root.
             uint sourceId=root.CurrentIdentityAt08;
             reservation.Root=root;reservation.Identity=identity;reservation.SourceId=sourceId;

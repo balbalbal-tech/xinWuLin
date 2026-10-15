@@ -258,6 +258,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     {lock(gate)
         {
             if(disposed)return;
+            if(playerPoolState?.AvatarNpcs.HasOrdinaryOwner(this)==true)throw new InvalidOperationException("Release owned ordinary NPCs before registry disposal.");
             CancelAllTransferReservations();
             List<Exception>? failures=null;
             for(int slot=1;slot<roots.Length;slot++)

@@ -16,12 +16,14 @@ public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifeti
     int Action,int Duration,bool OwnsOccupancy,long DeathNotifications,bool IsDead);
 
 // NEW bounded managed slot/occupancy ownership for one stationary ordinary NPC.
-// Separate from the Hero registry. It owns actual constructor children/FIFO and one
-// finite authority; it is not original native pool or subworld registration.
+// The explicit shared-pool profile reserves its actual NPC index beside avatars.
+// Legacy fixtures retain a private slot. Constructor children/FIFO and finite
+// authority remain exact-owned; this is not original native allocation/registration.
 public sealed class NewOrdinaryNpcRuntime : IDisposable
 {
     private readonly New_MobileSourcePointSample? projectedSource;
-    private readonly object gate=new();
+    private readonly object gate;
+    private readonly NewMobileRuntimeRegistry.OrdinaryNpcMembership? poolMembership;
     private readonly object regionOwner;
     private readonly Recovered_NpcFreshConstruction?[] slots=new Recovered_NpcFreshConstruction?[2];
     private readonly Recovered_NpcFreshConstruction root;
@@ -61,11 +63,12 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         long id=Interlocked.Increment(ref serial);
         address=checked((ulong)id*0x10000UL); // NEW logical address for actual self-relative headers.
         int originX=nativeX/512*512,originY=nativeY/1024*1024,cx=(nativeX-originX)/32,cy=(nativeY-originY)/32;
-        root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State??throw new InvalidOperationException("Ordinary root construction failed.");
+        poolMembership=playerRegistry?.NewAcquireOrdinaryNpc();gate=poolMembership?.Gate??new object();
         FiniteWalkAuthority? claimed=null;
         try
         {
-            root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(1);
+            root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State??throw new InvalidOperationException("Ordinary root construction failed.");
+            root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(poolMembership?.Index??1);
             root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
@@ -76,9 +79,10 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             // this historical seed is never used as current metric occupancy.
             var empty=Enumerable.Repeat<byte?>(0,512).ToArray();
             string identity=$"{Policy}/{sourceId}/{id}";
+            poolMembership?.Bind(root,identity);
             var world=new WalkWorldSnapshot(identity+"/region",0,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0,sourcePoint?.Projection.World.Regions.Count??1,originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,Policy+": actual managed stationary overlay, unknown terrain/trigger plane");
-            var seed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(1),PoolCount=K(slots.Length),
-                PoolSlotRootIdentity=K(ReferenceEquals(slots[1],root)?identity:throw new InvalidOperationException()),
+            var seed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(poolMembership?.Count??slots.Length),
+                PoolSlotRootIdentity=K(PoolResolves()?identity:throw new InvalidOperationException()),
                 ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
                 OwnsCurrentOccupancy=K(occupancy[cy*16+cx]==1),TriggerCache110C=K(I(0x110c))};
             claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),seed);
@@ -91,9 +95,9 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
                 authority.NewInitializeOrdinaryMetricSpeed(root);
                 authority.BindMetric(walkNavigation,new(sourceId,checked((ulong)id),1),point,new(-1,0),1);
             }
-            else authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry);
+            else authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry,poolMembership is null?null:PoolResolves);
         }
-        catch {slots[1]=null;if(claimed is not null)claimed.DisposeHeldRoot();else root.Dispose();throw;}
+        catch {slots[1]=null;poolMembership?.Release();if(claimed is not null)claimed.DisposeHeldRoot();else root?.Dispose();throw;}
     }
     private void ValidateProjectedSource()
     {
@@ -209,7 +213,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         lock(gate)
         {
             RequireLive();var s=authority.Snapshot().Root;var death=authority.NewInspectOrdinaryDeath();
-            return new(root,fifo,regionOwner,true,ReferenceEquals(slots[1],root),authority.NewOwnsMobileFifo(root,fifo),
+            return new(root,fifo,regionOwner,true,PoolResolves(),authority.NewOwnsMobileFifo(root,fifo),
                 root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult,death.Action,death.Duration,!walkDemo&&death.Occupancy,death.Notifications,death.Dead);
         }
     }
@@ -218,10 +222,11 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         lock(gate)
         {
             if(disposed)return;
-            authority.InvalidateHeldRegistration();slots[1]=null;disposed=true;authority.DisposeHeldRoot();
+            authority.InvalidateHeldRegistration();poolMembership?.Release();slots[1]=null;disposed=true;authority.DisposeHeldRoot();
         }
     }
-    private void RequireLive(){ObjectDisposedException.ThrowIf(disposed,this);if(!ReferenceEquals(slots[1],root))throw new InvalidOperationException("Ordinary root slot identity changed.");}
+    private void RequireLive(){ObjectDisposedException.ThrowIf(disposed,this);if(!PoolResolves())throw new InvalidOperationException("Ordinary root slot identity changed.");}
+    private bool PoolResolves()=>poolMembership?.Resolves(root)??ReferenceEquals(slots[1],root);
     private static Known<T> K<T>(T v)=>Known<T>.Of(v);
     private int I(int offset)=>unchecked((int)root.ReadKnownDword(offset));
     private ulong Bits(int offset,int width)

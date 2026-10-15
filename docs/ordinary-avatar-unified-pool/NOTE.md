@@ -1,0 +1,29 @@
+# Actual bounded shared ordinary/avatar NPC membership
+
+## Finding and source boundary
+
+Before this batch, each NewOrdinaryNpcRuntime assigned actual root +0c=1 and owned an independent two-slot array. Player avatars already used a shared actual NPC reservation table. Existing network consumers did not accidentally merge those equal indices: MobileOrdinaryMapEntry closes its StableSourceSubject callback over its canonical creature, ordinary lookup keys use source UID/map or exact subject identity, and TypedRegions resolves P+178 through an exact Player entry with matching P+180. No demonstrated current wire identity bug is claimed.
+
+This separation nevertheless cannot serve the recovered GS common-index lookup. Static ELF disassembly (attached; binary was never executed) shows 0x4bb42e checks index against pool +8 and reads the pointer table at pool +0 using index*8. At 0x5e17de, ordinary death reads global+0x12a9e8, then passes its child index to this same lookup at 0x5e17f1; the subsequent owner lookup also uses global+0x12a9e8. An index in this table is not source UID (+08), map-local root slot, Player-pool index, world slot, or GS map number. The fixture's null slot0 remains an explicit bounded initialization, not an inference that the generic source lookup excludes zero.
+
+## Consumed change
+
+The existing opt-in bounded portal Host constructs SharedPlayerPool with Player capacity 2 and explicit ordinaryNpcCapacity 3. The latter corresponds to its already-fixed actual template set: two map25 ordinary roots and one map8 root. Player storage is not enlarged. The NPC table has five allocatable indices and exclusive bound six; slot0 remains null. Existing profiles and SharedPlayerPool callers omit the new argument and retain their previous private ordinary fixture domain.
+
+Ordinary construction now acquires an exact reservation from the same table used by avatar admission, writes its actual +0c/child index from that reservation, binds its actual root and unchanged source UID, and seeds the finite authority with the actual table index/count. With current Host creation order, ordinary roots occupy 1/2/3 and avatars 4/5; no consumer relies on this order. Local root slots and Player indices remain 1/2 as before. Source UID is not replaced with pool index and packet formats/sampling scopes are unchanged.
+
+The combined death test exposed an older one-Player fixture restriction: the reward null-Player check required array length two and therefore refused the actual two-Player shared table (length three). It now verifies the exact current PlayerPool array plus its real null object/backing/reservation at slot0, independently of Player capacity. This supports only the existing no-owner/no-drop death domain; no reward branch is added.
+
+The reservation is consumed by live ordinary sampling/inspection validation, death-domain binding and death preflight, and terminal cleanup. Exact root/UID/token validation prevents a reused numeric slot from satisfying an old owner's lookup. The legacy private array remains construction-local ownership evidence; in this opt-in profile it is no longer the authority's NPC-index domain. The same gate serializes shared membership and ordinary runtime operations. Duplicate live source UIDs are rejected rather than creating an ambiguous global identity; this does not replace the existing NEW source-UID generator with a recovered allocator.
+
+Failures before and after binding release the exact token and dispose the constructed root. Repeated ordinary Dispose cannot release a replacement. Registry disposal refuses to orphan its ordinary reservations. Existing Host normal shutdown and task-configuration-failure cleanup already release ordinary entries before registries and the shared pool; no altered shutdown order is needed. Actual same-NPC portal transfer keeps its shared reservation and source UID, as before.
+
+This remains a NEW bounded five-NPC managed domain. It is not the GS global allocation/free-list implementation, arbitrary NPC admission, source-world ordinary linked-list registration, source AOI, combat, AI, or per-NPC original spawn recovery. The prior explicit NEW template-source-point/world-index projection remains unchanged.
+
+## Verification
+
+Final driver20274 naturally exited 0. The final combined tree built Debug with zero warnings/errors, then passed 33 CLI checks and 424 actual TCP/lifetime checks. These include both full player roundtrips, all five actual shared NPC root lookups, Player/index separation, pre-Bind and post-Bind construction failures, duplicate UID/capacity rejection, repeated disposal/index reuse, and actual command8 death committing action5/dead state/occupancy removal while preserving both avatars. Normal Host shutdown also completed without orphan reservations. No reflected fake pool or unused helper is introduced.
+
+The earlier light WalkStep build (driver72975) passed 0/0. Initial whole-Host attempts failed for missing historical dependency files in the older source-point fixture; the final test production tree was aligned with the independently validated suffix Host source, then retained these seven changes and included the zero-skill production overlay. One initial actual TCP run reached its death assertion and timed out on the old Player-array length restriction; the final run fixed the production owner check and reran the entire roundtrip. No separate before-commit/before-publish/pending-disconnect fault-mode run is claimed for this batch.
+
+Reproduce by building tests/MobileUnifiedNpcPool/MobileBoundedPortal.csproj, then running its Jianxia2.BusinessHost.Tests.dll with arguments: repository root, actual maps_s.pak, and a fresh output directory. Native Lua dependencies must be in LD_LIBRARY_PATH. All tests use reconstructed code; the source GS ELF is only statically disassembled.

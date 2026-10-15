@@ -1,0 +1,48 @@
+{
+  "finalDriver": 20274,
+  "exit": 0,
+  "configuration": "Debug",
+  "warnings": 0,
+  "errors": 0,
+  "cliChecks": 33,
+  "tcpAndLifetimeChecks": 424,
+  "buildLogSha256": "795ed5f0ca422dee725f41121ed8f5b5e23a15dc4a6c8c0e7ab9cc94b6a21a1f",
+  "runLogSha256": "f4942994570be23cae0f36b3a88fc808ba26bde3ab0b075b66ffe512feed1f7f",
+  "productionInputs": [
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+      "sha256": "e0d90e72a1279071c60b0f1afc238445dd175ba8b3f4be9bc60f380c6a7a7282"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.AvatarNpcPool.cs",
+      "sha256": "3d02731cbef90e2ca7cb99ad726a529e412037b73a25d92443dae6edbc491604"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.SharedPlayerPool.cs",
+      "sha256": "aad5cd977063bad1c9b8abd09445ba95a4640193c793961eb4f1b5df3b2ba7fa"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.OrdinaryNpcPool.cs",
+      "sha256": "4252a3f6f4e9fd21b1e07aa19652e714be957b5505d9ee9776f9c2ab64080f4f"
+    },
+    {
+      "path": "server/GS/WalkStep/NewOrdinaryNpcRuntime.cs",
+      "sha256": "6cf4b66e18ee77e82e2a416f98a03cb59e75b91e46ddc4a3f11a3da8c860ccf1"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+      "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "b6375a3934d25c63623058aa4e618cabd36f4998b512dac2a4730a32b1d4c267"
+    }
+  ],
+  "baseline": "metric-queued-suffix-binding-next/host-source production tree + queued-walk-zero-skill-next production overlay; same seven unified-pool files compiled and frozen",
+  "limits": [
+    "no source ELF execution",
+    "no arbitrary global allocator/free-list reproduction",
+    "no AOI/combat/AI expansion",
+    "separate fault-mode runs not repeated"
+  ]
+}

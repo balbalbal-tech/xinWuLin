@@ -9,7 +9,7 @@ public sealed partial class NewMobileRuntimeRegistry
     public sealed class SharedPlayerPool : IDisposable
     {
         private readonly PlayerPoolState state;
-        public SharedPlayerPool(int capacity=2)=>state=new(capacity,true);
+        public SharedPlayerPool(int capacity=2,int ordinaryNpcCapacity=0)=>state=new(capacity,true,ordinaryNpcCapacity);
         public NewMobileRuntimeRegistry CreateRegistry(MetricNavigation navigation,int rootCapacity=2,Func<uint>? readSaveOwnerFrame=null)
         {
             lock(state.Gate)
@@ -45,10 +45,12 @@ public sealed partial class NewMobileRuntimeRegistry
         internal readonly bool Shared;
         internal int Registries;
         internal bool Disposed;
-        internal PlayerPoolState(int capacity,bool shared)
+        internal readonly int OrdinaryNpcCapacity;
+        internal PlayerPoolState(int capacity,bool shared,int ordinaryNpcCapacity=0)
         {
             if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
-            AvatarNpcs=new(Gate,capacity);Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
+            if(ordinaryNpcCapacity is <0 or >3 || (!shared && ordinaryNpcCapacity!=0))throw new ArgumentOutOfRangeException(nameof(ordinaryNpcCapacity));
+            OrdinaryNpcCapacity=ordinaryNpcCapacity;AvatarNpcs=new(Gate,capacity+ordinaryNpcCapacity);Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
             var addresses=new ulong[capacity+1];
             for(int i=1;i<=capacity;i++){Slots[i]=new();addresses[i]=Slots[i]!.Address;}
             Pool=new(capacity+1,capacity+1,addresses);
