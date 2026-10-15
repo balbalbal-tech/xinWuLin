@@ -42,6 +42,9 @@ public sealed class MobileBootstrapClient : IDisposable
     public bool EnableCrossMap { get; }
     public bool EnableOrdinaryCreature { get; }
     public New_OrdinaryRenderScope? OrdinaryScope { get; private set; }
+    public bool EnableEquipmentPreview {get;}
+    public MobileEquipmentState? EquipmentState {get;private set;}
+    private long _equipmentRequestedAt;
     public MobileAttributeState? HeroAttributes { get; private set; }
     public MobileNativeClock NativeClock { get; } = new();
     public MobileNativeClockPresentation ClockPresentation => NativeClock.Snapshot(_unixMilliseconds());
@@ -92,14 +95,22 @@ public sealed class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false)
     {
+        if(enableEquipmentPreview && (enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_profile_conflict");
+        EnableEquipmentPreview=enableEquipmentPreview;enableTwoPlayer|=enableEquipmentPreview;
         if(enableTwoPlayerCrossMap && (enableTwoPlayer || enableCrossMap || !enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableNpcWalk || enableOwnerHpAdmission || enableOnePath))
             throw new ArgumentException("mobile_two_player_crossmap_conflict");
         EnableTwoPlayerCrossMap=enableTwoPlayerCrossMap;
         enableTwoPlayer |= enableTwoPlayerCrossMap; enableCrossMap |= enableTwoPlayerCrossMap;
         if(enableTwoPlayer&&(!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap&&!enableTwoPlayerCrossMap||enableNpcWalk||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_two_player_conflict"); EnableTwoPlayer=enableTwoPlayer; if(enableNpcWalk && (!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap))throw new ArgumentException("mobile_npc_walk_conflict"); EnableNpcWalk=enableNpcWalk; if (enableCrossMap && (!enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableOnePath || enableOwnerHpAdmission)) throw new ArgumentException("mobile_crossmap_profile_conflict"); EnableCrossMap = enableCrossMap; if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
+    public bool RequestEquipment(MobileEquipmentState expected,MobileEquipmentItem item)
+    {
+        if(!EnableEquipmentPreview||!WorldOwnerCurrent||Phase!=MobileBootstrapPhase.InMap||!ReferenceEquals(expected,EquipmentState)||!expected.Active||expected.Busy||!Connection.Connected||!_objects.TryGetValue(HeroGuid,out var currentHero)||currentHero.Body is not HeroCreateBody)return false;
+        var packet=expected.Begin(item);_equipmentRequestedAt=_milliseconds();
+        _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_movementScope.Token);return true;
+    }
     public async Task<bool> ConnectAsync(string host, int port)
     {
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
@@ -150,6 +161,7 @@ public sealed class MobileBootstrapClient : IDisposable
         // a late scheduler cannot revive an expired owner or extend its deadline.
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
+        if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
         DriveKeepalive(); DriveNativeClock();
         while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
         {
@@ -168,7 +180,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 219 or 220 or 221)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 219 or 220 or 221)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -226,7 +238,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId); _controlDeadline.Complete(auth.RequestId);
-                if (auth.RuntimeMode != (EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -311,7 +323,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
                 if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap);
-                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap);
+                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -357,7 +369,8 @@ public sealed class MobileBootstrapClient : IDisposable
                 {
                     if (obj.Body is HeroCreateBody heroBody)
                     {
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview);
+                        if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody);
                         if (EnableOwnerHpAdmission)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes);
@@ -428,6 +441,19 @@ public sealed class MobileBootstrapClient : IDisposable
                 }
                 lifeReader.EnsureEnd(); // NEW strict malformed/trailing guard before effects.
                 lifeScope.ApplyDead(lifeGuid, packet.Opcode == 171);
+                return;
+            case 99 or 101 or 102 or 106 or 417 when EnableEquipmentPreview:
+                if(!WorldOwnerCurrent||EquipmentState is not {Active:true} equipment||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad))throw new InvalidDataException("mobile_equipment_scope");
+                if(packet.Opcode==417)
+                {
+                    var equipmentUpdate=MobileWorldCodec.DecodeEquipmentReload(packet);
+                    if(equipmentUpdate.Guid==HeroGuid)equipment.CheckVisible(equipmentUpdate.Equipment);
+                    else if(RemotePlayerScope is {} remoteEquipment)remoteEquipment.ReceiveRemoteEquipment(packet);
+                    else throw new InvalidDataException("mobile_equipment_remote_scope");
+                }
+                else if(packet.Opcode==102)equipment.ApplyCreate(MobileWorldCodec.DecodeInventoryCreate(packet));
+                else if(packet.Opcode==106)equipment.ApplySwap(MobileWorldCodec.DecodeInventorySwap(packet));
+                else equipment.Acknowledge(packet);
                 return;
             case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
                 if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
@@ -541,7 +567,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (_objects.Remove(removed))
                 {
                     RemoveCount++; _npcs.Remove(removed);
-                    if (removed == HeroGuid) { HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
+                    if (removed == HeroGuid) { EquipmentState?.Retire();EquipmentState=null; HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
                     if (RequireGodotPresentation)
                         Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs(), HeroAttributes);
                 }
@@ -639,6 +665,7 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null; RemotePlayerScope?.Retire(); RemotePlayerScope=null;
+        EquipmentState?.Retire();EquipmentState=null;
         HeroAttributes?.Retire(); HeroAttributes = null;
         RetireMovement(); TransitionMotion = null;
         ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
@@ -759,4 +786,74 @@ internal sealed class MobilePhaseDeadline
     internal void Begin(long now) => started = now;
     internal void Clear() => started = null;
     internal bool IsExpired(long now) => started is long begin && now >= begin && now - begin >= MobileControlDeadline.TimeoutMilliseconds;
+}
+
+
+// NEW finite equipment-preview state. Original packets retain their complete item serialization.
+public sealed record MobileEquipmentItem(int Storage,uint Slot,uint SerialNumber,uint Guid,uint TypeId,uint Owner,uint Creator)
+{
+    public string Name => TypeId switch {1001=>"戒刀",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",_=>throw new InvalidDataException("equipment_type")};
+    public uint EquipmentSlot => TypeId==7595?2u:10u;
+    public ItemInSlot Wire()=>new(){Slot=Slot,Item=new(){SerialNumber=SerialNumber,Guid=Guid,TypeId=TypeId,Count=1,Owner=Owner,Creator=Creator}};
+}
+public sealed class MobileEquipmentState
+{
+    private List<MobileEquipmentItem> items=[];
+    public ObjGuid Hero {get;}
+    public object Identity {get;}=new();
+    public bool Active {get;private set;}=true;
+    public long Revision {get;private set;}
+    public bool Busy {get;private set;}
+    private ushort pendingAck;private bool acknowledged;
+    public IReadOnlyList<MobileEquipmentItem> Items=>items.AsReadOnly();
+    private MobileEquipmentItem[] appearance=[];
+    public long AppearanceRevision {get;private set;}
+    public IReadOnlyList<ItemInSlot> AppearanceEquipment=>appearance.Select(x=>x.Wire()).ToArray();
+    public IReadOnlyList<ItemInSlot> Equipment=>items.Where(x=>x.Storage==0).Select(x=>x.Wire()).ToArray();
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body)
+    {
+        Hero=hero;
+        if(body.Hero.Inventory.BagCapacity!=64)throw new InvalidDataException("equipment_bag_capacity");
+        var next=body.Hero.Inventory.Bag.Select(x=>Read(1,x)).Concat(body.Hero.Inventory.Equipment.Select(x=>Read(0,x))).ToList();
+        Validate(next);if(next.Count!=6)throw new InvalidDataException("equipment_initial_count");items=next;
+        CheckVisible(body.Player.VisibleEquipment);
+    }
+    private MobileEquipmentItem Read(int storage,ItemInSlot v)
+    {
+        var p=v.Item;
+        if(p.Status!=0||p.Count!=1||p.SerialNumber==0||p.Guid==0||p.Owner!=Hero.Uid||p.Creator!=Hero.Uid||p.TypeId is not (1001 or 1010 or 2249 or 2171 or 2177 or 7595))throw new InvalidDataException("equipment_item_domain");
+        return new(storage,v.Slot,p.SerialNumber,p.Guid,p.TypeId,p.Owner,p.Creator);
+    }
+    private static void Validate(List<MobileEquipmentItem> values)
+    {
+        if(values.Count>6||values.Select(x=>(x.Storage,x.Slot)).Distinct().Count()!=values.Count||values.Select(x=>x.Guid).Distinct().Count()!=values.Count||values.Select(x=>x.SerialNumber).Distinct().Count()!=values.Count||values.Select(x=>x.TypeId).Distinct().Count()!=values.Count)throw new InvalidDataException("equipment_inventory_identity");
+        foreach(var x in values)if(x.Storage is not (0 or 1)||x.Storage==1&&x.Slot>=64||x.Storage==0&&x.Slot!=x.EquipmentSlot)throw new InvalidDataException("equipment_inventory_slot");
+    }
+    public void ApplyCreate(InventoryCreateMessage value)
+    {Require();var next=new List<MobileEquipmentItem>(items){Read(value.Storage,value.Item)};Validate(next);items=next;Revision++;}
+    public void ApplySwap(InventorySwapMessage value)
+    {
+        Require();if(value.SourceStorage is not (0 or 1)||value.TargetStorage is not (0 or 1)||value.SourceStorage==value.TargetStorage)throw new InvalidDataException("equipment_swap_storage");
+        var a=items.SingleOrDefault(x=>x.Storage==value.SourceStorage&&x.Slot==value.SourceSlot)??throw new InvalidDataException("equipment_swap_source");
+        var b=items.SingleOrDefault(x=>x.Storage==value.TargetStorage&&x.Slot==value.TargetSlot);
+        var next=items.Where(x=>!ReferenceEquals(x,a)&&!ReferenceEquals(x,b)).ToList();next.Add(a with{Storage=value.TargetStorage,Slot=value.TargetSlot});if(b is not null)next.Add(b with{Storage=value.SourceStorage,Slot=value.SourceSlot});Validate(next);items=next;Revision++;
+    }
+    public void CheckVisible(IReadOnlyList<ItemInSlot> equipment)
+    {
+        Require();var actual=equipment.Select(x=>Read(0,x)).ToList();Validate(actual);
+        if(!actual.OrderBy(x=>x.Slot).SequenceEqual(items.Where(x=>x.Storage==0).OrderBy(x=>x.Slot)))throw new InvalidDataException("equipment_visible_inventory_mismatch");
+        if(Busy){if(!acknowledged)throw new InvalidDataException("equipment_visible_before_ack");Busy=false;pendingAck=0;acknowledged=false;Revision++;}
+        appearance=actual.ToArray();AppearanceRevision++;
+    }
+    internal MobilePacket Begin(MobileEquipmentItem item)
+    {
+        Require();if(Busy||!items.Contains(item))throw new InvalidOperationException("equipment_stale_or_busy");
+        bool equip=item.Storage==1;uint target=uint.MaxValue;
+        if(!equip)target=Enumerable.Range(0,64).Select(x=>(uint)x).First(x=>!items.Any(i=>i.Storage==1&&i.Slot==x));
+        Busy=true;acknowledged=false;pendingAck=(ushort)(equip?99:101);Revision++;
+        return MobileWorldCodec.EncodeEquipmentRequest(equip,item.Slot,target);
+    }
+    internal void Acknowledge(MobilePacket packet){Require();if(!Busy||packet.Opcode!=pendingAck||packet.Payload.Length!=0)throw new InvalidDataException("equipment_ack");acknowledged=true;}
+    public void Retire(){Active=false;Busy=false;items=[];appearance=[];Revision++;}
+    private void Require(){if(!Active)throw new InvalidOperationException("equipment_retired");}
 }

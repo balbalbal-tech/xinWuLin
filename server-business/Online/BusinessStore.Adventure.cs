@@ -41,6 +41,8 @@ internal sealed partial class BusinessStore
         // Write() also removes resolved arrivals. Remove them from this private
         // proposal first so the exact old-owner deletions are prepared before the
         // durable write and can be mirrored without allocation after success.
+        if(MobileEquipmentPreviewEnabled)
+        {next.MobileEquipmentPreviews.Add(id,MobileEquipmentPreviewPolicy.Create(id,player.CharacterGeneration));State.MobileEquipmentPreviews.EnsureCapacity(State.MobileEquipmentPreviews.Count+1);}
         var resolved = WantedMapEntryPersistence.RemoveResolved(next);
         Validate(next); ValidateHeldDomain(next); OnlineSnapshotCapacity.RequireImportRoom(next);
         if (AdventureCreationService.SectionBytes(next) + AdventureInitialPolicy.CreationAdmissionReserveBytes > AdventureInitialPolicy.MaximumSectionBytes ||
@@ -57,6 +59,7 @@ internal sealed partial class BusinessStore
         State.Characters.Add(id, owned); State.Gameplay.Actors.Add(id, actor);
         State.AdventurePlayers.Add(id, player); State.AdventureCreations.Add(key, receipt); State.NextCharacterId = nextId;
         if(next.MobileMetricRecords.TryGetValue(id,out var metric))State.MobileMetricRecords.Add(id,metric);
+        if(next.MobileEquipmentPreviews.TryGetValue(id,out var preview))State.MobileEquipmentPreviews.Add(id,preview);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

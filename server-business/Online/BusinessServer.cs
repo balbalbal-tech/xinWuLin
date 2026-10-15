@@ -109,6 +109,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _training=new(_store,_npc);
         try
         {
+            _store.MobileEquipmentPreviewEnabled=options.MobileBootstrap?.Audience==MobileBootstrapAudience.GodotEquipmentPreviewAdmission;
+            if(_store.MobileEquipmentPreviewEnabled ? _store.State.Characters.Keys.Any(id=>!_store.State.MobileEquipmentPreviews.ContainsKey(id)) : _store.State.MobileEquipmentPreviews.Count!=0)throw new InvalidDataException("mobile_equipment_preview_fresh_profile_required");
             if(options.StarterTownRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTown is not null))
                 throw new InvalidDataException("starter_town_catalog_required_for_existing_state");
             if(options.StarterTrainingRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTraining is not null))
@@ -702,7 +704,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false)
         {
             if(Stop.IsCancellationRequested)return;
-            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true}))return;
+            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true}))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

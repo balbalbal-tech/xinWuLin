@@ -18,6 +18,7 @@ public partial class BusinessMain
     private bool _mobileOwnerHpFixtureEnabled;
     private bool _mobileOrdinaryCreatureEnabled;
     private bool _mobileTwoPlayerEnabled;
+    private bool _mobileEquipmentPreviewEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
@@ -86,6 +87,8 @@ public partial class BusinessMain
             if (_mobileCrossMapEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled ||
                 args.Count(a => a == "--mobile-crossmap-v1") != 1))
                 throw new InvalidDataException("mobile_crossmap_profile_conflict");
+            _mobileEquipmentPreviewEnabled=args.Contains("--mobile-equipment-preview-v1",StringComparer.Ordinal);
+            if(_mobileEquipmentPreviewEnabled && (!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileOwnerHpFixtureEnabled||_mobileOnePathEnabled||args.Contains("--mobile-two-player-v1")||args.Contains("--mobile-two-player-crossmap-v1")||args.Contains("--mobile-npc-walk-demo-v1")||args.Count(x=>x=="--mobile-equipment-preview-v1")!=1))throw new InvalidDataException("mobile_equipment_profile_conflict");
             _mobileNpcWalkEnabled=args.Contains("--mobile-npc-walk-demo-v1",StringComparer.Ordinal);
             _mobileTwoPlayerEnabled=args.Contains("--mobile-two-player-v1",StringComparer.Ordinal);
             _mobileTwoPlayerCrossMapEnabled=args.Contains("--mobile-two-player-crossmap-v1",StringComparer.Ordinal);
@@ -114,6 +117,7 @@ public partial class BusinessMain
     {
         _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled }; AddChild(_ui);
         _adventure = new(); AddChild(_adventure);
+        InitializeMobileEquipment();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
         _ui.AdventureCreateRequested += MobileCreateCharacter;
@@ -130,6 +134,7 @@ public partial class BusinessMain
         _connectionGeneration++; _authenticationGeneration++;
         // Retire protocol ownership before hiding or cancelling the renderer.
         retired?.Dispose(); _connection = null!;
+        _ui.ResetMobileEquipment();
         _adventure?.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
         _mobileAuthIntent = _mobileSelectIntent = _mobileListIntent = _mobileCatalogIntent =
             _mobileCreateIntent = _mobileLeaveIntent = _mobileLogoutIntent = null;
@@ -142,7 +147,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled, enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled, enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -223,6 +228,7 @@ public partial class BusinessMain
         _leaving = true;
         _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
         if (_mobileLeaveIntent is null) return;
+        _ui.ResetMobileEquipment();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
         _mobileSelectIntent = null; _mobileSelectingCharacter = _selected = 0;
         _ui.SetBusinessBusy(true); _ui.SetStatus("正在返回角色列表…");
@@ -235,6 +241,7 @@ public partial class BusinessMain
         _logoutPending = true;
         _mobileLogoutIntent = MobileSend(Op.Logout, new EmptyRequest()); // retires facade scope first
         if (_mobileLogoutIntent is null) return;
+        _ui.ResetMobileEquipment();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
         _mobileSelectIntent = _mobileListIntent = _mobileCatalogIntent = _mobileCreateIntent = _mobileLeaveIntent = null;
         _selected = _mobileSelectingCharacter = 0;
@@ -262,6 +269,7 @@ public partial class BusinessMain
     {
         if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
         owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
+        ProcessMobileEquipment();
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
@@ -296,6 +304,8 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            if(owner.EnableEquipmentPreview && owner.EquipmentState is {} equipment && _adventure.MobileBinding is {} equipmentBinding)
+                _adventure.ApplyMobileEquipment(equipmentBinding,equipment);
             _adventure.ApplyMobileWalkPortal(owner.EnableCrossMap);
             if (owner.EnableOrdinaryCreature && owner.OrdinaryScope is { } ordinary && _adventure.GeometryReady)
             {
@@ -323,7 +333,8 @@ public partial class BusinessMain
         }
         else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
         {
-            _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
+            _ui.ResetMobileEquipment();
+        _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
             if (!_leaving && !_logoutPending) MobileRequestList();
         }
     }
@@ -443,6 +454,7 @@ public partial class BusinessMain
     }
     private void MobileUnhandledInput(InputEvent e)
     {
+        if(MobileEquipmentInput(e))return;
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
             if (_mobile?.Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)

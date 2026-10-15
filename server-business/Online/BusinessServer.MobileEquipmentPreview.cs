@@ -1,0 +1,60 @@
+using Jianxia2.MobileWorldProtocol;
+using LegacyPacket=Jianxia2.Shared.Packet;
+
+namespace Jianxia2.BusinessHost;
+
+public sealed partial class BusinessServer
+{
+    private bool HandleMobileEquipmentPreview(Peer peer,LegacyPacket packet)
+    {
+        if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_equipment_gate");
+        try
+        {
+            var reader=new PacketReader(packet.Payload);
+            uint sourceSlot=reader.U32(),targetSlot=reader.U32();reader.EnsureEnd();
+            if(!ReadyRemoteRecipient(peer,out var scope)||!scope.EquipmentPreview||scope.Runtime is null)
+            {peer.Close();return true;}
+            var lease=scope.PlayerConnection;
+            var current=_store.State.MobileEquipmentPreviews[scope.Character];
+            bool equip=packet.Opcode==98;
+            uint equipSlot,bagSlot;
+            if(equip)
+            {
+                if(sourceSlot>=64||current.Bag[sourceSlot]==0)throw new InvalidDataException("mobile_equipment_source_bag");
+                equipSlot=MobileEquipmentPreviewPolicy.Slot(current.Items.Single(i=>i.Guid==current.Bag[sourceSlot]).TypeId);
+                bagSlot=sourceSlot;
+            }
+            else
+            {
+                equipSlot=sourceSlot;
+                int cell=targetSlot==uint.MaxValue?Array.IndexOf(current.Bag,0u):targetSlot<64?(int)targetSlot:-1;
+                if(cell<0)throw new InvalidDataException("mobile_equipment_bag_full");
+                bagSlot=(uint)cell;
+            }
+            bool Authority()=>ReadyRemoteRecipient(peer,out var actual)&&ReferenceEquals(actual,scope)&&ReferenceEquals(actual.PlayerConnection,lease)&&actual.Runtime is not null;
+            var saved=_store.CommitMobileEquipmentPreview(scope.Character,current.Generation,sourceSlot,targetSlot,equip,Authority);
+            // Publication follows the durable replacement. Each receiver retains its own
+            // current lease/selection authority; the source record supplies actual items.
+            if(!Authority())return true;
+            var swap=new PacketWriter();swap.I32(equip?1:0);swap.U32(equip?bagSlot:equipSlot);swap.I32(equip?0:1);swap.U32(equip?equipSlot:bagSlot);
+            SendMobile(peer,new(106,swap.ToArray()));
+            SendMobile(peer,new(equip?(ushort)99:(ushort)101,Array.Empty<byte>()));
+            var reload=MobileWorldCodec.EncodeEquipmentReload(new(scope.Hero,MobileEquipmentPreviewPolicy.Equipped(saved)));
+            SendMobile(peer,reload);
+            foreach(var recipient in _peers.Values)
+            {
+                if(ReferenceEquals(recipient,peer)||!ReadyRemoteRecipient(recipient,out var observer)||!observer.EquipmentPreview||observer.Instance!=scope.Instance||
+                    !observer.KnownPlayers.TryGetValue(scope.Character,out var known)||!ReferenceEquals(known,scope))continue;
+                SendMobile(recipient,reload);
+            }
+        }
+        catch(Exception error) when(error is ProtocolException or InvalidDataException or OverflowException)
+        {peer.Close();}
+        catch(IOException)
+        {
+            // A storage replacement failure is never acknowledged as a successful equip.
+            _unpublishedRecoveryRequired=true;peer.Close();
+        }
+        return true;
+    }
+}

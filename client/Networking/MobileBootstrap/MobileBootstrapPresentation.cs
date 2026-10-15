@@ -99,7 +99,7 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false)
     {
         if (message.Guid != entered.HeroGuid || message.Guid.TypeId != 11 || message.Guid.Uid == 0 || message.Guid.ServerId != 0 ||
             message.Body is not HeroCreateBody body) throw Invalid("hero_identity");
@@ -110,14 +110,14 @@ public static class MobileBootstrapPresentation
         var path = player.PlayerNavPath;
         var interactive = player.Interactive;
         if (player.HasPlayerNavPath || path.Points.Count != 0 || path.TargetPosition != default ||
-            path.KeepDistance != 0 || path.MovePathIndex != 0 || player.VisibleEquipment.Count != 0 ||
+            path.KeepDistance != 0 || path.MovePathIndex != 0 || !allowEquipment && player.VisibleEquipment.Count != 0 ||
             interactive.IsInteracting || interactive.LastInteractingTime != 0 || interactive.ActionId != 0 ||
             interactive.IsFollower || interactive.OtherGuid != default || !string.IsNullOrEmpty(interactive.TextAppearance) ||
             !string.IsNullOrEmpty(player.Slogan) || player.GuildId != 0 || !string.IsNullOrEmpty(player.GuildName) ||
             player.GuildTitle != 0 || !string.IsNullOrEmpty(player.GuildNickname) || player.EquippedTitleId != 0 ||
             player.TitleUsesNickname || !string.IsNullOrEmpty(player.TitleNickname)) throw Invalid("hero_unsupported_state");
         var hero = body.Hero; var inventory = hero.Inventory;
-        if (inventory.Equipment.Count != 0 || inventory.Bag.Count != 0 || inventory.Bank.Count != 0 ||
+        if ((!allowEquipment && (inventory.Equipment.Count != 0 || inventory.Bag.Count != 0)) || inventory.Bank.Count != 0 ||
             inventory.LifeBag.Count != 0 || inventory.SeaPearlBag.Count != 0 || inventory.ElementSealBag.Count != 0 ||
             inventory.WardrobeBag.Count != 0 || inventory.BankCapacity != 0 || inventory.LifeBagCapacity != 0 ||
             inventory.SeaPearlBagCapacity != 0 || inventory.ElementSealBagCapacity != 0 || inventory.BagCapacity > 128 ||
@@ -127,6 +127,7 @@ public static class MobileBootstrapPresentation
         if (body.Values32.Length != 38 || body.Values64.Length != 80 || body.Values32[4] < 1 ||
             body.Values64[4] <= 0 || body.Values64[3] < 0 || body.Values64[3] > body.Values64[4] || body.Values64[22] < 0)
             throw Invalid("hero_display_values");
+        if(allowEquipment)_=new MobileEquipmentState(message.Guid,body);
         string name = BoundedName(player.Name);
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, body.Unit.CharPrototypeId,
             name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead);

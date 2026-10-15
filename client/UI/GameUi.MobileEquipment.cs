@@ -1,0 +1,54 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+namespace Jianxia2.Client.UI;
+public partial class GameUi
+{
+    public event Action<MobileEquipmentState,MobileEquipmentItem>? MobileEquipmentRequested;
+    private MobileEquipmentState? _mobileEquipment;
+    private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
+    private SourcePrefabView? _mobileEquipmentPanel;
+    public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ShowMobileEquipment(MobileEquipmentState state){if(Page!="adventure"||!state.Active)return;_mobileEquipment=state;RenderMobileEquipment();}
+    public void ObserveMobileEquipment(MobileEquipmentState state)
+    {if(!MobileEquipmentOpen)return;if(!ReferenceEquals(state,_mobileEquipment)||!state.Active){ResetMobileEquipment();return;}if(state.Revision!=_mobileEquipmentRevision)RenderMobileEquipment();}
+    private void RenderMobileEquipment()
+    {
+        if(_mobileEquipment is not {Active:true} state)return;
+        long epoch=++_mobileEquipmentEpoch;_mobileEquipmentRevision=state.Revision;
+        var panel=OpenRetainedPanel("LegacyRoleBagForm","mobile-equipment",exclusiveTextureLifetime:true);_mobileEquipmentPanel=panel;
+        foreach(var (_,b) in panel.Buttons()){b.Disabled=true;b.TooltipText="该入口未接装备预览";}
+        foreach(string name in new[]{"$CloseBtn","$closeBtn"})if(panel.Bind(name,ResetMobileEquipment,"MobileEquipmentClose") is {} close)close.Disabled=false;
+        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$RoleModel","$sfx","$moneyPageObj?","$moneyPageTgt","$ManuallevelupBtn"})panel.SetVisible(name,false);
+        foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
+        panel.SetText("$pageLbl",state.Busy?"同步中":"装备预览");
+        void Bind(Control slot,MobileEquipmentItem item)
+        {
+            VisibleIn(slot,"$itemObj",true);VisibleIn(slot,"$icon",false);TextIn(slot,"$num",item.Name);VisibleIn(slot,"$num",true);
+            foreach(var b in Tree(slot).OfType<Button>())
+            {
+                b.Disabled=state.Busy;b.TooltipText=(item.Storage==1?"装备：":"卸下：")+item.Name;b.Name="MobileEquipment_"+item.Storage+"_"+item.Slot;
+                b.Pressed+=()=>{if(!MobileEquipmentOpen||!ReferenceEquals(_mobileEquipment,state)||!ReferenceEquals(_mobileEquipmentPanel,panel)||epoch!=_mobileEquipmentEpoch||!state.Active||state.Busy||!state.Items.Contains(item))return;MobileEquipmentRequested?.Invoke(state,item);};
+            }
+        }
+        foreach(var grid in panel.Objects("$bagGrid?"))
+        {
+            var template=panel.GridTemplate(grid)??throw new InvalidDataException("mobile_equipment_original_grid_missing");template.Visible=false;
+            bool secondary=grid.GetParent()?.GetParent()==panel.Object("$SubBagForm?");int offset=secondary?30:0;var cell=panel.GridCell(grid);
+            for(int i=0;i<30;i++)
+            {
+                var slot=panel.CloneSubtree(template,grid);slot.Position=new(i%5*cell.X,i/5*cell.Y);
+                foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon","$itemObj","$num"})VisibleIn(slot,name,false);
+                foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
+                if(state.Items.SingleOrDefault(x=>x.Storage==1&&x.Slot==offset+i) is {} item)Bind(slot,item);
+            }
+        }
+        if(panel.Object("$EquipGrid?") is {} equipment)foreach(var slot in equipment.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_name")))
+        {
+            int id=slot.GetMeta("unity_name").AsString() switch{"wuqi"=>10,"kuijia"=>2,_=>-1};
+            VisibleIn(slot,"$icon",false);VisibleIn(slot,"$bgCover",false);
+            foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
+            if(id>=0&&state.Items.SingleOrDefault(x=>x.Storage==0&&x.Slot==id) is {} item)Bind(slot,item);
+        }
+    }
+}

@@ -20,6 +20,7 @@ internal sealed class LocalAccount
 internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:JsonRequired]string Account,[property:JsonRequired]string Name,[property:JsonRequired]string ProvenanceKind,[property:JsonRequired]string ProvenanceDescription,[property:JsonRequired]List<string> AuthorizedBusinessNpcs);
 internal sealed class OnlineState
 {
+    public Dictionary<uint,StoredMobileEquipmentPreview> MobileEquipmentPreviews {get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTest.StoredCombatTestWorld? CombatTestWorld { get; set; }
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
     [JsonRequired]public Dictionary<string,LocalAccount> Accounts{get;set;}=[];[JsonRequired]public Dictionary<uint,OwnedCharacter> Characters{get;set;}=[];
@@ -123,6 +124,7 @@ internal sealed partial class BusinessStore:IDisposable
         AdventureCreationService.Validate(s);
         MobileRuntimePolicy.Validate(s);
         MobileMetricStorePolicy.Validate(s);
+        MobileEquipmentPreviewPolicy.Validate(s);
         OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
