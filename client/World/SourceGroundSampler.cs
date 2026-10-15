@@ -22,7 +22,7 @@ public sealed class SourceGroundSampler
         public static Point operator -(Point a,Point b)=>new(a.X-b.X,a.Y-b.Y,a.Z-b.Z);
         public static Point Cross(Point a,Point b)=>new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
     }
-    private sealed record Surface(Point Min,Point Max,Point A,Point B,Point C,double[][]? Planes);
+    private sealed record Surface(int Layer,Point Min,Point Max,Point A,Point B,Point C,double[][]? Planes);
     private static double Number(JsonElement e){double n=e.GetDouble();if(!double.IsFinite(n)||Math.Abs(n)>Limit)throw new InvalidDataException("ground_coordinate_bounds");return n;}
     private static Point PointAt(JsonElement e,int i)=>new(Number(e[i]),Number(e[i+1]),Number(e[i+2]));
     public static SourceGroundSampler FromJson(JsonElement root)
@@ -46,7 +46,7 @@ public sealed class SourceGroundSampler
                     if(ia<0||ib<0||ic<0||ia>=v.Length||ib>=v.Length||ic>=v.Length)throw new InvalidDataException("ground_mesh_index");
                     var a=v[ia];var b=v[ib];var c=v[ic];
                     if(Point.Cross(b-a,c-a).Y<=1e-12)continue; // Original upward winding only; source disables ray backfaces.
-                    sampler.Add(new(new(Math.Min(a.X,Math.Min(b.X,c.X)),Math.Min(a.Y,Math.Min(b.Y,c.Y)),Math.Min(a.Z,Math.Min(b.Z,c.Z))),new(Math.Max(a.X,Math.Max(b.X,c.X)),Math.Max(a.Y,Math.Max(b.Y,c.Y)),Math.Max(a.Z,Math.Max(b.Z,c.Z))),a,b,c,null));
+                    sampler.Add(new(layer,new(Math.Min(a.X,Math.Min(b.X,c.X)),Math.Min(a.Y,Math.Min(b.Y,c.Y)),Math.Min(a.Z,Math.Min(b.Z,c.Z))),new(Math.Max(a.X,Math.Max(b.X,c.X)),Math.Max(a.Y,Math.Max(b.Y,c.Y)),Math.Max(a.Z,Math.Max(b.Z,c.Z))),a,b,c,null));
                 }
             }
             else if(kind is "box" or "convex")
@@ -55,7 +55,7 @@ public sealed class SourceGroundSampler
                 if(min.X>max.X||min.Y>max.Y||min.Z>max.Z)throw new InvalidDataException("ground_bounds_order");
                 var planes=shape.GetProperty("planes");if(planes.GetArrayLength()<4||planes.GetArrayLength()>512)throw new InvalidDataException("ground_plane_budget");
                 var ps=planes.EnumerateArray().Select(p=>{if(p.GetArrayLength()!=4)throw new InvalidDataException("ground_plane");var a=p.EnumerateArray().Select(Number).ToArray();double length=a[0]*a[0]+a[1]*a[1]+a[2]*a[2];if(Math.Abs(length-1)>1e-5)throw new InvalidDataException("ground_plane_normal");return a;}).ToArray();
-                sampler.Add(new(min,max,default,default,default,ps));
+                sampler.Add(new(layer,min,max,default,default,default,ps));
             }
             else throw new InvalidDataException("ground_shape_kind");
         }
@@ -73,11 +73,31 @@ public sealed class SourceGroundSampler
     public bool TrySampleActorGround(Vec3 networkPosition,out float sourceY)
     {
         sourceY=networkPosition.Y;if(!networkPosition.IsFinite||Math.Abs(networkPosition.X)>Limit||Math.Abs(networkPosition.Y)>Limit||Math.Abs(networkPosition.Z)>Limit)return false;
-        double x=networkPosition.X,z=networkPosition.Z,origin=(double)networkPosition.Y+1,best=double.PositiveInfinity;
+        if(!TryRaycastDownCore(networkPosition.X,(double)networkPosition.Y+1,networkPosition.Z,10,GroundMask,out float hitY))return false;
+        sourceY=hitY;return true;
+    }
+    /// <summary>Read-only query in original Unity XYZ. No .29 presentation offset or Z reflection.
+    /// Only layers present in this verified ground export are supported; other masks fail explicitly.
+    /// Positive infinity is allowed for the second PlayerController ground ray.</summary>
+    public bool TryRaycastDown(Vec3 origin,float maximumDistance,int layerMask,out Vec3 hit)
+    {
+        if(!origin.IsFinite||Math.Abs(origin.X)>Limit||Math.Abs(origin.Y)>Limit||Math.Abs(origin.Z)>Limit||
+            float.IsNaN(maximumDistance)||maximumDistance<0)
+            throw new InvalidDataException("ground_ray_domain");
+        if((layerMask&~GroundMask)!=0)throw new InvalidDataException("ground_ray_unavailable_layers");
+        hit=origin;
+        if(!TryRaycastDownCore(origin.X,origin.Y,origin.Z,maximumDistance,layerMask,out float y))return false;
+        hit=new(origin.X,y,origin.Z);return true;
+    }
+    private bool TryRaycastDownCore(double x,double origin,double z,double maximumDistance,int layerMask,out float sourceY)
+    {
+        sourceY=(float)origin;
+        double best=double.PositiveInfinity;
         if(!_grid.TryGetValue(((int)Math.Floor(x/Cell),(int)Math.Floor(z/Cell)),out var surfaces))return false;
         foreach(var s in surfaces)
         {
-            if(x<s.Min.X-Epsilon||x>s.Max.X+Epsilon||z<s.Min.Z-Epsilon||z>s.Max.Z+Epsilon||s.Min.Y>origin+Epsilon||s.Max.Y<origin-10-Epsilon)continue;
+            if((layerMask&(1<<s.Layer))==0)continue;
+            if(x<s.Min.X-Epsilon||x>s.Max.X+Epsilon||z<s.Min.Z-Epsilon||z>s.Max.Z+Epsilon||s.Min.Y>origin+Epsilon||s.Max.Y<origin-maximumDistance-Epsilon)continue;
             double t;
             if(s.Planes is null)
             {
@@ -97,7 +117,7 @@ public sealed class SourceGroundSampler
                 // Unity raycasts do not report the containing collider when the origin is inside it.
                 if(rejected||maxDistance< -Epsilon||enter>leave+Epsilon)continue;t=enter;
             }
-            if(t>=-Epsilon&&t<=10+Epsilon&&t<best)best=Math.Max(0,t);
+            if(t>=-Epsilon&&t<=maximumDistance+Epsilon&&t<best)best=Math.Max(0,t);
         }
         if(!double.IsFinite(best))return false;sourceY=(float)(origin-best);return true;
     }

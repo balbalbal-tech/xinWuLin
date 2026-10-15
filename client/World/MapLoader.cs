@@ -139,6 +139,13 @@ public partial class MapLoader : Node3D
 
     public bool TrySampleActorGround(Jianxia2.Shared.Vec3 networkPosition,out float sourceY)
     {sourceY=networkPosition.Y;return _sourceGround?.TrySampleActorGround(networkPosition,out sourceY)??false;}
+    // Explicit read-only source query for future qualified movement providers.
+    // It cannot use the flattened navigation StaticBody as a replacement ground.
+    public bool TryRaycastSourceDown(Jianxia2.Shared.Vec3 origin,float maximumDistance,int sourceLayerMask,out Jianxia2.Shared.Vec3 hit)
+    {
+        if(!IsInsideTree()||_sourceGround is null)throw new InvalidOperationException("source_ground_owner_unavailable");
+        return _sourceGround.TryRaycastDown(origin,maximumDistance,sourceLayerMask,out hit);
+    }
     public Vector3 RenderActorPosition(Jianxia2.Shared.Vec3 networkPosition)
     {var p=_sourceGround?.ResolveActorPosition(networkPosition)??networkPosition;return new(p.X,p.Y,-p.Z);}
 
