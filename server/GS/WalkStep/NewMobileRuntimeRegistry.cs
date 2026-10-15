@@ -40,11 +40,12 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,Region region,FiniteWalkAuthority authority,ulong token)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
-        internal readonly Recovered_NpcFreshConstruction Root=root;
+        internal readonly NpcEntity Entity=new(handle,root,authority,token);
+        internal Recovered_NpcFreshConstruction Root=>Entity.Root;
         internal readonly Player Player=player;
         internal readonly Region Region=region;
-        internal readonly FiniteWalkAuthority Authority=authority;
-        internal readonly ulong Topology=token;
+        internal FiniteWalkAuthority Authority=>Entity.Authority;
+        internal ulong Topology=>Entity.Address;
         internal readonly object FifoIdentityToken=new();
         internal bool Published,Frozen;
         internal long LastFrame;
@@ -141,6 +142,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             e.Handle.SlotGeneration!=slotGenerations[slot] || !ReferenceEquals(rootSlots[slot],e.Root) || !ReferenceEquals(players[PlayerSlotFor(slot)],e.Player) ||
             !ReferenceEquals(e.Region.Member,e.Root) || (published&&(!e.Published||e.Frozen)))
             throw new InvalidOperationException("Exact live registry/root/player/region selection lifetime required.");
+        e.Entity.AssertRegistration(handle);
         return e;
     }
     public WalkAuthoritySnapshot Capture(NewMobileRuntimeHandle handle)
@@ -201,10 +203,10 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             int playerSlot=e.Player.Index;
             e.Published=false;e.Frozen=true;
             e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
-            e.Authority.InvalidateHeldRegistration(); // invalidate BEFORE unlink/reuse/dispose
+            e.Entity.RevokeRegistration(handle); // invalidate BEFORE unlink/reuse/dispose
             roots[handle.Slot]=null;rootSlots[handle.Slot]=null;players[playerSlot]=null;
             if(IsMetric&&!ownedPlayerPool!.Release(playerSlot))throw new InvalidOperationException("NEW Player membership missing at retirement");
-            e.Authority.DisposeHeldRoot();
+            e.Entity.DisposeRetired();
         }
     }
     public void Dispose()
