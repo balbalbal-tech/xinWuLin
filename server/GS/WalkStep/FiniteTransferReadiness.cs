@@ -45,7 +45,7 @@ public sealed partial class FiniteWalkAuthority
                 matches=Known<bool>.Of(exact);
                 if(!exact)blockers.Add("metric_ledger_fifo_mismatch");
                 if(entries.Length>0)blockers.Add("old_map_pending_tokens_unresolved");
-                if(metricCurrent is not null)blockers.Add("old_map_current_metadata_unresolved");
+                if(metricCurrent is not null&&!ReferenceEquals(metricCurrent,metricCompletedCurrent))blockers.Add("old_map_current_metadata_unresolved");
                 if(metricRouteToken is not null||metric.Moving)blockers.Add("old_map_route_unresolved");
             }
             else blockers.Add("metric_metadata_unknown");
@@ -53,6 +53,7 @@ public sealed partial class FiniteWalkAuthority
             if(!state.Data.Action140.IsKnown)blockers.Add("source_action_unknown");
             else if(state.Data.Action140.Value!=0)blockers.Add("source_action_not_idle");
             if(pending is not null)blockers.Add("authority_plan_pending");
+            if(metricSpatialTransfer is not null)blockers.Add("spatial_transfer_prepared");
             if(metricFrame is not null)blockers.Add("spatial_frame_pending");
             if(!registrationLive||heldDisposed)blockers.Add("registration_not_live");
             // A current action0 observation is not evidence that immediate13 ran,
@@ -61,7 +62,7 @@ public sealed partial class FiniteWalkAuthority
                 heldRoot is not null&&!heldDisposed?Known<int>.Of(heldRoot.CurrentIndexAt0c):default,
                 revision,registrationLive,heldDisposed,
                 metricSpatial is {Revoked:false} b?Known<uint>.Of(b.SpeedEpoch):default,
-                fifo,state.Data.Action140,state.Data.C,state.Data.S,pending is not null,metricFrame is not null,
+                fifo,state.Data.Action140,state.Data.C,state.Data.S,pending is not null||metricSpatialTransfer is not null,metricFrame is not null,
                 ledger,current,route,moving,matches,default,Array.AsReadOnly(blockers.ToArray()));
         }
     }

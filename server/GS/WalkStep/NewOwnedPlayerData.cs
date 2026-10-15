@@ -51,6 +51,22 @@ internal sealed class NewOwnedPlayerData
         if(!allocated||current is not null)throw new InvalidOperationException("Player data is not detached");
         return NewLease(wrapper);
     }
+    internal Lease PrepareReplacement(Lease previous,object previousWrapper,object nextWrapper)
+    {
+        Require(previous,previousWrapper);ArgumentNullException.ThrowIfNull(nextWrapper);
+        return new Lease(this,nextWrapper,checked(epoch+1)); // no authority granted
+    }
+    internal void ValidateReplacement(Lease previous,object previousWrapper,Lease next,object nextWrapper)
+    {
+        Require(previous,previousWrapper);
+        if(!ReferenceEquals(next.Data,this)||!ReferenceEquals(next.Wrapper,nextWrapper)||next.Epoch!=checked(epoch+1))
+            throw new InvalidOperationException("Exact prepared Player replacement required");
+    }
+    internal void Replace(Lease previous,object previousWrapper,Lease next,object nextWrapper)
+    {
+        ValidateReplacement(previous,previousWrapper,next,nextWrapper);
+        epoch=next.Epoch;current=next; // one switch, no detached interval or allocation
+    }
     internal void Release(Lease lease,object wrapper)
     {
         Require(lease,wrapper);current=null;allocated=false;known.SetAll(false);Array.Clear(bytes);

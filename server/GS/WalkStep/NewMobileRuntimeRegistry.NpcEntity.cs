@@ -15,7 +15,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal readonly ulong Address;
         internal readonly int PoolIndex;
         internal readonly uint SourceId;
-        private readonly NewMobileRuntimeHandle registration;
+        private NewMobileRuntimeHandle registration;
         private readonly object fifo;
         private bool revoked,disposed;
 
@@ -38,6 +38,18 @@ public sealed partial class NewMobileRuntimeRegistry
                 !ReferenceEquals(Root.NewMobileQueueIdentity,fifo)||
                 !Authority.NewOwnsMobileFifo(Root,fifo))
                 throw new InvalidOperationException("Exact live NPC entity registration required.");
+        }
+
+        internal void ValidateTransferRegistration(NewMobileRuntimeHandle expected,NewMobileRuntimeHandle next)
+        {
+            AssertRegistration(expected);ArgumentNullException.ThrowIfNull(next);
+            if(ReferenceEquals(expected,next)||next.SourceId!=SourceId)
+                throw new InvalidOperationException("Transfer must retain the exact NPC source identity under a new registration.");
+        }
+        internal void CommitTransferRegistration(NewMobileRuntimeHandle expected,NewMobileRuntimeHandle next)
+        {
+            ValidateTransferRegistration(expected,next);
+            registration=next; // no terminal invalidation, root disposal or FIFO mutation
         }
 
         internal void RevokeRegistration(NewMobileRuntimeHandle candidate)

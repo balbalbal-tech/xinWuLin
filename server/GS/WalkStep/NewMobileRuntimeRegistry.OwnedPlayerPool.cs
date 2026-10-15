@@ -30,6 +30,15 @@ public sealed partial class NewMobileRuntimeRegistry
             if(Children is null||lease is not null)throw new InvalidOperationException("NEW detached Player data required");
             return lease=data.Attach(player);
         }
+        internal NewOwnedPlayerData.Lease PrepareReplacement(Player previous,Player next)
+        {return data.PrepareReplacement(lease??throw new InvalidOperationException("Player lease missing"),previous,next);}
+        internal void ValidateReplacement(Player previous,Player next,NewOwnedPlayerData.Lease prepared)
+        {data.ValidateReplacement(lease??throw new InvalidOperationException("Player lease missing"),previous,prepared,next);}
+        internal void Replace(Player previous,Player next,NewOwnedPlayerData.Lease prepared)
+        {
+            data.Replace(lease??throw new InvalidOperationException("Player lease missing"),previous,prepared,next);
+            lease=prepared;
+        }
         internal void Release(Player player)
         {
             var active=lease??throw new InvalidOperationException("NEW persistent Player slot owner missing");

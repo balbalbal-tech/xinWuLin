@@ -31,7 +31,7 @@ public sealed partial class NewMobileRuntimeRegistry
     }
     private sealed class PlayerReservation(NewMobileRuntimeRegistry registry,int index)
     {
-        internal readonly NewMobileRuntimeRegistry Registry=registry;
+        internal NewMobileRuntimeRegistry Registry=registry;
         internal readonly int Index=index;
     }
     private sealed class PlayerPoolState
@@ -73,6 +73,15 @@ public sealed partial class NewMobileRuntimeRegistry
                !ReferenceEquals(Reservations[index],reservation)||!ReferenceEquals(Players[index],player))
                 throw new InvalidOperationException("Exact Player reservation owner required");
         }
+        internal void ValidateTransfer(PlayerReservation reservation,NewMobileRuntimeRegistry source,NewMobileRuntimeRegistry target,Player previous)
+        {
+            Validate(reservation,source,previous);
+            if(!ReferenceEquals(target.playerPoolState,this)||target.disposed)
+                throw new InvalidOperationException("Exact shared Player transfer owner required");
+        }
+        // Only after ValidateTransfer under this uninterrupted shared gate.
+        internal void CommitValidatedTransfer(PlayerReservation reservation,NewMobileRuntimeRegistry target,Player replacement)
+        {reservation.Registry=target;Players[reservation.Index]=replacement;}
         internal void Release(PlayerReservation reservation,NewMobileRuntimeRegistry registry)
         {
             Validate(reservation,registry,null);

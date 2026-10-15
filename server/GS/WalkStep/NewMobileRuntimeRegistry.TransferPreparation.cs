@@ -11,6 +11,9 @@ public sealed partial class NewMobileRuntimeRegistry
     {
         internal readonly NewMobileRuntimeRegistry Source,Target;
         internal readonly NewMobileRuntimeHandle Handle;
+        internal BoundedTransfer? CommitPreparation;
+        internal FiniteWalkAuthority? SpatialAuthority;
+        internal FiniteWalkAuthority.MetricSpatialTransfer? SpatialPreparation;
         public int TargetRootSlot {get;}
         internal TransferPreparation(NewMobileRuntimeRegistry source,NewMobileRuntimeHandle handle,NewMobileRuntimeRegistry target,int slot)
         {Source=source;Handle=handle;Target=target;TargetRootSlot=slot;}
@@ -44,6 +47,7 @@ public sealed partial class NewMobileRuntimeRegistry
         if(!ReferenceEquals(preparation.Source,this))throw new InvalidOperationException("Exact source registry required");
         lock(gate)
         {
+            if(preparation.SpatialPreparation is {} spatial)preparation.SpatialAuthority!.AbortMetricSpatialTransfer(spatial);
             // Identity, not an index/boolean, is the release authority. A stale
             // abort after retirement/disposal/reuse cannot release a newer token.
             if(outgoingTransfers.TryGetValue(preparation.Handle,out var outgoing)&&ReferenceEquals(outgoing,preparation))

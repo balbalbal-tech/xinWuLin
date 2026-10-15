@@ -20,22 +20,32 @@ public sealed partial class NewMobileRuntimeRegistry
     }
     private sealed partial class Player
     {
-        // Bounded owner-core view replacement only. No Registry/Host API calls
-        // this constructor and it does not migrate root or region membership.
-        private Player(Player previous)
+        // A staged wrapper owns no capability until CommitReplacement. Child
+        // references and bytes are shared, never copied or reconstructed.
+        internal Player(Player previous):this(previous,true){CommitReplacement(previous);}
+        internal Player(Player previous,bool prepareOnly)
         {
             previous.Live();
-            if(previous.ConnectionRegistration is not null)
-                throw new InvalidOperationException("NEW Player connection must be retired before detaching data");
             legacyIndex=previous.legacyIndex;Address=previous.Address;
             ownedSlot=previous.ownedSlot!;data=previous.data!;
-            previous.retired=true; // old child views lose authority before any handoff
-            previous.taskReadBridge=null; // never retain a previous scope callback
-            ownedSlot.Detach(previous);
-            dataLease=ownedSlot.Attach(this);
-            bytes=dataLease.Bytes(this);known=dataLease.Known(this);
-            // No constructors, checker reset, save-frame binding or known resets.
+            bytes=previous.bytes;known=previous.known;
+            dataLease=ownedSlot.PrepareReplacement(previous,this);
+        }
+        internal void ValidateReplacement(Player previous,bool requireUnbound)
+        {
+            previous.Live();
+            if(retired||ownedSlot is null||dataLease is null||!ReferenceEquals(ownedSlot,previous.ownedSlot)||
+               !ReferenceEquals(data,previous.data)||(requireUnbound&&previous.ConnectionRegistration is not null))
+                throw new InvalidOperationException("Exact source Player replacement required");
+            ownedSlot.ValidateReplacement(previous,this,dataLease);
+        }
+        internal void CommitReplacement(Player previous)
+        {
+            ValidateReplacement(previous,true);
+            ownedSlot!.Replace(previous,this,dataLease!);
+            previous.retired=true;previous.taskReadBridge=null;
+            // All old wrapper and child capabilities are now revoked. The new
+            // wrapper has no connection or task callback until Host binds it.
         }
     }
-
 }

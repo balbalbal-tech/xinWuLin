@@ -55,7 +55,7 @@ public sealed partial class FiniteWalkAuthority
   }
  }
  private WalkWorldSnapshot UnavailableNativeWorld()=>new(root.Identity+"/native-world-unavailable-in-metric-mode",revision,-1,-1,0,0,0,new uint?[512],new int?[512],new byte?[512],new byte?[512],new byte?[512],"NEW metric mode: native world/occupancy unavailable; use CaptureMetric and owned metric membership");
- private void RetireMetric(){metricLedger.Clear();metricCurrent=null;metricRouteToken=null;metricSpatial?.Revoke();}
+ private void RetireMetric(){CancelMetricSpatialTransfer();metricLedger.Clear();metricCurrent=null;metricCompletedCurrent=null;metricRouteToken=null;metricSpatial?.Revoke();}
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
@@ -132,7 +132,10 @@ public sealed partial class FiniteWalkAuthority
     state.Data.Action140.Value!=(plan.Proposed.Moving?1:0))throw new InvalidOperationException("Metric typed commit fence changed.");
   _=ValidateMetricPlan(plan);
   var terminal=plan.BecameIdle?new NewMobileMetricEvent("stopped",checked(metricEventIdentity+1),plan.Proposed.Position,plan.Proposed.Facing):null;
-  metric=plan.Proposed;if(!metric.Moving)metricRouteToken=null;metricMembers[heldRoot!]=metric.Position;metricWorldRevision++;
+  bool completedCurrent=metricCurrent is {} completed && !plan.Proposed.Moving &&
+   (completed.Kind==1 || plan.BecameIdle && metricRouteToken==completed.Token);
+  metric=plan.Proposed;if(completedCurrent)metricCompletedCurrent=metricCurrent;
+  if(!metric.Moving)metricRouteToken=null;metricMembers[heldRoot!]=metric.Position;metricWorldRevision++;
   if(terminal is not null){metricEventIdentity=terminal.Identity;metricEvents.Add(terminal);}
  }
  internal object MetricWorldLifetime=>metricMembers;
@@ -180,7 +183,7 @@ public sealed partial class FiniteWalkAuthority
    if(raw.OperandAt0x0c!=0 || raw.OperandAt0x10!=0x4d455452 || raw.OperandAt0x14!=1 ||
      !authority.metricLedger.Remove(id,out popped) || popped.Kind!=raw.KindAt0x00 || popped.InsertVersion>=s.Queue.MutationVersion)
     throw new InvalidOperationException("Actual pop has no matching metric metadata.");
-   if(authority.metricRepeated)authority.metricCurrent=popped;
+   if(authority.metricRepeated){authority.metricCurrent=popped;authority.metricCompletedCurrent=null;}
    authority.ValidateMetricLedger();
   }
   public bool TryEstablishWalk(WalkState s,object visit,Action<string> mark)

@@ -8,7 +8,7 @@ public sealed partial class NewMobileRuntimeRegistry
     // NPC pool and does not reproduce its allocation/free-list implementation.
     private sealed class AvatarNpcReservation(NewMobileRuntimeRegistry registry,int index)
     {
-        internal readonly NewMobileRuntimeRegistry Registry=registry;
+        internal NewMobileRuntimeRegistry Registry=registry;
         internal readonly int Index=index;
         internal Recovered_NpcFreshConstruction? Root;
         internal string? Identity;
@@ -70,6 +70,15 @@ public sealed partial class NewMobileRuntimeRegistry
             RequireGate();
             return Resolve(index) is null?null:members[index]!.Identity;
         }
+        internal void ValidateTransfer(AvatarNpcReservation reservation,NewMobileRuntimeRegistry source,NewMobileRuntimeRegistry target,Recovered_NpcFreshConstruction root)
+        {
+            Validate(reservation,source,root);
+            if(target.disposed||!ReferenceEquals(source.playerPoolState,target.playerPoolState)||!ReferenceEquals(target.playerPoolState?.AvatarNpcs,this))
+                throw new InvalidOperationException("Exact shared avatar transfer owner required");
+        }
+        // Only after ValidateTransfer under this uninterrupted shared gate.
+        internal void CommitValidatedTransfer(AvatarNpcReservation reservation,NewMobileRuntimeRegistry target)
+        {reservation.Registry=target;}
         internal void Release(AvatarNpcReservation reservation,NewMobileRuntimeRegistry registry,Recovered_NpcFreshConstruction? expectedRoot)
         {
             RequireExact(reservation,registry);

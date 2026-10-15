@@ -1,0 +1,87 @@
+using System.Reflection;
+using System.Collections;
+using Jianxia2.MobileMetric;
+using Jianxia2.Shared;
+using Jianxia2.MobileWorldRegions;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Server.GS.Lifecycle;
+using Jianxia2.Server.GS.MobileRegionSampling;
+int checks=0;
+void Check(bool value,string label){if(!value)throw new Exception(label);checks++;}
+void Reject(Action action,string label){try{action();}catch(Exception e)when(e is InvalidOperationException or ObjectDisposedException or TargetInvocationException){checks++;return;}throw new Exception(label);}
+object Field(object o,string name)=>o.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Public|BindingFlags.Instance)!.GetValue(o)!;
+var east=MetricNavigation.Load(args[0],MobileMapDefinition.Resolve(25,true));var west=MetricNavigation.Load(args[1],MobileMapDefinition.Resolve(8,true));
+byte[] mapList=Convert.FromBase64String("W0xpc3RdDQoxMDA9va3Ez8f4XMiq1t0NCjEwNT29rcTPx/hcyKrW3biuzvcNCg==");
+byte[] eastWor=Convert.FromBase64String("W01BSU5dDQpjb2xvcj0yNTUsMjU1LDI1NSwyNTUNCmV2ZW50Pciq1t0NCnJlY3Q9NzYsODUsMTA1LDEwMg0KdmVyc29uPTANCndpbmRzcGVlZD0wLjEwMDAwMCwwLjAyMDAwMCwwLjAwMDAwMA0KDQo=");
+byte[] westWor=Convert.FromBase64String("W01BSU5dDQpjb2xvcj0yNTUsMjU1LDI1NSwyNTUNCmV2ZW50PdW9trfXqrrNxr0NCnJlY3Q9ODUsODcsMTAxLDEwMQ0KdmVyc29uPTANCndpbmRzcGVlZD0wLjEwMDAwMCwwLjAwMDAwMCwwLjAwMDAwMA0KDQo=");
+byte[] deployment="[WorldList]\nWorld_105=1\nWorld_100=1\n"u8.ToArray(); // NEW finite deployment, not historic server state.
+using var set=New_MobileWorldRegionSet.Load(mapList,deployment,1,[1],[new(east,eastWor),new(west,westWor)]);
+var eastWorld=set.FindBySourceMapId(100)!;var westWorld=set.FindBySourceMapId(105)!;
+using var pool=new NewMobileRuntimeRegistry.SharedPlayerPool(2);using var a=pool.CreateRegistry(east,2);using var b=pool.CreateRegistry(west,2);
+NewMobileAdmissionInput Input(NewMobileRuntimeHandle old,MetricNavigation nav,MetricPoint point)
+{if(!MetricProjection.TryBusinessMirror(point,nav.Map,out var m))throw new Exception();return old.Input with {SelectionEpoch=old.Input.SelectionEpoch+1,XQ16=m.XQ16,YQ16=m.YQ16};}
+(NewMobileRuntimeHandle,object) Prepare(NewMobileRuntimeRegistry r,MetricNavigation nav,uint id)
+{
+ var p=new MetricPoint(nav.Map.SpawnX,nav.Map.SpawnZ);MetricProjection.TryBusinessMirror(p,nav.Map,out var m);
+ var h=r.PrepareMetric(new("a"+id,id.ToString(),1,"p"+id,1,77,100,m.XQ16,m.YQ16),p,new(1,0),1,new(77,100,31,100,12,100));
+ var lease=new object();r.BindPlayerConnection(h,lease,(int)id);r.Publish(h);return(h,lease);
+}
+var (ha,la)=Prepare(a,east,1);var (hb,lb)=Prepare(b,west,2);
+var clock=new Clock();var core=new KCoreServerShell(clock,new KSubWorldSet(Array.Empty<WorldLoop>()));core.Init();
+void Step(NewMobileRuntimeRegistry r,NewMobileRuntimeHandle h)
+{clock.ElapsedMilliseconds+=100;var accepted=core.Breathe();if(!accepted.Advanced)throw new Exception("clock");Check(r.ContinueMetric(h,AcceptedCoreFrame.From(accepted,clock.ElapsedMilliseconds)).Heartbeat.FullHeartbeatCompleted,"actual heartbeat");}
+void WalkToIdle(NewMobileRuntimeRegistry r,NewMobileRuntimeHandle h,MetricNavigation nav,NewMobileRuntimeRegistry target,MetricNavigation targetNav)
+{
+ var old=r.CaptureMetric(h);var point=old.State.Position;MetricPoint? goal=null;
+ foreach(var d in new[]{new MetricPoint(1,0),new(-1,0),new(0,1),new(0,-1)}){var p=new MetricPoint(point.X+d.X,point.Z+d.Z);if(nav.ContainsSegment(point,p)){goal=p;break;}}
+ Check(goal.HasValue,"actual nav route available");var epoch=r.CaptureTransferReadiness(h).BindingEpoch.Value;
+ Check(r.EnqueueMetricWalk(h,epoch,goal!.Value).Accepted,"actual walk enqueue");
+ var arrival=new MetricPoint(targetNav.Map.SpawnX,targetNav.Map.SpawnZ);
+ Reject(()=>r.PrepareBoundedTransfer(h,target,Input(h,targetNav,arrival),arrival,new(1,0),epoch+1),"pending FIFO cannot transfer");
+ Step(r,h);if(r.CaptureMetric(h).State.Moving)Reject(()=>r.PrepareBoundedTransfer(h,target,Input(h,targetNav,arrival),arrival,new(1,0),epoch+1),"moving cannot transfer");
+ for(int i=0;i<32&&r.CaptureMetric(h).State.Moving;i++)Step(r,h);
+ Check(!r.CaptureMetric(h).State.Moving&&r.InspectMetricQueue(h).CurrentToken is not null,"natural walk completed with original current retained");
+}
+(NewMobileRuntimeHandle,object) Transfer(NewMobileRuntimeRegistry src,NewMobileRuntimeHandle h,object lease,NewMobileRuntimeRegistry dst,MetricNavigation nav)
+{
+ var sourceWorld=ReferenceEquals(src,a)?eastWorld:westWorld;var targetWorld=ReferenceEquals(dst,a)?eastWorld:westWorld;
+ var reader=src.CreateSourcePointReader(h,sourceWorld);var priorPoint=reader.Capture();
+ var priorMetric=src.CaptureMetric(h).State;var attributes=src.Capture(h).Root.Attributes.OrderBy(x=>x.Key).ToArray();
+ var before=src.Inspect(h);var backing=src.InspectPlayerBacking(h);var data=Field(backing.PlayerLifetime,"data");var bytes=Field(backing.PlayerLifetime,"bytes");
+ var children=new[]{"TaskStorage","LocalEvents","SaveEventNode","MissionCells","EventSwitches"}.Select(x=>Field(data,x)).ToArray();
+ var mission=src.BindPlayerTaskMissionMapping(h);var mi=src.InspectPlayerMissionMapping(h);var ready=src.CaptureTransferReadiness(h);
+ var npcIndex=src.ReadPlayer32(h,backing.PlayerAddress+0x178);var npcAddress=src.ReadPlayer64(h,backing.PlayerAddress+0x180);
+ var arrival=new MetricPoint(nav.Map.SpawnX,nav.Map.SpawnZ);uint speed=ready.BindingEpoch.Value+1;
+ using(var aborted=src.PrepareBoundedTransfer(h,dst,Input(h,nav,arrival),arrival,new(1,0),speed))
+ {src.ValidateBoundedTransfer(aborted);Check(src.IsPlayerConnectionCurrent(h,lease,(int)uint.Parse(h.Input.CharacterId)),"prepare retains source lease");Reject(()=>src.CommitBoundedTransfer(aborted),"bound connection prevents commit");}
+ Check(src.IsLive(h)&&src.CaptureTransferReadiness(h).BindingLifetime==ready.BindingLifetime,"abort preserves actual source binding");
+ using var prepared=src.PrepareBoundedTransfer(h,dst,Input(h,nav,arrival),arrival,new(1,0),speed);src.ValidateBoundedTransfer(prepared);
+ src.UnbindPlayerConnection(h,lease);var next=src.CommitBoundedTransfer(prepared);
+ Check(!src.IsLive(h)&&!dst.IsLive(next),"source revoked and target unpublished");
+ var after=dst.Inspect(next);var current=dst.InspectPlayerBacking(next);
+ Check(ReferenceEquals(before.RootLifetime,after.RootLifetime)&&ReferenceEquals(before.FifoLifetime,after.FifoLifetime),"same NPC and FIFO");
+ Check(next.SourceId==h.SourceId&&current.PlayerAddress==backing.PlayerAddress&&current.PlayerPoolIndex==backing.PlayerPoolIndex&&current.NpcPoolIndex==backing.NpcPoolIndex,"persistent P and NPC identity");
+ Check(!ReferenceEquals(current.PlayerLifetime,backing.PlayerLifetime)&&ReferenceEquals(Field(current.PlayerLifetime,"data"),data)&&ReferenceEquals(Field(current.PlayerLifetime,"bytes"),bytes),"new lease wrapper over same data");
+ var nextChildren=new[]{"TaskStorage","LocalEvents","SaveEventNode","MissionCells","EventSwitches"}.Select(x=>Field(data,x)).ToArray();
+ Check(children.Zip(nextChildren).All(x=>ReferenceEquals(x.First,x.Second)),"actual Player children persist");
+ Check(dst.ReadPlayer32(next,current.PlayerAddress+0x178)==npcIndex&&dst.ReadPlayer64(next,current.PlayerAddress+0x180)==npcAddress,"P NPC fields unchanged");
+ Reject(()=>mission.Map74401a(mi.MappingAddress,0,0),"old mission view revoked");
+ Reject(()=>src.Inspect(h),"old handle cannot traverse same entity");Reject(()=>src.Retire(h),"old handle cannot destroy target");
+ var newLease=new object();dst.BindPlayerConnection(next,newLease,(int)uint.Parse(h.Input.CharacterId));dst.Publish(next);prepared.Dispose();
+ var now=dst.CaptureTransferReadiness(next);
+ Check(!ReferenceEquals(now.BindingLifetime,ready.BindingLifetime)&&now.BindingEpoch.Value==speed,"new actual map binding and speed epoch");
+ Check(now.SourceCurrent.Equals(ready.SourceCurrent)&&now.SourceSuccessful.Equals(ready.SourceSuccessful)&&now.SourceFifo.MutationVersion==ready.SourceFifo.MutationVersion,"raw C/S/FIFO untouched");
+ Check(dst.CaptureMetric(next).State.Position==arrival&&dst.CaptureMetric(next).State.Lifetime.SelectionEpoch==(ulong)next.Input.SelectionEpoch,"target map state current");
+ Check(((IDictionary)Field(ready.BindingLifetime!,"Members")).Count==0,"old map membership removed");
+ Reject(()=>reader.Capture(),"old actual source-point reader revoked");
+ var newPoint=dst.CreateSourcePointReader(next,targetWorld).Capture();
+ Check(newPoint.Metric.State.Position==arrival&&ReferenceEquals(newPoint.ComputedPoint.Location.World,targetWorld),"new actual source-point reader belongs to target world");
+ Check(attributes.SequenceEqual(dst.Capture(next).Root.Attributes.OrderBy(x=>x.Key)),"all original attributes including A99 preserved");
+ Check(dst.CaptureMetric(next).State.LastAcceptedFrame==priorMetric.LastAcceptedFrame&&dst.CaptureMetric(next).State.LastCommandSequence==priorMetric.LastCommandSequence,"frame and command replay fences retained");
+ Check(dst.IsLive(next),"postcommit old plan abort cannot revoke destination");return(next,newLease);
+}
+WalkToIdle(a,ha,east,b,west);(ha,la)=Transfer(a,ha,la,b,west);(hb,lb)=Transfer(b,hb,lb,a,east);
+WalkToIdle(b,ha,west,a,east);(ha,la)=Transfer(b,ha,la,a,east);(hb,lb)=Transfer(a,hb,lb,b,west);
+Check(a.IsLive(ha)&&b.IsLive(hb),"both players survive actual two-map round trips");
+Console.WriteLine($"PASS {checks} actual bounded two-avatar transfer checks; NEW network relocation, native gameplay events deferred");
+sealed class Clock:IFrameClock{public long ElapsedMilliseconds{get;set;}public long WallClockSeconds=>0;}

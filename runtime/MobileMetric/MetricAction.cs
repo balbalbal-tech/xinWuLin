@@ -27,6 +27,16 @@ public sealed class MetricState
     internal MetricRoute? Route { get; }
     internal MetricState(MetricLifetime lifetime,ulong revision,ulong frame,ulong command,MetricPoint position,MetricFacing facing,MetricRoute? route,int index)
     { Lifetime=lifetime; Revision=revision; LastAcceptedFrame=frame; LastCommandSequence=command; Position=position; Facing=facing; Route=route; WaypointIndex=index; }
+    // Pure NEW destination state construction, never permission to transfer a root.
+    // Preserve replay fences; map-specific route is required to be absent.
+    public static MetricState RelocateIdle(MetricState source,MetricLifetime lifetime,MetricPoint position,MetricFacing facing,MetricNavigation navigation)
+    {
+        ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(navigation);
+        if(source.Moving || !lifetime.IsValid || lifetime.Character!=source.Lifetime.Character || lifetime.Generation!=source.Lifetime.Generation ||
+           lifetime.SelectionEpoch<=source.Lifetime.SelectionEpoch || !position.IsValid || !facing.IsValid || !navigation.Contains(position))
+            throw new InvalidOperationException("invalid_idle_metric_relocation");
+        return new(lifetime,checked(source.Revision+1),source.LastAcceptedFrame,source.LastCommandSequence,position,facing,null,0);
+    }
     public static MetricState Initial(MetricLifetime lifetime,MetricPoint position,MetricFacing facing,MetricNavigation navigation)
     {
         ArgumentNullException.ThrowIfNull(navigation);

@@ -36,10 +36,10 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
             Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
     }
-    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,AvatarNpcReservation? npcReservation,Region region,FiniteWalkAuthority authority,ulong token)
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,AvatarNpcReservation? npcReservation,Region region,FiniteWalkAuthority authority,ulong token,NpcEntity? retainedEntity=null,object? fifoIdentityToken=null)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
-        internal readonly NpcEntity Entity=new(handle,root,npcPoolIndex,authority,token);
+        internal readonly NpcEntity Entity=retainedEntity??new(handle,root,npcPoolIndex,authority,token);
         internal Recovered_NpcFreshConstruction Root=>Entity.Root;
         internal readonly Player Player=player;
         internal readonly int PlayerPoolIndex=playerPoolIndex;
@@ -50,7 +50,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal readonly Region Region=region;
         internal FiniteWalkAuthority Authority=>Entity.Authority;
         internal ulong Topology=>Entity.Address;
-        internal readonly object FifoIdentityToken=new();
+        internal readonly object FifoIdentityToken=fifoIdentityToken??new();
         internal bool Published,Frozen;
         internal long LastFrame;
     }
