@@ -5,7 +5,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 public sealed partial class NewMobileRuntimeRegistry
 {
     // NEW opaque-address namespace, independent of source ID, peer ID and GUID.
-    // One lazy allocation per actual metric Player; addresses are never recycled.
+    // Persistent per-owned-slot address. Each admission still receives a new wrapper.
     private static long nextPlayerAddress=0x1000000000000000;
     public const int NewPlayerRepresentedExtent=0x92e90; // inspected native array stride
     private static ulong AllocatePlayerAddress()
@@ -25,15 +25,18 @@ public sealed partial class NewMobileRuntimeRegistry
         private readonly byte[]? bytes;
         private readonly BitArray? known; // one bit/byte, never one object/byte
         private bool retired;
+        private readonly OwnedPlayerSlot? ownedSlot;
         private int knownByteCount;
         internal readonly ulong Address;
         internal object? ConnectionRegistration;
-        internal Player(int index,bool canonical)
+        internal Player(int index,bool canonical,OwnedPlayerSlot? slot=null)
         {
             legacyIndex=index;
             if(!canonical)return; // legacy idle projection has no new raw interface
-            Address=AllocatePlayerAddress();
-            bytes=new byte[NewPlayerRepresentedExtent];known=new BitArray(bytes.Length);
+            ownedSlot=slot??throw new InvalidOperationException("NEW actual owned Player slot required");
+            Address=slot.Address;bytes=slot.Bytes;known=slot.Known;slot.Claim(this);
+            try
+            {
             ConstructMissionStorage();
             ConstructCheckerStorage();
             ConstructLocalQueueStorage();
@@ -44,6 +47,8 @@ public sealed partial class NewMobileRuntimeRegistry
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));
             // Existing explicit metric-profile observations now share this store.
             foreach(int offset in new[]{0x6008,0x6010,0x8720c,0x8721c,0x5b20,0x5b24})Put32(offset,0);
+            }
+            catch{RetireCanonical();throw;}
         }
         internal int Index=>bytes is null?legacyIndex:unchecked((int)Read(0x0c,4));
         internal int Active=>bytes is null?1:Index;
@@ -55,7 +60,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal uint Control5B24=>bytes is null?0:checked((uint)Read(0x5b24,4));
         internal readonly byte Companion=255;
         private void Live()
-        {if(bytes is null||known is null||retired)throw new InvalidOperationException("NEW metric Player backing is unavailable or retired.");}
+        {if(bytes is null||known is null||retired||!ReferenceEquals(ownedSlot?.Owner,this))throw new InvalidOperationException("NEW metric Player backing is unavailable or retired.");}
         private void Range(int offset,int width)
         {Live();if(offset<0||width<1||offset>NewPlayerRepresentedExtent-width)throw new ArgumentOutOfRangeException(nameof(offset));}
         private void Mark(int offset,int width,bool value)
@@ -100,10 +105,11 @@ public sealed partial class NewMobileRuntimeRegistry
         internal void RetireCanonical()
         {
             if(bytes is null||retired)return;
-            RetireTaskStorage();
-            RetireMissionStorage();
-            RetireLocalQueueStorage();
-            ConnectionRegistration=null;retired=true;known!.SetAll(false);knownByteCount=0;Array.Clear(bytes);
+            retired=true;ConnectionRegistration=null; // revoke wrapper before any child cleanup
+            try {RetireMissionStorage();}
+            finally {try {RetireTaskStorage();}
+                finally {try {RetireLocalQueueStorage();}
+                    finally {knownByteCount=0;ownedSlot!.Release(this);}}}
         }
     }
     private Entry ResolvePlayerBacking(NewMobileRuntimeHandle handle,bool published=false)

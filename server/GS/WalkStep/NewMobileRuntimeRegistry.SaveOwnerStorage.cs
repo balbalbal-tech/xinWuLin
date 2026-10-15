@@ -25,11 +25,11 @@ public sealed partial class NewMobileRuntimeRegistry
             // Opaque NEW alias for the actual Host Core frame provider, not a
             // native/global allocation, queue, or default-filled memory source.
             private const ulong CoreAlias=0x7f00000000000000;
-            public ulong Read64(ulong address)=>address==Recovered_PlayerPreCheckerCallbacks.GlobalVariableGot
-                ?CoreAlias:owner.ReadAbsolute(address,8);
-            public uint Read32(ulong address)=>address==CoreAlias+0x1c
+            public ulong Read64(ulong address){owner.Live();return address==Recovered_PlayerPreCheckerCallbacks.GlobalVariableGot
+                ?CoreAlias:owner.ReadAbsolute(address,8);}
+            public uint Read32(ulong address){owner.Live();return address==CoreAlias+0x1c
                 ?(freshFrame??throw new InvalidOperationException("NEW current Core frame unavailable."))()
-                :checked((uint)owner.ReadAbsolute(address,4));
+                :checked((uint)owner.ReadAbsolute(address,4));}
             private int Offset(ulong address,int width)
             {
                 if(address<owner.Address||address>checked(owner.Address+(ulong)NewPlayerRepresentedExtent-(ulong)width))

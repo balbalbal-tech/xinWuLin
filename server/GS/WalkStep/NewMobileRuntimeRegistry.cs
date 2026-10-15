@@ -52,7 +52,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     public NewMobileRuntimeRegistry(int capacity=1)
     {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];rootSlots=new Recovered_NpcFreshConstruction?[2];roots=new Entry?[2];slotGenerations=new long[2];Mode=NewMobileAdmissionMode.IdleV1;}
     public NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode=NewMobileAdmissionMode.MetricV1,int capacity=1,Func<uint>? readSaveOwnerFrame=null)
-    {if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)throw new ArgumentOutOfRangeException(nameof(capacity),"NEW two-slot admission is opt-in repeated-profile only.");if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));this.readSaveOwnerFrame=readSaveOwnerFrame;players=new Player?[capacity+1];rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;}
+    {if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)throw new ArgumentOutOfRangeException(nameof(capacity),"NEW two-slot admission is opt-in repeated-profile only.");if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));this.readSaveOwnerFrame=readSaveOwnerFrame;players=new Player?[capacity+1];rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;InitializeOwnedPlayerPool(capacity);}
     public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
     {
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
@@ -70,16 +70,20 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         lock(gate)
         {
             ObjectDisposedException.ThrowIf(disposed,this);
-            int slot=0;
-            for(int candidate=1;candidate<roots.Length;candidate++)
-                if(roots[candidate] is null&&rootSlots[candidate] is null&&players[PlayerSlotFor(candidate)] is null){slot=candidate;break;}
+            int slot=IsMetric?ownedPlayerPool!.Acquire(out _):1;
             if(slot==0)throw new InvalidOperationException("Bounded runtime slots are reserved or live.");
+            Player? preparedPlayer=null;
+            try
+            {
+            if(roots[slot] is not null||rootSlots[slot] is not null||players[PlayerSlotFor(slot)] is not null)
+                throw new InvalidOperationException("Bounded runtime slots are reserved or live.");
             int playerSlot=PlayerSlotFor(slot);
             long nextGeneration=checked(slotGenerations[slot]+1);
             long serial=Interlocked.Increment(ref nextIdentity);
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
             var handle=new NewMobileRuntimeHandle(this,input,slot,nextGeneration,checked((uint)serial));
-            var player=new Player(playerSlot,IsMetric);
+            var player=new Player(playerSlot,IsMetric,IsMetric?ownedPlayerSlots![slot]:null);
+            preparedPlayer=player;
             try
             {
                 if(IsMetric)
@@ -88,7 +92,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                     player.BindCheckerOwnerForNewAdmission();
                 }
             }
-            catch {player.RetireCanonical();throw;} // NEW failed unpublished allocation cleanup, no slot was reserved.
+            catch {player.RetireCanonical();throw;} // NEW failed unpublished wrapper cleanup; outer catch releases membership.
             int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
             int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
             int cx=(x-originX)/32,cy=(y-originY)/32;
@@ -120,6 +124,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 return handle;
             }
             catch {player.RetireCanonical();rootSlots[slot]=null;players[playerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
+            }
+            catch {if(IsMetric)try {preparedPlayer?.RetireCanonical();}finally {ownedPlayerPool!.Release(slot);}throw;}
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
@@ -197,6 +203,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
             e.Authority.InvalidateHeldRegistration(); // invalidate BEFORE unlink/reuse/dispose
             roots[handle.Slot]=null;rootSlots[handle.Slot]=null;players[playerSlot]=null;
+            if(IsMetric&&!ownedPlayerPool!.Release(playerSlot))throw new InvalidOperationException("NEW Player membership missing at retirement");
             e.Authority.DisposeHeldRoot();
         }
     }

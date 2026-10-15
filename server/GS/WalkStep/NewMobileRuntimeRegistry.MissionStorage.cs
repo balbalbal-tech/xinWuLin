@@ -9,7 +9,7 @@ public sealed partial class NewMobileRuntimeRegistry
     {
         private const int MissionMappingOffset=0x3a8+0x68;
         private int[]? missionCells;
-        // NEW opaque heap mapping in this never-reused Player address reservation.
+        // NEW per-wrapper heap mapping in this persistent owned-slot address reservation.
         // It is not native allocation, part of the Player extent or a saved pointer.
         private ulong MissionCellsAddress=>checked(Address+0xf0000);
         private ulong MissionMappingAddress=>checked(Address+MissionMappingOffset);
@@ -67,9 +67,15 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             if(missionCells is null)return;
             Array.Clear(missionCells);missionCells=null;
-            // 743d86 owned-array deletion and five stores, before Player revocation.
-            Put64(MissionMappingOffset,0);Put32(MissionMappingOffset+12,0);Put32(MissionMappingOffset+16,0);
-            Put32(MissionMappingOffset+8,0);Put32(MissionMappingOffset+20,0);
+            // NEW cleanup after wrapper revocation. This private path cannot read or
+            // revive a retired wrapper, and must still own the exact storage slot.
+            if(!retired||!ReferenceEquals(ownedSlot?.Owner,this))
+                throw new InvalidOperationException("mission_retirement_owner_mismatch");
+            // Preserve 743d86 pointer/columns/rows/count/tail store order. The
+            // enclosing retirement clears all known permissions and releases slot.
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt64LittleEndian(bytes!.AsSpan(MissionMappingOffset,8),0);
+            foreach(int offset in new[]{12,16,8,20})
+                System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(MissionMappingOffset+offset,4),0);
         }
     }
     private sealed class PlayerTaskMissions(NewMobileRuntimeRegistry registry,NewMobileRuntimeHandle handle):IExternal_PlayerTaskMissions
