@@ -331,7 +331,18 @@ public sealed partial class BusinessServer
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
-        if(_mobileOptions?.EnableNpcDialogueTest==true && packet.Opcode is 240 or 241)return HandleMobileNpcDialogue(peer,packet);
+        if(packet.Opcode is 240 or 241)
+        {
+            if(_mobileOptions?.EnableNpcDialogueTest==true)return HandleMobileNpcDialogue(peer,packet);
+            if(!peer.IsClosing)
+            {
+                try { Console.WriteLine("NPC RPC request rejected: server test adapter is disabled. Use the bounded equipment cross-map server with --mobile-npc-dialogue-test true (Windows JSON MobileNpcDialogueTest=true). Client configuration alone does not enable the server."); }
+                catch(IOException) { } // Console failure must not replace the original close policy.
+                catch(ObjectDisposedException) { }
+            }
+            peer.Close(MobileCloseReason.ProtocolInvalid);
+            return true;
+        }
         if(MobileEquipmentPreviewEnabled && packet.Opcode is 98 or 100)return HandleMobileEquipmentPreview(peer,packet);
         if(packet.Opcode==3)
         {
