@@ -2,8 +2,19 @@ using Jianxia2.MobileWorldProtocol;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
-public enum NativeLoginPhase { Created, AwaitingLogin, ChoosingCharacter, AwaitingCharacter, CharacterAccepted, Failed, Retired }
+public enum NativeLoginPhase { Created, AwaitingLogin, AwaitingCharacterList, ChoosingCharacter, AwaitingCharacter, CharacterAccepted, Failed, Retired }
 public enum NativeLoginAction { RequestCharacterList, RequestRememberedCharacter, RetryAccountLogin, ShowLoginError, CharacterAccepted, ShowCharacterError }
+public sealed record NativeCharacterOption(uint PlayerId, string? Nickname, uint CharTypeId, uint CreateConfigId,
+    byte Career, byte Gender, long Experience, uint Level, uint VipLevel, long CreateTime,
+    long LastOnlineTime, string? EffectItems, uint LastMapId)
+{
+    public ObjGuid Guid => ObjGuid.Create(PlayerId, 11);
+}
+public sealed class NativeCharacterList
+{
+    internal NativeCharacterList(IReadOnlyList<NativeCharacterOption> options) { Options = options; }
+    public IReadOnlyList<NativeCharacterOption> Options { get; }
+}
 public sealed record NativeLoginDecision(NativeLoginAction Action, int Error, string? ErrorText, Packet? Command);
 
 /// <summary>
@@ -19,6 +30,7 @@ public sealed class New_NativeLoginOwner
     public long ConnectionGeneration { get; }
     public NativeLoginPhase Phase { get; private set; } = NativeLoginPhase.Created;
     public uint SelectedCharacter { get; private set; }
+    public NativeCharacterList? CharacterList { get; private set; }
     public byte[]? ReconnectToken => _reconnectToken?.ToArray();
 
     public New_NativeLoginOwner(long connectionGeneration, MmorpgLogin authorizedNativeSession, uint rememberedCharacter = 0)
@@ -65,17 +77,36 @@ public sealed class New_NativeLoginOwner
             Phase = NativeLoginPhase.AwaitingCharacter;
             return new(NativeLoginAction.RequestRememberedCharacter, 0, null, MobileWorldCodec.EncodeCharacterLogin(_rememberedCharacter));
         }
-        Phase = NativeLoginPhase.ChoosingCharacter;
+        Phase = NativeLoginPhase.AwaitingCharacterList;
         return new(NativeLoginAction.RequestCharacterList, 0, null, MobileWorldCodec.EncodeCharacterListRequest());
     }
 
-    public Packet ChooseCharacter(long generation, uint character)
+    public NativeCharacterList AcceptCharacterList(long generation, Packet packet)
+    {
+        if (generation != ConnectionGeneration || Phase is not (NativeLoginPhase.AwaitingCharacterList or NativeLoginPhase.ChoosingCharacter))
+            throw new InvalidOperationException("native_character_list_connection_or_phase");
+        var decoded = MobileWorldCodec.DecodeCharacterList(packet);
+        var options = decoded.Select(p => new NativeCharacterOption(p.PlayerId, p.Nickname, p.CharTypeId,
+            p.CreateConfigId, p.Career, p.Gender, p.Experience, p.Level, p.VipLevel, p.CreateTime,
+            p.LastOnlineTime, p.EffectItems, p.LastMapId)).ToArray();
+        if (options.Any(p => p.PlayerId == 0) || options.Select(p => p.PlayerId).Distinct().Count() != options.Length)
+            throw new ProtocolException("native_character_list_identity");
+        // Decode and validate completely before replacing the current view.
+        CharacterList = new NativeCharacterList(Array.AsReadOnly(options));
+        Phase = NativeLoginPhase.ChoosingCharacter;
+        return CharacterList;
+    }
+
+    public Packet ChooseCharacter(long generation, NativeCharacterList expectedList, NativeCharacterOption option)
     {
         Require(generation, NativeLoginPhase.ChoosingCharacter);
-        if (character == 0) throw new ArgumentOutOfRangeException(nameof(character));
-        // This request is not authorization; the server must still verify ownership.
-        var packet = MobileWorldCodec.EncodeCharacterLogin(character);
-        SelectedCharacter = character;
+        if (!ReferenceEquals(CharacterList, expectedList) || option is null ||
+            !expectedList.Options.Any(item => ReferenceEquals(item, option)))
+            throw new InvalidOperationException("native_character_option_stale");
+        // Original selection sends the UID from this list's Type11 GUID.
+        // This request is not authorization; the server still verifies ownership.
+        var packet = MobileWorldCodec.EncodeCharacterLogin(option.Guid.Uid);
+        SelectedCharacter = option.PlayerId;
         Phase = NativeLoginPhase.AwaitingCharacter;
         return packet;
     }
@@ -93,6 +124,7 @@ public sealed class New_NativeLoginOwner
         Phase = NativeLoginPhase.Retired;
         _reconnectToken = null;
         SelectedCharacter = 0;
+        CharacterList = null;
         // NEW per-connection isolation. Any authorized reconnect handoff must take
         // a defensive snapshot before retirement and create a new owner.
         if (_login.Token is { } token) Array.Clear(token);
