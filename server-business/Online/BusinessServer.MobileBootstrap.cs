@@ -50,6 +50,9 @@ public sealed partial class BusinessServer
     private uint _mobileNextSpeedEpoch;
     private NewMobileRuntimeRegistry? _mobileRegistry;
     internal NewMobileMetricHeartbeatResult? MobileLastMetricHeartbeatResult { get; private set; }
+    // Internal deterministic test seam only, default null. Runs inside the same
+    // Host gate after this Ready adds its subject, before receiver admission.
+    internal Action? AfterMobileReadySubjectAdmissionForTest { get; set; }
     private long _mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileSampleReads,_mobileLastSampleFrame;
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
@@ -211,17 +214,40 @@ public sealed partial class BusinessServer
             if(selected.Ready)return true; // NEW bounded duplicate-Ready policy: no republish/no cursor reset.
             int index=Enumerable.Range(1,1799).First(i=>!_peers.Values.Any(p=>p.MobileWorld?.ReceiverIndex==i));
             int receiverLink;
+            MobilePlayerSenderLease? readyLease=null;
             if(MobileMetricEnabled)
             {
-                var lease=selected.PlayerConnection??throw new InvalidOperationException("mobile_player_receiver_unregistered");
+                var lease=readyLease=selected.PlayerConnection??throw new InvalidOperationException("mobile_player_receiver_unregistered");
                 if(!TryValidateMobilePlayerSender(lease,out var receiverPeer,requireReady:false))return true;
                 if(!ReferenceEquals(receiverPeer,peer))throw new InvalidOperationException("mobile_player_receiver_identity");
                 receiverLink=lease.Link; // source-link domain, never narrow signed64 Peer.Id
             }
             else receiverLink=checked((int)peer.Id); // unchanged legacy idle/static profile
-            if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
-                throw new InvalidOperationException("mobile_receiver_attach_failed");
-            selected.ReceiverIndex=index;selected.Ready=true;
+            StableSourceSubject? addedHere=null;
+            try
+            {
+                if(MobileMetricEnabled)
+                {
+                    var subject=selected.Subject??throw new InvalidOperationException("mobile_ready_subject_missing");
+                    if(!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
+                    addedHere=subject; // Only this invocation's successful add is owned.
+                    AfterMobileReadySubjectAdmissionForTest?.Invoke();
+                    // Cancellation can begin without the Host gate. A valid owner
+                    // closing in this interval is not a source-invariant failure.
+                    if(!TryValidateMobilePlayerSender(readyLease!,out var readyPeer,requireReady:false))return true;
+                    if(!ReferenceEquals(readyPeer,peer))throw new InvalidOperationException("mobile_player_receiver_identity");
+                }
+                if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
+                    throw new InvalidOperationException("mobile_receiver_attach_failed");
+                selected.ReceiverIndex=index;selected.Ready=true; // Membership commit point.
+            }
+            finally
+            {
+                // Compensate only the NEW subject admission before commit. Do not
+                // rewind shared cursor/activation or remove a competing receiver.
+                // A post-commit send/close retains the normal retirement prefix.
+                if(addedHere is not null&&!selected.Ready)_mobileSampler!.TryRemoveSubject(addedHere);
+            }
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
@@ -308,7 +334,11 @@ public sealed partial class BusinessServer
                 });
                 if(MobileMetricEnabled)BeforeMobilePlayerPublishForTest?.Invoke(_mobileRegistry,runtime);
                 _mobileRegistry.Publish(runtime);
-                if(!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
+                // Metric selection reserves the real root/Player/lease now, but
+                // joins the sampler only at Ready. Residual region activation
+                // from a former receiver must not tick an unready replacement.
+                // Idle retains its existing admission behavior.
+                if(!MobileMetricEnabled&&!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
                 scope.Runtime=runtime;scope.Subject=subject;
             }
             catch {try {RetireMobilePlayerConnection(scope);}finally {_mobileRegistry.Retire(runtime);}throw;}

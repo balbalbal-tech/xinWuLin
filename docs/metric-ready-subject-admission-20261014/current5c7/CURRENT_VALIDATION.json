@@ -1,0 +1,72 @@
+{
+  "status": "CURRENT_DEPENDENCY_VALIDATED_AWAITING_FINAL_INDEPENDENT_REVIEW",
+  "commit": "5c7dae29cc89c404365377898685b583607a3adf",
+  "driverSession": 66760,
+  "driverExitCode": 0,
+  "runs": {
+    "Debug": {
+      "checks": 70,
+      "status": "PASS",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "result": {
+        "path": "results-current-MobileRepeatedProfile-Debug/RESULT.json",
+        "bytes": 994,
+        "sha256": "410e54a6dba3ec6903604ba2f60f3cbbc66f82209f5ca85bf188ca5d101d48c8",
+        "gitBlobSha1": "091a6d1a169d7f3892e7501f022289d5aea66f4a"
+      },
+      "buildLog": {
+        "path": "logs/current-MobileRepeatedProfile-Debug-build.log",
+        "bytes": 16694,
+        "sha256": "71f6fa47512dd84569f78b1ac098a90d6ef86bf58c833b0b9de4e1718550d195",
+        "gitBlobSha1": "2daa3f54687465fab9cba7b95ef1543673c262d9"
+      },
+      "runLog": {
+        "path": "logs/current-MobileRepeatedProfile-Debug-run.log",
+        "bytes": 30,
+        "sha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+        "gitBlobSha1": "48ecfad2f2721f3167c6e82a9100e9634f487432"
+      }
+    },
+    "Release": {
+      "checks": 70,
+      "status": "PASS",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "result": {
+        "path": "results-current-MobileRepeatedProfile-Release/RESULT.json",
+        "bytes": 994,
+        "sha256": "410e54a6dba3ec6903604ba2f60f3cbbc66f82209f5ca85bf188ca5d101d48c8",
+        "gitBlobSha1": "091a6d1a169d7f3892e7501f022289d5aea66f4a"
+      },
+      "buildLog": {
+        "path": "logs/current-MobileRepeatedProfile-Release-build.log",
+        "bytes": 9086,
+        "sha256": "953c731476080b86f8bd1fceaa61e257665ae277f3253d7658340451fc8450cc",
+        "gitBlobSha1": "192cbb000da1e92babac9188f987bd192ae255a6"
+      },
+      "runLog": {
+        "path": "logs/current-MobileRepeatedProfile-Release-run.log",
+        "bytes": 30,
+        "sha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+        "gitBlobSha1": "48ecfad2f2721f3167c6e82a9100e9634f487432"
+      }
+    }
+  },
+  "pdbCounts": {
+    "uniquePairs": 90,
+    "identicalCopies": 0,
+    "physicalPairs": 90,
+    "uniqueDocuments": 646
+  },
+  "facadeDocument": {
+    "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+    "bytes": 36396,
+    "sha256": "4d4f3521021e7554857e0d88c2d9c4644da0f58d0981ec9adae1a82e76b809ab",
+    "gitSha1": "6c326de5d0e761364d9676570e4478187d93e0fe",
+    "generated": false,
+    "checksumAlgorithm": "SHA256"
+  },
+  "otherFiveSuites": "No rerun: explicit Compile and physical PDB closure do not contain changed document; all source bytes in their closure unchanged. Historical Debug/Release and directed negative evidence retained.",
+  "sdkRunning": false
+}

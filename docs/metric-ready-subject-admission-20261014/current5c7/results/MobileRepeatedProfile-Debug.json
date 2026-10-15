@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": 70,
+  "trace": [
+    {
+      "phase": "replace",
+      "display": {
+        "X": 75.53822,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "authority": {
+        "X": 75.31600189208984,
+        "Z": 78.80059814453125,
+        "IsValid": true
+      }
+    },
+    {
+      "phase": "local49",
+      "display": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "authority": {
+        "X": 75.31600189208984,
+        "Z": 78.80059814453125,
+        "IsValid": true
+      }
+    },
+    {
+      "phase": "natural49-final-cmd1-dispatched",
+      "display": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "authority": {
+        "X": 75.53822411431207,
+        "Z": 78.80059814453125,
+        "IsValid": true
+      },
+      "residualDistance": 1.7777777777777715,
+      "acceptedFrame": 7
+    }
+  ],
+  "scope": "actual Host TCP facade; display-authority drift recorded, not asserted zero; no Godot renderer claim"
+}

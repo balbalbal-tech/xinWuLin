@@ -1,0 +1,22 @@
+PASS actual TCP route 0 frames=19 assertions=252
+PASS actual TCP route 1 frames=18 assertions=491
+PASS actual TCP route 2 frames=19 assertions=741
+PASS actual TCP route 3 frames=4 assertions=807
+PASS actual TCP route 4 frames=1 assertions=840
+PASS actual TCP route 5 frames=1 assertions=872
+PASS actual TCP route 6 frames=2 assertions=916
+PASS durable reopen exact canonical resources assertions=920
+PROGRESS accepted durable metric frame 1000
+PROGRESS accepted durable metric frame 2000
+PROGRESS accepted durable metric frame 3000
+PROGRESS accepted durable metric frame 4000
+PROGRESS accepted durable metric frame 5000
+PROGRESS accepted durable metric frame 6000
+PROGRESS accepted durable metric frame 7000
+PROGRESS accepted durable metric frame 8000
+PROGRESS accepted durable metric frame 9000
+PROGRESS accepted durable metric frame 10000
+PASS HP73 restore source Breathe durable frames1..10800 assertions=65726
+PASS action and maintenance save failure retained stages freeze no49 assertions=65924
+PASS trusted registry corner/FIFO diagnostics plus authenticated invalid scope inputs assertions=66576
+{"status":"PASS","assertions":66577,"groups":11}

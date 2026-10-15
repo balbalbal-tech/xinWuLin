@@ -1,0 +1,10 @@
+{
+  "candidate": "mobile-ready-subject-admission-candidate",
+  "publishFiles": 71,
+  "publishManifestSha256": "b4cbd5f58d5281542619b77d590e06c5a428a5b699c666dda6cfd314084855ca",
+  "retainedFiles": 6331,
+  "retainedManifestSha256": "a785e5e2a3383ad447cd5e60d12b34eeb64dbe42f9b2fa7a880340291b8f8980",
+  "allHistoricalPublishAndRetainedPinsRechecked": true,
+  "historicalSourceChanged": false,
+  "historicalReportCorrection": "The prior report generalized client-only exclusion too broadly. MobileRepeatedProfile directly compiles the facade through client/Networking/**/*.cs; its historical runs used the previous facade. This current appendix supplies both reruns against official5c7; the other five test closures genuinely exclude that file."
+}

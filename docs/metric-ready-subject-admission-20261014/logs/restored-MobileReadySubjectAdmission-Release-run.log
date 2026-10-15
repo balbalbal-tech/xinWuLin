@@ -1,0 +1,10 @@
+RESIDUAL audience=GodotSingleHeroMetricAdmission baseline=False beats=0 saves=0 root=0->0 activation=0
+PASS actual residual activation and Ready admission GodotSingleHeroMetricAdmission assertions=21
+RESIDUAL audience=GodotSingleHeroRepeatedAdmission baseline=False beats=0 saves=0 root=0->0 activation=0
+PASS actual residual activation and Ready admission GodotSingleHeroRepeatedAdmission assertions=42
+PASS exact Ready rollback observed before independent Run cleanup assertions=53
+PASS actual Ready subject capacity refusal preserves prior membership assertions=61
+PASS actual Ready receiver-conflict exact rollback assertions=73
+PASS actual Ready stop exact rollback assertions=84
+PASS actual Ready hook-failure exact rollback assertions=93
+RESULT 93 assertions, 7 groups, PASS

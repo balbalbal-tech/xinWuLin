@@ -1,0 +1,35 @@
+{
+  "note": "Reuses existing retained complete static-function evidence. No new ELF scan/extraction or target execution. Native source alignment is not a full Ready implementation.",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "priorStudy": "aoi-entry-exit-source-study/GS_FUNCTIONS.json",
+  "functions": [
+    {
+      "start": "0x6ce6a4",
+      "endExclusive": "0x6ceffb",
+      "bytes": 2391,
+      "instructions": 594,
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b"
+    },
+    {
+      "start": "0x6d0e58",
+      "endExclusive": "0x6d0ee3",
+      "bytes": 139,
+      "instructions": 36,
+      "sha256": "c086b5e7c9ffa8f25fc7fbdd047f9c00eb047caee28acf14c2864cc608259256"
+    },
+    {
+      "start": "0x6dd9c4",
+      "endExclusive": "0x6ddb00",
+      "bytes": 316,
+      "instructions": 88,
+      "sha256": "fc4636d85987b339d139d536007c59c498b4ca457d46e6695a2ba1995e60901f"
+    },
+    {
+      "start": "0x6745d6",
+      "endExclusive": "0x674c46",
+      "bytes": 1648,
+      "instructions": 382,
+      "sha256": "2e92e7e4aaba80ff63a5f749d30309f804e2f4de60ca548fbaa5d0dbc14e3177"
+    }
+  ]
+}

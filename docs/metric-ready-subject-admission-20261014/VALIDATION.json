@@ -1,0 +1,147 @@
+{
+  "status": "AUTHOR_VALIDATED_AWAITING_FINAL_INDEPENDENT_REVIEW",
+  "baseline": {
+    "status": "BASELINE_PROVED",
+    "checks": 26,
+    "observations": [
+      {
+        "audience": 3,
+        "baseline": true,
+        "beatDelta": 18,
+        "saveDelta": 18,
+        "rootRevisionBefore": 0,
+        "rootRevisionAfter": 72,
+        "activation": 0,
+        "subjects": 2,
+        "cursor": 3
+      },
+      {
+        "audience": 4,
+        "baseline": true,
+        "beatDelta": 18,
+        "saveDelta": 18,
+        "rootRevisionBefore": 0,
+        "rootRevisionAfter": 72,
+        "activation": 0,
+        "subjects": 2,
+        "cursor": 3
+      }
+    ]
+  },
+  "newFinal": {
+    "Debug": {
+      "status": "PASS",
+      "checks": 93,
+      "groups": [
+        "actual residual activation and Ready admission GodotSingleHeroMetricAdmission",
+        "actual residual activation and Ready admission GodotSingleHeroRepeatedAdmission",
+        "exact Ready rollback observed before independent Run cleanup",
+        "actual Ready subject capacity refusal preserves prior membership",
+        "actual Ready receiver-conflict exact rollback",
+        "actual Ready stop exact rollback",
+        "actual Ready hook-failure exact rollback"
+      ],
+      "observations": [
+        {
+          "audience": 3,
+          "baseline": false,
+          "beatDelta": 0,
+          "saveDelta": 0,
+          "rootRevisionBefore": 0,
+          "rootRevisionAfter": 0,
+          "activation": 0,
+          "subjects": 1,
+          "cursor": 1
+        },
+        {
+          "audience": 4,
+          "baseline": false,
+          "beatDelta": 0,
+          "saveDelta": 0,
+          "rootRevisionBefore": 0,
+          "rootRevisionAfter": 0,
+          "activation": 0,
+          "subjects": 1,
+          "cursor": 1
+        }
+      ],
+      "scope": "NEW Metric subject admission at actual45; unchanged canonical preparation, source cursor/activation and existing packet profile"
+    },
+    "Release": {
+      "status": "PASS",
+      "checks": 93,
+      "groups": [
+        "actual residual activation and Ready admission GodotSingleHeroMetricAdmission",
+        "actual residual activation and Ready admission GodotSingleHeroRepeatedAdmission",
+        "exact Ready rollback observed before independent Run cleanup",
+        "actual Ready subject capacity refusal preserves prior membership",
+        "actual Ready receiver-conflict exact rollback",
+        "actual Ready stop exact rollback",
+        "actual Ready hook-failure exact rollback"
+      ],
+      "observations": [
+        {
+          "audience": 3,
+          "baseline": false,
+          "beatDelta": 0,
+          "saveDelta": 0,
+          "rootRevisionBefore": 0,
+          "rootRevisionAfter": 0,
+          "activation": 0,
+          "subjects": 1,
+          "cursor": 1
+        },
+        {
+          "audience": 4,
+          "baseline": false,
+          "beatDelta": 0,
+          "saveDelta": 0,
+          "rootRevisionBefore": 0,
+          "rootRevisionAfter": 0,
+          "activation": 0,
+          "subjects": 1,
+          "cursor": 1
+        }
+      ],
+      "scope": "NEW Metric subject admission at actual45; unchanged canonical preparation, source cursor/activation and existing packet profile"
+    }
+  },
+  "regressions": {
+    "MobilePlayerBacking": {
+      "Debug": 221,
+      "Release": 221,
+      "groups": 4
+    },
+    "MobileRuntimeAdmission": {
+      "Debug": 87182,
+      "Release": 87182,
+      "groups": 10
+    },
+    "MobileMetricTransaction": {
+      "Debug": 66577,
+      "Release": 66577,
+      "groups": 11
+    },
+    "MobileRepeatedProfile": {
+      "Debug": 70,
+      "Release": 70
+    },
+    "MobileAttributeAdmissionServer": {
+      "Debug": 33,
+      "Release": 33,
+      "failed": 0
+    }
+  },
+  "positiveBuildRunCombinations": 12,
+  "restoredBuildRunCombinations": 4,
+  "negativeControls": 3,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "driverSessions": {
+    "initial": 63436,
+    "positive": 76933,
+    "negative": 38169,
+    "restored": 19682
+  },
+  "sdkRunning": false
+}

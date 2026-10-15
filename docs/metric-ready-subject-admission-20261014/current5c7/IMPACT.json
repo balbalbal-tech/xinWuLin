@@ -1,0 +1,176 @@
+{
+  "note": "Historical physical PDB document closure plus explicit project compile inputs. Only MobileRepeatedProfile compiled the changed facade. Host production and other five test entry assemblies do not compile it; their closure bytes are unchanged and historical executions are reused.",
+  "historicalPdbClosureSha256": "eee5ae34a5a54a5a6a23ca7d97042d52bbbe74801ad9b4b7a66d8fbaa080447b",
+  "changedSource": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+  "projects": [
+    {
+      "project": "MobileReadySubjectAdmission",
+      "projectInput": {
+        "path": "tests/MobileReadySubjectAdmission/MobileReadySubjectAdmission.csproj",
+        "bytes": 838,
+        "sha256": "37fb230c1d8f5a1e6c4afbea95e7101d8cd92726680ce6c935c5c2305ad234e0",
+        "gitBlobSha1": "338ed275d6198c00029465604d44b51d5996f629"
+      },
+      "explicitCompile": [
+        {
+          "Include": "../MobileMetricTransaction/Harness.cs",
+          "Link": "ExistingHarness.cs"
+        },
+        {
+          "Include": "../../client/Networking/GameConnection.cs",
+          "Link": "ProductionClient/GameConnection.cs"
+        },
+        {
+          "Include": "../../client/Networking/ConnectionKeepalive.cs",
+          "Link": "ProductionClient/ConnectionKeepalive.cs"
+        }
+      ],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [],
+      "rerun": false
+    },
+    {
+      "project": "MobilePlayerBacking",
+      "projectInput": {
+        "path": "tests/MobilePlayerBacking/MobilePlayerBacking.csproj",
+        "bytes": 838,
+        "sha256": "37fb230c1d8f5a1e6c4afbea95e7101d8cd92726680ce6c935c5c2305ad234e0",
+        "gitBlobSha1": "338ed275d6198c00029465604d44b51d5996f629"
+      },
+      "explicitCompile": [
+        {
+          "Include": "../MobileMetricTransaction/Harness.cs",
+          "Link": "ExistingHarness.cs"
+        },
+        {
+          "Include": "../../client/Networking/GameConnection.cs",
+          "Link": "ProductionClient/GameConnection.cs"
+        },
+        {
+          "Include": "../../client/Networking/ConnectionKeepalive.cs",
+          "Link": "ProductionClient/ConnectionKeepalive.cs"
+        }
+      ],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [],
+      "rerun": false
+    },
+    {
+      "project": "MobileRuntimeAdmission",
+      "projectInput": {
+        "path": "tests/MobileRuntimeAdmission/MobileRuntimeAdmission.csproj",
+        "bytes": 799,
+        "sha256": "6d916adc1771ca5531bbb4940cda6119848020228b0fe7247d2e3436ee2ad24c",
+        "gitBlobSha1": "2e7f5e0d6f2516ad36ad4532f46fb6b891959fe2"
+      },
+      "explicitCompile": [
+        {
+          "Include": "../../client/Networking/GameConnection.cs",
+          "Link": "ProductionClient/GameConnection.cs"
+        },
+        {
+          "Include": "../../client/Networking/ConnectionKeepalive.cs",
+          "Link": "ProductionClient/ConnectionKeepalive.cs"
+        }
+      ],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [],
+      "rerun": false
+    },
+    {
+      "project": "MobileMetricTransaction",
+      "projectInput": {
+        "path": "tests/MobileMetricTransaction/MobileMetricTransaction.csproj",
+        "bytes": 799,
+        "sha256": "6d916adc1771ca5531bbb4940cda6119848020228b0fe7247d2e3436ee2ad24c",
+        "gitBlobSha1": "2e7f5e0d6f2516ad36ad4532f46fb6b891959fe2"
+      },
+      "explicitCompile": [
+        {
+          "Include": "../../client/Networking/GameConnection.cs",
+          "Link": "ProductionClient/GameConnection.cs"
+        },
+        {
+          "Include": "../../client/Networking/ConnectionKeepalive.cs",
+          "Link": "ProductionClient/ConnectionKeepalive.cs"
+        }
+      ],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [],
+      "rerun": false
+    },
+    {
+      "project": "MobileRepeatedProfile",
+      "projectInput": {
+        "path": "tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+        "bytes": 781,
+        "sha256": "f8dbe2495cce50e8aa45c34f11b398e577c5a846270057e6f973525b0b7aedeb",
+        "gitBlobSha1": "aafdf3c323427e9f88c6b667e8d91bcf40640b65"
+      },
+      "explicitCompile": [
+        {
+          "Include": "../../client/Networking/**/*.cs",
+          "LinkBase": "ProductionClient"
+        }
+      ],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        },
+        {
+          "Include": "../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [
+        {
+          "assembly": "tests/MobileRepeatedProfile/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+          "binding": "tests/MobileRepeatedProfile/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        },
+        {
+          "assembly": "tests/MobileRepeatedProfile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+          "binding": "tests/MobileRepeatedProfile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        }
+      ],
+      "rerun": true
+    },
+    {
+      "project": "MobileAttributeAdmissionServer",
+      "projectInput": {
+        "path": "tests/MobileAttributeAdmissionServer/MobileAttributeAdmissionServer.csproj",
+        "bytes": 487,
+        "sha256": "de5159687d584696fc0deae83fa0c4ef2eeb1d5aabd40a0886c55156e37ae05f",
+        "gitBlobSha1": "fc73249b7275f39478816efd8696773164784c83"
+      },
+      "explicitCompile": [],
+      "projectReferences": [
+        {
+          "Include": "../../server-business/Online/Jianxia2.BusinessHost.csproj"
+        }
+      ],
+      "physicalDebugReleasePairs": 90,
+      "changedDocumentOccurrences": [],
+      "rerun": false
+    }
+  ]
+}

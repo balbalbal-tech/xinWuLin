@@ -1,0 +1,26 @@
+[
+  {
+    "name": "eager_subject",
+    "buildExit": 0,
+    "runExit": -6,
+    "requiredMarker": "ASSERT:pending Player has no heartbeat resource counter or save changes",
+    "matched": true,
+    "mutatedSourceSha256": "c74a90f99ff58e79c3ca7ed05f001793198854aac922e85ae2c2da639b8e5a38"
+  },
+  {
+    "name": "omit_rollback",
+    "buildExit": 0,
+    "runExit": -6,
+    "requiredMarker": "ASSERT:immediate rollback before Run finally removes only newly added subject",
+    "matched": true,
+    "mutatedSourceSha256": "a7662e0a1eeb33aa19f561f3e70e753a01e4f52c9ab0530d304b2b63182dc0a6"
+  },
+  {
+    "name": "ignore_stop_between_memberships",
+    "buildExit": 0,
+    "runExit": -6,
+    "requiredMarker": "ASSERT:rollback does not reset source cursor or activation",
+    "matched": true,
+    "mutatedSourceSha256": "d065d5ee28112d4251e9e3efea937c5eaf73967665ffcf7f4169eddad494e0f5"
+  }
+]
