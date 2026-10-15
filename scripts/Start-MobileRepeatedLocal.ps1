@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$SkipClientBuild)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$SkipClientBuild)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -25,10 +25,17 @@ if ($TwoPlayer) {
     $SaveFolder = 'runtime/saves-mobile-two-player-v1'
     $ClientLauncher = 'Start-MobileTwoPlayer-Client.bat'
 }
-if ($SkipClientBuild -and (-not $TwoPlayer -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second TwoPlayer client after a successful first launch.' }
+if ($TwoPlayerCrossMap) {
+    if ($TwoPlayer -or $CrossMap) { throw 'Use TwoPlayerCrossMap alone; do not combine the older single-purpose flags.' }
+    $OrdinaryCreature = $true
+    $Profile = 'new-mobile-two-player-crossmap-v1'
+    $SaveFolder = 'runtime/saves-mobile-two-player-crossmap-task-v1'
+    $ClientLauncher = 'Start-MobileTwoPlayerCrossMap-Client.bat'
+}
+if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second TwoPlayer client after a successful first launch.' }
 $MarkerProfile = $Profile
-if ($CrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
-if ($MobileMap -eq 8) {
+if ($CrossMap -or $TwoPlayerCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
+if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap) {
     if (-not $OrdinaryCreature -or $Target -ne 'Server') { throw 'Map8 is a server-only ordinary repeated opt-in. Use the normal ordinary repeated client.' }
     $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-map8-v1'
     $MarkerProfile += '/fresh-mobile8-scene8-resource10008-gs105-v1'
@@ -94,7 +101,7 @@ function Start-RepeatedServer {
     $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
     $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
     $MapArguments = @()
-    if ($MobileMap -eq 8 -or $CrossMap) {
+    if ($MobileMap -eq 8 -or $CrossMap -or $TwoPlayerCrossMap) {
         $MapNavigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10008_quanzhoufuxi/navigation.json.gz')
         $MapArguments = @('--mobile-map', "$MobileMap", '--mobile-navigation', $MapNavigation)
     }
@@ -124,7 +131,10 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
-        if ($TwoPlayer) {
+        if ($TwoPlayerCrossMap) {
+            Write-Host 'NEW two-account cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts.'
+            Write-Host 'Fresh task-version1 roles only. Unsupported old saves are not migrated or deleted; use the new separate folder.'
+        } elseif ($TwoPlayer) {
             Write-Host 'NEW fixed-map25 two-player profile. Use two DIFFERENT accounts. Same character selects replace its prior session.'
         } elseif ($CrossMap) {
             Write-Host 'NEW cross-map 25/8: paired crossmap client required; fresh separate save, resume saved map; runtime NPC state is not saved.'
@@ -156,13 +166,25 @@ function Start-RepeatedClient {
         throw 'Use Godot 4.6.3 .NET (mono), Windows x64, matching the client SDK.'
     }
     $null = Require-BusinessPath (Join-Path $Root 'client/Business/Business.tscn')
+    $ClientBuildLease = $null
+    $ClientBuildLock = Join-Path $Root 'runtime/mobile-two-player-crossmap-client-build.lock'
     Push-Location $Root
     try {
+    if ($TwoPlayerCrossMap) {
+        try {
+            if ($SkipClientBuild) { $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read) }
+            else { $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
+        } catch { throw 'Client build is running, or an existing client holds this build. Use option 2 only after the first successful build/import; close clients before rebuilding.' }
+    }
         if (-not $SkipClientBuild) {
         & dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
         if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
         & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
+        if ($TwoPlayerCrossMap) {
+            $ClientBuildLease.Dispose(); $ClientBuildLease = $null
+            $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+        }
         } else {
             $null = Require-BusinessPath (Join-Path $Root 'client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll')
             Write-Host 'Reusing the first client build/import. Close both clients and build again after updating source.'
@@ -172,9 +194,10 @@ function Start-RepeatedClient {
         if ($OrdinaryCreature) { $ClientArguments += '--mobile-ordinary-creature-v1' }
         if ($CrossMap) { $ClientArguments += '--mobile-crossmap-v1' }
         if ($TwoPlayer) { $ClientArguments += '--mobile-two-player-v1' }
+        if ($TwoPlayerCrossMap) { $ClientArguments += '--mobile-two-player-crossmap-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
-    } finally { Pop-Location }
+    } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
 
 
 }
@@ -210,7 +233,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
+    if ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
+    elseif ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
     elseif ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
     elseif ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
     elseif ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
