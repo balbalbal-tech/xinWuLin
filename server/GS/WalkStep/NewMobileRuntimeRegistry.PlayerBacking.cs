@@ -122,6 +122,7 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             if(bytes is null||retired)return;
             dataLease!.RequireCurrent(this); // destruction must never run through a stale wrapper
+            ResetPairedNpcIdentity(); // source 4dbadd, before this wrapper is revoked
             retired=true;ConnectionRegistration=null; // revoke wrapper before any child cleanup
             RetireEventSwitchStorage();
             try {RetireMissionStorage();}

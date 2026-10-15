@@ -148,7 +148,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
-                if(IsMetric)player.NewBindNpc(npcPoolIndex,topology);
+                if(IsMetric){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
                 var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;
                 return handle;
