@@ -8,9 +8,9 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null)
 {
-    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null, bool allowCrossMapRemote = false)
+    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null, bool allowCrossMapRemote = false, bool allowEquipment = false)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
         if (message.Guid == hero || message.Guid.Uid == 0 || loc.InstanceGuidConsumedDiscarded != instance ||
@@ -51,7 +51,9 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
             var p = player.Player; var path = p.PlayerNavPath; var interactive = p.Interactive;
             if (loc.ModelId != 0 || p.CreateConfigId != 1011 || unit.CharPrototypeId == 0) throw Invalid("player_asset");
             if (remote && unit.CharPrototypeId != 900) throw Invalid("remote_prototype");
-            if (p.VisibleEquipment.Count != 0 || (!remote && (p.HasPlayerNavPath || path.Points.Count != 0 || path.TargetPosition != default ||
+            if(remote)ValidateEquipment(p.VisibleEquipment);
+            if(!allowEquipment && p.VisibleEquipment.Count!=0)throw Invalid("equipment_disabled");
+            if ((!remote && p.VisibleEquipment.Count != 0) || (!remote && (p.HasPlayerNavPath || path.Points.Count != 0 || path.TargetPosition != default ||
                 path.KeepDistance != 0 || path.MovePathIndex != 0)) || interactive.IsInteracting || interactive.LastInteractingTime != 0 ||
                 interactive.ActionId != 0 || interactive.IsFollower || interactive.OtherGuid != default ||
                 !string.IsNullOrEmpty(interactive.TextAppearance) || !string.IsNullOrEmpty(p.Slogan) || p.GuildId != 0 ||
@@ -59,9 +61,17 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
                 p.EquippedTitleId != 0 || p.TitleUsesNickname || !string.IsNullOrEmpty(p.TitleNickname)) throw Invalid("player_state");
             if(remote && unit.Move.IsMoving)throw Invalid("remote_movement_policy");
             return new(message.Guid, OrdinaryAssetContract.Male1011, loc.Position, NameOf(p.Name), unit.IsDead,
-                remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null);
+                remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null, VisibleEquipment:remote?p.VisibleEquipment.AsReadOnly():null);
         }
         throw Invalid("ordinary_type");
+    }
+    internal static void ValidateEquipment(IReadOnlyList<ItemInSlot> equipment)
+    {
+        // NEW defensive admission. Original Player owns exactly42 slots and replaces the whole array.
+        if(equipment.Count>42)throw Invalid("equipment_count");
+        var slots=new HashSet<uint>();
+        foreach(var item in equipment)
+            if(item is null||item.Item is null||item.Slot>=42||!slots.Add(item.Slot))throw Invalid("equipment_slot");
     }
     private static bool Finite(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z);
     private static string NameOf(string? name) => name is { Length: > 0 and <= 32 } && !name.Any(char.IsControl)
@@ -80,11 +90,12 @@ public sealed class New_OrdinaryRenderScope
     public OrdinaryAdmissionPolicy AdmissionPolicy { get; }
     public bool AllowPathMotion { get; }
     public bool AllowCrossMapRemote { get; }
+    public bool AllowEquipment { get; }
     public bool AllowWestCreature { get; }
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false)
     {
         if(allowCrossMapRemote && admissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1)throw new ArgumentException("remote_crossmap_scope_policy");
         if (admissionPolicy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) ||
@@ -96,6 +107,8 @@ public sealed class New_OrdinaryRenderScope
         if (admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && (entries.Count != capacity || crossMapEntries && allowPathMotion)) throw new ArgumentException("ordinary_entry_table");
         definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(entries.ToDictionary(d => ObjGuid.Create(d.SpawnId,10)));
         if(admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1 && (capacity!=1||!allowPathMotion||!(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("remote_scope_policy");
+        if(allowEquipment && admissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1)throw new ArgumentException("remote_equipment_policy");
+        AllowEquipment=allowEquipment;
         AllowCrossMapRemote=allowCrossMapRemote;
         AllowWestCreature = allowWestCreature;
         Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion, admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1);
@@ -108,7 +121,7 @@ public sealed class New_OrdinaryRenderScope
         if (packet.Opcode == 82)
         {
             var decoded = MobileWorldCodec.DecodeCreateObject(packet, Hero);
-            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion, allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote);
+            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion, allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote, allowEquipment: AllowEquipment);
             if (Registry.FindController(decoded.Guid) is { } old && Project(old).Asset != next.Asset)
                 throw new InvalidDataException("ordinary_asset_changed");
             var entry = Registry.Receive82(packet); keys.Add(entry.Guid);
@@ -185,6 +198,14 @@ public sealed class New_OrdinaryRenderScope
            packet.Opcode==219&&!Horizontal(target))throw new InvalidDataException("ordinary_turn_transform");
         Registry.ApplyTurn(guid,packet.Opcode,position,direction,target);
     }
+    internal void ReceiveRemoteEquipment(Packet packet)
+    {
+        if(!AllowEquipment||AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_equipment_scope");
+        var update=MobileWorldCodec.DecodeEquipmentReload(packet);
+        if(update.Guid.TypeId!=11||update.Guid.ServerId!=0||update.Guid.Uid==0||update.Guid==Hero)throw new InvalidDataException("remote_equipment_identity");
+        New_OrdinaryRenderProjection.ValidateEquipment(update.Equipment);
+        Registry.ApplyEquipment(update); // Unknown full GUID is a no-op after strict whole-packet validation.
+    }
     internal void ReceiveRemoteAttributes(Packet packet)
     {
         if(AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_attribute_scope");
@@ -248,7 +269,7 @@ public sealed class New_OrdinaryRenderScope
     public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
-        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote);
+        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment);
         return value with { Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&

@@ -43,6 +43,13 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyMoveSpeed32(raw, turnRaw, flagsRaw); return true;
     }
+    internal bool ApplyEquipment(EquipmentReloadMessage update)
+    {
+        CheckActive();
+        if(!remotePlayer)throw new InvalidOperationException("remote_equipment_scope");
+        if(!entries.TryGetValue(update.Guid,out var entity))return false;
+        RequireCurrent(entity);entity.ApplyEquipment(update);return true;
+    }
     public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
     {
         CheckActive();
@@ -126,6 +133,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
 public sealed class New_OrdinaryObject
 {
     private byte[] wire;
+    private Packet? equipmentOverlay;
     private readonly ObjGuid hero;
     private long? healthOverlay, maximumOverlay;
     private bool? deadOverlay;
@@ -165,7 +173,7 @@ public sealed class New_OrdinaryObject
             next ??= OrdinaryPathState.Empty(true);
             next.CopySmoothSyncFrom(old);
         }
-        wire=bytes;path=next;PathHeadingDegrees=null;
+        wire=bytes;path=next;PathHeadingDegrees=null;equipmentOverlay=null;
         moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
         relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
         if(!remotePlayer){StopTarget=null;StopCorrectionActive=false;} // Existing NEW NPC replacement policy.
@@ -274,9 +282,17 @@ public sealed class New_OrdinaryObject
         }
         else { relocation = (target, current.Direction); StopCorrectionActive = false; }
     }
+    internal void ApplyEquipment(EquipmentReloadMessage update)
+    {
+        if(!Alive||!remotePlayer||update.Guid!=Guid)throw new InvalidOperationException("remote_equipment_owner");
+        // Own serialized bytes: callers cannot mutate live state through nested ItemProp lists.
+        equipmentOverlay=MobileWorldCodec.EncodeEquipmentReload(update);
+    }
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+        if(equipmentOverlay is { } equipment && result.Body is PlayerCreateBody equipped)
+            equipped.Player.VisibleEquipment=MobileWorldCodec.DecodeEquipmentReload(equipment).Equipment.ToList();
         if(allowPath)
         {
             var move=path?.SnapshotMove() ?? new UnitMove();
