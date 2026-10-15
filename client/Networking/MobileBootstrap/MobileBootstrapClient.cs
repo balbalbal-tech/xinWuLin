@@ -69,6 +69,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public string? KeepalivePendingRequestId => _keepalive.Pending?.RequestId;
     private readonly Dictionary<ObjGuid, CreateObjectMessage> _objects = [];
     private readonly Dictionary<string, ushort> _pending = [];
+    private readonly MobileControlDeadline _controlDeadline = new();
     private readonly List<ushort> _observed = [];
     private readonly Dictionary<ObjGuid, MobileNpcPresentation> _npcs = [];
     private readonly ConnectionKeepalive _keepalive = new();
@@ -86,7 +87,7 @@ public sealed class MobileBootstrapClient : IDisposable
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
-        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Failure = "";
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         long generation = ++ConnectionGeneration; AuthenticationGeneration++;
         bool result = await Connection.ConnectAsync(host, port);
         if (generation != ConnectionGeneration) return false;
@@ -112,7 +113,7 @@ public sealed class MobileBootstrapClient : IDisposable
         if (opcode == Op.CharacterSelect)
         {
             if (value is not CharacterSelectRequest select || Phase != MobileBootstrapPhase.Authenticated)
-            { _pending.Remove(id); throw new InvalidOperationException("mobile_client_selection_phase"); }
+            { _pending.Remove(id); _controlDeadline.Complete(id); throw new InvalidOperationException("mobile_client_selection_phase"); }
             RetireScope(); _selectingCharacter = select.CharacterId; Phase = MobileBootstrapPhase.Selecting;
         }
         else if (opcode is Op.CharacterLeave or Op.Logout)
@@ -120,6 +121,7 @@ public sealed class MobileBootstrapClient : IDisposable
             RetireScope(); RetireOtherControls(id); Phase = MobileBootstrapPhase.Leaving;
             if (opcode == Op.Logout) AuthenticationGeneration++;
         }
+        _controlDeadline.Begin(id, _milliseconds());
         _ = Connection.SendAsync(opcode, value with { RequestId = id });
         return id;
     }
@@ -131,6 +133,7 @@ public sealed class MobileBootstrapClient : IDisposable
         if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
         // Deadline is checked before accepting queued Pongs. Ordinary traffic and
         // a late scheduler cannot revive an expired owner or extend its deadline.
+        if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         DriveKeepalive(); DriveNativeClock();
         while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
         {
@@ -196,7 +199,7 @@ public sealed class MobileBootstrapClient : IDisposable
     private bool Correlate(string id, ushort expected)
     {
         if (!_pending.TryGetValue(id, out ushort actual) || actual != expected) return false;
-        _pending.Remove(id); return true;
+        _pending.Remove(id); _controlDeadline.Complete(id); return true;
     }
     private void HandleControl(LegacyPacket packet)
     {
@@ -206,11 +209,11 @@ public sealed class MobileBootstrapClient : IDisposable
             case Op.AuthResult:
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
-                _pending.Remove(auth.RequestId);
+                _pending.Remove(auth.RequestId); _controlDeadline.Complete(auth.RequestId);
                 if (auth.RuntimeMode != (EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
-                    RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
                     Phase = MobileBootstrapPhase.Authenticated;
                 }
                 value = auth; break;
@@ -239,7 +242,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (requestOpcode is Op.CharacterLeave or Op.Logout)
                 {
                     if (!result.Success) { Fail("mobile_lifecycle_control_failed"); return; }
-                    RetireScope(); _pending.Clear(); ClearControlReplies();
+                    RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies();
                     Phase = requestOpcode == Op.Logout ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Authenticated;
                 }
                 value = result; break;
@@ -540,7 +543,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
-        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
         while (Connection.Notices.TryDequeue(out _)) { }
     }
@@ -563,10 +566,10 @@ public sealed class MobileBootstrapClient : IDisposable
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
-        ushort opcode = _pending[keepId]; _pending.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
+        ushort opcode = _pending[keepId]; _pending.Clear(); _controlDeadline.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
     }
     private static IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> EmptyNpcs() => MobileBootstrapSnapshot.Empty.Npcs;
     private IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> CopyNpcs() =>
@@ -650,4 +653,16 @@ public sealed class MobileNativeClock
     public MobileNativeClockPresentation Snapshot(long localUnixMilliseconds)=>new(
         Active&&LastServerUnixMilliseconds.HasValue,Active&&Pending,LatencyMilliseconds,
         Active&&LastServerUnixMilliseconds.HasValue?unchecked(localUnixMilliseconds+_offset):null);
+}
+
+// NEW client response watchdog, using the existing Business scene's 120s loading
+// policy. It is not GS timing or proof of delivery. No automatic business retry.
+internal sealed class MobileControlDeadline
+{
+    internal const long TimeoutMilliseconds = 120_000;
+    private readonly Dictionary<string, long> started = new(StringComparer.Ordinal);
+    internal void Begin(string id, long now) => started.Add(id, now);
+    internal void Complete(string id) => started.Remove(id);
+    internal void Clear() => started.Clear();
+    internal bool IsExpired(long now) => started.Values.Any(begin => now >= begin && now - begin >= TimeoutMilliseconds);
 }
