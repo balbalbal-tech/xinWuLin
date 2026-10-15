@@ -1,0 +1,11 @@
+# NEW Player data owner / wrapper revocation core
+
+This batch extracts actual owned-slot byte/known storage into NewOwnedPlayerData. Existing Registry Claim/Release consumes it and still clears data/known permissions on admission and destruction. Player.Live now checks an exact current lease object, wrapper reference and generation. Existing task/mission/save child views still call the captured old Player's guard. No existing profile changes its cross-map behavior.
+
+The internal isolated owner has a bounded detach/attach operation: detaching revokes the old lease before replacement; replacement preserves storage; release invalidates the lease and clears bytes/known permissions. Registry exposes no such transfer operation. Actual Player child objects are still on Player, so this batch deliberately does not move half a Player across maps. The owner requires its enclosing Registry serialization; it is not a concurrent public transfer API.
+
+Original local transfer 6406DA retains the same P and NPC (640794/64079c), migrates NPC/Player region links, and does not run Player destruction. This preserves object lifetime, not every field value: transfer changes flags and calls leave/enter handlers. Current mobile transfer reconstructs target runtime and P. Later work must move actual child objects under the owner, revoke all old child capabilities, split stable Player pool index from root slot and preserve exact NPC owner identity before enabling transfer. P+178/180 cannot be interpreted using whichever map is current. No raw-byte pointer copying or invented global NPC pool is introduced.
+
+Memory: unchanged 0x92e90 bytes plus one known bit per represented byte per allocated slot, with one small owner and current lease object. Slot address allocation remains unchanged.
+
+Validation: driver 88939 naturally exited 0; Debug builds had zero warnings/errors. Core 13 checks and existing actual Registry/Host owned-pool 69 checks passed. The small owner test exercises detached lease rejection, unique reattach, preservation and destructive release/reuse. Existing actual Registry owned-pool tests compile Host and verify stale Player, mission and save-view rejection. No Windows or gameplay transfer run is claimed.

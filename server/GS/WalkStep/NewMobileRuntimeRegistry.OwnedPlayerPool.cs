@@ -9,18 +9,18 @@ public sealed partial class NewMobileRuntimeRegistry
     private sealed class OwnedPlayerSlot
     {
         internal readonly ulong Address=AllocatePlayerAddress();
-        internal readonly byte[] Bytes=new byte[NewPlayerRepresentedExtent];
-        internal readonly BitArray Known=new(NewPlayerRepresentedExtent);
-        internal Player? Owner;
-        internal void Claim(Player player)
+        private readonly NewOwnedPlayerData data=new(NewPlayerRepresentedExtent);
+        private NewOwnedPlayerData.Lease? lease;
+        internal Player? Owner=>lease?.Wrapper as Player;
+        internal NewOwnedPlayerData.Lease Claim(Player player)
         {
-            if(Owner is not null)throw new InvalidOperationException("NEW persistent Player slot already leased");
-            Array.Clear(Bytes);Known.SetAll(false);Owner=player;
+            if(lease is not null)throw new InvalidOperationException("NEW persistent Player slot already leased");
+            return lease=data.Claim(player);
         }
         internal void Release(Player player)
         {
-            if(!ReferenceEquals(Owner,player))throw new InvalidOperationException("NEW persistent Player slot owner mismatch");
-            Owner=null;Known.SetAll(false);Array.Clear(Bytes);
+            var active=lease??throw new InvalidOperationException("NEW persistent Player slot owner missing");
+            data.Release(active,player);lease=null;
         }
     }
     private void InitializeOwnedPlayerPool(int capacity)

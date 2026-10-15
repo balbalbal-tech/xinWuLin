@@ -26,6 +26,7 @@ public sealed partial class NewMobileRuntimeRegistry
         private readonly BitArray? known; // one bit/byte, never one object/byte
         private bool retired;
         private readonly OwnedPlayerSlot? ownedSlot;
+        private readonly NewOwnedPlayerData.Lease? dataLease;
         private int knownByteCount;
         internal readonly ulong Address;
         internal object? ConnectionRegistration;
@@ -34,7 +35,7 @@ public sealed partial class NewMobileRuntimeRegistry
             legacyIndex=index;
             if(!canonical)return; // legacy idle projection has no new raw interface
             ownedSlot=slot??throw new InvalidOperationException("NEW actual owned Player slot required");
-            Address=slot.Address;bytes=slot.Bytes;known=slot.Known;slot.Claim(this);
+            Address=slot.Address;dataLease=slot.Claim(this);bytes=dataLease.Bytes(this);known=dataLease.Known(this);
             try
             {
             ConstructTeamStorage();
@@ -70,7 +71,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal uint Control5B24=>bytes is null?0:checked((uint)Read(0x5b24,4));
         internal readonly byte Companion=255;
         private void Live()
-        {if(bytes is null||known is null||retired||!ReferenceEquals(ownedSlot?.Owner,this))throw new InvalidOperationException("NEW metric Player backing is unavailable or retired.");}
+        {if(bytes is null||known is null||retired||dataLease is null)throw new InvalidOperationException("NEW metric Player backing is unavailable or retired.");dataLease.RequireCurrent(this);}
         private void Range(int offset,int width)
         {Live();if(offset<0||width<1||offset>NewPlayerRepresentedExtent-width)throw new ArgumentOutOfRangeException(nameof(offset));}
         private void Mark(int offset,int width,bool value)
