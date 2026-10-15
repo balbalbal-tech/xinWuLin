@@ -282,7 +282,9 @@ public sealed class New_OrdinaryObject
     {presentationDirection=new(direction.X,0,direction.Z);if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
     internal void AdvancePath(float seconds)
     {
-        if(!Alive||path is null||remotePlayer&&!path.Running)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
+        // UnitController updates PathMove only while moving OR turning. A retained
+        // completed path must not overwrite a later51/63 presentation direction.
+        if(!Alive||path is null||!path.Running)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
         var transform=path.Advance(seconds,current.Body.Locatable.Position,current.Body.Locatable.Direction,
             BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
         relocation=transform;RememberPathHeading(transform.Direction);
@@ -367,6 +369,9 @@ public sealed class New_OrdinaryObject
                 current.Position.Z + (target.Z - current.Position.Z) * ratio), current.Direction);
         }
         else { relocation = (target, current.Direction); StopCorrectionActive = false; }
+        // Unit.UpdateSmoothMove4Stop marks moveDirty even on its final frame;
+        // UnitController then copies netDirection back to DirectionReal.
+        RememberPathHeading(current.Direction);
     }
     internal void ApplyEquipment(EquipmentReloadMessage update)
     {
