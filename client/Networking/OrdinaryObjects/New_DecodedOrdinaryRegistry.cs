@@ -31,6 +31,12 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if(!entries.TryGetValue(packet.Guid,out var entity))return false;
         RequireCurrent(entity);entity.ApplyPath(packet,start);return true;
     }
+    internal bool ApplyTurn(ObjGuid guid, ushort opcode, Vector3f position, Vector3f direction, Vector3f target)
+    {
+        CheckActive(); if(!allowPath)throw new InvalidOperationException("ordinary_turn_disabled");
+        if(!entries.TryGetValue(guid,out var entity))return false;
+        RequireCurrent(entity);entity.ApplyTurn(opcode,position,direction,target);return true;
+    }
     public bool ApplyMoveSpeed32(ObjGuid guid, int? raw, int? turnRaw = null)
     {
         CheckActive();
@@ -161,7 +167,7 @@ public sealed class New_OrdinaryObject
             relocation=(snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction);
             RememberPathHeading(snapshot.Body.Locatable.Direction);
         }
-        else {if(path is null)throw new InvalidDataException("ordinary_sync_without_path");path.Sync(packet.Position,packet.Count,snapshot.Body.Locatable.Position,speed);}
+        else {if(path is null)throw new InvalidDataException("ordinary_sync_without_path");path.Sync(packet.Position,packet.Count,snapshot.Body.Locatable.Position,speed);StopTarget=null;StopCorrectionActive=false;}
     }
     private void RememberPathHeading(Vector3f direction)
     {if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
@@ -199,7 +205,16 @@ public sealed class New_OrdinaryObject
         // NEW presentation replacement rule: explicit64 supersedes pending217.
         StopTarget = null; StopCorrectionActive = false;
     }
-    internal void ApplyStopCorrection(Vector3f target, Vector3f direction)
+    internal void ApplyTurn(ushort opcode, Vector3f position, Vector3f direction, Vector3f target)
+    {
+        // Source219/220/221 replace Smooth mode, but preserve PathMove.IsMoving and cursor.
+        ApplyCorrection(position,direction,preservePath:true);
+        path ??= OrdinaryPathState.Empty(remotePlayer);
+        path.ApplyTurn(opcode,target);
+        RememberPathHeading(Snapshot().Body.Locatable.Direction);
+    }
+    internal void ApplyStopCorrection(Vector3f target, Vector3f direction) => ApplyCorrection(target,direction,false);
+    private void ApplyCorrection(Vector3f target, Vector3f direction, bool preservePath)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         var current = Snapshot();
@@ -218,7 +233,7 @@ public sealed class New_OrdinaryObject
         }
         if (speed * .3f < distance) speed = distance / .3f;
         relocation = (position, nextDirection);
-        path=null;PathHeadingDegrees=null; // original217 stops path before smooth stop.
+        if(!preservePath){path=null;PathHeadingDegrees=null;} // 49/217 stop the path; turn packets do not.
         StopTarget = target; stopSpeed = speed; StopCorrectionActive = true;
     }
     private static float Distance(Vector3f a, Vector3f b)
@@ -324,6 +339,14 @@ internal sealed class OrdinaryPathState
         this.instantTurn=instantTurn;points=move.Points.Select(V).ToArray();face=V(move.FacePosition);target=V(move.TargetPosition);keep=move.KeepDistance;
         start=count=move.MovePathIndex;Moving=move.IsMoving;turning=move.IsTurning;turnTarget=V(move.TargetDirection);
     }
+    internal static OrdinaryPathState Empty(bool instantTurn) => new(new UnitMove(),instantTurn);
+    internal void ApplyTurn(ushort opcode, Vector3f target)
+    {
+        adjusting=false; // SmoothMove mode becomes StopMove, replacing path correction.
+        if(opcode==219){turning=true;turnTarget=V(target);}
+        else if(opcode==221)turning=false;
+        // 220 preserves both turning and target.
+    }
     internal static OrdinaryPathState? From82(CreateObjectMessage snapshot,bool remotePlayer=false)
     {
         var move=snapshot.Body.Unit.Move;
@@ -378,13 +401,13 @@ internal sealed class OrdinaryPathState
     private float Turn(float seconds,float turnSpeed,ref System.Numerics.Vector3 direction)
     {
         if(!turning)return seconds;
-        if(instantTurn){direction=turnTarget;turning=false;return seconds;}
-        if((direction.X==0&&direction.Z==0)||(turnTarget.X==0&&turnTarget.Z==0)){direction=turnTarget;turning=false;return seconds;}
+        if(instantTurn){direction=Norm(turnTarget);turning=false;return seconds;}
+        if((direction.X==0&&direction.Z==0)||(turnTarget.X==0&&turnTarget.Z==0)){direction=Norm(turnTarget);turning=false;return seconds;}
         if(turnSpeed<=0)return 0; // zero original turn speed must not snap.
         float angle=(MathF.Atan2(turnTarget.X,turnTarget.Z)-MathF.Atan2(direction.X,direction.Z))%(2*MathF.PI);
         if(angle>MathF.PI)angle-=2*MathF.PI;else if(angle< -MathF.PI)angle+=2*MathF.PI;
         float rate=MathF.PI/180*turnSpeed,time=Math.Abs(angle)/rate;
-        if(time<=seconds){direction=turnTarget;turning=false;return seconds-time;}
+        if(time<=seconds){direction=Norm(turnTarget);turning=false;return seconds-time;}
         float a=seconds*rate*(angle<0?-1:1),sin=MathF.Sin(a),cos=MathF.Cos(a);
         direction=Norm(new(cos*direction.X+sin*direction.Z,0,-sin*direction.X+cos*direction.Z));return 0;
     }

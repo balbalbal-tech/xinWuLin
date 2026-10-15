@@ -370,6 +370,13 @@ public sealed class MobileBootstrapClient : IDisposable
                     else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
+            case 219 or 220 or 221 when EnableNpcWalk || EnableTwoPlayer:
+                if(!WorldOwnerCurrent||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_unit_turn_scope");
+                var turnGuid=new PacketReader(packet.Payload).Guid();
+                var turnScope=turnGuid.TypeId==11&&EnableTwoPlayer?RemotePlayerScope:turnGuid.TypeId==10&&EnableNpcWalk?OrdinaryScope:null;
+                if(turnScope is null||!turnScope.Registry.Active)throw new InvalidDataException("mobile_unit_turn_scope");
+                turnScope.ReceiveTurn(packet);return;
             case 215 or 216 when EnableNpcWalk:
                 if(!WorldOwnerCurrent || OrdinaryScope is not { } pathScope || !pathScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))

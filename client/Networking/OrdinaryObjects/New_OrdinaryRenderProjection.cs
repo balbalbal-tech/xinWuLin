@@ -166,6 +166,21 @@ public sealed class New_OrdinaryRenderScope
         if(!AllowPathMotion||AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1)||!Registry.Active)throw new InvalidOperationException("ordinary_path_scope");
         return Registry.ApplyPath(packet,start);
     }
+    internal void ReceiveTurn(Packet packet)
+    {
+        if(!AllowPathMotion||AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1)||!Registry.Active)
+            throw new InvalidOperationException("ordinary_turn_scope");
+        if(packet.Opcode is not (219 or 220 or 221))throw new InvalidDataException("ordinary_turn_opcode");
+        var r=new PacketReader(packet.Payload);var guid=r.Guid();var position=r.Vec3();var direction=r.Vec3();
+        var target=packet.Opcode==219?r.Vec3():default;r.EnsureEnd();
+        if(guid==Hero||guid.ServerId!=0||guid.Uid==0||guid.TypeId!=(AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1?11:10))
+            throw new InvalidDataException("ordinary_turn_identity");
+        static bool Horizontal(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z)&&v.Y==0&&Math.Abs(v.X)<=100000&&Math.Abs(v.Z)<=100000;
+        if(!Horizontal(position)||!float.IsFinite(direction.X)||!float.IsFinite(direction.Y)||!float.IsFinite(direction.Z)||
+           (direction.Y<2147483648f&&(!Horizontal(direction)||(direction.X==0&&direction.Z==0)))||
+           packet.Opcode==219&&!Horizontal(target))throw new InvalidDataException("ordinary_turn_transform");
+        Registry.ApplyTurn(guid,packet.Opcode,position,direction,target);
+    }
     internal void ReceiveRemoteAttributes(Packet packet)
     {
         if(AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_attribute_scope");
