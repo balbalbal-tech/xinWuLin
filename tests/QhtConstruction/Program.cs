@@ -1,0 +1,17 @@
+using Jianxia2.BusinessScripts;
+using Recovered.GS.Configuration;
+using System.Text;
+if(args.Length!=1)throw new ArgumentException("Supply the published repository root");
+string data=Path.Combine(Path.GetFullPath(args[0]),"server-business","ModernLua","data","player-events");
+var prior=new New_FixedConstructionSources(Path.Combine(data,"autoexec-prefix"),data,Path.Combine(data,"autoexec-tail"),Path.Combine(data,"globalfunctions","globalfunctions.lua"));
+var entries=new VerifiedQhtConstructionEntries(Path.Combine(data,"qht"));
+using var globals=new New_FreshTaskGlobalValues();
+using var ini=new New_VnChangeIniCache(Path.Combine(data,"ini"));
+using var context=new New_InitializationWithoutPlayerContext();
+const string harness=@"\test\qht-construction.lua";
+byte[] checks=Encoding.ASCII.GetBytes("""Include("\\script\\online\\qianhe_tower\\qht_head.lua"); assert(QHT_TASK_GROUP.nGroupId==7 and QHT_TASK_GROUP.nVersion==27); assert(TaskManager.tbUseGroup[7]==1 and QHT_TASK_GROUP.TaskManager==TaskManager); assert(type(QHT_TASK_GROUP.GetTask)=="function"); assert(GetTask(1)==nil)""");
+using var loader=new New_FixedLuaModuleLoader(p=>p==harness?checks:entries.Contains(p)?entries.Read(p):prior.Read(p),globals);
+loader.EnableVerifiedIni(ini);
+loader.EnableInitializationWithoutPlayer(context);
+loader.Load(harness);
+Console.WriteLine($"PASS complete original qht construction; group7/version27, actual use-group/function references, explicit NoPlayer context; modules={loader.ModuleCount}; no gameplay handlers invoked");
