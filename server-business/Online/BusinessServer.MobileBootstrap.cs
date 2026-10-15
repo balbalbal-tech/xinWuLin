@@ -132,8 +132,8 @@ public sealed partial class BusinessServer
             _mobileOrdinaryRegionOwner=new object();
             _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
                 projection.NativeX,projection.NativeY,projection.NativeDirection64);
-            // NEW same-region sampling view, not a recovered KNpc allocation or
-            // native occupancy entry. Its data comes from the one live instance.
+            // Sampling and finite heartbeat share this instance's actual held
+            // root/FIFO. Its managed stationary overlay is not native registration.
             subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
         }
         _mobileSampler=new(0,0,0,0,0,[subject]);
@@ -184,6 +184,11 @@ public sealed partial class BusinessServer
         _mobileSampler!.Visit(frame,PublishMobileSample,(subject,_)=>
         {
             _mobileNpcUpdates++;
+            if(ReferenceEquals(subject,_mobileOrdinarySubject))
+            {
+                _mobileOrdinaryCreature!.ContinueHeartbeat(frame);
+                return;
+            }
             var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
             if(peer?.MobileWorld is not{Runtime:{} runtime} scope)return;
             if(!MobileAuthority(peer)||!_mobileRegistry!.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
@@ -485,6 +490,8 @@ public sealed partial class BusinessServer
                 {SendMobile(peer,MobileWorldCodec.EncodeRemoveObject(ObjGuid.Create(_mobileOptions.Projection.CreatureSpawnId,10)));scope.CreatureKnown=false;}
         }
     }
+    internal OrdinaryNpcInspection InspectOrdinaryNpcRuntime()
+    {lock(_gate)return (_mobileOrdinaryCreature??throw new InvalidOperationException("ordinary_creature_profile_required")).InspectRuntime();}
     internal New_CanonicalCreatureState.Snapshot CaptureOrdinaryCreature()
     {
         lock(_gate)

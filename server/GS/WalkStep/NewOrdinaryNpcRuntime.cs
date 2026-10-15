@@ -1,0 +1,150 @@
+using System.Collections.ObjectModel;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkDispatch;
+
+namespace Jianxia2.Server.GS.WalkStep;
+
+public sealed record OrdinaryNpcHealth(int Hp,int MaxHp,int Mp,int MaxMp);
+public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifetime,object RegionOwner,bool Live,
+    bool PoolResolvesSame,bool SameFifo,bool AttributeOwnerIsSelf,int Kind,int Flags,int QueueCount,
+    int Counter18B0,int Idle18C4,long LastFrame,long Completed,FiniteHeartbeatResult? LastResult);
+
+// NEW bounded managed slot/occupancy ownership for one stationary ordinary NPC.
+// Separate from the Hero registry. It owns actual constructor children/FIFO and one
+// finite authority; it is not original native pool or subworld registration.
+public sealed class NewOrdinaryNpcRuntime : IDisposable
+{
+    private readonly object gate=new();
+    private readonly object regionOwner;
+    private readonly Recovered_NpcFreshConstruction?[] slots=new Recovered_NpcFreshConstruction?[2];
+    private readonly Recovered_NpcFreshConstruction root;
+    private readonly FiniteWalkAuthority authority;
+    private readonly object fifo;
+    private readonly ulong address;
+    private bool disposed,blocked;
+    private long lastFrame,completed;
+    private FiniteHeartbeatResult? lastResult;
+    private static long serial;
+    public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
+    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100)
+    {
+        ArgumentNullException.ThrowIfNull(regionOwner);
+        if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
+        this.regionOwner=regionOwner;
+        long id=Interlocked.Increment(ref serial);
+        address=checked((ulong)id*0x10000UL); // NEW logical address for actual self-relative headers.
+        int originX=nativeX/512*512,originY=nativeY/1024*1024,cx=(nativeX-originX)/32,cy=(nativeY-originY)/32;
+        root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State??throw new InvalidOperationException("Ordinary root construction failed.");
+        FiniteWalkAuthority? claimed=null;
+        try
+        {
+            root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(1);
+            root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction);
+            slots[1]=root;fifo=root.NewMobileQueueIdentity;
+            // This actual owned overlay models only this stationary member. Unknown
+            // terrain never becomes passable; no navigation or native occupancy claim.
+            var occupancy=Enumerable.Repeat<byte?>(0,512).ToArray();occupancy[cy*16+cx]=1;
+            var empty=Enumerable.Repeat<byte?>(0,512).ToArray();
+            string identity=$"{Policy}/{sourceId}/{id}";
+            var world=new WalkWorldSnapshot(identity+"/region",0,100,0,1,originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,Policy+": actual managed stationary overlay, unknown terrain/trigger plane");
+            var seed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(1),PoolCount=K(slots.Length),
+                PoolSlotRootIdentity=K(ReferenceEquals(slots[1],root)?identity:throw new InvalidOperationException()),
+                ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
+                OwnsCurrentOccupancy=K(occupancy[cy*16+cx]==1),TriggerCache110C=K(I(0x110c))};
+            claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),seed);
+            authority=claimed;
+        }
+        catch {slots[1]=null;if(claimed is not null)claimed.DisposeHeldRoot();else root.Dispose();throw;}
+    }
+    public OrdinaryNpcHealth CaptureHealth()
+    {lock(gate){RequireLive();var a=authority.Snapshot().Root.Attributes;return new(a[2],a[1],a[15],a[14]);}}
+    public SourceSubjectState ReadSamplingState()
+    {
+        lock(gate)
+        {
+            RequireLive();var s=authority.Snapshot().Root;var l=s.Location.Value;
+            int hp=s.Attributes[2],max=s.Attributes[1];
+            return new(s.Flags138.Value,s.Attributes[0xc1],I(0x1358),I(0x135c),I(0x133c),
+                new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,s.Action140.Value,
+                    checked((byte)(max>10000?hp/(max/100):hp*100/max))));
+        }
+    }
+    // Explicit controlled runtime transaction, not a recovered damage/heal/revive writer.
+    public void SetHealth(int hp,int maxHp)
+    {
+        lock(gate)
+        {
+            RequireLive();authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp);
+            if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
+        }
+    }
+    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame)
+    {
+        ArgumentNullException.ThrowIfNull(frame);
+        lock(gate)
+        {
+            RequireLive();
+            if(blocked)return lastResult;
+            if(frame.Context.Frame<=lastFrame)throw new InvalidOperationException("Ordinary NPC accepted-frame replay.");
+            var before=authority.Snapshot();lastFrame=frame.Context.Frame;
+            lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,new(){RootLifetime=root,ExpectedRevision=before.RootRevision,
+                Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)});
+            if(lastResult.FullHeartbeatCompleted)completed++;
+            else blocked=true; // Preserve source prefix, contain only this NPC. Sampling remains live.
+            return lastResult;
+        }
+    }
+    public OrdinaryNpcInspection Inspect()
+    {
+        lock(gate)
+        {
+            RequireLive();var s=authority.Snapshot().Root;
+            return new(root,fifo,regionOwner,true,ReferenceEquals(slots[1],root),authority.NewOwnsMobileFifo(root,fifo),
+                root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult);
+        }
+    }
+    public void Dispose()
+    {
+        lock(gate)
+        {
+            if(disposed)return;
+            authority.InvalidateHeldRegistration();slots[1]=null;disposed=true;authority.DisposeHeldRoot();
+        }
+    }
+    private void RequireLive(){ObjectDisposedException.ThrowIf(disposed,this);if(!ReferenceEquals(slots[1],root))throw new InvalidOperationException("Ordinary root slot identity changed.");}
+    private static Known<T> K<T>(T v)=>Known<T>.Of(v);
+    private int I(int offset)=>unchecked((int)root.ReadKnownDword(offset));
+    private ulong Bits(int offset,int width)
+    {ulong value=0;var bytes=root.CopyCurrentRange(offset,width);for(int i=0;i<width;i++){if(!bytes[i].IsKnown||bytes[i].Value is null)throw new InvalidOperationException($"Unknown ordinary field +{offset:x}.");value|=(ulong)bytes[i].Value!.Value<<(8*i);}return value;}
+    private WalkInitialState ReadInitial(int originX,int originY)
+    {
+        Recovered_RawNpcCommand C(int o)=>new(I(o),I(o+4),I(o+8),I(o+12),I(o+16),I(o+20));
+        var attrs=new Dictionary<int,int>();for(int i=0;i<0x7cc/4;i++)attrs.Add(i,I(0x1c0+4*i));
+        int cx=I(0x80),cy=I(0x84);
+        return new(){SourceId=K(root.CurrentIdentityAt08),OwnerIndex=K(I(0x13c)),Flags138=K(I(0x138)),Kind15C=K(I(0x15c)),Action140=K(I(0x140)),
+            Callback148=K(Bits(0x148,8)),Callback150=K(unchecked((long)Bits(0x150,8))),DispatchFlag158=K((byte)Bits(0x158,1)),
+            Flags1448=K(I(0x1448)),Field14CC=K(unchecked((short)Bits(0x14cc,2))),Counter18B0=K(I(0x18b0)),Idle18C4=K(I(0x18c4)),
+            Counter18CC=K(I(0x18cc)),FieldEFC=K(I(0xefc)),C=K(C(0x12f0)),D=K(C(0x1308)),S=K(C(0x1320)),
+            Location=K(new SourceLocation(I(0x74),I(0x7c),cx,cy,I(0x8c),I(0x90),unchecked((sbyte)Bits(0x94,1)),originX+cx*32,originY+cy*32)),
+            Context=K(new MovementContext(I(0x128),I(0x12c),I(0x130),I(0x134))),Attributes=new ReadOnlyDictionary<int,int>(attrs)};
+    }
+}
+
+public sealed partial class FiniteWalkAuthority
+{
+    internal void NewSetStationaryOrdinaryHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp)
+    {
+        lock(state.Gate)
+        {
+            RefuseReentry();RequireLiveHeldBinding();
+            if(!ReferenceEquals(heldRoot,expected)||metric is not null||state.Data.Flags138!=Known<int>.Of(0)||state.Data.Kind15C!=Known<int>.Of(0)||
+                state.Data.Action140!=Known<int>.Of(0)||state.Data.Callback148!=Known<ulong>.Of(0x5bc85e)||state.Queue.Count!=0)
+                throw new InvalidOperationException("Exact stationary non-player owner required.");
+            if(hp<0||maxHp<1||hp>maxHp||maxHp>1_000_000)throw new ArgumentOutOfRangeException(nameof(hp));
+            long next=checked(revision+1);
+            var attributes=new ReadOnlyDictionary<int,int>(new Dictionary<int,int>(state.Data.Attributes){[1]=maxHp,[2]=hp});
+            state.Data=state.Data with{Attributes=attributes};pending=null;revision=next;
+        }
+    }
+}

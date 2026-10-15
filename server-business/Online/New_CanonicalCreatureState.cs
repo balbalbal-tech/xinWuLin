@@ -3,12 +3,13 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkStep;
 
 namespace Jianxia2.BusinessHost;
 
-// NEW runtime ownership and explicit initialization policy. This is not a raw
-// KNpc, original mobile server initializer, saved NPC, or combat implementation.
-internal sealed class New_CanonicalCreatureState
+// NEW runtime ownership and explicit mobile initialization policy. The stationary
+// NPC now owns one recovered fresh root/FIFO; native registration/death remain unsupported.
+internal sealed class New_CanonicalCreatureState : IDisposable
 {
     internal const string Profile = "new-mobile-ordinary-creature-v1";
     internal const string Policy = Profile + "/state-v1";
@@ -49,8 +50,14 @@ internal sealed class New_CanonicalCreatureState
     private readonly Motion movement = new(Mode: 0, MoveSpeed: 0, TurnSpeed: 0, ArmsModifier: 0, MagicModifier: 0);
     private readonly Potentials potentials = new(Strength: 0, Energy: 0, Vitality: 0, Dexterity: 0, Observe: 0);
     private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
-    private Resources resources = new(Hp: 100, MaxHp: 100, Mp: 0, MaxMp: 0, Battle: 0, Shaqi: 0,
-        Juqi: 0, MaxJuqi: 0, Ap: 0, MaxAp: 0, CooldownFlat: 0, CooldownPercent: 0);
+    private readonly NewOrdinaryNpcRuntime runtime;
+    private Resources? retiredResources;
+    private Resources ReadResources()
+    {
+        if(retiredResources is {} retired)return retired;
+        var h=runtime.CaptureHealth();
+        return new(h.Hp,h.MaxHp,h.Mp,h.MaxMp,0,0,0,0,0,0,0,0);
+    }
     private long revision = 1;
     private bool live = true;
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
@@ -66,6 +73,7 @@ internal sealed class New_CanonicalCreatureState
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();
+        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection));
     }
 
     internal static Template ReadTemplate(string path)
@@ -90,12 +98,25 @@ internal sealed class New_CanonicalCreatureState
             v.TemplateWalkTurn != 0 || v.TemplateRunTurn != 0)
             throw new InvalidDataException("ordinary_creature_template_contract");
     }
-    internal Snapshot Capture() => new(creation, regionOwner, Guid, instance, revision, live, created,
-        configuration, opaque, flags, movement, resources, potentials, relationships,
-        new(-1, 0, 0), resources.Hp == 0, false);
+    internal Snapshot Capture()
+    {
+        var resources=ReadResources();
+        return new(creation, regionOwner, Guid, instance, revision, live, created,
+            configuration, opaque, flags, movement, resources, potentials, relationships,
+            new(-1,0,0),resources.Hp==0,false);
+    }
+    internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
+    internal void ContinueHeartbeat(AcceptedCoreFrame frame)
+    {
+        if(!live)return;
+        var before=ReadResources();
+        if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
+        runtime.Continue(frame);
+        if(ReadResources()!=before)revision++;
+    }
 
-    // Caller is the real Host gate. Compare every precondition before replacing
-    // one immutable resource record, so invalid/stale updates have no write prefix.
+    // Caller is the real Host gate. Compare every precondition before the one
+    // immutable backing-attribute replacement; stale updates have no write prefix.
     internal void SetHealth(object expectedCreation, long expectedRevision, long hp, long maxHp)
     {
         if (!live || !ReferenceEquals(expectedCreation, creation) || expectedRevision != revision)
@@ -103,18 +124,25 @@ internal sealed class New_CanonicalCreatureState
         if (hp < 0 || maxHp < 1 || hp > maxHp || maxHp > 1_000_000)
             throw new ArgumentOutOfRangeException(nameof(hp), "NEW bounded creature health contract");
         long next = checked(revision + 1);
-        var changed = resources with { Hp = hp, MaxHp = maxHp };
-        resources = changed; revision = next;
+        runtime.SetHealth(checked((int)hp),checked((int)maxHp));
+        revision = next;
     }
     internal void Retire()
     {
         if (!live) return;
-        long next = checked(revision + 1); live = false; revision = next;
+        long next = checked(revision + 1);
+        retiredResources=ReadResources();runtime.Dispose();live = false; revision = next;
     }
+    public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
     // These stored resources are immutable and restricted to 0<=HP<=max<=1e6.
-    internal SourceSubjectState ReadSamplingState() => new(0, live ? 0 : 2, 0, 0, 0,
-        new(nativeX, nativeY, nativeDirection, 0, checked((byte)(resources.MaxHp > 10000 ? resources.Hp / (resources.MaxHp / 100) : resources.Hp * 100 / resources.MaxHp))));
+    internal SourceSubjectState ReadSamplingState()
+    {
+        if(live)return runtime.ReadSamplingState();
+        var resources=ReadResources();
+        return new(0,live?0:2,0,0,0,new(nativeX,nativeY,nativeDirection,0,
+            checked((byte)(resources.MaxHp>10000?resources.Hp/(resources.MaxHp/100):resources.Hp*100/resources.MaxHp))));
+    }
 
     internal bool TryBuildCreate(object expectedRegion, InstGuid expectedInstance, out CreatureCreateBody? body, out string? refusal)
     {
