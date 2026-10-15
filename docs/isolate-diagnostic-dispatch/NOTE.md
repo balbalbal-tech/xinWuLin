@@ -1,0 +1,17 @@
+# Same-center five-hour diagnostic dispatch
+
+Only the current registered event_server_time(5,0) -> actual baseHandler handle_event_5h is admitted. Current real phase3 receipts, event count1, exact path/VM identity and retained function reference are checked. Original diagnostic source methods are added without reinitializing EventImpl, Gdata or IsolateCenterImpl. The serializer is the actual center's exported gVal2String expression.
+
+Same-library Lua states remain independently owned. The existing center executes original Fire, routes generated code to the existing baseHandler, and permits its two original no-argument Show calls to reenter the suspended center. The nested stack is preserved and the same remaining instruction budget is shared across center/target; nested calls cannot reset it. No arbitrary event/target/reentry API is exposed. Unexpected target Lua failures preserve reached writes, are logged and return no Lua values, so original exec counters remain dispatch-attempt counts.
+
+GetTime uses the existing owner's real clock provider. GmTime executes platform localtime (the original misleadingly named API), and WriteGsLog carries the reached0x01000006 level with original raw bytes to a mandatory sink. Native two-counter statistics are passed to a mandatory structured sink after ShowEvent; no fabricated native log-format equivalence. Original date constructor zeros and full completion gates remain unchanged.
+
+Current base_handler and all nine original oldSys registrations have been examined: only the baseHandler registered watcher matches this diagnostic event. This remains a finite current graph qualification, not a promise about arbitrary future scripts. No player/gameplay handler is executed.
+
+Completed validation: driver57383 terminated naturally with exit0. Native and Debug builds completed with zero warnings/errors;16 actual same-center checks passed. The first two historical runs failed on a missing standard string.gsub alias and the prior pre-export inspection's zero-Fire invariant. Both are retained locally. The latter now checks the actual Lua fire/non-talk counters against this same owner's successful diagnostic-return count; it does not reset counters or disable the check.
+
+This is an explicit diagnostic invocation of the original(5,0) event, not a scheduler claiming that the present clock is05:00. No Host timer or general Fire is enabled. The actual clock is sampled by original ShowEvent, and platform localtime formats its two timestamps. Literal constructor date0 remains unchanged.
+
+Error layers: ordinary target text load/execution errors are logged then return no Lua values, as the original Send leaf; original watcher attempt counters therefore advance. Nested Show Lua errors preserve their reached writes, return through the original-style status/log boundary and allow later target statements. Missing/throwing mandatory managed providers are an explicit NEW failure boundary: the target attempt fails and is logged; no fabricated diagnostic output is supplied. The test injects this provider failure and verifies the next invocation can use the restored active/stack state. No claim is made that such a managed exception exists in the old native program.
+
+Both C changes compile in the existing business_lua library; Lua states never cross a DLL. New quoted includes live alongside their C files, so existing Windows absolute-source build commands resolve them. Windows execution was not performed.

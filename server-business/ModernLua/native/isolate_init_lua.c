@@ -15,10 +15,10 @@
 typedef int (*isolate_callback)(void *,int,const char *,size_t,const char *,size_t,const char *,size_t,const char *,size_t,int64_t *);
 typedef int (*import_callback)(void *,const char *,size_t,const char *,size_t,char *,size_t,size_t *);
 typedef int (*phase3_callback)(void *,int,const char *,size_t,const char *,size_t,const char *,size_t,int,int,int,int64_t *);
-typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes,step,step_running,imports,import_optional_reads;int phase3_support,phase3_date_calls,phase3_updates,phase3_logs,phase3_optional_reads;phase3_callback phase3;void *phase3_context;import_callback get_import;void *import_context;char path[256],error[512];} isolate_lua;
+typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes,step,step_running,imports,import_optional_reads;int phase3_support,phase3_date_calls,phase3_updates,phase3_logs,phase3_optional_reads;phase3_callback phase3;void *phase3_context;import_callback get_import;void *import_context;int *diagnostic_budget;char path[256],error[512];} isolate_lua;
 static isolate_lua *owner(lua_State *L){return *(isolate_lua **)lua_getextraspace(L);}
 static void *allocate(void *ud,void *p,size_t old,size_t n){isolate_lua *r=ud;if(!p)old=0;if(!n){free(p);r->used-=old;return NULL;}if(n>r->limit||r->used-old>r->limit-n)return NULL;void *q=realloc(p,n);if(q)r->used=r->used-old+n;return q;}
-static void hook(lua_State *L,lua_Debug *ar){(void)ar;isolate_lua *r=owner(L);r->remaining-=100;if(r->remaining<=0)luaL_error(L,"isolate_instruction_budget");}
+static void hook(lua_State *L,lua_Debug *ar){(void)ar;isolate_lua *r=owner(L);int *remaining=r->diagnostic_budget?r->diagnostic_budget:&r->remaining;*remaining-=100;if(*remaining<=0)luaL_error(L,"isolate_instruction_budget");}
 static void capture(isolate_lua *r,int status){const char *s=lua_type(r->L,-1)==LUA_TSTRING?lua_tostring(r->L,-1):"non_string_error";snprintf(r->error,sizeof r->error,"lua_status_%d: %.460s",status,s);}
 static int phase3_watch(lua_State *L);
 static int unknown(lua_State *L){const char *s=lua_tostring(L,2);const char *optional[]={"on_init","AcivityBase","t_isolate_task_list","t_isolate_batch_export_gdata","on_export_gdata","on_import_gdata","t_isolate_batch_import_gdata"};if(s)for(int i=0;i<7;i++)if(!strcmp(s,optional[i])){if(!strcmp(s,"on_import_gdata")&&owner(L)->step_running==2)owner(L)->import_optional_reads++;lua_pushnil(L);return 1;}if(s&&owner(L)->phase3_support){const char *extra[]={"on_add_watches","on_init_ok","t_isolate_user_batch_watch_list","on_event_server_start","on_event_player_login","on_event_player_logout","on_event_daily_clear","on_event_weekly_clear","on_event_monthly_clear","on_event_gdata_change"};for(int i=0;i<10;i++)if(!strcmp(s,extra[i])){if(!strcmp(s,"on_init_ok")&&owner(L)->step_running==3)owner(L)->phase3_optional_reads++;lua_pushnil(L);return 1;}}return luaL_error(L,"isolate_unsupported_global: %s",s?s:"nonstring");}
@@ -181,3 +181,5 @@ static int inspect_phase3(lua_State *L){
 }
 
 #include "isolate_list_configuration.inc"
+
+#include "isolate_diagnostic.inc"
