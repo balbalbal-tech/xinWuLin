@@ -41,7 +41,9 @@ internal static class NovicePolicy
     // No respawn. Server shuffles the five tail cards once at admission and persists.
     internal static bool IsTask(int id)=>id is >=279 and <=282;
     internal static bool TaskDomainValid(StoredAdventurePlayer p)=>p.Tasks is not null &&
-        p.Tasks.Count==AdventureInitialPolicy.TaskIds.Count+(p.NoviceHunting is null?0:1) && AdventureInitialPolicy.TaskIds.All(p.Tasks.ContainsKey) &&
+        AdventureInitialPolicy.TaskIds.All(p.Tasks.ContainsKey) &&
+        p.Tasks.Keys.All(k=>AdventureInitialPolicy.TaskIds.Contains(k)||(p.NoviceHunting is not null&&k==3017)||
+            (p.TaskInitializationVersion==1&&BusinessStore.IsMobileTaskOverrideKey(k))) &&
         (p.NoviceHunting is null || p.Tasks.ContainsKey(3017));
     internal static void Adopt(StoredAdventurePlayer p)
     {
