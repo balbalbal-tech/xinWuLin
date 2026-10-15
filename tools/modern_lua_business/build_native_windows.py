@@ -20,14 +20,14 @@ URL = 'https://www.lua.org/ftp/lua-5.5.1.tar.gz'
 EXCLUDED = {'lua.c', 'luac.c', 'linit.c', 'lbaselib.c', 'lcorolib.c', 'ldblib.c',
             'liolib.c', 'lmathlib.c', 'loadlib.c', 'loslib.c', 'lutf8lib.c'}
 
-def run_compiler(command, out):
+def run_compiler(command, out, log_name="compiler.log"):
     # Localized MSVC output may use a Windows code page rather than UTF-8.
     # Preserve both streams as raw bytes, in emission order, even on failure.
     result = subprocess.run(command, cwd=out, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT)
-    (out / 'compiler.log').write_bytes(result.stdout)
+    (out / log_name).write_bytes(result.stdout)
     if result.returncode:
-        raise SystemExit('MSVC failed; see compiler.log. Use a new output directory after correcting it.')
+        raise SystemExit('MSVC failed; see ' + log_name + '. Use a new output directory after correcting it.')
 
 def build_command(root, source, library):
     bridges = [root / 'server-business/ModernLua/native' / name
@@ -43,10 +43,23 @@ def build_command(root, source, library):
     command += ['/link', '/MACHINE:X64', '/OUT:' + str(library)]
     return bridges, command
 
+def module_loader_command(root, source, library):
+    native = root / 'server-business/ModernLua/native'
+    # Separate private Lua core: no lua_State/allocator crosses the two DLLs.
+    excluded = EXCLUDED - {'lbaselib.c', 'lmathlib.c'}
+    bridge = native / 'module_loader_lua.c'
+    sources = [bridge] + [f for f in sorted(source.glob('*.c')) if f.name not in excluded]
+    command = ['cl.exe', '/nologo', '/TC', '/std:c11', '/O2', '/MT', '/W3', '/LD',
+               '/D_CRT_SECURE_NO_WARNINGS', '/I' + str(source)]
+    command += [str(f) for f in sources]
+    command += ['/link', '/MACHINE:X64', '/OUT:' + str(library)]
+    return [bridge, native / 'module_loader_ini.inc'], command
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive', type=pathlib.Path, required=True)
     p.add_argument('--output', type=pathlib.Path, required=True)
+    p.add_argument('--with-module-loader', action='store_true', help='also build optional fixed_module_lua.dll with its private Lua core')
     args = p.parse_args()
     if os.name != 'nt' or struct.calcsize('P') != 8 or platform.machine().lower() not in ('amd64', 'x86_64'):
         p.error('requires Windows x64 and x64 Python')
@@ -76,11 +89,23 @@ def main():
     subprocess.run([sys.executable, str(root / 'tools/modern_lua_business/probe_native.py'),
                     '--library', str(library), '--report', str(out / 'probe.json'),
                     '--require-optional'], check=True)
+    module_report = None
+    if args.with_module_loader:
+        module_library = out / 'fixed_module_lua.dll'
+        module_sources, module_command = module_loader_command(root, source, module_library)
+        module_hashes = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in module_sources}
+        run_compiler(module_command, out, 'module-loader-compiler.log')
+        subprocess.run([sys.executable, str(root / 'tools/modern_lua_business/probe_native.py'),
+                        '--library', str(module_library), '--kind', 'module-loader',
+                        '--report', str(out / 'module-loader-probe.json')], check=True)
+        module_report = {'librarySha256': hashlib.sha256(module_library.read_bytes()).hexdigest(),
+                         'sources': module_hashes, 'command': module_command,
+                         'probe': 'symbols only; no callbacks executed'}
     shutil.copyfile(build / 'lua-5.5.1/doc/readme.html', out / 'LUA-5.5.1-README.html')
     report = {'lua': '5.5.1', 'sourceUrl': URL, 'sourceSha256': SHA256,
               'librarySha256': hashlib.sha256(library.read_bytes()).hexdigest(),
               'bridges': {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in bridges},
-              'command': command, 'optionalBridgeProbe': 'required', 'windowsNativeProbe': 'passed', 'gameplayTested': False}
+              'command': command, 'moduleLoader': module_report, 'optionalBridgeProbe': 'required', 'windowsNativeProbe': 'passed', 'gameplayTested': False}
     (out / 'build.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 

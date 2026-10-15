@@ -6,4 +6,5 @@
   <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessScripts.Tests" /><InternalsVisibleTo Include="Jianxia2.BusinessHost" /><InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/Pak/Recovered.GsPak.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/EventCenterStatistics/GsFoundation.EventCenterStatistics.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/Configuration/Recovered.GsConfiguration.csproj" /></ItemGroup>
 </Project>

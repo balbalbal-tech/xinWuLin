@@ -48,7 +48,28 @@ def optional_exports(dll, names, require=False):
     return groups
 
 
-def probe(library, require_optional=False):
+def module_loader_exports(root):
+    names = set()
+    for source in (root / 'server-business/ModernLua').rglob('*.cs'):
+        text = source.read_text(encoding='utf-8')
+        constants = dict(re.findall(r'const\s+string\s+(\w+)\s*=\s*"([^"\n]+)"', text))
+        for attribute in re.findall(r'\[DllImport\((.*?)\)\]', text, re.S):
+            target = attribute.split(',', 1)[0].strip()
+            library = target[1:-1] if target.startswith('"') and target.endswith('"') else constants.get(target)
+            if library != 'fixed_module_lua':
+                continue
+            entry = re.search(r'EntryPoint\s*=\s*"(\w+)"', attribute)
+            if not entry:
+                raise RuntimeError('module_loader_explicit_entrypoint_required: ' + str(source))
+            names.add(entry.group(1))
+    if not names:
+        raise RuntimeError('module_loader_managed_imports_missing')
+    return names
+
+
+def probe(library, require_optional=False, kind="business"):
+    if kind not in ("business", "module-loader"):
+        raise ValueError("unknown native library kind")
     library = pathlib.Path(library).resolve(strict=True)
     if struct.calcsize('P') != 8:
         raise RuntimeError('x64 Python required')
@@ -60,6 +81,14 @@ def probe(library, require_optional=False):
         if data[offset:offset+4] != b'PE\0\0' or struct.unpack_from('<H', data, offset+4)[0] != 0x8664:
             raise RuntimeError('expected x64 PE DLL')
     root = pathlib.Path(__file__).resolve().parents[2]
+    if kind == 'module-loader':
+        names = module_loader_exports(root)
+        dll = ctypes.CDLL(str(library))
+        for name in sorted(names):
+            getattr(dll, name)  # Resolve only. These functions take parameters.
+        return {'success': True, 'kind': kind, 'library': str(library),
+                'sha256': hashlib.sha256(library.read_bytes()).hexdigest(),
+                'exports': sorted(names), 'scope': 'symbol resolution only; no loader functions called'}
     required = set()
     optional = set()
     for source in (root / 'server-business/ModernLua').rglob('*.cs'):
@@ -93,10 +122,11 @@ def probe(library, require_optional=False):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--library', type=pathlib.Path, required=True)
+    p.add_argument('--kind', choices=('business', 'module-loader'), default='business')
     p.add_argument('--report', type=pathlib.Path)
     p.add_argument('--require-optional', action='store_true', help='require all optional imports in this source tree (new builds only)')
     args = p.parse_args()
-    result = probe(args.library, args.require_optional)
+    result = probe(args.library, args.require_optional, args.kind)
     text = json.dumps(result, indent=2) + '\n'
     if args.report:
         with args.report.open('x', encoding='utf-8') as f:
