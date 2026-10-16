@@ -267,6 +267,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     if (auth.TaskValueNotificationsAccepted != EnableTaskValueNotifications)
                     { Fail("mobile_task_notification_capability_unsupported"); return; }
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    AcknowledgeNpcDialogueRetirementFence();
                     AcceptTaskNotificationAuthentication(auth.TaskValueNotificationsAccepted);
                     Phase = MobileBootstrapPhase.Authenticated;
                 }
@@ -298,6 +299,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 {
                     if (!result.Success) { Fail("mobile_lifecycle_control_failed"); return; }
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies();
+                    if (requestOpcode == Op.CharacterLeave) AcknowledgeNpcDialogueRetirementFence();
                     Phase = requestOpcode == Op.Logout ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Authenticated;
                 }
                 value = result; break;

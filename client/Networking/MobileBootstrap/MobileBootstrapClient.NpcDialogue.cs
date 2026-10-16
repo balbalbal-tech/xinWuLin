@@ -113,6 +113,14 @@ public sealed partial class MobileBootstrapClient
             RetireNpcDialogue(); _dialogueCompleted = sequence; _dialogueError = 1;
         }
     }
+    // A correlated successful AuthResult/CharacterLeave ACK is a server FIFO
+    // boundary: preceding actor frames have completed or their revoked authority
+    // dropped them. Timeout/request initiation alone provides no such boundary.
+    // Keep the retired SN and menu window; only release the missing-41 wait.
+    private void AcknowledgeNpcDialogueRetirementFence()
+    {
+        _retiredDialogueAwaitingCompletion = false;
+    }
     private void ResetNpcDialogueConnection()
     {
         _retiredDialogueWindow = false; _retiredDialogueSequence = null; _retiredDialogueAwaitingCompletion = false;
