@@ -127,6 +127,7 @@ public partial class BusinessMain
         _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled }; AddChild(_ui);
         _adventure = new(); AddChild(_adventure);
         InitializeMobileEquipment();
+        InitializeMobileLifeSkillJournal();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.Reconnect += RetryMobileReconnect;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -286,6 +287,7 @@ public partial class BusinessMain
         if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
         owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
         ProcessMobileEquipment();
+        ProcessMobileLifeSkillJournal();
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
@@ -477,6 +479,7 @@ public partial class BusinessMain
     }
     private void MobileUnhandledInput(InputEvent e)
     {
+        if(MobileLifeSkillJournalInput(e))return;
         if(MobileEquipmentInput(e))return;
         if(MobileNpcInput(e))return;
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })

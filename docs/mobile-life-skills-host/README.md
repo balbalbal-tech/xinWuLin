@@ -1,0 +1,13 @@
+# Actual mobile life-skill query
+
+The original mobile QueryLifeSkillInfo request is opcode 603 with U32 query type 4 and the actual RPC U64 sequence. Its reply is opcode 41, containing a U32 record count and three U32 values per record (skill ID, experience, mobile grade), followed by the existing RPC tail. This is separate from the original combined query type 30; no gathering power, recipes or other unknown groups are fabricated.
+
+The production Host handler requires a ready, authenticated metric Player connection. It validates the actual sender lease and reads two complete persisted LearningActor snapshots under the Host serialization gate. Character, generation and revision must match. Only a genuinely empty Skills dictionary yields a successful count-zero response. Any nonempty dictionary explicitly fails because the complete GS-to-mobile grade mapping is not yet recovered. A failed/unpublished authority never becomes a successful empty list. The NEW monotonic RPC guard shares the existing connection sequence with NPC requests.
+
+The client keeps Unknown, Loading, Loaded and Error separate. Successful empty data can display no learned skills; a timeout or failure remains failed/unloaded. Character leave, authentication/connection retirement and reselection invalidate the cache. The finite client permission gate admits only its supported metric profiles. The real Godot life-skill journal open action is wired to the query rather than the legacy business snapshot.
+
+Final Host/facade driver 30769 completed naturally with exit 0, Debug zero warnings/errors and 25 actual TCP checks. They verify a real freshly persisted empty actor, exact 603 request bytes, real 41 reply, leave/reselect, disconnect and timeout through a loopback proxy withholding an actual request. Native libraries were unchanged and reused from the previously tested 117-check batch. Earlier 64050 also passed 25 checks before the final client profile gate.
+
+Godot production compiled with zero warnings/errors in driver 82478. Its headless UI check could not load the existing large LegacySkillForm JSON into the local test tree and exited before the assertions. Actual UI rendering was therefore not verified. The original JSON is present in the official repository; failed local retrieval is not evidence of a missing repository file. No ten-check UI success is claimed.
+
+Publication is based on 79258fe429c0edd183670071c8eb7d8edfbdb66c and preserves its separate task-save fatal-recovery fix. The build input tree was derived from the preceding 117-check tree; no file from that intervening fix is included or reverted here. No learning mutation, level change, nonempty skill mapping or server-native Lua capability is enabled by this query.

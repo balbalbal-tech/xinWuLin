@@ -122,7 +122,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     {
         RetireTaskNotificationAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
-        ResetNpcDialogueConnection();
+        ResetNpcDialogueConnection(); ResetLifeSkillConnection();
         long generation = ++ConnectionGeneration; AuthenticationGeneration++;
         bool result = await Connection.ConnectAsync(host, port);
         if (generation != ConnectionGeneration) return false;
@@ -172,7 +172,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
-        TickNpcDialogue();
+        TickNpcDialogue(); TickLifeSkills();
         var receiveLease = Connection.CaptureReceiveLease();
         DriveNativeClock();
         while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
@@ -319,6 +319,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
 
     private void HandleWorld(MobilePacket packet)
     {
+        if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
         if (EnableNpcDialogue && IsNpcDialogueOpcode(packet.Opcode)) { HandleNpcDialogue(packet); return; }
         switch (packet.Opcode)
         {
@@ -825,7 +826,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireScope()
     {
-        ClearTaskNotifications();
+        ClearTaskNotifications(); RetireLifeSkills();
         RetireMapScope(); _worldOwner = null;
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
