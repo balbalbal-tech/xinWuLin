@@ -101,7 +101,7 @@ public partial class BusinessMain
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
-            if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit facade calls only; no NPC menu UI or automatic RPC. Host must separately enable bounded NPC dialogue.");
+            if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls; no NPC menu UI or automatic RPC. Host must separately enable bounded NPC dialogue.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
@@ -461,6 +461,7 @@ public partial class BusinessMain
     private void MobileUnhandledInput(InputEvent e)
     {
         if(MobileEquipmentInput(e))return;
+        if(MobileNpcInput(e))return;
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
             if (_mobile?.Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
