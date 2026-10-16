@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -80,6 +80,28 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     }
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
+function Get-RepeatedGrowthArguments {
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261) { return }
+    if ($MobileStarter261 -and -not $MobileManualLevelUp) { throw 'MobileStarter261 requires MobileManualLevelUp=true.' }
+    if (-not $EquipmentCrossMap -or ($Target -eq 'Server' -and -not $BoundedPortalLifetime)) {
+        throw 'Mobile growth requires the equipment cross-map client or the bounded equipment cross-map server.'
+    }
+    $result = @('--mobile-manual-level-up', 'true')
+    if ($Target -eq 'Server') {
+        $growth = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/mobile-growth/growth') 'Container'
+        $experience = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/mobile-growth/experience') 'Container'
+        $result += @('--ordinary-growth-data', $growth, '--ordinary-growth-experience-data', $experience)
+    }
+    if ($MobileStarter261) {
+        $result += @('--mobile-starter-261', 'true')
+        if ($Target -eq 'Server') {
+            $starter = Require-BusinessPath (Join-Path $Root 'server-business/Online/StarterStory/Resources') 'Container'
+            $result += @('--starter-story-data', $starter)
+        }
+    }
+    return $result
+}
+
 function Start-RepeatedServer {
     $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root $SaveFolder))
     $NativeLibrary = Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library'
@@ -120,7 +142,7 @@ function Start-RepeatedServer {
     if ([IO.Path]::GetFileName($NativeLibrary) -ne 'business_lua.dll') { throw 'Expected business_lua.dll.' }
     if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) { throw 'x64 Python is required for the native ABI probe.' }
     & $Python (Join-Path $Root 'tools/modern_lua_business/probe_native.py') --library $NativeLibrary
-    if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started.' }
+    if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started. Rebuild business_lua.dll from the current repository with tools/modern_lua_business/build_native_windows.py and your existing source/output arguments. The current growth_lua_ordinary_api_version must be 1.' }
     $ModuleLibrary = $null
     if ($MobileOriginalNpcDialogue) {
         $moduleCandidate = Join-Path (Split-Path $NativeLibrary -Parent) 'fixed_module_lua.dll'
@@ -172,6 +194,7 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
+        $HostArguments += $GrowthArguments
         if ($MobileTaskValueNotificationsServer) { $HostArguments += @('--mobile-task-value-notifications', 'true') }
         if ($BoundedPortalLifetime) {
             Write-Host 'EXPERIMENTAL: idle-only same Player/NPC portal transfer; original immediate13 and gameplay map events deferred.' -ForegroundColor Yellow
@@ -259,6 +282,7 @@ function Start-RepeatedClient {
         if ($EquipmentCrossMap) { $ClientArguments += '--mobile-equipment-crossmap-v1' }
         if ($MobileNpcDialogue) { $ClientArguments += '--mobile-npc-dialogue-v1' }
         if ($MobileTaskValueNotifications) { $ClientArguments += '--mobile-task-value-notifications-v1' }
+        $ClientArguments += $GrowthArguments
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
@@ -283,13 +307,20 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
-                Set-Variable -Name $key -Value $property.Value
+                if (-not $PSBoundParameters.ContainsKey($key)) { Set-Variable -Name $key -Value $property.Value }
             }
         }
+    }
+    $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    if ($MobileManualLevelUp) {
+        Write-Host 'NEW finite growth enabled: original earned10 EXP permits level1 to2 only. Use a fresh marked character; existing unmarked saves/characters are not migrated. Authentication must accept the requested capability.' -ForegroundColor Yellow
+    }
+    if ($MobileStarter261) {
+        Write-Host 'NEW source-backed task261 adapter enabled: select the actual wild elder to accept/finish its one original reward. Later tasks remain unavailable.' -ForegroundColor Yellow
     }
     if ($Target -eq 'Server' -and $MobileOriginalNpcDialogue) {
         if (-not $EquipmentCrossMap -or -not $BoundedPortalLifetime -or -not $MobileNpcDialogueTest) {

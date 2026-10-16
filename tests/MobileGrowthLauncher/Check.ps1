@@ -1,0 +1,49 @@
+param([string]$SourceRoot=(Split-Path (Split-Path $PSScriptRoot -Parent) -Parent))
+$ErrorActionPreference='Stop';$checks=0
+function Check([bool]$value,[string]$label){if(-not $value){throw $label};$script:checks++;Write-Output "PASS $label"}
+function Parse([string]$path){$t=$null;$e=$null;$a=[System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$t,[ref]$e);if($e.Count){throw ($e|Out-String)};return $a}
+$mobile=Parse (Join-Path $SourceRoot 'scripts/Start-MobileRepeatedLocal.ps1')
+$ordinary=Parse (Join-Path $SourceRoot 'scripts/Start-BusinessLocal.ps1')
+foreach($spec in @(@($mobile,'Get-RepeatedGrowthArguments'),@($ordinary,'Import-LocalConfig'),@($ordinary,'Save-LocalConfig'))){$name=$spec[1];$fn=$spec[0].Find({param($n)$n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true);if(-not $fn){throw "missing $name"};. ([scriptblock]::Create($fn.Extent.Text))}
+# File-system precondition stub has the same leaf/container contract; no process launch.
+function Require-BusinessPath([string]$Value,[string]$Kind='Leaf'){if(-not(Test-Path -LiteralPath $Value -PathType $Kind)){throw "required path missing: $Value"};return (Resolve-Path -LiteralPath $Value).Path}
+$all=$mobile.FindAll({param($n)$n -is [System.Management.Automation.Language.IfStatementAst]},$true)
+$read=$all|Where-Object {$_.Extent.Text.StartsWith('if (Test-Path') -and $_.Extent.Text.Contains('Set-Variable -Name $key')}|Select-Object -First 1
+Check ($null -ne $read) 'actual mobile bool reader found'
+$work=Join-Path ([IO.Path]::GetTempPath()) ('growth-launch-'+[Guid]::NewGuid().ToString('N'))
+$null=New-Item -ItemType Directory $work;$Root=$work;$ConfigPath=Join-Path $work 'config.json';Set-Content $ConfigPath '{}'
+try{
+ $MobileManualLevelUp=$false;$MobileStarter261=$false;$EquipmentCrossMap=$false;$BoundedPortalLifetime=$false;$Target='Server'
+ Check (@(Get-RepeatedGrowthArguments).Count -eq 0) 'default false needs no resources and forwards no fields'
+ foreach($key in @('MobileManualLevelUp','MobileStarter261')){foreach($bad in @('"false"','1','null','[]','{}')){$saved=('{"'+$key+'":'+$bad+'}')|ConvertFrom-Json;$caught=$false;try{Invoke-Expression $read.Extent.Text}catch{$caught=$true};Check $caught "strict mobile type $key $bad"}}
+ foreach($enabled in @($false,$true)){$saved=('{"MobileManualLevelUp":'+$enabled.ToString().ToLowerInvariant()+',"MobileStarter261":'+$enabled.ToString().ToLowerInvariant()+'}')|ConvertFrom-Json;Invoke-Expression $read.Extent.Text;Check ($MobileManualLevelUp -eq $enabled -and $MobileStarter261 -eq $enabled) "production JSON reads $enabled"}
+ $MobileManualLevelUp=$false;$MobileStarter261=$true;$caught=$false;try{$null=Get-RepeatedGrowthArguments}catch{$caught=$true};Check $caught 'starter requires manual capability'
+ $MobileManualLevelUp=$true
+ foreach($targetCase in @('Server','Client')){foreach($equipment in @($false,$true)){foreach($bounded in @($false,$true)){
+  $Target=$targetCase;$EquipmentCrossMap=$equipment;$BoundedPortalLifetime=$bounded
+  if(-not $equipment -or ($Target -eq 'Server' -and -not $bounded)){$caught=$false;try{$null=Get-RepeatedGrowthArguments}catch{$caught=$_.Exception.Message.Contains('equipment cross-map')};Check $caught 'invalid launch domain rejected before resource resolution'}
+ }}}
+ $Target='Client';$EquipmentCrossMap=$true;$BoundedPortalLifetime=$false
+ Check ((@(Get-RepeatedGrowthArguments)-join '|') -ceq '--mobile-manual-level-up|true|--mobile-starter-261|true') 'client exact two bool CLI pairs without server paths'
+ $Target='Server';$BoundedPortalLifetime=$true;$caught=$false;try{$null=Get-RepeatedGrowthArguments}catch{$caught=$_.Exception.Message.Contains('required path missing')};Check $caught 'server missing actual resource directory fails'
+ foreach($relative in @('server-business/ModernLua/data/mobile-growth/growth','server-business/ModernLua/data/mobile-growth/experience','server-business/Online/StarterStory/Resources')){$null=New-Item -ItemType Directory -Path (Join-Path $Root $relative) -Force}
+ $actual=@(Get-RepeatedGrowthArguments)
+ $expected=@('--mobile-manual-level-up','true','--ordinary-growth-data',(Join-Path $Root 'server-business/ModernLua/data/mobile-growth/growth'),'--ordinary-growth-experience-data',(Join-Path $Root 'server-business/ModernLua/data/mobile-growth/experience'),'--mobile-starter-261','true','--starter-story-data',(Join-Path $Root 'server-business/Online/StarterStory/Resources'))
+ Check (($actual-join '|') -ceq ($expected-join '|')) 'server exact repository resource paths and flags'
+ $MobileStarter261=$false;Check (@(Get-RepeatedGrowthArguments).Count -eq 6) 'manual-only does not add starter flag or source'
+ # Execute production ordinary import/save: preserve both modes in the shared file.
+ foreach($enabled in @($false,$true)){
+  @{Maps='maps.pak';MobileManualLevelUp=$enabled;MobileStarter261=$enabled}|ConvertTo-Json|Set-Content $ConfigPath
+  $Config=@{};Import-LocalConfig;$Config['Godot']='godot.exe';Save-LocalConfig
+  $saved=Get-Content $ConfigPath -Raw|ConvertFrom-Json
+  Check ($saved.MobileManualLevelUp -is [bool] -and $saved.MobileManualLevelUp -eq $enabled -and $saved.MobileStarter261 -eq $enabled) 'ordinary path save preserves known growth booleans'
+ }
+ foreach($bad in @('{"MobileManualLevelUp":"false"}','{"MobileStarter261":1}','{"unexpected":true}')){Set-Content $ConfigPath $bad;$Config=@{};$caught=$false;try{Import-LocalConfig}catch{$caught=$true};Check $caught 'ordinary rejects bad type or unknown key'}
+ Check ($mobile.Extent.Text.Contains('$HostArguments += $GrowthArguments') -and $mobile.Extent.Text.Contains('$ClientArguments += $GrowthArguments')) 'actual server and client process arguments consume validated options'
+ Check ($mobile.Extent.Text.IndexOf('$GrowthArguments = @(Get-RepeatedGrowthArguments)') -lt $mobile.Extent.Text.LastIndexOf("if (`$Target -eq 'Server') { Start-RepeatedServer }")) 'configuration validation before actual startup'
+ & {param([switch]$MobileManualLevelUp) $saved='{"MobileManualLevelUp":true}'|ConvertFrom-Json;Invoke-Expression $read.Extent.Text;Check (-not $MobileManualLevelUp) 'explicit PS false overrides JSON true'} -MobileManualLevelUp:$false
+ & {param([switch]$MobileManualLevelUp) $saved='{"MobileManualLevelUp":false}'|ConvertFrom-Json;Invoke-Expression $read.Extent.Text;Check ([bool]$MobileManualLevelUp) 'explicit PS true overrides JSON false'} -MobileManualLevelUp
+ Check ($mobile.Extent.Text.Contains('$PSBoundParameters.ContainsKey($key)')) 'explicit PS setting is not overwritten by JSON'
+ Check (-not $ordinary.Extent.Text.Contains('--mobile-manual-level-up')) 'ordinary launcher preserves but never activates capability'
+ Write-Output "FINALPASS $checks production PowerShell configuration checks; no SDK/native/game launched"
+}finally{Remove-Item -LiteralPath $work -Recurse -Force}
