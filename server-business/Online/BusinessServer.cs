@@ -39,7 +39,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(!_tickets.TryGetValue(hash,out var ticket))return;
         // Only the host gate mutates the ticket dictionary. Writers retain the
         // exact ticket object and use this same narrow gate to start a write.
-        // A Logout on another resumed socket therefore revokes queued output.
+        // Only the current authenticated ticket owner can revoke queued output.
+        // Resume clears the replaced peer's ticket before it can issue Logout.
         lock(ticket.PublicationGate){ticket.Revoked=true;_tickets.Remove(hash);}
     }
     public int Port=>_started?((IPEndPoint)_listener.LocalEndpoint).Port:0;
@@ -514,8 +515,20 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
-        if(request.Token is not{Length:>=20 and <=128}||!_tickets.TryGetValue(TokenHash(request.Token),out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
-        Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();p.Account=ticket.Account;p.TokenHash=TokenHash(request.Token);Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        if(request.Token is not{Length:>=20 and <=128}){AuthFailure(p,id,"invalid_session");return;}
+        string hash=TokenHash(request.Token);
+        if(!_tickets.TryGetValue(hash,out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
+        Unselect(p);if(ObserveUnpublishedRecovery())return;
+        // A successful resume transfers this exact ticket, not every login for
+        // its account. The host gate serializes retirement before new selection.
+        foreach(var old in _peers.Values.Where(x=>x.Id!=p.Id&&x.TokenHash==hash).ToArray())
+        {
+            Unselect(old);if(ObserveUnpublishedRecovery())return;
+            old.Account=null;old.TokenHash=null;old.ClearReplies();old.RetireSessionReplies();
+            Result(old,Op.CharacterSelect,"",false,"session_replaced");
+        }
+        p.ClearReplies();p.RetireSessionReplies();p.Account=ticket.Account;p.TokenHash=hash;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -627,7 +640,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.Capture?.Add(frame);
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
-    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket);
+    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket,object SessionStamp);
     private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false)
     {
         internal readonly bool MobileBootstrap=mobileBootstrap;
@@ -638,6 +651,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal global::Jianxia2.BusinessHost.CombatTest.CombatTestSkillStream? SkillSync;
         internal List<byte[]>? Quest283PublicationFrames;
         private sealed record Quest283SendAuthority(object SelectionStamp,Ticket Ticket);
+        private object _sessionReplyStamp=new();
+        internal void RetireSessionReplies(){lock(_sendGate)_sessionReplyStamp=new();}
         private object _quest283SelectionStamp=new();
         private Quest283SendAuthority? _quest283SendAuthority;
         internal void AuthorizeQuest283Publication(Ticket ticket)
@@ -729,7 +744,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 // Missing authority is an actor-publication failure, never a
                 // connection-only fallback. Capture the exact object now.
                 if(actorBound&&exactTicket is null)return;
-                if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket)))Close(MobileCloseReason.OutboundCapacity);
+                if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket,_sessionReplyStamp)))Close(MobileCloseReason.OutboundCapacity);
             }
         }
         internal async Task WriteLoop(CancellationToken ct)
@@ -750,6 +765,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                             // Starting the write and entering recovery share this gate;
                             // once started, bytes are in flight and cannot be recalled.
                             if(_recoveryMode!=0&&!frame.RecoverySafe||_travelTerminal!=0&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
+                            if(!frame.RecoverySafe&&!frame.TravelSafe&&!ReferenceEquals(frame.SessionStamp,_sessionReplyStamp))continue;
                             Ticket? ticket=null;
                             if(frame.ActorBound)
                             {

@@ -1,0 +1,15 @@
+{
+  "official_base": "a31ee350f8a7b37140349364cdfbab061e316aa0",
+  "path": "server-business/Online/BusinessServer.cs",
+  "url": "https://api.github.com/repos/balbalbal-tech/xinWuLin/contents/server-business/Online/BusinessServer.cs?ref=a31ee350f8a7b37140349364cdfbab061e316aa0",
+  "before_sha256": "21b7d0a4e390a0c7a37f7613499d8ffe38c6202b6f0d17c3902c107cd432122f",
+  "after_sha256": "3eee28c2d5b16cc99ac9c1d46c03bac64a2915c2cfb9f2e9a546f4f92f9d3c59",
+  "build_tree": "mobile-reconnect-next/source",
+  "dependency_origin": "mobile-npc-disabled-diagnostic-next/source, plus official a31 Networking inputs and mobile-reconnect candidate; not a whole current-main checkout",
+  "driver": 68867,
+  "status": "overall natural exit 1 at separate reconnect fixture compilation; baseline and fixed stages natural exit 0",
+  "baseline_checks": 8,
+  "fixed_checks": 20,
+  "tested_after_sha256": "23f57abadab2ec56186aa9869cb85c53f34fb91e2a9d9a26358ae14977521b91",
+  "format_adjustment": "Publication removes one extra EOF LF inserted by apply_patch. Tested production differs only by that final LF; publication bytes not claimed recompiled."
+}
