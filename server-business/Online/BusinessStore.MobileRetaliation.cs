@@ -35,14 +35,16 @@ internal static class MobileRetaliationPolicy
             {
                 var receipt=receipts[i]??throw new InvalidDataException("mobile_retaliation_null");
                 var root=owner.Casts.SingleOrDefault(c=>c.Sequence==receipt.CastSequence);
+                var impacts=root is null?Array.Empty<MobilePracticeImpactReceipt>():MobilePracticeSkillPolicy.DamageImpacts(root);
+                var cause=receipt.ImpactIndex>=0&&receipt.ImpactIndex<impacts.Count?impacts[receipt.ImpactIndex].TargetBefore:null;
                 if(receipt.Sequence!=i+1||receipt.CastSequence<=priorCast||receipt.AcceptedMs<priorTime||
-                    root is null||receipt.ImpactIndex<0||receipt.ImpactIndex>=root.Impacts.Count||
-                    root.Impacts[receipt.ImpactIndex].Damage<=0||root.Impacts.Take(receipt.ImpactIndex).Any(x=>x.Damage>0)||
-                    receipt.AcceptedMs<root.Impacts[receipt.ImpactIndex].ResolvedMs||
+                    root is null||cause is null||receipt.ImpactIndex<0||receipt.ImpactIndex>=impacts.Count||
+                    impacts[receipt.ImpactIndex].Damage<=0||impacts.Take(receipt.ImpactIndex).Any(x=>x.Damage>0)||
+                    receipt.AcceptedMs<impacts[receipt.ImpactIndex].ResolvedMs||
                     receipt.SourceSha256!=MobileNpc701PracticeSource.SourceSha256||receipt.ProfileSha256!=MobileNpc701PracticeSource.ProfileSha256||
-                    receipt.Attacker is not {} attacker||attacker.SessionEpoch!=root.Target.SessionEpoch||
-                    attacker.TargetUid!=root.Target.TargetUid||attacker.CreationGeneration!=root.Target.CreationGeneration||
-                    attacker.Revision<root.Target.Revision||attacker.Hp is <1 or >144||attacker.MaxHp!=144||attacker.TargetLevel!=9||
+                    receipt.Attacker is not {} attacker||attacker.SessionEpoch!=cause.SessionEpoch||
+                    attacker.TargetUid!=cause.TargetUid||attacker.CreationGeneration!=cause.CreationGeneration||
+                    attacker.Revision<cause.Revision||attacker.Hp is <1 or >144||attacker.MaxHp!=144||attacker.TargetLevel!=9||
                     !MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,attacker.TargetUid,true,true)||
                     receipt.HpBefore is <1 or >100||receipt.HpAfter<(receipt.LethalPractice?0:1)||receipt.HpAfter>receipt.HpBefore||
                     seed is {} expectedSeed&&receipt.SeedBefore!=expectedSeed)

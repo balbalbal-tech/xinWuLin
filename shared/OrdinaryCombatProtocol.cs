@@ -42,9 +42,13 @@ public sealed record OrdinaryCombatRebuildRequest:Versioned
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? TargetUid{get;init;}
     [JsonRequired] public long TargetCreationGeneration{get;init;}
 }
+// NEW transient authorization: only a Changed(2435), never a replayable State/Reply.
+public sealed record OrdinaryCombatMissileImpact(long MissileIdentity,long ActualFrame,long Ordinal,uint TargetUid,long TargetCreationGeneration,long Damage,long FinalHp,int AttackResult);
+public sealed record OrdinaryCombatMissileImpactBatch(uint CastSerial,ulong CastInstance,int Generation,string MovementSession,uint DisplaySkillId,IReadOnlyList<OrdinaryCombatMissileImpact> Items);
 public sealed record OrdinaryCombatState:Versioned
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryCombatMissileImpactBatch? MissileImpacts{get;init;}
     public uint CharacterId{get;init;}
     public int Generation{get;init;}
     public long ActorRevision{get;init;}

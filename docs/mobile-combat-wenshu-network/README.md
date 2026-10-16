@@ -1,0 +1,19 @@
+# NEW Wenshu practice network candidate
+
+Based on the final Fuhu network leaves and its actual shared OrdinaryCombatProtocol. 
+
+CombatWenshu/CombatWenshuAccepted is explicit, default false, depends only on CombatPractice. Authentication and resume request it afresh and require the exact accepted value. Existing skill-aware lesson/cast methods accept GS39 only within that capability; learned39 level1 and actual Gas>=2 are required. The display mapping is explicitly GS39 -> mobile11073. No new raw packet opcode or 176 layout is introduced.
+
+Original 195 confirms one root animation. Original 176 carries no cast instance, missile identity or generation. Therefore known-target membership alone cannot safely authorize regional damage. This finite NEW adapter uses transient OrdinaryCombatState.MissileImpacts in Changed2435 only. State2431 and Reply2434 reject authorization data. The stored client lesson strips the transient field.
+
+A batch binds current cast serial/instance, character generation/session and display11073. Each item carries actual missile identity/frame, contiguous full-cast ordinal (starting1), actual defender UID/server generation, exact damage/finalHP/attackResult. A batch has1..29 items and is admitted atomically only after the previous batch is consumed. Repeated defender UIDs are allowed. Each item captures the currently known controller and creation identity using this actual State's target-generation binding. An original176 must exactly match the queue head and current captured controller; one consumption produces one event with the actual defender, cast serial/instance and impact ordinal. The clicked root target need not remain alive for other authorized defenders to receive their events. HP remains exclusively owned by85; death by171.
+
+Host order: durable actual collision -> one authorization2435 -> ordered original176 packets. Each root has one actual188/195. An end-of-root Changed can accompany the final batch; the client retains its pending cast fence until that batch is fully consumed. No fixed three-hit assumption exists. Timeout remains a warning, not cancellation. Map/role/connection retirement and own-Hero death clear the queue through existing RetireCombatPractice. UI must use the actual event target/creation and cast token, not selected target, and permit separate overlapping Hit instances for each admitted event.
+
+Original raw176 cannot detect arbitrary byte-identical stale damage by itself. Safety depends on the host's exact live owner/send stamps, current known target-generation bindings, one in-flight cast, and TCP FIFO. The batch is a bounded explicit compatibility authorization, not a claim that the original wire has an epoch/hash/ack. No collision result, missile count or phase is synthesized here.
+
+Source evidence: mobile-wenshu-multihit-network-study/{RESULT.md,SOURCE_PINS.json}. Original GameSessionHandler1288..1328 invokes OnNetDamage per176; HealthComponent73..165 invokes sound/Hit for each nonzero damage. SfxMgr creates an instance per hit and the cache reuses retired instances, not active ones. Existing standalone Wenshu _impactAttempted is a UI adapter limitation, not a wire de-duplication rule.
+
+## Actual verification
+
+Combined driver49709 finished naturally with exit0, Debug0 warnings/0 errors, FINALPASS89. All three production/test source files match the actual source and BUILD_INPUTS_SECOND byte-for-byte; see SOURCE_MATCH_49709.json. The observed cast resolved with11 source events,3 actual impacts and natural death. Three impacts are an observed outcome, not a fixed fixture expectation. Actual cold-load replay and TCP learned35/39 consumption passed. The earlier58587 attempt stopped at a Host Value compilation issue, corrected before this second input. Godot validation is tracked separately and is not claimed by this manifest. Malformed/replayed authorization negatives were statically reviewed only, not executed in these89 checks.

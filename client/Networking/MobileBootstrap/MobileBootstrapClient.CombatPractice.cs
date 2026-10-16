@@ -6,13 +6,19 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public enum MobileCombatPracticeLoadState { Unknown,Loading,Ready,Error }
 public enum MobileCombatPracticeEventKind { Cast,Hurt,Death }
 public sealed record MobileCombatPracticeSnapshot(MobileCombatPracticeLoadState State,OrdinaryCombatState? Lesson,string Error);
-public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPracticeEventKind Kind,long ScopeEpoch,ObjGuid CasterGuid,New_OrdinaryObject Target,object TargetCreation,uint SkillId,long Damage,long FinalHp,Vector3f? CastDirection=null,Vector3f? CastPosition=null);
+public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPracticeEventKind Kind,long ScopeEpoch,ObjGuid CasterGuid,New_OrdinaryObject Target,object TargetCreation,uint SkillId,long Damage,long FinalHp,Vector3f? CastDirection=null,Vector3f? CastPosition=null,uint CastSerial=0,ulong CastInstance=0,long ImpactOrdinal=0);
 public sealed record MobileCombatRetaliationEvent(long Sequence,long ScopeEpoch,New_OrdinaryObject Attacker,object AttackerCreation,object AttackerDeath,ObjGuid HeroGuid,object HeroCreation,long Damage,long FinalHp,uint SkillId);
 public sealed partial class MobileBootstrapClient
 {
     public bool EnableCombatPractice {get;}
     public bool EnableCombatDensity {get;}
     public bool EnableCombatSecond {get;}
+    public bool EnableCombatWenshu {get;}
+    private bool _combatWenshuAccepted;
+    public bool CanUseCombatWenshu=>CanUseCombatPractice&&EnableCombatWenshu&&_combatWenshuAccepted;
+    private readonly Queue<(OrdinaryCombatMissileImpact Item,New_OrdinaryObject Target,object Creation)> _combatMissileImpacts=[];
+    private long _combatImpactOrdinal;
+    private bool _combatImpactTerminal,_combatWenshuCastConfirmed;
     public bool EnableCombatFuhu {get;}
     private bool _combatFuhuAccepted;
     public bool EnableCombatField {get;}
@@ -50,7 +56,7 @@ public sealed partial class MobileBootstrapClient
     public bool TryOpenCombatPractice(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson is {} s&&SubmitCombatPractice(OrdinaryCombatOp.Open,new OrdinaryCombatOpenRequest{LessonSkillId=skillId==35?null:skillId,Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision});
     public bool TryLearnCombatPractice()=>TryLearnCombatPractice(35);
     public bool TryLearnCombatPractice(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson is {CanLearn:true,LearningToken.Length:>0} s&&(s.OfferedSkillId??35)==skillId&&SubmitCombatPractice(OrdinaryCombatOp.Learn,new OrdinaryCombatLearnRequest{LessonSkillId=skillId==35?null:skillId,Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
-    private bool AdmitCombatSkill(int skillId)=>skillId==35||skillId==36&&CanUseCombatSecond||skillId==46&&CanUseCombatFuhu;
+    private bool AdmitCombatSkill(int skillId)=>skillId==35||skillId==36&&CanUseCombatSecond||skillId==46&&CanUseCombatFuhu||skillId==39&&CanUseCombatWenshu;
     private bool OwnsCombatSkill(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson?.Learned.Any(s=>s.Id==skillId&&s.BaseLevel==1&&s.EffectiveLevel==1)==true;
     public bool TrySupplyCombatPractice()=>CanMutateLivingHero&&_combatLesson is {CanSupply:true,LearningToken.Length:>0} s&&SubmitCombatPractice(OrdinaryCombatOp.Supply,new OrdinaryCombatSupplyRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
     private bool IsCombatPracticeTarget(ObjGuid guid)=>guid.TypeId==10&&guid.ServerId==0&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,guid.Uid,EnableCombatDensity&&_combatDensityAccepted,EnableCombatField&&_combatFieldAccepted);
@@ -78,8 +84,8 @@ public sealed partial class MobileBootstrapClient
     private bool AdmitCombatPracticeControl(ushort opcode,Versioned value)=>_combatSending&&CanUseCombatPractice&&(opcode switch{OrdinaryCombatOp.StateRequest=>value is EmptyRequest,OrdinaryCombatOp.Open=>value is OrdinaryCombatOpenRequest and not OrdinaryCombatLearnRequest and not OrdinaryCombatSupplyRequest,OrdinaryCombatOp.Learn=>value is OrdinaryCombatLearnRequest,OrdinaryCombatOp.Supply=>value is OrdinaryCombatSupplyRequest,OrdinaryCombatOp.Rebuild=>value is OrdinaryCombatRebuildRequest,_=>false});
     private Versioned PrepareCombatPracticeAuthentication(ushort opcode,Versioned value)
     {
-        if(opcode is Op.AuthLogin or Op.AuthRegister&&value is AuthRequest a){if(a.CombatPractice&&!EnableCombatPractice)throw new InvalidOperationException("mobile_combat_not_enabled");_combatPracticeAccepted=false;_combatDensityAccepted=false;_combatSecondAccepted=false;_combatFuhuAccepted=false;_combatFieldAccepted=false;_combatRetaliationAccepted=false;_combatReviveAccepted=false;_combatRemoteLifeAccepted=false;if(a.CombatRemoteLife&&!EnableCombatRemoteLife)throw new InvalidOperationException("mobile_combat_remote_life_not_enabled");if(a.CombatRevive&&!EnableCombatRevive)throw new InvalidOperationException("mobile_combat_revive_not_enabled");if(a.CombatRetaliation&&!EnableCombatRetaliation)throw new InvalidOperationException("mobile_combat_retaliation_not_enabled");if(a.CombatField&&!EnableCombatField)throw new InvalidOperationException("mobile_combat_field_not_enabled");if(a.CombatFuhu&&!EnableCombatFuhu)throw new InvalidOperationException("mobile_combat_fuhu_not_enabled");if(a.CombatSecond&&!EnableCombatSecond)throw new InvalidOperationException("mobile_combat_second_not_enabled");if(a.CombatDensity&&!EnableCombatDensity)throw new InvalidOperationException("mobile_combat_density_not_enabled");return a with{CombatPractice=EnableCombatPractice,CombatDensity=EnableCombatDensity,CombatSecond=EnableCombatSecond,CombatFuhu=EnableCombatFuhu,CombatField=EnableCombatField,CombatRetaliation=EnableCombatRetaliation,CombatRevive=EnableCombatRevive,CombatRemoteLife=EnableCombatRemoteLife};}
-        if(opcode==Op.AuthResume&&value is ResumeRequest r){if(r.CombatPractice&&!EnableCombatPractice)throw new InvalidOperationException("mobile_combat_not_enabled");_combatPracticeAccepted=false;_combatDensityAccepted=false;_combatSecondAccepted=false;_combatFuhuAccepted=false;_combatFieldAccepted=false;_combatRetaliationAccepted=false;_combatReviveAccepted=false;_combatRemoteLifeAccepted=false;if(r.CombatRemoteLife&&!EnableCombatRemoteLife)throw new InvalidOperationException("mobile_combat_remote_life_not_enabled");if(r.CombatRevive&&!EnableCombatRevive)throw new InvalidOperationException("mobile_combat_revive_not_enabled");if(r.CombatRetaliation&&!EnableCombatRetaliation)throw new InvalidOperationException("mobile_combat_retaliation_not_enabled");if(r.CombatField&&!EnableCombatField)throw new InvalidOperationException("mobile_combat_field_not_enabled");if(r.CombatFuhu&&!EnableCombatFuhu)throw new InvalidOperationException("mobile_combat_fuhu_not_enabled");if(r.CombatSecond&&!EnableCombatSecond)throw new InvalidOperationException("mobile_combat_second_not_enabled");if(r.CombatDensity&&!EnableCombatDensity)throw new InvalidOperationException("mobile_combat_density_not_enabled");return r with{CombatPractice=EnableCombatPractice,CombatDensity=EnableCombatDensity,CombatSecond=EnableCombatSecond,CombatFuhu=EnableCombatFuhu,CombatField=EnableCombatField,CombatRetaliation=EnableCombatRetaliation,CombatRevive=EnableCombatRevive,CombatRemoteLife=EnableCombatRemoteLife};}return value;
+        if(opcode is Op.AuthLogin or Op.AuthRegister&&value is AuthRequest a){if(a.CombatPractice&&!EnableCombatPractice)throw new InvalidOperationException("mobile_combat_not_enabled");_combatPracticeAccepted=false;_combatDensityAccepted=false;_combatSecondAccepted=false;_combatFuhuAccepted=false;_combatWenshuAccepted=false;_combatFieldAccepted=false;_combatRetaliationAccepted=false;_combatReviveAccepted=false;_combatRemoteLifeAccepted=false;if(a.CombatRemoteLife&&!EnableCombatRemoteLife)throw new InvalidOperationException("mobile_combat_remote_life_not_enabled");if(a.CombatRevive&&!EnableCombatRevive)throw new InvalidOperationException("mobile_combat_revive_not_enabled");if(a.CombatRetaliation&&!EnableCombatRetaliation)throw new InvalidOperationException("mobile_combat_retaliation_not_enabled");if(a.CombatField&&!EnableCombatField)throw new InvalidOperationException("mobile_combat_field_not_enabled");if(a.CombatWenshu&&!EnableCombatWenshu)throw new InvalidOperationException("mobile_combat_wenshu_not_enabled");if(a.CombatFuhu&&!EnableCombatFuhu)throw new InvalidOperationException("mobile_combat_fuhu_not_enabled");if(a.CombatSecond&&!EnableCombatSecond)throw new InvalidOperationException("mobile_combat_second_not_enabled");if(a.CombatDensity&&!EnableCombatDensity)throw new InvalidOperationException("mobile_combat_density_not_enabled");return a with{CombatPractice=EnableCombatPractice,CombatDensity=EnableCombatDensity,CombatSecond=EnableCombatSecond,CombatFuhu=EnableCombatFuhu,CombatWenshu=EnableCombatWenshu,CombatField=EnableCombatField,CombatRetaliation=EnableCombatRetaliation,CombatRevive=EnableCombatRevive,CombatRemoteLife=EnableCombatRemoteLife};}
+        if(opcode==Op.AuthResume&&value is ResumeRequest r){if(r.CombatPractice&&!EnableCombatPractice)throw new InvalidOperationException("mobile_combat_not_enabled");_combatPracticeAccepted=false;_combatDensityAccepted=false;_combatSecondAccepted=false;_combatFuhuAccepted=false;_combatWenshuAccepted=false;_combatFieldAccepted=false;_combatRetaliationAccepted=false;_combatReviveAccepted=false;_combatRemoteLifeAccepted=false;if(r.CombatRemoteLife&&!EnableCombatRemoteLife)throw new InvalidOperationException("mobile_combat_remote_life_not_enabled");if(r.CombatRevive&&!EnableCombatRevive)throw new InvalidOperationException("mobile_combat_revive_not_enabled");if(r.CombatRetaliation&&!EnableCombatRetaliation)throw new InvalidOperationException("mobile_combat_retaliation_not_enabled");if(r.CombatField&&!EnableCombatField)throw new InvalidOperationException("mobile_combat_field_not_enabled");if(r.CombatWenshu&&!EnableCombatWenshu)throw new InvalidOperationException("mobile_combat_wenshu_not_enabled");if(r.CombatFuhu&&!EnableCombatFuhu)throw new InvalidOperationException("mobile_combat_fuhu_not_enabled");if(r.CombatSecond&&!EnableCombatSecond)throw new InvalidOperationException("mobile_combat_second_not_enabled");if(r.CombatDensity&&!EnableCombatDensity)throw new InvalidOperationException("mobile_combat_density_not_enabled");return r with{CombatPractice=EnableCombatPractice,CombatDensity=EnableCombatDensity,CombatSecond=EnableCombatSecond,CombatFuhu=EnableCombatFuhu,CombatWenshu=EnableCombatWenshu,CombatField=EnableCombatField,CombatRetaliation=EnableCombatRetaliation,CombatRevive=EnableCombatRevive,CombatRemoteLife=EnableCombatRemoteLife};}return value;
     }
     private void ReceiveCombatPracticeControl(Jianxia2.Shared.Packet packet)
     {
@@ -90,9 +96,11 @@ public sealed partial class MobileBootstrapClient
             if(!CanUseCombatPractice||_combatLesson is not {} previous)return;
             ValidateCombatLesson(changed);
             if(changed.Generation!=previous.Generation||changed.MovementSession!=previous.MovementSession||changed.ActorRevision<previous.ActorRevision||changed.PlayerRevision<previous.PlayerRevision)throw new InvalidDataException("mobile_combat_changed_owner");
-            _combatLesson=changed;BindCombatRebuildTarget(changed);
+            BindCombatRebuildTarget(changed);
+            AdmitMissileImpacts(changed);
+            _combatLesson=changed with{MissileImpacts=null};
             if(_combatPendingSerial!=0&&changed.Combat is {PendingCastId:""})
-            { _combatPendingSerial=0;if(_combatInstance==0)_combatTarget=null; }
+            { if(_combatPendingRoot==39&&_combatMissileImpacts.Count>0)_combatImpactTerminal=true;else{_combatPendingSerial=0;if(_combatInstance==0)_combatTarget=null;} }
             if(_combatPending is null){_combatState=changed.Enabled&&string.IsNullOrEmpty(changed.Code)?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=changed.Code;}
             return;
         }
@@ -103,8 +111,27 @@ public sealed partial class MobileBootstrapClient
         if(id!=_combatPending)return;
         if(request!=_combatOpcode||!IsCombatPracticeRequest(request))throw new InvalidDataException("mobile_combat_correlation");
         if(!Correlate(id,request))return;
+        if(state?.MissileImpacts is not null)throw new InvalidDataException("mobile_combat_authorization_replay");
         if(state is not null)ValidateCombatLesson(state);
         _combatPending=null;_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;
+    }
+    private void AdmitMissileImpacts(OrdinaryCombatState state)
+    {
+        if(state.MissileImpacts is not {} batch)return;
+        if(!CanUseCombatWenshu||!OwnsCombatSkill(39)||_combatPendingRoot!=39||!_combatWenshuCastConfirmed||_combatPendingSerial==0||_combatInstance==0||batch.CastSerial!=_combatPendingSerial||batch.CastInstance!=_combatInstance||batch.Generation!=state.Generation||batch.MovementSession!=state.MovementSession||batch.DisplaySkillId!=11073||batch.Items is null||batch.Items.Count is <1 or >29||_combatMissileImpacts.Count!=0||OrdinaryScope is not {} scope)
+            throw new InvalidDataException("mobile_combat_impact_batch_owner");
+        // Validate the complete batch before installing any authorization. Repeated
+        // defender IDs are valid; ordinal, not UID, identifies one actual impact.
+        var staged=new List<(OrdinaryCombatMissileImpact Item,New_OrdinaryObject Target,object Creation)>();
+        long ordinal=_combatImpactOrdinal;
+        foreach(var item in batch.Items)
+        {
+            if(item is null||item.MissileIdentity<=0||item.ActualFrame<0||item.Ordinal!=checked(ordinal+1)||item.TargetCreationGeneration<=0||item.AttackResult is not (1 or 2)||item.Damage<0||item.FinalHp is <0 or >144||!IsCombatPracticeTarget(ObjGuid.Create(item.TargetUid,10))||!_combatRebuildTargets.TryGetValue(item.TargetUid,out var bound)||bound.Generation!=item.TargetCreationGeneration||!scope.Current(bound.Target))
+                throw new InvalidDataException("mobile_combat_impact_batch_target");
+            staged.Add((item,bound.Target,bound.Target.CreationIdentity));ordinal=item.Ordinal;
+        }
+        foreach(var entry in staged)_combatMissileImpacts.Enqueue(entry);
+        _combatImpactOrdinal=ordinal;
     }
     private void ValidateCombatLesson(OrdinaryCombatState state)
     {
@@ -115,19 +142,20 @@ public sealed partial class MobileBootstrapClient
             if(primary is not null&&state.TargetCreationGeneration!=primary.CreationGeneration)throw new InvalidDataException("mobile_combat_density_primary_generation");
         }
         if(state.TargetCreationGeneration is <=0)throw new InvalidDataException("mobile_combat_target_generation");
-        if(state.CharacterId!=_selectingCharacter||state.Generation<=0||state.PolicyId!="new-mobile-l2-practice-gs35-v1"||state.CombatNamespace!="new-mobile-practice/gs35-v1"||state.Learned is null||state.Learned.Count>1+(EnableCombatSecond&&_combatSecondAccepted?1:0)+(EnableCombatFuhu&&_combatFuhuAccepted?1:0)||state.Learned.Any(s=>(s.Id!=35&&!(s.Id==36&&EnableCombatSecond&&_combatSecondAccepted)&&!(s.Id==46&&EnableCombatFuhu&&_combatFuhuAccepted))||s.BaseLevel!=1||s.EffectiveLevel!=1)||state.Learned.Select(s=>s.Id).Distinct().Count()!=state.Learned.Count||state.Learned.Count>0&&!state.Learned.Any(s=>s.Id==35))throw new InvalidDataException("mobile_combat_state_owner");
+        if(state.CharacterId!=_selectingCharacter||state.Generation<=0||state.PolicyId!="new-mobile-l2-practice-gs35-v1"||state.CombatNamespace!="new-mobile-practice/gs35-v1"||state.Learned is null||state.Learned.Count>1+(EnableCombatSecond&&_combatSecondAccepted?1:0)+(EnableCombatFuhu&&_combatFuhuAccepted?1:0)+(EnableCombatWenshu&&_combatWenshuAccepted?1:0)||state.Learned.Any(s=>(s.Id!=35&&!(s.Id==36&&EnableCombatSecond&&_combatSecondAccepted)&&!(s.Id==46&&EnableCombatFuhu&&_combatFuhuAccepted)&&!(s.Id==39&&EnableCombatWenshu&&_combatWenshuAccepted))||s.BaseLevel!=1||s.EffectiveLevel!=1)||state.Learned.Select(s=>s.Id).Distinct().Count()!=state.Learned.Count||state.Learned.Count>0&&!state.Learned.Any(s=>s.Id==35))throw new InvalidDataException("mobile_combat_state_owner");
         if(state.Combat is {} combat&&(combat.CharacterId!=state.CharacterId||combat.Generation!=state.Generation||combat.SkillId!=35||combat.SkillLevel!=1||combat.Gas is not (>=0 and <=10)||combat.MaxGas!=10))throw new InvalidDataException("mobile_combat_resource_owner");
         if((state.Learned.Count>0)!=(state.Combat is not null))throw new InvalidDataException("mobile_combat_learned_owner");
     }
     public bool CanCastCombatPractice(New_OrdinaryObject target)=>CanCastCombatPractice(target,35);
-    public bool CanCastCombatPractice(New_OrdinaryObject target,int skillId)=>CanMutateLivingHero&&OwnsCombatSkill(skillId)&&(skillId!=46||Presentation.CurrentMp is >=8)&&CanUseCombatPractice&&_combatState==MobileCombatPracticeLoadState.Ready&&_combatLesson is {Enabled:true,Saved:true,Combat.PendingCastId:""}&&_combatPendingSerial==0&&_combatHasSpeed&&EnteredMap?.InstanceGuid.MapId==8&&RepeatedPath is {Motion.Moving:false}&&_movementTail.IsCompletedSuccessfully&&OrdinaryScope is {} scope&&scope.Current(target)&&IsCombatPracticeTarget(target.Guid)&&!target.Snapshot().Body.Unit.IsDead;
+    public bool CanCastCombatPractice(New_OrdinaryObject target,int skillId)=>CanMutateLivingHero&&OwnsCombatSkill(skillId)&&(skillId!=46||Presentation.CurrentMp is >=8)&&(skillId!=39||_combatLesson?.Combat?.Gas>=2)&&CanUseCombatPractice&&_combatState==MobileCombatPracticeLoadState.Ready&&_combatLesson is {Enabled:true,Saved:true,Combat.PendingCastId:""}&&_combatPendingSerial==0&&_combatHasSpeed&&EnteredMap?.InstanceGuid.MapId==8&&RepeatedPath is {Motion.Moving:false}&&_movementTail.IsCompletedSuccessfully&&OrdinaryScope is {} scope&&scope.Current(target)&&IsCombatPracticeTarget(target.Guid)&&!target.Snapshot().Body.Unit.IsDead;
     public bool TryCastCombatPractice(New_OrdinaryObject target)=>TryCastCombatPractice(target,35);
     public bool TryCastCombatPractice(New_OrdinaryObject target,int skillId)
     {
         if(!CanCastCombatPractice(target,skillId)||_combatSerial==uint.MaxValue)return false;
         var motion=RepeatedPath!.Motion;var position=target.Snapshot().Body.Locatable.Position;
-        var serial=++_combatSerial;uint display=skillId switch{35=>11069u,36=>11070u,46=>11046u,_=>throw new InvalidOperationException("mobile_combat_skill_domain")};
+        var serial=++_combatSerial;uint display=skillId switch{35=>11069u,36=>11070u,46=>11046u,39=>11073u,_=>throw new InvalidOperationException("mobile_combat_skill_domain")};
         var packet=MobileWorldCodec.EncodeSpellCastRequest(new(checked((int)display),serial,target.Guid,position,_combatSpeedEpoch,motion.Position,motion.Direction));
+        _combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;
         _combatPendingRoot=skillId;_combatPendingDisplay=display;_combatTarget=target;_combatPendingSerial=serial;_combatInstance=0;_combatRequestedAt=_milliseconds();
         _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_combatCancellation.Token);return true;
     }
@@ -144,23 +172,33 @@ public sealed partial class MobileBootstrapClient
     {
         if(!CanUseCombatPractice||OrdinaryScope is not {} scope||_combatTarget is not {} current||current.Guid!=target||!scope.Current(current))throw new InvalidDataException("mobile_combat_target_owner");return current;
     }
-    private void AddCombatEvent(MobileCombatPracticeEventKind kind,New_OrdinaryObject target,long damage,long hp,Vector3f? direction=null,Vector3f? position=null)
+    private void AddCombatEvent(MobileCombatPracticeEventKind kind,New_OrdinaryObject target,long damage,long hp,Vector3f? direction=null,Vector3f? position=null,long impactOrdinal=0)
     {
         if(_combatEvents.Count==128)_combatEvents.RemoveAt(0);
-        _combatEvents.Add(new(checked(++_combatEventSequence),kind,ScopeEpoch,HeroGuid,target,target.CreationIdentity,_combatPendingDisplay,damage,hp,direction,position));
+        _combatEvents.Add(new(checked(++_combatEventSequence),kind,ScopeEpoch,HeroGuid,target,target.CreationIdentity,_combatPendingDisplay,damage,hp,direction,position,_combatPendingSerial,_combatInstance,impactOrdinal));
     }
     private void ReceiveCombatPracticeWorld(MobilePacket packet)
     {
         if(!CanUseCombatPractice)throw new InvalidDataException("mobile_combat_world_scope");
         if(ConsumeDeadCombatFrame(packet))return;
         if(packet.Opcode==188){var r=MobileWorldCodec.DecodeSpellCastResponse(packet);if(r.SpellSerial!=_combatPendingSerial||r.Error!=0||r.InstanceId==0)throw new InvalidDataException("mobile_combat_cast_response");_combatInstance=r.InstanceId;return;}
-        if(packet.Opcode==195){var s=MobileWorldCodec.DecodeSpellStage(packet);var target=RequireCombatTarget(s.Target);if(s.Caster!=HeroGuid||s.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||s.Level!=1||s.SpellSerial!=_combatPendingSerial||s.InstanceId!=_combatInstance)throw new InvalidDataException("mobile_combat_stage_owner");AddCombatEvent(MobileCombatPracticeEventKind.Cast,target,0,target.Snapshot().Body.Values64[3],s.Direction,s.Position);return;}
+        if(packet.Opcode==195){var s=MobileWorldCodec.DecodeSpellStage(packet);var target=RequireCombatTarget(s.Target);if(s.Caster!=HeroGuid||s.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||s.Level!=1||s.SpellSerial!=_combatPendingSerial||s.InstanceId!=_combatInstance)throw new InvalidDataException("mobile_combat_stage_owner");if(_combatPendingRoot==39){if(_combatWenshuCastConfirmed)throw new InvalidDataException("mobile_combat_duplicate_root_stage");_combatWenshuCastConfirmed=true;}AddCombatEvent(MobileCombatPracticeEventKind.Cast,target,0,target.Snapshot().Body.Values64[3],s.Direction,s.Position);return;}
         var hurt=MobileWorldCodec.DecodeUnitHurt(packet);
         if(hurt.Target==HeroGuid)
         {
             if(!CanUseCombatRetaliation||EnteredMap?.InstanceGuid.MapId!=8||OrdinaryScope is not {} retaliationScope||!IsCombatPracticeTarget(hurt.Attacker)||retaliationScope.Registry.FindController(hurt.Attacker) is not {} attacker||!retaliationScope.Current(attacker)||attacker.Snapshot().Body.Unit.IsDead||Presentation.Hero is not {} hero||Presentation.CurrentMaxHp is not {} maxHp||hurt.SpellId!=0||hurt.AttackResult is not (1 or 2)||hurt.Damage<0||hurt.Damage>maxHp||hurt.FinalHp<(EnableCombatRevive&&_combatReviveAccepted?0:1)||hurt.FinalHp>maxHp)throw new InvalidDataException("mobile_combat_retaliation_owner");
             if(_combatRetaliationEvents.Count==128)_combatRetaliationEvents.RemoveAt(0);
             _combatRetaliationEvents.Add(new(checked(++_combatEventSequence),ScopeEpoch,attacker,attacker.CreationIdentity,attacker.DeathIdentity,HeroGuid,hero,hurt.Damage,hurt.FinalHp,hurt.SpellId));
+            return;
+        }
+        if(_combatPendingRoot==39)
+        {
+            if(!CanUseCombatWenshu||!OwnsCombatSkill(39)||_combatMissileImpacts.Count==0||OrdinaryScope is not {} impactScope)throw new InvalidDataException("mobile_combat_impact_authorization_missing");
+            var next=_combatMissileImpacts.Peek();var item=next.Item;
+            if(!impactScope.Current(next.Target)||!ReferenceEquals(next.Creation,next.Target.CreationIdentity)||hurt.Target!=next.Target.Guid||hurt.Attacker!=HeroGuid||hurt.SpellId!=11073||hurt.Damage!=item.Damage||hurt.FinalHp!=item.FinalHp||hurt.AttackResult!=item.AttackResult)throw new InvalidDataException("mobile_combat_impact_authorization_mismatch");
+            AddCombatEvent(MobileCombatPracticeEventKind.Hurt,next.Target,hurt.Damage,hurt.FinalHp,impactOrdinal:item.Ordinal);
+            _combatMissileImpacts.Dequeue();
+            if(_combatMissileImpacts.Count==0&&_combatImpactTerminal){_combatPendingSerial=0;_combatImpactTerminal=false;}
             return;
         }
         var actor=RequireCombatTarget(hurt.Target);if(hurt.Attacker!=HeroGuid||hurt.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||hurt.AttackResult is not (1 or 2)||hurt.Damage<0||hurt.FinalHp<0||hurt.FinalHp>144||_combatInstance==0)throw new InvalidDataException("mobile_combat_hurt_domain");
@@ -171,6 +209,6 @@ public sealed partial class MobileBootstrapClient
     private void RetireCombatPractice()
     {
         if(_combatPending is {} id){_pending.Remove(id);_controlDeadline.Complete(id);}
-        _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
+        _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
     }
 }

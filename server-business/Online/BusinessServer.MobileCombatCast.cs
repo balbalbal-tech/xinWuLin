@@ -48,7 +48,7 @@ public sealed partial class BusinessServer
         try
         {
             var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
-            int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,11046 when peer.CombatFuhuAccepted=>46,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
+            int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,11046 when peer.CombatFuhuAccepted=>46,11073 when peer.CombatWenshuAccepted=>39,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
             if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
             var entry=PracticeTarget(peer,PlayableSkillRegistry.Row(rootSkill,1).UseRange/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
@@ -66,6 +66,11 @@ public sealed partial class BusinessServer
             }
             if(learned.Casts.LastOrDefault() is {Status:"pending"}&&!_mobilePracticeCasts.ContainsKey(id))
                 CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),Now));
+            if(rootSkill==39)
+            {
+                AcceptMobileWenshuCast(peer,request,entry,operation,position,direction);
+                return true;
+            }
             var before=entry.Creature.Capture();var proof=entry.Creature.PrepareCombatHealth(before.CreationIdentity,before.Revision);
             var mana=rootSkill==46?scope.Registry.PrepareMetricMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp):null;
             void ValidateRoot()
@@ -110,6 +115,7 @@ public sealed partial class BusinessServer
         {
             if(peer.IsClosing||!peer.CombatPracticeAccepted||peer.Character is not uint id||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
                 !_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"} root)continue;
+            if(MobilePracticeSkillPolicy.RootSkill(root)==39)continue; // source-frame missile consumer runs after accepted Breathe.
             try
             {
                 if(!_mobilePracticeCasts.TryGetValue(id,out var context)||!ReferenceEquals(context.Scope,scope)||!ReferenceEquals(context.Lease,lease)||context.Sequence!=root.Sequence)

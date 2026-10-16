@@ -14,14 +14,17 @@ public sealed partial class BusinessServer
         SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(85,scope.Hero,ObjectPropertyType.Hero,
             [new(3,checked((ulong)hp)),new(4,checked((ulong)maxHp))])));
     }
-    private void QueueMobileRetaliation(Peer peer,MobileOrdinaryMapEntry attacker,MobilePracticeRootReceipt root)
+    private void QueueMobileRetaliation(Peer peer,MobileOrdinaryMapEntry attacker,MobilePracticeRootReceipt root,int? actualImpactIndex=null)
     {
+        var impacts=MobilePracticeSkillPolicy.DamageImpacts(root);
+        int index=actualImpactIndex??(impacts.Count-1);
         if(!MobileCombatRetaliationEnabled||!peer.CombatRetaliationAccepted||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
-            root.Impacts.Count==0||root.Impacts[^1].Damage<=0||root.Impacts.Take(root.Impacts.Count-1).Any(i=>i.Damage>0)||
+            index<0||index>=impacts.Count||impacts[index].Damage<=0||impacts.Take(index).Any(i=>i.Damage>0)||
+            _mobileRetaliations.TryGetValue(scope.Character,out var queued)&&queued.CastSequence==root.Sequence||
             _store.State.MobileMetricRecords[scope.Character].Retaliations?.Any(r=>r.CastSequence==root.Sequence)==true)return;
         var actual=attacker.Creature.Capture();
-        if(!actual.Live||actual.IsDead||actual.ResourceState.Hp<=0)return;
-        _mobileRetaliations[scope.Character]=new(scope,lease,attacker.CreationIdentity,actual.Guid.Uid,root.Sequence,root.Impacts.Count-1,_mobileRetaliationFrame);
+        if(!actual.Live||actual.IsDead||actual.ResourceState.Hp<=0||impacts[index].TargetBefore.TargetUid!=actual.Guid.Uid||impacts[index].TargetBefore.CreationGeneration!=PracticeCreation(actual.CreationIdentity))return;
+        _mobileRetaliations[scope.Character]=new(scope,lease,attacker.CreationIdentity,actual.Guid.Uid,root.Sequence,index,_mobileRetaliationFrame);
     }
     private void CompleteMobileRetaliations()
     {

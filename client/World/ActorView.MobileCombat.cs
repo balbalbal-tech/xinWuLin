@@ -7,7 +7,7 @@ public partial class ActorView
     // This never moves the actor or changes any server combat resource.
     internal void SetMobileMotionHeading(float degrees, bool moving)
     {
-        if (moving) { _sourceSkillAnimation?.Stop(); _fuhuSkillAnimation?.Stop(); }
+        if (moving) { _sourceSkillAnimation?.Stop(); _fuhuSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop(); }
         if (!Dead && SourceSkillHoldsAnimation) return;
         SetSourceHeading(degrees);
     }

@@ -23,7 +23,7 @@ public partial class GameUi
     }
     internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, int skillId, bool contactQueued, Func<bool> learn, Func<bool> supply, Action close)
     {
-        if (skillId is not (35 or 36 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
+        if (skillId is not (35 or 36 or 39 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-lesson", exclusiveTextureLifetime: true);
         _mobileCombatLessonPanel = panel; _mobileCombatLessonViewToken = token; _mobileCombatLessonActionButton = null;
         panel.Bind("$bgBtn", () => { });
@@ -35,7 +35,7 @@ public partial class GameUi
         bool learned = state is { Enabled: true, Saved: true } &&
             state.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
         bool secondary = skillId != 35, fuhu = skillId == 46;
-        string name = skillId switch { 36 => "迦叶腿", 46 => "伏虎气功", _ => "罗汉拳" };
+        string name = skillId switch { 36 => "迦叶腿", 39 => "文殊出云腿", 46 => "伏虎气功", _ => "罗汉拳" };
         bool offered = state?.OfferedSkillId == skillId || !secondary && state?.OfferedSkillId is null;
         bool canLearn = ready && !learned && offered && state is { CanLearn: true, LearningToken.Length: > 0 };
         bool canSupply = ready && !secondary && learned && state is { CanSupply: true, LearningToken.Length: > 0 };
@@ -61,8 +61,9 @@ public partial class GameUi
         if (learned)
         {
             text += state?.Combat is { } current ? $"\n练习资源 Gas：{current.Gas}/{current.MaxGas}（服务器记录）" : "\n练习资源 Gas：未同步";
-            text += fuhu ? "\n伏虎气功消耗实际MP8，不消耗练习Gas。命中粒子形状尚未恢复；原动作与真实受击反馈可用。" : secondary ? "\n罗汉拳与迦叶腿共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
+            text += fuhu ? "\n伏虎气功消耗实际MP8，不消耗练习Gas。命中粒子形状尚未恢复；原动作与真实受击反馈可用。" : secondary ? "\n本招与罗汉拳共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
         }
+        if (skillId == 39) text += "\nNEW有限区域练习：消耗服务器Gas2；实际命中逐条确认，不预设命中次数。";
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y;
         Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;

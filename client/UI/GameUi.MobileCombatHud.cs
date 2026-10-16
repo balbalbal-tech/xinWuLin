@@ -23,7 +23,7 @@ public partial class GameUi
     // All levels come only from the current accepted server-owned learned book.
     // No launch flag, retained source slot or Learn submission grants ownership.
     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
-        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, string reason)
+        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason)
     {
         if (WantedEnvelopeProbeOnly || Page != "adventure" || learnedLevel != 1)
         { ResetMobileCombatHud(); return; }
@@ -33,12 +33,13 @@ public partial class GameUi
             ResetMobileCombatHud(); _mobileCombatHudOwner = owner;
             var source = SourcePrefabView.Create(_page, "LegacyMainWindow", exclusiveTextureLifetime: true);
             _mobileCombatHud = source;
-            source.RetainOnlySubtrees("BaseSkill1", "BaseSkill2", "BaseSkill3");
+            source.RetainOnlySubtrees("BaseSkill1", "BaseSkill2", "BaseSkill3", "BaseSkill4");
             var root = source.Object("MainWindow") ?? throw new InvalidDataException("mobile_combat_original_root_missing");
             foreach (var (_, button) in source.Buttons()) button.Disabled = true;
             foreach (var identity in new[] { (Id: 35, Slot: "BaseSkill1", Icon: "UI_Skill:luo_han_quan"),
                 (Id: 36, Slot: "BaseSkill2", Icon: "UI_Skill:jia_ye_tui"),
-                (Id: 46, Slot: "BaseSkill3", Icon: "UI_Skill:fu_hu_qi_gong") })
+                (Id: 46, Slot: "BaseSkill3", Icon: "UI_Skill:fu_hu_qi_gong"),
+                (Id: 39, Slot: "BaseSkill4", Icon: "UI_Skill:wen_shu_chu_yun_tui") })
             {
                 var slot = source.Object(identity.Slot) ?? throw new InvalidDataException("mobile_combat_original_slot_missing");
                 _mobileCombatSlots.Add(identity.Id, slot);
@@ -69,6 +70,7 @@ public partial class GameUi
         ObserveSlot(35, learnedLevel, canCast, "罗汉拳");
         ObserveSlot(36, secondLearnedLevel, canCastSecond, "迦叶腿");
         ObserveSlot(46, fuhuLearnedLevel, canCastFuhu, "伏虎气功");
+        ObserveSlot(39, wenshuLearnedLevel, canCastWenshu, "文殊出云腿");
         FitMobileCombatHud();
         void ObserveSlot(int id, int? level, bool allowed, string name)
         {
@@ -87,9 +89,9 @@ public partial class GameUi
     private void FitMobileCombatHud()
     {
         if (_mobileCombatHud?.Object("MainWindow") is not { } root) return;
-        var active = _mobileCombatSlots.OrderBy(pair => pair.Key).Where(pair => pair.Value.Visible).ToArray();
+        var active = _mobileCombatSlots.OrderBy(pair => pair.Key switch { 35 => 1, 36 => 2, 46 => 3, 39 => 4, _ => int.MaxValue }).Where(pair => pair.Value.Visible).ToArray();
         if (active.Length == 0) return;
-        // NEW finite desktop arrangement retains the original three collider/art subtrees.
+        // NEW finite desktop arrangement retains the original four collider/art subtrees.
         var toScreen = GetViewport().GetScreenTransform();
         var viewport = toScreen * GetViewport().GetVisibleRect();
         var source = toScreen * root.GetGlobalTransformWithCanvas();

@@ -8,7 +8,7 @@ internal sealed record MobilePracticeManaReceipt(
  [property:JsonRequired] long MetricRevisionBefore,[property:JsonRequired] long MetricRevisionAfter);
 internal static partial class MobilePracticeSkillPolicy
 {
-    internal static int StageCount(MobilePracticeRootReceipt root)=>RootSkill(root)==46?1:2;
+    internal static int StageCount(MobilePracticeRootReceipt root)=>RootSkill(root)==39?throw new InvalidOperationException("wenshu_has_no_fixed_impact_count"):RootSkill(root)==46?1:2;
     private static void ValidateFuhuRoot(StoredMobilePracticeSkill owner,MobilePracticeRootReceipt root,ref uint bytes)
     {
         if(RootSkill(root)!=46)

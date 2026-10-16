@@ -114,7 +114,7 @@ internal sealed partial class BusinessStore
         var before=MobilePlayerDeathPolicy.Capture(m);
         var receipt=new MobilePlayerDeathReceipt(d.Deaths.Count+1,retaliationSequence,cause.CastSequence,now,before,before with{Resources=before.Resources with{Hp=0}});
         if(skill.Casts.LastOrDefault() is {Status:"pending"} pending)
-            skill=skill with{Casts=skill.Casts.Take(skill.Casts.Count-1).Append(pending with{Status="cancelled"}).ToArray()};
+            skill=skill with{Casts=skill.Casts.Take(skill.Casts.Count-1).Append(MobilePracticeSkillPolicy.CancelMissileRoot(pending,now,m.Revision,"player_death")).ToArray()};
         PublishPlayerLifeStage(next,id,m,d with{Deaths=d.Deaths.Append(receipt).ToArray()},0,skill);
         return receipt;
     }

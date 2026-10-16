@@ -27,6 +27,7 @@ public partial class BusinessMain
     private bool _mobileCombatDensityEnabled;
     private bool _mobileCombatSecondEnabled;
     private bool _mobileCombatFuhuEnabled;
+    private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
     private bool _mobileCombatReviveEnabled;
@@ -127,6 +128,8 @@ public partial class BusinessMain
             if (_mobileCombatSecondEnabled) GD.Print("NEW second combat lesson requested; original Jiaye presentation remains gated by actual server learning and cast receipts.");
             _mobileCombatFuhuEnabled = MobileCombatFuhuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatFuhuEnabled) GD.Print("NEW Fuhu practice requested: real learned46 and MP85 gate the original third HUD slot. Original animation is supported; Hit Sprite19 remains unresolved.");
+            _mobileCombatWenshuEnabled = MobileCombatWenshuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            if (_mobileCombatWenshuEnabled) GD.Print("NEW Wenshu practice requested: saved39 gates the original fourth HUD slot; each actual authorized hit owns its own source effect.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
             _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
