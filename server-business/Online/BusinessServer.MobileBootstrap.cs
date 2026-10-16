@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false);
 
 public sealed partial class BusinessServer
 {
@@ -126,6 +126,8 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableStarter261&&(!mobile.EnableManualLevelUp||o.StarterStoryRoot is null))
+            throw new InvalidDataException("mobile_starter261_requires_growth_and_source");
         if(mobile.EnableManualLevelUp&&(mobile.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||!mobile.EnableBoundedPortalLifetimeTransfer||
             o.OrdinaryGrowthRoot is null||o.OrdinaryGrowthExperienceRoot is null))
             throw new InvalidDataException("mobile_growth_requires_bounded_equipment_and_sources");
@@ -160,7 +162,7 @@ public sealed partial class BusinessServer
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
             o.WantedExperienceRoot is not null||o.WantedWarrantRoot is not null||o.WantedRecoveryEnabled||o.PlayerGrowthRoot is not null||
-            o.StarterStoryRoot is not null||o.StarterStoryEnabled||o.CityTourRoot is not null||o.CombatSkillRoot is not null||
+            (!mobile.EnableStarter261&&(o.StarterStoryRoot is not null||o.StarterStoryEnabled))||o.CityTourRoot is not null||o.CombatSkillRoot is not null||
             o.CombatIsolatedQaEnabled||o.CombatQaInitialSeed is not null||o.ActiveSkillQaEnabled||o.ActiveSkillQaInitialSeed is not null||
             o.StarterTrainingRoot is not null||o.StarterTownRoot is not null||o.StarterTownTeacherGuardPolicy is not null||
             (!mobile.EnableManualLevelUp&&(o.OrdinaryGrowthRoot is not null||o.OrdinaryGrowthExperienceRoot is not null))||o.NoviceHuntingRoot is not null||
@@ -337,11 +339,13 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false)=>(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false)=>(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
+        {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode==622)return HandleMobileManualLevelUp(peer,packet);
         if(packet.Opcode==603)return HandleMobileLifeSkillInfo(peer,packet);
         if(packet.Opcode is 240 or 241)

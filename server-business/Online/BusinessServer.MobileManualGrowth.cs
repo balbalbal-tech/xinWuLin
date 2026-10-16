@@ -39,7 +39,35 @@ public sealed partial class BusinessServer
     private void CommitMobileManualGrowth(OnlineState proposal,Action publish)
     {
         var lease=_mobileGrowthLease??throw new InvalidOperationException("mobile_growth_execution_lease_missing");
-        void Validate()=>ValidateMobilePlayerSender(lease);
+        var peer=ValidateMobilePlayerSender(lease);
+        var scope=peer.MobileWorld??throw new InvalidOperationException("mobile_growth_scope_missing");
+        var runtime=scope.Runtime??throw new InvalidOperationException("mobile_growth_runtime_missing");
+        var registry=scope.Registry;
+        var live=_store.State.AdventurePlayers[lease.Character];
+        var actor=_store.State.Gameplay.Actors[lease.Character];
+        long playerRevision=live.Revision,actorRevision=actor.Revision;
+        // The Store invokes this during its own unpublished hold. Validate only
+        // this captured synchronous publication, without re-entering the general
+        // authority gate which correctly rejects unrelated work during that hold.
+        void Validate()
+        {
+            if(!Monitor.IsEntered(_gate)||_disposed||_stop.IsCancellationRequested||peer.Stop.IsCancellationRequested||peer.IsClosing||
+                !HasLiveIdentity(peer)||peer.TravelTerminal||lease.Retired||!ReferenceEquals(lease.Host,this)||
+                !_selected.TryGetValue(lease.Character,out var owner)||owner!=peer.Id||
+                !_peers.TryGetValue(peer.Id,out var actual)||!ReferenceEquals(actual,peer)||
+                !ReferenceEquals(peer.MobileWorld,scope)||peer.WholeSelectionEpoch!=lease.SelectionEpoch||peer.Character!=lease.Character||
+                !ReferenceEquals(scope.PlayerConnection,lease)||!ReferenceEquals(_mobilePlayerLinks[lease.Link],lease)||
+                !ReferenceEquals(scope.Registry,registry)||!ReferenceEquals(scope.Runtime,runtime)||
+                !_store.State.Characters.TryGetValue(lease.Character,out var owned)||owned.Account!=peer.Account||
+                !ReferenceEquals(_store.State.AdventurePlayers[lease.Character],live)||live.Revision!=playerRevision||
+                !ReferenceEquals(_store.State.Gameplay.Actors[lease.Character],actor)||actor.Revision!=actorRevision||
+                live.CharacterGeneration!=lease.CharacterGeneration||live.TaskInitializationVersion!=1||
+                !registry.IsPlayerConnectionCurrent(runtime,lease,lease.Link))
+                throw new InvalidOperationException("mobile_growth_publication_stale");
+            var backing=registry.InspectPlayerBacking(runtime);
+            if(!ReferenceEquals(backing.PlayerLifetime,lease.PlayerLifetime)||backing.PlayerAddress!=lease.PlayerAddress||backing.SlotGeneration!=runtime.SlotGeneration)
+                throw new InvalidOperationException("mobile_growth_publication_lifetime");
+        }
         try {_store.CommitMobileGrowth(proposal,publish,Validate);}
         catch
         {

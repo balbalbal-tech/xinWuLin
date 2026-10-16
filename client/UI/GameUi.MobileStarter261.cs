@@ -1,0 +1,100 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Shared;
+
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    private SourcePrefabView? _mobileStarter261Panel;
+    private object? _mobileStarter261PanelToken;
+    private readonly List<Button> _mobileStarter261Buttons = [];
+    internal bool MobileStarter261Open => _section == "mobile-starter261" && ModalOpen &&
+        _mobileStarter261Panel is { } panel && GodotObject.IsInstanceValid(panel) && ReferenceEquals(panel, _sourcePanel);
+    internal bool MobileStarter261Current(object token) => MobileStarter261Open && ReferenceEquals(token, _mobileStarter261PanelToken);
+    internal void CloseMobileStarter261()
+    {
+        if (MobileStarter261Open) CloseModal();
+        _mobileStarter261Panel = null; _mobileStarter261PanelToken = null; _mobileStarter261Buttons.Clear();
+    }
+    internal void ShowMobileStarter261LocalError(string message)
+    {
+        if (!MobileStarter261Open || _mobileStarter261Panel is not { } panel) return;
+        panel.SetRichText("$connectLbl", GsText(message), "野叟");
+        foreach (var button in _mobileStarter261Buttons)
+            if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
+    }
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close)
+    {
+        if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
+        var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
+        _mobileStarter261Panel = panel; _mobileStarter261PanelToken = token; _mobileStarter261Buttons.Clear();
+        panel.Bind("$bgBtn", () => { });
+        var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("mobile_starter261_source_grid");
+        var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_starter261_source_template");
+        template.Visible = false;
+        var reply = snapshot.Reply;
+        var menu = reply?.Menu;
+        var task = menu?.Tasks.SingleOrDefault(value => value.TaskId == 261) ?? reply?.State?.Tasks.SingleOrDefault(value => value.TaskId == 261);
+        bool ready = snapshot.State == MobileStarter261LoadState.Ready && reply is { Accepted: true } && menu is not null;
+        string name = menu?.NpcName ?? "野叟";
+        string status = snapshot.State switch
+        {
+            MobileStarter261LoadState.Loading => "正在查询服务器任务状态…",
+            MobileStarter261LoadState.Error => "任务操作未完成：" + snapshot.Error,
+            MobileStarter261LoadState.Ready when task is { Completed: true } => "任务已完成（服务器记录）",
+            MobileStarter261LoadState.Ready when task is { Accepted: true } => "任务已接受（服务器记录）",
+            MobileStarter261LoadState.Ready when task is not null => "任务尚未接受",
+            _ => "任务状态尚未取得"
+        };
+        // Text and eligibility come from the real 2107 receipt. This is a NEW
+        // finite adapter, not a reconstructed 241 RPC option list or task journal.
+        string sourceTalk = task is null ? "" : string.Join("\n", task.Accepted ? task.FinishDialogue : task.AcceptDialogue);
+        string text = name + "\n" + (task?.Name ?? "任务261") + "\n" + status;
+        if (sourceTalk.Length > 0) text += "\n" + sourceTalk;
+        text += "\nNEW：仅任务261；奖励、等级和经验由服务器确认";
+        var rich = panel.SetRichText("$connectLbl", GsText(text.Replace("\\n", "\n")), name, actor);
+        Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
+        float row = panel.GridCell(grid).Y;
+        if (rich is not null && original is Rect2 clip)
+        {
+            var owner = (Control)rich.GetParent();
+            var labelRect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
+            float bottom = grid.Position.Y + clip.End.Y, maximum = Math.Max(30, bottom - labelRect.Position.Y - 17 - row);
+            float shown = Math.Min(rich.Size.Y, maximum);
+            var content = new Control { Name = "MobileStarter261Text", Position = rich.Position, MouseFilter = MouseFilterEnum.Ignore };
+            owner.AddChild(content); rich.Reparent(content, false); rich.Position = Vector2.Zero;
+            var scroll = panel.MakeScroll(owner, new(content.Position, new(rich.Size.X, shown)), content, "MobileStarter261TextScroll");
+            scroll.ZIndex = rich.ZIndex; scroll.ZAsRelative = false;
+            float top = labelRect.Position.Y + shown + 17 - grid.Position.Y;
+            bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
+        }
+        int index = 0;
+        Add("接受任务", "MobileStarter261Accept", ready && task is { CanAccept: true, Accepted: false, Completed: false }, () => choose(false), task?.AcceptCode ?? "任务尚未同步", true);
+        Add("完成任务", "MobileStarter261Finish", ready && task is { CanFinish: true, Accepted: true, Completed: false }, () => choose(true), task?.FinishCode ?? "任务尚未同步", true);
+        Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);
+        if (original is not null)
+        {
+            var content = new Control { Name = "MobileStarter261Options", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);
+            foreach (var child in grid.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_file_id")).ToArray())
+            { var position = child.Position; child.Reparent(content, false); child.Position = position; }
+            panel.MakeScroll(grid, bounds, content, "MobileStarter261OptionsScroll");
+        }
+        grid.GetParent().MoveChild(grid, -1);
+        void Add(string label, string qa, bool enabled, Func<bool> action, string hint, bool gameplay)
+        {
+            var slot = panel.CloneSubtree(template, grid);
+            slot.Position = template.Position + new Vector2(0, bounds.Position.Y - (original?.Position.Y ?? 0) + index++ * row);
+            TextIn(slot, "$nameLbl", label);
+            var button = FirstButton(slot) ?? throw new InvalidDataException("mobile_starter261_source_button");
+            button.Name = qa; button.Disabled = !enabled; button.TooltipText = hint;
+            button.Pressed += () =>
+            {
+                if (!MobileStarter261Current(token) || button.Disabled) return;
+                if (action()) foreach (var pending in _mobileStarter261Buttons)
+                    if (GodotObject.IsInstanceValid(pending)) pending.Disabled = true;
+            };
+            if (gameplay) _mobileStarter261Buttons.Add(button);
+        }
+    }
+}

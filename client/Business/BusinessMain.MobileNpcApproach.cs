@@ -8,6 +8,7 @@ public partial class BusinessMain
 {
     // Original worlddb char_prototype1449. This adapter is limited to the existing
     // clear-segment predictor; it does not implement Unity AutoWay corner finding.
+    // NEW Starter261 reuses the same finite 1m endpoint within its explicit Host2m contact gate.
     private const float MobileNpcKeepDistance = 1f;
     private const float MobileNpcArrivalTolerance = .4f;
     private sealed record MobileNpcApproach(MobileNpcSelection Selection, object Death,
@@ -49,7 +50,7 @@ public partial class BusinessMain
             return;
         }
         if (!selected.Owner.RequestRepeatedPath(MobileNpcApproachEndpoint(hero, target)))
-        { GD.Print("MOBILE_NPC_APPROACH path_rejected uid=24860"); return; }
+        { GD.Print("MOBILE_NPC_APPROACH path_rejected guid=" + selected.Entry.Guid); return; }
         if ((path.ActiveOperation ?? path.ReachedOperation) is not { } operation) return;
         _mobileNpcApproach = new(selected, death, path, operation);
         ProcessMobileNpcApproach(); // Float rounding may produce a legitimate zero-length47/49.
@@ -76,8 +77,10 @@ public partial class BusinessMain
         if (MobileNpcDistance(approach.Path.Motion.Position, current) > MobileNpcKeepDistance + MobileNpcArrivalTolerance) return;
         RequestApproachedNpc(selected);
     }
-    private static void RequestApproachedNpc(MobileNpcSelection selected)
+    private void RequestApproachedNpc(MobileNpcSelection selected)
     {
+        if (selected.Entry.Guid == ObjGuid.Create(24849, 10))
+        { OpenMobileStarter261(selected); return; }
         bool sent = selected.Owner.TryRequestNpcMain(out _);
         GD.Print(sent ? "MOBILE_NPC_SELECTED request=241 uid=24860" : "MOBILE_NPC_SELECTED request_rejected_locally uid=24860");
     }

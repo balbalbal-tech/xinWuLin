@@ -1,0 +1,83 @@
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private MobileNpcSelection? _mobileStarter261Selection;
+    private object? _mobileStarter261Death, _mobileStarter261ViewToken;
+    private bool _mobileStarter261OpenAfterState;
+    private string _mobileStarter261ViewSignature = "";
+
+    private bool MobileStarter261OwnerCurrent(MobileNpcSelection selected) =>
+        _mobileStarter261Enabled && !_mobileExiting && !_leaving && !_logoutPending &&
+        ReferenceEquals(_mobile, selected.Owner) && selected.Owner.CanUseStarter261 &&
+        selected.Entry.Guid == ObjGuid.Create(24849, 10) &&
+        ReferenceEquals(selected.Owner.OrdinaryScope, selected.Scope) && selected.Scope.Current(selected.Entry) &&
+        ReferenceEquals(selected.Entry.CreationIdentity, selected.Creation) &&
+        ReferenceEquals(selected.Entry.DeathIdentity, _mobileStarter261Death) && !selected.Entry.Snapshot().Body.Unit.IsDead &&
+        selected.Owner.RepeatedPath is { ActiveOperation: null } path &&
+        selected.Owner.MovementWritesCompleted && !selected.Owner.MovementWritesFailed &&
+        MobileNpcDistance(path.Motion.Position, selected.Entry.Snapshot().Body.Locatable.Position) <= 2d;
+
+    private void OpenMobileStarter261(MobileNpcSelection selected)
+    {
+        if (_ui.ModalOpen) return;
+        _mobileStarter261Death = selected.Entry.DeathIdentity;
+        if (!MobileStarter261OwnerCurrent(selected)) return;
+        if (!selected.Owner.TryRequestStarter261State())
+        { _ui.SetMobileBootstrapNotice("野叟任务查询未发出，请确认连接和当前交谈状态"); return; }
+        _mobileStarter261Selection = selected; _mobileStarter261OpenAfterState = true;
+        _mobileStarter261ViewSignature = ""; _mobileStarter261ViewToken = new object();
+        RenderMobileStarter261(selected);
+    }
+
+    private void CloseMobileStarter261()
+    {
+        // Dismissal always wins locally. A late real receipt may update the
+        // facade but cannot reopen this panel or issue the chained Open request.
+        var selected = _mobileStarter261Selection;
+        _mobileStarter261Selection = null; _mobileStarter261Death = _mobileStarter261ViewToken = null;
+        _mobileStarter261OpenAfterState = false; _mobileStarter261ViewSignature = "";
+        _ui.CloseMobileStarter261();
+        if (selected is not null && ReferenceEquals(_mobile, selected.Owner)) selected.Owner.TryCloseStarter261();
+    }
+
+    private void ProcessMobileStarter261()
+    {
+        if (_mobileStarter261Selection is not { } selected) return;
+        if (!MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Open)
+        { CloseMobileStarter261(); return; }
+        var snapshot = selected.Owner.Starter261;
+        if (_mobileStarter261OpenAfterState && snapshot.State == MobileStarter261LoadState.Ready &&
+            snapshot.Reply is { RequestOpcode: StarterStoryOp.StateRequest, Accepted: true, State: not null })
+        {
+            _mobileStarter261OpenAfterState = false;
+            if (!selected.Owner.TryOpenStarter261())
+            { RenderMobileStarter261(selected); _ui.ShowMobileStarter261LocalError("交谈请求未发出，请关闭后重新点击野叟"); return; }
+        }
+        RenderMobileStarter261(selected);
+    }
+
+    private void RenderMobileStarter261(MobileNpcSelection selected)
+    {
+        var snapshot = selected.Owner.Starter261;
+        var reply = snapshot.Reply;
+        string signature = $"{snapshot.State}:{snapshot.PendingOpcode}:{snapshot.Error}:{reply?.RequestId}:{reply?.RequestOpcode}:{reply?.Menu?.Session}:{reply?.Menu?.Revision}";
+        if (signature == _mobileStarter261ViewSignature) return;
+        _mobileStarter261ViewSignature = signature;
+        var token = new object(); _mobileStarter261ViewToken = token;
+        string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : "";
+        _ui.ShowMobileStarter261(snapshot, token, actor, finish =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) ||
+                !ReferenceEquals(reply?.Menu, selected.Owner.Starter261.Reply?.Menu)) return false;
+            bool queued = finish ? selected.Owner.TryFinishStarter261() : selected.Owner.TryAcceptStarter261();
+            if (!queued) _ui.ShowMobileStarter261LocalError("任务请求未发出，请关闭后重新点击野叟");
+            return queued;
+        }, CloseMobileStarter261);
+    }
+}

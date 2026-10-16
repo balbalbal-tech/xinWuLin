@@ -35,6 +35,7 @@ public sealed partial class BusinessServer
             player.CharacterGeneration != caller.Generation ||
             !_store.State.Gameplay.Actors.TryGetValue(caller.CharacterId, out var actor) || actor.Generation != caller.Generation)
             return "starter_owner_required";
+        if (peer.MobileBootstrap) return MobileStarter261Admission(caller);
         if (!AllBusinessSaved) return "starter_existing_save_pending";
         if (_store.PendingWantedMapEntry is not null || WantedRecoveryService.IsIsolated(_store.State, caller.CharacterId) ||
             PlayerGrowthService.IsIsolated(_store.State, caller.CharacterId)) return "starter_transition_pending";
@@ -52,6 +53,7 @@ public sealed partial class BusinessServer
     }
     private void HandleStarterStory(Peer peer, Packet packet, string requestId)
     {
+        if(peer.MobileBootstrap){HandleMobileStarter261(peer,packet,requestId);return;}
         // Decode the exact allowed intent before doing any work. No request carries
         // actor, HP, reward, item definition, position, task variables, EXP or cash.
         object request = packet.Opcode switch
@@ -225,6 +227,7 @@ public sealed partial class BusinessServer
     // or sending an old inventory after a newer successful action.
     private bool ReplayStarterStory(Peer peer, Cached cached)
     {
+        if(peer.MobileBootstrap)return ReplayMobileStarter261(peer,cached);
         if (!StarterStoryOpcode(cached.Op)) return false;
         var caller = StarterCaller(peer);
         foreach (byte[] frame in cached.Frames)
@@ -240,6 +243,7 @@ public sealed partial class BusinessServer
     }
     private void InvalidateStarterSessions(Peer peer)
     {
+        _mobileStarter261Menus.Remove(peer.Id);_mobileStarter261StateReceipts.Remove(peer.Id);
         _quest283Menus.Remove(peer.Id);_starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
     }
     private void ExpireStarterSessions()

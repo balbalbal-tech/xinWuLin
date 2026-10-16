@@ -98,9 +98,11 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
+        if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
+        EnableStarter261=enableStarter261;
         EnableManualLevelUp=enableManualLevelUp;
         EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
@@ -147,6 +149,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
         value = PrepareTaskNotificationRequest(opcode, value);
         value = PrepareManualLevelUpAuthentication(opcode,value);
+        value = PrepareStarter261Authentication(opcode,value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -161,7 +164,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
-        _ = Connection.SendAsync(opcode, value with { RequestId = id });
+        if(IsStarter261Request(opcode))
+            _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_starter261Cancellation.Token);
+        else _ = Connection.SendAsync(opcode, value with { RequestId = id });
         return id;
     }
 
@@ -172,6 +177,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
         // Business/phase deadlines remain their independent NEW UX policy.
         // Keepalive below uses complete-packet receive time, not UI Pump delay.
+        TickStarter261();
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
@@ -267,6 +273,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if(auth.Starter261Accepted!=EnableStarter261)
+                    { Fail("mobile_starter261_capability_unsupported");return; }
+                    _starter261Accepted=auth.Starter261Accepted;
                     if(auth.ManualLevelUpAccepted != EnableManualLevelUp)
                     { Fail("mobile_manual_level_capability_unsupported"); return; }
                     _manualLevelUpAccepted=auth.ManualLevelUpAccepted;
@@ -319,6 +328,12 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var created = ReadControl<AdventureCreateResult>(packet); requestOpcode = AdventureOp.Create;
                 if (created.RequestOpcode != requestOpcode) throw new InvalidDataException("mobile_control_request_opcode_invalid");
                 if (!Correlate(created.RequestId, requestOpcode)) return; value = created; break;
+            case StarterStoryOp.Reply:
+                var starter=ReadControl<StarterStoryReply>(packet);
+                if(!_pending.TryGetValue(starter.RequestId,out requestOpcode))return;
+                if(starter.RequestOpcode!=requestOpcode||!IsStarter261Request(requestOpcode))throw new InvalidDataException("mobile_starter261_reply_opcode");
+                if(!Correlate(starter.RequestId,requestOpcode))return;
+                ReceiveStarter261(starter);value=starter;break;
             default: throw new InvalidDataException("mobile_control_opcode_unavailable");
         }
         if (ControlReplies.Count >= 64) throw new InvalidOperationException("mobile_control_reply_capacity");
@@ -704,6 +719,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var leave = MobileWorldCodec.DecodeLeaveMap(packet);
                 if (Phase != MobileBootstrapPhase.InMap || !WorldOwnerCurrent || EnteredMap is null || leave.HeroGuid != _worldOwner!.Hero || leave.InstanceGuid != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_leave_scope");
+                RetireStarter261();
                 RetireNpcDialogue();
                 // Original43 leaves the world and stops Hero movement;44 clears entities.
                 TransitionMotion = RepeatedPath is { } moving
@@ -824,6 +840,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
+        RetireStarter261();
         RetireNpcDialogue();
         _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null; RemotePlayerScope?.Retire(); RemotePlayerScope=null;
@@ -861,12 +878,12 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
             MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
-        _ => false
+        _ => AdmitStarter261Control(opcode,value)
     };
     private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
-        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create;
+        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op);
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
-        AdventureOp.CreationCatalog or AdventureOp.CreateResult;
+        AdventureOp.CreationCatalog or AdventureOp.CreateResult or StarterStoryOp.Reply;
     public void Dispose() { Disconnect(); Connection.Dispose(); }
 }
 

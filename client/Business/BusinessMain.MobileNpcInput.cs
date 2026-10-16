@@ -12,11 +12,16 @@ public partial class BusinessMain
         New_OrdinaryObject Entry, object Creation);
     private MobileNpcSelection? _mobileNpcPressed, _mobileNpcReleased;
     private Vector2 _mobileNpcReleasePosition;
-    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && _mobileNpcDialogueEnabled &&
+    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && (_mobileNpcDialogueEnabled || _mobileStarter261Enabled) &&
         !_mobileExiting && !_leaving && !_logoutPending && !_ui.ModalOpen && _ui.Page == "adventure" &&
-        _mobile is { EnableNpcDialogue: true, Phase: MobileBootstrapPhase.InMap } && _adventure.HeroReady;
+        _mobile is { Phase: MobileBootstrapPhase.InMap } owner && (owner.EnableNpcDialogue || owner.CanUseStarter261) && _adventure.HeroReady;
+
+    private static bool MobileNpcTargetSupported(MobileBootstrapClient owner, New_OrdinaryObject target) =>
+        target.Guid == ObjGuid.Create(24860, 10) && owner.EnableNpcDialogue ||
+        target.Guid == ObjGuid.Create(24849, 10) && owner.CanUseStarter261;
 
     private bool MobileNpcSelectionCurrent(MobileNpcSelection value) => MobileNpcInputReady &&
+        MobileNpcTargetSupported(value.Owner, value.Entry) &&
         ReferenceEquals(_mobile, value.Owner) && ReferenceEquals(value.Owner.OrdinaryScope, value.Scope) &&
         value.Scope.Current(value.Entry) && ReferenceEquals(value.Entry.CreationIdentity, value.Creation);
 
@@ -34,6 +39,8 @@ public partial class BusinessMain
 
     private bool MobileNpcInput(InputEvent e)
     {
+        if (_ui.MobileStarter261Open && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+        { CancelMobileNpcInput(); CloseMobileStarter261(); GetViewport().SetInputAsHandled(); return true; }
         // NEW test-profile protection: an open NPC form owns Escape locally.
         // No exit option, RPC or character-leave is synthesized.
         if (_mobileNpcDialogueEnabled && _ui.MobileNpcMenuOpen &&
@@ -48,7 +55,7 @@ public partial class BusinessMain
             CancelMobileNpcInput();
             CancelMobileNpcApproach();
             var target = _adventure.PickMobileNpc(mouse.Position, false);
-            if (target is null || target.Guid != ObjGuid.Create(24860, 10) || _mobile?.OrdinaryScope is not { } scope || !scope.Current(target)) return false;
+            if (target is null || _mobile is not { OrdinaryScope: { } scope } owner || !MobileNpcTargetSupported(owner, target) || !scope.Current(target)) return false;
             _mobileNpcPressed = new(_mobile, scope, target, target.CreationIdentity);
             _mobileNpcClick.Begin(mouse, GetViewport().GetScreenTransform());
             GetViewport().SetInputAsHandled(); return true;

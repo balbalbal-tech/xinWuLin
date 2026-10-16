@@ -8,7 +8,7 @@ public partial class BusinessMain
     private void SyncMobileNpcVisualSelection()
     {
         // Unlike input admission, an already chosen target survives an open UI.
-        if (_mobileNpcChosen is not { } selected || !_mobileNpcDialogueEnabled ||
+        if (_mobileNpcChosen is not { } selected || !MobileNpcTargetSupported(selected.Owner, selected.Entry) ||
             _mobileExiting || _leaving || _logoutPending || !ReferenceEquals(_mobile, selected.Owner) ||
             selected.Owner.Phase != MobileBootstrapPhase.InMap || !selected.Owner.Connection.Connected ||
             !ReferenceEquals(selected.Owner.OrdinaryScope, selected.Scope) || !selected.Scope.Current(selected.Entry) ||

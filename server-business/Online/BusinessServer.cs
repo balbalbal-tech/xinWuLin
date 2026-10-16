@@ -72,7 +72,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(options.StarterTrainingRoot is not null&&options.CityTourRoot is null)throw new InvalidDataException("starter_training_requires_city_sources");
         if(options.StarterTownRoot is not null&&options.StarterTrainingRoot is null)throw new InvalidDataException("starter_town_requires_training_sources");
         if(options.StarterTownRoot is not null&&options.StarterTownTeacherGuardPolicy!=StarterTown.StarterTownPolicy.TeacherGuardId)throw new InvalidDataException("starter_town_explicit_teacher_policy_required");
-        _starterStoryEnabled=options.StarterStoryEnabled;
+        _starterStoryEnabled=options.StarterStoryEnabled||options.MobileBootstrap?.EnableStarter261==true;
         _ordinaryCombatEnabled=options.OrdinaryCombatEnabled;
         if(_ordinaryCombatEnabled&&options.StarterTrainingRoot is null)throw new InvalidDataException("ordinary_combat_training_sources_required");
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
@@ -216,7 +216,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 if(options.StarterTownRoot is not null)storyCatalog=storyCatalog.WithStarterTown(options.StarterTownRoot);
                 if(options.NoviceHuntingRoot is not null)storyCatalog=storyCatalog.WithNovice(options.NoviceHuntingRoot);
                 _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,
-                    StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved,time:_time,storageEnabled:options.OrdinaryStorageEnabled);
+                    StarterStoryAdmission,options.MobileBootstrap?.EnableStarter261==true?CommitMobileManualGrowth:_store.CommitStarterStory,()=>AllBusinessSaved,time:_time,storageEnabled:options.OrdinaryStorageEnabled);
             }
             if(_quest283Enabled)Quest283Transactions.Quest283HostSource.Verify(options.StarterStoryRoot!);
             if(_adventureMaps?.ShaolinLoaded==true&&_starterStory is not null)
@@ -517,7 +517,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string hash=TokenHash(token);_tickets.Add(hash,new(user,checked(Now+2*60*60*1000)));p.Account=user;p.TokenHash=hash;
         p.TaskValueNotificationsAccepted=AcceptTaskValueNotifications(p,request.TaskValueNotifications);
         p.ManualLevelUpAccepted=AcceptMobileManualLevelUp(p,request.ManualLevelUp);
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Username=user,Token=token,Characters=Characters(user)});
+        p.Starter261Accepted=AcceptMobileStarter261(p,request.Starter261);
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -536,7 +537,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.ClearReplies();p.RetireSessionReplies();p.Account=ticket.Account;p.TokenHash=hash;
         p.TaskValueNotificationsAccepted=AcceptTaskValueNotifications(p,request.TaskValueNotifications);
         p.ManualLevelUpAccepted=AcceptMobileManualLevelUp(p,request.ManualLevelUp);
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        p.Starter261Accepted=AcceptMobileStarter261(p,request.Starter261);
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -654,6 +656,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal readonly bool MobileBootstrap=mobileBootstrap;
         internal bool TaskValueNotificationsAccepted;
         internal bool ManualLevelUpAccepted;
+        internal bool Starter261Accepted;
         internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;
@@ -739,7 +742,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ushort outboundOpcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2));
             bool taskNotification=outboundOpcode==TaskValueNotificationCodec.Opcode;
             if(taskNotification&&(!MobileBootstrap||!TaskValueNotificationsAccepted||MobileWorld?.Runtime is null))return;
-            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true}))return;
+            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true},Starter261Accepted&&MobileWorld is{Ready:true}))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

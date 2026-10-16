@@ -20,6 +20,7 @@ public partial class BusinessMain
     }
     private void ProcessMobileNpcDialogue()
     {
+        ProcessMobileStarter261();
         if (!_mobileNpcDialogueEnabled || _mobile is not { EnableNpcDialogue: true, Phase: MobileBootstrapPhase.InMap } owner ||
             _leaving || _logoutPending || _mobileExiting || !owner.Connection.Connected ||
             owner.OrdinaryScope is not { Registry.Active: true } scope)
