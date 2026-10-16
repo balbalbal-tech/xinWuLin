@@ -1,0 +1,11 @@
+# Real medicine TCP candidate
+
+Combined driver6275 completed naturally with exit0, Debug0 warnings/errors and FINALPASS94; exact production/test bytes matched BUILD_INPUTS_THIRD and actual source. Uses the Fuhu actual fresh role -> original261 -> earned level2 -> actual practice35/46 flow. At actual teacher contact it queries/Open/Claims99 real source items. It then navigates through the real portal, casts original187/display11046 to debit actualMP8, waits for the real root completion, and sends original88 for one medicine. Assertions require actual109 absolute98, actual85 restoration, and correlated NEW2904 completion before use fence release. No MP/HP/RNG assignment, fake owner or test clock effect substitutes for source computation.
+
+At full MP the actual facade refuses another use. A separate legal88 is sent through the same real connection to exercise Host business rejection. The receiver deliberately ignores its uncorrelated2904 (no fabricated local pending); subsequent real2900 reads the increased connection attempt counter, unchanged successful-use count and unchanged inventory/ledger. This negative is not advertised as a facade pending-refusal test. The actual run passed successful-use fence completion and the separate raw full-MP rejection without consumption.
+
+Cold reload checks actual saved medicine grant/use receipts, cold82 count98, source instance/generation and new connection attempt0. Existing six equipment items remain distinct. If native regeneration restores full MP before the intended dose, that is a real precondition failure to diagnose, not permission to overwrite resource state. No assumed60s cooldown: the selected original normal non-PK/override0 branch skips positive1080.
+
+Production dependencies: mobile-medicine-network-next, mobile-medicine-host-next, mobile-medicine-store-next and mobile-medicine-runtime-next, on the frozen Wenshu/Fuhu lineage. The combined driver must capture exact inputs; no separate SDK started by this lane.
+
+FIRST51908 reached the real grant and failed adventure_item_schema. SECOND16747 passed real grant99/102, then failed portal cold82 because ProjectHero performed its earlier six-item check over all seven items. THIRD6275 passed with the exact filtered-bag correction; neither failed input was edited in place. Godot UI is separately verified and not claimed by this TCP report.

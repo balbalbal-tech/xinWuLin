@@ -1,0 +1,481 @@
+	大类型	副类型	详细类别	重量	价格	最大叠加数量	回复属性1	每半秒回复属性1数值	回复属性2	每半秒回复属性2数值	回复属性3	每半秒回复属性3数值	回复属性4	每半秒回复属性4数值	药效持续时间（游戏桢数）	药效是替换还是叠加	是否PK药	在界面上显示的小图	在界面上显示的大图	说明文字	保留字段（字符串）	丢落在地面的时候，使用哪一个物件资源	脚本文件	等级	是否能交易(0能1不能)	是否能丢弃(0能1不能)	冷却时间	药效ID	价值量
+藏红花	1	2	1	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\medi_001a1.spr	\image\item\usable\medi_001a0.spr	常见草药，能活血通络、化瘀止痛。雇佣采药获得		生活材料		2				101	
+桔梗	1	2	2	0	10	9999	state_neili_restore_per8f	1							2	1		\image\item\usable\medi_002a1.spr	\image\item\usable\medi_002a0.spr	常见药草，有宣肺、散寒、核痰、排脓作用。雇佣采药获得		生活材料		3				102	
+黄连	1	2	3	0	10	9999	state_life_restore_per8f	11							10	1		\image\item\usable\medi_003a1.spr	\image\item\usable\medi_003a0.spr	常用草药，性寒、味苦，具有清热燥湿、泻火解毒之功能。雇佣采药获得		生活材料		4				101	
+麝香	1	2	4	0	10	9999	state_life_restore_per8f	13							10	1		\image\item\usable\medi_004a1.spr	\image\item\usable\medi_004a0.spr	雄麝的香囊，对解毒、化瘀、排脓、驱虫、止血、止痛皆有良效。雇佣采药获得		生活材料		8				101	
+人参	1	2	5	0	10	9999	state_neili_restore_per8f	1							4	1		\image\item\usable\medi_005a1.spr	\image\item\usable\medi_005a0.spr	名贵药物，具有大补元气、复脉固脱，固本培元功效。雇佣采药获得		生活材料		10				102	
+熊胆	1	2	6	0	10	9999	state_neili_restore_per8f	1							8	1		\image\item\usable\medi_006a1.spr	\image\item\usable\medi_006a0.spr	狂熊之胆，性寒，味苦，以之合药，能大补元气，增益良多。雇佣采药获得		生活材料		9				102	
+玉灵芝	1	2	7	0	10	9999	state_life_restore_per8f	50							10	1		\image\item\usable\medi_007a1.spr	\image\item\usable\medi_007a0.spr	仙草，《神农本草经》中列为上品，久食，轻身不老，延年神仙。雇佣采药获得		生活材料		9				101	
+巴豆	1	2	8	0	10	9999	state_neili_restore_per8f	1							2	1		\image\item\usable\medi_008a1.spr	\image\item\usable\medi_008a0.spr	色白，形如蚕豆，磨粉后可作清泻剂，故可解毒，多用伤身，慎用。雇佣采药获得		生活材料		1				102	
+蝉蜕	1	2	9	0	10	9999	state_life_restore_per8f	10							10	1		\image\item\usable\medi_009a1.spr	\image\item\usable\medi_009a0.spr	蝉由幼虫蜕变至成虫所遗的壳，有去风湿的效果。雇佣采药获得		生活材料		5				101	
+田七	1	2	10	0	10	9999	state_neili_restore_per8f	1							4	1		\image\item\usable\medi_010a1.spr	\image\item\usable\medi_010a0.spr	草本植物，可解毒。雇佣采药获得		生活材料		6				102	
+穿山甲	1	2	11	0	10	9999	state_life_restore_per8f	30							10	1		\image\item\usable\medi_011a1.spr	\image\item\usable\medi_011a0.spr	一种食蚁兽，皮甲坚厚可入药，能理气调元补养内脏，对内伤调理极为有效。雇佣采药获得		生活材料		7				101	
+雪莲子	1	2	12	0	10	9999	state_neili_restore_per8f	1							10	1		\image\item\usable\medi_012a1.spr	\image\item\usable\medi_012a0.spr	白色，无味，补血理气，清毒化瘀。雇佣采药获得		生活材料		9				102	
+苦杏仁	1	2	13	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\heal_028a1.spr	\image\item\usable\heal_028a0.spr	常见草药，能舒缓疲劳。雇佣采药获得		生活材料		1				101	
+雏菊花	1	2	14	0	10	9999	state_neili_restore_per8f	1							10	1		\image\item\other\secr_010a1.spr	\image\item\other\secr_010a0.spr	常见草药，泡茶喝具有提神的功效。雇佣采药获得		生活材料		3				102	
+桂皮	1	2	15	0	10	9999	state_life_restore_per8f	10							10	1		\image\item\shengdan\圣诞树枝a1.spr	\image\item\shengdan\圣诞树枝a0.spr	常见草药，是常用的配药，也用作烹饪上的香料。雇佣采药获得		生活材料		5				101	
+茯芹	1	2	16	0	10	9999	state_neili_restore_per8f	2							10	1		\image\item\other\药人草a1.spr	\image\item\other\药人草a0.spr	常见草药，治心虚惊悸，安心神。雇佣采药获得		生活材料		7				102	
+兔肉	1	3	1	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\other\火腿a1.spr	\image\item\other\火腿a0.spr	上好的兔肉。雇佣狩猎获得		生活材料		3				101	
+鸡肉	1	3	2	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_001a1.spr	\image\item\usable\edib_001a0.spr	上好的鸡肉。雇佣狩猎获得		生活材料		3				101	
+鲈鱼	1	3	3	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_003a1.spr	\image\item\usable\edib_003a0.spr	鲜活的鱼肉，肉色鲜亮，将之烹煮，定会非常美味。雇佣钓鱼获得		生活材料		3				101	
+熊掌	1	3	4	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_004a1.spr	\image\item\usable\edib_004a0.spr	狂熊的熊掌，肉质肥美，烹制佳肴的上品。雇佣狩猎获得		生活材料		4				101	
+红高粱	1	3	5	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_005a1.spr	\image\item\usable\edib_005a0.spr	高粱，米小而粘，味甜。雇佣桑耕获得		生活材料		1				101	
+金实稻	1	3	6	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_006a1.spr	\image\item\usable\edib_006a0.spr	北方名稻，米大而白，香润略带微甜，米与壳呈金色。雇佣桑耕获得		生活材料		4				101	
+酒曲	1	3	7	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_007a1.spr	\image\item\usable\edib_007a0.spr	用来酿酒发酵的物品。杂货商有售		生活材料		1				101	
+调料	1	3	8	0	10	9999	state_cost_neili_10	5							10	1		\image\item\usable\heal_027a1.spr	\image\item\usable\heal_027a0.spr	烹煮调味物。杂货商有售		生活材料		2				101	
+光通麻	1	3	9	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_009a1.spr	\image\item\usable\edib_009a0.spr	食者行不待烛，则巨胜也，食之延寿，后天而死。雇佣桑耕获得		生活材料		1				101	
+倾篱豆	1	3	10	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_010a1.spr	\image\item\usable\edib_010a0.spr	见日则叶垂覆地，食者不老不疾。雇佣桑耕获得		生活材料		2				101	
+绕明豆	1	3	11	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_011a1.spr	\image\item\usable\edib_011a0.spr	其茎弱，自相萦缠，食者不老不疾。雇佣桑耕获得		生活材料		3				101	
+融泽谷	1	3	12	0	10	9999	state_life_restore_per8f	10							10	1		\image\item\usable\edib_012a1.spr	\image\item\usable\edib_012a0.spr	扶桑之东有融泽国，产奇谷，食者延年，清腹一粒，历年不饥。雇佣桑耕获得		生活材料		4				101	
+甘蔗	1	3	13	0	10	9999	state_life_restore_per8f	10							10	1		\image\item\usable\edib_013a1.spr	\image\item\usable\edib_013a0.spr	南方山有甘蔗之林，其高百丈围三尺八寸，促节多汁，甜如蜜，可以节蛔虫。雇佣桑耕获得		生活材料		5				101	
+延精麦	1	3	14	0	10	9999	state_life_restore_per8f	11							10	1		\image\item\usable\edib_014a1.spr	\image\item\usable\edib_014a0.spr	延麦精，难得的调味品，用之调味，口感更加。雇佣桑耕获得		生活材料		7				101	
+淳和麦	1	3	15	0	10	9999	state_life_restore_per8f	11							10	1		\image\item\usable\edib_015a1.spr	\image\item\usable\edib_015a0.spr	面以酿酒，一醉累月，食之凌冬不寒。雇佣桑耕获得		生活材料		7				101	
+游龙粟	1	3	16	0	10	9999	state_life_restore_per8f	13							10	1		\image\item\usable\edib_016a1.spr	\image\item\usable\edib_016a0.spr	枝叶屈曲，如游龙，色白如银，食此粟，令人骨轻。雇佣桑耕获得		生活材料		8				101	
+凤冠粟	1	3	17	0	10	9999	state_life_restore_per8f	13							10	1		\image\item\usable\edib_017a1.spr	\image\item\usable\edib_017a0.spr	似凤鸟之冠，食者多力。雇佣桑耕获得		生活材料		9				101	
+摇枝粟	1	3	18	0	10	9999	state_life_restore_per8f	13							10	1		\image\item\usable\edib_018a1.spr	\image\item\usable\edib_018a0.spr	原产融泽国的奇粟，枝长而弱，无风常摇，食之益髓。雇佣桑耕获得		生活材料		10				101	
+木耳	1	3	19	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_019a1.spr	\image\item\usable\edib_019a0.spr	南方树生奇菌，形如人耳，雨后乃出，味美。雇佣桑耕获得		生活材料		5				101	
+石菌	1	3	20	0	10	9999	state_life_restore_per8f	10							10	1		\image\item\usable\edib_020a1.spr	\image\item\usable\edib_020a0.spr	巨石上生菌，大如合篑，茎及盖黄白色，其下浅红，美倍诸菌。雇佣桑耕获得		生活材料		8				101	
+竹肉	1	3	21	0	10	9999	state_life_restore_per8f	11							10	1		\image\item\usable\edib_021a1.spr	\image\item\usable\edib_021a0.spr	江淮有竹肉，如弹丸，味如白鸡。雇佣桑耕获得		生活材料		4				101	
+胡椒	1	3	22	0	10	9999	state_life_restore_per8f	13							10	1		\image\item\usable\edib_022a1.spr	\image\item\usable\edib_022a0.spr	出摩伽陀国，叶长寸半，有细条，与叶齐，今作胡盘肉食，皆用之。雇佣桑耕获得		生活材料		1				101	
+窝头	1	1	1	0	2	999	state_stamina_restore_per8f	2			state_stamina_restore_per8f	2			5	1	-1	\image\item\usable\food_001a1.spr	\image\item\usable\food_001a0.spr	玉米面制成，其色如金，其形如蜂窝，可以恢复体力		食物		1			180	103	
+饭团	1	1	2	0	10	999	state_add_strength	10			state_add_strength	10			600	1	-1	\image\item\usable\food_002a1.spr	\image\item\usable\food_002a0.spr	白米煮熟，蘸以盐水捏成圆团，远行必备，方便快捷，入口即食		食物		2			5400	104	
+馒头	1	1	3	0	30	999	state_add_strength	20			state_add_strength	20			600	1	-1	\image\item\usable\food_003a1.spr	\image\item\usable\food_003a0.spr	雪白粉嫩，热气腾腾，见之食指大动		食物		1			5400	104	
+花卷	1	1	4	0	50	999	state_add_strength	30			state_add_strength	30			600	1	-1	\image\item\usable\food_004a1.spr	\image\item\usable\food_004a0.spr	将上好白面调味，制皮，成卷，蒸熟后可食，香郁可口，食之不厌		食物		3			5400	104	
+肉包	1	1	5	0	70	999	state_add_strength	40			state_add_strength	40			600	1	-1	\image\item\usable\food_005a1.spr	\image\item\usable\food_005a0.spr	料虽寻常，而制者匠心独具，妙手烹制，美味超乎想象		食物		5			5400	104	
+素炒竹肉	1	1	6	0	10	999	state_add_energy	10			state_add_energy	10			600	1	-1	\image\item\usable\food_006a1.spr	\image\item\usable\food_006a0.spr	家常菜，优质竹肉，经劲火爆炒而成，香脆可口		食物		4			5400	104	
+家常四季豆	1	1	7	0	30	999	state_add_energy	20			state_add_energy	20			600	1	-1	\image\item\usable\food_007a1.spr	\image\item\usable\food_007a0.spr	家常菜，喷香可口，香气袭人		食物		2			5400	104	
+炒豌豆角	1	1	8	0	50	999	state_add_energy	30			state_add_energy	30			600	1	-1	\image\item\usable\food_008a1.spr	\image\item\usable\food_008a0.spr	豌豆角爆炒而成，透着泥土气息，农家常菜		食物		3			5400	104	
+蒜茸生菜	1	1	9	0	70	999	state_add_vitality	30			state_add_vitality	30			600	1	-1	\image\item\usable\food_009a1.spr	\image\item\usable\food_009a0.spr	家常菜，优质生菜配以蒜茸炒制而成		食物		6			5400	104	
+烧刀子	1	1	10	0	10	999	state_add_vitality	10			state_add_vitality	10			600	1	-1	\image\item\usable\food_010a1.spr	\image\item\usable\food_010a0.spr	寻常酒肆常见酒酿，酒如其名，入口辛辣		食物		9			5400	108	
+女儿红	1	1	11	0	30	999	state_add_vitality	20			state_add_vitality	20			600	1	-1	\image\item\usable\food_011a1.spr	\image\item\usable\food_011a0.spr	江南人家女儿满月时埋酒于地下，待女儿长大出阁时掘出饮用的好酒		食物		9			5400	108	
+稻花香	1	1	12	0	50	999	state_add_vitality	30			state_add_vitality	30			600	1	-1	\image\item\usable\food_012a1.spr	\image\item\usable\food_012a0.spr	鄂州名酒，入口绵长，芳香四溢，文人骚客多爱“浮白”		食物		3			5400	108	
+醉生梦死	1	1	13	0	70	999	state_add_vitality	40			state_add_vitality	40			600	1	-1	\image\item\usable\food_013a1.spr	\image\item\usable\food_013a0.spr	江南名酒，入口清畅，饮之灵智清明，一醉则眠半月之久		食物		4			5400	108	
+绷带	1	0	1	0	2	999	state_life_restore_per8f	10							10	1		\image\item\usable\heal_001a1.spr	\image\item\usable\heal_001a0.spr	粗布制成，用来包扎伤口，可稍稍止血，聊胜于无		药品		1				101	
+金创散	1	0	2	0	0	999	state_life_restore_per8f	100							10	1		\image\item\usable\heal_002a1.spr	\image\item\usable\heal_002a0.spr	普通丹药，市井常见疗伤药散，物美价廉		药品		1				199	
+止血散	1	0	3	0	1	999	state_life_per_per8f	300							10	1		\image\item\usable\heal_003a1.spr	\image\item\usable\heal_003a0.spr	江湖常用丹药，行脚远足必备之疗伤药散，多为江湖艺人大力推荐		药品		2			3240	199	
+白云散	1	0	4	0	0	999	state_life_per_per8f	300			state_life_per_per8f	300			20	1	-1	\image\item\usable\heal_004a1.spr	\image\item\usable\heal_004a0.spr	良药，以上好中草药调和白云溪灵异泉水制成，能有效调理伤患		PK类药品		3			3240	199	
+天香云锦续	1	0	5	0	55	999	state_life_per_per8f	800			state_life_per_per8f	800			5	1	-1	\image\item\usable\heal_005a1.spr	\image\item\usable\heal_005a0.spr	名药，行走江湖护身法宝之一，能快速治疗伤势		PK类药品		4			3240	199	
+黑玉断续膏	1	0	6	0	60	9999	state_life_per_per8f	1000			state_life_per_per8f	1000			5	1	-1	\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr	圣药，相传自西域流入中原，能生肌止血，片刻间即可使重伤之人恢复正常		PK类药品		6			3240	199	
+小还丹	1	0	7	0	0	999	state_neili_restore_per8f	1							10	1		\image\item\usable\heal_007a1.spr	\image\item\usable\heal_007a0.spr	普通丹药，可略为恢复损耗的内力，寻常药铺有售		药品		1				198	
+还阳丹	1	0	8	0	1	999	state_neili_per_per8f	300							10	1		\image\item\usable\heal_008a1.spr	\image\item\usable\heal_008a0.spr	江湖常用丹药，服此药丹田热气升起，精力弥漫，可助功力恢复		药品		2			1080	198	
+大还丹	1	0	9	0	0	999	state_neili_per_per8f	300			state_neili_per_per8f	300			20	1	-1	\image\item\usable\heal_009a1.spr	\image\item\usable\heal_009a0.spr	良药，能有效恢复损耗的内力，偶尔也能增加功力		PK类药品		3			1080	198	
+一元复始丹	1	0	10	0	65	999	state_neili_per_per8f	800			state_neili_per_per8f	800			5	1	-1	\image\item\usable\heal_010a1.spr	\image\item\usable\heal_010a0.spr	名药，使用者只要尚有一丝先天元气，便可迅速补充损耗的内力		PK类药品		4			1080	198	
+万物归元丹	1	0	11	0	70	9999	state_neili_per_per8f	1000			state_neili_per_per8f	1000			5	1	-1	\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr	圣药，可推动已枯竭的内丹进行大周天搬运，飞速补充损耗的内力		PK类药品		6			1080	198	
+清心散	1	0	12	0	1	999	state_life_restore_per8f	100	state_neili_restore_per8f	1					10	1		\image\item\usable\heal_012a1.spr	\image\item\usable\heal_012a0.spr	普通丹药，在调理伤势的同时，可略微补充损耗的内力		药品		2				197	
+益气散	1	0	13	0	1	999	state_life_per_per8f	300	state_neili_per_per8f	300					10	1		\image\item\usable\heal_013a1.spr	\image\item\usable\heal_013a0.spr	江湖常用丹药，能止血益气，对于生肌止血，调理内息都有一定的功效		药品		3			3240	197	
+玉灵散	1	0	14	0	1	999	state_life_per_per8f	300	state_neili_per_per8f	300	state_life_per_per8f	600	state_neili_per_per8f	600	20	1	-1	\image\item\usable\heal_014a1.spr	\image\item\usable\heal_014a0.spr	良药，深得武林人士所喜，能有效补充损耗的内力，治疗伤病		PK类药品		4			3240	197	
+五花玉露丸	1	0	15	0	75	999	state_life_per_per8f	800	state_neili_per_per8f	800	state_life_per_per8f	800	state_neili_per_per8f	800	5	1	-1	\image\item\usable\heal_015a1.spr	\image\item\usable\heal_015a0.spr	名药，上好的草药药材混合花瓣上的露水调制而成，能大量补充损耗的内力和生命		PK类药品		5			3240	197	
+生生造化散	1	0	16	0	80	9999	state_life_per_per8f	1000	state_neili_per_per8f	1000	state_life_per_per8f	1000	state_neili_per_per8f	1000	5	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	圣药，有夺天地造化之能，飞速补充损耗的内力和生命		PK类药品		7			3240	197	
+白日丹	1	0	17	0	60	999	state_cure_outside_wound	1			state_cure_outside_wound	1			1	1	-1	\image\item\usable\heal_017a1.spr	\image\item\usable\heal_017a0.spr	普通丹药，造价低廉，可略微止疼		PK类药品		1				105	
+全生丹	1	0	18	0	65	999	state_cure_outside_wound	2			state_cure_outside_wound	2			1	1	-1	\image\item\usable\heal_018a1.spr	\image\item\usable\heal_018a0.spr	江湖常用丹药，治疗跌打损伤药效尚可		PK类药品		2				105	
+召魂丹	1	0	19	0	70	999	state_cure_outside_wound	3			state_cure_outside_wound	3			1	1	-1	\image\item\usable\heal_019a1.spr	\image\item\usable\heal_019a0.spr	良药，无名道师所创，多为方外之人云游四方时所用		PK类药品		3				105	
+渔神役使丹	1	0	20	0	75	999	state_cure_outside_wound	4			state_cure_outside_wound	4			1	1	-1	\image\item\usable\heal_020a1.spr	\image\item\usable\heal_020a0.spr	名药，将上好药材置于丹鼎中，精心炼制四十九日，方能制成		PK类药品		4				105	
+奔星却月丹	1	0	21	0	80	999	state_cure_outside_wound	5			state_cure_outside_wound	5			1	1	-1	\image\item\usable\heal_021a1.spr	\image\item\usable\heal_021a0.spr	圣药，无论骨断筋折，棒打獒咬，立时可复，状态如初		PK类药品		5				105	
+益阳散	1	0	22	0	80	999	state_cure_inside_wound	1			state_cure_inside_wound	1			1	1	-1	\image\item\usable\heal_022a1.spr	\image\item\usable\heal_022a0.spr	普通丹药，造价低廉，对内伤有轻微疗效		PK类药品		1				106	
+千金散	1	0	23	0	85	999	state_cure_inside_wound	2			state_cure_inside_wound	2			1	1	-1	\image\item\usable\heal_023a1.spr	\image\item\usable\heal_023a0.spr	江湖常用丹药，据《千金方》所述采用常见草药制成，治疗药效尚可		PK类药品		2				106	
+补天散	1	0	24	0	90	999	state_cure_inside_wound	3			state_cure_inside_wound	3			1	1	-1	\image\item\usable\heal_024a1.spr	\image\item\usable\heal_024a0.spr	良药，如其名，损有余而补不足，治疗内伤药效颇佳		PK类药品		3				106	
+七虫七花散	1	0	25	0	95	999	state_cure_inside_wound	4			state_cure_inside_wound	4			1	1	-1	\image\item\usable\heal_025a1.spr	\image\item\usable\heal_025a0.spr	名药，采用七种灵虫七种奇花精心调配而成，能有效推动内息搬运吐纳，治疗内伤		PK类药品		4				106	
+大日炎阳散	1	0	26	0	100	999	state_cure_inside_wound	5			state_cure_inside_wound	5			1	1	-1	\image\item\usable\heal_026a1.spr	\image\item\usable\heal_026a0.spr	圣药，以数种珍惜药草调配而成，治疗内伤犹如炽阳化雪，迅速全愈		PK类药品		5				106	
+解毒丹	1	0	27	0	60	999	state_poison_damage_poi_dec	25			state_poison_damage_poi_dec	25			1	1	-1	\image\item\usable\heal_027a1.spr	\image\item\usable\heal_027a0.spr	普通丹药，内服可止蚊虫叮咬，止痒排毒		PK类药品		1				107	
+止水丹	1	0	28	0	65	999	state_poison_damage_poi_dec	50			state_poison_damage_poi_dec	50			1	1	-1	\image\item\usable\heal_028a1.spr	\image\item\usable\heal_028a0.spr	江湖常用丹药，主治腹泻体虚，可固本培元		PK类药品		2				107	
+排云丹	1	0	29	0	70	999	state_poison_damage_poi_dec	100			state_poison_damage_poi_dec	100			1	1	-1	\image\item\usable\heal_029a1.spr	\image\item\usable\heal_029a0.spr	良药，对消炎去肿，去驱脓排毒皆有良效		PK类药品		3				107	
+乾元正气丹	1	0	30	0	75	999	state_poison_damage_poi_dec	150			state_poison_damage_poi_dec	150			1	1	-1	\image\item\usable\heal_030a1.spr	\image\item\usable\heal_030a0.spr	名药，内服外敷，对上百种草木蛇毒的治疗皆有奇效		PK类药品		4				107	
+天王补心丹	1	0	31	0	80	999	state_poison_damage_poi_dec	300			state_poison_damage_poi_dec	300			1	1	-1	\image\item\usable\heal_031a1.spr	\image\item\usable\heal_031a0.spr	圣药，药到毒消，神效无比，深为蜀中唐门所忌		PK类药品		5				107	
+九转回魂丹	1	0	32	0	100	9999	imme_life_percent_add	100	imme_mana_percent_add	100	imme_life_percent_add	100	imme_mana_percent_add	100		1	-1	\image\item\usable\heal_032a1.spr	\image\item\usable\heal_032a0.spr	神药，无论垂死的人所患何种伤病，都可立时痊愈。<enter><color=Gold>(使用后立即回复全部生命内力。商城有售)<color>		PK类药品		10			5400	190	
+猪肉水饺	1	0	33	0	1	999	state_life_restore_per8f	1500	state_neili_restore_per8f	1500					1	1		\image\item\other\holi_006a1.spr	\image\item\other\holi_006a0.spr	味道鲜美的水饺，光看着就让人垂涎。使用后瞬间回复1500生命1500内力。单击右键使用。		神秘物品		1				101	
+牛肉水饺	1	0	34	0	1	999	state_add_allability	20							600	1		\image\item\other\holi_006a1.spr	\image\item\other\holi_006a0.spr	味道鲜美的水饺，光看着就让人垂涎。使用后10分钟内各属性增加20点。单击右键使用。		神秘物品		1				111	
+虾仁水饺	1	0	35	0	1	999	state_p_attack_percent_add	8	state_m_attack_percent_add	8					600	1		\image\item\other\holi_006a1.spr	\image\item\other\holi_006a0.spr	味道鲜美的水饺，光看着就让人垂涎。使用后10分钟内，外攻和内攻各提高8%。单击右键使用。		神秘物品		1				112	
+汴京土地符	1	5	1	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达汴京府		符纸		1					
+成都土地符	1	5	2	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达成都府		符纸		1					
+泉州土地符	1	5	3	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达泉州府		符纸		1					
+襄阳土地符	1	5	4	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达襄阳府		符纸		1					
+凤翔土地符	1	5	5	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达风翔府		符纸		1					
+大理土地符	1	5	6	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达大理府		符纸		1					
+扬州土地符	1	5	7	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达扬州府		符纸		1					
+二龙山甲马	1	5	21	0	25	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达二龙山		符纸		2					
+剑门关甲马	1	5	22	0	25	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达剑门关		符纸		2					
+天涯海角甲马	1	5	23	0	25	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达天涯海角		符纸		2					
+苗岭甲马	1	5	24	0	25	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达苗岭		符纸		2					
+药王谷甲马	1	5	25	0	25	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达药王谷		符纸		2					
+蛋炒饭	1	1	14	0	90	999	state_add_energy	30			state_add_energy	30			300	1	-1	\image\item\usable\food_016a1.spr	\image\item\usable\food_016a0.spr	淮扬名点，优质白米饭混合优质蛋拌炒，美味可口		食物		4			5400	104	
+黄金糕	1	1	15	0	120	999	state_add_strength	50			state_add_strength	50			300	1	-1	\image\item\usable\food_017a1.spr	\image\item\usable\food_017a0.spr	一种面试点心，做法复杂，食之爽口，可短时间恢复活力		食物		6			5400	104	
+玉笛谁家听落梅	1	1	16	0	90	999	state_add_dexterity	30			state_add_dexterity	30			300	1	-1	\image\item\usable\food_015a1.spr	\image\item\usable\food_015a0.spr	家常菜，由生肉，冬瓜腌制而成		食物		7			5400	104	
+二十四桥明月夜	1	1	17	0	120	999	state_add_energy	50			state_add_energy	50			300	1	-1	\image\item\usable\food_014a1.spr	\image\item\usable\food_014a0.spr	黄金炒饭，饭如其名，色泽亮丽，香气扑鼻		食物		6			5400	104	
+木兰春	1	1	18	0	90	999	state_add_vitality	60	state_life_max_point_add	800	state_add_vitality	60	state_life_max_point_add	800	300	1	-1	\image\item\usable\food_018a1.spr	\image\item\usable\food_018a0.spr	相传民间为纪念花木兰，而美酒得名		食物		5			5400	104	
+西北望	1	1	19	0	120	999	state_add_vitality	80	state_life_max_point_add	1000	state_add_vitality	80	state_life_max_point_add	1000	300	1	-1	\image\item\usable\food_019a1.spr	\image\item\usable\food_019a0.spr	源自于“西北望，射天狼”，塞外名酒		食物		6			5400	104	
+大宋英雄令（初级）	1	5	26	0	25	999											-1	\image\item\other\holi_022a1.spr	\image\item\other\holi_022a0.spr	刻有“大宋英雄令”的木牌，使用后可到达玉门关战场宋方报名点		符纸		1					
+大宋英雄令（高级）	1	5	27	0	25	999											-1	\image\item\other\holi_022a1.spr	\image\item\other\holi_022a0.spr	刻有“大宋英雄令”的木牌，使用后可到达粮草、村落及炮台三个小战场及雁门关主战场宋方报名点		符纸		1					
+大辽英雄令（初级）	1	5	28	0	25	999											-1	\image\item\other\quest_008a1.spr	\image\item\other\quest_008a0.spr	刻有“大辽英雄令”的木牌，使用后可到达玉门关战场辽方报名点		符纸		1					
+大辽英雄令（高级）	1	5	29	0	25	999											-1	\image\item\other\quest_008a1.spr	\image\item\other\quest_008a0.spr	刻有“大辽英雄令”的木牌，使用后可到达粮草、村落及炮台三个小战场及雁门关主战场辽方报名点		符纸		1					
+封尸符	1	6	1	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒独门邪咒，可以封印住尸体，并随时召唤出来(单击右键使用)		符纸	\script\item\fengshifu.lua	1					
+莲蓉月饼	1	0	36	0	0	99	state_life_restore_per8f	300	state_neili_restore_per8f	6					30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	莲子蓉做馅的月饼，食用以后每半秒恢复生命300，持续30秒，每半秒恢复内力6，持续30秒。(单击右键使用)					0	1		113	
+枣泥月饼	1	0	37	0	0	99	state_life_restore_per8f	600							30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	美味红枣泥做馅的月饼，食用以后每半秒恢复生命600，持续30秒。(单击右键使用)					0	1		114	
+豆沙月饼	1	0	38	0	0	99	state_neili_restore_per8f	12							30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	香甜豆沙做馅月饼，食用以后，每半秒恢复内力12，持续30秒。(单击右键使用)					0	1		115	
+金梅寒香月	1	0	39	0	0	99	state_life_restore_per8f	100	state_neili_restore_per8f	2					1800	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	上等材料低温烘烤后长时间冷却所得月饼，食用以后每半秒恢复生命100，持续半小时，每半秒恢复内力2，持续半小时。(单击右键使用)					0	1		116	
+奇香五仁月	1	0	40	0	0	99	state_life_restore_per8f	5000	state_neili_restore_per8f	100					10	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	上等果仁、果脯混杂做馅的月饼，香味扑鼻，食用以后每半秒恢复生命5000，持续10秒，每半秒恢复内力100，持续10秒。(单击右键使用)					0	1		117	
+江山莲蓉月饼	1	0	231	0	0	99	state_life_restore_per8f	300	state_neili_restore_per8f	6					30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	莲子蓉做馅的月饼，食用以后每半秒恢复生命300，持续30秒，每半秒恢复内力6，持续30秒。(单击右键使用)					0	1		113	
+江山枣泥月饼	1	0	232	0	0	99	state_life_restore_per8f	600							30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	美味红枣泥做馅的月饼，食用以后每半秒恢复生命600，持续30秒。(单击右键使用)					0	1		114	
+江山豆沙月饼	1	0	233	0	0	99	state_neili_restore_per8f	12							30	1		\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	香甜豆沙做馅月饼，食用以后，每半秒恢复内力12，持续30秒。(单击右键使用)					0	1		115	
+护心丹	1	0	41	0	1	99	state_life_max_percent_add	10			state_life_max_percent_add	10			180	1	-1	\image\item\usable\护心丹a1.spr	\image\item\usable\护心丹a0.spr	普通丹药，江湖人士打斗时用来提高生命值上限。		普通秘药	\script\item\feast.lua	5			5400	185	
+续命丹	1	0	42	0	1	99	imme_life_percent_add	60			imme_life_percent_add	60				1	-1	\image\item\usable\续命丹a1.spr	\image\item\usable\续命丹a0.spr	名药，源处已无可稽考，高手喜用<enter><color=Gold>(使用后瞬间回复60％的生命)<color>		PK类药品		7			3240	199	
+天王保命丹	1	0	43	0	1	99	imme_life_percent_add	100			imme_life_percent_add	100					-1	\image\item\usable\天王保命丹a1.spr	\image\item\usable\天王保命丹a0.spr	圣药，万金难求，其效如其名，可使垂死之人脱离危险，迅速补充全部生命<enter><color=Gold>(使用后立即回复全部生命)<color>		PK类药品		9			3240	199	
+行气散	1	0	44	0	1	99	state_neili_max_percent_add	10			state_neili_max_percent_add	10			180	1	-1	\image\item\usable\行气散a1.spr	\image\item\usable\行气散a0.spr	普通丹药，江湖人士打斗时用来提升内力值上限。		普通秘药	\script\item\feast.lua	5			5400	185	
+无常散	1	0	45	0	1	99	imme_mana_percent_add	60			imme_mana_percent_add	60				1	-1	\image\item\usable\无常散a1.spr	\image\item\usable\无常散a0.spr	名药，在江湖上广为流传<enter><color=Gold>(使用后瞬间回复60％的内力)<color>		PK类药品		7			1080	198	
+九转熊蛇丸	1	0	46	0	1	99	imme_mana_percent_add	100			imme_mana_percent_add	100					-1	\image\item\usable\九转熊蛇丸a1.spr	\image\item\usable\九转熊蛇丸a0.spr	圣药，提取数种珍贵草药精华炼制而成，大益大补，迅速补充全部内力<enter><color=Gold>(使用后立即回复全部内力)<color>		PK类药品		9			1080	198	
+紫华丹	1	0	47	0	1	99	state_life_max_percent_add	10	state_neili_max_percent_add	10	state_life_max_percent_add	10	state_neili_max_percent_add	10	180	1	-1	\image\item\usable\紫华丹a1.spr	\image\item\usable\紫华丹a0.spr	良药，原为武当山方士炼制，后传与世人，各门派必备之药<enter><color=Gold>(使用后瞬间回复60％的生命和内力)<color>		PK类药品		6			5400	185	
+百花灵丹	1	0	48	0	1	99	imme_life_percent_add	60	imme_mana_percent_add	60	imme_life_percent_add	60	imme_mana_percent_add	60		1	-1	\image\item\usable\百花灵丹a1.spr	\image\item\usable\百花灵丹a0.spr	名药，百花精髓所炼，曾有武林高手受伤被翠烟侠女用此药所救，成就一段美好的姻缘<enter><color=Gold>(使用后瞬间回复60％的生命和内力)<color>		PK类药品		8			3240	197	
+瑶池仙丹	1	0	49	0	1	99	imme_life_percent_add	100	imme_mana_percent_add	100	imme_life_percent_add	100	imme_mana_percent_add	100			-1	\image\item\usable\瑶池仙丹a1.spr	\image\item\usable\瑶池仙丹a0.spr	神药，炼制于昆仑山颠西王母瑶池，迅速补充全部生命和内力<enter><color=Gold>(使用后立即回复全部生命内力)<color>		PK类药品		10			3240	197	
+正元回心丹	1	0	50	0	1	99	imme_clear_skill_interval	7			imme_clear_skill_interval	7				1	-1	\image\item\usable\正元回心丹a1.spr	\image\item\usable\正元回心丹a0.spr	奇药，峨嵋派秘制，顷刻集聚大量真气，使武功可以立即施展		PK类药品		6	1	1	5400	189	
+六阳正气丹	1	0	51	0	1	99	state_interval_ignore	100			state_interval_ignore	100			2	1	-1	\image\item\usable\六阳正气丹a1.spr	\image\item\usable\六阳正气丹a0.spr	奇药，武当派秘制，激发数道纯阳真气，使武功施展无所束缚		PK类药品		6	1	1	5400	188	
+玉衡行云丹	1	0	52	0	1	99	state_skill_use_range_add	100			state_skill_use_range_add	100			10	1	-1	\image\item\usable\玉衡行云丹a1.spr	\image\item\usable\玉衡行云丹a0.spr	奇药，昆仑派秘制，控制真气收放自如，使武功施展范围更广		PK类药品		6	1	1	5400	188	
+五转灵宝丹	1	0	53	0	1	99	state_cast_technique_rate	5			state_cast_technique_rate	5			10	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	奇药，少林派秘制，推动周身真气运转，使武功施展更具威力		PK类药品		6	1	1	5400	188	
+护体丹	1	0	54	0	1	99	state_physical_parmor_per_add	20			state_physical_parmor_per_add	20			5	1	-1	\image\item\usable\heal_017a1.spr	\image\item\usable\heal_017a0.spr	良药，能促使使周身筋脉瞬间凝聚，使自身少受外功损伤		PK类药品		8			5400	187	
+护神丹	1	0	55	0	1	99	state_magic_parmor_per_add	20			state_magic_parmor_per_add	20			5	1	-1	\image\item\usable\heal_022a1.spr	\image\item\usable\heal_022a0.spr	良药，催发内力产生护体气罩，使自身少受内功损伤		PK类药品		8			5400	187	
+通筋散	1	0	56	0	1	99	state_attack_burst_dec_immune	100			state_attack_burst_dec_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被迟缓		PK类药品		5	1	1	5400	186	
+活血散	1	0	57	0	1	99	state_slow_immune	100			state_slow_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被减速		PK类药品		5	1	1	3240	186	
+畅络散	1	0	58	0	1	99	state_paralysis_immune	100			state_paralysis_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被麻痹		PK类药品		5	1	1	3240	186	
+任督散	1	0	59	0	1	99	state_block_immune	100			state_block_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被封招		PK类药品		5	1	1	3240	186	
+巨石散	1	0	60	0	1	99	state_knockback_immune	100			state_knockback_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被击退		PK类药品		5	1	1	3240	186	
+金刚散	1	0	61	0	1	99	state_knockdown_immune	100			state_knockdown_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被击倒		PK类药品		5	1	1	3240	186	
+提神散	1	0	62	0	1	99	state_sleep_immune	100			state_sleep_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被昏睡		PK类药品		5	1	1	3240	186	
+凝魂散	1	0	63	0	1	99	state_confusion_immune	100			state_confusion_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被混乱		PK类药品		5	1	1	3240	186	
+神风散	1	0	64	0	1	99	state_fetter_immune	100			state_fetter_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被定身		PK类药品		5	1	1	3240	186	
+无畏散	1	0	65	0	1	99	state_vertigo_immune	100			state_vertigo_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被眩晕		PK类药品		5	1	1	3240	186	
+定心散	1	0	66	0	1	99	state_delude_immune	100			state_delude_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被迷惑		PK类药品		5	1	1	3240	186	
+玲珑真元丹	1	0	67	0	1	99	state_immune	100			state_immune	100			3	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	圣药，用百种奇花异虫于名山灵穴之中炼得，玲珑剔透如同珍宝，可使自身在3秒内免疫所有负面的效果。		PK类药品		7	1	1	1080	186	
+七巧灵丹	1	0	68	0	1	99	state_dispear				state_dispear				3	1	-1	\image\item\usable\wudi1a1.spr	\image\item\usable\wudi1a0.spr	小神药，世间最为珍惜的七大灵物精华，经历百日秘炼方得，可使自身短时间内完全不受任何外界影响		PK类药品		8			5400	186	
+无极仙丹	1	0	69	0	1	99	state_dispear				state_dispear				9	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	神药，道家圣宝，传说为玄武大帝神力所化。<enter><color=Gold>(使用能无敌9秒。商城有售)		PK类药品		9			5400	186	
+止血丹	1	0	70	0	20	99	state_life_per_per8f	100							10	1	1	\image\item\usable\护心丹a1.spr	\image\item\usable\护心丹a0.spr	普通丹药，对战时可以迅速的回复一定生命值		PK类药品		2			3240	199	
+疗伤丹	1	0	71	0	40	99	state_life_per_per8f	200							10	1	1	\image\item\usable\护心丹a1.spr	\image\item\usable\护心丹a0.spr	江湖常用丹药，服用后迅速回复生命效果较好，江湖人世都非常喜欢		PK类药品		3			3240	199	
+炼气散	1	0	72	0	20	99	state_neili_per_per8f	100							10	1	1	\image\item\usable\行气散a1.spr	\image\item\usable\行气散a0.spr	普通丹药，可以迅速的回复一定内力值		PK类药品		2			1080	198	
+凝神散	1	0	73	0	40	99	state_neili_per_per8f	200							10	1	1	\image\item\usable\行气散a1.spr	\image\item\usable\行气散a0.spr	江湖常用丹药，服用后感觉清心凝神，迅速聚集内力		PK类药品		3			1080	198	
+清心丹	1	0	74	0	20	99	state_life_per_per8f	100	state_neili_per_per8f	100					10	1	1	\image\item\usable\紫华丹a1.spr	\image\item\usable\紫华丹a0.spr	江湖常用丹药，在江湖人士中非常流行，服用后可以迅速回复一定生命和内力		PK类药品		2			3240	197	
+回转丹	1	0	75	0	40	99	state_life_per_per8f	200	state_neili_per_per8f	200					10	1	1	\image\item\usable\紫华丹a1.spr	\image\item\usable\紫华丹a0.spr	江湖圣药，有回转肉身，再聚内力的功效，服用后能迅速回复生命和内力		PK类药品		3			3240	197	
+上品金创散	1	0	76	0	20	99	state_life_restore_per8f	100							30	1		\image\item\usable\heal_002a1.spr	\image\item\usable\heal_002a0.spr	普通丹药，市井常见疗伤药散，物美价廉		药品		1			3240	199	
+上品止血散	1	0	77	0	40	99	state_life_per_per8f	300							20	1		\image\item\usable\heal_003a1.spr	\image\item\usable\heal_003a0.spr	江湖常用丹药，行脚远足必备之疗伤药散，多为江湖艺人大力推荐		药品		2			3240	199	
+上品白云散	1	0	78	0	60	99	state_life_restore_per8f	500							600	1		\image\item\usable\heal_004a1.spr	\image\item\usable\heal_004a0.spr	良药，以上好中草药调和白云溪灵异泉水制成，能有效调理伤患		药品		3			3240	199	
+上品小还丹	1	0	79	0	20	99	state_neili_restore_per8f	1							30	1		\image\item\usable\heal_007a1.spr	\image\item\usable\heal_007a0.spr	普通丹药，可略为恢复损耗的内力，寻常药铺有售		药品		1			1080	198	
+上品还阳丹	1	0	80	0	40	99	state_neili_per_per8f	300							20	1		\image\item\usable\heal_008a1.spr	\image\item\usable\heal_008a0.spr	江湖常用丹药，服此药丹田热气升起，精力弥漫，可助功力恢复		药品		2			1080	198	
+上品大还丹	1	0	81	0	60	99	state_neili_restore_per8f	8							600	1		\image\item\usable\heal_009a1.spr	\image\item\usable\heal_009a0.spr	良药，少林独家售卖，能有效的恢复损耗的内力，偶尔也能增加功力		药品		3			1080	198	
+上品清心散	1	0	82	0	20	99	state_life_restore_per8f	100	state_neili_restore_per8f	1					30	1		\image\item\usable\heal_012a1.spr	\image\item\usable\heal_012a0.spr	普通丹药，在调理伤势的同时，可略微补充损耗的内力		药品		1			3240	197	
+上品益气散	1	0	83	0	40	99	state_life_per_per8f	300	state_neili_per_per8f	300					20	1		\image\item\usable\heal_013a1.spr	\image\item\usable\heal_013a0.spr	江湖常用丹药，能止血益气，对于生肌止血，调理内息都有一定的功效		药品		2			3240	197	
+上品玉灵散	1	0	84	0	60	99	state_life_restore_per8f	500	state_neili_restore_per8f	8					600	1		\image\item\usable\heal_014a1.spr	\image\item\usable\heal_014a0.spr	良药，百草堂制，深得武林人士所喜，能有效补充损耗的内力，治疗伤病		药品		3			3240	197	
+上品止血丹	1	0	85	0	40	99	state_life_per_per8f	100							20	1	1	\image\item\usable\护心丹a1.spr	\image\item\usable\护心丹a0.spr	普通丹药，对战时可以迅速地回复一定生命值		PK类药品		1			3240	199	
+上品疗伤丹	1	0	86	0	80	99	state_life_per_per8f	200							20	1	1	\image\item\usable\护心丹a1.spr	\image\item\usable\护心丹a0.spr	江湖常用丹药，服用后迅速回复生命，效果较好，江湖人士都非常喜欢		PK类药品		2			3240	199	
+上品炼气散	1	0	87	0	40	99	state_neili_per_per8f	100							20	1	1	\image\item\usable\行气散a1.spr	\image\item\usable\行气散a0.spr	普通丹药，可以迅速的回复一定内力值		PK类药品		1			1080	198	
+上品凝神散	1	0	88	0	80	99	state_neili_per_per8f	200							20	1	1	\image\item\usable\行气散a1.spr	\image\item\usable\行气散a0.spr	江湖常用丹药，服用后感觉清心凝神，迅速聚集内力		PK类药品		2			1080	198	
+上品清心丹	1	0	89	0	40	99	state_life_per_per8f	100	state_neili_per_per8f	100					20	1	1	\image\item\usable\紫华丹a1.spr	\image\item\usable\紫华丹a0.spr	江湖常用丹药，在江湖人士中非常流行，服用后可以迅速回复一定生命和内力		PK类药品		1			3240	197	
+上品回转丹	1	0	90	0	80	99	state_life_per_per8f	200	state_neili_per_per8f	200					20	1	1	\image\item\usable\紫华丹a1.spr	\image\item\usable\紫华丹a0.spr	江湖圣药，有回转肉身，再聚内力的功效，服用后能迅速回复生命和内力		PK类药品		2			3240	197	
+中品护体丹	1	0	91	0	1	99	state_physical_parmor_poi_add	80							5	1	1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	奇药，使周身筋脉瞬间凝聚，使自身不受外功损伤		PK类药品		6	1	1	3240	187	
+中品护神丹	1	0	92	0	1	99	state_magic_parmor_poi_add	80							5	1	1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	奇药，催发奇毒产生护体气罩，使自身不受内功损伤		PK类药品		6	1	1	3240	187	
+上品护体丹	1	0	93	0	1	99	state_physical_parmor_per_add	50			state_physical_parmor_per_add	50			5	1	-1	\image\item\usable\heal_018a1.spr	\image\item\usable\heal_018a0.spr	奇药，使周身筋脉瞬间凝聚，使自身不受外功损伤		PK类药品		9			5400	187	
+上品护神丹	1	0	94	0	1	99	state_magic_parmor_per_add	50			state_magic_parmor_per_add	50			5	1	-1	\image\item\usable\heal_023a1.spr	\image\item\usable\heal_023a0.spr	奇药，催发内力产生护体气罩，使自身不受内功损伤		PK类药品		9			5400	187	
+玲珑心丹	1	0	95	0	1	99	state_dispear								2	1	1	\image\item\usable\七巧灵丹a1.spr	\image\item\usable\七巧灵丹a0.spr	奇药，数种名贵药材经历百日秘炼方得，可使自身很短时间内完全不受任何外界影响		PK类药品		7	1	1	5400	180	
+武当土地符	1	5	8	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达武当		符纸		1					
+丐帮土地符	1	5	9	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达丐帮		符纸		1					
+少林土地符	1	5	10	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达少林		符纸		1					
+峨嵋土地符	1	5	11	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达峨嵋		符纸		1					
+唐门土地符	1	5	12	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达唐门		符纸		1					
+五毒土地符	1	5	13	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达五毒		符纸		1					
+天波杨府土地符	1	5	14	0	10	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达天波杨府		符纸		1					
+杏花村甲马	1	5	30	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达杏花村		符纸		2					
+入门迷宫一层甲马	1	5	31	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达入门迷宫一层		符纸		2					
+入门迷宫二层甲马	1	5	32	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达入门迷宫二层		符纸		2					
+野猪林甲马	1	5	33	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达野猪林		符纸		2					
+龙泉村甲马	1	5	34	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达龙泉村		符纸		2					
+暮雪山庄甲马	1	5	35	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达暮雪山庄		符纸		2					
+乌蒙部甲马	1	5	36	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达乌蒙部		符纸		2					
+云梦泽甲马	1	5	37	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达云梦泽		符纸		2					
+灵宝山甲马	1	5	38	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达灵宝山		符纸		2					
+江津村甲马	1	5	39	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达江津村		符纸		2					
+武陵山甲马	1	5	40	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达武陵山		符纸		2					
+武陵山脚甲马	1	5	41	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达武陵山脚		符纸		2					
+清溪洞甲马	1	5	42	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达清溪洞		符纸		2					
+少林密室一层甲马	1	5	43	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达少林密室一层		符纸		2					
+少林密室二层甲马	1	5	44	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达少林密室二层		符纸		2					
+祥云洞甲马	1	5	45	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达祥云洞		符纸		2					
+阳中洞一层甲马	1	5	46	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达阳中洞一层		符纸		2					
+阳中洞二层甲马	1	5	47	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达阳中洞二层		符纸		2					
+阳中洞三层甲马	1	5	48	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达阳中洞三层		符纸		2					
+冰心洞一层甲马	1	5	49	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达冰心洞一层		符纸		2					
+冰心洞二层甲马	1	5	50	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达冰心洞二层		符纸		2					
+竹丝洞一层甲马	1	5	51	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达竹丝洞一层		符纸		2					
+竹丝洞二层甲马	1	5	52	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达竹丝洞二层		符纸		2					
+七星洞一层甲马	1	5	53	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达七星洞一层		符纸		2					
+七星洞二层甲马	1	5	54	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达七星洞二层		符纸		2					
+雁门关甲马	1	5	55	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达雁门关		符纸		2					
+剑阁蜀道甲马	1	5	56	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达剑阁蜀道		符纸		2					
+点苍山甲马	1	5	57	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达点苍山		符纸		2					
+武夷山甲马	1	5	58	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达武夷山		符纸		2					
+伏牛山甲马	1	5	59	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达伏牛山		符纸		2					
+梁山泊甲马	1	5	60	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达梁山泊		符纸		2					
+两水洞一层甲马	1	5	61	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达两水洞一层		符纸		2					
+两水洞二层甲马	1	5	62	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达两水洞二层		符纸		2					
+金光洞甲马	1	5	63	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达金光洞		符纸		2					
+青城山甲马	1	5	64	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达青城山		符纸		2					
+封魔洞一层甲马	1	5	65	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达封魔洞一层		符纸		2					
+封魔洞二层甲马	1	5	66	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达封魔洞二层		符纸		2					
+燕子洞一层甲马	1	5	67	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达燕子洞一层		符纸		2					
+燕子洞二层甲马	1	5	68	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达燕子洞二层		符纸		2					
+黑风洞甲马	1	5	69	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达黑风洞		符纸		2					
+龙虎洞一层甲马	1	5	70	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达龙虎洞一层		符纸		2					
+龙虎洞二层甲马	1	5	71	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达龙虎洞二层		符纸		2					
+凤眼洞甲马	1	5	72	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达凤眼洞		符纸		2					
+白水洞一层甲马	1	5	73	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达白水洞一层		符纸		2					
+白水洞二层甲马	1	5	74	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达白水洞二层		符纸		2					
+东海海滨一甲马	1	5	75	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达东海海滨一		符纸		2					
+东海海滨二甲马	1	5	76	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达东海海滨二		符纸		2					
+龙眼洞一层甲马	1	5	77	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达龙眼洞一层		符纸		2					
+龙眼洞二层甲马	1	5	78	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达龙眼洞二层		符纸		2					
+天师洞一层甲马	1	5	79	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达天师洞一层		符纸		2					
+天师洞二层甲马	1	5	80	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达天师洞二层		符纸		2					
+丰都甲马	1	5	81	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达丰都		符纸		2					
+大草原一甲马	1	5	82	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达大草原一		符纸		2					
+大草原二甲马	1	5	83	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达大草原二		符纸		2					
+王旗部落甲马	1	5	84	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达王旗部落		符纸		2					
+桃花岛甲马	1	5	85	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达桃花岛		符纸		2					
+鬼门回廊甲马	1	5	86	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达鬼门回廊		符纸		2					
+清音洞一层甲马	1	5	87	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达清音洞一层		符纸		2					
+清音洞二层甲马	1	5	88	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达清音洞二层		符纸		2					
+西双版纳北甲马	1	5	89	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达西双版纳北		符纸		2					
+西双版纳南甲马	1	5	90	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达西双版纳南		符纸		2					
+千寻塔一层甲马	1	5	91	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达千寻塔一层		符纸		2					
+千寻塔二层甲马	1	5	92	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达千寻塔二层		符纸		2					
+千寻塔三层甲马	1	5	93	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达千寻塔三层		符纸		2					
+王母洞一层甲马	1	5	94	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达王母洞一层		符纸		2					
+王母洞二层甲马	1	5	95	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达王母洞二层		符纸		2					
+王母洞三层甲马	1	5	96	0	1	999											-1	\image\item\usable\fu_004a1.spr	\image\item\usable\fu_004a0.spr	道家奇物，焚化此符咒能瞬间到达王母洞三层		符纸		2					
+黑玉断续膏(战场用)	1	0	200	0	0	99					state_life_per_per8f	1000			5	1	-1	\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr	战场专用药，限战场内使用，但带出战场后不会消失。			\script\newbattles\battle_medicine_item.lua	5	0	1	3240	199	
+生生造化散(战场用)	1	0	201	0	0	99					state_life_per_per8f	800	state_neili_per_per8f	800	10	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	战场专用药，限战场内使用，但带出战场后不会消失。			\script\newbattles\battle_medicine_item.lua	5	0	1	3240	197	
+万物归元丹(战场用)	1	0	202	0	0	99					state_neili_per_per8f	1000			5	1	-1	\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr	战场专用药，限战场内使用，但带出战场后不会消失。			\script\newbattles\battle_medicine_item.lua	5	0	1	1080	198	
+九转回魂丹(战场用)	1	0	203	0	0	99					imme_life_percent_add	100	imme_mana_percent_add	100		1	-1	\image\item\usable\heal_032a1.spr	\image\item\usable\heal_032a0.spr	战场专用药，限战场内使用，但带出战场后不会消失。			\script\newbattles\battle_medicine_item.lua	7	0	1	3240	190	
+战场专用黑玉断续膏	1	0	204	0	0	99					state_life_per_per8f	1000			5	1	-1	\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr	战场专用药。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	199	
+战场专用生生造化散	1	0	205	0	0	99					state_life_per_per8f	800	state_neili_per_per8f	800	10	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	战场专用药。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	197	
+战场专用万物归元丹	1	0	206	0	0	99					state_neili_per_per8f	1000			5	1	-1	\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr	战场专用药。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	1080	198	
+战场专用正元回心丹	1	0	207	0	0	99					imme_clear_skill_interval	7				1	-1	\image\item\usable\正元回心丹a1.spr	\image\item\usable\正元回心丹a0.spr	战场专用药，可使你的所有武功能够立即施展。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	189	
+战场专用五转灵宝丹	1	0	208	0	0	99					state_cast_technique_rate	5			10	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	战场专用药，使你的武功发招概率+5，持续10秒。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	188	
+战场专用神甲丹	1	0	209	0	0	99					state_physical_parmor_poi_add	100			5	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	战场专用药，使你的外功防御在5秒内为100%。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	187	
+战场专用神罩丹	1	0	210	0	0	99					state_magic_parmor_poi_add	100			5	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	战场专用药，使你的内功防御在5秒内为100%。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	187	
+战场专用通筋散	1	0	211	0	0	99					state_attack_burst_dec_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫迟缓的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用活血散	1	0	212	0	0	99					state_slow_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫减速的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用畅络散	1	0	213	0	0	99					state_paralysis_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫麻痹的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用任督散	1	0	214	0	0	99					state_block_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫封招的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用巨石散	1	0	215	0	0	99					state_knockback_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫击退的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用金刚散	1	0	216	0	0	99					state_knockdown_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫击倒的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用提神散	1	0	217	0	0	99					state_sleep_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫昏睡的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用凝魂散	1	0	218	0	0	99					state_confusion_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫混乱的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用神风散	1	0	219	0	0	99					state_fetter_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫定身的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用无畏散	1	0	220	0	0	99					state_vertigo_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫眩晕的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用定心散	1	0	221	0	0	99					state_delude_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	战场专用药，使你在10秒内免疫迷惑的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	186	
+战场专用玲珑真元丹	1	0	222	0	0	99					state_immune	100			10	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	战场专用药，使你在10秒内免疫所有负面的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	5400	186	
+战场专用七巧灵丹	1	0	223	0	0	99					state_dispear				3	1	-1	\image\item\usable\七巧灵丹a1.spr	\image\item\usable\七巧灵丹a0.spr	战场专用药，使你在3秒内获得无敌的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	5400	180	
+战场专用无极仙丹	1	0	224	0	0	99					state_dispear				6	1	-1	\image\item\usable\无极仙丹a1.spr	\image\item\usable\无极仙丹a0.spr	战场专用药，使你在6秒内获得无敌的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	5400	180	
+战场专用七窍元宝丹	1	0	225	0	0	99					state_cast_technique_rate	10			15	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	战场专用药，使你在15秒内获得出招+10的效果。(无法带出战场)			\script\newbattles\battle_medicine_item.lua	5	1	1	3240	188	
+战场专用无上神元丹	1	0	226	0	0	99					state_immune	100			20	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	战场专用药，使你在20秒内免疫所有负面的效果。（无法带出战场）			\script\newbattles\battle_medicine_item.lua	5	1	1	5400	186	
+战场专用通天无极丹	1	0	227	0	0	99					state_dispear				9	1	-1	\image\item\usable\无极仙丹a1.spr	\image\item\usable\无极仙丹a0.spr	战场专用药，使你在9秒内获得无敌的效果。（无法带出战场）			\script\newbattles\battle_medicine_item.lua	5	1	1	5400	180	
+七窍元宝丹	1	0	228	0	0	99	state_cast_technique_rate	10			state_cast_technique_rate	10			15	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	圣药，少林派秘制，推动周身真气运转，使武功施展更具威力。（出招+10，持续15秒）				5	1	1	3240	188	
+无上神元丹	1	0	229	0	0	99	state_immune	100			state_immune	100			20	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	圣药，用千种奇花异虫于名山灵穴之中炼得，玲珑剔透如同珍宝，可使自身不受任何异常状态。				5	1	1	5400	186	
+通天无极丹	1	0	230	0	0	99	state_invincibility				state_invincibility				9	1	-1	\image\item\usable\无极仙丹a1.spr	\image\item\usable\无极仙丹a0.spr	圣药，世间最为珍惜的七大灵物精华，经历千日秘炼方得，可使自身短时间内完全不受任何外界影响				5	1	1	5400	180	
+[秘制]无极仙丹	1	0	247	0	1	99	state_invincibility				state_invincibility				6	1	-1	\image\item\usable\无极仙丹a1.spr	\image\item\usable\无极仙丹a0.spr	神药，道家圣宝，传说为玄武大帝神力所化，可使自身超脱尘世，完全不受任何外界影响		药品		8	2	1	5400	180	
+[秘制]通天无极丹	1	0	248	0	0	99	state_invincibility				state_invincibility				9	1	-1	\image\item\usable\无极仙丹a1.spr	\image\item\usable\无极仙丹a0.spr	圣药，世间最为珍惜的七大灵物精华，经历千日秘炼方得，可使自身短时间内完全不受任何外界影响		药品		5	2	1	5400	180	
+[秘制]七巧灵丹	1	0	249	0	1	99	state_invincibility				state_invincibility				3	1	-1	\image\item\usable\七巧灵丹a1.spr	\image\item\usable\七巧灵丹a0.spr	圣药，世间最为珍惜的七大灵物精华，经历百日秘炼方得，可使自身短时间内完全不受任何外界影响		药品		7	2	1	5400	180	
+[秘制]无上神元丹	1	0	234	0	0	99	state_immune	100			state_immune	100			20	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	圣药，用千种奇花异虫于名山灵穴之中炼得，玲珑剔透如同珍宝，可使自身不受任何异常状态。		药品		5	2	1	5400	186	
+[秘制]玲珑真元丹	1	0	235	0	1	99	state_immune	100			state_immune	100			10	1	-1	\image\item\usable\玲珑真元丹a1.spr	\image\item\usable\玲珑真元丹a0.spr	圣药，用百种奇花异虫于名山灵穴之中炼得，玲珑剔透如同珍宝，可使自身不受任何异常状态		药品		7	2	1	5400	186	
+[秘制]通筋散	1	0	236	0	1	99	state_attack_burst_dec_immune	100			state_attack_burst_dec_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被迟缓		药品		5	2	1	3240	186	
+[秘制]活血散	1	0	237	0	1	99	state_slow_immune	100			state_slow_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被减速		药品		5	2	1	3240	186	
+[秘制]畅络散	1	0	238	0	1	99	state_paralysis_immune	100			state_paralysis_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被麻痹		药品		5	2	1	3240	186	
+[秘制]任督散	1	0	239	0	1	99	state_block_immune	100			state_block_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被封招		药品		5	2	1	3240	186	
+[秘制]巨石散	1	0	240	0	1	99	state_knockback_immune	100			state_knockback_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被击退		药品		5	2	1	3240	186	
+[秘制]金刚散	1	0	241	0	1	99	state_knockdown_immune	100			state_knockdown_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被击倒		药品		5	2	1	3240	186	
+[秘制]提神散	1	0	242	0	1	99	state_sleep_immune	100			state_sleep_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被昏睡		药品		5	2	1	3240	186	
+[秘制]凝魂散	1	0	243	0	1	99	state_confusion_immune	100			state_confusion_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被混乱		药品		5	2	1	3240	186	
+[秘制]神风散	1	0	244	0	1	99	state_fetter_immune	100			state_fetter_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被定身		药品		5	2	1	3240	186	
+[秘制]无畏散	1	0	245	0	1	99	state_vertigo_immune	100			state_vertigo_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被眩晕		药品		5	2	1	3240	186	
+[秘制]定心散	1	0	246	0	1	99	state_delude_immune	100			state_delude_immune	100			10	1	-1	\image\item\usable\通筋散a1.spr	\image\item\usable\通筋散a0.spr	江湖常用丹药，名贵药材炼制，可使自身不被迷惑		药品		5	2	1	3240	186	
+五转金刚丹	1	0	1247	0	1	99					state_sub1_rate_add	10			5	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	少林秘制丹药，催发真气行转，武功发招若行云流水，俗家弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+五转罗汉丹	1	0	1248	0	1	99					state_magic_parmor_poi_add	100			5	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	少林秘制丹药，催发真气护体，顷刻提高内功防御至极致，武僧专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+五转灵宝丹	1	0	1249	0	1	99					state_sub1_rate_add	10			5	1	-1	\image\item\usable\五转灵宝丹a1.spr	\image\item\usable\五转灵宝丹a0.spr	少林秘制丹药，催发真气行转，武功发招若行云流水，禅僧专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+玄机神甲丹	1	0	250	0	1	99					state_physical_parmor_poi_add	100			5	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	唐门秘制丹药，催发真气护体若神甲加身，顷刻提高外攻防御至极致，唐门弟子专用		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+正元金光丹	1	0	251	0	1	99					state_m_attack_percent_add	50			10	1	-1	\image\item\usable\正元回心丹a1.spr	\image\item\usable\正元回心丹a0.spr	峨嵋秘制丹药，万相皆灭，莲花暗生，顷刻提高功力于玄一，佛家弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+正元紫英丹	1	0	252	0	1	99					state_magic_parmor_poi_add	100			5	1	-1	\image\item\usable\正元回心丹a1.spr	\image\item\usable\正元回心丹a0.spr	峨嵋秘制丹药，灭万念俱一，凝神聚气，提高内功防御至极致，俗家弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+逍遥乾坤丹	1	0	253	0	1	99					state_skill_use_range_add	200			10	1	-1	\image\item\usable\heal_015a1.spr	\image\item\usable\heal_015a0.spr	丐帮秘制丹药，发乾坤之气，凝结于内，扩大武功使用范围，净衣弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+逍遥神游丹	1	0	254	0	1	99					state_interval_ignore	100			5	1	-1	\image\item\usable\heal_015a1.spr	\image\item\usable\heal_015a0.spr	丐帮秘制丹药，变幻内力运行，聚集可运之气，招式连发若乘云，污衣弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+六阳正气丹	1	0	255	0	1	99					state_cast_technique_rate	50			10	1	-1	\image\item\usable\六阳正气丹a1.spr	\image\item\usable\六阳正气丹a0.spr	武当秘制丹药，催道家先天真气，神机念动，剑气招式发若流光，道家弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+六阳君子丹	1	0	256	0	1	99					state_interval_ignore	100			5	1	-1	\image\item\usable\六阳正气丹a1.spr	\image\item\usable\六阳正气丹a0.spr	武当秘制丹药，凝聚道家先天真气，入无行之法，招式连发若闪芒，俗家弟子专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+天王霸气丹	1	0	257	0	1	99					state_sub1_rate_add	10			5	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	杨门秘制丹药，转浩然之气，立威武之象，顷刻提高武功招式之霸气，枪骑专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+天王回心丹	1	0	258	0	1	99					imme_clear_skill_interval	7				1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	杨门秘制丹药，转铁骨之气，立坦荡之象，瞬间使得武功再次催发，弓骑专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+九幽神罩丹	1	0	259	0	1	99					state_magic_parmor_poi_add	100			5	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	五毒秘制丹药，催发真气护体若神灵笼罩，顷刻提高背躬防御至极致，邪侠专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+九幽御风丹	1	0	260	0	1	99					state_cast_technique_rate	50			10	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	五毒秘制丹药，真气收拢，内力凝聚，武功招式发若御风，蛊师专用。		PK类药品	\script\item\faction_medicine.lua	5	0	0	3240	170	
+五华聚元散（力量）	1	0	261	0	1	999	state_add_strength	50			state_add_strength	50			600	1	-1	\image\item\usable\师门秘药（力量）a1.spr	\image\item\usable\师门秘药（力量）a0.spr	由各派师门生产的秘制药品，有聚元奇效，使用提高力量50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+五华聚元散（内功）	1	0	262	0	1	999	state_add_energy	50			state_add_energy	50			600	1	-1	\image\item\usable\师门秘药（内功）a1.spr	\image\item\usable\师门秘药（内功）a0.spr	由各派师门生产的秘制药品，有聚元奇效，使用提高内功50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+五华聚元散（根骨）	1	0	263	0	1	999	state_add_vitality	50			state_add_vitality	50			600	1	-1	\image\item\usable\师门秘药（根骨）a1.spr	\image\item\usable\师门秘药（根骨）a0.spr	由各派师门生产的秘制药品，有聚元奇效，使用提高根骨50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+五华聚元散（身法）	1	0	264	0	1	999	state_add_dexterity	50			state_add_dexterity	50			600	1	-1	\image\item\usable\师门秘药（身法）a1.spr	\image\item\usable\师门秘药（身法）a0.spr	由各派师门生产的秘制药品，有聚元奇效，使用提高身法50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+五华聚元散（洞察）	1	0	265	0	1	999	state_add_observe	50			state_add_observe	50			600	1	-1	\image\item\usable\师门秘药（洞察）a1.spr	\image\item\usable\师门秘药（洞察）a0.spr	由各派师门生产的秘制药品，有聚元奇效，使用提高洞察50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（力根）	1	0	266	0	1	999	state_add_strength	50	state_add_vitality	50	state_add_strength	50	state_add_vitality	50	600	1	-1	\image\item\usable\七华聚元散（力量根骨）a1.spr	\image\item\usable\七华聚元散（力量根骨）a0.spr	由各派师门生产的秘制药品，使用提高力量和根骨各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（力身）	1	0	267	0	1	999	state_add_strength	50	state_add_dexterity	50	state_add_strength	50	state_add_dexterity	50	600	1	-1	\image\item\usable\七华聚元散（力量身法）a1.spr	\image\item\usable\七华聚元散（力量身法）a0.spr	由各派师门生产的秘制药品，使用提高力量和身法各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（力洞）	1	0	268	0	1	999	state_add_strength	50	state_add_observe	50	state_add_strength	50	state_add_observe	50	600	1	-1	\image\item\usable\七华聚元散（力量洞察）a1.spr	\image\item\usable\七华聚元散（力量洞察）a0.spr	由各派师门生产的秘制药品，使用提高力量和洞察各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（力内）	1	0	269	0	1	999	state_add_strength	50	state_add_energy	50	state_add_strength	50	state_add_energy	50	600	1	-1	\image\item\usable\七华聚元散（力量内功）a1.spr	\image\item\usable\七华聚元散（力量内功）a0.spr	由各派师门生产的秘制药品，使用提高力量和内功各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（内根）	1	0	270	0	1	999	state_add_energy	50	state_add_vitality	50	state_add_energy	50	state_add_vitality	50	600	1	-1	\image\item\usable\七华聚元散（内功根骨）a1.spr	\image\item\usable\七华聚元散（内功根骨）a0.spr	由各派师门生产的秘制药品，使用提高内功和根骨各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（内身）	1	0	271	0	1	999	state_add_energy	50	state_add_dexterity	50	state_add_energy	50	state_add_dexterity	50	600	1	-1	\image\item\usable\七华聚元散（内功身法）a1.spr	\image\item\usable\七华聚元散（内功身法）a0.spr	由各派师门生产的秘制药品，使用提高内功和身法各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（内洞）	1	0	272	0	1	999	state_add_energy	50	state_add_observe	50	state_add_energy	50	state_add_observe	50	600	1	-1	\image\item\usable\七华聚元散（内功洞察）a1.spr	\image\item\usable\七华聚元散（内功洞察）a0.spr	由各派师门生产的秘制药品，使用提高内功和洞察各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（身根）	1	0	273	0	1	999	state_add_dexterity	50	state_add_vitality	50	state_add_dexterity	50	state_add_vitality	50	600	1	-1	\image\item\usable\七华聚元散（身法根骨）a1.spr	\image\item\usable\七华聚元散（身法根骨）a0.spr	由各派师门生产的秘制药品，使用提高身法和根骨各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（身洞）	1	0	274	0	1	999	state_add_dexterity	50	state_add_observe	50	state_add_dexterity	50	state_add_observe	50	600	1	-1	\image\item\usable\七华聚元散（身法洞察）a1.spr	\image\item\usable\七华聚元散（身法洞察）a0.spr	由各派师门生产的秘制药品，使用提高身法和洞察各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+七华聚元散（洞根）	1	0	275	0	1	999	state_add_observe	50	state_add_vitality	50	state_add_observe	50	state_add_vitality	50	600	1	-1	\image\item\usable\七华聚元散（洞察根骨）a1.spr	\image\item\usable\七华聚元散（洞察根骨）a0.spr	由各派师门生产的秘制药品，使用提高洞察和根骨各50点，持续时间10分钟，比武大会指定饮品。同一时间内只能存在一种聚元效果。		普通秘药		5	0	0	36	196	
+外功比例防御-1％	1	0	101	0	1	99	state_physical_parmor_poi_dec	1							30			\image\item\usable\heal_002a1.spr	\image\item\usable\heal_002a0.spr			药品		99				201	
+内功比例防御-1％	1	0	102	0	1	99	state_magic_parmor_poi_dec	1							30			\image\item\usable\heal_003a1.spr	\image\item\usable\heal_003a0.spr			药品		99				202	
+外防-1	1	0	103	0	1	99	state_physical_def_point_dec	1							30			\image\item\usable\heal_004a1.spr	\image\item\usable\heal_004a0.spr			药品		99				203	
+内防-1	1	0	104	0	1	99	state_neili_defence_point_dec	1							30			\image\item\usable\heal_005a1.spr	\image\item\usable\heal_005a0.spr			药品		99				204	
+外功比例防御＋1％	1	0	105	0	1	99	state_physical_parmor_poi_add	2							30			\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr			药品		99				205	
+内功比例防御＋1％	1	0	106	0	1	99	state_magic_parmor_poi_add	2							30			\image\item\usable\heal_007a1.spr	\image\item\usable\heal_007a0.spr			药品		99				206	
+装备外防＋1%	1	0	107	0	1	99	state_physical_parmor_per_add	2							30			\image\item\usable\heal_008a1.spr	\image\item\usable\heal_008a0.spr			药品		99				207	
+装备内防＋1%	1	0	108	0	1	99	state_magic_parmor_per_add	2							30			\image\item\usable\heal_009a1.spr	\image\item\usable\heal_009a0.spr			药品		99				208	
+外攻＋1％	1	0	109	0	1	99	state_p_attack_percent_add	10							30			\image\item\usable\heal_010a1.spr	\image\item\usable\heal_010a0.spr			药品		99				209	
+内功＋1％	1	0	110	0	1	99	state_m_attack_percent_add	10							30			\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr			药品		99				210	
+生命上限＋1	1	0	111	0	1	99	state_life_max_point_add	100							30			\image\item\usable\heal_012a1.spr	\image\item\usable\heal_012a0.spr			药品		99				211	
+内力上限＋1	1	0	112	0	1	99	state_neili_max_point_add	100							30			\image\item\usable\heal_013a1.spr	\image\item\usable\heal_013a0.spr			药品		99				212	
+生命上限＋1％	1	0	113	0	1	99	state_life_max_percent_add	10							30			\image\item\usable\heal_014a1.spr	\image\item\usable\heal_014a0.spr			药品		99				213	
+内力上限＋1％	1	0	114	0	1	99	state_neili_max_percent_add	10							30			\image\item\usable\heal_015a1.spr	\image\item\usable\heal_015a0.spr			药品		99				214	
+命中＋1	1	0	115	0	1	99	state_accuracy_point_increase	100							30			\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr			药品		99				215	
+闪避＋1	1	0	116	0	1	99	state_dodge_point_increase	100							30			\image\item\usable\heal_017a1.spr	\image\item\usable\heal_017a0.spr			药品		99				216	
+会心＋1	1	0	117	0	1	99	state_critical_hit_rate	10							30			\image\item\usable\heal_018a1.spr	\image\item\usable\heal_018a0.spr			药品		99				217	
+攻速+1％	1	0	118	0	1	99	state_attack_speed_add	10							30			\image\item\usable\heal_019a1.spr	\image\item\usable\heal_019a0.spr			药品		99				218	
+必闪＋1%	1	0	119	0	1	99	state_perfect_dodge_rate	10							30			\image\item\usable\heal_020a1.spr	\image\item\usable\heal_020a0.spr			药品		99				219	
+根骨＋1	1	0	120	0	1	99	state_add_vitality	100							30			\image\item\usable\heal_021a1.spr	\image\item\usable\heal_021a0.spr			药品		99				220	
+力量+1	1	0	121	0	1	99	state_add_strength	100							30			\image\item\usable\heal_022a1.spr	\image\item\usable\heal_022a0.spr			药品		99				221	
+身法+1	1	0	122	0	1	99	state_add_dexterity	100							30			\image\item\usable\heal_023a1.spr	\image\item\usable\heal_023a0.spr			药品		99				222	
+洞察+1	1	0	123	0	1	99	state_add_observe	100							30			\image\item\usable\heal_024a1.spr	\image\item\usable\heal_024a0.spr			药品		99				223	
+内功+1	1	0	124	0	1	99	state_add_energy	100							30			\image\item\usable\heal_025a1.spr	\image\item\usable\heal_025a0.spr			药品		99				224	
+扁豆	1	3	23	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_011a1.spr	\image\item\usable\edib_011a0.spr	常见蔬菜，是很受欢迎的豆类		生活材料		2				101	
+青菜	1	3	24	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\happy\cabbage_a1.spr	\image\item\happy\cabbage_a0.spr	常见蔬菜，俗语云：一日不吃青，两眼冒金星，杂货商有售		生活材料		3				101	
+萝卜	1	3	25	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\happy\radish_a1.spr	\image\item\happy\radish_a0.spr	常见蔬菜，用之炖汤味佳		生活材料		5				101	
+山药	1	3	26	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_013a1.spr	\image\item\usable\edib_013a0.spr	山药，延寿益气，调畅六腑		生活材料		6				101	
+千里香	1	3	27	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_010a1.spr	\image\item\usable\edib_010a0.spr	千里香，物如其名，用之调味香气逼人		生活材料		8				101	
+鸭肉	1	3	28	0	10	9999	state_life_restore_per8f	5							10	1		\image\item\usable\edib_002a1.spr	\image\item\usable\edib_002a0.spr	上好的鸭肉		生活材料		3				101	
+精盐	1	3	29	0	10	9999	state_cost_neili_10	10							10	1		\image\item\happy\flour_a1.spr	\image\item\happy\flour_a0.spr	精盐，烹饪调味佳品		生活材料		6				101	
+老鸭汤	1	1	20	0	100	999	state_add_observe	10			state_add_observe	10			300	1	-1	\image\item\other\quest_059a1.spr	\image\item\other\quest_059a0.spr	家常菜，喝之驱寒，健骨		食物	\script\item\feast.lua	8			5400	104	
+当归乌鸡汤	1	1	21	0	999	999	state_add_observe	30			state_add_observe	30			300	1	-1	\image\item\other\quest_051a1.spr	\image\item\other\quest_051a0.spr	家常菜，有滋补身体的功效		食物	\script\item\feast.lua	8			5400	104	
+二锅头	1	1	22	0	100	999	state_p_attack_percent_add	5			state_p_attack_percent_add	5			300	1	-1	\image\item\usable\food_011a1.spr	\image\item\usable\food_011a0.spr	北方烈酒，驱寒，壮胆		食物		9			5400	108	
+菊花茶	1	1	23	0	100	999	state_damage_point	30			state_damage_point	30			300	1	-1	\image\item\other\coll_055a1.spr	\image\item\other\coll_055a0.spr	淡淡菊花香，聚气提神<enter><color=Gold>(使用后提高伤害值30点)<color>		清茶	\script\item\feast.lua	7		1	5400	108	
+炒焦的菜	1	1	24	0	100	99	state_cost_life_10	120			state_cost_life_10	120			300	1	-1	\image\item\usable\food_017a1.spr	\image\item\usable\food_017a0.spr	炒焦的菜，看上去就很难吃		食物		1			5400	104	
+炖糊的汤	1	1	25	0	100	99	state_cost_neili_10	40			state_cost_neili_10	40			300	1	-1	\image\item\usable\edib_008a1.spr	\image\item\usable\edib_008a0.spr	炖糊的汤，闻起来就很难喝		食物		1			5400	104	
+变质的酒	1	1	26	0	100	99	state_physical_def_point_dec	100	state_neili_defence_point_dec	100	state_physical_def_point_dec	100	state_neili_defence_point_dec	100	300	1	-1	\image\item\usable\food_019a1.spr	\image\item\usable\food_019a0.spr	虽然看上去和正常的酒没啥子区别，但千万别喝！，<enter><color=Gold>(使用后内外防减100)<color>		食物		1			5400	108	
+杀手堂分部甲马	1	5	97	0	10	999																							
+天师秘境甲马	1	5	98	0	10	999																							
+凤翔府北	1	5	99	0	10	999																							
+凤翔府南	1	5	100	0	10	999																							
+龙门镇	1	5	101	0	10	999																							
+光明顶	1	5	102	0	10	999																							
+秦始皇陵	1	5	103	0	10	999																							
+皇陵墓室一层	1	5	104	0	10	999																							
+皇陵墓室二层	1	5	105	0	10	999																							
+古阳洞一层	1	5	106	0	10	999																							
+古阳洞二层	1	5	107	0	10	999																							
+药王谷	1	5	108	0	10	999																							
+药王洞	1	5	109	0	10	999																							
+沙漠迷宫	1	5	110	0	10	999																							
+遥仙洞	1	5	111	0	10	999																							
+昆仑土地符	1	5	112	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达昆仑		符纸		1					
+明教土地符	1	5	113	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达明教		符纸		1					
+翠烟土地符	1	5	114	0	10	999											-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达翠烟		符纸		1					
+降龙白云散	1	0	125	0	0	9999	state_life_per_per8f	600			state_life_per_per8f	600			5	1	-1	\image\item\usable\heal_004a1.spr	\image\item\usable\heal_004a0.spr	降龙专用药品，可治疗伤势。<enter><color=Gold>(使用后扣除7枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	3	1	1	3240	199	
+降龙云锦续	1	0	126	0	0	9999	state_life_per_per8f	800			state_life_per_per8f	800			5	1	-1	\image\item\usable\heal_005a1.spr	\image\item\usable\heal_005a0.spr	降龙专用药品，可治疗伤势。<enter><color=Gold>(使用后扣除9枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	4	1	1	3240	199	
+降龙断续膏	1	0	127	0	0	9999	state_life_per_per8f	1000			state_life_per_per8f	1000			5	1	-1	\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr	降龙专用药品，可治疗伤势。<enter><color=Gold>(使用后扣除10枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	6	1	1	3240	199	
+降龙大还丹	1	0	128	0	0	9999	state_neili_per_per8f	300			state_neili_per_per8f	300			20	1	-1	\image\item\usable\heal_009a1.spr	\image\item\usable\heal_009a0.spr	降龙专用药品，能有效恢复损耗的内力。<enter><color=Gold>(使用后扣除7枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	3	1	1	1080	198	
+降龙复始丹	1	0	129	0	0	9999	state_neili_per_per8f	300			state_neili_per_per8f	300			25	1	-1	\image\item\usable\heal_010a1.spr	\image\item\usable\heal_010a0.spr	降龙专用药品，能有效恢复损耗的内力。<enter><color=Gold>(使用后扣除9枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	4	1	1	1080	198	
+降龙归元丹	1	0	130	0	0	9999	state_neili_per_per8f	300			state_neili_per_per8f	300			30	1	-1	\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr	降龙专用药品，能有效恢复损耗的内力。<enter><color=Gold>(使用后扣除10枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	6	1	1	1080	198	
+降龙玉灵散	1	0	131	0	0	9999	state_life_per_per8f	600	state_neili_per_per8f	600	state_life_per_per8f	600	state_neili_per_per8f	600	5	1	-1	\image\item\usable\heal_014a1.spr	\image\item\usable\heal_014a0.spr	降龙专用药品，补充损耗的内力，治疗伤病。<enter><color=Gold>(使用后扣除10枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	4	1	1	3240	197	
+降龙玉露丸	1	0	132	0	0	9999	state_life_per_per8f	800	state_neili_per_per8f	800	state_life_per_per8f	800	state_neili_per_per8f	800	5	1	-1	\image\item\usable\heal_015a1.spr	\image\item\usable\heal_015a0.spr	降龙专用药品，补充损耗的内力，治疗伤病。<enter><color=Gold>(使用后扣除15枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	5	1	1	3240	197	
+降龙造化散	1	0	133	0	0	9999	state_life_per_per8f	1000	state_neili_per_per8f	1000	state_life_per_per8f	1000	state_neili_per_per8f	1000	5	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	降龙专用药品，补充损耗的内力，治疗伤病。<enter><color=Gold>(使用后扣除20枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	7	1	1	3240	197	
+降龙回魂丹	1	0	134	0	0	9999	imme_life_percent_add	100	imme_mana_percent_add	100	imme_life_percent_add	100	imme_mana_percent_add	100		1	-1	\image\item\usable\heal_032a1.spr	\image\item\usable\heal_032a0.spr	降龙专用药品，使用后立即回复全部生命内力。<enter><color=Gold>(使用后扣除35枚降龙币)<color>		PK类药品	\script\item\special_medic.lua	10	1	1	5400	190	
+降龙逸风膏	1	0	135	0	0	9999	state_life_per_per8f	1000			state_life_per_per8f	1000			5	1	-1	\image\item\usable\heal_006a1.spr	\image\item\usable\heal_006a0.spr	降龙专用药品，可治疗伤势。		PK类药品	\script\item\special_medic.lua	6	1	1	3240	199	
+降龙逸风丹	1	0	136	0	0	9999	state_neili_per_per8f	300			state_neili_per_per8f	300			30	1	-1	\image\item\usable\heal_011a1.spr	\image\item\usable\heal_011a0.spr	降龙专用药品，可恢复损失的内力。		PK类药品	\script\item\special_medic.lua	6	1	1	1080	198	
+降龙逸风散	1	0	137	0	0	9999	state_life_per_per8f	1000	state_neili_per_per8f	1000	state_life_per_per8f	1000	state_neili_per_per8f	1000	5	1	-1	\image\item\usable\heal_016a1.spr	\image\item\usable\heal_016a0.spr	降龙专用药品，补充损耗的内力，治疗伤病。		PK类药品	\script\item\special_medic.lua	7	1	1	3240	197	
+降龙逸风丸	1	0	138	0	0	9999	imme_life_percent_add	100	imme_mana_percent_add	100	imme_life_percent_add	100	imme_mana_percent_add	100		1	-1	\image\item\usable\heal_032a1.spr	\image\item\usable\heal_032a0.spr	降龙专用药品，使用后立即回复全部生命内力。		PK类药品	\script\item\special_medic.lua	10	1	1	5400	190	
+降龙符（火麒麟）	1	7	46	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒邪咒，可以封印住尸体(单击右键召唤，复活的尸体无法带出比武场)<enter><color=Gold>(使用后扣除50枚降龙币)<color>		符纸	\script\item\fengshifu.lua	1	1	1			
+降龙符（裂岩螭龙）	1	7	154	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒邪咒，可以封印住尸体(单击右键召唤，复活的尸体无法带出比武场)<enter><color=Gold>(使用后扣除50枚降龙币)<color>		符纸	\script\item\fengshifu.lua	1	1	1			
+降龙符（枪神赢天）	1	7	148	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒邪咒，可以封印住尸体(单击右键召唤，复活的尸体无法带出比武场)<enter><color=Gold>(使用后扣除3000枚降龙币)<color>		符纸	\script\item\fengshifu.lua	1	1	1			
+降龙符（北绿林盟主）	1	7	147	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒邪咒，可以封印住尸体(单击右键召唤，复活的尸体无法带出比武场)<enter><color=Gold>(使用后扣除2500枚降龙币)<color>		符纸	\script\item\fengshifu.lua	1	1	1			
+封尸符（随机）	1	7	10000	0	0	999											-1	\image\item\other\secr_036a1.spr	\image\item\other\secr_036a0.spr	五毒独门邪咒，可以封印住尸体，并随时召唤出来(单击右键使用)		符纸	\script\item\fengshifu.lua	1	1	1			
+降龙无极丹	1	0	139	0	0	9999	state_dispear				state_dispear				9	1	-1	\image\item\usable\神甲丹a1.spr	\image\item\usable\神甲丹a0.spr	降龙专用圣宝，传说为玄武大帝神力所化。<enter><color=Gold>(使用能无敌9秒，扣除10枚降龙玉)		PK类药品	\script\item\special_medic.lua	9	1	1	5400	186	
+江湖救急止血散	1	0	140	0	0	999	state_life_per_per8f	400							10	1		\image\item\usable\heal_003a1.spr	\image\item\usable\heal_003a0.spr	江湖救急丹药，特供初入江湖人士使用。		药品		1	1	1	3240	199	
+江湖救急养气丹	1	0	141	0	0	999	state_neili_per_per8f	400							10	1		\image\item\usable\heal_008a1.spr	\image\item\usable\heal_008a0.spr	江湖救急丹药，特供初入江湖人士使用。		药品		1	1	1	1080	198	
+江湖救急续命散	1	0	142	0	0	999	state_life_per_per8f	400	state_neili_per_per8f	400					10	1		\image\item\usable\heal_013a1.spr	\image\item\usable\heal_013a0.spr	江湖救急丹药，特供初入江湖人士使用。		药品		2	1	1	3240	197	
+红烧鱼丸	1	1	27	0	0	999											-1	\image\item\usable\力量合剂a1.spr	\image\item\usable\力量合剂a0.spr	鲜美可口的鱼丸，配以秘制的香料加以烹制，色香味俱全。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加力量30点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	254	999
+鲤鱼精汤	1	1	28	0	0	999											-1	\image\item\usable\身法合剂a1.spr	\image\item\usable\身法合剂a0.spr	用上等鲤鱼，历经数个时辰的温火烹制而成，香气四溢。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加身法30点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	254	999
+什锦豆腐	1	1	29	0	0	999											-1	\image\item\usable\内功合剂a1.spr	\image\item\usable\内功合剂a0.spr	鲜嫩的豆腐，加上上好的什锦烹制而成，浓香扑鼻。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加内功30点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	254	999
+陈年杏花村	1	1	30	0	0	999											-1	\image\item\usable\根骨合剂a1.spr	\image\item\usable\根骨合剂a0.spr	窖藏数年的杏花村，入口清醇，乃极品陈酿。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加根骨30点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	254	999
+虾仁炒饭	1	1	31	0	0	999											-1	\image\item\usable\洞察合剂a1.spr	\image\item\usable\洞察合剂a0.spr	新鲜虾仁加上珍珠般的米粒合炒而成，让人忍不住想吃上好几碗。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加洞察30点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	254	999
+迎宾宴	1	1	32	0	0	999											-1	\image\item\usable\高级宴席a1.spr	\image\item\usable\高级宴席a0.spr	用来招待亲朋好友的常见宴席，菜虽然不多，但都是精品。<enter><enter><color=gold>药效时间：60分钟<enter>重伤后效果不消失<enter><enter>内外护甲值增加20点<enter>生命上限提升10%<enter>生命上限增加1000点<enter>承受伤害减半概率提高10%<enter><enter><color=red>同一时间内只能存在一种特级食物效果，使用会覆盖类型为高级食物及食物效果		特级食物	\script\item\usable\feast_yingbin.lua	5	0	1	5400	260	999
+茉莉花茶	1	1	33	0	0	999											-1	\image\item\usable\特殊合剂1a1.spr	\image\item\usable\特殊合剂1a0.spr	将茶叶和茉莉花进行拼和、窨制，使茶叶吸收花香。用此等茶叶泡出的茶可谓香气扑鼻！<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>外攻攻击增加3%<enter>伤害增加30点<enter><enter><color=red>同一时间内只能存在一种清茶效果		普通清茶	\script\item\feast.lua	5	0	1	5400	258	999
+黄金烧麦	1	1	34	0	0	999											-1	\image\item\usable\高级力量合剂a1.spr	\image\item\usable\高级力量合剂a0.spr	洁白晶莹，馅多皮薄，清香可口的烧卖，谁都忍不住此等美味诱惑吧！<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加力量35点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	255	999
+黄鱼羹	1	1	35	0	0	999											-1	\image\item\usable\高级身法合剂a1.spr	\image\item\usable\高级身法合剂a0.spr	用新鲜的黄鱼，与海参、竹笋等爆炒后，再用鲜美的汤料调配而成。味道鲜美，营养丰富。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加身法35点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	255	999
+熊掌豆腐	1	1	36	0	0	999											-1	\image\item\usable\高级内功合剂a1.spr	\image\item\usable\高级内功合剂a0.spr	豆腐形似熊掌，其味亦可与之媲美。色泽红亮，麻道浓香。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加内功35点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	255	999
+陈年稻花香	1	1	37	0	0	999											-1	\image\item\usable\高级根骨合剂a1.spr	\image\item\usable\高级根骨合剂a0.spr	窖藏多年的稻花香，数里外已经可以闻到其酒香。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加根骨35点<enter><enter><color=red>同一时间内只能存在一种高级食物效果，使用会覆盖类型为食物的效果。		高级食物	\script\item\feast.lua	5	0	1	5400	255	999
+金猪全席	1	1	39	0	0	999											-1	\image\item\usable\豪华宴席a1.spr	\image\item\usable\豪华宴席a0.spr	用上等全猪制作出各种精美菜肴，而中间的烤全猪是最受关注的一道。<enter><enter><color=gold>药效时间：60分钟<enter>重伤后效果不消失<enter><enter>增加全属性20点<enter><enter><color=red>同一时间内只能存在一种特级食物效果，使用会覆盖类型为高级食物及食物效果。		特级食物	\script\item\usable\feast_jzqx.lua	5	0	1	5400	261	999
+蒙顶石花茶	1	1	40	0	0	999											-1	\image\item\usable\高级特殊合剂1a1.spr	\image\item\usable\高级特殊合剂1a0.spr	茶叶自然美观，如丛林古石上寄生的苔藓，形似花。此茶产于蒙山，故名蒙山石花。泡出的茶汤色嫩绿，香气浓郁。<enter><enter><color=gold>药效时间：60分钟<enter>重伤后效果不消失<enter><enter>内外攻攻击增加5%<enter>伤害增加20点<enter><enter><color=red>同一时间内只能存在一种清茶效果，使用会覆盖类型为普通清茶的效果		清茶	\script\item\usable\feast_mdshc.lua	5	0	1	5400	257	999
+绿萝花茶	1	1	41	0	0	999											-1	\image\item\usable\特殊合剂2a1.spr	\image\item\usable\特殊合剂2a0.spr	绿萝花，产于西藏寒冷地带，性微寒，生长期只有40多天，乃珍贵的草本植物。绿萝花茶具有很高药用价值。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内攻攻击增加3%<enter>伤害增加30点<enter><enter><color=red>同一时间内只能存在一种清茶效果		普通清茶	\script\item\feast.lua	5	0	1	5400	258	999
+西山白露茶	1	1	42	0	0	999											-1	\image\item\usable\高级特殊合剂2a1.spr	\image\item\usable\高级特殊合剂2a0.spr	茶叶产于西山，再以清晨的露水泡制，茶水清香四溢。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内攻攻击增加5%<enter>伤害增加40点<enter><enter><color=red>同一时间内只能存在一种清茶效果，使用会覆盖类型为普通清茶的效果		清茶	\script\item\feast.lua	5	0	1	5400	257	999
+黄金玉露	1	0	276	0	0	999											-1	\image\item\usable\药品合剂a1.spr	\image\item\usable\药品合剂a0.spr	金粟缀仙树，玉露浣人愁。谁道买花载酒，不似少年游。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>生命上限增加10%<enter>内力上限增加10%<enter><enter><color=red>同一时间内只能存在一种药品效果，使用会覆盖类型为普通药品的效果		高级药品	\script\item\feast.lua	5	0	1	5400	266	999
+九转逍遥丹（力根）	1	0	277	0	0	999											-1	\image\item\usable\力根合剂a1.spr	\image\item\usable\力根合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>力量提高70点<enter>根骨提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（力身）	1	0	278	0	0	999											-1	\image\item\usable\力身合剂a1.spr	\image\item\usable\力身合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>力量提高70点<enter>身法提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（力洞）	1	0	279	0	0	999											-1	\image\item\usable\力洞合剂a1.spr	\image\item\usable\力洞合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>力量提高70点<enter>洞察提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（力内）	1	0	280	0	0	999											-1	\image\item\usable\力内合剂a1.spr	\image\item\usable\力内合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>力量提高70点<enter>内功提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（内根）	1	0	281	0	0	999											-1	\image\item\usable\内根合剂a1.spr	\image\item\usable\内根合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>内功提高70点<enter>根骨提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（内身）	1	0	282	0	0	999											-1	\image\item\usable\内身合剂a1.spr	\image\item\usable\内身合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>内功提高70点<enter>身法提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（内洞）	1	0	283	0	0	999											-1	\image\item\usable\内洞合剂a1.spr	\image\item\usable\内洞合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>内功提高70点<enter>洞察提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（身根）	1	0	284	0	0	999											-1	\image\item\usable\身根合剂a1.spr	\image\item\usable\身根合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>身法提高70点<enter>根骨提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（身洞）	1	0	285	0	0	999											-1	\image\item\usable\身洞合剂a1.spr	\image\item\usable\身洞合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>身法提高70点<enter>洞察提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+九转逍遥丹（洞根）	1	0	286	0	0	999											-1	\image\item\usable\洞根合剂a1.spr	\image\item\usable\洞根合剂a0.spr	秘制药品，比武大会指定饮品<enter><enter><color=gold>药效时间：5分钟<enter>重伤后效果不消失<enter><enter>洞察提高70点<enter>根骨提高70点<enter><enter><color=red>同一时间只能存在一种秘药的效果，使用会覆盖类型为普通秘药的效果。		高级秘药	\script\item\usable\feast_jiuzhuang.lua	5	0	1	5400	256	999
+珍品粽子	1	0	287	0	0	999											-1	\image\item\usable\粽子礼盒a1.spr	\image\item\usable\粽子礼盒a0.spr	由各式粽子的原料制作而成的珍品粽子，比起其他粽子效果更强。<enter><enter><color=gold>药效时间：60分钟<enter>重伤后效果不消失<enter><enter>内外攻提升5%<enter>伤害增加30点<enter>生命上限提升30%<enter>内力上限提升20%<enter>所有属性提高60点。<enter><enter><color=red>同一时间只能存在一种粽子的效果，使用会覆盖类型为普通粽子的效果。		高级粽子	\script\item\usable\feast_zpzz.lua	5	0	1	5400	262	999
+香米粽子	1	0	288	0	0	999											-1	\image\item\other\上品粽子a1.spr	\image\item\other\上品粽子a0.spr	以白米为主，佐以赤豆，豆香、米香与粽叶香环绕的香米粽子。<enter><enter><color=gold>药效时间：180秒<enter>内外攻提高5%<enter>伤害提高30点<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	
+栗子粽子	1	0	289	0	0	999											-1	\image\item\other\2014粽子a1.spr	\image\item\other\2014粽子a0.spr	宝岛台湾的八宝粽，将猪腿肉、肥膘、栗子、萝卜干、鱿鱼切丁炒熟与糯米拌匀后，裹扎蒸熟，香味浓郁。<enter><enter><color=gold>药效时间：600秒<enter>内力上限提升20%<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	
+五香粽	1	0	290	0	0	999											-1	\image\item\other\粽子_a1.spr	\image\item\other\粽子_a0.spr	内有糯米，红豆，火腿，虾米，用五香粉，胡椒粉调制，咸香口味。<enter><enter><color=gold>药效时间：600秒<enter>生命上限提升30%<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	
+翡翠粽子	1	0	291	0	0	999											-1	\image\item\other\极品水晶棕a1.spr	\image\item\other\极品水晶棕a0.spr	"颜色如果翡翠般美丽的粽子,为稀有珍品。<enter><enter><color=gold>药效时间：180秒<enter>所有属性提高140点。<enter><enter><color=red>同一时间只能存在一种粽子的效果。"		普通粽子	\script\item\usable\feast_zpzz.lua	5	0	1	5400	259	999
+百花什锦月	1	0	292	0	0	999										1	-1	\image\item\other\holi_023a1.spr	\image\item\other\holi_023a0.spr	以百种花蜜、水果做馅的月饼，有浓郁的自然风味。<enter><enter><color=gold>药效时间：600秒<enter>所有属性提升350点<enter><enter><color=red>同一时间只能存在一种月饼的效果。		普通月饼	\script\item\usable\feast_b.lua	5	0	1	5400	264	999
+珍品月饼	1	0	293	0	0	999										1	-1	\image\item\usable\月饼礼盒a1.spr	\image\item\usable\月饼礼盒a0.spr	将普通月饼以秘制的手法制作而成的更为精致的高级月饼。<enter><enter><color=gold>药效时间：60分钟<enter>重伤后效果不消失<enter><enter>所有属性提升100点<enter><enter><color=red>同一时间只能存在一种月饼的效果，使用会覆盖类型为普通月饼效果。		高级月饼	\script\item\usable\feast_zpyb.lua	5	0	1	5400	263	999
+逍遥窝头	1	0	295	0	0	9999	state_stamina_restore_per8f	2			state_stamina_restore_per8f	2			5	1	-1	\image\item\usable\food_001a1.spr	\image\item\usable\food_001a0.spr	玉米面制成，其色如金，其形如蜂窝，可以恢复体力。<enter><color=Gold>(使用后扣除10枚逍遥币)<color>		食物	\script\item\special_medic.lua	1	1	1		104	
+逍遥迎宾宴	1	0	296	0	0	9999											-1	\image\item\usable\高级宴席a1.spr	\image\item\usable\高级宴席a0.spr	用来招待亲朋好友的常见宴席，菜虽然不多，但都是精品。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加全属性30点<enter>使用后扣除10枚逍遥玉<enter><enter><color=red>同一时间内只能存在一种特级食物效果，使用会覆盖类型为高级食物及食物效果		特级食物	\script\item\special_medic.lua	5	1	1	5400	260	999
+逍遥黄金玉露	1	0	297	0	0	9999											-1	\image\item\usable\药品合剂a1.spr	\image\item\usable\药品合剂a0.spr	金粟缀仙树，玉露浣人愁。谁道买花载酒，不似少年游。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>生命上限增加10%<enter>内力上限增加10%<enter>使用后扣除10枚逍遥玉<enter><enter><color=red>同一时间内只能存在一种药品效果，使用会覆盖类型为普通药品的效果		高级药品	\script\item\special_medic.lua	5	1	1	5400	266	999
+逍遥珍品粽子	1	0	298	0	0	9999											-1	\image\item\usable\粽子礼盒a1.spr	\image\item\usable\粽子礼盒a0.spr	由各式粽子的原料制作而成的珍品粽子，比起其他粽子效果更强。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外攻提升5%<enter>伤害增加30点<enter>生命上限提升30%<enter>内力上限提升20%<enter>所有属性提高140点。<enter>使用后扣除20枚逍遥玉<enter><enter><color=red>同一时间只能存在一种粽子的效果，使用会覆盖类型为普通粽子的效果。		高级粽子	\script\item\special_medic.lua	5	1	1	5400	262	999
+逍遥珍品月饼	1	0	299	0	0	9999										1	-1	\image\item\usable\月饼礼盒a1.spr	\image\item\usable\月饼礼盒a0.spr	将普通月饼以秘制的手法制作而成的更为精致的高级月饼。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>所有属性提升350点<enter>使用后扣除40枚逍遥玉<enter><enter><color=red>同一时间只能存在一种月饼的效果，使用会覆盖类型为普通月饼效果。		高级月饼	\script\item\special_medic.lua	5	1	1	5400	263	
+绝品粽子	1	0	300	0	0	999										1	-1	\image\item\other\粽子礼盒2a1.spr	\image\item\other\粽子礼盒2a0.spr	采各种材料之精华制作而出的拥有绝佳效果的粽子。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外护甲值增加40点<enter>生命上限提升50%<enter>伤害减半概率提高20%<enter><enter><color=red>同一时间只能存在一种高级粽子的效果，使用会覆盖类型为普通粽子效果。		高级粽子	\script\item\feast.lua	5	0	1	5400	262	999
+贡米粽子	1	0	301	0	0	999										1	-1	\image\item\other\上品粽子a1.spr	\image\item\other\上品粽子a0.spr	用贡米，辅以糯米并配合其他材料制作出的粽子。<enter><enter><color=gold>药效时间：180秒<enter>内外护甲值增加40点<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	999
+蛋黄粽子	1	0	302	0	0	999										1	-1	\image\item\other\2014粽子a1.spr	\image\item\other\2014粽子a0.spr	以蛋黄为馅的精美粽子，口感甚佳。<enter><enter><color=gold>药效时间：600秒<enter>生命上限提升50%<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	999
+水晶粽子	1	0	303	0	0	999										1	-1	\image\item\other\极品水晶棕a1.spr	\image\item\other\极品水晶棕a0.spr	玲珑剔透的水晶粽子，不管从色泽还是口味方面都堪称极品。<enter><enter><color=gold>药效时间：180秒<enter>伤害减半概率提高20%<enter><enter><color=red>同一时间只能存在一种粽子的效果。		普通粽子	\script\item\feast.lua	5	0	1	5400	259	999
+大窝头	1	1	140	0	0	999	state_stamina_restore_per8f	5			state_stamina_restore_per8f	5			5	1	-1	\image\item\usable\food_001a1.spr	\image\item\usable\food_001a0.spr	经过御厨改良的香喷喷大窝头，可以恢复大量体力				5	0	1	540	103	999
+鹿鸣宴	1	0	401	0	0	999										1	-1	\image\item\other\木桌宴席a1.spr	\image\item\other\木桌宴席a0.spr	乡举考试后，州县长官宴请得中举子之宴。右键使用摆出一道宴席，点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加根骨40点<enter>增加生命600点<enter><enter><color=red>可供自己和小队成员共食用8次，一分钟后消失。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+杏园宴	1	0	402	0	0	999										1	-1	\image\item\other\燕几宴席a1.spr	\image\item\other\燕几宴席a0.spr	科举时代帝王恩赐新科进士的宴会。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加根骨50点<enter>增加生命700点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+荣恩宴	1	0	403	0	0	999										1	-1	\image\item\other\八仙桌宴席a1.spr	\image\item\other\八仙桌宴席a0.spr	又称荣筵宴。科举公布名次之日，皇帝设宴以待新科进士。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加根骨60点<enter>增加生命800点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+琼林宴	1	0	404	0	0	999										1	-1	\image\item\other\木桌宴席a1.spr	\image\item\other\木桌宴席a0.spr	天子于琼林苑赐宴新进士之筵席。右键使用摆出一道宴席，点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加内功50点<enter>每10秒内力回复4点<enter><enter><color=red>可供自己和小队成员共食用8次，一分钟后消失。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+曲江宴	1	0	405	0	0	999										1	-1	\image\item\other\燕几宴席a1.spr	\image\item\other\燕几宴席a0.spr	即曲江会，“闻喜宴，勅士宴也，最大者曰团宴，即曲江宴也。”右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加内功60点<enter>增加洞察20点<enter>每10秒内力回复5点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+闻喜宴	1	0	406	0	0	999										1	-1	\image\item\other\八仙桌宴席a1.spr	\image\item\other\八仙桌宴席a0.spr	由朝廷置宴，皇帝大臣赐诗以示宠异而得名。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加内功70点<enter>增加身法20点<enter>增加洞察20点<enter>每10秒内力回复6点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+鹰扬宴	1	0	407	0	0	999										1	-1	\image\item\other\木桌宴席a1.spr	\image\item\other\木桌宴席a0.spr	科举制度中，武科乡试放榜后，考官和考中武举者共同参加的宴会。右键使用摆出一道宴席，点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加力量70点<enter>每10秒生命回复400点<enter><enter><color=red>可供自己和小队成员共食用8次，一分钟后消失。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+会武宴	1	0	408	0	0	999										1	-1	\image\item\other\燕几宴席a1.spr	\image\item\other\燕几宴席a0.spr	武科殿试放榜后，在兵部举行的公宴。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加力量80点<enter>增加身法20点<enter>每10秒生命回复500点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+烧尾宴	1	0	409	0	0	999										1	-1	\image\item\other\八仙桌宴席a1.spr	\image\item\other\八仙桌宴席a0.spr	士人新官上任或官员升迁，招待前来恭贺的亲朋同僚的宴会。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>增加力量90点<enter>增加身法20点<enter>增加洞察20点<enter>每10秒生命回复600点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。			\script\item\banquet.lua	5	0	1	5400		999
+翡翠锦囊	1	0	410	0	0	999										1	-1	\image\item\other\荷叶包湖绿a1.spr	\image\item\other\荷叶包湖绿a0.spr	翡色布料制成的锦囊，上绣有绿荷图案				5	0	1	5400		999
+冬菇肉包	1	0	411	0	0	999	state_add_strength	60	state_life_per10s_anytime	400	state_add_strength	60	state_life_per10s_anytime	400	300	1	-1	\image\item\other\holi_002a1.spr	\image\item\other\holi_002a0.spr	冬菇馅儿的肉包，肉香扑鼻而不油腻			\script\item\feast.lua	2	0	1	540	104	999
+荷香鸡肉包	1	0	412	0	0	999	state_add_strength	70	state_life_per10s_anytime	400	state_add_strength	70	state_life_per10s_anytime	400	300	1	-1	\image\item\other\holi_003a1.spr	\image\item\other\holi_003a0.spr	鸡肉馅儿包子，荷叶清香，对脾胃虚弱者有一定食疗作用			\script\item\feast.lua	2	0	1	540	104	999
+黄金玉露	1	0	413	0	0	999											-1	\image\item\usable\药品合剂a1.spr	\image\item\usable\药品合剂a0.spr	金粟缀仙树，玉露浣人愁。谁道买花载酒，不似少年游。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>生命上限增加10%<enter>内力上限增加10%<enter><enter><color=red>同一时间内只能存在一种药品效果，使用会覆盖类型为普通药品的效果		高级药品	\script\item\feast.lua	5	0	1	5400	266	999
+御制黑玉断续膏	1	0	414	0	0	999	state_life_per_per8f	1500			state_life_per_per8f	1500			5	1	-1	\image\item\usable\红瓷瓶a1.spr	\image\item\usable\红瓷瓶a0.spr	经过中原名医改良的西域圣药黑玉断续膏，功效较之更甚				5	0	1	3240	199	999
+御制万物归元丹	1	0	415	0	0	999	state_neili_per_per8f	1500			state_neili_per_per8f	1500			5	1	-1	\image\item\usable\蓝瓷瓶a1.spr	\image\item\usable\蓝瓷瓶a0.spr	经过中原名医改良的西域圣药万物归元丹，功效较之更甚				5	0	1	1080	198	999
+御制生生造化散	1	0	416	0	0	999	state_life_per_per8f	1200	state_neili_per_per8f	1200	state_life_per_per8f	1200	state_neili_per_per8f	1200	10	1	-1	\image\item\usable\绿瓷瓶a1.spr	\image\item\usable\绿瓷瓶a0.spr	经过中原名医改良的西域圣药生生造化丹，功效较之更甚				5	0	1	3240	197	999
+昆仑土地符	2	0	417	0	0	999										1	-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达昆仑				1	0	1			999
+翠烟土地符	2	0	418	0	0	999										1	-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达翠烟				1	0	1			999
+明教土地符	2	0	419	0	0	999										1	-1	\image\item\usable\fu_003a1.spr	\image\item\usable\fu_003a0.spr	道家奇物，焚化此符咒能瞬间到达明教				1	0	1			999
+珍品小粽子	1	0	304	0	0	999										1	-1	\image\item\usable\粽子礼盒a1.spr	\image\item\usable\粽子礼盒a0.spr	珍品小粽子，比珍品粽子效果低，但相对与其他粽子来说也是很强力的存在了。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外攻提升2%<enter>伤害增加10点<enter>生命上限提升10%<enter>内力上限提升8%<enter>所有属性提高50点。<enter><enter><color=red>同一时间只能存在一种粽子的效果，使用会覆盖类型为普通粽子的效果。		高级粽子	\script\item\feast.lua	5	0	1	5400	262	999
+绝品小粽子	1	0	305	0	0	999										1	-1	\image\item\other\粽子礼盒2a1.spr	\image\item\other\粽子礼盒2a0.spr	绝品小粽子，比绝品粽子效果低，但比其他粽子更加强力。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外护甲值增加15点<enter>生命上限提升20%<enter>伤害减半概率提高8%<enter><enter><color=red>同一时间只能存在一种高级粽子的效果，使用会覆盖类型为普通粽子效果。		高级粽子	\script\item\feast.lua	5	0	1	5400	262	999
+端午珍品粽子	1	0	306	0	0	999										1	-1	\image\item\usable\粽子礼盒4a1.spr	\image\item\usable\粽子礼盒4a0.spr	由秘制手法加工过后的珍品粽子，效果更为强力。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外攻提升7%<enter>伤害增加35点<enter>生命上限提升30%<enter>内力上限提升20%<enter>所有属性提高165点<enter><enter><color=red>同一时间只能存在一种高级粽子的效果，使用会覆盖类型为普通粽子效果。		高级粽子	\script\item\feast.lua	5	0	1	5400	262	999
+端午绝品粽子	1	0	307	0	0	999										1	-1	\image\item\other\粽子礼盒3a1.spr	\image\item\other\粽子礼盒3a0.spr	由秘制手法加工过后的绝品粽子，效果更为强力。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>内外护甲值增加50点<enter>生命上限提升55%<enter>伤害减半概率提高24%<enter><enter><color=red>同一时间只能存在一种高级粽子的效果，使用会覆盖类型为普通粽子效果。		高级粽子	\script\item\feast.lua	5	0	1	5400	262	999
+冲穴散	1	7	1	0	0	100										1	-1	\image\item\usable\冲穴散a1.spr	\image\item\usable\冲穴散a0.spr	聚宝阁特制不传秘药。使用后解除身上的定身、晕眩、睡、混乱、惑效果，3分钟使用一次。		PK类药品	\script\item\tong_chongxuesan.lua	5	2	1	3240		999
+中秋百花什锦月	1	0	308	0	0	999										1	-1	\image\item\other\月饼a1.spr	\image\item\other\月饼a0.spr	以秘制手法加工过后的高级百花什锦月，效果更强。<enter><enter><color=gold>药效时间：600秒<enter>所有属性提升420点<enter><enter><color=red>同一时间只能存在一种月饼的效果。		普通月饼	\script\item\feast.lua	5	0	1	5400	264	999
+美味的年夜饭	1	0	309	0	0	999										1	-1	\image\item\other\jiuxi_a1.spr	\image\item\other\jiuxi_a0.spr	武林盟长老为侠士们准备的丰盛的年夜饭，用以感谢侠士们对武林盟做出的重大贡献。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>全属性提升50点<enter><enter><color=red>同一时间内只能存在一种食物效果，使用会覆盖各类食物效果。		特级食物	\script\item\feast.lua	5	0	1	5400	265	999
+芍药	1	0	420	0	1	999	state_life_per_per8f	250			state_life_per_per8f	250			5	1	-1	\image\item\usable\drug3a1.spr	\image\item\usable\drug3a0.spr	武夷山银月谷秘境中获得的普通金疮药，能有效调理伤患。		药品		1	1	0	18	199	
+五灵脂	1	0	421	0	1	999	state_life_per_per8f	500			state_life_per_per8f	500			5	1	-1	\image\item\usable\drug2a1.spr	\image\item\usable\drug2a0.spr	武夷山银月谷秘境中获得的上好金疮药，飞速补充耗损生命。		药品		2	1	0	18	199	
+观音莲	1	0	422	0	1	999	imme_life_percent_add	66			imme_life_percent_add	66				1	-1	\image\item\usable\drug1a1.spr	\image\item\usable\drug1a0.spr	武夷山银月谷秘境中获得的仙药，能生肌止血，片刻间即可使重伤之人恢复正常。		药品		3	1	0	18	199	
+丹桂月饼	1	0	310	0	1	999										1	-1	\image\item\other\普通月饼a1.spr	\image\item\other\普通月饼a0.spr	以常见手法融合百花袋制作出的月饼，丹桂飘香。<enter><enter><color=gold>药效时间：600秒<enter>所有属性提升140点<enter><enter><color=red>同一时间只能存在一种月饼的效果。		普通月饼	\script\item\feast.lua	2	1	1	600	264	999
+百花月饼	1	0	311	0	1	999										1	-1	\image\item\other\高级月饼a1.spr	\image\item\other\高级月饼a0.spr	以精湛的手法融合百花袋制作出的百花月饼，百花香气浓郁。<enter><enter><color=gold>药效时间：600秒<enter>所有属性提升300点<enter><enter><color=red>同一时间只能存在一种月饼的效果。		普通月饼	\script\item\feast.lua	3	1	1	600	264	999
+丹桂宴	1	0	312	0	1	999										1	-1	\image\item\other\木桌宴席a1.spr	\image\item\other\木桌宴席a0.spr	月饼佳宴，丹桂飘香。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>全属性提升20点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。		宴席	\script\item\banquet.lua	2	1	1	5400		999
+百花宴	1	0	313	0	1	999										1	-1	\image\item\other\燕几宴席a1.spr	\image\item\other\燕几宴席a0.spr	极品月饼宴，花香四散。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>全属性提升50点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。		宴席	\script\item\banquet.lua	3	1	1	5400		999
+飘香百花宴	1	0	314	0	1	999										1	-1	\image\item\other\八仙桌宴席a1.spr	\image\item\other\八仙桌宴席a0.spr	尊享月饼宴，香飘千里。右键使用摆出一道宴席，一分钟后消失。点击宴席获得增益效果。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>全属性提升80点<enter>天命增加20点<enter><enter><color=red>可供自己和小队成员共食用8次。可与高级食物同时使用，但只能存在一种宴席效果。		宴席	\script\item\banquet.lua	4	1	1	5400		999
+五绝专用迎宾宴	1	0	315	0	0	9999										1	-1	\image\item\usable\高级宴席a1.spr	\image\item\usable\高级宴席a0.spr	用来招待亲朋好友的常见宴席，菜虽然不多，但都是精品。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>全属性提升35点<enter>每10秒回复生命400点<enter>每10秒回复内力4点<enter>生命上限提升600点<enter><color=red>同一时间内只能存在一种宴席效果，使用会覆盖各类食物效果。五绝争霸赛专用		普通宴席	\script\online\template\team_battle_medicine.lua	5	0	1	5400	266	999
+五绝专用黄金玉露	1	0	316	0	0	9999											-1	\image\item\usable\药品合剂a1.spr	\image\item\usable\药品合剂a0.spr	金粟缀仙树，玉露浣人愁。谁道买花载酒，不似少年游。<enter><enter><color=gold>药效时间：30分钟<enter>重伤后效果不消失<enter><enter>生命上限增加10%<enter>内力上限增加10%<enter><enter><color=red>同一时间内只能存在一种药品效果，使用会覆盖类型为普通药品的效果。五绝争霸赛专用		高级药品	\script\online\template\team_battle_medicine.lua	5	0	1	5400	267	999

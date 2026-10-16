@@ -1,0 +1,204 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    private object? _mobileMedicineBagOwner, _mobileMedicineBagHero;
+    private MobileMedicineSnapshot? _mobileMedicineBagSnapshot;
+    private Func<MobileMedicineItem, long, bool>? _mobileMedicineUse;
+    private Func<bool>? _mobileMedicineRefresh;
+    private bool _mobileMedicineCanUse;
+    private long? _mobileMedicineMp, _mobileMedicineMaxMp;
+    private SourcePrefabView? _mobileMedicineTip;
+    private MobileMedicineItem? _mobileMedicineTipItem;
+    private long _mobileMedicineTipEpoch;
+    private bool MobileMedicineTipOpen => MobileEquipmentOpen && _mobileMedicineTip is { } tip &&
+        GodotObject.IsInstanceValid(tip) && !tip.IsQueuedForDeletion() && ReferenceEquals(tip, _sourceItemTip);
+
+    internal void ObserveMobileMedicineBag(object owner, object hero, MobileMedicineSnapshot snapshot, bool canUse,
+        long? mp, long? maxMp, Func<bool> refresh, Func<MobileMedicineItem, long, bool> use)
+    {
+        bool ownerChanged = !ReferenceEquals(owner, _mobileMedicineBagOwner) || !ReferenceEquals(hero, _mobileMedicineBagHero);
+        bool inventoryChanged = ownerChanged || !ReferenceEquals(snapshot.Item, _mobileMedicineBagSnapshot?.Item);
+        bool tipChanged = inventoryChanged || !ReferenceEquals(snapshot.Value, _mobileMedicineBagSnapshot?.Value) ||
+            snapshot.State != _mobileMedicineBagSnapshot?.State || snapshot.Error != _mobileMedicineBagSnapshot?.Error ||
+            snapshot.UsePending != _mobileMedicineBagSnapshot?.UsePending || canUse != _mobileMedicineCanUse || mp != _mobileMedicineMp || maxMp != _mobileMedicineMaxMp;
+        var previousTipItem = MobileMedicineTipOpen ? _mobileMedicineTipItem : null;
+        _mobileMedicineBagOwner = owner; _mobileMedicineBagHero = hero; _mobileMedicineBagSnapshot = snapshot;
+        _mobileMedicineCanUse = canUse; _mobileMedicineUse = use; _mobileMedicineRefresh = refresh; _mobileMedicineMp = mp; _mobileMedicineMaxMp = maxMp;
+        if (!MobileEquipmentOpen) { CloseMobileMedicineTip(); return; }
+        if (inventoryChanged) { CloseMobileMedicineTip(); RenderMobileEquipment(); }
+        if (tipChanged && !ownerChanged && previousTipItem is { } old && snapshot.Item is { } current &&
+            old.SourceInstanceId == current.SourceInstanceId && old.SourceGeneration == current.SourceGeneration)
+            OpenMobileMedicineTip(current);
+    }
+    internal void ResetMobileMedicineBag()
+    {
+        bool redraw = MobileEquipmentOpen && _mobileMedicineBagSnapshot?.Item is not null;
+        CloseMobileMedicineTip(); _mobileMedicineBagOwner = _mobileMedicineBagHero = null;
+        _mobileMedicineBagSnapshot = null; _mobileMedicineUse = null; _mobileMedicineRefresh = null; _mobileMedicineCanUse = false;
+        _mobileMedicineMp = _mobileMedicineMaxMp = null;
+        if (redraw) RenderMobileEquipment();
+    }
+    private void CloseMobileMedicineTip()
+    {
+        _mobileMedicineTipEpoch++;
+        if (_mobileMedicineTip is { } tip && GodotObject.IsInstanceValid(tip))
+        {
+            if (ReferenceEquals(_sourceItemTip, tip)) _sourceItemTip = null;
+            tip.QueueFree();
+        }
+        _mobileMedicineTip = null; _mobileMedicineTipItem = null;
+    }
+    private void BindMobileMedicineSlot(SourcePrefabView panel, Control slot, long bagEpoch)
+    {
+        if (_mobileMedicineBagSnapshot?.Item is not { Storage: 1, Slot: 6, Count: > 0, CanEquip: false } item) return;
+        object? owner = _mobileMedicineBagOwner, hero = _mobileMedicineBagHero;
+        if (owner is null || hero is null) return;
+        VisibleIn(slot, "$itemObj", true);
+        var icon = MobileMedicineIcon.Get(out string diagnostic);
+        SpriteIn(slot, "$icon", icon); VisibleIn(slot, "$icon", icon is not null);
+        TextIn(slot, "$num", item.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)); VisibleIn(slot, "$num", true);
+        foreach (var button in Tree(slot).OfType<Button>())
+        {
+            button.Name = "MobileMedicineBagSlot6"; button.Disabled = false; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
+            button.TooltipText = item.Name + " ×" + item.Count + "\n" + diagnostic;
+            button.Pressed += () =>
+            {
+                if (!MobileEquipmentOpen || !ReferenceEquals(panel, _mobileEquipmentPanel) || bagEpoch != _mobileEquipmentEpoch ||
+                    !ReferenceEquals(owner, _mobileMedicineBagOwner) || !ReferenceEquals(hero, _mobileMedicineBagHero) ||
+                    !ReferenceEquals(item, _mobileMedicineBagSnapshot?.Item)) return;
+                _mobileMedicineRefresh?.Invoke(); // One real query per explicit tip-open, never a per-frame poll.
+                OpenMobileMedicineTip(item);
+            };
+        }
+    }
+    private void OpenMobileMedicineTip(MobileMedicineItem item)
+    {
+        if (!MobileEquipmentOpen || !ReferenceEquals(item, _mobileMedicineBagSnapshot?.Item) ||
+            _mobileMedicineBagSnapshot?.Value is not { } state || _mobileMedicineBagOwner is not { } owner || _mobileMedicineBagHero is not { } hero) return;
+        CloseMobileMedicineTip(); long epoch = _mobileMedicineTipEpoch, bagEpoch = _mobileEquipmentEpoch;
+        var bag = _mobileEquipmentPanel; var snapshot = _mobileMedicineBagSnapshot;
+        if (_sourceItemTip is { } old && GodotObject.IsInstanceValid(old)) old.QueueFree();
+        var tip = SourcePrefabView.Create(_modal, "LegacyItemTips", exclusiveTextureLifetime: true);
+        _sourceItemTip = _mobileMedicineTip = tip; _mobileMedicineTipItem = item;
+        tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
+        foreach (var (_, button) in tip.Buttons()) button.Disabled = true;
+        if (tip.Bind("$closeBg", CloseMobileMedicineTip, "MobileMedicineTipClose") is { } close) close.Disabled = false;
+        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", "NEW练习药品");
+        tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", item.Count.ToString());
+        tip.SetText("$itemCount_Bank", "—"); tip.SetText("$itemStack", item.Count + "/99");
+        string status = snapshot.UsePending ? "正在等待服务器使用结果；数量与MP尚未确认。" : snapshot.State switch
+        {
+            MobileMedicineLoadState.Loading => "正在查询服务器药品状态…",
+            MobileMedicineLoadState.Error => "药品操作未完成：" + snapshot.Error,
+            MobileMedicineLoadState.Unknown => "药品状态尚未同步。",
+            _ => _mobileMedicineCanUse ? "服务器允许单次使用。" : "当前不能使用，请核对实际MP与角色状态。"
+        };
+        if (snapshot.Error.Length > 0 && snapshot.UsePending) status += "\n" + snapshot.Error;
+        tip.SetText("$itemFlagInfo", "服务器背包slot6 · 不可装备");
+        tip.SetText("$itemDes", "GS无常散(1/0/45)：单次恢复最大MP的60%，以服务器实际结算为准。\n" +
+            "NEW：31257仅借用原图外观，不表示原一元复始丹的效果；此页仅使用1个。\n" +
+            (_mobileMedicineMp is { } mp && _mobileMedicineMaxMp is { } max ? $"实际MP：{mp}/{max}\n" : "实际MP：未同步\n") + status);
+        foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
+        foreach (string name in new[] { "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
+        var icon = MobileMedicineIcon.Get(out string diagnostic);
+        SpriteIn(tip, "$itemIcon", icon); tip.SetVisible("$itemIcon", icon is not null);
+        if (SourcePrefabView.ChildComponent<SourcePrefabImage>(tip, "$itemIcon") is { } image) image.TooltipText = diagnostic;
+        if (icon is null) tip.SetText("$itemFlagInfo", "不可装备 · " + diagnostic);
+        var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("mobile_medicine_original_item_actions_missing");
+        var template = tip.GridTemplate(grid) ?? throw new InvalidDataException("mobile_medicine_original_item_action_template_missing");
+        template.Visible = false;
+        var row = tip.CloneSubtree(template, grid); TextIn(row, "$name", "使用1个");
+        foreach (var button in Tree(row).OfType<Button>())
+        {
+            button.Name = "MobileMedicineUseOne"; button.Disabled = !_mobileMedicineCanUse || snapshot.UsePending;
+            button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None; button.TooltipText = status;
+            button.Pressed += () =>
+            {
+                if (button.Disabled || !MobileMedicineTipOpen || epoch != _mobileMedicineTipEpoch || bagEpoch != _mobileEquipmentEpoch ||
+                    !ReferenceEquals(bag, _mobileEquipmentPanel) || !ReferenceEquals(owner, _mobileMedicineBagOwner) ||
+                    !ReferenceEquals(hero, _mobileMedicineBagHero) || !ReferenceEquals(item, _mobileMedicineBagSnapshot?.Item) ||
+                    state.Revision != _mobileMedicineBagSnapshot?.Value?.Revision || !_mobileMedicineCanUse) return;
+                bool queued = _mobileMedicineUse?.Invoke(item, state.Revision) == true;
+                if (queued) foreach (var action in Tree(row).OfType<Button>()) action.Disabled = true;
+                SetMobileBootstrapNotice(queued ? "使用请求已提交，等待服务器库存与MP同步。" : "使用请求未发出，请等待状态同步后重开物品详情。");
+            };
+        }
+    }
+
+    private SourcePrefabView? _mobileMedicineClaimPanel;
+    private object? _mobileMedicineClaimToken;
+    private Button? _mobileMedicineClaimButton;
+    internal bool MobileMedicineClaimOpen => _section == "mobile-medicine-claim" && ModalOpen && _mobileMedicineClaimPanel is { } p &&
+        GodotObject.IsInstanceValid(p) && ReferenceEquals(p, _sourcePanel);
+    internal bool MobileMedicineClaimCurrent(object token) => MobileMedicineClaimOpen && ReferenceEquals(token, _mobileMedicineClaimToken);
+    internal void CloseMobileMedicineClaim()
+    {
+        if (MobileMedicineClaimOpen) CloseModal();
+        _mobileMedicineClaimPanel = null; _mobileMedicineClaimToken = null; _mobileMedicineClaimButton = null;
+    }
+    internal void ShowMobileMedicineClaimError(string message)
+    {
+        if (!MobileMedicineClaimOpen || _mobileMedicineClaimPanel is not { } panel) return;
+        panel.SetRichText("$connectLbl", GsText(message), "野叟");
+        if (_mobileMedicineClaimButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;
+    }
+    internal void ShowMobileMedicineClaim(MobileMedicineSnapshot snapshot, object token, string actor, bool contactQueued, Func<bool> claim, Action close)
+    {
+        if (Page != "adventure" || ModalOpen && !MobileMedicineClaimOpen) return;
+        var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-medicine-claim", exclusiveTextureLifetime: true);
+        _mobileMedicineClaimPanel = panel; _mobileMedicineClaimToken = token; _mobileMedicineClaimButton = null;
+        panel.Bind("$bgBtn", () => { });
+        var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("mobile_medicine_source_grid");
+        var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_medicine_source_template"); template.Visible = false;
+        var state = snapshot.Value;
+        bool canClaim = contactQueued && snapshot.State == MobileMedicineLoadState.Ready && !snapshot.UsePending &&
+            state is { Enabled: true, Saved: true, Claimed: false, CanClaim: true, LearningToken.Length: > 0 };
+        string status = snapshot.State switch
+        {
+            MobileMedicineLoadState.Loading => "正在等待服务器领药状态…",
+            MobileMedicineLoadState.Error => "领药操作未完成：" + snapshot.Error,
+            MobileMedicineLoadState.Ready when state is { Claimed: true } => "已领取（服务器保存记录）。此角色不能再次领取。",
+            MobileMedicineLoadState.Ready when canClaim => "服务器允许领取，请点击下方确认。",
+            MobileMedicineLoadState.Ready => "当前未获领取许可：" + (state?.Code ?? "状态未同步"),
+            _ => "药品状态尚未取得"
+        };
+        string text = "野叟\n无常散（练习映射）\n" + status +
+            "\nNEW一次性练习供给：99个，实际领取后放入原背包第7格（slot6）。\n单次使用恢复最大MP的60%，库存与MP以服务器为准。\n图标31257仅为原资源外观映射；不授予快捷栏，不可装备。";
+        if (snapshot.Item is { } item) text += "\n服务器背包数量：" + item.Count;
+        var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
+        float row = panel.GridCell(grid).Y; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
+        if (rich is not null && original is Rect2 clip)
+        {
+            var owner = (Control)rich.GetParent(); var rect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
+            float shown = Math.Min(rich.Size.Y, Math.Max(30, grid.Position.Y + clip.End.Y - rect.Position.Y - 17 - row));
+            var content = new Control { Name = "MobileMedicineClaimText", Position = rich.Position, MouseFilter = MouseFilterEnum.Ignore };
+            owner.AddChild(content); rich.Reparent(content, false); rich.Position = Vector2.Zero;
+            var scroll = panel.MakeScroll(owner, new(content.Position, new(rich.Size.X, shown)), content, "MobileMedicineClaimTextScroll");
+            scroll.ZIndex = rich.ZIndex; scroll.ZAsRelative = false;
+            float top = rect.Position.Y + shown + 17 - grid.Position.Y;
+            bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
+        }
+        Add(state is { Claimed: true } ? "已领取" : "确认领取99个（NEW）", "MobileMedicineClaimConfirm", 0, canClaim,
+            () => { if (claim() && _mobileMedicineClaimButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true; }, true);
+        Add("离开", "MobileMedicineClaimClose", 1, true, close, false);
+        if (original is not null)
+        {
+            var content = new Control { Name = "MobileMedicineClaimOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);
+            foreach (var child in grid.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_file_id")).ToArray())
+            { var position = child.Position; child.Reparent(content, false); child.Position = position; }
+            panel.MakeScroll(grid, bounds, content, "MobileMedicineClaimOptionsScroll");
+        }
+        grid.GetParent().MoveChild(grid, -1);
+        void Add(string label, string name, int index, bool enabled, Action action, bool primary)
+        {
+            var item = panel.CloneSubtree(template, grid); item.Position = template.Position + new Vector2(0, bounds.Position.Y - (original?.Position.Y ?? 0) + index * row);
+            TextIn(item, "$nameLbl", label); var button = FirstButton(item) ?? throw new InvalidDataException("mobile_medicine_source_button");
+            button.Name = name; button.Disabled = !enabled;
+            button.Pressed += () => { if (MobileMedicineClaimCurrent(token) && !button.Disabled) action(); };
+            if (primary) _mobileMedicineClaimButton = button;
+        }
+    }
+}

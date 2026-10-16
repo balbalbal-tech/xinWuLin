@@ -98,6 +98,11 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatWenshu) return;
             OpenMobileCombatLesson(selected, 39);
+        } : null, selected.Owner.CanUseCombatMedicine ? () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatMedicine) return;
+            OpenMobileMedicineClaim(selected);
         } : null);
     }
 }

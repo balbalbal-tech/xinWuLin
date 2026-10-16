@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -80,6 +80,8 @@ public partial class GameUi
             Add("练习伏虎气功（NEW）", "MobileCombatFuhuLesson", ready, () => { fuhuPractice(); return false; }, "真实学习记录后开放第三栏；消耗MP8，命中粒子形状尚未恢复", false);
         if (wenshuPractice is not null)
             Add("练习文殊出云腿（NEW）", "MobileCombatWenshuLesson", ready, () => { wenshuPractice(); return false; }, "需真实已学罗汉拳与服务器保存39；消耗Gas2，逐条实际命中反馈", false);
+        if (medicine is not null)
+            Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "一次领取无常散（练习映射）99个，以服务器确认和实际背包为准", false);
         Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);
         if (original is not null)
         {

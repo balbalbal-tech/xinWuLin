@@ -99,7 +99,7 @@ internal sealed class AdventureCreationService
             else
             {
                 CityTour.CityTourPolicy.ValidateAdoption(p);
-                ValidateInventory(p.Inventory, actor.Level);
+                ValidateInventory(p.Inventory, actor.Level, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&mobileMetric.Medicine is not null);
             }
         }
         if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
@@ -119,7 +119,7 @@ internal sealed class AdventureCreationService
         if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
     }
     internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
-    internal static void ValidateInventory(StoredAdventureInventory? inventory, int level)
+    internal static void ValidateInventory(StoredAdventureInventory? inventory, int level, bool allowMobileMedicine=false)
     {
         if (inventory is null || inventory.Version is not (1 or 2) || inventory.Width != AdventureInitialPolicy.BagWidth || inventory.Height != AdventureInitialPolicy.BagHeight ||
             inventory.MaximumWeight != AdventureInitialPolicy.MaximumWeight || inventory.NextInstanceId is < 1 or > (long)int.MaxValue + 1 ||
@@ -129,8 +129,8 @@ internal sealed class AdventureCreationService
         foreach (var (id, item) in inventory.Items)
             if (item is null || id < 1 || id >= inventory.NextInstanceId || id > int.MaxValue || item.InstanceId != id || item.Generation < 1 ||
                 item.Genre is < 0 or > 1000000 || item.Detail is < 0 or > 1000000 || item.Particular is < 0 or > 1000000 ||
-                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !CityTour.CityTourPolicy.QuantityValid(item, inventory.Version) || item.Weight is < 0 or > 1000000 ||
-                item.RequiredLevel is < 1 or > 99 || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
+                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !(allowMobileMedicine&&MobileMedicinePolicy.ItemShape(item)||CityTour.CityTourPolicy.QuantityValid(item, inventory.Version)) || item.Weight is < 0 or > 1000000 ||
+                (item.RequiredLevel is < 1 or > 99)&&!(allowMobileMedicine&&MobileMedicinePolicy.ItemShape(item)) || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
                 throw new InvalidDataException("adventure_item_schema");
         HashSet<long> located = [];
         foreach (long id in inventory.BagSlots)

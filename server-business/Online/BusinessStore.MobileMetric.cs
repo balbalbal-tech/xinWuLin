@@ -42,6 +42,8 @@ internal sealed record StoredMobileMetric
     public List<MobileRetaliationReceipt>? Retaliations { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobilePlayerDeath? PlayerDeath { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileMedicine? Medicine { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }
     [JsonRequired] public required string Scene { get; init; }
@@ -94,6 +96,7 @@ internal static class MobileMetricStorePolicy
         MobilePracticeSkillPolicy.Validate(s);
         MobileRetaliationPolicy.Validate(s);
         MobilePlayerDeathPolicy.Validate(s);
+        MobileMedicinePolicy.Validate(s);
         foreach(var (id,r) in s.MobileMetricRecords)
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");

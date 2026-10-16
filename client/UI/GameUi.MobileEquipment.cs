@@ -9,7 +9,7 @@ public partial class GameUi
     private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
     private SourcePrefabView? _mobileEquipmentPanel;
     public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
-    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();CloseMobileMedicineTip();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
     public void ShowMobileEquipment(MobileEquipmentState state,long? cash=null,MobileBootstrapSnapshot? growth=null,
         bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null)
     {
@@ -70,6 +70,7 @@ public partial class GameUi
                 foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon","$itemObj","$num"})VisibleIn(slot,name,false);
                 foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
                 if(state.Items.SingleOrDefault(x=>x.Storage==1&&x.Slot==offset+i) is {} item)Bind(slot,item);
+                else if(offset+i==6)BindMobileMedicineSlot(panel,slot,epoch);
             }
         }
         if(panel.Object("$EquipGrid?") is {} equipment)foreach(var slot in equipment.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_name")))

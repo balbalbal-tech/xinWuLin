@@ -17,6 +17,7 @@ public sealed partial class BusinessServer
             var lease=scope.PlayerConnection;
             var current=_store.State.MobileEquipmentPreviews[scope.Character];
             bool equip=packet.Opcode==98;
+            bool medicineReserved=_store.State.MobileMetricRecords.TryGetValue(scope.Character,out var medicineMetric)&&medicineMetric.Medicine is not null;
             uint equipSlot,bagSlot;
             if(equip)
             {
@@ -27,7 +28,9 @@ public sealed partial class BusinessServer
             else
             {
                 equipSlot=sourceSlot;
-                int cell=targetSlot==uint.MaxValue?Array.IndexOf(current.Bag,0u):targetSlot<64?(int)targetSlot:-1;
+                int cell=targetSlot==uint.MaxValue?Enumerable.Range(0,current.Bag.Length).FirstOrDefault(i=>current.Bag[i]==0&&(!medicineReserved||i!=6),-1):targetSlot<64?(int)targetSlot:-1;
+                if(medicineReserved&&cell==6)throw new InvalidDataException("mobile_equipment_medicine_slot_reserved");
+                if(cell>=0)targetSlot=(uint)cell;
                 if(cell<0)throw new InvalidDataException("mobile_equipment_bag_full");
                 bagSlot=(uint)cell;
             }

@@ -243,6 +243,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath,options.MapsPackage);
         _store.ConfigureMobileGrowth(options.MobileBootstrap?.EnableManualLevelUp==true);
         _store.ConfigureMobilePractice(options.MobileBootstrap?.EnableCombatPractice==true);
+        _store.ConfigureMobileMedicine(options.MobileBootstrap?.EnableCombatMedicine==true,options.MobileBootstrap?.EnableCombatMedicine==true?MobileMedicineSource.Load(Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")):null);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
         InitializeMobileTaskConfiguration();
         InitializeOriginalNpcDialogueStartup(options);
@@ -391,6 +392,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(StarterStoryOpcode(packet.Opcode)){HandleStarterStory(p,packet,id);return;}
             if(StarterTrainingOpcode(packet.Opcode)){HandleStarterTraining(p,packet,id);return;}
             if(NoviceHuntingOpcode(packet.Opcode)){HandleNoviceHunting(p,packet,id);return;}
+            if(MobileMedicineOpcode(packet.Opcode)){HandleMobileMedicine(p,packet,id);return;}
             if(OrdinaryCombatOpcode(packet.Opcode)){HandleOrdinaryCombat(p,packet,id);return;}
             if(ActiveSkillOpcode(packet.Opcode)){HandleActiveSkill(p,cid,packet,id);return;}
             if(packet.Opcode is PathMovementOp.Intent or PathMovementOp.Stop&&_activeSkills?.HasWholeProposalContext(cid)==true)
@@ -528,7 +530,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatRemoteLifeAccepted=request.CombatRemoteLife&&p.CombatReviveAccepted&&MobileCombatRemoteLifeEnabled;
         p.CombatFuhuAccepted=request.CombatFuhu&&p.CombatPracticeAccepted&&MobileCombatFuhuEnabled;
         p.CombatWenshuAccepted=request.CombatWenshu&&p.CombatPracticeAccepted&&MobileCombatWenshuEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,Username=user,Token=token,Characters=Characters(user)});
+        p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -557,7 +560,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatRemoteLifeAccepted=request.CombatRemoteLife&&p.CombatReviveAccepted&&MobileCombatRemoteLifeEnabled;
         p.CombatFuhuAccepted=request.CombatFuhu&&p.CombatPracticeAccepted&&MobileCombatFuhuEnabled;
         p.CombatWenshuAccepted=request.CombatWenshu&&p.CombatPracticeAccepted&&MobileCombatWenshuEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -685,6 +689,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool CombatRemoteLifeAccepted;
         internal bool CombatFuhuAccepted;
         internal bool CombatWenshuAccepted;
+        internal bool CombatMedicineAccepted;
+        internal long MedicineUseAttemptSequence;
         internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;
@@ -770,7 +776,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ushort outboundOpcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2));
             bool taskNotification=outboundOpcode==TaskValueNotificationCodec.Opcode;
             if(taskNotification&&(!MobileBootstrap||!TaskValueNotificationsAccepted||MobileWorld?.Runtime is null))return;
-            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true},Starter261Accepted&&MobileWorld is{Ready:true},CombatPracticeAccepted&&MobileWorld is{Ready:true},CombatReviveAccepted&&MobileWorld is{Ready:true}))return;
+            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true},Starter261Accepted&&MobileWorld is{Ready:true},CombatPracticeAccepted&&MobileWorld is{Ready:true},CombatReviveAccepted&&MobileWorld is{Ready:true},CombatMedicineAccepted&&MobileWorld is{Ready:true}))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

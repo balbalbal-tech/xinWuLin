@@ -1,0 +1,124 @@
+using System.Text.Json;
+using Jianxia2.BusinessHost;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared;
+if(args.Length!=6)throw new ArgumentException("source maps fresh-output growth-root experience-root starter-root");
+string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]);
+if(Directory.Exists(output))throw new IOException("fresh output required");
+Directory.CreateDirectory(output);
+var projection=MobileBootstrapLaunch.ReadProjection(Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"));
+string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz");
+string west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
+int checks=0;long ms=0;uint character=0;
+void Check(bool value,string label){if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+string save=Path.Combine(output,"save");MobileBootstrapLaunch.PrepareSaveDirectory(save,MobileBootstrapAudience.GodotEquipmentCrossMapAdmission);
+var clock=new TestClock();
+using var client=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableOrdinaryCreature:true,
+ enableEquipmentCrossMap:true,enableNativeClock:true,monotonicMilliseconds:()=>ms,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatFuhu:true,enableCombatMedicine:true);
+BusinessServer NewHost()=>new BusinessServer(new(Path.Combine(root,"server-business/ModernLua/data/npc-learning"),save,args[1],0,
+ AdventureNavigationPath:east,OrdinaryGrowthRoot:args[3],OrdinaryGrowthExperienceRoot:args[4],StarterStoryRoot:args[5],
+ MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,MobileNavigationPath:west,
+ EnableBoundedPortalLifetimeTransfer:true,EnableManualLevelUp:true,EnableStarter261:true,EnableCombatPractice:true,EnableCombatFuhu:true,EnableCombatMedicine:true)),clock);
+var host=NewHost();
+string username="practice"+Guid.NewGuid().ToString("N")[..12],password=Guid.NewGuid().ToString("N");
+void Until(Func<bool> done,string label){long end=Environment.TickCount64+15000;while(true){clock.Advance(56);host.PollMobileBootstrapOnce();client.Pump();if(done())return;if(Environment.TickCount64>end)throw new TimeoutException(label+":"+client.Phase+":"+client.Failure+":"+host.MobileAdmissionDiagnostics.LastFailure+":announcement="+client.SystemAnnouncements.LastOrDefault()+":combat="+client.CombatPractice.Error);Thread.Yield();}}
+T Call<T>(ushort op,Versioned request)where T:Versioned{string id=client.SendControl(op,request);T? value=null;Until(()=>{while(client.ControlReplies.TryDequeue(out var r))if(r.RequestId==id)value=(T)r.Value;return value is not null;},"control");return value!;}
+void Fence(){Until(()=>!client.NativeClock.Pending,"clock idle");long count=client.NativeClock.PongCount;ms+=1001;Until(()=>client.NativeClock.PongCount>count,"native3/4 FIFO");}
+void Enter(){Until(()=>client.Phase==MobileBootstrapPhase.Loading,"44");Check(client.CompleteMapLoad(client.ScopeEpoch),"45");Until(()=>client.Phase==MobileBootstrapPhase.InMap&&client.RepeatedPath is not null,"82/56");client.RepeatedPath!.SetNavigation(NavigationMesh.Load(client.Presentation.Map!.InstanceGuid.MapId==8?west:east));Fence();}
+void WalkTo(float x,float z,double trim=0)
+{
+ var path=client.RepeatedPath!;uint map=client.Presentation.Map!.InstanceGuid.MapId;var nav=NavigationMesh.Load(map==8?west:east);
+ var start=path.Motion.Position;var route=(nav.FindPath(new(start.X,0,start.Z),nav.Closest(new(x,0,z)))??throw new Exception("actual navigation route missing")).ToList();
+ double remaining=trim;while(remaining>0&&route.Count>0){var b=route[^1];var a=route.Count>1?route[^2]:new Vec3(start.X,0,start.Z);double n=Math.Sqrt(Math.Pow(b.X-a.X,2)+Math.Pow(b.Z-a.Z,2));if(n<=remaining){remaining-=n;route.RemoveAt(route.Count-1);continue;}float f=(float)((n-remaining)/n);route[^1]=new(a.X+(b.X-a.X)*f,0,a.Z+(b.Z-a.Z)*f);break;}
+ foreach(var point in route){var current=path.Motion.Position;if(Math.Abs(current.X-point.X)<.001&&Math.Abs(current.Z-point.Z)<.001)continue;Check(client.RequestRepeatedPath(new(point.X,0,point.Z)),"actual47 route segment");Until(()=>client.MovementWritesCompleted,"47 writer completion");Fence();Until(()=>{client.AdvanceRepeated(.056);return !path.Motion.Moving&&client.MovementWritesCompleted;},"49 arrival");Fence();}
+}
+void Story(Func<bool> request,ushort op){Check(request(),"actual261 request");Until(()=>client.Starter261.State is MobileStarter261LoadState.Ready or MobileStarter261LoadState.Error,"2107");Check(client.Starter261.Reply is{Accepted:true,Saved:true} r&&r.RequestOpcode==op,"actual261 saved");}
+void Practice(Func<bool> request,string label){Check(request(),label+" submitted");Until(()=>client.CombatPractice.State is MobileCombatPracticeLoadState.Ready or MobileCombatPracticeLoadState.Error,"practice response");Check(client.CombatPractice.State==MobileCombatPracticeLoadState.Ready&&client.CombatPractice.Lesson is{Saved:true},label+" saved:"+client.CombatPractice.Error);}
+void Medicine(Func<bool> request,string label){Check(request(),label+" submitted");Until(()=>client.Medicine.State is MobileMedicineLoadState.Ready or MobileMedicineLoadState.Error,"medicine response:"+label);Check(client.Medicine.State==MobileMedicineLoadState.Ready&&client.Medicine.Value is{Saved:true},label+" saved:"+client.Medicine.Error);}
+StoredMobileMedicine MedicineOwner()=>host.Store.State.MobileMetricRecords[character].Medicine??throw new Exception("medicine owner missing");
+StoredMobilePracticeSkill Skill()=>host.Store.State.MobileMetricRecords[character].PracticeSkill??throw new Exception("actual practice owner missing");
+try
+{
+ host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual local TCP");
+ Check(Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password}).Success,"actual auth");
+ var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="练习甲",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});Check(created.Accepted&&created.Saved,"actual fresh role");character=created.CharacterId;
+ Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"actual selection");Enter();WalkTo(74.4160003662f,79.4822998047f);
+ Story(client.TryRequestStarter261State,StarterStoryOp.StateRequest);Story(client.TryOpenStarter261,StarterStoryOp.Open);Story(client.TryAcceptStarter261,StarterStoryOp.Accept);Story(client.TryFinishStarter261,StarterStoryOp.Finish);Story(client.TryCloseStarter261,StarterStoryOp.Close);
+ Check(host.Store.State.AdventurePlayers[character].Experience==10,"earned original261 EXP10");Check(client.TryRequestManualLevelUp(),"actual622");Until(()=>client.Presentation.CurrentLevel==2,"level2");
+ var growth=host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single();var timerDue=DateTimeOffset.FromUnixTimeMilliseconds(growth.Timer.DueUnixMs);if(clock.GetUtcNow()<timerDue)clock.SetUtc(timerDue);Until(()=>host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single().Timer.Completed,"original growth timer");
+ Practice(client.TryRequestCombatPracticeState,"practice state");Practice(client.TryOpenCombatPractice,"practice open");Practice(client.TryLearnCombatPractice,"practice learn");Check(Skill().Learning.ActualLevel==2&&Skill().Learning.SkillId==35&&Skill().Learning.SkillLevel==1&&Skill().Gas==10,"actual level2 GS35L1 practice owner Gas10");
+ int learnedGas=Skill().Gas;uint learnedProbability=Skill().ProbabilitySeed,learnedBytes=Skill().ByteSeed;int learnedCasts=Skill().Casts.Count;
+ Practice(()=>client.TryOpenCombatPractice(46),"Fuhu real open46");Practice(()=>client.TryLearnCombatPractice(46),"Fuhu real learn46");
+ Check(Skill().FuhuLearning is {SkillId:46,SkillLevel:1,ActualLevel:2},"actual durable L2 FuhuL1 learning receipt");
+ Check(Skill().Gas==learnedGas&&Skill().ProbabilitySeed==learnedProbability&&Skill().ByteSeed==learnedBytes&&Skill().Casts.Count==learnedCasts,"Fuhu learning preserves Gas RNG cast sequence");
+ Check(client.CombatPractice.Lesson!.Learned.Select(x=>x.Id).Order().SequenceEqual(new[]{35,46}),"actual learned35 and46 state without Second capability");
+ Check(client.Presentation.CurrentMp==100&&client.Presentation.CurrentMaxMp==100,"actual cold82 mana100");
+ Medicine(client.TryRequestMedicineState,"teacher medicine state");Medicine(client.TryOpenMedicine,"actual teacher medicine contact");Medicine(client.TryClaimMedicine,"actual grant99");
+ Check(client.Medicine.Item is{SourceInstanceId:1,SourceGeneration:1,Storage:1,Slot:6,Count:99,DisplayTypeId:34511,CanEquip:false},"real102 medicine separate source-bound inventory");
+ Check(client.EquipmentState!.Items.Count==6&&client.EquipmentState.Items.All(x=>x.Slot!=6||x.Storage!=1),"unchanged six-item equipment domain");
+ Check(MedicineOwner().Grant.Quantity==99&&MedicineOwner().Grant.InventorySlot==0&&MedicineOwner().Grant.WireSlot==6&&MedicineOwner().Uses.Count==0,"actual one-time grant ledger and original source cell");
+ var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,3);Check(client.RequestRepeatedPath(new((float)portal.X,0,(float)portal.Z)),"actual portal final47");Until(()=>{client.AdvanceRepeated(.056);return client.Phase==MobileBootstrapPhase.Loading;},"real portal transition");Enter();Check(client.Presentation.Map!.InstanceGuid.MapId==8,"actual west map");
+ Practice(client.TryRequestCombatPracticeState,"west practice state");var guid=ObjGuid.Create(28732,10);Until(()=>client.OrdinaryScope?.Registry.FindController(guid) is not null,"actual target82");var scope=client.OrdinaryScope!;var target=scope.Registry.FindController(guid)!;var identity=target.CreationIdentity;
+ var body=target.Snapshot().Body;Check(body.Unit.CharPrototypeId==1183&&body.Locatable.ModelId==4058&&body.Values64[3]==144&&body.Values64[4]==144,"actual target configuration and HP144");
+ WalkTo(34.0999984741f,52.2999992371f,1);
+ ms+=5001;clock.Advance(2100);Until(()=>client.CanCastCombatPractice(target,46),"actual Fuhu ready");
+ int castCount=Skill().Casts.Count;long hp=host.CaptureOrdinaryCreature(8,28732).ResourceState.Hp;int events=client.CombatPracticeEvents.Count;
+ var heroCreation=client.Presentation.Hero;var attributes=client.HeroAttributes!;var manaUpdates=new List<long>();
+ attributes.PropertyChanged+=index=>{if(index==1005)manaUpdates.Add(checked((long)attributes.ReadRaw(5)));};
+ uint byteBefore=Skill().ByteSeed;int gasBefore=Skill().Gas;
+ Check(client.TryCastCombatPractice(target,46),"actual187 Fuhu root46");
+ Until(()=>Skill().Casts.Count==castCount+1&&Skill().Casts[^1].Status!="pending","actual Fuhu source resolution");
+ var receipt=Skill().Casts[^1];Check(receipt.RootSkill==46&&receipt.Sequence==castCount+1,"durable exact root46 and sequence");
+ Check(receipt.Impacts.Count==1&&receipt.Impacts[0].StageSkill==46&&receipt.GasAfter==receipt.GasBefore&&Skill().Gas==gasBefore,"one real Fuhu impact and unchanged Gas");
+ uint expectedBytes=byteBefore;
+ for(int i=0;i<3;i++){uint c=(expectedBytes>>16)&255;expectedBytes=(expectedBytes&0xffff)|((c==255?1:c+1)<<16);}
+ Check(Skill().ByteSeed==expectedBytes,"root zero-probability prefix consumes exact three actor byte draws");
+ Check(receipt.RootSub is {} sub&&sub.SeedBefore==byteBefore&&sub.SeedAfter==expectedBytes&&sub.Probability==0&&sub.SecondDraw.HasValue&&sub.SelectedSkill==46,"actual root sub-selection receipt retains zero branch three draws");
+ Check(receipt.Mana is {MpBefore:100,MaxMp:100,MpAfter:92,Cost:8},"durable root exact real MP8 receipt");
+ Check(receipt.Impacts[0].ResolvedMs>=receipt.AcceptedMs+633,"explicit NEW633ms timing floor");
+ Until(()=>client.CombatPracticeEvents.Skip(events).Count(e=>e.Kind==MobileCombatPracticeEventKind.Hurt)==1,"Fuhu hurt wire");
+ Check(client.CombatPracticeEvents.Skip(events).Where(e=>e.Kind is MobileCombatPracticeEventKind.Cast or MobileCombatPracticeEventKind.Hurt).All(e=>e.SkillId==11046),"actual Fuhu display11046");
+ Check(receipt.Impacts[0].HpAfter==hp-receipt.Impacts[0].Damage,"source exact damage equation");
+ Until(()=>manaUpdates.Contains(92),"actual85 mana debit8 observed before any source regeneration");
+ Check(client.Presentation.CurrentMaxMp==100&&ReferenceEquals(heroCreation,client.Presentation.Hero),"MP overlay preserves actual Hero creation and max");
+ if(receipt.Impacts[0].HpAfter==0)Until(()=>target.Snapshot().Body.Unit.IsDead,"actual Fuhu death171");
+ else Until(()=>target.Snapshot().Body.Values64[3]==receipt.Impacts[0].HpAfter,"actual Fuhu sampled85");
+ Medicine(client.TryRequestMedicineState,"actual postcast medicine state");
+ Check(client.CanUseMedicine&&client.Presentation.CurrentMp is <100,"real depleted MP permits use");
+ var beforeUse=client.Medicine.Value!;int usesBefore=MedicineOwner().Uses.Count;var medicineUpdates=new List<long>();
+ attributes.PropertyChanged+=index=>{if(index==1005)medicineUpdates.Add(checked((long)attributes.ReadRaw(5)));};
+ Check(client.TryUseMedicine()&&client.Medicine.UsePending,"actual raw88 single pending use");
+ Until(()=>!client.Medicine.UsePending&&client.Medicine.State is MobileMedicineLoadState.Ready or MobileMedicineLoadState.Error,"real2904 use completion");
+ Check(client.Medicine.State==MobileMedicineLoadState.Ready&&client.Medicine.Item is{Count:98},"actual109 absolute98 before successful2904");
+ Check(client.Medicine.Value!.UseAttemptSequence==beforeUse.UseAttemptSequence+1&&client.Medicine.Value!.LastUseSequence==beforeUse.LastUseSequence+1,"actual attempt and durable use sequences");
+ var use=MedicineOwner().Uses.Single();
+ Check(MedicineOwner().Uses.Count==usesBefore+1&&use.QuantityBefore==99&&use.QuantityAfter==98&&use.MpBefore<100&&use.MaxMp==100&&use.MpAfter==Math.Min(100,use.MpBefore+60),"real persisted medicine60percent clamp and one dose");
+ Check(client.Presentation.CurrentMp==100&&medicineUpdates.Contains(100),"actual85 restores MP, no local heal");
+ Check(!client.CanUseMedicine&&!client.TryUseMedicine(),"full actual MP facade refuses unnecessary use");
+ string medicineLedger=JsonSerializer.Serialize(MedicineOwner());long actorRevision=host.Store.State.Gameplay.Actors[character].Revision;
+ long attempt=client.Medicine.Value!.UseAttemptSequence;int replies=client.ObservedOpcodes.Count(x=>x==MobileMedicineOp.Reply);
+ var fullRequest=MobileWorldCodec.EncodeItemUse(new(1,6,1));
+ client.Connection.SendPacketAsync(new Jianxia2.Shared.Packet(fullRequest.Opcode,fullRequest.Payload)).GetAwaiter().GetResult();
+ Until(()=>client.ObservedOpcodes.Count(x=>x==MobileMedicineOp.Reply)>replies,"actual full MP business refusal2904");Fence();
+ Medicine(client.TryRequestMedicineState,"state after raw full MP refusal");
+ Check(client.Medicine.Value!.UseAttemptSequence==attempt+1&&client.Medicine.Value!.LastUseSequence==1&&client.Medicine.Item is{Count:98},"rejected legal88 attempt does not consume inventory");
+ Check(JsonSerializer.Serialize(MedicineOwner())==medicineLedger&&host.Store.State.Gameplay.Actors[character].Revision==actorRevision,"full MP refusal preserves actual medicine ledger and actor revision");
+ Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"actual leave");Until(()=>!scope.Registry.Active,"actual scope retirement");Check(!scope.Current(target),"old creation retired");Check(client.Medicine.Item is null&&client.Medicine.State==MobileMedicineLoadState.Unknown,"role retirement makes medicine unknown");
+ string ledger=JsonSerializer.Serialize(Skill());int savedMp=host.Store.State.MobileMetricRecords[character].Resources.Mp;
+ client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();host=NewHost();
+ Check(JsonSerializer.Serialize(Skill())==ledger&&host.Store.State.MobileMetricRecords[character].Resources.Mp==savedMp,"cold load actual Fuhu ledger and MP");
+ Check(JsonSerializer.Serialize(MedicineOwner())==medicineLedger,"cold load real medicine grant/use ledger");
+ host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual cold TCP");
+ Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).Success,"actual cold authentication");
+ Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"actual cold role selection");Enter();
+ Practice(client.TryRequestCombatPracticeState,"cold actual Fuhu learned state");
+ Check(client.CombatPractice.Lesson!.Learned.Select(x=>x.Id).Order().SequenceEqual(new[]{35,46}),"cold wire keeps actual independent Fuhu learning");
+ Check(client.Presentation.CurrentMp==host.Store.State.MobileMetricRecords[character].Resources.Mp,"cold82 current actual MP");
+ Medicine(client.TryRequestMedicineState,"cold medicine state");
+ Check(client.Medicine.Item is{Count:98,SourceInstanceId:1,SourceGeneration:1}&&client.Medicine.Value!.LastUseSequence==1&&client.Medicine.Value!.UseAttemptSequence==0,"cold82 and new connection state bind actual98 and durable use1");
+ Console.WriteLine($"FINALPASS {checks} actual medicine checks");
+}
+finally{client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();}

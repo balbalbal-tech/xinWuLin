@@ -106,7 +106,7 @@ public sealed partial class BusinessServer
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
             if(peer.CombatRetaliationAccepted&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
                 PublishMobileRetaliationHealth(peer,scope,result.Snapshot.Resources.Hp,result.Snapshot.Resources.MaxHp);
-            if(peer.CombatFuhuAccepted&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))
+            if((peer.CombatFuhuAccepted||peer.CombatMedicineAccepted)&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))
                 PublishMobilePracticeMana(peer,scope,result.Snapshot.Resources.Mp,result.Snapshot.Resources.MaxMp);
             // Outbox permissions appear only after the combined canonical/resources/mirrors replacement.
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);

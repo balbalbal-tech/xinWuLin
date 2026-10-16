@@ -47,8 +47,12 @@ public partial class BusinessMain
         if (_ui.MobileEquipmentOpen) _ui.ResetMobileEquipment();
         else if (!_mobileExiting && !_leaving && !_logoutPending &&
             owner.Phase == MobileBootstrapPhase.InMap && owner.EquipmentState is { Active: true } state)
+        {
+            if (owner.CanUseCombatMedicine) owner.TryRequestMedicineState();
+            ObserveMobileMedicineBag(owner);
             _ui.ShowMobileEquipment(state, owner.Presentation.CurrentCash, owner.Presentation,
                 owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost);
+        }
         GetViewport().SetInputAsHandled(); return true;
     }
 }

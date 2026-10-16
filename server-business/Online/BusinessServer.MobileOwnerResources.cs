@@ -42,6 +42,11 @@ public sealed partial class BusinessServer
         // cheque11 use copper units (10000 gold / 100 silver / 1 copper).
         // Do not infer bound/premium/bank currency from this actual wallet.
         body.Values64[27]=cash;
+        if(peer.CombatMedicineAccepted&&MobileCombatMedicineEnabled&&MobileMedicineItem(scope.Character) is {} medicine)
+        {
+            if(body.Hero.Inventory.Bag.Any(i=>i.Slot==6))throw new InvalidOperationException("mobile_medicine_wire_slot_occupied");
+            body.Hero.Inventory.Bag.Add(MobileMedicineWireItem(medicine,scope.Character));
+        }
         return body;
     }
     private static long RequireMobileOwnerCash(LearningActor actor,MobilePlayerSenderLease lease)

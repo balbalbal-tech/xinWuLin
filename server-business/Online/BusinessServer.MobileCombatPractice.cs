@@ -42,11 +42,11 @@ public sealed partial class BusinessServer
         if(OrdinaryGrowthService.TimerRevisionReserved(_store.State,id))return "mobile_practice_growth_timer_revision_reserved";
         return null;
     }
-    private Action CaptureMobilePracticeLessonValidator(Peer peer)
+    private Action CaptureMobilePracticeLessonValidator(Peer peer)=>CaptureMobilePracticeContactValidator(peer,_mobilePracticeLessons[peer.Id],()=>_mobilePracticeLessons.GetValueOrDefault(peer.Id));
+    private Action CaptureMobilePracticeContactValidator(Peer peer,MobilePracticeLesson lesson,Func<MobilePracticeLesson?> currentLesson)
     {
         // Resolve the full authority/contact gate before entering the Store hold.
-        var lesson=_mobilePracticeLessons[peer.Id];
-        var proof=ResolveMobileStarter261(peer);
+                var proof=ResolveMobileStarter261(peer);
         if(!SameMobileStarter261(lesson.Proof,proof))
             throw new InvalidOperationException("mobile_practice_contact_changed");
         var scope=peer.MobileWorld!;var runtime=scope.Runtime!;var registry=scope.Registry;
@@ -59,7 +59,7 @@ public sealed partial class BusinessServer
             // lease/lifetime. Never call ordinary sender authority while held.
             double age=_time.GetElapsedTime(lesson.Started,_time.GetTimestamp()).TotalSeconds;
             if(!Monitor.IsEntered(_gate)||!double.IsFinite(age)||age<0||age>=60||
-                !_mobilePracticeLessons.TryGetValue(peer.Id,out var current)||!ReferenceEquals(current,lesson)||
+                !ReferenceEquals(currentLesson(),lesson)||
                 !ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope,proof.Selection)||
                 !ReferenceEquals(scope.PlayerConnection,proof.Lease)||proof.Lease.Retired||
                 !ReferenceEquals(scope.Runtime,runtime)||!ReferenceEquals(scope.Registry,registry)||!registry.IsLive(runtime)||
@@ -85,7 +85,7 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_practice_contact_changed");
         };
     }
-    private T CommitMobilePractice<T>(Peer peer,Func<OnlineState,T> stage,Action? validateTarget=null,bool requireIdle=true,bool allowDeadRevive=false)
+    private T CommitMobilePractice<T>(Peer peer,Func<OnlineState,T> stage,Action? validateTarget=null,bool requireIdle=true,bool allowDeadRevive=false,bool publishMedicineInventory=false)
     {
         if(!allowDeadRevive&&MobilePracticeAdmission(peer,requireIdle) is {} code)throw new InvalidOperationException(code);
         if(allowDeadRevive&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted||!MobilePlayerIsDead(peer)||
@@ -109,6 +109,7 @@ public sealed partial class BusinessServer
                 // Same held identities, all allocations completed before the write.
                 player.Hp=proposal.AdventurePlayers[id].Hp;
                 player.MaxHp=proposal.AdventurePlayers[id].MaxHp;
+                if(publishMedicineInventory)player.Inventory=proposal.AdventurePlayers[id].Inventory;
                 player.Revision=proposal.AdventurePlayers[id].Revision;
                 actor.Revision=proposal.Gameplay.Actors[id].Revision;
                 _store.State.MobileMetricRecords[id]=proposal.MobileMetricRecords[id];
