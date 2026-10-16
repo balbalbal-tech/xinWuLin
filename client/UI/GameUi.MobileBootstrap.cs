@@ -69,8 +69,9 @@ public partial class GameUi
         if (_mobileHudMap is null || Page != "adventure") return;
         string text = MobileBootstrapScopeNotice + "\n" + message;
         if (AdventureNotice != text) SetAdventureNotice(text);
+        ApplyMobileSystemChat();
     }
-    private void ResetMobileBootstrapHud() => _mobileHudMap = null;
+    private void ResetMobileBootstrapHud() { _mobileHudMap = null; _mobileSystemChatText = ""; }
 
     // A narrow NEW arrangement of the same source widgets. The larger legacy
     // arrangement binds gameplay, task tracking and an equipped bag, so it is

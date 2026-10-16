@@ -286,6 +286,7 @@ public partial class BusinessMain
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
         ProcessMobileNpcDialogue(); // Completed RPC view only; never drains receive queues.
+        _ui.UpdateMobileSystemChat(owner.Phase == MobileBootstrapPhase.InMap && !_leaving && !_logoutPending ? owner.SystemAnnouncementSnapshot : null);
         while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
         if (!ReferenceEquals(owner, _mobile)) return;
         long now = System.Environment.TickCount64;
