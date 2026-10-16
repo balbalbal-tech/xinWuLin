@@ -33,6 +33,9 @@ internal sealed record StoredMobileMetric
     [JsonRequired] public required int Version { get; init; }
     [JsonRequired] public required string Policy { get; init; }
     [JsonRequired] public required string PolicySha256 { get; init; }
+    // Explicit NEW fresh-only progression capability; old records omit it.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? GrowthPolicy { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }
     [JsonRequired] public required string Scene { get; init; }
@@ -75,7 +78,10 @@ internal static class MobileMetricStorePolicy
         var p=new AdventurePosition(map.SourceGsMapId,m.XQ16,m.YQ16);
         if(p.XQ16<65536||p.YQ16<65536||p.XQ16>100000L*65536||p.YQ16>100000L*65536)throw new InvalidDataException("metric_business_position_domain");return p;
     }
-    internal static bool Eligible(OnlineState s,uint id)=>MobileRuntimePolicy.BaseEligible(s,id,preserveActualHp:true);
+    internal static bool Eligible(OnlineState s,uint id)=>
+        s.MobileMetricRecords.TryGetValue(id,out var metric)&&metric?.GrowthPolicy is not null
+            ? MobileMetricGrowthPolicy.Eligible(s,id)
+            : MobileRuntimePolicy.BaseEligible(s,id,preserveActualHp:true);
     internal static void Validate(OnlineState s)
     {
         if(s.MobileMetricRecords is null)throw new InvalidDataException("metric_records_missing");

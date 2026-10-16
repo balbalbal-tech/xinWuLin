@@ -21,6 +21,7 @@ public sealed partial class BusinessServer
             !_store.State.AdventurePlayers.TryGetValue(caller.CharacterId, out var player) || player.CharacterGeneration != caller.Generation ||
             !_store.State.Gameplay.Actors.TryGetValue(caller.CharacterId, out var actor) || actor.Generation != caller.Generation)
             return "ordinary_growth_owner_required";
+        if(peer.MobileBootstrap)return MobileManualGrowthAdmission(peer,caller,mutation);
         if (!mutation) return null;
         if (_ordinaryCrafting?.HasPending(caller.CharacterId) == true || _ordinaryCrafting?.Faulted == true) return "craft_pending";
         // Exclude only this service's own failed timer-save latch so the serial

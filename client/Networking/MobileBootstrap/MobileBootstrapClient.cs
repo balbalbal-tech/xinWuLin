@@ -98,8 +98,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false)
     {
+        if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
+        EnableManualLevelUp=enableManualLevelUp;
         EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
         EnableEquipmentCrossMap=enableEquipmentCrossMap;
@@ -144,6 +146,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (RequireGodotPresentation && !AdmitPresentationControl(opcode, value))
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
         value = PrepareTaskNotificationRequest(opcode, value);
+        value = PrepareManualLevelUpAuthentication(opcode,value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -264,6 +267,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if(auth.ManualLevelUpAccepted != EnableManualLevelUp)
+                    { Fail("mobile_manual_level_capability_unsupported"); return; }
+                    _manualLevelUpAccepted=auth.ManualLevelUpAccepted;
                     if (auth.TaskValueNotificationsAccepted != EnableTaskValueNotifications)
                     { Fail("mobile_task_notification_capability_unsupported"); return; }
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -562,7 +568,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     selfAttributes.Scope.MapEpoch!=ScopeEpoch||!ReferenceEquals(selfAttributes.Scope.CreationIdentity,selfHero)||
                     !_objects.TryGetValue(HeroGuid,out var selfObject)||selfObject.Body is not HeroCreateBody)
                     throw new InvalidDataException("mobile_hero_attributes_creation");
-                selfAttributes.ApplyPlayerLimited(selfUpdate, auraOnly: !EnableTwoPlayer);
+                selfAttributes.ApplyPlayerLimited(selfUpdate, auraOnly: !EnableTwoPlayer, allowGrowth: EnableManualLevelUp && _manualLevelUpAccepted);
                 if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
                     Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes,_renamedObjects);
                 return;

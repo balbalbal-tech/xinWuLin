@@ -13,7 +13,7 @@ public partial class BusinessMain
         enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled,
         enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled,
         enableEquipmentCrossMap: _mobileEquipmentCrossMapEnabled, enableNpcDialogue: _mobileNpcDialogueEnabled,
-        enableTaskValueNotifications: _mobileTaskValueNotificationsEnabled);
+        enableTaskValueNotifications: _mobileTaskValueNotificationsEnabled, enableManualLevelUp: _mobileManualLevelUpEnabled);
 
     private bool TryMobileReconnect(MobileBootstrapClient owner)
     {

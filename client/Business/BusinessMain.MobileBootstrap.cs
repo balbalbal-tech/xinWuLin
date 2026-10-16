@@ -21,6 +21,7 @@ public partial class BusinessMain
     private bool _mobileEquipmentPreviewEnabled;
     private bool _mobileEquipmentCrossMapEnabled;
     private bool _mobileNpcDialogueEnabled;
+    private bool _mobileManualLevelUpEnabled;
     private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
@@ -105,6 +106,8 @@ public partial class BusinessMain
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
             if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls with the retained NPC menu; no automatic RPC. Host must separately enable bounded NPC dialogue.");
+            _mobileManualLevelUpEnabled = MobileManualLevelUpLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
+            if (_mobileManualLevelUpEnabled) GD.Print("NEW manual level-up requested: original role button sends 622; bounded equipment-crossmap Host must explicitly accept. Server attributes alone establish progression.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||

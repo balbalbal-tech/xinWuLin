@@ -14,6 +14,7 @@ public sealed class MobileAttributeState
     private readonly ulong[] values;
     private readonly int[]? values32;
     public bool OwnerHpFixture => values32 is null;
+    public bool HasValues32 => values32 is not null;
     public MobileAttributeScope Scope { get; }
     public ObjectPropertyType Schema { get; }
     public bool Active { get; private set; } = true;
@@ -35,26 +36,32 @@ public sealed class MobileAttributeState
     public ulong[] SnapshotRaw() => Active ? (ulong[])values.Clone() : throw new InvalidOperationException("attribute_scope_retired");
     public int ReadRaw32(ushort index)
     { if(!Active || values32 is null)throw new InvalidOperationException("attribute32_scope_retired");return values32[index]; }
-    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false)
+    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false, bool allowGrowth = false)
     {
         if (!Active || applying || values32 is null) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
-        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && update.Opcode != 84)
+        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && !allowGrowth && update.Opcode != 84)
             throw new InvalidDataException("attribute_scope_or_schema");
         _=AttributeCodec.Encode(update);
         var mask=update.Mask!.Value.Span;
         for(int i=0;i<mask.Length;i++)
         {
             byte allowed=update.Opcode==84 && i==1 ? (auraOnly ? (byte)32 : (byte)38) : !auraOnly && update.Opcode==85 && i==0 ? (byte)24 : (byte)0;
+            if(allowGrowth && update.Opcode==84 && i==0)allowed|=16;
+            if(allowGrowth && update.Opcode==85 && i==2)allowed|=64;
             if((mask[i]&~allowed)!=0)throw new InvalidDataException("hero_attribute_mask");
         }
         foreach(var value in update.Values)
         {
             if(update.Opcode==84)
             {
+                if (allowGrowth && value.Index == 4)
+                { if(value.AsSigned32() is <1 or >2)throw new InvalidDataException("hero_growth_level_domain");continue; }
                 if (value.Index == 13) continue; // Original raw aura bits, not a float or inferred effect.
                 float speed=BitConverter.Int32BitsToSingle(value.AsSigned32());
                 if(value.Index is not (9 or 10)||!float.IsFinite(speed)||speed<0)throw new InvalidDataException("hero_attribute_speed");
             }
+            else if(allowGrowth && value.Index==22)
+            { if(value.RawBits>10)throw new InvalidDataException("hero_growth_experience_domain"); }
             else if(value.Index is not (3 or 4)||value.RawBits>int.MaxValue)throw new InvalidDataException("hero_attribute_health");
         }
         // NEW atomic commit: no notification can observe only half of an admitted pair.

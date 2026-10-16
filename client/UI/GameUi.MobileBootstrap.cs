@@ -47,9 +47,9 @@ public partial class GameUi
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
-            hud.SetText("$playerName", snapshot.CurrentName(hero.Guid)); hud.SetText("$HeroLevel", hero.Level.ToString());
+            hud.SetText("$playerName", snapshot.CurrentName(hero.Guid)); hud.SetText("$HeroLevel", snapshot.CurrentLevel?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—");
             hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{snapshot.CurrentMaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
-            hud.SetText("$lblexp", hero.Experience.ToString());
+            hud.SetText("$lblexp", snapshot.CurrentExperience?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—");
         }
         else
         {
@@ -127,7 +127,7 @@ public partial class GameUi
         hud.SetText("$JlLbl", "—"); hud.SetFill("$myJlSlider/fg", 0);
         if (hud.Component<Label>("$JlLbl") is { } apLabel) apLabel.TooltipText = "等待当前服务器角色体力数据";
         Text("$lblexp", new(100, 196), new(304, 36));
-        if (hud.Component<Label>("$lblexp") is { } experience) experience.TooltipText = "服务器经验值；升级所需经验尚未提供";
+        if (hud.Component<Label>("$lblexp") is { } experience) experience.TooltipText = "服务器当前经验值；角色页显示当前开放的升级条件";
         Text("$timeLabel", new(-390, 18), new(366, 72), LayoutPreset.TopRight);
         Text("$chatLabel", new(24, -140), new(700, 116), LayoutPreset.BottomLeft, wrap: true);
         if (hud.Component<Label>("$chatLabel") is { } notice) { notice.MaxLinesVisible = 4; notice.AddThemeFontSizeOverride("font_size", 24); }

@@ -71,6 +71,8 @@ public sealed record MobileBootstrapSnapshot
     public long? CurrentAp => Hero?.Ap;
     public long? CurrentMaxAp => Hero?.MaxAp;
     public long? CurrentCash => Hero?.Cash;
+    public int? CurrentLevel { get; }
+    public long? CurrentExperience { get; }
     public double? CurrentApRatio => CurrentAp is { } ap && CurrentMaxAp is > 0
         ? (double)ap / CurrentMaxAp.Value : null;
     public double? CurrentMpRatio => CurrentMp is { } mp && CurrentMaxMp is > 0
@@ -87,6 +89,9 @@ public sealed record MobileBootstrapSnapshot
             ? checked((long)attributes.ReadRaw(3)) : hero.Hp;
         CurrentMaxHp = hero is null ? null : attributes is { Active: true } && ReferenceEquals(attributes.Scope.CreationIdentity, hero)
             ? checked((long)attributes.ReadRaw(4)) : hero.MaxHp;
+        bool currentAttributes = attributes is { Active: true } && hero is not null && ReferenceEquals(attributes.Scope.CreationIdentity, hero);
+        CurrentLevel = hero is null ? null : currentAttributes && attributes!.HasValues32 ? attributes.ReadRaw32(4) : hero.Level;
+        CurrentExperience = hero is null ? null : currentAttributes ? checked((long)attributes!.ReadRaw(22)) : hero.Experience;
         Npcs = new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(npcs));
     }
     // Each admitted 82 creates a fresh immutable projection instance. Reference
