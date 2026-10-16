@@ -765,7 +765,11 @@ public sealed partial class BusinessServer:IAsyncDisposable
                             // Starting the write and entering recovery share this gate;
                             // once started, bytes are in flight and cannot be recalled.
                             if(_recoveryMode!=0&&!frame.RecoverySafe||_travelTerminal!=0&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
-                            if(!frame.RecoverySafe&&!frame.TravelSafe&&!ReferenceEquals(frame.SessionStamp,_sessionReplyStamp))continue;
+                            // Native4 belongs to this socket's clock probe, not an account
+                            // session. Resume may retire auth replies while this pong is
+                            // queued; dropping it leaves the source no-retry probe pending.
+                            bool connectionClock=MobileBootstrap&&System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2))==4;
+                            if(!frame.RecoverySafe&&!frame.TravelSafe&&!connectionClock&&!ReferenceEquals(frame.SessionStamp,_sessionReplyStamp))continue;
                             Ticket? ticket=null;
                             if(frame.ActorBound)
                             {
