@@ -20,8 +20,8 @@ public sealed partial class IsolatePreExportScope
     private bool _completing,_firstThreeCompleted;
 
     // After validation succeeds this scope owns host, including failure cleanup.
-    // Four actual step2 receipts are mandatory. oldSys's external targets remain
-    // unresolved, so this method deliberately advances only the first three VMs.
+    // Four actual step2 receipts are mandatory. This preserves the first-three
+    // boundary; CompleteOldSysModule separately adopts the eight real targets.
     public void CompleteFirstThreeModules(IsolatePhase3Host host)
     {
         ArgumentNullException.ThrowIfNull(host);
@@ -55,19 +55,21 @@ public sealed partial class IsolatePreExportScope
         try
         {
             GuardReceipts();
-            if(context!=IntPtr.Zero||_disposed||!_completing||_phaseFaulted||_current!=m||m.Id>3||m.Handle.IsClosed||_phase3Host==null)
+            if(context!=IntPtr.Zero||_disposed||!_completing||_phaseFaulted||_current!=m||(m.Id>3&&!(_oldSysCompleting&&m.Id==4))||m.Handle.IsClosed||_phase3Host==null)
                 throw new InvalidOperationException("isolate_phase3_owner_lifetime");
             string A=Text(a,an),B=Text(b,bn),C=Text(c,cn);
             if(op==1)
             {
-                if(B!=m.Path||count<0||count>2||_completionDates.ContainsKey(m))throw new InvalidOperationException("isolate_phase3_watch_order");
+                if((m.Id!=4&&B!=m.Path)||count<0||count>2||_completionDates.ContainsKey(m))throw new InvalidOperationException("isolate_phase3_watch_order");
                 int[] parameters=count switch{0=>[],1=>[p0],_=>[p0,p1]};
+                FixedLuaFunctionReference? route=m.Id==4?ValidateOldSysWatch(A,B,C,parameters):null;
                 _center!.RegisterPhase3Watch(A,B,C,parameters);m.WatchCount++;
+                if(m.Id==4){_oldSysWatchCount++;if(route!=null)_externalRoutes.Add(route);}
                 _completionWatches.Add(new(m.Identity,A,B,C,Array.AsReadOnly(parameters)));result=1;return 0;
             }
             if(op==2)
             {
-                if(A!="%Y%m%d"||count!=0||_completionDates.ContainsKey(m))throw new InvalidOperationException("isolate_phase3_date_order");
+                if((m.Id==4&&_oldSysWatchCount!=12)||A!="%Y%m%d"||count!=0||_completionDates.ContainsKey(m))throw new InvalidOperationException("isolate_phase3_date_order");
                 string date=_phase3Host.DateYmd();
                 if(date.Length!=8||date.Any(x=>x<'0'||x>'9'))throw new NotSupportedException("isolate_phase3_local_date_domain");
                 result=long.Parse(date,CultureInfo.InvariantCulture);_completionDates.Add(m,date);return 0;
@@ -100,11 +102,12 @@ public sealed partial class IsolatePreExportScope
             foreach(var receipt in _completionReceipts)
             {
                 Module m=_modules.Single(x=>x.Identity==receipt.Vm);
-                if(receipt.Owner!=_identity||receipt.Path!=m.Path||receipt.Step!=3||m.Id>3)throw new InvalidOperationException("isolate_completion_receipt_identity");
+                if(receipt.Owner!=_identity||receipt.Path!=m.Path||receipt.Step!=3||(m.Id>3&&!_oldSysCompleted))throw new InvalidOperationException("isolate_completion_receipt_identity");
                 Check(m,StepNative.Inspect(m.Handle,out int step,out int imports));if(step!=3||imports!=1)throw new InvalidOperationException("isolate_completion_state");
             }
+            if(_oldSysCompleted)ValidateExternalRoutes();
             foreach(var watch in _completionWatches)_center!.CheckPhase3Watch(watch.Event,watch.Path,watch.Function,watch.Parameters);
-            return new(_completionReceipts.ToArray(),_completionWatches.ToArray(),_center!.InspectInitCounts(),_phaseFaulted,_firstThreeCompleted,false);
+            return new(_completionReceipts.ToArray(),_completionWatches.ToArray(),_center!.InspectInitCounts(),_phaseFaulted,_firstThreeCompleted,_oldSysCompleted);
         }
     }
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int CompletionCallback(IntPtr context,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr c,nuint cn,int count,int p0,int p1,out long result);

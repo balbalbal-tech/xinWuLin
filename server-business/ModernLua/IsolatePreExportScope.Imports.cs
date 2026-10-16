@@ -84,14 +84,15 @@ public sealed partial class IsolatePreExportScope
         lock(_gate)
         {
             ObjectDisposedException.ThrowIf(_disposed,this);GuardReceipts();
-            if(_importing||_exporting)throw new InvalidOperationException("isolate_phase_active");
+            if(_importing||_exporting||_completing)throw new InvalidOperationException("isolate_phase_active");
+            if(_oldSysCompleted)ValidateExternalRoutes();
             foreach(var receipt in _importSteps)
             {
                 Module m=_modules.Single(x=>x.Identity==receipt.Vm);
                 if(receipt.Owner!=_identity||receipt.ModulePath!=m.Path||receipt.Step!=2||receipt.ImportedKey!="gDebug")throw new InvalidOperationException("isolate_import_receipt_identity");
                 Check(m,StepNative.Inspect(m.Handle,out int step,out int imports));if(step<2||step>3||imports!=1)throw new InvalidOperationException("isolate_import_receipt_state");
             }
-            return new(_exportSteps.ToArray(),_importSteps.ToArray(),_filteredKeys.Order(StringComparer.Ordinal).ToArray(),_fullExportCompleted,_importsCompleted,_phaseFaulted,false);
+            return new(_exportSteps.ToArray(),_importSteps.ToArray(),_filteredKeys.Order(StringComparer.Ordinal).ToArray(),_fullExportCompleted,_importsCompleted,_phaseFaulted,_oldSysCompleted);
         }
     }
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int GetGdataCallback(IntPtr context,IntPtr name,nuint nameLength,IntPtr target,nuint targetLength,IntPtr code,nuint capacity,out nuint length);

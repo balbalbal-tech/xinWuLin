@@ -15,7 +15,7 @@
 typedef int (*isolate_callback)(void *,int,const char *,size_t,const char *,size_t,const char *,size_t,const char *,size_t,int64_t *);
 typedef int (*import_callback)(void *,const char *,size_t,const char *,size_t,char *,size_t,size_t *);
 typedef int (*phase3_callback)(void *,int,const char *,size_t,const char *,size_t,const char *,size_t,int,int,int,int64_t *);
-typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes,step,step_running,imports,import_optional_reads;int phase3_support,phase3_date_calls,phase3_updates,phase3_logs,phase3_optional_reads;phase3_callback phase3;void *phase3_context;import_callback get_import;void *import_context;int *diagnostic_budget;char path[256],error[512];} isolate_lua;
+typedef struct {lua_State *L;isolate_callback callback;void *context;size_t used,limit;int active,loaded,initialized,exported,budget,remaining,id,watches,hashes,executes,step,step_running,imports,import_optional_reads;int oldsys_phase3;int phase3_support,phase3_date_calls,phase3_updates,phase3_logs,phase3_optional_reads;phase3_callback phase3;void *phase3_context;import_callback get_import;void *import_context;int *diagnostic_budget;char path[256],error[512];} isolate_lua;
 static isolate_lua *owner(lua_State *L){return *(isolate_lua **)lua_getextraspace(L);}
 static void *allocate(void *ud,void *p,size_t old,size_t n){isolate_lua *r=ud;if(!p)old=0;if(!n){free(p);r->used-=old;return NULL;}if(n>r->limit||r->used-old>r->limit-n)return NULL;void *q=realloc(p,n);if(q)r->used=r->used-old+n;return q;}
 static void hook(lua_State *L,lua_Debug *ar){(void)ar;isolate_lua *r=owner(L);int *remaining=r->diagnostic_budget?r->diagnostic_budget:&r->remaining;*remaining-=100;if(*remaining<=0)luaL_error(L,"isolate_instruction_budget");}
@@ -87,7 +87,11 @@ EXPORT int isolate_init_initialize(isolate_lua *r,int id,const char *path){if(!r
 static int inspect(lua_State *L){
     isolate_lua *r=owner(L);if(r->hashes!=1)return luaL_error(L,"isolate_identity_hash_count");
     lua_getglobal(L,"IsolateBase");lua_getfield(L,-1,"nId");if(lua_tointeger(L,-1)!=r->id)return luaL_error(L,"isolate_id_changed");lua_pop(L,1);lua_getfield(L,-1,"main_script_file");if(strcmp(luaL_checkstring(L,-1),r->path))return luaL_error(L,"isolate_path_changed");lua_settop(L,0);
-    lua_getfield(L,LUA_REGISTRYINDEX,"watch_refs");for(int i=1;i<=r->watches;i++){lua_rawgeti(L,-1,i);lua_rawgeti(L,-1,1);const char *name=luaL_checkstring(L,-1);lua_getglobal(L,name);lua_rawgeti(L,-3,2);if(!lua_rawequal(L,-1,-2))return luaL_error(L,"isolate_target_reference_changed");lua_pop(L,4);}lua_settop(L,0);
+    lua_getfield(L,LUA_REGISTRYINDEX,"watch_refs");for(int i=1;i<=r->watches;i++){
+        lua_rawgeti(L,-1,i);lua_rawgeti(L,-1,3);int external=lua_toboolean(L,-1);lua_pop(L,1);
+        if(external){if(!r->oldsys_phase3||r->id!=4||i<7||i>15)return luaL_error(L,"isolate_external_reference_domain");lua_rawgeti(L,-1,1);luaL_checktype(L,-1,LUA_TSTRING);lua_pop(L,1);lua_rawgeti(L,-1,2);luaL_checktype(L,-1,LUA_TSTRING);lua_pop(L,2);}
+        else{lua_rawgeti(L,-1,1);const char *name=luaL_checkstring(L,-1);lua_getglobal(L,name);lua_rawgeti(L,-3,2);if(!lua_rawequal(L,-1,-2))return luaL_error(L,"isolate_target_reference_changed");lua_pop(L,4);}
+    }lua_settop(L,0);
     lua_getglobal(L,"IsolateTaskManager");lua_getfield(L,-1,"container");
     if(r->id!=4){if(!lua_isnil(L,-1))return luaL_error(L,"isolate_unexpected_task_container");}
     else{
@@ -111,7 +115,7 @@ static int run_step(lua_State *L){
     isolate_lua *r=owner(L);lua_getglobal(L,"IsolateBase");lua_getfield(L,-1,"__on_isolate_step_init");lua_pushvalue(L,-2);lua_pushinteger(L,r->step_running);lua_pushinteger(L,3);lua_call(L,3,0);return 0;
 }
 EXPORT int isolate_init_step(isolate_lua *r,int step){
-    if(!r||r->active||r->initialized!=1||step<1||step>3||r->step!=step-1||(step==1&&(r->exported||(r->id==1&&r->executes!=3)))||(step==2&&!r->get_import)||(step==3&&(!r->phase3_support||!r->phase3||r->id>3)))return -1;
+    if(!r||r->active||r->initialized!=1||step<1||step>3||r->step!=step-1||(step==1&&(r->exported||(r->id==1&&r->executes!=3)))||(step==2&&!r->get_import)||(step==3&&(!r->phase3_support||!r->phase3||(r->id>3&&!r->oldsys_phase3))))return -1;
     r->step_running=step;int status=protect(r,run_step);r->step_running=0;r->step=status==LUA_OK?step:-1;return status;
 }
 static int inspect_phase3(lua_State *L);
@@ -140,21 +144,27 @@ static int inspect_inherit(lua_State *L){
 }
 EXPORT int isolate_init_inspect_inherit(isolate_lua *r){if(!r||r->active||r->initialized!=1||r->id!=1||r->executes!=3)return -1;return protect(r,inspect_inherit);}
 
-/* Optional first-three phase3 bridge. Integer watch arguments are retained as
+/* Optional phase3 bridge; id4 requires its separate owned capability.
+   Integer watch arguments are retained as
    integers and go through the center's actual watch_event, never a fake count. */
 static int phase3_watch(lua_State *L){
     isolate_lua *r=owner(L);int n=lua_gettop(L),count=n-3,p[2]={0,0};size_t length[3];const char *s[3];int64_t result=0;
-    if(!r->active||r->step_running!=3||!r->phase3||r->id>3||count<0||count>2)return luaL_error(L,"isolate_phase3_watch_domain");
+    if(!r->active||r->step_running!=3||!r->phase3||(r->id>3&&!r->oldsys_phase3)||count<0||count>2)return luaL_error(L,"isolate_phase3_watch_domain");
     for(int i=0;i<3;i++){if(lua_type(L,i+1)!=LUA_TSTRING)return luaL_error(L,"isolate_phase3_watch_string");s[i]=lua_tolstring(L,i+1,&length[i]);if(!length[i]||length[i]>255||memchr(s[i],0,length[i]))return luaL_error(L,"isolate_phase3_watch_string");}
-    if(strcmp(s[1],r->path))return luaL_error(L,"isolate_phase3_watch_target");
+    int external=strcmp(s[1],r->path)!=0;
+    if(external&&(!r->oldsys_phase3||r->id!=4||r->watches<6||r->watches>=15))return luaL_error(L,"isolate_phase3_watch_target");
+    if(!external&&r->oldsys_phase3&&r->watches>=6)return luaL_error(L,"isolate_oldsys_external_order");
     for(int i=0;i<count;i++){if(lua_type(L,i+4)!=LUA_TNUMBER||!lua_isinteger(L,i+4))return luaL_error(L,"isolate_phase3_watch_integer");lua_Integer v=lua_tointeger(L,i+4);if(v<INT32_MIN||v>INT32_MAX)return luaL_error(L,"isolate_phase3_watch_range");p[i]=(int)v;}
-    lua_getglobal(L,s[2]);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_target_function");lua_pop(L,1);
+    if(!external){lua_getglobal(L,s[2]);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_target_function");lua_pop(L,1);}
     if(r->phase3(r->phase3_context,1,s[0],length[0],s[1],length[1],s[2],length[2],count,p[0],p[1],&result)||result!=1)return luaL_error(L,"isolate_phase3_watch_rejected");
-    lua_getfield(L,LUA_REGISTRYINDEX,"watch_refs");lua_newtable(L);lua_pushvalue(L,3);lua_rawseti(L,-2,1);lua_getglobal(L,s[2]);lua_rawseti(L,-2,2);lua_rawseti(L,-2,++r->watches);lua_pop(L,1);lua_pushinteger(L,1);return 1;
+    lua_getfield(L,LUA_REGISTRYINDEX,"watch_refs");lua_newtable(L);lua_pushvalue(L,3);lua_rawseti(L,-2,1);
+    if(external){lua_pushvalue(L,2);lua_rawseti(L,-2,2);lua_pushboolean(L,1);lua_rawseti(L,-2,3);}
+    else{lua_getglobal(L,s[2]);lua_rawseti(L,-2,2);}
+    lua_rawseti(L,-2,++r->watches);lua_pop(L,1);lua_pushinteger(L,1);return 1;
 }
 static int phase3_host(lua_State *L){
     isolate_lua *r=owner(L);int op=(int)lua_tointeger(L,lua_upvalueindex(1)),n=lua_gettop(L),p0=0,p1=0;size_t length=0;const char *text=NULL;int64_t result=0;
-    if(!r->active||r->step_running!=3||!r->phase3||r->id>3)return luaL_error(L,"isolate_phase3_host_phase");
+    if(!r->active||r->step_running!=3||!r->phase3||(r->id>3&&!r->oldsys_phase3))return luaL_error(L,"isolate_phase3_host_phase");
     if(op==2){if(n!=1||lua_type(L,1)!=LUA_TSTRING||strcmp(luaL_checkstring(L,1),"%Y%m%d"))return luaL_error(L,"isolate_phase3_date_format");text=lua_tolstring(L,1,&length);}
     else if(op==3){if(n!=2||lua_type(L,1)!=LUA_TSTRING||!lua_isinteger(L,2)||lua_tointeger(L,2)!=0)return luaL_error(L,"isolate_phase3_open_time_arguments");text=lua_tolstring(L,1,&length);if(strcmp(text,r->path))return luaL_error(L,"isolate_phase3_open_time_owner");}
     else if(op==4){if(n!=3||!lua_isinteger(L,1)||lua_tointeger(L,1)!=6||lua_type(L,2)!=LUA_TSTRING||!lua_isinteger(L,3)||lua_tointeger(L,3)!=0)return luaL_error(L,"isolate_phase3_log_arguments");text=lua_tolstring(L,2,&length);p0=6;}
@@ -173,8 +183,49 @@ static int phase3_environment(lua_State *L){
 }
 EXPORT int isolate_init_phase3_enable(isolate_lua *r){if(!r||r->active||r->loaded||r->phase3_support)return -1;r->phase3_support=1;return protect(r,phase3_environment);}
 EXPORT int isolate_init_phase3_callback(isolate_lua *r,phase3_callback cb,void *context){if(!r||r->active||r->step!=2||!r->phase3_support||r->phase3||!cb||r->id>3)return -1;r->phase3=cb;r->phase3_context=context;return 0;}
+/* Dedicated id4 capability: retain the actual user batch before the original
+   step3 hides its global. The managed owner validates all external VM refs. */
+static int prepare_oldsys(lua_State *L){
+    lua_getglobal(L,"t_isolate_user_batch_watch_list");luaL_checktype(L,-1,LUA_TTABLE);
+    if(lua_rawlen(L,-1)!=2)return luaL_error(L,"oldsys_user_batch_count");
+    lua_pushvalue(L,-1);lua_setfield(L,LUA_REGISTRYINDEX,"oldsys_user_batch");
+    int rows=lua_gettop(L);lua_newtable(L);int refs=lua_gettop(L);
+    for(int i=1;i<=2;i++){lua_rawgeti(L,rows,i);luaL_checktype(L,-1,LUA_TTABLE);lua_rawgeti(L,-1,4);luaL_checktype(L,-1,LUA_TTABLE);lua_rawseti(L,refs,i);lua_pop(L,1);}
+    lua_setfield(L,LUA_REGISTRYINDEX,"oldsys_user_data");return 0;
+}
+EXPORT int isolate_init_oldsys_phase3_callback(isolate_lua *r,phase3_callback cb,void *context){
+    if(!r||r->active||r->id!=4||r->step!=2||!r->phase3_support||r->phase3||r->oldsys_phase3||!cb||r->watches!=3)return -1;
+    int status=protect(r,prepare_oldsys);if(status)return status;
+    r->oldsys_phase3=1;r->phase3=cb;r->phase3_context=context;return 0;
+}
+static int inspect_oldsys_batches(lua_State *L){
+    isolate_lua *r=owner(L);if(!r->oldsys_phase3||r->watches!=15)return luaL_error(L,"oldsys_completion_watch_count");
+    lua_getglobal(L,"BatchWatchListMgr");lua_getfield(L,-1,"list");int lists=lua_gettop(L);
+    if(lua_rawlen(L,lists)!=2)return luaL_error(L,"oldsys_batch_count");
+    for(int batch=1;batch<=2;batch++){
+        lua_rawgeti(L,lists,batch);lua_getfield(L,-1,"has_add_watch");if(luaL_checkinteger(L,-1)!=1)return luaL_error(L,"oldsys_batch_registration");lua_pop(L,1);
+        lua_getfield(L,-1,"nId");if(luaL_checkinteger(L,-1)!=batch)return luaL_error(L,"oldsys_batch_id");lua_pop(L,1);
+        lua_getfield(L,-1,"list");int rows=lua_gettop(L);if(lua_rawlen(L,rows)!=(size_t)batch)return luaL_error(L,"oldsys_batch_rows");
+        if(batch==2){lua_getfield(L,LUA_REGISTRYINDEX,"oldsys_user_batch");if(!lua_rawequal(L,-1,rows))return luaL_error(L,"oldsys_user_batch_identity");lua_pop(L,1);}
+        for(int i=1;i<=batch;i++){
+            lua_rawgeti(L,rows,i);int row=lua_gettop(L);
+            lua_rawgeti(L,row,3);lua_getglobal(L,batch==1?"_isolate_sys_batch_watch_list_elem_handler":i==1?"on_enter_ggs_prepare_square":"on_leave_ggs_prepare_square");
+            if(!lua_isfunction(L,-1)||!lua_rawequal(L,-1,-2))return luaL_error(L,"oldsys_batch_handler_identity");
+            lua_pop(L,2);
+            lua_rawgeti(L,row,4);
+            if(batch==1){lua_getglobal(L,"on_event_player_login");if(!lua_isfunction(L,-1)||!lua_rawequal(L,-1,-2))return luaL_error(L,"oldsys_login_handler_identity");lua_pop(L,1);}
+            else{luaL_checktype(L,-1,LUA_TTABLE);lua_getfield(L,LUA_REGISTRYINDEX,"oldsys_user_data");lua_rawgeti(L,-1,i);if(!lua_rawequal(L,-1,-3))return luaL_error(L,"oldsys_user_data_identity");lua_pop(L,2);lua_pushnil(L);if(lua_next(L,-2))return luaL_error(L,"oldsys_user_data_not_empty");}
+            lua_pop(L,1);lua_rawgeti(L,row,2);if(lua_rawlen(L,-1)!=(size_t)batch)return luaL_error(L,"oldsys_batch_parameters");
+            for(int j=1;j<=batch;j++){lua_rawgeti(L,-1,j);if(luaL_checkinteger(L,-1)!=(batch==1?1:j==1?8899:i))return luaL_error(L,"oldsys_batch_parameter_value");lua_pop(L,1);}
+            lua_pop(L,2);
+        }
+        lua_settop(L,lists);
+    }
+    lua_pushglobaltable(L);lua_pushliteral(L,"t_isolate_user_batch_watch_list");lua_rawget(L,-2);if(!lua_isnil(L,-1))return luaL_error(L,"oldsys_user_batch_not_hidden");return 0;
+}
 static int inspect_phase3(lua_State *L){
     isolate_lua *r=owner(L);if(r->step!=3||r->phase3_date_calls!=1||r->phase3_updates!=1||r->phase3_logs!=1||r->phase3_optional_reads!=1)return luaL_error(L,"isolate_phase3_completion_prefix");
+    if(r->id==4)return inspect_oldsys_batches(L);
     lua_getglobal(L,"BatchWatchListMgr");lua_getfield(L,-1,"list");size_t expected=r->id==1?0:1;if(lua_rawlen(L,-1)!=expected)return luaL_error(L,"isolate_phase3_batch_count");
     if(expected){lua_rawgeti(L,-1,1);lua_getfield(L,-1,"has_add_watch");if(luaL_checkinteger(L,-1)!=1)return luaL_error(L,"isolate_phase3_batch_registration");lua_pop(L,1);lua_getfield(L,-1,"list");size_t n=r->id==2?3:1;if(lua_rawlen(L,-1)!=n)return luaL_error(L,"isolate_phase3_batch_rows");for(size_t i=1;i<=n;i++){lua_rawgeti(L,-1,(lua_Integer)i);lua_rawgeti(L,-1,3);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_batch_handler");lua_pop(L,1);lua_rawgeti(L,-1,4);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_business_reference");lua_pop(L,2);}}
     return 0;
