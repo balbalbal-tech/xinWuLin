@@ -2,7 +2,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 
 // Finite scalar closure only: current record, three saved records, ring cursor,
 // and the actual owning Player address. No Say/selection/execution API is granted.
-internal sealed class Recovered_PlayerScriptMenuStorage
+internal sealed partial class Recovered_PlayerScriptMenuStorage
 {
     internal const int PlayerOffset=0x875a8;
     internal const int RecordBytes=0x2588;

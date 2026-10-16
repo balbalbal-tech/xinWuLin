@@ -4,6 +4,15 @@ namespace Jianxia2.BusinessScripts;
 public sealed partial class IsolatePreExportScope
 {
     private bool _npcTalkPrepared;
+    internal void RequireOriginalNpcTalkPrepared()
+    {
+        lock(_gate)
+        {
+            RequireNpcTalkIdle();
+            if(!_npcTalkPrepared)throw new InvalidOperationException("npc_talk_not_prepared");
+            _center!.RequireNpcTalkAdmission();
+        }
+    }
     internal void PrepareOriginalNpcTalk(string directory)
     {
         lock(_gate)
@@ -120,9 +129,9 @@ public sealed partial class IsolatePreExportScope
         _center!.EnterNpcTalkTarget(token,script.NativeModuleId,script.NativeLoaderHandle);
         try
         {
-            var result=script.ExecuteMainWithReadersBorrowed(borrow.Player.ReadPlayerIndex(),borrow.Player.ReadSubWorldIndex(),
+            var result=script.ExecuteMainWithSayBorrowed(borrow.Player.ReadPlayerIndex(),borrow.Player.ReadSubWorldIndex(),
                 token,remaining,borrow.Validator,()=>RequireNpcTalkCallback(token,remaining,NpcTalkPhase.TargetMain),
-                borrow.Player.ReadWorldPosition,borrow.Player.ReadTargetNameBytes,borrow.Player.ReadSubSystemOpen);
+                borrow.Player.ReadWorldPosition,borrow.Player.ReadTargetNameBytes,borrow.Player.ReadSubSystemOpen,borrow.Player.ReadLifeSkillLevel,borrow.Player.IssueSay);
             if(result.MainEntered&&result.UnsupportedWorldPosition)
                 throw new NotSupportedException("npc_talk_target_reader_unavailable: "+result.OrdinaryError);
             if(!result.Succeeded)throw new InvalidOperationException("npc_talk_target_main_execution_failed: "+result.OrdinaryError);

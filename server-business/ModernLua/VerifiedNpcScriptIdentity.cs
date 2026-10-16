@@ -9,9 +9,10 @@ internal sealed class VerifiedNpcScriptIdentity : IDisposable
     private readonly New_FixedLuaModuleLoader loader;
     internal int Module {get;}
     internal int MainReference {get;}
+    internal int ExitReference {get;}
     private bool disposed;
-    private VerifiedNpcScriptIdentity(New_FixedLuaModuleLoader owner,int module,int reference)
-    {loader=owner;Module=module;MainReference=reference;}
+    private VerifiedNpcScriptIdentity(New_FixedLuaModuleLoader owner,int module,int reference,int exitReference)
+    {loader=owner;Module=module;MainReference=reference;ExitReference=exitReference;}
     internal ReadOnlyMemory<byte> PathBytes {get {ValidateLive();return (byte[])FixedPath.Clone();}}
     internal uint ScriptId {get {ValidateLive();return FixedScriptId;}}
     internal void ValidateLive()
@@ -31,7 +32,7 @@ internal sealed class VerifiedNpcScriptIdentity : IDisposable
             return bytes;
         }
         var owner=New_FixedLuaModuleLoader.CreateFixedByteCatalog(Read,globals);
-        try{return owner.PrepareNpcScriptIdentity(FixedPath,(module,reference)=>new(owner,module,reference));}
+        try{return owner.PrepareNpcScriptIdentity(FixedPath,(module,reference,exitReference)=>new(owner,module,reference,exitReference));}
         catch{owner.Dispose();throw;}
     }
     internal int NativeModuleId {get {ValidateLive();return Module;}}
@@ -41,6 +42,15 @@ internal sealed class VerifiedNpcScriptIdentity : IDisposable
     internal NpcScriptMainResult ExecuteMainWithReadersBorrowed(int playerIndex,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,
         Action validateLive,Func<NpcTalkWorldPosition> readWorldPosition,Func<ReadOnlyMemory<byte>?> readTargetName,Func<int,int> readSubSystemOpen)
     {ValidateLive();return loader.ExecuteNpcScriptMainWithReaders(this,playerIndex,worldIndex,token,remaining,validator,validateLive,readWorldPosition,readTargetName,readSubSystemOpen);}
+    internal NpcScriptMainResult ExecuteMainWithLifeSkillBorrowed(int playerIndex,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,
+        Action validateLive,Func<NpcTalkWorldPosition> readWorldPosition,Func<ReadOnlyMemory<byte>?> readTargetName,Func<int,int> readSubSystemOpen,Func<int,int,int> readLifeSkillLevel)
+    {ValidateLive();return loader.ExecuteNpcScriptMainWithLifeSkill(this,playerIndex,worldIndex,token,remaining,validator,validateLive,readWorldPosition,readTargetName,readSubSystemOpen,readLifeSkillLevel);}
+    internal NpcScriptMainResult ExecuteMainWithSayBorrowed(int playerIndex,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,
+        Action validateLive,Func<NpcTalkWorldPosition> readWorldPosition,Func<ReadOnlyMemory<byte>?> readTargetName,Func<int,int> readSubSystemOpen,Func<int,int,int> readLifeSkillLevel,
+        Action<ReadOnlyMemory<byte>,IReadOnlyList<ReadOnlyMemory<byte>>> issueSay)
+    {ValidateLive();return loader.ExecuteNpcScriptMainWithSay(this,playerIndex,worldIndex,token,remaining,validator,validateLive,readWorldPosition,readTargetName,readSubSystemOpen,readLifeSkillLevel,issueSay);}
+    internal NpcScriptExitResult ExecuteExitDialogBorrowed(int playerIndex,int playerId,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,Action validateLive)
+    {ValidateLive();return loader.ExecuteNpcScriptExit(this,playerIndex,playerId,worldIndex,token,remaining,validator,validateLive);}
     public void Dispose(){if(disposed)return;loader.Dispose();disposed=true;}
 }
 

@@ -1,0 +1,21 @@
+{
+  "base": "31d70a293827216948897afc23b99f138a72a697",
+  "driver": 42011,
+  "exit": 0,
+  "managed_warnings": 0,
+  "managed_errors": 0,
+  "host_rpc_checks": 84,
+  "strict_native_driver": 71031,
+  "strict_native_final_bytes_identical": true,
+  "windows_tested": false,
+  "admission": "internal opt-in installation; no default CLI",
+  "implemented_callbacks": [
+    "main",
+    "exit_dialog"
+  ],
+  "not_claimed": [
+    "learning writes",
+    "all NPC scripts",
+    "continuous Host calendar scheduling"
+  ]
+}

@@ -12,6 +12,7 @@ public sealed partial class BusinessServer
     private readonly Dictionary<long,MobileNpcSession> _mobileNpcSessions=[];
     private void RetireMobileNpcDialogue(Peer peer)
     {
+        _mobileOriginalNpcMenus.Remove(peer.Id);
         if(_mobileNpcSessions.Remove(peer.Id,out var previous))_npc.Detach(previous.Proof.Actor);
     }
     private static string DecodeNpcText(string base64)
@@ -58,6 +59,7 @@ public sealed partial class BusinessServer
     }
     private bool HandleMobileNpcDialogue(Peer peer,LegacyPacket packet)
     {
+        if(_mobileOriginalNpcService is not null)return HandleMobileOriginalNpcDialogue(peer,packet);
         ulong sequence=0;
         try
         {

@@ -165,6 +165,18 @@ public sealed partial class BusinessServer
             ValidateLive();
             return value;
         }
+        internal override int ReadLifeSkillLevel(int category,int skill)
+        {
+            ValidateLive();
+            int value=host.ReadMobileNpcTalkLifeSkillLevel(isolate,lease,category,skill);
+            ValidateLive();return value;
+        }
+        internal override void IssueSay(ReadOnlyMemory<byte> title,IReadOnlyList<ReadOnlyMemory<byte>> options)
+        {
+            ValidateLive();
+            host.IssueMobileOriginalNpcSay(isolate,lease,target,title,options);
+            ValidateLive();
+        }
         internal override int ReadLastLoginTime()=>Read(()=>host.ReadMobileLastLoginTime(lease));
         internal override int ReadTeamSize()=>Read(()=>lease.Registry.ReadPlayerTeamSize(lease.Runtime));
         internal override int ReadTask(int key)=>Read(()=>lease.Registry.InspectPlayerCurrentTaskValue(lease.Runtime,key));

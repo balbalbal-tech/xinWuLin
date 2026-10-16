@@ -4,7 +4,7 @@ namespace Jianxia2.BusinessScripts;
 // selection/Player/paired-root/target lease at each original source read or write.
 internal enum NpcTalkPhase
 {
-    CenterConvert=1,CenterDate=2,NewDayModule=3,CenterBitWrite=4,Mission=5,TargetMain=6
+    CenterConvert=1,CenterDate=2,NewDayModule=3,CenterBitWrite=4,Mission=5,TargetMain=6,NamedChoice=7
 }
 internal readonly record struct NpcTalkWorldPosition(int MapId,int X,int Y);
 internal abstract class NpcTalkPlayerLease
@@ -16,6 +16,8 @@ internal abstract class NpcTalkPlayerLease
     internal abstract NpcTalkWorldPosition ReadWorldPosition();
     internal abstract ReadOnlyMemory<byte>? ReadTargetNameBytes();
     internal abstract int ReadSubSystemOpen(int index);
+    internal abstract int ReadLifeSkillLevel(int category,int skill);
+    internal abstract void IssueSay(ReadOnlyMemory<byte> title,IReadOnlyList<ReadOnlyMemory<byte>> options);
     internal abstract uint ReadRestrictionStateFlag();
     internal abstract uint ReadRestrictionElapsed();
     internal abstract int ReadLastLoginTime();
