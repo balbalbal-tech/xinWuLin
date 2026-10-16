@@ -9,7 +9,7 @@ public partial class GameUi
     private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
     private SourcePrefabView? _mobileEquipmentPanel;
     public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
-    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
     public void ShowMobileEquipment(MobileEquipmentState state,long? cash=null,MobileBootstrapSnapshot? growth=null,
         bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null)
     {
@@ -26,7 +26,7 @@ public partial class GameUi
         long? knownCash=cash==0?0L:null;bool cashChanged=knownCash!=_mobileEquipmentCash;_mobileEquipmentCash=knownCash;
         ObserveMobileGrowth(growth,manualLevelUpEnabled,canRequestManualLevelUp,nextLevelExperienceCost);
         if(state.Revision!=_mobileEquipmentRevision||cashChanged)RenderMobileEquipment();
-        else RefreshMobileGrowth();
+        else { RefreshMobileGrowth(); RefreshMobileRoleModel(); }
     }
     private void RenderMobileEquipment()
     {
@@ -35,7 +35,7 @@ public partial class GameUi
         var panel=OpenRetainedPanel("LegacyRoleBagForm","mobile-equipment",exclusiveTextureLifetime:true);_mobileEquipmentPanel=panel;
         foreach(var (_,b) in panel.Buttons()){b.Disabled=true;b.TooltipText="该入口未接装备预览";}
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})if(panel.Bind(name,ResetMobileEquipment,"MobileEquipmentClose") is {} close)close.Disabled=false;
-        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$RoleModel","$sfx","$moneyPageObj?","$moneyPageTgt"})panel.SetVisible(name,false);
+        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$sfx","$moneyPageObj?","$moneyPageTgt"})panel.SetVisible(name,false);
         foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
         if(_mobileEquipmentCash is {} copper)
         {
@@ -46,6 +46,7 @@ public partial class GameUi
         }
         panel.SetText("$pageLbl",state.Busy?"同步中":"装备预览");
         BindMobileGrowth(panel,state,epoch);
+        BindMobileRoleModel(panel,state,epoch);
         void Bind(Control slot,MobileEquipmentItem item)
         {
             VisibleIn(slot,"$itemObj",true);
