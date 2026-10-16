@@ -591,7 +591,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_remote_attributes_scope");
-                playerAttributes.ReceiveRemoteAttributes(packet);return;
+                playerAttributes.ReceiveRemoteAttributes(packet,allowLevel:EnableManualLevelUp&&_manualLevelUpAccepted);return;
             case 84 or 86 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } speedScope || !speedScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))

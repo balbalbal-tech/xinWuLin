@@ -30,6 +30,7 @@ public partial class BusinessMain
 
     private void ObserveMobileNpcInput(InputEvent e)
     {
+        ObserveMobileRemotePlayerInput(e);
         if (!MobileNpcInputReady || e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         { CancelMobileNpcInput(); return; }
         _mobileNpcClick.Observe(e, GetViewport().GetScreenTransform());
@@ -39,6 +40,7 @@ public partial class BusinessMain
 
     private bool MobileNpcInput(InputEvent e)
     {
+        if (MobileRemotePlayerInput(e)) return true;
         if (_ui.MobileStarter261Open && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         { CancelMobileNpcInput(); CloseMobileStarter261(); GetViewport().SetInputAsHandled(); return true; }
         // NEW test-profile protection: an open NPC form owns Escape locally.
@@ -70,11 +72,13 @@ public partial class BusinessMain
 
     public override void _PhysicsProcess(double delta)
     {
+        ProcessMobileRemotePlayerSelection();
         SyncMobileNpcVisualSelection();
         var selected = _mobileNpcReleased; _mobileNpcReleased = null;
         if (selected is null) return;
         if (!MobileNpcSelectionCurrent(selected) || SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileNpcReleasePosition) ||
             !ReferenceEquals(_adventure.PickMobileNpc(_mobileNpcReleasePosition, true), selected.Entry)) return;
+        ClearMobileRemotePlayerSelection();
         _mobileNpcChosen = selected; _mobileNpcChosenDeath = selected.Entry.DeathIdentity; SyncMobileNpcVisualSelection();
         BeginMobileNpcApproach(selected);
     }

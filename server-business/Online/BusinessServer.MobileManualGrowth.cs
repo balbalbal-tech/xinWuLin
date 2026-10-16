@@ -111,6 +111,7 @@ public sealed partial class BusinessServer
             }
             if(!result.Saved||!AllBusinessSaved)throw new InvalidOperationException("mobile_growth_unpublished");
             PublishMobileGrowthState(peer,lease);
+            PublishMobileRemoteLevel(peer,lease);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
         catch(Exception e) when(e is InvalidOperationException or InvalidDataException or OverflowException)

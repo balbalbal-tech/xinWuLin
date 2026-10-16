@@ -76,6 +76,16 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyMoveSpeed32(raw, turnRaw, flagsRaw); return true;
     }
+    internal bool ApplyRemotePlayer32(ObjGuid guid, int? speed, int? turn, int? flags, int? level)
+    {
+        CheckActive();
+        if(!remotePlayer || level is <1 or >2)throw new InvalidOperationException("remote_level_scope_or_domain");
+        if(!entries.TryGetValue(guid,out var entity))return false;
+        RequireCurrent(entity);
+        entity.ApplyMoveSpeed32(speed,turn,flags);
+        entity.ApplyRemoteLevel(level);
+        return true;
+    }
     internal bool ApplyEquipment(EquipmentReloadMessage update)
     {
         CheckActive();
@@ -183,7 +193,7 @@ public sealed class New_OrdinaryObject
     public Vector3f? StopTarget { get; private set; }
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
-    private int? moveSpeedOverlay, turnSpeedOverlay, playerFlagsOverlay;
+    private int? moveSpeedOverlay, turnSpeedOverlay, playerFlagsOverlay, levelOverlay;
     private readonly bool allowPath;
     private readonly bool remotePlayer;
     private OrdinaryPathState? path;
@@ -222,7 +232,7 @@ public sealed class New_OrdinaryObject
         }
         HasRename=false;RenamedName=null;
         wire=bytes;path=next;PathHeadingDegrees=null;presentationDirection=null;LastUnappliedFaceDirection=null;equipmentOverlay=null;
-        moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
+        moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=levelOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
         relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
         if(!remotePlayer){StopTarget=null;StopCorrectionActive=false;} // Existing NEW NPC replacement policy.
         if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction);
@@ -299,6 +309,11 @@ public sealed class New_OrdinaryObject
         if (turnRaw.HasValue) turnSpeedOverlay = turnRaw.Value;
         if (flagsRaw.HasValue) playerFlagsOverlay = flagsRaw.Value;
         // Existing217 keeps its captured speed; the next217 reads this snapshot.
+    }
+    internal void ApplyRemoteLevel(int? level)
+    {
+        if(!Alive || !remotePlayer || level is <1 or >2)throw new InvalidOperationException("remote_level_owner_or_domain");
+        if(level.HasValue)levelOverlay=level.Value;
     }
     internal void ApplyHealth64(long? health, long? maximum)
     {
@@ -398,6 +413,7 @@ public sealed class New_OrdinaryObject
             }
             else result.Body.Unit.Move=move;
         }
+        if (levelOverlay.HasValue) result.Body.Values32[4] = levelOverlay.Value;
         if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
         if (turnSpeedOverlay.HasValue) result.Body.Values32[10] = turnSpeedOverlay.Value;
         if (playerFlagsOverlay.HasValue) result.Body.Values32[22] = playerFlagsOverlay.Value;

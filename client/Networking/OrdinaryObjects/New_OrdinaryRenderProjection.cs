@@ -8,7 +8,7 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166, Creature1449 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null, int? Level = null)
 {
     // Fixed char_prototype900.speedWalk=2.0, independent of appearance1011.
     // AnimationComponent.PlayAnim505-512 uses this exact float operation order.
@@ -68,7 +68,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
             if(remote && unit.Move.IsMoving)throw Invalid("remote_movement_policy");
             return new(message.Guid, OrdinaryAssetContract.Male1011, loc.Position, NameOf(p.Name), unit.IsDead,
                 remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null, VisibleEquipment:remote?p.VisibleEquipment.AsReadOnly():null,
-                Health64:remote?body.Values64[3]:null, MaximumHealth64:remote?body.Values64[4]:null, MoveSpeedRaw32:remote?body.Values32[9]:null);
+                Health64:remote?body.Values64[3]:null, MaximumHealth64:remote?body.Values64[4]:null, MoveSpeedRaw32:remote?body.Values32[9]:null, Level:remote && body.Values32[4] is >=1 and <=2 ? body.Values32[4] : null);
         }
         throw Invalid("ordinary_type");
     }
@@ -220,27 +220,29 @@ public sealed class New_OrdinaryRenderScope
         New_OrdinaryRenderProjection.ValidateEquipment(update.Equipment);
         Registry.ApplyEquipment(update); // Unknown full GUID is a no-op after strict whole-packet validation.
     }
-    internal void ReceiveRemoteAttributes(Packet packet)
+    internal void ReceiveRemoteAttributes(Packet packet, bool allowLevel = false)
     {
         if(AdmissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1||!Registry.Active)throw new InvalidOperationException("remote_attribute_scope");
         var update=AttributeCodec.Decode(packet,ObjectPropertyType.Player);
         if(update.Guid.TypeId!=11||update.Guid.ServerId!=0||update.Guid.Uid==0||update.Guid==Hero)throw new InvalidDataException("remote_attribute_identity");
-        // Keep the existing finite slot domain. Original86/87 are raw writes
+        // Negotiated84 adds actual signed level1..2. Original86/87 are raw writes
         // without property-change notifications; these overlays emit no events.
         if(packet.Opcode is 84 or 86)
         {
             if(update.Mask is { } mask32)
-                for(int i=0;i<mask32.Length;i++)if((mask32.Span[i] & ~(i==1?6:i==2?64:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
-            int? speed=null,turn=null,flags=null;
+                for(int i=0;i<mask32.Length;i++)if((mask32.Span[i] & ~(i==0 && allowLevel && packet.Opcode==84?16:i==1?6:i==2?64:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
+            int? speed=null,turn=null,flags=null,level=null;
             foreach(var value in update.Values)
             {
                 int bits=value.AsSigned32();
+                if(value.Index==4 && allowLevel && packet.Opcode==84)
+                { if(bits is <1 or >2)throw new InvalidDataException("remote_level_domain");level=bits;continue; }
                 if(value.Index==22){flags=bits;continue;} // Raw I32. Only bit0x800 has a presentation meaning here.
                 float v=BitConverter.Int32BitsToSingle(bits);
                 if(!float.IsFinite(v)||v<0)throw new InvalidDataException("remote_attribute32_value");
                 if(value.Index==9)speed=bits;else if(value.Index==10)turn=bits;else throw new InvalidDataException("remote_attribute32_slot");
             }
-            Registry.ApplyMoveSpeed32(update.Guid,speed,turn,flags);
+            Registry.ApplyRemotePlayer32(update.Guid,speed,turn,flags,level);
         }
         else if(packet.Opcode is 85 or 87)
         {
