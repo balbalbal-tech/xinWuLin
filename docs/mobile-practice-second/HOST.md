@@ -1,0 +1,11 @@
+# Second practice skill Host
+
+This explicit NEW CombatSecond capability requires the existing bounded CombatPractice domain, but does not require CombatDensity. The server/client launch pair is --mobile-combat-second true. Authentication/resume negotiate CombatSecondAccepted. A role with the saved second-learning receipt cannot enter through a peer that lacks this capability; the owner is not silently reduced to a one-skill view.
+
+At the actual same 野叟 contact, an explicit skill36 Open produces a skill-bound, generation/session/revision/position-fenced token. Learn consumes this token through the existing captured-contact validator and prepared whole-save publication. It records the NEW level2 practice exception, not completion of task273 or the original acquisition requirements. Learning does not refill Gas or restart RNG/cast sequence/cooldown.
+
+Original187 still carries display11069 or11070. Root admission resolves35 or explicitly learned36; the durable root identity controls every later stage, range, timing and visual packet. The existing source range adaptation divides recovered range units by32:35 root144→4.5m,36 root160→5m, child96→3m. This is an explicit NEW metric adaptation. Recovered formulas are the pinned C# source reconstruction, not live original Lua execution.35 keeps400/900ms;36 uses the existing NEW300/600ms source-adapter schedule. Both use the independent saved Gas/RNG ledger.
+
+Same-serial replays must match the original root skill, target UID and creation generation, or are rejected.195 uses the admitted root display and first phase duration;176 uses the persisted root display for actual outcome.85 remains the sole held-HP update. State includes the actual learned35/36 list; the compatibility nested primary SkillId stays35. No second-skill event is inferred from the currently selected UI button. Fetter draws remain source trace only; no unimplemented buff state is published.
+
+Production37522 compiled Debug0/0. Final53435 naturally exited0 with Debug0/0 and63 actual TCP checks: true second learning, unchanged Gas/RNG/sequence, actual36 and child179/180 with300/600ms floors,11070 receipt, then a compatible35 cast. In this run35 ended before its child; no extra impact was fabricated. The exact source set is BUILD_INPUTS_FIRST. Godot validation is separate and pending. No visual acceptance is claimed.

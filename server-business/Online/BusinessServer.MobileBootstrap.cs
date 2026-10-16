@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false);
 
 public sealed partial class BusinessServer
 {
@@ -126,6 +126,7 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableCombatSecond&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_second_requires_practice");
         if(mobile.EnableCombatDensity&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_density_requires_practice");
         if(mobile.EnableCombatPractice&&(!mobile.EnableManualLevelUp||!mobile.EnableStarter261))throw new ArgumentException("mobile_combat_practice_requires_growth");
         if(mobile.EnableStarter261&&(!mobile.EnableManualLevelUp||o.StarterStoryRoot is null))
@@ -465,6 +466,7 @@ public sealed partial class BusinessServer
         if(MobileMetricEnabled)
         {
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var growthRecord)&&growthRecord.GrowthPolicy is not null&&(!MobileManualLevelUpEnabled||!peer.ManualLevelUpAccepted))return false;
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var skillRecord)&&skillRecord.PracticeSkill?.SecondLearning is not null&&(!MobileCombatSecondEnabled||!peer.CombatSecondAccepted))return false;
             if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
             if(MobileTwoPlayersEnabled ? !CanAdmitSecondMobilePlayer(peer,id) : _peers.Values.Any(p=>BlocksMobileSelectionTakeover(peer,p,id)))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return (MobileCrossMapEnabled?MobileMetricStorePolicy.PortalBinding(_store.State,id):saved.WorldPolicy==MobileMap.WorldPolicy)&&saved.Policy==(MobileRepeatedEnabled?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)&&(MobileCrossMapEnabled?_mobilePortalNavigations![MobileMetricStorePolicy.MapOf(saved).MobileMapId]:_mobileMetricNavigation!).Contains(MobileMetricStorePolicy.Point(saved));

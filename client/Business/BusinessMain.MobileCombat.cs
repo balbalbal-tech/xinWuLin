@@ -18,9 +18,9 @@ public partial class BusinessMain
         owner is { Phase: MobileBootstrapPhase.InMap } && ReferenceEquals(owner, _mobile) &&
         owner.CanUseCombatPractice && owner.Connection.Connected && _adventure.HeroReady;
 
-    private static bool MobileCombatLearned(OrdinaryCombatState? lesson) =>
+    private static bool MobileCombatLearned(OrdinaryCombatState? lesson, int skillId = 35) =>
         lesson is { Enabled: true, Saved: true, PolicyId: "new-mobile-l2-practice-gs35-v1", ContactKey: "yesou" } &&
-        lesson.Learned.Count == 1 && lesson.Learned[0] is { Id: 35, BaseLevel: 1, EffectiveLevel: 1 };
+        skillId is 35 or 36 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
 
     private void ResetMobileCombat()
     {
@@ -62,16 +62,19 @@ public partial class BusinessMain
                     "服务器战斗状态：" + BoundedMobileReason(error));
         }
         int? learned = snapshot.State == MobileCombatPracticeLoadState.Ready && MobileCombatLearned(snapshot.Lesson) ? 1 : null;
+        int? secondLearned = owner.CanUseCombatSecond && snapshot.State == MobileCombatPracticeLoadState.Ready &&
+            MobileCombatLearned(snapshot.Lesson, 36) ? 1 : null;
         var target = _mobileCombatSelected;
         bool current = target is not null && MobileCombatTargetCurrent(target);
         bool canCast = current && learned == 1 && owner.CanCastCombatPractice(target!.Entry);
+        bool canCastSecond = current && secondLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 36);
         string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
             canCast ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
             "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
         if (snapshot.Lesson?.Combat is { } resources)
             reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, reason);
+        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, reason);
         foreach (var receipt in owner.CombatPracticeEvents)
         {
             if (receipt.Sequence <= _mobileCombatEventCursor) continue;
@@ -86,13 +89,15 @@ public partial class BusinessMain
         }
     }
 
-    private void CastMobileCombat()
+    private void CastMobileCombat(int skillId)
     {
-        if (!MobileCombatInputReady || _mobileCombatSelected is not { } target ||
-            !MobileCombatTargetCurrent(target) || !MobileCombatLearned(target.Owner.CombatPractice.Lesson)) return;
-        bool queued = target.Owner.TryCastCombatPractice(target.Entry);
-        _ui.SetMobileBootstrapNotice(queued ? "已提交一次罗汉拳请求，动作与伤害等待服务器消息。" :
-            "罗汉拳请求未发出，请停稳并核对距离、目标和服务器技能状态。");
+        if (skillId is not (35 or 36) || !MobileCombatInputReady || _mobileCombatSelected is not { } target ||
+            !MobileCombatTargetCurrent(target) || !MobileCombatLearned(target.Owner.CombatPractice.Lesson, skillId) ||
+            skillId == 36 && !target.Owner.CanUseCombatSecond) return;
+        bool queued = target.Owner.TryCastCombatPractice(target.Entry, skillId);
+        string name = skillId == 36 ? "迦叶腿" : "罗汉拳";
+        _ui.SetMobileBootstrapNotice(queued ? "已提交一次" + name + "请求，动作与伤害等待服务器消息。" :
+            name + "请求未发出，请停稳并核对距离、目标和服务器技能状态。");
         ProcessMobileCombat();
     }
 

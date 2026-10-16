@@ -3,27 +3,27 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
-    internal event Action? MobileCombatCastRequested;
+    internal event Action<int>? MobileCombatCastRequested;
     private SourcePrefabView? _mobileCombatHud;
-    private Control? _mobileCombatSlot;
+    private readonly Dictionary<int, Control> _mobileCombatSlots = [];
+    private readonly HashSet<int> _mobileCombatCastable = [];
     private object? _mobileCombatHudOwner;
-    private bool _mobileCombatCanCast;
     private long _mobileCombatHudEpoch;
 
     internal void ResetMobileCombatHud()
     {
-        ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null; _mobileCombatCanCast = false;
-        _mobileCombatSlot = null;
+        ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null;
+        _mobileCombatCastable.Clear(); _mobileCombatSlots.Clear();
         if (_mobileCombatHud is not { } old) return;
         _mobileCombatHud = null;
         if (!GodotObject.IsInstanceValid(old)) return;
         old.Visible = false; old.GetParent()?.RemoveChild(old); old.QueueFree();
     }
 
-    // A level is supplied only by the current server-owned learned snapshot.
-    // Merely enabling the launch flag, possessing art, or submitting Learn
-    // cannot create an enabled skill or a pretend cooldown in this consumer.
-    internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast, string reason)
+    // Both levels come only from the current accepted server-owned learned book.
+    // No launch flag, retained source slot or Learn submission grants ownership.
+    internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
+        int? secondLearnedLevel, bool canCastSecond, string reason)
     {
         if (WantedEnvelopeProbeOnly || Page != "adventure" || learnedLevel != 1)
         { ResetMobileCombatHud(); return; }
@@ -33,57 +33,74 @@ public partial class GameUi
             ResetMobileCombatHud(); _mobileCombatHudOwner = owner;
             var source = SourcePrefabView.Create(_page, "LegacyMainWindow", exclusiveTextureLifetime: true);
             _mobileCombatHud = source;
-            source.RetainOnlySubtrees("BaseSkill1");
-            var slot = source.Object("BaseSkill1") ?? throw new InvalidDataException("mobile_combat_original_slot_missing");
-            _mobileCombatSlot = slot;
+            source.RetainOnlySubtrees("BaseSkill1", "BaseSkill2");
             var root = source.Object("MainWindow") ?? throw new InvalidDataException("mobile_combat_original_root_missing");
-            slot.Reparent(root, false); slot.Scale = Vector2.One; slot.Rotation = 0;
-            slot.SetAnchorsPreset(LayoutPreset.TopLeft);
             foreach (var (_, button) in source.Buttons()) button.Disabled = true;
-            foreach (string hidden in new[] { "SpellJoyStick", "$OnClicksfx", "$SpellCD", "BackGround" })
-                VisibleIn(slot, hidden, false);
-            SpriteIn(slot, "$Icon", SourceIcons.Get("UI_Skill:luo_han_quan"));
-            TextIn(slot, "$level", "1"); TextIn(slot, "$CDTime", "");
-            long epoch = _mobileCombatHudEpoch;
-            foreach (var button in Tree(slot).OfType<Button>())
+            foreach (var identity in new[] { (Id: 35, Slot: "BaseSkill1", Icon: "UI_Skill:luo_han_quan"),
+                (Id: 36, Slot: "BaseSkill2", Icon: "UI_Skill:jia_ye_tui") })
             {
-                button.Name = "MobileCombatCast35";
-                button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
-                button.Pressed += () =>
+                var slot = source.Object(identity.Slot) ?? throw new InvalidDataException("mobile_combat_original_slot_missing");
+                _mobileCombatSlots.Add(identity.Id, slot);
+                slot.Reparent(root, false); slot.Scale = Vector2.One; slot.Rotation = 0;
+                slot.SetAnchorsPreset(LayoutPreset.TopLeft);
+                foreach (string hidden in new[] { "SpellJoyStick", "$OnClicksfx", "$SpellCD", "BackGround" })
+                    VisibleIn(slot, hidden, false);
+                SpriteIn(slot, "$Icon", SourceIcons.Get(identity.Icon));
+                TextIn(slot, "$level", "1"); TextIn(slot, "$CDTime", "");
+                long epoch = _mobileCombatHudEpoch; int skillId = identity.Id;
+                foreach (var button in Tree(slot).OfType<Button>())
                 {
-                    if (epoch != _mobileCombatHudEpoch || !ReferenceEquals(_mobileCombatHudOwner, owner) ||
-                        !ReferenceEquals(_mobileCombatHud, source) || !ReferenceEquals(_mobileCombatSlot, slot) ||
-                        !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() || !button.IsVisibleInTree() ||
-                        button.Disabled || !_mobileCombatCanCast || Page != "adventure" || ModalOpen) return;
-                    MobileCombatCastRequested?.Invoke();
-                };
+                    button.Name = "MobileCombatCast" + skillId;
+                    button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
+                    button.Pressed += () =>
+                    {
+                        if (epoch != _mobileCombatHudEpoch || !ReferenceEquals(_mobileCombatHudOwner, owner) ||
+                            !ReferenceEquals(_mobileCombatHud, source) || !_mobileCombatSlots.TryGetValue(skillId, out var current) ||
+                            !ReferenceEquals(current, slot) || !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() ||
+                            !button.IsVisibleInTree() || button.Disabled || !_mobileCombatCastable.Contains(skillId) ||
+                            Page != "adventure" || ModalOpen) return;
+                        MobileCombatCastRequested?.Invoke(skillId);
+                    };
+                }
             }
         }
-        _mobileCombatCanCast = canCast && !ModalOpen;
-        var current = _mobileCombatSlot!;
-        current.Visible = !ModalOpen;
-        current.TooltipText = "罗汉拳 · 1级\n" + reason;
-        foreach (var button in Tree(current).OfType<Button>())
-        { button.Disabled = !_mobileCombatCanCast; button.TooltipText = current.TooltipText; }
-        if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
-            icon.Modulate = _mobileCombatCanCast ? Colors.White : new Color(.45f, .45f, .45f, 1);
+        _mobileCombatCastable.Clear();
+        ObserveSlot(35, learnedLevel, canCast, "罗汉拳");
+        ObserveSlot(36, secondLearnedLevel, canCastSecond, "迦叶腿");
         FitMobileCombatHud();
+        void ObserveSlot(int id, int? level, bool allowed, string name)
+        {
+            var current = _mobileCombatSlots[id];
+            current.Visible = !ModalOpen && level == 1;
+            bool enabled = current.Visible && allowed;
+            if (enabled) _mobileCombatCastable.Add(id);
+            current.TooltipText = name + " · 1级\n" + reason;
+            foreach (var button in Tree(current).OfType<Button>())
+            { button.Disabled = !enabled; button.TooltipText = current.TooltipText; }
+            if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
+                icon.Modulate = enabled ? Colors.White : new Color(.45f, .45f, .45f, 1);
+        }
     }
 
     private void FitMobileCombatHud()
     {
-        if (_mobileCombatHud?.Object("MainWindow") is not { } root || _mobileCombatSlot is not { } slot ||
-            slot.GetChildren().OfType<Button>().FirstOrDefault() is not { } collider) return;
-        // NEW one-slot desktop arrangement of the original NGUI art/collider.
-        // Resolve the viewport and canvas transforms, retaining its exact hit area.
+        if (_mobileCombatHud?.Object("MainWindow") is not { } root) return;
+        var active = _mobileCombatSlots.OrderBy(pair => pair.Key).Where(pair => pair.Value.Visible).ToArray();
+        if (active.Length == 0) return;
+        // NEW finite desktop arrangement retains the original two collider/art subtrees.
         var toScreen = GetViewport().GetScreenTransform();
         var viewport = toScreen * GetViewport().GetVisibleRect();
         var source = toScreen * root.GetGlobalTransformWithCanvas();
         float sourceScale = source.X.Length();
-        if (!float.IsFinite(sourceScale) || sourceScale <= 0 || collider.Size.X <= 0) return;
-        float size = 64f / sourceScale;
-        slot.Scale = Vector2.One * (size / collider.Size.X);
-        var center = new Vector2(viewport.Position.X + viewport.Size.X / 2, viewport.End.Y - 60);
-        slot.Position = source.AffineInverse() * center - (collider.Position + collider.Size / 2) * slot.Scale;
+        if (!float.IsFinite(sourceScale) || sourceScale <= 0) return;
+        for (int index = 0; index < active.Length; ++index)
+        {
+            var slot = active[index].Value;
+            if (slot.GetChildren().OfType<Button>().FirstOrDefault() is not { Size.X: > 0 } collider) continue;
+            slot.Scale = Vector2.One * (64f / sourceScale / collider.Size.X);
+            var center = new Vector2(viewport.Position.X + viewport.Size.X / 2 + (index - (active.Length - 1) / 2f) * 72f,
+                viewport.End.Y - 60);
+            slot.Position = source.AffineInverse() * center - (collider.Position + collider.Size / 2) * slot.Scale;
+        }
     }
 }

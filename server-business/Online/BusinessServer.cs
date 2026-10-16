@@ -521,7 +521,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.Starter261Accepted=AcceptMobileStarter261(p,request.Starter261);
         p.CombatPracticeAccepted=AcceptMobileCombatPractice(p,request.CombatPractice);
         p.CombatDensityAccepted=request.CombatDensity&&p.CombatPracticeAccepted&&MobileCombatDensityEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,Username=user,Token=token,Characters=Characters(user)});
+        p.CombatSecondAccepted=request.CombatSecond&&p.CombatPracticeAccepted&&MobileCombatSecondEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -543,7 +544,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.Starter261Accepted=AcceptMobileStarter261(p,request.Starter261);
         p.CombatPracticeAccepted=AcceptMobileCombatPractice(p,request.CombatPractice);
         p.CombatDensityAccepted=request.CombatDensity&&p.CombatPracticeAccepted&&MobileCombatDensityEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        p.CombatSecondAccepted=request.CombatSecond&&p.CombatPracticeAccepted&&MobileCombatSecondEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -664,6 +666,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool Starter261Accepted;
         internal bool CombatPracticeAccepted;
         internal bool CombatDensityAccepted;
+        internal bool CombatSecondAccepted;
         internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;

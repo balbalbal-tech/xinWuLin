@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using Jianxia2.BusinessHost.ActiveSkills;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
 using Packet=Jianxia2.Shared.Packet;
@@ -46,8 +47,9 @@ public sealed partial class BusinessServer
         try
         {
             var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
-            if(request.SpellId!=11069||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
-            var entry=PracticeTarget(peer,4.5,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
+            int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
+            if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
+            var entry=PracticeTarget(peer,PlayableSkillRegistry.Row(rootSkill,1).UseRange/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
                 !PracticeNear(request.TargetPosition,entry.Creature.Capture().Position,0.01)||
@@ -55,15 +57,20 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_practice_position_fence");
             var learned=_store.State.MobileMetricRecords[id].PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
             string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(MobilePracticeSession(peer)+":"+request.SpellSerial)));
-            if(learned.Casts.Any(c=>c.OperationId==operation)){PracticeChanged(peer);return true;}
+            if(learned.Casts.FirstOrDefault(c=>c.OperationId==operation) is {} prior)
+            {
+                if(MobilePracticeSkillPolicy.RootSkill(prior)!=rootSkill||prior.Target.TargetUid!=request.Target.Uid||prior.Target.CreationGeneration!=PracticeCreation(entry.CreationIdentity))
+                    throw new InvalidOperationException("mobile_practice_cast_replay_conflict");
+                PracticeChanged(peer);return true;
+            }
             if(learned.Casts.LastOrDefault() is {Status:"pending"}&&!_mobilePracticeCasts.ContainsKey(id))
                 CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),Now));
             var before=entry.Creature.Capture();var proof=entry.Creature.PrepareCombatHealth(before.CreationIdentity,before.Revision);
-            var root=CommitMobilePractice(peer,next=>_store.StageMobilePracticeRoot(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),operation,Now,PracticeStamp(proof)),()=>entry.Creature.ValidateCombatHealth(proof));
+            var root=CommitMobilePractice(peer,next=>_store.StageMobilePracticeRoot(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),operation,Now,PracticeStamp(proof),rootSkill),()=>entry.Creature.ValidateCombatHealth(proof));
             ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
             _mobilePracticeCasts[id]=new(scope,before.CreationIdentity,scope.PlayerConnection!,root.Sequence,request.SpellSerial,instance,position,_mobilePracticeMovement.GetValueOrDefault(peer.Id));
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
-            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,11069,1,request.Target,request.TargetPosition,request.SpellSerial,0,400,0,1)));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,checked((uint)request.SpellId),1,request.Target,request.TargetPosition,request.SpellSerial,0,checked((uint)MobilePracticeSkillPolicy.ImpactDelayMs(root,0)),0,1)));
             PracticeChanged(peer);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
@@ -87,11 +94,13 @@ public sealed partial class BusinessServer
                 {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);PracticeChanged(peer);continue;}
                 if(context.MovementSerial!=_mobilePracticeMovement.GetValueOrDefault(peer.Id))
                 {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);continue;}
-                if(Now<root.AcceptedMs+(root.NextStage==0?400:900))continue;
+                int rootSkill=MobilePracticeSkillPolicy.RootSkill(root);
+                if(rootSkill==36&&!peer.CombatSecondAccepted)throw new InvalidOperationException("mobile_practice_second_capability_retired");
+                if(Now<root.AcceptedMs+MobilePracticeSkillPolicy.ImpactDelayMs(root,root.NextStage))continue;
                 MobileOrdinaryMapEntry entry;
                 try
                 {
-                    entry=PracticeTarget(peer,root.NextStage==0?4.5:3,root.Target.TargetUid);
+                    entry=PracticeTarget(peer,PlayableSkillRegistry.Row(root.NextStage==0?rootSkill:PlayableSkillRegistry.Child(rootSkill),1).UseRange/32d,root.Target.TargetUid);
                     if(!ReferenceEquals(entry.CreationIdentity,context.Creation)||!PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),context.Position,0.01))
                         throw new InvalidOperationException("mobile_practice_target_or_caster_changed");
                 }
@@ -102,7 +111,7 @@ public sealed partial class BusinessServer
                 try{entry.Creature.ApplyCombatDamage(proof,impact.Damage);}
                 catch{EnterMobileGlobalRecovery();throw;}
                 // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
-                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,11069)));
+                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:11070)))));
                 PracticeChanged(peer);
                 if(_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last().Status!="pending")_mobilePracticeCasts.Remove(id);
             }

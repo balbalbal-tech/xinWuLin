@@ -11,10 +11,11 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatSecondEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatSecond==true;
     private bool MobileCombatDensityEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatDensity==true;
     private bool MobileCombatPracticeEnabled=>MobileStarter261Enabled&&_mobileOptions?.EnableCombatPractice==true;
     private bool AcceptMobileCombatPractice(Peer peer,bool requested)=>requested&&peer.Starter261Accepted&&MobileCombatPracticeEnabled;
-    private sealed record MobilePracticeLesson(MobileStarter261Proof Proof,string Token,string Session,long PlayerRevision,long Started,long Expires);
+    private sealed record MobilePracticeLesson(MobileStarter261Proof Proof,string Token,string Session,long PlayerRevision,long Started,long Expires,int SkillId=35);
     private readonly Dictionary<long,MobilePracticeLesson> _mobilePracticeLessons=[];
     private readonly Dictionary<long,(object Scope,string Token)> _mobilePracticeSessions=[];
     private string MobilePracticeSession(Peer peer)
@@ -122,10 +123,12 @@ public sealed partial class BusinessServer
         bool contact=_mobilePracticeLessons.TryGetValue(peer.Id,out var menu)&&menu.Session==session&&
             _time.GetElapsedTime(menu.Started,_time.GetTimestamp()).TotalSeconds is >=0 and <60;
         if(contact)try{contact=SameMobileStarter261(menu!.Proof,ResolveMobileStarter261(peer));}catch(InvalidOperationException){contact=false;}
-        var learned=skill is null?Array.Empty<CombatLearnedSkill>():new[]{new CombatLearnedSkill(35,1,1)};
+        int offered=contact?menu!.SkillId:35;
+        var learned=skill is null?Array.Empty<CombatLearnedSkill>():skill.SecondLearning is null?new[]{new CombatLearnedSkill(35,1,1)}:new[]{new CombatLearnedSkill(35,1,1),new CombatLearnedSkill(36,1,1)};
         return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,
             PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,
-            Saved=AllBusinessSaved,CanLearn=skill is null&&contact&&MobilePracticeAdmission(peer,true) is null,
+            Saved=AllBusinessSaved,OfferedSkillId=contact&&offered==36?36:null,
+            CanLearn=contact&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:peer.CombatSecondAccepted&&skill is {SecondLearning:null}&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
             CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
                 skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
             Code=code,PolicyId=MobilePracticeSkillPolicy.Id,CombatNamespace="new-mobile-practice/gs35-v1",
@@ -152,12 +155,12 @@ public sealed partial class BusinessServer
             if(packet.Opcode==OrdinaryCombatOp.Open)
             {
                 var request=Read<OrdinaryCombatOpenRequest>(packet);var view=MobilePracticeView(peer);
-                if(request.LessonSkillId is not(null or 35)||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision)
+                if((request.LessonSkillId??35) is not(35 or 36)||request.LessonSkillId==36&&!peer.CombatSecondAccepted||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision)
                     throw new InvalidOperationException("mobile_practice_contact_stale");
                 if(MobilePracticeAdmission(peer,true) is {} denied)throw new InvalidOperationException(denied);
                 var proof=ResolveMobileStarter261(peer);
                 _mobilePracticeLessons[peer.Id]=new(proof,Convert.ToHexString(RandomNumberGenerator.GetBytes(32)),view.MovementSession,
-                    _store.State.AdventurePlayers[view.CharacterId].Revision,_time.GetTimestamp(),checked(Now+60000));accepted=true;
+                    _store.State.AdventurePlayers[view.CharacterId].Revision,_time.GetTimestamp(),checked(Now+60000),request.LessonSkillId??35);accepted=true;
             }
             else if(packet.Opcode==OrdinaryCombatOp.Rebuild)
             {
@@ -185,14 +188,20 @@ public sealed partial class BusinessServer
             else if(packet.Opcode==OrdinaryCombatOp.Learn)
             {
                 var request=Read<OrdinaryCombatLearnRequest>(packet);var view=MobilePracticeView(peer);
-                if(!view.CanLearn||request.LessonSkillId is not(null or 35)||request.Generation!=view.Generation||
+                if(!view.CanLearn||(request.LessonSkillId??35)!=(_mobilePracticeLessons.GetValueOrDefault(peer.Id)?.SkillId??35)||request.Generation!=view.Generation||
                     request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision||
                     request.ExpectedActorRevision!=view.ActorRevision||request.ExpectedPlayerRevision!=view.PlayerRevision||request.LearningToken!=view.LearningToken)
                     throw new InvalidOperationException("mobile_practice_learning_receipt_stale");
                 string operation=Guid.NewGuid().ToString("N");
                 uint seed=BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4)),bytes=BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4))&0xffffff;
                 var validateLesson=CaptureMobilePracticeLessonValidator(peer);
-                CommitMobilePractice(peer,next=>_store.StageMobilePracticeLearn(next,view.CharacterId,view.Generation,operation,Now,seed,bytes),validateLesson);
+                if(_mobilePracticeLessons[peer.Id].SkillId==36)
+                {
+                    if(!peer.CombatSecondAccepted)throw new InvalidOperationException("mobile_combat_second_disabled");
+                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));
+                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeSecondLearn(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);
+                }
+                else CommitMobilePractice(peer,next=>_store.StageMobilePracticeLearn(next,view.CharacterId,view.Generation,operation,Now,seed,bytes),validateLesson);
                 _mobilePracticeLessons.Remove(peer.Id);accepted=true;
             }
             else throw new InvalidOperationException("mobile_practice_opcode");

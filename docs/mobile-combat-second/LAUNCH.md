@@ -1,0 +1,7 @@
+# Explicit second practice launcher capability
+
+Add JSON MobileCombatSecond: true to runtime/business-launcher.local.json, or pass -MobileCombatSecond to Start-MobileRepeatedLocal.ps1. Default is false. Requires MobileCombatPractice=true, which retains existing MobileManualLevelUp/MobileStarter261 and equipment-crossmap requirements; Server also needs BoundedPortalLifetime. Server and client forward --mobile-combat-second true. Enabling this does not itself learn a skill; actual teacher contact and second learning must complete. There is no resource refill.
+
+MobileCombatDensity remains independent and both flags can coexist. JSON values must be real booleans; string/null/number/object/array fail. Explicit PowerShell false overrides saved true. Ordinary Start-BusinessLocal preserves both known boolean settings and explains that it does not enable them. No resource paths or original progression prerequisites are silently changed.
+
+Actual PowerShell focused validation904bc5 natural exit0,84 checks, parses production scripts and invokes their extracted configuration functions. Includes default-off byte-equivalent argument list, dependency/mode rejection, server resource-path preconditions, both target argument lists, strict types, config save retention, explicit false override, independent simultaneous density+second flags. No SDK/native/game launch or actual Windows machine execution is claimed.
