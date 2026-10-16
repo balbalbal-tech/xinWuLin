@@ -34,13 +34,13 @@ internal sealed partial class BusinessStore
    Casts=v.Casts.Take(v.Casts.Count-1).Append(updated).ToArray()});return updated;
  }
  internal MobilePracticeRootReceipt StageMobileWenshuDispatch(OnlineState next,uint id,int generation,long sequence,long now,long frame,
-  int stageOrdinal,MobileWenshuOrigin origin,IReadOnlyList<MobileWenshuAllocation> allocations)
+  int stageOrdinal,MobileWenshuOrigin origin,IReadOnlyList<MobileWenshuAllocation> allocations,MobilePracticeTargetStamp? dispatchTarget=null)
  {
   var(m,v,r)=RequireWenshuStage(next,id,generation,sequence,now);
   if(MobilePlayerDeathPolicy.IsDead(m))throw new InvalidOperationException("wenshu_caster_dead");
   var sub=stageOrdinal==1?WenshuSource.Select(v.ByteSeed):null;
   var e=WenshuEvent(m,r,"dispatch",now,frame) with{StageOrdinal=stageOrdinal,StageSkill=stageOrdinal==0?39:184,
-   Origin=origin,Allocations=allocations.ToArray(),DispatchSub=sub};
+   Origin=origin,DispatchTarget=dispatchTarget,Allocations=allocations.ToArray(),DispatchSub=sub};
   return PutWenshuEvent(next,id,m,v,r,e,v.ProbabilitySeed,sub?.SeedAfter??v.ByteSeed,v.SelectionSeed!.Value);
  }
  internal MobilePracticeRootReceipt StageMobileWenshuActivate(OnlineState next,uint id,int generation,long sequence,long now,long frame,MobileWenshuMissileKey key)

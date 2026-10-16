@@ -84,7 +84,14 @@ public sealed partial class BusinessServer
             if(snap.IsDead||actual.Action is 5 or 6)continue;
             if(!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(snap.Guid.Uid,entry.CreationIdentity)||
                 !MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,snap.Guid.Uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))continue;
-            if(actual.Action!=0||snap.ResourceState.Hp<=0)throw new NotSupportedException("wenshu_only_stationary_live_ordinary");
+            // Original6D22AA excludes5/6 and E25852/E2643D excludes15;
+            // action1 is not an original rejection. Admit only our actual typed
+            // wander movement owner, with a coherent committed motion snapshot.
+            bool movingWander=actual.Action==1&&peer.CombatWanderAccepted&&snap.Guid.Uid==28732&&
+                entry.Creature.PracticeWanderEnabled&&snap.Move.IsMoving;
+            if((actual.Action!=0&&!movingWander)||snap.ResourceState.Hp<=0||
+                (entry.Creature.PracticeWanderEnabled&&snap.Move.IsMoving!=(actual.Action==1)))
+                throw new NotSupportedException("wenshu_live_ordinary_action_owner");
             var hp=entry.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
             proofs.Add(snap.Guid.Uid,hp);stamps.Add(snap.Guid.Uid,PracticeStamp(hp));
         }

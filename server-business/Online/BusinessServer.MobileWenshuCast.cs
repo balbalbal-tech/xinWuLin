@@ -27,7 +27,7 @@ public sealed partial class BusinessServer
         var root=CommitMobilePractice(peer,next=>
         {
             var staged=_store.StageMobilePracticeRoot(next,id,checked((int)lease.CharacterGeneration),operation,now,PracticeStamp(aimed),39);
-            return _store.StageMobileWenshuDispatch(next,id,checked((int)lease.CharacterGeneration),staged.Sequence,now,frame,0,origin,allocations);
+            return _store.StageMobileWenshuDispatch(next,id,checked((int)lease.CharacterGeneration),staged.Sequence,now,frame,0,origin,allocations,PracticeStamp(aimed));
         },()=>ValidateMobileWenshuWorld(peer,proof));
         ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
         _mobilePracticeCasts[id]=new(scope,aim.CreationIdentity,lease,root.Sequence,request.SpellSerial,instance,position,_mobilePracticeMovement.GetValueOrDefault(peer.Id));
@@ -75,9 +75,13 @@ public sealed partial class BusinessServer
                     var aimPoint=aim.Creature.InspectProjectedState().SourcePoint;
                     var proof=PrepareMobileWenshuWorldAt(peer,aimPoint.ClassifiedNativeX,aimPoint.ClassifiedNativeY,1);
                     var origin=WenshuOrigin(proof);
-                    if(origin!=rootDispatch.Origin)throw new NotSupportedException("mobile_wenshu_stationary_aim_only");
+                    // ReferenceFrame1 resolves this same actual target creation anew
+                    // for stage184. Earlier stationary missiles keep their own origin.
+                    var aimSnapshot=aim.Creature.Capture();
+                    var aimStamp=new MobilePracticeTargetStamp(_mobilePracticeWorldEpoch,root.Target.TargetUid,PracticeCreation(aim.CreationIdentity),
+                        aimSnapshot.Revision,checked((int)aimSnapshot.ResourceState.Hp),144,9);
                     var allocations=AllocateMobileWenshu(1);
-                    root=CommitMobilePractice(peer,next=>_store.StageMobileWenshuDispatch(next,id,generation,root.Sequence,Now,frame,1,origin,allocations),()=>ValidateMobileWenshuWorld(peer,proof));
+                    root=CommitMobilePractice(peer,next=>_store.StageMobileWenshuDispatch(next,id,generation,root.Sequence,Now,frame,1,origin,allocations,aimStamp),()=>ValidateMobileWenshuWorld(peer,proof));
                     PracticeChanged(peer);
                 }
                 // Snapshot the dispatch order. Every missile makes at most one

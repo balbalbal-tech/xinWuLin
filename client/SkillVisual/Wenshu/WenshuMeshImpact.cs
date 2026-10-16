@@ -112,7 +112,15 @@ public partial class WenshuMeshImpact:Node3D
         try
         {
             ValidateTarget();
-            if(!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsInsideTree()||GetParent()!=_socket||Position!=Vector3.Zero||!GlobalTransform.IsFinite()||!GlobalBasis.IsEqualApprox(Basis.Identity)||
+            // Source HealthComponent resets world rotation once when each hit is attached.
+            // Original moveWithTransform=0 (Local) and m_CantRotate=0 retain the parent
+            // socket afterwards: a living target may translate/turn under an active hit.
+            // Keep the effect's own local identity and a finite proper unit world basis;
+            // do not require its changing inherited world rotation to remain Identity.
+            if(!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsInsideTree()||GetParent()!=_socket||Position!=Vector3.Zero||
+                !Transform.Basis.IsEqualApprox(Godot.Basis.Identity)||!GlobalTransform.IsFinite()||
+                GlobalBasis.Scale.DistanceTo(Vector3.One)>.0001f||Math.Abs(GlobalBasis.Determinant()-1)>.0001f||
+                !GlobalBasis.IsEqualApprox(GlobalBasis.Orthonormalized())||
                 _anchors.Any(a=>!Valid(a.Node)||a.Node.GetParent()!=a.Parent))throw new InvalidDataException("wenshu_target_owner_retired");
             if(!_timeline.Advance(owner,delta))return false;
             if(!_timeline.Active){Stop();return true;}

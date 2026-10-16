@@ -33,6 +33,7 @@ internal sealed record MobileWenshuEvent(
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<MobileWenshuCellImpact>? Cells {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? Reason {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileWenshuOrigin? Origin {get;init;}
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeTargetStamp? DispatchTarget {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<MobileWenshuCell>? DirectCells {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<MobileWenshuCell>? AreaCells {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? SelectionSeedBefore {get;init;}

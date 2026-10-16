@@ -66,8 +66,9 @@ public sealed partial class BusinessServer
     {
         var current=entry.Creature.Capture();
         // NEW report tolerance only. PracticeTarget still checks authoritative
-        // caster/target distance using the original skill range. Wenshu aim stays strict.
-        double tolerance=peer.CombatWanderAccepted&&entry.Creature.PracticeWanderEnabled&&entry.Subject.SourceNpcId==28732&&rootSkill!=39?1.0:0.01;
+        // caster/target distance using the original skill range. Wenshu dispatch
+        // takes its aim from the actual target root, never this reported point.
+        double tolerance=peer.CombatWanderAccepted&&entry.Creature.PracticeWanderEnabled&&entry.Subject.SourceNpcId==28732&&(rootSkill is 35 or 36 or 39 or 46)?1.0:0.01;
         return PracticeNear(reported,current.Position,tolerance);
     }
 }

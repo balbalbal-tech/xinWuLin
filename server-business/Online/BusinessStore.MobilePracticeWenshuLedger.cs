@@ -11,12 +11,13 @@ internal static partial class MobilePracticeSkillPolicy
             root.Impacts.Count!=0||root.NextStage!=0||root.Mana is not null||root.RootSub is not null)
             throw new InvalidDataException("wenshu_ledger_domain");
         var dispatched=new HashSet<int>();
+        var stageOrigins=new Dictionary<int,MobileWenshuOrigin>();
         var allocations=new Dictionary<MobileWenshuMissileKey,(MobileWenshuAllocation Allocation,long Frame,string State)>();
         var lastCollision=new Dictionary<MobileWenshuMissileKey,long>();
         var activationFrames=new Dictionary<MobileWenshuMissileKey,long>();
         var collidedFrames=new Dictionary<MobileWenshuMissileKey,long>();
         long sequence=0,frame=-1,revision=0,time=root.AcceptedMs,rootFrame=-1;
-        MobileWenshuOrigin? origin=null;bool cancelled=false;
+        MobileWenshuOrigin? origin=null;long dispatchTargetRevision=root.Target.Revision;bool cancelled=false;
         foreach(var e in ledger.Events)
         {
             if(e is null||cancelled||e.Sequence!=++sequence||e.Frame<0||e.Frame<frame||e.AcceptedMs<time||e.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
@@ -32,10 +33,19 @@ internal static partial class MobilePracticeSkillPolicy
                         e.Allocations is null||e.Origin is null||e.Origin.MapId!=8||e.Missile is not null||e.DirectCells is not null||e.AreaCells is not null||e.Cells is not null)
                         throw new InvalidDataException("wenshu_dispatch_shape");
                     int stage=e.StageOrdinal.Value;
+                    stageOrigins.Add(stage,e.Origin);
+                    if(e.DispatchTarget is {} target)
+                    {
+                        RequireTarget(target);
+                        if(target.SessionEpoch!=root.Target.SessionEpoch||target.TargetUid!=root.Target.TargetUid||
+                            target.CreationGeneration!=root.Target.CreationGeneration||target.Revision<dispatchTargetRevision)
+                            throw new InvalidDataException("wenshu_dispatch_target_identity");
+                        dispatchTargetRevision=target.Revision;
+                    }
                     if(stage==0){rootFrame=e.Frame;origin=e.Origin;if(e.DispatchSub is not null)throw new InvalidDataException("wenshu_root_sub");}
                     else
                     {
-                        if(rootFrame<0||e.Frame<rootFrame+6||e.Origin!=origin)throw new InvalidDataException("wenshu_next_stage_due");
+                        if(rootFrame<0||e.Frame<rootFrame+6||origin is null||e.Origin.MapId!=origin.MapId||e.Origin.Region!=origin.Region||e.DispatchTarget is null&&e.Origin!=origin)throw new InvalidDataException("wenshu_next_stage_due");
                         var expected=WenshuSource.Select(bytes);if(e.DispatchSub!=expected)throw new InvalidDataException("wenshu_dispatch_sub_rng");bytes=expected.SeedAfter;
                     }
                     if(e.Allocations.Count!=(stage==0?2:1))throw new InvalidDataException("wenshu_allocation_count");
@@ -62,6 +72,17 @@ internal static partial class MobilePracticeSkillPolicy
                     if(lastCollision.TryGetValue(e.Missile,out long priorCollision)&&e.Frame<=priorCollision)throw new InvalidDataException("wenshu_duplicate_collision_visit");
                     lastCollision[e.Missile]=e.Frame;
                     if(MobileWenshuCollision.InspectTick(e.Missile.StageOrdinal,e.Missile.MissileOrdinal,a.Frame,e.Frame,activationFrames[e.Missile],null)!=MobileWenshuCollision.TickAction.ProbeCollision)throw new InvalidDataException("wenshu_collision_frame");
+                    var fixedOrigin=stageOrigins[e.Missile.StageOrdinal];
+                    int width=MobileWenshuCollision.Allocation(e.Missile.StageOrdinal,e.Missile.MissileOrdinal).Width;
+                    CheckRectangle(e.DirectCells);if(e.AreaCells.Count>0)CheckRectangle(e.AreaCells);
+                    void CheckRectangle(IReadOnlyList<MobileWenshuCell> cells)
+                    {
+                        if(cells.Count!=width*width)throw new InvalidDataException("wenshu_dispatch_rectangle_size");
+                        int cx=fixedOrigin.NativeX>>5,cy=fixedOrigin.NativeY>>5;
+                        for(int i=0;i<cells.Count;i++)
+                            if(cells[i].X!=cx-width/2+i/width||cells[i].Y!=cy-width/2+i%width)
+                                throw new InvalidDataException("wenshu_dispatch_rectangle_origin");
+                    }
                     var calculated=ResolveWenshuCollision(root,e.Missile,e.AcceptedMs,e.DirectCells,e.AreaCells,probability,selection);
                     if(PracticeHash(calculated.Cells)!=PracticeHash(e.Cells)||calculated.Selection!=e.SelectionSeedAfter)
                         throw new InvalidDataException("wenshu_collision_replay");
@@ -90,7 +111,7 @@ internal static partial class MobilePracticeSkillPolicy
     private static void RequireWenshuEventShape(MobileWenshuEvent e)
     {
         bool dispatch=e.Kind=="dispatch",collision=e.Kind=="collision",retire=e.Kind=="retire",cancel=e.Kind=="cancel";
-        if(!dispatch&&(e.StageOrdinal is not null||e.StageSkill is not null||e.DispatchSub is not null||e.Allocations is not null||e.Origin is not null)||
+        if(!dispatch&&(e.StageOrdinal is not null||e.StageSkill is not null||e.DispatchSub is not null||e.Allocations is not null||e.Origin is not null||e.DispatchTarget is not null)||
             !collision&&(e.DirectCells is not null||e.AreaCells is not null||e.Cells is not null||e.SelectionSeedBefore is not null||e.SelectionSeedAfter is not null)||
             !retire&&!cancel&&e.Reason is not null||(dispatch||cancel)&&e.Missile is not null)
             throw new InvalidDataException("wenshu_event_extra_fields");
