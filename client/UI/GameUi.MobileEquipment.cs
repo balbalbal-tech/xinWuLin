@@ -5,13 +5,14 @@ public partial class GameUi
 {
     public event Action<MobileEquipmentState,MobileEquipmentItem>? MobileEquipmentRequested;
     private MobileEquipmentState? _mobileEquipment;
+    private long? _mobileEquipmentCash;
     private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
     private SourcePrefabView? _mobileEquipmentPanel;
     public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
-    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
-    public void ShowMobileEquipment(MobileEquipmentState state){if(Page!="adventure"||!state.Active)return;_mobileEquipment=state;RenderMobileEquipment();}
-    public void ObserveMobileEquipment(MobileEquipmentState state)
-    {if(!MobileEquipmentOpen)return;if(!ReferenceEquals(state,_mobileEquipment)||!state.Active){ResetMobileEquipment();return;}if(state.Revision!=_mobileEquipmentRevision)RenderMobileEquipment();}
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ShowMobileEquipment(MobileEquipmentState state,long? cash=null){if(Page!="adventure"||!state.Active)return;_mobileEquipment=state;_mobileEquipmentCash=cash==0?0L:null;RenderMobileEquipment();}
+    public void ObserveMobileEquipment(MobileEquipmentState state,long? cash=null)
+    {if(!MobileEquipmentOpen)return;if(!ReferenceEquals(state,_mobileEquipment)||!state.Active){ResetMobileEquipment();return;}long? knownCash=cash==0?0L:null;bool cashChanged=knownCash!=_mobileEquipmentCash;_mobileEquipmentCash=knownCash;if(state.Revision!=_mobileEquipmentRevision||cashChanged)RenderMobileEquipment();}
     private void RenderMobileEquipment()
     {
         if(_mobileEquipment is not {Active:true} state)return;
@@ -21,6 +22,13 @@ public partial class GameUi
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})if(panel.Bind(name,ResetMobileEquipment,"MobileEquipmentClose") is {} close)close.Disabled=false;
         foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$RoleModel","$sfx","$moneyPageObj?","$moneyPageTgt","$ManuallevelupBtn"})panel.SetVisible(name,false);
         foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
+        if(_mobileEquipmentCash is {} copper)
+        {
+            // Original copper/silver/gold factors; integer arithmetic avoids U64/float loss.
+            panel.SetText("$glodTxt",(copper/10000).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            panel.SetText("$silverTxt",(copper/100%100).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            panel.SetText("$copperTxt",(copper%100).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
         panel.SetText("$pageLbl",state.Busy?"同步中":"装备预览");
         void Bind(Control slot,MobileEquipmentItem item)
         {

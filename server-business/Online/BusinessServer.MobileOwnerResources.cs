@@ -1,4 +1,5 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.BusinessScripts;
 
 namespace Jianxia2.BusinessHost;
 
@@ -8,6 +9,7 @@ public sealed partial class BusinessServer
     // still calls BuildMobileHero directly and receives no absolute MP values.
     private HeroCreateBody BuildOwnMobileHero(MobileSelection scope)
     {
+        if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_owner_resource_gate_required");
         var body=BuildMobileHero(scope);
         if(!MobileMetricEnabled)return body;
         var lease=scope.PlayerConnection??throw new InvalidOperationException("mobile_owner_resource_lease_missing");
@@ -29,6 +31,28 @@ public sealed partial class BusinessServer
         // NEW absolute stamina projection to mobile Unit.AP/MaxAP slots11/12.
         body.Values64[11]=resources.Third;
         body.Values64[12]=resources.MaxThird;
+        var token=new ActorToken(lease.Character,checked((int)lease.CharacterGeneration));
+        var before=_npc.ActorSnapshot(token);
+        long cash=RequireMobileOwnerCash(before,lease);
+        var after=_npc.ActorSnapshot(token);
+        if(RequireMobileOwnerCash(after,lease)!=cash||after.Revision!=before.Revision||
+            !ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||!ReferenceEquals(peer.MobileWorld,scope))
+            throw new InvalidOperationException("mobile_owner_cash_authority_changed");
+        // NEW cross-version carried cash: both original GS Money/Earn and mobile
+        // cheque11 use copper units (10000 gold / 100 silver / 1 copper).
+        // Do not infer bound/premium/bank currency from this actual wallet.
+        body.Values64[27]=cash;
         return body;
+    }
+    private static long RequireMobileOwnerCash(LearningActor actor,MobilePlayerSenderLease lease)
+    {
+        if(actor.Id!=lease.Character||actor.Generation!=lease.CharacterGeneration||actor.Revision<1)
+            throw new InvalidOperationException("mobile_owner_cash_authority_identity");
+        if(actor.Economy?.Cash is not long cash)
+            throw new InvalidOperationException("mobile_owner_cash_unknown");
+        // Existing metric admission is Cash==0. Keep that finite domain; never
+        // turn a missing wallet or an unsupported nonzero state into zero.
+        if(cash!=0)throw new NotSupportedException("mobile_owner_cash_domain");
+        return cash;
     }
 }

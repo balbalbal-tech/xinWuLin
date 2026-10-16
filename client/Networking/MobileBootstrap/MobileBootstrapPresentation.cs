@@ -23,6 +23,7 @@ public sealed record MobileHeroPresentation(ObjGuid Guid, InstGuid InstanceGuid,
     public long? MaxMp { get; init; }
     public long? Ap { get; init; }
     public long? MaxAp { get; init; }
+    public long? Cash { get; init; }
     public uint AppearanceId => 1011;
     public uint WireModelId => 0;
     public string Gender => "male";
@@ -69,6 +70,7 @@ public sealed record MobileBootstrapSnapshot
     public long? CurrentMaxMp => Hero?.MaxMp;
     public long? CurrentAp => Hero?.Ap;
     public long? CurrentMaxAp => Hero?.MaxAp;
+    public long? CurrentCash => Hero?.Cash;
     public double? CurrentApRatio => CurrentAp is { } ap && CurrentMaxAp is > 0
         ? (double)ap / CurrentMaxAp.Value : null;
     public double? CurrentMpRatio => CurrentMp is { } mp && CurrentMaxMp is > 0
@@ -172,7 +174,10 @@ public static class MobileBootstrapPresentation
             Ap = allowMetricMp && body.Values64[12] is >= 1 and <= 1_000_000 &&
                 body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[11] : null,
             MaxAp = allowMetricMp && body.Values64[12] is >= 1 and <= 1_000_000 &&
-                body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[12] : null
+                body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[12] : null,
+            // NEW supported metric-owner cash domain is exactly zero copper.
+            // Preserve signed I64; never reinterpret an unsupported negative as U64.
+            Cash = allowMetricMp && body.Values64[27] == 0 ? 0L : null
         };
     }
 
