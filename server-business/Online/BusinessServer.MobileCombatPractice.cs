@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatFuhuEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatFuhu==true;
     private bool MobileCombatRemoteLifeEnabled=>MobileCombatReviveEnabled&&_mobileOptions?.EnableCombatRemoteLife==true;
     private bool MobileCombatReviveEnabled=>MobileCombatRetaliationEnabled&&_mobileOptions?.EnableCombatRevive==true;
     private bool MobileCombatRetaliationEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatRetaliation==true;
@@ -134,15 +135,15 @@ public sealed partial class BusinessServer
             _time.GetElapsedTime(menu.Started,_time.GetTimestamp()).TotalSeconds is >=0 and <60;
         if(contact)try{contact=SameMobileStarter261(menu!.Proof,ResolveMobileStarter261(peer));}catch(InvalidOperationException){contact=false;}
         int offered=contact?menu!.SkillId:35;
-        var learned=skill is null?Array.Empty<CombatLearnedSkill>():skill.SecondLearning is null?new[]{new CombatLearnedSkill(35,1,1)}:new[]{new CombatLearnedSkill(35,1,1),new CombatLearnedSkill(36,1,1)};
+        var learned=skill is null?Array.Empty<CombatLearnedSkill>():new[]{35}.Concat(peer.CombatSecondAccepted&&skill.SecondLearning is not null?new[]{36}:Array.Empty<int>()).Concat(peer.CombatFuhuAccepted&&skill.FuhuLearning is not null?new[]{46}:Array.Empty<int>()).Select(x=>new CombatLearnedSkill(x,1,1)).ToArray();
         return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,
             PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,
-            Saved=AllBusinessSaved,OfferedSkillId=contact&&offered==36?36:null,
-            CanLearn=contact&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:peer.CombatSecondAccepted&&skill is {SecondLearning:null}&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
+            Saved=AllBusinessSaved,OfferedSkillId=contact&&offered!=35?offered:null,
+            CanLearn=contact&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:(offered==36?peer.CombatSecondAccepted&&skill is {SecondLearning:null}:offered==46&&peer.CombatFuhuAccepted&&skill is {FuhuLearning:null})&&skill is not null&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
             CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
                 skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
             Code=code,PolicyId=MobilePracticeSkillPolicy.Id,CombatNamespace="new-mobile-practice/gs35-v1",
-            Provenance="NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
+            Provenance=peer.CombatFuhuAccepted?"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.":"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
             TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
@@ -165,7 +166,7 @@ public sealed partial class BusinessServer
             if(packet.Opcode==OrdinaryCombatOp.Open)
             {
                 var request=Read<OrdinaryCombatOpenRequest>(packet);var view=MobilePracticeView(peer);
-                if((request.LessonSkillId??35) is not(35 or 36)||request.LessonSkillId==36&&!peer.CombatSecondAccepted||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision)
+                if((request.LessonSkillId??35) is not(35 or 36 or 46)||request.LessonSkillId==36&&!peer.CombatSecondAccepted||request.LessonSkillId==46&&!peer.CombatFuhuAccepted||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision)
                     throw new InvalidOperationException("mobile_practice_contact_stale");
                 if(MobilePracticeAdmission(peer,true) is {} denied)throw new InvalidOperationException(denied);
                 var proof=ResolveMobileStarter261(peer);
@@ -210,6 +211,12 @@ public sealed partial class BusinessServer
                     if(!peer.CombatSecondAccepted)throw new InvalidOperationException("mobile_combat_second_disabled");
                     var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));
                     CommitMobilePractice(peer,next=>_store.StageMobilePracticeSecondLearn(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);
+                }
+                else if(_mobilePracticeLessons[peer.Id].SkillId==46)
+                {
+                    if(!peer.CombatFuhuAccepted)throw new InvalidOperationException("mobile_combat_fuhu_disabled");
+                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));
+                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeFuhuLearn(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);
                 }
                 else CommitMobilePractice(peer,next=>_store.StageMobilePracticeLearn(next,view.CharacterId,view.Generation,operation,Now,seed,bytes),validateLesson);
                 _mobilePracticeLessons.Remove(peer.Id);accepted=true;

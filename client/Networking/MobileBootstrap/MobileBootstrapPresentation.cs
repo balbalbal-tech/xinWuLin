@@ -66,8 +66,8 @@ public sealed record MobileBootstrapSnapshot
     public bool OwnerHpFixture { get; }
     public long? CurrentHp { get; }
     public long? CurrentMaxHp { get; }
-    public long? CurrentMp => Hero?.Mp;
-    public long? CurrentMaxMp => Hero?.MaxMp;
+    public long? CurrentMp { get; }
+    public long? CurrentMaxMp { get; }
     public long? CurrentAp => Hero?.Ap;
     public long? CurrentMaxAp => Hero?.MaxAp;
     public long? CurrentCash => Hero?.Cash;
@@ -90,6 +90,10 @@ public sealed record MobileBootstrapSnapshot
         CurrentMaxHp = hero is null ? null : attributes is { Active: true } && ReferenceEquals(attributes.Scope.CreationIdentity, hero)
             ? checked((long)attributes.ReadRaw(4)) : hero.MaxHp;
         bool currentAttributes = attributes is { Active: true } && hero is not null && ReferenceEquals(attributes.Scope.CreationIdentity, hero);
+        // Raw 85 updates remain attached to this exact Hero creation. Existing
+        // finite metric admission on 82 decides whether MP is known at all.
+        CurrentMp = hero is null || hero.Mp is null ? null : currentAttributes ? checked((long)attributes!.ReadRaw(5)) : hero.Mp;
+        CurrentMaxMp = hero is null || hero.MaxMp is null ? null : currentAttributes ? checked((long)attributes!.ReadRaw(6)) : hero.MaxMp;
         CurrentLevel = hero is null ? null : currentAttributes && attributes!.HasValues32 ? attributes.ReadRaw32(4) : hero.Level;
         CurrentExperience = hero is null ? null : currentAttributes ? checked((long)attributes!.ReadRaw(22)) : hero.Experience;
         Npcs = new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(npcs));

@@ -23,7 +23,7 @@ public partial class GameUi
     }
     internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, int skillId, bool contactQueued, Func<bool> learn, Func<bool> supply, Action close)
     {
-        if (skillId is not (35 or 36) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
+        if (skillId is not (35 or 36 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-lesson", exclusiveTextureLifetime: true);
         _mobileCombatLessonPanel = panel; _mobileCombatLessonViewToken = token; _mobileCombatLessonActionButton = null;
         panel.Bind("$bgBtn", () => { });
@@ -34,17 +34,17 @@ public partial class GameUi
         bool ready = contactQueued && snapshot.State == MobileCombatPracticeLoadState.Ready && state is { Enabled: true, Saved: true };
         bool learned = state is { Enabled: true, Saved: true } &&
             state.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
-        bool second = skillId == 36;
-        string name = second ? "迦叶腿" : "罗汉拳";
-        bool offered = state?.OfferedSkillId == skillId || !second && state?.OfferedSkillId is null;
+        bool secondary = skillId != 35, fuhu = skillId == 46;
+        string name = skillId switch { 36 => "迦叶腿", 46 => "伏虎气功", _ => "罗汉拳" };
+        bool offered = state?.OfferedSkillId == skillId || !secondary && state?.OfferedSkillId is null;
         bool canLearn = ready && !learned && offered && state is { CanLearn: true, LearningToken.Length: > 0 };
-        bool canSupply = ready && !second && learned && state is { CanSupply: true, LearningToken.Length: > 0 };
+        bool canSupply = ready && !secondary && learned && state is { CanSupply: true, LearningToken.Length: > 0 };
         bool full = state?.Combat is { } resource && resource.Gas == resource.MaxGas;
         string status = snapshot.State switch
         {
             MobileCombatPracticeLoadState.Loading => "正在等待服务器处理练习请求…",
             MobileCombatPracticeLoadState.Error => "练习未完成：" + snapshot.Error,
-            MobileCombatPracticeLoadState.Ready when learned && second => "迦叶腿1级已学习并保存。第二招技能栏以服务器记录为准。",
+            MobileCombatPracticeLoadState.Ready when learned && secondary => name + "1级已学习并保存。技能栏以服务器记录为准。",
             MobileCombatPracticeLoadState.Ready when learned && canSupply =>
                 "罗汉拳1级已学习并保存。服务器允许NEW测试供给，请点击补给按钮确认。",
             MobileCombatPracticeLoadState.Ready when learned && full => "罗汉拳1级已学习并保存。练习资源 Gas 已满，无需补给。",
@@ -61,7 +61,7 @@ public partial class GameUi
         if (learned)
         {
             text += state?.Combat is { } current ? $"\n练习资源 Gas：{current.Gas}/{current.MaxGas}（服务器记录）" : "\n练习资源 Gas：未同步";
-            text += second ? "\n两招共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
+            text += fuhu ? "\n伏虎气功消耗实际MP8，不消耗练习Gas。命中粒子形状尚未恢复；原动作与真实受击反馈可用。" : secondary ? "\n罗汉拳与迦叶腿共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
         }
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y;
@@ -79,8 +79,8 @@ public partial class GameUi
             float top = labelRect.Position.Y + shown + 17 - grid.Position.Y;
             bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
         }
-        string actionText = learned ? second ? "迦叶腿已学习" : "补充练习资源 Gas" : "确认学习" + name;
-        Add(actionText, learned && !second ? "MobileCombatSupplyGas" : "MobileCombatLearn" + skillId, 0,
+        string actionText = learned ? secondary ? name + "已学习" : "补充练习资源 Gas" : "确认学习" + name;
+        Add(actionText, learned && !secondary ? "MobileCombatSupplyGas" : "MobileCombatLearn" + skillId, 0,
             canLearn || canSupply, () =>
         {
             bool queued = canSupply ? supply() : learn();

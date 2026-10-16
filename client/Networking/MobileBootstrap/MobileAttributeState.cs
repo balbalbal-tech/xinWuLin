@@ -36,16 +36,17 @@ public sealed class MobileAttributeState
     public ulong[] SnapshotRaw() => Active ? (ulong[])values.Clone() : throw new InvalidOperationException("attribute_scope_retired");
     public int ReadRaw32(ushort index)
     { if(!Active || values32 is null)throw new InvalidOperationException("attribute32_scope_retired");return values32[index]; }
-    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false, bool allowGrowth = false)
+    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false, bool allowGrowth = false, bool allowMana = false)
     {
         if (!Active || applying || values32 is null) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
-        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && !allowGrowth && update.Opcode != 84)
+        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && !allowGrowth && !allowMana && update.Opcode != 84)
             throw new InvalidDataException("attribute_scope_or_schema");
         _=AttributeCodec.Encode(update);
         var mask=update.Mask!.Value.Span;
         for(int i=0;i<mask.Length;i++)
         {
             byte allowed=update.Opcode==84 && i==1 ? (auraOnly ? (byte)32 : (byte)38) : !auraOnly && update.Opcode==85 && i==0 ? (byte)24 : (byte)0;
+            if(allowMana && update.Opcode==85 && i==0)allowed|=96;
             if(allowGrowth && update.Opcode==84 && i==0)allowed|=16;
             if(allowGrowth && update.Opcode==85 && i==2)allowed|=64;
             if((mask[i]&~allowed)!=0)throw new InvalidDataException("hero_attribute_mask");
@@ -60,9 +61,17 @@ public sealed class MobileAttributeState
                 float speed=BitConverter.Int32BitsToSingle(value.AsSigned32());
                 if(value.Index is not (9 or 10)||!float.IsFinite(speed)||speed<0)throw new InvalidDataException("hero_attribute_speed");
             }
+            else if(allowMana && value.Index is 5 or 6)
+            { if(value.RawBits>1_000_000 || value.Index==6&&value.RawBits==0)throw new InvalidDataException("hero_attribute_mana"); }
             else if(allowGrowth && value.Index==22)
             { if(value.RawBits>10)throw new InvalidDataException("hero_growth_experience_domain"); }
             else if(value.Index is not (3 or 4)||value.RawBits>int.MaxValue)throw new InvalidDataException("hero_attribute_health");
+        }
+        if(allowMana && update.Opcode==85)
+        {
+            ulong nextMp=values[5],nextMaxMp=values[6];
+            foreach(var value in update.Values){if(value.Index==5)nextMp=value.RawBits;else if(value.Index==6)nextMaxMp=value.RawBits;}
+            if(nextMaxMp is 0 or >1_000_000 || nextMp>nextMaxMp)throw new InvalidDataException("hero_attribute_mana_pair");
         }
         // NEW atomic commit: no notification can observe only half of an admitted pair.
         applying=true;

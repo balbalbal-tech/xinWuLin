@@ -36,12 +36,12 @@ internal static class ActiveSkillArithmetic
     }
     internal static ActiveDamageTrace ResolveFactor(int attack,int hp,uint seed,int sourceX,
         int fixedSlot1a=20,int percentSlot9d=30,int penetrationSlotD1=10,
-        int groupPercent=0,int callerPercent=0,int callerFlat=0)
+        int groupPercent=0,int callerPercent=0,int callerFlat=0,int sourceZ=0)
     {
         if(hp<1||callerPercent is <0 or >100||callerFlat<0)throw new ArgumentOutOfRangeException(nameof(hp));
         checked
         {
-            int factor=TrainingArithmetic.Factor(new(new(0,0,0,0,0),new(0,0,0,0,0,0,sourceX,0,0),attack,0,1));
+            int factor=TrainingArithmetic.Factor(new(new(0,0,0,0,0),new(0,0,0,0,0,0,sourceX,0,sourceZ),attack,0,1));
             factor=TrainingArithmetic.ApplyIdentityCap(factor,0);
             int preDefense=Math.Max(factor*(100+groupPercent-callerPercent)/100-callerFlat,1);
             var defense=Defense(preDefense,fixedSlot1a,percentSlot9d,penetrationSlotD1);

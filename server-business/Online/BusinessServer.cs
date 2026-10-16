@@ -526,7 +526,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatRetaliationAccepted=request.CombatRetaliation&&p.CombatPracticeAccepted&&MobileCombatRetaliationEnabled;
         p.CombatReviveAccepted=request.CombatRevive&&p.CombatRetaliationAccepted&&MobileCombatReviveEnabled;
         p.CombatRemoteLifeAccepted=request.CombatRemoteLife&&p.CombatReviveAccepted&&MobileCombatRemoteLifeEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,Username=user,Token=token,Characters=Characters(user)});
+        p.CombatFuhuAccepted=request.CombatFuhu&&p.CombatPracticeAccepted&&MobileCombatFuhuEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -553,7 +554,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatRetaliationAccepted=request.CombatRetaliation&&p.CombatPracticeAccepted&&MobileCombatRetaliationEnabled;
         p.CombatReviveAccepted=request.CombatRevive&&p.CombatRetaliationAccepted&&MobileCombatReviveEnabled;
         p.CombatRemoteLifeAccepted=request.CombatRemoteLife&&p.CombatReviveAccepted&&MobileCombatRemoteLifeEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        p.CombatFuhuAccepted=request.CombatFuhu&&p.CombatPracticeAccepted&&MobileCombatFuhuEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -679,6 +681,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool CombatRetaliationAccepted;
         internal bool CombatReviveAccepted;
         internal bool CombatRemoteLifeAccepted;
+        internal bool CombatFuhuAccepted;
         internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;

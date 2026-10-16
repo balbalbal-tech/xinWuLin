@@ -11,10 +11,13 @@ internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int S
 internal sealed record MobilePracticeRootReceipt([property:JsonRequired] long Sequence,[property:JsonRequired] string OperationId,[property:JsonRequired] long AcceptedMs,[property:JsonRequired] MobilePracticeTargetStamp Target,[property:JsonRequired] int GasBefore,[property:JsonRequired] int GasAfter,[property:JsonRequired] int GasCost,[property:JsonRequired] long CooldownUntilMs,[property:JsonRequired] int NextStage,[property:JsonRequired] string Status,[property:JsonRequired] IReadOnlyList<MobilePracticeImpactReceipt> Impacts)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? RootSkill {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeManaReceipt? Mana {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LuohanSubTrace? RootSub {get;init;}
 }
 internal sealed record StoredMobilePracticeSkill
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeSecondLearningReceipt? SecondLearning {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeFuhuLearningReceipt? FuhuLearning {get;init;}
     [JsonRequired] public required string Policy {get;init;}
     [JsonRequired] public required MobilePracticeLearnReceipt Learning {get;init;}
     [JsonRequired] public required int Gas {get;init;}
@@ -71,13 +74,15 @@ internal static partial class MobilePracticeSkillPolicy
             if(v.Policy!=Id||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
                 l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
                 l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||
-                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null?10:32)||
+                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null?10:32)||
                 v.Supplies is {Count:<1 or >31})
                 throw new InvalidDataException("mobile_practice_learning_receipt");
             ValidateSecondLearning(s,id,m,v);
+            ValidateFuhuLearning(s,id,m,v);
             uint probability=l.ProbabilitySeed,bytes=l.ByteSeed;int gas=10;long priorTime=l.LearnedMs,sequence=0,cooldown=0;
             var operations=new HashSet<string>{l.OperationId};
             if(v.SecondLearning is {} second&&!operations.Add(second.OperationId))throw new InvalidDataException("mobile_practice_second_operation");
+            if(v.FuhuLearning is {} fuhu&&!operations.Add(fuhu.OperationId))throw new InvalidDataException("mobile_practice_fuhu_operation");
             int supplyIndex=0;
             void ConsumeSupplies(long afterSequence)
             {
@@ -102,15 +107,17 @@ internal static partial class MobilePracticeSkillPolicy
                 ConsumeSupplies(sequence);
                 if(c is null||c.Sequence!=++sequence||!ValidOperation(c.OperationId)||!operations.Add(c.OperationId)||
                     c.AcceptedMs<priorTime||c.AcceptedMs<cooldown||c.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
-                    c.GasBefore!=gas||c.GasCost!=ActiveSkillArithmetic.GasCost(1,0,0,gas)||c.GasAfter!=gas-c.GasCost||c.GasAfter<0||
-                    c.CooldownUntilMs!=c.AcceptedMs+CooldownMs(RootSkill(c))||c.Impacts is null||c.Impacts.Count>2||c.NextStage!=c.Impacts.Count||
+                    c.GasBefore!=gas||c.GasCost!=(RootSkill(c)==46?0:ActiveSkillArithmetic.GasCost(1,0,0,gas))||c.GasAfter!=gas-c.GasCost||c.GasAfter<0||
+                    c.CooldownUntilMs!=c.AcceptedMs+CooldownMs(RootSkill(c))||c.Impacts is null||c.Impacts.Count>StageCount(c)||c.NextStage!=c.Impacts.Count||
                     c.Status is not("pending" or "resolved" or "cancelled" or "dead")||
-                    c.Status=="pending"&&(sequence!=v.Casts.Count||c.NextStage>=2)||
-                    c.Status=="resolved"&&c.NextStage!=2||c.Status=="cancelled"&&c.NextStage>=2)
+                    c.Status=="pending"&&(sequence!=v.Casts.Count||c.NextStage>=StageCount(c))||
+                    c.Status=="resolved"&&c.NextStage!=StageCount(c)||c.Status=="cancelled"&&c.NextStage>=StageCount(c))
                     throw new InvalidDataException("mobile_practice_cast_receipt");
                 int rootSkill=RootSkill(c);
                 if(rootSkill==36&&(v.SecondLearning is not {} learned||c.Sequence<=learned.Prefix.Casts.Count||c.AcceptedMs<learned.LearnedMs))
                     throw new InvalidDataException("mobile_practice_second_unlearned");
+                ValidateFuhuRoot(v,c,ref bytes);
+                if(c.Mana is {} mana&&mana.MetricRevisionAfter>m.Revision)throw new InvalidDataException("mobile_practice_mana_revision");
                 RequireTarget(c.Target);int hp=c.Target.Hp;long revision=c.Target.Revision;
                 for(int n=0;n<c.Impacts.Count;n++)
                 {
@@ -121,7 +128,7 @@ internal static partial class MobilePracticeSkillPolicy
                         throw new InvalidDataException("mobile_practice_impact_identity");
                     LuohanSubTrace? sub=n==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),Profile,bytes);
                     int skill=sub?.SelectedSkill??rootSkill;
-                    var trace=LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),Profile,hp,probability);
+                    var trace=skill==46?FuhuSource.Resolve(Profile,hp,probability):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),Profile,hp,probability);
                     int after=trace.Damage?.HpAfter??hp,damage=trace.Damage?.Damage??0;
                     if(impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
                         throw new InvalidDataException("mobile_practice_impact_arithmetic");
@@ -185,7 +192,7 @@ internal sealed partial class BusinessStore
         var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
         if(!MobilePracticeSkillPolicy.OwnsRoot(v,rootSkill))throw new InvalidOperationException("mobile_practice_root_unlearned");
-        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||operationId==v.SecondLearning?.OperationId||
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||operationId==v.SecondLearning?.OperationId||operationId==v.FuhuLearning?.OperationId||
             v.Supplies?.Any(r=>r.OperationId==operationId)==true)
             throw new InvalidDataException("mobile_practice_operation");
         if(v.Casts.FirstOrDefault(c=>c.OperationId==operationId) is {} prior)
@@ -196,15 +203,22 @@ internal sealed partial class BusinessStore
         }
         var last=v.Casts.LastOrDefault();
         if(last?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
-        if(now<v.Learning.LearnedMs||v.SecondLearning is {} second&&now<second.LearnedMs||v.Supplies?.Any(r=>now<r.AcceptedMs)==true||
+        if(now<v.Learning.LearnedMs||v.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||v.SecondLearning is {} second&&now<second.LearnedMs||v.Supplies?.Any(r=>now<r.AcceptedMs)==true||
             last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)))
             throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
-        int cost=ActiveSkillArithmetic.GasCost(1,0,0,v.Gas);
-        if(v.Casts.Count>=(v.Supplies is null?10:32))throw new InvalidOperationException("mobile_practice_history_capacity");
+        if(MobilePlayerDeathPolicy.IsDead(m))throw new InvalidOperationException("mobile_practice_dead");
+        int cost=rootSkill==46?0:ActiveSkillArithmetic.GasCost(1,0,0,v.Gas);
+        if(v.Casts.Count>=(v.Supplies is null&&v.FuhuLearning is null?10:32))throw new InvalidOperationException("mobile_practice_history_capacity");
         if(cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
         var root=new MobilePracticeRootReceipt(v.Casts.Count+1L,operationId,now,target,v.Gas,v.Gas-cost,cost,
             checked(now+MobilePracticeSkillPolicy.CooldownMs(rootSkill)),0,"pending",Array.Empty<MobilePracticeImpactReceipt>()){RootSkill=rootSkill==35?null:rootSkill};
-        PutMobilePractice(next,id,m,v with{Gas=root.GasAfter,Casts=v.Casts.Append(root).ToArray()});return root;
+        if(rootSkill==46)
+        {
+            if(m.Resources.Mp<8)throw new InvalidOperationException("mobile_practice_mana_insufficient");
+            root=root with{Mana=new(m.Resources.Mp,m.Resources.MaxMp,m.Resources.Mp-8,8,m.Revision,m.Revision+1),RootSub=FuhuSource.Select(v.ByteSeed)};
+            m=m with{Resources=m.Resources with{Mp=m.Resources.Mp-8}};
+        }
+        PutMobilePractice(next,id,m,v with{Gas=root.GasAfter,ByteSeed=root.RootSub?.SeedAfter??v.ByteSeed,Casts=v.Casts.Append(root).ToArray()});return root;
     }
     internal MobilePracticeImpactReceipt StageMobilePracticeImpact(OnlineState next,uint id,int generation,long sequence,
         long now,MobilePracticeTargetStamp target)
@@ -215,7 +229,7 @@ internal sealed partial class BusinessStore
         var root=v.Casts.LastOrDefault()??throw new InvalidOperationException("mobile_practice_no_cast");
         int before=root.Impacts.LastOrDefault()?.HpAfter??root.Target.Hp;
         long revision=root.Impacts.LastOrDefault()?.TargetBefore.Revision??root.Target.Revision;
-        if(root.Sequence!=sequence||root.Status!="pending"||root.NextStage>=2||
+        if(root.Sequence!=sequence||root.Status!="pending"||root.NextStage>=MobilePracticeSkillPolicy.StageCount(root)||
             target.SessionEpoch!=root.Target.SessionEpoch||target.TargetUid!=root.Target.TargetUid||
             target.CreationGeneration!=root.Target.CreationGeneration||target.Revision<revision||target.Hp!=before)
             throw new InvalidOperationException("mobile_practice_target_or_phase_changed");
@@ -224,10 +238,10 @@ internal sealed partial class BusinessStore
         if(now<due||root.Impacts.Any(i=>now<i.ResolvedMs))throw new InvalidOperationException("mobile_practice_not_due");
         LuohanSubTrace? sub=root.NextStage==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),MobilePracticeSkillPolicy.Profile,v.ByteSeed);
         int skill=sub?.SelectedSkill??rootSkill;
-        var trace=LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed);
+        var trace=skill==46?FuhuSource.Resolve(MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed);
         var result=new MobilePracticeImpactReceipt(skill,now,target,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,sub);
         int stage=root.NextStage+1;
-        var updated=root with{NextStage=stage,Status=result.HpAfter==0?"dead":stage==2?"resolved":"pending",Impacts=root.Impacts.Append(result).ToArray()};
+        var updated=root with{NextStage=stage,Status=result.HpAfter==0?"dead":stage==MobilePracticeSkillPolicy.StageCount(root)?"resolved":"pending",Impacts=root.Impacts.Append(result).ToArray()};
         PutMobilePractice(next,id,m,v with{ProbabilitySeed=trace.SeedAfter,ByteSeed=sub?.SeedAfter??v.ByteSeed,
             Casts=v.Casts.Take(v.Casts.Count-1).Append(updated).ToArray()});return result;
     }

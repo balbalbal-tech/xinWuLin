@@ -29,12 +29,13 @@ internal static partial class MobilePracticeSkillPolicy
     internal static string SecondProfileSha256=>AdventureInitialPolicy.Digest(ProfileSha256+":"+JsonSerializer.Serialize(JiayeSource.Clock,BusinessStore.Json));
     internal static string PracticeHash<T>(T value)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(value,BusinessStore.Json));
     internal static int RootSkill(MobilePracticeRootReceipt root)=>root.RootSkill switch
-    {null=>35,36=>36,_=>throw new InvalidDataException("mobile_practice_root_skill")};
-    internal static bool OwnsRoot(StoredMobilePracticeSkill owner,int skill)=>skill==35||skill==36&&owner.SecondLearning is not null;
+    {null=>35,36=>36,46=>46,_=>throw new InvalidDataException("mobile_practice_root_skill")};
+    internal static bool OwnsRoot(StoredMobilePracticeSkill owner,int skill)=>skill==35||skill==36&&owner.SecondLearning is not null||skill==46&&owner.FuhuLearning is not null;
     internal static int CooldownMs(int rootSkill)=>rootSkill switch
-    {35=>2000,36=>JiayeSource.Clock.CooldownMs,_=>throw new InvalidDataException("mobile_practice_root_skill")};
+    {35=>2000,36=>JiayeSource.Clock.CooldownMs,46=>2000,_=>throw new InvalidDataException("mobile_practice_root_skill")};
     internal static int ImpactDelayMs(MobilePracticeRootReceipt root,int stage)
     {
+        if(RootSkill(root)==46)return stage==0?633:throw new InvalidDataException("mobile_practice_stage");
         if(stage is <0 or >1)throw new InvalidDataException("mobile_practice_stage");
         return RootSkill(root)==35?(stage==0?400:900):(stage==0?JiayeSource.Clock.FirstImpactMs:JiayeSource.Clock.ChildOneMainMs);
     }
@@ -45,13 +46,14 @@ internal static partial class MobilePracticeSkillPolicy
         if(r.Policy!=SecondPolicy||r.CharacterId!=id||r.CharacterGeneration!=metric.CharacterGeneration||r.ActualLevel!=2||r.SkillId!=36||r.SkillLevel!=1||
             !ValidOperation(r.OperationId)||r.SourceSha256!=SecondSourceSha256||r.ProfileSha256!=SecondProfileSha256||
             r.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||prefix is null||prefix.SecondLearning is not null||
-            r.PrefixSha256!=PracticeHash(prefix)||prefix.Casts is null||prefix.Casts.Any(c=>c is null||c.RootSkill is not null||c.Status=="pending")||
+            r.PrefixSha256!=PracticeHash(prefix)||prefix.Casts is null||prefix.Casts.Any(c=>c is null||c.RootSkill==36||c.Status=="pending")||
             current.Casts.Count<prefix.Casts.Count||(current.Supplies?.Count??0)<(prefix.Supplies?.Count??0))
             throw new InvalidDataException("mobile_practice_second_receipt");
         RequireSupplyContact(r.Contact);
-        // Recursion is bounded to exactly one old35-only owner, never a second lesson graph.
+        // Each prefix removes its own lesson; cross-lesson nesting is bounded to two.
+        if(prefix.FuhuLearning?.Prefix.SecondLearning is not null)throw new InvalidDataException("mobile_practice_lesson_cycle");
         ValidateSkill(s,id,metric,prefix);
-        if(r.OperationId==prefix.Learning.OperationId||prefix.Casts.Any(c=>c.OperationId==r.OperationId)||prefix.Supplies?.Any(x=>x.OperationId==r.OperationId)==true||
+        if(r.OperationId==prefix.FuhuLearning?.OperationId||prefix.FuhuLearning is {} previousLesson&&(r.LearnedMs<previousLesson.LearnedMs||PracticeHash(current.FuhuLearning)!=PracticeHash(previousLesson))||r.OperationId==prefix.Learning.OperationId||prefix.Casts.Any(c=>c.OperationId==r.OperationId)||prefix.Supplies?.Any(x=>x.OperationId==r.OperationId)==true||
             r.LearnedMs<prefix.Learning.LearnedMs||prefix.Casts.Any(c=>r.LearnedMs<c.CooldownUntilMs||c.Impacts.Any(i=>r.LearnedMs<i.ResolvedMs))||
             prefix.Supplies?.Any(x=>r.LearnedMs<x.AcceptedMs)==true||
             current.Policy!=prefix.Policy||PracticeHash(current.Learning)!=PracticeHash(prefix.Learning)||
@@ -71,6 +73,7 @@ internal sealed partial class BusinessStore
         string operationId,long now,MobilePracticeSupplyContact contact)
     {
         var metric=RequireMobilePracticeProposal(next,id,generation,now);
+        if(MobilePlayerDeathPolicy.IsDead(metric))throw new InvalidOperationException("mobile_practice_dead");
         var skill=metric.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireSupplyContact(contact);
         if(skill.SecondLearning is {} previous)
@@ -78,11 +81,11 @@ internal sealed partial class BusinessStore
             if(previous.OperationId!=operationId||previous.Contact!=contact)throw new InvalidOperationException("mobile_practice_second_already_learned");
             return previous;
         }
-        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==skill.Learning.OperationId||
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==skill.Learning.OperationId||operationId==skill.FuhuLearning?.OperationId||
             skill.Casts.Any(c=>c.OperationId==operationId)||skill.Supplies?.Any(x=>x.OperationId==operationId)==true)
             throw new InvalidDataException("mobile_practice_second_operation");
         if(skill.Casts.LastOrDefault()?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
-        if(now<skill.Learning.LearnedMs||skill.Casts.Any(c=>now<c.CooldownUntilMs||c.Impacts.Any(i=>now<i.ResolvedMs))||
+        if(skill.FuhuLearning is {} previousLesson&&now<previousLesson.LearnedMs||now<skill.Learning.LearnedMs||skill.Casts.Any(c=>now<c.CooldownUntilMs||c.Impacts.Any(i=>now<i.ResolvedMs))||
             skill.Supplies?.Any(x=>now<x.AcceptedMs)==true)throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
         var prefix=JsonSerializer.Deserialize<StoredMobilePracticeSkill>(JsonSerializer.SerializeToUtf8Bytes(skill,BusinessStore.Json),BusinessStore.Json)
             ??throw new InvalidDataException("mobile_practice_second_prefix_copy");

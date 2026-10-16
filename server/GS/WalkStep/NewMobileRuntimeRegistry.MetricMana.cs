@@ -1,0 +1,46 @@
+namespace Jianxia2.Server.GS.WalkStep;
+
+public sealed partial class NewMobileRuntimeRegistry
+{
+    public sealed class MetricManaPreparation
+    {
+        internal readonly NewMobileRuntimeRegistry Registry;
+        internal readonly NewMobileRuntimeHandle Handle;
+        internal readonly object Entry, Connection;
+        internal readonly FiniteWalkAuthority.MetricManaPreparation Preparation;
+        internal MetricManaPreparation(NewMobileRuntimeRegistry registry,NewMobileRuntimeHandle handle,
+            object entry,object connection,FiniteWalkAuthority.MetricManaPreparation preparation)
+        {Registry=registry;Handle=handle;Entry=entry;Connection=connection;Preparation=preparation;}
+        public long RootRevision=>Preparation.Revision;
+        public int MpBefore=>Preparation.MpBefore;
+        public int MaxMp=>Preparation.MaxMp;
+        public int MpAfter=>Preparation.MpAfter;
+        public int Cost=>Preparation.Cost;
+    }
+    public MetricManaPreparation PrepareMetricMana(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedMp,int expectedMaxMp,int cost=8)
+    {
+        lock(gate)
+        {
+            if(cost!=8)throw new InvalidOperationException("metric_mana_cost_domain");
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_mana_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareMetricMana(expectedRootRevision,expectedMp,expectedMaxMp,checked(expectedMp-cost)));
+        }
+    }
+    private Entry RequireMetricManaPreparation(MetricManaPreparation p)
+    {
+        ArgumentNullException.ThrowIfNull(p);
+        if(!ReferenceEquals(p.Registry,this))throw new InvalidOperationException("metric_mana_foreign_registry");
+        var e=Resolve(p.Handle);
+        if(!ReferenceEquals(e,p.Entry)||!ReferenceEquals(e.Player.ConnectionRegistration,p.Connection))
+            throw new InvalidOperationException("metric_mana_connection_retired");
+        e.Authority.ValidateMetricMana(p.Preparation);return e;
+    }
+    public void ValidateMetricMana(MetricManaPreparation preparation)
+    {lock(gate){_=RequireMetricManaPreparation(preparation);}}
+    // Only after the matching durable whole-proposal commit. Failure must be
+    // handled by the Host's existing global recovery boundary before success IO.
+    public void ApplyMetricMana(MetricManaPreparation preparation)
+    {lock(gate){var e=RequireMetricManaPreparation(preparation);e.Authority.ApplyMetricMana(preparation.Preparation);}}
+}

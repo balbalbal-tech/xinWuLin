@@ -1,0 +1,9 @@
+# GS46 finite practice owner
+
+Explicit NEW L2 contact lesson requires the real GS35 practice owner. GS36 is optional; either lesson order retains immutable, bounded prefixes. Old absent fields remain omitted. Root46 is one finite impact at NEW633ms and cooldown2000ms; these are not a GS raw-unit conversion. Total roots32 after this lesson, including old roots; otherwise original10/32 supply rule remains.
+
+Pinned GS root Lua da4b945f8b1d3cbef087310e492ed12add2dcbd7 supplies L1 X70/Z90/B20/P100, UseAR0, one missile and mana8. Native69C818 sub dispatch still consumes order/P1/P2 byte draws at accepted dispatch. All unimplemented sub modifiers and mana reductions/percent are explicit NEW0; Type2 195 remains unreachable. Impact consumes probability then critical only, without hit or fetter. Existing practice attack/defense inputs remain explicitly NEW.
+
+Each46 root holds exact MPbefore/max/after/cost and metric revision pair. Wholeproposal subtracts8MP and updates player/actor/metric revision once; Gas is unchanged. Current MP is not a sum of debits: real accepted-frame regeneration remains active. Host compares the staged receipt to the typed live preparation before saving, then applies the prepared MP state and publishes85. HP/AP/position/counters/FIFO are not changed by mana debit. Cancellation never refunds consumed MP or byte draws.
+
+Actual driver90576 finished naturally with exit0, Debug0 warnings/0 errors and67 TCP checks. It covers real35→46 learning, MP100→92, unchangedGas, dispatch byte draws, source impact and cold reload. All8 production files match BUILD_INPUTS_SECOND and actual source. The alternate36/46 learning order is statically bounded and was not separately exercised in this fixture. The original complete skill dispatcher and reachable195 state handler remain outside this finite domain.

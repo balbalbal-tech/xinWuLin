@@ -1,0 +1,11 @@
+# Actual Player MP8 transaction leaf
+
+Original GS46 L1 script cost_mana_point8. Exact source pins are in mobile-practice-fuhu-store-study/PINS.json; this finite runtime adapter does not claim complete original skill dispatch.
+
+Registry.PrepareMetricMana(handle,rootRevision,mp,maxMp,cost=8) captures exact registry/handle/connection, held Player root/data/metric/spatial binding, root revision, world revision and queue mutation version. It requires current live Player life boundary, nondead flags0x200 and positive actualHP. Only actualattrs15 changes; attrs14 MaxMP, HP/AP, all counters, position/facing/FIFO and current motion remain unchanged. Preparation allocates the replacement ahead of saving; validation is repeatable until single-use Apply.
+
+StageMobilePracticeMana(privateProposal,id,generation,now,expectedMp,expectedMaxMp) deducts8 only from the existing metric Resources.Mp and returns MobilePracticeManaChange. It requires actual learned L2 owner, alive state, exact resource mirror and MP>=8. It increments Player/Actor/Metric revisions once and changes no other owner fields. Host must append the actual GS46 root/debit receipt to this same proposal before whole validation and commit; this leaf is not an independent network or grant path. The actual combined StageMobilePracticeRoot(rootSkill46) owns the one revision increment and MP debit. The standalone StageMobilePracticeMana helper is compiled but is not called by that integrated path.
+
+Order: capture runtime preparation, stage same-proposal root and MP debit, validate complete proposal/exact lease and preparation, atomic existing wholeWrite/publication, ApplyMetricMana, then actual owner85 slot5. Any uncertain replace or postcommit Apply failure uses existing global recovery before success IO. Native root keeps the exact original regeneration counters; later accepted heartbeat naturally restores according to the existing source scheduler and SaveMobileMetric persists that actual result. No clock reset, refill, Gas substitution or old-save migration.
+
+Driver90576 actual Host/TCP completed naturally with exit0, Debug0 warnings/0 errors and67 checks. Core/registry preparation is consumed by the Host; root46 performs the durable debit and emits actual85 before195. The three production leaves match BUILD_INPUTS_SECOND and actual source.

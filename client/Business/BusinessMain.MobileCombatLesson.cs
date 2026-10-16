@@ -21,7 +21,7 @@ public partial class BusinessMain
 
     private void OpenMobileCombatLesson(MobileNpcSelection selected, int skillId = 35)
     {
-        if (skillId is not (35 or 36) || skillId == 36 && !selected.Owner.CanUseCombatSecond) return;
+        if (skillId is not (35 or 36 or 46) || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu) return;
         _mobileCombatLessonSkillId = skillId; _mobileCombatLessonOpenQueued = false;
         _mobileCombatLessonDeath = selected.Entry.DeathIdentity;
         if (!MobileCombatLessonOwnerCurrent(selected)) return;
@@ -71,7 +71,7 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileCombatLessonToken, token) || !ReferenceEquals(_mobileCombatLessonSelection, selected) ||
                 !MobileCombatLessonOwnerCurrent(selected) || !_ui.MobileCombatLessonCurrent(token) ||
                 !ReferenceEquals(lesson, selected.Owner.CombatPractice.Lesson) || !_mobileCombatLessonOpenQueued ||
-                skillId != _mobileCombatLessonSkillId || skillId == 36 && !selected.Owner.CanUseCombatSecond) return false;
+                skillId != _mobileCombatLessonSkillId || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu) return false;
             bool queued = selected.Owner.TryLearnCombatPractice(skillId);
             if (!queued) _ui.ShowMobileCombatLessonError("学习请求未发出，请关闭后重新交谈。");
             return queued;

@@ -93,7 +93,7 @@ function Import-LocalConfig {
     if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
     $saved = $json | ConvertFrom-Json
     foreach ($property in $saved.PSObject.Properties) {
-        if ($property.Name -in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife')) {
+        if ($property.Name -in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu')) {
             if ($property.Value -isnot [bool]) { throw "$($property.Name) must be a JSON boolean (true or false) in $ConfigPath" }
             # Preserve the other launcher's explicit setting; never enable it here.
             $Config[$property.Name] = $property.Value
@@ -104,7 +104,7 @@ function Import-LocalConfig {
             if ($property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) { throw "Invalid $($property.Name) path in $ConfigPath" }
             $Config[$property.Name] = $property.Value
         } else {
-            throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Supported: Maps, Godot, SaveDirectory, MobileNpcDialogueTest, MobileNpcDialogue, MobileTaskValueNotifications, MobileTaskValueNotificationsServer, MobileOriginalNpcDialogue, MobileManualLevelUp, MobileStarter261, MobileCombatPractice, MobileCombatDensity, MobileCombatSecond, MobileCombatField, MobileCombatRetaliation, MobileCombatRevive, MobileCombatRemoteLife and OriginalNpcRealm."
+            throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Supported: Maps, Godot, SaveDirectory, MobileNpcDialogueTest, MobileNpcDialogue, MobileTaskValueNotifications, MobileTaskValueNotificationsServer, MobileOriginalNpcDialogue, MobileManualLevelUp, MobileStarter261, MobileCombatPractice, MobileCombatDensity, MobileCombatSecond, MobileCombatField, MobileCombatRetaliation, MobileCombatRevive, MobileCombatRemoteLife, MobileCombatFuhu and OriginalNpcRealm."
         }
     }
 }
