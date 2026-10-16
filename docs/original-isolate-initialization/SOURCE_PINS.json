@@ -1,0 +1,41 @@
+{
+  "gs_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "lists": [
+    {
+      "path": "settings/static_script/isolate/base/base_isolate_list.lua",
+      "bytes": 369,
+      "git_blob": "51b6dc0c6c21ae7942c58845b3aaee2f6afa148d",
+      "sha256": "87f9b8eed8310b18240441e8865bb4dcc9b5e980f922dfcf9c774c2d58fa4e31"
+    },
+    {
+      "path": "script/isolate/function_list.lua",
+      "bytes": 1142,
+      "git_blob": "8063c166c9cc29c7b1d22303fa834d90ea6df49c",
+      "sha256": "148dd79ca7e3f3aaf805b669a9fd6e841834cdcf43702ddf4d4969a606a7791c"
+    },
+    {
+      "path": "script/isolate/online_activity_list.lua",
+      "bytes": 757,
+      "git_blob": "0a7e050a0019d607f676a6f4d2c6b00f735c5a56",
+      "sha256": "9b1d69f4614cbee4ea094a53b04c29ffaff7617a1d38e419f85f4c3f116282bc"
+    },
+    {
+      "path": "script/ks2vng/isolate/isolate_list_vng.lua",
+      "bytes": 650,
+      "git_blob": "f1bc7ce3eb89a2d6ce66a8e51707839a49e7edce",
+      "sha256": "741d08b4d35ac8eb21d024df2d12fb3ec75a0128bd2ad139aa05ce476e55e400"
+    }
+  ],
+  "existing_resources": [
+    {
+      "file": "isolate_center_impl.lua",
+      "sha256": "d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c",
+      "actual_source_lines": "4..224; full _init and registration/step sorting functions"
+    },
+    {
+      "file": "isolate_base.lua",
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "actual_source_lines": "349..405 register validation/registration/init and step wrappers"
+    }
+  ]
+}

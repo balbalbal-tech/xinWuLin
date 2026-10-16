@@ -8,9 +8,9 @@ public sealed partial class PlayerEventDefinitions
         {
             Guard();if(!_watchSupport||_registeringWatch||parameters.Length>2)throw new InvalidOperationException("phase3_watch_stage");
             _registeringWatch=true;
-            try{Check(Phase3Native.Register(_handle,name,path,function,parameters.Length,parameters.ElementAtOrDefault(0),parameters.ElementAtOrDefault(1)));}
+            try{if(_originalInitializationRunning)OriginalWatch(name,path,function,null,parameters.Length,parameters.ElementAtOrDefault(0),parameters.ElementAtOrDefault(1));else Check(Phase3Native.Register(_handle,name,path,function,parameters.Length,parameters.ElementAtOrDefault(0),parameters.ElementAtOrDefault(1)));}
             finally{_registeringWatch=false;}
-            CheckPhase3Watch(name,path,function,parameters);
+            if(!_originalInitializationRunning)CheckPhase3Watch(name,path,function,parameters);
         }
     }
     internal void CheckPhase3Watch(string name,string path,string function,IReadOnlyList<int> parameters)

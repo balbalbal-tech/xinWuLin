@@ -236,3 +236,5 @@ static int inspect_phase3(lua_State *L){
 #include "isolate_diagnostic.inc"
 
 #include "isolate_player_bit.inc"
+
+#include "isolate_original_initialization.inc"

@@ -30,7 +30,7 @@ public sealed partial class PlayerEventDefinitions
     internal void RecordIsolateInitReturn(int id,string path,byte[] view)
     {lock(_gate){Guard();if(id!=_isolateInitReturns+1||_isolateLoadAttempts!=4)throw new InvalidOperationException("isolate_init_return_phase");CheckIsolateList(id,path,view);Check(IsolateListNative.Stage(_handle,2,new int[3]));_isolateInitReturns++;}}
     internal (int Attempts,int Returns,bool Finished) InspectIsolateStages()
-    {lock(_gate){Guard();int[] values=new int[3];Check(IsolateListNative.Stage(_handle,0,values));if(values[0]!=_isolateLoadAttempts||values[1]!=_isolateInitReturns||values[2]!=0)throw new InvalidOperationException("isolate_stage_registry_disagreement");return(values[0],values[1],false);}}
+    {lock(_gate){Guard();if(_originalInitializationCompleted){var snapshot=InspectOriginalCenter();return(snapshot[1],snapshot[2],snapshot[3]==1);}int[] values=new int[3];Check(IsolateListNative.Stage(_handle,0,values));if(values[0]!=_isolateLoadAttempts||values[1]!=_isolateInitReturns||values[2]!=0)throw new InvalidOperationException("isolate_stage_registry_disagreement");return(values[0],values[1],false);}}
     private static class IsolateListNative
     {
         private const string Lib="business_lua";

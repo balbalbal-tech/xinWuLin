@@ -13,7 +13,7 @@ public sealed partial class PlayerEventDefinitions
     internal void RegisterInitWatch(string name,string path,string function,string? parameter)
     {
         lock(_gate){Guard();if(!_watchSupport||_registeringWatch)throw new InvalidOperationException("preexport_watch_stage");
-            _registeringWatch=true;try{Check(PreExportNative.Register(_handle,name,path,function,parameter));}finally{_registeringWatch=false;}}
+            _registeringWatch=true;try{if(_originalInitializationRunning)OriginalWatch(name,path,function,parameter,-1,0,0);else Check(PreExportNative.Register(_handle,name,path,function,parameter));}finally{_registeringWatch=false;}}
     }
     internal IReadOnlyDictionary<string,int> InspectInitCounts()
     {
@@ -22,7 +22,7 @@ public sealed partial class PlayerEventDefinitions
     internal void SetPreExport(bool data,string name,string value,string access)
     {
         lock(_gate){Guard();if(!_preExportSupport||_preExportSetting)throw new InvalidOperationException("preexport_set_stage");
-            _preExportSetting=data;try{Check(PreExportNative.Set(_handle,data?1:0,name,value,access));}finally{_preExportSetting=false;}}
+            _preExportSetting=data;try{if(_originalInitializationRunning)OriginalSet(data,name,value,access);else Check(PreExportNative.Set(_handle,data?1:0,name,value,access));}finally{_preExportSetting=false;}}
     }
     private int OnPreExportFire(IntPtr name,nuint length,int id,out long result)
     {
@@ -46,6 +46,7 @@ public sealed partial class PlayerEventDefinitions
     internal byte[] GetStoredGdata(string name,string path)
     {
         lock(_gate){Guard();if(!_preExportSupport)throw new InvalidOperationException("preexport_support_missing");
+            if(_originalInitializationRunning)return OriginalGet(name,path);
             byte[] expression=InspectStoredGdata(name).Expression,code=new byte[8192];
             Check(GdataNative.Get(_handle,name,path,code,(nuint)code.Length,out nuint length));
             byte[] expected=[..Encoding.ASCII.GetBytes(name+" = "),..expression];

@@ -15,7 +15,7 @@
 #endif
 typedef int (*event_callback)(void *,int,const unsigned char *,size_t,int32_t,int64_t *);
 typedef struct {
-    lua_State *L; event_callback callback; void *context;
+    lua_State *L; event_callback callback; void *context; void *original_initialization;
     size_t used,limit; int active,loaded,initialized,budget,remaining,diagnostic_completed,calendar_completed;
     const char *lookup; int32_t fields[7]; char error[512];
     int gdata_state,gdata_sends; const char *gdata_name,*gdata_target;
@@ -344,3 +344,5 @@ EXPORT int event_lua_inspect_integer_watch(event_lua *r,const char *event,const 
 #include "event_diagnostic.inc"
 
 #include "event_calendar.inc"
+
+#include "event_original_initialization.inc"
