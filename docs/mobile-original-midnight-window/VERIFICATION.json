@@ -1,0 +1,34 @@
+{
+  "driver": 90978,
+  "natural_exit": 0,
+  "strict_native_diagnostics": 0,
+  "managed_warnings": 0,
+  "managed_errors": 0,
+  "checks": 62,
+  "build_elapsed": "00:01:44.97",
+  "actual_core_poll": true,
+  "actual_tcp_peers_in_failure_case": 2,
+  "production": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileGlobalTime24.cs",
+      "sha256": "b313f2cf079ea901bc969e55a8747ad7f893ae78a709c12614b96ea19c778916",
+      "before_sha256": "7f9e52b9637bc35af8170b52e7d16baa29b55ff838f464890cd09c3b5fbcabfd"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileOriginalTimeChain.cs",
+      "sha256": "5a3a1527fc8da0ef456f97a770178196b2bf3e52877b187d08adbd34bdf233ae",
+      "before_sha256": null
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "a37824ab420f7d85c93d41fd337b9fa23288f1a155278264ebe5a6a6142cd0f7",
+      "before_sha256": "f0d6f502dfa8da0fb431a913cd4fd14d94c0973dcb30699d82cd777b4a647676"
+    }
+  ],
+  "native_dependencies": {
+    "server-business/ModernLua/native/module_loader_lua.c": "b7a0416e70c2b47ec165205d58a7f988a940a969421eff80bcc8c1efeb44b1a8",
+    "server-business/ModernLua/native/event_lua.c": "8c9196af031de959f05a2b696fb16502066e0c263d40b2b815ed2d7feade6806",
+    "server-business/ModernLua/native/isolate_init_lua.c": "aeb3b74ef94064e1251a7b8fdfd1d04554d48071be546faecebcf3333e8ea821"
+  },
+  "scope": "Explicit finite Host test configuration only; no CLI/default activation; no Windows runtime verification."
+}

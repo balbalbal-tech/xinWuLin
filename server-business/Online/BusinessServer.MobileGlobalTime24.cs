@@ -11,7 +11,9 @@ public sealed partial class BusinessServer
     {
         if(!Monitor.IsEntered(_gate)||_mobileCore is null)throw new InvalidOperationException("mobile_time24_core_scope");
         _mobileGlobalTime24??=new(()=>checked((uint)_mobileCore.Frame),()=>_time.GetUtcNow().ToUnixTimeSeconds());
-        _mobileGlobalTime24.SampleAtWorldSetPoint();
+        long? full=_mobileGlobalTime24.SampleAtWorldSetPoint();
+        // A repeated second is still a new original frame&15 sampling point.
+        if(full is {} saved)_mobileOriginalTimeChain?.Advance(saved,checked((uint)_mobileCore.Frame));
     }
     internal uint ReadMobileGlobalTime24()
     {
