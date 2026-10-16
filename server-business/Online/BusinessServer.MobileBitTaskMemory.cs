@@ -83,8 +83,20 @@ public sealed partial class BusinessServer
                 if(!ReferenceEquals(p.PlayerLifetime,lease.PlayerLifetime)||p.PlayerAddress!=lease.PlayerAddress||p.SlotGeneration!=runtime.SlotGeneration)
                     throw new InvalidOperationException("mobile_bit_task_publication_lifetime");
             }
-            host._store.CommitMobileBitTask(lease.Character,lease.CharacterGeneration,revision,expected,unchecked((int)value),ValidatePublication);
-            Validate(); // No rollback/retry after a committed durable write.
+            try
+            {
+                host._store.CommitMobileBitTask(lease.Character,lease.CharacterGeneration,revision,expected,unchecked((int)value),ValidatePublication);
+                Validate(); // No rollback/retry after a committed durable write.
+            }
+            catch
+            {
+                // The Store marks an attempted/uncertain replacement or an
+                // unpublished durable proposal. Every live mobile peer must see
+                // EOF; the generic JSON recovery mode alone keeps sockets open.
+                // Definite pre-replace failures retain their existing behavior.
+                if(host._store.WholeTransitionUnpublished)host.EnterMobileGlobalRecovery();
+                throw;
+            }
         }
     }
 }
