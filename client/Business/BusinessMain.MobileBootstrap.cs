@@ -137,6 +137,7 @@ public partial class BusinessMain
 
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
+        CancelMobileNpcApproach();
         if (!preserveReconnect) _mobileReconnect.Clear();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;
@@ -308,6 +309,7 @@ public partial class BusinessMain
             }
             owner.AdvanceRepeated(delta);
         }
+        ProcessMobileNpcApproach(); // Exact reached operation, after its ordered49 is queued.
         _mobileMotionTime = now;
         var snapshot = owner.Presentation;
         if (snapshot.Map is { } map)
@@ -485,10 +487,14 @@ public partial class BusinessMain
         if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click &&
             _adventure.TryMobileDestination(click.Position, out var destination))
         {
+            CancelMobileNpcApproach();
             if (_mobileRepeatedEnabled ? _mobile.RequestRepeatedPath(new(destination.X, 0, destination.Z)) : _mobile.RequestOnePath(new(destination.X, 0, destination.Z))) GetViewport().SetInputAsHandled();
         }
-        else if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space } && (_mobileRepeatedEnabled ? _mobile.RequestRepeatedStop() : _mobile.RequestOnePathStop()))
-            GetViewport().SetInputAsHandled();
+        else if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space })
+        {
+            CancelMobileNpcApproach();
+            if (_mobileRepeatedEnabled ? _mobile.RequestRepeatedStop() : _mobile.RequestOnePathStop()) GetViewport().SetInputAsHandled();
+        }
     }
     private static string BoundedMobileReason(string? reason) => string.IsNullOrEmpty(reason) ? "连接中断" :
         new string(reason.Where(c => !char.IsControl(c)).Take(160).ToArray());

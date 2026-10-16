@@ -1,0 +1,150 @@
+{
+  "mobileRepository": "balbalbal-tech/jian2Code",
+  "mobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "path": "PlayerController.cs",
+      "git_blob": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+      "sha256": "26685fa37f9b5ea1f440471b841c643a0e8e8bd1ecb23853bf2155dc3ae3d2ba",
+      "bytes": 91156
+    },
+    {
+      "path": "AutoPath.cs",
+      "git_blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "sha256": "ef481e7aa5257aed6167df9991a0c89629a2dc9a6f124e3a5fc3ff14a830742f",
+      "bytes": 24472
+    },
+    {
+      "path": "AutoAction.cs",
+      "git_blob": "b227899f0e67e51ed8bc091509aef383f3505686",
+      "sha256": "0853e7b8555e7bdd8cd9bb9c38725546268cc7027efaae73fa158a81a29c7630",
+      "bytes": 1672
+    },
+    {
+      "path": "AutoWay.cs",
+      "git_blob": "65e151011be991c166107695b33ab06c8d54e1d4",
+      "sha256": "37b79c49a1e76e97fb89afbd3bf33fab1535f29dfe7e168214fcf84939ffbfdc",
+      "bytes": 8131
+    },
+    {
+      "path": "PathMoveComponent.cs",
+      "git_blob": "4f59ed5325eed9569ea3477f2724b20145ecc9b6",
+      "sha256": "670f208c0bc238c15c78c5cf414694abb1c6a13dda77c4a660cfa1079d4b6ba4",
+      "bytes": 18125
+    },
+    {
+      "path": "HeroController.cs",
+      "git_blob": "1ac3955964aba00a5c891c2774fd2f17d1437737",
+      "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+      "bytes": 20999
+    },
+    {
+      "path": "Hero.cs",
+      "git_blob": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9",
+      "sha256": "0b3cd6f1e3bb732db664125ff1c05156648491742952707179537a78e4a022f7",
+      "bytes": 22794
+    },
+    {
+      "path": "MoveToAction.cs",
+      "git_blob": "9de527bc63b6ea2541f76405f606379c3adc196e",
+      "sha256": "be0d51b872618fcc94027bea73750183baa6a26982d6c4c3a8697560f54ccc3b",
+      "bytes": 5036
+    },
+    {
+      "path": "CreatureController.cs",
+      "git_blob": "69ecdd898da7ca27065cd2ab31b180933487e3d6",
+      "sha256": "fc29892b4f7dafacfe6e2f0a59ea9b0eea014c4d482eac5aec732b5c26c95caa",
+      "bytes": 12510
+    }
+  ],
+  "assetsRepository": "balbalbal-tech/jianxia2",
+  "assetsCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "prototype": {
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "validation": {
+      "compression": "deflate",
+      "decodedBytes": 647365,
+      "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+      "declaredRows": 3376,
+      "decodedRows": 3376,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    "row": {
+      "charTypeId": 1449,
+      "charFlags": {
+        "isUndead": true,
+        "isLossless": false,
+        "isJoinCombat": false,
+        "isFastTurn": false,
+        "isKeepDir": false,
+        "isActivity": false,
+        "isDeadEffect": false,
+        "isClientInvisible": false,
+        "isIgnoreInvisible": false,
+        "isOutCombatRevive": false,
+        "isShowUIAlways": true,
+        "isShowMinimap": true,
+        "isSenseCreature": false,
+        "isSensePlayer": false,
+        "isTeamLoot": false,
+        "isNoLootExp": false,
+        "is2DModel": false,
+        "isHideName": false,
+        "isHideHPBar": true,
+        "isTransfer": false,
+        "isSuperArmor": false,
+        "isGanJinShaJue": false
+      },
+      "charRace": 1,
+      "charCamp": 0,
+      "charElite": 1,
+      "charForce": 1001,
+      "charLoot": 0,
+      "charSpecial": 0,
+      "level": 80,
+      "elemType": 0,
+      "idleType": 1,
+      "favorType": 0,
+      "modelId": 4134,
+      "weaponLModelId": 0,
+      "weaponRModelId": 0,
+      "modelSfx": null,
+      "modelScale": 1.0,
+      "iconId": 0,
+      "minimapIconId": 0,
+      "minimapFontSize": 0,
+      "titleColor": 0,
+      "speedWalk": 0.0,
+      "speedRun": 0.0,
+      "speedWalkTurn": 0.0,
+      "speedRunTurn": 0.0,
+      "patrolRange": 0.0,
+      "boundRadius": 0.0,
+      "senseRadius": 0.0,
+      "combatRadius": 0.0,
+      "interactiveBestDist": 1.0,
+      "combatBestDist": 0.800000011920929,
+      "combatRangeMin": 0.10000000149011612,
+      "combatRangeMax": 1.0,
+      "minPatrolTime": 0,
+      "maxPatrolTime": 0,
+      "minRespawnTime": 60000,
+      "maxRespawnTime": 60000,
+      "deadDisappearTime": 60000,
+      "lootSetIDs": null,
+      "defeatFactor": 0.0,
+      "aiScriptId": 0,
+      "spawnScriptIds": null,
+      "spawnScriptArgs": null,
+      "deadScriptIds": null,
+      "deadScriptArgs": null,
+      "playScriptIds": null,
+      "playScriptArgs": null,
+      "charRemark": null,
+      "spellElemType": 0,
+      "NameOffsetVar": 0.0
+    }
+  },
+  "schemaSha256": "c1a9bf0fe69791ec3ca53dc483d101e1695d36719f10b014b38c27462b80f823"
+}

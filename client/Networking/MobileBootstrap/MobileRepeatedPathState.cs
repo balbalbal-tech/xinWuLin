@@ -56,6 +56,8 @@ public sealed class MobileRepeatedPathState
     }
     public ObjGuid HeroGuid { get { AssertThread(); return _hero; } }
     public MobilePathOperation? ActiveOperation { get { AssertThread(); return _active; } }
+    /// <summary>Local proof of exact natural endpoint completion; never a server ACK.</summary>
+    public MobilePathOperation? ReachedOperation { get; private set; }
     public MobileRepeatedMotion Motion { get { AssertThread(); return new(Position, _direction, _active is not null); } }
     public bool CanClick { get { AssertThread(); return !_retired && _ready && _navigation is not null; } }
     public bool IsRetired { get { AssertThread(); return _retired; } }
@@ -102,9 +104,9 @@ public sealed class MobileRepeatedPathState
         var zeroStop = distance == 0 ? EncodeStop() : null;
         var operation = new MobilePathOperation();
         AppendMovement(start);
-        _active = operation; _target = target; _hasStarted = true;
+        ReachedOperation = null; _active = operation; _target = target; _hasStarted = true;
         if (distance > 0) _direction = new((float)(dx / distance), 0, (float)(dz / distance));
-        else { AppendMovement(zeroStop!); ClearActive(); }
+        else { AppendMovement(zeroStop!); ReachedOperation = operation; ClearActive(); }
         return operation;
     }
 
@@ -125,7 +127,7 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || _x != _target.X || _z != _target.Z) return false;
-        Finish(); return true;
+        Finish(reached: true); return true;
     }
 
     /// <summary>Source-shaped render delta capped at0.125s (Hero.GetMoveDeltaTime).
@@ -142,7 +144,7 @@ public sealed class MobileRepeatedPathState
         {
             _x = _target.X; _z = _target.Z;
             _proof?.Append(Position, _direction, (float)(distance / _settings.Speed));
-            Finish(); // proof of the final consumed segment precedes49
+            Finish(reached: true); // proof of the final consumed segment precedes49
         }
         else if (budget > 0)
         {
@@ -172,13 +174,14 @@ public sealed class MobileRepeatedPathState
     }
     public void Retire()
     {
-        AssertThread(); _retired = true; _ready = false; ClearActive(); _navigation = null;
+        AssertThread(); _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;
         _settings = null; _proof?.Retire(); _outbox.Clear(); // old scope's untransferred packets must never reach new selection
     }
-    private void Finish()
+    private void Finish(bool reached = false)
     {
         EnsureRoom(2); var stop = EncodeStop();
         AppendMovement(stop); // irrevocably ordered before any later47 in this live scope
+        ReachedOperation = reached ? _active : null;
         ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
     }
     private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));

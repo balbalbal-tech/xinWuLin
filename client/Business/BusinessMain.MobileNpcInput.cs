@@ -46,6 +46,7 @@ public partial class BusinessMain
         if (mouse.Pressed)
         {
             CancelMobileNpcInput();
+            CancelMobileNpcApproach();
             var target = _adventure.PickMobileNpc(mouse.Position, false);
             if (target is null || target.Guid != ObjGuid.Create(24860, 10) || _mobile?.OrdinaryScope is not { } scope || !scope.Current(target)) return false;
             _mobileNpcPressed = new(_mobile, scope, target, target.CreationIdentity);
@@ -68,8 +69,6 @@ public partial class BusinessMain
         if (!MobileNpcSelectionCurrent(selected) || SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileNpcReleasePosition) ||
             !ReferenceEquals(_adventure.PickMobileNpc(_mobileNpcReleasePosition, true), selected.Entry)) return;
         _mobileNpcChosen = selected; _mobileNpcChosenDeath = selected.Entry.DeathIdentity; SyncMobileNpcVisualSelection();
-        // Explicit selected-object request only. The facade owns SN/fence; server owns distance/state.
-        bool sent = selected.Owner.TryRequestNpcMain(out _);
-        GD.Print(sent ? "MOBILE_NPC_SELECTED request=241 uid=24860" : "MOBILE_NPC_SELECTED request_rejected_locally uid=24860");
+        BeginMobileNpcApproach(selected);
     }
 }
