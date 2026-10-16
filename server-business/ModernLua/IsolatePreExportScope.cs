@@ -113,7 +113,7 @@ public sealed partial class IsolatePreExportScope:IDisposable
             foreach(Module m in _modules){Check(m,Native.Inspect(m.Handle,out int n,out _));if(n!=m.WatchCount)throw new InvalidOperationException("isolate_watch_changed");}
             var stored=_center!.InspectPreExport();return new(_receipts.ToArray(),_watches.ToArray(),_center.InspectInitCounts(),_statistics.Snapshot(),stored.AccessCode,stored.Expression,true,_fullExportCompleted,_oldSysCompleted);}
     }
-    public void Dispose(){lock(_gate){if(_disposed)return;if(_current!=null&&_completed)throw new InvalidOperationException("isolate_active_dispose");_disposed=true;foreach(Module m in _modules){m.Handle?.Dispose();GC.KeepAlive(m.Callback);}_center?.Dispose();_statistics.Dispose();_phase3Host?.Dispose();_externalTargets?.Dispose();_receipts.Clear();_watches.Clear();}}
+    public void Dispose(){lock(_gate){if(_disposed)return;if((_current!=null&&_completed)||_newdayFiring||_newdayLifecycle)throw new InvalidOperationException("isolate_active_dispose");_disposed=true;foreach(Module m in _modules){m.Handle?.Dispose();GC.KeepAlive(m.Callback);}_center?.Dispose();_statistics.Dispose();_phase3Host?.Dispose();_externalTargets?.Dispose();_receipts.Clear();_watches.Clear();}}
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int Callback(IntPtr context,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr c,nuint cn,IntPtr d,nuint dn,out long value);
     private sealed class Vm:SafeHandleZeroOrMinusOneIsInvalid
     {

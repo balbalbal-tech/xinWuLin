@@ -346,3 +346,5 @@ EXPORT int event_lua_inspect_integer_watch(event_lua *r,const char *event,const 
 #include "event_calendar.inc"
 
 #include "event_original_initialization.inc"
+
+#include "event_original_newday.inc"

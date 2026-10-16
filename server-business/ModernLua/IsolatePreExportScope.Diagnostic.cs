@@ -58,6 +58,7 @@ public sealed partial class IsolatePreExportScope
                 _diagnosticAttempts++;_current=target;
                 try
                 {
+                    if(_newdayFiring){ExecuteOriginalDayHandler(target,bytes,budget);result=1;return 0;}
                     int status=DiagnosticTargetNative.Execute(target.Handle,bytes,length,_diagnosticShow!,IntPtr.Zero,budget);
                     if(status!=0)
                     {

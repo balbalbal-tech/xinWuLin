@@ -10,18 +10,29 @@ public sealed class New_DefinitionsCalendarStage
     private readonly Recovered_EventCenterCalendar calendar;
     private readonly IsolatePreExportScope? daytimeScope;
     private readonly TimeZoneInfo? daytimeZone;
+    private readonly bool originalMode;
     private DateOnly? admittedDate;
     private long? lastFullTime;
     private DateTime? lastLocalTime;
     internal New_DefinitionsCalendarStage(IsolatePreExportScope scope,PlayerEventDefinitions definitions,
-        Recovered_EventCalendarProcessState process,TimeZoneInfo timeZone)
+        Recovered_EventCalendarProcessState process,TimeZoneInfo timeZone,bool originalMode=false)
     {
-        daytimeScope=scope;daytimeZone=timeZone;this.definitions=definitions;
-        calendar=new(process,new DaytimeDispatch(scope));
+        daytimeScope=scope;daytimeZone=timeZone;this.definitions=definitions;this.originalMode=originalMode;
+        calendar=new(process,new DaytimeDispatch(scope,originalMode));
     }
     // Input is the exact saved WorldSet time_t, never a fresh clock read.
     // NEW immutable observed-tm domain: one date, non-midnight, no backward time.
     public void AdvanceDaytime(long savedFullTime)
+    {
+        if(originalMode)throw new NotSupportedException("original_calendar_requires_original_entry");
+        AdvanceOwned(savedFullTime);
+    }
+    public void AdvanceOriginal(long savedFullTime)
+    {
+        if(!originalMode)throw new NotSupportedException("calendar_not_original_scope");
+        AdvanceOwned(savedFullTime);
+    }
+    private void AdvanceOwned(long savedFullTime)
     {
         var scope=daytimeScope??throw new NotSupportedException("calendar_not_daytime_scope");
         scope.AdvanceOwnedDaytimeCalendar(this,()=>
@@ -33,13 +44,13 @@ public sealed class New_DefinitionsCalendarStage
                 throw new ArgumentOutOfRangeException(nameof(savedFullTime),"calendar_local_time_outside_managed_range");
             var local=new DateTime(localTicks,DateTimeKind.Unspecified);
             DateOnly date=DateOnly.FromDateTime(local);
-            if(local.Hour==0)throw new NotSupportedException("calendar_midnight_not_restored");
-            if(admittedDate is {} previous&&previous!=date)throw new NotSupportedException("calendar_date_change_not_restored");
+            if(!originalMode&&local.Hour==0)throw new NotSupportedException("calendar_midnight_not_restored");
+            if(admittedDate is {} previous&&previous!=date&&(!originalMode||local.Hour!=0))throw new NotSupportedException("calendar_date_change_requires_original_midnight");
             if(lastFullTime is {} t&&savedFullTime<t||lastLocalTime is {} l&&local<l)
                 throw new NotSupportedException("calendar_backward_time_not_restored");
             scope.RequireDaytimeCalendarDispatch();
             // All rejecting input/owner checks precede these domain and source writes.
-            admittedDate??=date;lastFullTime=savedFullTime;lastLocalTime=local;
+            admittedDate=date;lastFullTime=savedFullTime;lastLocalTime=local;
             try{calendar.AdvanceAtD6ec8a(new DaytimeView(local));}
             catch{scope.RetireFaultedDaytimeCalendar();throw;}
         });
@@ -53,10 +64,10 @@ public sealed class New_DefinitionsCalendarStage
             _=>throw new ArgumentOutOfRangeException(nameof(offset))
         };
     }
-    private sealed class DaytimeDispatch(IsolatePreExportScope scope):IExternal_EventCalendarDispatch
+    private sealed class DaytimeDispatch(IsolatePreExportScope scope,bool original):IExternal_EventCalendarDispatch
     {
         public void RequireGeneralFireReady()=>scope.RequireDaytimeCalendarDispatch();
-        public void ResolveAndFire(string name,ReadOnlySpan<int> args)=>scope.DispatchDaytimeCalendar(name,args);
+        public void ResolveAndFire(string name,ReadOnlySpan<int> args){if(original)scope.DispatchOriginalCalendar(name,args);else scope.DispatchDaytimeCalendar(name,args);}
     }
     private static readonly HashSet<string> Names = new(StringComparer.Ordinal)
     {

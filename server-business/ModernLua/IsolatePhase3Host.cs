@@ -37,7 +37,11 @@ public sealed class IsolatePhase3Host : IDisposable
         lock(_gate)
         {
             RequireLive();
-            var local=TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeSeconds(_clock()),_zone);
+            var utc=DateTimeOffset.FromUnixTimeSeconds(_clock());
+            long ticks=checked(utc.UtcTicks+_zone.GetUtcOffset(utc).Ticks);
+            if(ticks<DateTime.MinValue.Ticks||ticks>DateTime.MaxValue.Ticks)
+                throw new ArgumentOutOfRangeException("clock","isolate_local_date_outside_managed_range");
+            var local=new DateTime(ticks,DateTimeKind.Unspecified);
             return local.ToString("yyyyMMdd",CultureInfo.InvariantCulture);
         }
     }

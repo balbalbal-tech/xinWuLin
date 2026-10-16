@@ -1,0 +1,43 @@
+{
+  "source": "balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c",
+  "ELF_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "resources_reused_from_dependencies": [
+    {
+      "file": "isolate_base.lua",
+      "bytes": 15028,
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "git_blob": "94b815aedb074e2eed14bb4b120a2ceca264331b"
+    },
+    {
+      "file": "event_impl.lua",
+      "bytes": 33604,
+      "sha256": "49dc111b839d506015b33f4542dd8e80698105ef13a0ade75229927e2b0d23d6",
+      "git_blob": "44324f858f2c2b7917a20d51cc2c8474b8fd8870"
+    },
+    {
+      "file": "isolate_center_impl.lua",
+      "bytes": 8161,
+      "sha256": "d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c",
+      "git_blob": "5d462ed37a8cc94a06ff5039897447e99fdad1d6"
+    },
+    {
+      "file": "base_handler.lua",
+      "bytes": 1873,
+      "sha256": "73b7aba175ac6203f8e11e8af79f59859768737eeb6cad26a002c098a14ab84c",
+      "git_blob": "d9d491eedd726212ae058e1dd22915848ed7bb4a"
+    }
+  ],
+  "complete_function_slices": {
+    "isolate_base.lua": [
+      "139..141",
+      "200..217",
+      "407..434"
+    ],
+    "event_impl.lua": [
+      "85..122",
+      "753..759",
+      "937..939"
+    ]
+  },
+  "adaptation": "One exact Lua4 blacklist table-for converted to pairs; all source calls retained."
+}

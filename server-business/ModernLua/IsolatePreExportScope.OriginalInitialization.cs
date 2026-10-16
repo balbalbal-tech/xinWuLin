@@ -29,7 +29,7 @@ public sealed partial class IsolatePreExportScope
     }
     private void RunOriginalInitialization(string directory,OriginalInitRequest request)
     {
-        request.Targets.Bind(_identity);_externalTargets=request.Targets;_phase3Host=request.Host;
+        request.Targets.Bind(_identity);_externalTargets=request.Targets;_phase3Host=request.Host;_originalConsole=request.Console;
         byte[] support=VerifiedOriginalIsolateInitialization.Registration(directory);
         foreach(Module m in _modules)Check(m,OriginalModuleNative.Support(m.Handle,support,(nuint)support.Length));
         _originalInitializing=true;

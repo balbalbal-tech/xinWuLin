@@ -1,0 +1,79 @@
+{
+  "final_driver": 40044,
+  "natural_exit": 0,
+  "managed": {
+    "warnings": 0,
+    "errors": 0,
+    "checks": 46
+  },
+  "strict_native_driver": 47180,
+  "strict_native": "0 diagnostics, GCC -Wall -Wextra -Werror; final native bytes unchanged",
+  "production": [
+    {
+      "path": "server-business/ModernLua/IsolatePhase3Host.cs",
+      "sha256": "eb063ecf457d2e65fb1738102abcfcb2f3d80933c145c27b81a0cb82f26bea38"
+    },
+    {
+      "path": "server-business/ModernLua/IsolatePreExportScope.Diagnostic.cs",
+      "sha256": "a6c2fe63ecf6bac93a42e90315aec4b942965fb22f87f8691c80f9562fc4b963"
+    },
+    {
+      "path": "server-business/ModernLua/IsolatePreExportScope.OriginalInitialization.cs",
+      "sha256": "95f63faa9d6965f88e7a218b48f4813d4968c1a973e90e7c905b050d5412760c"
+    },
+    {
+      "path": "server-business/ModernLua/IsolatePreExportScope.OriginalNewDay.cs",
+      "sha256": "d002ec4538335220f02e941ee8cd468a56727772cadbd1ebc5c3dfffa06af2b0"
+    },
+    {
+      "path": "server-business/ModernLua/IsolatePreExportScope.cs",
+      "sha256": "80fd19c02c462a58715ce281db49d6ba5ce54ca07c779e21a6a1810ec448cc36"
+    },
+    {
+      "path": "server-business/ModernLua/New_DefinitionsCalendarStage.cs",
+      "sha256": "652b0387712b3d572d45c194aa7dcc5ffa617292eb933fc3d01170b03501d14e"
+    },
+    {
+      "path": "server-business/ModernLua/PlayerEventDefinitions.OriginalNewDay.cs",
+      "sha256": "604a5b21933fe5cab7909021823782fa65a3f4feab5495a8a54087efe8463d89"
+    },
+    {
+      "path": "server-business/ModernLua/VerifiedOriginalIsolateNewDay.cs",
+      "sha256": "23a56e4b23ba0e83e7d9fcfb8c2d7fda5746c71d7c051ff3bbc9d43f71e5b590"
+    },
+    {
+      "path": "server-business/ModernLua/native/event_lua.c",
+      "sha256": "8c9196af031de959f05a2b696fb16502066e0c263d40b2b815ed2d7feade6806"
+    },
+    {
+      "path": "server-business/ModernLua/native/event_original_newday.inc",
+      "sha256": "2259304dff4919b2286845b26ee459614d24f96dfbc601280af67711b7c9e802"
+    },
+    {
+      "path": "server-business/ModernLua/native/isolate_init_lua.c",
+      "sha256": "aeb3b74ef94064e1251a7b8fdfd1d04554d48071be546faecebcf3333e8ea821"
+    },
+    {
+      "path": "server-business/ModernLua/native/isolate_original_newday.inc",
+      "sha256": "683d3e2dafde48865cabde2e58b7f9a331e61ae749327c8fb032e0250b4a6bfb"
+    }
+  ],
+  "prior_failures_preserved_locally": {
+    "5192": "Strict native style warnings; no execution.",
+    "47180": "Managed0/0; reader missed final end at source line434; fixed extraction.",
+    "78350": "Real normal daily route passed; fault fixture accidentally chose source same-date early return.",
+    "81570": "Failure retirement passed; boundary fixture confused native watch-count filtering with Lua parameter filtering."
+  },
+  "platform": "Linux only; Windows native DLL requires rebuild, not runtime-tested",
+  "publication": "No build/failed logs or large input table included.",
+  "prior_pass": {
+    "driver": 46587,
+    "checks": 45,
+    "production_identical": true
+  },
+  "added_final_check": "Actual source console calls scope.Dispose; active gate rejects before release, outer source finishes and scope remains live.",
+  "native_binaries": {
+    "libfixed_module_lua.so": "bda3bb184d6472f17627b9b9118b130bb5d910edc54fc58be4effda930503132",
+    "libbusiness_lua.so": "1e250a76f2106081990a9116b72044bc7fac106473e493ad9da5ca29bf2c8a3d"
+  }
+}
