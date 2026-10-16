@@ -16,7 +16,7 @@
 #endif
 #define MODULES 128
 #define VISITED 256
-#define SOURCE_LIMIT 262144
+#define SOURCE_LIMIT 524288
 /* Source callback: exact allowlisted bytes. Date callback returns real local yyyyMMdd; formatting preserves the requested year width. */
 typedef int (*source_fn)(void*,const char*,size_t,unsigned char*,size_t,size_t*);
 typedef int (*date_fn)(void*,int64_t*,int32_t*,int32_t*);
@@ -47,10 +47,10 @@ static int include_fn(lua_State*L){
 static int import_fn(lua_State*L){loader*r=owner(L);char path[512];path_arg(L,path,0);int caller=r->current,target=load_root(L,path);if(target==caller||reachable(r,target,caller,0))return luaL_error(L,"import_cycle_rejected");module*m=&r->modules[caller];for(int i=0;i<m->count;i++)if(m->dependencies[i]==target)return 0;if(m->count>=MODULES)return luaL_error(L,"import_capacity");m->dependencies[m->count++]=target;return 0;}
 static int date_call(lua_State*L){
  loader*r=owner(L);if(lua_gettop(L)!=1)return luaL_error(L,"construction_date_format_unsupported");
- size_t n=0;const char*format=luaL_checklstring(L,1,&n);int full=n==6&&!memcmp(format,"%Y%m%d",6), seconds=n==2&&!memcmp(format,"%S",2), weekday=n==2&&!memcmp(format,"%w",2);
- if(!full&&!seconds&&!weekday&&(n!=6||memcmp(format,"%y%m%d",6)))return luaL_error(L,"construction_date_format_unsupported");
+ size_t n=0;const char*format=luaL_checklstring(L,1,&n);int full=n==6&&!memcmp(format,"%Y%m%d",6), seconds=n==2&&!memcmp(format,"%S",2), weekday=n==2&&!memcmp(format,"%w",2), month=n==2&&!memcmp(format,"%m",2), yearmonth=n==4&&!memcmp(format,"%Y%m",4);
+ if(!full&&!seconds&&!weekday&&!month&&!yearmonth&&(n!=6||memcmp(format,"%y%m%d",6)))return luaL_error(L,"construction_date_format_unsupported");
  int64_t value=0;int32_t second=0,weekDay=0;if(r->date(r->context,&value,&second,&weekDay)||value<10101||value>99991231||second<0||second>59||weekDay<0||weekDay>6)return luaL_error(L,"construction_date_failed");
- char b[9];int width=weekday?1:seconds?2:full?8:6;if(weekday)value=weekDay;else if(seconds)value=second;else if(!full)value%=1000000;
+ char b[9];int width=weekday?1:(seconds||month)?2:full?8:6;if(month)value=(value/100)%100;else if(yearmonth)value/=100;else if(weekday)value=weekDay;else if(seconds)value=second;else if(!full)value%=1000000;
  snprintf(b,sizeof b,"%0*lld",width,(long long)value);lua_pushlstring(L,b,(size_t)width);return 1;
 }
 /* cvttsd2si I32 result, including the original indefinite INT_MIN result. */
@@ -159,6 +159,17 @@ static int construction_task_call(lua_State*L){
     if(index>0)return luaL_error(L,"construction_explicit_player_requires_runtime_provider");
     return 0;
 }
+/* E5876C: optional explicit index, otherwise the actual module PlayerIndex.
+   An absent/nonpositive Player pushes exactly one nil, never a sex value. */
+static int construction_get_sex(lua_State*L){
+    loader*r=owner(L);
+    construction_player_binding*b=lua_touserdata(L,lua_upvalueindex(1));
+    if(!r->active||!b||!b->callback||b->callback(b->context,3))
+        return luaL_error(L,"initialization_without_player_context_closed");
+    int32_t index=construction_player_index(L,lua_gettop(L)>0?1:0);
+    if(index>0)return luaL_error(L,"construction_explicit_player_requires_runtime_provider");
+    lua_pushnil(L);return 1;
+}
 static int install_construction_player(lua_State*L){
     loader*r=owner(L);construction_player_binding*input=lua_touserdata(L,1);
     lua_getfield(L,LUA_REGISTRYINDEX,"construction_player_binding");
@@ -172,6 +183,8 @@ static int install_construction_player(lua_State*L){
         lua_pushstring(L,names[i]);lua_pushvalue(L,binding);lua_pushinteger(L,i+1);
         lua_pushcclosure(L,construction_task_call,2);lua_rawset(L,-3);
     }
+    lua_pushliteral(L,"GetSex");lua_pushvalue(L,binding);
+    lua_pushcclosure(L,construction_get_sex,1);lua_rawset(L,-3);
     return 0;
 }
 API int module_loader_enable_initialization_without_player(loader*r,construction_player_fn callback,void*context){

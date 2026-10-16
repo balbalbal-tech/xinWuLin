@@ -12,7 +12,7 @@ public sealed class New_InitializationWithoutPlayerContext : IDisposable
         lock(_gate)
         {
             ObjectDisposedException.ThrowIf(_closed,this);
-            if(operation is not (1 or 2))throw new NotSupportedException("construction_player_operation");
+            if(operation is not (1 or 2 or 3))throw new NotSupportedException("construction_player_operation");
         }
     }
     public void Dispose(){lock(_gate){_closed=true;}}
