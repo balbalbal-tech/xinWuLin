@@ -30,6 +30,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private sealed class Ticket(string account,long expires)
     {
         internal readonly string Account=account;
+        internal readonly Dictionary<uint,MobileLoginHistoryAdmission> MobileLoginHistories=[];
         internal readonly long Expires=expires;
         internal readonly object PublicationGate=new();
         internal bool Revoked;

@@ -489,6 +489,7 @@ public sealed partial class BusinessServer
                 runtime=registry.Prepare(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
                     peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,checked((int)p.Hp),checked((int)p.MaxHp),position.XQ16,position.YQ16));
             }
+            bool loginHistoryCommitted=false;
             try
             {
                 if(MobileMetricEnabled)
@@ -506,6 +507,7 @@ public sealed partial class BusinessServer
                     return state;
                 });
                 if(MobileMetricEnabled)BeforeMobilePlayerPublishForTest?.Invoke(registry,runtime);
+                if(MobileMetricEnabled) loginHistoryCommitted=CommitMobileLoginHistory(peer,scope,registry,runtime);
                 registry.Publish(runtime);
                 // Metric selection reserves the real root/Player/lease now, but
                 // joins the sampler only at Ready. Residual region activation
@@ -514,7 +516,7 @@ public sealed partial class BusinessServer
                 if(!MobileMetricEnabled&&!scope.Sampler.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
                 scope.Runtime=runtime;scope.Subject=subject;
             }
-            catch {try {RetireMobilePlayerConnection(scope);}finally {if(preparedRuntime is null)registry.Retire(runtime);}throw;}
+            catch {if(loginHistoryCommitted)peer.Close();try {RetireMobilePlayerConnection(scope);}finally {if(preparedRuntime is null)registry.Retire(runtime);}throw;}
         }
         peer.MobileWorld=scope;
         if(MobileMetricEnabled)scope.PreCheckerAdmission=InspectMobilePlayerPreCheckerAdmission(scope.Character);

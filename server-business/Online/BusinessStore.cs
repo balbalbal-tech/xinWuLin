@@ -20,6 +20,7 @@ internal sealed class LocalAccount
 internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:JsonRequired]string Account,[property:JsonRequired]string Name,[property:JsonRequired]string ProvenanceKind,[property:JsonRequired]string ProvenanceDescription,[property:JsonRequired]List<string> AuthorizedBusinessNpcs);
 internal sealed class OnlineState
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileLoginHistory>? MobileLoginHistories {get;set;}
     public Dictionary<uint,StoredMobileEquipmentPreview> MobileEquipmentPreviews {get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTest.StoredCombatTestWorld? CombatTestWorld { get; set; }
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
@@ -104,6 +105,7 @@ internal sealed partial class BusinessStore:IDisposable
     internal static int MetadataBytes(OnlineState s)=>JsonSerializer.SerializeToUtf8Bytes(new{s.Accounts,s.Characters,s.NextCharacterId},Json).Length;
     internal static void Validate(OnlineState s)
     {
+        ValidateMobileLoginHistories(s);
         if(s.Mode!=Mode||s.Version!=1||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
         NpcLearningService.Validate(s.Gameplay,true);
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
