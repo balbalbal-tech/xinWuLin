@@ -418,7 +418,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 {
                     if (obj.Body is HeroCreateBody heroBody)
                     {
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview, MovementEnabled || EnableOrdinaryCreature);
                         if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody);
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);

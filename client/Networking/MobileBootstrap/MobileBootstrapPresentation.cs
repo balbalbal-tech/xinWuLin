@@ -17,6 +17,10 @@ public sealed record MobileMapPresentation(Guid FacadeId, long ConnectionGenerat
 public sealed record MobileHeroPresentation(ObjGuid Guid, InstGuid InstanceGuid, Vector3f Position,
     uint CharPrototypeId, string Name, int Level, long Hp, long MaxHp, long Experience, bool IsDead)
 {
+    // NEW finite metric-owner projection. Null is outside this supported domain,
+    // not a claim that the original mobile client's signed zero values are unknown.
+    public long? Mp { get; init; }
+    public long? MaxMp { get; init; }
     public uint AppearanceId => 1011;
     public uint WireModelId => 0;
     public string Gender => "male";
@@ -59,6 +63,10 @@ public sealed record MobileBootstrapSnapshot
     public bool OwnerHpFixture { get; }
     public long? CurrentHp { get; }
     public long? CurrentMaxHp { get; }
+    public long? CurrentMp => Hero?.Mp;
+    public long? CurrentMaxMp => Hero?.MaxMp;
+    public double? CurrentMpRatio => CurrentMp is { } mp && CurrentMaxMp is > 0
+        ? (double)mp / CurrentMaxMp.Value : null;
     public double CurrentHpRatio => CurrentMaxHp is > 0 && CurrentHp is { } hp ? Math.Clamp((double)hp / CurrentMaxHp.Value, 0, 1) : 0;
     public MobileBootstrapSnapshot(MobileMapPresentation? map, bool entered, MobileHeroPresentation? hero,
         IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> npcs, MobileAttributeState? attributes = null,
@@ -115,7 +123,7 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false)
     {
         if (message.Guid != entered.HeroGuid || message.Guid.TypeId != 11 || message.Guid.Uid == 0 || message.Guid.ServerId != 0 ||
             message.Body is not HeroCreateBody body) throw Invalid("hero_identity");
@@ -146,7 +154,15 @@ public static class MobileBootstrapPresentation
         if(allowEquipment)_=new MobileEquipmentState(message.Guid,body);
         string name = BoundedName(player.Name);
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, body.Unit.CharPrototypeId,
-            name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead);
+            name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead)
+        {
+            // Actual wire slots, held by this82 creation. Do not fabricate a value
+            // for the old restricted0/0 bootstrap or consume unrelated84/85 updates.
+            Mp = allowMetricMp && body.Values64[6] is >= 1 and <= 1_000_000 &&
+                body.Values64[5] >= 0 && body.Values64[5] <= body.Values64[6] ? body.Values64[5] : null,
+            MaxMp = allowMetricMp && body.Values64[6] is >= 1 and <= 1_000_000 &&
+                body.Values64[5] >= 0 && body.Values64[5] <= body.Values64[6] ? body.Values64[6] : null
+        };
     }
 
     public static MobileNpcPresentation ProjectNpc(PlayerEnterMap entered, CreateObjectMessage message)

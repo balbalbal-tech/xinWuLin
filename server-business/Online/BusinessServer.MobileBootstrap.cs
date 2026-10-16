@@ -419,7 +419,7 @@ public sealed partial class BusinessServer
             }
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
-            SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
+            SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildOwnMobileHero(selected)),selected.Hero));
             if(MobileMovementEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             if(MobileTwoPlayersEnabled)PublishReadyRemotePlayers(peer,selected);
             // Creature discovery is exclusively an accepted source sample event.

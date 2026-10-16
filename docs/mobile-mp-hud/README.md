@@ -1,0 +1,9 @@
+# MP HUD from actual held82
+
+Original jian2Code28a9d045 Unit53/55 reads signed64 slots5/6 as MP/MaxMP. MainWindow.RefreshHPMP1234..1252 displays MP/MaxMP and divides when MaxMP>0; otherwise its known-value bar is full. This UI consumes the paired typed snapshot's nullable values/ratio; it does not infer availability from0/0.
+
+The existing retained MainWindow $myMpSlider and its child $mpLbl are reused. The finite mobile HUD places MP below HP and moves the existing experience label down; this layout adjustment is NEW. The original background shares a colored bar texture, so it is shown neutral/dark to avoid falsely indicating full MP while no value is known. No new images or resource files are introduced. Missing/currently unowned MP is shown as an em dash and no colored fill.
+
+43 retains the original Hero resource state until44 replaces the map scope, matching the existing HP display. Actual retirement/new-map/removed Hero snapshots must provide null MP through the paired presentation contract. No local timer predicts MP, no incremental update decoder is enabled here, and no consumption/recovery/low-MP combat warning is implemented.
+
+Candidate: one production GameUi.MobileBootstrap.cs, based on official d8e06cab blob a2b006d8427bffe23ef4109344d0862f160f5319. Depends on the paired actual owner→82 and MobileBootstrapSnapshot CurrentMp/CurrentMaxMp/CurrentMpRatio implementation. Validation: paired Host driver35032 passed36 checks. Actual Godot.NET.Sdk4.6.3 Debug driver15484 naturally exited0 with0 warnings/0 errors; all771 recorded source/project hashes remained unchanged. This is production compilation only, not a rendered HUD/headless scene pass. Prior driver37182 csc exited137; its cause was not established, and its logs remain separate. No source change occurred before the successful exclusive-SDK retry.

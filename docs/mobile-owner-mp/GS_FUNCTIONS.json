@@ -1,0 +1,80 @@
+[
+  {
+    "start": "0xe55564",
+    "endExclusive": "0xe5564b",
+    "bytes": 231,
+    "instructions": 58,
+    "sha256": "a73cbc412f5dcd4eb2c45bbf1ad9a6ddf67399df3b67c39a4e21804e00c5f2f9",
+    "calls": [
+      {
+        "address": "e55577",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e55595",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e555ba",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e555d1",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e555fa",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "e55611",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e5562f",
+        "instruction": "call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>"
+      },
+      {
+        "address": "e5563f",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xe5564b",
+    "endExclusive": "0xe5570e",
+    "bytes": 195,
+    "instructions": 49,
+    "sha256": "dbe71ac61b8fa224b76e6a43055e8eea7c4daeedd0f40d874d81648998704f7d",
+    "calls": [
+      {
+        "address": "e5565e",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e55695",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e556c9",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "e556f2",
+        "instruction": "call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>"
+      },
+      {
+        "address": "e55702",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0x4d483a",
+    "endExclusive": "0x4d4854",
+    "bytes": 26,
+    "instructions": 10,
+    "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+    "calls": []
+  }
+]
