@@ -12,7 +12,7 @@ public sealed partial class BusinessServer
         if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0)
             throw new InvalidOperationException("combat_rebuild_pending");
         var scope=peer.MobileWorld!;var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
-        if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted))throw new InvalidOperationException("combat_rebuild_target_capability");
+        if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("combat_rebuild_target_capability");
         var old=maps.Find(8,targetUid)??throw new InvalidOperationException("combat_rebuild_target_missing");
         var snap=old.Creature.Capture();
         long generation=PracticeCreation(old.CreationIdentity);
@@ -52,7 +52,7 @@ public sealed partial class BusinessServer
             .Select(p=>(Peer:p,Scope:p.MobileWorld!,Entries:p.MobileWorld!.OrdinaryEntries.ToArray())).ToArray();
         foreach(var r in replacements)
         {
-            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!r.Peer.CombatPracticeAccepted||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,old.Subject.SourceNpcId,r.Peer.CombatDensityAccepted))
+            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!r.Peer.CombatPracticeAccepted||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,old.Subject.SourceNpcId,r.Peer.CombatDensityAccepted,r.Peer.CombatFieldAccepted))
                 throw new InvalidOperationException("combat_rebuild_observer_scope");
             if(r.Scope.Ready&&!r.Peer.IsClosing&&(r.Scope.PlayerConnection is not{} lease||
                 !TryValidateMobilePlayerSender(lease,out var current)||!ReferenceEquals(current,r.Peer)))

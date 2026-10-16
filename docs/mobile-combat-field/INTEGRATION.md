@@ -1,0 +1,7 @@
+# Field29 integration
+
+This independently gated batch follows the GS36 second-skill batch without coupling Field to Second. It combines the exact29 source selection, Host accepted capability and per-peer scopes, persisted exact-target admission, original wire consumers, field UI/launch options and a two-peer actual TCP fixture. Original duplicate28741 is explicitly omitted; coordinates and source headings are preserved.
+
+36482 naturally exited0, Debug0/0, FINALPASS107. All C#/project input hashes are recorded in BUILD_INPUTS_FIRST. The actual test receives all29 known targets, verifies their source positions/type/model/HP and absence of28741, keeps a legacy density peer at three targets, kills28735 naturally, observes original540-frame delay state and automatic83-before-new82 replacement, and attacks the new creation. Other28 target health/creation values remain unchanged. The657 accepted-frame difference is an observation. No injected HP, random seed, fake skill receipt or widened queue capacity is used.
+
+Launcher production-function checks session8466 naturally exited0 with99 checks. Godot47439 naturally exited0, Debug0/0,802 unchanged source/project inputs and44 static checks; its leaf BUILD_RESULT records the exact dependency hashes. No original assets are duplicated. No arbitrary UID range, new coordinate, original AI restoration, slow-reader stress or Windows visual acceptance is claimed.

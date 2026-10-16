@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -81,7 +81,8 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField) { return }
+    if ($MobileCombatField -and -not $MobileCombatDensity) { throw 'MobileCombatField requires MobileCombatDensity=true.' }
     if ($MobileCombatSecond -and -not $MobileCombatPractice) { throw 'MobileCombatSecond requires MobileCombatPractice=true.' }
     if ($MobileCombatDensity -and -not $MobileCombatPractice) { throw 'MobileCombatDensity requires MobileCombatPractice=true.' }
     if ($MobileCombatPractice -and (-not $MobileManualLevelUp -or -not $MobileStarter261)) { throw 'MobileCombatPractice requires MobileManualLevelUp=true and MobileStarter261=true.' }
@@ -105,6 +106,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatPractice) { $result += @('--mobile-combat-practice', 'true') }
     if ($MobileCombatDensity) { $result += @('--mobile-combat-density', 'true') }
     if ($MobileCombatSecond) { $result += @('--mobile-combat-second', 'true') }
+    if ($MobileCombatField) { $result += @('--mobile-combat-field', 'true') }
     return $result
 }
 
@@ -313,7 +315,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -322,6 +324,7 @@ try {
         }
     }
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    if ($MobileCombatField) { Write-Host 'NEW fixed practice field enabled: 29 source placements with explicit bounded practice ownership; both peers must accept field capability. No additional skill is granted.' -ForegroundColor Yellow }
     if ($MobileCombatSecond) { Write-Host 'NEW second practice lesson enabled: explicit teacher learning grants GS36L1 after actual GS35 practice ownership; shared Gas/RNG and no refill. Both peers must accept the capability.' -ForegroundColor Yellow }
     if ($MobileCombatPractice) {
         Write-Host 'NEW finite combat practice enabled: actual level2 plus explicit practice learning grants GS35; independent Gas10. Both peers must accept the capability. No original level12 or task273 acquisition is claimed.' -ForegroundColor Yellow

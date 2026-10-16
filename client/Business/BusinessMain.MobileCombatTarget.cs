@@ -18,7 +18,7 @@ public partial class BusinessMain
     private static bool MobileCombatPracticeTarget(MobileBootstrapClient owner, New_OrdinaryRenderScope scope,
         New_OrdinaryObject entry) => ReferenceEquals(owner.OrdinaryScope, scope) && scope.Current(entry) &&
         entry.Guid == ObjGuid.Create(entry.Guid.Uid, 10) && scope.AllowsCreature(entry.Guid) &&
-        MobileOrdinaryDefinitions.IsCombatPracticeTarget(scope.Instance.MapId, entry.Guid.Uid, owner.EnableCombatDensity) &&
+        MobileOrdinaryDefinitions.IsCombatPracticeTarget(scope.Instance.MapId, entry.Guid.Uid, owner.EnableCombatDensity, owner.EnableCombatField) &&
         scope.Project(entry).Asset == OrdinaryAssetContract.Creature1183;
 
     private bool MobileCombatTargetCurrent(MobileCombatSelection selected) => MobileCombatOwnerCurrent(selected.Owner) &&

@@ -120,12 +120,12 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
             ?? throw new InvalidDataException("ordinary_creature_template_missing");
         ValidateTemplate(value); return value;
     }
-    internal static Template SelectCombatSpawn(Template verified,uint spawnId,bool includeCombatDensity)
+    internal static Template SelectCombatSpawn(Template verified,uint spawnId,bool includeCombatDensity,bool includeCombatField=false)
     {
         ValidateTemplate(verified);
-        if(verified.PrototypeId!=1183||verified.SpawnId!=28732||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,spawnId,includeCombatDensity))
+        if(verified.PrototypeId!=1183||verified.SpawnId!=28732||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,spawnId,includeCombatDensity,includeCombatField))
             throw new InvalidDataException("combat_spawn_template_domain");
-        var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:includeCombatDensity).Single(x=>x.SpawnId==spawnId);
+        var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:includeCombatDensity,includeCombatField:includeCombatField).Single(x=>x.SpawnId==spawnId);
         var result=verified with{SpawnId=d.SpawnId,X=d.X,Y=d.Y,Z=d.Z,SourceHeadingDegrees=d.HeadingDegrees};
         ValidateTemplate(result);return result;
     }
@@ -149,7 +149,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         }
         if(v.PrototypeId==1183)
         {
-            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:true).Single(x=>x.SpawnId==v.SpawnId);
+            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:true,includeCombatField:true).Single(x=>x.SpawnId==v.SpawnId);
             if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
                 v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
                 v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=9||v.Race!=2||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||

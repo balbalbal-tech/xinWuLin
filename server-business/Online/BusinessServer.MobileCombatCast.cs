@@ -27,7 +27,7 @@ public sealed partial class BusinessServer
     private MobileOrdinaryMapEntry PracticeTarget(Peer peer,double range,uint targetUid)
     {
         if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
-        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_target_not_enabled");
+        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("mobile_practice_target_not_enabled");
         var scope=peer.MobileWorld!;var entry=_mobileOrdinaryMaps?.FindSource(targetUid)??throw new InvalidOperationException("mobile_practice_target_missing");
         var npc=entry.Creature.Capture();
         if(!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(targetUid,entry.CreationIdentity)||entry.Instance!=scope.Instance||
@@ -48,7 +48,7 @@ public sealed partial class BusinessServer
         {
             var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
             int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
-            if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
+            if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
             var entry=PracticeTarget(peer,PlayableSkillRegistry.Row(rootSkill,1).UseRange/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||

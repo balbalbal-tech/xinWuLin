@@ -26,7 +26,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal AvatarNpcPoolState(object gate,int capacity)
         {
             this.gate=gate??throw new ArgumentNullException(nameof(gate));
-            if(capacity is <1 or >9)throw new ArgumentOutOfRangeException(nameof(capacity));
+            if(capacity is <1 or >35)throw new ArgumentOutOfRangeException(nameof(capacity));
             members=new AvatarNpcReservation?[checked(capacity+1)];
         }
         internal AvatarNpcReservation Acquire(NewMobileRuntimeRegistry registry,int? preferredIndex=null)

@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false);
 
 public sealed partial class BusinessServer
 {
@@ -126,6 +126,7 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableCombatField&&!mobile.EnableCombatDensity)throw new ArgumentException("mobile_combat_field_requires_density");
         if(mobile.EnableCombatSecond&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_second_requires_practice");
         if(mobile.EnableCombatDensity&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_density_requires_practice");
         if(mobile.EnableCombatPractice&&(!mobile.EnableManualLevelUp||!mobile.EnableStarter261))throw new ArgumentException("mobile_combat_practice_requires_growth");
@@ -189,7 +190,7 @@ public sealed partial class BusinessServer
             int capacity=MobileTwoPlayersEnabled?2:1;
             if(MobileBoundedPortalLifetimeEnabled)
             {
-                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:MobileOrdinaryDefinitions.ForMap(25,true,true).Count+MobileOrdinaryDefinitions.ForMap(8,true,true,MobileCombatPracticeEnabled,MobileCombatDensityEnabled).Count);
+                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:MobileOrdinaryDefinitions.ForMap(25,true,true).Count+MobileOrdinaryDefinitions.ForMap(8,true,true,MobileCombatPracticeEnabled,MobileCombatDensityEnabled,MobileCombatFieldEnabled).Count);
                 Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
             }
             foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool is{} pool
@@ -238,13 +239,13 @@ public sealed partial class BusinessServer
                     {
                         if(!MobileBoundedPortalLifetimeEnabled)throw new InvalidOperationException("combat_npc_requires_bounded_owner");
                         var combat=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.CombatTemplateFile),8,28732);
-                        foreach(var definition in MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatDensityEnabled).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,MobileCombatDensityEnabled)))
+                        foreach(var definition in MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatDensityEnabled,MobileCombatFieldEnabled).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,MobileCombatDensityEnabled,MobileCombatFieldEnabled)))
                         {
-                            var selected=New_CanonicalCreatureState.SelectCombatSpawn(combat,definition.SpawnId,MobileCombatDensityEnabled);
+                            var selected=New_CanonicalCreatureState.SelectCombatSpawn(combat,definition.SpawnId,MobileCombatDensityEnabled,MobileCombatFieldEnabled);
                             entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World));
                         }
                     }
-                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled,includeCombatDensity:MobileCombatDensityEnabled);
+                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled,includeCombatDensity:MobileCombatDensityEnabled,includeCombatField:MobileCombatFieldEnabled);
                 }
                 catch {foreach(var entry in entries)entry.Dispose();throw;}
                 var east=_mobileOrdinaryMaps.Find(25)!;
@@ -503,7 +504,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true)||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true,true)||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted,peer.CombatFieldAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
         if(MobileRuntimeEnabled)
         {
             var registry=registryForScope??throw new InvalidOperationException("mobile_registry_missing");

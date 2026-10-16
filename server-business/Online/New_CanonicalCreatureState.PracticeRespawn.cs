@@ -5,7 +5,7 @@ internal sealed partial class New_CanonicalCreatureState
     internal sealed record PracticeRespawnDue(New_CanonicalCreatureState Owner,object Creation,object Root,uint Frame,int Deadline);
     internal PracticeRespawnDue? CapturePracticeRespawnDue()
     {
-        if(!live||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true)||configuration.PrototypeId!=1183)return null;
+        if(!live||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true,true)||configuration.PrototypeId!=1183)return null;
         var due=runtime.CapturePracticeRespawnDue();
         return due is null?null:new(this,creation,due.RootLifetime,due.Frame,due.Deadline);
     }

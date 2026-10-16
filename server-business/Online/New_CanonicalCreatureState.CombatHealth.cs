@@ -25,7 +25,7 @@ internal sealed partial class New_CanonicalCreatureState
     internal CombatHealthLease PrepareCombatHealth(object expectedCreation,long expectedRevision)
     {
         var current=Capture();
-        if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true)||configuration.PrototypeId!=1183||instance!=InstGuid.Create(1,8,1)||
+        if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true,true)||configuration.PrototypeId!=1183||instance!=InstGuid.Create(1,8,1)||
             !live||current.IsDead||current.ResourceState.Hp<=0||current.ResourceState.MaxHp!=144||
             !ReferenceEquals(expectedCreation,creation)||expectedRevision!=revision)
             throw new InvalidOperationException("combat_target_health_admission");
