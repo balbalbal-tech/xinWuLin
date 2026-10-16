@@ -1,0 +1,322 @@
+[
+  {
+    "start": "0xe2e02e",
+    "endExclusive": "0xe2e0b5",
+    "bytes": 135,
+    "instructions": 39,
+    "sha256": "1b126c77434365053e26c5e03da8bb5c71c7c991816d99423732735d0e7d8126",
+    "calls": [
+      {
+        "address": "e2e041",
+        "instruction": "call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>"
+      },
+      {
+        "address": "e2e062",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e2e07d",
+        "instruction": "call   c40514 <_ZN9KEventMgrD1Ev@@Base+0x9c0>"
+      },
+      {
+        "address": "e2e096",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      },
+      {
+        "address": "e2e0a9",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xe2e0b5",
+    "endExclusive": "0xe2e0eb",
+    "bytes": 54,
+    "instructions": 15,
+    "sha256": "1412b104ec010fec87737b83e887bf8057aa62eb7666e09ca345318cc7416502",
+    "calls": [
+      {
+        "address": "e2e0cb",
+        "instruction": "call   c40568 <_ZN9KEventMgrD1Ev@@Base+0xa14>"
+      },
+      {
+        "address": "e2e0df",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xc40514",
+    "endExclusive": "0xc40568",
+    "bytes": 84,
+    "instructions": 28,
+    "sha256": "991b6ec13dceb1541e0b70ae118bf545515382da8f6ad9ce149ac026525eb40e",
+    "calls": []
+  },
+  {
+    "start": "0xc40568",
+    "endExclusive": "0xc40579",
+    "bytes": 17,
+    "instructions": 7,
+    "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+    "calls": []
+  },
+  {
+    "start": "0xc3fb28",
+    "endExclusive": "0xc3fb53",
+    "bytes": 43,
+    "instructions": 11,
+    "sha256": "087d04e10597c3abe514b125d64521f3310c444b7dd7596c189f12c2168ed6b2",
+    "calls": []
+  },
+  {
+    "start": "0xc3fb6e",
+    "endExclusive": "0xc3ffda",
+    "bytes": 1132,
+    "instructions": 305,
+    "sha256": "3ef0a260bad83e096c4362fa1c3a9cac2f3767185faa2e53c83d51b048458261",
+    "calls": [
+      {
+        "address": "c3fb9d",
+        "instruction": "call   4baafe <Decrypt@@Base+0xd32f>"
+      },
+      {
+        "address": "c3fba9",
+        "instruction": "call   c3ffda <_ZN9KEventMgrD1Ev@@Base+0x486>"
+      },
+      {
+        "address": "c3fbbf",
+        "instruction": "call   f5a0d4 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x120>"
+      },
+      {
+        "address": "c3fbd1",
+        "instruction": "call   4baace <Decrypt@@Base+0xd2ff>"
+      },
+      {
+        "address": "c3fbdd",
+        "instruction": "call   4bab2e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x1a>"
+      },
+      {
+        "address": "c3fbf4",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fc06",
+        "instruction": "call   rdx"
+      },
+      {
+        "address": "c3fc35",
+        "instruction": "call   1355000 <_Znam@@Base>"
+      },
+      {
+        "address": "c3fc67",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fcb9",
+        "instruction": "call   r9"
+      },
+      {
+        "address": "c3fcc3",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fd16",
+        "instruction": "call   r9"
+      },
+      {
+        "address": "c3fd20",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fd7b",
+        "instruction": "call   r10"
+      },
+      {
+        "address": "c3fd85",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fde0",
+        "instruction": "call   r10"
+      },
+      {
+        "address": "c3fdea",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fe45",
+        "instruction": "call   r10"
+      },
+      {
+        "address": "c3fe4f",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3fea5",
+        "instruction": "call   r9"
+      },
+      {
+        "address": "c3feaf",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3ff05",
+        "instruction": "call   r9"
+      },
+      {
+        "address": "c3ff0f",
+        "instruction": "call   4bab46 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x32>"
+      },
+      {
+        "address": "c3ff6d",
+        "instruction": "call   r10"
+      },
+      {
+        "address": "c3ffab",
+        "instruction": "call   4bab14 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base>"
+      },
+      {
+        "address": "c3ffc7",
+        "instruction": "call   4bab14 <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base>"
+      },
+      {
+        "address": "c3ffd5",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0xc3ffda",
+    "endExclusive": "0xc40025",
+    "bytes": 75,
+    "instructions": 22,
+    "sha256": "9dd0905b2f09a66166c2545ad9cf2f9dd7709399465be01dd326065693738088",
+    "calls": [
+      {
+        "address": "c40008",
+        "instruction": "call   13543c0 <_ZdaPv@@Base>"
+      }
+    ]
+  },
+  {
+    "start": "0xe2df28",
+    "endExclusive": "0xe2dfab",
+    "bytes": 131,
+    "instructions": 38,
+    "sha256": "f1d5022444c4df05ef30ea9f52f92db3aae7cb9c6e24175bf32d176d7f3912b3",
+    "calls": [
+      {
+        "address": "e2df3b",
+        "instruction": "call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>"
+      },
+      {
+        "address": "e2df5c",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e2df77",
+        "instruction": "call   c40464 <_ZN9KEventMgrD1Ev@@Base+0x910>"
+      },
+      {
+        "address": "e2df8c",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e2df9f",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xe2dfab",
+    "endExclusive": "0xe2e02e",
+    "bytes": 131,
+    "instructions": 38,
+    "sha256": "b1d39a27ce38dd4ae6b7ed3131b1162686d7e79b93bd3dce67a57d86534b8aa5",
+    "calls": [
+      {
+        "address": "e2dfbe",
+        "instruction": "call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>"
+      },
+      {
+        "address": "e2dfdf",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e2dffa",
+        "instruction": "call   c404bc <_ZN9KEventMgrD1Ev@@Base+0x968>"
+      },
+      {
+        "address": "e2e00f",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e2e022",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xc40464",
+    "endExclusive": "0xc404bb",
+    "bytes": 87,
+    "instructions": 28,
+    "sha256": "de2f3a313907e25942c0bf0fb4d4a32f8b154e64d6a9852188dd74bd616bbc21",
+    "calls": []
+  },
+  {
+    "start": "0xc404bc",
+    "endExclusive": "0xc40513",
+    "bytes": 87,
+    "instructions": 28,
+    "sha256": "db22846f042b14b8afaa6ca06e6f74bbb5a7a52ac74c263e4aa7e32ea67ef4f7",
+    "calls": []
+  },
+  {
+    "start": "0xc40026",
+    "endExclusive": "0xc401d4",
+    "bytes": 430,
+    "instructions": 118,
+    "sha256": "3e781acae86fce67717c5b3c2663ed10852b864c769410a4b01b31e610b0e81e",
+    "calls": [
+      {
+        "address": "c4010c",
+        "instruction": "call   f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>"
+      },
+      {
+        "address": "c401ac",
+        "instruction": "call   7edc15 <_ZN17KPlayerTaskConfigD1Ev@@Base+0x6e7b>"
+      }
+    ]
+  },
+  {
+    "start": "0xc401d4",
+    "endExclusive": "0xc40463",
+    "bytes": 655,
+    "instructions": 174,
+    "sha256": "44837878164a0c9aa4a3a8fc795c49ed5715b3ee1caa1027cb3e93ebc25605d6",
+    "calls": [
+      {
+        "address": "c402cd",
+        "instruction": "call   f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>"
+      },
+      {
+        "address": "c402e4",
+        "instruction": "call   6f641c <_ZN11KSortScriptD1Ev@@Base+0xb30>"
+      },
+      {
+        "address": "c4035b",
+        "instruction": "call   4d49b8 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1593e>"
+      },
+      {
+        "address": "c403c0",
+        "instruction": "call   4b223a <Decrypt@@Base+0x4a6b>"
+      },
+      {
+        "address": "c40437",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      }
+    ]
+  }
+]
