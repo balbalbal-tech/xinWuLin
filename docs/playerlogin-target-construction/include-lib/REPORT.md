@@ -1,0 +1,13 @@
+# IncludeLib finite original startup domain
+
+Actual login run64280 reaches battles/battlehead.lua1: IncludeLib("FILESYS"). The composed literal source closure contains only this call and battles/butcher/head.lua7 IncludeLib("SETTING"); both were scanned across all existing data/player-events Lua sources. LITERAL_CALLS.json records them.
+
+Original fixed GS ELF SHA ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf, never executed. Registration string at154BB47 points to8A3791. The complete FDE8A3791..8A3967 checks no argument/null/empty string then looks up the exact name in Lua_mapFuncLib. A miss returns zero Lua results. A hit with nonnull registered record calls8A984E, which installs its real function array, then returns zero Lua results. Therefore zero results does not itself imply successful library installation.
+
+The actual startup4B0A5D calls8A35C3..8A35E0. That function only changes an initialized flag from0 to1 and contains no registration call. The static map constructor8A9795→8A98D2→8A9B0E→8A9E18 initializes the std::map tree empty. Shutdown4B11CD→8A3514 enumerates/deletes registered records and clears the map.
+
+A complete .text RIP-reference screen of the map GOT slot1E8B868 found only initialization/destruction, IncludeLib lookup, and one insertion implementation8A35E0..8A3791. That insertion implementation has no direct call in .text and no exact pointer-sized address in this ELF. FILESYS (case insensitive) does not occur in original ELF bytes; the exact uppercase SETTING library name also does not occur. This supports a bounded original default-startup empty-map domain. It is not a proof of absence of arbitrary external aliases/dynamic-library modification.
+
+Current reconstructed loader installs Lua base/table/string/math explicitly, plus separately owned finite INI/TabFile and other APIs. Those are not the original Lua_mapFuncLib entries and cannot be represented as successful FILESYS/SETTING installs. No filesystem or settings access should be granted through the missing-map branch.
+
+Implemented bounded capability, consumed by final 66333: explicit default-startup registry capability with actual empty registry and exact original miss behavior for the two known callers; unsupported registrations/profile expansion must reject until their real entries are recovered. Do not replace IncludeLib globally with an unconditional success/no-op callback or say either library is installed. Preserve zero return arity and no added globals. The original ELF was not executed. Final 66333 executed the reconstructed bounded bridge and completed the original Lua root construction.
