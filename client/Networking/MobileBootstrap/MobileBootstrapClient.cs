@@ -194,6 +194,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
+                if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
                 if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet, receivedAt); continue; }
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
