@@ -1,0 +1,13 @@
+# Original finite bit-task write
+
+This leaf executes the already-loaded original baseHandler bt_SetBitTask(2,0|1). It does not enable a whole login or new-day event. The original helper reads task3123, preserves other bits, and calls SetTask with access11. Original E3B60B fixes needSync=1 and returns zero Lua values. TaskIdStatus blob c9d93bd498498e5870c5fec3647bc56a99939987 establishes key3123/access11/clientModify0.
+
+The Host supplies its actual Player lease, backing/store, recovered setter, mission mapping, same initialized event center, and negotiated NEW2800 sink. Chat2012 and unrelated Lua services are unchanged. Positive task-change watches remain unsupported; the actual fresh zero-watch branch must be taken before source notification. Same-value writes still notify.
+
+The managed borrow is internal and synchronous. It binds exact module2, exact caller lease, read old value, requested value and active SetTask callback. Only that token permits the same-center nested zero-watch operation; idle public entry remains guarded. The active module is inspected before and after execution, other modules and the center remain checked. The phase host must also be alive, including same-value writes.
+
+Native temporarily borrows PlayerIndex/GetTask/SetTask/SafeSetBit/floor/mod, calls the original helper, then restores globals, stack, hook and active state. Callback exceptions become a status before Lua raises an error. Managed retirement occurs only after native unwind; committed task writes are not rolled back. Active disposal, foreign lease, missing source callback and retired owners reject.
+
+New native exports are isolate_init_player_bit_write_abi and isolate_init_write_player_bit. Managed ABI checking precedes any callback authority. Windows source audit is recorded separately; no Windows runtime result is claimed. The official Windows builder compiles the enclosing C file and its includes, and its managed-import-derived probe checks both new symbols. Its existing report does not recursively hash includes; exact integrated BUILD_INPUTS supplies that evidence.
+
+Combined driver99725 ended naturally with exit0: real Host original-Lua TCP25, same-scope contract13 and old-DLL2 checks passed; both Debug projects had zero warnings/errors. The unchanged native afterimages had passed strict compilation with zero diagnostics in driver19946. The separate contract fixture covers actual original owners, callback failure/unwind, active Dispose refusal, private nested-gate misuse and old-DLL rejection. Successful gameplay delivery belongs to the combined real TCP fixture, not these deliberate refusal cases.

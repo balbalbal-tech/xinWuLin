@@ -1,0 +1,27 @@
+PASS exact online INI shared cache load/unload references
+PASS real TCP connect 位任务甲
+PASS actual negotiated registration 位任务甲
+PASS durable actual character 位任务甲
+PASS actual selection 位任务甲
+PASS real TCP connect 位任务乙
+PASS actual negotiated registration 位任务乙
+PASS durable actual character 位任务乙
+PASS actual selection 位任务乙
+PASS actual first Ready45
+PASS actual second Ready45
+PASS original GetTask sees actual fresh-constructor zero policy
+PASS same original Lua reader and Player backing see committed write
+PASS actual saved task3123 passes complete persistent schema
+PASS adjacent unadmitted task remains rejected by full dictionary validation
+PASS bit task still restricted to signed32 persistent values
+PASS legacy task initialization remains unsupported
+PASS other actual online Player receives no task notification
+PASS same original bit assignment still sends source needSync1
+PASS same VM original reader remains usable after writes
+PASS unsupported bit rejected before actual write
+PASS unnegotiated peer rejected before original Lua write
+PASS unnegotiated original task store unchanged
+PASS actual logout retires Player
+PASS retired real Player lease cannot invoke original Lua write
+PASS retired client loses received-value cache
+FINALPASS 25 actual original same-VM bt_SetBitTask/Host setter/TCP checks

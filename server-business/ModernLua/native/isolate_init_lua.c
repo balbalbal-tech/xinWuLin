@@ -240,3 +240,5 @@ static int inspect_phase3(lua_State *L){
 #include "isolate_original_initialization.inc"
 
 #include "isolate_original_newday.inc"
+
+#include "isolate_player_bit_write.inc"

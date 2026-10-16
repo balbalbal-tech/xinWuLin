@@ -1,0 +1,22 @@
+{
+  "commit": "88511ec1681214d5dd38f1602bb58725376e726a",
+  "files": [
+    {
+      "path": "tools/modern_lua_business/build_native_windows.py",
+      "gitOid": "4fbbee81a2a28a31f34b33e03b468f53c6b73f2e",
+      "sha256": "08158ddac59334e71805a09af0e00ddc11ca638303886f2011e5fad1f1e58c65"
+    },
+    {
+      "path": "tools/modern_lua_business/probe_native.py",
+      "gitOid": "80cb31922f885c2887f9fd7049fd0beb99e4535d",
+      "sha256": "90ef917ca6f59a50711ed4c4dbbc4b3da966b7a6ab6f6ac714b0aaa3117caaa9"
+    }
+  ],
+  "compiledOnWindows": false,
+  "findings": [
+    "build_native_windows compiles isolate_init_lua.c; C preprocessor includes new leaf; EXPORT is __declspec(dllexport) on Windows",
+    "probe_native derives isolate_init imports from managed EntryPoint and require-optional checks both new exports",
+    "pure _abi value is checked by managed code before borrow; Python probe only calls *_api_version functions",
+    "existing build.json hashes top-level bridge C files, not recursive include closure; joint test BUILD_INPUTS must record inc bytes"
+  ]
+}

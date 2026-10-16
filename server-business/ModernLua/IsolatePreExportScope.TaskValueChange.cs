@@ -15,12 +15,16 @@ public sealed partial class IsolatePreExportScope
 
     internal TaskValueChangeFilteredReceipt DispatchTaskValueChangeZeroWatch(string format,string name,
         int key,int oldValue,int requested)
+        =>DispatchTaskValueChangeZeroWatch(format,name,key,oldValue,requested,null);
+
+    private TaskValueChangeFilteredReceipt DispatchTaskValueChangeZeroWatch(string format,string name,
+        int key,int oldValue,int requested,PlayerBitWriteBorrow? bitWrite)
     {
         lock(_gate)
         {
             ObjectDisposedException.ThrowIf(_disposed,this);
             if(!_originalInitializationQualified||!_completed||!_oldSysCompleted||_phaseFaulted||
-               _originalInitializing||_current!=null||_importing||_exporting||_completing||_oldSysCompleting||
+               _originalInitializing||(_current!=null&&(bitWrite==null||!ReferenceEquals(bitWrite,_playerBitWriteBorrow)||!ReferenceEquals(_current,bitWrite.Target)||!bitWrite.Writing))||_importing||_exporting||_completing||_oldSysCompleting||
                _diagnosticRunning||_calendarAdvancing||_newdayFiring||_newdayLifecycle)
                 throw new InvalidOperationException("taskvalue_change_incomplete_or_busy_scope");
             if(format!="sddd"||name!="event_player_taskvalue_change")
@@ -30,6 +34,9 @@ public sealed partial class IsolatePreExportScope
             _=_phase3Host.LastUpdate;
             foreach(Module module in _modules)
             {
+                // This exact active module was validated before the original Lua call,
+                // and is checked again after unwind. Never reenter its Lua VM here.
+                if(bitWrite!=null&&ReferenceEquals(module,bitWrite.Target))continue;
                 Check(module,Native.Inspect(module.Handle,out int count,out _));
                 if(count!=module.WatchCount)throw new InvalidOperationException("taskvalue_change_module_watch_identity");
             }

@@ -1,0 +1,15 @@
+PASS exact online INI shared cache load/unload references
+PASS foreign bit rejected before callbacks
+PASS invalid Player rejected before callbacks
+PASS entry domain refusal keeps original owner live
+PASS disposed actual phase host blocks even same-value path
+PASS phase lifetime refusal precedes source callback
+PASS real GetTask provider failure unwinds original function
+PASS active original Lua borrow forbids Dispose
+PASS read callback failure retires scope only after native unwind
+PASS real SetTask callback failure after original bit calculation
+PASS original access11 and preserved bits; idle/foreign nested calls stay denied
+PASS SetTask callback failure retires scope after unwind
+PASS changed original helper cannot claim success from missing event callback
+PASS missing real event proof permanently retires scope
+FINALPASS 13 original function lifecycle/argument contract checks; no synthetic callback claims task-store success

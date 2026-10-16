@@ -1,0 +1,46 @@
+{
+  "driver": 99725,
+  "exit": 0,
+  "host_original_lua_tcp": 25,
+  "scope_contract": 13,
+  "old_native_abi_rejection": 2,
+  "debug_warnings": 0,
+  "debug_errors": 0,
+  "native": "19946 strict -Wall -Wextra -Werror, 0 diagnostics; unchanged for99725",
+  "artifacts": [
+    {
+      "path": "source/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "e1370f57f45cabee81f6467cf1bf206a9aa22445bc842fb2703426b90c8cee46",
+      "modified_utc": "2026-10-16T12:56:55.314632+00:00"
+    },
+    {
+      "path": "source/server-business/ModernLua/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll",
+      "sha256": "cd906c1293596ffdc5f0ef1bcbd588b41c869cd1f9795465f5c3d2ef0f98505f",
+      "modified_utc": "2026-10-16T12:53:12.900306+00:00"
+    },
+    {
+      "path": "source/tests/MobileBitTaskWrite/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "8f1605c8179abef9c7254ad478ec423126d72af61a3bc01eefdca0f4bfba50e5",
+      "modified_utc": "2026-10-16T12:57:50.520203+00:00"
+    },
+    {
+      "path": "source/tests/PlayerBitWriteContract/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "e42f19bf70ac427c3dc51dcbb078bf40233bcd0ae14b4d1d5dbf3b1fe94ff736",
+      "modified_utc": "2026-10-16T12:57:56.076360+00:00"
+    },
+    {
+      "path": "native-bin/libbusiness_lua.so",
+      "sha256": "ffaf7404f585b925ed352c84f5c75e3d9b61652de311934577f4e6f94f32bf7d",
+      "modified_utc": "2026-10-16T12:52:59.335522+00:00"
+    },
+    {
+      "path": "native-bin/libfixed_module_lua.so",
+      "sha256": "49c504fd0139fcb5b9df3781271cf8107280baa6ba8472eaeea1b300e8159ddd",
+      "modified_utc": "2026-10-16T12:52:59.773084+00:00"
+    }
+  ],
+  "earlier_attempts": {
+    "19946": "source reached durable3123, complete schema lacked key; rejected before committed write",
+    "51733": "real3123 notification received; fixture attempted direct task read outside Host gate and correctly failed; fixed fixture only"
+  }
+}
