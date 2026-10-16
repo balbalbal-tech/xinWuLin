@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -117,6 +117,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatMedicine=enableCombatMedicine;
         if(enableCombatWander&&!enableCombatPractice)throw new ArgumentException("mobile_combat_wander_profile_conflict");
         EnableCombatWander=enableCombatWander;
+        if(enableCombatMedicineShortcut&&!enableCombatMedicine)throw new ArgumentException("mobile_medicine_shortcut_profile_conflict");
+        EnableCombatMedicineShortcut=enableCombatMedicineShortcut;
         if(enableCombatField&&!enableCombatDensity)throw new ArgumentException("mobile_combat_field_profile_conflict");
         EnableCombatField=enableCombatField;
         if(enableCombatRetaliation&&!enableCombatPractice)throw new ArgumentException("mobile_combat_retaliation_profile_conflict");
@@ -175,6 +177,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareCombatPracticeAuthentication(opcode,value);
         value = PrepareMedicineAuthentication(opcode,value);
         value = PrepareWanderAuthentication(opcode,value);
+        value = PrepareMedicineShortcutAuthentication(opcode,value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -206,7 +209,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
         // Business/phase deadlines remain their independent NEW UX policy.
         // Keepalive below uses complete-packet receive time, not UI Pump delay.
-        TickStarter261(); TickCombatPractice(); TickMedicine();
+        TickStarter261(); TickCombatPractice(); TickMedicine(); TickMedicineShortcut();
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
@@ -304,6 +307,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if(auth.CombatMedicineShortcutAccepted!=EnableCombatMedicineShortcut)throw new InvalidDataException("mobile_medicine_shortcut_not_accepted");
+                    _medicineShortcutAccepted=auth.CombatMedicineShortcutAccepted;
                     if(auth.CombatWanderAccepted!=EnableCombatWander)throw new InvalidDataException("mobile_combat_wander_not_accepted");
                     _combatWanderAccepted=auth.CombatWanderAccepted;
                     if(auth.CombatMedicineAccepted!=EnableCombatMedicine)throw new InvalidDataException("mobile_medicine_capability_not_accepted");
@@ -396,6 +401,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private void HandleWorld(MobilePacket packet)
     {
         if(EnableCombatPractice&&packet.Opcode is 188 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
+        if(TryReceiveMedicineShortcutWorld(packet))return;
         if(TryReceiveWanderWorld(packet))return;
         if(TryReceiveMedicineWorld(packet))return;
         if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
@@ -573,7 +579,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 relocateScope.ApplyRelocate(relocateGuid, relocatePosition, relocateDirection);
                 return;
             case 171 or 172 when EnableOrdinaryCreature:
-                if(ReceiveHeroLife(packet)){if(packet.Opcode==171)InvalidateMedicineSession();return;}
+                if(ReceiveHeroLife(packet)){if(packet.Opcode==171){InvalidateMedicineSession();RetireMedicineShortcut();}return;}
                 if(ReceiveRemotePlayerLife(packet))return;
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } lifeScope || !lifeScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
@@ -782,7 +788,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var leave = MobileWorldCodec.DecodeLeaveMap(packet);
                 if (Phase != MobileBootstrapPhase.InMap || !WorldOwnerCurrent || EnteredMap is null || leave.HeroGuid != _worldOwner!.Hero || leave.InstanceGuid != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_leave_scope");
-                RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine();
+                RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireMedicineShortcut();
                 RetireNpcDialogue();
                 // Original43 leaves the world and stops Hero movement;44 clears entities.
                 TransitionMotion = RepeatedPath is { } moving
@@ -903,7 +909,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
-        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine();
+        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireMedicineShortcut();
         RetireNpcDialogue();
         _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null; RemotePlayerScope?.Retire(); RemotePlayerScope=null;

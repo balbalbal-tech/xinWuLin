@@ -8,6 +8,9 @@ public partial class BusinessMain
     private object? _mobileMedicineContactDeath, _mobileMedicineContactHero, _mobileMedicineViewToken, _mobileMedicinePriorState;
     private bool _mobileMedicineOpenAfterState, _mobileMedicineContactQueued;
     private string _mobileMedicineViewSignature = "";
+    private object? _mobileMedicineShortcutOwner, _mobileMedicineShortcutHero;
+    private long _mobileMedicineShortcutScope = -1;
+    private bool _mobileMedicineShortcutInitialQuery;
 
     private bool MobileMedicineOwnerCurrent(MobileBootstrapClient owner) =>
         _mobileCombatMedicineEnabled && MobileCombatOwnerCurrent(owner) && owner.CanUseCombatMedicine && owner.CanMutateLivingHero;
@@ -22,6 +25,9 @@ public partial class BusinessMain
     private void ResetMobileMedicine()
     {
         CloseMobileMedicineClaim(); _ui?.ResetMobileMedicineBag();
+        _mobileMedicineShortcutOwner = _mobileMedicineShortcutHero = null;
+        _mobileMedicineShortcutScope = -1; _mobileMedicineShortcutInitialQuery = false;
+        _ui?.ResetMobileMedicineShortcut();
     }
     private void CloseMobileMedicineClaim()
     {
@@ -74,6 +80,43 @@ public partial class BusinessMain
                 if (!MobileMedicineOwnerCurrent(owner) || !ReferenceEquals(owner.Presentation.Hero, hero) || !_ui.MobileEquipmentOpen ||
                     !ReferenceEquals(current.Item, item) || current.Value?.Revision != revision || !owner.CanUseMedicine) return false;
                 return owner.TryUseMedicine(); // Submitted88 is not an inventory or MP mutation.
+            });
+        ObserveMobileMedicineShortcut(owner, hero);
+    }
+    private void ObserveMobileMedicineShortcut(MobileBootstrapClient owner, object hero)
+    {
+        if (!_mobileCombatMedicineShortcutEnabled || !MobileMedicineOwnerCurrent(owner) || !owner.CanUseCombatMedicineShortcut)
+        { _ui.ResetMobileMedicineShortcut(); return; }
+        long scope = owner.ScopeEpoch;
+        if (!ReferenceEquals(_mobileMedicineShortcutOwner, owner) || !ReferenceEquals(_mobileMedicineShortcutHero, hero) ||
+            _mobileMedicineShortcutScope != scope)
+        {
+            _ui.ResetMobileMedicineShortcut(); _mobileMedicineShortcutOwner = owner; _mobileMedicineShortcutHero = hero;
+            _mobileMedicineShortcutScope = scope; _mobileMedicineShortcutInitialQuery = false;
+        }
+        // One bounded real read per admitted Hero/scope makes a saved shortcut usable after map entry.
+        // Failed admission may retry; after one actual submitted read this scope never automatically polls.
+        if (!_mobileMedicineShortcutInitialQuery && owner.Medicine.State != MobileMedicineLoadState.Loading &&
+            !owner.Medicine.UsePending && !owner.MedicineShortcut.UseIntentPending)
+        { _mobileMedicineShortcutInitialQuery = owner.TryRequestMedicineState(); }
+        var shortcut = owner.MedicineShortcut; var medicine = owner.Medicine;
+        bool Current() => MobileMedicineOwnerCurrent(owner) && owner.CanUseCombatMedicineShortcut &&
+            ReferenceEquals(owner.Presentation.Hero, hero) && owner.ScopeEpoch == scope &&
+            owner.MedicineShortcut.Sequence == shortcut.Sequence && ReferenceEquals(owner.MedicineShortcut.Slots, shortcut.Slots);
+        _ui.ObserveMobileMedicineShortcut(owner, hero, scope, shortcut, medicine, owner.CanBindMedicineShortcut,
+            (item, revision, clear) =>
+            {
+                if (!Current() || !_ui.MobileEquipmentOpen || !ReferenceEquals(owner.Medicine.Item, item) ||
+                    owner.Medicine.Value?.Revision != revision) return false;
+                bool queued = clear ? owner.TryClearMedicineShortcut() : owner.TryBindMedicineShortcut();
+                ObserveMobileMedicineBag(owner); return queued;
+            }, () =>
+            {
+                if (!Current() || _ui.ModalOpen || medicine.Item is not { } item ||
+                    !ReferenceEquals(owner.Medicine.Item, item)) return false;
+                // Networking alone owns the bounded2900 -> actual88 intent. Never issue a second88 here.
+                bool queued = owner.TryUseMedicineShortcut();
+                ObserveMobileMedicineBag(owner); return queued;
             });
     }
     private void RenderMobileMedicineClaim(MobileNpcSelection selected)

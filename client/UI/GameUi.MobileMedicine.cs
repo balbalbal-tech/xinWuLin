@@ -126,6 +126,7 @@ public partial class GameUi
                 SetMobileBootstrapNotice(queued ? "使用请求已提交，等待服务器库存与MP同步。" : "使用请求未发出，请等待状态同步后重开物品详情。");
             };
         }
+        BindMobileMedicineShortcutTip(tip, grid, template, row, item, state.Revision, owner, hero, epoch, bagEpoch);
     }
 
     private SourcePrefabView? _mobileMedicineClaimPanel;

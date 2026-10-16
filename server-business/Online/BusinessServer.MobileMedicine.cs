@@ -57,7 +57,7 @@ public sealed partial class BusinessServer
         try
         {
             if(packet.Opcode==MobileMedicineOp.StateRequest)
-            {Send(peer,MobileMedicineOp.State,MobileMedicineView(peer,requestId));return;}
+            {PublishMobileMedicineShortcut(peer,initialize:true);Send(peer,MobileMedicineOp.State,MobileMedicineView(peer,requestId));return;}
             var view=MobileMedicineView(peer);
             if(MobileMedicineAdmission(peer) is {} denied)throw new InvalidOperationException(denied);
             if(packet.Opcode==MobileMedicineOp.Open)
@@ -87,7 +87,7 @@ public sealed partial class BusinessServer
                     SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,MobileMedicineWireItem(item,view.CharacterId))));
                 }
                 catch {EnterMobileGlobalRecovery();throw;}
-                _mobileMedicineContacts.Remove(peer.Id);accepted=true;
+                _mobileMedicineContacts.Remove(peer.Id);PublishMobileMedicineShortcut(peer,initialize:true);accepted=true;
             }
             else throw new InvalidOperationException("mobile_medicine_opcode");
         }

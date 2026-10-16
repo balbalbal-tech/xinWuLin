@@ -25,7 +25,7 @@ public sealed partial class MobileBootstrapClient
     private CancellationTokenSource _medicineCancellation=new();
     public bool CanUseCombatMedicine=>EnableCombatMedicine&&_medicineAccepted&&CanUseCombatPractice;
     public MobileMedicineSnapshot Medicine=>new(_medicineState,_medicineValue,_medicineItem,_medicineUsePending,_medicineError);
-    public bool CanUseMedicine=>CanUseCombatMedicine&&CanMutateLivingHero&&_medicineState==MobileMedicineLoadState.Ready&&_medicinePending is null&&!_medicineUsePending&&_medicineValue is {Enabled:true,Saved:true,CanUse:true}&&_medicineItem is {Count:>0}&&Presentation.CurrentMp is {} mp&&Presentation.CurrentMaxMp is {} max&&mp<max;
+    public bool CanUseMedicine=>MedicineShortcutOperationIdle&&CanUseCombatMedicine&&CanMutateLivingHero&&_medicineState==MobileMedicineLoadState.Ready&&_medicinePending is null&&!_medicineUsePending&&_medicineValue is {Enabled:true,Saved:true,CanUse:true}&&_medicineItem is {Count:>0}&&Presentation.CurrentMp is {} mp&&Presentation.CurrentMaxMp is {} max&&mp<max;
     public bool TryRequestMedicineState()=>SubmitMedicine(MobileMedicineOp.StateRequest,new EmptyRequest());
     public bool TryOpenMedicine()=>CanMutateLivingHero&&_medicineValue is {} s&&SubmitMedicine(MobileMedicineOp.Open,new MobileMedicineOpenRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision});
     public bool TryClaimMedicine()=>CanMutateLivingHero&&_medicineValue is {CanClaim:true,LearningToken.Length:>0} s&&SubmitMedicine(MobileMedicineOp.Claim,new MobileMedicineClaimRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
@@ -42,7 +42,7 @@ public sealed partial class MobileBootstrapClient
     }
     private bool SubmitMedicine(ushort opcode,Versioned value)
     {
-        if(!CanUseCombatMedicine||_medicinePending is not null||_medicineUsePending)return false;
+        if(!MedicineShortcutOperationIdle||!CanUseCombatMedicine||_medicinePending is not null||_medicineUsePending)return false;
         _medicineSending=true;
         try{_medicinePending=SendControl(opcode,value);_medicineOpcode=opcode;_medicineState=MobileMedicineLoadState.Loading;_medicineError="";return true;}
         finally{_medicineSending=false;}
