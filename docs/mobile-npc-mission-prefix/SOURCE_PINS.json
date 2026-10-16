@@ -1,0 +1,44 @@
+{
+  "fixed_gs": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "knpc_vtable": {
+    "symbol": 29500768,
+    "address_point": 29500784,
+    "virtual_offset": 16,
+    "callee_start": 6124776,
+    "callee_end": 6124791,
+    "returns": 1,
+    "constructor_store": 5935046
+  },
+  "resources": [
+    {
+      "file": "script_init.txt.raw",
+      "bytes": 156,
+      "sha256": "1451eca5343a5ec271ac054ebd0e9612361825c199685e177087b2d39859ee72"
+    },
+    {
+      "file": "EVENT_TYPE_STRINGS.json",
+      "bytes": 893,
+      "sha256": "83022849b117ce4e329a96bd352499bc1f6f2190abd39fba75dd39b4f19ac2d4"
+    },
+    {
+      "file": "5d74e8.asm",
+      "bytes": 496,
+      "sha256": "cf27f61991a4b120c76c46390e1f018604a06645480a77b741b6ddb8da055363"
+    },
+    {
+      "file": "knpc-vtable.txt",
+      "bytes": 330,
+      "sha256": "04478519f4abef58d0a4812cded83a0c2deca8105e928dba46f34ba32e9d5539"
+    },
+    {
+      "file": "6d99d0.asm",
+      "bytes": 3593,
+      "sha256": "65355a71419d47846ede53d1ac3cbdd65c30ad926eb1aed646b0a98ddda7a56b"
+    }
+  ],
+  "raw_git_blobs": {
+    "script_init.txt": "0850b8135836d26a8ae7d8907ce295dc7d352851",
+    "function_list.lua": "8063c166c9cc29c7b1d22303fa834d90ea6df49c"
+  }
+}

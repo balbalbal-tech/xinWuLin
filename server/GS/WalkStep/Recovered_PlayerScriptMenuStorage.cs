@@ -20,6 +20,8 @@ internal sealed class Recovered_PlayerScriptMenuStorage
         // Padding +9624..27 is deliberately absent, not a known-zero field.
         playerAddress=actualPlayerAddress; // 4D9B65 -> A6FF56, QWORD M+9628.
     }
+    internal uint ReadCurrentScriptId()=>System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(records.AsSpan(0,4));
+    internal void WriteCurrentScriptId(uint value)=>System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(records.AsSpan(0,4),value);
     internal void ResetSavedAtA6ff2c()=>Array.Clear(records,SavedOffset,SavedAndCursorBytes);
     internal bool TryReadByte(int playerOffset,out byte value)
     {

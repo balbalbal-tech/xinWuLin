@@ -16,7 +16,7 @@
 typedef int (*event_callback)(void *,int,const unsigned char *,size_t,int32_t,int64_t *);
 typedef struct {
     lua_State *L; event_callback callback; void *context; void *original_initialization;
-    size_t used,limit; int active,loaded,initialized,budget,remaining,diagnostic_completed,calendar_completed;
+    size_t used,limit; int active,loaded,initialized,budget,remaining,diagnostic_completed,calendar_completed,npc_talk_completed,npc_talk_newday_completed;
     const char *lookup; int32_t fields[7]; char error[512];
     int gdata_state,gdata_sends; const char *gdata_name,*gdata_target;
     const unsigned char *gdata_expression; size_t gdata_expression_length,gdata_code_length; char gdata_code[8192];
@@ -275,8 +275,8 @@ EXPORT int event_lua_preexport_set(event_lua *r,int data,const char *name,const 
     lua_settop(r->L,0);r->active=0;r->gdata_name=NULL;r->gdata_state=status==LUA_OK?1:-1;return status;
 }
 static int inspect_preexport(lua_State *L){
-    lua_getglobal(L,"EventImpl");lua_getfield(L,-1,"fire_cnt");if(luaL_checkinteger(L,-1)!=((lua_Integer)owner(L)->diagnostic_completed+owner(L)->calendar_completed))return luaL_error(L,"preexport_lua_fire_changed");lua_pop(L,1);
-    lua_getfield(L,-1,"fire_none_talk_cnt");if(luaL_checkinteger(L,-1)!=((lua_Integer)owner(L)->diagnostic_completed+owner(L)->calendar_completed))return luaL_error(L,"preexport_lua_fire_none_changed");
+    lua_getglobal(L,"EventImpl");lua_getfield(L,-1,"fire_cnt");if(luaL_checkinteger(L,-1)!=((lua_Integer)owner(L)->diagnostic_completed+owner(L)->calendar_completed+owner(L)->npc_talk_completed+owner(L)->npc_talk_newday_completed))return luaL_error(L,"preexport_lua_fire_changed");lua_pop(L,1);
+    lua_getfield(L,-1,"fire_none_talk_cnt");if(luaL_checkinteger(L,-1)!=((lua_Integer)owner(L)->diagnostic_completed+owner(L)->calendar_completed+owner(L)->npc_talk_newday_completed))return luaL_error(L,"preexport_lua_fire_none_changed");
     lua_getglobal(L,"GdataImpl");lua_getfield(L,-1,"list");lua_getfield(L,-1,owner(L)->lookup?owner(L)->lookup:"gDebug");lua_getfield(L,-1,"access_code");lua_getfield(L,-2,"str_data");return 2;
 }
 EXPORT int event_lua_preexport_inspect(event_lua *r,char *access128,char *data8192){
@@ -348,3 +348,5 @@ EXPORT int event_lua_inspect_integer_watch(event_lua *r,const char *event,const 
 #include "event_original_initialization.inc"
 
 #include "event_original_newday.inc"
+
+#include "event_npc_talk.inc"

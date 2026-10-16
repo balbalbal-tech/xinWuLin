@@ -13,6 +13,15 @@ public sealed partial class NewOrdinaryNpcRuntime
             authority.NewBindFixedLearningSourceScript(root);
         }
     }
+    public byte[] ReadFixedLearningSourceName()
+    {
+        lock(gate)
+        {
+            RequireLive();ValidateProjectedSource();
+            if(blocked)throw new InvalidOperationException("fixed_learning_name_owner_blocked");
+            return authority.NewReadFixedLearningSourceName(root);
+        }
+    }
     public uint ReadFixedLearningSourceScriptId()
     {
         lock(gate)
@@ -34,7 +43,8 @@ public sealed partial class FiniteWalkAuthority
             if(!ReferenceEquals(heldRoot,expected) || state.Queue.Count!=0)
                 throw new InvalidOperationException("fixed_learning_script_authority_owner");
             long next=checked(revision+1);
-            heldRoot!.NewBindFixedLearningScript(owner);
+            heldRoot!.NewBindFixedLearningName(owner);
+            heldRoot.NewBindFixedLearningScript(owner);
             pending=null;revision=next;
         }
     }
@@ -44,7 +54,19 @@ public sealed partial class FiniteWalkAuthority
         {
             RefuseReentry();RequireLiveHeldBinding();
             if(!ReferenceEquals(heldRoot,expected))throw new InvalidOperationException("fixed_learning_script_authority_owner");
-            return heldRoot!.NewReadFixedLearningScript(owner);
+            _=heldRoot!.NewReadFixedLearningName(owner);
+            return heldRoot.NewReadFixedLearningScript(owner);
         }
     }
+    internal byte[] NewReadFixedLearningSourceName(Recovered_NpcFreshConstruction expected)
+    {
+        lock(state.Gate)
+        {
+            RefuseReentry();RequireLiveHeldBinding();
+            if(!ReferenceEquals(heldRoot,expected))throw new InvalidOperationException("fixed_learning_name_authority_owner");
+            _=heldRoot!.NewReadFixedLearningScript(owner);
+            return heldRoot.NewReadFixedLearningName(owner);
+        }
+    }
+
 }

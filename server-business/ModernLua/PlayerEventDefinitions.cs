@@ -178,12 +178,13 @@ public sealed partial class PlayerEventDefinitions : IDisposable
         if (status != 0)
             throw new InvalidOperationException("event_lua_failed: " + (Marshal.PtrToStringUTF8(Native.Error(_handle)) ?? status.ToString()), _callbackFailure);
     }
-    private void Guard() { ObjectDisposedException.ThrowIf(_disposed, this); if (!_initialized) throw new InvalidOperationException("event_definitions_not_initialized"); }
+    private void Guard() { ObjectDisposedException.ThrowIf(_disposed, this); if(_npcTalkRunning) throw new InvalidOperationException("npc_talk_active_owner"); if (!_initialized) throw new InvalidOperationException("event_definitions_not_initialized"); }
     public void Dispose()
     {
         lock (_gate)
         {
             if (_disposed) return;
+            if(_npcTalkRunning) throw new InvalidOperationException("npc_talk_active_dispose");
             _handle.Dispose(); _disposed = true; _registrations.Clear(); GC.KeepAlive(_callback);
         }
     }

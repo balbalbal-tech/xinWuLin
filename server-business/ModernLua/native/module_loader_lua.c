@@ -216,3 +216,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
 #include "module_loader_startup_library.inc"
 
 #include "module_loader_scheduled_announcement.inc"
+
+#include "module_loader_npc_script.inc"

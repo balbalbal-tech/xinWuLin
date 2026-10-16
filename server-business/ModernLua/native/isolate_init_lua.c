@@ -242,3 +242,5 @@ static int inspect_phase3(lua_State *L){
 #include "isolate_original_newday.inc"
 
 #include "isolate_player_bit_write.inc"
+
+#include "isolate_npc_talk_module.inc"

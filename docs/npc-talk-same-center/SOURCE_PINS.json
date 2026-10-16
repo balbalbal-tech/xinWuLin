@@ -1,0 +1,50 @@
+{
+  "resources": [
+    {
+      "path": "event_impl.lua",
+      "sha256": "49dc111b839d506015b33f4542dd8e80698105ef13a0ade75229927e2b0d23d6",
+      "gitOid": "44324f858f2c2b7917a20d51cc2c8474b8fd8870"
+    },
+    {
+      "path": "event_def_ks.lua",
+      "sha256": "ad995f14d124791f26f08605fc63df24379af2659af549d82517b063a37f38f9",
+      "gitOid": "7328e4def78f1c082d79a43bc439b9de61b31ca8"
+    },
+    {
+      "path": "bit_task_support.lua",
+      "sha256": "7960fa643c8ea68c84cb0b548f715fc8ac8e6cedc78dbaecee0eafe785b89ceb",
+      "gitOid": "9943da563b35c6a679066acafb82183ab13969a9"
+    },
+    {
+      "path": "task_access_code_def.lua",
+      "sha256": "6c24f77ec30a431a418fee67ff80b85320e6cae190037c8640d887e32457e709",
+      "gitOid": "e9f7565bf45a7781a63fcd6c42646d169e21fa9d"
+    }
+  ],
+  "centerScript": {
+    "producer": "D6D6FC: D6D71D lea15190E8; callF5680B; D6D72D store center+4",
+    "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c7363726970745f646174615f63656e7465722e6c7561",
+    "path": "\\settings\\static_script\\isolate\\base\\script_data_center.lua",
+    "scriptIdUnsigned": 3846394113,
+    "scriptIdHex": "0xe5435101"
+  },
+  "talkSlices": {
+    "staticOnly": true,
+    "sourceSha256": "49dc111b839d506015b33f4542dd8e80698105ef13a0ade75229927e2b0d23d6",
+    "spans": [
+      {
+        "first": 761,
+        "last": 806,
+        "bytes": 1676,
+        "sha256": "6c886e626d75792ffc32e986da33db2f2251c69d889fde0ddeb0caca55a684cc"
+      },
+      {
+        "first": 836,
+        "last": 872,
+        "bytes": 1115,
+        "sha256": "9fb5671521448d01fba5a1f12313b92901d1d1b6d5e81fe110c5694b55c83aab"
+      }
+    ]
+  },
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+}
