@@ -23,6 +23,12 @@ public sealed partial class BusinessServer
         // jian2Code Unit.MP/MaxMP read signed I64 slots5/6. NEW finite mapping.
         body.Values64[5]=resources.Mp;
         body.Values64[6]=resources.MaxMp;
+        if(resources.MaxThird is <1 or >1000000||resources.Third<0||resources.Third>resources.MaxThird)
+            throw new InvalidOperationException("mobile_owner_resource_stamina_domain");
+        // GS GetStamina reads Attributes[11]; RestoreStamina copies cap[10].
+        // NEW absolute stamina projection to mobile Unit.AP/MaxAP slots11/12.
+        body.Values64[11]=resources.Third;
+        body.Values64[12]=resources.MaxThird;
         return body;
     }
 }

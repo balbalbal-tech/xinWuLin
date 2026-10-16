@@ -1,0 +1,84 @@
+[
+  {
+    "start": "0xe552af",
+    "endExclusive": "0xe55396",
+    "bytes": 231,
+    "instructions": 58,
+    "sha256": "b01ed6c9a39eb59872a943593d7ff8b03e08be0379bb2b3a391ebce319fee8c4",
+    "calls": [
+      {
+        "address": "e552c2",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e552e0",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e55305",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e5531c",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e55345",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "e5535c",
+        "instruction": "call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>"
+      },
+      {
+        "address": "e5537a",
+        "instruction": "call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>"
+      },
+      {
+        "address": "e5538a",
+        "instruction": "call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>"
+      }
+    ]
+  },
+  {
+    "start": "0xe3de75",
+    "endExclusive": "0xe3df57",
+    "bytes": 226,
+    "instructions": 57,
+    "sha256": "a344c58e30c858214cf2270abe0467a3bee5e509d2dafa0ad16f68d7846c00f8",
+    "calls": [
+      {
+        "address": "e3de89",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e3deb6",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e3ded8",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e3df05",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "e3df27",
+        "instruction": "call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>"
+      },
+      {
+        "address": "e3df46",
+        "instruction": "call   60abe0 <_ZN8BinSTreeI17KItemDropRateNodeED1Ev@@Base+0xb64c>"
+      }
+    ]
+  },
+  {
+    "start": "0x4d483a",
+    "endExclusive": "0x4d4854",
+    "bytes": 26,
+    "instructions": 10,
+    "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+    "calls": []
+  }
+]

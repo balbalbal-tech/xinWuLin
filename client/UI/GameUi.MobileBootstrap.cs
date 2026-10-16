@@ -63,6 +63,12 @@ public partial class GameUi
         hud.SetFill("$myMpSlider/fg", mpKnown ? snapshot.CurrentMpRatio ?? 0 : 0);
         if (hud.Component<Label>("$mpLbl") is { } mpLabel)
             mpLabel.TooltipText = mpKnown ? "服务器角色内力；当前仅入场快照，消耗与恢复未开放" : "等待当前服务器角色内力数据";
+        // Original RefreshPhysicalPower reads AP/MaxAP slots11/12 (GS stamina).
+        bool apKnown = snapshot.Entered && snapshot.CurrentAp is not null && snapshot.CurrentMaxAp is not null;
+        hud.SetText("$JlLbl", apKnown ? $"{snapshot.CurrentAp}/{snapshot.CurrentMaxAp}" : "—");
+        hud.SetFill("$myJlSlider/fg", apKnown ? snapshot.CurrentApRatio ?? 0 : 0);
+        if (hud.Component<Label>("$JlLbl") is { } apLabel)
+            apLabel.TooltipText = apKnown ? "服务器角色体力；当前仅入场快照，消耗与恢复未开放" : "等待当前服务器角色体力数据";
         string npcName = snapshot.Map.PortalTravel && snapshot.Map.InstanceGuid.MapId == 25 ? "普通NPC" : snapshot.Map.InstanceGuid.MapId == 8 ? "明教接引人司行方" : "野叟";
         string npc = !snapshot.Map.Definition.AllowsOrdinaryCreature ? "此地图未配置普通NPC" : npcStatus switch { "rendered" => npcName + "已显示", "loading" => npcName + "资源载入中", "removed" => npcName + "已移除", _ => "等待服务器" + npcName + "采样" };
         string mapName = snapshot.Map.InstanceGuid.MapId == 25 ? "泉州" : $"地图{snapshot.Map.InstanceGuid.MapId}";
@@ -114,7 +120,13 @@ public partial class GameUi
         { mpBackground.Visible = true; mpBackground.Modulate = new Color(.18f, .18f, .18f, 1); }
         hud.SetText("$mpLbl", "—"); hud.SetFill("$myMpSlider/fg", 0);
         if (hud.Component<Label>("$mpLbl") is { } mpLabel) mpLabel.TooltipText = "等待当前服务器角色内力数据";
-        Text("$lblexp", new(100, 156), new(304, 36));
+        var ap = Move("$myJlSlider", regions, new(100, 156), new(304, 32));
+        foreach (var child in ap.GetChildren().OfType<Control>()) Ui.Anchor(child, LayoutPreset.TopLeft, Vector2.Zero, ap.Size);
+        if (hud.At<SourcePrefabImage>("$myJlSlider/bg") is { } apBackground)
+        { apBackground.Visible = true; apBackground.Modulate = new Color(.18f, .18f, .18f, 1); }
+        hud.SetText("$JlLbl", "—"); hud.SetFill("$myJlSlider/fg", 0);
+        if (hud.Component<Label>("$JlLbl") is { } apLabel) apLabel.TooltipText = "等待当前服务器角色体力数据";
+        Text("$lblexp", new(100, 196), new(304, 36));
         if (hud.Component<Label>("$lblexp") is { } experience) experience.TooltipText = "服务器经验值；升级所需经验尚未提供";
         Text("$timeLabel", new(-390, 18), new(366, 72), LayoutPreset.TopRight);
         Text("$chatLabel", new(24, -140), new(700, 116), LayoutPreset.BottomLeft, wrap: true);

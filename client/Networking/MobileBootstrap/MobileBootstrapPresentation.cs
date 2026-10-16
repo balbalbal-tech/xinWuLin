@@ -21,6 +21,8 @@ public sealed record MobileHeroPresentation(ObjGuid Guid, InstGuid InstanceGuid,
     // not a claim that the original mobile client's signed zero values are unknown.
     public long? Mp { get; init; }
     public long? MaxMp { get; init; }
+    public long? Ap { get; init; }
+    public long? MaxAp { get; init; }
     public uint AppearanceId => 1011;
     public uint WireModelId => 0;
     public string Gender => "male";
@@ -65,6 +67,10 @@ public sealed record MobileBootstrapSnapshot
     public long? CurrentMaxHp { get; }
     public long? CurrentMp => Hero?.Mp;
     public long? CurrentMaxMp => Hero?.MaxMp;
+    public long? CurrentAp => Hero?.Ap;
+    public long? CurrentMaxAp => Hero?.MaxAp;
+    public double? CurrentApRatio => CurrentAp is { } ap && CurrentMaxAp is > 0
+        ? (double)ap / CurrentMaxAp.Value : null;
     public double? CurrentMpRatio => CurrentMp is { } mp && CurrentMaxMp is > 0
         ? (double)mp / CurrentMaxMp.Value : null;
     public double CurrentHpRatio => CurrentMaxHp is > 0 && CurrentHp is { } hp ? Math.Clamp((double)hp / CurrentMaxHp.Value, 0, 1) : 0;
@@ -161,7 +167,12 @@ public static class MobileBootstrapPresentation
             Mp = allowMetricMp && body.Values64[6] is >= 1 and <= 1_000_000 &&
                 body.Values64[5] >= 0 && body.Values64[5] <= body.Values64[6] ? body.Values64[5] : null,
             MaxMp = allowMetricMp && body.Values64[6] is >= 1 and <= 1_000_000 &&
-                body.Values64[5] >= 0 && body.Values64[5] <= body.Values64[6] ? body.Values64[6] : null
+                body.Values64[5] >= 0 && body.Values64[5] <= body.Values64[6] ? body.Values64[6] : null,
+            // Reuse the same explicit metric-resource profile gate; no new wire flag.
+            Ap = allowMetricMp && body.Values64[12] is >= 1 and <= 1_000_000 &&
+                body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[11] : null,
+            MaxAp = allowMetricMp && body.Values64[12] is >= 1 and <= 1_000_000 &&
+                body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[12] : null
         };
     }
 
