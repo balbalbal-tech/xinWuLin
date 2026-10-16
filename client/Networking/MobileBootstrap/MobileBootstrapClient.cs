@@ -353,6 +353,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     ? MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch + 1, load, _selectingCharacter) with { PortalTravel = EnableCrossMap }
                     : null;
                 RetireMapScope(); // Every44, including identical instance/position, owns a fresh local view.
+                AcknowledgeNpcDialogueRetirementFence(); // Validated44 follows old-map writer retirement.
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
