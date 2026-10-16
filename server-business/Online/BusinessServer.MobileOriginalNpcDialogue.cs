@@ -50,7 +50,7 @@ public sealed partial class BusinessServer
         if(!ReferenceEquals(scope,request.Service.Scope)||!ReferenceEquals(lease,request.Proof.PlayerLease))
             throw new InvalidOperationException("mobile_original_npc_say_owner_changed");
         int index=lease.Registry.InspectPlayerBacking(lease.Runtime).PlayerPoolIndex;
-        _=scope.RequireNpcTalkPlayer(index,NpcTalkPhase.TargetMain,0);
+        _=scope.RequireNpcTalkOutputPlayer(index);
         // Source menu commit precedes publication. Its saved records survive
         // source-compatible P875 restoration and are never replaced by UI tokens.
         var issued=lease.Registry.IssuePlayerSayMenu(lease.Runtime,title,options);
@@ -83,9 +83,10 @@ public sealed partial class BusinessServer
             {
                 if(!_mobileOriginalNpcMenus.TryGetValue(peer.Id,out var menu)||!menu.Proof.SameInteractionOwner(proof)||
                     !ReferenceEquals(menu.Script,service.Script))throw new InvalidOperationException("mobile_original_npc_choice_stale");
-                ExecuteMobileOriginalNpcExitChoice(proof,service.Scope,service.Script,menu.Issued,index);
                 _mobileOriginalNpcMenus.Remove(peer.Id);
-                SendMobile(peer,MobileWorldCodec.EncodeNpcMenuCommand(new(242)));
+                ExecuteMobileOriginalNpcChoice(proof,service.Scope,service.Script,menu.Issued,index);
+                if(!_mobileOriginalNpcMenus.ContainsKey(peer.Id))
+                    SendMobile(peer,MobileWorldCodec.EncodeNpcMenuCommand(new(242)));
             }
             ValidateMobileOriginalNpcRequest(_mobileOriginalNpcRequest);
             SendMobile(peer,MobileWorldCodec.EncodeRpcResponse(new([],sequence,0,true)));

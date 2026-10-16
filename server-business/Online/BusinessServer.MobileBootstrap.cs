@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null);
 
 public sealed partial class BusinessServer
 {
@@ -126,6 +126,12 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableOriginalNpcDialogue&&(!mobile.EnableNpcDialogueTest||!mobile.EnableBoundedPortalLifetimeTransfer||
+            mobile.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||
+            string.IsNullOrWhiteSpace(mobile.OriginalNpcRealmPath)||!File.Exists(mobile.OriginalNpcRealmPath)))
+            throw new InvalidDataException("mobile_original_npc_requires_bounded_dialogue_and_realm_file");
+        if(!mobile.EnableOriginalNpcDialogue&&mobile.OriginalNpcRealmPath is not null)
+            throw new InvalidDataException("mobile_original_npc_realm_requires_enabled_mode");
         if(mobile.EnableNpcDialogueTest&&!mobile.EnableBoundedPortalLifetimeTransfer)throw new InvalidDataException("mobile_npc_dialogue_requires_bounded_test");
         if(mobile.Audience is (MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission) && mobile.Projection.HeroPrototypeId!=900)
             throw new InvalidDataException("mobile_two_player_prototype_900_required");

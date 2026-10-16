@@ -4,18 +4,35 @@ namespace Jianxia2.BusinessScripts;
 
 public sealed partial class IsolatePreExportScope
 {
+    internal static int OriginalNpcCallbackId(ReadOnlySpan<byte> name)
+    {
+        if(name.SequenceEqual("exit_dialog"u8))return 1;
+        if(name.SequenceEqual("Info"u8))return 2;
+        if(name.SequenceEqual("lifeskill_Info"u8))return 3;
+        if(name.SequenceEqual("LearnNo"u8))return 4;
+        if(name.SequenceEqual("luaLearnLifeSkill"u8))return 5;
+        return 0;
+    }
+    internal NpcTalkPlayerLease RequireNpcTalkOutputPlayer(int player)
+    {
+        if(!Monitor.IsEntered(_gate)||_npcTalkBorrow is not {Active:true} borrow||
+            borrow.Phase is not (NpcTalkPhase.TargetMain or NpcTalkPhase.NamedChoice))
+            throw new InvalidOperationException("npc_talk_output_phase");
+        return RequireNpcTalkPlayer(player,borrow.Phase,0);
+    }
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int NpcNamedChoiceValidator(IntPtr loader,IntPtr token,int module,int player,int phase);
 
     // NEW finite continuation admission. The issued-record consumption and source
     // callback selection happen in the real Player owner before this invocation.
-    internal void ExecuteOriginalNpcExit(NpcTalkPlayerLease player,NpcTalkTargetLease target,
+    internal void ExecuteOriginalNpcNamed(NpcTalkPlayerLease player,NpcTalkTargetLease target,
         VerifiedNpcScriptIdentity script,ReadOnlyMemory<byte> callback)
     {
         lock(_gate)
         {
             RequireNpcTalkIdle();
-            if(!_npcTalkPrepared||!callback.Span.SequenceEqual("exit_dialog"u8))
+            int callbackId=OriginalNpcCallbackId(callback.Span);
+            if(!_npcTalkPrepared||callbackId==0)
                 throw new NotSupportedException("npc_named_choice_callback_domain");
             player.ValidateLive();target.ValidateLive();script.ValidateLive();
             int playerIndex=player.ReadPlayerIndex(),playerId=player.ReadPlayerIdSigned(),world=player.ReadSubWorldIndex();
@@ -49,8 +66,9 @@ public sealed partial class IsolatePreExportScope
             {
                 invocation=player.BorrowCurrentScript(script.ScriptId);
                 _npcTalkBorrow=borrow;
-                var result=script.ExecuteExitDialogBorrowed(playerIndex,playerId,world,borrow.Token,
-                    remaining,borrow.Validator,()=>{player.ValidateLive();target.ValidateLive();});
+                var result=script.ExecuteNamedCallbackBorrowed(callbackId,playerIndex,playerId,world,borrow.Token,
+                    remaining,borrow.Validator,()=>{player.ValidateLive();target.ValidateLive();},
+                    player.ReadLevel,player.IssueSay,player.IssueTalk);
                 ordinary=result.ReturnedNormally;
                 failure??=result.ValidationFailure;
                 if(!result.Succeeded||!result.Entered)

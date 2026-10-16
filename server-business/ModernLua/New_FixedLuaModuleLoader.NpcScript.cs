@@ -5,7 +5,7 @@ public sealed partial class New_FixedLuaModuleLoader
 {
     private VerifiedNpcScriptIdentity? _npcScriptIdentity;
     private VerifiedNpcScriptIdentity? _npcReaderIdentity;
-    internal VerifiedNpcScriptIdentity PrepareNpcScriptIdentity(byte[] exactPath,Func<int,int,int,VerifiedNpcScriptIdentity> create)
+    internal VerifiedNpcScriptIdentity PrepareNpcScriptIdentity(byte[] exactPath,Func<int,int,int[],VerifiedNpcScriptIdentity> create)
     {
         lock(_gate)
         {
@@ -22,9 +22,11 @@ public sealed partial class New_FixedLuaModuleLoader
                     throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);
                 if(FunctionNative.Capture(_handle,module,"main",out int reference)!=0)
                     throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);
-                if(FunctionNative.Capture(_handle,module,"exit_dialog",out int exitReference)!=0)
-                    throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);
-                var result=create(module,reference,exitReference);
+                var references=new int[5];
+                for(int i=0;i<references.Length;i++)
+                    if(FunctionNative.Capture(_handle,module,VerifiedNpcScriptIdentity.NamedCallbackName(i+1),out references[i])!=0)
+                        throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);
+                var result=create(module,reference,references);
                 _npcScriptIdentity=result;return result;
             }
             catch{_faulted=true;throw;}
@@ -46,8 +48,9 @@ public sealed partial class New_FixedLuaModuleLoader
             {
                 if(FunctionNative.Validate(_handle,identity.Module,"main",identity.MainReference)!=0)
                     throw new InvalidOperationException("npc_script_main_identity_changed");
-                if(FunctionNative.Validate(_handle,identity.Module,"exit_dialog",identity.ExitReference)!=0)
-                    throw new InvalidOperationException("npc_script_exit_identity_changed");
+                for(int id=1;id<=5;id++)
+                    if(FunctionNative.Validate(_handle,identity.Module,VerifiedNpcScriptIdentity.NamedCallbackName(id),identity.NamedReference(id))!=0)
+                        throw new InvalidOperationException("npc_script_named_identity_changed");
             }
             finally{_active=false;}
         }

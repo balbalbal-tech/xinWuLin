@@ -1,0 +1,13 @@
+# Original named NPC callbacks: bounded continuation
+
+Validated in combined run 82195: natural exit0, strict native builds without diagnostics, Debug0/0, FINALPASS117. Exact native bytes match npc-original-callback-consumer-next/source and BUILD_INPUTS_FIRST.json. Baseline is the final 84-check V4 native; no frozen predecessor was edited.
+
+`module_loader_npc_named_v5` receives an actual captured function reference and a fixed identifier: 1 exit_dialog, 2 Info, 3 lifeskill_Info, 4 LearnNo, 5 luaLearnLifeSkill. Reference ownership and the original function identity are checked inside the protected call. These identifiers are internal ABI values, never client-provided function authority. The Host must resolve an actual issued saved choice before entry. LearnNo has no reachable issued confirmation in the current Level1 domain.
+
+Every call uses the new phase7 capability and caller-owned remaining budget. It copies actual PlayerIndex/PlayerId/SubWorld, invokes the captured function with zero business arguments, and retains those globals as 4B170C does. Export status0 reports an ordinary protected return even when LuaStatus is nonzero. The scope restores only its temporary P875 script ID before applying failure policy; it does not roll back menu or other completed side effects.
+
+Info and lifeskill_Info execute their complete original `Say(title,0)`. The existing raw Say provider is reused. GetLevel follows E32C9E argument conversion/arity for the bounded same-Player domain; explicit foreign player indices are unsupported. Its present Host source is explicitly NEW: the complete authoritative LearningActor snapshot. This is not a claim that native NPC+D6 initialization/loading is recovered. Actual Level1 follows the original luaLearnLifeSkill first branch and reaches Talk, without evaluating GetLifeSkillsNum or a learning setter. No placeholder API is installed for those unreached branches.
+
+Talk has a separate callback. The admitted original input is exactly `Talk(1,"",stringText)`, with no numeric text identifier, embedded NUL, additional texts, or nonempty continuation. E37AF7 string input budget is 2046 bytes. Before sending, the Host must implement the actual empty-callback effects: P875AC=0, then P8720C &= ~0x80. It neither snapshots a new saved menu nor clears the callback array. Projection to mobile text is a NEW protocol adaptation, not a Say mutation or original PC0x28 wire identity. Success returns zero Lua results.
+
+Source: fixed raw lifengshou.lua (Info lines221–223, lifeskill_Info226–228, LearnNo143–145, luaLearnLifeSkill108–129); E32C9E; E37EBC/E37AF7; 4DCEA8; 4B170C. Full original functions are retained in the source studies, not executed as binaries.

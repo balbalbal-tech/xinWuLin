@@ -1,0 +1,91 @@
+{
+  "source": "npc-typed-script-root-next/overlay/server-business/ModernLua/data/player-events/npc-lifengshou/lifengshou.lua",
+  "git_blob": "9d1d8115ab55358d39b7bd02e52681e77f9e9248",
+  "sha256": "52d8dd77bedddd307f7e4bd7a52fd099d0f252429fcd0917c08c66cdbdada51d",
+  "initial_menu": [
+    {
+      "index": 0,
+      "callback": "luaLearnLifeSkill",
+      "lines": [
+        108,
+        129
+      ],
+      "ordered_native": [
+        "GetLevel",
+        "GetLifeSkillLevel(0,3)",
+        "GetLifeSkillsNum(0)",
+        "Say(two options)"
+      ],
+      "early_returns": [
+        "level<20: Talk then return",
+        "skill>0: Talk then return",
+        "count>=6: Talk then return"
+      ],
+      "children": [
+        "LearnYes",
+        "LearnNo"
+      ]
+    },
+    {
+      "index": 1,
+      "callback": "Info",
+      "lines": [
+        221,
+        223
+      ],
+      "ordered_native": [
+        "Say(title,0)"
+      ],
+      "children": []
+    },
+    {
+      "index": 2,
+      "callback": "lifeskill_Info",
+      "lines": [
+        226,
+        228
+      ],
+      "ordered_native": [
+        "Say(title,0)"
+      ],
+      "children": []
+    },
+    {
+      "index": 3,
+      "callback": "exit_dialog",
+      "lines": [
+        232,
+        233
+      ],
+      "ordered_native": [],
+      "children": []
+    }
+  ],
+  "confirmation": [
+    {
+      "callback": "LearnYes",
+      "lines": [
+        131,
+        140
+      ],
+      "ordered_native": [
+        "GetLifeSkillLevel(0,3)",
+        "LearnLifeSkill(0,3,1,79,0)",
+        "Talk",
+        "Msg2Player"
+      ],
+      "note": "Lua truthiness of returned LearnLifeSkill result must be preserved; arguments MaxLvl,nMain unused."
+    },
+    {
+      "callback": "LearnNo",
+      "lines": [
+        143,
+        145
+      ],
+      "ordered_native": [
+        "Say(title,0)"
+      ]
+    }
+  ],
+  "boundary": "No Info/LearnNo return option exists. Reopen using new actual RPC241. Never manufacture LearnYes without issued source confirmation. Learned main menu also exposes unsupported upgrade/forget/teleport paths."
+}

@@ -17,6 +17,8 @@ internal abstract class NpcTalkPlayerLease
     internal abstract ReadOnlyMemory<byte>? ReadTargetNameBytes();
     internal abstract int ReadSubSystemOpen(int index);
     internal abstract int ReadLifeSkillLevel(int category,int skill);
+    internal abstract int ReadLevel();
+    internal abstract void IssueTalk(int count,ReadOnlyMemory<byte> callback,ReadOnlyMemory<byte> text);
     internal abstract void IssueSay(ReadOnlyMemory<byte> title,IReadOnlyList<ReadOnlyMemory<byte>> options);
     internal abstract uint ReadRestrictionStateFlag();
     internal abstract uint ReadRestrictionElapsed();

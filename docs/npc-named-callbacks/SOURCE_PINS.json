@@ -1,0 +1,33 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sources": [
+    {
+      "path": "npc-typed-script-root-next/overlay/server-business/ModernLua/data/player-events/npc-lifengshou/lifengshou.lua",
+      "bytes": 7671,
+      "sha256": "52d8dd77bedddd307f7e4bd7a52fd099d0f252429fcd0917c08c66cdbdada51d"
+    },
+    {
+      "path": "npc-life-skill-owner-study/gs/e32c9e.asm",
+      "bytes": 8315,
+      "sha256": "df2345368bf646e6feb8daf2128587ab81c89c89fe2bdd5fc691c4b89b7fda35"
+    },
+    {
+      "path": "mobile-npc-native-menu-study/e37ebc.asm",
+      "bytes": 1387,
+      "sha256": "beab4e2ae127a30fa064fec71e3701c630c6603a51d3c446721d63a75161f8a4"
+    },
+    {
+      "path": "npc-original-menu-callback-next/e37af7.asm",
+      "bytes": 15002,
+      "sha256": "bd9e147d746bd30fdf59f58bbd1628bcd495445203a4fdc2d6f04ae18aa210ca"
+    },
+    {
+      "path": "player-script-owner-source-study/gs/4b170c.asm",
+      "bytes": 32417,
+      "sha256": "62d4883d59f37bafcdf2aae3c3359bcc6cf5824827a2bf198d9cb67a2cb75593"
+    }
+  ],
+  "baselineNativeSha256": "fa08511b77f0a4ae217efda1a8d9179f04b230ef6f9d97e7f78990c3a9e7556c",
+  "candidateNativeSha256": "5476ac89d5b025c8b51e3bcf68fd787241860d541d4fffc9d75e36081684c8c9",
+  "validation": "82195 natural exit0; strict native/Debug0/0; FINALPASS117; native exact cmp against actual source and BUILD_INPUTS_FIRST.json"
+}

@@ -61,6 +61,7 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $Config = @{}
+$MobileOriginalNpcDialogue = $false
 $MobileNpcDialogueTest = $false
 $MobileNpcDialogue = $false
 $MobileTaskValueNotifications = $false
@@ -120,6 +121,16 @@ function Start-RepeatedServer {
     if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) { throw 'x64 Python is required for the native ABI probe.' }
     & $Python (Join-Path $Root 'tools/modern_lua_business/probe_native.py') --library $NativeLibrary
     if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started.' }
+    $ModuleLibrary = $null
+    if ($MobileOriginalNpcDialogue) {
+        $moduleCandidate = Join-Path (Split-Path $NativeLibrary -Parent) 'fixed_module_lua.dll'
+        if (-not (Test-Path -LiteralPath $moduleCandidate -PathType Leaf)) {
+            throw 'Original NPC mode requires fixed_module_lua.dll. Rebuild the current sources with tools/modern_lua_business/build_native_windows.py --with-module-loader and your existing source/output arguments; no server was started.'
+        }
+        $ModuleLibrary = Require-BusinessPath $moduleCandidate
+        & $Python (Join-Path $Root 'tools/modern_lua_business/probe_native.py') --library $ModuleLibrary --kind module-loader
+        if ($LASTEXITCODE -ne 0) { throw 'Original NPC module-loader ABI mismatch. Rebuild current sources with build_native_windows.py --with-module-loader; no server was started.' }
+    }
     $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
     $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
     $MapArguments = @()
@@ -142,6 +153,14 @@ function Start-RepeatedServer {
                 throw 'A different business_lua.dll exists beside BusinessHost. Review it manually; this script will not replace it.'
             }
         } else { Copy-Item -LiteralPath $NativeLibrary -Destination $AdjacentNative -ErrorAction Stop }
+        if ($ModuleLibrary) {
+            $AdjacentModule = Join-Path $HostDirectory 'fixed_module_lua.dll'
+            if (Test-Path -LiteralPath $AdjacentModule) {
+                if ((Get-FileHash -LiteralPath $AdjacentModule -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $ModuleLibrary -Algorithm SHA256).Hash) {
+                    throw 'A different fixed_module_lua.dll exists beside BusinessHost. Review it manually; it was not replaced.'
+                }
+            } else { Copy-Item -LiteralPath $ModuleLibrary -Destination $AdjacentModule -ErrorAction Stop }
+        }
         if ($CreatingSave -and (Test-Path -LiteralPath $SaveDirectory)) { throw 'SaveDirectory appeared during startup. Choose a new folder; no save was opened.' }
         $env:PATH = (Split-Path $NativeLibrary -Parent) + ';' + $OldPath
         # Only the experimental repeated profile. Do not reuse Run-BusinessServer.ps1,
@@ -157,6 +176,9 @@ function Start-RepeatedServer {
         if ($BoundedPortalLifetime) {
             Write-Host 'EXPERIMENTAL: idle-only same Player/NPC portal transfer; original immediate13 and gameplay map events deferred.' -ForegroundColor Yellow
             $HostArguments += @('--mobile-bounded-portal-lifetime', 'true')
+        }
+        if ($MobileOriginalNpcDialogue) {
+            $HostArguments += @('--mobile-original-npc-dialogue', 'true', '--mobile-original-npc-realm', (Resolve-RepeatedFile $Config['OriginalNpcRealm'] 'Original NPC realm configuration'))
         }
         if ($MobileNpcDialogueTest) {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
@@ -251,7 +273,7 @@ try {
         $json = Get-Content -LiteralPath $ConfigPath -Raw
         if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
         $saved = $json | ConvertFrom-Json
-        foreach ($key in @('Maps','Godot')) {
+        foreach ($key in @('Maps','Godot','OriginalNpcRealm')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) { throw "Invalid $key path in $ConfigPath" }
@@ -261,7 +283,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -269,11 +291,19 @@ try {
             }
         }
     }
+    if ($Target -eq 'Server' -and $MobileOriginalNpcDialogue) {
+        if (-not $EquipmentCrossMap -or -not $BoundedPortalLifetime -or -not $MobileNpcDialogueTest) {
+            throw 'MobileOriginalNpcDialogue requires the bounded equipment cross-map server and MobileNpcDialogueTest=true.'
+        }
+        if (-not $Config.ContainsKey('OriginalNpcRealm')) { throw 'Set OriginalNpcRealm to your actual server INI file before enabling MobileOriginalNpcDialogue.' }
+        $null = Resolve-RepeatedFile $Config['OriginalNpcRealm'] 'Original NPC realm configuration'
+        Write-Host 'Original NPC mode: real initialization and Say/exit only. Startup failure is fatal; no compatibility fallback. Full calendar and other choices remain unavailable.' -ForegroundColor Yellow
+    }
     if ($Target -eq 'Server' -and $MobileNpcDialogueTest) {
         if (-not $EquipmentCrossMap -or -not $BoundedPortalLifetime) {
             throw 'MobileNpcDialogueTest requires Start-MobileEquipmentCrossMap-BoundedExperimental-Server.bat; other server launchers do not enable NPC RPC.'
         }
-        Write-Host 'NPC RPC TEST server enabled: fixed LiFengShou Lua only; original date/KMis chain is not enabled. No NPC UI or automatic request.' -ForegroundColor Yellow
+        if (-not $MobileOriginalNpcDialogue) { Write-Host 'NPC compatibility RPC TEST enabled; original mode is disabled.' -ForegroundColor Yellow }
     } elseif ($Target -eq 'Server') { Write-Host 'NPC RPC TEST server disabled (default). Set JSON MobileNpcDialogueTest=true only for the bounded equipment cross-map server.' }
     if ($Target -eq 'Client' -and $MobileNpcDialogue) {
         if (-not $EquipmentCrossMap) { throw 'MobileNpcDialogue requires Start-MobileEquipmentCrossMap-Client.bat.' }
