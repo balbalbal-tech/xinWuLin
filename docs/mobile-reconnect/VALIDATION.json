@@ -1,0 +1,107 @@
+{
+  "state": {
+    "driver": 97958,
+    "checks": 22,
+    "exit": 0
+  },
+  "tcp": {
+    "driver": 31351,
+    "checks": 28,
+    "exit": 0,
+    "build": "Debug 0 warnings 0 errors"
+  },
+  "godot_build": {
+    "driver": 31351,
+    "result": "Debug 0 warnings 0 errors"
+  },
+  "focused": {
+    "exec_chunk": "3bd8ef",
+    "checks": 15,
+    "exit": 0,
+    "same_dll_as_31351": true,
+    "asset_independent": true
+  },
+  "host_tested_sha256": "23f57abadab2ec56186aa9869cb85c53f34fb91e2a9d9a26358ae14977521b91",
+  "host_publication_sha256": "3eee28c2d5b16cc99ac9c1d46c03bac64a2915c2cfb9f2e9a546f4f92f9d3c59",
+  "host_difference": "Only one trailing LF removed for publication; no semantic change and no re-run claimed.",
+  "inputs": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "publication_sha256": "0511869981768ec7e4b3efa0a776b463a4fe45253606734af0915c57b61d825b",
+      "validated_path": "mobile-reconnect-next/godot-source/client/Business/BusinessMain.MobileBootstrap.cs",
+      "validated_sha256": "0511869981768ec7e4b3efa0a776b463a4fe45253606734af0915c57b61d825b",
+      "exact_match": true
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileReconnect.cs",
+      "publication_sha256": "f26a42f8d678ab741e361e460f7817771eb33a649fb0c302324a8982535a460c",
+      "validated_path": "mobile-reconnect-next/godot-source/client/Business/BusinessMain.MobileReconnect.cs",
+      "validated_sha256": "f26a42f8d678ab741e361e460f7817771eb33a649fb0c302324a8982535a460c",
+      "exact_match": true
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/NewMobileReconnectState.cs",
+      "publication_sha256": "a3b87f495d393156aa736efc2ef8ffc189fb5aa74e0483c7b4c19ae0507cd557",
+      "validated_path": "mobile-reconnect-next/godot-source/client/Networking/MobileBootstrap/NewMobileReconnectState.cs",
+      "validated_sha256": "a3b87f495d393156aa736efc2ef8ffc189fb5aa74e0483c7b4c19ae0507cd557",
+      "exact_match": true
+    },
+    {
+      "path": "client/UI/GameUi.MobileReconnect.cs",
+      "publication_sha256": "3c0e25d35bfaaca7daa6ed5ac0695ff49bf7ecf04194453a25aa81e76a51b228",
+      "validated_path": "mobile-reconnect-next/godot-source/client/UI/GameUi.MobileReconnect.cs",
+      "validated_sha256": "3c0e25d35bfaaca7daa6ed5ac0695ff49bf7ecf04194453a25aa81e76a51b228",
+      "exact_match": true
+    },
+    {
+      "path": "tests/MobileReconnect/MobileReconnectFocusedCheck.cs",
+      "publication_sha256": "45c3cd3e4c021a8821139e1e79a5faed9cfd771604fd8b0c1fe85f5e4b1a2dc0",
+      "validated_path": "mobile-reconnect-next/godot-source/client/MobileReconnectFocusedCheck.cs",
+      "validated_sha256": "45c3cd3e4c021a8821139e1e79a5faed9cfd771604fd8b0c1fe85f5e4b1a2dc0",
+      "exact_match": true
+    },
+    {
+      "path": "tests/MobileReconnect/MobileReconnectFocusedCheck.tscn",
+      "publication_sha256": "34a8b9eef054c45f6329d5fed17442c4325437f20e1657cc9dee49856c43723c",
+      "validated_path": "mobile-reconnect-next/godot-source/client/MobileReconnectFocusedCheck.tscn",
+      "validated_sha256": "34a8b9eef054c45f6329d5fed17442c4325437f20e1657cc9dee49856c43723c",
+      "exact_match": true
+    },
+    {
+      "path": "tests/MobileReconnect/State/MobileReconnectState.csproj",
+      "publication_sha256": "4d9d5371ef466c7b2b924c320a49fdc480d1963b0b6576e06bb1bbb454f77371",
+      "validated_path": "mobile-reconnect-next/tests/MobileReconnectState.csproj",
+      "validated_sha256": "ad440a2ab73a81f4ca8b8c863340c5bd6c0cd1968fe636db12b792837cde99d6",
+      "exact_match": false
+    },
+    {
+      "path": "tests/MobileReconnect/State/Program.cs",
+      "publication_sha256": "e5c0553ed735a57fc9744185a7641299ed6ae90eaf6dd2c696bef709d6da3168",
+      "validated_path": "mobile-reconnect-next/tests/Program.cs",
+      "validated_sha256": "e5c0553ed735a57fc9744185a7641299ed6ae90eaf6dd2c696bef709d6da3168",
+      "exact_match": true
+    },
+    {
+      "path": "tests/MobileReconnect/Tcp/MobileReconnectTcp.csproj",
+      "publication_sha256": "6f505b3537d942dfc888261e40bb9b915cb0de8fc3d4642a4e77c2257e6747e1",
+      "validated_path": "mobile-reconnect-next/source/tests/MobileReconnectTcp/MobileReconnectTcp.csproj",
+      "validated_sha256": "95e0515b70352b89c29437e6b7f7f7d9666067f97bb6c6ad5521c93d45798eb6",
+      "exact_match": false
+    },
+    {
+      "path": "tests/MobileReconnect/Tcp/Program.cs",
+      "publication_sha256": "493901b7d98aa15ed3b6de16b2656f2b5e361bc05cbdab5435cf7d7a28ea6aa3",
+      "validated_path": "mobile-reconnect-next/source/tests/MobileReconnectTcp/Program.cs",
+      "validated_sha256": "493901b7d98aa15ed3b6de16b2656f2b5e361bc05cbdab5435cf7d7a28ea6aa3",
+      "exact_match": true
+    },
+    {
+      "path": "tests/MobileReconnect/Tcp/TestClock.cs",
+      "publication_sha256": "789ca44d7dbca782416eb58b3f01252a7eb36561d610b3813e40d58a61db58f5",
+      "validated_path": "mobile-reconnect-next/source/tests/MobileReconnectTcp/TestClock.cs",
+      "validated_sha256": "789ca44d7dbca782416eb58b3f01252a7eb36561d610b3813e40d58a61db58f5",
+      "exact_match": true
+    }
+  ],
+  "test_project_relocation": "The two published csproj files only adjust relative Include/ProjectReference paths for tests/MobileReconnect/{State,Tcp}; test and production C# bytes exactly match validated inputs. Relocated project files are not claimed separately rebuilt."
+}

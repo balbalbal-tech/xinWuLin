@@ -125,6 +125,7 @@ public partial class BusinessMain
         _adventure = new(); AddChild(_adventure);
         InitializeMobileEquipment();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
+        _ui.Reconnect += RetryMobileReconnect;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
         _ui.AdventureCreateRequested += MobileCreateCharacter;
         _ui.AdventureCreationCancelled += MobileCancelCreation;
@@ -134,8 +135,9 @@ public partial class BusinessMain
         _ui.ShowBusinessLogin(_mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
-    private void MobileRetireConnection()
+    private void MobileRetireConnection(bool preserveReconnect = false)
     {
+        if (!preserveReconnect) _mobileReconnect.Clear();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;
         // Retire protocol ownership before hiding or cancelling the renderer.
@@ -153,7 +155,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled, enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled, enableEquipmentCrossMap: _mobileEquipmentCrossMapEnabled, enableNpcDialogue: _mobileNpcDialogueEnabled);
+        var owner = CreateMobileClient();
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -179,6 +181,7 @@ public partial class BusinessMain
             _mobileSelectIntent is null && _mobileCreateIntent is null)
         {
             _mobileSelectingCharacter = selection.CharacterId;
+            _mobileReconnect.RememberCharacter(selection.CharacterId);
             _mobileListIntent = _mobileCatalogIntent = null; _mobileCatalog = null; _ui.ResetAdventureCreation();
             _mobileSelectIntent = MobileSend(opcode, selection);
             _ui.SetBusinessBusy(_mobileSelectIntent is not null);
@@ -231,6 +234,7 @@ public partial class BusinessMain
     {
         if (!_authenticated || _leaving || _logoutPending || _mobile is not { } owner ||
             owner.Phase is not (MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)) return;
+        _mobileReconnect.ForgetCharacter();
         _leaving = true;
         _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
         if (_mobileLeaveIntent is null) return;
@@ -242,6 +246,7 @@ public partial class BusinessMain
 
     private void MobileLogout()
     {
+        _mobileReconnect.Clear();
         if (_logoutPending) return;
         if (!_authenticated || _mobile is null) { MobileConnectionLost("已取消登录"); return; }
         _logoutPending = true;
@@ -273,12 +278,13 @@ public partial class BusinessMain
     }
     private void ProcessMobileBootstrapCore(double delta)
     {
+        ProcessMobileReconnect();
         if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
         owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
         ProcessMobileEquipment();
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
-        { MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
+        { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
         while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
         if (!ReferenceEquals(owner, _mobile)) return;
         long now = System.Environment.TickCount64;
@@ -355,8 +361,10 @@ public partial class BusinessMain
         {
             case AuthResult auth when auth.RequestId == _mobileAuthIntent:
                 _mobileAuthIntent = null; _authPending = false;
+                if (HandleMobileResumeAuth(auth)) return;
                 if (!auth.Success) { _ui.SetStatus(BoundedMobileReason(auth.Error), true); return; }
                 _authenticated = true; _mobileAccount = auth.Username;
+                _mobileReconnect.RememberLogin(auth.Username, auth.Token);
                 _ui.BeginAdventureAccount(); _ui.ShowCharacters(auth.Characters, _mobileAccount); MobileRequestCatalog(); return;
             case CharacterListResult list when list.RequestId == _mobileListIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
                 _mobileListIntent = null;
@@ -408,7 +416,9 @@ public partial class BusinessMain
         if (action.RequestOpcode == Op.CharacterSelect && action.RequestId == _mobileSelectIntent)
         {
             _mobileSelectIntent = null; _ui.SetBusinessBusy(false);
-            if (action.Success) _selected = _mobileSelectingCharacter;
+            if (action.Success) { _selected = _mobileSelectingCharacter; _mobileReconnect.SelectionComplete(); }
+            else if (_mobileReconnect.Current == NewMobileReconnectState.Stage.Selecting)
+            { MobileConnectionLost("原角色恢复未获确认，请重新登录"); return; }
             else { _mobileSelectingCharacter = 0; _ui.SetStatus("选择角色未完成：" + BoundedMobileReason(action.Error), true); MobileRequestCatalog(); }
         }
         else if (action.RequestOpcode == Op.CharacterLeave && action.RequestId == _mobileLeaveIntent)
