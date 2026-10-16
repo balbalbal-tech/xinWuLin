@@ -72,12 +72,12 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
         return PrepareCore(input,null,null,null,0);
     }
-    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch)
+    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false)
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
-        if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || input.Hp<1 || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
+        if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || (practiceDead ? input.Hp!=0 || input.MaxHp!=100 || Mode!=NewMobileAdmissionMode.MetricRepeatedV1 : input.Hp<1) || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
             input.Direction is <0 or >=64 || input.XQ16<0 || input.YQ16<0 || (Mode==NewMobileAdmissionMode.IdleV1 && (input.XQ16%64!=0 || input.YQ16%64!=0)) ||
             input.XQ16/64>int.MaxValue || input.YQ16/64>int.MaxValue)
             throw new ArgumentException("NEW mobile identity/resources/position outside exact idle profile.",nameof(input));
@@ -125,7 +125,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 int npcPoolIndex=npcReservation?.Index??slot;
                 root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(npcPoolIndex);
                 if(IsMetric)playerPoolState!.AvatarNpcs.Bind(npcReservation!,this,root,handle.Identity);
-                root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
+                root.NewInitializeUnpublishedMobile(new(player.Index,practiceDead?1:input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
                     resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
                 var region=new Region(root,originX,originY,cx,cy);
                 // Every known root value below is actual typed-writer/constructor readback.
@@ -148,6 +148,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 if(IsMetric&&sourceWorldOwner is {} sourceWorld)authority.BindMetricSourceWorldSlot(sourceWorld);
+                if(practiceDead)authority.InitializeUnpublishedPracticeDead();
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 if(IsMetric){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
                 var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology);

@@ -39,7 +39,7 @@ internal static class MobileMetricGrowthPolicy
             return false;
         // Preserve the other finite mobile owner restrictions verbatim in intent.
         if(p.Tasks is null||!AdventureInitialPolicy.ProfileValid(p)||p.AppearanceId!=1011||p.Gender!="male"||p.Sect!=0||p.Route!=0||
-            p.Hp<=0||p.Hp>p.MaxHp||p.MaxHp!=100||a.Skills.Count!=0||a.Economy?.Cash!=0||
+            !MobilePlayerDeathPolicy.ValidHealth(metric,p.Hp,p.MaxHp)||p.Hp>p.MaxHp||p.MaxHp!=100||a.Skills.Count!=0||a.Economy?.Cash!=0||
             a.Economy.Skill3Recipes is not{Count:0}||a.Travel?.FightState!=0||a.Travel.PartyId is not null||
             p.Inventory.Items.Count!=0||p.Inventory.Equipment.Count!=0||p.Inventory.BagSlots.Any(v=>v!=0)||
             p.CombatResources is not null||p.NoviceHunting is not null||p.OrdinaryCrafting is not null||

@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false);
 
 public sealed partial class BusinessServer
 {
@@ -126,6 +126,7 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableCombatRevive&&!mobile.EnableCombatRetaliation)throw new ArgumentException("mobile_combat_revive_requires_retaliation");
         if(mobile.EnableCombatRetaliation&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_retaliation_requires_practice");
         if(mobile.EnableCombatField&&!mobile.EnableCombatDensity)throw new ArgumentException("mobile_combat_field_requires_density");
         if(mobile.EnableCombatSecond&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_second_requires_practice");
@@ -357,11 +358,16 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false)=>(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false)=>(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        if(packet.Opcode==159)return HandleMobilePlayerRevive(peer,packet);
+        // NEW dead domain: keep handshake, read-only transport and leave alive;
+        // all world mutations, including already-written movement, are refused.
+        if(MobilePlayerIsDead(peer)&&!MobileControlInbound(packet.Opcode)&&packet.Opcode is not (3 or 45 or 57))
+        {SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("mobile_player_dead"));return true;}
         if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild)
@@ -468,6 +474,7 @@ public sealed partial class BusinessServer
         if(MobileEquipmentPreviewEnabled!=_store.State.MobileEquipmentPreviews.ContainsKey(id))return false;
         if(MobileMetricEnabled)
         {
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var lifeRecord)&&lifeRecord.PlayerDeath is not null&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var growthRecord)&&growthRecord.GrowthPolicy is not null&&(!MobileManualLevelUpEnabled||!peer.ManualLevelUpAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var skillRecord)&&skillRecord.PracticeSkill?.SecondLearning is not null&&(!MobileCombatSecondEnabled||!peer.CombatSecondAccepted))return false;
             if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
@@ -521,7 +528,7 @@ public sealed partial class BusinessServer
                 scope.Position=MetricWire(point);scope.Direction=MetricWire(facing);
                 runtime=preparedRuntime??registry.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
                     peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16),
-                    point,facing,scope.SpeedEpoch,record.Resources.ToRuntime());
+                    point,facing,scope.SpeedEpoch,record.Resources.ToRuntime(),practiceDead:MobilePlayerDeathPolicy.IsDead(record));
             }
             else
             {

@@ -30,6 +30,7 @@ public sealed record NewMobileMetricSnapshot(MetricState State,NewMobileResource
  // Actual held-root read at this capture point; establishment callbacks receive
  // this snapshot before the action callback, without reentering CaptureMetric.
  public int HeldRootFlagsAt138 { get; init; }
+ public bool IsPracticeDead { get; init; }
 }
 public sealed record NewMobileMetricEvent(string Kind,ulong Identity,MetricPoint Position,MetricFacing Facing);
 public sealed record NewMobileMetricHeartbeatResult(FiniteHeartbeatResult Heartbeat,NewMobileMetricSnapshot Snapshot,IReadOnlyList<NewMobileMetricEvent> Events);
@@ -70,6 +71,7 @@ public sealed partial class FiniteWalkAuthority
   lock(state.Gate)
   {
    RefuseReentry();RequireLiveHeldBinding();
+   if(metricPracticeDead)return new(false,"metric_practice_dead");
    if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
    var sourcePrefixRejection=RejectMetricQueuedSourcePrefix(stop,readActualPlayerFlags);
    if(sourcePrefixRejection is not null)return new(false,sourcePrefixRejection);
@@ -158,13 +160,14 @@ public sealed partial class FiniteWalkAuthority
  {
   ReadCurrentMetricWorld();int A(int i)=>state.Data.Attributes[i];
   return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
-   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy) { HeldRootFlagsAt138=unchecked((int)heldRoot!.ReadKnownDword(0x138)) };
+   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy) { HeldRootFlagsAt138=unchecked((int)heldRoot!.ReadKnownDword(0x138)), IsPracticeDead=metricPracticeDead };
  }
  public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<int,NewMobileMetricSnapshot>? onEstablished=null)
  {
   lock(state.Gate)
   {
    RefuseReentry();if(metric is null)throw new InvalidOperationException("Metric binding required.");
+   if(metricPracticeDead)return ContinuePracticeDeadHold(frame,observations);
    metricEstablishedCallback=onEstablished;
    try
    {

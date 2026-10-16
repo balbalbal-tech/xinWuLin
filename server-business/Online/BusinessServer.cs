@@ -524,7 +524,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatSecondAccepted=request.CombatSecond&&p.CombatPracticeAccepted&&MobileCombatSecondEnabled;
         p.CombatFieldAccepted=request.CombatField&&p.CombatDensityAccepted&&MobileCombatFieldEnabled;
         p.CombatRetaliationAccepted=request.CombatRetaliation&&p.CombatPracticeAccepted&&MobileCombatRetaliationEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,Username=user,Token=token,Characters=Characters(user)});
+        p.CombatReviveAccepted=request.CombatRevive&&p.CombatRetaliationAccepted&&MobileCombatReviveEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -549,7 +550,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatSecondAccepted=request.CombatSecond&&p.CombatPracticeAccepted&&MobileCombatSecondEnabled;
         p.CombatFieldAccepted=request.CombatField&&p.CombatDensityAccepted&&MobileCombatFieldEnabled;
         p.CombatRetaliationAccepted=request.CombatRetaliation&&p.CombatPracticeAccepted&&MobileCombatRetaliationEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        p.CombatReviveAccepted=request.CombatRevive&&p.CombatRetaliationAccepted&&MobileCombatReviveEnabled;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -673,6 +675,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool CombatSecondAccepted;
         internal bool CombatFieldAccepted;
         internal bool CombatRetaliationAccepted;
+        internal bool CombatReviveAccepted;
         internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;
@@ -758,7 +761,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ushort outboundOpcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2));
             bool taskNotification=outboundOpcode==TaskValueNotificationCodec.Opcode;
             if(taskNotification&&(!MobileBootstrap||!TaskValueNotificationsAccepted||MobileWorld?.Runtime is null))return;
-            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true},Starter261Accepted&&MobileWorld is{Ready:true},CombatPracticeAccepted&&MobileWorld is{Ready:true}))return;
+            if(MobileBootstrap&&!taskNotification&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true},ManualLevelUpAccepted&&MobileWorld is{Ready:true},Starter261Accepted&&MobileWorld is{Ready:true},CombatPracticeAccepted&&MobileWorld is{Ready:true},CombatReviveAccepted&&MobileWorld is{Ready:true}))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

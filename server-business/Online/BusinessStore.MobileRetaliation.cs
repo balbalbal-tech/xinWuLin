@@ -17,7 +17,10 @@ internal sealed record MobileRetaliationReceipt(
     [property:JsonRequired] int HpAfter,
     [property:JsonRequired] int AppliedDamage,
     [property:JsonRequired] uint SeedBefore,
-    [property:JsonRequired] MobileNpc701PracticeTrace Trace);
+    [property:JsonRequired] MobileNpc701PracticeTrace Trace)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool LethalPractice {get;init;}
+}
 internal static class MobileRetaliationPolicy
 {
     internal static void Validate(OnlineState state)
@@ -41,11 +44,13 @@ internal static class MobileRetaliationPolicy
                     attacker.TargetUid!=root.Target.TargetUid||attacker.CreationGeneration!=root.Target.CreationGeneration||
                     attacker.Revision<root.Target.Revision||attacker.Hp is <1 or >144||attacker.MaxHp!=144||attacker.TargetLevel!=9||
                     !MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,attacker.TargetUid,true,true)||
-                    receipt.HpBefore is <1 or >100||receipt.HpAfter<1||receipt.HpAfter>receipt.HpBefore||
+                    receipt.HpBefore is <1 or >100||receipt.HpAfter<(receipt.LethalPractice?0:1)||receipt.HpAfter>receipt.HpBefore||
                     seed is {} expectedSeed&&receipt.SeedBefore!=expectedSeed)
                     throw new InvalidDataException("mobile_retaliation_receipt");
                 var trace=MobileNpc701PracticeSource.Resolve(receipt.HpBefore,receipt.SeedBefore);
-                int damage=Math.Min(trace.RawDamage,receipt.HpBefore-1);
+                int damage=Math.Min(trace.RawDamage,receipt.HpBefore-(receipt.LethalPractice?0:1));
+                if(receipt.HpAfter==0&&(!receipt.LethalPractice||metric.PlayerDeath?.Deaths.Count(d=>d.RetaliationSequence==receipt.Sequence)!=1))
+                    throw new InvalidDataException("mobile_retaliation_death_receipt_required");
                 if(JsonSerializer.Serialize(trace,BusinessStore.Json)!=JsonSerializer.Serialize(receipt.Trace,BusinessStore.Json)||
                     receipt.AppliedDamage!=damage||receipt.HpAfter!=receipt.HpBefore-damage)
                     throw new InvalidDataException("mobile_retaliation_replay");

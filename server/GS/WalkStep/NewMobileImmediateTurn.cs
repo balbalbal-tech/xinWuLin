@@ -25,6 +25,7 @@ public sealed partial class FiniteWalkAuthority
   lock(state.Gate)
   {
    RefuseReentry();RequireLiveHeldBinding();ReadCurrentMetricWorld();ValidateMetricLedger();
+   if(metricPracticeDead)return new(false,false,"turn_practice_dead",null);
    if(metric is null||epoch!=metricSpeedEpoch||!float.IsFinite(yaw))return new(false,false,"turn_input",null);
    if(metric.Moving||state.Queue.Count!=0||metricLedger.Count!=0||state.Data.Action140!=Known<int>.Of(0))
     return new(false,false,"turn_requires_idle_empty_fifo",null);

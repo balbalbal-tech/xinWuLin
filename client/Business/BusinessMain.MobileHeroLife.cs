@@ -1,0 +1,83 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private MobileBootstrapClient? _mobileHeroLifeGateOwner;
+    private object? _mobileHeroLifeGateCreation, _mobileHeroLifeGateDeath;
+    private bool _mobileHeroLifeWasBlocked;
+    private bool MobileHeroActionsBlocked => _mobile is { EnableCombatRevive: true } owner && !owner.CanMutateLivingHero;
+
+    private void ResetMobileHeroLife()
+    {
+        _mobileHeroLifeGateOwner = null; _mobileHeroLifeGateCreation = _mobileHeroLifeGateDeath = null;
+        _mobileHeroLifeWasBlocked = false; _ui?.CloseMobileHeroLife(); _adventure?.ClearMobileHeroLife();
+    }
+
+    private void ProcessMobileHeroLifeGate(MobileBootstrapClient owner)
+    {
+        if (!owner.EnableCombatRevive || !ReferenceEquals(owner, _mobile))
+        { ResetMobileHeroLife(); return; }
+        var life = owner.HeroLife;
+        if (!ReferenceEquals(owner, _mobileHeroLifeGateOwner) || !ReferenceEquals(life.HeroCreation, _mobileHeroLifeGateCreation))
+        {
+            ResetMobileHeroLife(); _mobileHeroLifeGateOwner = owner; _mobileHeroLifeGateCreation = life.HeroCreation;
+        }
+        if (!MobileHeroActionsBlocked)
+        { _mobileHeroLifeWasBlocked = false; _ui.CloseMobileHeroLife(); return; }
+        // Retire local intent without emitting a movement stop. Networking owns
+        // the death stop/write fence; a revive never resumes these old gestures.
+        CancelMobileNpcInput(); CancelMobileNpcApproach(); CancelMobileCombatGesture();
+        if (!_mobileHeroLifeWasBlocked || !ReferenceEquals(_mobileHeroLifeGateDeath, life.DeathIdentity))
+        {
+            _mobileHeroLifeWasBlocked = true; _mobileHeroLifeGateDeath = life.DeathIdentity;
+            ResetMobileCombat(); ClearMobileRemotePlayerSelection();
+            _mobileNpcChosen = null; _mobileNpcChosenDeath = null; _adventure.ClearMobileNpcVisualSelection();
+            CloseMobileStarter261(); ResetMobileNpcDialogueView();
+            _ui.ResetMobileEquipment(); _ui.CloseMobileLifeSkillJournal();
+        }
+        DiscardMobileDeadCombatReceipts(owner);
+    }
+
+    private void DiscardMobileDeadCombatReceipts(MobileBootstrapClient owner)
+    {
+        PrepareMobileRetaliationReceipts(owner, unavailable: true);
+        if (!ReferenceEquals(_mobileCombatReceiptOwner, owner))
+        { _mobileCombatReceiptOwner = owner; _mobileCombatEventCursor = 0; }
+        foreach (var receipt in owner.CombatPracticeEvents)
+            _mobileCombatEventCursor = Math.Max(_mobileCombatEventCursor, receipt.Sequence);
+    }
+
+    private void ShowMobileHeroLife(MobileBootstrapClient owner)
+    {
+        if (!owner.EnableCombatRevive || !ReferenceEquals(owner, _mobile) || _leaving || _logoutPending || _mobileExiting ||
+            owner.Phase != MobileBootstrapPhase.InMap || _ui.Page != "adventure")
+        { _ui.CloseMobileHeroLife(); return; }
+        var life = owner.HeroLife;
+        if (life.HeroCreation is null || !ReferenceEquals(life.HeroCreation, owner.Presentation.Hero) ||
+            life.DeathIdentity is null || life.State is not (MobileHeroLifeState.Dead or MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth))
+        { _ui.CloseMobileHeroLife(); return; }
+        object hero = life.HeroCreation, death = life.DeathIdentity;
+        _ui.ObserveMobileHeroLife(owner, life, owner.CanRequestDefaultRevive, () =>
+        {
+            var current = owner.HeroLife;
+            if (!ReferenceEquals(owner, _mobile) || _leaving || _logoutPending || _mobileExiting ||
+                !ReferenceEquals(current.HeroCreation, hero) || !ReferenceEquals(current.DeathIdentity, death) ||
+                !owner.CanRequestDefaultRevive) return false;
+            bool queued = owner.TryRequestDefaultRevive();
+            _ui.SetMobileBootstrapNotice(queued ? "原地复活请求已提交，等待服务器复活及生命消息。" : "复活请求未发出，请核对当前角色与服务器状态。");
+            return queued;
+        });
+    }
+
+    private bool MobileHeroLifeInput(InputEvent input)
+    {
+        if (!MobileHeroActionsBlocked || _ui.Page != "adventure") return false;
+        // The retained source form is modal for world actions, never a trap:
+        // Escape still uses the existing real character-leave control path.
+        if (input is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) MobileLeaveCharacter();
+        GetViewport().SetInputAsHandled();
+        return true;
+    }
+}

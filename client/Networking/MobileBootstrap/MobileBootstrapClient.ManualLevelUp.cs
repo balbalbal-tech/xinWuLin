@@ -10,7 +10,7 @@ public sealed partial class MobileBootstrapClient
     // NEW finite GS-cost adapter. This is not mobile tblPalyLevelinfo equivalence.
     public long? NextLevelExperienceCost => EnableManualLevelUp && _manualLevelUpAccepted &&
         Presentation.CurrentLevel == 1 ? 10L : null;
-    public bool CanRequestManualLevelUp => EnableManualLevelUp && _manualLevelUpAccepted &&
+    public bool CanRequestManualLevelUp => CanMutateLivingHero && EnableManualLevelUp && _manualLevelUpAccepted &&
         EnableEquipmentCrossMap && WorldOwnerCurrent && Connection.Connected && Phase == MobileBootstrapPhase.InMap &&
         Presentation is { Entered:true, Hero:{} } && HeroAttributes is { Active:true } attributes &&
         ReferenceEquals(attributes.Scope.CreationIdentity,Presentation.Hero) &&

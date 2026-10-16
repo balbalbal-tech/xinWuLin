@@ -172,6 +172,13 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread(); var batch = Array.AsReadOnly(_outbox.ToArray()); _outbox.Clear(); return batch;
     }
+    /// <summary>Source death stops the local route, without synthesizing49 or retiring this map owner.</summary>
+    public void StopForDeath()
+    {
+        AssertThread();if(_retired)return;
+        if(_proof is not null)throw new InvalidOperationException("death_stop_proof_domain");
+        ReachedOperation=null;ClearActive();_outbox.Clear();
+    }
     public void Retire()
     {
         AssertThread(); _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;

@@ -33,6 +33,7 @@ public sealed partial class BusinessServer
                 if(ack.SpeedEpoch!=scope.SpeedEpoch||ack.AckKey!=scope.AckKey){RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 scope.SpeedReady=true;return true;
             }
+            if(MobilePlayerIsDead(peer)){SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("mobile_player_dead"));return true;}
             if(!scope.SpeedReady){RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!scope.Registry.HasQueuedSourceSuffixProvider){RefuseMetricInput(peer,"metric_source_suffix_not_bound");return true;}
             if(packet.Opcode==51)return HandleMobileIdleTurn(peer,scope,runtime,packet);
@@ -90,6 +91,13 @@ public sealed partial class BusinessServer
                 ?(command,snapshot)=>CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion):null);
             MobileLastMetricHeartbeatResult=result;MobileLastHeartbeatResult=result.Heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
+            if(result.Heartbeat.Disposition==FiniteHeartbeatDisposition.NewPracticeDeadHold)
+            {
+                if(!MobilePlayerIsDead(peer)||!peer.CombatReviveAccepted||result.Snapshot.Resources.Hp!=0)
+                    throw new InvalidOperationException("mobile_player_dead_hold_mismatch");
+                // NEW typed dead hold preserves the last durable position/resources.
+                return;
+            }
             if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||result.Heartbeat.BoundaryPc!=0x5aaec4)
                 throw new InvalidOperationException("mobile_metric_heartbeat_refused:"+result.Heartbeat.Reason);
             var terminals=result.Events.Where(e=>e.Kind=="stopped").ToArray();

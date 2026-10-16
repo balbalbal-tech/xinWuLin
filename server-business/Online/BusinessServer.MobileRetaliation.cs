@@ -48,28 +48,45 @@ public sealed partial class BusinessServer
                 if(ledger?.Any(r=>r.CastSequence==context.CastSequence)==true)continue;
                 uint seed=ledger is {Count:>0}?ledger[^1].Trace.NextSeed:BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4));
                 var trace=MobileNpc701PracticeSource.Resolve(metric.Resources.Hp,seed);
-                int damage=Math.Min(trace.RawDamage,metric.Resources.Hp-1),after=metric.Resources.Hp-damage;
-                var health=scope.Registry.PrepareMetricHealth(runtime,metric.RootRevision,metric.Resources.Hp,metric.Resources.MaxHp,after);
+                bool lethalDomain=MobileCombatReviveEnabled&&peer.CombatReviveAccepted;
+                int hpBefore=metric.Resources.Hp,maxHp=metric.Resources.MaxHp;
+                int damage=Math.Min(trace.RawDamage,hpBefore-(lethalDomain?0:1)),after=hpBefore-damage;
+                Action validateHealth,applyHealth;
+                if(after==0)
+                {
+                    var deathHealth=scope.Registry.PrepareMetricDeath(runtime,metric.RootRevision,hpBefore,maxHp);
+                    validateHealth=()=>scope.Registry.ValidateMetricLife(deathHealth);
+                    applyHealth=()=>scope.Registry.ApplyMetricLife(deathHealth);
+                }
+                else
+                {
+                    var health=scope.Registry.PrepareMetricHealth(runtime,metric.RootRevision,hpBefore,maxHp,after);
+                    validateHealth=()=>scope.Registry.ValidateMetricHealth(health);
+                    applyHealth=()=>scope.Registry.ApplyMetricHealth(health);
+                }
                 var npcProof=attacker.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
                 void Validate()
-                {scope.Registry.ValidateMetricHealth(health);attacker.Creature.ValidateCombatHealth(npcProof);}
+                {validateHealth();attacker.Creature.ValidateCombatHealth(npcProof);}
+                long now=Now;
                 var receipt=CommitMobilePractice(peer,next=>
                 {
-                    _store.StageMobilePracticeHealth(next,id,checked((int)lease.CharacterGeneration),Now,health.HpBefore,health.MaxHp,health.HpAfter);
+                    if(after>0)_store.StageMobilePracticeHealth(next,id,checked((int)lease.CharacterGeneration),now,hpBefore,maxHp,after);
                     var proposed=next.MobileMetricRecords[id];
                     var prior=proposed.Retaliations??[];
-                    var item=new MobileRetaliationReceipt(prior.Count+1,context.CastSequence,context.ImpactIndex,Now,
+                    var item=new MobileRetaliationReceipt(prior.Count+1,context.CastSequence,context.ImpactIndex,now,
                         MobileNpc701PracticeSource.SourceSha256,MobileNpc701PracticeSource.ProfileSha256,
-                        PracticeStamp(npcProof),health.HpBefore,health.HpAfter,damage,seed,trace);
+                        PracticeStamp(npcProof),hpBefore,after,damage,seed,trace){LethalPractice=lethalDomain};
                     next.MobileMetricRecords[id]=proposed with{Retaliations=prior.Append(item).ToList()};
+                    if(after==0)_store.StageMobilePlayerDeath(next,id,checked((int)lease.CharacterGeneration),now,item.Sequence);
                     return item;
                 },Validate,requireIdle:false);
-                try{scope.Registry.ApplyMetricHealth(health);}
+                try{applyHealth();}
                 catch{EnterMobileGlobalRecovery();throw;}
                 // Original176 has no epoch or verified mobile701 prototype. The
                 // NEW spell0 feedback follows durable exact-owner publication.
                 SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(scope.Hero,snap.Guid,trace.Outcome=="hit"?2:1,receipt.AppliedDamage,receipt.HpAfter,0)));
-                PublishMobileRetaliationHealth(peer,scope,receipt.HpAfter,health.MaxHp);
+                PublishMobileRetaliationHealth(peer,scope,receipt.HpAfter,maxHp);
+                if(after==0)PublishMobilePlayerDeath(peer,snap.Guid);
             }
             catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
             {

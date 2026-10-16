@@ -40,6 +40,8 @@ internal sealed record StoredMobileMetric
     public StoredMobilePracticeSkill? PracticeSkill { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<MobileRetaliationReceipt>? Retaliations { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobilePlayerDeath? PlayerDeath { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }
     [JsonRequired] public required string Scene { get; init; }
@@ -91,6 +93,7 @@ internal static class MobileMetricStorePolicy
         if(s.MobileMetricRecords is null)throw new InvalidDataException("metric_records_missing");
         MobilePracticeSkillPolicy.Validate(s);
         MobileRetaliationPolicy.Validate(s);
+        MobilePlayerDeathPolicy.Validate(s);
         foreach(var (id,r) in s.MobileMetricRecords)
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
@@ -98,7 +101,7 @@ internal static class MobileMetricStorePolicy
             if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=map.WorldPolicy||
                 r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.AllowsPortalTravel ? !PortalBinding(s,id) : map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
                 r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r),map)!=p.Position||v is null||
-                v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||v.Hp<=0||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
+                v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||!MobilePlayerDeathPolicy.ValidHealth(r,v.Hp,v.MaxHp)||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
         }
     }

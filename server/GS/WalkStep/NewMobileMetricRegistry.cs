@@ -4,14 +4,14 @@ using Jianxia2.Server.GS.WalkDispatch;
 namespace Jianxia2.Server.GS.WalkStep;
 public sealed partial class NewMobileRuntimeRegistry
 {
- public NewMobileRuntimeHandle PrepareMetric(NewMobileAdmissionInput input,MetricPoint position,MetricFacing facing,uint speedEpoch,NewMobileResourceState resources)
+ public NewMobileRuntimeHandle PrepareMetric(NewMobileAdmissionInput input,MetricPoint position,MetricFacing facing,uint speedEpoch,NewMobileResourceState resources,bool practiceDead=false)
  {
   ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(resources);
   if(!uint.TryParse(input.CharacterId,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out var character) || character==0 || character.ToString(System.Globalization.CultureInfo.InvariantCulture)!=input.CharacterId)throw new ArgumentException("Canonical nonzero metric character identity required.");
   if(!IsMetric || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,navigation!.Map,out var mirror) ||
    mirror.XQ16<65536 || mirror.YQ16<65536 || mirror.XQ16>100000L*65536 || mirror.YQ16>100000L*65536 || mirror.XQ16!=input.XQ16 || mirror.YQ16!=input.YQ16 || resources.Hp!=input.Hp || resources.MaxHp!=input.MaxHp)
    throw new ArgumentException("Metric admission mode/epoch/canonical mirror/resources mismatch.");
-  return PrepareCore(input,position,facing,resources,speedEpoch);
+  return PrepareCore(input,position,facing,resources,speedEpoch,practiceDead);
  }
  public NewMobileMetricSnapshot CaptureMetric(NewMobileRuntimeHandle handle)
  {lock(gate){return Resolve(handle).Authority.CaptureMetricOwned();}}
@@ -32,7 +32,7 @@ public sealed partial class NewMobileRuntimeRegistry
    var actual=new ActualCompanionStopSource(this,e);
    uint? ReadFlags(int index)
    {var address=actual.ResolvePlayer4d4f3c(index);return address==0?null:actual.ReadPlayer32(address,0x8720c);}
-   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags,readSaveOwnerFrame);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
+   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags,readSaveOwnerFrame);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1 && result.Code!="metric_practice_dead")e.Frozen=true;return result;}
    catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1 || readSaveOwnerFrame is not null)e.Frozen=true;throw;}
   }
  }
@@ -56,7 +56,8 @@ public sealed partial class NewMobileRuntimeRegistry
     // action callback. The supplied snapshot is safe to read during this visit;
     // reentering CaptureMetric on the same authority is deliberately rejected.
     var result=e.Authority.ContinueHeldMetricWithActualStop(frame,o,onCommandNotification,new ActualCompanionStopSource(this,e));
-    if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned || result.Heartbeat.BoundaryPc!=0x5aaec4)e.Frozen=true;
+    if(!((result.Heartbeat.Disposition==FiniteHeartbeatDisposition.SourceReturned && result.Heartbeat.BoundaryPc==0x5aaec4) ||
+       (result.Heartbeat.Disposition==FiniteHeartbeatDisposition.NewPracticeDeadHold && result.Snapshot.IsPracticeDead && result.Snapshot.Resources.Hp==0)))e.Frozen=true;
     return result;
    }
    catch{e.Frozen=true;throw;}

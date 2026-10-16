@@ -19,7 +19,7 @@ public sealed partial class MobileBootstrapClient
     private New_OrdinaryObject? _starter261Npc;
     private string _starter261Error="";
     private CancellationTokenSource _starter261Cancellation=new();
-    private New_OrdinaryObject? CurrentStarter261Npc => EnableStarter261 && _starter261Accepted &&
+    private New_OrdinaryObject? CurrentStarter261Npc => CanMutateLivingHero && EnableStarter261 && _starter261Accepted &&
         EnableManualLevelUp && _manualLevelUpAccepted && EnableEquipmentCrossMap && WorldOwnerCurrent &&
         Connection.Connected && Phase==MobileBootstrapPhase.InMap && EnteredMap?.InstanceGuid.MapId==25 &&
         OrdinaryScope is { Registry.Active:true } scope ? scope.Registry.FindController(ObjGuid.Create(24849,10)) : null;

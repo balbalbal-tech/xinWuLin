@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatReviveEnabled=>MobileCombatRetaliationEnabled&&_mobileOptions?.EnableCombatRevive==true;
     private bool MobileCombatRetaliationEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatRetaliation==true;
     private bool MobileCombatFieldEnabled=>MobileCombatDensityEnabled&&_mobileOptions?.EnableCombatField==true;
     private bool MobileCombatSecondEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatSecond==true;
@@ -31,6 +32,7 @@ public sealed partial class BusinessServer
     {
         if(!MobileCombatPracticeEnabled||!peer.CombatPracticeAccepted||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var player))return "mobile_practice_disabled_or_owner";
+        if(MobilePlayerIsDead(peer))return "mobile_player_dead";
         var denial=MobileManualGrowthAdmission(peer,new(id,player.CharacterGeneration,peer.Account!,peer.Id),idle);
         if(denial is not null)return denial;
         if(_store.State.Gameplay.Actors[id].Level!=2)return "mobile_practice_requires_level2";
@@ -80,9 +82,12 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_practice_contact_changed");
         };
     }
-    private T CommitMobilePractice<T>(Peer peer,Func<OnlineState,T> stage,Action? validateTarget=null,bool requireIdle=true)
+    private T CommitMobilePractice<T>(Peer peer,Func<OnlineState,T> stage,Action? validateTarget=null,bool requireIdle=true,bool allowDeadRevive=false)
     {
-        if(MobilePracticeAdmission(peer,requireIdle) is {} code)throw new InvalidOperationException(code);
+        if(!allowDeadRevive&&MobilePracticeAdmission(peer,requireIdle) is {} code)throw new InvalidOperationException(code);
+        if(allowDeadRevive&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted||!MobilePlayerIsDead(peer)||
+            peer.MobileWorld is not {Ready:true,SpeedReady:true,PlayerConnection:{} deadLease}||
+            !ReferenceEquals(ValidateMobilePlayerSender(deadLease),peer)))throw new InvalidOperationException("mobile_revive_owner_required");
         if(!AllBusinessSaved)throw new InvalidOperationException("mobile_practice_save_pending");
         var lease=peer.MobileWorld!.PlayerConnection!;
         if(_mobileGrowthLease is not null)throw new InvalidOperationException("mobile_practice_reentry");

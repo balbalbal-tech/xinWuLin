@@ -45,7 +45,8 @@ public partial class BusinessMain
                 !_adventure.ObserveMobileCombatRetaliation(owner, receipt)) continue;
             string error = _adventure.MobileRetaliationVisualDiagnostic;
             string notice = receipt.Damage > 0 ? $"服务器反击命中：{receipt.Damage}。" : "服务器反击已结算，本次伤害为0。";
-            notice += "NEW非致死练习；生命以服务器状态为准。怪物动作是命中后的完成提示。";
+            notice += owner.EnableCombatRevive ? "NEW死亡/原地复活练习；生命以服务器状态为准。怪物动作是命中后的完成提示。" :
+                "NEW非致死练习；生命以服务器状态为准。怪物动作是命中后的完成提示。";
             if (error.StartsWith("original_retaliation_visual_failed:", StringComparison.Ordinal))
                 notice += "原表现资源未完成：" + BoundedMobileReason(error);
             _ui.SetMobileBootstrapNotice(notice);

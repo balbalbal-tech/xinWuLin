@@ -30,7 +30,7 @@ public sealed partial class MobileBootstrapClient
         _dialogueName, _dialogueText, Array.AsReadOnly(_dialogueOptions.ToArray()),
         _dialoguePending, _dialogueCompleted, _dialogueError, _dialogueEof, _dialogueKeepAlive);
 
-    private New_OrdinaryObject? CurrentDialogueNpc => EnableNpcDialogue && EnableCrossMap &&
+    private New_OrdinaryObject? CurrentDialogueNpc => CanMutateLivingHero && EnableNpcDialogue && EnableCrossMap &&
         WorldOwnerCurrent && Phase == MobileBootstrapPhase.InMap && Connection.Connected &&
         _objects.TryGetValue(HeroGuid, out var hero) && hero.Body is HeroCreateBody &&
         EnteredMap?.InstanceGuid.MapId == 25 && OrdinaryScope is { Registry.Active: true } scope

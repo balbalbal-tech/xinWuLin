@@ -1,0 +1,17 @@
+# NEW practice Player death/local revive persistence
+
+Candidate only; not yet compiled. Basis: formal415bd48de7316603442350bdd584f23e3fe54d10. Metric preimage matches the official retaliation byte-identity receipt; Growth is the unchanged actual compiled prerequisite. Before copies and hashes are retained independently.
+
+This is an explicit new practice policy, not native return-to-city restoration: lethal actual retaliation may commit HP0; original159 method2 is mapped by Host to local HP50/100 revival. MP/AP, position, facing and the current runtime counters remain unchanged by revive. CombatRevive capability and all action admission belong to Host.
+
+Optional Metric.PlayerDeath is absent on old saves. Its immutable Deaths/Revives sequences are distinct from PracticeSkill, so GS35/36 immutable learning prefixes, Gas and RNG are untouched. Deaths are bounded by32 actual practice casts. Each death ties its exact sequence/time and cast to an actual same-proposal lethal Retaliation receipt. Each revive consumes one exact outstanding death once. The marker permits HP0 only while one death is outstanding; alive records remain positive. Generic BaseEligible and Adventure validators are unchanged. Growth's health predicate and Metric's health predicate delegate only their health-state check; full provenance validation happens in MobileMetric.Validate without recursive Growth calls.
+
+StageMobilePlayerDeath(next,id,generation,now,retaliationSequence) requires the actual learned L2 owner and current mirrored positive HP. Host first appends the real lethal retaliation (HpAfter0, damage equal priorHP, same captured now). The stage captures actual position/resources, replaces both HP mirrors with0, cancels only an existing last pending cast without refunds or RNG rewinds, appends the death and increments Player/Actor/Metric revisions once. No separate StageCancel should run.
+
+StageMobilePlayerRevive(next,id,generation,now,deathSequence,method=2) requires the exact unmatched death, validates the full death ledger, captures current resources/position and commits HP50 with all other snapshot fields identical. Runtime counters may have advanced through original death processing; dead vital resources and position cannot drift. Revive preserves the actual current counters. Old pending casts never resume.
+
+Neither method saves by itself. The Host completes the same private whole proposal, validates every receipt, persists atomically, publishes live mirrors, then applies the exact runtime capability and sends packets. Any uncertain replace/publication/apply result goes through existing globalRecovery; no success packet or invented rollback. Cold load validates committed death state and must use the new typed dead-runtime admission, not the old alive-only constructor. Source runtime death flags/queue semantics and actual159 wire validation are separate required dependencies.
+
+## Actual validation
+
+Driver 62728 naturally exited 0; Debug build 0 warnings/0 errors, 147 checks. Exact non-document bytes matched mobile-player-death-consumer-next/source and BUILD_INPUTS_FIRST.json. Natural source retaliation killed the actual player on root13 after one real teacher Gas supply (100→92→…→20→12→4→0); real movement/idle processing remained enabled. Actual dead leave/cold Host/auth/select82,159→HP50/health85 before172, automatic2431, preserved MP/AP/location and subsequent real187 passed. No injected failure or death with nonempty server movement FIFO was covered.

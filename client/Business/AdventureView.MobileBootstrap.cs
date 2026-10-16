@@ -204,7 +204,7 @@ internal partial class AdventureView
             if (pending.Projection is MobileHeroPresentation player)
             {
                 candidate.Initialize(player.Guid.Uid, player.Name, AdventureAvatarAssets.Model(player.AppearanceId, player.Gender), Colors.White, nativePresentation: true);
-                candidate.UpdateState(_map!.RenderActorPosition(MobilePosition(player.Position)), moving: false, dead: player.IsDead, snap: true);
+                candidate.UpdateState(_map!.RenderActorPosition(MobilePosition(player.Position)), moving: false, dead: MobileHeroRenderedDead(player), snap: true);
                 candidate.SetSourceHeading(player.HeadingDegrees); // explicitly NEW static Godot display facing
                 AddName(candidate, player.Name, Colors.White);
             }
@@ -272,8 +272,8 @@ internal partial class AdventureView
         _mobileMotion = motion;
         if (motion is null || !HeroReady || _player is null || _map is null || _mobileSnapshot?.Hero is not { } hero) return;
         _player.ConfigureDirectSourceLocomotion();
-        _player.UpdateState(_map.RenderActorPosition(MobilePosition(motion.Position)), motion.Moving, hero.IsDead, snap: true);
-        _player.SetMobileMotionHeading(Mathf.RadToDeg(Mathf.Atan2(motion.Direction.X, motion.Direction.Z)), motion.Moving);
+        _player.UpdateState(_map.RenderActorPosition(MobilePosition(motion.Position)), motion.Moving && !MobileHeroRenderedDead(hero), MobileHeroRenderedDead(hero), snap: true);
+        _player.SetMobileMotionHeading(Mathf.RadToDeg(Mathf.Atan2(motion.Direction.X, motion.Direction.Z)), motion.Moving && !MobileHeroRenderedDead(hero));
     }
     private void ProcessMobileCamera()
     {
@@ -302,6 +302,7 @@ internal partial class AdventureView
     }
     private void RetireMobileBootstrapBinding()
     {
+        ClearMobileHeroLife();
         _mobileMotion = null; _mobileMode = false; _mobileMap = null; _mobileSnapshot = null; _mobileBinding = null; _mobileNpcSeen = false;
     }
 }

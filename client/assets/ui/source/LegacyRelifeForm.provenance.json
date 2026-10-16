@@ -1,0 +1,199 @@
+{
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "forms": [
+    {
+      "form": "LegacyRelifeForm",
+      "source": "Assets/Resources/RelifeForm.prefab",
+      "nodes": 13,
+      "components": 25,
+      "live": false
+    }
+  ],
+  "dependencies": {
+    "res://assets/ui/source/UI_BG_2_75b384c0e0.png": {
+      "source": "Assets/Texture2D/UI_BG_2.png",
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e"
+    },
+    "res://assets/ui/source/UI_BG_9edae7ec1a.png": {
+      "source": "Assets/Texture2D/UI_BG.png",
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+    },
+    "res://assets/ui/source/UTM CAFETA_77_04d2424978.ttf": {
+      "source": "Assets/Font/UTM CAFETA_77.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    "res://assets/ui/source/UI_Button_f88be553bf.png": {
+      "source": "Assets/Texture2D/UI_Button.png",
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e"
+    }
+  },
+  "warnings": [],
+  "spriteCount": 0,
+  "recoveredNguiMaterials": [
+    {
+      "atlas": "Assets/Resources/UI_BG.prefab",
+      "atlasGuid": "f2227846de96faf4882a20eedb985b80",
+      "atlasSha256": "a9da0a61c543dbcec2d5f5ce18a46b47f0e5aa26d13c47b334e10c498142d8fe",
+      "serializedMaterialGuid": "a6251e0c1727725468984ab7cd27ee36",
+      "resolvedMaterialGuid": "efd14045e60fba844aff48d0b19597a7",
+      "material": "Assets/Material/UI_BG.mat",
+      "materialSha256": "482730e85e9d5da60667ff30ce2403e867703e48d04350edac8221be6be4b3b0",
+      "texture": "Assets/Texture2D/UI_BG.png",
+      "textureSha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "textureImporterSha256": "e0ffe8bf0c5d176c43507bf134c51451b5ce82c5540824c15c38695b6ea87ae2",
+      "matchedSpriteCount": 216,
+      "verification": "all source atlas names, top-origin rectangles and slicing borders equal texture importer metadata"
+    },
+    {
+      "atlas": "Assets/Resources/UI_Button.prefab",
+      "atlasGuid": "142038e97b2569544b9b1f2419417802",
+      "atlasSha256": "7236aa123c8fec7602b9f22e9c7e5c1e1dc270fbc69572914ca652274bf9394b",
+      "serializedMaterialGuid": "f194d46c98f81df41b16dcdc719625d6",
+      "resolvedMaterialGuid": "8fdfc17a77bf66b42900b52422f4ed1c",
+      "material": "Assets/Material/UI_Button.mat",
+      "materialSha256": "f3ea28a0cb1ac815bf92d9b3c4ad47a3473adbbf7de75b963157cac380e1ed9d",
+      "texture": "Assets/Texture2D/UI_Button.png",
+      "textureSha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "textureImporterSha256": "8bc3f316bebb75aa0dfbb4160a651886de0d4bcddb68f6c70335b9c6912762b7",
+      "matchedSpriteCount": 117,
+      "verification": "all source atlas names, top-origin rectangles and slicing borders equal texture importer metadata"
+    }
+  ],
+  "recoveredNguiTextureReferences": [],
+  "originalRepository": "balbalbal-tech/jianxia2",
+  "converterGitBlob": "c393cf42ae9648270b1bb954790e28cfc0d2059a",
+  "adapter": "NEW retained Relife Default button; original return-town caption is replaced with explicit same-place practice; charged variants remain hidden and disabled.",
+  "inputs": [
+    {
+      "path": "Assets/Font/UTM CAFETA_77.ttf",
+      "size": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "Assets/Font/UTM CAFETA_77.ttf.meta",
+      "size": 619,
+      "sha256": "c7f9c9c63f9d35532bd340ef35914e3ae5600e70f6a9823ea0d725b5f914fa49",
+      "gitBlob": "f6d6ef76bf6206f9da4c2583f6c9237129a1ba34"
+    },
+    {
+      "path": "Assets/Material/UI_BG.mat",
+      "size": 739,
+      "sha256": "482730e85e9d5da60667ff30ce2403e867703e48d04350edac8221be6be4b3b0",
+      "gitBlob": "a5fdcc2ea4a3d0edd89bf29ee1c2e642387de2cc"
+    },
+    {
+      "path": "Assets/Material/UI_BG.mat.meta",
+      "size": 182,
+      "sha256": "9da334e8f45223e5c49574536332903900772918ce578910124e452ae0fccd7e",
+      "gitBlob": "dd854c2b813ff461ac77733e8a9d81bc1f145e55"
+    },
+    {
+      "path": "Assets/Material/UI_BG_2.mat",
+      "size": 741,
+      "sha256": "a7a35ef4ae622e64384a672cb24ec2c2971f4fcdcc4752438c2244ac65d66966",
+      "gitBlob": "22e5fccd23fc8b1507fbfd3f7cf07e52b4afe2d8"
+    },
+    {
+      "path": "Assets/Material/UI_BG_2.mat.meta",
+      "size": 227,
+      "sha256": "4d98f984733cec48eef9fdc13a53b0965893257a3149c5e38cc9b96751fce892",
+      "gitBlob": "91b8ce357049d4c8e0dddc0b452717b259866864"
+    },
+    {
+      "path": "Assets/Material/UI_Button.mat",
+      "size": 743,
+      "sha256": "f3ea28a0cb1ac815bf92d9b3c4ad47a3473adbbf7de75b963157cac380e1ed9d",
+      "gitBlob": "3bd729c7f9ec0848dc2294705fd04bf95084dff6"
+    },
+    {
+      "path": "Assets/Material/UI_Button.mat.meta",
+      "size": 182,
+      "sha256": "e5397a672681efccc6b77629efde00f70272f40828741b024d8dc78ac555eb00",
+      "gitBlob": "72d05dde419ecaadddeb401384100860fbdba983"
+    },
+    {
+      "path": "Assets/Resources/RelifeForm.prefab",
+      "size": 34881,
+      "sha256": "c982deb66be6f1b868973c1d98e209daba65bb381d50196859c827aca7794e30",
+      "gitBlob": "32b6dafe3a109b48a096586ae6846f961ec77e55"
+    },
+    {
+      "path": "Assets/Resources/UI_BG.prefab",
+      "size": 49504,
+      "sha256": "a9da0a61c543dbcec2d5f5ce18a46b47f0e5aa26d13c47b334e10c498142d8fe",
+      "gitBlob": "e71ff7cf3ad0967377f7ab9f0dd1de15dc5d2cfb"
+    },
+    {
+      "path": "Assets/Resources/UI_BG.prefab.meta",
+      "size": 321,
+      "sha256": "b9f66109509a5cde719d5d7845296380b81eb032a6101a04fa00313b18addfe0",
+      "gitBlob": "6836f3a29dbe7326dfc92aba0949e5a04f90e079"
+    },
+    {
+      "path": "Assets/Resources/UI_BG_2.prefab",
+      "size": 17893,
+      "sha256": "a79c34a4fdab8c6d1c6769293177fbb2ef672ad365a683c9e7901b2a32a45f0d",
+      "gitBlob": "39b30a4e855abdf981e60e88760a3c6c9c0ab2f3"
+    },
+    {
+      "path": "Assets/Resources/UI_BG_2.prefab.meta",
+      "size": 321,
+      "sha256": "2b5c6f912b724628096b0b8d57c74543a4666b3a54771b429c542bb253a10622",
+      "gitBlob": "c8b4e25515204688504e25829e1735faafadbbda"
+    },
+    {
+      "path": "Assets/Resources/UI_Button.prefab",
+      "size": 27946,
+      "sha256": "7236aa123c8fec7602b9f22e9c7e5c1e1dc270fbc69572914ca652274bf9394b",
+      "gitBlob": "f58451abf19dbd3be756c19fcf1430534f6edba2"
+    },
+    {
+      "path": "Assets/Resources/UI_Button.prefab.meta",
+      "size": 321,
+      "sha256": "8b46e16e9615601f8cd38df8f46b5cae00c442b14410b5706b1dee38a91e52ab",
+      "gitBlob": "53ec4d9849582cfda67633d35d1aaac371afa357"
+    },
+    {
+      "path": "Assets/Texture2D/UI_BG.png",
+      "size": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "gitBlob": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8"
+    },
+    {
+      "path": "Assets/Texture2D/UI_BG.png.meta",
+      "size": 115046,
+      "sha256": "e0ffe8bf0c5d176c43507bf134c51451b5ce82c5540824c15c38695b6ea87ae2",
+      "gitBlob": "c0421af7efb727049152907cf726bb1a10b47c25"
+    },
+    {
+      "path": "Assets/Texture2D/UI_BG_2.png",
+      "size": 1605098,
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e",
+      "gitBlob": "57e75fb7d933ca0088869e916221fbd05a03d5ac"
+    },
+    {
+      "path": "Assets/Texture2D/UI_BG_2.png.meta",
+      "size": 41164,
+      "sha256": "934867d0b28d8d55f05af8d9c131374a20cfaea051e6a932448d72df7c34148c",
+      "gitBlob": "66f48c70277a72aab8818583d20a2b4cbc37e003"
+    },
+    {
+      "path": "Assets/Texture2D/UI_Button.png",
+      "size": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "gitBlob": "04364f62927807b2fc49a61f6bb00d537df924aa"
+    },
+    {
+      "path": "Assets/Texture2D/UI_Button.png.meta",
+      "size": 64650,
+      "sha256": "8bc3f316bebb75aa0dfbb4160a651886de0d4bcddb68f6c70335b9c6912762b7",
+      "gitBlob": "aae355be0927acc55a7f1ce548cffae2bee66a95"
+    }
+  ],
+  "existingSourceFontAdapter": {
+    "description": "Retained original UTM metrics use the existing explicit source SimHei fallback for missing Chinese glyphs; system font substitution remains disabled.",
+    "path": "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+    "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+  }
+}

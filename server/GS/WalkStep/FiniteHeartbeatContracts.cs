@@ -27,7 +27,7 @@ public sealed record FiniteHeartbeatPlayerObservations
     public Known<uint> Flags8721C { get; init; }
     public Known<int> Active0C { get; init; }
 }
-public enum FiniteHeartbeatDisposition { SourceReturned, UnsupportedPrefixOrAction, UnsupportedIdle, UnsupportedMaintenance, UnsupportedOuterTail }
+public enum FiniteHeartbeatDisposition { SourceReturned, UnsupportedPrefixOrAction, UnsupportedIdle, UnsupportedMaintenance, UnsupportedOuterTail, NewPracticeDeadHold }
 public sealed record FiniteHeartbeatTrace(uint PC,string Operation,int Offset,long? Value=null);
 public sealed record FiniteHeartbeatResult(FiniteHeartbeatDisposition Disposition,uint BoundaryPc,string Reason,
     HeldPrefixResult? Prefix,IdlePlan? Idle,MaintenancePlan? Maintenance,IReadOnlyList<FiniteHeartbeatTrace> TailTrace,WalkAuthoritySnapshot Snapshot)

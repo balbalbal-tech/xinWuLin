@@ -30,7 +30,7 @@ public sealed partial class FiniteWalkAuthority
     // The readiness query and final preparation use exactly the same gate.
     // It does not retire commands, clear a FIFO or change the source action.
     private bool IdleSpatialTransferSourceReady()=>
-        metricRepeated&&heldRoot is not null&&metric is not null&&metricSpatial is {Revoked:false}&&
+        metricRepeated&&!metricPracticeDead&&heldRoot is not null&&metric is not null&&metricSpatial is {Revoked:false}&&
         state.Data.Action140.IsKnown&&state.Data.Action140.Value==0&&state.Queue.Count==0&&
         metricLedger.Count==0&&(metricCurrent is null||ReferenceEquals(metricCurrent,metricCompletedCurrent))&&
         metricRouteToken is null&&!metric.Moving&&pending is null&&metricFrame is null&&!state.Visiting;

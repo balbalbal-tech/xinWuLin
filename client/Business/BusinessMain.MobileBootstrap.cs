@@ -28,6 +28,7 @@ public partial class BusinessMain
     private bool _mobileCombatSecondEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
+    private bool _mobileCombatReviveEnabled;
     private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
@@ -126,6 +127,8 @@ public partial class BusinessMain
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
             _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatRetaliationEnabled) GD.Print("NEW nonlethal combat retaliation requested: server damage receipts drive completion feedback; actual85 alone updates displayed HP.");
+            _mobileCombatReviveEnabled = MobileCombatReviveLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatRetaliationEnabled);
+            if (_mobileCombatReviveEnabled) GD.Print("NEW finite Hero death and same-place practice revive requested; original159 requests and actual172 plus positive85 alone restore input.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
@@ -163,7 +166,7 @@ public partial class BusinessMain
 
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
-        CancelMobileNpcApproach(); ResetMobileCombat();
+        CancelMobileNpcApproach(); ResetMobileCombat(); ResetMobileHeroLife();
         if (!preserveReconnect) _mobileReconnect.Clear();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;
@@ -265,7 +268,7 @@ public partial class BusinessMain
         _leaving = true;
         _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
         if (_mobileLeaveIntent is null) return;
-        _ui.ResetMobileEquipment();
+        _ui.ResetMobileEquipment(); ResetMobileHeroLife();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
         _mobileSelectIntent = null; _mobileSelectingCharacter = _selected = 0;
         _ui.SetBusinessBusy(true); _ui.SetStatus("正在返回角色列表…");
@@ -308,12 +311,13 @@ public partial class BusinessMain
         ProcessMobileReconnect();
         if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
         owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
-        ProcessMobileEquipment();
-        ProcessMobileLifeSkillJournal();
+        ProcessMobileHeroLifeGate(owner);
+        if (!MobileHeroActionsBlocked)
+        { ProcessMobileEquipment(); ProcessMobileLifeSkillJournal(); }
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
-        ProcessMobileNpcDialogue(); // Completed RPC view only; never drains receive queues.
+        if (!MobileHeroActionsBlocked) ProcessMobileNpcDialogue(); // Completed RPC view only; never drains receive queues.
         _ui.UpdateMobileSystemChat(owner.Phase == MobileBootstrapPhase.InMap && !_leaving && !_logoutPending ? owner.SystemAnnouncementSnapshot : null);
         while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
         if (!ReferenceEquals(owner, _mobile)) return;
@@ -336,7 +340,7 @@ public partial class BusinessMain
             }
             owner.AdvanceRepeated(delta);
         }
-        ProcessMobileNpcApproach(); // Exact reached operation, after its ordered49 is queued.
+        if (!MobileHeroActionsBlocked) ProcessMobileNpcApproach(); // Exact reached operation, after its ordered49 is queued.
         _mobileMotionTime = now;
         var snapshot = owner.Presentation;
         if (snapshot.Map is { } map)
@@ -347,6 +351,7 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            _adventure.ApplyMobileHeroLife(owner);
             if(owner.EnableEquipmentPreview && owner.EquipmentState is {} equipment && _adventure.MobileBinding is {} equipmentBinding)
                 _adventure.ApplyMobileEquipment(equipmentBinding,equipment);
             _adventure.ApplyMobileWalkPortal(owner.EnableCrossMap);
@@ -370,14 +375,16 @@ public partial class BusinessMain
                 try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
                 catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
             }
-            ProcessMobileCombat();
+            if (!MobileHeroActionsBlocked) ProcessMobileCombat();
+            else DiscardMobileDeadCombatReceipts(owner);
+            ShowMobileHeroLife(owner);
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }
         else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
         {
-            ResetMobileCombat();
+            ResetMobileCombat(); ResetMobileHeroLife();
             _ui.ResetMobileEquipment();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
             if (!_leaving && !_logoutPending) MobileRequestList();
@@ -503,6 +510,7 @@ public partial class BusinessMain
     }
     private void MobileUnhandledInput(InputEvent e)
     {
+        if (MobileHeroLifeInput(e)) return;
         if(MobileCombatInput(e))return;
         if(MobileLifeSkillJournalInput(e))return;
         if(MobileEquipmentInput(e))return;
