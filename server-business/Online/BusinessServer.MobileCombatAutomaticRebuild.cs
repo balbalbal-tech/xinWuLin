@@ -1,11 +1,11 @@
 namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
-    internal (object Creation,Jianxia2.Server.GS.WalkStep.OrdinaryNpcInspection Runtime,int DelayFrames) InspectMobileCombatRespawnWait()
+    internal (object Creation,Jianxia2.Server.GS.WalkStep.OrdinaryNpcInspection Runtime,int DelayFrames) InspectMobileCombatRespawnWait(uint targetUid=28732)
     {
         lock(_gate)
         {
-            var entry=_mobileOrdinaryMaps?.Find(8,28732)??throw new InvalidOperationException("combat_auto_inspect_target");
+            var entry=_mobileOrdinaryMaps?.Find(8,targetUid)??throw new InvalidOperationException("combat_auto_inspect_target");
             return(entry.CreationIdentity,entry.Creature.InspectRuntime(),entry.Creature.ReadPracticeRespawnDelay());
         }
     }
@@ -20,7 +20,7 @@ public sealed partial class BusinessServer
             .Where(item=>item.Due is not null).ToArray();
         foreach(var item in due)
         {
-            if(!ReferenceEquals(maps.Find(8,28732),item.Entry))continue;
+            if(!ReferenceEquals(maps.Find(8,item.Entry.Subject.SourceNpcId),item.Entry))continue;
             // Retain the same source deadline/blocked receipt if a real current
             // cast has not yet become terminal. No premature consumption.
             if(MobileCombatReplacementBlocked(item.Entry))continue;

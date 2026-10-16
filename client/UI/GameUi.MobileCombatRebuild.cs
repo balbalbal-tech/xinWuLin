@@ -23,7 +23,7 @@ public partial class GameUi
         if (_mobileCombatRebuildButton is { } button && GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
     internal void ShowMobileCombatRebuild(MobileCombatPracticeSnapshot snapshot, object token,
-        New_OrdinaryRenderProjection target, bool queryQueued, bool canRebuild, Func<bool> rebuild, Action close)
+        New_OrdinaryRenderProjection target, long? targetGeneration, bool queryQueued, bool canRebuild, Func<bool> rebuild, Action close)
     {
         if (Page != "adventure" || !target.Dead || ModalOpen && !MobileCombatRebuildOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-rebuild", exclusiveTextureLifetime: true);
@@ -42,7 +42,7 @@ public partial class GameUi
         };
         string name = string.IsNullOrEmpty(target.Name) ? "—" : target.Name;
         string hp = (target.Health64?.ToString() ?? "—") + "/" + (target.MaximumHealth64?.ToString() ?? "—");
-        string text = name + "\n已死亡（服务器记录）\nHP：" + hp + "\n" + status +
+        string text = name + "\n目标：" + target.Guid.Uid + "\n已死亡（服务器记录）\nHP：" + hp + "\n" + status +
             "\nNEW测试功能：请求移除当前尸体，再创建新的练习目标。不是原版复活或自动重生。\n提交不会本地恢复HP或生命；新目标出现后须重新选择。";
         var rich = panel.SetRichText("$connectLbl", GsText(text), "练习目标");
         float row = panel.GridCell(grid).Y;
@@ -61,7 +61,7 @@ public partial class GameUi
             bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
         }
         Add("重建练习目标（NEW）", "MobileCombatRebuildTarget", 0,
-            queryQueued && canRebuild && snapshot.State == MobileCombatPracticeLoadState.Ready && snapshot.Lesson is { TargetCreationGeneration: > 0 }, () =>
+            queryQueued && canRebuild && snapshot.State == MobileCombatPracticeLoadState.Ready && targetGeneration is > 0, () =>
         {
             bool queued = rebuild();
             if (queued && _mobileCombatRebuildButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;

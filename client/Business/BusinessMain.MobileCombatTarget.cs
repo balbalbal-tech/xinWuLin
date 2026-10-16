@@ -3,6 +3,7 @@ using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.Client.World;
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
@@ -14,9 +15,14 @@ public partial class BusinessMain
     private Vector2 _mobileCombatReleasePosition;
     private bool MobileCombatInputReady => MobileCombatOwnerCurrent(_mobile) && !_ui.ModalOpen && !_ui.TextFocused;
 
+    private static bool MobileCombatPracticeTarget(MobileBootstrapClient owner, New_OrdinaryRenderScope scope,
+        New_OrdinaryObject entry) => ReferenceEquals(owner.OrdinaryScope, scope) && scope.Current(entry) &&
+        entry.Guid == ObjGuid.Create(entry.Guid.Uid, 10) && scope.AllowsCreature(entry.Guid) &&
+        MobileOrdinaryDefinitions.IsCombatPracticeTarget(scope.Instance.MapId, entry.Guid.Uid, owner.EnableCombatDensity) &&
+        scope.Project(entry).Asset == OrdinaryAssetContract.Creature1183;
+
     private bool MobileCombatTargetCurrent(MobileCombatSelection selected) => MobileCombatOwnerCurrent(selected.Owner) &&
-        ReferenceEquals(selected.Owner.OrdinaryScope, selected.Scope) && selected.Scope.Current(selected.Entry) &&
-        selected.Entry.Guid == ObjGuid.Create(28732, 10) &&
+        MobileCombatPracticeTarget(selected.Owner, selected.Scope, selected.Entry) &&
         ReferenceEquals(selected.Entry.CreationIdentity, selected.Creation) &&
         ReferenceEquals(selected.Entry.DeathIdentity, selected.Death) && !selected.Entry.Snapshot().Body.Unit.IsDead &&
         selected.Scope.Project(selected.Entry).Asset == OrdinaryAssetContract.Creature1183;
@@ -48,7 +54,7 @@ public partial class BusinessMain
             CancelMobileCombatGesture();
             var entry = _adventure.PickMobileNpc(mouse.Position, false);
             if (entry is null || _mobile is not { OrdinaryScope: { } scope } owner ||
-                !scope.Current(entry) || entry.Guid != ObjGuid.Create(28732, 10) || entry.Snapshot().Body.Unit.IsDead)
+                !MobileCombatPracticeTarget(owner, scope, entry) || entry.Snapshot().Body.Unit.IsDead)
                 return false;
             var selection = new MobileCombatSelection(owner, scope, entry, entry.CreationIdentity, entry.DeathIdentity);
             if (!MobileCombatTargetCurrent(selection)) return false;

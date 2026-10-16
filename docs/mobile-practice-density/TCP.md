@@ -1,0 +1,5 @@
+# Actual three-target density fixture
+
+Actual driver37033 natural exit0, Debug0 warnings/errors, FINALPASS77. Four files under overlay/tests/MobilePracticeDensity, same six arguments as automatic reconstruction fixture. Uses actual261/L2/learn/Gas/RNG and original path/portal. First peer explicitly opts into density; second independently registers/creates/selects a real role and walks to map8 without density. Both are pumped on their owning thread. Transparent relays forward unchanged and record82/83.
+
+Assert three known targets for first peer; only28733 root/phase receipts and HP change,28732/28734 retain HP144 and creation. Natural kill must succeed within actual Gas; automatic source wait replaces only28733 with83 then82, and a further real187 is resolved on its new creation. Second peer remains connected/InMap and its actual TCP sees neither extra UID82/83. No2437, fake skill, HP write, RNG override, or duplicate navigation setup. No inactive-map or broader multi-peer failure matrix claim.

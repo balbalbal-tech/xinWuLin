@@ -57,7 +57,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
-        practiceRespawn540=sourcePoint is not null&&sourceId==28732&&template==1183;
+        practiceRespawn540=sourcePoint is not null&&sourceId is (28732 or 28733 or 28734)&&template==1183;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
         if(stopAfterSteps is not null && (stopAfterSteps!=2 || !walkDemo))throw new ArgumentException("Controlled stop requires the walk demo and exactly two steps.");
         this.stopAfterSteps=stopAfterSteps;

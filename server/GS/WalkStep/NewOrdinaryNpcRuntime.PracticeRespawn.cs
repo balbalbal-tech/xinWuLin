@@ -36,7 +36,7 @@ public sealed partial class FiniteWalkAuthority
         lock(state.Gate)
         {
             RefuseReentry();RequireLiveHeldBinding();
-            if(!ordinaryDeathEnabled||!ReferenceEquals(expected,heldRoot)||heldRoot!.CurrentIdentityAt08!=28732)
+            if(!ordinaryDeathEnabled||!ReferenceEquals(expected,heldRoot)||heldRoot!.CurrentIdentityAt08 is not (28732 or 28733 or 28734))
                 throw new InvalidOperationException("practice_respawn_delay_owner");
             return DeathRead(0x18c0,0x5ba2c7);
         }

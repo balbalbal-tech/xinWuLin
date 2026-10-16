@@ -23,12 +23,13 @@ public sealed partial class BusinessServer
     {if(!_mobilePracticeCreations.TryGetValue(identity,out long value))_mobilePracticeCreations.Add(identity,value=_mobilePracticeCreations.Count+1L);return value;}
     private static bool PracticeNear(Vector3f a,Vector3f b,double range)
     {double x=a.X-b.X,z=a.Z-b.Z;return double.IsFinite(x)&&double.IsFinite(z)&&Math.Abs(a.Y-b.Y)<1&&x*x+z*z<=range*range;}
-    private MobileOrdinaryMapEntry PracticeTarget(Peer peer,double range)
+    private MobileOrdinaryMapEntry PracticeTarget(Peer peer,double range,uint targetUid)
     {
         if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
-        var scope=peer.MobileWorld!;var entry=_mobileOrdinaryMaps?.FindSource(28732)??throw new InvalidOperationException("mobile_practice_target_missing");
+        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_target_not_enabled");
+        var scope=peer.MobileWorld!;var entry=_mobileOrdinaryMaps?.FindSource(targetUid)??throw new InvalidOperationException("mobile_practice_target_missing");
         var npc=entry.Creature.Capture();
-        if(!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(28732,entry.CreationIdentity)||entry.Instance!=scope.Instance||
+        if(!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(targetUid,entry.CreationIdentity)||entry.Instance!=scope.Instance||
             !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||!ReferenceEquals(npc.CreationIdentity,entry.CreationIdentity)||
             !npc.Live||npc.IsDead||npc.ResourceState.Hp<=0||npc.ResourceState.MaxHp!=144)
             throw new InvalidOperationException("mobile_practice_target_unavailable");
@@ -37,7 +38,7 @@ public sealed partial class BusinessServer
         return entry;
     }
     private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
-        new(_mobilePracticeWorldEpoch,28732,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
+        new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
     private void PracticeChanged(Peer peer)
     {if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)
@@ -45,8 +46,8 @@ public sealed partial class BusinessServer
         try
         {
             var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
-            if(request.SpellId!=11069||request.Target!=ObjGuid.Create(28732,10))throw new InvalidOperationException("mobile_practice_spell_or_target");
-            var entry=PracticeTarget(peer,4.5);var scope=peer.MobileWorld!;uint id=scope.Character;
+            if(request.SpellId!=11069||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
+            var entry=PracticeTarget(peer,4.5,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
                 !PracticeNear(request.TargetPosition,entry.Creature.Capture().Position,0.01)||
@@ -90,7 +91,7 @@ public sealed partial class BusinessServer
                 MobileOrdinaryMapEntry entry;
                 try
                 {
-                    entry=PracticeTarget(peer,root.NextStage==0?4.5:3);
+                    entry=PracticeTarget(peer,root.NextStage==0?4.5:3,root.Target.TargetUid);
                     if(!ReferenceEquals(entry.CreationIdentity,context.Creation)||!PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),context.Position,0.01))
                         throw new InvalidOperationException("mobile_practice_target_or_caster_changed");
                 }

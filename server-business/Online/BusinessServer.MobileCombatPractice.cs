@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatDensityEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatDensity==true;
     private bool MobileCombatPracticeEnabled=>MobileStarter261Enabled&&_mobileOptions?.EnableCombatPractice==true;
     private bool AcceptMobileCombatPractice(Peer peer,bool requested)=>requested&&peer.Starter261Accepted&&MobileCombatPracticeEnabled;
     private sealed record MobilePracticeLesson(MobileStarter261Proof Proof,string Token,string Session,long PlayerRevision,long Started,long Expires);
@@ -104,11 +105,11 @@ public sealed partial class BusinessServer
         finally {_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}
         return result;
     }
-    private long? MobilePracticeVisibleTargetGeneration(Peer peer)
+    private long? MobilePracticeVisibleTargetGeneration(Peer peer,uint targetUid=28732)
     {
-        var scope=peer.MobileWorld;var target=_mobileOrdinaryMaps?.Find(8,28732);
-        if(scope is null||target is null||scope.Instance!=target.Instance||!scope.OrdinaryEntries.Contains(target)||
-            !scope.Knows(28732,target.CreationIdentity))return null;
+        var scope=peer.MobileWorld;var target=_mobileOrdinaryMaps?.Find(8,targetUid);
+        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted)||scope is null||target is null||scope.Instance!=target.Instance||!scope.OrdinaryEntries.Contains(target)||
+            !scope.Knows(targetUid,target.CreationIdentity))return null;
         var snapshot=target.Creature.Capture();
         return snapshot.Live&&ReferenceEquals(snapshot.CreationIdentity,target.CreationIdentity)?PracticeCreation(target.CreationIdentity):null;
     }
@@ -132,6 +133,7 @@ public sealed partial class BusinessServer
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
             TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
+            Targets=peer.CombatDensityAccepted?new uint[]{28732,28733,28734}.Select(uid=>(Uid:uid,Generation:MobilePracticeVisibleTargetGeneration(peer,uid))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():null,
             Combat=skill is null?null:new ActiveSkillState{CharacterId=id,Generation=p.CharacterGeneration,Revision=metric.Revision,
                 PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.Id,
                 Gas=skill.Gas,MaxGas=10,SkillId=35,SkillLevel=1,LearnedSkills=learned,NextCastSequence=skill.Casts.Count+1,
@@ -160,10 +162,11 @@ public sealed partial class BusinessServer
             else if(packet.Opcode==OrdinaryCombatOp.Rebuild)
             {
                 var request=Read<OrdinaryCombatRebuildRequest>(packet);var view=MobilePracticeView(peer);
+                uint targetUid=request.TargetUid??28732;
                 if(request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
-                    view.TargetCreationGeneration is not long expected||request.TargetCreationGeneration!=expected)
+                    MobilePracticeVisibleTargetGeneration(peer,targetUid) is not long expected||request.TargetCreationGeneration!=expected)
                     throw new InvalidOperationException("mobile_practice_rebuild_receipt_stale");
-                RebuildMobileCombatPracticeTarget(peer,expected);accepted=true;
+                RebuildMobileCombatPracticeTarget(peer,expected,targetUid);accepted=true;
             }
             else if(packet.Opcode==OrdinaryCombatOp.Supply)
             {

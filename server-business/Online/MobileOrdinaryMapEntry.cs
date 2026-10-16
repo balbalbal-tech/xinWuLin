@@ -83,7 +83,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     private bool disposed;
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
-    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false)
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false)
     {
         ArgumentNullException.ThrowIfNull(values);
         entries = new();
@@ -97,7 +97,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         foreach(var group in entries.Values.GroupBy(e=>e.MapId))
         {
-            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc).Count||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc,includeCombatDensity).Count||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
             var world=group.First().LoadedWorld;
             if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)
@@ -154,20 +154,20 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal void ValidateCombatReplacement(MobileOrdinaryMapEntry expected)
     {
         ObjectDisposedException.ThrowIf(disposed,this);
-        if(expected.MapId!=8||expected.Subject.SourceNpcId!=28732||
-            !ReferenceEquals(entries.GetValueOrDefault((8u,28732u)),expected)||
+        if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(expected.MapId,expected.Subject.SourceNpcId,true)||
+            !ReferenceEquals(entries.GetValueOrDefault((8u,expected.Subject.SourceNpcId)),expected)||
             InMapOrder.Any(e=>ReferenceEquals(e,expected))||expected.LoadedWorld is not {IsRetired:false})
             throw new InvalidOperationException("combat_rebuild_entry_owner");
     }
     internal void ReplaceRetiredCombatEntry(MobileOrdinaryMapEntry expected,MobileOrdinaryMapEntry replacement)
     {
         ValidateCombatReplacement(expected);
-        if(expected.Creature.Live||!replacement.Creature.Live||replacement.MapId!=8||replacement.Subject.SourceNpcId!=28732||
+        if(expected.Creature.Live||!replacement.Creature.Live||replacement.MapId!=8||replacement.Subject.SourceNpcId!=expected.Subject.SourceNpcId||
             replacement.Instance!=expected.Instance||!ReferenceEquals(replacement.LoadedWorld,expected.LoadedWorld)||
             !ReferenceEquals(replacement.PlayerRegistry,expected.PlayerRegistry)||!ReferenceEquals(replacement.Sampler,expected.Sampler)||
             ReferenceEquals(replacement.CreationIdentity,expected.CreationIdentity)||ReferenceEquals(replacement.RegionOwner,expected.RegionOwner))
             throw new InvalidOperationException("combat_rebuild_replacement_identity");
-        entries[(8u,28732u)]=replacement;
+        entries[(8u,expected.Subject.SourceNpcId)]=replacement;
     }
 
     public void Dispose()

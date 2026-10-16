@@ -3,6 +3,7 @@ using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.Client.World;
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
@@ -17,8 +18,7 @@ public partial class BusinessMain
     private string _mobileCombatRebuildSignature = "";
 
     private bool MobileCombatCorpseCurrent(MobileCombatCorpse corpse) => MobileCombatOwnerCurrent(corpse.Owner) &&
-        ReferenceEquals(corpse.Owner.OrdinaryScope, corpse.Scope) && corpse.Scope.Current(corpse.Entry) &&
-        corpse.Entry.Guid == ObjGuid.Create(28732, 10) &&
+        MobileCombatPracticeTarget(corpse.Owner, corpse.Scope, corpse.Entry) &&
         ReferenceEquals(corpse.Entry.CreationIdentity, corpse.Creation) &&
         ReferenceEquals(corpse.Entry.DeathIdentity, corpse.Death) && corpse.Entry.Snapshot().Body.Unit.IsDead &&
         corpse.Scope.Project(corpse.Entry).Asset == OrdinaryAssetContract.Creature1183;
@@ -113,21 +113,30 @@ public partial class BusinessMain
         bool fresh = _mobileCombatRebuildQueryQueued && lesson is not null && !ReferenceEquals(lesson, _mobileCombatRebuildPriorState);
         bool canRebuild = fresh && corpse.Owner.CanRebuildCombatPractice(corpse.Entry);
         var projection = corpse.Scope.Project(corpse.Entry);
-        string signature = $"{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.Generation}:{lesson?.TargetCreationGeneration}:{canRebuild}:{projection.Name}:{projection.Health64}:{projection.MaximumHealth64}";
+        long? generation = MobileCombatRebuildGeneration(corpse.Owner, lesson, corpse.Entry.Guid.Uid);
+        string signature = $"{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.Generation}:{corpse.Entry.Guid}:{generation}:{canRebuild}:{projection.Name}:{projection.Health64}:{projection.MaximumHealth64}";
         if (_mobileCombatRebuildSignature == signature) return;
         _mobileCombatRebuildSignature = signature;
         var token = new object(); _mobileCombatRebuildToken = token;
-        long? generation = lesson?.TargetCreationGeneration;
-        _ui.ShowMobileCombatRebuild(snapshot, token, projection, _mobileCombatRebuildQueryQueued, canRebuild, () =>
+        _ui.ShowMobileCombatRebuild(snapshot, token, projection, generation, _mobileCombatRebuildQueryQueued, canRebuild, () =>
         {
             if (!ReferenceEquals(_mobileCombatRebuildToken, token) || !ReferenceEquals(_mobileCombatCorpse, corpse) ||
                 !_ui.MobileCombatRebuildCurrent(token) || !MobileCombatCorpseCurrent(corpse) || !fresh ||
                 !ReferenceEquals(lesson, corpse.Owner.CombatPractice.Lesson) || generation is not > 0 ||
-                corpse.Owner.CombatPractice.Lesson?.TargetCreationGeneration != generation ||
+                MobileCombatRebuildGeneration(corpse.Owner, corpse.Owner.CombatPractice.Lesson, corpse.Entry.Guid.Uid) != generation ||
                 !corpse.Owner.CanRebuildCombatPractice(corpse.Entry)) return false;
             bool queued = corpse.Owner.TryRebuildCombatPractice(corpse.Entry);
             if (!queued) _ui.ShowMobileCombatRebuildError("重建请求未发出，请关闭后重新选择当前尸体。");
             return queued; // Only actual83 then new82 can replace this object.
         }, CloseMobileCombatRebuild);
+    }
+
+    private static long? MobileCombatRebuildGeneration(MobileBootstrapClient owner, OrdinaryCombatState? lesson, uint uid)
+    {
+        // The original single-target receipt remains valid only in its own
+        // capability. Density requires a unique actual server row for this UID.
+        if (!owner.EnableCombatDensity) return uid == 28732 ? lesson?.TargetCreationGeneration : null;
+        var rows = lesson?.Targets?.Where(target => target.TargetUid == uid).ToArray();
+        return rows is { Length: 1 } && rows[0].CreationGeneration > 0 ? rows[0].CreationGeneration : null;
     }
 }

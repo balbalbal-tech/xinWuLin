@@ -40,7 +40,7 @@ internal static partial class MobilePracticeSkillPolicy
     internal static bool ValidOperation(string value)=>value is{Length:>=1 and <=64}&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
     internal static void RequireTarget(MobilePracticeTargetStamp t)
     {
-        if(t is null||!ValidOperation(t.SessionEpoch)||t.TargetUid!=28732||t.CreationGeneration<=0||t.Revision<=0||
+        if(t is null||!ValidOperation(t.SessionEpoch)||t.TargetUid is not(28732 or 28733 or 28734)||t.CreationGeneration<=0||t.Revision<=0||
             t.Hp is <1 or >144||t.MaxHp!=144||t.TargetLevel!=9)throw new InvalidDataException("mobile_practice_target");
     }
     internal static void RequireOwner(OnlineState s,uint id,int generation)

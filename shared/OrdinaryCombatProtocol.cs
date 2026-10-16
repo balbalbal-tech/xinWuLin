@@ -34,10 +34,12 @@ public sealed record OrdinaryCombatSupplyRequest:OrdinaryCombatOpenRequest
     [JsonRequired] public long ExpectedPlayerRevision{get;init;}
 }
 // Explicit NEW replacement of the currently known, dead practice target.
+public sealed record OrdinaryCombatTargetState(uint TargetUid,long CreationGeneration);
 public sealed record OrdinaryCombatRebuildRequest:Versioned
 {
     [JsonRequired] public int Generation{get;init;}
     [JsonRequired] public string MovementSession{get;init;}="";
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? TargetUid{get;init;}
     [JsonRequired] public long TargetCreationGeneration{get;init;}
 }
 public sealed record OrdinaryCombatState:Versioned
@@ -51,6 +53,7 @@ public sealed record OrdinaryCombatState:Versioned
     public bool Saved{get;init;}
     public bool CanLearn{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? TargetCreationGeneration{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryCombatTargetState>? Targets{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool CanSupply{get;init;}
     public string Code{get;init;}="";
     public string PolicyId{get;init;}="";
