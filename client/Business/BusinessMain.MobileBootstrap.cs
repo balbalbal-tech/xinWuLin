@@ -101,7 +101,7 @@ public partial class BusinessMain
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
-            if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls; no NPC menu UI or automatic RPC. Host must separately enable bounded NPC dialogue.");
+            if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls with the retained NPC menu; no automatic RPC. Host must separately enable bounded NPC dialogue.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
@@ -285,6 +285,7 @@ public partial class BusinessMain
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
+        ProcessMobileNpcDialogue(); // Completed RPC view only; never drains receive queues.
         while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
         if (!ReferenceEquals(owner, _mobile)) return;
         long now = System.Environment.TickCount64;

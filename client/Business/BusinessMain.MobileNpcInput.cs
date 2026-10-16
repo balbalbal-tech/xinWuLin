@@ -34,6 +34,11 @@ public partial class BusinessMain
 
     private bool MobileNpcInput(InputEvent e)
     {
+        // NEW test-profile protection: an open NPC form owns Escape locally.
+        // No exit option, RPC or character-leave is synthesized.
+        if (_mobileNpcDialogueEnabled && _ui.MobileNpcMenuOpen &&
+            e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+        { CancelMobileNpcInput(); _ui.CloseMobileNpcMenu(); GetViewport().SetInputAsHandled(); return true; }
         if (!MobileNpcInputReady) { CancelMobileNpcInput(); return false; }
         if (e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse) return false;
         if (SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
