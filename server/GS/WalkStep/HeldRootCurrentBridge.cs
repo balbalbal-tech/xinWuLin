@@ -10,11 +10,12 @@ public sealed partial class FiniteWalkAuthority
     {
         private readonly WalkState state;
         private readonly Func<Known<int>> trigger;
+        private readonly Func<Known<int>?>? metricWorldSlot;
         public object Owner { get; }
         public object Gate=>state.Gate;
-        public HeldCurrentBridge(FiniteWalkAuthority authority):this(authority.state,authority.owner,()=>authority.triggerCache){}
-        internal HeldCurrentBridge(WalkState state,object owner,Func<Known<int>> trigger)
-        {this.state=state;Owner=owner;this.trigger=trigger;}
+        public HeldCurrentBridge(FiniteWalkAuthority authority):this(authority.state,authority.owner,()=>authority.triggerCache,()=>authority.ReadMetricSourceWorldSlot()){}
+        internal HeldCurrentBridge(WalkState state,object owner,Func<Known<int>> trigger,Func<Known<int>?>? metricWorldSlot=null)
+        {this.state=state;Owner=owner;this.trigger=trigger;this.metricWorldSlot=metricWorldSlot;}
         public bool TryRead(int offset,out Recovered_NpcCurrentByte value)
         {
             lock(Gate)
@@ -46,6 +47,10 @@ public sealed partial class FiniteWalkAuthority
                     bool known=s.Attributes.TryGetValue(index,out int n);
                     return Scalar(0x1c0+index*4,4,known,unchecked((uint)n),out value);
                 }
+                // Metric mode admits only this independently owned scalar.
+                // Region/cell/offset knownness remains unchanged.
+                if(offset>=0x74&&offset<0x78&&metricWorldSlot?.Invoke() is {} worldSlot)
+                    return D(0x74,worldSlot,out value);
                 var l=s.Location;
                 foreach(var field in new[]{(0x74,l.Value.Map),(0x7c,l.Value.Region),(0x80,l.Value.CellX),
                     (0x84,l.Value.CellY),(0x8c,l.Value.OffsetX),(0x90,l.Value.OffsetY)})

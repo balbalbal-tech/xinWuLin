@@ -1,0 +1,80 @@
+{
+  "base": "88511ec1681214d5dd38f1602bb58725376e726a",
+  "build": "29229 natural completion Debug 0 warnings / 0 errors",
+  "run": "results-actual: natural exit 0; FINALPASS 29",
+  "command": "dotnet tests/MobileAvatarWorldSlot/bin/Debug/net8.0/MobileAvatarWorldSlot.dll <resource-root>",
+  "production": [
+    {
+      "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+      "sha256": "ec30ea7d8c33e5637e178cc349ff461d4ea2cee9131128e72f4bb1d8603151e3"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.TypedRegions.cs",
+      "sha256": "2e96ab58753192175fb4da20783ddcc8d4e3ef22fdfcd6d0452a2fdcbfce5c94"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+      "sha256": "77a617a0be1b43ccefcc804161b21310a87cc30e4082930b9ae21243b7aa8460"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.SourceWorldSlot.cs",
+      "sha256": "013ca8812175005726825c75e36acbd9241605ec67af639691d19f046d228c49"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteMetricSpatialTransfer.cs",
+      "sha256": "894887462a6222f026d3189f39652347ba250107650f683879a4f2cfc295645b"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteMetricSourceWorldSlot.cs",
+      "sha256": "d0921e5fe1d5d5c1c36896bcfea9a92f65dc6045031ff777175c7c16bac86df6"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.BoundedTransfer.cs",
+      "sha256": "f6c13dab0ad47231568f421f50ed63f5855c26d7722433d4bb156c958836fb90"
+    }
+  ],
+  "resources": [
+    {
+      "path": "client/assets/maps/10025_quanzhou/navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "path": "client/assets/maps/10008_quanzhoufuxi/navigation.json.gz",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47"
+    }
+  ],
+  "preimages": [
+    {
+      "path": "server/GS/WalkStep/FiniteMetricSpatialTransfer.cs",
+      "git_blob": "6715a7b3b69f1c37e243e64f35cb62f46aaec2b7",
+      "sha256": "ccd79127eb2b9cc4c0a675c40045583f1c02f705dd870aeac15526627f2420a2",
+      "bytes": 6175
+    },
+    {
+      "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+      "git_blob": "fe4964fb0255f7ff0f67d8de6c7534224ca86511",
+      "sha256": "45553c4ca4e0621d04d887b1b5823bd334408c45969ce1d9052b5c75e3bb3ce2",
+      "bytes": 5296
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.BoundedTransfer.cs",
+      "git_blob": "a3700dcbe47d6b3676cb15a91efa81d37bfe9e8f",
+      "sha256": "96612c82155825b3c278601bfabe08f8ab93c77242376ef8c5d2e78d618a1f34",
+      "bytes": 7702
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.TypedRegions.cs",
+      "git_blob": "9157c9229f84af38337d5795b8807d99a53184a7",
+      "sha256": "c07bd105f14716833b6fbd7fadcff618642002008042d9528bdd8dd8dfe74c5b",
+      "bytes": 17241
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+      "git_blob": "cbe9381685dd366d68be3a6ac12e364c62ce3cec",
+      "sha256": "d32a373d692a7d7113914390e3e32a378496bf327b605b400951277b74566232",
+      "bytes": 22261
+    }
+  ]
+}

@@ -147,6 +147,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 // Strict reconciliation is mandatory: neither observation-import API is used.
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
+                if(IsMetric&&sourceWorldOwner is {} sourceWorld)authority.BindMetricSourceWorldSlot(sourceWorld);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 if(IsMetric){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
                 var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology);

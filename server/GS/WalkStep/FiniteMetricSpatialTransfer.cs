@@ -1,4 +1,5 @@
 using Jianxia2.MobileMetric;
+using Jianxia2.MobileWorldRegions;
 using Jianxia2.Server.GS.WalkDispatch;
 namespace Jianxia2.Server.GS.WalkStep;
 
@@ -14,9 +15,10 @@ public sealed partial class FiniteWalkAuthority
         internal readonly ulong WorldRevision;
         internal readonly MetricState DestinationState;
         internal readonly object DestinationBinding;
+        internal readonly New_MobileWorldRegionOwner? SourceWorld,DestinationWorld;
         internal MetricSpatialTransfer(FiniteWalkAuthority authority,object root,object binding,object metric,object data,
-            long revision,long queueVersion,ulong worldRevision,MetricState destination,object destinationBinding)
-        {Authority=authority;Root=root;SourceBinding=binding;SourceState=metric;SourceData=data;Revision=revision;QueueVersion=queueVersion;WorldRevision=worldRevision;DestinationState=destination;DestinationBinding=destinationBinding;}
+            long revision,long queueVersion,ulong worldRevision,MetricState destination,object destinationBinding,New_MobileWorldRegionOwner? sourceWorld,New_MobileWorldRegionOwner? destinationWorld)
+        {Authority=authority;Root=root;SourceBinding=binding;SourceState=metric;SourceData=data;Revision=revision;QueueVersion=queueVersion;WorldRevision=worldRevision;DestinationState=destination;DestinationBinding=destinationBinding;SourceWorld=sourceWorld;DestinationWorld=destinationWorld;}
     }
     private MetricSpatialTransfer? metricSpatialTransfer;
     private MetricQueued? metricCompletedCurrent;
@@ -34,7 +36,7 @@ public sealed partial class FiniteWalkAuthority
            pending is not null||metricFrame is not null||state.Visiting)
             throw new InvalidOperationException("Idle transfer requires actual known idle action, empty original FIFO and no unresolved NEW command/current/route/visit.");
     }
-    internal MetricSpatialTransfer PrepareMetricSpatialTransfer(MetricNavigation navigation,MetricPoint point,MetricFacing facing,ulong selectionEpoch,uint speedEpoch)
+    internal MetricSpatialTransfer PrepareMetricSpatialTransfer(MetricNavigation navigation,MetricPoint point,MetricFacing facing,ulong selectionEpoch,uint speedEpoch,New_MobileWorldRegionOwner? destinationWorld=null)
     {
         lock(state.Gate)
         {
@@ -46,13 +48,14 @@ public sealed partial class FiniteWalkAuthority
             if(metricSpatialTransfer is not null)throw new InvalidOperationException("Spatial transfer already prepared.");
             if(speedEpoch<=metricSpeedEpoch||selectionEpoch<=metric!.Lifetime.SelectionEpoch)
                 throw new InvalidOperationException("Fresh destination selection and speed epochs required.");
+            ValidateMetricWorldSlotTransfer(navigation,destinationWorld);
             // Allocation/validation precedes the ownership commit; target membership
             // remains private inside the exact preparation until Commit.
             RequireMirror(point,navigation.Map);
             var destination=MetricState.RelocateIdle(metric,metric.Lifetime with {SelectionEpoch=selectionEpoch},point,facing,navigation);
             var binding=new MetricSpatialBinding(this,navigation,speedEpoch,heldRoot!,point);
             _=checked(revision+1);_=checked(metricWorldRevision+1);
-            return metricSpatialTransfer=new(this,heldRoot!,metricSpatial!,metric,state.Data,revision,state.Queue.MutationVersion,metricWorldRevision,destination,binding);
+            return metricSpatialTransfer=new(this,heldRoot!,metricSpatial!,metric,state.Data,revision,state.Queue.MutationVersion,metricWorldRevision,destination,binding,metricSourceWorldOwner,destinationWorld);
         }
     }
     internal void ValidateMetricSpatialTransfer(MetricSpatialTransfer preparation)
@@ -65,6 +68,8 @@ public sealed partial class FiniteWalkAuthority
                !ReferenceEquals(preparation.SourceState,metric)||!ReferenceEquals(preparation.SourceData,state.Data)||
                preparation.Revision!=revision||preparation.QueueVersion!=state.Queue.MutationVersion||preparation.WorldRevision!=metricWorldRevision)
                 throw new InvalidOperationException("Exact unchanged spatial transfer preparation required.");
+            if(!ReferenceEquals(preparation.SourceWorld,metricSourceWorldOwner))throw new InvalidOperationException("metric_source_world_changed");
+            ValidateMetricWorldSlotTransfer(((MetricSpatialBinding)preparation.DestinationBinding).Navigation,preparation.DestinationWorld);
         }
     }
     internal void CommitMetricSpatialTransfer(MetricSpatialTransfer preparation)
@@ -75,6 +80,7 @@ public sealed partial class FiniteWalkAuthority
             var next=(MetricSpatialBinding)preparation.DestinationBinding;
             metricSpatial!.Revoke();
             metric=preparation.DestinationState;metricSpatial=next;
+            metricSourceWorldOwner=preparation.DestinationWorld;
             revision++;metricWorldRevision++;metricEvents.Clear();metricSpatialTransfer=null;
             // Only exact metadata proven completed by a real typed metric commit
             // reaches this point. The source current/successful raw records stay.

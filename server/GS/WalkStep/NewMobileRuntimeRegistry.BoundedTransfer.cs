@@ -37,7 +37,7 @@ public sealed partial class NewMobileRuntimeRegistry
                 long generation=checked(target.slotGenerations[reservation.TargetRootSlot]+1);
                 var next=new NewMobileRuntimeHandle(target,input,reservation.TargetRootSlot,generation,e.Entity.SourceId);
                 e.Entity.ValidateTransferRegistration(handle,next);
-                var spatial=e.Authority.PrepareMetricSpatialTransfer(target.navigation,destination,facing,checked((ulong)input.SelectionEpoch),speedEpoch);
+                var spatial=e.Authority.PrepareMetricSpatialTransfer(target.navigation,destination,facing,checked((ulong)input.SelectionEpoch),speedEpoch,target.sourceWorldOwner);
                 reservation.SpatialAuthority=e.Authority;reservation.SpatialPreparation=spatial;
                 var replacement=new Player(e.Player,true);
                 var moved=new Entry(next,e.Root,replacement,e.PlayerPoolIndex,e.NpcPoolIndex,e.Reservation,e.NpcReservation,

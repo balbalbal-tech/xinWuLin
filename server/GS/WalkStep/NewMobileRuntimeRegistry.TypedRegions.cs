@@ -65,7 +65,13 @@ public sealed partial class NewMobileRuntimeRegistry
             ObjectDisposedException.ThrowIf(disposed,this);
             if(!IsMetric||!ReferenceEquals(navigation,world.Navigation)||!ReferenceEquals(navigation!.Map,world.Map))
                 throw new InvalidOperationException("exact_registry_world_navigation_required");
-            return new(this,world,observerDomain);
+            if(world.IsRetired)throw new InvalidOperationException("mobile_world_region_owner_retired");
+            if(sourceWorldOwner is not null&&!ReferenceEquals(sourceWorldOwner,world))
+                throw new InvalidOperationException("registry_source_world_owner_replacement");
+            if(sourceWorldOwner is null&&(roots.Any(x=>x is not null)||incomingTransfers.Count!=0||outgoingTransfers.Count!=0))
+                throw new InvalidOperationException("source_world_binding_requires_empty_registry");
+            var membership=new TypedRegionMembership(this,world,observerDomain);
+            sourceWorldOwner=world;return membership;
         }
     }
     // NEW exact-entity sidecar lists. No native +F0/+5F48 representation,
