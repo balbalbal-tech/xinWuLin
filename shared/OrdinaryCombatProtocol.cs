@@ -10,7 +10,7 @@ public static class OrdinaryCombatContract
 }
 public static class OrdinaryCombatOp
 {
-    public const ushort StateRequest=2430,State=2431,Open=2432,Learn=2433,Reply=2434,Changed=2435;
+    public const ushort StateRequest=2430,State=2431,Open=2432,Learn=2433,Reply=2434,Changed=2435,Supply=2436;
 }
 public record OrdinaryCombatOpenRequest:Versioned
 {
@@ -26,6 +26,13 @@ public sealed record OrdinaryCombatLearnRequest:OrdinaryCombatOpenRequest
     [JsonRequired] public long ExpectedActorRevision{get;init;}
     [JsonRequired] public long ExpectedPlayerRevision{get;init;}
 }
+// Explicit NEW mobile practice supply, using a fresh teacher contact token.
+public sealed record OrdinaryCombatSupplyRequest:OrdinaryCombatOpenRequest
+{
+    [JsonRequired] public string LearningToken{get;init;}="";
+    [JsonRequired] public long ExpectedActorRevision{get;init;}
+    [JsonRequired] public long ExpectedPlayerRevision{get;init;}
+}
 public sealed record OrdinaryCombatState:Versioned
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
@@ -36,6 +43,7 @@ public sealed record OrdinaryCombatState:Versioned
     public bool Enabled{get;init;}
     public bool Saved{get;init;}
     public bool CanLearn{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool CanSupply{get;init;}
     public string Code{get;init;}="";
     public string PolicyId{get;init;}="";
     public string CombatNamespace{get;init;}="";

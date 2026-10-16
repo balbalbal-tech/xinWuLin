@@ -117,6 +117,8 @@ public sealed partial class BusinessServer
         return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,
             PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,
             Saved=AllBusinessSaved,CanLearn=skill is null&&contact&&MobilePracticeAdmission(peer,true) is null,
+            CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
+                skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
             Code=code,PolicyId=MobilePracticeSkillPolicy.Id,CombatNamespace="new-mobile-practice/gs35-v1",
             Provenance="NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
@@ -146,7 +148,21 @@ public sealed partial class BusinessServer
                 _mobilePracticeLessons[peer.Id]=new(proof,Convert.ToHexString(RandomNumberGenerator.GetBytes(32)),view.MovementSession,
                     _store.State.AdventurePlayers[view.CharacterId].Revision,_time.GetTimestamp(),checked(Now+60000));accepted=true;
             }
-            else
+            else if(packet.Opcode==OrdinaryCombatOp.Supply)
+            {
+                var request=Read<OrdinaryCombatSupplyRequest>(packet);var view=MobilePracticeView(peer);
+                if(!view.CanSupply||request.LessonSkillId is not(null or 35)||request.Generation!=view.Generation||
+                    request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision||
+                    request.ExpectedActorRevision!=view.ActorRevision||request.ExpectedPlayerRevision!=view.PlayerRevision||request.LearningToken!=view.LearningToken)
+                    throw new InvalidOperationException("mobile_practice_supply_receipt_stale");
+                var proof=_mobilePracticeLessons[peer.Id].Proof;
+                var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(proof.Creation));
+                var validateLesson=CaptureMobilePracticeLessonValidator(peer);
+                string operation=Guid.NewGuid().ToString("N");
+                CommitMobilePractice(peer,next=>_store.StageMobilePracticeSupply(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);
+                _mobilePracticeLessons.Remove(peer.Id);accepted=true;
+            }
+            else if(packet.Opcode==OrdinaryCombatOp.Learn)
             {
                 var request=Read<OrdinaryCombatLearnRequest>(packet);var view=MobilePracticeView(peer);
                 if(!view.CanLearn||request.LessonSkillId is not(null or 35)||request.Generation!=view.Generation||
@@ -159,6 +175,7 @@ public sealed partial class BusinessServer
                 CommitMobilePractice(peer,next=>_store.StageMobilePracticeLearn(next,view.CharacterId,view.Generation,operation,Now,seed,bytes),validateLesson);
                 _mobilePracticeLessons.Remove(peer.Id);accepted=true;
             }
+            else throw new InvalidOperationException("mobile_practice_opcode");
         }
         catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
         {code=error.Message;if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();}

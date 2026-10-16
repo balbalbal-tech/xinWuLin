@@ -354,7 +354,7 @@ public sealed partial class BusinessServer
         if(!peer.MobileBootstrap)return false;
         if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
-        if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn)
+        if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply)
         {if(MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode==187)return HandleMobilePracticeCast(peer,packet);
         if(packet.Opcode==622)return HandleMobileManualLevelUp(peer,packet);
@@ -560,6 +560,7 @@ public sealed partial class BusinessServer
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
         RetireMobileNpcDialogue(peer);
+        RetireMobilePortalIntent(peer);
         RetireMobilePractice(peer);
         if(peer.MobileWorld is not{} scope)return;
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}

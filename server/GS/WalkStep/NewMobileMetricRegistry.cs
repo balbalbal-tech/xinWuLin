@@ -15,6 +15,8 @@ public sealed partial class NewMobileRuntimeRegistry
  }
  public NewMobileMetricSnapshot CaptureMetric(NewMobileRuntimeHandle handle)
  {lock(gate){return Resolve(handle).Authority.CaptureMetricOwned();}}
+ public bool IsMetricSpatialTransferReady(NewMobileRuntimeHandle handle)
+ {lock(gate){return Resolve(handle).Authority.IsMetricSpatialTransferReady();}}
  public NewMobileQueueResult EnqueueMetricWalk(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target)
  {return QueueMetricChecked(handle,speedEpoch,target,false);}
  public NewMobileQueueResult EnqueueMetricStop(NewMobileRuntimeHandle handle,uint speedEpoch)

@@ -29,6 +29,7 @@ public sealed partial class MobileBootstrapClient
     public bool TryRequestCombatPracticeState()=>SubmitCombatPractice(OrdinaryCombatOp.StateRequest,new EmptyRequest());
     public bool TryOpenCombatPractice()=>_combatLesson is {} s&&SubmitCombatPractice(OrdinaryCombatOp.Open,new OrdinaryCombatOpenRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision});
     public bool TryLearnCombatPractice()=>_combatLesson is {CanLearn:true,LearningToken.Length:>0} s&&SubmitCombatPractice(OrdinaryCombatOp.Learn,new OrdinaryCombatLearnRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
+    public bool TrySupplyCombatPractice()=>_combatLesson is {CanSupply:true,LearningToken.Length:>0} s&&SubmitCombatPractice(OrdinaryCombatOp.Supply,new OrdinaryCombatSupplyRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
     private bool SubmitCombatPractice(ushort opcode,Versioned value)
     {
         if(!CanUseCombatPractice||_combatPending is not null)return false;
@@ -36,8 +37,8 @@ public sealed partial class MobileBootstrapClient
         try{_combatPending=SendControl(opcode,value);_combatOpcode=opcode;_combatState=MobileCombatPracticeLoadState.Loading;_combatError="";return true;}
         finally{_combatSending=false;}
     }
-    private static bool IsCombatPracticeRequest(ushort opcode)=>opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn;
-    private bool AdmitCombatPracticeControl(ushort opcode,Versioned value)=>_combatSending&&CanUseCombatPractice&&(opcode switch{OrdinaryCombatOp.StateRequest=>value is EmptyRequest,OrdinaryCombatOp.Open=>value is OrdinaryCombatOpenRequest and not OrdinaryCombatLearnRequest,OrdinaryCombatOp.Learn=>value is OrdinaryCombatLearnRequest,_=>false});
+    private static bool IsCombatPracticeRequest(ushort opcode)=>opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply;
+    private bool AdmitCombatPracticeControl(ushort opcode,Versioned value)=>_combatSending&&CanUseCombatPractice&&(opcode switch{OrdinaryCombatOp.StateRequest=>value is EmptyRequest,OrdinaryCombatOp.Open=>value is OrdinaryCombatOpenRequest and not OrdinaryCombatLearnRequest and not OrdinaryCombatSupplyRequest,OrdinaryCombatOp.Learn=>value is OrdinaryCombatLearnRequest,OrdinaryCombatOp.Supply=>value is OrdinaryCombatSupplyRequest,_=>false});
     private Versioned PrepareCombatPracticeAuthentication(ushort opcode,Versioned value)
     {
         if(opcode is Op.AuthLogin or Op.AuthRegister&&value is AuthRequest a){if(a.CombatPractice&&!EnableCombatPractice)throw new InvalidOperationException("mobile_combat_not_enabled");_combatPracticeAccepted=false;return a with{CombatPractice=EnableCombatPractice};}

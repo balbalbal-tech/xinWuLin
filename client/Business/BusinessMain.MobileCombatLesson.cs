@@ -51,7 +51,7 @@ public partial class BusinessMain
     private void RenderMobileCombatLesson(MobileNpcSelection selected)
     {
         var snapshot = selected.Owner.CombatPractice; var lesson = snapshot.Lesson;
-        string signature = $"{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.Learned.Count}";
+        string signature = $"{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.CanSupply}:{lesson?.Learned.Count}:{lesson?.Combat?.Gas}:{lesson?.Combat?.MaxGas}:{lesson?.Combat?.PendingCastId}";
         if (_mobileCombatLessonSignature == signature) return;
         _mobileCombatLessonSignature = signature;
         var token = new object(); _mobileCombatLessonToken = token;
@@ -63,6 +63,16 @@ public partial class BusinessMain
                 !ReferenceEquals(lesson, selected.Owner.CombatPractice.Lesson)) return false;
             bool queued = selected.Owner.TryLearnCombatPractice();
             if (!queued) _ui.ShowMobileCombatLessonError("学习请求未发出，请关闭后重新交谈。");
+            return queued;
+        }, () =>
+        {
+            if (!ReferenceEquals(_mobileCombatLessonToken, token) || !ReferenceEquals(_mobileCombatLessonSelection, selected) ||
+                !MobileCombatLessonOwnerCurrent(selected) || !_ui.MobileCombatLessonCurrent(token) ||
+                !ReferenceEquals(lesson, selected.Owner.CombatPractice.Lesson) || lesson is not { CanSupply: true }) return false;
+            // NEW practice supply: the real contact receipt alone permits2436.
+            // A submitted request never changes the displayed resource locally.
+            bool queued = selected.Owner.TrySupplyCombatPractice();
+            if (!queued) _ui.ShowMobileCombatLessonError("补给请求未发出，请关闭后重新交谈。");
             return queued;
         }, CloseMobileCombatLesson);
     }

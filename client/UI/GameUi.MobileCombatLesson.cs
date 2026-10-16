@@ -6,43 +6,56 @@ public partial class GameUi
 {
     private SourcePrefabView? _mobileCombatLessonPanel;
     private object? _mobileCombatLessonViewToken;
-    private Button? _mobileCombatLearnButton;
+    private Button? _mobileCombatLessonActionButton;
     internal bool MobileCombatLessonOpen => _section == "mobile-combat-lesson" && ModalOpen &&
         _mobileCombatLessonPanel is { } panel && GodotObject.IsInstanceValid(panel) && ReferenceEquals(panel, _sourcePanel);
     internal bool MobileCombatLessonCurrent(object token) => MobileCombatLessonOpen && ReferenceEquals(token, _mobileCombatLessonViewToken);
     internal void CloseMobileCombatLesson()
     {
         if (MobileCombatLessonOpen) CloseModal();
-        _mobileCombatLessonPanel = null; _mobileCombatLessonViewToken = null; _mobileCombatLearnButton = null;
+        _mobileCombatLessonPanel = null; _mobileCombatLessonViewToken = null; _mobileCombatLessonActionButton = null;
     }
     internal void ShowMobileCombatLessonError(string message)
     {
         if (!MobileCombatLessonOpen || _mobileCombatLessonPanel is not { } panel) return;
         panel.SetRichText("$connectLbl", GsText(message), "野叟");
-        if (_mobileCombatLearnButton is { } button && GodotObject.IsInstanceValid(button)) button.Disabled = true;
+        if (_mobileCombatLessonActionButton is { } button && GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, Func<bool> learn, Action close)
+    internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, Func<bool> learn, Func<bool> supply, Action close)
     {
         if (Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-lesson", exclusiveTextureLifetime: true);
-        _mobileCombatLessonPanel = panel; _mobileCombatLessonViewToken = token; _mobileCombatLearnButton = null;
+        _mobileCombatLessonPanel = panel; _mobileCombatLessonViewToken = token; _mobileCombatLessonActionButton = null;
         panel.Bind("$bgBtn", () => { });
         var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("mobile_combat_lesson_source_grid");
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_combat_lesson_source_template");
         template.Visible = false;
         var state = snapshot.Lesson;
         bool ready = snapshot.State == MobileCombatPracticeLoadState.Ready && state is { Enabled: true, Saved: true };
-        bool learned = ready && state!.Learned.Count == 1 && state.Learned[0] is { Id: 35, BaseLevel: 1, EffectiveLevel: 1 };
+        bool learned = state is { Enabled: true, Saved: true, Learned.Count: 1 } &&
+            state.Learned[0] is { Id: 35, BaseLevel: 1, EffectiveLevel: 1 };
+        bool full = state?.Combat is { } resource && resource.Gas == resource.MaxGas;
         string status = snapshot.State switch
         {
-            MobileCombatPracticeLoadState.Loading => "正在向服务器查询练习教学…",
+            MobileCombatPracticeLoadState.Loading => "正在等待服务器处理练习请求…",
             MobileCombatPracticeLoadState.Error => "练习未完成：" + snapshot.Error,
-            MobileCombatPracticeLoadState.Ready when learned => "罗汉拳1级已学习并保存（服务器记录）",
+            MobileCombatPracticeLoadState.Ready when learned && state is { CanSupply: true } =>
+                "罗汉拳1级已学习并保存。服务器允许NEW测试供给，请点击补给按钮确认。",
+            MobileCombatPracticeLoadState.Ready when learned && full => "罗汉拳1级已学习并保存。练习资源 Gas 已满，无需补给。",
+            MobileCombatPracticeLoadState.Ready when learned && state?.Combat is { PendingCastId.Length: > 0 } =>
+                "服务器仍有待完成的施放，当前不能补给练习资源 Gas。",
+            MobileCombatPracticeLoadState.Ready when learned =>
+                "罗汉拳1级已学习并保存。服务器当前未允许补给；请停稳、等待施放结束后重新交谈。",
             MobileCombatPracticeLoadState.Ready when state is { CanLearn: true } => "服务器允许学习罗汉拳1级。请确认。",
             MobileCombatPracticeLoadState.Ready => "当前不能学习：" + (state?.Code ?? "状态尚未取得"),
             _ => "练习教学状态尚未取得"
         };
         string text = "野叟\n" + status + "\nNEW：本地2级练习教学，不提升角色等级。\n技能、练习资源 Gas 与伤害均以服务器实际记录为准。";
+        if (learned)
+        {
+            text += state?.Combat is { } current ? $"\n练习资源 Gas：{current.Gas}/{current.MaxGas}（服务器记录）" : "\n练习资源 Gas：未同步";
+            text += "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
+        }
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y;
         Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
@@ -59,10 +72,11 @@ public partial class GameUi
             float top = labelRect.Position.Y + shown + 17 - grid.Position.Y;
             bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
         }
-        Add("确认学习罗汉拳", "MobileCombatLearn35", 0, ready && !learned && state is { CanLearn: true }, () =>
+        Add(learned ? "补充练习资源 Gas" : "确认学习罗汉拳", learned ? "MobileCombatSupplyGas" : "MobileCombatLearn35", 0,
+            ready && (learned ? state is { CanSupply: true } : state is { CanLearn: true }), () =>
         {
-            bool queued = learn();
-            if (queued && _mobileCombatLearnButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;
+            bool queued = learned ? supply() : learn();
+            if (queued && _mobileCombatLessonActionButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;
         }, true);
         Add("离开", "MobileCombatLessonClose", 1, true, close, false);
         if (original is not null)
@@ -80,7 +94,7 @@ public partial class GameUi
             var button = FirstButton(item) ?? throw new InvalidDataException("mobile_combat_lesson_source_button");
             button.Name = name; button.Disabled = !enabled;
             button.Pressed += () => { if (MobileCombatLessonCurrent(token) && !button.Disabled) action(); };
-            if (learning) _mobileCombatLearnButton = button;
+            if (learning) _mobileCombatLessonActionButton = button;
         }
     }
 }

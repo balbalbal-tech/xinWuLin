@@ -27,13 +27,25 @@ public sealed partial class FiniteWalkAuthority
         if(metricSpatialTransfer is {} p)((MetricSpatialBinding)p.DestinationBinding).Revoke();
         metricSpatialTransfer=null;
     }
+    // The readiness query and final preparation use exactly the same gate.
+    // It does not retire commands, clear a FIFO or change the source action.
+    private bool IdleSpatialTransferSourceReady()=>
+        metricRepeated&&heldRoot is not null&&metric is not null&&metricSpatial is {Revoked:false}&&
+        state.Data.Action140.IsKnown&&state.Data.Action140.Value==0&&state.Queue.Count==0&&
+        metricLedger.Count==0&&(metricCurrent is null||ReferenceEquals(metricCurrent,metricCompletedCurrent))&&
+        metricRouteToken is null&&!metric.Moving&&pending is null&&metricFrame is null&&!state.Visiting;
+    internal bool IsMetricSpatialTransferReady()
+    {
+        lock(state.Gate)
+        {
+            RefuseReentry();RequireLiveHeldBinding();ReadCurrentMetricWorld();ValidateMetricLedger();
+            return IdleSpatialTransferSourceReady();
+        }
+    }
     private void RequireIdleSpatialTransferSource()
     {
         RequireLiveHeldBinding();ReadCurrentMetricWorld();ValidateMetricLedger();
-        if(!metricRepeated||heldRoot is null||metric is null||metricSpatial is not {Revoked:false}||
-           !state.Data.Action140.IsKnown||state.Data.Action140.Value!=0||state.Queue.Count!=0||
-           metricLedger.Count!=0||(metricCurrent is not null&&!ReferenceEquals(metricCurrent,metricCompletedCurrent))||metricRouteToken is not null||metric.Moving||
-           pending is not null||metricFrame is not null||state.Visiting)
+        if(!IdleSpatialTransferSourceReady())
             throw new InvalidOperationException("Idle transfer requires actual known idle action, empty original FIFO and no unresolved NEW command/current/route/visit.");
     }
     internal MetricSpatialTransfer PrepareMetricSpatialTransfer(MetricNavigation navigation,MetricPoint point,MetricFacing facing,ulong selectionEpoch,uint speedEpoch,New_MobileWorldRegionOwner? destinationWorld=null)

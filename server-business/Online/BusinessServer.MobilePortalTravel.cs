@@ -38,22 +38,41 @@ public sealed partial class BusinessServer
         };
         bool PreviousAck(MobileSpeedAcknowledgment ack)=>ack.SpeedEpoch==previous&&ack.AckKey==scope.PreviousPortalAckKey;
     }
+    private void RetireMobilePortalIntent(Peer peer)=>_mobilePendingPortals.Remove(peer.Id);
     private void ObserveMobilePortalArrival(Peer peer,MobileSelection scope,NewMobileRuntimeHandle runtime,NewMobileMetricSnapshot snapshot,MetricPoint previous)
     {
-        if(snapshot.State.Position==previous||!scope.Ready||!scope.SpeedReady||_mobilePendingPortals.ContainsKey(peer.Id))return;
+        if(!scope.Ready||!scope.SpeedReady)return;
         var portal=MobileWalkPortal.ForMap(scope.Map.MobileMapId);
-        if(MetricPoint.Distance(snapshot.State.Position,new(portal.X,portal.Z))>MobileWalkPortal.ActivationRadius)return;
+        if(MetricPoint.Distance(snapshot.State.Position,new(portal.X,portal.Z))>MobileWalkPortal.ActivationRadius)
+        {_mobilePendingPortals.Remove(peer.Id);return;}
+        if(_mobilePendingPortals.TryGetValue(peer.Id,out var held))
+        {
+            if(ReferenceEquals(held.Scope,scope)&&ReferenceEquals(held.Runtime,runtime))return;
+            _mobilePendingPortals.Remove(peer.Id);
+        }
+        // Only actual movement into this area creates an intent. Once recorded,
+        // a subsequent stationary49/idle frame may complete it after Visit.
+        if(snapshot.State.Position==previous)return;
         if(!scope.Navigation.Contains(snapshot.State.Position))throw new InvalidOperationException("portal_source_navigation");
         _mobilePendingPortals.Add(peer.Id,new(peer,scope,runtime,portal));
     }
     // Called after Visit has returned: sampler mutations never occur during iteration.
     private void CompletePendingMobilePortal()
     {
-        var pending=_mobilePendingPortals.Values.ToArray();_mobilePendingPortals.Clear();
-        foreach(var item in pending)
+        foreach(var item in _mobilePendingPortals.Values.ToArray())
         {
             if(_unpublishedRecoveryRequired)break;
-            if(!ReferenceEquals(item.Peer.MobileWorld,item.Scope)||item.Peer.Stop.IsCancellationRequested)continue;
+            var peer=item.Peer;var scope=item.Scope;
+            if(!ReferenceEquals(peer.MobileWorld,scope)||peer.Stop.IsCancellationRequested||peer.IsClosing||
+                !scope.Ready||!scope.SpeedReady||!ReferenceEquals(scope.Runtime,item.Runtime)||!scope.Registry.IsLive(item.Runtime))
+            {_mobilePendingPortals.Remove(peer.Id);continue;}
+            var current=scope.Registry.CaptureMetric(item.Runtime);
+            if(MetricPoint.Distance(current.State.Position,new(item.Portal.X,item.Portal.Z))>MobileWalkPortal.ActivationRadius)
+            {_mobilePendingPortals.Remove(peer.Id);continue;}
+            if(MobileBoundedPortalLifetimeEnabled&&!scope.Registry.IsMetricSpatialTransferReady(item.Runtime))continue;
+            // Consume only a proved idle attempt. Other failures retain the
+            // original pre/post-replace handling, never exception-text retries.
+            _mobilePendingPortals.Remove(peer.Id);
             CompleteMobilePortal(item);
         }
     }

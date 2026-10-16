@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
     private sealed record CombatLessonContact(uint CharacterId,int Generation,long Owner,string MovementSession,long PositionRevision,
         long ActorRevision,long PlayerRevision,string Token,long Expires,long Started,int SkillId=35);
     private readonly Dictionary<long,CombatLessonContact> _combatLessonContacts=[];
-    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn;
+    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply;
     private bool OrdinaryCombatOwner(Peer peer,out uint id)
     {
         id=peer.Character??0;
@@ -72,6 +72,8 @@ public sealed partial class BusinessServer
     private void HandleOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
         if(peer.MobileBootstrap){HandleMobilePracticeLesson(peer,packet,requestId);return;}
+        if(packet.Opcode==OrdinaryCombatOp.Supply)
+        {Read<OrdinaryCombatSupplyRequest>(packet);Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,Saved=AllBusinessSaved,Code="mobile_practice_supply_only"});return;}
         if(packet.Opcode==OrdinaryCombatOp.StateRequest)
         {Read<EmptyRequest>(packet);Send(peer,OrdinaryCombatOp.State,(OrdinaryCombatView(peer)??new OrdinaryCombatState{Code="ordinary_combat_owner_required"})with{RequestId=requestId});return;}
         bool accepted=false,replay=false;string code;
@@ -158,7 +160,12 @@ public sealed partial class BusinessServer
     private bool ReplayOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
         if(!OrdinaryCombatOpcode(packet.Opcode))return false;
-        if(peer.MobileBootstrap){Send(peer,OrdinaryCombatOp.State,MobilePracticeView(peer,requestId,"mobile_practice_replay_refresh"));return true;}
+        if(peer.MobileBootstrap)
+        {
+            if(packet.Opcode==OrdinaryCombatOp.StateRequest)Send(peer,OrdinaryCombatOp.State,MobilePracticeView(peer,requestId,"mobile_practice_replay_refresh"));
+            else Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,WasReplay=true,Saved=AllBusinessSaved,Code="mobile_practice_replay_refresh",State=MobilePracticeView(peer)});
+            return true;
+        }
         if(packet.Opcode==OrdinaryCombatOp.Open)
         {Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,WasReplay=true,Saved=AllBusinessSaved,Code="ordinary_combat_open_replay_requires_refresh",State=OrdinaryCombatView(peer)});return true;}
         HandleOrdinaryCombat(peer,packet,requestId);return true;

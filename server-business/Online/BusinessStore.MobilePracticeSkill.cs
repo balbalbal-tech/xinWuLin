@@ -17,8 +17,9 @@ internal sealed record StoredMobilePracticeSkill
     [JsonRequired] public required uint ProbabilitySeed {get;init;}
     [JsonRequired] public required uint ByteSeed {get;init;}
     [JsonRequired] public required IReadOnlyList<MobilePracticeRootReceipt> Casts {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<MobilePracticeSupplyReceipt>? Supplies {get;init;}
 }
-internal static class MobilePracticeSkillPolicy
+internal static partial class MobilePracticeSkillPolicy
 {
     internal const string Id="new-mobile-l2-practice-gs35-v1";
     internal const string SourcePins="gs5988037:35=89b36bfea8d85595879d0c98f68e0df9b5d726eb;177=7110747eeff492ee95bee1f97f88152a2911b892;178=49393adf726a7234863749ed19af367a9f80894c";
@@ -61,12 +62,33 @@ internal static class MobilePracticeSkillPolicy
             if(v.Policy!=Id||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
                 l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
                 l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||
-                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>10)
+                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null?10:32)||
+                v.Supplies is {Count:<1 or >31})
                 throw new InvalidDataException("mobile_practice_learning_receipt");
             uint probability=l.ProbabilitySeed,bytes=l.ByteSeed;int gas=10;long priorTime=l.LearnedMs,sequence=0,cooldown=0;
             var operations=new HashSet<string>{l.OperationId};
+            int supplyIndex=0;
+            void ConsumeSupplies(long afterSequence)
+            {
+                while(v.Supplies is {} supplies&&supplyIndex<supplies.Count)
+                {
+                    var supply=supplies[supplyIndex];
+                    if(supply is null)throw new InvalidDataException("mobile_practice_null_supply");
+                    if(supply.AfterCastSequence!=afterSequence)break;
+                    RequireSupplyContact(supply.Contact);
+                    if(supply.Sequence!=supplyIndex+1||afterSequence<1||afterSequence>=32||afterSequence>v.Casts.Count||
+                        v.Casts[checked((int)afterSequence-1)].Status=="pending"||
+                        !ValidOperation(supply.OperationId)||!operations.Add(supply.OperationId)||
+                        supply.AcceptedMs<priorTime||supply.AcceptedMs<cooldown||
+                        supply.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
+                        gas is <0 or >=10||supply.GasBefore!=gas||supply.GasAdded!=10-gas||supply.GasAfter!=10)
+                        throw new InvalidDataException("mobile_practice_supply_receipt");
+                    gas=supply.GasAfter;priorTime=supply.AcceptedMs;supplyIndex++;
+                }
+            }
             foreach(var c in v.Casts)
             {
+                ConsumeSupplies(sequence);
                 if(c is null||c.Sequence!=++sequence||!ValidOperation(c.OperationId)||!operations.Add(c.OperationId)||
                     c.AcceptedMs<priorTime||c.AcceptedMs<cooldown||c.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
                     c.GasBefore!=gas||c.GasCost!=ActiveSkillArithmetic.GasCost(1,0,0,gas)||c.GasAfter!=gas-c.GasCost||c.GasAfter<0||
@@ -95,7 +117,9 @@ internal static class MobilePracticeSkillPolicy
                 if((c.Status=="dead")!=(hp==0))throw new InvalidDataException("mobile_practice_dead_receipt");
                 gas=c.GasAfter;priorTime=Math.Max(priorTime,c.AcceptedMs);cooldown=c.CooldownUntilMs;
             }
-            if(v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes)throw new InvalidDataException("mobile_practice_resource_balance");
+            ConsumeSupplies(sequence);
+            if(supplyIndex!=(v.Supplies?.Count??0)||v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes)
+                throw new InvalidDataException("mobile_practice_resource_balance");
         }
     }
 }
@@ -147,7 +171,8 @@ internal sealed partial class BusinessStore
         var m=RequireMobilePracticeProposal(next,id,generation,now);
         var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
-        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId)
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||
+            v.Supplies?.Any(r=>r.OperationId==operationId)==true)
             throw new InvalidDataException("mobile_practice_operation");
         if(v.Casts.FirstOrDefault(c=>c.OperationId==operationId) is {} prior)
         {
@@ -157,10 +182,12 @@ internal sealed partial class BusinessStore
         }
         var last=v.Casts.LastOrDefault();
         if(last?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
-        if(now<v.Learning.LearnedMs||last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)))
+        if(now<v.Learning.LearnedMs||v.Supplies?.Any(r=>now<r.AcceptedMs)==true||
+            last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)))
             throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
         int cost=ActiveSkillArithmetic.GasCost(1,0,0,v.Gas);
-        if(v.Casts.Count>=10||cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
+        if(v.Casts.Count>=(v.Supplies is null?10:32))throw new InvalidOperationException("mobile_practice_history_capacity");
+        if(cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
         var root=new MobilePracticeRootReceipt(v.Casts.Count+1L,operationId,now,target,v.Gas,v.Gas-cost,cost,
             checked(now+2000),0,"pending",Array.Empty<MobilePracticeImpactReceipt>());
         PutMobilePractice(next,id,m,v with{Gas=root.GasAfter,Casts=v.Casts.Append(root).ToArray()});return root;
