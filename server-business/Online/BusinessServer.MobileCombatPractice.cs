@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatRemoteLifeEnabled=>MobileCombatReviveEnabled&&_mobileOptions?.EnableCombatRemoteLife==true;
     private bool MobileCombatReviveEnabled=>MobileCombatRetaliationEnabled&&_mobileOptions?.EnableCombatRevive==true;
     private bool MobileCombatRetaliationEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatRetaliation==true;
     private bool MobileCombatFieldEnabled=>MobileCombatDensityEnabled&&_mobileOptions?.EnableCombatField==true;

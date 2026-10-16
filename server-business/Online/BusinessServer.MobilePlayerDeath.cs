@@ -12,6 +12,7 @@ public sealed partial class BusinessServer
         var w=new PacketWriter();w.Guid(scope.Hero);w.String16(_store.State.Characters[scope.Character].Name);
         w.Guid(killer);w.String16("无赖");
         SendMobile(peer,new Jianxia2.MobileWorldProtocol.Packet(171,w.ToArray()));
+        PublishMobileRemotePlayerLife(peer,true,killer,"无赖");
     }
     private bool HandleMobilePlayerRevive(Peer peer,LegacyPacket packet)
     {
@@ -39,6 +40,7 @@ public sealed partial class BusinessServer
             PublishMobileRetaliationHealth(peer,scope,50,100);
             var w=new PacketWriter();w.Guid(scope.Hero);
             SendMobile(peer,new Jianxia2.MobileWorldProtocol.Packet(172,w.ToArray()));
+            PublishMobileRemotePlayerLife(peer,false);
         }
         catch(Exception e) when(e is InvalidOperationException or InvalidDataException or OverflowException)
         {

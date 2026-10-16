@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -115,6 +115,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatRetaliation=enableCombatRetaliation;
         if(enableCombatRevive&&!enableCombatRetaliation)throw new ArgumentException("mobile_combat_revive_profile_conflict");
         EnableCombatRevive=enableCombatRevive;
+        if(enableCombatRemoteLife&&!enableCombatRevive)throw new ArgumentException("mobile_combat_remote_life_profile_conflict");
+        EnableCombatRemoteLife=enableCombatRemoteLife;
         EnableManualLevelUp=enableManualLevelUp;
         EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
@@ -301,6 +303,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatRetaliationAccepted=auth.CombatRetaliationAccepted;
                     if(auth.CombatReviveAccepted!=EnableCombatRevive)throw new InvalidDataException("mobile_combat_revive_capability_not_accepted");
                     _combatReviveAccepted=auth.CombatReviveAccepted;
+                    if(auth.CombatRemoteLifeAccepted!=EnableCombatRemoteLife)throw new InvalidDataException("mobile_combat_remote_life_capability_not_accepted");
+                    _combatRemoteLifeAccepted=auth.CombatRemoteLifeAccepted;
                     if(auth.Starter261Accepted!=EnableStarter261)
                     { Fail("mobile_starter261_capability_unsupported");return; }
                     _starter261Accepted=auth.Starter261Accepted;
@@ -546,6 +550,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 return;
             case 171 or 172 when EnableOrdinaryCreature:
                 if(ReceiveHeroLife(packet))return;
+                if(ReceiveRemotePlayerLife(packet))return;
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } lifeScope || !lifeScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_creature_life_scope");

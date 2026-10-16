@@ -1,0 +1,5 @@
+# Remote player life actual TCP candidate
+
+Six arguments match MobilePlayerDeath. Two independent fresh runs, each capped at actual two Player owners: owner learns/levels through original261, uses Field29/source combat and real teacher Gas supply until natural death within existing32root domain. No HP/RNG/skill injection. Observer creates a real separate role and enters map8 through actual portal.
+
+New remote capability requires same creation across actual85→171 and85→172; old observer requires83→82 wrapper retirement on both transitions. Both consume actual projected HP/dead state; observer ownHP remains100. Source positions/MP/AP and actual death/revive ledger remain authoritative. The owner cold-load scenario is already covered by the preceding147 fixture and is not duplicated here. Actual driver56819 naturally exited0; Debug0 warnings/0 errors. New-capability scenario154 checks and old-observer scenario151 checks, total305. Both natural source death/real159 paths passed. Exact test bytes matched source and BUILD_INPUTS_FIRST.json. No HP/RNG injection, failure injection or server nonempty-FIFO death coverage is claimed.

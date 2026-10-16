@@ -29,6 +29,7 @@ public partial class BusinessMain
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
     private bool _mobileCombatReviveEnabled;
+    private bool _mobileCombatRemoteLifeEnabled;
     private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
@@ -129,6 +130,8 @@ public partial class BusinessMain
             if (_mobileCombatRetaliationEnabled) GD.Print("NEW nonlethal combat retaliation requested: server damage receipts drive completion feedback; actual85 alone updates displayed HP.");
             _mobileCombatReviveEnabled = MobileCombatReviveLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatRetaliationEnabled);
             if (_mobileCombatReviveEnabled) GD.Print("NEW finite Hero death and same-place practice revive requested; original159 requests and actual172 plus positive85 alone restore input.");
+            _mobileCombatRemoteLifeEnabled = MobileCombatRemoteLifeLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatReviveEnabled);
+            if (_mobileCombatRemoteLifeEnabled) GD.Print("NEW same-map remote Player life requested: current known171/172 drives original death/idle; actual85 alone updates observer health. Server acceptance is required.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||

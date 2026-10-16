@@ -1,0 +1,9 @@
+# Remote Player life publication
+
+CombatRemoteLife is a NEW, default-off capability, separately negotiated on authentication and resume. It requires CombatRevive, so an earlier client that understands only its own Hero's death is not assumed to understand remote Player life messages. The server launch flag is `--mobile-combat-remote-life true`.
+
+The bridge runs only after the owner's death or revival save and exact runtime life application. It checks the source's current lease/root, real HP/dead state and saved mirror, then uses the existing same-instance, ready, exact-known Player audience. Accepted receivers receive the existing Player-ratio 85 followed by original 171 or 172. Neither packet carries a creation epoch; current-known ownership, queue stamping and FIFO remain the bounded transport contract.
+
+Other receivers are given an explicit NEW display refresh: remove exact known Player, emit 83, and let the existing sampler create a fresh 82 from the current saved/runtime snapshot. This replaces only the remote display controller. The authoritative Player root, connection lease and selection remain unchanged. No private packet schema, guessed remote HP update or automatic reselection is introduced. With the new server flag off, this bridge does nothing.
+
+Actual paired TCP driver 56819 completed naturally with zero warnings/errors: new-capability observer 154 checks and old-capability observer 151 checks, 305 total. The new observer kept its current creation through real death and revival, receiving actual ratio85 before171/172. The old observer received83 then natural dead82 and subsequently83 then alive82, with no remote life messages. Both remained connected with their own HP100. Each scenario used actual combat/resource supply and original damage RNG, without HP injection. Cold login remains covered by the separate owner-death147 run; Windows visual acceptance is not claimed.

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -81,7 +81,8 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife) { return }
+    if ($MobileCombatRemoteLife -and -not $MobileCombatRevive) { throw 'MobileCombatRemoteLife requires MobileCombatRevive=true.' }
     if ($MobileCombatRevive -and -not $MobileCombatRetaliation) { throw 'MobileCombatRevive requires MobileCombatRetaliation=true.' }
     if ($MobileCombatRetaliation -and -not $MobileCombatPractice) { throw 'MobileCombatRetaliation requires MobileCombatPractice=true.' }
     if ($MobileCombatField -and -not $MobileCombatDensity) { throw 'MobileCombatField requires MobileCombatDensity=true.' }
@@ -111,6 +112,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatField) { $result += @('--mobile-combat-field', 'true') }
     if ($MobileCombatRetaliation) { $result += @('--mobile-combat-retaliation', 'true') }
     if ($MobileCombatRevive) { $result += @('--mobile-combat-revive', 'true') }
+    if ($MobileCombatRemoteLife) { $result += @('--mobile-combat-remote-life', 'true') }
     return $result
 }
 
@@ -319,7 +321,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -328,6 +330,7 @@ try {
         }
     }
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    if ($MobileCombatRemoteLife) { Write-Host 'NEW negotiated remote Player death/revive messages enabled; older observers refresh through 83 then a current 82 snapshot.' -ForegroundColor Yellow }
     if ($MobileCombatRevive) { Write-Host 'NEW practice death and in-place revive enabled: retaliation can reduce HP to 0; an explicit default revive request restores server-owned HP to 50/100. Both endpoints must accept this capability.' -ForegroundColor Yellow }
     if ($MobileCombatRetaliation -and -not $MobileCombatRevive) { Write-Host 'NEW nonlethal practice retaliation enabled: an eligible surviving target may counterattack; Player HP is held at least 1. Both endpoints must explicitly accept this capability.' -ForegroundColor Yellow }
     if ($MobileCombatField) { Write-Host 'NEW fixed practice field enabled: 29 source placements with explicit bounded practice ownership; both peers must accept field capability. No additional skill is granted.' -ForegroundColor Yellow }
