@@ -29,6 +29,7 @@ public partial class BusinessMain
     private bool _mobileCombatFuhuEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatMedicineEnabled;
+    private bool _mobileCombatWanderEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
     private bool _mobileCombatReviveEnabled;
@@ -133,6 +134,8 @@ public partial class BusinessMain
             if (_mobileCombatWenshuEnabled) GD.Print("NEW Wenshu practice requested: saved39 gates the original fourth HUD slot; each actual authorized hit owns its own source effect.");
             _mobileCombatMedicineEnabled = MobileCombatMedicineLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatMedicineEnabled) GD.Print("NEW practice medicine requested: real receipt inventory and MP only; original single-use88.");
+            _mobileCombatWanderEnabled = MobileCombatWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            if (_mobileCombatWanderEnabled) GD.Print("NEW single-target wander requested: only actual28732 received215/217 drives existing source locomotion.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
             _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);

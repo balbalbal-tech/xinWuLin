@@ -53,7 +53,7 @@ public sealed partial class BusinessServer
             var entry=PracticeTarget(peer,PlayableSkillRegistry.Row(rootSkill,1).UseRange/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
-                !PracticeNear(request.TargetPosition,entry.Creature.Capture().Position,0.01)||
+                !MobileWanderReportedTarget(peer,entry,rootSkill,request.TargetPosition)||
                 Math.Abs(request.Direction.X-direction.X)>0.01||Math.Abs(request.Direction.Z-direction.Z)>0.01||Math.Abs(request.Direction.Y)>0.01)
                 throw new InvalidOperationException("mobile_practice_position_fence");
             var learned=_store.State.MobileMetricRecords[id].PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");

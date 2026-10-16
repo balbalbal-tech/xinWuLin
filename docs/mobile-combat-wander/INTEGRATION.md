@@ -1,0 +1,11 @@
+# Single-target wander integration
+
+Baseline: Medicine62 commit 8e2411feb732f40f189d4c50b185d0cd400373af.
+
+Final actual TCP driver91779 exited naturally0, Debug0 warnings/errors,60 checks. The real map8 target28732 moved with the same creation; a real187 was accepted while moving and an impact used the later actual revision. Source damage naturally killed it,171 exposed the source corpse HP1, and original automatic rebuild produced83/new82 followed by movement of the new creation. Observed death-to-new82 frame delta597 includes reception lag and is not a changed source540 deadline.
+
+Godot81897 compiled831 inputs and29 recorded resources,0 warnings/errors. Its five client/shared dependencies are byte-identical to the final candidate. Host-only later changes do not alter that evidence. PowerShell focused checks270 passed. Windows scene/visual execution was not performed.
+
+History retained: first97940 failed due to a Host Packet namespace mismatch; second53794 exposed the ordinary source writer packing speed into command operand0C, fixed by exact phase-aware metadata validation. Third27400 and fourth6677 incorrectly waited for historical receipt HP54 forever. Recovered ordinary idle continuation legitimately restores at least1 HP after its counter threshold. The final test keeps the impact-time damage equation and checks a newer actual85 against current authoritative/client HP for nonlethal outcomes. Fifth75113 naturally killed the target but did not prove the cast began while moving; sixth97155 and final91779 explicitly observed moving cast and impact. Both final successful runs naturally killed the target, so the corrected nonlethal wait branch is source-supported rather than claimed as runtime-covered.
+
+The feature remains a default-off NEW finite practice adaptation for one source NPC. It does not claim hostile pursuit AI, all29 roaming, original process-global random-stream replay, cross-region movement, moving Wenshu area collision, or arbitrary delayed same-GUID wire epoch discrimination. Source timer/offset arithmetic, actual navigation/position/FIFO, authoritative range, original motion packets, combat/death and rebuild owners are consumed as documented in HOST and OWNER.

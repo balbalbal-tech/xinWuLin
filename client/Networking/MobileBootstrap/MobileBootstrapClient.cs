@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -115,6 +115,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatWenshu=enableCombatWenshu;
         if(enableCombatMedicine&&!enableCombatPractice)throw new ArgumentException("mobile_medicine_profile_conflict");
         EnableCombatMedicine=enableCombatMedicine;
+        if(enableCombatWander&&!enableCombatPractice)throw new ArgumentException("mobile_combat_wander_profile_conflict");
+        EnableCombatWander=enableCombatWander;
         if(enableCombatField&&!enableCombatDensity)throw new ArgumentException("mobile_combat_field_profile_conflict");
         EnableCombatField=enableCombatField;
         if(enableCombatRetaliation&&!enableCombatPractice)throw new ArgumentException("mobile_combat_retaliation_profile_conflict");
@@ -172,6 +174,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareStarter261Authentication(opcode,value);
         value = PrepareCombatPracticeAuthentication(opcode,value);
         value = PrepareMedicineAuthentication(opcode,value);
+        value = PrepareWanderAuthentication(opcode,value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -301,6 +304,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if(auth.CombatWanderAccepted!=EnableCombatWander)throw new InvalidDataException("mobile_combat_wander_not_accepted");
+                    _combatWanderAccepted=auth.CombatWanderAccepted;
                     if(auth.CombatMedicineAccepted!=EnableCombatMedicine)throw new InvalidDataException("mobile_medicine_capability_not_accepted");
                     _medicineAccepted=auth.CombatMedicineAccepted;
                     if(auth.CombatPracticeAccepted!=EnableCombatPractice)throw new InvalidDataException("mobile_combat_capability_not_accepted");
@@ -391,6 +396,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private void HandleWorld(MobilePacket packet)
     {
         if(EnableCombatPractice&&packet.Opcode is 188 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
+        if(TryReceiveWanderWorld(packet))return;
         if(TryReceiveMedicineWorld(packet))return;
         if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
         if (EnableNpcDialogue && IsNpcDialogueOpcode(packet.Opcode)) { HandleNpcDialogue(packet); return; }
@@ -428,7 +434,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
-                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted,includeCombatDensity:EnableCombatDensity&&_combatDensityAccepted,includeCombatField:EnableCombatField&&_combatFieldAccepted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted,allowCombatDensity:EnableCombatDensity&&_combatDensityAccepted,allowCombatField:EnableCombatField&&_combatFieldAccepted);
+                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted,includeCombatDensity:EnableCombatDensity&&_combatDensityAccepted,includeCombatField:EnableCombatField&&_combatFieldAccepted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted,allowCombatDensity:EnableCombatDensity&&_combatDensityAccepted,allowCombatField:EnableCombatField&&_combatFieldAccepted,allowCombatWander:EnableCombatWander&&_combatWanderAccepted);
                 if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:

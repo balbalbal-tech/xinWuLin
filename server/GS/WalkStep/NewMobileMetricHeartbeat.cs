@@ -45,6 +45,8 @@ public sealed partial class FiniteWalkAuthority
  private bool metricPathUsed,metricRepeated;
  private ulong metricExecutionSequence;
  private MetricQueued? metricCurrent;
+ // Exact current-command source speed metadata; only the typed ordinary wander domain writes it.
+ private int metricOrdinaryCurrentSpeed;
  private ulong? metricRouteToken;
  private readonly List<NewMobileMetricEvent> metricEvents=new();
  internal void BindMetric(MetricNavigation navigation,MetricLifetime lifetime,MetricPoint point,MetricFacing facing,uint speedEpoch,bool repeated=false)
@@ -62,7 +64,7 @@ public sealed partial class FiniteWalkAuthority
   }
  }
  private WalkWorldSnapshot UnavailableNativeWorld()=>new(root.Identity+"/native-world-unavailable-in-metric-mode",revision,-1,-1,0,0,0,new uint?[512],new int?[512],new byte?[512],new byte?[512],new byte?[512],"NEW metric mode: native world/occupancy unavailable; use CaptureMetric and owned metric membership");
- private void RetireMetric(){CancelMetricSpatialTransfer();metricLedger.Clear();metricCurrent=null;metricCompletedCurrent=null;metricRouteToken=null;metricSpatial?.Revoke();}
+ private void RetireMetric(){CancelMetricSpatialTransfer();metricLedger.Clear();metricCurrent=null;metricCompletedCurrent=null;metricOrdinaryCurrentSpeed=0;metricRouteToken=null;metricSpatial?.Revoke();}
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
@@ -121,7 +123,7 @@ public sealed partial class FiniteWalkAuthority
   if(metricRepeated && metricCurrent is {} q)
   {
    var raw=state.Data.C;
-   if(!raw.IsKnown || raw.Value.KindAt0x00!=q.Kind || raw.Value.OperandAt0x04!=unchecked((int)(uint)q.Token) || raw.Value.OperandAt0x08!=unchecked((int)(uint)(q.Token>>32)) || raw.Value.OperandAt0x0c!=0 || raw.Value.OperandAt0x10!=0x4d455452 || raw.Value.OperandAt0x14!=1)
+   if(!raw.IsKnown || raw.Value.KindAt0x00!=q.Kind || raw.Value.OperandAt0x04!=unchecked((int)(uint)q.Token) || raw.Value.OperandAt0x08!=unchecked((int)(uint)(q.Token>>32)) || raw.Value.OperandAt0x0c!=(ordinaryWanderPoint is null?0:metricOrdinaryCurrentSpeed) || raw.Value.OperandAt0x10!=0x4d455452 || raw.Value.OperandAt0x14!=1)
     throw new InvalidOperationException("Persistent current metadata/raw command mismatch.");
   }
  }
@@ -196,7 +198,7 @@ public sealed partial class FiniteWalkAuthority
    if(raw.OperandAt0x0c!=0 || raw.OperandAt0x10!=0x4d455452 || raw.OperandAt0x14!=1 ||
      !authority.metricLedger.Remove(id,out popped) || popped.Kind!=raw.KindAt0x00 || popped.InsertVersion>=s.Queue.MutationVersion)
     throw new InvalidOperationException("Actual pop has no matching metric metadata.");
-   if(authority.metricRepeated){authority.metricCurrent=popped;authority.metricCompletedCurrent=null;}
+   if(authority.metricRepeated){authority.metricCurrent=popped;authority.metricCompletedCurrent=null;authority.metricOrdinaryCurrentSpeed=0;}
    authority.ValidateMetricLedger();
   }
   public bool TryEstablishWalk(WalkState s,object visit,Action<string> mark)
@@ -232,6 +234,16 @@ public sealed partial class FiniteWalkAuthority
    Check(s,visit);var m=authority.metric!;authority.metricEvents.Add(new("established",++authority.metricEventIdentity,m.Position,m.Facing));mark("NEW.metric.establishment-event-before-callback");
    int kind=popped?.Kind??throw new InvalidOperationException("Established event lacks the actual popped command.");
    if(kind is not (1 or 2) || !s.Data.C.IsKnown || s.Data.C.Value.KindAt0x00!=kind)throw new InvalidOperationException("Established command identity changed.");
+   if(authority.ordinaryWanderPoint is not null && kind==2)
+   {
+    if(s.Data.Flags138!=Known<int>.Of(0)||!s.Data.Attributes.TryGetValue(0x99,out var speed))
+     throw new InvalidOperationException("ordinary_metric_speed_owner");
+    int packed=unchecked(speed<<16);
+    if(s.Data.C.Value.OperandAt0x0c!=packed)
+     throw new InvalidOperationException("ordinary_metric_source_speed_metadata");
+    authority.metricOrdinaryCurrentSpeed=packed;
+    authority.ValidateMetricLedger();
+   }
    // 5afa17..5afa30 is a Player-only source notification gate. Keep the
    // establishment diagnostic even when the original PC26 broadcast is suppressed.
    if(notificationAllowed)authority.metricEstablishedCallback?.Invoke(kind,authority.CaptureMetricCore());

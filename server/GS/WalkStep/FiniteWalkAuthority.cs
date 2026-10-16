@@ -173,7 +173,7 @@ public sealed partial class FiniteWalkAuthority
     private WalkAuthoritySnapshot Capture(WalkSnapshot? exactBoundary=null)
     {
         var queue=state.Queue.Capture();
-        return new(exactBoundary??state.Snapshot(),metric is null?world.Capture():UnavailableNativeWorld(),revision,triggerCache,
+        return new(exactBoundary??state.Snapshot(),metric is null||ordinaryWanderPoint is not null?world.Capture():UnavailableNativeWorld(),revision,triggerCache,
             queue.MutationVersion,queue.RawHeadIndex,Array.AsReadOnly(queue.Pending.ToArray()));
     }
     private void RefuseReentry()

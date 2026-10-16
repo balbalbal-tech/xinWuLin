@@ -9,6 +9,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
 {
     private readonly Dictionary<ObjGuid, New_OrdinaryObject> entries = new();
     private readonly bool allowPath;
+    private readonly ObjGuid? additionalPathGuid;
     private readonly bool remotePlayer;
     private readonly Recovered_OrdinaryObjectReceiver<New_OrdinaryObject> receiver;
     private readonly ObjGuid hero;
@@ -16,11 +17,13 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public object ScopeIdentity { get; } = new();
     public bool Active { get; private set; } = true;
     public int Count => entries.Count;
-    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false, bool remotePlayer = false)
+    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false, bool remotePlayer = false, ObjGuid? additionalPathGuid = null)
     {
         if (hero.TypeId != 11 || capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
+        this.additionalPathGuid=additionalPathGuid;
         this.hero = hero; this.capacity = capacity; this.allowPath = allowPath; this.remotePlayer=remotePlayer; receiver = new(this, hero);
     }
+    private bool AllowsPath(ObjGuid guid)=>allowPath||additionalPathGuid==guid;
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
@@ -60,7 +63,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     // Bounded NEW health overlay; unknown GUID never creates a controller.
     internal bool ApplyPath(OrdinaryPathPacket packet, bool start)
     {
-        CheckActive();if(!allowPath)throw new InvalidOperationException("ordinary_path_disabled");
+        CheckActive();if(!AllowsPath(packet.Guid))throw new InvalidOperationException("ordinary_path_disabled");
         if(!entries.TryGetValue(packet.Guid,out var entity))return false;
         RequireCurrent(entity);entity.ApplyPath(packet,start);return true;
     }
@@ -144,7 +147,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     {
         CheckActive();
         if (entries.Count >= capacity) throw new InvalidOperationException("NEW ordinary registry capacity exhausted.");
-        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body), allowPath, remotePlayer);
+        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body), AllowsPath(guid), remotePlayer);
     }
     public void ReadFromCreatePacket(New_OrdinaryObject existing, PacketReader body)
     {

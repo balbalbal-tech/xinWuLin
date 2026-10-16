@@ -53,10 +53,10 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     }
 
     internal static MobileOrdinaryMapEntry CreateProjected(New_CanonicalCreatureState.Template template,
-        InstGuid instance,TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+        InstGuid instance,TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false)
     {
         var owner=new object();
-        var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world);
+        var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world,practiceWander);
         try{return new(creature,instance,owner,registry,world);}catch{creature.Dispose();throw;}
     }
 

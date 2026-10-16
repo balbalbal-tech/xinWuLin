@@ -82,7 +82,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal object CreationIdentity => creation;
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -92,20 +92,22 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;
-        movement=new(0,walkDemo?4:0,0,0,0);
+        PracticeWanderEnabled=practiceWander;
+        if(practiceWander&&(template.SpawnId!=28732||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
+        movement=new(0,walkDemo||practiceWander?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:template.PrototypeId==1183?144:100,initialMaxHp:template.PrototypeId==1183?144:100)
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:template.PrototypeId==1183?144:100,initialMaxHp:template.PrototypeId==1183?144:100,practiceWander:practiceWander)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
     internal static New_CanonicalCreatureState CreateProjected(Template template,InstGuid instance,object regionOwner,
-        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false)
     {
         if(world.Map.MobileMapId!=instance.MapId)throw new InvalidOperationException("ordinary_projected_instance_world");
         var projection=New_MobileSourcePointProjection.CreateFiniteNewPolicy(world);
         var point=projection.Classify(world.Navigation,new(template.X,template.Z))
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection);
+        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection,practiceWander:practiceWander);
     }
     internal OrdinaryProjectedInspection InspectProjectedState()=>runtime.InspectProjectedState();
 

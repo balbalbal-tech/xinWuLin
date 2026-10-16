@@ -96,14 +96,18 @@ public sealed class New_OrdinaryRenderScope
     private readonly HashSet<ObjGuid> keys = [];
     public OrdinaryAdmissionPolicy AdmissionPolicy { get; }
     public bool AllowPathMotion { get; }
+    public bool AllowCombatWander { get; }
+    private bool AllowsPath(ObjGuid guid)=>AllowPathMotion||AllowCombatWander&&Instance.MapId==8&&guid==ObjGuid.Create(28732,10);
     public bool AllowCrossMapRemote { get; }
     public bool AllowEquipment { get; }
     public bool AllowWestCreature { get; }
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false)
     {
+        if(allowCombatWander&&(!allowCombatNpc||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("combat_wander_scope");
+        AllowCombatWander=allowCombatWander;
         if(allowCombatField&&!allowCombatDensity)throw new ArgumentException("combat_field_scope");
         if(allowCombatDensity&&!allowCombatNpc)throw new ArgumentException("combat_density_scope");
         if(allowCombatNpc && (admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1||!crossMapEntries))throw new ArgumentException("combat_npc_scope");
@@ -121,7 +125,7 @@ public sealed class New_OrdinaryRenderScope
         AllowEquipment=allowEquipment;
         AllowCrossMapRemote=allowCrossMapRemote;
         AllowWestCreature = allowWestCreature;
-        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion, admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1);
+        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion, admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1,allowCombatWander&&instance.MapId==8?ObjGuid.Create(28732,10):null);
     }
     public IEnumerable<New_OrdinaryObject> Entries => Registry.Active
         ? keys.Select(key => Registry.FindController(key)).OfType<New_OrdinaryObject>().ToArray() : [];
@@ -131,7 +135,7 @@ public sealed class New_OrdinaryRenderScope
         if (packet.Opcode == 82)
         {
             var decoded = MobileWorldCodec.DecodeCreateObject(packet, Hero);
-            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion, allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote, allowEquipment: AllowEquipment);
+            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowsPath(decoded.Guid), allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote, allowEquipment: AllowEquipment);
             if (Registry.FindController(decoded.Guid) is { } old && Project(old).Asset != next.Asset)
                 throw new InvalidDataException("ordinary_asset_changed");
             var entry = Registry.Receive82(packet); keys.Add(entry.Guid);
@@ -180,7 +184,7 @@ public sealed class New_OrdinaryRenderScope
             direction.Y != 0 || (direction.X == 0 && direction.Z == 0))
             throw new InvalidDataException("ordinary_relocate_transform");
         // A retained path must stay inside its existing finite horizontal domain.
-        if (AllowPathMotion && (position.Y != 0 || Math.Abs(position.X) > 100000 || Math.Abs(position.Z) > 100000 ||
+        if (AllowsPath(guid) && (position.Y != 0 || Math.Abs(position.X) > 100000 || Math.Abs(position.Z) > 100000 ||
             Math.Abs(direction.X) > 100000 || Math.Abs(direction.Z) > 100000))
             throw new InvalidDataException("ordinary_relocate_path_domain");
         return Registry.ApplyRelocate(guid, position, direction);
@@ -197,7 +201,7 @@ public sealed class New_OrdinaryRenderScope
     }
     internal bool ApplyPath(OrdinaryPathPacket packet,bool start)
     {
-        if(!AllowPathMotion||AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1)||!Registry.Active)throw new InvalidOperationException("ordinary_path_scope");
+        if(!AllowsPath(packet.Guid)||AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1)||!Registry.Active)throw new InvalidOperationException("ordinary_path_scope");
         return Registry.ApplyPath(packet,start);
     }
     internal void ReceiveTurn(Packet packet)
@@ -290,7 +294,7 @@ public sealed class New_OrdinaryRenderScope
     public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
-        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment);
+        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowsPath(entry.Guid),AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment);
         return value with { Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
