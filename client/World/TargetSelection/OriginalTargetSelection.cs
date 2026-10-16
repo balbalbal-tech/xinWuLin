@@ -43,13 +43,14 @@ public partial class OriginalTargetSelection : Node3D
     public override void _Ready(){ProcessPriority=40;Visible=false;}
     private static bool Live(Node? node)=>node is not null&&GodotObject.IsInstanceValid(node)&&node.IsInsideTree()&&!node.IsQueuedForDeletion();
     private bool TargetValid()=>Live(_target)&&_target!.GetParent()==_targetParent&&!_target.Dead&&
-        _target.NativePresentation&&_target.SourceMeshCount>0&&Current is{} id&&_target.EntityId==id.EntityId;
+        _target.NativePresentation&&_target.SourceMeshCount>0&&
+        (Current is{} id&&_target.EntityId==id.EntityId || _localIdentity is not null&&_target.EntityId==_localEntityId);
     public bool Bind(Identity identity,ActorView target)
     {
         if(_disposed||_loadFailed||!Live(this)||!Live(target)||target.Dead||!target.NativePresentation||target.SourceMeshCount<1||
             identity.EntityId!=target.EntityId||identity.EntityId<=0||identity.Generation<1||identity.ViewEpoch<0)return false;
         if(Current==identity&&ReferenceEquals(_target,target))return TargetValid();
-        double retainedAge=Current is not null?Age:0;
+        double retainedAge=HasSelection?Age:0;
         Clear("rebind");
         try
         {
@@ -64,12 +65,12 @@ public partial class OriginalTargetSelection : Node3D
     {
         ++_serial;
         if(_exit is not null&&_target is not null&&GodotObject.IsInstanceValid(_target))_target.TreeExiting-=_exit;
-        _exit=null;_target=null;_targetParent=null;Current=null;Age=0;Visible=false;Diagnostic=reason;
+        _exit=null;_target=null;_targetParent=null;Current=null;_localIdentity=null;_localEntityId=0;Age=0;Visible=false;Diagnostic=reason;
         foreach(var layer in _layers)if(GodotObject.IsInstanceValid(layer.Node))layer.Node.Visible=false;
     }
     public override void _Process(double delta)
     {
-        if(Current is null)return;
+        if(!HasSelection)return;
         if(!TargetValid()){Clear("target_retired");return;}
         if(!double.IsFinite(delta)||delta<0){Clear("invalid_frame_delta");return;}
         Age+=delta;GlobalTransform=_target!.GlobalTransform;
@@ -87,7 +88,7 @@ public partial class OriginalTargetSelection : Node3D
         double lifetime=emitted?(Age-.1)%1.2:0;
         foreach(var layer in _layers)
         {
-            layer.Node.Visible=Current is not null&&emitted;
+            layer.Node.Visible=HasSelection&&emitted;
             float size=layer.StartSize*(float)layer.Size.Sample(lifetime/1.2);
             layer.Node.Transform=new Transform3D(layer.Rotation.Scaled(Vector3.One*size),Vector3.Zero);
         }

@@ -200,6 +200,8 @@ public sealed class New_OrdinaryObject
     public OrdinaryObjectKind Kind { get; }
     public object ScopeIdentity { get; }
     public object CreationIdentity { get; } = new();
+    // Local event identity: preserves a real171 death across a same-Pump172 revival.
+    public object DeathIdentity { get; private set; } = new();
     public bool Alive { get; internal set; } = true;
     public int RefreshCount { get; private set; }
     public int ConfigureCount { get; internal set; }
@@ -309,7 +311,7 @@ public sealed class New_OrdinaryObject
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         // Original171 StopMove4Control stops an active path, not a pure turn or Smooth correction.
-        if (dead) path?.StopMoveForDeath();
+        if (dead) { DeathIdentity = new(); path?.StopMoveForDeath(); }
         deadOverlay = dead;
     }
     internal void ApplyRelocate(Vector3f position, Vector3f direction)

@@ -62,10 +62,12 @@ public partial class BusinessMain
 
     public override void _PhysicsProcess(double delta)
     {
+        SyncMobileNpcVisualSelection();
         var selected = _mobileNpcReleased; _mobileNpcReleased = null;
         if (selected is null) return;
         if (!MobileNpcSelectionCurrent(selected) || SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileNpcReleasePosition) ||
             !ReferenceEquals(_adventure.PickMobileNpc(_mobileNpcReleasePosition, true), selected.Entry)) return;
+        _mobileNpcChosen = selected; _mobileNpcChosenDeath = selected.Entry.DeathIdentity; SyncMobileNpcVisualSelection();
         // Explicit selected-object request only. The facade owns SN/fence; server owns distance/state.
         bool sent = selected.Owner.TryRequestNpcMain(out _);
         GD.Print(sent ? "MOBILE_NPC_SELECTED request=241 uid=24860" : "MOBILE_NPC_SELECTED request_rejected_locally uid=24860");
