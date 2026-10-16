@@ -19,7 +19,7 @@ public sealed partial class BusinessServer
         binding.RequireEmptyMissions();
         var unsupported=new UnsupportedChatTaskServices();
         return new(new NewMobileChatControllerMemory(binding,chat),configuration,binding.Missions,
-            unsupported,unsupported,unsupported);
+            new MobileTaskNotificationEvents(this,lease),unsupported,CreateMobileTaskNotificationSender(lease));
     }
     private sealed class MobileChatTaskMemory:IExternal_PlayerCallbackMemory
     {
@@ -31,12 +31,12 @@ public sealed partial class BusinessServer
         internal MobileChatTaskMemory(BusinessServer host,MobilePlayerSenderLease lease,Recovered_PlayerTaskConfiguration configuration)
         {
             this.host=host;this.lease=lease;this.configuration=configuration;
-            peer=host.ValidateMobilePlayerSender(lease);scope=peer.MobileWorld!;registry=scope.Registry;runtime=scope.Runtime!;
+            peer=host.ValidateMobilePlayerSender(lease,requireReady:false);scope=peer.MobileWorld!;registry=scope.Registry;runtime=scope.Runtime!;
             Validate();Missions=registry.BindPlayerTaskMissionMapping(runtime);
         }
         private void Validate()
         {
-            if(!Monitor.IsEntered(host._gate)||!ReferenceEquals(host.ValidateMobilePlayerSender(lease),peer)||
+            if(!Monitor.IsEntered(host._gate)||!ReferenceEquals(host.ValidateMobilePlayerSender(lease,requireReady:false),peer)||
                 !ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.Registry,registry)||
                 !ReferenceEquals(lease.Registry,registry)||!ReferenceEquals(scope.Runtime,runtime)||
                 !ReferenceEquals(lease.Runtime,runtime)||!ReferenceEquals(host.MobileTaskConfiguration,configuration))
@@ -68,6 +68,8 @@ public sealed partial class BusinessServer
         {
             Validate();
             if(address==checked(lease.PlayerAddress+0x68f8+0x40808))return registry.ReadPlayer64(runtime,address);
+            if(address==Recovered_PlayerPreCheckerCallbacks.GlobalVariableGot)return MobileTaskGlobalAddress;
+            if(address==MobileTaskGlobalAddress+0x130b20)return MobileTaskNotificationSenderAddress;
             throw new NotSupportedException("mobile_chat_task_read64_domain");
         }
         public void Write32(ulong address,uint value)
@@ -85,7 +87,7 @@ public sealed partial class BusinessServer
                     !host.HasLiveIdentity(peer)||peer.TravelTerminal||lease.Retired||!ReferenceEquals(lease.Host,host)||
                     !host._selected.TryGetValue(lease.Character,out var owner)||owner!=peer.Id||
                     !host._peers.TryGetValue(peer.Id,out var actual)||!ReferenceEquals(actual,peer)||
-                    !ReferenceEquals(peer.MobileWorld,scope)||!scope.Ready||peer.WholeSelectionEpoch!=lease.SelectionEpoch||peer.Character!=lease.Character||
+                    !ReferenceEquals(peer.MobileWorld,scope)||peer.WholeSelectionEpoch!=lease.SelectionEpoch||peer.Character!=lease.Character||
                     !ReferenceEquals(scope.PlayerConnection,lease)||!ReferenceEquals(host._mobilePlayerLinks[lease.Link],lease)||
                     !ReferenceEquals(scope.Registry,registry)||!ReferenceEquals(scope.Runtime,runtime)||
                     !host._store.State.Characters.TryGetValue(lease.Character,out var owned)||owned.Account!=peer.Account||
@@ -101,12 +103,10 @@ public sealed partial class BusinessServer
             Validate(); // No rollback/retry after a committed durable write.
         }
     }
-    private sealed class UnsupportedChatTaskServices:IExternal_PlayerTaskEvents,IExternal_PlayerTaskDiagnostics,IExternal_PlayerTaskNativeSender
+    private sealed class UnsupportedChatTaskServices:IExternal_PlayerTaskDiagnostics
     {
-        public ulong GetCenterD6d65a()=>throw new NotSupportedException("chat_needSync_must_be_zero");
-        public void DispatchD6d774(ulong center,ulong owner,string format,string name,int key,int old,int requested)=>throw new NotSupportedException("chat_event_unavailable");
         public void LogF6029c(int level,string message)=>throw new NotSupportedException("chat_access_mismatch_outside_admission");
         public void Diagnostic8d5b38(int kind,string message)=>throw new NotSupportedException("chat_diagnostic_unavailable");
-        public void Invoke(ulong sender,int recipient,ReadOnlySpan<byte> packet)=>throw new NotSupportedException("chat_native_sender_unavailable");
     }
 }
+

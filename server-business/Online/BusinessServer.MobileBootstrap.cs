@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false);
 
 public sealed partial class BusinessServer
 {

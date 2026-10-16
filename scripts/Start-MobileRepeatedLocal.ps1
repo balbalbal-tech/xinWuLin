@@ -63,6 +63,8 @@ $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $Config = @{}
 $MobileNpcDialogueTest = $false
 $MobileNpcDialogue = $false
+$MobileTaskValueNotifications = $false
+$MobileTaskValueNotificationsServer = $false
 
 function Resolve-RepeatedFile([string]$Value, [string]$Label) {
     $Value = $Value.Trim().Trim('"')
@@ -151,6 +153,7 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
+        if ($MobileTaskValueNotificationsServer) { $HostArguments += @('--mobile-task-value-notifications', 'true') }
         if ($BoundedPortalLifetime) {
             Write-Host 'EXPERIMENTAL: idle-only same Player/NPC portal transfer; original immediate13 and gameplay map events deferred.' -ForegroundColor Yellow
             $HostArguments += @('--mobile-bounded-portal-lifetime', 'true')
@@ -233,6 +236,7 @@ function Start-RepeatedClient {
         if ($EquipmentPreview) { $ClientArguments += '--mobile-equipment-preview-v1' }
         if ($EquipmentCrossMap) { $ClientArguments += '--mobile-equipment-crossmap-v1' }
         if ($MobileNpcDialogue) { $ClientArguments += '--mobile-npc-dialogue-v1' }
+        if ($MobileTaskValueNotifications) { $ClientArguments += '--mobile-task-value-notifications-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
@@ -257,7 +261,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -275,6 +279,12 @@ try {
         if (-not $EquipmentCrossMap) { throw 'MobileNpcDialogue requires Start-MobileEquipmentCrossMap-Client.bat.' }
         Write-Host 'NPC RPC TEST client facade enabled; server separately requires MobileNpcDialogueTest=true. No NPC UI or automatic request.' -ForegroundColor Yellow
     } elseif ($Target -eq 'Client') { Write-Host 'NPC RPC TEST client disabled (default). JSON MobileNpcDialogue controls only this client.' }
+    if ($Target -eq 'Server' -and $MobileTaskValueNotificationsServer) {
+        Write-Host 'NEW task-value server capability enabled. Only successfully authenticated clients requesting and receiving acceptance can receive it.' -ForegroundColor Yellow
+    }
+    if ($Target -eq 'Client' -and $MobileTaskValueNotifications) {
+        Write-Host 'NEW task-value client capability requested. Requires compatible server with MobileTaskValueNotificationsServer=true; unsupported versions fail explicitly without automatic downgrade.' -ForegroundColor Yellow
+    }
     Write-Host "Profile: $Profile"
     Write-Host "EXPERIMENTAL repeated movement | $Target | repository: $Root | port: $Port" -ForegroundColor Yellow
     if ($Target -eq 'Server') { Start-RepeatedServer } else {

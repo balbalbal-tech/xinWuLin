@@ -1,0 +1,41 @@
+PASS exact online INI shared cache load/unload references
+PASS real TCP connect 变量甲
+PASS actual negotiated registration 变量甲
+PASS durable actual character 变量甲
+PASS actual selection 变量甲
+PASS real TCP connect 变量乙
+PASS actual negotiated registration 变量乙
+PASS durable actual character 变量乙
+PASS actual selection 变量乙
+PASS real TCP connect 变量旧
+PASS actual negotiated registration 变量旧
+PASS durable actual character 变量旧
+PASS missing actual event scope fails changed store prefix
+PASS failed callback sends no outer notification
+PASS same-value actual setter bypasses change event only
+PASS actual Loading Player receives exact original requested value
+PASS sender targets only final selected Player link
+PASS repeated same-value setter retains send
+PASS equal values not coalesced on wire
+PASS needSync0 actual store and empty mission traversal
+PASS no-sync store does not masquerade as cache snapshot
+PASS changed actual setter traverses real initialized center count-zero branch
+PASS source map45
+PASS actual map wrapper revoked while global Player slot retained
+PASS real bounded portal retains task storage and client last notification
+PASS source equal notification queued before ownership replacement
+PASS new resume socket
+PASS Resume negotiates new peer capability
+PASS replacement actual Player selection
+PASS old queued task notification cannot populate new lease
+PASS replacement actual source setter
+PASS opt-out resume socket
+PASS ticket does not carry old accepted capability
+PASS opt-out client receives no NEW task wire
+PASS opt-out actual selected Player
+PASS opt-out feature admission rejects before store
+PASS preflight refusal leaves actual task storage unchanged
+PASS reached source sender rejects unsupported capability
+PASS reached sender failure retains committed prefix and emits no wire
+PASS real explicit logout
+FINALPASS 39 actual Host setter/real count-zero event center/TCP task compatibility checks; no login handler enabled

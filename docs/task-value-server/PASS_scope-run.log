@@ -1,0 +1,19 @@
+PASS exact online INI shared cache load/unload references
+PASS actual complete original-init owner
+PASS complete live registry has zero actual task-change watches
+PASS actual name resolves fixed event 17 and current zero watch count
+PASS setter arguments retained in receipt
+PASS one native zero-watch dispatch records exactly one filtered event
+PASS actual center statistics match receipt after dispatch
+PASS same VMs registrations and Lua fire ledger remain valid
+PASS complete source owner remains usable
+PASS wrong source format rejected
+PASS wrong-name sample is an actually registered original event
+PASS different real event cannot enter task-only consumer
+PASS rejected contracts do not record statistics
+PASS event layer preserves signed arguments without inventing setter validation
+PASS second actual call records exactly once
+PASS partially completed owner rejected before task dispatch
+PASS retired actual external targets invalidate task consumer
+PASS retired center owner rejects task dispatch
+FINALPASS 17

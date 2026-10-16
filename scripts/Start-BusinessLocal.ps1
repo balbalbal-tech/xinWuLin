@@ -93,18 +93,18 @@ function Import-LocalConfig {
     if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
     $saved = $json | ConvertFrom-Json
     foreach ($property in $saved.PSObject.Properties) {
-        if ($property.Name -in @('MobileNpcDialogueTest','MobileNpcDialogue')) {
+        if ($property.Name -in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer')) {
             if ($property.Value -isnot [bool]) { throw "$($property.Name) must be a JSON boolean (true or false) in $ConfigPath" }
             # Preserve the other launcher's explicit setting; never enable it here.
             $Config[$property.Name] = $property.Value
             if ($property.Value) {
-                Write-Host "$($property.Name)=true applies only to the mobile EquipmentCrossMap launcher. This ordinary/combat launcher does not enable NPC dialogue; the setting is preserved."
+                Write-Host "$($property.Name)=true applies only to its supported mobile launcher. This ordinary/combat launcher does not enable mobile extensions; the setting is preserved."
             }
         } elseif ($property.Name -in @('Maps','Godot','SaveDirectory')) {
             if ($property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) { throw "Invalid $($property.Name) path in $ConfigPath" }
             $Config[$property.Name] = $property.Value
         } else {
-            throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Supported: Maps, Godot, SaveDirectory, MobileNpcDialogueTest and MobileNpcDialogue."
+            throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Supported: Maps, Godot, SaveDirectory, MobileNpcDialogueTest, MobileNpcDialogue, MobileTaskValueNotifications and MobileTaskValueNotificationsServer."
         }
     }
 }

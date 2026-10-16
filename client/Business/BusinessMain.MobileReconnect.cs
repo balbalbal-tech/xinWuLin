@@ -12,7 +12,8 @@ public partial class BusinessMain
         enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled,
         enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled,
         enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled,
-        enableEquipmentCrossMap: _mobileEquipmentCrossMapEnabled, enableNpcDialogue: _mobileNpcDialogueEnabled);
+        enableEquipmentCrossMap: _mobileEquipmentCrossMapEnabled, enableNpcDialogue: _mobileNpcDialogueEnabled,
+        enableTaskValueNotifications: _mobileTaskValueNotificationsEnabled);
 
     private bool TryMobileReconnect(MobileBootstrapClient owner)
     {

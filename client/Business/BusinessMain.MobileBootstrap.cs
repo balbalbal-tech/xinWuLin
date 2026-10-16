@@ -21,6 +21,7 @@ public partial class BusinessMain
     private bool _mobileEquipmentPreviewEnabled;
     private bool _mobileEquipmentCrossMapEnabled;
     private bool _mobileNpcDialogueEnabled;
+    private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
@@ -100,6 +101,8 @@ public partial class BusinessMain
             if(_mobileTwoPlayerEnabled&&(!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileNpcWalkEnabled||_mobileOwnerHpFixtureEnabled||args.Count(a=>a=="--mobile-two-player-v1")!=1))throw new InvalidOperationException("mobile_two_player_cli_conflict");
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
+            _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
+            if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
             if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls with the retained NPC menu; no automatic RPC. Host must separately enable bounded NPC dialogue.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");

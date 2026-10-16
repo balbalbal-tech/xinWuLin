@@ -98,8 +98,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false)
     {
+        EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
         EnableEquipmentCrossMap=enableEquipmentCrossMap;
         if(enableEquipmentPreview && (enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_profile_conflict");
@@ -119,6 +120,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public async Task<bool> ConnectAsync(string host, int port)
     {
+        RetireTaskNotificationAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         ResetNpcDialogueConnection();
         long generation = ++ConnectionGeneration; AuthenticationGeneration++;
@@ -141,6 +143,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new InvalidOperationException("mobile_control_metadata_invalid");
         if (RequireGodotPresentation && !AdmitPresentationControl(opcode, value))
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
+        value = PrepareTaskNotificationRequest(opcode, value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -152,7 +155,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         else if (opcode is Op.CharacterLeave or Op.Logout)
         {
             RetireScope(); RetireOtherControls(id); Phase = MobileBootstrapPhase.Leaving;
-            if (opcode == Op.Logout) AuthenticationGeneration++;
+            if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
         _ = Connection.SendAsync(opcode, value with { RequestId = id });
@@ -194,6 +197,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
+                if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
                 if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet, receivedAt); continue; }
                 // Known mobile events may already be queued when the local scope
@@ -260,7 +264,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if (auth.TaskValueNotificationsAccepted != EnableTaskValueNotifications)
+                    { Fail("mobile_task_notification_capability_unsupported"); return; }
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    AcceptTaskNotificationAuthentication(auth.TaskValueNotificationsAccepted);
                     Phase = MobileBootstrapPhase.Authenticated;
                 }
                 value = auth; break;
@@ -795,6 +802,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
+        RetireTaskNotificationAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
         while (Connection.Notices.TryDequeue(out _)) { }
@@ -817,11 +825,12 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireScope()
     {
+        ClearTaskNotifications();
         RetireMapScope(); _worldOwner = null;
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; RetireTaskNotificationAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
         ushort opcode = _pending[keepId]; _pending.Clear(); _controlDeadline.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();

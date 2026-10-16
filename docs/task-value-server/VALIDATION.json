@@ -1,0 +1,35 @@
+{
+  "driver": 59488,
+  "exit": 0,
+  "host_tcp_checks": 39,
+  "actual_scope_checks": 17,
+  "debug_warnings": 0,
+  "debug_errors": 0,
+  "native": "unchanged paired 90978 strict-zero-diagnostic libraries",
+  "assemblies": [
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "80e2fb6e29056b8e1d95067223929b8a64b48243bc98a604f185e6ea0d716016",
+      "modified_utc": "2026-10-16T12:41:13.139930+00:00"
+    },
+    {
+      "path": "server-business/ModernLua/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll",
+      "sha256": "e8f1c9cfa236b71c5a200ec11c71c0f5b1ddc0afbf3c1e794eae6a50d8be8eb3",
+      "modified_utc": "2026-10-16T12:37:55.034293+00:00"
+    },
+    {
+      "path": "tests/MobileTaskNotifications/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "334c37edcc62d06d1c5f9df8e868b29b66a6ce2e3b1b2fb68d5afc257f6c5f56",
+      "modified_utc": "2026-10-16T12:41:15.387994+00:00"
+    },
+    {
+      "path": "tests/TaskChangeZeroWatch/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "4f7151ad38929ac1e7419b4d18482a54fff4d3e48ab8a1e9c309160667210cc3",
+      "modified_utc": "2026-10-16T12:40:03.145940+00:00"
+    }
+  ],
+  "prior_attempts": {
+    "75996": "Host initial compile 0/0 before final internal fixture additions",
+    "77563": "fixture compile failure, duplicate Create name and stale incremental reference; no runtime pass claimed"
+  }
+}
