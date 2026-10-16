@@ -1,0 +1,9 @@
+# Actual automatic reconstruction TCP fixture
+
+Validated by actual combined Host/TCP driver76145: natural exit0, Debug0 warnings/errors, FINALPASS59. Four test inputs match BUILD_INPUTS_SECOND.json and actual source byte-for-byte. Earlier90832 compiled production but failed only the fixture packet-type conversion; preserved results-first records that failure. Four test files under overlay/tests/MobilePracticeAutoRebuild reuse the first actual combat fixture's six arguments: source, maps, fresh-output, growth-root, experience-root, starter-root.
+
+Uses real fresh261 completion, ordinary level2, explicit practice learning, movement/portal and natural GS35 source damage to kill28732. Exhausting real Gas without death or without one post-reconstruction cast fails explicitly. No HP/seed writes and no2437 request. After death the observer stays in map8; injected test clock advances56ms per actual Poll/Pump until a different creation arrives. Accepted-frame delta is diagnostic, not an inferred exact source deadline. An inert TimeProvider timer makes polling explicit while preserving actual Core.Breathe gating.
+
+Transparent TCP relay records only real82/83 and forwards each unchanged. Assert exact target initial82→83→new82, old creation retired, new source144/nondead, then real187/source resolution on the new creation and natural damage/Gas balance. Natural misses are valid source outcomes; no forced hit. Actual leave retires the replacement. Requires the separate automatic source-wait candidate; does not test inactive-map resume or claim the unsupported original respawn continuation is restored.
+
+Observed accepted-frame delta from delivered death to delivered replacement was598; this is diagnostic, not an assertion of the original deadline. Actual owner delay540, natural83/new82, new creation and another real187/source resolution passed. No inactive-map or all-respawn-scenarios claim.

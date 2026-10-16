@@ -306,6 +306,7 @@ public sealed partial class BusinessServer
         RefreshMobileTypedRegions(); // Actual accepted tick has committed all current Metric positions.
         // Portal membership changes occur only after every region Visit has completed.
         CompletePendingMobilePortal();
+        CompleteMobileCombatAutomaticRebuild();
     }
     private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
     {

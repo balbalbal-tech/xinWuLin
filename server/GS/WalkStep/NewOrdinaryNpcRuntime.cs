@@ -57,6 +57,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
+        practiceRespawn540=sourcePoint is not null&&sourceId==28732&&template==1183;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
         if(stopAfterSteps is not null && (stopAfterSteps!=2 || !walkDemo))throw new ArgumentException("Controlled stop requires the walk demo and exactly two steps.");
         this.stopAfterSteps=stopAfterSteps;
@@ -70,6 +71,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State??throw new InvalidOperationException("Ordinary root construction failed.");
             root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(poolMembership?.Index??1);
             root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
+            if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540();
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
             // terrain never becomes passable; no navigation or native occupancy claim.

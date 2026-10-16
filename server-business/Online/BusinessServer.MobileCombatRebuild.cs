@@ -25,6 +25,23 @@ public sealed partial class BusinessServer
             !ReferenceEquals(snap.CreationIdentity,old.CreationIdentity)||!ReferenceEquals(scope.Registry,old.PlayerRegistry)||
             !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,4.5))
             throw new InvalidOperationException("combat_rebuild_dead_known_target_required");
+        return ReplaceMobileCombatPracticeTarget(old);
+    }
+    private bool MobileCombatReplacementBlocked(MobileOrdinaryMapEntry old)
+    {
+        long generation=PracticeCreation(old.CreationIdentity);
+        return !AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0||
+            _store.State.MobileMetricRecords.Values.Any(m=>m.PracticeSkill?.Casts.LastOrDefault() is {Status:"pending"} c&&
+                c.Target.SessionEpoch==_mobilePracticeWorldEpoch&&c.Target.TargetUid==28732&&c.Target.CreationGeneration==generation);
+    }
+    private object ReplaceMobileCombatPracticeTarget(MobileOrdinaryMapEntry old)
+    {
+        if(!Monitor.IsEntered(_gate)||!MobileCombatPracticeEnabled||MobileCombatReplacementBlocked(old))
+            throw new InvalidOperationException("combat_rebuild_common_admission");
+        var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
+        var snap=old.Creature.Capture();
+        if(!snap.Live||!snap.IsDead||snap.ResourceState.MaxHp!=144||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
+            throw new InvalidOperationException("combat_rebuild_common_dead_owner");
         maps.ValidateCombatReplacement(old);
         var world=old.LoadedWorld??throw new InvalidOperationException("combat_rebuild_world");
         var sampler=old.Sampler;
