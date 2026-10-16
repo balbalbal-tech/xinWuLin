@@ -29,6 +29,11 @@ public sealed partial class BusinessServer
             BindMobileNpcTalkMissionOwner(isolate,missionResourceDirectory);
             try
             {
+                // NEW bounded interaction target admission, after the actual
+                // completed same-scope owner has been checked by mission binding.
+                // These source field effects are not original cmd4/FIFO lookup.
+                lease.Registry.BindBoundedPlayerTalkTarget(lease.Runtime,proof.NpcRoot);
+                actualTarget.ValidateLive();
                 isolate.DispatchNpcTalk(player,actualTarget,(name,npcName,index,text)=>
                     TriggerMobileNpcTalkMission(isolate,lease,actualTarget,name,npcName,index,text));
             }
@@ -139,6 +144,27 @@ public sealed partial class BusinessServer
         internal override int ReadSubWorldIndex()=>Read(()=>lease.Registry.ReadPlayerSubWorldIndex(lease.Runtime));
         internal override uint ReadRestrictionStateFlag()=>Read(()=>lease.Registry.ReadPlayer32(lease.Runtime,checked(lease.PlayerAddress+0x6838)));
         internal override uint ReadRestrictionElapsed()=>Read(()=>lease.Registry.ReadPlayer32(lease.Runtime,checked(lease.PlayerAddress+0x683c)));
+        internal override NpcTalkWorldPosition ReadWorldPosition()
+        {
+            ValidateLive();
+            var value=host.ReadMobileNpcTalkPlayerWorldPosition(isolate,lease);
+            ValidateLive();
+            return new(value.Map,value.X,value.Y);
+        }
+        internal override ReadOnlyMemory<byte>? ReadTargetNameBytes()
+        {
+            ValidateLive();
+            byte[]? value=lease.Registry.ReadBoundedPlayerTalkTargetName(lease.Runtime);
+            ValidateLive();
+            return value is null?null:new ReadOnlyMemory<byte>(value);
+        }
+        internal override int ReadSubSystemOpen(int index)
+        {
+            ValidateLive();
+            int value=host.ReadMobileNpcTalkSubSystemOpen(isolate,lease,index);
+            ValidateLive();
+            return value;
+        }
         internal override int ReadLastLoginTime()=>Read(()=>host.ReadMobileLastLoginTime(lease));
         internal override int ReadTeamSize()=>Read(()=>lease.Registry.ReadPlayerTeamSize(lease.Runtime));
         internal override int ReadTask(int key)=>Read(()=>lease.Registry.InspectPlayerCurrentTaskValue(lease.Runtime,key));

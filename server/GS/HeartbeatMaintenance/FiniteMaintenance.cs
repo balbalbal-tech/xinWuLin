@@ -38,9 +38,9 @@ public static class FiniteMaintenance
         void Preflight()
         {
             Need(o.RootLifetime is not null && o.Revision>=0 && !string.IsNullOrWhiteSpace(o.Provenance),0x5afb1a,"Missing owner snapshot provenance");
-            flags=KnownValue(root.Flags1448,0x5afb1a,"flags1448"); // Integration-only profile expansion: source movement bit1000000 is inert in this closure.
+            flags=KnownValue(root.Flags1448,0x5afb1a,"flags1448"); // NEW finite profile admits movement1000000 and stored talk-target20000; both are inert in this closure.
             // Getter5b07a6 tests4000; getter5b3f7f tests8; direct5b14ff only clears80000.
-            Need((flags&~0x1000000)==0,0x5afb1a,"Profile permits only current movement bit1000000 in flags1448");
+            Need((flags&~(0x1000000|0x20000))==0,0x5afb1a,"Profile permits only current movement1000000 and stored talk-target20000 in flags1448");
             player=(KnownValue(root.Flags138,0x5afb1a,"flags138")&0x200)!=0;
             Zero(o.Field138C,(short)0,"138c"); Zero(o.FieldD2,(byte)0,"d2"); Zero(o.FieldF24,0,"f24");
             _=KnownValue(o.Field14D0,0x5afb1a,"14d0");

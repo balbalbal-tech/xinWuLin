@@ -1,0 +1,11 @@
+# Actual NPC player readers integration
+
+Base: `30bf9aee0fa5c7daf41c2891773d74383c4afb71`. The paired native and managed changes were exercised together by driver 69517: natural exit 0, Debug build 0 warnings/0 errors, 65 actual Host/TCP checks. Strict native compilation in driver 48851 used the same final native bytes. Windows execution was not tested; rebuild the paired module-loader native library before use.
+
+The original main now reads calling-player world position, the target name through actual F00/pool/creation/+AC identity, and the live normal subsystem word initialized by the original SystemSwitchInitialize. Its 29 setter calls produce word 0xfff878ff. The next actual unsupported call is GetLifeSkillLevel. No successful menu or complete NPC interaction is claimed.
+
+The Host retains the explicit bounded test admission. Target selection effects F00, EFC and flag 0x20000 are a documented NEW bounded producer, with actual Player/NPC lifetime checks. Position is a checked NEW read-only projection through the actual metric, region and world owners, not a claim that all original NPC spatial fields are known. The subsystem owner executes the exact published configuration and preserves original output bytes; it is owned and retired by the Host. Ordinary native return restores P875 while permanent NPC script path/hash remain.
+
+The first two runs reached the next real Lua boundary but subsequently failed the maintenance preflight: it admitted only flag 0x01000000. Original 5AFB1A maintenance tests 0x4000 and 0x8 and clears only 0x80000 in the admitted finite state domain. The corrected preflight admits 0x01000000 | 0x20000 while retaining every other guard. It does not erase the target state. Final checks observe a real subsequent heartbeat/FIFO fence and retained F00, EFC, flag and re-resolved source name. Failed run logs remain local and are not counted as passing evidence.
+
+The fixture retains three distinct paths: initial source today_date zero, real same-scope calendar with unknown previous login, and real persisted previous login with a new ticket. It checks caller-only task synchronization, observer isolation, ordinary script restoration and scope retirement at the precise unsupported API. The existing compatibility RPC/UI behavior is unchanged in this batch.

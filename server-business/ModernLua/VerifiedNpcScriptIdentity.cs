@@ -38,7 +38,11 @@ internal sealed class VerifiedNpcScriptIdentity : IDisposable
     internal IntPtr NativeLoaderHandle {get {ValidateLive();return loader.NpcScriptNativeHandle(this);}}
     internal NpcScriptMainResult ExecuteMainBorrowed(int playerIndex,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,Action validateLive)
     {ValidateLive();return loader.ExecuteNpcScriptMain(this,playerIndex,worldIndex,token,remaining,validator,validateLive);}
+    internal NpcScriptMainResult ExecuteMainWithReadersBorrowed(int playerIndex,int worldIndex,IntPtr token,IntPtr remaining,IntPtr validator,
+        Action validateLive,Func<NpcTalkWorldPosition> readWorldPosition,Func<ReadOnlyMemory<byte>?> readTargetName,Func<int,int> readSubSystemOpen)
+    {ValidateLive();return loader.ExecuteNpcScriptMainWithReaders(this,playerIndex,worldIndex,token,remaining,validator,validateLive,readWorldPosition,readTargetName,readSubSystemOpen);}
     public void Dispose(){if(disposed)return;loader.Dispose();disposed=true;}
 }
 
-internal sealed record NpcScriptMainResult(bool Succeeded,bool MainEntered,bool UnsupportedWorldPosition);
+internal sealed record NpcScriptMainResult(bool Succeeded,bool MainEntered,bool UnsupportedWorldPosition)
+{internal string? OrdinaryError {get;init;}}

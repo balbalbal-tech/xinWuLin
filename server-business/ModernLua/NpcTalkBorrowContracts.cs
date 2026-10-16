@@ -13,6 +13,9 @@ internal abstract class NpcTalkPlayerLease
     internal abstract int ReadPlayerIndex();
     internal abstract int ReadPlayerIdSigned();
     internal abstract int ReadSubWorldIndex();
+    internal abstract NpcTalkWorldPosition ReadWorldPosition();
+    internal abstract ReadOnlyMemory<byte>? ReadTargetNameBytes();
+    internal abstract int ReadSubSystemOpen(int index);
     internal abstract uint ReadRestrictionStateFlag();
     internal abstract uint ReadRestrictionElapsed();
     internal abstract int ReadLastLoginTime();

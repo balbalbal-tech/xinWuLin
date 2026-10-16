@@ -120,11 +120,12 @@ public sealed partial class IsolatePreExportScope
         _center!.EnterNpcTalkTarget(token,script.NativeModuleId,script.NativeLoaderHandle);
         try
         {
-            var result=script.ExecuteMainBorrowed(borrow.Player.ReadPlayerIndex(),borrow.Player.ReadSubWorldIndex(),
-                token,remaining,borrow.Validator,()=>RequireNpcTalkCallback(token,remaining,NpcTalkPhase.TargetMain));
+            var result=script.ExecuteMainWithReadersBorrowed(borrow.Player.ReadPlayerIndex(),borrow.Player.ReadSubWorldIndex(),
+                token,remaining,borrow.Validator,()=>RequireNpcTalkCallback(token,remaining,NpcTalkPhase.TargetMain),
+                borrow.Player.ReadWorldPosition,borrow.Player.ReadTargetNameBytes,borrow.Player.ReadSubSystemOpen);
             if(result.MainEntered&&result.UnsupportedWorldPosition)
-                throw new NotSupportedException("npc_talk_target_main_world_position_unavailable");
-            if(!result.Succeeded)throw new InvalidOperationException("npc_talk_target_main_execution_failed");
+                throw new NotSupportedException("npc_talk_target_reader_unavailable: "+result.OrdinaryError);
+            if(!result.Succeeded)throw new InvalidOperationException("npc_talk_target_main_execution_failed: "+result.OrdinaryError);
             return 1;
         }
         finally{_center.LeaveNpcTalkTarget(token);}
