@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
     private sealed record CombatLessonContact(uint CharacterId,int Generation,long Owner,string MovementSession,long PositionRevision,
         long ActorRevision,long PlayerRevision,string Token,long Expires,long Started,int SkillId=35);
     private readonly Dictionary<long,CombatLessonContact> _combatLessonContacts=[];
-    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply;
+    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild;
     private bool OrdinaryCombatOwner(Peer peer,out uint id)
     {
         id=peer.Character??0;
@@ -72,6 +72,8 @@ public sealed partial class BusinessServer
     private void HandleOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
         if(peer.MobileBootstrap){HandleMobilePracticeLesson(peer,packet,requestId);return;}
+        if(packet.Opcode==OrdinaryCombatOp.Rebuild)
+        {Read<OrdinaryCombatRebuildRequest>(packet);Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,Saved=AllBusinessSaved,Code="mobile_practice_rebuild_only"});return;}
         if(packet.Opcode==OrdinaryCombatOp.Supply)
         {Read<OrdinaryCombatSupplyRequest>(packet);Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,Saved=AllBusinessSaved,Code="mobile_practice_supply_only"});return;}
         if(packet.Opcode==OrdinaryCombatOp.StateRequest)

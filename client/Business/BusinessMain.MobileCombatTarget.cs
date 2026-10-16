@@ -28,6 +28,7 @@ public partial class BusinessMain
 
     private void ObserveMobileCombatInput(InputEvent input)
     {
+        ObserveMobileCombatCorpseInput(input);
         if (!MobileCombatInputReady || input is InputEventKey { Pressed: true, Keycode: Key.Escape })
         { CancelMobileCombatGesture(); return; }
         _mobileCombatClick.Observe(input, GetViewport().GetScreenTransform());
@@ -37,6 +38,7 @@ public partial class BusinessMain
 
     private bool MobileCombatTargetInput(InputEvent input)
     {
+        if (MobileCombatCorpseInput(input)) return true;
         if (!MobileCombatInputReady) { CancelMobileCombatGesture(); return false; }
         if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse) return false;
         if (SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
@@ -66,6 +68,7 @@ public partial class BusinessMain
 
     private void ProcessMobileCombatTargetSelection()
     {
+        ProcessMobileCombatCorpsePick();
         var released = _mobileCombatReleased; _mobileCombatReleased = null;
         if (released is not null && MobileCombatInputReady && MobileCombatTargetCurrent(released) &&
             !SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileCombatReleasePosition) &&
@@ -74,6 +77,8 @@ public partial class BusinessMain
             _mobileCombatSelected = released;
             _ui.SetMobileBootstrapNotice("已选中" + released.Scope.Project(released.Entry).Name + "。靠近后点击罗汉拳技能栏，提交一次攻击。");
         }
+        if (_mobileCombatSelected is { } deceased)
+            ObserveSelectedMobileCombatDeath(deceased);
         if (_mobileCombatSelected is not { } current || !MobileCombatTargetCurrent(current))
         { ClearMobileCombatTarget(); return; }
         _adventure.SyncMobileCombatTarget(current.Scope, current.Entry, current);

@@ -24,7 +24,7 @@ public partial class BusinessMain
 
     private void ResetMobileCombat()
     {
-        ClearMobileCombatTarget(); CloseMobileCombatLesson();
+        ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
         _mobileCombatOwner = null; _mobileCombatHero = null; _mobileCombatNoticeError = "";
         _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _adventure?.ClearMobileCombatVisual();
     }
@@ -50,6 +50,7 @@ public partial class BusinessMain
         if (owner.CombatPractice.State == MobileCombatPracticeLoadState.Unknown)
             owner.TryRequestCombatPracticeState();
         ProcessMobileCombatLesson();
+        ProcessMobileCombatRebuild();
         var snapshot = owner.CombatPractice;
         string error = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error : "";
         if (error != _mobileCombatNoticeError)
@@ -97,6 +98,8 @@ public partial class BusinessMain
 
     private bool MobileCombatInput(InputEvent input)
     {
+        if (input is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape } && _ui.MobileCombatRebuildOpen)
+        { CloseMobileCombatRebuild(); GetViewport().SetInputAsHandled(); return true; }
         if (input is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape } && _ui.MobileCombatLessonOpen)
         { CloseMobileCombatLesson(); GetViewport().SetInputAsHandled(); return true; }
         return false;

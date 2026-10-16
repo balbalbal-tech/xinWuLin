@@ -354,7 +354,7 @@ public sealed partial class BusinessServer
         if(!peer.MobileBootstrap)return false;
         if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
-        if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply)
+        if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild)
         {if(MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode==187)return HandleMobilePracticeCast(peer,packet);
         if(packet.Opcode==622)return HandleMobileManualLevelUp(peer,packet);

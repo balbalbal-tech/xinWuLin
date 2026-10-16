@@ -150,6 +150,26 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         return entry is not null && entry.Owns(notice) ? entry : null;
     }
 
+    // NEW explicit practice replacement; never a source in-place revive.
+    internal void ValidateCombatReplacement(MobileOrdinaryMapEntry expected)
+    {
+        ObjectDisposedException.ThrowIf(disposed,this);
+        if(expected.MapId!=8||expected.Subject.SourceNpcId!=28732||
+            !ReferenceEquals(entries.GetValueOrDefault((8u,28732u)),expected)||
+            InMapOrder.Any(e=>ReferenceEquals(e,expected))||expected.LoadedWorld is not {IsRetired:false})
+            throw new InvalidOperationException("combat_rebuild_entry_owner");
+    }
+    internal void ReplaceRetiredCombatEntry(MobileOrdinaryMapEntry expected,MobileOrdinaryMapEntry replacement)
+    {
+        ValidateCombatReplacement(expected);
+        if(expected.Creature.Live||!replacement.Creature.Live||replacement.MapId!=8||replacement.Subject.SourceNpcId!=28732||
+            replacement.Instance!=expected.Instance||!ReferenceEquals(replacement.LoadedWorld,expected.LoadedWorld)||
+            !ReferenceEquals(replacement.PlayerRegistry,expected.PlayerRegistry)||!ReferenceEquals(replacement.Sampler,expected.Sampler)||
+            ReferenceEquals(replacement.CreationIdentity,expected.CreationIdentity)||ReferenceEquals(replacement.RegionOwner,expected.RegionOwner))
+            throw new InvalidOperationException("combat_rebuild_replacement_identity");
+        entries[(8u,28732u)]=replacement;
+    }
+
     public void Dispose()
     {
         if (disposed) return;

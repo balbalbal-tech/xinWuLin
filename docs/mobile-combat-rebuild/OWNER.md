@@ -1,0 +1,20 @@
+# NEW explicit practice target reconstruction
+
+Combined actual2437 Host/TCP driver79663 completed naturally with exit0, Debug0 warnings/errors and66 checks. Official starting point14693f40c9f3bb67586e6104439c9a25a21d2f65; MobileOrdinaryMapEntry exact Git blobee72c76415ef9cf448c75a2b6dcfbe99ff9d0582. The first combat release remains immutable.
+
+Host RebuildMobileCombatPracticeTarget(peer,expectedCreation) is the mutation primitive for the explicit request consumer. It requires the actual bounded practice capability/idle player/learned owner, map8, same loadedworld/registry, current known28732 creation, actual deadflag, maximum144, canonical distance<=4.5 and saved/quiescent practice transactions. An alive target is rejected. Expected generation is compared to the same PracticeCreation mapping used by actual casts and state replies. All active cast contexts are rejected; durable pending receipts are checked only for this exact Host world epoch and target generation. Old cold receipts cannot identify a new root and do not block reconstruction.
+
+Replacement fields:
+- MobileOrdinaryMapEntries entries[(8,28732)] changes from exact retired entry to freshentry. Map-order sampler anchors remain untouched; replacement of an anchor is explicitly rejected.
+- StableCurrentRegionSampler removes old exactSubject before root disposal and adds freshSubject only after all mappings exist. Its existing between-visits API protects cursor/receiver bookkeeping. No sampler/receiver-list recreation.
+- Every scope containing oldentry receives a preallocated copied OrdinaryEntries array with the same index replaced. Ready observer leases are revalidated. Loading scopes receive the new entry without a fabricated remove packet.
+- Each exact known oldcreation gets83 when ready/current, followed by Forget. Natural later sample opportunity emits82 and MarkKnown using freshCreationIdentity. No manual82 writer and no source172 claim.
+- Old root/FIFO/regionowner and actual shared NPC reservation are terminally disposed. New CreateProjected uses the existing validated template/currentworld/registry and allocates its own root/lifetimes. SourceUID/GUID28732 remains configured; creation identity changes. Duplicate liveUID and full7-slot constraints require oldrelease first.
+
+Failure boundary: preflight failures do not change the target. After successful sampler removal, every exception retires any fresh root and enters existing Host global recovery; an already disposed old root is never reactivated. The map collection may temporarily hold a disposed entry only inside this serialized terminal failure interval, and no further map sampling may run. Publication allocations/queue failures are included in that boundary.
+
+This is explicit NEW retire/recreate, not the original automatic action6 respawn. Source investigation found original table column10→template+54→NPC18C0; current bounded root retains constructed18C0=0 and pauses before5BF215. The original full continuation needs template/birthgroup/relocation/script owners absent here. It must not be described as original540 waiting or merely clearingdead/settingHP.
+
+Reconstruction does not refill the player's Gas, clear old cast receipts, grant loot/EXP, install combat equipment, restore AI, or apply source fetter traces. Actual checks establish83-before-new82, fresh creation, old generation rejection, unchanged Gas, alive facade refusal, subsequent real187 damage and100-frame corpse containment. Construction failure injection, two-peer replacement and all pending-race paths are not runtime-covered.
+
+Wire boundary: NEW2437 carries the server-issued target generation and rejects an old reconstruction request. Original187 carries the target GUID, not a creation-generation field. Its existing Host admission checks the current known/live target and canonical range. This candidate does not claim generation on that original packet or universal rejection of every delayed187 across reconstruction. The facade's old controller cannot submit a new cast, but that local object-lifetime guard is distinct from the original wire schema.

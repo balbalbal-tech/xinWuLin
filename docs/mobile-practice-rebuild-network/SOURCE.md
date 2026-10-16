@@ -1,0 +1,11 @@
+# Explicit NEW practice target rebuild
+
+2437 is a NEW practice request, not a recovered original respawn packet. Numeric-literal scans found no2437 in the original jian2Code cache or the integrated prior supply shared sources. The request contains the actual player Generation, MovementSession and server-issued TargetCreationGeneration; it does not reuse the teacher learning/supply token.
+
+The optional state TargetCreationGeneration defaults to null and is omitted. Positive values are bound, when a State/Reply/Changed is received, to the then-current local28732 creation in map8. The client permits rebuild only with the negotiated practice capability, a saved learned owner, no pending cast/control operation, and that exact still-current dead object. Null does not imply a default generation. Map/role/connection retirement clears the binding. Original83 retires the old object; the old reference cannot authorize a replacement. The subsequent82 is the actual new creation. A new server state is required to bind it.
+
+Sending2437 is not success. Existing2434 correlation and actual-owner2435 handling supply authoritative results. The Host owns admission, actual replacement and publication order. Ordinary replacement packets remain the consumer mechanism. No automatic respawn, reward, resource refill or local HP mutation is introduced.
+
+Verification:79663 natural exit0, Debug0/0,66 actual TCP checks including83→new82 replacement, stale generation rejection and a real cast against the new creation. Both production files exactly match the executed source and BUILD_INPUTS_SECOND. Godot UI verification is separate; no Windows execution is claimed.
+
+Lifecycle review: retained combat event references remain associated with their old creation; scope.Current rejects them after83. CanRebuild additionally requires the exact object captured by a server state. Rebuild replies are correlated by actual RequestId/opcode. A post-rebuild reply can legitimately carry null generation before the natural82 sampling opportunity; obtaining the new generation then requires a fresh State. Original187 has no target creation epoch, so cast admission remains an explicitly bounded current-target adapter contract.

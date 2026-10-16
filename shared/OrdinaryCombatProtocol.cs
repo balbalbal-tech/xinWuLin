@@ -10,7 +10,7 @@ public static class OrdinaryCombatContract
 }
 public static class OrdinaryCombatOp
 {
-    public const ushort StateRequest=2430,State=2431,Open=2432,Learn=2433,Reply=2434,Changed=2435,Supply=2436;
+    public const ushort StateRequest=2430,State=2431,Open=2432,Learn=2433,Reply=2434,Changed=2435,Supply=2436,Rebuild=2437;
 }
 public record OrdinaryCombatOpenRequest:Versioned
 {
@@ -33,6 +33,13 @@ public sealed record OrdinaryCombatSupplyRequest:OrdinaryCombatOpenRequest
     [JsonRequired] public long ExpectedActorRevision{get;init;}
     [JsonRequired] public long ExpectedPlayerRevision{get;init;}
 }
+// Explicit NEW replacement of the currently known, dead practice target.
+public sealed record OrdinaryCombatRebuildRequest:Versioned
+{
+    [JsonRequired] public int Generation{get;init;}
+    [JsonRequired] public string MovementSession{get;init;}="";
+    [JsonRequired] public long TargetCreationGeneration{get;init;}
+}
 public sealed record OrdinaryCombatState:Versioned
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
@@ -43,6 +50,7 @@ public sealed record OrdinaryCombatState:Versioned
     public bool Enabled{get;init;}
     public bool Saved{get;init;}
     public bool CanLearn{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? TargetCreationGeneration{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool CanSupply{get;init;}
     public string Code{get;init;}="";
     public string PolicyId{get;init;}="";

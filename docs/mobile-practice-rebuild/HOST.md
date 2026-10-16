@@ -1,0 +1,11 @@
+# NEW explicit practice target replacement
+
+The existing NEW OrdinaryCombat family adds 2437, not an original mobile opcode. State supplies the server's current target-creation generation only for the actual known map8 target. A request must match the actual player's generation, current movement session and that server generation; the caller is an idle, saved, learned practice owner with the current dead target known within 4.5 m.
+
+The replacement primitive also rejects active casts and current-world pending receipts for the exact target generation. It validates the exact map entry and observer scopes, removes the actual sampler subject, emits83 to known observers, forgets the old creation and releases its exact pool reservation. Only then can the bounded full pool allocate a new root. Map entries and all selected scope arrays are replaced together; the new subject is registered with the existing sampler. Its ordinary sample opportunity produces82. Any failure after mutation begins enters the established all-peer global recovery gate; a disposed root is never rolled back into service.
+
+The new object has a fresh creation and actual initial HP144. The operation does not refill Gas, change RNG or replay old skill receipts. A live target, stale server generation or stale client controller cannot be reused for another rebuild. Actor identity and target generation are checked again in the primitive.
+
+This is explicit NEW retirement/recreation, not the original action6 template/birthgroup/script revival chain. Original187 has no target-creation field; casts retain the established GUID/current-known/live/range checks. No claim is made that original187 carries a generation or that all arbitrary late casts across replacement have been ruled out.
+
+Host driver79663: natural exit0, Debug0warnings/0errors,66 real TCP checks. The real original task/upgrade/practice path naturally kills the target, preserves Core/socket across100 accepted corpse frames, requests2437, observes83 before a new82, rejects an old server generation, and actually casts against the new root. The previous build failed on one tuple literal type inference and is retained as a failed run. Godot compilation is recorded separately; automatic respawn is a subsequent batch.

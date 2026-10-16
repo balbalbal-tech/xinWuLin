@@ -1,0 +1,84 @@
+using Jianxia2.MobileWorldProtocol;
+
+namespace Jianxia2.BusinessHost;
+public sealed partial class BusinessServer
+{
+    // Called only by the explicit practice-request consumer under the Host gate.
+    // This is NEW retire/recreate, never the original action6/template reset.
+    private object RebuildMobileCombatPracticeTarget(Peer peer,long expectedCreation)
+    {
+        if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("combat_rebuild_gate");
+        if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
+        if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0)
+            throw new InvalidOperationException("combat_rebuild_pending");
+        var scope=peer.MobileWorld!;var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
+        var old=maps.Find(8,28732)??throw new InvalidOperationException("combat_rebuild_target_missing");
+        var snap=old.Creature.Capture();
+        long generation=PracticeCreation(old.CreationIdentity);
+        if(expectedCreation<=0||generation!=expectedCreation)
+            throw new InvalidOperationException("combat_rebuild_creation_changed");
+        if(_store.State.MobileMetricRecords.Values.Any(m=>m.PracticeSkill?.Casts.LastOrDefault() is {Status:"pending"} c&&
+            c.Target.SessionEpoch==_mobilePracticeWorldEpoch&&c.Target.TargetUid==28732&&c.Target.CreationGeneration==generation))
+            throw new InvalidOperationException("combat_rebuild_target_pending");
+        if(scope.Instance!=old.Instance||!scope.OrdinaryEntries.Contains(old)||!scope.Knows(28732,old.CreationIdentity)||
+            _store.State.MobileMetricRecords[scope.Character].PracticeSkill is null||!snap.Live||!snap.IsDead||snap.ResourceState.MaxHp!=144||
+            !ReferenceEquals(snap.CreationIdentity,old.CreationIdentity)||!ReferenceEquals(scope.Registry,old.PlayerRegistry)||
+            !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,4.5))
+            throw new InvalidOperationException("combat_rebuild_dead_known_target_required");
+        maps.ValidateCombatReplacement(old);
+        var world=old.LoadedWorld??throw new InvalidOperationException("combat_rebuild_world");
+        var sampler=old.Sampler;
+        // Allocate all scope arrays before terminal mutation. Loading scopes also
+        // receive the new entry; they have no known old object to remove.
+        var replacements=_peers.Values.Where(p=>p.MobileWorld?.OrdinaryEntries.Contains(old)==true)
+            .Select(p=>(Peer:p,Scope:p.MobileWorld!,Entries:p.MobileWorld!.OrdinaryEntries.ToArray())).ToArray();
+        foreach(var r in replacements)
+        {
+            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!r.Peer.CombatPracticeAccepted)
+                throw new InvalidOperationException("combat_rebuild_observer_scope");
+            if(r.Scope.Ready&&!r.Peer.IsClosing&&(r.Scope.PlayerConnection is not{} lease||
+                !TryValidateMobilePlayerSender(lease,out var current)||!ReferenceEquals(current,r.Peer)))
+                throw new InvalidOperationException("combat_rebuild_observer_lease");
+        }
+        MobileOrdinaryMapEntry? fresh=null;
+        bool mutationStarted=false;
+        try
+        {
+            // TryRemove first enforces the sampler's actual between-visits gate.
+            if(!sampler.TryRemoveSubject(old.Subject))throw new InvalidOperationException("combat_rebuild_subject_missing");
+            mutationStarted=true;
+            foreach(var r in replacements)
+            {
+                if(r.Scope.Knows(28732,old.CreationIdentity))
+                {
+                    if(r.Scope.Ready&&!r.Peer.IsClosing)SendMobile(r.Peer,MobileWorldCodec.EncodeRemoveObject(snap.Guid));
+                    r.Scope.Forget(28732);
+                }
+            }
+            // Exact release before allocation: the selected seven-slot pool can
+            // be full, and two live roots may not share the source UID.
+            old.Dispose();
+            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,48,old.PlayerRegistry,world);
+            fresh.BindMapSampler(sampler);
+            maps.ReplaceRetiredCombatEntry(old,fresh);
+            foreach(var r in replacements)
+            {
+                for(int i=0;i<r.Entries.Length;i++)if(ReferenceEquals(r.Entries[i],old))r.Entries[i]=fresh;
+                r.Scope.OrdinaryEntries=Array.AsReadOnly(r.Entries);
+            }
+            if(!sampler.TryAddSubject(fresh.Subject))throw new InvalidOperationException("combat_rebuild_subject_admission");
+            // The normal source sample opportunity emits82 and marks its exact
+            // creation known. No synthetic death/revive or additional82 writer.
+            return fresh.CreationIdentity;
+        }
+        catch
+        {
+            if(mutationStarted)
+            {
+                try{fresh?.Dispose();}
+                finally{EnterMobileGlobalRecovery();}
+            }
+            throw;
+        }
+    }
+}

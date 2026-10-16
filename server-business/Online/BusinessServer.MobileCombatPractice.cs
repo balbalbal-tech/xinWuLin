@@ -104,6 +104,14 @@ public sealed partial class BusinessServer
         finally {_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}
         return result;
     }
+    private long? MobilePracticeVisibleTargetGeneration(Peer peer)
+    {
+        var scope=peer.MobileWorld;var target=_mobileOrdinaryMaps?.Find(8,28732);
+        if(scope is null||target is null||scope.Instance!=target.Instance||!scope.OrdinaryEntries.Contains(target)||
+            !scope.Knows(28732,target.CreationIdentity))return null;
+        var snapshot=target.Creature.Capture();
+        return snapshot.Live&&ReferenceEquals(snapshot.CreationIdentity,target.CreationIdentity)?PracticeCreation(target.CreationIdentity):null;
+    }
     private OrdinaryCombatState MobilePracticeView(Peer peer,string requestId="",string code="")
     {
         if(peer.Character is not uint id||!_store.State.AdventurePlayers.TryGetValue(id,out var p))
@@ -123,6 +131,7 @@ public sealed partial class BusinessServer
             Provenance="NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
+            TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
             Combat=skill is null?null:new ActiveSkillState{CharacterId=id,Generation=p.CharacterGeneration,Revision=metric.Revision,
                 PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.Id,
                 Gas=skill.Gas,MaxGas=10,SkillId=35,SkillLevel=1,LearnedSkills=learned,NextCastSequence=skill.Casts.Count+1,
@@ -147,6 +156,14 @@ public sealed partial class BusinessServer
                 var proof=ResolveMobileStarter261(peer);
                 _mobilePracticeLessons[peer.Id]=new(proof,Convert.ToHexString(RandomNumberGenerator.GetBytes(32)),view.MovementSession,
                     _store.State.AdventurePlayers[view.CharacterId].Revision,_time.GetTimestamp(),checked(Now+60000));accepted=true;
+            }
+            else if(packet.Opcode==OrdinaryCombatOp.Rebuild)
+            {
+                var request=Read<OrdinaryCombatRebuildRequest>(packet);var view=MobilePracticeView(peer);
+                if(request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
+                    view.TargetCreationGeneration is not long expected||request.TargetCreationGeneration!=expected)
+                    throw new InvalidOperationException("mobile_practice_rebuild_receipt_stale");
+                RebuildMobileCombatPracticeTarget(peer,expected);accepted=true;
             }
             else if(packet.Opcode==OrdinaryCombatOp.Supply)
             {
