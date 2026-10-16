@@ -17,6 +17,7 @@ public sealed partial class BusinessServer
     {if(peer.CombatPracticeAccepted)_mobilePracticeMovement[peer.Id]=checked(_mobilePracticeMovement.GetValueOrDefault(peer.Id)+1);}
     private void RetireMobilePractice(Peer peer)
     {
+        foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())_mobileRetaliations.Remove(pending.Key);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
     }
@@ -112,6 +113,7 @@ public sealed partial class BusinessServer
                 catch{EnterMobileGlobalRecovery();throw;}
                 // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
                 SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:11070)))));
+                QueueMobileRetaliation(peer,entry,_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last());
                 PracticeChanged(peer);
                 if(_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last().Status!="pending")_mobilePracticeCasts.Remove(id);
             }

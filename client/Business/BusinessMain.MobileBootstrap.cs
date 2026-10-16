@@ -27,6 +27,7 @@ public partial class BusinessMain
     private bool _mobileCombatDensityEnabled;
     private bool _mobileCombatSecondEnabled;
     private bool _mobileCombatFieldEnabled;
+    private bool _mobileCombatRetaliationEnabled;
     private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
@@ -123,6 +124,8 @@ public partial class BusinessMain
             if (_mobileCombatSecondEnabled) GD.Print("NEW second combat lesson requested; original Jiaye presentation remains gated by actual server learning and cast receipts.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
+            _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            if (_mobileCombatRetaliationEnabled) GD.Print("NEW nonlethal combat retaliation requested: server damage receipts drive completion feedback; actual85 alone updates displayed HP.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||

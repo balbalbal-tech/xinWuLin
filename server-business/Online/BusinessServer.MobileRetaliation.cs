@@ -1,0 +1,81 @@
+using System.Security.Cryptography;
+using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.MobileWorldProtocol;
+
+namespace Jianxia2.BusinessHost;
+public sealed partial class BusinessServer
+{
+    private sealed record MobileRetaliationContext(object Scope,MobilePlayerSenderLease Lease,
+        object AttackerCreation,uint AttackerUid,long CastSequence,int ImpactIndex,long ScheduledFrame);
+    private readonly Dictionary<uint,MobileRetaliationContext> _mobileRetaliations=[];
+    private long _mobileRetaliationFrame;
+    private void PublishMobileRetaliationHealth(Peer peer,MobileSelection scope,int hp,int maxHp)
+    {
+        SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(85,scope.Hero,ObjectPropertyType.Hero,
+            [new(3,checked((ulong)hp)),new(4,checked((ulong)maxHp))])));
+    }
+    private void QueueMobileRetaliation(Peer peer,MobileOrdinaryMapEntry attacker,MobilePracticeRootReceipt root)
+    {
+        if(!MobileCombatRetaliationEnabled||!peer.CombatRetaliationAccepted||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
+            root.Impacts.Count==0||root.Impacts[^1].Damage<=0||root.Impacts.Take(root.Impacts.Count-1).Any(i=>i.Damage>0)||
+            _store.State.MobileMetricRecords[scope.Character].Retaliations?.Any(r=>r.CastSequence==root.Sequence)==true)return;
+        var actual=attacker.Creature.Capture();
+        if(!actual.Live||actual.IsDead||actual.ResourceState.Hp<=0)return;
+        _mobileRetaliations[scope.Character]=new(scope,lease,attacker.CreationIdentity,actual.Guid.Uid,root.Sequence,root.Impacts.Count-1,_mobileRetaliationFrame);
+    }
+    private void CompleteMobileRetaliations()
+    {
+        _mobileRetaliationFrame=checked(_mobileRetaliationFrame+1);
+        if(!MobileCombatRetaliationEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        foreach(var (id,context) in _mobileRetaliations.ToArray())
+        {
+            if(context.ScheduledFrame>=_mobileRetaliationFrame)continue;
+            _mobileRetaliations.Remove(id);
+            if(!_peers.TryGetValue(context.Lease.PeerId,out var peer)||!ReferenceEquals(peer,context.Lease.Peer)||peer.IsClosing||!peer.CombatRetaliationAccepted||
+                peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
+                !ReferenceEquals(scope,context.Scope)||!ReferenceEquals(lease,context.Lease)||MobilePracticeAdmission(peer,false) is not null)continue;
+            try
+            {
+                var attacker=_mobileOrdinaryMaps?.FindSource(context.AttackerUid);
+                if(attacker is null||!ReferenceEquals(attacker.CreationIdentity,context.AttackerCreation)||
+                    !scope.OrdinaryEntries.Contains(attacker)||attacker.Instance!=scope.Instance||
+                    !scope.Knows(context.AttackerUid,context.AttackerCreation))continue;
+                var snap=attacker.Creature.Capture();
+                var metric=scope.Registry.CaptureMetric(runtime);
+                if(!snap.Live||snap.IsDead||snap.ResourceState.Hp<=0||
+                    !PracticeNear(MetricWire(metric.State.Position),snap.Position,MobileNpc701PracticeSource.RangeMetres))continue;
+                var ledger=_store.State.MobileMetricRecords[id].Retaliations;
+                if(ledger?.Any(r=>r.CastSequence==context.CastSequence)==true)continue;
+                uint seed=ledger is {Count:>0}?ledger[^1].Trace.NextSeed:BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4));
+                var trace=MobileNpc701PracticeSource.Resolve(metric.Resources.Hp,seed);
+                int damage=Math.Min(trace.RawDamage,metric.Resources.Hp-1),after=metric.Resources.Hp-damage;
+                var health=scope.Registry.PrepareMetricHealth(runtime,metric.RootRevision,metric.Resources.Hp,metric.Resources.MaxHp,after);
+                var npcProof=attacker.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
+                void Validate()
+                {scope.Registry.ValidateMetricHealth(health);attacker.Creature.ValidateCombatHealth(npcProof);}
+                var receipt=CommitMobilePractice(peer,next=>
+                {
+                    _store.StageMobilePracticeHealth(next,id,checked((int)lease.CharacterGeneration),Now,health.HpBefore,health.MaxHp,health.HpAfter);
+                    var proposed=next.MobileMetricRecords[id];
+                    var prior=proposed.Retaliations??[];
+                    var item=new MobileRetaliationReceipt(prior.Count+1,context.CastSequence,context.ImpactIndex,Now,
+                        MobileNpc701PracticeSource.SourceSha256,MobileNpc701PracticeSource.ProfileSha256,
+                        PracticeStamp(npcProof),health.HpBefore,health.HpAfter,damage,seed,trace);
+                    next.MobileMetricRecords[id]=proposed with{Retaliations=prior.Append(item).ToList()};
+                    return item;
+                },Validate,requireIdle:false);
+                try{scope.Registry.ApplyMetricHealth(health);}
+                catch{EnterMobileGlobalRecovery();throw;}
+                // Original176 has no epoch or verified mobile701 prototype. The
+                // NEW spell0 feedback follows durable exact-owner publication.
+                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(scope.Hero,snap.Guid,trace.Outcome=="hit"?2:1,receipt.AppliedDamage,receipt.HpAfter,0)));
+                PublishMobileRetaliationHealth(peer,scope,receipt.HpAfter,health.MaxHp);
+            }
+            catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
+            {
+                if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired){EnterMobileGlobalRecovery();return;}
+                if(!peer.IsClosing)SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("练习反击未执行："+error.Message));
+            }
+        }
+    }
+}

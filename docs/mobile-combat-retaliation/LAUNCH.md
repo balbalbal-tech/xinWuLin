@@ -1,0 +1,9 @@
+# Optional nonlethal practice retaliation
+
+In the existing runtime/business-launcher.local.json, set MobileCombatRetaliation to the JSON boolean true on both endpoints. Its default is false. MobileCombatPractice must also be true, with its existing MobileManualLevelUp/MobileStarter261 prerequisites. Use the existing bounded equipment-cross-map server and equipment-cross-map client entry points. MobileCombatDensity, MobileCombatField and MobileCombatSecond remain independent options; retaliation does not require them.
+
+Start-MobileRepeatedLocal.ps1 also accepts the switch -MobileCombatRetaliation; an explicit -MobileCombatRetaliation:$false overrides a saved true value. The actual server/client argument is --mobile-combat-retaliation true. Ordinary Start-BusinessLocal.ps1 preserves this known boolean and gives its existing unsupported-mode diagnostic; it never enables the mobile mode. Invalid JSON types, missing practice prerequisites and incompatible launch modes fail before launching.
+
+This is an explicitly NEW practice rule. Following a root's first positive hit, the surviving same-creation monster may counterattack on a subsequent accepted frame if the current Player/scope/range still qualify. Player health is clamped to at least1. This is not restoration of full original monster AI or Player death. Both endpoints explicitly accept the capability; configuration alone does not establish remote support. Existing HP persistence and source heartbeat processing remain authoritative.
+
+Validation: production PowerShell functions parsed and exercised with driver11105, natural exit0,120 focused checks. Default-disabled arguments, strict JSON types, prerequisites, both endpoint arguments, ordinary save preservation and coexistence with Second/Field checked. No SDK/native/game process or Windows visual session was launched by this check.

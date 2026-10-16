@@ -83,7 +83,8 @@ public sealed partial class BusinessServer
         try
         {
             BeforeMobileMetricHeartbeatForTest?.Invoke(uint.Parse(runtime.Input.CharacterId));
-            var previous=scope.Registry.CaptureMetric(runtime).State.Position;
+            var beforeMetric=scope.Registry.CaptureMetric(runtime);
+            var previous=beforeMetric.State.Position;
             var remoteMotion=new List<RemoteMotionDelivery>();
             var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
                 ?(command,snapshot)=>CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion):null);
@@ -95,6 +96,8 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
+            if(peer.CombatRetaliationAccepted&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
+                PublishMobileRetaliationHealth(peer,scope,result.Snapshot.Resources.Hp,result.Snapshot.Resources.MaxHp);
             // Outbox permissions appear only after the combined canonical/resources/mirrors replacement.
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);
             // Repeated source events remain in MobileLastMetricHeartbeatResult diagnostics.

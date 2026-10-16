@@ -1,0 +1,7 @@
+# Actual retaliation TCP fixture (validated)
+
+Production client facades and local BusinessServer, real raw resources and fresh role only. Original261 reward earns10 EXP, original622/Lua reachesLevel2, real35 lesson createsGas10, real47/49 navigation/portal reaches28732. Second actual role sharesmap8 while declining retaliation capability.
+
+Real187 invokes original restored practice arithmetic with real server RNG. Wait for first positive701 retaliation receipt; misses remain actual and at most existingGas10 is used. If a prior cast kills the source before a legal retaliation, wait for actualautomatic recreation, never overwriteHP/seed. Check original176targetHero/spell0, actual85ownHP, persisted mirror and exact nonlethalcap; originalroot may remainpending when retaliation occurs. Then complete it, verify at most1receipt percast, oldpeer receives no unsupportedevent and remains connected. Normalleave/shutdown and coldserverload validate savedHP and deterministicsource receipt.
+
+This is not an AI4 patrol/aggro test, not playerdeath, and not animation195 verification. Joint driver6981 naturally exited0, Debug0 warnings/0 errors, FINALPASS62. All3 test files match source and BUILD_INPUTS_SECOND exactly. Actual first-positive701/176Hero/85/HP mirror, coldload and old-peer isolation passed. Earlier6122 compiled but naturally failed because Host confused source Link and PeerId; its logs remain local. The corrected exact peer identity gate is included in6981. Existingfirst52 navigation is reused.

@@ -1,0 +1,7 @@
+# Nonlethal retaliation integration
+
+Base39b9fbaaeac50bd2c6bd9b728c6eefd38ebafd9f. Independent explicit CombatRetaliation preserves Field29/GS36, original701 L2 coefficient with documented NEW practice inputs, actual Player metric-root health preparation and whole-save mirrors, bounded independent source receipts, original176spell0/85 client consumers, source-animation completion feedback and matching launch options. No original assets are duplicated.
+
+Production8305 Debug0/0. First6122 Debug0/0 failed at actual retaliation: Host source Link was incorrectly used as PeerId, so queued work skipped before the HP capability. The fixed exactPeerId+capturedPeer reference gate passed final6981 natural0/Debug0/0/62 using BUILD_INPUTS_SECOND. The only source delta from first is the Host identity lookup, shared presentation receive sequence and fixture diagnostic output; SECOND_INPUT_DIFF records hashes.
+
+The actual final trace is701/L2 HP100→92; source90 damage left the actual attackerHP54, enabling the first-positive-impact next-accepted-frame counterattack before the later child. Both durable player/metric HP mirrors, coldload receipt replay and unnegotiated same-map peer isolation passed. Random misses remain legitimate; this is not a guarantee of fixed hit counts. Godot2661 natural0/Debug0/0,806 unchanged inputs and45 static checks. Launcher focused validation is recorded separately. No player death/revive, original AI4 behavior, arbitrary NPC attacks, postreplace fault injection, Windows scene/audio or visual acceptance claimed.

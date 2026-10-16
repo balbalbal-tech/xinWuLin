@@ -26,12 +26,13 @@ public partial class BusinessMain
     {
         ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
         _mobileCombatOwner = null; _mobileCombatHero = null; _mobileCombatNoticeError = "";
-        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _adventure?.ClearMobileCombatVisual();
+        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
     }
 
     private void ProcessMobileCombat()
     {
         if (!_mobileCombatPracticeEnabled) return;
+        PrepareMobileRetaliationReceipts(_mobile, unavailable: !MobileCombatOwnerCurrent(_mobile));
         if (!ReferenceEquals(_mobileCombatReceiptOwner, _mobile))
         { _mobileCombatReceiptOwner = _mobile; _mobileCombatEventCursor = 0; }
         if (!MobileCombatOwnerCurrent(_mobile) || _mobile is not { } owner || owner.Presentation.Hero is not { } hero)
@@ -75,18 +76,7 @@ public partial class BusinessMain
         if (snapshot.Lesson?.Combat is { } resources)
             reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
         _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, reason);
-        foreach (var receipt in owner.CombatPracticeEvents)
-        {
-            if (receipt.Sequence <= _mobileCombatEventCursor) continue;
-            // Consume before engine work. Missing/loading actors cannot defer a
-            // past event and replay it on another rendered creation later.
-            _mobileCombatEventCursor = receipt.Sequence;
-            _adventure.ObserveMobileCombatEvent(owner, receipt);
-            string diagnostic = _adventure.MobileCombatVisualDiagnostic;
-            if (diagnostic.StartsWith("original_combat_visual_failed:", StringComparison.Ordinal) ||
-                diagnostic.StartsWith("source_", StringComparison.Ordinal) || diagnostic.StartsWith("unsupported_", StringComparison.Ordinal))
-                _ui.SetMobileBootstrapNotice("服务器战斗消息已收到，原表现资源未完成：" + BoundedMobileReason(diagnostic));
-        }
+        ObserveOrderedMobileCombatEvents(owner);
     }
 
     private void CastMobileCombat(int skillId)

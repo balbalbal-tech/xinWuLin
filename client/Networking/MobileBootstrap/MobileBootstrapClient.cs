@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -111,6 +111,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatSecond=enableCombatSecond;
         if(enableCombatField&&!enableCombatDensity)throw new ArgumentException("mobile_combat_field_profile_conflict");
         EnableCombatField=enableCombatField;
+        if(enableCombatRetaliation&&!enableCombatPractice)throw new ArgumentException("mobile_combat_retaliation_profile_conflict");
+        EnableCombatRetaliation=enableCombatRetaliation;
         EnableManualLevelUp=enableManualLevelUp;
         EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
@@ -293,6 +295,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatSecondAccepted=auth.CombatSecondAccepted;
                     if(auth.CombatFieldAccepted!=EnableCombatField)throw new InvalidDataException("mobile_combat_field_capability_not_accepted");
                     _combatFieldAccepted=auth.CombatFieldAccepted;
+                    if(auth.CombatRetaliationAccepted!=EnableCombatRetaliation)throw new InvalidDataException("mobile_combat_retaliation_capability_not_accepted");
+                    _combatRetaliationAccepted=auth.CombatRetaliationAccepted;
                     if(auth.Starter261Accepted!=EnableStarter261)
                     { Fail("mobile_starter261_capability_unsupported");return; }
                     _starter261Accepted=auth.Starter261Accepted;

@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileCombatRetaliationEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatRetaliation==true;
     private bool MobileCombatFieldEnabled=>MobileCombatDensityEnabled&&_mobileOptions?.EnableCombatField==true;
     private bool MobileCombatSecondEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatSecond==true;
     private bool MobileCombatDensityEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatDensity==true;
@@ -98,6 +99,8 @@ public sealed partial class BusinessServer
             CommitMobileManualGrowth(proposal,()=>
             {
                 // Same held identities, all allocations completed before the write.
+                player.Hp=proposal.AdventurePlayers[id].Hp;
+                player.MaxHp=proposal.AdventurePlayers[id].MaxHp;
                 player.Revision=proposal.AdventurePlayers[id].Revision;
                 actor.Revision=proposal.Gameplay.Actors[id].Revision;
                 _store.State.MobileMetricRecords[id]=proposal.MobileMetricRecords[id];
