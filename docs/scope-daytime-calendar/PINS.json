@@ -1,0 +1,35 @@
+{
+  "reconstruction_ref": "be5ac02a2d2fba0ab5d28b6bb571c8a240e24b88",
+  "source_repository": "balbalbal-tech/gs",
+  "source_ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "before": {
+    "server-business/ModernLua/native/event_lua.c": {
+      "git_blob": "4a1cfe1f29fb5ab946c857e83c85fcadad86ed55",
+      "sha256": "97a8f24ab080825198e06da2cfa2142589fd0de61de2be6aa7b661596182d22d"
+    },
+    "server-business/ModernLua/New_DefinitionsCalendarStage.cs": {
+      "git_blob": "3162a7de100f41e87471227db0a20695fb7d851e",
+      "sha256": "eab9807d9a189e449bb2dcb1dbcc8de4d611b98b8f4b37790b83e16affcef531"
+    }
+  },
+  "existing_original_sources": {
+    "base_handler.lua": {
+      "sha256": "73b7aba175ac6203f8e11e8af79f59859768737eeb6cad26a002c098a14ab84c",
+      "bytes": 1873
+    },
+    "isolate_center_impl.lua": {
+      "sha256": "d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c",
+      "bytes": 8161
+    },
+    "isolate_base.lua": {
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "bytes": 15028
+    },
+    "event_impl.lua": {
+      "sha256": "49dc111b839d506015b33f4542dd8e80698105ef13a0ade75229927e2b0d23d6",
+      "bytes": 33604
+    }
+  },
+  "dependency": "oldsys-completion-next final50586 production; full login/autoexec/Count/Open resources previously verified"
+}
