@@ -1,5 +1,5 @@
 /* Fixed-source construction adapter, Lua 4 dynamic module lookup on Lua 5.5.
-   No game APIs and no business-event execution entry point. */
+   Finite optional execution adapters are included below and require actual owners. */
 #include "lua.h"
 #include "lauxlib.h"
 #include "lualib.h"
@@ -214,3 +214,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
 #include "module_loader_event_configuration.inc"
 
 #include "module_loader_startup_library.inc"
+
+#include "module_loader_scheduled_announcement.inc"

@@ -326,7 +326,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false)=>(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false)=>(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
@@ -697,4 +697,5 @@ public sealed partial class BusinessServer
     internal (long Accepted,long Rejected,long Samples,long NpcUpdates,int Cursor,int Receivers,bool LegacyTickerActive) MobileBootstrapDiagnostics
     { get{lock(_gate)return(_mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates,_mobileSampler?.SharedCursor??0,_mobileSampler?.LinkedReceiverCount??0,_lifecycleTick is not null);} }
 }
+
 

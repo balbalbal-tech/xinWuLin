@@ -1,0 +1,33 @@
+{
+  "driver": "95330",
+  "exit_code": 0,
+  "checks": 48,
+  "debug_warnings": 0,
+  "debug_errors": 0,
+  "native_warning_policy": "-Wall -Wextra -Werror",
+  "native_diagnostics": 0,
+  "build_inputs_sha256": "907a2308ff50971733ee430ffa4e9ec8105de138d1675282419a3a0d492a6cc1",
+  "actual_input_files": 1374,
+  "run_log_sha256": "0079f6c2d9ee89bf7f3d7a7327686648b8e04193886ce76979628f5aaf798bac",
+  "project_closure": {
+    "restored_projects": 58,
+    "missing_official_compilation_sources": [],
+    "actual_cs_files": 575,
+    "additional_candidate_sources": [
+      "server-business/ModernLua/IsolatePreExportScope.Calendar.cs",
+      "server-business/ModernLua/IsolatePreExportScope.OldSysCompletion.cs",
+      "server-business/ModernLua/New_FixedLuaModuleLoader.ScheduledAnnouncement.cs",
+      "server-business/ModernLua/New_FixedLuaModuleLoader.StartupLibraries.cs",
+      "server-business/ModernLua/New_OriginalStartupFunctionLibraries.cs",
+      "server-business/ModernLua/New_ScheduledAnnouncementScripts.cs",
+      "server-business/ModernLua/PlayerEventDefinitions.Calendar.cs",
+      "server-business/ModernLua/VerifiedPlayerLoginEntries.cs",
+      "server-business/ModernLua/VerifiedPlayerLoginNestedSyntax.cs",
+      "server-business/ModernLua/VerifiedPlayerLoginRootEntry.cs",
+      "server-business/Online/BusinessServer.MobileScheduledAnnouncements.cs",
+      "shared/MobileWorldProtocol/MobileSystemAnnouncementCodec.cs",
+      "tests/ScheduledAnnouncementTcp/Program.cs",
+      "tests/ScheduledAnnouncementTcp/TestClock.cs"
+    ]
+  }
+}
