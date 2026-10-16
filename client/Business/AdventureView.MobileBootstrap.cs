@@ -273,7 +273,7 @@ internal partial class AdventureView
         if (motion is null || !HeroReady || _player is null || _map is null || _mobileSnapshot?.Hero is not { } hero) return;
         _player.ConfigureDirectSourceLocomotion();
         _player.UpdateState(_map.RenderActorPosition(MobilePosition(motion.Position)), motion.Moving, hero.IsDead, snap: true);
-        _player.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(motion.Direction.X, motion.Direction.Z)));
+        _player.SetMobileMotionHeading(Mathf.RadToDeg(Mathf.Atan2(motion.Direction.X, motion.Direction.Z)), motion.Moving);
     }
     private void ProcessMobileCamera()
     {

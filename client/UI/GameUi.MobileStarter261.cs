@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -72,6 +72,8 @@ public partial class GameUi
         int index = 0;
         Add("接受任务", "MobileStarter261Accept", ready && task is { CanAccept: true, Accepted: false, Completed: false }, () => choose(false), task?.AcceptCode ?? "任务尚未同步", true);
         Add("完成任务", "MobileStarter261Finish", ready && task is { CanFinish: true, Accepted: true, Completed: false }, () => choose(true), task?.FinishCode ?? "任务尚未同步", true);
+        if (practice is not null)
+            Add("练习罗汉拳（NEW）", "MobileCombatPracticeLesson", ready, () => { practice(); return false; }, "明确的本地练习教学；服务器确认后才能获得技能", false);
         Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);
         if (original is not null)
         {

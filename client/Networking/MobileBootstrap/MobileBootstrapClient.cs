@@ -98,11 +98,13 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
         EnableStarter261=enableStarter261;
+        if(enableCombatPractice&&!enableStarter261)throw new ArgumentException("mobile_combat_profile_conflict");
+        EnableCombatPractice=enableCombatPractice;
         EnableManualLevelUp=enableManualLevelUp;
         EnableTaskValueNotifications = enableTaskValueNotifications;
         if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
@@ -150,6 +152,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareTaskNotificationRequest(opcode, value);
         value = PrepareManualLevelUpAuthentication(opcode,value);
         value = PrepareStarter261Authentication(opcode,value);
+        value = PrepareCombatPracticeAuthentication(opcode,value);
         string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
         if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
         if (opcode == Op.CharacterSelect)
@@ -164,7 +167,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
-        if(IsStarter261Request(opcode))
+        if(IsCombatPracticeRequest(opcode))
+            _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_combatCancellation.Token);
+        else if(IsStarter261Request(opcode))
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_starter261Cancellation.Token);
         else _ = Connection.SendAsync(opcode, value with { RequestId = id });
         return id;
@@ -177,7 +182,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
         // Business/phase deadlines remain their independent NEW UX policy.
         // Keepalive below uses complete-packet receive time, not UI Pump delay.
-        TickStarter261();
+        TickStarter261(); TickCombatPractice();
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
@@ -208,6 +213,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             {
                 if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
+                if(packet.Opcode is OrdinaryCombatOp.State or OrdinaryCombatOp.Reply or OrdinaryCombatOp.Changed){ReceiveCombatPracticeControl(packet);continue;}
                 if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet, receivedAt); continue; }
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
@@ -273,6 +279,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
+                    if(auth.CombatPracticeAccepted!=EnableCombatPractice)throw new InvalidDataException("mobile_combat_capability_not_accepted");
+                    _combatPracticeAccepted=auth.CombatPracticeAccepted;
                     if(auth.Starter261Accepted!=EnableStarter261)
                     { Fail("mobile_starter261_capability_unsupported");return; }
                     _starter261Accepted=auth.Starter261Accepted;
@@ -342,6 +350,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
 
     private void HandleWorld(MobilePacket packet)
     {
+        if(EnableCombatPractice&&packet.Opcode is 188 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
         if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
         if (EnableNpcDialogue && IsNpcDialogueOpcode(packet.Opcode)) { HandleNpcDialogue(packet); return; }
         switch (packet.Opcode)
@@ -378,7 +387,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
-                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap);
+                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted);
                 if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
@@ -531,6 +540,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 }
                 lifeReader.EnsureEnd(); // NEW strict malformed/trailing guard before effects.
                 lifeScope.ApplyDead(lifeGuid, packet.Opcode == 171);
+                if(packet.Opcode==171)ObserveCombatDeath(lifeGuid);
                 return;
             case 99 or 101 or 102 or 106 or 417 when EnableEquipmentPreview:
                 // NEW finite transition policy: decode queued old-map equipment messages
@@ -656,7 +666,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (EnableRepeatedPath)
                 {
                     if (Phase != MobileBootstrapPhase.InMap || RepeatedPath is null) throw new InvalidDataException("repeated_speed_before_hero");
-                    RepeatedPath.Install(MobileWorldCodec.DecodeSpeedSettings(packet));
+                    var combatSpeed=MobileWorldCodec.DecodeSpeedSettings(packet);
+                    RepeatedPath.Install(combatSpeed);_combatSpeedEpoch=combatSpeed.SpeedEpoch;_combatHasSpeed=true;
                     QueueRepeatedBatch(); RepeatedPath.AcknowledgmentQueued(); return;
                 }
                 if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
@@ -719,7 +730,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var leave = MobileWorldCodec.DecodeLeaveMap(packet);
                 if (Phase != MobileBootstrapPhase.InMap || !WorldOwnerCurrent || EnteredMap is null || leave.HeroGuid != _worldOwner!.Hero || leave.InstanceGuid != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_leave_scope");
-                RetireStarter261();
+                RetireStarter261(); RetireCombatPractice();
                 RetireNpcDialogue();
                 // Original43 leaves the world and stops Hero movement;44 clears entities.
                 TransitionMotion = RepeatedPath is { } moving
@@ -840,7 +851,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
-        RetireStarter261();
+        RetireStarter261(); RetireCombatPractice();
         RetireNpcDialogue();
         _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null; RemotePlayerScope?.Retire(); RemotePlayerScope=null;
@@ -878,10 +889,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
             MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
-        _ => AdmitStarter261Control(opcode,value)
+        _ => AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)
     };
     private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
-        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op);
+        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op);
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult or StarterStoryOp.Reply;
     public void Dispose() { Disconnect(); Connection.Dispose(); }

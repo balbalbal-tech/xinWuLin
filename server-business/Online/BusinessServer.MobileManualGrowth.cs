@@ -67,6 +67,7 @@ public sealed partial class BusinessServer
             var backing=registry.InspectPlayerBacking(runtime);
             if(!ReferenceEquals(backing.PlayerLifetime,lease.PlayerLifetime)||backing.PlayerAddress!=lease.PlayerAddress||backing.SlotGeneration!=runtime.SlotGeneration)
                 throw new InvalidOperationException("mobile_growth_publication_lifetime");
+            _mobilePracticeTargetValidator?.Invoke();
         }
         try {_store.CommitMobileGrowth(proposal,publish,Validate);}
         catch

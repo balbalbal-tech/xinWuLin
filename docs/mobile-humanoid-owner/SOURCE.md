@@ -1,0 +1,26 @@
+# NEW mobile combat-practice humanoid owner
+
+This candidate starts from official xinWuLin90381edc4db245b65eb9e41b1f87d5cbd8d84c5d. No paused Starter262/weapon-shop changes are included.
+
+## Actual configuration and explicit cross-version pairing
+Recovered mobile worlddb SHA53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7 defines spawn28732→prototype1183→model4058→monster_10019. Map8/type1, point(34.099998474121094,0,52.29999923706055), heading270. Template level9/race2/camp0/element0, weapons0/0, original walk0.5/run1/turn360 are retained as source configuration. Original string38654706847 is无赖. The tables were decoded again and compared with retained stored/decoded hashes. No original automatic AI or motion is enabled by these fields.
+
+Existing verified GS CombatTestMap catalog pins original npcs table699994B, SHA914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47. Its无赖 row supplies HP144/level9. Pairing that GS HP with this actual mobile template is explicit NEW behavior. Old independent CombatTestWorld already uses the same model, but its level60 adoption,80-monster population and10-second respawn policy are not imported. Six appearance-only equipment items are not combat authority.
+
+GS table attack6..10 is an attack bonus. Its physical defense4/ratio3 have not been closed through original final attribute recomputation into Luohan's inputs. Existing LuohanQaProfile explicitly declares its inputs as QA values, not NPC16 fields. Those constants and caster2-target9 must not be represented as recovered final attributes or effective-level difference. Current target owner only supplies actual HP/identity; the owning transaction must separately identify its explicit finite practice input policy.
+
+## Runtime and publication
+Only EnableCombatPractice permits the fifth ordinary root/seventh total NPC slot. Player capacity stays2; old selected profiles remain4/6. Bootstrap creates this entry through actual typedWorld projection and private occupancy; validation must establish nav/sourcepoint membership in the combined fixture. Peers without CombatPracticeAccepted have28732 removed from their actual scope entries, so exact-entry publication cannot send them an unsupported82. The new client must agree on the accepted table.
+
+Projected construction takes explicit initialHp/initialMaxHp, defaults100 unchanged. This sole new template passes144/144 before root ownership is published. It cannot use the old numeric constructor or walk-demo domain. The template retains raw motion configuration; actual runtime is stationary under the bounded practice policy.
+
+PrepareCombatHealth issues a capability tied to this owner, native root lifetime, creation identity,revision,currentHP,GUID andinstance. ValidateCombatHealth rereads the actual owner. ApplyCombatDamage accepts only the Host's actual resolved damage, clamps lethal damage to currentHP, preserves max144, consumes the exact prepared capability and rejects stale/dead/reused proofs. Miss damage0 consumes the proof without altering HP/revision. No packet accepts a requestedHP value. The actual Host must own serialization and durable-receipt ordering; a native-health mutation alone is not a saved combat transaction.
+
+Lethal HP0 uses the existing explicit controlled last-hit direction0 rule. Actual next qualified heartbeat follows recovered command8 death and emits171 at its original notification point through existing exact-known receivers. 83 is scope retirement/removal; death does not fabricate83 or a respawn. There is no automatic revival. Luohan fetter trace alone is not an actual root status write; this owner does not silently install one.
+
+## Validation
+Unified actual TCP driver34305 exited0; Debug build0warnings/0errors, FINALPASS52, naturalDeath=True. Production leaf bytes match BUILD_INPUTS_SIXTH and its actual source tree. The real fresh character completed261 forEXP10, upgraded via622 toLevel2, learnedGS35/L1, crossed the actual portal to map8, received28732/144HP, and made two naturally seeded root casts. Source receipts, actual85 health, command8 corpseHP1/dead171 and scope retirement were checked. No seed/HP/EXP override was used. This run does not independently test a late188 timeout, all invalid capability permutations, or visual presentation; those are separate boundaries. Bootstrap is serialized by the combined Host author and excluded from this leaf manifest.
+
+The first practice round has no autonomous monster attack or pathfinding. A stationary target does not demonstrate that fetter was applied. Fetter results are source traces only; no corresponding state icon/effect or native status claim is permitted by this owner.
+
+Death ordering detail: the recovered sampler only calls sample85 for the selected sharedCursor subject, before that subject's heartbeat. Sourcecommand8 writesHP1 at5B85C8 while retainingdeadflag, then sends its notification at5AFB01→mobile171. Therefore HP0 sampling is not guaranteed before171, and subsequent85 may legitimately containHP1 for a corpse. Death identity/flag, not a positive HP scalar alone, controls continued attack admission and UI life state. No source healthwrite is removed to simplify the test.

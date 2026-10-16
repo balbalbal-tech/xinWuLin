@@ -1,0 +1,202 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.BusinessHost.Adventure;
+
+namespace Jianxia2.BusinessHost;
+
+internal sealed record MobilePracticeTargetStamp([property:JsonRequired] string SessionEpoch,[property:JsonRequired] uint TargetUid,[property:JsonRequired] long CreationGeneration,[property:JsonRequired] long Revision,[property:JsonRequired] int Hp,[property:JsonRequired] int MaxHp,[property:JsonRequired] int TargetLevel);
+internal sealed record MobilePracticeLearnReceipt([property:JsonRequired] string OperationId,[property:JsonRequired] long LearnedMs,[property:JsonRequired] int CharacterGeneration,[property:JsonRequired] int ActualLevel,[property:JsonRequired] int SkillId,[property:JsonRequired] int SkillLevel,[property:JsonRequired] string SourceSha256,[property:JsonRequired] string ProfileSha256,[property:JsonRequired] uint ProbabilitySeed,[property:JsonRequired] uint ByteSeed);
+internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int StageSkill,[property:JsonRequired] long ResolvedMs,[property:JsonRequired] MobilePracticeTargetStamp TargetBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int Damage,[property:JsonRequired] LuohanImpactTrace Trace,[property:JsonRequired] LuohanSubTrace? Sub);
+internal sealed record MobilePracticeRootReceipt([property:JsonRequired] long Sequence,[property:JsonRequired] string OperationId,[property:JsonRequired] long AcceptedMs,[property:JsonRequired] MobilePracticeTargetStamp Target,[property:JsonRequired] int GasBefore,[property:JsonRequired] int GasAfter,[property:JsonRequired] int GasCost,[property:JsonRequired] long CooldownUntilMs,[property:JsonRequired] int NextStage,[property:JsonRequired] string Status,[property:JsonRequired] IReadOnlyList<MobilePracticeImpactReceipt> Impacts);
+internal sealed record StoredMobilePracticeSkill
+{
+    [JsonRequired] public required string Policy {get;init;}
+    [JsonRequired] public required MobilePracticeLearnReceipt Learning {get;init;}
+    [JsonRequired] public required int Gas {get;init;}
+    [JsonRequired] public required uint ProbabilitySeed {get;init;}
+    [JsonRequired] public required uint ByteSeed {get;init;}
+    [JsonRequired] public required IReadOnlyList<MobilePracticeRootReceipt> Casts {get;init;}
+}
+internal static class MobilePracticeSkillPolicy
+{
+    internal const string Id="new-mobile-l2-practice-gs35-v1";
+    internal const string SourcePins="gs5988037:35=89b36bfea8d85595879d0c98f68e0df9b5d726eb;177=7110747eeff492ee95bee1f97f88152a2911b892;178=49393adf726a7234863749ed19af367a9f80894c";
+    internal static string SourceSha256=>AdventureInitialPolicy.Digest(SourcePins);
+    // Explicit NEW practice inputs. Table columns4/3/0 are not claimed to be
+    // the final native recalc attributes. EffectiveLevelDifference0 is NEW,
+    // independent of the recorded actual caster2 and target9 identities.
+    internal static LuohanQaProfile Profile {get;}=new()
+    {
+        Policy=Id,Attack=100,Hit=100,Dodge=0,FixedDefense=4,PercentDefense=3,Penetration=10,
+        EffectiveLevelDifference=0,GasPercent=0,GasReduction=0,SubAttribute9f=0,SubAdd105=0,SubAddE3=0,
+        SubRecordSigned16=0,SubByteBonus=0,Child178Available=true,FetterImmunity=0,TargetMaxHp=144,
+        Admit177=true,Admit178=true,Clock=new(){Version="new-mobile-practice35-clock-v1",FirstImpactMs=400,
+            MainSpacingMs=500,ChildOneMainMs=900,ChildTwoMainMs=1400,CooldownMs=2000,FetterMs=2000,
+            CancelOnMovement=true,CancelOnLogout=true}
+    };
+    internal static string ProfileSha256=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(Profile,BusinessStore.Json));
+    internal static bool ValidOperation(string value)=>value is{Length:>=1 and <=64}&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
+    internal static void RequireTarget(MobilePracticeTargetStamp t)
+    {
+        if(t is null||!ValidOperation(t.SessionEpoch)||t.TargetUid!=28732||t.CreationGeneration<=0||t.Revision<=0||
+            t.Hp is <1 or >144||t.MaxHp!=144||t.TargetLevel!=9)throw new InvalidDataException("mobile_practice_target");
+    }
+    internal static void RequireOwner(OnlineState s,uint id,int generation)
+    {
+        if(!s.MobileMetricRecords.TryGetValue(id,out var m)||m.GrowthPolicy!=MobileMetricGrowthPolicy.Id||
+            !s.AdventurePlayers.TryGetValue(id,out var p)||p.CharacterGeneration!=generation||
+            !s.Gameplay.Actors.TryGetValue(id,out var a)||a.Generation!=generation||a.Level!=2||a.Potential!=3||
+            !MobileMetricGrowthPolicy.Eligible(s,id)||p.OrdinaryGrowth?.Receipts is not{Count:1}||
+            p.OrdinaryGrowth.Receipts[0].Cost!=10||p.OrdinaryGrowth.Receipts[0].TargetLevel!=2)
+            throw new InvalidDataException("mobile_practice_actual_level2_growth_required");
+    }
+    internal static void Validate(OnlineState s)
+    {
+        foreach(var (id,m) in s.MobileMetricRecords)
+        {
+            if(m?.PracticeSkill is not {} v)continue;
+            RequireOwner(s,id,checked((int)m.CharacterGeneration));
+            var l=v.Learning;
+            if(v.Policy!=Id||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
+                l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
+                l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||
+                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>10)
+                throw new InvalidDataException("mobile_practice_learning_receipt");
+            uint probability=l.ProbabilitySeed,bytes=l.ByteSeed;int gas=10;long priorTime=l.LearnedMs,sequence=0,cooldown=0;
+            var operations=new HashSet<string>{l.OperationId};
+            foreach(var c in v.Casts)
+            {
+                if(c is null||c.Sequence!=++sequence||!ValidOperation(c.OperationId)||!operations.Add(c.OperationId)||
+                    c.AcceptedMs<priorTime||c.AcceptedMs<cooldown||c.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
+                    c.GasBefore!=gas||c.GasCost!=ActiveSkillArithmetic.GasCost(1,0,0,gas)||c.GasAfter!=gas-c.GasCost||c.GasAfter<0||
+                    c.CooldownUntilMs!=c.AcceptedMs+2000||c.Impacts is null||c.Impacts.Count>2||c.NextStage!=c.Impacts.Count||
+                    c.Status is not("pending" or "resolved" or "cancelled" or "dead")||
+                    c.Status=="pending"&&(sequence!=v.Casts.Count||c.NextStage>=2)||
+                    c.Status=="resolved"&&c.NextStage!=2||c.Status=="cancelled"&&c.NextStage>=2)
+                    throw new InvalidDataException("mobile_practice_cast_receipt");
+                RequireTarget(c.Target);int hp=c.Target.Hp;long revision=c.Target.Revision;
+                for(int n=0;n<c.Impacts.Count;n++)
+                {
+                    var impact=c.Impacts[n];if(impact is null)throw new InvalidDataException("mobile_practice_null_impact");RequireTarget(impact.TargetBefore);
+                    if(impact.TargetBefore.SessionEpoch!=c.Target.SessionEpoch||impact.TargetBefore.TargetUid!=c.Target.TargetUid||
+                        impact.TargetBefore.CreationGeneration!=c.Target.CreationGeneration||impact.TargetBefore.Revision<revision||
+                        impact.TargetBefore.Hp!=hp||impact.ResolvedMs<c.AcceptedMs+(n==0?400:900)||impact.ResolvedMs<priorTime)
+                        throw new InvalidDataException("mobile_practice_impact_identity");
+                    LuohanSubTrace? sub=n==0?null:LuohanSubSelection.Resolve(LuohanSource.Row(177,1),Profile,bytes);
+                    int skill=sub?.SelectedSkill??35;
+                    var trace=LuohanSource.Resolve(LuohanSource.Row(skill,1),Profile,hp,probability);
+                    int after=trace.Damage?.HpAfter??hp,damage=trace.Damage?.Damage??0;
+                    if(impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
+                        throw new InvalidDataException("mobile_practice_impact_arithmetic");
+                    probability=trace.SeedAfter;if(sub is not null)bytes=sub.SeedAfter;
+                    hp=after;revision=impact.TargetBefore.Revision;priorTime=impact.ResolvedMs;
+                }
+                if((c.Status=="dead")!=(hp==0))throw new InvalidDataException("mobile_practice_dead_receipt");
+                gas=c.GasAfter;priorTime=Math.Max(priorTime,c.AcceptedMs);cooldown=c.CooldownUntilMs;
+            }
+            if(v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes)throw new InvalidDataException("mobile_practice_resource_balance");
+        }
+    }
+}
+
+internal sealed partial class BusinessStore
+{
+    internal bool MobilePracticeEnabled {get;private set;}
+    internal void ConfigureMobilePractice(bool enabled)
+    {
+        if(enabled&&!MobileGrowthEnabled)throw new InvalidOperationException("mobile_practice_requires_growth");
+        MobilePracticeEnabled=enabled;
+    }
+    private StoredMobileMetric RequireMobilePracticeProposal(OnlineState next,uint id,int generation,long now)
+    {
+        if(!MobilePracticeEnabled||ReferenceEquals(next,State))throw new InvalidOperationException("mobile_practice_private_proposal_required");
+        MobilePracticeSkillPolicy.RequireOwner(next,id,generation);
+        if(now<next.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000)
+            throw new InvalidDataException("mobile_practice_clock_domain");
+        return next.MobileMetricRecords[id];
+    }
+    private static void PutMobilePractice(OnlineState next,uint id,StoredMobileMetric metric,StoredMobilePracticeSkill skill)
+    {
+        var p=next.AdventurePlayers[id];var a=next.Gameplay.Actors[id];
+        if(p.Revision>=AdventureInitialPolicy.MaximumRevision||metric.Revision>=AdventureInitialPolicy.MaximumRevision||a.Revision==long.MaxValue)
+            throw new InvalidOperationException("mobile_practice_revision_capacity");
+        p.Revision++;a.Revision++;
+        next.MobileMetricRecords[id]=metric with{Revision=metric.Revision+1,PracticeSkill=skill};
+        MobilePracticeSkillPolicy.Validate(next);
+    }
+    internal MobilePracticeLearnReceipt StageMobilePracticeLearn(OnlineState next,uint id,int generation,string operationId,
+        long now,uint probabilitySeed,uint byteSeed)
+    {
+        var m=RequireMobilePracticeProposal(next,id,generation,now);
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||byteSeed>0xffffff)throw new InvalidDataException("mobile_practice_learning_input");
+        if(m.PracticeSkill is {} old)
+        {
+            if(old.Learning.OperationId!=operationId)throw new InvalidOperationException("mobile_practice_already_learned");
+            MobilePracticeSkillPolicy.Validate(next);return old.Learning;
+        }
+        var receipt=new MobilePracticeLearnReceipt(operationId,now,generation,2,35,1,
+            MobilePracticeSkillPolicy.SourceSha256,MobilePracticeSkillPolicy.ProfileSha256,probabilitySeed,byteSeed);
+        PutMobilePractice(next,id,m,new(){Policy=MobilePracticeSkillPolicy.Id,Learning=receipt,Gas=10,
+            ProbabilitySeed=probabilitySeed,ByteSeed=byteSeed,Casts=Array.Empty<MobilePracticeRootReceipt>()});
+        return receipt;
+    }
+    internal MobilePracticeRootReceipt StageMobilePracticeRoot(OnlineState next,uint id,int generation,string operationId,
+        long now,MobilePracticeTargetStamp target)
+    {
+        var m=RequireMobilePracticeProposal(next,id,generation,now);
+        var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
+        MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId)
+            throw new InvalidDataException("mobile_practice_operation");
+        if(v.Casts.FirstOrDefault(c=>c.OperationId==operationId) is {} prior)
+        {
+            if(prior.Target.SessionEpoch!=target.SessionEpoch||prior.Target.TargetUid!=target.TargetUid||prior.Target.CreationGeneration!=target.CreationGeneration)
+                throw new InvalidOperationException("mobile_practice_replay_conflict");
+            return prior;
+        }
+        var last=v.Casts.LastOrDefault();
+        if(last?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
+        if(now<v.Learning.LearnedMs||last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)))
+            throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
+        int cost=ActiveSkillArithmetic.GasCost(1,0,0,v.Gas);
+        if(v.Casts.Count>=10||cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
+        var root=new MobilePracticeRootReceipt(v.Casts.Count+1L,operationId,now,target,v.Gas,v.Gas-cost,cost,
+            checked(now+2000),0,"pending",Array.Empty<MobilePracticeImpactReceipt>());
+        PutMobilePractice(next,id,m,v with{Gas=root.GasAfter,Casts=v.Casts.Append(root).ToArray()});return root;
+    }
+    internal MobilePracticeImpactReceipt StageMobilePracticeImpact(OnlineState next,uint id,int generation,long sequence,
+        long now,MobilePracticeTargetStamp target)
+    {
+        var m=RequireMobilePracticeProposal(next,id,generation,now);
+        var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
+        MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
+        var root=v.Casts.LastOrDefault()??throw new InvalidOperationException("mobile_practice_no_cast");
+        int before=root.Impacts.LastOrDefault()?.HpAfter??root.Target.Hp;
+        long revision=root.Impacts.LastOrDefault()?.TargetBefore.Revision??root.Target.Revision;
+        if(root.Sequence!=sequence||root.Status!="pending"||root.NextStage>=2||
+            target.SessionEpoch!=root.Target.SessionEpoch||target.TargetUid!=root.Target.TargetUid||
+            target.CreationGeneration!=root.Target.CreationGeneration||target.Revision<revision||target.Hp!=before)
+            throw new InvalidOperationException("mobile_practice_target_or_phase_changed");
+        long due=checked(root.AcceptedMs+(root.NextStage==0?400:900));
+        if(now<due||root.Impacts.Any(i=>now<i.ResolvedMs))throw new InvalidOperationException("mobile_practice_not_due");
+        LuohanSubTrace? sub=root.NextStage==0?null:LuohanSubSelection.Resolve(LuohanSource.Row(177,1),MobilePracticeSkillPolicy.Profile,v.ByteSeed);
+        int skill=sub?.SelectedSkill??35;
+        var trace=LuohanSource.Resolve(LuohanSource.Row(skill,1),MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed);
+        var result=new MobilePracticeImpactReceipt(skill,now,target,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,sub);
+        int stage=root.NextStage+1;
+        var updated=root with{NextStage=stage,Status=result.HpAfter==0?"dead":stage==2?"resolved":"pending",Impacts=root.Impacts.Append(result).ToArray()};
+        PutMobilePractice(next,id,m,v with{ProbabilitySeed=trace.SeedAfter,ByteSeed=sub?.SeedAfter??v.ByteSeed,
+            Casts=v.Casts.Take(v.Casts.Count-1).Append(updated).ToArray()});return result;
+    }
+    internal bool StageMobilePracticeCancel(OnlineState next,uint id,int generation,long now)
+    {
+        var m=RequireMobilePracticeProposal(next,id,generation,now);
+        var v=m.PracticeSkill;if(v is null)return false;
+        MobilePracticeSkillPolicy.Validate(next);
+        var root=v.Casts.LastOrDefault();if(root?.Status!="pending")return false;
+        if(now<root.AcceptedMs||root.Impacts.Any(i=>now<i.ResolvedMs))throw new InvalidOperationException("mobile_practice_cancel_clock");
+        PutMobilePractice(next,id,m,v with{Casts=v.Casts.Take(v.Casts.Count-1).Append(root with{Status="cancelled"}).ToArray()});
+        return true;
+    }
+}

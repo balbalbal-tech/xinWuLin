@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -81,7 +81,8 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice) { return }
+    if ($MobileCombatPractice -and (-not $MobileManualLevelUp -or -not $MobileStarter261)) { throw 'MobileCombatPractice requires MobileManualLevelUp=true and MobileStarter261=true.' }
     if ($MobileStarter261 -and -not $MobileManualLevelUp) { throw 'MobileStarter261 requires MobileManualLevelUp=true.' }
     if (-not $EquipmentCrossMap -or ($Target -eq 'Server' -and -not $BoundedPortalLifetime)) {
         throw 'Mobile growth requires the equipment cross-map client or the bounded equipment cross-map server.'
@@ -99,6 +100,7 @@ function Get-RepeatedGrowthArguments {
             $result += @('--starter-story-data', $starter)
         }
     }
+    if ($MobileCombatPractice) { $result += @('--mobile-combat-practice', 'true') }
     return $result
 }
 
@@ -307,7 +309,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -316,6 +318,9 @@ try {
         }
     }
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    if ($MobileCombatPractice) {
+        Write-Host 'NEW finite combat practice enabled: actual level2 plus explicit practice learning grants GS35; independent Gas10. Both peers must accept the capability. No original level12 or task273 acquisition is claimed.' -ForegroundColor Yellow
+    }
     if ($MobileManualLevelUp) {
         Write-Host 'NEW finite growth enabled: original earned10 EXP permits level1 to2 only. Use a fresh marked character; existing unmarked saves/characters are not migrated. Authentication must accept the requested capability.' -ForegroundColor Yellow
     }

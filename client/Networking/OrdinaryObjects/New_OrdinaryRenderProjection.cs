@@ -6,7 +6,7 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
-public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166, Creature1449 }
+public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166, Creature1449, Creature1183 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
     Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null, int? Level = null)
 {
@@ -48,9 +48,9 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         {
             if (unit.CharPrototypeId != (definition?.PrototypeId ?? 1116u) || loc.ModelId != (definition?.ModelId ?? 4075u) || npc.Creature.SpawnId != (definition?.SpawnId ?? 24849u))
                 throw Invalid("creature_asset");
-            var asset = (unit.CharPrototypeId, loc.ModelId) switch { (1116u,4075u) => OrdinaryAssetContract.Creature1116, (1797u,4300u) => OrdinaryAssetContract.Creature1797, (1166u,4152u) => OrdinaryAssetContract.Creature1166, (1449u,4134u) => OrdinaryAssetContract.Creature1449, _ => throw Invalid("unmapped_asset") };
+            var asset = (unit.CharPrototypeId, loc.ModelId) switch { (1116u,4075u) => OrdinaryAssetContract.Creature1116, (1797u,4300u) => OrdinaryAssetContract.Creature1797, (1166u,4152u) => OrdinaryAssetContract.Creature1166, (1449u,4134u) => OrdinaryAssetContract.Creature1449, (1183u,4058u) => OrdinaryAssetContract.Creature1183, _ => throw Invalid("unmapped_asset") };
             return new(message.Guid, asset, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
-                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees);
+                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees, Health64:asset==OrdinaryAssetContract.Creature1183?body.Values64[3]:null, MaximumHealth64:asset==OrdinaryAssetContract.Creature1183?body.Values64[4]:null);
         }
         if (message.Guid.TypeId == 11 && body is PlayerCreateBody player && body is not HeroCreateBody)
         {
@@ -102,15 +102,16 @@ public sealed class New_OrdinaryRenderScope
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false)
     {
+        if(allowCombatNpc && (admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1||!crossMapEntries))throw new ArgumentException("combat_npc_scope");
         if(allowCrossMapRemote && admissionPolicy!=OrdinaryAdmissionPolicy.RemotePlayerV1)throw new ArgumentException("remote_crossmap_scope_policy");
         if (admissionPolicy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) ||
             admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && capacity < 1)
             throw new ArgumentException("ordinary_admission_policy");
         if(allowPathMotion && (admissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) || !(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("ordinary_path_policy");
         if (allowWestCreature && (admissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId != 8 || allowPathMotion)) throw new ArgumentException("ordinary_west_policy");
-        IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries, includeLearningNpc: crossMapEntries) : Array.Empty<MobileOrdinaryDefinition>();
+        IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries, includeLearningNpc: crossMapEntries, includeCombatNpc: allowCombatNpc) : Array.Empty<MobileOrdinaryDefinition>();
         if (admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && (entries.Count != capacity || crossMapEntries && allowPathMotion)) throw new ArgumentException("ordinary_entry_table");
         definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(entries.ToDictionary(d => ObjGuid.Create(d.SpawnId,10)));
         if(admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1 && (capacity!=1||!allowPathMotion||!(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("remote_scope_policy");

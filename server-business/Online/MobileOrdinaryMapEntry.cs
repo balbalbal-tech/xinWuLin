@@ -83,7 +83,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     private bool disposed;
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
-    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values)
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false)
     {
         ArgumentNullException.ThrowIfNull(values);
         entries = new();
@@ -97,7 +97,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         foreach(var group in entries.Values.GroupBy(e=>e.MapId))
         {
-            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true).Count||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc).Count||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
             var world=group.First().LoadedWorld;
             if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)

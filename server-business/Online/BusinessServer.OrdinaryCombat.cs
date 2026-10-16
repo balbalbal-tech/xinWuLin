@@ -71,6 +71,7 @@ public sealed partial class BusinessServer
     }
     private void HandleOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
+        if(peer.MobileBootstrap){HandleMobilePracticeLesson(peer,packet,requestId);return;}
         if(packet.Opcode==OrdinaryCombatOp.StateRequest)
         {Read<EmptyRequest>(packet);Send(peer,OrdinaryCombatOp.State,(OrdinaryCombatView(peer)??new OrdinaryCombatState{Code="ordinary_combat_owner_required"})with{RequestId=requestId});return;}
         bool accepted=false,replay=false;string code;
@@ -157,6 +158,7 @@ public sealed partial class BusinessServer
     private bool ReplayOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
         if(!OrdinaryCombatOpcode(packet.Opcode))return false;
+        if(peer.MobileBootstrap){Send(peer,OrdinaryCombatOp.State,MobilePracticeView(peer,requestId,"mobile_practice_replay_refresh"));return true;}
         if(packet.Opcode==OrdinaryCombatOp.Open)
         {Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,WasReplay=true,Saved=AllBusinessSaved,Code="ordinary_combat_open_replay_requires_refresh",State=OrdinaryCombatView(peer)});return true;}
         HandleOrdinaryCombat(peer,packet,requestId);return true;

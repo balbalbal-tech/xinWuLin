@@ -42,13 +42,13 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
     // Explicit NEW actual-source-point constructor; legacy numeric constructor retains its fixture domain.
     public static NewOrdinaryNpcRuntime CreateProjected(uint sourceId,int template,object regionOwner,
-        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry)
+        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100)
     {
         ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(playerRegistry);
         playerRegistry.ValidateOrdinarySourceWorld(projection.World);
         var point=projection.Classify(projection.World.Navigation,actualTemplateMetric)
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,100,100,playerRegistry,null,null,null,point);
+        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point);
     }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
         :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}

@@ -11,7 +11,7 @@ namespace Jianxia2.BusinessHost;
 
 // NEW runtime ownership and explicit mobile initialization policy. The stationary
 // NPC now owns one recovered fresh root/FIFO; native registration and complete respawn remain unsupported.
-internal sealed class New_CanonicalCreatureState : IDisposable
+internal sealed partial class New_CanonicalCreatureState : IDisposable
 {
     internal const string Profile = "new-mobile-ordinary-creature-v1";
     internal const string Policy = Profile + "/state-v1";
@@ -22,6 +22,8 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
     internal const string LearningTemplateFile = "canonical-creature1449-v1.json";
     internal const string LearningTemplateSha256 = "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad";
+    internal const string CombatTemplateFile = "canonical-creature1183-v1.json";
+    internal const string CombatTemplateSha256 = "5ff564508a94f8d8fb9f3fac82145dc5b6a2acd0ebfb16918288bd1d2681e733";
     internal const string TemplateFile = "canonical-creature1116-v1.json";
     internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
         uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
@@ -84,14 +86,15 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
-        if (instance != InstGuid.Create(1, template.PrototypeId==1797?(ushort)8:(ushort)25, 1) || nativeDirection > 63)
+        if (instance != InstGuid.Create(1, template.PrototypeId is 1797 or 1183?(ushort)8:(ushort)25, 1) || nativeDirection > 63)
             throw new InvalidDataException("ordinary_creature_region_contract");
+        if(template.PrototypeId==1183 && (sourceProjection is null || walkNavigation is not null))throw new InvalidDataException("combat_creature_projected_stationary_owner_required");
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;
         movement=new(0,walkDemo?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"))
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:template.PrototypeId==1183?144:100,initialMaxHp:template.PrototypeId==1183?144:100)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
@@ -109,7 +112,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal static Template ReadTemplate(string path,uint mapId=25,uint spawnId=0)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
+        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?(spawnId==28732?CombatTemplateSha256:Map8TemplateSha256):throw new ArgumentOutOfRangeException(nameof(mapId))))
             throw new InvalidDataException("ordinary_creature_template_identity");
         var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
@@ -127,6 +130,16 @@ internal sealed class New_CanonicalCreatureState : IDisposable
                 v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
                 v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
                 throw new InvalidDataException("ordinary_creature_learning_template_contract");
+            return;
+        }
+        if(v.PrototypeId==1183)
+        {
+            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true).Single(x=>x.SpawnId==28732);
+            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
+                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
+                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=9||v.Race!=2||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
+                v.TemplateWalkSpeed!=.5f||v.TemplateRunSpeed!=1||v.TemplateWalkTurn!=360||v.TemplateRunTurn!=360)
+                throw new InvalidDataException("ordinary_creature_combat_template_contract");
             return;
         }
         if(v.PrototypeId==1166)

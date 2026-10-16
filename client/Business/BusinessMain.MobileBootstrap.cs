@@ -23,6 +23,7 @@ public partial class BusinessMain
     private bool _mobileNpcDialogueEnabled;
     private bool _mobileManualLevelUpEnabled;
     private bool _mobileStarter261Enabled;
+    private bool _mobileCombatPracticeEnabled;
     private bool _mobileTaskValueNotificationsEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
@@ -111,6 +112,8 @@ public partial class BusinessMain
             if (_mobileManualLevelUpEnabled) GD.Print("NEW manual level-up requested: original role button sends 622; bounded equipment-crossmap Host must explicitly accept. Server attributes alone establish progression.");
             _mobileStarter261Enabled = MobileStarter261LaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileManualLevelUpEnabled);
             if (_mobileStarter261Enabled) GD.Print("NEW finite Starter261 requested: click the actual nearby Ye Sou; only accepted server receipts and own attributes establish task reward and progress.");
+            _mobileCombatPracticeEnabled = MobileCombatPracticeLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileManualLevelUpEnabled, _mobileStarter261Enabled);
+            if (_mobileCombatPracticeEnabled) GD.Print("NEW explicit combat practice requested; actual Ye Sou lesson receipt is required before original skill input can cast.");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
@@ -134,6 +137,7 @@ public partial class BusinessMain
         _adventure = new(); AddChild(_adventure);
         InitializeMobileEquipment();
         InitializeMobileLifeSkillJournal();
+        InitializeMobileCombat();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.Reconnect += RetryMobileReconnect;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -147,7 +151,7 @@ public partial class BusinessMain
 
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
-        CancelMobileNpcApproach();
+        CancelMobileNpcApproach(); ResetMobileCombat();
         if (!preserveReconnect) _mobileReconnect.Clear();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;
@@ -354,12 +358,14 @@ public partial class BusinessMain
                 try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
                 catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
             }
+            ProcessMobileCombat();
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }
         else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
         {
+            ResetMobileCombat();
             _ui.ResetMobileEquipment();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
             if (!_leaving && !_logoutPending) MobileRequestList();
@@ -485,6 +491,7 @@ public partial class BusinessMain
     }
     private void MobileUnhandledInput(InputEvent e)
     {
+        if(MobileCombatInput(e))return;
         if(MobileLifeSkillJournalInput(e))return;
         if(MobileEquipmentInput(e))return;
         if(MobileNpcInput(e))return;

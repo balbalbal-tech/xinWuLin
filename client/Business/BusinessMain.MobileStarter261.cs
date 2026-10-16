@@ -78,6 +78,11 @@ public partial class BusinessMain
             bool queued = finish ? selected.Owner.TryFinishStarter261() : selected.Owner.TryAcceptStarter261();
             if (!queued) _ui.ShowMobileStarter261LocalError("任务请求未发出，请关闭后重新点击野叟");
             return queued;
-        }, CloseMobileStarter261);
+        }, CloseMobileStarter261, selected.Owner.CanUseCombatPractice ? () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
+            OpenMobileCombatLesson(selected);
+        } : null);
     }
 }

@@ -89,15 +89,16 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             bool westNpc = load.Asset == OrdinaryAssetContract.Creature1797;
             bool eastGuide = load.Asset == OrdinaryAssetContract.Creature1166;
             bool learningNpc = load.Asset == OrdinaryAssetContract.Creature1449;
-            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide, learningNpc), stop);
+            bool combatHumanoid = load.Asset == OrdinaryAssetContract.Creature1183;
+            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide, learningNpc, combatHumanoid), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                player ? TrainingAssets.Model : learningNpc ? MobileBootstrapAssets.LearningNpcModel : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
+                player ? TrainingAssets.Model : combatHumanoid ? MobileBootstrapAssets.CombatHumanoidModel : learningNpc ? MobileBootstrapAssets.LearningNpcModel : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
-            if (!player && !westNpc && !eastGuide && !learningNpc) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
+            if (!player && !westNpc && !eastGuide && !learningNpc && !combatHumanoid) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
                 ResourceName = "wea_npc_10040_spear", ModelPath = MobileBootstrapAssets.SpearModel });
             candidate.Name = "OrdinaryActor_" + load.Entry.Guid.Raw.ToString("x16");
             var label = new Label3D { Name = "OrdinaryName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
@@ -136,7 +137,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         label.Text = value.Name;
-        ApplyRemoteOverheadHealth(actor, value);
+        ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
         if (value.Asset == OrdinaryAssetContract.Male1011)
@@ -163,10 +164,13 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
         actor.SetSourceScale(1);
     }
-    private void ApplyRemoteOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
+    private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {
-        if (scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1) return;
-        // Exact admitted82/85 values. No absolute HP is reconstructed from the
+        if (scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
+            value.Asset != OrdinaryAssetContract.Creature1183) return;
+        // Exact admitted82/85 values. The combat creature uses its own received
+        // absolute HP; remote players retain the existing proportional contract.
+        // No absolute HP is reconstructed from the
         // server's explicitly proportional observer payload; no dead inference.
         if (value.Health64 is not { } hp || value.MaximumHealth64 is not { } maximum ||
             hp < 0 || hp > int.MaxValue || maximum <= 0 || maximum > int.MaxValue)

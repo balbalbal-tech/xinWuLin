@@ -48,7 +48,7 @@ public sealed partial class BusinessServer
                 if(MetricPoint.Distance(origin,target)>256||!scope.Navigation.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 var result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
                 if(result.Accepted&&!result.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
-                if(result.Accepted)scope.PathAccepted=true;else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
+                if(result.Accepted){scope.PathAccepted=true;MarkMobilePracticeMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));

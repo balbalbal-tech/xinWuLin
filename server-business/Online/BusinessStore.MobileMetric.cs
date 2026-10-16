@@ -36,6 +36,8 @@ internal sealed record StoredMobileMetric
     // Explicit NEW fresh-only progression capability; old records omit it.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? GrowthPolicy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobilePracticeSkill? PracticeSkill { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }
     [JsonRequired] public required string Scene { get; init; }
@@ -85,6 +87,7 @@ internal static class MobileMetricStorePolicy
     internal static void Validate(OnlineState s)
     {
         if(s.MobileMetricRecords is null)throw new InvalidDataException("metric_records_missing");
+        MobilePracticeSkillPolicy.Validate(s);
         foreach(var (id,r) in s.MobileMetricRecords)
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");

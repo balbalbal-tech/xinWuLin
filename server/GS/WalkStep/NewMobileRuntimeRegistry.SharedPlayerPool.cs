@@ -49,7 +49,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal PlayerPoolState(int capacity,bool shared,int ordinaryNpcCapacity=0)
         {
             if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
-            if(ordinaryNpcCapacity is <0 or >4 || (!shared && ordinaryNpcCapacity!=0))throw new ArgumentOutOfRangeException(nameof(ordinaryNpcCapacity));
+            if(ordinaryNpcCapacity is <0 or >5 || (!shared && ordinaryNpcCapacity!=0))throw new ArgumentOutOfRangeException(nameof(ordinaryNpcCapacity));
             OrdinaryNpcCapacity=ordinaryNpcCapacity;AvatarNpcs=new(Gate,capacity+ordinaryNpcCapacity);Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
             var addresses=new ulong[capacity+1];
             for(int i=1;i<=capacity;i++){Slots[i]=new();addresses[i]=Slots[i]!.Address;}

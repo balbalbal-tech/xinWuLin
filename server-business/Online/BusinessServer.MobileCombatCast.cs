@@ -1,0 +1,117 @@
+using System.Security.Cryptography;
+using System.Text;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+using Packet=Jianxia2.Shared.Packet;
+
+namespace Jianxia2.BusinessHost;
+public sealed partial class BusinessServer
+{
+    private readonly string _mobilePracticeWorldEpoch=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+    private readonly Dictionary<object,long> _mobilePracticeCreations=new(ReferenceEqualityComparer.Instance);
+    private sealed record PracticeCastContext(object Scope,object Creation,MobilePlayerSenderLease Lease,long Sequence,uint Serial,ulong Instance,Vector3f Position,long MovementSerial);
+    private readonly Dictionary<uint,PracticeCastContext> _mobilePracticeCasts=[];
+    private readonly Dictionary<long,long> _mobilePracticeMovement=[];
+    private void MarkMobilePracticeMovement(Peer peer)
+    {if(peer.CombatPracticeAccepted)_mobilePracticeMovement[peer.Id]=checked(_mobilePracticeMovement.GetValueOrDefault(peer.Id)+1);}
+    private void RetireMobilePractice(Peer peer)
+    {
+        _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
+        foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
+    }
+    private long PracticeCreation(object identity)
+    {if(!_mobilePracticeCreations.TryGetValue(identity,out long value))_mobilePracticeCreations.Add(identity,value=_mobilePracticeCreations.Count+1L);return value;}
+    private static bool PracticeNear(Vector3f a,Vector3f b,double range)
+    {double x=a.X-b.X,z=a.Z-b.Z;return double.IsFinite(x)&&double.IsFinite(z)&&Math.Abs(a.Y-b.Y)<1&&x*x+z*z<=range*range;}
+    private MobileOrdinaryMapEntry PracticeTarget(Peer peer,double range)
+    {
+        if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
+        var scope=peer.MobileWorld!;var entry=_mobileOrdinaryMaps?.FindSource(28732)??throw new InvalidOperationException("mobile_practice_target_missing");
+        var npc=entry.Creature.Capture();
+        if(!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(28732,entry.CreationIdentity)||entry.Instance!=scope.Instance||
+            !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||!ReferenceEquals(npc.CreationIdentity,entry.CreationIdentity)||
+            !npc.Live||npc.IsDead||npc.ResourceState.Hp<=0||npc.ResourceState.MaxHp!=144)
+            throw new InvalidOperationException("mobile_practice_target_unavailable");
+        var metric=scope.Registry.CaptureMetric(scope.Runtime!);
+        if(!PracticeNear(MetricWire(metric.State.Position),npc.Position,range))throw new InvalidOperationException("mobile_practice_out_of_range");
+        return entry;
+    }
+    private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
+        new(_mobilePracticeWorldEpoch,28732,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
+    private void PracticeChanged(Peer peer)
+    {if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
+    private bool HandleMobilePracticeCast(Peer peer,Packet packet)
+    {
+        try
+        {
+            var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
+            if(request.SpellId!=11069||request.Target!=ObjGuid.Create(28732,10))throw new InvalidOperationException("mobile_practice_spell_or_target");
+            var entry=PracticeTarget(peer,4.5);var scope=peer.MobileWorld!;uint id=scope.Character;
+            var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
+            if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
+                !PracticeNear(request.TargetPosition,entry.Creature.Capture().Position,0.01)||
+                Math.Abs(request.Direction.X-direction.X)>0.01||Math.Abs(request.Direction.Z-direction.Z)>0.01||Math.Abs(request.Direction.Y)>0.01)
+                throw new InvalidOperationException("mobile_practice_position_fence");
+            var learned=_store.State.MobileMetricRecords[id].PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
+            string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(MobilePracticeSession(peer)+":"+request.SpellSerial)));
+            if(learned.Casts.Any(c=>c.OperationId==operation)){PracticeChanged(peer);return true;}
+            if(learned.Casts.LastOrDefault() is {Status:"pending"}&&!_mobilePracticeCasts.ContainsKey(id))
+                CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),Now));
+            var before=entry.Creature.Capture();var proof=entry.Creature.PrepareCombatHealth(before.CreationIdentity,before.Revision);
+            var root=CommitMobilePractice(peer,next=>_store.StageMobilePracticeRoot(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),operation,Now,PracticeStamp(proof)),()=>entry.Creature.ValidateCombatHealth(proof));
+            ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
+            _mobilePracticeCasts[id]=new(scope,before.CreationIdentity,scope.PlayerConnection!,root.Sequence,request.SpellSerial,instance,position,_mobilePracticeMovement.GetValueOrDefault(peer.Id));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,11069,1,request.Target,request.TargetPosition,request.SpellSerial,0,400,0,1)));
+            PracticeChanged(peer);
+        }
+        catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
+        catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
+        {
+            if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();
+            else if(!peer.IsClosing){SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("练习施招未执行："+error.Message));PracticeChanged(peer);}
+        }
+        return true;
+    }
+    private void TickMobilePractice()
+    {
+        if(!MobileCombatPracticeEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        foreach(var peer in _peers.Values.ToArray())
+        {
+            if(peer.IsClosing||!peer.CombatPracticeAccepted||peer.Character is not uint id||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
+                !_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"} root)continue;
+            try
+            {
+                if(!_mobilePracticeCasts.TryGetValue(id,out var context)||!ReferenceEquals(context.Scope,scope)||!ReferenceEquals(context.Lease,lease)||context.Sequence!=root.Sequence)
+                {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);PracticeChanged(peer);continue;}
+                if(context.MovementSerial!=_mobilePracticeMovement.GetValueOrDefault(peer.Id))
+                {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);continue;}
+                if(Now<root.AcceptedMs+(root.NextStage==0?400:900))continue;
+                MobileOrdinaryMapEntry entry;
+                try
+                {
+                    entry=PracticeTarget(peer,root.NextStage==0?4.5:3);
+                    if(!ReferenceEquals(entry.CreationIdentity,context.Creation)||!PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),context.Position,0.01))
+                        throw new InvalidOperationException("mobile_practice_target_or_caster_changed");
+                }
+                catch(InvalidOperationException)
+                {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);continue;}
+                var snap=entry.Creature.Capture();var proof=entry.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
+                var impact=CommitMobilePractice(peer,next=>_store.StageMobilePracticeImpact(next,id,checked((int)lease.CharacterGeneration),root.Sequence,Now,PracticeStamp(proof)),()=>entry.Creature.ValidateCombatHealth(proof));
+                try{entry.Creature.ApplyCombatDamage(proof,impact.Damage);}
+                catch{EnterMobileGlobalRecovery();throw;}
+                // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
+                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,11069)));
+                PracticeChanged(peer);
+                if(_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last().Status!="pending")_mobilePracticeCasts.Remove(id);
+            }
+            catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
+            {
+                if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired){EnterMobileGlobalRecovery();return;}
+                // A stage that cannot be proved must never fall through into damage publication.
+                try{CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);}
+                catch{EnterMobileGlobalRecovery();return;}
+            }
+        }
+    }
+}
