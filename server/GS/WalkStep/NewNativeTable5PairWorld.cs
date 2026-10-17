@@ -24,8 +24,19 @@ public sealed partial class NewMobileRuntimeRegistry
         NewMobileAdmissionInput playerInput,NewSourceTable5TemplateCapability template,uint npcUid,int npcNativeX,int npcNativeY)
         =>new(navigation,playerInput,template,npcUid,npcNativeX,npcNativeY);
 
+    /// <summary>NEW explicit unpublished profile. Only the hash-pinned original
+    /// MoveRule configuration is accepted; the earlier factory remains unchanged.</summary>
+    public static NativeTable5PairWorld NewCreateNativeTable5PairWithOriginalSettings(MetricNavigation navigation,
+        NewMobileAdmissionInput playerInput,NewSourceTable5TemplateCapability template,uint npcUid,int npcNativeX,int npcNativeY,
+        NewOriginalNpcAiSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        return new(navigation,playerInput,template,npcUid,npcNativeX,npcNativeY,settings);
+    }
+
     public sealed partial class NativeTable5PairWorld : IDisposable
     {
+        private readonly NewOriginalNpcAiSettings? originalSettings;
         private readonly SharedPlayerPool pool;
         private readonly NewMobileRuntimeRegistry registry;
         private readonly Recovered_Table5RegistryOwner ai=Recovered_Table5RegistryOwner.NewConstructSlot3Projection();
@@ -44,13 +55,15 @@ public sealed partial class NewMobileRuntimeRegistry
         private SearchResult? lastSearch;
         private PostfilterResult? lastPostfilter;
         private NativePairReleaseInspection release=new(false,false,0,false,false);
-        internal NativeTable5PairWorld(MetricNavigation nav,NewMobileAdmissionInput input,NewSourceTable5TemplateCapability template,uint uid,int x,int y)
+        internal NativeTable5PairWorld(MetricNavigation nav,NewMobileAdmissionInput input,NewSourceTable5TemplateCapability template,uint uid,int x,int y,NewOriginalNpcAiSettings? settings=null)
         {
             ArgumentNullException.ThrowIfNull(nav);ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(template);
             if(!NewSourceTable5TemplateCapability.IsCanonical(template)||uid==0||input.Hp!=100||input.MaxHp!=100||
                 input.XQ16%65536!=0||input.YQ16%65536!=0||input.XQ16<512L*65536||input.YQ16<1024L*65536||
                 input.XQ16>100000L*65536||input.YQ16>100000L*65536||x<512||y<1024||x>100000||y>100000)
                 throw new ArgumentException("Finite one-region native source pair requires original template, integer positions and HP100.");
+            if(settings is not null&&!NewOriginalNpcAiSettings.IsCanonical(settings))throw new ArgumentException("Canonical original NPC settings required.");
+            originalSettings=settings;
             int px=checked((int)(input.XQ16/65536)),py=checked((int)(input.YQ16/65536));
             originX=px/512*512;originY=py/1024*1024;
             if(x/512*512!=originX||y/1024*1024!=originY)throw new NotSupportedException("Cross-region source pair construction is unsupported.");

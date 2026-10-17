@@ -22,4 +22,5 @@
   <ItemGroup><ProjectReference Include="../PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../../runtime/MobileWorldRegions/Jianxia2.MobileWorldRegions.csproj" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="Resources/*.gbk.base64" LogicalName="QueuedSkillCatalog.%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources/npc_settings.ini" LogicalName="OriginalNpcAiSettings.ini" /></ItemGroup>
 </Project>

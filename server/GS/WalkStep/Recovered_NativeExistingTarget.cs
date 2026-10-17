@@ -157,9 +157,11 @@ public sealed partial class NewMobileRuntimeRegistry
                 if(sourceStatus.Value)return Clear("Original source5d0c1a status rejected.",index,p.Actor.Uid,true);
                 if(!s.Actor.Flags1448.IsKnown)return Stop(0xe0929f,"Unknown source1448.",index,p.Actor.Uid,true);
                 if((s.Actor.Flags1448.Value&0x4000)!=0)return Stop(0xe09323,"Source4000 bypass reaches unimplemented action/attack dispatch.",index,p.Actor.Uid,true);
-                // Original e092c7 reads126f88 (NOT existing126f94). There is no source
-                // configuration producer here, so no guessed timeout or next success.
-                return Stop(0xe092c7,"Original global126f88 timeout input remains unsupported; actual target resolver passed.",index,p.Actor.Uid,true);
+                // Only the separately enabled original-settings profile continues.
+                // The old private profile keeps its original unknown-input boundary.
+                if(originalSettings is null)return Stop(0xe092c7,"Original global126f88 timeout input remains unsupported; actual target resolver passed.",index,p.Actor.Uid,true);
+                return ContinueConfiguredExisting(s,p,index,member,globals,
+                    why=>Clear(why,index,p.Actor.Uid,true));
             }
         }
         private (bool Known,bool Value,uint Pc,string Detail) Status5D0C1A(NativeExistingFacts f)

@@ -1,0 +1,156 @@
+{
+  "published_base": "73189ed15bb664888acc322d670b3edda1be5b84",
+  "required_existing_target_final_manifest_sha256": "873ded4aa4c6f65fdc903f61c05c5e5306c5e8974f115d350e3c0c023f5d9b56",
+  "required_existing_target_freeze_manifest_sha256": "1ea44739c52f057b31aee43ef88d6000ae38f51bb3af185ab1cb5747fc5b8b5d",
+  "existing_target_published_commit": "73189ed15bb664888acc322d670b3edda1be5b84",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "entry": "0x4affe1",
+      "fde_end": "0x4b0efb",
+      "bytes": 3866,
+      "sha256": "2082620ec1f19ac3a1c376483a5897da8c647be5cda0aa46a640a4cfe9695eb7"
+    },
+    {
+      "entry": "0x4c77e8",
+      "fde_end": "0x4c8d09",
+      "bytes": 5409,
+      "sha256": "07ee4171559fe93dcdf19ffcec979e681e123b84662811948640f3beb48b30b0"
+    },
+    {
+      "entry": "0xf57e12",
+      "fde_end": "0xf57e86",
+      "bytes": 116,
+      "sha256": "1ca9e0883fe042e315dadae4aa563b6d53a9789c2fec4df0506dc8e43c88e283"
+    },
+    {
+      "entry": "0x58b040",
+      "fde_end": "0x58b1bb",
+      "bytes": 379,
+      "sha256": "22742e280e44bcf4590699686929edcbf3c8909cc611beb31c5198fa79e51593"
+    },
+    {
+      "entry": "0xe09052",
+      "fde_end": "0xe09b42",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "entry": "0x4d4a8a",
+      "fde_end": "0x4d4a9e",
+      "bytes": 20,
+      "sha256": "9d43199a050ecc2733fc57538f7394b1f005d38e7fc5092e54876dec8c7db66c"
+    },
+    {
+      "entry": "0xe09e1c",
+      "fde_end": "0xe0a2dd",
+      "bytes": 1217,
+      "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34"
+    },
+    {
+      "entry": "0xe0b4d0",
+      "fde_end": "0xe0b727",
+      "bytes": 599,
+      "sha256": "8897a355b00b9e4ac1290be8d38180b469dd212324ec82dc15e43c73cf87f90c"
+    }
+  ],
+  "original_resource": {
+    "archive": "recovery/maps-source/settings_s.pak",
+    "archive_sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "directory_crc32": "0x886d1a71",
+    "original_path_ascii": "\\settings\\npc\\npc_settings.ini",
+    "file_id": 1599812203,
+    "offset": 1890222,
+    "decoded_size": 517,
+    "size_flags": "0x200001b6",
+    "stored_size": 438,
+    "payload_sha256": "fdecfd904ba0627f2a27f9ce4962ada6d3c7e07b265f8ea88cf7981585f686cd",
+    "output_sha256": "2e48b8e8f66621dba050fa58997152b8e51d2ea578051b6833af0ecde0c947de",
+    "decode": "Exact recovered f83c78 byte-refilled MSB-first NRV2B-style loop; bounded and exact consumed/output; static data only."
+  },
+  "resource_destination": "server/GS/WalkStep/Resources/npc_settings.ini (exact 517-byte original GBK/CRLF)",
+  "configuration_producer": {
+    "owner_adjustment": "4b0b77 loads g_GlobalVariable;4b0b7e adds28;4b0b82 calls4c77e8. All loader destinations below are this-relative plus28.",
+    "get_integer": "Original INI virtual+50 (f57e12); section MoveRule and default0. Reuse recovered byte parser, no encoding conversion.",
+    "fields": [
+      {
+        "key": "ChaseTime",
+        "value": 15,
+        "loader_destination": "this+126f60",
+        "global_destination": "126f88",
+        "call": "4c84e5"
+      },
+      {
+        "key": "GiveUpChaseTime",
+        "value": 10,
+        "loader_destination": "this+126f68",
+        "global_destination": "126f90",
+        "call": "4c8563"
+      },
+      {
+        "key": "EscapeTime",
+        "value": 3,
+        "loader_destination": "this+126f6c",
+        "global_destination": "126f94",
+        "call": "4c85a2"
+      },
+      {
+        "key": "BeFightTimes",
+        "value": 6,
+        "loader_destination": "this+126f70",
+        "global_destination": "126f98",
+        "call": "4c85e1"
+      }
+    ],
+    "new_representation": "Immutable canonical capability bound only to a newly explicit unpublished native pair. Not a claimed complete native global loader or global write. Only ChaseTime is newly consumed; other three keys remain distinct source projections for subsequent branches."
+  },
+  "timeout": {
+    "entry": "Only after original target UID resolver, source D6/flag/status gates and source1448&4000==0. Unknown or unsupported existing gates still stop.",
+    "arithmetic": "e092af frame1C; e092b6 actual sourceF20; e092bc wrapped signed-int subtraction. e092c7 reads126f88; e092cf..d8 shift/add/add multiply by18 with wrapped int32. SignedJL valid iff elapsed < limit. Equality expires.",
+    "exception": "e092de reads actual strategy member20; e092e2 compares token41. Held table5 member20 is actual49/adjustor0/virtual48 e09c58, so no exception and no virtual call.",
+    "writes": "Existing exact e09665 EFC0,e09673 F000,e09681 F241,e0968f F5C0; return1 then original caller58b432 stamp. EFC goes through the real WalkState authoritative view.",
+    "units": "Original frame variable only. No proven seconds/tick-rate/wall-clock equivalence."
+  },
+  "valid_target_dispatch": {
+    "target_gate": "e0932f action5 is outside bounded valid-target source domain; e093cf flags1448&8 stops before alternate clear branch. No silent approximate clear.",
+    "time": "4d4a8a returns global1C, even though caller passes world object. e09443 subtracts sourceF1C; sourceF18 at e0944a and actual attribute2F at e0946d.",
+    "due": "wrapped(F18 + trunc0(wrapped(F18*attr2F)/100)); signed(frame-F1C)>threshold at e09495. F18/F1C initial zeros are original constructor58b0b6/58b0c1 observations, never test writes.",
+    "members": "Read actual rootFA0 typed owned allocation, held registry scalar bytes and exact token/adjustor under original registry lock. member30=59/0 ->e09e1c; memberC0=e1/0 ->e0b4d0. Vtable symbol1c25ac0; stored address point1c25ad0 (+10).",
+    "stops": "Due branch resolves e09503 dispatch and stops at e09e6f before58b442 skill selector. Not-due resolves e0965a to e0b4d0 and stops before movement body. No command2/3, no attack-success timers or F68 writes, no native skill selection claim."
+  },
+  "validation": {
+    "status": "First build and actual fixture completed naturally with exit0",
+    "actual_checks": 8,
+    "build_warning_count": 0,
+    "build_error_count": 0,
+    "build_elapsed": "00:01:22.01",
+    "actual_input_count": 420,
+    "actual_staged_manifest_sha256": "ca36ff7248701ee6dabe89efac26bdcd5436e1f5504b34389dcb8f1d2586816c",
+    "pre_build_receipt_sha256": "a4ea7871f75d37c065a9dd54b83ff50452a076e9882eebcde2c7ed32044878ba",
+    "logs": [
+      {
+        "path": "validation/build-first.log",
+        "sha256": "fb0414e73663558ebabcc7e630a8cccbc51008197fd0ae46e6f129fbf864fa22",
+        "bytes": 18271
+      },
+      {
+        "path": "validation/build-first.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      {
+        "path": "validation/run-first.log",
+        "sha256": "ab27302551579bd19bd34e5e56e624f2f1fa2f241b557ffbc7a81da3922a892c",
+        "bytes": 847
+      },
+      {
+        "path": "validation/run-first.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    ],
+    "repairs": "None: production and fixture input bytes identical before and after first build/run.",
+    "scope": "Explicit unpublished pair only. No legacy matrix, Host/TCP, Godot, scene, command3 or original ELF execution."
+  }
+}
