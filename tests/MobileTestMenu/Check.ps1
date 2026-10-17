@@ -1,0 +1,61 @@
+param([string]$SourceRoot=(Split-Path (Split-Path $PSScriptRoot -Parent) -Parent),[string]$MenuPath='')
+$ErrorActionPreference='Stop';$checks=0
+function Check([bool]$value,[string]$label){if(-not $value){throw $label};$script:checks++;Write-Output "PASS $label"}
+if(-not $MenuPath){$MenuPath=Join-Path $SourceRoot 'scripts/Start-MobileTestMenu.ps1'}
+$tokens=$null;$errors=$null;$ast=[System.Management.Automation.Language.Parser]::ParseFile($MenuPath,[ref]$tokens,[ref]$errors)
+Check ($errors.Count -eq 0) 'actual menu parses'
+foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestPresets','Read-MobileTestServerSelection','Save-MobileTestServerSelection','Resolve-MobileTestChoice','Invoke-MobileTestPreset')){
+ $fn=$ast.Find({param($n)$n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true)
+ Check ($null -ne $fn) "actual function $name"
+ . ([scriptblock]::Create($fn.Extent.Text))
+}
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply') 'exact published enum only'
+$server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
+Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18') 'counts come from actual helpers'
+Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 5) 'five distinct original saves'
+for($i=0;$i -lt $server.Count;$i++){
+ Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and $server[$i].Preset.BoundedPortalLifetime -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
+}
+Check ($server[3].Preset.EnabledSwitches -contains 'MobileCombatDaxumi' -and $server[3].Preset.EnabledSwitches -notcontains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -contains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -notcontains 'MobileCombatDaxumi') 'Daxumi and bow supply stay separate'
+Check (@($server|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming'}).Count -eq 0) 'unpublished timing preset absent'
+Check ((Resolve-MobileTestChoice '' 'WeaponSupply') -ceq 'WeaponSupply') 'first recommendation explicit Enter'
+Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
+Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
+Check ($null -eq (Resolve-MobileTestChoice 'Q' 'WeaponSupply')) 'Q cancels'
+foreach($bad in @('0','6','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
+ $caught=$false;try{$null=Resolve-MobileTestChoice $bad 'Field'}catch{$caught=$true};Check $caught "reject choice $bad"
+}
+$work=Join-Path ([IO.Path]::GetTempPath()) ('mobile-menu-'+[Guid]::NewGuid().ToString('N'))
+$null=New-Item -ItemType Directory (Join-Path $work 'scripts') -Force
+try{
+ foreach($entry in $defs){Copy-Item (Join-Path (Join-Path $SourceRoot 'scripts') $entry.Helper) (Join-Path $work 'scripts')}
+ Check ($null -eq (Read-MobileTestServerSelection $work)) 'missing selection remains absent'
+ Save-MobileTestServerSelection $work 'Daxumi';Check ((Read-MobileTestServerSelection $work) -ceq 'Daxumi') 'dedicated runtime file roundtrip'
+ $selection=Join-Path $work 'runtime/mobile-test-launcher-selection.json'
+ foreach($bad in @('[]','null','{"Version":1,"ServerPreset":"Unknown"}','{"Version":1,"ServerPreset":"weaponsupply"}','{"Version":true,"ServerPreset":"Field"}','{"Version":1.0,"ServerPreset":"Field"}','{"Version":1,"ServerPreset":"Field","SaveFolder":"x"}','{"version":1,"ServerPreset":"Field"}','{"Version":1,"ServerPreset":true}')){
+  Set-Content -LiteralPath $selection $bad;$caught=$false;try{$null=Read-MobileTestServerSelection $work}catch{$caught=$true};Check $caught "strict selection $bad"
+ }
+ Save-MobileTestServerSelection $work 'Field'
+ $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
+ # Actual production dispatch with a no-game launcher double. All helper bytes are original.
+ @'
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset)
+$PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
+'@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
+ $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'
+ $oldHash=(Get-FileHash $old).Hash
+ foreach($entry in $defs){
+  Invoke-MobileTestPreset $work 'Server' $entry.Key
+  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
+  Check (@($call.PSObject.Properties).Count -eq 2 -and $call.Target -ceq 'Server' -and $call.($entry.Switch).IsPresent -eq $true -and (Read-MobileTestServerSelection $work) -ceq $entry.Key) "actual dispatch Server $($entry.Key) exact switch only"
+  $selectionHash=(Get-FileHash $selection).Hash
+  Invoke-MobileTestPreset $work 'Client' $entry.Key
+  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
+  Check (@($call.PSObject.Properties).Count -eq 2 -and $call.Target -ceq 'Client' -and $call.($entry.Switch).IsPresent -eq $true -and (Get-FileHash $selection).Hash -ceq $selectionHash) "actual dispatch Client $($entry.Key) preserves server selection"
+ }
+ Check ((Get-FileHash $old).Hash -ceq $oldHash -and @(Get-ChildItem (Join-Path $work 'runtime') -Directory).Count -eq 0) 'old JSON unchanged and no save directories created by menu'
+ $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'Unknown'}catch{$caught=$true};Check $caught 'unknown enum never dispatches'
+}finally{Remove-Item -LiteralPath $work -Recurse -Force}
+Write-Output "SOURCE_SHA256 $((Get-FileHash -Algorithm SHA256 $MenuPath).Hash.ToLowerInvariant()) scripts/Start-MobileTestMenu.ps1"
+foreach($entry in $defs){Write-Output "HELPER_SHA256 $((Get-FileHash -Algorithm SHA256 (Join-Path (Join-Path $SourceRoot 'scripts') $entry.Helper)).Hash.ToLowerInvariant()) $($entry.Helper)"}
+Write-Output "FINALPASS $checks actual menu/helper checks; dispatch uses no-game launcher double; no SDK started"

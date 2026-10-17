@@ -1,0 +1,94 @@
+﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target)
+$ErrorActionPreference = 'Stop'
+
+# A selector for already-published exact presets. It does not compose capabilities.
+function Get-MobileTestPresetDefinitions {
+    return @(
+        @{Key='Field'; Switch='FieldCombatPreset'; Helper='MobileFieldCombatPreset.ps1'; Function='Get-MobileFieldCombatPreset'; Label='基础野外测试'; Detail='双药、移动与追击；不含韦陀、大须弥或领枪/领弓'}
+        @{Key='Weituo'; Switch='WeituoCombatPreset'; Helper='MobileWeituoCombatPreset.ps1'; Function='Get-MobileWeituoCombatPreset'; Label='韦陀测试'; Detail='基础野外＋韦陀；不含大须弥或领枪/领弓'}
+        @{Key='IronSpear'; Switch='IronSpearCombatPreset'; Helper='MobileIronSpearCombatPreset.ps1'; Function='Get-MobileIronSpearCombatPreset'; Label='铁枪测试'; Detail='基础野外＋韦陀＋铁枪领取；不含大须弥或竹木弓领取'}
+        @{Key='Daxumi'; Switch='DaxumiCombatPreset'; Helper='MobileDaxumiCombatPreset.ps1'; Function='Get-MobileDaxumiCombatPreset'; Label='大须弥测试'; Detail='基础野外＋韦陀＋铁枪＋大须弥；不含竹木弓领取。NEW：韦陀正常结束后，服务器开启4秒一次大须弥'}
+        @{Key='WeaponSupply'; Switch='WeaponSupplyCombatPreset'; Helper='MobileWeaponSupplyCombatPreset.ps1'; Function='Get-MobileWeaponSupplyCombatPreset'; Label='竹木弓补给测试（最新已发布组合）'; Detail='基础野外＋韦陀＋铁枪＋竹木弓领取；不含大须弥，也不是完整技能组合'}
+    )
+}
+function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {
+    foreach ($entry in Get-MobileTestPresetDefinitions) {
+        . (Join-Path (Join-Path $Root 'scripts') $entry.Helper)
+        $preset = & $entry.Function $Target
+        [pscustomobject]@{Key=$entry.Key; Switch=$entry.Switch; Label=$entry.Label; Detail=$entry.Detail; Preset=$preset}
+    }
+}
+function Read-MobileTestServerSelection([string]$Root) {
+    $path = Join-Path $Root 'runtime/mobile-test-launcher-selection.json'
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
+    $text = Get-Content -LiteralPath $path -Raw
+    if (-not $text.TrimStart().StartsWith('{')) { throw '启动选择文件必须是 JSON 对象。没有修改旧配置或存档。' }
+    $saved = $text | ConvertFrom-Json
+    $names = @($saved.PSObject.Properties.Name)
+    if ($names.Count -ne 2 -or -not ($names -ccontains 'Version') -or -not ($names -ccontains 'ServerPreset') -or
+        ($saved.Version -isnot [int] -and $saved.Version -isnot [long]) -or $saved.Version -ne 1 -or
+        $saved.ServerPreset -isnot [string] -or -not (@(Get-MobileTestPresetDefinitions | ForEach-Object {$_.Key}) -ccontains $saved.ServerPreset)) {
+        throw '启动选择文件只接受 Version=1 和已知 ServerPreset 名称。没有修改旧配置或存档。'
+    }
+    return $saved.ServerPreset
+}
+function Save-MobileTestServerSelection([string]$Root,[string]$Key) {
+    if (-not (@(Get-MobileTestPresetDefinitions | ForEach-Object {$_.Key}) -ccontains $Key)) { throw '未知测试预设，未写入选择。' }
+    $directory = Join-Path $Root 'runtime'
+    if (-not (Test-Path -LiteralPath $directory -PathType Container)) { $null = New-Item -ItemType Directory -Path $directory }
+    $path = Join-Path $directory 'mobile-test-launcher-selection.json'
+    @{Version=1;ServerPreset=$Key} | ConvertTo-Json -Compress | Set-Content -LiteralPath $path -Encoding UTF8
+}
+function Resolve-MobileTestChoice([string]$Text,[string]$DefaultKey) {
+    $definitions = @(Get-MobileTestPresetDefinitions)
+    if (-not (@($definitions | ForEach-Object {$_.Key}) -ccontains $DefaultKey)) { throw '未知默认测试预设。' }
+    $choice = $Text.Trim()
+    if ($choice -ceq 'q' -or $choice -ceq 'Q') { return $null }
+    if ($choice -eq '') { return $DefaultKey }
+    for ($i=0; $i -lt $definitions.Count; $i++) {
+        if ($choice -ceq [string]($i+1) -or $choice -ceq $definitions[$i].Key) { return $definitions[$i].Key }
+    }
+    throw '请输入菜单编号、精确预设名称，或 Q 退出。'
+}
+function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key) {
+    $selected = @(Get-MobileTestPresets $Root $Target | Where-Object {$_.Key -ceq $Key})
+    if ($selected.Count -ne 1) { throw '未知测试预设，没有启动进程。' }
+    $entry = $selected[0]
+    Write-Host ("选择：{0} | {1}" -f $entry.Label,$Target) -ForegroundColor Cyan
+    Write-Host ("独立存档：{0}" -f (Join-Path $Root $entry.Preset.SaveFolder))
+    Write-Host '两端必须选择同一项。菜单记录仅是服务器上次选择，不能证明当前正在运行的服务器实例。'
+    if ($Target -ceq 'Server') { Save-MobileTestServerSelection $Root $Key }
+    $arguments = @{Target=$Target}
+    $arguments[$entry.Switch] = $true
+    # Keep the existing preset's exact save, three resource paths and capability validation.
+    & (Join-Path $Root 'scripts/Start-MobileRepeatedLocal.ps1') @arguments
+}
+
+try {
+    $Root = Split-Path $PSScriptRoot -Parent
+    $last = Read-MobileTestServerSelection $Root
+    $defaultKey = if ($null -ne $last) { $last } else { 'WeaponSupply' }
+    $entries = @(Get-MobileTestPresets $Root $Target)
+    Write-Host ("新版移动测试 | {0}" -f $Target) -ForegroundColor Cyan
+    Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
+    Write-Host '首次推荐：竹木弓补给组合。大须弥是独立选项；本菜单尚未纳入伏虎193时序组合。'
+    if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
+    for ($i=0; $i -lt $entries.Count; $i++) {
+        $entry = $entries[$i]
+        Write-Host ("{0}. {1} [{2}] / 固定能力 {3}" -f ($i+1),$entry.Label,$entry.Key,@($entry.Preset.EnabledSwitches).Count)
+        Write-Host ("   {0}" -f $entry.Detail)
+        Write-Host ("   save: {0}" -f $entry.Preset.SaveFolder)
+    }
+    Write-Host '旧存档不迁移、不合并。资源路径继续使用原预设的三项路径配置。'
+    while ($true) {
+        try { $key = Resolve-MobileTestChoice (Read-Host ("输入编号，回车选 {0}，Q退出" -f $defaultKey)) $defaultKey; break }
+        catch { Write-Host $_.Exception.Message -ForegroundColor Yellow }
+    }
+    if ($null -eq $key) { exit 0 }
+    $global:LASTEXITCODE = 0
+    Invoke-MobileTestPreset $Root $Target $key
+    exit $LASTEXITCODE
+} catch {
+    Write-Host ("启动停止：{0}" -f $_.Exception.Message) -ForegroundColor Red
+    exit 1
+}

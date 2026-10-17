@@ -1,0 +1,40 @@
+# 新版移动测试：两个固定入口
+
+平时使用根目录这一对文件即可：
+
+- `Start-MobileTest-Server.bat`
+- `Start-MobileTest-Client.bat`
+
+先打开 Server，选定一项并等待 `listening 127.0.0.1:9001`。再打开 Client，选择同一项。菜单展示具体功能、真实 helper 的固定能力数量及各自存档位置。旧入口继续保留，不需手工拼参数。
+
+## 当前菜单
+
+1. Field：基础野外、双药、移动和追击。固定15能力。
+2. Weituo：Field 加韦陀。固定16能力。
+3. IronSpear：Weituo 加铁枪领取。固定17能力。
+4. Daxumi：IronSpear 加大须弥。固定18能力；不含竹木弓领取。NEW 规则是韦陀正常结束后，由服务器开启4秒一次大须弥窗口。原232限制脚本尚未还原。
+5. WeaponSupply：IronSpear 加当前唯一已发布补给项竹木弓。固定18能力；不含大须弥，并非完整技能组合。首次推荐此最新已发布组合。
+
+能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。这五个旧预设均没有自动加入伏虎193时序；新的时序组合须另设独立 profile 并实际验证后才进入菜单。
+
+## 存档与选择记录
+
+每项仍使用既有独立 save：
+
+- `runtime/saves-mobile-field-combat-20261017-v1`
+- `runtime/saves-mobile-weituo-combat-20261017-v1`
+- `runtime/saves-mobile-iron-spear-combat-20261017-v1`
+- `runtime/saves-mobile-daxumi-combat-20261017-v1`
+- `runtime/saves-mobile-weapon-supply-combat-20261017-v1`
+
+菜单不迁移、不合并存档。原 launcher/helper 仍负责固定参数、保存目录以及 Maps、NativeLibrary、Godot 三项资源路径配置；菜单只传 Target 和一个精确 preset switch。
+
+服务端选择后，只向项目 `runtime/mobile-test-launcher-selection.json` 写入 `Version=1` 和精确已知枚举 `ServerPreset`。客户端不会改这个记录。双方下次菜单默认显示上次服务器明确选项，回车才采用；可输入编号选择其他项，Q 退出。记录只表示上次选择，无法证明服务器已启动或当前正在运行哪个实例。请务必让两端选同一项。
+
+未知枚举、非 JSON 对象、错误字段/类型会明确停止，不把内容当作命令、路径或能力参数执行。不修改旧配置 JSON 或保存文件。
+
+## 实测范围
+
+基于正式 main `73189ed15bb664888acc322d670b3edda1be5b84`，其中 WeaponSupply 已由 `96422779` 发布。新增5文件，原 helper、launcher、BAT、JSON 和 save 都无代码改动。
+
+PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设两端同 save/同开关、15/16/17/18/18实数、41与竹木弓分开、严格枚举/JSON、原函数实际分派、服务端记录与客户端不覆盖、旧 JSON 不变。分派使用无游戏 launcher double，没有启动 SDK 或游戏；未声称 Windows BAT 双击或游戏画面已验。第一次检查仅误将 SwitchParameter 的 JSON `{IsPresent:true}` 当成裸 bool，修正测试判断后第二次通过，生产菜单字节未改。
