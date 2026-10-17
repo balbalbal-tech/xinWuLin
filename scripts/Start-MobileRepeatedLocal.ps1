@@ -1,15 +1,23 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-if ($FieldCombatPreset) {
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset
+if ($FieldCombatPreset -and $WeituoCombatPreset) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+if ($PairedCombatPreset) {
+    $PresetSwitch = if ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
-        if ($key -notin @('Target','FieldCombatPreset','SkipClientBuild')) {
-            throw "FieldCombatPreset has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
+        if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
+            throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
-    $FieldPreset = Get-MobileFieldCombatPreset $Target
+    if ($WeituoCombatPreset) {
+        . (Join-Path $PSScriptRoot 'MobileWeituoCombatPreset.ps1')
+        $FieldPreset = Get-MobileWeituoCombatPreset $Target
+    } else {
+        . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
+        $FieldPreset = Get-MobileFieldCombatPreset $Target
+    }
     $EquipmentCrossMap = $FieldPreset.EquipmentCrossMap
     $BoundedPortalLifetime = $FieldPreset.BoundedPortalLifetime
     foreach ($key in $FieldPreset.EnabledSwitches) { Set-Variable -Name $key -Value $true }
@@ -64,7 +72,7 @@ if ($EquipmentCrossMap) {
     $SaveFolder = 'runtime/saves-mobile-two-player-equipment-crossmap-v1'
     $ClientLauncher = 'Start-MobileEquipmentCrossMap-Client.bat'
 }
-if ($FieldCombatPreset) {
+if ($PairedCombatPreset) {
     $SaveFolder = $FieldPreset.SaveFolder
     $ClientLauncher = $FieldPreset.ClientLauncher
 }
@@ -79,7 +87,7 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
 }
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
-$ResourceConfigPath = if ($FieldCombatPreset) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
+$ResourceConfigPath = if ($PairedCombatPreset) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
 $Config = @{}
 $MobileOriginalNpcDialogue = $false
 $MobileNpcDialogueTest = $false
@@ -162,7 +170,7 @@ function Get-RepeatedGrowthArguments {
 
 function Start-RepeatedServer {
     $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root $SaveFolder))
-    $NativeLibrary = if ($FieldCombatPreset) {
+    $NativeLibrary = if ($PairedCombatPreset) {
         Get-RepeatedFile 'NativeLibrary' 'Windows business_lua.dll' @((Join-Path $Root 'runtime/native-win64-business-01/business_lua.dll'))
     } else { Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library' }
     $Maps = Get-RepeatedFile 'Maps' 'maps_s.pak' @(
@@ -266,8 +274,9 @@ function Start-RepeatedServer {
         if ($MobileNpcDialogueTest) {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
         }
-        if ($FieldCombatPreset) {
-            Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.'
+        if ($PairedCombatPreset) {
+            if ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
+            else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
             Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.'
         } elseif ($EquipmentCrossMap) {
             Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
@@ -288,11 +297,11 @@ function Start-RepeatedServer {
             Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
             Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
         } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
-        if (-not $FieldCombatPreset) {
+        if (-not $PairedCombatPreset) {
             Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
             Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
         }
-        if (-not $FieldCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25) {
+        if (-not $PairedCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25) {
             Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
             Write-Host 'NPC health sampling uses its current runtime state; this launcher does not inject combat or health changes.'
         }
@@ -358,16 +367,22 @@ function Start-RepeatedClient {
 try {
     Require-WindowsBusiness
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
-    if ($FieldCombatPreset) {
+    if ($PairedCombatPreset) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
         Write-Host "NEW TEST PRESET: $($FieldPreset.Name)" -ForegroundColor Yellow
         Write-Host "Fixed separate save: $SaveFolder. No old save is selected, copied, relabelled or migrated."
         Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.'
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        Write-Host 'Use the paired Start-MobileFieldCombat-Server.bat and Start-MobileFieldCombat-Client.bat.'
-        Write-Host 'Fresh character: accept/finish task261 with the wild elder, use earned EXP to reach level2, then explicitly learn GS35 and travel to map8.'
-        Write-Host 'No extra lessons, automatic level-up, refill, revive, original NPC module, or unrelated experimental capabilities are enabled.'
+        if ($WeituoCombatPreset) {
+            Write-Host 'Use the paired Start-MobileWeituoCombat-Server.bat and Start-MobileWeituoCombat-Client.bat.'
+            Write-Host 'Fresh character: complete task261, use earned EXP for level2, explicitly learn GS35 then Weituo GS38, and travel to map8. The Weituo skill button appears only after confirmed learning.'
+            Write-Host 'No automatic learning, level-up, refill, revive, IronSpear, Wenshu or unrelated experimental capabilities are enabled.'
+        } else {
+            Write-Host 'Use the paired Start-MobileFieldCombat-Server.bat and Start-MobileFieldCombat-Client.bat.'
+            Write-Host 'Fresh character: accept/finish task261 with the wild elder, use earned EXP to reach level2, then explicitly learn GS35 and travel to map8.'
+            Write-Host 'No extra lessons, automatic level-up, refill, revive, original NPC module, or unrelated experimental capabilities are enabled.'
+        }
     } elseif (Test-Path -LiteralPath $ConfigPath) {
         $json = Get-Content -LiteralPath $ConfigPath -Raw
         if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
@@ -382,7 +397,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     # The explicit preset consumes resource paths only, never shared feature flags.
-    if (-not $FieldCombatPreset -and (Test-Path -LiteralPath $ConfigPath)) {
+    if (-not $PairedCombatPreset -and (Test-Path -LiteralPath $ConfigPath)) {
         foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatWeituo','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileCombatDensityChase','MobileMedicineShortcut','MobileHpMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
@@ -456,7 +471,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($FieldCombatPreset) { Write-Host 'See docs/mobile-field-combat-launcher/README.md. Missing resource paths can be set in runtime/mobile-field-combat.local.json; old configuration stays unchanged.' }
+    if ($WeituoCombatPreset) { Write-Host 'See docs/mobile-weituo-combat-launcher/README.md. Existing resource paths are reused from runtime/mobile-field-combat.local.json; saves remain separate.' }
+    elseif ($FieldCombatPreset) { Write-Host 'See docs/mobile-field-combat-launcher/README.md. Missing resource paths can be set in runtime/mobile-field-combat.local.json; old configuration stays unchanged.' }
     elseif ($EquipmentCrossMap) { Write-Host 'See docs/windows-mobile-equipment-crossmap/README.md.' }
     elseif ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }
     elseif ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
