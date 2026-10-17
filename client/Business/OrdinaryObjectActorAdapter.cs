@@ -136,7 +136,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
-        label.Text = value.Name;
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, value.Asset == OrdinaryAssetContract.Creature1183);
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);

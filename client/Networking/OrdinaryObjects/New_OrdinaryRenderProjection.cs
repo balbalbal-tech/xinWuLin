@@ -50,7 +50,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
                 throw Invalid("creature_asset");
             var asset = (unit.CharPrototypeId, loc.ModelId) switch { (1116u,4075u) => OrdinaryAssetContract.Creature1116, (1797u,4300u) => OrdinaryAssetContract.Creature1797, (1166u,4152u) => OrdinaryAssetContract.Creature1166, (1449u,4134u) => OrdinaryAssetContract.Creature1449, (1183u,4058u) => OrdinaryAssetContract.Creature1183, _ => throw Invalid("unmapped_asset") };
             return new(message.Guid, asset, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
-                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees, Health64:asset==OrdinaryAssetContract.Creature1183?body.Values64[3]:null, MaximumHealth64:asset==OrdinaryAssetContract.Creature1183?body.Values64[4]:null);
+                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees, Health64:asset==OrdinaryAssetContract.Creature1183?body.Values64[3]:null, MaximumHealth64:asset==OrdinaryAssetContract.Creature1183?body.Values64[4]:null, Level:asset==OrdinaryAssetContract.Creature1183?body.Values32[4]:null);
         }
         if (message.Guid.TypeId == 11 && body is PlayerCreateBody player && body is not HeroCreateBody)
         {
