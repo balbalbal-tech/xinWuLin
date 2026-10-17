@@ -1,0 +1,288 @@
+{
+  "codeRef": "balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "assetsRef": "balbalbal-tech/jianxia2@10997606fbcb870f23762487239e6a5fa9f7db72",
+  "codeBlobs": [
+    {
+      "path": "Spell_Cast.cs",
+      "gitBlobSha": "135fdfe93f7397d580bff724538dc31739ca7f94",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Spell_Cast.cs"
+    },
+    {
+      "path": "SpellInfo.cs",
+      "gitBlobSha": "c9d42a85fd44fcde436a72e58f84443de4b57d00",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellInfo.cs"
+    },
+    {
+      "path": "SpellLevelInfo.cs",
+      "gitBlobSha": "5372de4c2cba0cb665766a7202dd0c6f93cc9cd8",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelInfo.cs"
+    },
+    {
+      "path": "HealthComponent.cs",
+      "gitBlobSha": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HealthComponent.cs"
+    },
+    {
+      "path": "LuaMgr.cs",
+      "gitBlobSha": "520f26b4b60ff229488a9f5e25bb00b024eb3540",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LuaMgr.cs"
+    },
+    {
+      "path": "Scriptable.cs",
+      "gitBlobSha": "8b7075c27c9ba00ff32fd1356b79e623d2f0bc02",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Scriptable.cs"
+    },
+    {
+      "path": "SpellExhibitionMgr.cs",
+      "gitBlobSha": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs"
+    }
+  ],
+  "boundedTreeInspections": [
+    {
+      "folder": "xlua",
+      "gitTreeSha": "65698bccf2b1d2509a933c8ebafa20effa904a3e",
+      "entries": 172,
+      "truncated": false,
+      "matchingLimitFiles": []
+    },
+    {
+      "folder": "plugins",
+      "gitTreeSha": "59f9d2af34267686aef011af847091d4cc9f93db",
+      "entries": 519,
+      "truncated": false,
+      "matchingLimitFiles": []
+    },
+    {
+      "folder": "resources",
+      "gitTreeSha": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+      "entries": 10568,
+      "truncated": false,
+      "matchingLimitFiles": []
+    },
+    {
+      "folder": "otherassets",
+      "gitTreeSha": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+      "entries": 1854,
+      "truncated": false,
+      "matchingLimitFiles": []
+    }
+  ],
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "decodedRows": {
+    "auto_Spell_Cast": [
+      {
+        "id": 11075,
+        "castName": "大须弥掌",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3014",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": "sfx_sl_skr3014|false|targetpos",
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 700,
+        "soundGo": "dxmzA|0;dxmzA|0;dxmzA|0;dxmzA|0",
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": null,
+        "spellSoundCatalog": "lhq",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      }
+    ],
+    "auto_resource_texture": [
+      {
+        "Id": 30031,
+        "strFile": "da_xu_mi_zhang"
+      }
+    ],
+    "spell_info": [
+      {
+        "spellID": 11075,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": false,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30031,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": [
+          232
+        ],
+        "spellLimitScriptArgs": [
+          "11072,4,11075,3"
+        ],
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/DaXuMiZhang.lua",
+        "spellRemark": null
+      }
+    ],
+    "spell_level_info": [
+      {
+        "spellLevelID": 11075,
+        "spellID": 11075,
+        "spellCastID": 11075,
+        "spellLimitLevel": 15,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 1.600000023841858,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          433,
+          266,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      }
+    ]
+  },
+  "scriptBundle": {
+    "storedSHA256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "compression": "deflate",
+    "decodedSHA256": "9106aa90fd77469907d24bd9578d664b7f21c1fb04a86d9c6e0dc70374400c1a",
+    "entryCount": 907,
+    "allEntriesStartWith": "skills/",
+    "scriptableTablePresent": false,
+    "limit232ImplementationRecovered": false,
+    "daxumiLua": {
+      "entry": "skills/shaolin_wuseng/DaXuMiZhang.lua",
+      "bytes": 1373,
+      "sha256": "d0b82d2ecba1612abe14b8eaba6cb927f0303694c027b3a07ace1273daf131ec",
+      "L1": {
+        "juqi": 2,
+        "attack1.X": 200,
+        "changeattr2.damage_attack_enemy_def_add.Z": 2
+      }
+    }
+  },
+  "presentation": {
+    "animation": {
+      "path": "Assets/Resources/skill_sl_3014_m1.anim",
+      "gitBlobSha": "58c1799d797c45f55b8e979464b48a2bf1eebe46",
+      "runtimeProfile": "client/SkillVisual/Daxumi/Source/daxumi-m1.json",
+      "runtimeSha256": "017673e7bc8d3d971291cd94d0e64cf865f2649968518901835d572d4d72afc6",
+      "tracks": 123,
+      "keys": 866,
+      "originalKeyExtent": 0.70000005,
+      "originalSerializedStop": 1,
+      "newPlaybackRate": 1
+    },
+    "hud": {
+      "prefab": "Assets/Resources/MainWindow.prefab",
+      "gitBlobSha": "1034cab6c02ac9e713d9defc85ba079197d2030c",
+      "control": "BaseSkillT1",
+      "gameObjectFileId": "1931112279414853",
+      "mapping": "NEW fixed mobile sixth skill control; does not alter first five"
+    },
+    "originalPhases": {
+      "193": "Chant: animIdChant",
+      "194": "Channel: soundGo",
+      "195": "Cast: sfxGo"
+    },
+    "newMobilePhases": {
+      "195": "after matched nonzero188, starts Chant curves and one dxmzA together",
+      "176": "only matched authorized positive damage plays one lhq"
+    },
+    "goUnbound": "sfx_sl_skr3014 exact shape19/mesh UV not recovered; no substitute",
+    "ready": null,
+    "hit": null,
+    "audio": [
+      {
+        "name": "dxmzA.ogg",
+        "bytes": 14748,
+        "sha256": "71815b0965443ab85b6e7f66b08dc045cd3bcdf5a6f35bf63e3ea76ef34030be",
+        "recoveredFrom": "Jianxia-Completed-Recovery.zip existing source asset; no regeneration"
+      },
+      {
+        "name": "lhq.ogg",
+        "bytes": 6582,
+        "sha256": "d86dd01345623ba9a663ffc0d881574d04b0c683c7f9ee355311e39a02b1524a",
+        "recoveredFrom": "Jianxia-Completed-Recovery.zip existing source asset; no regeneration"
+      }
+    ]
+  }
+}

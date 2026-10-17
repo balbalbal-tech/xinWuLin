@@ -48,6 +48,8 @@ public sealed record OrdinaryCombatMissileImpactBatch(uint CastSerial,ulong Cast
 public sealed record OrdinaryCombatState:Versioned
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
+    // NEW server-authoritative, live-scope-only resolved38 chain window.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? DaxumiAvailableUntilUnixMs{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryCombatMissileImpactBatch? MissileImpacts{get;init;}
     public uint CharacterId{get;init;}
     public int Generation{get;init;}

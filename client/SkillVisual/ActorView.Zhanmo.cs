@@ -62,7 +62,7 @@ public partial class ActorView
         if (!ZhanmoModelAvailable || ModelPath != data.ModelPath || !ReferenceEquals(owner.Data, data) || owner.Finished ||
             !GodotObject.IsInstanceValid(owner) || owner.IsQueuedForDeletion() || !owner.IsInsideTree() || !IsAncestorOf(owner)) return false;
         owner.Bind(_anim!, data); // All original123 channels validate before actor state changes.
-        _zhanmoSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop(); _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+        _zhanmoSkillAnimation?.Stop(); _fuhuSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop(); _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
         _zhanmoOwnerHighWater = token; _zhanmoSkillAnimation = owner;
         _trainingPlayback = false; _actionTime = 0; _playing = data.ClipName;
         _anim!.Stop(); owner.Sample(0);

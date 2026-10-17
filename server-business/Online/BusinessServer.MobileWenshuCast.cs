@@ -7,7 +7,7 @@ public sealed partial class BusinessServer
     private long _mobileWenshuAllocationGeneration;
     private MobileWenshuAllocation[] AllocateMobileWenshu(int stage,int rootSkill)
     {
-        return Enumerable.Range(0,stage==0?2:1).Select(i=>
+        return Enumerable.Range(0,MobilePracticeMissileSource.MissileCount(rootSkill,stage)).Select(i=>
         {
             var original=MobilePracticeMissileSource.Allocation(rootSkill,stage,i);
             return new MobileWenshuAllocation(new(stage,i,checked(++_mobileWenshuAllocationGeneration)),original.Prototype,original.DelayFrames,original.LifeFrames);
@@ -21,14 +21,22 @@ public sealed partial class BusinessServer
     {
         if(!MobileMissileCapability(peer,rootSkill))throw new InvalidOperationException("mobile_wenshu_disabled");
         var scope=peer.MobileWorld!;var lease=scope.PlayerConnection!;uint id=scope.Character;
+        var chain=rootSkill==41?RequireMobileDaxumiWindow(peer):null;
         var proof=PrepareMobileWenshuWorld(peer,request.Target.Uid,0,rootSkill);
         if(!proof.Health.TryGetValue(request.Target.Uid,out var aimed))throw new InvalidOperationException("mobile_wenshu_aim_not_eligible");
         var origin=WenshuOrigin(proof);var allocations=AllocateMobileWenshu(0,rootSkill);long now=Now,frame=_mobileCore!.Frame;
         var root=CommitMobilePractice(peer,next=>
         {
-            var staged=_store.StageMobilePracticeRoot(next,id,checked((int)lease.CharacterGeneration),operation,now,PracticeStamp(aimed),rootSkill);
+            var staged=_store.StageMobilePracticeRoot(next,id,checked((int)lease.CharacterGeneration),operation,now,PracticeStamp(aimed),rootSkill,chain?.SourceSequence);
             return _store.StageMobileWenshuDispatch(next,id,checked((int)lease.CharacterGeneration),staged.Sequence,now,frame,0,origin,allocations,PracticeStamp(aimed));
-        },()=>ValidateMobileWenshuWorld(peer,proof));
+        },()=>
+        {
+            ValidateMobileWenshuWorld(peer,proof);
+            if(chain is not null)ValidateMobileDaxumiWindow(peer,chain);
+        });
+        // Consume only after a successful durable wholecommit. Rejections leave
+        // the bounded window intact; later cancellation never refunds it.
+        if(chain is not null)_mobileDaxumiWindows.Remove(peer.Id);
         ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
         _mobilePracticeCasts[id]=new(scope,aim.CreationIdentity,lease,root.Sequence,request.SpellSerial,instance,position,_mobilePracticeMovement.GetValueOrDefault(peer.Id));
         SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
@@ -47,6 +55,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileWenshu()
     {
         if(!MobileCombatPracticeEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        ExpireMobileDaxumiWindows();
         long frame=_mobileCore!.Frame;
         foreach(var peer in _peers.Values.ToArray())
         {
@@ -65,7 +74,7 @@ public sealed partial class BusinessServer
                 if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
                 var events=root.MissileLedger?.Events??throw new InvalidOperationException("mobile_wenshu_ledger_missing");
                 var rootDispatch=events.Single(e=>e.Kind=="dispatch"&&e.StageOrdinal==0);
-                if(!events.Any(e=>e.Kind=="dispatch"&&e.StageOrdinal==1)&&frame>=checked(rootDispatch.Frame+MobilePracticeMissileSource.NextWait(rootSkill)))
+                if(MobilePracticeMissileSource.StageCount(rootSkill)>1&&!events.Any(e=>e.Kind=="dispatch"&&e.StageOrdinal==1)&&frame>=checked(rootDispatch.Frame+MobilePracticeMissileSource.NextWait(rootSkill)))
                 {
                     var aim=_mobileOrdinaryMaps?.FindSource(root.Target.TargetUid);
                     if(aim is null||!ReferenceEquals(aim.CreationIdentity,context.Creation))throw new InvalidOperationException("mobile_wenshu_aim_retired");
@@ -107,7 +116,8 @@ public sealed partial class BusinessServer
                     }
                     if(action==MobileWenshuCollision.TickAction.Retire)
                     {
-                        CommitMobilePractice(peer,next=>_store.StageMobileWenshuRetire(next,id,generation,root.Sequence,Now,frame,allocation.Key,collided.HasValue?"collision":"expired"));
+                        var retired=CommitMobilePractice(peer,next=>_store.StageMobileWenshuRetire(next,id,generation,root.Sequence,Now,frame,allocation.Key,collided.HasValue?"collision":"expired"));
+                        if(rootSkill==38&&retired.Status=="resolved")OpenMobileDaxumiWindow(peer,context,retired);
                         PracticeChanged(peer);continue;
                     }
                     var origin=dispatch.Origin!;

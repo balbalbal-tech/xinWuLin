@@ -23,7 +23,7 @@ public partial class GameUi
     }
     internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, int skillId, bool contactQueued, Func<bool> learn, Func<bool> supply, Action close)
     {
-        if (skillId is not (35 or 36 or 38 or 39 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
+        if (skillId is not (35 or 36 or 38 or 39 or 41 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-lesson", exclusiveTextureLifetime: true);
         _mobileCombatLessonPanel = panel; _mobileCombatLessonViewToken = token; _mobileCombatLessonActionButton = null;
         panel.Bind("$bgBtn", () => { });
@@ -35,7 +35,7 @@ public partial class GameUi
         bool learned = state is { Enabled: true, Saved: true } &&
             state.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
         bool secondary = skillId != 35, fuhu = skillId == 46;
-        string name = skillId switch { 36 => "迦叶腿", 38 => "韦陀拳", 39 => "文殊出云腿", 46 => "伏虎气功", _ => "罗汉拳" };
+        string name = skillId switch { 36 => "迦叶腿", 38 => "韦陀拳", 41 => "大须弥掌", 39 => "文殊出云腿", 46 => "伏虎气功", _ => "罗汉拳" };
         bool offered = state?.OfferedSkillId == skillId || !secondary && state?.OfferedSkillId is null;
         bool canLearn = ready && !learned && offered && state is { CanLearn: true, LearningToken.Length: > 0 };
         bool canSupply = ready && !secondary && learned && state is { CanSupply: true, LearningToken.Length: > 0 };
@@ -63,6 +63,7 @@ public partial class GameUi
             text += state?.Combat is { } current ? $"\n练习资源 Gas：{current.Gas}/{current.MaxGas}（服务器记录）" : "\n练习资源 Gas：未同步";
             text += fuhu ? "\n伏虎气功消耗实际MP8，不消耗练习Gas。命中粒子形状尚未恢复；原动作与真实受击反馈可用。" : secondary ? "\n本招与罗汉拳共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
         }
+        if (skillId == 41) text += "\nNEW有限大须弥练习：韦陀拳经服务器正常结算后4秒内可提交一次；消耗服务器Gas2。原232限制脚本尚未恢复。动作/音以195确认启动，Go形状尚未恢复。";
         if (skillId == 38) text += "\nNEW有限韦陀练习：消耗服务器Gas2；原38与Next182逐帧结算，不预设实际命中次数。";
         if (skillId == 39) text += "\nNEW有限区域练习：消耗服务器Gas2；实际命中逐条确认，不预设命中次数。";
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);

@@ -29,6 +29,7 @@ public partial class BusinessMain
     private bool _mobileCombatFuhuEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatWeituoEnabled;
+    private bool _mobileCombatDaxumiEnabled;
     private bool _mobileIronSpearEnabled;
     private bool _mobileCombatMedicineEnabled;
     private bool _mobileCombatHpMedicineEnabled;
@@ -141,6 +142,7 @@ public partial class BusinessMain
             if (_mobileCombatFuhuEnabled) GD.Print("NEW Fuhu practice requested: real learned46 and MP85 gate the original third HUD slot. Original animation is supported; Hit Sprite19 remains unresolved.");
             _mobileIronSpearEnabled = MobileIronSpearLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileStarter261Enabled, _mobileCombatPracticeEnabled);
             _mobileCombatWeituoEnabled = MobileCombatWeituoLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileCombatDaxumiEnabled = MobileCombatDaxumiLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatWeituoEnabled);
             _mobileCombatWenshuEnabled = MobileCombatWenshuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatWenshuEnabled) GD.Print("NEW Wenshu practice requested: saved39 gates the original fourth HUD slot; each actual authorized hit owns its own source effect.");
             _mobileCombatMedicineEnabled = MobileCombatMedicineLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);

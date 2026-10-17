@@ -18,6 +18,7 @@ public sealed partial class BusinessServer
     private void RetireMobilePractice(Peer peer)
     {
         foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())CancelMobileRetaliation(pending.Key,pending.Value);
+        _mobileDaxumiWindows.Remove(peer.Id);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
     }
@@ -48,9 +49,9 @@ public sealed partial class BusinessServer
         try
         {
             var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
-            int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,11046 when peer.CombatFuhuAccepted=>46,11073 when peer.CombatWenshuAccepted=>39,11072 when peer.CombatWeituoAccepted=>38,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
+            int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,11046 when peer.CombatFuhuAccepted=>46,11073 when peer.CombatWenshuAccepted=>39,11072 when peer.CombatWeituoAccepted=>38,11075 when peer.CombatDaxumiAccepted=>41,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
             if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
-            var entry=PracticeTarget(peer,(rootSkill==38?WeituoSource.Row(38,1):PlayableSkillRegistry.Row(rootSkill,1)).UseRange/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
+            var entry=PracticeTarget(peer,(rootSkill==41?DaxumiSource.Row(41,1).UseRange:rootSkill==38?WeituoSource.Row(38,1).UseRange:PlayableSkillRegistry.Row(rootSkill,1).UseRange)/32d,request.Target.Uid);var scope=peer.MobileWorld!;uint id=scope.Character;
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
                 !MobileWanderReportedTarget(peer,entry,rootSkill,request.TargetPosition)||
