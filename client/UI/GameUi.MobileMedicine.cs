@@ -4,6 +4,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
+    private readonly MobileMedicineFeedback _mobileMedicineFeedback = new();
     private object? _mobileMedicineBagOwner, _mobileMedicineBagHero;
     private MobileMedicineSnapshot? _mobileMedicineBagSnapshot;
     private Func<MobileMedicineItem, long, bool>? _mobileMedicineUse;
@@ -21,6 +22,7 @@ public partial class GameUi
     internal void ObserveMobileMedicineBag(object owner, object hero, MobileMedicineSnapshot snapshot, bool canUse,
         long? mp, long? maxMp, Func<bool> refresh, Func<MobileMedicineItem, long, bool> use, bool canUseHp=false, long? hp=null, long? maxHp=null)
     {
+        ObserveMobileMedicineFeedback(owner, hero, snapshot);
         bool ownerChanged = !ReferenceEquals(owner, _mobileMedicineBagOwner) || !ReferenceEquals(hero, _mobileMedicineBagHero);
         bool inventoryChanged = ownerChanged || !ReferenceEquals(snapshot.Item, _mobileMedicineBagSnapshot?.Item) || !ReferenceEquals(snapshot.HpItem, _mobileMedicineBagSnapshot?.HpItem);
         bool tipChanged = inventoryChanged || !ReferenceEquals(snapshot.Value, _mobileMedicineBagSnapshot?.Value) ||
@@ -36,8 +38,14 @@ public partial class GameUi
             old.SourceInstanceId == current.SourceInstanceId && old.SourceGeneration == current.SourceGeneration)
             OpenMobileMedicineTip(current);
     }
+    private void ObserveMobileMedicineFeedback(object owner, object hero, MobileMedicineSnapshot snapshot)
+    {
+        if (_mobileMedicineFeedback.Observe(owner, hero, snapshot) is { } feedback)
+            SetAdventureNotice(feedback, prominent: true);
+    }
     internal void ResetMobileMedicineBag()
     {
+        _mobileMedicineFeedback.Reset();
         bool redraw = MobileEquipmentOpen && (_mobileMedicineBagSnapshot?.Item is not null || _mobileMedicineBagSnapshot?.HpItem is not null);
         CloseMobileMedicineTip(); _mobileMedicineBagOwner = _mobileMedicineBagHero = null;
         _mobileMedicineBagSnapshot = null; _mobileMedicineUse = null; _mobileMedicineRefresh = null; _mobileMedicineCanUse = false;

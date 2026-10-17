@@ -42,9 +42,7 @@ public partial class GameUi
         _mobileHpMedicineShortcutSnapshot = shortcut; _mobileHpMedicineShortcutMedicine = medicine;
         _mobileHpMedicineShortcutCanBind = canBind; _mobileHpMedicineShortcutSet = set; _mobileHpMedicineShortcutUse = use;
         bool bound = shortcut.Slots.Count == 33 && shortcut.Slots[31] == 34501;
-        bool busy = shortcut.UseIntentPending || medicine.UsePending || medicine.State == MobileMedicineLoadState.Loading;
-        _mobileHpMedicineShortcutCanPress = bound && shortcut.State == MobileMedicineShortcutLoadState.Ready && !busy &&
-            medicine.HpItem is { Storage: 1, Slot: 7, Count: > 0 };
+        _mobileHpMedicineShortcutCanPress = MobileMedicineFeedback.CanPress(shortcut, medicine, true);
         if (bound && _mobileHpMedicineShortcutHud is null) BuildMobileHpMedicineShortcutHud(owner, hero, scope);
         if (_mobileHpMedicineShortcutHud is { } hud && _mobileHpMedicineShortcutSlot is { } slot)
         {
@@ -69,6 +67,7 @@ public partial class GameUi
     {
         if (shortcut.UseIntentPending) return "正在查询服务器并等待单次用药；请勿重复点击。";
         if (medicine.UsePending) return "已提交使用，等待真实库存与HP结果。" + (medicine.Error.Length > 0 ? "\n" + medicine.Error : "");
+        if (medicine.State == MobileMedicineLoadState.Error) return MobileMedicineFeedback.FailureText(medicine.Error);
         if (shortcut.Error.Length > 0) return "快捷操作：" + shortcut.Error;
         if (shortcut.State == MobileMedicineShortcutLoadState.Loading) return "正在等待服务器保存快捷配置。";
         if (shortcut.State != MobileMedicineShortcutLoadState.Ready) return "快捷配置尚未同步；重开背包可重新查询。";
