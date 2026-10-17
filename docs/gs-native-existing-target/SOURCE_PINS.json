@@ -1,0 +1,183 @@
+{
+  "published_base": "5d55f99214e577226ef9cdf5eb625dc7cb0a6990",
+  "required_region_final_manifest_sha256": "28e50bf71b66dd59e41e99e1605adc9a7d0cdea596b7a9292b789cf257aa038d",
+  "required_region_freeze_manifest_sha256": "e79cf8b86e6e98f7985cdf28877abd6714bbd8c7de8695d529d9fab4ea78fa86",
+  "region_published_commit": "5d55f99214e577226ef9cdf5eb625dc7cb0a6990",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "entry": "0xe09052",
+      "fde_end": "0xe09b42",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "entry": "0xe0b0fa",
+      "fde_end": "0xe0b1e7",
+      "bytes": 237,
+      "sha256": "aac244305535991cb8e4cb97e7505c8d16ba875e3dd3aa5b09ae5ca65d1c9f16"
+    },
+    {
+      "entry": "0x64140a",
+      "fde_end": "0x6415ee",
+      "bytes": 484,
+      "sha256": "427235202ca60a0e9e8c1f11f1564d416ae105393c8aaa46c684fa987e4dfd8d"
+    },
+    {
+      "entry": "0x6418f8",
+      "fde_end": "0x6419fb",
+      "bytes": 259,
+      "sha256": "f6a789e650a743e4f5ac26a11c82e6c09309dff94c36f9e09e313e1d811e6fbb"
+    },
+    {
+      "entry": "0x4d4906",
+      "fde_end": "0x4d492a",
+      "bytes": 36,
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "entry": "0x4d492a",
+      "fde_end": "0x4d4971",
+      "bytes": 71,
+      "sha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250"
+    },
+    {
+      "entry": "0x4d48e2",
+      "fde_end": "0x4d4906",
+      "bytes": 36,
+      "sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca"
+    },
+    {
+      "entry": "0x5d0c1a",
+      "fde_end": "0x5d0d24",
+      "bytes": 266,
+      "sha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939"
+    },
+    {
+      "entry": "0x4b9eee",
+      "fde_end": "0x4b9f07",
+      "bytes": 25,
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "entry": "0x4b9eca",
+      "fde_end": "0x4b9edb",
+      "bytes": 17,
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "entry": "0x6cf0d2",
+      "fde_end": "0x6cf16b",
+      "bytes": 153,
+      "sha256": "c7849ff062a210c117506e1b7ebce1cc7f77c6376d84b0d07f9c48bafc93601a"
+    },
+    {
+      "entry": "0x6d85ac",
+      "fde_end": "0x6d85c7",
+      "bytes": 27,
+      "sha256": "06406dad3570472dc2a1c64aa7a2c2ae1d926cdb918ec0e21bfa261ac70a69fe"
+    }
+  ],
+  "dispatch": "e09165:A0 tokenc1, A8adjustor0 -> actualvirtualc0 e0b0fa, call at e091dd. Actual held registry image still validates descriptor; no caller token or callback.",
+  "lookup": {
+    "source": "e0b119 EFC nonzero; e0b14f calls64140a with currentworld74,region7c,UID EFC",
+    "order": "641482 normal region+8 first;6414be kind4 region+38 ifnotfound; then8 neighbor indexes+128, normal thenkind4 for each valid neighbor",
+    "chain": "641915 First;641935 node+18;64194b sameNPCpool4bb42e;64195b currentUID08 via4b9eca;64197e Next;returns first matching index",
+    "relookup": [
+      "e0b16d sameNPCpool lookup",
+      "e09202 sameNPCpool lookup"
+    ],
+    "not_used": "Cached NPC F00 is not a lookup input."
+  },
+  "validity": {
+    "target": "e0b189 action140=5; e0b19e action140=6; e0b1b3 flags1448&80000; e0b1c3 status5d0c1a",
+    "status": "5d0c43 ownerE8 resolves sameNPCpool; matchingUIDEC recurses5d0c84 (unsupported here). Otherwise action5/6=>0, attrC1&2 or(C1&c000)==4000=>1, else attrC2&1. Read actual current root only.",
+    "common": "e09216 sourceD6 > targetattrC0 or sourceD6>targetD6 or source138&200 or source1448&4000; then source5d0c1a mustfalse; source4000 bypass otherwise timeoutinput.",
+    "unknown": "e092c7 original global126f88*18 with int32 arithmetic; no typed runtime producer installed in this batch, never replace with126f94. Separate static INI/load-path finding is reserved for next batch. Movement/attack/command3 beyond this scope."
+  },
+  "clear": {
+    "branch": "resolver returns0 or original existing-target eligibility false ->e09319->e09661",
+    "ordered_writes": [
+      "e09665:EFC=0",
+      "e09673:F00=0",
+      "e09681:F24=1",
+      "e0968f:F5C=0"
+    ],
+    "return": "e09699->e09b32 returns1; caller58b432 writes timer stamp",
+    "ownership": "EFC committed through actual WalkState; unchanged actual source root/FIFO; no command enqueue."
+  },
+  "retirement": "NEW private pair operation calls original actual F0 unlink/count-- (6cf0d2) before existing canonical registry.Retire; no original full logout protocol claimed. Kind4 list is actual empty bounded source list, not a Host collection. Proactive source-only domain after retirement remains unsupported.",
+  "validation": {
+    "date_utc": "2026-10-17",
+    "new_checks": 8,
+    "regression_checks": 12,
+    "first_build_exit_codes": [
+      0,
+      0
+    ],
+    "first_run_exit_codes": [
+      0,
+      0
+    ],
+    "build_warnings": [
+      0,
+      0
+    ],
+    "build_errors": [
+      0,
+      0
+    ],
+    "build_seconds": [
+      80.03,
+      9.68
+    ],
+    "input_count": 419,
+    "staged_inputs_sha256": "a459887484548c8eecf08c8ce3b7d148a133d29b09ba3a5a86b68d81a10d836d",
+    "prebuild_fixture_repairs": [
+      {
+        "path": "tests/GsNativeExistingTarget/Program.cs",
+        "before_sha256": "fac0e831da69236cc3eb9327b54ad1f7d8f6196980e680afcc19646bc01dd509",
+        "after_sha256": "558735816fff0b16bb13c77f4706d4f2cdbba39535354811e9f6b4a3cf893eaf",
+        "bytes": 4287,
+        "scope": "Before first build only: two real lifetimes preserve unsupported NPC permanent latch; no production changes."
+      }
+    ],
+    "source_repairs_after_first_build": 0,
+    "fixture_repairs_after_first_build": 0,
+    "logs": [
+      {
+        "path": "active-ai-existing-target/validation/new-build-first.log",
+        "sha256": "e3c3c2c53c667a3e44672fa7ad1b7922d5dab05caffdffea06cad2eafdc98ae7",
+        "bytes": 18373,
+        "natural_exit_code": 0,
+        "exit_receipt_path": "active-ai-existing-target/validation/new-build-first.exit",
+        "exit_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "active-ai-existing-target/validation/new-run-first.log",
+        "sha256": "5ed2246e8a2c4ab107d163a7bbeacabf495d4ccefd346e194d5f83b693b580d0",
+        "bytes": 870,
+        "natural_exit_code": 0,
+        "exit_receipt_path": "active-ai-existing-target/validation/new-run-first.exit",
+        "exit_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "active-ai-existing-target/validation/region-build-first.log",
+        "sha256": "f4391afefd6da062af827613b0a676af72d31a72fa2a0631f0235366932fb2ce",
+        "bytes": 10460,
+        "natural_exit_code": 0,
+        "exit_receipt_path": "active-ai-existing-target/validation/region-build-first.exit",
+        "exit_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "active-ai-existing-target/validation/region-run-first.log",
+        "sha256": "b7effc7646c5c704e9f792fd594a32c5a9a4d0bb232a4b71f9a542f73a537d72",
+        "bytes": 1249,
+        "natural_exit_code": 0,
+        "exit_receipt_path": "active-ai-existing-target/validation/region-run-first.exit",
+        "exit_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ]
+  }
+}

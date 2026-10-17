@@ -48,6 +48,9 @@ public sealed partial class FiniteWalkAuthority
     private sealed class HeldAiContext(FiniteWalkAuthority a,Action<uint,string,int,ulong?> mark):IAiCommonPrefixContext
     {
         public AiCommonPrefixState ReadState()=>a.heldRoot!.NewReadHeldAiCommonState(a.owner);
+        public AiCommonPrefixResult ContinueExisting(AiResolvedMember member,AiCommonPrefixGlobals globals)
+            =>a.nativeTable5Pair is{} pair?pair.ContinueExisting(a,member,globals,ApplyWrites):
+                new(false,0xe091dd,"No actual held region existing-target resolver is bound.",Array.Empty<AiCommonFieldWrite>(),member);
         public AiCommonPrefixResult ContinueProactive(AiResolvedMember member,AiCommonPrefixGlobals globals)
             =>a.nativeTable5Pair is{} pair?pair.ContinueProactive(a,member,globals,ApplyWrites):
                 new(false,0xe09991,"No actual owned native region/pool producer is bound.",Array.Empty<AiCommonFieldWrite>(),member);
@@ -63,7 +66,7 @@ public sealed partial class FiniteWalkAuthority
             // bytes that the actual current bridge would immediately shadow.
             foreach(var w in writes)
             {
-                if(w is { Pc:0xe09102,NpcOffset:0xefc,Bits:0 } || w is { Pc:0xe09a95,NpcOffset:0xefc })a.state.Data=a.state.Data with {FieldEFC=Known<int>.Of(unchecked((int)w.Bits))};
+                if(w is { Pc:0xe09102,NpcOffset:0xefc,Bits:0 } || w is { Pc:0xe09a95,NpcOffset:0xefc } || w is { Pc:0xe09665,NpcOffset:0xefc,Bits:0 })a.state.Data=a.state.Data with {FieldEFC=Known<int>.Of(unchecked((int)w.Bits))};
                 else a.heldRoot!.NewWriteHeldCommonPrefixField(a.owner,w);
                 mark(w.Pc,"Write",w.NpcOffset,w.Bits);
             }

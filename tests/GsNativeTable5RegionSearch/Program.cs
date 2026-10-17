@@ -34,8 +34,8 @@ Check(acquired.CurrentViewEFC==acquired.HeldViewEFC&&acquired.HeldViewEFC==acqui
 Check(acquired.AiStamp==10&&first.Prefix!.PrefixTrace.Any(x=>x.PC==0xe09a95)&&first.Prefix.PrefixTrace.Any(x=>x.PC==0x58b432),
  "real accepted heartbeat dispatch returns from common loop and writes actual AI timer stamp");
 var next=pair.Continue(AcceptedCoreFrame.From(new(true,20),0));var stopped=pair.Inspect();
-Check(next.BoundaryPc==0xe091dd&&stopped.TargetEFC==acquired.PlayerUid&&stopped.AiStamp==10&&sourceRoot.NewReadAppliedTable5Capability()==template,
- "next existing-target member explicitly stops before unknown execution or command3");
+Check(next.BoundaryPc==0xe092c7&&stopped.TargetEFC==acquired.PlayerUid&&stopped.AiStamp==10&&sourceRoot.NewReadAppliedTable5Capability()==template,
+ "next actual existing-target resolver stops at unknown original126f88 config before execution or command3");
 Check(pair.RequestRegionMigration(1).BoundaryPc==0x6dd0de&&pair.RequestRegionMigration(-2).BoundaryPc==0x6dd0de&&pair.Inspect().ChainCount==2,
  "cross-region and temporary-world migration remain explicit unsupported without unlinking");
 pair.Dispose();pair.Dispose();var release=pair.InspectRelease();

@@ -24,7 +24,7 @@ public sealed partial class NewMobileRuntimeRegistry
         NewMobileAdmissionInput playerInput,NewSourceTable5TemplateCapability template,uint npcUid,int npcNativeX,int npcNativeY)
         =>new(navigation,playerInput,template,npcUid,npcNativeX,npcNativeY);
 
-    public sealed class NativeTable5PairWorld : IDisposable
+    public sealed partial class NativeTable5PairWorld : IDisposable
     {
         private readonly SharedPlayerPool pool;
         private readonly NewMobileRuntimeRegistry registry;
@@ -63,6 +63,7 @@ public sealed partial class NewMobileRuntimeRegistry
                 {
                     playerHandle=registry.PrepareCore(input,null,null,new(100,100,100,100,100,100),0,sourceKind5:true,sourceNativePair:true);
                     var e=registry.Resolve(playerHandle,false);playerRoot=e.Root;playerAuthority=e.Authority;playerFifo=e.FifoIdentityToken;
+                    if(uid==playerRoot.CurrentIdentityAt08)throw new InvalidOperationException("NEW bounded pair requires distinct actual source UIDs.");
                     source=madeSource=NewOrdinaryNpcRuntime.NewCreateNativePair(template,ai,uid,this,registry,x,y);
                     (sourceRoot,sourceAuthority)=source.NewOwnedNativePair(this);sourceFifo=source.Inspect().FifoLifetime;
                     lock(sourceAuthority.NewSourceRegionGate)lock(playerAuthority.NewSourceRegionGate)
@@ -90,10 +91,17 @@ public sealed partial class NewMobileRuntimeRegistry
                 throw;
             }
         }
-        private void Live()
+        private void Live(bool requirePlayer=true)
         {
             ObjectDisposedException.ThrowIf(disposed,this);
             if(!Monitor.IsEntered(registry.gate))throw new InvalidOperationException("Native pair owner gate required.");
+            if(playerRetired)
+            {
+                if(requirePlayer)throw new InvalidOperationException("The unpublished source Player has retired.");
+                if(registry.playerPoolState!.AvatarNpcs.Resolve(retiredPlayerIndex) is not null||playerNode.ManagedOwner is not null||chain.ManagedCount!=1||
+                    !ReferenceEquals(source.NewOwnedNativePair(this).Root,sourceRoot))throw new InvalidOperationException("Retired source Player or remaining NPC membership changed.");
+                ExactPool(sourceRoot);return;
+            }
             var e=registry.Resolve(playerHandle,false);
             if(e.Published||!e.SourceKind5||!ReferenceEquals(e.Root,playerRoot)||!e.Root.NewHasSourceKind5Player(e.Player)||
                 e.Player.Read(8,4)!=playerRoot.CurrentIdentityAt08||e.Player.Read(0x178,4)!=(uint)playerRoot.CurrentIndexAt0c||e.Player.Read(0x180,8)!=e.Topology||
@@ -105,7 +113,7 @@ public sealed partial class NewMobileRuntimeRegistry
             if(!ReferenceEquals(registry.playerPoolState!.AvatarNpcs.Resolve(root.CurrentIndexAt0c),root)||
                 registry.playerPoolState.AvatarNpcs.Resolve(0) is not null)throw new InvalidOperationException("Original list-node index must resolve the same actual owned NPC pool root.");
         }
-        private void SyncLinks(){sourceAuthority.NewSyncSourceNode();playerAuthority.NewSyncSourceNode();}
+        private void SyncLinks(){sourceAuthority.NewSyncSourceNode();if(!playerRetired)playerAuthority.NewSyncSourceNode();}
         private void Append(Recovered_NpcFreshConstruction root,Recovered_KNode node,FiniteWalkAuthority authority)
         {
             ExactPool(root);
@@ -121,11 +129,12 @@ public sealed partial class NewMobileRuntimeRegistry
             node.Recovered_UnlinkAt4f2344();authority.NewChangeSourceNodeCount(false);SyncLinks();
         }
         public FiniteHeartbeatResult Continue(AcceptedCoreFrame frame)
-        {lock(registry.gate){Live();return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
+        {lock(registry.gate){Live(false);return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
         internal AiCommonPrefixResult ContinueProactive(FiniteWalkAuthority caller,AiResolvedMember member,AiCommonPrefixGlobals globals,Action<IReadOnlyList<AiCommonFieldWrite>> apply)
         {
-            Live();
+            Live(false);
             AiCommonPrefixResult Stop(uint pc,string why)=>new(false,pc,why,Array.Empty<AiCommonFieldWrite>(),member);
+            if(playerRetired)return Stop(0xe09991,"Proactive search after Player retirement is outside this bounded pair producer.");
             if(!ReferenceEquals(caller,sourceAuthority)||member.ObjectOffset!=0x50||member.EncodedToken!=0x79||member.ThisAdjustment!=0||member.EntryPc!=0xe0a656)
                 return Stop(0xe09991,"Exact actual registry member50 dispatch required.");
             lock(playerAuthority.NewSourceRegionGate)
@@ -214,11 +223,11 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             lock(registry.gate)
             {
-                if(disposed)return;Live();
+                if(disposed)return;Live(false);
                 lock(sourceAuthority.NewSourceRegionGate)lock(playerAuthority.NewSourceRegionGate)
                 {
                     //6cf0d2: exact pool still resolves each root while unlink/count-- occurs.
-                    Remove(playerRoot,playerNode,playerAuthority);Remove(sourceRoot,sourceNode,sourceAuthority);
+                    if(!playerRetired)Remove(playerRoot,playerNode,playerAuthority);Remove(sourceRoot,sourceNode,sourceAuthority);
                     release=new(true,playerNode.ManagedOwner is null&&sourceNode.ManagedOwner is null,chain.ManagedCount,false,false);
                 }
                 source.Dispose();registry.Dispose();pool.Dispose();ai.ReleaseSlot3At5546B6();disposed=true;

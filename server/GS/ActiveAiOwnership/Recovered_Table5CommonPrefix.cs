@@ -11,6 +11,8 @@ internal interface IAiCommonPrefixContext
     AiCommonPrefixState ReadState();
     AiBindingResult RestoreBaseline();
     void ApplyWrites(IReadOnlyList<AiCommonFieldWrite> writes);
+    AiCommonPrefixResult ContinueExisting(AiResolvedMember member,AiCommonPrefixGlobals globals) =>
+        new(false,0xe091dd,"No actual held region existing-target resolver is bound.",Array.Empty<AiCommonFieldWrite>(),member);
     AiCommonPrefixResult ContinueProactive(AiResolvedMember member,AiCommonPrefixGlobals globals) =>
         new(false,0xe09991,"No actual owned native region/pool producer is bound.",Array.Empty<AiCommonFieldWrite>(),member);
 }
@@ -71,7 +73,7 @@ internal static class Recovered_Table5CommonPrefix
                 if (Token(0xa0) == 0) return Stop(0xe09319, "Null existing-target resolver reaches unimplemented target validation.");
                 var member = Resolve(0xa0);
                 if (member is null) return Stop(0xe091dd, "Unsupported existing-target token/adjustor; no fabricated dispatch.");
-                return Stop(0xe091dd, "Original existing-target member call is reached; e0b0fa body remains unsupported.", member);
+                return context.ContinueExisting(member,globals);
             }
             if (!s.ObjectIndexF08.IsKnown) return Stop(0xe096a2, "Unknown NPC+f08 object index.");
             if (s.ObjectIndexF08.Value > 0)
