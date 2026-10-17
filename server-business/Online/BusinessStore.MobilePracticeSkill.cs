@@ -7,16 +7,22 @@ namespace Jianxia2.BusinessHost;
 
 internal sealed record MobilePracticeTargetStamp([property:JsonRequired] string SessionEpoch,[property:JsonRequired] uint TargetUid,[property:JsonRequired] long CreationGeneration,[property:JsonRequired] long Revision,[property:JsonRequired] int Hp,[property:JsonRequired] int MaxHp,[property:JsonRequired] int TargetLevel);
 internal sealed record MobilePracticeLearnReceipt([property:JsonRequired] string OperationId,[property:JsonRequired] long LearnedMs,[property:JsonRequired] int CharacterGeneration,[property:JsonRequired] int ActualLevel,[property:JsonRequired] int SkillId,[property:JsonRequired] int SkillLevel,[property:JsonRequired] string SourceSha256,[property:JsonRequired] string ProfileSha256,[property:JsonRequired] uint ProbabilitySeed,[property:JsonRequired] uint ByteSeed);
-internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int StageSkill,[property:JsonRequired] long ResolvedMs,[property:JsonRequired] MobilePracticeTargetStamp TargetBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int Damage,[property:JsonRequired] LuohanImpactTrace Trace,[property:JsonRequired] LuohanSubTrace? Sub);
+internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int StageSkill,[property:JsonRequired] long ResolvedMs,[property:JsonRequired] MobilePracticeTargetStamp TargetBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int Damage,[property:JsonRequired] LuohanImpactTrace Trace,[property:JsonRequired] LuohanSubTrace? Sub)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public DaxumiImpactTrace? Daxumi {get;init;}
+}
 internal sealed record MobilePracticeRootReceipt([property:JsonRequired] long Sequence,[property:JsonRequired] string OperationId,[property:JsonRequired] long AcceptedMs,[property:JsonRequired] MobilePracticeTargetStamp Target,[property:JsonRequired] int GasBefore,[property:JsonRequired] int GasAfter,[property:JsonRequired] int GasCost,[property:JsonRequired] long CooldownUntilMs,[property:JsonRequired] int NextStage,[property:JsonRequired] string Status,[property:JsonRequired] IReadOnlyList<MobilePracticeImpactReceipt> Impacts)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? RootSkill {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? DaxumiSourceSequence {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeManaReceipt? Mana {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LuohanSubTrace? RootSub {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileWenshuLedger? MissileLedger {get;init;}
 }
 internal sealed record StoredMobilePracticeSkill
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeDaxumiLearningReceipt? DaxumiLearning {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? DaxumiSelectionSeed {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeSecondLearningReceipt? SecondLearning {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeFuhuLearningReceipt? FuhuLearning {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeWenshuLearningReceipt? WenshuLearning {get;init;}
@@ -74,26 +80,28 @@ internal static partial class MobilePracticeSkillPolicy
     }
     private static void ValidateSkill(OnlineState s,uint id,StoredMobileMetric m,StoredMobilePracticeSkill v,int lessonDepth=0)
     {
-            if(lessonDepth>4)throw new InvalidDataException("mobile_practice_lesson_depth");
+            if(lessonDepth>5)throw new InvalidDataException("mobile_practice_lesson_depth");
             RequireOwner(s,id,checked((int)m.CharacterGeneration));
             var l=v.Learning;
             if(v.Policy!=Id||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
                 l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
                 l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||
-                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null?10:32)||
+                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null&&v.DaxumiLearning is null?10:32)||
                 v.Supplies is {Count:<1 or >31})
                 throw new InvalidDataException("mobile_practice_learning_receipt");
             ValidateSecondLearning(s,id,m,v,lessonDepth);
             ValidateFuhuLearning(s,id,m,v,lessonDepth);
             ValidateWenshuLearning(s,id,m,v,lessonDepth);
             ValidateWeituoLearning(s,id,m,v,lessonDepth);
+            ValidateDaxumiLearning(s,id,m,v,lessonDepth);
             uint probability=l.ProbabilitySeed,bytes=l.ByteSeed;int gas=10;long priorTime=l.LearnedMs,sequence=0,cooldown=0;
             var operations=new HashSet<string>{l.OperationId};
             if(v.SecondLearning is {} second&&!operations.Add(second.OperationId))throw new InvalidDataException("mobile_practice_second_operation");
             if(v.FuhuLearning is {} fuhu&&!operations.Add(fuhu.OperationId))throw new InvalidDataException("mobile_practice_fuhu_operation");
             if(v.WenshuLearning is {} wenshu&&!operations.Add(wenshu.OperationId))throw new InvalidDataException("mobile_practice_wenshu_operation");
             if(v.WeituoLearning is {} weituo&&!operations.Add(weituo.OperationId))throw new InvalidDataException("mobile_practice_weituo_operation");
-            uint selection=v.WenshuLearning?.SelectionSeed??0,weituoSelection=v.WeituoLearning?.SelectionSeed??0;
+            if(v.DaxumiLearning is {} daxumi&&!operations.Add(daxumi.OperationId))throw new InvalidDataException("mobile_practice_daxumi_operation");
+            uint selection=v.WenshuLearning?.SelectionSeed??0,weituoSelection=v.WeituoLearning?.SelectionSeed??0,daxumiSelection=v.DaxumiLearning?.SelectionSeed??0;
             int supplyIndex=0;
             void ConsumeSupplies(long afterSequence)
             {
@@ -116,6 +124,7 @@ internal static partial class MobilePracticeSkillPolicy
             foreach(var c in v.Casts)
             {
                 ConsumeSupplies(sequence);
+                if(c is not null)ValidateDaxumiChain(v,c);
                 if(c is not null&&MobilePracticeMissileSource.IsMissileRoot(RootSkill(c)))
                 {
                     if(c.Sequence!=++sequence||!ValidOperation(c.OperationId)||!operations.Add(c.OperationId)||
@@ -125,9 +134,9 @@ internal static partial class MobilePracticeSkillPolicy
                         c.Status=="pending"&&sequence!=v.Casts.Count)throw new InvalidDataException("wenshu_root_receipt");
                     RequireTarget(c.Target);
                     int missileRoot=RootSkill(c);
-                    var replay=ReplayWenshu(c,probability,bytes,missileRoot==38?weituoSelection:selection,m.Revision);
+                    var replay=ReplayWenshu(c,probability,bytes,missileRoot==41?daxumiSelection:missileRoot==38?weituoSelection:selection,m.Revision);
                     probability=replay.Probability;bytes=replay.Bytes;
-                    if(missileRoot==38)weituoSelection=replay.Selection;else selection=replay.Selection;
+                    if(missileRoot==41)daxumiSelection=replay.Selection;else if(missileRoot==38)weituoSelection=replay.Selection;else selection=replay.Selection;
                     priorTime=replay.LastMs;
                     gas=c.GasAfter;cooldown=c.CooldownUntilMs;continue;
                 }
@@ -156,7 +165,7 @@ internal static partial class MobilePracticeSkillPolicy
                     int skill=sub?.SelectedSkill??rootSkill;
                     var trace=skill==46?FuhuSource.Resolve(Profile,hp,probability):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),Profile,hp,probability);
                     int after=trace.Damage?.HpAfter??hp,damage=trace.Damage?.Damage??0;
-                    if(impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
+                    if(impact.Daxumi is not null||impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
                         throw new InvalidDataException("mobile_practice_impact_arithmetic");
                     probability=trace.SeedAfter;if(sub is not null)bytes=sub.SeedAfter;
                     hp=after;revision=impact.TargetBefore.Revision;priorTime=impact.ResolvedMs;
@@ -165,7 +174,7 @@ internal static partial class MobilePracticeSkillPolicy
                 gas=c.GasAfter;priorTime=Math.Max(priorTime,c.AcceptedMs);cooldown=c.CooldownUntilMs;
             }
             ConsumeSupplies(sequence);
-            if(supplyIndex!=(v.Supplies?.Count??0)||v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes||v.WenshuLearning is not null&&v.SelectionSeed!=selection||v.WeituoLearning is not null&&v.WeituoSelectionSeed!=weituoSelection)
+            if(supplyIndex!=(v.Supplies?.Count??0)||v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes||v.WenshuLearning is not null&&v.SelectionSeed!=selection||v.WeituoLearning is not null&&v.WeituoSelectionSeed!=weituoSelection||v.DaxumiLearning is not null&&v.DaxumiSelectionSeed!=daxumiSelection)
                 throw new InvalidDataException("mobile_practice_resource_balance");
     }
 }
@@ -212,32 +221,33 @@ internal sealed partial class BusinessStore
         return receipt;
     }
     internal MobilePracticeRootReceipt StageMobilePracticeRoot(OnlineState next,uint id,int generation,string operationId,
-        long now,MobilePracticeTargetStamp target,int rootSkill=35)
+        long now,MobilePracticeTargetStamp target,int rootSkill=35,long? daxumiSourceSequence=null)
     {
         var m=RequireMobilePracticeProposal(next,id,generation,now);
         var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
         if(!MobilePracticeSkillPolicy.OwnsRoot(v,rootSkill))throw new InvalidOperationException("mobile_practice_root_unlearned");
-        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||operationId==v.SecondLearning?.OperationId||operationId==v.FuhuLearning?.OperationId||operationId==v.WenshuLearning?.OperationId||operationId==v.WeituoLearning?.OperationId||
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||operationId==v.SecondLearning?.OperationId||operationId==v.FuhuLearning?.OperationId||operationId==v.WenshuLearning?.OperationId||operationId==v.WeituoLearning?.OperationId||operationId==v.DaxumiLearning?.OperationId||
             v.Supplies?.Any(r=>r.OperationId==operationId)==true)
             throw new InvalidDataException("mobile_practice_operation");
         if(v.Casts.FirstOrDefault(c=>c.OperationId==operationId) is {} prior)
         {
-            if(MobilePracticeSkillPolicy.RootSkill(prior)!=rootSkill||prior.Target.SessionEpoch!=target.SessionEpoch||prior.Target.TargetUid!=target.TargetUid||prior.Target.CreationGeneration!=target.CreationGeneration)
+            if(prior.DaxumiSourceSequence!=daxumiSourceSequence||MobilePracticeSkillPolicy.RootSkill(prior)!=rootSkill||prior.Target.SessionEpoch!=target.SessionEpoch||prior.Target.TargetUid!=target.TargetUid||prior.Target.CreationGeneration!=target.CreationGeneration)
                 throw new InvalidOperationException("mobile_practice_replay_conflict");
             return prior;
         }
         var last=v.Casts.LastOrDefault();
         if(last?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
-        if(v.WeituoLearning is {} weituo&&now<weituo.LearnedMs||v.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||now<v.Learning.LearnedMs||v.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||v.SecondLearning is {} second&&now<second.LearnedMs||v.Supplies?.Any(r=>now<r.AcceptedMs)==true||
+        if(v.DaxumiLearning is {} daxumi&&now<daxumi.LearnedMs||v.WeituoLearning is {} weituo&&now<weituo.LearnedMs||v.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||now<v.Learning.LearnedMs||v.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||v.SecondLearning is {} second&&now<second.LearnedMs||v.Supplies?.Any(r=>now<r.AcceptedMs)==true||
             last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)||last.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true))
             throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
         if(MobilePlayerDeathPolicy.IsDead(m))throw new InvalidOperationException("mobile_practice_dead");
         int cost=rootSkill==46?0:MobilePracticeMissileSource.IsMissileRoot(rootSkill)?2:ActiveSkillArithmetic.GasCost(1,0,0,v.Gas);
-        if(v.Casts.Count>=(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null?10:32))throw new InvalidOperationException("mobile_practice_history_capacity");
+        if(v.Casts.Count>=(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null&&v.DaxumiLearning is null?10:32))throw new InvalidOperationException("mobile_practice_history_capacity");
         if(cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
         var root=new MobilePracticeRootReceipt(v.Casts.Count+1L,operationId,now,target,v.Gas,v.Gas-cost,cost,
-            checked(now+MobilePracticeSkillPolicy.CooldownMs(rootSkill)),0,"pending",Array.Empty<MobilePracticeImpactReceipt>()){RootSkill=rootSkill==35?null:rootSkill,MissileLedger=MobilePracticeMissileSource.IsMissileRoot(rootSkill)?new(MobilePracticeMissileSource.LedgerPolicy(rootSkill),Array.Empty<MobileWenshuEvent>()):null};
+            checked(now+MobilePracticeSkillPolicy.CooldownMs(rootSkill)),0,"pending",Array.Empty<MobilePracticeImpactReceipt>()){RootSkill=rootSkill==35?null:rootSkill,DaxumiSourceSequence=daxumiSourceSequence,MissileLedger=MobilePracticeMissileSource.IsMissileRoot(rootSkill)?new(MobilePracticeMissileSource.LedgerPolicy(rootSkill),Array.Empty<MobileWenshuEvent>()):null};
+        MobilePracticeSkillPolicy.ValidateDaxumiChain(v,root);
         if(rootSkill==46)
         {
             if(m.Resources.Mp<8)throw new InvalidOperationException("mobile_practice_mana_insufficient");

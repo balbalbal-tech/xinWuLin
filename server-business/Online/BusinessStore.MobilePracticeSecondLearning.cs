@@ -29,10 +29,10 @@ internal static partial class MobilePracticeSkillPolicy
     internal static string SecondProfileSha256=>AdventureInitialPolicy.Digest(ProfileSha256+":"+JsonSerializer.Serialize(JiayeSource.Clock,BusinessStore.Json));
     internal static string PracticeHash<T>(T value)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(value,BusinessStore.Json));
     internal static int RootSkill(MobilePracticeRootReceipt root)=>root.RootSkill switch
-    {null=>35,36=>36,46=>46,39=>39,38=>38,_=>throw new InvalidDataException("mobile_practice_root_skill")};
-    internal static bool OwnsRoot(StoredMobilePracticeSkill owner,int skill)=>skill==35||skill==36&&owner.SecondLearning is not null||skill==46&&owner.FuhuLearning is not null||skill==39&&owner.WenshuLearning is not null||skill==38&&owner.WeituoLearning is not null;
+    {null=>35,36=>36,46=>46,39=>39,38=>38,41=>41,_=>throw new InvalidDataException("mobile_practice_root_skill")};
+    internal static bool OwnsRoot(StoredMobilePracticeSkill owner,int skill)=>skill==35||skill==36&&owner.SecondLearning is not null||skill==46&&owner.FuhuLearning is not null||skill==39&&owner.WenshuLearning is not null||skill==38&&owner.WeituoLearning is not null||skill==41&&owner.DaxumiLearning is not null;
     internal static int CooldownMs(int rootSkill)=>rootSkill switch
-    {35=>2000,36=>JiayeSource.Clock.CooldownMs,46=>2000,39=>2000,38=>2000,_=>throw new InvalidDataException("mobile_practice_root_skill")};
+    {35=>2000,36=>JiayeSource.Clock.CooldownMs,46=>2000,39=>2000,38=>2000,41=>2000,_=>throw new InvalidDataException("mobile_practice_root_skill")};
     internal static int ImpactDelayMs(MobilePracticeRootReceipt root,int stage)
     {
         if(MobilePracticeMissileSource.IsMissileRoot(RootSkill(root)))throw new InvalidOperationException("missile_uses_source_frames");

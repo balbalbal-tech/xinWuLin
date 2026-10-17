@@ -6,6 +6,7 @@ internal static partial class MobilePracticeSkillPolicy
         if(prefix.SecondLearning is {} second&&(time<second.LearnedMs||operation==second.OperationId||PracticeHash(current.SecondLearning)!=PracticeHash(second))||
            prefix.FuhuLearning is {} fuhu&&(time<fuhu.LearnedMs||operation==fuhu.OperationId||PracticeHash(current.FuhuLearning)!=PracticeHash(fuhu))||
            prefix.WeituoLearning is {} weituo&&(time<weituo.LearnedMs||operation==weituo.OperationId||PracticeHash(current.WeituoLearning)!=PracticeHash(weituo))||
+           prefix.DaxumiLearning is {} daxumi&&(time<daxumi.LearnedMs||operation==daxumi.OperationId||PracticeHash(current.DaxumiLearning)!=PracticeHash(daxumi))||
            prefix.WenshuLearning is {} wenshu&&(time<wenshu.LearnedMs||operation==wenshu.OperationId||PracticeHash(current.WenshuLearning)!=PracticeHash(wenshu)))
             throw new InvalidDataException("mobile_practice_other_lesson_prefix");
     }

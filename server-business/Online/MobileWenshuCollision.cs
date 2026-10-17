@@ -47,8 +47,8 @@ internal static class MobileWenshuCollision
     internal static Result Resolve(IReadOnlyList<MobileWenshuCell> cells,uint seed,bool firstOnly=false,int rootSkill=39)
     {
         ArgumentNullException.ThrowIfNull(cells);
-        if(rootSkill is not(38 or 39)|| (rootSkill==38?cells.Count!=9:cells.Count is not(25 or 49)))throw new InvalidDataException("wenshu_rectangle_size");
-        int width=rootSkill==38?3:cells.Count==25?5:7;int x0=cells[0].X,y0=cells[0].Y;
+        if(rootSkill is not(38 or 39 or 41)|| (rootSkill is 38 or 41?cells.Count!=9:cells.Count is not(25 or 49)))throw new InvalidDataException("wenshu_rectangle_size");
+        int width=rootSkill is 38 or 41?3:cells.Count==25?5:7;int x0=cells[0].X,y0=cells[0].Y;
         var result=new List<Selection>();
         var allIdentities=new HashSet<uint>();
         // Validate the complete receipt before consuming any RNG.

@@ -28,7 +28,7 @@ internal sealed partial class BusinessStore
   var events=ledger.Events.Append(e).ToArray();
   var dispatched=events.Where(x=>x.Kind=="dispatch").ToArray();
   var keys=dispatched.SelectMany(x=>x.Allocations!).Select(x=>x.Key).ToArray();
-  string status=e.Kind=="cancel"?"cancelled":dispatched.Length==2&&keys.All(k=>events.Any(x=>x.Kind=="retire"&&x.Missile==k))?"resolved":"pending";
+  string status=e.Kind=="cancel"?"cancelled":dispatched.Length==MobilePracticeMissileSource.StageCount(MobilePracticeSkillPolicy.RootSkill(root))&&keys.All(k=>events.Any(x=>x.Kind=="retire"&&x.Missile==k))?"resolved":"pending";
   var updated=root with{Status=status,MissileLedger=ledger with{Events=events}};
   PutMobilePractice(next,id,m,MobilePracticeMissileSource.WithSelection(v,MobilePracticeSkillPolicy.RootSkill(root),selection) with{ProbabilitySeed=probability,ByteSeed=bytes,
    Casts=v.Casts.Take(v.Casts.Count-1).Append(updated).ToArray()});return updated;
@@ -39,7 +39,7 @@ internal sealed partial class BusinessStore
   var(m,v,r)=RequireWenshuStage(next,id,generation,sequence,now);
   if(MobilePlayerDeathPolicy.IsDead(m))throw new InvalidOperationException("wenshu_caster_dead");
   int rootSkill=MobilePracticeSkillPolicy.RootSkill(r);
-  var sub=stageOrdinal==1?MobilePracticeMissileSource.SelectNext(rootSkill,v.ByteSeed):null;
+  var sub=MobilePracticeMissileSource.DispatchSub(rootSkill,stageOrdinal,v.ByteSeed);
   var e=WenshuEvent(m,r,"dispatch",now,frame) with{StageOrdinal=stageOrdinal,StageSkill=MobilePracticeMissileSource.StageSkill(rootSkill,stageOrdinal),
    Origin=origin,DispatchTarget=dispatchTarget,Allocations=allocations.ToArray(),DispatchSub=sub};
   return PutWenshuEvent(next,id,m,v,r,e,v.ProbabilitySeed,sub?.SeedAfter??v.ByteSeed,MobilePracticeMissileSource.Selection(v,MobilePracticeSkillPolicy.RootSkill(r)));

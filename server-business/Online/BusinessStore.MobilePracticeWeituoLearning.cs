@@ -34,7 +34,7 @@ internal static partial class MobilePracticeSkillPolicy
             current.Casts.Count<prefix.Casts.Count||(current.Supplies?.Count??0)<(prefix.Supplies?.Count??0))
             throw new InvalidDataException("mobile_practice_weituo_receipt");
         RequireSupplyContact(r.Contact);
-        // Each prefix removes one optional lesson; all four optional lessons are bounded.
+        // Each prefix removes one optional lesson; the shared recursion bound is explicit.
         ValidateSkill(s,id,metric,prefix,lessonDepth+1);
         RequireOtherLessonPrefix(current,prefix,r.LearnedMs,r.OperationId);
         if(r.OperationId==prefix.SecondLearning?.OperationId||prefix.SecondLearning is {} previousLesson&&(r.LearnedMs<previousLesson.LearnedMs||PracticeHash(current.SecondLearning)!=PracticeHash(previousLesson))||r.OperationId==prefix.Learning.OperationId||prefix.Casts.Any(c=>c.OperationId==r.OperationId)||prefix.Supplies?.Any(x=>x.OperationId==r.OperationId)==true||
@@ -87,6 +87,7 @@ internal static partial class MobilePracticeSkillPolicy
     {
         38 => owner.WeituoLearning is {} r && cast.Sequence > r.Prefix.Casts.Count && cast.AcceptedMs >= r.LearnedMs,
         39 => owner.WenshuLearning is {} r && cast.Sequence > r.Prefix.Casts.Count && cast.AcceptedMs >= r.LearnedMs,
+        41 => owner.DaxumiLearning is {} r && cast.Sequence > r.Prefix.Casts.Count && cast.AcceptedMs >= r.LearnedMs,
         _ => false
     };
 }

@@ -30,7 +30,7 @@ internal static partial class MobilePracticeSkillPolicy
             {
                 case "dispatch":
                 {
-                    if(e.StageOrdinal is not(0 or 1)||e.StageSkill!=MobilePracticeMissileSource.StageSkill(rootSkill,e.StageOrdinal.Value)||!dispatched.Add(e.StageOrdinal.Value)||
+                    if(e.StageOrdinal is not(0 or 1)||e.StageOrdinal>=MobilePracticeMissileSource.StageCount(rootSkill)||e.StageSkill!=MobilePracticeMissileSource.StageSkill(rootSkill,e.StageOrdinal.Value)||!dispatched.Add(e.StageOrdinal.Value)||
                         e.Allocations is null||e.Origin is null||e.Origin.MapId!=8||e.Missile is not null||e.DirectCells is not null||e.AreaCells is not null||e.Cells is not null)
                         throw new InvalidDataException("wenshu_dispatch_shape");
                     int stage=e.StageOrdinal.Value;
@@ -43,13 +43,16 @@ internal static partial class MobilePracticeSkillPolicy
                             throw new InvalidDataException("wenshu_dispatch_target_identity");
                         dispatchTargetRevision=target.Revision;
                     }
-                    if(stage==0){rootFrame=e.Frame;origin=e.Origin;if(e.DispatchSub is not null)throw new InvalidDataException("wenshu_root_sub");}
+                    if(stage==0){rootFrame=e.Frame;origin=e.Origin;}
                     else
                     {
                         if(rootFrame<0||e.Frame<checked(rootFrame+MobilePracticeMissileSource.NextWait(rootSkill))||origin is null||e.Origin.MapId!=origin.MapId||e.Origin.Region!=origin.Region||e.DispatchTarget is null&&e.Origin!=origin)throw new InvalidDataException("wenshu_next_stage_due");
-                        var expected=MobilePracticeMissileSource.SelectNext(rootSkill,bytes);if(e.DispatchSub!=expected)throw new InvalidDataException("wenshu_dispatch_sub_rng");bytes=expected.SeedAfter;
+                        
                     }
-                    if(e.Allocations.Count!=(stage==0?2:1))throw new InvalidDataException("wenshu_allocation_count");
+                    var sub=MobilePracticeMissileSource.DispatchSub(rootSkill,stage,bytes);
+                    if(e.DispatchSub!=sub)throw new InvalidDataException("wenshu_dispatch_sub_rng");
+                    if(sub is not null)bytes=sub.SeedAfter;
+                    if(e.Allocations.Count!=MobilePracticeMissileSource.MissileCount(rootSkill,stage))throw new InvalidDataException("wenshu_allocation_count");
                     for(int i=0;i<e.Allocations.Count;i++)
                     {
                         var a=e.Allocations[i];var expected=MobilePracticeMissileSource.Allocation(rootSkill,stage,i);
@@ -105,7 +108,7 @@ internal static partial class MobilePracticeSkillPolicy
                 default:throw new InvalidDataException("wenshu_event_kind");
             }
         }
-        string status=cancelled?"cancelled":dispatched.Count==2&&allocations.Values.All(a=>a.State=="retired")?"resolved":"pending";
+        string status=cancelled?"cancelled":dispatched.Count==MobilePracticeMissileSource.StageCount(rootSkill)&&allocations.Values.All(a=>a.State=="retired")?"resolved":"pending";
         if(root.Status!=status)throw new InvalidDataException("wenshu_terminal_status");
         return new(probability,bytes,selection,status,time);
     }
@@ -143,8 +146,9 @@ internal static partial class MobilePracticeSkillPolicy
             int before=hp.GetValueOrDefault(identity,target.Hp);
             if(before<=0)throw new InvalidDataException("wenshu_selected_already_dead");
             var actual=target with{Hp=before};int skill=MobilePracticeMissileSource.StageSkill(rootSkill,key.StageOrdinal);
-            var trace=MobilePracticeMissileSource.Resolve(rootSkill,key.StageOrdinal,before,probability);probability=trace.SeedAfter;
-            var impact=new MobilePracticeImpactReceipt(skill,now,actual,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,null);
+            var resolved=MobilePracticeMissileSource.Resolve(rootSkill,key.StageOrdinal,before,probability);
+            var trace=resolved.Trace;probability=trace.SeedAfter;
+            var impact=new MobilePracticeImpactReceipt(skill,now,actual,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,null){Daxumi=resolved.Daxumi};
             hp[identity]=impact.HpAfter;
             results.Add(new(chosen.CellX,chosen.CellY,chosen.Candidates,chosen.SeedBefore,chosen.SeedAfter,chosen.Draw,chosen.SelectedIndex,impact));
         }
