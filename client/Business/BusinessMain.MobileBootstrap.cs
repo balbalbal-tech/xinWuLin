@@ -32,6 +32,7 @@ public partial class BusinessMain
     private bool _mobileCombatHpMedicineEnabled;
     private bool _mobileCombatWanderEnabled;
     private bool _mobileCombatDensityWanderEnabled;
+    private bool _mobileCombatChaseEnabled;
     private bool _mobileCombatMedicineShortcutEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
@@ -148,6 +149,8 @@ public partial class BusinessMain
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
             _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatRetaliationEnabled) GD.Print("NEW nonlethal combat retaliation requested: server damage receipts drive completion feedback; actual85 alone updates displayed HP.");
+            _mobileCombatChaseEnabled = MobileCombatChaseLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatRetaliationEnabled);
+            if (_mobileCombatChaseEnabled) GD.Print("NEW bounded received-hit chase requested: single actual28732, first positive-hit owner, same-map 20s expiry.");
             _mobileCombatReviveEnabled = MobileCombatReviveLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatRetaliationEnabled);
             if (_mobileCombatReviveEnabled) GD.Print("NEW finite Hero death and same-place practice revive requested; original159 requests and actual172 plus positive85 alone restore input.");
             _mobileCombatRemoteLifeEnabled = MobileCombatRemoteLifeLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatReviveEnabled);

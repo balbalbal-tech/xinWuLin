@@ -41,6 +41,7 @@ public sealed partial class BusinessServer
             if(frame-clock.Stamp<=36)continue;
             clock.Stamp=frame;
             var s=entry.Creature.Capture();
+            if(MobileCombatChaseOwns(entry)){clock.LastDecision="chase_owned";continue;}
             if(!s.Live||s.IsDead||s.Move.IsMoving||!entry.Creature.PracticeWanderEnabled){clock.LastDecision="source_not_idle";continue;}
             if(!_peers.Values.Any(p=>MobileCombatWanderAccepted(p,uid)&&p.MobileWorld is {Ready:true} scope&&
                 scope.Instance==entry.Instance&&scope.OrdinaryEntries.Contains(entry)&&scope.Knows(uid,entry.CreationIdentity))){clock.LastDecision="no_known_observer";continue;}

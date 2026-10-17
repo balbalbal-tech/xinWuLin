@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private sealed record MobileRetaliationContext(object Scope,MobilePlayerSenderLease Lease,
-        object AttackerCreation,uint AttackerUid,long CastSequence,int ImpactIndex,long ScheduledFrame);
+        object AttackerCreation,uint AttackerUid,long CastSequence,int ImpactIndex,long ScheduledFrame,MobileChaseCapture? Chase=null);
     private readonly Dictionary<uint,MobileRetaliationContext> _mobileRetaliations=[];
     private long _mobileRetaliationFrame;
     private void PublishMobileRetaliationHealth(Peer peer,MobileSelection scope,int hp,int maxHp)
@@ -21,10 +21,20 @@ public sealed partial class BusinessServer
         if(!MobileCombatRetaliationEnabled||!peer.CombatRetaliationAccepted||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
             index<0||index>=impacts.Count||impacts[index].Damage<=0||impacts.Take(index).Any(i=>i.Damage>0)||
             _mobileRetaliations.TryGetValue(scope.Character,out var queued)&&queued.CastSequence==root.Sequence||
-            _store.State.MobileMetricRecords[scope.Character].Retaliations?.Any(r=>r.CastSequence==root.Sequence)==true)return;
+            _store.State.MobileMetricRecords[scope.Character].Retaliations is {} saved&&(MobileCombatChaseEnabled?saved.Count>0&&saved[^1].CastSequence>=root.Sequence:saved.Any(r=>r.CastSequence==root.Sequence)))return;
         var actual=attacker.Creature.Capture();
         if(!actual.Live||actual.IsDead||actual.ResourceState.Hp<=0||impacts[index].TargetBefore.TargetUid!=actual.Guid.Uid||impacts[index].TargetBefore.CreationGeneration!=PracticeCreation(actual.CreationIdentity))return;
-        _mobileRetaliations[scope.Character]=new(scope,lease,attacker.CreationIdentity,actual.Guid.Uid,root.Sequence,index,_mobileRetaliationFrame);
+        var context=new MobileRetaliationContext(scope,lease,attacker.CreationIdentity,actual.Guid.Uid,root.Sequence,index,_mobileRetaliationFrame);
+        if(MobileCombatChaseEnabled)
+        {
+            if(root.Sequence<=_mobileRetaliationObservedThrough.GetValueOrDefault(scope.Character))return;
+            _mobileRetaliationObservedThrough[scope.Character]=root.Sequence;
+            // One pending cause per actor, including other NPCs. No replacement,
+            // no backfill of causes rejected while an earlier chase is pending.
+            if(_mobileRetaliations.ContainsKey(scope.Character))return;
+            if(actual.Guid.Uid==28732){TryCaptureMobileCombatChase(peer,attacker,context);return;}
+        }
+        _mobileRetaliations[scope.Character]=context;
     }
     private void CompleteMobileRetaliations()
     {
@@ -33,6 +43,8 @@ public sealed partial class BusinessServer
         foreach(var (id,context) in _mobileRetaliations.ToArray())
         {
             if(context.ScheduledFrame>=_mobileRetaliationFrame)continue;
+            if(context.Chase is not null&&!AdvanceMobileCombatChase(id,context))
+            {if(_unpublishedRecoveryRequired)return;continue;}
             _mobileRetaliations.Remove(id);
             if(!_peers.TryGetValue(context.Lease.PeerId,out var peer)||!ReferenceEquals(peer,context.Lease.Peer)||peer.IsClosing||!peer.CombatRetaliationAccepted||
                 peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
@@ -48,7 +60,7 @@ public sealed partial class BusinessServer
                 if(!snap.Live||snap.IsDead||snap.ResourceState.Hp<=0||
                     !PracticeNear(MetricWire(metric.State.Position),snap.Position,MobileNpc701PracticeSource.RangeMetres))continue;
                 var ledger=_store.State.MobileMetricRecords[id].Retaliations;
-                if(ledger?.Any(r=>r.CastSequence==context.CastSequence)==true)continue;
+                if(MobileCombatChaseEnabled?ledger is {Count:>0}&&ledger[^1].CastSequence>=context.CastSequence:ledger?.Any(r=>r.CastSequence==context.CastSequence)==true)continue;
                 uint seed=ledger is {Count:>0}?ledger[^1].Trace.NextSeed:BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4));
                 var trace=MobileNpc701PracticeSource.Resolve(metric.Resources.Hp,seed);
                 bool lethalDomain=MobileCombatReviveEnabled&&peer.CombatReviveAccepted;
@@ -76,6 +88,7 @@ public sealed partial class BusinessServer
                     if(after>0)_store.StageMobilePracticeHealth(next,id,checked((int)lease.CharacterGeneration),now,hpBefore,maxHp,after);
                     var proposed=next.MobileMetricRecords[id];
                     var prior=proposed.Retaliations??[];
+                    if(MobileCombatChaseEnabled&&prior.Count>0&&prior[^1].CastSequence>=context.CastSequence)throw new InvalidOperationException("mobile_retaliation_cast_order");
                     var item=new MobileRetaliationReceipt(prior.Count+1,context.CastSequence,context.ImpactIndex,now,
                         MobileNpc701PracticeSource.SourceSha256,MobileNpc701PracticeSource.ProfileSha256,
                         PracticeStamp(npcProof),hpBefore,after,damage,seed,trace){LethalPractice=lethalDomain};

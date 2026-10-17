@@ -17,7 +17,7 @@ public sealed partial class BusinessServer
     {if(peer.CombatPracticeAccepted)_mobilePracticeMovement[peer.Id]=checked(_mobilePracticeMovement.GetValueOrDefault(peer.Id)+1);}
     private void RetireMobilePractice(Peer peer)
     {
-        foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())_mobileRetaliations.Remove(pending.Key);
+        foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())CancelMobileRetaliation(pending.Key,pending.Value);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
     }
