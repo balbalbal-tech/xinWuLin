@@ -1,0 +1,15 @@
+# Zero-modifier source slice and two RNG domains
+
+Exact original function/constant bytes are pinned in SOURCE_PINS.json. Static inspection only; no original executable ran.
+
+60877c kind5 branch begins60896c. Slot2 resolution and durability/active eligibility608991..608a00 are reused through the already-recovered weapon contribution. Item detail remains consulted at608bbf..608be6 even when broken/inactive. Detail1/4 takes truncated `(T(Strength*(100+owner148)/100)+Dexterity)/2`; others use only the inner Strength term. At608c8d..608c98 NPC+d4==0 applies arithmetic right shift1. Route0→d4=0 follows native4cd8f8's signed-byte table at1362060 and loader52004c..520057, not an inferred faction default.
+
+Positive conversion modifiers owner720/724/750/754 are separate branches; this interface requires their exact explicit zero. At608ea3..608ee5 Magic adds `T(Energy*(100+owner154)/100)`. The four endpoints then apply owner88/8c/9c/98 and90/94/a4/a0 at608ee8..609011. Series270 is the eligible weapon's70 field or initial0, written60901e. owner198/2ac matching-series branch609024..60911b and owner224 low-HP float branch60914f..609204 are excluded by explicit zero, not estimated.
+
+Four endpoints clamp to1 at60911b..609148. At609204..609281 the code reads attribute key1E8 (owner byte offset7A0): if positive, clears it and adds its negation to key90 (byte offset240, **not** owner byte offset90). Explicit old-pet correction0 and known-empty actualslot12 are necessary to omit these stateful branches. Slot12 path609286..6094ee is excluded by that known-empty fact. Final6094ef..609508 lowers min to max if inverted, then609515/609522/60952f/60953f writes physicalmax/min and magicmax/min. The later player event notification is not reproduced in this pure module.
+
+5c372a reads actor keys1F/1E or21/20. Actor mode0 compares endpoints at5c3837; equal jumps5c383a→5c3857, no libc rand. Unequal calls44bee8 rand at5c383c then modulo(max-min), upper-exclusive. Mode1/2 directly takes actor min/max; mode3 directly takes truncated midpoint5c3912..5c392b.
+
+Mode0 then reads attributeB6; zero reaches probability keyDB and helper4d4a00 at5c3894. A failed maximum override reaches keyD8 and helper4d4a00 at5c38d1. Helper4d4a00 **always** callsf628c6(100), even for probability0, and compares returned0..99 with the probability. f628c6 updates its separate uint32 LCG state by `seed*3877+29573`, modulo100. Thus in the explicit B6/DB/D8 zero domain, exactly two LCG calls occur after actor sampling and before raw Weapon sampling. These are not libc rand and not the item's local quality reconstruction stream.
+
+Raw Weapon resolves actualslot2 at5c393a..5c399d; there is no active/durability test. It compares endpoints5c3a00; equal jumps5c3a03→5c3a28 with no rand. Unequal calls44bee8 at5c3a05. Only after that, mode3 replaces the value with truncated midpoint5c3a31..5c3a50. Existing resolvedOverride API remains unchanged semantically; the new resolver overload only puts explicit probability ownership at the source position.

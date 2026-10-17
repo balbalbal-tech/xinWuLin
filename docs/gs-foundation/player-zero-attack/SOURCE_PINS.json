@@ -1,0 +1,71 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "functions": [
+    {
+      "start": "0x60877c",
+      "endExclusive": "0x609580",
+      "bytes": 3588,
+      "sha256": "e05941a3174ee96e810408e3847f1738ffc498dc1f939f7ed1b95f7ff9d0df81",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x5c372a",
+      "endExclusive": "0x5c3a54",
+      "bytes": 810,
+      "sha256": "599518a0d5d589e95735846c1771ddf60a49aece409997168daf45e37cd7c7d3",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x4cd8f8",
+      "endExclusive": "0x4cd92c",
+      "bytes": 52,
+      "sha256": "b33299132150135a6e03566318385c1c0d9c0916130133429a9e1e5f1ef46cb4",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x4d483a",
+      "endExclusive": "0x4d4854",
+      "bytes": 26,
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x4d4a00",
+      "endExclusive": "0x4d4a20",
+      "bytes": 32,
+      "sha256": "e984d08b6c867a672e94caf1f08ad7981f867e51d69900e6b8da8671ec5e5360",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "bytes": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    }
+  ],
+  "routeProperty": {
+    "virtualAddress": "0x1362060",
+    "bytes": 33,
+    "sha256": "eba41834d61cab882df48cf113452b4c05bdeace34e628fc4e96388bd8f76c2e"
+  },
+  "dependencies": [
+    {
+      "path": "server/GS/PlayerBaseAttributes/Recovered_PlayerBaseAttributePrefix.cs",
+      "sha256": "6b36da562753795786c7eabce8920cb9b513f14c74c2eb7675f60bd8ecd524c9"
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ed7382e75f534e6b3c151bcd73a2ea5ac3caf709416da646b757fcc95dfc9869"
+    }
+  ]
+}

@@ -130,8 +130,25 @@ public static class EquipmentAttackSource
         int damageType, int mode, ResolvedAttackOverride resolvedOverride,
         EquippedWeapon item, Func<int> nextExternalRand)
     {
-        if (damageType is < 0 or > 2 || mode is < 0 or > 3 || !Enum.IsDefined(resolvedOverride))
+        if (!Enum.IsDefined(resolvedOverride))
+            throw new ArgumentOutOfRangeException(nameof(resolvedOverride), "equipment_sampling_domain_not_recovered");
+        return SampleAttackAndWeaponResolving(physicalActor, magicActor, damageType, mode,
+            () => resolvedOverride, item, nextExternalRand);
+    }
+
+    /// <summary>
+    /// Same source sampler, with the already-owned probability resolution performed
+    /// in its original position: after mode0 Attack sampling, before raw Weapon.
+    /// Modes1/2/3 never call resolveOverride. Original probability RNG is separate
+    /// from nextExternalRand; this overload does not invent either global stream.
+    /// </summary>
+    public static DualAttackSample SampleAttackAndWeaponResolving(AttackPair physicalActor, AttackPair magicActor,
+        int damageType, int mode, Func<ResolvedAttackOverride> resolveOverride,
+        EquippedWeapon item, Func<int> nextExternalRand)
+    {
+        if (damageType is < 0 or > 2 || mode is < 0 or > 3)
             throw new ArgumentOutOfRangeException(nameof(mode), "equipment_sampling_domain_not_recovered");
+        ArgumentNullException.ThrowIfNull(resolveOverride);
         ArgumentNullException.ThrowIfNull(nextExternalRand);
         AttackPair actor = damageType switch { 0 => physicalActor, 1 => magicActor, _ => new(0, 1) };
         if (unchecked(actor.Minimum + actor.Maximum) <= 0) return default;
@@ -149,8 +166,13 @@ public static class EquipmentAttackSource
         int Midpoint(AttackPair pair) => unchecked(pair.Minimum + pair.Maximum) / 2;
         int attack = mode switch { 0 => Sample(actor), 1 => actor.Minimum, 2 => actor.Maximum, _ => Midpoint(actor) };
         if (mode == 0)
+        {
+            ResolvedAttackOverride resolvedOverride = resolveOverride();
+            if (!Enum.IsDefined(resolvedOverride))
+                throw new ArgumentOutOfRangeException(nameof(resolveOverride), "equipment_sampling_override_invalid");
             attack = resolvedOverride switch { ResolvedAttackOverride.Maximum => actor.Maximum,
                 ResolvedAttackOverride.Midpoint => Midpoint(actor), _ => attack };
+        }
         int weapon = 0;
         if (item.PlayerResolved && item.EquipSlot2ItemIndex > 0 && item.ItemResolved)
         {
