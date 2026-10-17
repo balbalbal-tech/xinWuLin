@@ -19,6 +19,7 @@ public sealed partial class BusinessServer
     {
         foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())CancelMobileRetaliation(pending.Key,pending.Value);
         RetireMobileFuhuTiming(peer);
+        RetireMobileLuohanTiming(peer);
         _mobileDaxumiWindows.Remove(peer.Id);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
@@ -44,7 +45,7 @@ public sealed partial class BusinessServer
     private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
         new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
     private void PracticeChanged(Peer peer)
-    {RetireTerminalMobileFuhuTiming(peer);if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
+    {RetireTerminalMobileFuhuTiming(peer);RetireTerminalMobileLuohanTiming(peer);if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)
     {
         try
@@ -101,6 +102,7 @@ public sealed partial class BusinessServer
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
             var presentation=new MobileSpellStage(scope.Hero,position,direction,instance,checked((uint)request.SpellId),1,request.Target,request.TargetPosition,request.SpellSerial,0,checked((uint)MobilePracticeSkillPolicy.ImpactDelayMs(root,0)),0,1);
             if(rootSkill==46&&MobileFuhuTimingFor(peer))BeginMobileFuhuTiming(peer,_mobilePracticeCasts[id],root,presentation);
+            else if(rootSkill==35&&MobileLuohanTimingFor(peer))BeginMobileLuohanTiming(peer,_mobilePracticeCasts[id],root,presentation);
             else SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,presentation));
             PracticeChanged(peer);
         }
@@ -128,6 +130,7 @@ public sealed partial class BusinessServer
                 {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);continue;}
                 int rootSkill=MobilePracticeSkillPolicy.RootSkill(root);
                 if(rootSkill==36&&!peer.CombatSecondAccepted||rootSkill==46&&!peer.CombatFuhuAccepted)throw new InvalidOperationException("mobile_practice_skill_capability_retired");
+                if(rootSkill==35&&MobileLuohanTimingFor(peer))AdvanceMobileLuohanTiming(peer,context,root);
                 if(Now<root.AcceptedMs+MobilePracticeSkillPolicy.ImpactDelayMs(root,root.NextStage))continue;
                 MobileOrdinaryMapEntry entry;
                 try

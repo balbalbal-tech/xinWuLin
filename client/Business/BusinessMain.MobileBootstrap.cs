@@ -28,6 +28,7 @@ public partial class BusinessMain
     private bool _mobileCombatSecondEnabled;
     private bool _mobileCombatFuhuEnabled;
     private bool _mobileCombatFuhuTimingEnabled;
+    private bool _mobileCombatLuohanTimingEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatWeituoEnabled;
     private bool _mobileCombatDaxumiEnabled;
@@ -141,6 +142,7 @@ public partial class BusinessMain
             if (_mobileCombatSecondEnabled) GD.Print("NEW second combat lesson requested; original Jiaye presentation remains gated by actual server learning and cast receipts.");
             _mobileCombatFuhuEnabled = MobileCombatFuhuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatFuhuTimingEnabled = MobileCombatFuhuTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatFuhuEnabled);
+            _mobileCombatLuohanTimingEnabled = MobileCombatLuohanTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatFuhuEnabled) GD.Print("NEW Fuhu practice requested: real learned46 and MP85 gate the original third HUD slot. Original animation is supported; Hit Sprite19 remains unresolved.");
             _mobileIronSpearEnabled = MobileIronSpearLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileStarter261Enabled, _mobileCombatPracticeEnabled);
             _mobileWeaponSupplyEnabled = MobileWeaponSupplyLaunchOptions.Parse(args, _mobileIronSpearEnabled);
