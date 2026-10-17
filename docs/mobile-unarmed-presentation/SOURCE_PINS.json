@@ -1,0 +1,1108 @@
+{
+  "version": 1,
+  "codeRepository": "balbalbal-tech/jian2Code",
+  "codeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "assetRepository": "balbalbal-tech/jianxia2",
+  "assetCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "inputSourceFiles": [
+    {
+      "path": "PlayerController.cs",
+      "gitBlob": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+      "lines": "MouseClick2088..2205; ShowChoosedEffect665..770; GetWeapon962..965"
+    },
+    {
+      "path": "CreatureController.cs",
+      "gitBlob": "69ecdd898da7ca27065cd2ab31b180933487e3d6",
+      "lines": "OnClick226..237"
+    },
+    {
+      "path": "LocatableController.cs",
+      "gitBlob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48",
+      "lines": "OnClick328..331"
+    },
+    {
+      "path": "itemQuickUseForm.cs",
+      "gitBlob": "f0eedd9e43240226915e2c8fb4beb202f399ee32",
+      "lines": "GetEquipSkillDatas238..267; OnClickUseSkill332..391"
+    },
+    {
+      "path": "AutoCombat.cs",
+      "gitBlob": "8e36166d2c3c8a37e3f7c45f025e594003ec5a2a",
+      "lines": "fallback136..145"
+    },
+    {
+      "path": "AutoState.cs",
+      "gitBlob": "ec8935e54e127ec872a334fb4273accfbe49b29f",
+      "lines": "ManualPressSpell342..378; CastNextSpell4AutoCombat1012..1042"
+    },
+    {
+      "path": "HeroController.cs",
+      "gitBlob": "1ac3955964aba00a5c891c2774fd2f17d1437737",
+      "lines": "CastSpell350..402"
+    },
+    {
+      "path": "SpellExhibitionMgr.cs",
+      "gitBlob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "lines": "Chant/Channel/Cast191..218; body sound226..257; anim279..309"
+    },
+    {
+      "path": "JX_Create_role.cs",
+      "gitBlob": "4c721cf15b77847c593cf5e5acca10c51821988b"
+    },
+    {
+      "path": "SpellInfo.cs",
+      "gitBlob": "c9d42a85fd44fcde436a72e58f84443de4b57d00"
+    },
+    {
+      "path": "SpellLevelInfo.cs",
+      "gitBlob": "5372de4c2cba0cb665766a7202dd0c6f93cc9cd8"
+    },
+    {
+      "path": "Spell_Cast.cs",
+      "gitBlob": "135fdfe93f7397d580bff724538dc31739ca7f94"
+    }
+  ],
+  "roleTable": {
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "validation": {
+      "compression": "deflate",
+      "decodedBytes": 13407,
+      "decodedSha256": "2f74f620131fb7986a4cd715fb7a1297244c570a3400dab719690108b408f10d",
+      "declaredRows": 70,
+      "decodedRows": 70,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    "rows": [
+      {
+        "Id": 1011,
+        "sectId": 1,
+        "genreId": 1,
+        "sizeId": 1,
+        "modHr": [
+          0,
+          1135
+        ],
+        "modHd": [
+          1037,
+          1136
+        ],
+        "modBd": [
+          1069,
+          1137
+        ],
+        "modLe": [
+          1101,
+          1138
+        ],
+        "modWeapon": [
+          0,
+          3001
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl1_m1",
+          "cj_stand_m1"
+        ],
+        "actionId2": [
+          "relax1_m1",
+          "stand_relax_m1"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11017
+        ],
+        "actionId6": null,
+        "item": [
+          1001
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          1038,
+          11027,
+          11033
+        ],
+        "genreNum": 3,
+        "genreOrder": 1
+      },
+      {
+        "Id": 1013,
+        "sectId": 1,
+        "genreId": 1,
+        "sizeId": 3,
+        "modHr": [
+          0,
+          1139
+        ],
+        "modHd": [
+          1038,
+          1140
+        ],
+        "modBd": [
+          1070,
+          1141
+        ],
+        "modLe": [
+          1102,
+          1142
+        ],
+        "modWeapon": [
+          0,
+          3001
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl1_m2",
+          "cj_stand_m2"
+        ],
+        "actionId2": [
+          "relax1_m2",
+          "stand_relax_m2"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11017
+        ],
+        "actionId6": null,
+        "item": [
+          1001
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          1038,
+          11027,
+          11033
+        ],
+        "genreNum": 3,
+        "genreOrder": 1
+      },
+      {
+        "Id": 1021,
+        "sectId": 1,
+        "genreId": 2,
+        "sizeId": 1,
+        "modHr": [
+          0,
+          1135
+        ],
+        "modHd": [
+          1037,
+          1136
+        ],
+        "modBd": [
+          1069,
+          1137
+        ],
+        "modLe": [
+          1101,
+          1138
+        ],
+        "modWeapon": [
+          0,
+          3055
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl2_m1",
+          "cj_stand_m1"
+        ],
+        "actionId2": [
+          "relax1_m1",
+          "stand_relax_m1"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11277,
+          11278,
+          11279
+        ],
+        "actionId6": null,
+        "item": [
+          1010
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          11078,
+          11049,
+          11050
+        ],
+        "genreNum": 3,
+        "genreOrder": 2
+      },
+      {
+        "Id": 1023,
+        "sectId": 1,
+        "genreId": 2,
+        "sizeId": 3,
+        "modHr": [
+          0,
+          1139
+        ],
+        "modHd": [
+          1038,
+          1140
+        ],
+        "modBd": [
+          1070,
+          1141
+        ],
+        "modLe": [
+          1102,
+          1142
+        ],
+        "modWeapon": [
+          0,
+          3055
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl2_m2",
+          "cj_stand_m2"
+        ],
+        "actionId2": [
+          "relax1_m2",
+          "stand_relax_m2"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11277,
+          11278,
+          11279
+        ],
+        "actionId6": null,
+        "item": [
+          1010
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          11078,
+          11049,
+          11050
+        ],
+        "genreNum": 3,
+        "genreOrder": 2
+      },
+      {
+        "Id": 1031,
+        "sectId": 1,
+        "genreId": 3,
+        "sizeId": 1,
+        "modHr": [
+          0,
+          1135
+        ],
+        "modHd": [
+          1037,
+          1136
+        ],
+        "modBd": [
+          1069,
+          1137
+        ],
+        "modLe": [
+          1101,
+          1138
+        ],
+        "modWeapon": [
+          0,
+          0
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl3_m1",
+          "cj_stand_m1"
+        ],
+        "actionId2": [
+          "relax1_m1",
+          "stand_relax_m1"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId6": null,
+        "item": [
+          1005
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          11063,
+          11064,
+          11065
+        ],
+        "genreNum": 3,
+        "genreOrder": 3
+      },
+      {
+        "Id": 1033,
+        "sectId": 1,
+        "genreId": 3,
+        "sizeId": 3,
+        "modHr": [
+          0,
+          1139
+        ],
+        "modHd": [
+          1038,
+          1140
+        ],
+        "modBd": [
+          1070,
+          1141
+        ],
+        "modLe": [
+          1102,
+          1142
+        ],
+        "modWeapon": [
+          0,
+          0
+        ],
+        "birthMap": 1,
+        "birthPos": [
+          -21.231700897216797,
+          0.0,
+          -29.521089553833008,
+          0.0
+        ],
+        "actionId1": [
+          "cc_sl3_m2",
+          "cj_stand_m2"
+        ],
+        "actionId2": [
+          "relax1_m2",
+          "stand_relax_m2"
+        ],
+        "actionId4": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId5": [
+          11001,
+          11002,
+          11003
+        ],
+        "actionId6": null,
+        "item": [
+          1005
+        ],
+        "itemNum": [
+          1
+        ],
+        "InitialSkills": [
+          11063,
+          11064,
+          11065
+        ],
+        "genreNum": 3,
+        "genreOrder": 3
+      }
+    ]
+  },
+  "spellTables": {
+    "worlddb_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "tables": {
+      "spell_info": {
+        "validation": {
+          "compression": "deflate",
+          "decodedBytes": 217677,
+          "decodedSha256": "5fff82ca45302ac97ffe1748c5390c5e4440d66261d0735188b8376b7b5b2dec",
+          "declaredRows": 1851,
+          "decodedRows": 1851,
+          "duplicateKeys": 0,
+          "unreadBytes": 0
+        },
+        "rows": [
+          {
+            "spellID": 11001,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": true,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": false,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": false,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": false,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 10012,
+            "spellSpeedType": 1,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 0,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 0,
+            "spellLimitCareers": 0,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": null,
+            "spellLimitScriptArgs": null,
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/KongShouPuGong1.lua",
+            "spellRemark": null
+          },
+          {
+            "spellID": 11002,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": true,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": false,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": false,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": false,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 10012,
+            "spellSpeedType": 1,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 0,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 0,
+            "spellLimitCareers": 0,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": null,
+            "spellLimitScriptArgs": null,
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/KongShouPuGong2.lua",
+            "spellRemark": null
+          },
+          {
+            "spellID": 11003,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": true,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": false,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": false,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": false,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 10012,
+            "spellSpeedType": 1,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 0,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 0,
+            "spellLimitCareers": 0,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": null,
+            "spellLimitScriptArgs": null,
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/KongShouPuGong3.lua",
+            "spellRemark": null
+          },
+          {
+            "spellID": 11017,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": true,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": false,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": false,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": false,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 10008,
+            "spellSpeedType": 1,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 0,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 16,
+            "spellLimitCareers": 65538,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": null,
+            "spellLimitScriptArgs": null,
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/PuGong1.lua",
+            "spellRemark": null
+          }
+        ]
+      },
+      "spell_level_info": {
+        "validation": {
+          "compression": "deflate",
+          "decodedBytes": 252285,
+          "decodedSha256": "3f1c2866a1c4de15d76405156de8b30401272c22ba49ee97f046b0e6644b3fe8",
+          "declaredRows": 1865,
+          "decodedRows": 1865,
+          "duplicateKeys": 0,
+          "unreadBytes": 0
+        },
+        "rows": [
+          {
+            "spellLevelID": 11001,
+            "spellID": 11001,
+            "spellCastID": 11001,
+            "spellLimitLevel": 1,
+            "spellCastDistMin": 0.0,
+            "spellCastDistMax": 0.8999999761581421,
+            "spellCastAngleLeft": 0.0,
+            "spellCastAngleRight": 0.0,
+            "spellStageTime": [
+              0,
+              667,
+              400,
+              0
+            ],
+            "spellPassiveArgs": null,
+            "spellPassiveChance": 0.0,
+            "spellPassiveInterval": 0,
+            "spellEvalScore": 0,
+            "spellCostHP": 0,
+            "spellCostHPPct": 0.0,
+            "spellCostMP": 0,
+            "spellCostMPPct": 0.0,
+            "spellCostMPPK": 0,
+            "spellCostMPPctPK": 0.0,
+            "spellCostBuffID": 0,
+            "spellCostBuffEIdx": 0,
+            "spellCostBuffNum": 0,
+            "spellCostItemID": 0,
+            "spellCostItemType": null,
+            "spellCostItemNum": 0,
+            "spellCostBattlePoint": 0,
+            "spellCostShaQiPoint": 0,
+            "spellCostJuQiPoint": 0,
+            "spellCostTiLiPoint": 0,
+            "spellCDCount": 0,
+            "spellCDTime": 0,
+            "spellGroupCDTime": 0,
+            "spellDetailArgs": null
+          },
+          {
+            "spellLevelID": 11002,
+            "spellID": 11002,
+            "spellCastID": 11002,
+            "spellLimitLevel": 1,
+            "spellCastDistMin": 0.0,
+            "spellCastDistMax": 0.8999999761581421,
+            "spellCastAngleLeft": 0.0,
+            "spellCastAngleRight": 0.0,
+            "spellStageTime": [
+              0,
+              533,
+              533,
+              0
+            ],
+            "spellPassiveArgs": null,
+            "spellPassiveChance": 0.0,
+            "spellPassiveInterval": 0,
+            "spellEvalScore": 0,
+            "spellCostHP": 0,
+            "spellCostHPPct": 0.0,
+            "spellCostMP": 0,
+            "spellCostMPPct": 0.0,
+            "spellCostMPPK": 0,
+            "spellCostMPPctPK": 0.0,
+            "spellCostBuffID": 0,
+            "spellCostBuffEIdx": 0,
+            "spellCostBuffNum": 0,
+            "spellCostItemID": 0,
+            "spellCostItemType": null,
+            "spellCostItemNum": 0,
+            "spellCostBattlePoint": 0,
+            "spellCostShaQiPoint": 0,
+            "spellCostJuQiPoint": 0,
+            "spellCostTiLiPoint": 0,
+            "spellCDCount": 0,
+            "spellCDTime": 0,
+            "spellGroupCDTime": 0,
+            "spellDetailArgs": null
+          },
+          {
+            "spellLevelID": 11003,
+            "spellID": 11003,
+            "spellCastID": 11003,
+            "spellLimitLevel": 1,
+            "spellCastDistMin": 0.0,
+            "spellCastDistMax": 0.8999999761581421,
+            "spellCastAngleLeft": 0.0,
+            "spellCastAngleRight": 0.0,
+            "spellStageTime": [
+              0,
+              433,
+              500,
+              100
+            ],
+            "spellPassiveArgs": null,
+            "spellPassiveChance": 0.0,
+            "spellPassiveInterval": 0,
+            "spellEvalScore": 0,
+            "spellCostHP": 0,
+            "spellCostHPPct": 0.0,
+            "spellCostMP": 0,
+            "spellCostMPPct": 0.0,
+            "spellCostMPPK": 0,
+            "spellCostMPPctPK": 0.0,
+            "spellCostBuffID": 0,
+            "spellCostBuffEIdx": 0,
+            "spellCostBuffNum": 0,
+            "spellCostItemID": 0,
+            "spellCostItemType": null,
+            "spellCostItemNum": 0,
+            "spellCostBattlePoint": 0,
+            "spellCostShaQiPoint": 0,
+            "spellCostJuQiPoint": 0,
+            "spellCostTiLiPoint": 0,
+            "spellCDCount": 0,
+            "spellCDTime": 0,
+            "spellGroupCDTime": 0,
+            "spellDetailArgs": null
+          },
+          {
+            "spellLevelID": 11017,
+            "spellID": 11017,
+            "spellCastID": 11017,
+            "spellLimitLevel": 1,
+            "spellCastDistMin": 0.0,
+            "spellCastDistMax": 1.0,
+            "spellCastAngleLeft": 0.0,
+            "spellCastAngleRight": 0.0,
+            "spellStageTime": [
+              0,
+              500,
+              500,
+              0
+            ],
+            "spellPassiveArgs": null,
+            "spellPassiveChance": 0.0,
+            "spellPassiveInterval": 0,
+            "spellEvalScore": 0,
+            "spellCostHP": 0,
+            "spellCostHPPct": 0.0,
+            "spellCostMP": 0,
+            "spellCostMPPct": 0.0,
+            "spellCostMPPK": 0,
+            "spellCostMPPctPK": 0.0,
+            "spellCostBuffID": 0,
+            "spellCostBuffEIdx": 0,
+            "spellCostBuffNum": 0,
+            "spellCostItemID": 0,
+            "spellCostItemType": null,
+            "spellCostItemNum": 0,
+            "spellCostBattlePoint": 0,
+            "spellCostShaQiPoint": 0,
+            "spellCostJuQiPoint": 0,
+            "spellCostTiLiPoint": 0,
+            "spellCDCount": 0,
+            "spellCDTime": 0,
+            "spellGroupCDTime": 0,
+            "spellDetailArgs": null
+          }
+        ]
+      },
+      "auto_Spell_Cast": {
+        "validation": {
+          "compression": "deflate",
+          "decodedBytes": 149072,
+          "decodedSha256": "6d3ab51ceb37627f9f51cc4b1efd513c4caa132d8b105db7059b25703e89e3d3",
+          "declaredRows": 1231,
+          "decodedRows": 1231,
+          "duplicateKeys": 0,
+          "unreadBytes": 0
+        },
+        "rows": [
+          {
+            "id": 11001,
+            "castName": "空手普攻1",
+            "casterType": 0,
+            "animIdChant": "act_k1",
+            "animIdGo": null,
+            "sfxReady": null,
+            "sfxGo": null,
+            "sfxMissile": null,
+            "sfxMissileSpeed": 0,
+            "sfxMissileType": 0,
+            "sfxMissileHit": null,
+            "targetType": 0,
+            "readyTime": 0,
+            "chantTime": 0,
+            "channelTime": 0,
+            "goTime": 1066,
+            "soundGo": "quan|0;quan|0;quan|0;quan|0",
+            "missileSoundGo": null,
+            "spellHintType": 0,
+            "spellHintRange": 0,
+            "spellHintSfx": null,
+            "spellHurtSfx": "sfx_ks_hit|1",
+            "spellSoundCatalog": "yjpfqB",
+            "spellNameSfx": null,
+            "UiSfxMisse": null,
+            "UiSfxAction": null,
+            "UiSpecial": null,
+            "UiXianJin": null,
+            "shadowSign": 0,
+            "ProgressStage": 0
+          },
+          {
+            "id": 11002,
+            "castName": "空手普攻2",
+            "casterType": 0,
+            "animIdChant": "act_k2",
+            "animIdGo": null,
+            "sfxReady": null,
+            "sfxGo": null,
+            "sfxMissile": null,
+            "sfxMissileSpeed": 0,
+            "sfxMissileType": 0,
+            "sfxMissileHit": null,
+            "targetType": 0,
+            "readyTime": 0,
+            "chantTime": 0,
+            "channelTime": 0,
+            "goTime": 1066,
+            "soundGo": "quan|0;quan|0;quan|0;quan|0",
+            "missileSoundGo": null,
+            "spellHintType": 0,
+            "spellHintRange": 0,
+            "spellHintSfx": null,
+            "spellHurtSfx": "sfx_ks_hit|1",
+            "spellSoundCatalog": "yjpfqB",
+            "spellNameSfx": null,
+            "UiSfxMisse": null,
+            "UiSfxAction": null,
+            "UiSpecial": null,
+            "UiXianJin": null,
+            "shadowSign": 0,
+            "ProgressStage": 0
+          },
+          {
+            "id": 11003,
+            "castName": "空手普攻3",
+            "casterType": 0,
+            "animIdChant": "act_k3",
+            "animIdGo": null,
+            "sfxReady": null,
+            "sfxGo": null,
+            "sfxMissile": null,
+            "sfxMissileSpeed": 0,
+            "sfxMissileType": 0,
+            "sfxMissileHit": null,
+            "targetType": 0,
+            "readyTime": 0,
+            "chantTime": 0,
+            "channelTime": 0,
+            "goTime": 1034,
+            "soundGo": "quan|0;quan|0;quan|0;quan|0",
+            "missileSoundGo": null,
+            "spellHintType": 0,
+            "spellHintRange": 0,
+            "spellHintSfx": null,
+            "spellHurtSfx": "sfx_ks_hit|1",
+            "spellSoundCatalog": "yjpfqB",
+            "spellNameSfx": null,
+            "UiSfxMisse": null,
+            "UiSfxAction": null,
+            "UiSpecial": null,
+            "UiXianJin": null,
+            "shadowSign": 0,
+            "ProgressStage": 0
+          },
+          {
+            "id": 11017,
+            "castName": "刀普攻",
+            "casterType": 0,
+            "animIdChant": "act_d1",
+            "animIdGo": null,
+            "sfxReady": null,
+            "sfxGo": null,
+            "sfxMissile": null,
+            "sfxMissileSpeed": 0,
+            "sfxMissileType": 0,
+            "sfxMissileHit": null,
+            "targetType": 0,
+            "readyTime": 0,
+            "chantTime": 0,
+            "channelTime": 0,
+            "goTime": 1000,
+            "soundGo": "dao|0;dao|0;dao|0;dao|0",
+            "missileSoundGo": null,
+            "spellHintType": 0,
+            "spellHintRange": 0,
+            "spellHintSfx": null,
+            "spellHurtSfx": "sfx_d_hit|1",
+            "spellSoundCatalog": "yjpfqB",
+            "spellNameSfx": null,
+            "UiSfxMisse": null,
+            "UiSfxAction": null,
+            "UiSpecial": null,
+            "UiXianJin": null,
+            "shadowSign": 0,
+            "ProgressStage": 0
+          }
+        ]
+      }
+    }
+  },
+  "animation": {
+    "name": "act_k1_m1",
+    "legacy": 1,
+    "wrapMode": 0,
+    "sampleRate": 30,
+    "serializedStopTime": 1,
+    "keyExtent": 1.0666667,
+    "tracks": 123,
+    "distinctTracks": 123,
+    "sha256": "3ab5cadd0cf3ee363ad4221257e38dbd9b7b315169c24b56ebe372b3a1b484e1",
+    "gitBlob": "dcdd486c768f17b29bb9867cc4d79f8b9d748761"
+  },
+  "animationPath": "Assets/Resources/act_k1_m1.anim",
+  "animationMeta": {
+    "path": "Assets/Resources/act_k1_m1.anim.meta",
+    "gitBlob": "bdc4147db0e9ef83ce771e5ca2f517c1590c1960",
+    "guid": "5fc609c700c6bd54aa668ede30f3b682"
+  },
+  "mobileLua": {
+    "archive": "db.zip/db/script.bin",
+    "storedSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "decodedSha256": "9106aa90fd77469907d24bd9578d664b7f21c1fb04a86d9c6e0dc70374400c1a",
+    "name": "skills/KongShouPuGong1.lua",
+    "length": 165,
+    "offset": 42442,
+    "sha256": "e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426",
+    "magic": "66756e6374696f6e206d61696e286172674e616d",
+    "contents": "function main(argName, level)\n\tif argName == 'attack1' then\n\t\treturn attack1()\n\tend\nend\n\nfunction attack1()\n\treturn {\n\t\tX={{1,40},{7,100},{17,120}},\n\t}\nend"
+  },
+  "audio": [
+    {
+      "existingPath": "client/SkillVisual/Yulong/Source/quan.ogg",
+      "bytes": 3795,
+      "sha256": "b770e8f4e6fa0dbd778fd765ec9635ffcb43587adf34b7c36b58d23fa33c26be"
+    },
+    {
+      "existingPath": "client/SkillVisual/SourceSingle/Source/yjpfqB.ogg",
+      "bytes": 10453,
+      "sha256": "5c470ae5e2ee0d6e8d942ad6c1490c879c2eb7182c0961622c4155e7503b1985"
+    }
+  ],
+  "gsComparison": {
+    "gsSkillTable": {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/gs-source-loop/server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "encoding": "GBK"
+    },
+    "gsLua": {
+      "archive": "/workspace/shared/jianxia-resume-20261017/recovery/script.zip",
+      "archiveSha256": "444a659bf7eb053838d3a2e054ed9e23557299fa62a90371592a36e9b6352c79",
+      "member": "script/skill/普通攻击/普通攻击.lua",
+      "bytes": 982,
+      "sha256": "b2d12b8bdea5ef17bc9b9c5c4e4746e1d5c414d47fce24c56e59ebcd7a258df1",
+      "gitBlobOfBytes": "c053160a0741ef5be58f94fb331e0213ed79fa5e",
+      "encoding": "GBK"
+    },
+    "scope": "source-only; root1 GS settings corresponds by attack identity to mobile11001, explicit NEW mapping; no damage/missile/mobile-clock equivalence claimed",
+    "reuse": "TrainingArithmetic.ResolveSettlement Type0 X100 + observed attack input; do not reuse Luohan Type1 defense or NEW rabbit fixed10"
+  },
+  "currentConsumer": {
+    "path": "client/Business/BusinessMain.MobileCombatTarget.cs",
+    "sha256": "9086b9d0e427a212cc30c2224ca1773887064f66fddf84eeaf35313b1f88898c",
+    "observation": "ProcessMobileCombatTargetSelection only selects; no TryCast/187 on first or repeated click"
+  },
+  "scope": "source/presentation foundation only, no original GS gameplay or auto-loop claim",
+  "crossVersionDecision": "Later server gameplay uses original GS root1/X100; mobile11001 presentation only. MobileL1 X40 not adopted. This is an explicit NEW cross-version mapping, not GS6ticks=mobile667ms."
+}

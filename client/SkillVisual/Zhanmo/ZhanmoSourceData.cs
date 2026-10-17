@@ -269,6 +269,20 @@ public sealed class ZhanmoSourceData
             throw new InvalidDataException("yulong_exact_keys");
     }
 
+    // Mobile11001 foundation only. This wraps reviewed literal curves for the existing
+    // actor lease/sampler; no SourceSingle proxy player, skill registry or gameplay timer.
+    internal static ZhanmoSourceData FromUnarmed(Unarmed.UnarmedSourceData source) => new(source);
+    private ZhanmoSourceData(Unarmed.UnarmedSourceData source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        CastOffsetMilliseconds = 667; // Original table evidence, never a receipt-producing timer.
+        SourceKeyExtent = PlaybackDurationSeconds = Unarmed.UnarmedSourceData.KeyExtent;
+        AppearanceId = Unarmed.UnarmedSourceData.AppearanceId; UnitySizeId = 1; Gender = "male";
+        ClipName = Unarmed.UnarmedSourceData.ClipName; ModelPath = MaleModelPath; SkeletonName = "skeleton_m1";
+        OriginalClipSettings = source.OriginalClipSettings;
+        Tracks = Array.AsReadOnly(source.Tracks.Select(t => new Track(t.Path, t.Kind, t.Components, t.Original)).ToArray());
+    }
+
     // Finite registry path only; all historical constructors, flags and parsers stay unchanged.
     // The same real sampler consumes these tracks, with semantic source identity rather than
     // hashes or an exact serialized byte count used as runtime playback gates.
