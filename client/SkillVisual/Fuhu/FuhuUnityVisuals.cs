@@ -5,7 +5,7 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Fuhu;
 
-/// <summary>Actual195 starts original curves. Actual positive176 admits damage audio only.
+/// <summary>Legacy actual195 or negotiated actual193 starts original curves. Actual positive176 admits damage audio only.
 /// NEW finite audio choice uses the exact original bwqC.ogg, without claiming the original randomized catalogue.
 /// The original Sprite19-null Hit emitter remains unresolved and produces no substitute FX.</summary>
 public partial class FuhuUnityVisuals : Node
@@ -55,6 +55,21 @@ public partial class FuhuUnityVisuals : Node
             target.EntityId != receipt.Target.Guid.Uid || target.ModelPath != HumanoidImpactTargets.Model)
             return Reject("confirmed_cast_owner_unavailable");
         return PlayChantCore(fence, cast, sequence, caster, target, allowConfirmedCorpse: true);
+    }
+    internal bool PlayConfirmedTimingChant(SkillVisualFence fence, long cast, long sequence,
+        ActorView caster, ActorView target, New_OrdinaryRenderScope scope, MobileCombatPracticeEvent receipt)
+    {
+        if (!MobileFuhuConfirmedCastAdmission.IsCurrentChant(scope, receipt, fence.CharacterId,
+                fence.LifecycleRevision, cast, sequence, casterDead: !Valid(caster) || caster.Dead) ||
+            !Valid(target) || caster.EntityId != receipt.CasterGuid.Uid ||
+            target.EntityId != receipt.Target.Guid.Uid || target.ModelPath != HumanoidImpactTargets.Model)
+            return Reject("confirmed_chant_owner_unavailable");
+        return PlayChantCore(fence, cast, sequence, caster, target, allowConfirmedCorpse: true);
+    }
+    internal void CancelConfirmedChant(SkillVisualFence fence, long cast)
+    {
+        if (!_enabled || fence != _fence || cast <= 0) return;
+        Cancel(cast); Diagnostic = "authoritative_pending_cancelled_NEW_adapter";
     }
     private bool PlayChantCore(SkillVisualFence fence, long cast, long sequence, ActorView caster,
         ActorView target, bool allowConfirmedCorpse)

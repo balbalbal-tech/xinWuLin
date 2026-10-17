@@ -7,7 +7,7 @@ public static class MobileCombatFuhuLaunchOptions
     public const string Flag = "--mobile-combat-fuhu";
     public static bool Parse(string[] arguments, bool mobileWorld, bool combatPractice)
     {
-        var flags = arguments.Where(value => value.StartsWith(Flag, StringComparison.Ordinal)).ToArray();
+        var flags = arguments.Where(value => value.StartsWith(Flag, StringComparison.Ordinal) && value != MobileCombatFuhuTimingLaunchOptions.Flag).ToArray();
         if (flags.Length == 0) return false;
         if (flags.Length != 1 || flags[0] != Flag)
             throw new InvalidDataException("mobile_combat_fuhu_flag_invalid");

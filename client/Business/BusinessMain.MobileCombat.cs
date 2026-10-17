@@ -26,7 +26,7 @@ public partial class BusinessMain
     {
         ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
         _mobileCombatOwner = null; _mobileCombatHero = null; _mobileCombatNoticeError = "";
-        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
+        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _ui?.ResetMobileFuhuCastbar(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
     }
 
     private void ProcessMobileCombat()
@@ -98,6 +98,7 @@ public partial class BusinessMain
                 $"\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。" :
                 "\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。";
         _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi);
+        _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
         ObserveOrderedMobileCombatEvents(owner);
     }
 

@@ -18,6 +18,7 @@ public sealed partial class BusinessServer
     private void RetireMobilePractice(Peer peer)
     {
         foreach(var pending in _mobileRetaliations.Where(x=>ReferenceEquals(x.Value.Scope,peer.MobileWorld)).ToArray())CancelMobileRetaliation(pending.Key,pending.Value);
+        RetireMobileFuhuTiming(peer);
         _mobileDaxumiWindows.Remove(peer.Id);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
@@ -43,7 +44,7 @@ public sealed partial class BusinessServer
     private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
         new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
     private void PracticeChanged(Peer peer)
-    {if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
+    {RetireTerminalMobileFuhuTiming(peer);if(!peer.IsClosing)Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)
     {
         try
@@ -98,7 +99,9 @@ public sealed partial class BusinessServer
             ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
             _mobilePracticeCasts[id]=new(scope,before.CreationIdentity,scope.PlayerConnection!,root.Sequence,request.SpellSerial,instance,position,_mobilePracticeMovement.GetValueOrDefault(peer.Id));
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
-            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,checked((uint)request.SpellId),1,request.Target,request.TargetPosition,request.SpellSerial,0,checked((uint)MobilePracticeSkillPolicy.ImpactDelayMs(root,0)),0,1)));
+            var presentation=new MobileSpellStage(scope.Hero,position,direction,instance,checked((uint)request.SpellId),1,request.Target,request.TargetPosition,request.SpellSerial,0,checked((uint)MobilePracticeSkillPolicy.ImpactDelayMs(root,0)),0,1);
+            if(rootSkill==46&&MobileFuhuTimingFor(peer))BeginMobileFuhuTiming(peer,_mobilePracticeCasts[id],root,presentation);
+            else SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,presentation));
             PracticeChanged(peer);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
@@ -135,10 +138,12 @@ public sealed partial class BusinessServer
                 }
                 catch(InvalidOperationException)
                 {CommitMobilePractice(peer,next=>_store.StageMobilePracticeCancel(next,id,checked((int)lease.CharacterGeneration),Now),requireIdle:false);_mobilePracticeCasts.Remove(id);PracticeChanged(peer);continue;}
+                if(rootSkill==46&&MobileFuhuTimingFor(peer))ValidateMobileFuhuTiming(peer,context,root);
                 var snap=entry.Creature.Capture();var proof=entry.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
                 var impact=CommitMobilePractice(peer,next=>_store.StageMobilePracticeImpact(next,id,checked((int)lease.CharacterGeneration),root.Sequence,Now,PracticeStamp(proof)),()=>entry.Creature.ValidateCombatHealth(proof));
                 try{entry.Creature.ApplyCombatDamage(proof,impact.Damage);}
                 catch{EnterMobileGlobalRecovery();throw;}
+                if(rootSkill==46&&MobileFuhuTimingFor(peer))PublishMobileFuhuTiming(peer,context,root);
                 // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
                 SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:rootSkill==36?11070:11046)))));
                 QueueMobileRetaliation(peer,entry,_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last());

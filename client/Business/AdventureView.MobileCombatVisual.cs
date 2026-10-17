@@ -55,7 +55,9 @@ internal partial class AdventureView
         if (!ReferenceEquals(_mobileCombatVisualOwner, owner)) _mobileCombatVisualLastSequence = 0;
         if (receipt.Sequence <= _mobileCombatVisualLastSequence) return;
         _mobileCombatVisualLastSequence = receipt.Sequence;
-        if (receipt.Kind == MobileCombatPracticeEventKind.Cast)
+        bool timingFuhu = receipt.SkillId == 11046 && owner.CanUseCombatFuhuTiming;
+        if (receipt.Kind == MobileCombatPracticeEventKind.Cast && !timingFuhu ||
+            receipt.Kind == MobileCombatPracticeEventKind.Chant && timingFuhu)
         {
             _mobileCombatCastSequence = 0; _mobileCombatCastDisplayId = 0; _mobileCombatCastSerial = 0; _mobileCombatCastInstance = 0;
             _mobileCombatCastTarget = null; _mobileCombatCastTargetCreation = null;
@@ -110,12 +112,13 @@ internal partial class AdventureView
                 if (!_mobileCombatDaxumiVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatDaxumiVisual.Diagnostic);
             }
             bool second = receipt.SkillId == 11070, fuhu = receipt.SkillId == 11046, wenshu = receipt.SkillId == 11073, weituo = receipt.SkillId == 11072, daxumi = receipt.SkillId == 11075;
-            if (receipt.Kind == MobileCombatPracticeEventKind.Cast)
+            if (receipt.Kind == MobileCombatPracticeEventKind.Cast && !timingFuhu ||
+                receipt.Kind == MobileCombatPracticeEventKind.Chant && timingFuhu)
             {
                 if (receipt.CastDirection is not { } direction || !float.IsFinite(direction.X) ||
                     !float.IsFinite(direction.Z) || direction.X == 0 && direction.Z == 0)
                 { MobileCombatVisualDiagnostic = "actual195_heading_unavailable"; return; }
-                if ((wenshu || weituo || daxumi) && (receipt.CastSerial == 0 || receipt.CastInstance == 0))
+                if ((wenshu || weituo || daxumi || timingFuhu) && (receipt.CastSerial == 0 || receipt.CastInstance == 0))
                 { MobileCombatVisualDiagnostic = "actual195_root_identity_unavailable"; return; }
                 _mobileCombatCastSequence = receipt.Sequence;
                 _mobileCombatCastSerial = receipt.CastSerial; _mobileCombatCastInstance = receipt.CastInstance;
@@ -125,9 +128,28 @@ internal partial class AdventureView
                 if (daxumi) _mobileCombatDaxumiVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else if (weituo) _mobileCombatWeituoVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else if (wenshu) _mobileCombatWenshuVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
+                else if (timingFuhu) _mobileCombatFuhuVisual.PlayConfirmedTimingChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target, scope, receipt);
                 else if (fuhu) _mobileCombatFuhuVisual.PlayConfirmedChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target, scope, receipt);
                 else if (second) _mobileCombatJiayeVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else _mobileCombatVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
+            }
+            else if (timingFuhu && receipt.Kind is MobileCombatPracticeEventKind.Channel or
+                MobileCombatPracticeEventKind.Cast or MobileCombatPracticeEventKind.ChantCancelled)
+            {
+                if (_mobileCombatCastSequence <= 0 || _mobileCombatCastDisplayId != 11046 ||
+                    receipt.CastSerial != _mobileCombatCastSerial || receipt.CastInstance != _mobileCombatCastInstance ||
+                    !ReferenceEquals(_mobileCombatCastTarget, receipt.Target) ||
+                    !ReferenceEquals(_mobileCombatCastTargetCreation, receipt.TargetCreation))
+                { MobileCombatVisualDiagnostic = "fuhu_timing_visual_owner_missing"; return; }
+                if (receipt.Kind == MobileCombatPracticeEventKind.ChantCancelled)
+                {
+                    _mobileCombatFuhuVisual.CancelConfirmedChant(_mobileCombatVisualFence, _mobileCombatCastSequence);
+                    _mobileCombatCastSequence = 0; _mobileCombatCastDisplayId = 0;
+                    MobileCombatVisualDiagnostic = "authoritative_pending_cancelled_NEW_adapter";
+                }
+                else MobileCombatVisualDiagnostic = receipt.Kind == MobileCombatPracticeEventKind.Channel ?
+                    "actual194_original_soundGo_empty" : "actual195_original_animIdGo_empty_no_restart";
+                return; // Original11046 has neither Channel audio nor a second Cast animation.
             }
             else if (receipt.Kind == MobileCombatPracticeEventKind.Hurt && receipt.Damage > 0 &&
                 _mobileCombatCastSequence > 0 && _mobileCombatCastDisplayId == receipt.SkillId &&

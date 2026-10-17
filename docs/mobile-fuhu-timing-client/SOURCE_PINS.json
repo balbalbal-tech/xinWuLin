@@ -1,0 +1,135 @@
+{
+  "source_pins": [
+    {
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Castbar.cs",
+      "blob": "6bf1e62b85dbbeadea2c8a43db3665e7673b4cac"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Castbar.prefab",
+      "blob": "cbd6fdc5ec60fbeb58da1cefe9896626f74b723d"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_BG_1.prefab",
+      "blob": "223c19c538b36230f991d3868b678af3cd1cb1e5"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_BG_1.prefab.meta",
+      "blob": "e4330d3a5829c08db016745f00c9a66cb5b21bbd"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/UI_BG_1.mat",
+      "blob": "1bf4758f03ba36269eefd55d077adc324d0b4f6d"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/UI_BG_1.mat.meta",
+      "blob": "2104c4f4acc17ced27f66a5b751045000d2c7195"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/UI_BG_1.png.meta",
+      "blob": "c1d8e955bae9c3781c1aafe41b6828cac38d013f"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Font/UTM%20CAFETA_116.ttf.meta",
+      "blob": "58c8cc43fac74d2e6869b65a8635018404b2296d"
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs",
+      "blob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "evidence": "Chant starts action/UI; Channel PlayAudio returns on empty soundGo; Cast reads animIdGo; localHero bar requires AnimationTime >=100."
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/UI_BG_1.png",
+      "blob": "faa2ba10f4de1cd5122676633e7d3aeff6a6c714",
+      "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+      "bytes": 209472,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "existing_resource": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+      "actual_binary_verified": true
+    },
+    {
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Font/UTM%20CAFETA_116.ttf",
+      "blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+      "guid": "58623847ebed18d4dac8598c21450ac5",
+      "existing_same_blob_alias": "client/assets/ui/source/UTM CAFETA_77_04d2424978.ttf",
+      "evidence": "Both original font entries reference the exact same Git blob; this is a byte-identical alias."
+    }
+  ],
+  "worlddb_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "mobile_11046": {
+    "spellStageTime": [
+      633,
+      0,
+      433,
+      0
+    ],
+    "animIdChant": "skill_sl_2001",
+    "animIdGo": null,
+    "soundGo": null,
+    "missileSoundGo": "fhqgA",
+    "spellSoundCatalog": "bwqC",
+    "ProgressStage": 0,
+    "UiSpecial": null,
+    "goTime": 1066,
+    "spellSpeedType": 2
+  },
+  "castbar": {
+    "prefab_sha256": "875c2bbb4332019298aefa49dc553f8f34f67687835e0449605ca66e655d31c2",
+    "node_count": 7,
+    "atlas_guid": "6c825e2f865f55f41ad11fa434ec4d21",
+    "texture_guid": "eacbb7640f764d2438e6d1a8fd278d32",
+    "bg": {
+      "sprite": "bg_0153",
+      "region": [
+        566,
+        217,
+        389,
+        40
+      ],
+      "widget": [
+        436,
+        48
+      ],
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ]
+    },
+    "fg": {
+      "sprite": "bg_0154",
+      "region": [
+        2,
+        998,
+        350,
+        21
+      ],
+      "widget": [
+        396,
+        26
+      ],
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "fill": "horizontal"
+    },
+    "layout_reference": [
+      1920,
+      1080
+    ],
+    "bottom_y": -540,
+    "bar_parent_y": 220,
+    "text_font_size": 30
+  },
+  "limits": [
+    "No rendered screenshot or audio playback validation in this candidate.",
+    "Original serialized source components retained; current SourcePrefabView is the existing Godot adapter.",
+    "Original GS scheduler,197 cancellation,208 missile and unresolved shape19 hit FX are outside this batch."
+  ]
+}

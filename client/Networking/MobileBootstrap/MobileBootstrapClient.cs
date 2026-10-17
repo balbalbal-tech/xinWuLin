@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -117,6 +117,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatWeituo=enableCombatWeituo;
         if(enableCombatDaxumi&&(!enableCombatPractice||!enableCombatWeituo))throw new ArgumentException("mobile_combat_daxumi_profile_conflict");
         EnableCombatDaxumi=enableCombatDaxumi;
+        if(enableCombatFuhuTiming&&(!enableCombatPractice||!enableCombatFuhu))throw new ArgumentException("mobile_combat_fuhu_timing_profile_conflict");
+        EnableCombatFuhuTiming=enableCombatFuhuTiming;
         if(enableIronSpear&&(!enableEquipmentCrossMap||!enableStarter261||!enableCombatPractice))throw new ArgumentException("mobile_iron_spear_profile_conflict");
         EnableIronSpear=enableIronSpear;
         if(enableWeaponSupply&&!enableIronSpear)throw new ArgumentException("mobile_weapon_supply_requires_iron_spear");
@@ -359,6 +361,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatSecondAccepted=auth.CombatSecondAccepted;
                     if(auth.CombatFuhuAccepted!=EnableCombatFuhu)throw new InvalidDataException("mobile_combat_fuhu_capability_not_accepted");
                     _combatFuhuAccepted=auth.CombatFuhuAccepted;
+                    if(auth.CombatFuhuTimingAccepted!=EnableCombatFuhuTiming)throw new InvalidDataException("mobile_combat_fuhu_timing_capability_not_accepted");
+                    _combatFuhuTimingAccepted=auth.CombatFuhuTimingAccepted;
                     if(auth.CombatWenshuAccepted!=EnableCombatWenshu)throw new InvalidDataException("mobile_combat_wenshu_capability_not_accepted");
                     _combatWenshuAccepted=auth.CombatWenshuAccepted;
                     if(auth.CombatWeituoAccepted!=EnableCombatWeituo)throw new InvalidDataException("mobile_combat_weituo_capability_not_accepted");
@@ -446,7 +450,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
 
     private void HandleWorld(MobilePacket packet)
     {
-        if(EnableCombatPractice&&packet.Opcode is 188 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
+        if(EnableCombatPractice&&packet.Opcode is 188 or 193 or 194 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
         if(TryReceiveMedicineShortcutWorld(packet))return;
         if(TryReceiveWanderWorld(packet))return;
         if(TryReceiveMedicineWorld(packet))return;
