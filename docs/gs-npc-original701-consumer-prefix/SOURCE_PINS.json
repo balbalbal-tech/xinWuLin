@@ -1,0 +1,225 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "point": "0x5aaa6a",
+      "entry": "0x5aa094",
+      "fde_end": "0x5aaec5",
+      "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b"
+    },
+    {
+      "point": "0x5af3cc",
+      "entry": "0x5af3cc",
+      "fde_end": "0x5afb19",
+      "sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758"
+    },
+    {
+      "point": "0x5ae9ee",
+      "entry": "0x5ae9ee",
+      "fde_end": "0x5af3cc",
+      "sha256": "f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098"
+    },
+    {
+      "point": "0x5ae43e",
+      "entry": "0x5ae43e",
+      "fde_end": "0x5ae881",
+      "sha256": "a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127"
+    },
+    {
+      "point": "0x5b880c",
+      "entry": "0x5b880c",
+      "fde_end": "0x5b9fb8",
+      "sha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5"
+    },
+    {
+      "point": "0x5ffb94",
+      "entry": "0x5ffb94",
+      "fde_end": "0x5ffbe0",
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29"
+    },
+    {
+      "point": "0x5daa8e",
+      "entry": "0x5daa8e",
+      "fde_end": "0x5daacc",
+      "sha256": "eb474d33615540af85f9862c3e433057ef4b5224bc32c51bec6dbf64f78eef87"
+    },
+    {
+      "point": "0x5daacc",
+      "entry": "0x5daacc",
+      "fde_end": "0x5dab2a",
+      "sha256": "e2738f7d192e5990c976635eaa80e2e05941798b314250ae40e3a3769d371574"
+    },
+    {
+      "point": "0x6b13e4",
+      "entry": "0x6b13e4",
+      "fde_end": "0x6b13ff",
+      "sha256": "b65af05880f69808988f4e320a0c7a052665da1e2bc1f51a754b21ffc81126c6"
+    },
+    {
+      "point": "0x5d7250",
+      "entry": "0x5d7250",
+      "fde_end": "0x5d72ae",
+      "sha256": "0eb55919878e4a3004c2c72668208b418fa1a927deba28ec0e21f37852fb3ca2"
+    }
+  ],
+  "jump_tables": [
+    {
+      "base": "0x1387790",
+      "index": 0,
+      "raw_hex": "517b22ff",
+      "signed_delta": -14517423,
+      "target": "0x5af2e1"
+    },
+    {
+      "base": "0x1387714",
+      "index": 3,
+      "raw_hex": "cc6d22ff",
+      "signed_delta": -14520884,
+      "target": "0x5ae4e0"
+    }
+  ],
+  "source_kind": 0,
+  "command_kind": 3,
+  "original701_extra_series": {
+    "table_sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "column": "ExtraSeries",
+    "raw_cell_hex": "",
+    "original_default": 0,
+    "load_pc": "6a5f70",
+    "field": "KSkill+70",
+    "readiness_selector": 26,
+    "getter": "6b13e4",
+    "consumer_call": "5af349"
+  },
+  "readiness": {
+    "peek": "5af3e6 ->5daa8e",
+    "entry": "5af404 ->5ae9ee",
+    "type": "5aeb4e ->5d7250",
+    "kind": "5aeba6 (7 unsupported)",
+    "action": "5aece7/action0 jump to5af2e1",
+    "cache": "5af31f ->6c0140(701,packed SAR16,0,-1)",
+    "selector26": "5af349 ->6b13e4;bit4 false",
+    "returns1": "5af3c0"
+  },
+  "mutations": [
+    {
+      "pc": "5af42c",
+      "field": "C12f0",
+      "width": 8
+    },
+    {
+      "pc": "5af437",
+      "field": "C12f8",
+      "width": 8
+    },
+    {
+      "pc": "5af442",
+      "field": "C1300",
+      "width": 8
+    },
+    {
+      "pc": "5af456",
+      "call": "5daacc",
+      "operation": "pop"
+    },
+    {
+      "pc": "5af46a",
+      "field": "D1308",
+      "width": 8
+    },
+    {
+      "pc": "5af478",
+      "field": "D1310",
+      "width": 8
+    },
+    {
+      "pc": "5af486",
+      "field": "D1318",
+      "width": 8
+    },
+    {
+      "pc": "5ae455",
+      "field": "158",
+      "width": 1,
+      "value": 0
+    }
+  ],
+  "handler": {
+    "dispatch": "5ae494..5ae4b6 jump-table command3",
+    "kind13": "5ae4e4 / actual kind0 bypasses unknown13 owner lookup",
+    "call": "5ae51b ->5b880c",
+    "packed": "5b8826/5b883e reads actualC12fc",
+    "player": "5b885c ->5ffb94;flags138&200 false returnsnull at5ffbd9",
+    "stop": "5b88c4 before5bfcb6"
+  },
+  "unsupported": [
+    "Other readiness/cancel branches",
+    "5bfcb6 skill admission/current skill production",
+    "Target revalidation after command creation",
+    "Attack callback",
+    "Damage",
+    "Live Host scene"
+  ],
+  "required_common10_final_manifest_sha256": "3e14843d17d5237486969531d9e3e0b591a73ca291a30f2f78cac40c4278a03e",
+  "required_common10_published_commit": null,
+  "base_tree": "integration/active-ai-skill701-common-return",
+  "ownership": "Actual same-invocation ReachedCommandBoundary token, registry/held FIFO gate, ordered current/dequeued qword state writes; private exception latch retains prefix",
+  "validation": {
+    "tracked_input_count": 446,
+    "input_kinds": {
+      "resource_or_build_input": 10,
+      "project": 73,
+      "source": 361,
+      "documentation": 2
+    },
+    "initial_staged_manifest_sha256": "ad04409c5f5e23c528a97e48340eb05a72ff20b8c598a7c2ec2c6b67be33da1b",
+    "pre_build_inputs_sha256": "01befb8256cfa1447311f8a1e8c1859efcb87b9c0a5efb897c40f6761e24c9e7",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:19.36",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "pre_build_static_fixture_repairs": 1,
+    "execution_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 19656,
+        "sha256": "3fd4b823fb90bded87f0569cfc91f9abd2deefb0a32fb568e4a3984951f95833"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 981,
+        "sha256": "fe6dcdfd1c63692722a42f754be9ef645fbf24420f66d534ba2b5e9e64061de9"
+      }
+    ],
+    "excluded_historical_diagnostics": [
+      {
+        "path": "shared/Protocol.cs.merge-conflict",
+        "reason": "Non-.cs historical merge-conflict diagnostic; not a compile input. Kept untouched in original447 manifest and isolated historical files.",
+        "isolated_sha256": "b5976eefa11d79930a1f48d4abaf09c197743dcb3fd1899d6164791fa1d19109",
+        "integrated_diagnostic_sha256": "845d22b520d621627f9fb491ced7134826ed8056d594fea9d663bec091dbeb9b"
+      }
+    ]
+  }
+}

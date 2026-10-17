@@ -142,7 +142,7 @@ public sealed partial class NewMobileRuntimeRegistry
             node.Recovered_UnlinkAt4f2344();authority.NewChangeSourceNodeCount(false);SyncLinks();
         }
         public FiniteHeartbeatResult Continue(AcceptedCoreFrame frame)
-        {lock(registry.gate){Live(false);if(newOriginal701CommonFaulted)throw new InvalidOperationException("Original common completion failed; pair is release-only.");if(newOriginal701CommandFaulted)throw new InvalidOperationException("Original command production failed; pair is release-only.");if(newOriginalSkillInstallFaulted)throw new InvalidOperationException("Original skill installation failed; pair is release-only.");return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
+        {lock(registry.gate){Live(false);if(newOriginal701ConsumerFaulted)throw new InvalidOperationException("Original701 consumer prefix failed; pair is release-only.");if(newOriginal701CommonFaulted)throw new InvalidOperationException("Original common completion failed; pair is release-only.");if(newOriginal701CommandFaulted)throw new InvalidOperationException("Original command production failed; pair is release-only.");if(newOriginalSkillInstallFaulted)throw new InvalidOperationException("Original skill installation failed; pair is release-only.");return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
         internal AiCommonPrefixResult ContinueProactive(FiniteWalkAuthority caller,AiResolvedMember member,AiCommonPrefixGlobals globals,Action<IReadOnlyList<AiCommonFieldWrite>> apply)
         {
             Live(false);
