@@ -7,6 +7,7 @@ public sealed partial class MobileBootstrapClient
 {
     public bool EnableIronSpear{get;}
     public bool EnableWeaponSupply{get;}
+    public bool EnableWeaponInstance{get;}
     private int _weaponSupplyAcceptedVersion;
     private bool WeaponSupplyAdmitted=>EnableWeaponSupply&&_weaponSupplyAcceptedVersion==MobileWeaponSupplyCatalog.Version;
     private bool _ironSpearAccepted,_ironSpearSending;
@@ -42,8 +43,8 @@ public sealed partial class MobileBootstrapClient
     private bool AdmitIronSpearControl(ushort opcode,Versioned value)=>_ironSpearSending&&CanUseIronSpear&&(opcode switch{MobileIronSpearOp.StateRequest=>value is EmptyRequest,MobileIronSpearOp.Open=>value is MobileIronSpearOpenRequest and not MobileIronSpearClaimRequest,MobileIronSpearOp.Claim=>value is MobileIronSpearClaimRequest,_=>false});
     private Versioned PrepareIronSpearAuthentication(ushort opcode,Versioned value)
     {
-        if(opcode is Op.AuthLogin or Op.AuthRegister&&value is AuthRequest a){if(a.IronSpear&&!EnableIronSpear)throw new InvalidOperationException("mobile_iron_spear_not_enabled");if(a.WeaponSupplyVersion!=0&&a.WeaponSupplyVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidOperationException("mobile_weapon_supply_not_enabled");_ironSpearAccepted=false;_weaponSupplyAcceptedVersion=0;return a with{IronSpear=EnableIronSpear,WeaponSupplyVersion=EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0};}
-        if(opcode==Op.AuthResume&&value is ResumeRequest r){if(r.IronSpear&&!EnableIronSpear)throw new InvalidOperationException("mobile_iron_spear_not_enabled");if(r.WeaponSupplyVersion!=0&&r.WeaponSupplyVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidOperationException("mobile_weapon_supply_not_enabled");_ironSpearAccepted=false;_weaponSupplyAcceptedVersion=0;return r with{IronSpear=EnableIronSpear,WeaponSupplyVersion=EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0};}return value;
+        if(opcode is Op.AuthLogin or Op.AuthRegister&&value is AuthRequest a){if(a.WeaponInstance&&!EnableWeaponInstance)throw new InvalidOperationException("mobile_weapon_instance_not_enabled");if(a.IronSpear&&!EnableIronSpear)throw new InvalidOperationException("mobile_iron_spear_not_enabled");if(a.WeaponSupplyVersion!=0&&a.WeaponSupplyVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidOperationException("mobile_weapon_supply_not_enabled");_ironSpearAccepted=false;_weaponSupplyAcceptedVersion=0;return a with{WeaponInstance=EnableWeaponInstance,IronSpear=EnableIronSpear,WeaponSupplyVersion=EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0};}
+        if(opcode==Op.AuthResume&&value is ResumeRequest r){if(r.WeaponInstance&&!EnableWeaponInstance)throw new InvalidOperationException("mobile_weapon_instance_not_enabled");if(r.IronSpear&&!EnableIronSpear)throw new InvalidOperationException("mobile_iron_spear_not_enabled");if(r.WeaponSupplyVersion!=0&&r.WeaponSupplyVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidOperationException("mobile_weapon_supply_not_enabled");_ironSpearAccepted=false;_weaponSupplyAcceptedVersion=0;return r with{WeaponInstance=EnableWeaponInstance,IronSpear=EnableIronSpear,WeaponSupplyVersion=EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0};}return value;
     }
     private void ReceiveIronSpearControl(Jianxia2.Shared.Packet packet)
     {

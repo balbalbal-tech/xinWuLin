@@ -1,17 +1,20 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$JiayeTimingCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset -or $LuohanTimingCombatPreset -or $JiayeTimingCombatPreset
-if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset,$LuohanTimingCombatPreset,$JiayeTimingCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset -or $LuohanTimingCombatPreset -or $WeaponInstanceCombatPreset -or $JiayeTimingCombatPreset
+if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset,$LuohanTimingCombatPreset,$WeaponInstanceCombatPreset,$JiayeTimingCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
 if ($PairedCombatPreset) {
-    $PresetSwitch = if ($JiayeTimingCombatPreset) { 'JiayeTimingCombatPreset' } elseif ($LuohanTimingCombatPreset) { 'LuohanTimingCombatPreset' } elseif ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
+    $PresetSwitch = if ($WeaponInstanceCombatPreset) { 'WeaponInstanceCombatPreset' } elseif ($JiayeTimingCombatPreset) { 'JiayeTimingCombatPreset' } elseif ($LuohanTimingCombatPreset) { 'LuohanTimingCombatPreset' } elseif ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
         if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
             throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    if ($JiayeTimingCombatPreset) {
+    if ($WeaponInstanceCombatPreset) {
+        . (Join-Path $PSScriptRoot 'MobileWeaponInstanceCombatPreset.ps1')
+        $FieldPreset = Get-MobileWeaponInstanceCombatPreset $Target
+    } elseif ($JiayeTimingCombatPreset) {
         . (Join-Path $PSScriptRoot 'MobileJiayeTimingCombatPreset.ps1')
         $FieldPreset = Get-MobileJiayeTimingCombatPreset $Target
     } elseif ($LuohanTimingCombatPreset) {
@@ -127,9 +130,10 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in $ResourceConfigPath (paths only for FieldCombat), or use the documented default location. No files were overwritten and no software was installed."
 }
 function Get-RepeatedGrowthArguments {
+    if ($MobileWeaponInstance -and -not $MobileWeaponSupply) { throw 'MobileWeaponInstance requires MobileWeaponSupply=true.' }
     if ($MobileWeaponSupply -and -not $MobileIronSpear) { throw 'MobileWeaponSupply requires MobileIronSpear=true.' }
     if ($MobileIronSpear -and (-not $EquipmentCrossMap -or -not $MobileStarter261 -or -not $MobileCombatPractice)) { throw 'MobileIronSpear requires EquipmentCrossMap, MobileStarter261 and MobileCombatPractice.' }
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatFuhuTiming -and -not $MobileCombatLuohanTiming -and -not $MobileCombatJiayeTiming -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatDaxumi -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander -and -not $MobileIronSpear -and -not $MobileWeaponSupply) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatFuhuTiming -and -not $MobileCombatLuohanTiming -and -not $MobileCombatJiayeTiming -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatDaxumi -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander -and -not $MobileIronSpear -and -not $MobileWeaponSupply -and -not $MobileWeaponInstance) { return }
     if ($MobileHpMedicineShortcut -and (-not $MobileCombatHpMedicine -or -not $MobileMedicineShortcut)) { throw 'MobileHpMedicineShortcut requires MobileCombatHpMedicine=true and MobileMedicineShortcut=true.' }
     if ($MobileMedicineShortcut -and -not $MobileCombatMedicine) { throw 'MobileMedicineShortcut requires MobileCombatMedicine=true.' }
     if ($MobileCombatDensityWander -and (-not $MobileCombatWander -or -not $MobileCombatDensity)) { throw 'MobileCombatDensityWander requires MobileCombatWander=true and MobileCombatDensity=true.' }
@@ -186,6 +190,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatDaxumi) { $result += @('--mobile-combat-daxumi', 'true') }
     if ($MobileIronSpear) { $result += @('--mobile-iron-spear', 'true') }
     if ($MobileWeaponSupply) { $result += @('--mobile-weapon-supply', 'true') }
+    if ($MobileWeaponInstance) { $result += @('--mobile-weapon-instance', 'true') }
     if ($MobileCombatMedicine) { $result += @('--mobile-combat-medicine', 'true') }
     if ($MobileCombatHpMedicine) { $result += @('--mobile-combat-hp-medicine', 'true') }
     if ($MobileCombatWander) { $result += @('--mobile-combat-wander', 'true') }
@@ -408,7 +413,11 @@ try {
         else {Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.' }
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        if ($JiayeTimingCombatPreset) {
+        if ($WeaponInstanceCombatPreset) {
+            Write-Host 'Use both stable menus and explicitly select WeaponInstance on its separate new save.'
+            Write-Host 'NEW: server-generated seed/time and original source-derived weapon pairs persist atomically with each new spear/bow claim. Old appearance-only supply saves are refused, never backfilled.'
+            Write-Host 'Luohan/Fuhu/Weituo features match the LuohanTiming preset. Equipment damage is unchanged until the original complete actor Attack producer is restored.'
+        } elseif ($JiayeTimingCombatPreset) {
             Write-Host 'Use the stable Server and Client menus; both select JiayeTiming on this new save.'
             Write-Host 'Includes original Luohan, Jiaye and Fuhu stages, Weituo, iron spear and bamboo bow. Daxumi and Wenshu are not enabled.'
             Write-Host 'Complete task261, use earned EXP to reach level2, explicitly learn GS35 then GS36. Learn GS46 or GS38 separately for Fuhu or Weituo.'

@@ -23,6 +23,7 @@ internal sealed class OnlineState
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileLoginHistory>? MobileLoginHistories {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileIronSpear>? MobileIronSpears {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileWeaponSupplies>? MobileWeaponSupplies {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileWeaponInstance>? MobileWeaponInstances {get;set;}
     public Dictionary<uint,StoredMobileEquipmentPreview> MobileEquipmentPreviews {get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTest.StoredCombatTestWorld? CombatTestWorld { get; set; }
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
@@ -85,9 +86,9 @@ internal sealed partial class BusinessStore:IDisposable
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false)
     {
-        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;
+        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
         var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||(freshMobileNavigation?.Map.MobileMapId==8||portalNavigations is not null)?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
         if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
@@ -97,6 +98,8 @@ internal sealed partial class BusinessStore:IDisposable
             // NEW opt-in24-bit domain is read-validated before any save or service initialization.
             if(weaponSupplyEnabled&&State.Characters is not null)MobileWeaponSupplyCatalog.RequireCharacterDomain(State.Characters.Keys,State.NextCharacterId);
             if(State.MobileWeaponSupplies is not null&&!weaponSupplyEnabled)throw new InvalidDataException("mobile_weapon_supply_capability_required_for_save");
+            if(weaponInstanceEnabled&&!weaponSupplyEnabled)throw new InvalidDataException("mobile_weapon_instance_requires_weapon_supply");
+            MobileWeaponInstancePolicy.RequireCapability(State,weaponInstanceEnabled);
             // Decide the mode before any level/inventory/map-specific validation.
             // A failed opt-in/open never rewrites an existing player's save.
             if(State.CombatTestWorld is not null&&!combatTestEnabled)throw new InvalidDataException("combat_test_mode_required_for_existing_save");
@@ -134,6 +137,7 @@ internal sealed partial class BusinessStore:IDisposable
         MobileEquipmentPreviewPolicy.Validate(s);
         MobileIronSpearPolicy.Validate(s);
         MobileWeaponSupplyPolicy.Validate(s);
+        MobileWeaponInstancePolicy.Validate(s);
         OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
@@ -153,6 +157,7 @@ internal sealed partial class BusinessStore:IDisposable
         if(HasUnpublishedDurableSnapshot?.Invoke()==true)throw new InvalidOperationException("ordinary_growth_unpublished_snapshot_write_forbidden");
         if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
         if(MobileWeaponSupplyEnabled)MobileWeaponSupplyCatalog.RequireCharacterDomain(state.Characters.Keys,state.NextCharacterId);
+        MobileWeaponInstancePolicy.RequireCapability(state,MobileWeaponInstanceEnabled);
         Validate(state);ValidateHeldDomain(state);ValidateCombatTestExtra?.Invoke(state);
         var resolved=WantedMapEntryPersistence.RemoveResolved(state);
         try

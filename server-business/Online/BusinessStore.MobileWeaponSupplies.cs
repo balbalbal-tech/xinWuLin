@@ -197,13 +197,14 @@ internal sealed partial class BusinessStore
         string before=Jianxia2.BusinessHost.ActiveSkills.PreparedWholeTransition.Fingerprint(State);var next=CloneMetricState();var result=stage(next);
         if(next.MobileWeaponSupplies is not null&&!MobileWeaponSupplyEnabled)throw new InvalidOperationException("mobile_weapon_supply_transition_disabled");
         MobileEquipmentPreviewPolicy.Validate(next);MobileIronSpearPolicy.Validate(next);MobileWeaponSupplyPolicy.Validate(next);
+        MobileWeaponInstancePolicy.RequireCapability(next,MobileWeaponInstanceEnabled);
         try
         {
             WritePreparedWholeTransition(next,before,validateOwner);
             // One durable replacement precedes publishing every participating
             // owner section. No independent per-weapon half-commit is possible.
             State.MobileEquipmentPreviews[character]=next.MobileEquipmentPreviews[character];
-            State.MobileIronSpears=next.MobileIronSpears;State.MobileWeaponSupplies=next.MobileWeaponSupplies;
+            State.MobileIronSpears=next.MobileIronSpears;State.MobileWeaponSupplies=next.MobileWeaponSupplies;State.MobileWeaponInstances=next.MobileWeaponInstances;
             CompletePreparedWholePublication();return result;
         }
         catch

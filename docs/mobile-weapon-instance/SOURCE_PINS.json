@@ -1,0 +1,36 @@
+{
+  "baseSnapshot": "integration/equipment-item-record-source final validated codec9 /35live22",
+  "officialEquipmentAttackSourceCommit": "18bbea56a4326acfe23c2104475ef60875e45962",
+  "originalWeaponTableSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+  "originalGsRepository": "balbalbal-tech/gs",
+  "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalWeaponTableGitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+  "sourceDependencies": [
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ed7382e75f534e6b3c151bcd73a2ea5ac3caf709416da646b757fcc95dfc9869",
+      "gitBlob": "a7f179d54c083e4316dc506a979669c05b19d438",
+      "bytes": 11257
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj",
+      "sha256": "5ff077f23ad6c0d81b9cd4cb6c8a199593705a6dff2e7e4c277145b8acc2813c",
+      "gitBlob": "f2af88caf8702bfdd7140c3c4738dbb8af141920",
+      "bytes": 860
+    },
+    {
+      "path": "docs/gs-foundation/equipment-attack-source/SOURCE_PINS.json",
+      "sha256": "87a55d9bb9831de2b2cd0f803e5e332ed2621a82324bf2897412e4e4c138abd7",
+      "gitBlob": "5acdecff614671cd3344122488ec008ba92bf972",
+      "bytes": 6514
+    },
+    {
+      "path": "docs/gs-foundation/equipment-item-record-source/SOURCE_PINS.json",
+      "sha256": "4339ab8ce10b834a751feca83eb14fe6b2f905ad2608e3093196f16944f58047",
+      "gitBlob": "2f9f08df95689384fbac6490d4e33165ddc6058c",
+      "bytes": 6001
+    }
+  ],
+  "nativeExecuted": false,
+  "currentDamageProfileChanged": false
+}

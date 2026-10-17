@@ -12,6 +12,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='FuhuTiming'; Switch='FuhuTimingCombatPreset'; Helper='MobileFuhuTimingCombatPreset.ps1'; Function='Get-MobileFuhuTimingCombatPreset'; Label='伏虎原阶段时序测试'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋伏虎193动作/读条；不含大须弥。仍沿NEW633ms结算适配，非完整原GS时钟'}
         @{Key='LuohanTiming'; Switch='LuohanTimingCombatPreset'; Helper='MobileLuohanTimingCombatPreset.ps1'; Function='Get-MobileLuohanTimingCombatPreset'; Label='罗汉＋伏虎原阶段时序测试'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/伏虎原193194195；不含大须弥、文殊或迦叶。伤害仍沿已验证NEW时钟'}
         @{Key='JiayeTiming'; Switch='JiayeTimingCombatPreset'; Helper='MobileJiayeTimingCombatPreset.ps1'; Function='Get-MobileJiayeTimingCombatPreset'; Label='罗汉＋迦叶＋伏虎原阶段时序测试（最新组合）'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/迦叶/伏虎原193194195；不含大须弥或文殊。伤害仍沿已验证NEW时钟'}
+        @{Key='WeaponInstance'; Switch='WeaponInstanceCombatPreset'; Helper='MobileWeaponInstanceCombatPreset.ps1'; Function='Get-MobileWeaponInstanceCombatPreset'; Label='武器实例持久化测试'; Detail='罗汉时序组合＋新铁枪/竹木弓原seed/time与攻击对冷重建；独立新存档，旧外观物品不补值，当前伤害不增加'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {

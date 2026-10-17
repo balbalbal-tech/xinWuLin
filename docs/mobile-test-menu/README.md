@@ -21,6 +21,8 @@
 
 8. JiayeTiming：LuohanTiming 显式追加迦叶父能力Second与JiayeTiming。固定23能力；包含罗汉/迦叶/伏虎原阶段、韦陀、铁枪和竹木弓，不含大须弥或文殊。独立save，首次无记录时推荐本项。
 
+9. WeaponInstance：LuohanTiming 显式追加武器实例能力，固定22能力。新领铁枪与竹木弓保存原 seed/time 与重建攻击对；不包含迦叶，也不会给旧外观物品补值，当前战斗伤害仍不增加。独立 save，保留第8项首次推荐。
+
 能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。前五个旧预设均没有自动加入伏虎193时序；第6项是另外验证的独立 profile。第7项精确追加罗汉时序，第8项再显式增加迦叶及其时序，旧七项功能不变。详见 `docs/mobile-fuhu-timing-preset/README.md` 、`docs/mobile-luohan-timing-preset/README.md` 与 `docs/mobile-jiaye-timing-preset/README.md`。
 
 ## 存档与选择记录
@@ -35,6 +37,7 @@
 - `runtime/saves-mobile-fuhu-timing-combat-20261017-v1`
 - `runtime/saves-mobile-luohan-timing-combat-20261017-v1`
 - `runtime/saves-mobile-jiaye-timing-combat-20261017-v1`
+- `runtime/saves-mobile-weapon-instance-combat-20261017-v1`
 
 菜单不迁移、不合并存档。原 launcher/helper 仍负责固定参数、保存目录以及 Maps、NativeLibrary、Godot 三项资源路径配置；菜单只传 Target 和一个精确 preset switch。
 
@@ -53,3 +56,5 @@ PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设
 后续罗汉独立预设批：菜单已扩为七项，实际生产函数/helper57检查与启动参数准备35检查均自然退出0，七项实际能力数为15/16/17/18/18/20/21。新项只继承第6项后追加罗汉时序，原六项save/开关不变，仍使用这两个稳定BAT。
 
 后续迦叶独立预设批：菜单扩为八项，实际菜单/helper61检查与参数准备41检查均首次自然退出0。实际能力数15/16/17/18/18/20/21/23；第8项是第7项加Second与JiayeTiming两个明确开关，原七项save和能力不变。仍复用这两个稳定BAT。
+
+后续武器实例独立批：第9项以原第7项加WeaponInstance形成22能力，保第8项JiayeTiming和首次推荐，原前八项save与helper字节不变。最终合并树实际菜单/helper65检查与实例参数准备38检查均自然退出0；既有严格枚举、数量、真实分派检查同步覆盖第9项。未启动游戏或验证Windows双击。
