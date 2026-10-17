@@ -17,12 +17,11 @@ internal static class CombatTestItemIcons
         return Get(CombatTestItemIconCatalog.Find(item),out diagnostic);
     }
 
-    // Exact original ItemPrototype.itemIconId for the six preview types.
+    // Exact original ItemPrototype.itemIconId for admitted preview types plus the separately staged spear presentation.
     // Reuse atlas metadata/cache; never fabricate a CombatTestItemSnapshot.
     internal static Texture2D? GetMobile(uint itemTypeId,out string diagnostic)
     {
-        int iconId=itemTypeId switch{1001=>10001,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
-        return Get(CombatTestItemIconCatalog.Items.SingleOrDefault(x=>x.IconId==iconId),out diagnostic);
+        return Get(CombatTestItemIconCatalog.FindMobile(itemTypeId),out diagnostic);
     }
 
     private static Texture2D? Get(CombatTestItemIconIdentity? identity,out string diagnostic)

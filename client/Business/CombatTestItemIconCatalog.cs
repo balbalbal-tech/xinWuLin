@@ -26,9 +26,16 @@ internal static class CombatTestItemIconCatalog
         new(0,100,13,"蓝鲸皮甲",1,"250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",32872,"UI_Item_5:man1_arm_013a0","res://assets/ui/source/UI_Item_5_original.png",457,1816,94,112,10,4,16,4),
         new(0,101,2219,"伏魔金刚之战意装",3,"f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",32686,"UI_Item_4:man1_tro_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1934,488,112,118,7,2,1,0),
         new(0,103,2219,"伏魔金刚之战意头盔",4,"d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",32576,"UI_Item_4:man1_cap_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1686,720,118,114,1,2,1,4),
+        new(0,6,97,"铁枪",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10006,"UI_Item_1:wea_qan_001a0","res://assets/ui/source/UI_Item_1_48766e6738.png",766,1182,112,108,8,12,0,0),
         new(0,3,53,"戒刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10001,"UI_Item:wea_bla_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1523,2,104,112,9,4,7,4),
         new(0,8,86,"锡杖",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30597,"UI_Item:wea_can_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",364,363,118,118,0,0,2,2),
     });
+    // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
+    internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
+    {
+        int iconId=itemTypeId switch{1001=>10001,1006=>10006,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
+        return Items.SingleOrDefault(x=>x.IconId==iconId);
+    }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)
     {
         if(item is not {Genre:0,Quantity:1})return null;

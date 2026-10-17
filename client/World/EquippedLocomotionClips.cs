@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -23,6 +23,7 @@ internal static class EquippedLocomotionClips
         if (player.HasAnimation(alias)) return alias;
         var clips = sourceClip switch
         {
+            "q_stand2_m1" or "q_move_m1" or "q_walk_m1" => _spearClips ??= Load(Bundle.Spear),
             "z_move_m1" => _walkClips ??= Load(Bundle.UnarmedWalk),
             "d_move_m1" or "c_move_m1" => _equippedWalkClips ??= Load(Bundle.EquippedWalk),
             _ => _clips ??= Load(Bundle.Equipped)
@@ -85,6 +86,7 @@ internal static class EquippedLocomotionClips
     {
         string file = bundle switch
         {
+            Bundle.Spear => "spear-clips.json.gz",
             Bundle.UnarmedWalk => "player-walk-clip.json.gz",
             Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
             _ => "equipped-clips.json.gz"
@@ -102,6 +104,7 @@ internal static class EquippedLocomotionClips
         var result = new Dictionary<string, Clip>(StringComparer.Ordinal);
         var allowed = new HashSet<string>(bundle switch
         {
+            Bundle.Spear => new[] { "q_stand2_m1", "q_move_m1", "q_walk_m1" },
             Bundle.UnarmedWalk => new[] { "z_move_m1" },
             Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
             _ => new[] { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" }

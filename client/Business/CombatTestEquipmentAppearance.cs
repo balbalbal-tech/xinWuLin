@@ -21,20 +21,23 @@ internal static class CombatTestEquipmentAppearance
     internal static readonly CombatTestWeaponAppearance OriginalSword=new(0,2,14219,"无我道人之四象法剑",2249,4496,2,"wea_sword_16");
     internal static readonly CombatTestWeaponAppearance OriginalBlade=new(0,3,2219,"伏魔金刚之战意刀",2171,4629,2,"wea_knife_16");
     internal static readonly CombatTestWeaponAppearance OriginalStaff=new(0,8,3219,"传经法师之禅静杖",2177,4490,2,"wea_rod_3");
-    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff;
+    // Exact original GS(0,6,97) -> Unity1006; presentation support only.
+    // Issuance/admission remains closed until a separately versioned inventory capability.
+    internal static readonly CombatTestWeaponAppearance IronSpear=new(0,6,97,"铁枪",1006,3008,2,"wea_spear_4");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
         var binding = (item.Genre,item.Detail,item.Particular) switch
-        { (0,3,53) => Blade, (0,8,86) => Staff, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
+        { (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && (found==Blade||found==Staff) ? item.Name + " [外观测试]" : item.Name;
     internal static string Description(CombatTestItemSnapshot item)
     {
         if(Find(item) is { } exact)
-            return $"{(exact==Blade||exact==Staff?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+            return $"{(exact==Blade||exact==Staff||exact==IronSpear?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
         if(CombatTestClothingAppearance.Find(item) is not null)
             return "原蓝鲸皮甲：男体型原衣片 mod_m1_1030_2；服务器确认后刷新，女性保留基础衣片";
         if(item.Genre != 0) return "";
