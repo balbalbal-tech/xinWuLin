@@ -247,6 +247,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _store.ConfigureMobileHpMedicine(options.MobileBootstrap?.EnableCombatHpMedicine==true,
             options.MobileBootstrap?.EnableCombatHpMedicine==true?MobileHpMedicineSource.Load(Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")):null);
         _store.ConfigureMobileMedicineShortcut(options.MobileBootstrap?.EnableCombatMedicineShortcut==true);
+        _store.ConfigureMobileHpMedicineShortcut(options.MobileBootstrap?.EnableCombatHpMedicineShortcut==true);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
         InitializeMobileTaskConfiguration();
         InitializeOriginalNpcDialogueStartup(options);
@@ -536,11 +537,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
         p.CombatHpMedicineAccepted=request.CombatHpMedicine&&p.CombatMedicineAccepted&&MobileCombatHpMedicineEnabled;
         p.CombatMedicineShortcutAccepted=request.CombatMedicineShortcut&&p.CombatMedicineAccepted&&MobileCombatMedicineShortcutEnabled;
+        p.CombatHpMedicineShortcutAccepted=request.CombatHpMedicineShortcut&&p.CombatHpMedicineAccepted&&p.CombatMedicineShortcutAccepted&&MobileCombatHpMedicineShortcutEnabled;
         p.CombatWanderAccepted=request.CombatWander&&p.CombatPracticeAccepted&&MobileCombatWanderEnabled;
         p.CombatDensityWanderAccepted=request.CombatDensityWander&&p.CombatWanderAccepted&&p.CombatDensityAccepted&&MobileCombatDensityWanderEnabled;
         p.CombatFieldWanderAccepted=request.CombatFieldWander&&p.CombatDensityWanderAccepted&&p.CombatFieldAccepted&&MobileCombatFieldWanderEnabled;
         p.CombatChaseAccepted=request.CombatChase&&p.CombatWanderAccepted&&p.CombatRetaliationAccepted&&MobileCombatChaseEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,Username=user,Token=token,Characters=Characters(user)});
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
@@ -572,11 +574,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
         p.CombatHpMedicineAccepted=request.CombatHpMedicine&&p.CombatMedicineAccepted&&MobileCombatHpMedicineEnabled;
         p.CombatMedicineShortcutAccepted=request.CombatMedicineShortcut&&p.CombatMedicineAccepted&&MobileCombatMedicineShortcutEnabled;
+        p.CombatHpMedicineShortcutAccepted=request.CombatHpMedicineShortcut&&p.CombatHpMedicineAccepted&&p.CombatMedicineShortcutAccepted&&MobileCombatHpMedicineShortcutEnabled;
         p.CombatWanderAccepted=request.CombatWander&&p.CombatPracticeAccepted&&MobileCombatWanderEnabled;
         p.CombatDensityWanderAccepted=request.CombatDensityWander&&p.CombatWanderAccepted&&p.CombatDensityAccepted&&MobileCombatDensityWanderEnabled;
         p.CombatFieldWanderAccepted=request.CombatFieldWander&&p.CombatDensityWanderAccepted&&p.CombatFieldAccepted&&MobileCombatFieldWanderEnabled;
         p.CombatChaseAccepted=request.CombatChase&&p.CombatWanderAccepted&&p.CombatRetaliationAccepted&&MobileCombatChaseEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -707,6 +710,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool CombatMedicineAccepted;
         internal bool CombatHpMedicineAccepted;
         internal bool CombatMedicineShortcutAccepted;
+        internal bool CombatHpMedicineShortcutAccepted;
         internal bool CombatWanderAccepted;
         internal bool CombatDensityWanderAccepted;
         internal bool CombatFieldWanderAccepted;

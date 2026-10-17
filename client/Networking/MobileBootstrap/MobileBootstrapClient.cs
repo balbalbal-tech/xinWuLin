@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -127,6 +127,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatChase=enableCombatChase;
         if(enableCombatMedicineShortcut&&!enableCombatMedicine)throw new ArgumentException("mobile_medicine_shortcut_profile_conflict");
         EnableCombatMedicineShortcut=enableCombatMedicineShortcut;
+        if(enableCombatHpMedicineShortcut&&(!enableCombatHpMedicine||!enableCombatMedicineShortcut))throw new ArgumentException("mobile_hp_medicine_shortcut_profile_conflict");
+        EnableCombatHpMedicineShortcut=enableCombatHpMedicineShortcut;
         if(enableCombatField&&!enableCombatDensity)throw new ArgumentException("mobile_combat_field_profile_conflict");
         EnableCombatField=enableCombatField;
         if(enableCombatRetaliation&&!enableCombatPractice)throw new ArgumentException("mobile_combat_retaliation_profile_conflict");
@@ -318,6 +320,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 {
                     if(auth.CombatMedicineShortcutAccepted!=EnableCombatMedicineShortcut)throw new InvalidDataException("mobile_medicine_shortcut_not_accepted");
                     _medicineShortcutAccepted=auth.CombatMedicineShortcutAccepted;
+                    if(auth.CombatHpMedicineShortcutAccepted!=EnableCombatHpMedicineShortcut)throw new InvalidDataException("mobile_hp_medicine_shortcut_not_accepted");
+                    _hpMedicineShortcutAccepted=auth.CombatHpMedicineShortcutAccepted;
                     if(auth.CombatWanderAccepted!=EnableCombatWander)throw new InvalidDataException("mobile_combat_wander_not_accepted");
                     _combatWanderAccepted=auth.CombatWanderAccepted;
                     if(auth.CombatDensityWanderAccepted!=EnableCombatDensityWander)throw new InvalidDataException("mobile_combat_density_wander_not_accepted");

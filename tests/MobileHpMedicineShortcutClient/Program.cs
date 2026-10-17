@@ -1,0 +1,94 @@
+using System.Reflection;
+using System.Text.Json;
+using System.Net;
+using System.Net.Sockets;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Shared;
+using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.MobileWorldProtocol;
+using WirePacket=Jianxia2.Shared.Packet;
+int checks=0;long ms=0;
+void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+void Reject(Action action,string label){try{action();}catch(Exception e) when(e is InvalidDataException or InvalidOperationException or ArgumentException||e is TargetInvocationException {InnerException:InvalidDataException or InvalidOperationException}){Check(true,label);return;}throw new Exception("expected rejection: "+label);}
+void Field(MobileBootstrapClient c,string name,object? value)=>typeof(MobileBootstrapClient).GetField(name,BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(c,value);
+object? Invoke(MobileBootstrapClient c,string name,params object[] values)=>typeof(MobileBootstrapClient).GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(c,values);
+MobileBootstrapClient Client(bool hpShortcut)=>new(requireGodotPresentation:true,monotonicMilliseconds:()=>ms,enableRepeatedPath:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableNativeClock:true,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatMedicine:true,enableCombatHpMedicine:true,enableCombatMedicineShortcut:true,enableCombatHpMedicineShortcut:hpShortcut);
+Check(!JsonSerializer.Serialize(new AuthRequest()).Contains("CombatHpMedicineShortcut"),"legacy auth omits new HP shortcut request");
+Check(!JsonSerializer.Serialize(new ResumeRequest()).Contains("CombatHpMedicineShortcut"),"legacy resume omits new HP shortcut request");
+Check(!JsonSerializer.Serialize(new AuthResult()).Contains("CombatHpMedicineShortcut"),"legacy auth result omits new HP shortcut acceptance");
+Check(!MobileHpMedicineShortcutLaunchOptions.Parse([],true,true,true),"HP shortcut flag defaults false");
+Check(MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","true"],true,true,true),"HP shortcut exact true parsed");
+Check(!MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","false"],false,false,false),"explicit false requires no profile");
+Reject(()=>MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","true"],true,false,true),"HP shortcut requires HP medicine");
+Reject(()=>MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","true"],true,true,false),"HP shortcut requires existing medicine shortcut");
+Reject(()=>MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","True"],true,true,true),"flag boolean is exact");
+Reject(()=>MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut=true"],true,true,true),"flag suffix rejected");
+Reject(()=>MobileHpMedicineShortcutLaunchOptions.Parse(["--mobile-hp-medicine-shortcut","true","--mobile-hp-medicine-shortcut","false"],true,true,true),"duplicate flag rejected");
+Reject(()=>new MobileBootstrapClient(enableCombatHpMedicineShortcut:true),"constructor cannot bypass dependencies");
+using var c=Client(true);using var old=Client(false);
+Check(!c.CanUseCombatHpMedicineShortcut&&!c.TryBindHpMedicineShortcut()&&!c.TryUseHpMedicineShortcut(),"local flag grants no authoritative shortcut state");
+var auth=(AuthRequest)Invoke(c,"PrepareMedicineShortcutAuthentication",Op.AuthLogin,new AuthRequest())!;
+var resume=(ResumeRequest)Invoke(c,"PrepareMedicineShortcutAuthentication",Op.AuthResume,new ResumeRequest())!;
+Check(auth.CombatMedicineShortcut&&auth.CombatHpMedicineShortcut&&resume.CombatHpMedicineShortcut,"auth and resume explicitly request independent capability");
+Reject(()=>Invoke(old,"PrepareMedicineShortcutAuthentication",Op.AuthLogin,new AuthRequest{CombatHpMedicineShortcut=true}),"old HP client rejects shortcut injection");
+var slots=new uint?[33];slots[30]=34511;slots[31]=34501;
+Reject(()=>Invoke(old,"ValidateMedicineShortcutSlots",Array.AsReadOnly(slots)),"old HP capability does not admit HP shortcut data");
+Field(c,"_hpMedicineShortcutAccepted",true);
+Invoke(c,"ValidateMedicineShortcutSlots",Array.AsReadOnly(slots));Check(true,"negotiated full view accepts MP30 and HP31 before InMap");
+slots[32]=34501;Reject(()=>Invoke(c,"ValidateMedicineShortcutSlots",Array.AsReadOnly(slots)),"HP type in unsupported slot32 rejected");slots[32]=null;
+slots[31]=34511;Reject(()=>Invoke(c,"ValidateMedicineShortcutSlots",Array.AsReadOnly(slots)),"MP type cannot occupy HP31");slots[31]=34501;
+// Bounded production-consumer fixture: actual TCP framing, explicitly admitted Hero/scope,
+// actual433/434 and2900/88/103/2904 methods. Full Host/auth/grant is a separate integration test.
+using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
+Task<TcpClient> accepting=listener.AcceptTcpClientAsync();
+Check(await c.Connection.ConnectAsync("127.0.0.1",((IPEndPoint)listener.LocalEndpoint).Port),"actual loopback transport connected");
+using var peer=await accepting;peer.NoDelay=true;var stream=peer.GetStream();
+async Task<WirePacket> Read(){using var timeout=new CancellationTokenSource(3000);return await FrameCodec.ReadAsync(stream,timeout.Token)??throw new IOException("closed fixture");}
+async Task Quiet(string label){await Task.Delay(15);Check(!stream.DataAvailable,label);}
+var guid=ObjGuid.Create(42,11);var hero=new MobileHeroPresentation(guid,default,default,1011,"fixture",2,40,100,0,false){Mp=50,MaxMp=100};
+var raw=new long[80];raw[3]=40;raw[4]=100;raw[5]=50;raw[6]=100;
+var attributes=new MobileAttributeState(new(c.InstanceId,1,1,guid,hero),ObjectPropertyType.Hero,raw,new int[38]);
+Field(c,"<Presentation>k__BackingField",new MobileBootstrapSnapshot(null,true,hero,new Dictionary<ObjGuid,MobileNpcPresentation>(),attributes));
+Field(c,"<Phase>k__BackingField",MobileBootstrapPhase.InMap);Field(c,"_selectingCharacter",42u);
+var ownerType=typeof(MobileBootstrapClient).GetNestedType("SelectedWorldOwner",BindingFlags.NonPublic)!;
+Field(c,"_worldOwner",Activator.CreateInstance(ownerType,c.InstanceId,0L,0L,guid));
+foreach(string name in new[]{"_starter261Accepted","_combatPracticeAccepted","_medicineAccepted","_hpMedicineAccepted","_medicineShortcutAccepted","_hpMedicineShortcutAccepted"})Field(c,name,true);
+MobileMedicineInventoryItem WireItem(bool hp)=>new(hp?1:2,1,hp?0xc000002a:0x8000002a,hp?0xc000002a:0x8000002a,1,hp?7u:6u,hp?1u:99u,hp?34501u:34511u);
+MobileMedicineItem Item(bool hp){var i=WireItem(hp);return new(i.SourceInstanceId,i.SourceGeneration,i.WireGuid,i.SerialNumber,i.Storage,i.Slot,i.Count,i.DisplayTypeId);}
+var state=new MobileMedicineState{CharacterId=42,Generation=1,MovementSession="fixture",Revision=1,Enabled=true,Saved=true,Claimed=true,HpClaimed=true,CanUse=true,CanUseHp=true,Item=WireItem(false),HpItem=WireItem(true)};
+Field(c,"_medicineState",MobileMedicineLoadState.Ready);Field(c,"_medicineValue",state);Field(c,"_medicineItem",Item(false));Field(c,"_hpMedicineItem",Item(true));Field(c,"_medicineWireCount",99u);Field(c,"_hpMedicineWireCount",1u);
+void Sync(IReadOnlyList<uint?> values)=>Invoke(c,"TryReceiveMedicineShortcutWorld",MobileWorldCodec.EncodeClientDataSync(new[]{new ClientDataEntry(0,MobileItemShortcutCodec.Format(values))}));
+Sync(Array.AsReadOnly(new uint?[33]));
+Check(c.CanBindHpMedicineShortcut&&c.TryBindHpMedicineShortcut(),"real HP item enables fixed31 bind");
+var set=await Read();var entry=MobileWorldCodec.DecodeClientDataSet(new(set.Opcode,set.Payload));var afterHp=MobileItemShortcutCodec.Parse(entry.Value);
+Check(set.Opcode==433&&entry.Kind==0&&afterHp[31]==34501&&afterHp.Where((_,i)=>i!=31).All(v=>v is null),"original433 adds only HP31 in complete33 view");
+Check(c.MedicineShortcut.Slots[31] is null&&c.MedicineShortcut.State==MobileMedicineShortcutLoadState.Loading&&!c.TryBindMedicineShortcut()&&!c.TryUseHpMedicineShortcut(),"unconfirmed bind stays local-unbound and blocks concurrent edits/use");
+var wrong=afterHp.ToArray();wrong[30]=34511;Reject(()=>Sync(wrong),"mismatching434 cannot acknowledge an unrequested MP change");
+Sync(afterHp);Check(c.MedicineShortcut.Slots[31]==34501&&c.MedicineShortcut.State==MobileMedicineShortcutLoadState.Ready,"matching434 alone establishes HP binding");
+Check(c.TryBindMedicineShortcut(),"existing MP30 bind still works with HP31");set=await Read();var both=MobileItemShortcutCodec.Parse(MobileWorldCodec.DecodeClientDataSet(new(set.Opcode,set.Payload)).Value);
+Check(both[30]==34511&&both[31]==34501&&both.Where((_,i)=>i!=30&&i!=31).All(v=>v is null),"MP433 preserves confirmed HP and other31 slots");Sync(both);
+Check(c.TryUseHpMedicineShortcut(),"HP shortcut first submits real state query");var query=await Read();Check(query.Opcode==2900,"shortcut query uses actual2900");
+Check(!c.TryUseMedicineShortcut()&&!c.TryUseHpMedicineShortcut(),"one shared intent excludes repeated or cross-kind click");
+Invoke(c,"ReceiveMedicineControl",new WirePacket(2903,WireJson.Encode(state with{RequestId=query.Json<EmptyRequest>().RequestId})));
+Invoke(c,"TickMedicineShortcut");var use=await Read();var actualUse=MobileWorldCodec.DecodeItemUse(new(use.Opcode,use.Payload));
+Check(use.Opcode==88&&actualUse.Storage==1&&actualUse.Slot==7&&actualUse.Count==1,"fresh HP query produces exactly original88 storage1 slot7 count1");
+Invoke(c,"TickMedicineShortcut");await Quiet("intent cannot emit repeated88 while completion is pending");
+Invoke(c,"TryReceiveMedicineWorld",MobileWorldCodec.EncodeInventoryDelete(new(1,7)));Invoke(c,"TickMedicineShortcut");
+Check(c.Medicine.HpItem is null&&c.MedicineShortcut.Slots[31]==34501,"real103 alone does not prematurely clear confirmed binding");await Quiet("pending2904 prevents automatic433 after103");
+state=state with{Revision=2,HpItem=null,CanUseHp=false,HpLastUseSequence=1,UseAttemptSequence=1};
+Invoke(c,"ReceiveMedicineControl",new WirePacket(2904,WireJson.Encode(new MobileMedicineReply{RequestOpcode=88,Accepted=true,Saved=true,UseAttemptSequence=1,State=state})));
+Invoke(c,"TickMedicineShortcut");set=await Read();var cleared=MobileItemShortcutCodec.Parse(MobileWorldCodec.DecodeClientDataSet(new(set.Opcode,set.Payload)).Value);
+Check(set.Opcode==433&&cleared[31] is null&&cleared[30]==34511,"confirmed exhaustion sends one full-view433 clearing only HP31");
+Check(c.MedicineShortcut.Slots[31]==34501&&c.MedicineShortcut.State==MobileMedicineShortcutLoadState.Loading,"auto-clear waits for434 and cannot fake saved state");
+for(int i=0;i<5;i++)Invoke(c,"TickMedicineShortcut");await Quiet("pending automatic clear never loops");
+ms=6000;Invoke(c,"TickMedicineShortcut");Check(c.MedicineShortcut.State==MobileMedicineShortcutLoadState.Error,"missing434 becomes uncertain save error");await Quiet("timed-out auto-clear does not resend");
+Sync(cleared);Check(c.MedicineShortcut.Slots[31] is null&&c.MedicineShortcut.Slots[30]==34511&&c.Medicine.Value?.HpClaimed==true&&c.Medicine.Item?.Count==99,"matching clear434 preserves MP configuration, inventory and HP grant identity");
+// Admission-only negative fixtures never fabricate a claimed successful mutation.
+Sync(both);Field(c,"_medicineState",MobileMedicineLoadState.Unknown);Invoke(c,"TickMedicineShortcut");await Quiet("unknown inventory cannot auto-clear");
+Field(c,"_medicineState",MobileMedicineLoadState.Loading);Invoke(c,"TickMedicineShortcut");await Quiet("loading inventory cannot auto-clear");
+Field(c,"_medicineState",MobileMedicineLoadState.Ready);Field(c,"_medicineValue",state with{Saved=false});Invoke(c,"TickMedicineShortcut");await Quiet("unsaved state cannot auto-clear");
+Field(c,"_medicineValue",state with{HpClaimed=false});Invoke(c,"TickMedicineShortcut");await Quiet("unclaimed empty state cannot auto-clear");
+Field(c,"_medicineValue",state);Field(c,"_medicinePending","in-flight");Invoke(c,"TickMedicineShortcut");await Quiet("pending medicine query cannot auto-clear");Field(c,"_medicinePending",null);
+Field(c,"_medicineShortcutExpected",cleared);Field(c,"_medicineShortcutSentAt",ms);Invoke(c,"TickMedicineShortcut");await Quiet("unconfirmed full-view edit cannot be overwritten by auto-clear");
+Invoke(c,"RetireMedicineShortcut");Check(c.MedicineShortcut.State==MobileMedicineShortcutLoadState.Unknown&&!c.TryUseHpMedicineShortcut(),"retired scope cannot retain HP binding or intent");
+Console.WriteLine($"FINALPASS {checks} HP shortcut production-consumer checks");

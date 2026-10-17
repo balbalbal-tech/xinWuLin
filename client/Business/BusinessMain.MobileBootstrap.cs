@@ -35,6 +35,7 @@ public partial class BusinessMain
     private bool _mobileCombatFieldWanderEnabled;
     private bool _mobileCombatChaseEnabled;
     private bool _mobileCombatMedicineShortcutEnabled;
+    private bool _mobileCombatHpMedicineShortcutEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
     private bool _mobileCombatReviveEnabled;
@@ -145,6 +146,8 @@ public partial class BusinessMain
             _mobileCombatDensityWanderEnabled = MobileCombatDensityWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatDensityEnabled);
             _mobileCombatMedicineShortcutEnabled = MobileMedicineShortcutLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatMedicineEnabled);
             if (_mobileCombatMedicineShortcutEnabled) GD.Print("NEW medicine shortcut1 requested: actual433/434 configuration and real2900-to88 use only.");
+            _mobileCombatHpMedicineShortcutEnabled = MobileHpMedicineShortcutLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatHpMedicineEnabled, _mobileCombatMedicineShortcutEnabled);
+            if (_mobileCombatHpMedicineShortcutEnabled) GD.Print("NEW fixed HP shortcut2 requested: original item2/slot31 manual mapping, original433/434, real single-use88; confirmed exhaustion clears HP binding.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
             _mobileCombatFieldWanderEnabled = MobileCombatFieldWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityWanderEnabled, _mobileCombatFieldEnabled);

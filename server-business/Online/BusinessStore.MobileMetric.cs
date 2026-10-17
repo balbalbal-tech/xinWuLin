@@ -48,6 +48,8 @@ internal sealed record StoredMobileMetric
     public StoredMobileHpMedicine? HpMedicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicineShortcut? MedicineShortcut { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileMedicineShortcut? HpMedicineShortcut { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }
     [JsonRequired] public required string Scene { get; init; }
@@ -102,6 +104,7 @@ internal static class MobileMetricStorePolicy
         MobilePlayerDeathPolicy.Validate(s);
         MobileMedicinePolicy.Validate(s);
         MobileMedicineShortcutPolicy.Validate(s);
+        MobileHpMedicineShortcutPolicy.Validate(s);
         foreach(var (id,r) in s.MobileMetricRecords)
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");

@@ -118,6 +118,21 @@ public partial class BusinessMain
                 bool queued = owner.TryUseMedicineShortcut();
                 ObserveMobileMedicineBag(owner); return queued;
             });
+        if (!owner.CanUseCombatHpMedicineShortcut) { _ui.ResetMobileHpMedicineShortcut(); return; }
+        _ui.ObserveMobileHpMedicineShortcut(owner, hero, scope, shortcut, medicine, owner.CanBindHpMedicineShortcut,
+            (item, revision, clear) =>
+            {
+                if (!Current() || !owner.CanUseCombatHpMedicineShortcut || !_ui.MobileEquipmentOpen ||
+                    !ReferenceEquals(owner.Medicine.HpItem, item) || owner.Medicine.Value?.Revision != revision) return false;
+                bool queued = clear ? owner.TryClearHpMedicineShortcut() : owner.TryBindHpMedicineShortcut();
+                ObserveMobileMedicineBag(owner); return queued;
+            }, () =>
+            {
+                if (!Current() || !owner.CanUseCombatHpMedicineShortcut || _ui.ModalOpen || medicine.HpItem is not { } item ||
+                    !ReferenceEquals(owner.Medicine.HpItem, item)) return false;
+                bool queued = owner.TryUseHpMedicineShortcut();
+                ObserveMobileMedicineBag(owner); return queued;
+            });
     }
     private void RenderMobileMedicineClaim(MobileNpcSelection selected)
     {

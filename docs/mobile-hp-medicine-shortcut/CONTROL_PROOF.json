@@ -1,0 +1,52 @@
+{
+  "source": "Assets/Resources/MainWindow.prefab",
+  "git_blob": "1034cab6c02ac9e713d9defc85ba079197d2030c",
+  "grid": {
+    "name": "$equipItemGrid?",
+    "game_object": "1402035676460034",
+    "transform": "4006253247573257",
+    "sorting": 5,
+    "sorting_name": "SelfShow",
+    "template_class": "SkillBigItemSlot",
+    "children": [
+      "4522069236391840",
+      "4676714715272246",
+      "4351943603435494"
+    ]
+  },
+  "drug_slots": [
+    {
+      "source_index": 0,
+      "wire_slot": 30,
+      "original_name": "Item1",
+      "game_object": "1051115405333144",
+      "transform": "4522069236391840",
+      "root_order": 0,
+      "current_mapping": "MP34511 existing NEW mapping preserved"
+    },
+    {
+      "source_index": 1,
+      "wire_slot": 31,
+      "original_name": "item2",
+      "game_object": "1312020827339461",
+      "transform": "4676714715272246",
+      "root_order": 1,
+      "current_mapping": "HP34501 NEW fixed manual mapping"
+    },
+    {
+      "source_index": 2,
+      "wire_slot": 32,
+      "original_name": "item3",
+      "game_object": "1267257509355441",
+      "transform": "4351943603435494",
+      "root_order": 2,
+      "current_mapping": "unsupported; unchanged null"
+    }
+  ],
+  "automatic_source_defaults": {
+    "formula": "item3rdClass + 30",
+    "hp34501": 30,
+    "mp34511": 31
+  },
+  "visual_validation": "Source hierarchy and exact hashes verified. No new image generation or visual playability acceptance claimed."
+}

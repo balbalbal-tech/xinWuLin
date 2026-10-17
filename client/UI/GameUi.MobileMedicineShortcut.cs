@@ -16,6 +16,7 @@ public partial class GameUi
 
     internal void ResetMobileMedicineShortcut()
     {
+        ResetMobileHpMedicineShortcut();
         ++_mobileMedicineShortcutEpoch;
         _mobileMedicineShortcutOwner = _mobileMedicineShortcutHero = null; _mobileMedicineShortcutScope = -1;
         _mobileMedicineShortcutSnapshot = null; _mobileMedicineShortcutMedicine = null;
