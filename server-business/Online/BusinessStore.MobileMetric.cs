@@ -45,6 +45,8 @@ internal sealed record StoredMobileMetric
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicine? Medicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileHpMedicine? HpMedicine { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicineShortcut? MedicineShortcut { get; init; }
     [JsonRequired] public required int GlobalR { get; init; }
     [JsonRequired] public required string WorldPolicy { get; init; }

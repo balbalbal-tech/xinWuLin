@@ -29,6 +29,7 @@ public partial class BusinessMain
     private bool _mobileCombatFuhuEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatMedicineEnabled;
+    private bool _mobileCombatHpMedicineEnabled;
     private bool _mobileCombatWanderEnabled;
     private bool _mobileCombatDensityWanderEnabled;
     private bool _mobileCombatMedicineShortcutEnabled;
@@ -135,6 +136,8 @@ public partial class BusinessMain
             _mobileCombatWenshuEnabled = MobileCombatWenshuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatWenshuEnabled) GD.Print("NEW Wenshu practice requested: saved39 gates the original fourth HUD slot; each actual authorized hit owns its own source effect.");
             _mobileCombatMedicineEnabled = MobileCombatMedicineLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileCombatHpMedicineEnabled = MobileCombatHpMedicineLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatMedicineEnabled);
+            if (_mobileCombatHpMedicineEnabled) GD.Print("NEW HP medicine requested: actual server HP and slot7 inventory only; original single-use88.");
             if (_mobileCombatMedicineEnabled) GD.Print("NEW practice medicine requested: real receipt inventory and MP only; original single-use88.");
             _mobileCombatWanderEnabled = MobileCombatWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatDensityWanderEnabled = MobileCombatDensityWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatDensityEnabled);

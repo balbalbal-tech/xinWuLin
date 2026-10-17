@@ -21,7 +21,7 @@ internal sealed partial class StarterStoryService
                 if (CombatTest.CombatTestService.FreshProfileCode(state, id).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");
                 CombatTestItems.CombatTestItemPolicy.ValidatePlayer(player, test, actor.Level);
             }
-            else ValidatePlayer(player, actor, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&mobileMetric.Medicine is not null);
+            else ValidatePlayer(player, actor, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric));
         }
     }
     private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor, bool allowMobileMedicine=false)

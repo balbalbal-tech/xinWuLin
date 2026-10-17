@@ -99,7 +99,7 @@ internal sealed class AdventureCreationService
             else
             {
                 CityTour.CityTourPolicy.ValidateAdoption(p);
-                ValidateInventory(p.Inventory, actor.Level, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&mobileMetric.Medicine is not null);
+                ValidateInventory(p.Inventory, actor.Level, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric));
             }
         }
         if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
@@ -129,8 +129,8 @@ internal sealed class AdventureCreationService
         foreach (var (id, item) in inventory.Items)
             if (item is null || id < 1 || id >= inventory.NextInstanceId || id > int.MaxValue || item.InstanceId != id || item.Generation < 1 ||
                 item.Genre is < 0 or > 1000000 || item.Detail is < 0 or > 1000000 || item.Particular is < 0 or > 1000000 ||
-                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !(allowMobileMedicine&&MobileMedicinePolicy.ItemShape(item)||CityTour.CityTourPolicy.QuantityValid(item, inventory.Version)) || item.Weight is < 0 or > 1000000 ||
-                (item.RequiredLevel is < 1 or > 99)&&!(allowMobileMedicine&&MobileMedicinePolicy.ItemShape(item)) || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
+                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !(allowMobileMedicine&&MobileMedicineInventoryPolicy.ItemShape(item)||CityTour.CityTourPolicy.QuantityValid(item, inventory.Version)) || item.Weight is < 0 or > 1000000 ||
+                (item.RequiredLevel is < 1 or > 99)&&!(allowMobileMedicine&&MobileMedicineInventoryPolicy.ItemShape(item)) || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
                 throw new InvalidDataException("adventure_item_schema");
         HashSet<long> located = [];
         foreach (long id in inventory.BagSlots)

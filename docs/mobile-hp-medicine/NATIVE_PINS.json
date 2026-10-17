@@ -1,0 +1,61 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_bytes": 26589960,
+  "ranges": [
+    {
+      "name": "AddLifePoint",
+      "start": "0x713d2c",
+      "end_exclusive": "0x713f58",
+      "bytes": 556,
+      "sha256": "801a721eb930a1e6a63a4dc4e099d37b3f35c5aa1170cdaa44eb44a7df7cf5da"
+    },
+    {
+      "name": "AddLifePercent",
+      "start": "0x713f58",
+      "end_exclusive": "0x71401f",
+      "bytes": 199,
+      "sha256": "d33495c510ec1dae35629e7f191df0dd472dde8272e32628a1ba03c4c137beb5"
+    },
+    {
+      "name": "ItemUsePkPredicate",
+      "start": "0x7651a4",
+      "end_exclusive": "0x7651f1",
+      "bytes": 77,
+      "sha256": "6e4e52c68338d01ff90fa3407fa9f7180fb515063a84aede48c1bd23d694b69b"
+    },
+    {
+      "name": "ItemUseCooldownSelect",
+      "start": "0x765586",
+      "end_exclusive": "0x7656ec",
+      "bytes": 358,
+      "sha256": "b220d170cfd21975b36fd8a2b213444e2e9d0c46cf18358605ff7945d315c10b"
+    },
+    {
+      "name": "Pk5fd8",
+      "start": "0x5175e6",
+      "end_exclusive": "0x5175f7",
+      "bytes": 17,
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "name": "Pk5ff0",
+      "start": "0x518476",
+      "end_exclusive": "0x518487",
+      "bytes": 17,
+      "sha256": "be886ac6d013efcd2c649f598742c863786af4b1fe993d4e121fe6135f6c2a1b"
+    }
+  ],
+  "usable": {
+    "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+    "git_blob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+    "line": 120,
+    "tuple": [
+      1,
+      0,
+      42
+    ],
+    "price": 1,
+    "cooldown": 3240,
+    "effect": 199
+  }
+}

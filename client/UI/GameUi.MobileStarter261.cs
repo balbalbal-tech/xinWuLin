@@ -81,7 +81,7 @@ public partial class GameUi
         if (wenshuPractice is not null)
             Add("练习文殊出云腿（NEW）", "MobileCombatWenshuLesson", ready, () => { wenshuPractice(); return false; }, "需真实已学罗汉拳与服务器保存39；消耗Gas2，逐条实际命中反馈", false);
         if (medicine is not null)
-            Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "一次领取无常散（练习映射）99个，以服务器确认和实际背包为准", false);
+            Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "查看服务器允许领取的练习药品，每种一次99个，以实际背包为准", false);
         Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);
         if (original is not null)
         {

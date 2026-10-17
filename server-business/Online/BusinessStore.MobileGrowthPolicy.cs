@@ -41,7 +41,7 @@ internal static class MobileMetricGrowthPolicy
         if(p.Tasks is null||!AdventureInitialPolicy.ProfileValid(p)||p.AppearanceId!=1011||p.Gender!="male"||p.Sect!=0||p.Route!=0||
             !MobilePlayerDeathPolicy.ValidHealth(metric,p.Hp,p.MaxHp)||p.Hp>p.MaxHp||p.MaxHp!=100||a.Skills.Count!=0||a.Economy?.Cash!=0||
             a.Economy.Skill3Recipes is not{Count:0}||a.Travel?.FightState!=0||a.Travel.PartyId is not null||
-            (metric.Medicine is null ? p.Inventory.Items.Count!=0||p.Inventory.Equipment.Count!=0||p.Inventory.BagSlots.Any(v=>v!=0) : !MobileMedicinePolicy.InventoryEligible(s,id))||
+            (!MobileMedicineInventoryPolicy.HasMedicine(metric) ? p.Inventory.Items.Count!=0||p.Inventory.Equipment.Count!=0||p.Inventory.BagSlots.Any(v=>v!=0) : !MobileMedicinePolicy.InventoryEligible(s,id))||
             p.CombatResources is not null||p.NoviceHunting is not null||p.OrdinaryCrafting is not null||
             p.OrdinaryProgression is not null||p.OrdinaryStorage is not null||p.HeadgearUse is not null||p.Quest283 is not null||
             p.FactionTravel is not null||p.CityTour is not null||p.StarterTraining is not null||p.StarterTown is not null||

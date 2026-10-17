@@ -14,6 +14,7 @@ public record MobileMedicineOpenRequest:Versioned
 }
 public sealed record MobileMedicineClaimRequest:MobileMedicineOpenRequest
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool HpMedicine{get;init;}
     [JsonRequired] public string LearningToken{get;init;}="";
     [JsonRequired] public long ExpectedActorRevision{get;init;}
     [JsonRequired] public long ExpectedPlayerRevision{get;init;}
@@ -35,6 +36,11 @@ public sealed record MobileMedicineState:Versioned
     public bool Claimed{get;init;}
     public bool CanClaim{get;init;}
     public bool CanUse{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool HpClaimed{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool CanClaimHp{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool CanUseHp{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long HpLastUseSequence{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineInventoryItem? HpItem{get;init;}
     public string LearningToken{get;init;}="";
     public long ContactExpiresUnixMs{get;init;}
     public string Code{get;init;}="";

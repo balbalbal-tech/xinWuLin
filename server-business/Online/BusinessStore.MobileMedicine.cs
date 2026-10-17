@@ -23,6 +23,9 @@ internal sealed partial class BusinessStore
             skill.Supplies?.Any(x=>now<x.AcceptedMs)==true||skill.Casts.Any(c=>now<c.AcceptedMs||
                 c.Impacts.Any(i=>now<i.ResolvedMs)||c.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true))
             throw new InvalidDataException("mobile_medicine_clock");
+        if(m.Medicine is {} mp&&(now<mp.Grant.AcceptedMs||mp.Uses.Any(u=>now<u.AcceptedMs))||
+            m.HpMedicine is {} hp&&(now<hp.Grant.AcceptedMs||hp.Uses.Any(u=>now<u.AcceptedMs)))
+            throw new InvalidDataException("mobile_medicine_clock");
         MobilePracticeSkillPolicy.Validate(next);
         MobileMedicinePolicy.Validate(next);
         return m;
@@ -51,21 +54,15 @@ internal sealed partial class BusinessStore
         MobilePracticeSkillPolicy.RequireSupplyContact(contact);
         if(now<m.PracticeSkill!.Learning.LearnedMs)throw new InvalidDataException("mobile_medicine_clock");
         var inventory=next.AdventurePlayers[id].Inventory;
-        if(inventory.Version!=1||inventory.NextInstanceId!=1||inventory.Items.Count!=0||inventory.Equipment.Count!=0||
-            inventory.StorageSlots is not null||inventory.BagSlots.Any(x=>x!=0))
-            throw new InvalidOperationException("mobile_medicine_fresh_inventory_required");
-        if(!next.MobileEquipmentPreviews.TryGetValue(id,out var preview)||preview.Generation!=generation||preview.Bag.Length!=64||preview.Bag[MobileMedicinePolicy.WireSlot]!=0)
-            throw new InvalidOperationException("mobile_medicine_wire_slot_occupied");
         uint wire=MobileMedicinePolicy.WireGuid(id);
-        foreach(var value in next.MobileEquipmentPreviews.Values)
-            if(value.Items.Any(item=>item.Guid>=0x80000000u))throw new InvalidDataException("mobile_medicine_preview_namespace");
+        long instance=MobileMedicineInventoryPolicy.RequireGrantSlot(next,id,MobileMedicinePolicy.InventorySlot,MobileMedicinePolicy.WireSlot,wire);
         var r=MobileMedicineNextRevisions(next,id,m);
-        var grant=new MobileMedicineGrantReceipt(operationId,now,contact,1,1,MobileMedicinePolicy.InventorySlot,MobileMedicinePolicy.WireSlot,wire,99,r.Player,r.Actor,r.Metric);
+        var grant=new MobileMedicineGrantReceipt(operationId,now,contact,instance,1,MobileMedicinePolicy.InventorySlot,MobileMedicinePolicy.WireSlot,wire,99,r.Player,r.Actor,r.Metric);
         // RequiredLevel0 is explicit NEW unrestricted host metadata. Original7
         // remains SourceGrade and is not an equipment/player-level requirement.
-        inventory.Items.Add(1,new StoredAdventureItem{InstanceId=1,Generation=1,Genre=1,Detail=0,Particular=45,
+        inventory.Items.Add(instance,new StoredAdventureItem{InstanceId=instance,Generation=1,Genre=1,Detail=0,Particular=45,
             Name="无常散",Quantity=99,Weight=0,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=MobileMedicineSource.Sha256});
-        inventory.NextInstanceId=2;inventory.BagSlots[MobileMedicinePolicy.InventorySlot]=1;
+        inventory.NextInstanceId=checked(instance+1);inventory.BagSlots[MobileMedicinePolicy.InventorySlot]=instance;
         var ledger=new StoredMobileMedicine(MobileMedicinePolicy.Id,id,generation,MobileMedicineSource.Sha256,
             MobileMedicinePolicy.ProfileSha256,7,grant,[]);
         PublishMobileMedicineProposal(next,id,m,ledger,r);

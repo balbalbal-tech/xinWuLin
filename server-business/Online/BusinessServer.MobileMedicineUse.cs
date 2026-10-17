@@ -13,13 +13,17 @@ public sealed partial class BusinessServer
         try
         {
             var request=MobileWorldCodec.DecodeItemUse(new(packet.Opcode,packet.Payload));
-            if(request.Storage!=1||request.Slot!=6||request.Count!=1)
+            if(request.Storage!=1||request.Slot is not (6 or 7)||request.Count!=1)
                 throw new ProtocolException("mobile_medicine_use_shape");
+            if(request.Slot==7&&(!MobileCombatHpMedicineEnabled||!peer.CombatHpMedicineAccepted))throw new ProtocolException("mobile_hp_medicine_not_negotiated");
             // Original88 has no serial. This connection-local attempt receipt is
             // explicitly NEW and distinct from the durable successful-use count.
             peer.MedicineUseAttemptSequence=checked(peer.MedicineUseAttemptSequence+1);
             if(MobileMedicineAdmission(peer) is {} denied)throw new InvalidOperationException(denied);
             var view=MobileMedicineView(peer);
+            if(request.Slot==7)UseMobileHpMedicine(peer,view);
+            else
+            {
             if(!view.CanUse||view.Item is not {} item)throw new InvalidOperationException("mobile_medicine_use_unavailable");
             var scope=peer.MobileWorld!;var runtime=scope.Runtime!;var lease=scope.PlayerConnection!;
             var snapshot=scope.Registry.CaptureMetric(runtime);
@@ -48,6 +52,7 @@ public sealed partial class BusinessServer
                 SendMobile(peer,new(89,Array.Empty<byte>()));
             }
             catch {EnterMobileGlobalRecovery();throw;}
+            }
             _mobileMedicineContacts.Remove(peer.Id);accepted=true;
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);return true;}

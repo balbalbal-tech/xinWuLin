@@ -12,23 +12,27 @@ internal static class MobileMedicinePolicy
         if(id is 0 or >=0x80000000u)throw new InvalidDataException("mobile_medicine_identity_domain");
         return 0x80000000u|id;
     }
-    internal static bool ItemShape(StoredAdventureItem item)=>item is not null&&item.InstanceId==1&&item.Generation==1&&
+    internal static bool ItemShape(StoredAdventureItem item)=>item is not null&&item.InstanceId is >=1 and <=2&&item.Generation==1&&
         item.Genre==1&&item.Detail==0&&item.Particular==45&&item.Name=="无常散"&&item.Weight==0&&
         item.RequiredLevel==0&&item.EquipmentSlot==0&&item.SourceCatalogSha256==MobileMedicineSource.Sha256&&item.Quantity is >=1 and <=99;
     internal static int Remaining(StoredMobileMedicine value)=>99-value.Uses.Count;
     internal static bool InventoryEligible(OnlineState state,uint id)
     {
-        try{ValidatePlayer(state,id);return true;}
+        try{ValidatePlayer(state,id);MobileHpMedicinePolicy.ValidatePlayer(state,id);MobileMedicineInventoryPolicy.ValidatePlayer(state,id);return true;}
         catch(InvalidDataException){return false;}
     }
     internal static void Validate(OnlineState state)
     {
+        MobileMedicineInventoryPolicy.ValidateGuids(state);
         foreach(var (id,metric) in state.MobileMetricRecords)
-            if(metric?.Medicine is not null)ValidatePlayer(state,id);
+            if(metric is not null&&MobileMedicineInventoryPolicy.HasMedicine(metric))
+            {ValidatePlayer(state,id);MobileHpMedicinePolicy.ValidatePlayer(state,id);MobileMedicineInventoryPolicy.ValidatePlayer(state,id);}
     }
     private static void ValidatePlayer(OnlineState state,uint id)
     {
-        if(!state.MobileMetricRecords.TryGetValue(id,out var metric)||metric.Medicine is not {} value||
+        if(!state.MobileMetricRecords.TryGetValue(id,out var metric))throw new InvalidDataException("mobile_medicine_owner");
+        if(metric.Medicine is not {} value)return;
+        if(
             !state.AdventurePlayers.TryGetValue(id,out var p)||!state.Gameplay.Actors.TryGetValue(id,out var a)||
             value.Policy!=Id||value.CharacterId!=id||value.CharacterGeneration!=p.CharacterGeneration||
             metric.CharacterGeneration!=p.CharacterGeneration||value.SourceSha256!=MobileMedicineSource.Sha256||value.ProfileSha256!=ProfileSha256||value.SourceGrade!=7||
@@ -36,7 +40,7 @@ internal static class MobileMedicinePolicy
             value.Grant is not {} grant||value.Uses is not{Count:<=MaximumUses})
             throw new InvalidDataException("mobile_medicine_owner");
         if(!MobilePracticeSkillPolicy.ValidOperation(grant.OperationId)||grant.AcceptedMs<p.CreatedUtc.ToUnixTimeMilliseconds()||grant.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
-            grant.AcceptedMs<metric.PracticeSkill.Learning.LearnedMs||grant.InstanceId!=1||grant.Generation!=1||
+            grant.AcceptedMs<metric.PracticeSkill.Learning.LearnedMs||grant.InstanceId is <1 or >2||grant.Generation!=1||
             grant.InventorySlot!=InventorySlot||grant.WireSlot!=WireSlot||grant.WireGuid!=WireGuid(id)||grant.Quantity!=99)
             throw new InvalidDataException("mobile_medicine_grant");
         MobilePracticeSkillPolicy.RequireSupplyContact(grant.Contact);
@@ -60,13 +64,6 @@ internal static class MobileMedicinePolicy
             Revision(use.PlayerRevision,use.ActorRevision,use.MetricRevision,p,a.Revision,metric);
             time=use.AcceptedMs;pr=use.PlayerRevision;ar=use.ActorRevision;mr=use.MetricRevision;
         }
-        var inventory=p.Inventory;int remaining=Remaining(value);
-        if(inventory.Version!=1||inventory.NextInstanceId!=2||inventory.Equipment.Count!=0||inventory.StorageSlots is not null||
-            inventory.BagSlots.Count!=AdventureInitialPolicy.BagWidth*AdventureInitialPolicy.BagHeight||
-            inventory.Items.Count!=(remaining>0?1:0)||inventory.BagSlots.Where((_,i)=>i!=InventorySlot).Any(v=>v!=0)||
-            inventory.BagSlots[InventorySlot]!=(remaining>0?1:0)||
-            remaining>0&&(!inventory.Items.TryGetValue(1,out var item)||!ItemShape(item)||item.Quantity!=remaining))
-            throw new InvalidDataException("mobile_medicine_inventory_balance");
     }
     private static void Revision(long pr,long ar,long mr,StoredAdventurePlayer p,long actorRevision,StoredMobileMetric metric)
     {

@@ -7,6 +7,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private bool MobileCombatMedicineEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatMedicine==true;
+    private bool MobileCombatHpMedicineEnabled=>MobileCombatMedicineEnabled&&_mobileOptions?.EnableCombatHpMedicine==true;
     private readonly Dictionary<long,MobilePracticeLesson> _mobileMedicineContacts=[];
     private static bool MobileMedicineOpcode(ushort op)=>op is MobileMedicineOp.StateRequest or MobileMedicineOp.Open or MobileMedicineOp.Claim;
     private void RetireMobileMedicine(Peer peer)=>_mobileMedicineContacts.Remove(peer.Id);
@@ -19,14 +20,14 @@ public sealed partial class BusinessServer
         if(skill.Casts.LastOrDefault()?.Status=="pending")return "mobile_medicine_cast_pending";
         return null;
     }
-    private MobileMedicineInventoryItem? MobileMedicineItem(uint id)
+    private MobileMedicineInventoryItem? MobileMedicineItem(uint id,bool hp=false)
     {
-        var owner=_store.State.MobileMetricRecords[id].Medicine;
-        if(owner is null)return null;
-        int count=owner.Uses.LastOrDefault()?.QuantityAfter??owner.Grant.Quantity;
+        var m=_store.State.MobileMetricRecords[id];
+        var grant=hp?m.HpMedicine?.Grant:m.Medicine?.Grant;
+        if(grant is null)return null;
+        int count=hp?MobileHpMedicinePolicy.Remaining(m.HpMedicine!):MobileMedicinePolicy.Remaining(m.Medicine!);
         if(count==0)return null;
-        var grant=owner.Grant;
-        return new(grant.InstanceId,grant.Generation,grant.WireGuid,grant.WireGuid,1,grant.WireSlot,checked((uint)count),34511);
+        return new(grant.InstanceId,grant.Generation,grant.WireGuid,grant.WireGuid,1,grant.WireSlot,checked((uint)count),hp?34501u:34511u);
     }
     private static ItemInSlot MobileMedicineWireItem(MobileMedicineInventoryItem item,uint character)=>new()
     {Slot=item.Slot,Item=new(){Guid=item.WireGuid,SerialNumber=item.SerialNumber,TypeId=item.DisplayTypeId,Count=item.Count,Owner=character,Creator=character,Status=0}};
@@ -41,12 +42,18 @@ public sealed partial class BusinessServer
         if(contact)try{contact=SameMobileStarter261(menu!.Proof,ResolveMobileStarter261(peer));}catch(InvalidOperationException){contact=false;}
         bool admitted=MobileMedicineAdmission(peer) is null;
         var item=MobileMedicineItem(id);
+        bool hpEnabled=MobileCombatHpMedicineEnabled&&peer.CombatHpMedicineAccepted;
+        var hpItem=hpEnabled?MobileMedicineItem(id,true):null;
         bool freeSlot=_store.State.MobileEquipmentPreviews.TryGetValue(id,out var preview)&&preview.Bag[6]==0&&preview.Items.All(i=>i.Guid<0x80000000);
+        bool freeHpSlot=preview is not null&&preview.Bag[7]==0&&preview.Items.All(i=>i.Guid<0x80000000);
         return new(){RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session,
             Revision=metric.Revision,LastUseSequence=metric.Medicine?.Uses.Count??0,UseAttemptSequence=peer.MedicineUseAttemptSequence,
             ActorRevision=actor.Revision,PlayerRevision=contact?menu!.PlayerRevision:player.Revision,PositionRevision=actor.Revision,
             Enabled=MobileCombatMedicineEnabled&&peer.CombatMedicineAccepted,Saved=AllBusinessSaved,Claimed=metric.Medicine is not null,
-            CanClaim=admitted&&contact&&metric.Medicine is null&&freeSlot&&id<0x80000000,
+            CanClaim=admitted&&contact&&metric.Medicine is null&&freeSlot&&id<0x80000000&&MobileMedicineInventoryPolicy.GuidAvailable(_store.State,MobileMedicinePolicy.WireGuid(id)),
+            HpClaimed=hpEnabled&&metric.HpMedicine is not null,HpLastUseSequence=hpEnabled?metric.HpMedicine?.Uses.Count??0:0,
+            CanClaimHp=hpEnabled&&admitted&&contact&&metric.HpMedicine is null&&freeHpSlot&&id<0x40000000&&MobileMedicineInventoryPolicy.GuidAvailable(_store.State,MobileHpMedicinePolicy.WireGuid(id)),
+            CanUseHp=hpEnabled&&admitted&&hpItem is not null&&metric.Resources.MaxHp==100&&metric.Resources.Hp is >0 and <100,HpItem=hpItem,
             CanUse=admitted&&item is not null&&metric.Resources.MaxMp==100&&metric.Resources.Mp<100,
             LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,Code=code,Item=item};
     }
@@ -73,17 +80,20 @@ public sealed partial class BusinessServer
             else if(packet.Opcode==MobileMedicineOp.Claim)
             {
                 var request=Read<MobileMedicineClaimRequest>(packet);
-                if(!view.CanClaim||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
+                if(request.HpMedicine&&(!MobileCombatHpMedicineEnabled||!peer.CombatHpMedicineAccepted))throw new InvalidOperationException("mobile_hp_medicine_disabled");
+                if(!(request.HpMedicine?view.CanClaimHp:view.CanClaim)||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
                     request.PositionRevision!=view.PositionRevision||request.ExpectedActorRevision!=view.ActorRevision||
                     request.ExpectedPlayerRevision!=view.PlayerRevision||request.LearningToken!=view.LearningToken)
                     throw new InvalidOperationException("mobile_medicine_claim_stale");
                 var menu=_mobileMedicineContacts[peer.Id];
                 var validate=CaptureMobilePracticeContactValidator(peer,menu,()=>_mobileMedicineContacts.GetValueOrDefault(peer.Id));
                 var contact=new MobilePracticeSupplyContact(view.MovementSession,24849,PracticeCreation(menu.Proof.Creation));
-                CommitMobilePractice(peer,next=>_store.StageMobileMedicineGrant(next,view.CharacterId,view.Generation,Guid.NewGuid().ToString("N"),Now,contact),validate,publishMedicineInventory:true);
+                CommitMobilePractice(peer,next=>request.HpMedicine
+                    ?_store.StageMobileHpMedicineGrant(next,view.CharacterId,view.Generation,Guid.NewGuid().ToString("N"),Now,contact)
+                    :_store.StageMobileMedicineGrant(next,view.CharacterId,view.Generation,Guid.NewGuid().ToString("N"),Now,contact),validate,publishMedicineInventory:true);
                 try
                 {
-                    var item=MobileMedicineItem(view.CharacterId)??throw new InvalidOperationException("mobile_medicine_committed_item_missing");
+                    var item=MobileMedicineItem(view.CharacterId,request.HpMedicine)??throw new InvalidOperationException("mobile_medicine_committed_item_missing");
                     SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,MobileMedicineWireItem(item,view.CharacterId))));
                 }
                 catch {EnterMobileGlobalRecovery();throw;}

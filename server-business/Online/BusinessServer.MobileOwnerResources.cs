@@ -47,6 +47,11 @@ public sealed partial class BusinessServer
             if(body.Hero.Inventory.Bag.Any(i=>i.Slot==6))throw new InvalidOperationException("mobile_medicine_wire_slot_occupied");
             body.Hero.Inventory.Bag.Add(MobileMedicineWireItem(medicine,scope.Character));
         }
+        if(peer.CombatHpMedicineAccepted&&MobileCombatHpMedicineEnabled&&MobileMedicineItem(scope.Character,true) is {} hpMedicine)
+        {
+            if(body.Hero.Inventory.Bag.Any(i=>i.Slot==7))throw new InvalidOperationException("mobile_hp_medicine_wire_slot_occupied");
+            body.Hero.Inventory.Bag.Add(MobileMedicineWireItem(hpMedicine,scope.Character));
+        }
         return body;
     }
     private static long RequireMobileOwnerCash(LearningActor actor,MobilePlayerSenderLease lease)

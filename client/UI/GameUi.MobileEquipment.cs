@@ -70,7 +70,7 @@ public partial class GameUi
                 foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon","$itemObj","$num"})VisibleIn(slot,name,false);
                 foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
                 if(state.Items.SingleOrDefault(x=>x.Storage==1&&x.Slot==offset+i) is {} item)Bind(slot,item);
-                else if(offset+i==6)BindMobileMedicineSlot(panel,slot,epoch);
+                else if(offset+i is 6 or 7)BindMobileMedicineSlot(panel,slot,epoch,offset+i==7);
             }
         }
         if(panel.Object("$EquipGrid?") is {} equipment)foreach(var slot in equipment.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_name")))
