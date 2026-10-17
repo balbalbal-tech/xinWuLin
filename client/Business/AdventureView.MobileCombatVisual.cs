@@ -57,7 +57,8 @@ internal partial class AdventureView
         _mobileCombatVisualLastSequence = receipt.Sequence;
         bool timingFuhu = receipt.SkillId == 11046 && owner.CanUseCombatFuhuTiming;
         bool timingLuohan = receipt.SkillId == 11069 && owner.CanUseCombatLuohanTiming;
-        bool stagedTiming = timingFuhu || timingLuohan;
+        bool timingJiaye = receipt.SkillId == 11070 && owner.CanUseCombatJiayeTiming;
+        bool stagedTiming = timingFuhu || timingLuohan || timingJiaye;
         if (receipt.Kind == MobileCombatPracticeEventKind.Cast && !stagedTiming ||
             receipt.Kind == MobileCombatPracticeEventKind.Chant && stagedTiming)
         {
@@ -146,13 +147,14 @@ internal partial class AdventureView
                 if (receipt.Kind == MobileCombatPracticeEventKind.ChantCancelled)
                 {
                     if (timingFuhu) _mobileCombatFuhuVisual.CancelConfirmedChant(_mobileCombatVisualFence, _mobileCombatCastSequence);
+                    else if (timingJiaye) _mobileCombatJiayeVisual.CancelCast(_mobileCombatCastSequence);
                     else _mobileCombatVisual.CancelCast(_mobileCombatCastSequence);
                     _mobileCombatCastSequence = 0; _mobileCombatCastDisplayId = 0;
                     MobileCombatVisualDiagnostic = "authoritative_pending_cancelled_NEW_adapter";
                 }
                 else MobileCombatVisualDiagnostic = receipt.Kind == MobileCombatPracticeEventKind.Channel ?
                     "actual194_original_soundGo_empty" : "actual195_original_animIdGo_empty_no_restart";
-                return; // Original11046/11069 have neither Channel audio nor a second Cast animation.
+                return; // Original11046/11069/11070 have neither Channel audio nor a second Cast animation.
             }
             else if (receipt.Kind == MobileCombatPracticeEventKind.Hurt && receipt.Damage > 0 &&
                 _mobileCombatCastSequence > 0 && _mobileCombatCastDisplayId == receipt.SkillId &&
