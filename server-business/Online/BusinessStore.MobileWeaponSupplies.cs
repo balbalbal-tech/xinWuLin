@@ -197,6 +197,8 @@ internal sealed partial class BusinessStore
         if(State.MobileWeaponSupplies is not null&&!MobileWeaponSupplyEnabled)throw new InvalidOperationException("mobile_weapon_supply_capability_required_for_save");
         if(MobileWeaponSupplyEnabled)MobileWeaponSupplyCatalog.RequireCharacterDomain(State.Characters.Keys,State.NextCharacterId);
         validateOwner();
+        if(MobileEquipmentCombatEnabled&&State.MobileMetricRecords.GetValueOrDefault(character)?.PracticeSkill?.Casts.LastOrDefault()?.Status=="pending")
+            throw new InvalidOperationException("mobile_equipment_combat_cast_pending");
         if(!State.AdventurePlayers.TryGetValue(character,out var owner)||owner.CharacterGeneration!=generation)
             throw new InvalidOperationException("mobile_iron_spear_owner");
         string before=Jianxia2.BusinessHost.ActiveSkills.PreparedWholeTransition.Fingerprint(State);var next=CloneMetricState();var result=stage(next);

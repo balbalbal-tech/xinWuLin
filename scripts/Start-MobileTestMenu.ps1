@@ -16,6 +16,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='SourceLoop'; Switch='SourceLoopCombatPreset'; Helper='MobileSourceLoopCombatPreset.ps1'; Function='Get-MobileSourceLoopCombatPreset'; Label='GS源循环调度测试'; Detail='迦叶时序组合原能力＋仅服务端源循环调度；独立新存档。不含武器实例、大须弥、文殊或普通攻击；不改变技能伤害适配'}
         @{Key='BasicAttack'; Switch='BasicAttackCombatPreset'; Helper='MobileBasicAttackCombatPreset.ps1'; Function='Get-MobileBasicAttackCombatPreset'; Label='1级空手普通攻击测试'; Detail='男1011、无武器；图8无赖先点选中，再点同一目标请求一次。无需完成261或学35；不含武器实战、源循环开关或自动连击'}
         @{Key='CombinedCombat'; Switch='CombinedCombatPreset'; Helper='MobileCombinedCombatPreset.ps1'; Function='Get-MobileCombinedCombatPreset'; Label='综合战斗测试'; Detail='同档野外29、双药、罗汉/迦叶/伏虎阶段、韦陀/大须弥、枪弓补给实例、空手普攻；持武器须卸下才普攻，技能仍需学习。不含武器实战、源循环、文殊或复活'}
+        @{Key='EquipmentCombat'; Switch='EquipmentCombatPreset'; Helper='MobileEquipmentCombatPreset.ps1'; Function='Get-MobileEquipmentCombatPreset'; Label='装备原属性测试（五基值各10）'; Detail='NEW独立新存档，仅罗汉拳原魔攻分支；新枪/弓改变物攻，罗汉拳伤害不因此增加。旧100组合与旧物品不变，不含普通攻击或其他教学'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {

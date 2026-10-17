@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private Action? _mobilePracticeTargetValidator;
+    private bool MobileEquipmentCombatEnabled=>MobileWeaponInstanceEnabled&&_mobileOptions?.EnableEquipmentCombat==true;
     private bool MobileCombatDaxumiEnabled=>MobileCombatWeituoEnabled&&_mobileOptions?.EnableCombatDaxumi==true;
     private bool MobileCombatWeituoEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableCombatWeituo==true;
     private bool MobileMissileCapability(Peer peer,int root)=>root switch {41=>MobileCombatDaxumiEnabled&&peer.CombatDaxumiAccepted,38=>MobileCombatWeituoEnabled&&peer.CombatWeituoAccepted,39=>MobileCombatWenshuEnabled&&peer.CombatWenshuAccepted,_=>false};
@@ -39,6 +40,7 @@ public sealed partial class BusinessServer
     {
         if(!MobileCombatPracticeEnabled||!peer.CombatPracticeAccepted||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var player))return "mobile_practice_disabled_or_owner";
+        if(MobileEquipmentCombatEnabled&&!peer.EquipmentCombatAccepted)return "mobile_equipment_combat_capability_required";
         if(MobilePlayerIsDead(peer))return "mobile_player_dead";
         if(idle&&_store.State.MobileMetricRecords[id].BasicAttack?.Casts.LastOrDefault() is {Status:"pending"})return "mobile_basic_attack_pending";
         var denial=MobileManualGrowthAdmission(peer,new(id,player.CharacterGeneration,peer.Account!,peer.Id),idle);
@@ -146,17 +148,17 @@ public sealed partial class BusinessServer
         return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,
             PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,
             Saved=AllBusinessSaved,BasicAttack=peer.CombatBasicAttackAccepted?MobileBasicView(peer):null,DaxumiAvailableUntilUnixMs=peer.CombatDaxumiAccepted?MobileDaxumiDeadline(peer):null,OfferedSkillId=contact&&offered!=35?offered:null,
-            CanLearn=contact&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:(offered==36?peer.CombatSecondAccepted&&skill is {SecondLearning:null}:offered==46?peer.CombatFuhuAccepted&&skill is {FuhuLearning:null}:offered==41?peer.CombatDaxumiAccepted&&skill is {WeituoLearning:not null,DaxumiLearning:null}:offered==38?peer.CombatWeituoAccepted&&skill is {WeituoLearning:null}:offered==39&&peer.CombatWenshuAccepted&&skill is {WenshuLearning:null})&&skill is not null&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
+            CanLearn=contact&&(!MobileEquipmentCombatEnabled||offered==35)&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:(offered==36?peer.CombatSecondAccepted&&skill is {SecondLearning:null}:offered==46?peer.CombatFuhuAccepted&&skill is {FuhuLearning:null}:offered==41?peer.CombatDaxumiAccepted&&skill is {WeituoLearning:not null,DaxumiLearning:null}:offered==38?peer.CombatWeituoAccepted&&skill is {WeituoLearning:null}:offered==39&&peer.CombatWenshuAccepted&&skill is {WenshuLearning:null})&&skill is not null&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
             CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
                 skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
-            Code=code,PolicyId=MobilePracticeSkillPolicy.Id,CombatNamespace="new-mobile-practice/gs35-v1",
-            Provenance=peer.CombatFuhuAccepted?"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.":"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
+            Code=code,PolicyId=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,CombatNamespace="new-mobile-practice/gs35-v1",
+            Provenance=MobileEquipmentCombatEnabled?MobileEquipmentCombatPolicy.Provenance:peer.CombatFuhuAccepted?"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.":"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
             TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
             Targets=peer.CombatDensityAccepted?MobileOrdinaryDefinitions.ForMap(8,true,true,true,true,peer.CombatFieldAccepted).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,true,peer.CombatFieldAccepted)).Select(d=>(Uid:d.SpawnId,Generation:MobilePracticeVisibleTargetGeneration(peer,d.SpawnId))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():null,
             Combat=skill is null?null:new ActiveSkillState{CharacterId=id,Generation=p.CharacterGeneration,Revision=metric.Revision,
-                PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.Id,
+                PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,
                 Gas=skill.Gas,MaxGas=10,SkillId=35,SkillLevel=1,LearnedSkills=learned,NextCastSequence=skill.Casts.Count+1,
                 CooldownUntilMs=skill.Casts.LastOrDefault()?.CooldownUntilMs??0,ServerTimeMs=Now,
                 PendingCastId=skill.Casts.LastOrDefault() is {Status:"pending"} last?last.OperationId:""}};
@@ -173,6 +175,7 @@ public sealed partial class BusinessServer
             if(packet.Opcode==OrdinaryCombatOp.Open)
             {
                 var request=Read<OrdinaryCombatOpenRequest>(packet);var view=MobilePracticeView(peer);
+                if(MobileEquipmentCombatEnabled&&(request.LessonSkillId??35)!=35)throw new InvalidOperationException("mobile_equipment_combat_only_gs35");
                 if((request.LessonSkillId??35) is not(35 or 36 or 46 or 39 or 38 or 41)||request.LessonSkillId==36&&!peer.CombatSecondAccepted||request.LessonSkillId==46&&!peer.CombatFuhuAccepted||request.LessonSkillId==39&&!peer.CombatWenshuAccepted||request.LessonSkillId==41&&!peer.CombatDaxumiAccepted||request.LessonSkillId==38&&!peer.CombatWeituoAccepted||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision)
                     throw new InvalidOperationException("mobile_practice_contact_stale");
                 if(MobilePracticeAdmission(peer,true) is {} denied)throw new InvalidOperationException(denied);

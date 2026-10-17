@@ -10,9 +10,11 @@ internal sealed record MobilePracticeLearnReceipt([property:JsonRequired] string
 internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int StageSkill,[property:JsonRequired] long ResolvedMs,[property:JsonRequired] MobilePracticeTargetStamp TargetBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int Damage,[property:JsonRequired] LuohanImpactTrace Trace,[property:JsonRequired] LuohanSubTrace? Sub)
 {
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public DaxumiImpactTrace? Daxumi {get;init;}
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileEquipmentCombatImpact? EquipmentCombat {get;init;}
 }
 internal sealed record MobilePracticeRootReceipt([property:JsonRequired] long Sequence,[property:JsonRequired] string OperationId,[property:JsonRequired] long AcceptedMs,[property:JsonRequired] MobilePracticeTargetStamp Target,[property:JsonRequired] int GasBefore,[property:JsonRequired] int GasAfter,[property:JsonRequired] int GasCost,[property:JsonRequired] long CooldownUntilMs,[property:JsonRequired] int NextStage,[property:JsonRequired] string Status,[property:JsonRequired] IReadOnlyList<MobilePracticeImpactReceipt> Impacts)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileEquipmentCombatWeapon? EquipmentCombatWeapon {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? RootSkill {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? DaxumiSourceSequence {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeManaReceipt? Mana {get;init;}
@@ -21,6 +23,7 @@ internal sealed record MobilePracticeRootReceipt([property:JsonRequired] long Se
 }
 internal sealed record StoredMobilePracticeSkill
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileEquipmentCombatRng? EquipmentCombatRng {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeDaxumiLearningReceipt? DaxumiLearning {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? DaxumiSelectionSeed {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobilePracticeSecondLearningReceipt? SecondLearning {get;init;}
@@ -55,6 +58,8 @@ internal static partial class MobilePracticeSkillPolicy
             CancelOnMovement=true,CancelOnLogout=true}
     };
     internal static string ProfileSha256=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(Profile,BusinessStore.Json));
+    internal static LuohanQaProfile ProfileFor(OnlineState state)=>state.MobileEquipmentCombatWorld is null?Profile:MobileEquipmentCombatPolicy.Profile;
+    internal static string ProfileHashFor(OnlineState state)=>state.MobileEquipmentCombatWorld is null?ProfileSha256:MobileEquipmentCombatPolicy.ProfileHash;
     internal static bool ValidOperation(string value)=>value is{Length:>=1 and <=64}&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
     internal static void RequireTarget(MobilePracticeTargetStamp t)
     {
@@ -82,13 +87,15 @@ internal static partial class MobilePracticeSkillPolicy
     {
             if(lessonDepth>5)throw new InvalidDataException("mobile_practice_lesson_depth");
             RequireOwner(s,id,checked((int)m.CharacterGeneration));
-            var l=v.Learning;
-            if(v.Policy!=Id||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
+            var l=v.Learning;var profile=ProfileFor(s);
+            if(v.Policy!=profile.Policy||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||
                 l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||
                 l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||
-                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileSha256||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null&&v.DaxumiLearning is null?10:32)||
+                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileHashFor(s)||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null&&v.DaxumiLearning is null?10:32)||
                 v.Supplies is {Count:<1 or >31})
                 throw new InvalidDataException("mobile_practice_learning_receipt");
+            MobileEquipmentCombatPolicy.RequireSkillDomain(s,v);
+            var equipmentRng=v.EquipmentCombatRng is {} initial?MobileEquipmentCombatPolicy.Initial(initial):null;
             ValidateSecondLearning(s,id,m,v,lessonDepth);
             ValidateFuhuLearning(s,id,m,v,lessonDepth);
             ValidateWenshuLearning(s,id,m,v,lessonDepth);
@@ -149,6 +156,7 @@ internal static partial class MobilePracticeSkillPolicy
                     c.Status=="resolved"&&c.NextStage!=StageCount(c)||c.Status=="cancelled"&&c.NextStage>=StageCount(c))
                     throw new InvalidDataException("mobile_practice_cast_receipt");
                 int rootSkill=RootSkill(c);
+                if(equipmentRng is not null)MobileEquipmentCombatPolicy.RequireWeapon(s,id,c.EquipmentCombatWeapon!,c.AcceptedMs);
                 if(rootSkill==36&&(v.SecondLearning is not {} learned||c.Sequence<=learned.Prefix.Casts.Count||c.AcceptedMs<learned.LearnedMs))
                     throw new InvalidDataException("mobile_practice_second_unlearned");
                 ValidateFuhuRoot(v,c,ref bytes);
@@ -161,11 +169,17 @@ internal static partial class MobilePracticeSkillPolicy
                         impact.TargetBefore.CreationGeneration!=c.Target.CreationGeneration||impact.TargetBefore.Revision<revision||
                         impact.TargetBefore.Hp!=hp||impact.ResolvedMs<c.AcceptedMs+ImpactDelayMs(c,n)||impact.ResolvedMs<priorTime)
                         throw new InvalidDataException("mobile_practice_impact_identity");
-                    LuohanSubTrace? sub=n==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),Profile,bytes);
+                    LuohanSubTrace? sub=n==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),profile,bytes);
                     int skill=sub?.SelectedSkill??rootSkill;
-                    var trace=skill==46?FuhuSource.Resolve(Profile,hp,probability):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),Profile,hp,probability);
+                    LuohanImpactTrace trace;
+                    if(equipmentRng is not null)
+                    {
+                        var recovered=MobileEquipmentCombatPolicy.Replay(s,id,skill,hp,probability,impact,equipmentRng);
+                        trace=recovered.Trace;equipmentRng=recovered.Next;
+                    }
+                    else trace=skill==46?FuhuSource.Resolve(Profile,hp,probability):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),Profile,hp,probability);
                     int after=trace.Damage?.HpAfter??hp,damage=trace.Damage?.Damage??0;
-                    if(impact.Daxumi is not null||impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
+                    if(equipmentRng is not null&&impact.EquipmentCombat?.Weapon!=c.EquipmentCombatWeapon||impact.Daxumi is not null||impact.Sub!=sub||impact.StageSkill!=skill||impact.Trace!=trace||impact.HpAfter!=after||impact.Damage!=damage)
                         throw new InvalidDataException("mobile_practice_impact_arithmetic");
                     probability=trace.SeedAfter;if(sub is not null)bytes=sub.SeedAfter;
                     hp=after;revision=impact.TargetBefore.Revision;priorTime=impact.ResolvedMs;
@@ -174,7 +188,7 @@ internal static partial class MobilePracticeSkillPolicy
                 gas=c.GasAfter;priorTime=Math.Max(priorTime,c.AcceptedMs);cooldown=c.CooldownUntilMs;
             }
             ConsumeSupplies(sequence);
-            if(supplyIndex!=(v.Supplies?.Count??0)||v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes||v.WenshuLearning is not null&&v.SelectionSeed!=selection||v.WeituoLearning is not null&&v.WeituoSelectionSeed!=weituoSelection||v.DaxumiLearning is not null&&v.DaxumiSelectionSeed!=daxumiSelection)
+            if(equipmentRng!=v.EquipmentCombatRng||supplyIndex!=(v.Supplies?.Count??0)||v.Gas!=gas||v.ProbabilitySeed!=probability||v.ByteSeed!=bytes||v.WenshuLearning is not null&&v.SelectionSeed!=selection||v.WeituoLearning is not null&&v.WeituoSelectionSeed!=weituoSelection||v.DaxumiLearning is not null&&v.DaxumiSelectionSeed!=daxumiSelection)
                 throw new InvalidDataException("mobile_practice_resource_balance");
     }
 }
@@ -215,8 +229,9 @@ internal sealed partial class BusinessStore
             MobilePracticeSkillPolicy.Validate(next);return old.Learning;
         }
         var receipt=new MobilePracticeLearnReceipt(operationId,now,generation,2,35,1,
-            MobilePracticeSkillPolicy.SourceSha256,MobilePracticeSkillPolicy.ProfileSha256,probabilitySeed,byteSeed);
-        PutMobilePractice(next,id,m,new(){Policy=MobilePracticeSkillPolicy.Id,Learning=receipt,Gas=10,
+            MobilePracticeSkillPolicy.SourceSha256,MobilePracticeSkillPolicy.ProfileHashFor(next),probabilitySeed,byteSeed);
+        PutMobilePractice(next,id,m,new(){Policy=MobilePracticeSkillPolicy.ProfileFor(next).Policy,Learning=receipt,Gas=10,
+            EquipmentCombatRng=next.MobileEquipmentCombatWorld is null?null:MobileEquipmentCombatPolicy.NewRng(),
             ProbabilitySeed=probabilitySeed,ByteSeed=byteSeed,Casts=Array.Empty<MobilePracticeRootReceipt>()});
         return receipt;
     }
@@ -228,6 +243,11 @@ internal sealed partial class BusinessStore
         var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
         if(!MobilePracticeSkillPolicy.OwnsRoot(v,rootSkill))throw new InvalidOperationException("mobile_practice_root_unlearned");
+        if(next.MobileEquipmentCombatWorld is not null)
+        {
+            if(rootSkill!=35)throw new InvalidOperationException("mobile_equipment_combat_only_gs35");
+            _=MobileEquipmentCombatPolicy.CaptureWeapon(next,id);
+        }
         if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==v.Learning.OperationId||operationId==v.SecondLearning?.OperationId||operationId==v.FuhuLearning?.OperationId||operationId==v.WenshuLearning?.OperationId||operationId==v.WeituoLearning?.OperationId||operationId==v.DaxumiLearning?.OperationId||
             v.Supplies?.Any(r=>r.OperationId==operationId)==true)
             throw new InvalidDataException("mobile_practice_operation");
@@ -248,6 +268,7 @@ internal sealed partial class BusinessStore
         if(cost>v.Gas)throw new InvalidOperationException("mobile_practice_gas_insufficient");
         var root=new MobilePracticeRootReceipt(v.Casts.Count+1L,operationId,now,target,v.Gas,v.Gas-cost,cost,
             checked(now+MobilePracticeSkillPolicy.CooldownMs(rootSkill)),0,"pending",Array.Empty<MobilePracticeImpactReceipt>()){RootSkill=rootSkill==35?null:rootSkill,DaxumiSourceSequence=daxumiSourceSequence,MissileLedger=MobilePracticeMissileSource.IsMissileRoot(rootSkill)?new(MobilePracticeMissileSource.LedgerPolicy(rootSkill),Array.Empty<MobileWenshuEvent>()):null};
+        if(next.MobileEquipmentCombatWorld is not null)root=root with{EquipmentCombatWeapon=MobileEquipmentCombatPolicy.CaptureWeapon(next,id)};
         MobilePracticeSkillPolicy.ValidateDaxumiChain(v,root);
         if(rootSkill==46)
         {
@@ -274,10 +295,19 @@ internal sealed partial class BusinessStore
         int rootSkill=MobilePracticeSkillPolicy.RootSkill(root);
         long due=checked(root.AcceptedMs+MobilePracticeSkillPolicy.ImpactDelayMs(root,root.NextStage));
         if(now<due||root.Impacts.Any(i=>now<i.ResolvedMs)||root.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true)throw new InvalidOperationException("mobile_practice_not_due");
-        LuohanSubTrace? sub=root.NextStage==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),MobilePracticeSkillPolicy.Profile,v.ByteSeed);
+        LuohanSubTrace? sub=root.NextStage==0?null:LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill),1),MobilePracticeSkillPolicy.ProfileFor(next),v.ByteSeed);
         int skill=sub?.SelectedSkill??rootSkill;
-        var trace=skill==46?FuhuSource.Resolve(MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed);
-        var result=new MobilePracticeImpactReceipt(skill,now,target,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,sub);
+        LuohanImpactTrace trace;MobileEquipmentCombatImpact? equipment=null;
+        if(v.EquipmentCombatRng is {} rng)
+        {
+            if(MobileEquipmentCombatPolicy.CaptureWeapon(next,id)!=root.EquipmentCombatWeapon)
+                throw new InvalidOperationException("mobile_equipment_combat_cast_weapon_changed");
+            var recovered=MobileEquipmentCombatPolicy.Resolve(next,id,skill,before,v.ProbabilitySeed,now,rng,
+                MobileEquipmentCombatPolicy.CaptureWeapon(next,id),next.Gameplay.Actors[id].Level,next.AdventurePlayers[id].Route);
+            trace=recovered.Trace;equipment=recovered.Receipt;v=v with{EquipmentCombatRng=equipment.After};
+        }
+        else trace=skill==46?FuhuSource.Resolve(MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed):LuohanSource.Resolve(PlayableSkillRegistry.Row(skill,1),MobilePracticeSkillPolicy.Profile,before,v.ProbabilitySeed);
+        var result=new MobilePracticeImpactReceipt(skill,now,target,trace.Damage?.HpAfter??before,trace.Damage?.Damage??0,trace,sub){EquipmentCombat=equipment};
         int stage=root.NextStage+1;
         var updated=root with{NextStage=stage,Status=result.HpAfter==0?"dead":stage==MobilePracticeSkillPolicy.StageCount(root)?"resolved":"pending",Impacts=root.Impacts.Append(result).ToArray()};
         PutMobilePractice(next,id,m,v with{ProbabilitySeed=trace.SeedAfter,ByteSeed=sub?.SeedAfter??v.ByteSeed,

@@ -30,6 +30,11 @@
   <ItemGroup><ProjectReference Include="../../server/GS/SystemTimeTask/Recovered.SystemTimeTask.csproj" /></ItemGroup>
   <ItemGroup><Content Include="MobileMedicine/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/PlayerZeroAttackSource/GsFoundation.PlayerZeroAttackSource.csproj" />
+    <ProjectReference Include="../../server/GS/PlayerBaseRecordSource/GsFoundation.PlayerBaseRecordSource.csproj" />
+    <EmbeddedResource Include="../../server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt" LogicalName="MobileEquipmentCombat.OriginalFactionBounce" />
+  </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/SourceLoop/GsFoundation.SourceLoop.csproj" /></ItemGroup>
 </Project>
 

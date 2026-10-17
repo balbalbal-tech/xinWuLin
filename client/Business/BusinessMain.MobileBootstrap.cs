@@ -34,7 +34,7 @@ public partial class BusinessMain
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatWeituoEnabled;
     private bool _mobileCombatDaxumiEnabled;
-    private bool _mobileIronSpearEnabled, _mobileWeaponSupplyEnabled, _mobileWeaponInstanceEnabled;
+    private bool _mobileIronSpearEnabled, _mobileWeaponSupplyEnabled, _mobileWeaponInstanceEnabled, _mobileEquipmentCombatEnabled;
     private bool _mobileCombatMedicineEnabled;
     private bool _mobileCombatHpMedicineEnabled;
     private bool _mobileCombatWanderEnabled;
@@ -151,6 +151,8 @@ public partial class BusinessMain
             _mobileIronSpearEnabled = MobileIronSpearLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileStarter261Enabled, _mobileCombatPracticeEnabled);
             _mobileWeaponSupplyEnabled = MobileWeaponSupplyLaunchOptions.Parse(args, _mobileIronSpearEnabled);
             _mobileWeaponInstanceEnabled = MobileWeaponInstanceLaunchOptions.Parse(args, _mobileWeaponSupplyEnabled);
+            _mobileEquipmentCombatEnabled = MobileEquipmentCombatLaunchOptions.Parse(args, _mobileWeaponInstanceEnabled, _mobileCombatPracticeEnabled);
+            if(_mobileEquipmentCombatEnabled) GD.Print("NEW fresh EquipmentCombat: explicit five10, source stat projection, GS35 magic branch only. Spear/bow physical stats change, GS35 damage does not. Other skills and BasicAttack unavailable.");
             _mobileCombatWeituoEnabled = MobileCombatWeituoLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatDaxumiEnabled = MobileCombatDaxumiLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatWeituoEnabled);
             _mobileCombatWenshuEnabled = MobileCombatWenshuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);

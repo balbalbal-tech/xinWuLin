@@ -1,0 +1,79 @@
+{
+  "schema": "new-mobile-equipment-combat-source-pins-v1",
+  "original_gs_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "skills": {
+    "existing_path": "server/GS/WalkStep/Resources/skills.gbk.base64",
+    "decoded_encoding": "GBK",
+    "decoded_bytes": 470245,
+    "decoded_sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "git_blob_oid": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "selected_by_id": [
+      {
+        "ID": "35",
+        "Name": "罗汉拳",
+        "Type": "1",
+        "DamageType": "1",
+        "WeaponLimit": "1",
+        "UseAR": "1",
+        "UseRange": "144",
+        "SubSkill1ID": ""
+      },
+      {
+        "ID": "177",
+        "Name": "罗汉拳(子)",
+        "Type": "1",
+        "DamageType": "1",
+        "WeaponLimit": "1",
+        "UseAR": "1",
+        "UseRange": "96",
+        "SubSkill1ID": "178"
+      },
+      {
+        "ID": "178",
+        "Name": "罗汉拳(招)",
+        "Type": "1",
+        "DamageType": "1",
+        "WeaponLimit": "1",
+        "UseAR": "0",
+        "UseRange": "96",
+        "SubSkill1ID": ""
+      }
+    ]
+  },
+  "sampler": {
+    "va": "5c372a..5c3a54",
+    "sha256": "599518a0d5d589e95735846c1771ddf60a49aece409997168daf45e37cd7c7d3",
+    "damageType": 1,
+    "actor_keys": "21/20",
+    "physical_only_source_items": [
+      1006,
+      1008
+    ]
+  },
+  "zero_attack": {
+    "va": "60877c..609580",
+    "sha256": "e05941a3174ee96e810408e3847f1738ffc498dc1f939f7ed1b95f7ff9d0df81"
+  },
+  "dependency_files": [
+    {
+      "path": "server/GS/PlayerBaseAttributes/Recovered_PlayerBaseAttributePrefix.cs",
+      "sha256": "6b36da562753795786c7eabce8920cb9b513f14c74c2eb7675f60bd8ecd524c9"
+    },
+    {
+      "path": "server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt",
+      "sha256": "9f4b0a154670fc08d3869c1f2a51730e182804bcacb5062b24354cd86d059223"
+    },
+    {
+      "path": "server/GS/PlayerBaseRecordSource/Recovered_PlayerBaseRecord.cs",
+      "sha256": "78f064b552519feef52e2524c6be175f72e831f91d2ee310f1b3f0c04f453735"
+    },
+    {
+      "path": "server/GS/PlayerZeroAttackSource/Recovered_PlayerZeroAttack.cs",
+      "sha256": "a2f29113f7ef0f092c5c7f0c044f0e37d0158785dd16aad062085def1b1b5ae0"
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ad31bf183ae2eccbe04b1010603733fa6322c78efe603a4abcc4003155c6b63d"
+    }
+  ]
+}

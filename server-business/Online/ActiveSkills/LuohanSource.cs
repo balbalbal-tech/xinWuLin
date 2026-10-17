@@ -1,4 +1,5 @@
 using Jianxia2.BusinessHost.Training;
+using GsFoundation.EquipmentAttackSource;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 // Reconstructed from restored pinned source21 JSON, not a recovered lost report.
@@ -23,7 +24,14 @@ internal static class LuohanSource
             $"damage_life,0,0,0,0,0,0,0,{x},0,0,0,{pb},0,100,100",
             $"state_fetter,0,0,0,0,0,0,0,0,0,{z},0,0,0,100,{px}");
     }
-    internal static LuohanImpactTrace Resolve(LuohanSourceRow source,LuohanQaProfile p,int hp,uint seed)
+    internal static LuohanImpactTrace Resolve(LuohanSourceRow source,LuohanQaProfile p,int hp,uint seed)=>
+        ResolveCore(source,p,hp,seed,null);
+    // NEW equipment-profile admission; source sampling is lazy after successful
+    // hit/factor admission. Other profiles retain their old fixed-input schedule.
+    internal static LuohanImpactTrace ResolveEquipment(LuohanSourceRow source,LuohanQaProfile p,int hp,uint seed,
+        Func<DualAttackSample> sample)=>ResolveCore(source,p,hp,seed,sample);
+    private static LuohanImpactTrace ResolveCore(LuohanSourceRow source,LuohanQaProfile p,int hp,uint seed,
+        Func<DualAttackSample>? sample)
     {
         uint before=seed;int? rate=null,draw=null;
         if(source.UseAr!=0)
@@ -35,7 +43,9 @@ internal static class LuohanSource
         int probability=TrainingArithmetic.Probability(new(0,source.DamageProbabilityB,0,100,source.DamageProbabilityX,p.Attack,p.EffectiveLevelDifference,source.Level));
         var factor=TrainingArithmetic.DrawProbability(seed,probability);seed=factor.NextSeed;
         if(!factor.Passed)return new(before,seed,rate,draw,probability,factor.Draw,null,null,"factor_miss");
-        var damage=ActiveSkillArithmetic.ResolveFactor(p.Attack,hp,seed,source.DamageX,p.FixedDefense,p.PercentDefense,p.Penetration);
+        var sampled=sample?.Invoke();
+        var damage=ActiveSkillArithmetic.ResolveFactor(sampled?.Attack??p.Attack,hp,seed,source.DamageX,
+            p.FixedDefense,p.PercentDefense,p.Penetration,sampledWeapon:sampled?.Weapon);
         var fetter=TrainingArithmetic.DrawProbability(damage.NextSeed,source.StateProbabilityX);
         return new(before,fetter.NextSeed,rate,draw,probability,factor.Draw,fetter.Draw,damage,"hit");
     }

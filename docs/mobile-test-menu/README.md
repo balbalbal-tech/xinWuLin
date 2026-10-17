@@ -73,3 +73,8 @@ PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设
 后续BasicAttack独立预设批：第11项固定5个已验证L1链能力，原十项能力/save/helper及两个稳定BAT不变。实际参数准备49检查与菜单/helper75检查均首次自然退出0。无需完成261或学习35；本项只有图8三只有限练习目标，未开启野外29目标组合或自动连击。
 
 综合测试独立批：第12项实际26cap，PowerShell参数准备96与菜单/helper80检查均首次自然退出0，旧11项helper、两BAT与默认Jiaye推荐保留。同一配置有限真实TCP首次73检查自然退出0，实际26协商、29对象、枪拒Basic→卸下ready、双向single-pending、38开窗→41消费通过；Basic本次源结果为miss，收到授权零伤176，未声称正伤。首编仅测试诊断nullable修复后第二编0警告0错误。验证不覆盖26cap全矩阵，未做GUI或Windows双击验收。
+
+
+## EquipmentCombat (13)
+
+NEW explicit five-base-10, zero-correction fresh-save test. Only GS35/177/178 use source magic Attack. New spear/bow physical Attack changes, but GS35 damage does not gain from physical-only pairs. The paired profile has20 exact capabilities; other lessons and BasicAttack are excluded. See `docs/mobile-equipment-combat/README.md`. Previous12 definitions and JiayeTiming default are unchanged. On the final merged tree, actual PowerShell preparation40 and menu/helper84 checks exited0. The separate EquipmentCombat controlled-clock TCP chain passed126 after one test-only HP-clock correction; Host/Networking and Godot C# builds passed0 warnings/errors. Windows double-click and rendered visuals were not exercised.

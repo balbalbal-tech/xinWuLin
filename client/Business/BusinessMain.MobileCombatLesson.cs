@@ -21,6 +21,8 @@ public partial class BusinessMain
 
     private void OpenMobileCombatLesson(MobileNpcSelection selected, int skillId = 35)
     {
+        if(selected.Owner.EnableEquipmentCombat&&skillId!=35)
+        { _ui.SetStatus("NEW装备属性测试仅开放罗汉拳；其他技能尚未接入原属性算子。");return; }
         if (skillId is not (35 or 36 or 38 or 39 or 41 or 46) || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu || skillId == 39 && !selected.Owner.CanUseCombatWenshu || skillId == 38 && !selected.Owner.CanUseCombatWeituo || skillId == 41 && !selected.Owner.CanUseCombatDaxumi) return;
         _mobileCombatLessonSkillId = skillId; _mobileCombatLessonOpenQueued = false;
         _mobileCombatLessonDeath = selected.Entry.DeathIdentity;

@@ -63,6 +63,8 @@ public partial class GameUi
             text += state?.Combat is { } current ? $"\n练习资源 Gas：{current.Gas}/{current.MaxGas}（服务器记录）" : "\n练习资源 Gas：未同步";
             text += fuhu ? "\n伏虎气功消耗实际MP8，不消耗练习Gas。命中粒子形状尚未恢复；原动作与真实受击反馈可用。" : secondary ? "\n本招与罗汉拳共享练习资源 Gas；补给请使用罗汉拳练习页。" : "\nNEW测试供给仅补充练习资源 Gas，不改变MP/AP或角色等级。";
         }
+        if(state?.PolicyId==MobileEquipmentCombatLaunchOptions.Policy)
+            text += "\nNEW独立装备属性测试：五基值各10，修正0，仅罗汉拳。新枪/弓改变物攻；罗汉拳按原魔攻分支，伤害不随这两件物攻武器增加。出生默认值未恢复。";
         if (skillId == 41) text += "\nNEW有限大须弥练习：韦陀拳经服务器正常结算后4秒内可提交一次；消耗服务器Gas2。原232限制脚本尚未恢复。动作/音以195确认启动，Go形状尚未恢复。";
         if (skillId == 38) text += "\nNEW有限韦陀练习：消耗服务器Gas2；原38与Next182逐帧结算，不预设实际命中次数。";
         if (skillId == 39) text += "\nNEW有限区域练习：消耗服务器Gas2；实际命中逐条确认，不预设命中次数。";
