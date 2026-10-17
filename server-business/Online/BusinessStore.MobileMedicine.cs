@@ -19,7 +19,7 @@ internal sealed partial class BusinessStore
             throw new InvalidOperationException("mobile_medicine_alive_no_pending_required");
         var skill=m.PracticeSkill;
         if(now<skill.Learning.LearnedMs||skill.SecondLearning is {} second&&now<second.LearnedMs||
-            skill.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||skill.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||
+            skill.WeituoLearning is {} weituo&&now<weituo.LearnedMs||skill.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||skill.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||
             skill.Supplies?.Any(x=>now<x.AcceptedMs)==true||skill.Casts.Any(c=>now<c.AcceptedMs||
                 c.Impacts.Any(i=>now<i.ResolvedMs)||c.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true))
             throw new InvalidDataException("mobile_medicine_clock");

@@ -44,11 +44,11 @@ internal static class MobileWenshuCollision
 
     // Input order is actual source X-outer/Y-inner order. No UID sorting and no
     // damage RNG use. Nonempty count1 still consumes exactly one selection draw.
-    internal static Result Resolve(IReadOnlyList<MobileWenshuCell> cells,uint seed,bool firstOnly=false)
+    internal static Result Resolve(IReadOnlyList<MobileWenshuCell> cells,uint seed,bool firstOnly=false,int rootSkill=39)
     {
         ArgumentNullException.ThrowIfNull(cells);
-        if(cells.Count is not (25 or 49))throw new InvalidDataException("wenshu_rectangle_size");
-        int width=cells.Count==25?5:7;int x0=cells[0].X,y0=cells[0].Y;
+        if(rootSkill is not(38 or 39)|| (rootSkill==38?cells.Count!=9:cells.Count is not(25 or 49)))throw new InvalidDataException("wenshu_rectangle_size");
+        int width=rootSkill==38?3:cells.Count==25?5:7;int x0=cells[0].X,y0=cells[0].Y;
         var result=new List<Selection>();
         var allIdentities=new HashSet<uint>();
         // Validate the complete receipt before consuming any RNG.

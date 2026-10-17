@@ -37,7 +37,7 @@ internal sealed partial class BusinessStore
         var skill=metric.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);
         MobilePracticeSkillPolicy.RequireSupplyContact(contact);
-        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||skill.Learning.OperationId==operationId||skill.SecondLearning?.OperationId==operationId||skill.FuhuLearning?.OperationId==operationId||skill.WenshuLearning?.OperationId==operationId||
+        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||skill.Learning.OperationId==operationId||skill.SecondLearning?.OperationId==operationId||skill.FuhuLearning?.OperationId==operationId||skill.WenshuLearning?.OperationId==operationId||skill.WeituoLearning?.OperationId==operationId||
             skill.Casts.Any(c=>c.OperationId==operationId))throw new InvalidDataException("mobile_practice_supply_operation");
         if(skill.Supplies?.FirstOrDefault(r=>r.OperationId==operationId) is {} previous)
         {
@@ -46,7 +46,7 @@ internal sealed partial class BusinessStore
         }
         var last=skill.Casts.LastOrDefault();
         if(last?.Status=="pending")throw new InvalidOperationException("mobile_practice_pending");
-        if(skill.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||now<skill.Learning.LearnedMs||skill.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||skill.SecondLearning is {} second&&now<second.LearnedMs||skill.Supplies?.Any(r=>now<r.AcceptedMs)==true||
+        if(skill.WeituoLearning is {} weituo&&now<weituo.LearnedMs||skill.WenshuLearning is {} wenshu&&now<wenshu.LearnedMs||now<skill.Learning.LearnedMs||skill.FuhuLearning is {} fuhu&&now<fuhu.LearnedMs||skill.SecondLearning is {} second&&now<second.LearnedMs||skill.Supplies?.Any(r=>now<r.AcceptedMs)==true||
             last is not null&&(now<last.CooldownUntilMs||last.Impacts.Any(i=>now<i.ResolvedMs)||last.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true))
             throw new InvalidOperationException("mobile_practice_cooldown_or_clock");
         if(skill.Gas>=10)throw new InvalidOperationException("mobile_practice_gas_full");
