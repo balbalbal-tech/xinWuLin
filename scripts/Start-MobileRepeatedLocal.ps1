@@ -1,17 +1,20 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset
-if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset -or $LuohanTimingCombatPreset
+if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset,$LuohanTimingCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
 if ($PairedCombatPreset) {
-    $PresetSwitch = if ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
+    $PresetSwitch = if ($LuohanTimingCombatPreset) { 'LuohanTimingCombatPreset' } elseif ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
         if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
             throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    if ($FuhuTimingCombatPreset) {
+    if ($LuohanTimingCombatPreset) {
+        . (Join-Path $PSScriptRoot 'MobileLuohanTimingCombatPreset.ps1')
+        $FieldPreset = Get-MobileLuohanTimingCombatPreset $Target
+    } elseif ($FuhuTimingCombatPreset) {
         . (Join-Path $PSScriptRoot 'MobileFuhuTimingCombatPreset.ps1')
         $FieldPreset = Get-MobileFuhuTimingCombatPreset $Target
     } elseif ($WeaponSupplyCombatPreset) {
@@ -396,11 +399,17 @@ try {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
         Write-Host "NEW TEST PRESET: $($FieldPreset.Name)" -ForegroundColor Yellow
         Write-Host "Fixed separate save: $SaveFolder. No old save is selected, copied, relabelled or migrated."
-        if ($FuhuTimingCombatPreset) { Write-Host 'Existing field movement/chase and paired HP/MP shortcuts are included.' }
+        if ($FuhuTimingCombatPreset -or $LuohanTimingCombatPreset) { Write-Host 'Existing field movement/chase and paired HP/MP shortcuts are included.' }
         else {Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.' }
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        if ($FuhuTimingCombatPreset) {
+        if ($LuohanTimingCombatPreset) {
+            Write-Host 'Use the stable Server and Client menus; both select LuohanTiming on this new save.'
+            Write-Host 'Includes original Luohan and Fuhu stages, Weituo, iron spear and bamboo bow. Daxumi, Wenshu and Jiaye are not enabled.'
+            Write-Host 'Complete task261, use earned EXP to reach level2, explicitly learn GS35. Learn GS46 or GS38 separately to test Fuhu or Weituo.'
+            Write-Host 'Luohan193 starts action with no bar;194 is silent;166ms195 does not restart action. Existing NEW400/900ms real damage deadlines stay unchanged.'
+            Write-Host 'Fuhu193 still shows633ms bar. These stage adapters do not restore the complete original GS scheduler; actual176 owns damage and hit sound.'
+        } elseif ($FuhuTimingCombatPreset) {
             Write-Host 'Use the stable Start-MobileTest-Server.bat and Start-MobileTest-Client.bat menus; both select FuhuTiming on this new save.'
             Write-Host 'Includes Weituo, iron spear, bamboo bow and Fuhu timing. Daxumi and Wenshu are not enabled.'
             Write-Host 'Complete task261, use earned EXP to reach level2, explicitly learn GS35 then GS46 from the wild elder, and travel to map8. GS38 is separately learnable.'
@@ -517,7 +526,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($FuhuTimingCombatPreset) { Write-Host 'See docs/mobile-fuhu-timing-preset/README.md. Use the stable Client menu and select FuhuTiming; this preset has its own save.' }
+    if ($LuohanTimingCombatPreset) { Write-Host 'See docs/mobile-luohan-timing-preset/README.md. Both stable menus must select LuohanTiming on its independent save.' }
+    elseif ($FuhuTimingCombatPreset) { Write-Host 'See docs/mobile-fuhu-timing-preset/README.md. Use the stable Client menu and select FuhuTiming; this preset has its own save.' }
     elseif ($DaxumiCombatPreset) { Write-Host 'See docs/mobile-daxumi-combat-launcher/README.md. Reuse the three configured resource paths; this preset has its own save.' }
     elseif ($IronSpearCombatPreset) { Write-Host 'See docs/mobile-iron-spear-inventory/README.md. Reuse configured resource paths; this preset has its own save.' }
     elseif ($WeituoCombatPreset) { Write-Host 'See docs/mobile-weituo-combat-launcher/README.md. Existing resource paths are reused from runtime/mobile-field-combat.local.json; saves remain separate.' }

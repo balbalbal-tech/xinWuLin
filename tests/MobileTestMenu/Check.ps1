@@ -9,20 +9,21 @@ foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestPresets','Re
  Check ($null -ne $fn) "actual function $name"
  . ([scriptblock]::Create($fn.Extent.Text))
 }
-$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming') 'exact published enum only'
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming') 'exact published enum only'
 $server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
-Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20') 'counts come from actual helpers'
-Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 6) 'six distinct saves'
+Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21') 'counts come from actual helpers'
+Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 7) 'seven distinct saves'
 for($i=0;$i -lt $server.Count;$i++){
  Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and $server[$i].Preset.BoundedPortalLifetime -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
 }
 Check ($server[3].Preset.EnabledSwitches -contains 'MobileCombatDaxumi' -and $server[3].Preset.EnabledSwitches -notcontains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -contains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -notcontains 'MobileCombatDaxumi') 'Daxumi and bow supply stay separate'
-Check (@($server[0..4]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming'}).Count -eq 0 -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhu' -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming') 'timing explicit only in sixth independent profile'
-Check ((Resolve-MobileTestChoice '' 'FuhuTiming') -ceq 'FuhuTiming') 'first recommendation explicit Enter'
+Check (@($server[0..4]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming'}).Count -eq 0 -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhu' -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming') 'first five unchanged and sixth retains Fuhu timing'
+Check (@($server[0..5]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatLuohanTiming'}).Count -eq 0 -and $server[6].Preset.EnabledSwitches -contains 'MobileCombatLuohanTiming' -and $server[6].Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming') 'both timing capabilities only in new seventh profile'
+Check ((Resolve-MobileTestChoice '' 'LuohanTiming') -ceq 'LuohanTiming') 'first recommendation explicit Enter'
 Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
 Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
 Check ($null -eq (Resolve-MobileTestChoice 'Q' 'WeaponSupply')) 'Q cancels'
-foreach($bad in @('0','7','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
+foreach($bad in @('0','8','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
  $caught=$false;try{$null=Resolve-MobileTestChoice $bad 'Field'}catch{$caught=$true};Check $caught "reject choice $bad"
 }
 $work=Join-Path ([IO.Path]::GetTempPath()) ('mobile-menu-'+[Guid]::NewGuid().ToString('N'))
@@ -39,7 +40,7 @@ try{
  $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
  # Actual production dispatch with a no-game launcher double. All helper bytes are original.
  @'
-param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset)
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset)
 $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
 '@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
  $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'
