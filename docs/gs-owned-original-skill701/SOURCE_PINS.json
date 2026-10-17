@@ -1,0 +1,620 @@
+{
+  "published_base": "af25b64e79680d40f6c6094a32c3c3765d1c8020",
+  "required_chase_settings_final_manifest_sha256": "aad4639cb8d7121974023ba36cccf6881c4bbdfb5bbaa958da19e2e8f0b9839b",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "entry": "0x6c0140",
+      "fde_end": "0x6c0686",
+      "bytes": 1350,
+      "sha256": "bdb6e6cc4f5f02f3f463c39db393c4fddda0177b5dffd6d513fc53edb0930323"
+    },
+    {
+      "entry": "0x69c01c",
+      "fde_end": "0x69c17d",
+      "bytes": 353,
+      "sha256": "755f9fcd2ef527e34d756ef89e9b4b85e423c4c90f1124c444ec344ef638596b"
+    },
+    {
+      "entry": "0x6b169a",
+      "fde_end": "0x6b16b6",
+      "bytes": 28,
+      "sha256": "63f2cbd9c803b7ac65282e418dd4d8cf1cda017a794c83de1287caf541fe2b78"
+    },
+    {
+      "entry": "0x6b171a",
+      "fde_end": "0x6b1734",
+      "bytes": 26,
+      "sha256": "a29390b8135dd0c6ce0af0fc3b9554cc3c7c4b69811dac17209b0c43174bb41e"
+    },
+    {
+      "entry": "0x6b18b0",
+      "fde_end": "0x6b18ca",
+      "bytes": 26,
+      "sha256": "c0033be62b4733a256798b47f7061b31c8bedcec51d707198d523fe2d3671dbe"
+    },
+    {
+      "entry": "0x6b1aec",
+      "fde_end": "0x6b1b78",
+      "bytes": 140,
+      "sha256": "ddd74f8765503de02df07eda460f862b7cdc2686622a2f21289a2fc80bb3d9e0"
+    },
+    {
+      "entry": "0x6b21da",
+      "fde_end": "0x6b21f4",
+      "bytes": 26,
+      "sha256": "f24c14fc15c2e8068b4331a96245c166c12b5512a5bbfee2659ded68942ae035"
+    },
+    {
+      "entry": "0x6b2792",
+      "fde_end": "0x6b279c",
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "entry": "0x6b21f4",
+      "fde_end": "0x6b2235",
+      "bytes": 65,
+      "sha256": "eb7abaa8d9f26c773655af73890e49166719ad72f54dbe73f9b5f3ca5c3bb964"
+    },
+    {
+      "entry": "0x69c17e",
+      "fde_end": "0x69c1fc",
+      "bytes": 126,
+      "sha256": "a35ebc3188689944564a4d0b1d545d5d9b7d7acf51d8c65fece8bb37d4a2939c"
+    },
+    {
+      "entry": "0x69c1fc",
+      "fde_end": "0x69c222",
+      "bytes": 38,
+      "sha256": "ec9644a00414550e81e7fbbd6767e01060a05d8b8eedd872ded8bc7c1507ea85"
+    },
+    {
+      "entry": "0x6b16b6",
+      "fde_end": "0x6b16d0",
+      "bytes": 26,
+      "sha256": "789bc9b781faffa7581514f8ba6b0084fd148052af7f516b79abaf7794e93a58"
+    },
+    {
+      "entry": "0x6b174e",
+      "fde_end": "0x6b17b1",
+      "bytes": 99,
+      "sha256": "6889529361fce0dc7ab662d87bbe506c783c92683f9e267f39cd2a2569cb74a7"
+    },
+    {
+      "entry": "0x6b194e",
+      "fde_end": "0x6b1960",
+      "bytes": 18,
+      "sha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e"
+    },
+    {
+      "entry": "0x6b18e4",
+      "fde_end": "0x6b194d",
+      "bytes": 105,
+      "sha256": "5237764bb65fbf4ce858b2780703c1b4ae7316eed1dd8e15e7c6bb9e12ad593c"
+    },
+    {
+      "entry": "0x6b1734",
+      "fde_end": "0x6b174e",
+      "bytes": 26,
+      "sha256": "a29390b8135dd0c6ce0af0fc3b9554cc3c7c4b69811dac17209b0c43174bb41e"
+    },
+    {
+      "entry": "0x6b18ca",
+      "fde_end": "0x6b18e4",
+      "bytes": 26,
+      "sha256": "da457e3b5fe0c68c4b8264165b7b6db0804c0e892cb8b66012eaeeaa47f22842"
+    },
+    {
+      "entry": "0x6b1b78",
+      "fde_end": "0x6b1b82",
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "entry": "0x6b1388",
+      "fde_end": "0x6b13bd",
+      "bytes": 53,
+      "sha256": "6dca9eea03afc5a3b66823ca4d4a9075fd5314a6af3ff3f24d6cff970773e16d"
+    },
+    {
+      "entry": "0x6b13e4",
+      "fde_end": "0x6b13ff",
+      "bytes": 27,
+      "sha256": "b65af05880f69808988f4e320a0c7a052665da1e2bc1f51a754b21ffc81126c6"
+    },
+    {
+      "entry": "0x6aa77e",
+      "fde_end": "0x6aa83b",
+      "bytes": 189,
+      "sha256": "c0a49cd6804ae96fa0fb5cd59199264cf075abaac26885bd97274444af59a13f"
+    },
+    {
+      "entry": "0x6a59b6",
+      "fde_end": "0x6a6200",
+      "bytes": 2122,
+      "sha256": "300567d58850d5c351efbd5bb864736f42694b8ebaead3213ab3705c1f7e50a0"
+    },
+    {
+      "entry": "0x6a6200",
+      "fde_end": "0x6a7145",
+      "bytes": 3909,
+      "sha256": "4fee61e3bbf0c879ad973a6105d5a10bc2f8412486f2697768c5121d9b0a9582"
+    },
+    {
+      "entry": "0x6b2e4c",
+      "fde_end": "0x6b385d",
+      "bytes": 2577,
+      "sha256": "1a2f2c82af49d45354f574118cced08b843553b64bc1d6779c0378f7a423a9de"
+    },
+    {
+      "entry": "0x6b57ee",
+      "fde_end": "0x6b5917",
+      "bytes": 297,
+      "sha256": "55de78834e68ddec73291434b7575301bbf5964a7bdf2eaafaca85e96eedb191"
+    }
+  ],
+  "vtable": {
+    "KSkill_symbol_start": "0x1c228a0",
+    "KSkill_address_point": "0x1c228b0",
+    "ISkill_symbol_start": "0x1c22900",
+    "ISkill_address_point": "0x1c22910",
+    "virtual_10": "0x6b13e4",
+    "virtual_28": "0x6aa77e"
+  },
+  "skills": {
+    "path": "server/GS/WalkStep/Resources/skills.gbk.base64",
+    "raw_length": 470245,
+    "raw_sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "skill_id": 701,
+    "physical_row_1based": 663,
+    "level": 2,
+    "pending_script_gbk_hex": "5c7363726970745c736b696c6c5cc6d5cda8b9a5bbf75c6e7063c6d5cda8b9a5bbf72e6c7561"
+  },
+  "ordered_integer_reads": [
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5a19",
+      "key_va": "0x13b4158",
+      "key": "ID",
+      "offset": "0x8",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5a50",
+      "key_va": "0x13b415b",
+      "key": "Faction",
+      "offset": "0xc",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5a87",
+      "key_va": "0x13b4163",
+      "key": "Route",
+      "offset": "0x10",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5abe",
+      "key_va": "0x13b4169",
+      "key": "Series",
+      "offset": "0x14",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5af5",
+      "key_va": "0x13b4170",
+      "key": "Type",
+      "offset": "0x18",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5b92",
+      "key_va": "0x13b4175",
+      "key": "Style1",
+      "offset": "0x20",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5bc9",
+      "key_va": "0x13b417c",
+      "key": "Style2",
+      "offset": "0x24",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5c00",
+      "key_va": "0x13b4183",
+      "key": "DamageType",
+      "offset": "0x28",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5c37",
+      "key_va": "0x13b418e",
+      "key": "MoveType",
+      "offset": "0x2c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5c6e",
+      "key_va": "0x13b4197",
+      "key": "TargetType",
+      "offset": "0x30",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5ca5",
+      "key_va": "0x13b41a2",
+      "key": "WeaponLimit",
+      "offset": "0x34",
+      "default": -1
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5cdc",
+      "key_va": "0x13b41ae",
+      "key": "HorseLimit",
+      "offset": "0x38",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5d13",
+      "key_va": "0x13b41b9",
+      "key": "UseAR",
+      "offset": "0x40",
+      "default": 1
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5d4a",
+      "key_va": "0x13b41bf",
+      "key": "Retrusive",
+      "offset": "0x44",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5d81",
+      "key_va": "0x13b41c9",
+      "key": "FormerSkillID",
+      "offset": "0x4c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5db8",
+      "key_va": "0x13b41d7",
+      "key": "NextSkillID",
+      "offset": "0x50",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5def",
+      "key_va": "0x13b41e3",
+      "key": "FollowingSkillID",
+      "offset": "0x54",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5e26",
+      "key_va": "0x13b41f4",
+      "key": "FollowingSkillBurstMode",
+      "offset": "0x58",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5e5d",
+      "key_va": "0x13b420c",
+      "key": "FollowingSkillTargetType",
+      "offset": "0x5c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5e94",
+      "key_va": "0x13b4225",
+      "key": "SubSkill1ID",
+      "offset": "0x60",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5ecb",
+      "key_va": "0x13b4231",
+      "key": "SubSkill2ID",
+      "offset": "0x64",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5f02",
+      "key_va": "0x13b423d",
+      "key": "PoisonFlag",
+      "offset": "0x68",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5f39",
+      "key_va": "0x13b4248",
+      "key": "PoisonSeries",
+      "offset": "0x6c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5f70",
+      "key_va": "0x13b4255",
+      "key": "ExtraSeries",
+      "offset": "0x70",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5fa7",
+      "key_va": "0x13b4261",
+      "key": "MissleID",
+      "offset": "0x74",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a5fde",
+      "key_va": "0x13b426a",
+      "key": "MisslesForm",
+      "offset": "0x78",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a6015",
+      "key_va": "0x13b4276",
+      "key": "MissleReferenceFrame",
+      "offset": "0x7c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a604c",
+      "key_va": "0x13b428b",
+      "key": "MissleGenerateOrder",
+      "offset": "0x80",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a6086",
+      "key_va": "0x13b429f",
+      "key": "MissleClientOnly",
+      "offset": "0x84",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a60c0",
+      "key_va": "0x13b42b0",
+      "key": "MissleStopWhenMove",
+      "offset": "0x88",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a60fa",
+      "key_va": "0x13b42c3",
+      "key": "MissleRelativePosType",
+      "offset": "0x8c",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a6131",
+      "key_va": "0x13b42d9",
+      "key": "CastInLeftKey",
+      "offset": "0x48",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a616b",
+      "key_va": "0x13b42e7",
+      "key": "PersistTimeEnhanceCoefficient",
+      "offset": "0x90",
+      "default": 1000
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a61a5",
+      "key_va": "0x13b4305",
+      "key": "PersistTimeUpperLimitSec",
+      "offset": "0x94",
+      "default": 0
+    },
+    {
+      "function": "0x6a59b6",
+      "call_pc": "0x6a61dc",
+      "key_va": "0x13b431e",
+      "key": "SpecialStateLimit",
+      "offset": "0x3c",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6299",
+      "key_va": "0x13b4330",
+      "key": "ValidObject",
+      "offset": "0x9c",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a62ff",
+      "key_va": "0x13b433c",
+      "key": "UseRange",
+      "offset": "0xa4",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6365",
+      "key_va": "0x13b4345",
+      "key": "BurstTime",
+      "offset": "0xd8",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a63cb",
+      "key_va": "0x13b434f",
+      "key": "BurstSpeed",
+      "offset": "0xd0",
+      "default": 100
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6431",
+      "key_va": "0x13b435a",
+      "key": "AnkyloseTime",
+      "offset": "0xdc",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6497",
+      "key_va": "0x13b4367",
+      "key": "AnkyloseSpeed",
+      "offset": "0xd4",
+      "default": 100
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a64fd",
+      "key_va": "0x13b4375",
+      "key": "NextSkillWaitTime",
+      "offset": "0xec",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6563",
+      "key_va": "0x13b4387",
+      "key": "MissleNum",
+      "offset": "0x194",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a65c9",
+      "key_va": "0x13b4391",
+      "key": "MissleGenerateData",
+      "offset": "0x198",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a662f",
+      "key_va": "0x13b43a4",
+      "key": "MissleWaitTime",
+      "offset": "0x19c",
+      "default": 0
+    },
+    {
+      "function": "0x6a6200",
+      "call_pc": "0x6a6699",
+      "key_va": "0x13b43b3",
+      "key": "CastInCity",
+      "offset": "0xb8",
+      "default": 0
+    }
+  ],
+  "boundaries": {
+    "allocation_pc": "0x6c0594",
+    "constructor": "0x69c01c",
+    "empty_tree_offset": "0x180e0",
+    "unknown_lua_lookup_call": "0x6a6c8e",
+    "unperformed_level_loaded_write": "0x6aa828",
+    "unperformed_manager_cache_write": "0x6c0645",
+    "NPC_14d8_installation": false,
+    "live_scene_enabled": false
+  },
+  "validation": {
+    "first_build_exit": 0,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:00:06.33",
+    "first_run_exit": 0,
+    "actual_checks": 8,
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "actual_input_count": 21,
+    "staged_manifest_sha256": "a811a4e3f8fcb64ac229f0011cb37f4a4bca1fb7e417f6fe23e3cfa4bf74bee8",
+    "pre_build_inputs_sha256": "dae8c690b8cffd331094bebf594854a3db91f4cacd509a3761e284b432aab07a",
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 1207,
+        "sha256": "ffb9f0c869abc563d88d8d73b724c79a51d64b9bfc11b95c5a0f30ca7d3fe4cd"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 695,
+        "sha256": "7bd168b09fc5f9c907bc2c1ef391de088653fb1d320037ec62144799384f9c23"
+      }
+    ]
+  },
+  "default_attribute_loop": {
+    "compare_pc": "0x6a6be1",
+    "inclusive_last": 20,
+    "present_columns": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "absent_columns_use_empty_default": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "chase_settings_published_tree": "ca0a9a73a24448e6918f167ff5aade119ac44aaf",
+  "chase_settings_freeze_manifest_sha256": "d9cedc49f9681be91bea41f8236682b07610b0ee7cc7bf90b57d39ca9f3946c4"
+}
