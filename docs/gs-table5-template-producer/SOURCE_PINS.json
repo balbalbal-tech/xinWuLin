@@ -1,0 +1,276 @@
+{
+  "elf_bytes": 26589960,
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_archive_library_file_id": "libfile_d18bbfafbae48191b9e3d29bdfc563bc",
+  "depends_on_ownership_freeze_manifest_sha256": "7ee4c47cf12f6ae8918d9501042545de510b4059ad39bb0ed1f4d92931e572ff",
+  "function_pins": [
+    {
+      "entry": "0xdfcec0",
+      "fde_end_exclusive": "0xdfcfac",
+      "file_offset": "0x9fcec0",
+      "bytes": 236,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633"
+    },
+    {
+      "entry": "0xe08b78",
+      "fde_end_exclusive": "0xe08be8",
+      "file_offset": "0xa08b78",
+      "bytes": 112,
+      "sha256": "4ca3b8bc324fb3963a164c3df6b95750cdaa2b8011839130d2d2d6d6062c2c10"
+    },
+    {
+      "entry": "0x58b1bc",
+      "fde_end_exclusive": "0x58b22a",
+      "file_offset": "0x18b1bc",
+      "bytes": 110,
+      "sha256": "1aa230a2cd97ae44e0f4202e53e388de0fe835598e40168a2a82fe62db475f0b"
+    },
+    {
+      "entry": "0x58b2a4",
+      "fde_end_exclusive": "0x58b2d1",
+      "file_offset": "0x18b2a4",
+      "bytes": 45,
+      "sha256": "383323ec7743244ace4b38e502cd119eb695af41d8ffe8a716a9977c726dca05"
+    },
+    {
+      "entry": "0x58b392",
+      "fde_end_exclusive": "0x58b442",
+      "file_offset": "0x18b392",
+      "bytes": 176,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "entry": "0xe09052",
+      "fde_end_exclusive": "0xe09b42",
+      "file_offset": "0xa09052",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "entry": "0x5d74e8",
+      "fde_end_exclusive": "0x5d74f7",
+      "file_offset": "0x1d74e8",
+      "bytes": 15,
+      "sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28"
+    },
+    {
+      "entry": "0x4b306a",
+      "fde_end_exclusive": "0x4b31bc",
+      "file_offset": "0xb306a",
+      "bytes": 338,
+      "sha256": "28ad14f9264559a612fc1c8ddb8b0fd8f45242531427fe51e3dce92a049bf439"
+    },
+    {
+      "entry": "0xf64d1c",
+      "fde_end_exclusive": "0xf64d78",
+      "file_offset": "0xb64d1c",
+      "bytes": 92,
+      "sha256": "9f62b3e848ededcf46445a7d9bcb7df2ae0f30995268adaf78db3fce2d03c205"
+    },
+    {
+      "entry": "0x5f6eec",
+      "fde_end_exclusive": "0x5f7db2",
+      "file_offset": "0x1f6eec",
+      "bytes": 3782,
+      "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+    },
+    {
+      "entry": "0x5f816a",
+      "fde_end_exclusive": "0x5f81df",
+      "file_offset": "0x1f816a",
+      "bytes": 117,
+      "sha256": "f367d7c14a9e95ac952e7afe469d47b3cd37dbc266688e4c4239b75fddb5e33a"
+    },
+    {
+      "entry": "0x5ad3f6",
+      "fde_end_exclusive": "0x5ae3ed",
+      "file_offset": "0x1ad3f6",
+      "bytes": 4087,
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+    },
+    {
+      "entry": "0x5fe23c",
+      "end_exclusive": "0x5fe2e4",
+      "file_offset": "0x1fe23c",
+      "bytes": 168,
+      "sha256": "8b404eacc959cb1fc579f5c7015229d8a35e9f9108f2d8d7d648e0960c3a9c4e",
+      "boundary_basis": "complete static constructor through ret5fe2e3; next function5fe2e4"
+    }
+  ],
+  "vtable_cells": [
+    {
+      "cell_va": "0x1c22580",
+      "file_offset": "0x1622580",
+      "target": "0x5d74e8",
+      "bytes_hex": "e8745d0000000000",
+      "sha256": "0bb4b93a35559e1cd293f1c08324ef5006d210dfd65a558eded962801e88f5a4",
+      "meaning": "KNpc address point1c22570+10"
+    },
+    {
+      "cell_va": "0x1c25ae0",
+      "file_offset": "0x1625ae0",
+      "target": "0xe09052",
+      "bytes_hex": "5290e00000000000",
+      "sha256": "f047edfd954eaa5bd9deddafec211da5967aecaed1219461fa632aa3ec7df156",
+      "meaning": "KActiveAttack2AI address point1c25ad0+10"
+    },
+    {
+      "cell_va": "0x1c25b90",
+      "file_offset": "0x1625b90",
+      "target": "0xe0b0fa",
+      "bytes_hex": "fab0e00000000000",
+      "sha256": "054c0b32912a291fa9ee566125ae67364747f863b109e3230b20e1c6f67445a0",
+      "meaning": "same address point+c0 existing-target member"
+    },
+    {
+      "cell_va": "0x1c25b48",
+      "file_offset": "0x1625b48",
+      "target": "0xe0a656",
+      "bytes_hex": "56a6e00000000000",
+      "sha256": "a2d1af2e755be84d011176d8a95604b755d1aa9f26255edcff0c928356796ceb",
+      "meaning": "same address point+78 proactive member"
+    }
+  ],
+  "source_branches": {
+    "owner_virtual10": "e09067..e0907c uses owner vptr+10; zero at e09085 ->e09b32 return1. KNpc table target5d74e8 returns1, but detached identity does not prove live KNpc vptr.",
+    "timer": "e0909e signed f64; <=0 skips globals. e090b3 global+1c; e090c2 int32 wrapping subtraction; e090cb global+126f94; e090d3,d6,d8 wrapping multiply18; signed jle e090dc skips expiry.",
+    "timeout": "e090eb calls baseline58b2a4 then five ordered writes: e090f4 NPCf64=0,e09102 efc=0,e09110 f00=0,e0911e f24=1,e0912c f5c=0; e09136 return1.",
+    "existing_target": "e09144 efc!=0; e09165 member+a0 token; e0918b adjustment+a8; oddtoken-1 vtable rule e091a4; e091dd call(registry+adjustment, owner, null). Constructor c1/0 resolves virtualc0=e0b0fa. Stop before body.",
+    "object_target": "efc0 ->e096a2 signed f08>0; e096b4 member90 null short circuits object pool. e0977b f08=0 then e09789 f04=0 thene09b32 return1.",
+    "proactive_target": "f08<=0: member60/70 ctor-null skip calls e097fe/e098be; member50 read e0992f=79,adjustor58=0,oddtoken-1 resolves virtual78=e0a656; call e09991(registry,owner,null) remains unsupported before world producer.",
+    "post_callback": "source return reaches second frame call58b427/store58b432. NEW checked continuation preserves completed callback writes if second observation missing; no callback replay or false completion stamp."
+  },
+  "scope": "NEW explicit isolated native factory with original three-row template key producer and regen flag; source vision/interval, shared registry and actual heartbeat are installed. Position/HP/world remain NEW bounded inputs. No map admission/client model join/world-search/command3.",
+  "published_base": "540b87f4bff782111aa3f59ded425bde62e6753c",
+  "required_prefix_manifest_sha256": "21234da308363cb1745e57558dbfff122ea359c2fe03eaeb98627d8179c969aa",
+  "original_npc_table": {
+    "path": "server-business/Online/CombatTestMap/Resources/npcs.original.txt",
+    "bytes": 699994,
+    "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "profiles": [
+      {
+        "physical_row_one_based": 47,
+        "name": "地痞",
+        "name_gbk_hex": "b5d8c6a6",
+        "line_sha256": "df1dacfa02b937e6201a1af3f3b84f3c1917ea511c8a184031395f2f7228dfb1",
+        "template_key_at1380": "0xedacd627",
+        "vision": 300,
+        "table_ai": 5,
+        "interval": 9,
+        "full_table_same_hash_rows": [
+          47
+        ]
+      },
+      {
+        "physical_row_one_based": 49,
+        "name": "混混",
+        "name_gbk_hex": "bbecbbec",
+        "line_sha256": "f335135c71f990edd5245175b01ea32e09d2c2a9eb0d9f9b6c56b0a48d83d3bd",
+        "template_key_at1380": "0xeda8b81c",
+        "vision": 300,
+        "table_ai": 5,
+        "interval": 9,
+        "full_table_same_hash_rows": [
+          49
+        ]
+      },
+      {
+        "physical_row_one_based": 107,
+        "name": "恶霸",
+        "name_gbk_hex": "b6f1b0d4",
+        "line_sha256": "e74f6451135040dd13e642bc7dfdc40296f828d719a7573760af3249e7f9da1c",
+        "template_key_at1380": "0xeda1e62c",
+        "vision": 300,
+        "table_ai": 5,
+        "interval": 9,
+        "full_table_same_hash_rows": [
+          107
+        ]
+      },
+      {
+        "physical_row_one_based": 48,
+        "name": "无赖",
+        "name_gbk_hex": "cedec0b5",
+        "line_sha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+        "template_key_at1380": "0xed830866",
+        "vision": 300,
+        "table_ai": 4,
+        "interval": 36,
+        "full_table_same_hash_rows": [
+          48
+        ]
+      }
+    ]
+  },
+  "identity_chain": {
+    "name_hash": "5f70bb edx=0,5f70cd call4b306a(GBKname,0);5f70d2 localhash; 4b3147 lowerASCII f64d1c; loop4b3159..4b3196 signedbyte*1basedindex, uintwrap sum, subtract8000000b once ifunsigned>=, multiply-17; finalxor12345678 at4b31ae.",
+    "row_number": "5f70d8..5f70db stores current physical row into template+0, separately from namehash.",
+    "map_key": "5f7cd0 passes localhash to pair constructor5fe23c;5f7d16 inserts. 5f816a uses caller int key directly at5f8193 lookup, returns value at5f81cf+4.",
+    "npc_template_key": "5ad46a stores incoming template arg atNPC1380;5ad47f passes sameargto5f816a.",
+    "not_identity": "5ad592 reads template+f0;5ad59c storesNPC14d0. This is not templatehash or physicalrow.",
+    "install_subset": "5adafc NPCf10 fromsignedtemplate7a;5adb11 NPCf14 fromsignedtemplate7e;5ade9e tableAI5 selectsregistry3;58b20c/58b221 borrowedcurrent/baseline stores.",
+    "pair_constructor": "5fe251 reads int key from second argument;5fe257 stores pair+0;5fe261 value destination+4;copies16c template bytes. Supports loader hash-vs-physical-row distinction.",
+    "regen_flag_14d0": "5f7a53 supplies default1;5f7a58 selects column0x2e=46 (HP recovery);5f7a68 stores template+f0. 5ad592 reads template+f0;5ad59c stores root14d0. Exact selected row fields are blank =>1.",
+    "actual_hash_producer": "Pinned original GBK row -> managed source algorithm4b306a(name,0) -> canonical private-constructor capability -> unclaimed actual root1380 write at5ad46a -> actual owner claim -> typed registry3 install -> existing heartbeat58b41b/e09052/e09991. No fixture field seed."
+  },
+  "candidate_started_after_published_base": "540b87f4bff782111aa3f59ded425bde62e6753c",
+  "prefix_is_published": true,
+  "required_held_bridge_final_manifest_sha256": "bde48e076bfda6a157c6e0aa4c3ba8dc5868ae9578371810412b8ddde6910a39",
+  "required_held_bridge_freeze_manifest_sha256": "7e2bd7cd366cce1c452157620443ed280c85d32040278e12ef6d563c89cf0f61",
+  "required_held_bridge_freeze_parent": "7940ac1bd64c433760843c1fcfc0b1f76c95d613",
+  "embedded_source_rows": {
+    "path": "server/GS/NpcFreshConstruction/Resources/Table5HumanRows.json",
+    "sha256": "190f5e913f10beb6ac19db6564c27d4f1fc4c48d17f4e84aff9906332cbe8b9c",
+    "bytes": 1072,
+    "rows": [
+      {
+        "PhysicalRow": 47,
+        "RawGbkBase64": "tdjGpgkwCTAJMAkxMDAwCTUJMTcJMTAJMTAJNzIwCbXYxqYJv9XK1gk3MAkxMDAJMTAwCTEwMAkxMDAJCQkJCTEwMAkzMDAJNQk5CTcwMQkyCTEwMAkJCQkJCQkJCQlcc2V0dGluZ3NcZHJvcHJhdGVcbnBjZHJvcHJhdGUwOTUuaW5pCTEJMjAJMTAwCTIwMAkzNgkwCQkJCQkJCQkJCQ==",
+        "RawSha256": "df1dacfa02b937e6201a1af3f3b84f3c1917ea511c8a184031395f2f7228dfb1"
+      },
+      {
+        "PhysicalRow": 49,
+        "RawGbkBase64": "u+y77AkwCTAJMAkxMDAwCTUJMTcJMTAJMTAJNzIwCbvsu+wJv9XK1gk3MAkxMDAJMTAwCTEwMAkxMDAJCQkJCTEwMAkzMDAJNQk5CTcwMQkyCTEwMAkJCQkJCQkJCQlcc2V0dGluZ3NcZHJvcHJhdGVcbnBjZHJvcHJhdGUwOTUuaW5pCTEJMjAJMTAwCTIwMAkzNgkwCQkJCQkJCQkJCQ==",
+        "RawSha256": "f335135c71f990edd5245175b01ea32e09d2c2a9eb0d9f9b6c56b0a48d83d3bd"
+      },
+      {
+        "PhysicalRow": 107,
+        "RawGbkBase64": "tvGw1AkwCTAJMAkxMDAwCTUJMTcJMTAJMTAJNzIwCbbxsNQJv9XK1gk3MAkxMDAJMTAwCTEwMAkxMDAJCQkJCTEwMAkzMDAJNQk5CTcwMQkyCTEwMAkJCQkJCQkJCQlcc2V0dGluZ3NcZHJvcHJhdGVcbnBjZHJvcHJhdGUwOTUuaW5pCTEJMjAJMTAwCTIwMAkzNgkwCQkJCQkJCQkJCQ==",
+        "RawSha256": "e74f6451135040dd13e642bc7dfdc40296f828d719a7573760af3249e7f9da1c"
+      }
+    ]
+  },
+  "search_gap": {
+    "entry": "e09991 -> e0a656 ->641c32 ->641ab4",
+    "region_owner": "g_SubWorldSet[root74], subworld stridec70, region array+18, region stride1f88, NPC list+8, neighbor array+128 current then0..7",
+    "candidate_owner": "642364 list head4f23a8, node+18index ->global+12a9e8 NPCpool4bb42e at64238c;642417 source relation4c8dc8 unless sourcekind13",
+    "unavailable": "Existing exact TypedRegions sidecar chains are metric-avatar/Player-only; no complete original region+8 chain for this native ordinary NPC, node+18/pool contract or actual relation producer established. Stop, not empty result."
+  },
+  "held_bridge_is_published": true,
+  "validation": {
+    "date_utc": "2026-10-17",
+    "first_build_exit": 0,
+    "first_build_warnings": 0,
+    "first_build_errors": 0,
+    "first_run_exit": 0,
+    "checks": 12,
+    "actual_input_count": 406,
+    "pre_build_inputs_sha256": "05e5f3072ed18273c67f5f6bc66603a5cabf47a18a3684121962448466bef237",
+    "source_repairs": 0,
+    "fixture_repairs": 0,
+    "logs": [
+      {
+        "path": "active-ai-template-capability/validation/build-first.log",
+        "sha256": "82bc86c5caba33eaeb002f076677dfb1a269fa2e7c20bc017d6b468cb37b51ba",
+        "bytes": 18758,
+        "natural_exit_code": 0
+      },
+      {
+        "path": "active-ai-template-capability/validation/run-first.log",
+        "sha256": "e07fd99482c575ed8f9fe9fd493edf761682f528444a752c4855ff32d419700f",
+        "bytes": 1129,
+        "natural_exit_code": 0
+      }
+    ]
+  }
+}

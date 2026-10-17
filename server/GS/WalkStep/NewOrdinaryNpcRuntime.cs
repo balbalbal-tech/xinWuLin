@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldRegions;
 using Jianxia2.MobileMetric;
 using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.ActiveAiOwnership;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkDispatch;
 
@@ -52,10 +53,14 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
         :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}
-    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false)
+    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
+        if((originalTable5 is null)!=(table5Registry is null) || originalTable5 is not null &&
+            (playerRegistry is not null || walkNavigation is not null || sourcePoint is not null || practiceWander || stopAfterSteps is not null ||
+             !NewSourceTable5TemplateCapability.IsCanonical(originalTable5) || template!=originalTable5.HpRecoveryFlag14D0))
+            throw new ArgumentException("table5_capability_requires_explicit_isolated_native_profile");
         this.practiceWander=practiceWander;
         if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
@@ -73,6 +78,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State??throw new InvalidOperationException("Ordinary root construction failed.");
             root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(poolMembership?.Index??1);
             root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
+            if(originalTable5 is not null)root.NewInitializeUnpublishedTable5Identity(originalTable5);
             if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540();
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
@@ -91,6 +97,8 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
                 OwnsCurrentOccupancy=K(occupancy[cy*16+cx]==1),TriggerCache110C=K(I(0x110c))};
             claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),seed);
             authority=claimed;
+            if(originalTable5 is not null && authority.NewInstallHeldOriginalTable5Ai(table5Registry!).Disposition!=AiBindingDisposition.Applied)
+                throw new InvalidOperationException("Source table5 identity was not admitted by the actual held-root bridge.");
             if(walkDemo)
             {
                 var point=walkOrigin!.Value;walkTarget=new(point.X-1,point.Z);
