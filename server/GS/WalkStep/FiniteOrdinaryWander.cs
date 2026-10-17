@@ -37,7 +37,7 @@ public sealed partial class FiniteWalkAuthority
         {
             RefuseReentry();RequireLiveHeldBinding();
             if(!ordinaryDeathEnabled||metric is not null||ordinaryWanderPoint is not null||!ReferenceEquals(expected,heldRoot)||
-                expected.CurrentIdentityAt08 is not (28732 or 28733 or 28734)||point.Projection.World.Map.MobileMapId!=8||!state.Data.Location.IsKnown||!state.Data.Context.IsKnown)
+                expected.CurrentIdentityAt08 is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||point.Projection.World.Map.MobileMapId!=8||!state.Data.Location.IsKnown||!state.Data.Context.IsKnown)
                 throw new InvalidOperationException("ordinary_wander_binding");
             var initial=state.Data.Location;
             ordinaryWanderContext=state.Data.Context;

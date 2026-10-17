@@ -8,12 +8,14 @@ public sealed partial class BusinessServer
 {
     private bool MobileCombatWanderEnabled=>_mobileOptions?.EnableCombatWander==true;
     private bool MobileCombatDensityWanderEnabled=>MobileCombatWanderEnabled&&MobileCombatDensityEnabled&&_mobileOptions?.EnableCombatDensityWander==true;
+    private bool MobileCombatFieldWanderEnabled=>MobileCombatDensityWanderEnabled&&MobileCombatFieldEnabled&&_mobileOptions?.EnableCombatFieldWander==true;
     // The selected source definitions, not an ID range or all Field entries, own eligibility.
     private bool MobileCombatWanderTarget(uint uid)=>MobileCombatWanderEnabled&&
-        MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatDensityWanderEnabled,false)
+        MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatDensityWanderEnabled,MobileCombatFieldWanderEnabled)
             .Any(d=>d.SpawnId==uid&&d.PrototypeId==1183&&d.ModelId==4058);
     private bool MobileCombatWanderAccepted(Peer peer,uint uid)=>peer.CombatWanderAccepted&&MobileCombatWanderTarget(uid)&&
-        (uid==28732||peer.CombatDensityAccepted&&peer.CombatDensityWanderAccepted);
+        (uid==28732||peer.CombatDensityAccepted&&peer.CombatDensityWanderAccepted&&
+            (uid is 28733 or 28734||peer.CombatFieldAccepted&&peer.CombatFieldWanderAccepted));
     private sealed class MobileWanderClock(uint uid)
     {
         internal object? Creation;
@@ -22,7 +24,8 @@ public sealed partial class BusinessServer
         internal long LastAttemptFrame;
         internal string LastDecision="new";
         internal string LastAttempt="none";
-        // NEW independent per-target streams. UID28732 preserves its existing seeds.
+        // NEW independent per-target streams. Existing three-target seeds are preserved.
+        // Every root retains private occupancy; this policy does not add mutual avoidance.
         internal uint Gate=unchecked(0x28732001u+(uid-28732u)*0x9e3779b9u);
         internal uint Offset=unchecked(0x28732002u+(uid-28732u)*0x9e3779b9u);
     }

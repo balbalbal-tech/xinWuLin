@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileMedicineShortcut, [switch]$MobileCombatDensityWander)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -81,9 +81,10 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileMedicineShortcut -and -not $MobileCombatDensityWander) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander) { return }
     if ($MobileMedicineShortcut -and -not $MobileCombatMedicine) { throw 'MobileMedicineShortcut requires MobileCombatMedicine=true.' }
     if ($MobileCombatDensityWander -and (-not $MobileCombatWander -or -not $MobileCombatDensity)) { throw 'MobileCombatDensityWander requires MobileCombatWander=true and MobileCombatDensity=true.' }
+    if ($MobileCombatFieldWander -and (-not $MobileCombatDensityWander -or -not $MobileCombatField)) { throw 'MobileCombatFieldWander requires MobileCombatDensityWander=true and MobileCombatField=true.' }
     if ($MobileCombatChase -and (-not $MobileCombatWander -or -not $MobileCombatRetaliation)) { throw 'MobileCombatChase requires MobileCombatWander=true and MobileCombatRetaliation=true.' }
     if ($MobileCombatWander -and -not $MobileCombatPractice) { throw 'MobileCombatWander requires MobileCombatPractice=true.' }
     if ($MobileCombatHpMedicine -and -not $MobileCombatMedicine) { throw 'MobileCombatHpMedicine requires MobileCombatMedicine=true.' }
@@ -127,6 +128,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatHpMedicine) { $result += @('--mobile-combat-hp-medicine', 'true') }
     if ($MobileCombatWander) { $result += @('--mobile-combat-wander', 'true') }
     if ($MobileCombatDensityWander) { $result += @('--mobile-combat-density-wander', 'true') }
+    if ($MobileCombatFieldWander) { $result += @('--mobile-combat-field-wander', 'true') }
     if ($MobileCombatChase) { $result += @('--mobile-combat-chase', 'true') }
     if ($MobileMedicineShortcut) { $result += @('--mobile-medicine-shortcut', 'true') }
     return $result
@@ -337,7 +339,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileMedicineShortcut','MobileCombatDensityWander')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -348,7 +350,8 @@ try {
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
     if ($MobileMedicineShortcut) { Write-Host 'NEW finite medicine shortcut capability enabled.' -ForegroundColor Yellow }
     if ($MobileCombatChase) { Write-Host 'NEW single-target received-hit chase enabled: first positive hit, actual same-map owner, 3m live stop, 20s expiry.' -ForegroundColor Yellow }
-    if ($MobileCombatDensityWander) { Write-Host 'NEW three-target ordinary NPC wander enabled; other Field targets stay static.' -ForegroundColor Yellow }
+    if ($MobileCombatFieldWander) { Write-Host 'NEW 29-target source-owned field wander enabled; private occupancy is nonblocking and mutual avoidance is not restored.' -ForegroundColor Yellow }
+    elseif ($MobileCombatDensityWander) { Write-Host 'NEW three-target ordinary NPC wander enabled; other Field targets stay static.' -ForegroundColor Yellow }
     elseif ($MobileCombatWander) { Write-Host 'NEW single-target ordinary NPC wander enabled.' -ForegroundColor Yellow }
     if ($MobileCombatHpMedicine) { Write-Host 'NEW finite HP medicine slot7 and real server HP recovery enabled.' -ForegroundColor Yellow }
     if ($MobileCombatMedicine) { Write-Host 'NEW finite practice medicine inventory and MP recovery enabled.' -ForegroundColor Yellow }

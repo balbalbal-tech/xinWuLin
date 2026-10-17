@@ -98,7 +98,8 @@ public sealed class New_OrdinaryRenderScope
     public bool AllowPathMotion { get; }
     public bool AllowCombatWander { get; }
     public bool AllowCombatDensityWander { get; }
-    public bool AllowsCombatWander(ObjGuid guid)=>AllowCombatWander&&Instance.MapId==8&&guid==ObjGuid.Create(guid.Uid,10)&&definitions.ContainsKey(guid)&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,guid.Uid,AllowCombatDensityWander,false);
+    public bool AllowCombatFieldWander { get; }
+    public bool AllowsCombatWander(ObjGuid guid)=>AllowCombatWander&&Instance.MapId==8&&guid==ObjGuid.Create(guid.Uid,10)&&definitions.ContainsKey(guid)&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,guid.Uid,AllowCombatDensityWander,AllowCombatFieldWander);
     private bool AllowsPath(ObjGuid guid)=>AllowPathMotion||AllowsCombatWander(guid);
     public bool AllowCrossMapRemote { get; }
     public bool AllowEquipment { get; }
@@ -106,12 +107,14 @@ public sealed class New_OrdinaryRenderScope
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false)
     {
         if(allowCombatWander&&(!allowCombatNpc||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("combat_wander_scope");
         AllowCombatWander=allowCombatWander;
         if(allowCombatDensityWander&&(!allowCombatWander||!allowCombatDensity))throw new ArgumentException("combat_density_wander_scope");
         AllowCombatDensityWander=allowCombatDensityWander;
+        if(allowCombatFieldWander&&(!allowCombatDensityWander||!allowCombatField))throw new ArgumentException("combat_field_wander_scope");
+        AllowCombatFieldWander=allowCombatFieldWander;
         if(allowCombatField&&!allowCombatDensity)throw new ArgumentException("combat_field_scope");
         if(allowCombatDensity&&!allowCombatNpc)throw new ArgumentException("combat_density_scope");
         if(allowCombatNpc && (admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1||!crossMapEntries))throw new ArgumentException("combat_npc_scope");

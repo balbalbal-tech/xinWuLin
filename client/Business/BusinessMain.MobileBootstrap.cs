@@ -32,6 +32,7 @@ public partial class BusinessMain
     private bool _mobileCombatHpMedicineEnabled;
     private bool _mobileCombatWanderEnabled;
     private bool _mobileCombatDensityWanderEnabled;
+    private bool _mobileCombatFieldWanderEnabled;
     private bool _mobileCombatChaseEnabled;
     private bool _mobileCombatMedicineShortcutEnabled;
     private bool _mobileCombatFieldEnabled;
@@ -142,11 +143,12 @@ public partial class BusinessMain
             if (_mobileCombatMedicineEnabled) GD.Print("NEW practice medicine requested: real receipt inventory and MP only; original single-use88.");
             _mobileCombatWanderEnabled = MobileCombatWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatDensityWanderEnabled = MobileCombatDensityWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatDensityEnabled);
-            if (_mobileCombatWanderEnabled) GD.Print(_mobileCombatDensityWanderEnabled ? "NEW density wander requested: actual28732/28733/28734 received215/217 drives existing source locomotion; other Field targets stay static." : "NEW single-target wander requested: only actual28732 received215/217 drives existing source locomotion.");
             _mobileCombatMedicineShortcutEnabled = MobileMedicineShortcutLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatMedicineEnabled);
             if (_mobileCombatMedicineShortcutEnabled) GD.Print("NEW medicine shortcut1 requested: actual433/434 configuration and real2900-to88 use only.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
             if (_mobileCombatFieldEnabled) GD.Print("NEW combat field requested: 29 exact original humanoid spawn identities require server acceptance; actual per-object creation, HP and death remain authoritative.");
+            _mobileCombatFieldWanderEnabled = MobileCombatFieldWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityWanderEnabled, _mobileCombatFieldEnabled);
+            if (_mobileCombatWanderEnabled) GD.Print(_mobileCombatFieldWanderEnabled ? "NEW field wander requested: 29 actual source owners drive215/217; private occupancy is nonblocking, no mutual avoidance." : _mobileCombatDensityWanderEnabled ? "NEW density wander requested: actual28732/28733/28734 received215/217 drives existing source locomotion; other Field targets stay static." : "NEW single-target wander requested: only actual28732 received215/217 drives existing source locomotion.");
             _mobileCombatRetaliationEnabled = MobileCombatRetaliationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatRetaliationEnabled) GD.Print("NEW nonlethal combat retaliation requested: server damage receipts drive completion feedback; actual85 alone updates displayed HP.");
             _mobileCombatChaseEnabled = MobileCombatChaseLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatRetaliationEnabled);

@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false);
 
 public sealed partial class BusinessServer
 {
@@ -128,6 +128,7 @@ public sealed partial class BusinessServer
         mobile.Projection.Validate();
         if(mobile.EnableCombatHpMedicine&&!mobile.EnableCombatMedicine)throw new ArgumentException("mobile_hp_medicine_requires_medicine");
         if(mobile.EnableCombatMedicineShortcut&&!mobile.EnableCombatMedicine)throw new ArgumentException("mobile_medicine_shortcut_requires_medicine");
+        if(mobile.EnableCombatFieldWander&&(!mobile.EnableCombatDensityWander||!mobile.EnableCombatField))throw new ArgumentException("mobile_combat_field_wander_requires_density_wander_and_field");
         if(mobile.EnableCombatDensityWander&&(!mobile.EnableCombatWander||!mobile.EnableCombatDensity))throw new ArgumentException("mobile_combat_density_wander_requires_wander_and_density");
         if(mobile.EnableCombatChase&&(!mobile.EnableCombatWander||!mobile.EnableCombatRetaliation))throw new ArgumentException("mobile_combat_chase_requires_wander_retaliation");
         if(mobile.EnableCombatWander&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_wander_requires_practice");
@@ -493,7 +494,7 @@ public sealed partial class BusinessServer
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var hpMedicineSaved)&&hpMedicineSaved.HpMedicine is not null&&
                 (!MobileCombatHpMedicineEnabled||!peer.CombatHpMedicineAccepted))return false;
             if(MobileCombatChaseEnabled&&!peer.CombatChaseAccepted&&_store.State.MobileMetricRecords.TryGetValue(id,out var chaseSaved)&&MobileMetricStorePolicy.MapOf(chaseSaved).MobileMapId==8)return false;
-            if(MobileCombatWanderEnabled&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted)&&_store.State.MobileMetricRecords.TryGetValue(id,out var wanderSaved)&&MobileMetricStorePolicy.MapOf(wanderSaved).MobileMapId==8)return false;
+            if(MobileCombatWanderEnabled&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted||MobileCombatFieldWanderEnabled&&!peer.CombatFieldWanderAccepted)&&_store.State.MobileMetricRecords.TryGetValue(id,out var wanderSaved)&&MobileMetricStorePolicy.MapOf(wanderSaved).MobileMapId==8)return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var lifeRecord)&&lifeRecord.PlayerDeath is not null&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var growthRecord)&&growthRecord.GrowthPolicy is not null&&(!MobileManualLevelUpEnabled||!peer.ManualLevelUpAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var skillRecord)&&skillRecord.PracticeSkill?.SecondLearning is not null&&(!MobileCombatSecondEnabled||!peer.CombatSecondAccepted))return false;
@@ -526,7 +527,7 @@ public sealed partial class BusinessServer
         {
         var map=MobileCrossMapEnabled?MobileMetricStorePolicy.MapOf(_store.State.MobileMetricRecords[id]):MobileMap;
         if(MobileCombatChaseEnabled&&map.MobileMapId==8&&!peer.CombatChaseAccepted)throw new InvalidOperationException("mobile_chase_map_requires_capability");
-        if(MobileCombatWanderEnabled&&map.MobileMapId==8&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted))throw new InvalidOperationException("mobile_wander_map_requires_capability");
+        if(MobileCombatWanderEnabled&&map.MobileMapId==8&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted||MobileCombatFieldWanderEnabled&&!peer.CombatFieldWanderAccepted))throw new InvalidOperationException("mobile_wander_map_requires_capability");
         var registryForScope=MobileCrossMapEnabled?_mobilePortalRegistries[map.MobileMapId]:_mobileRegistry;
         var navigationForScope=MobileCrossMapEnabled?_mobilePortalNavigations![map.MobileMapId]:_mobileMetricNavigation;
         var samplerForScope=MobileCrossMapEnabled?_mobileOrdinaryMaps!.Find(map.MobileMapId)!.Sampler:_mobileSampler!;
