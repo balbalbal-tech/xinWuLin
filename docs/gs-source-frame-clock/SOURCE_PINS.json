@@ -1,0 +1,20 @@
+{
+  "packedSourceSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "unpackedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "derivation": "Statically reconstructed ELF; original and unpacked binaries were never executed. Prior recovery checksum verified.",
+  "sourceNames": {
+    "0x67b2e5": "_IsFrameNew from diagnostic string13af5e0",
+    "0x67b442": "KCoreServerShell::Breathe from diagnostic13adaeb",
+    "0x45318a": "KSwordOnLineSever::Breathe from diagnostic1357179"
+  },
+  "originalGlobal": "g_GlobalVariable dynsym1f67ea0 via GOT1e8e4c8",
+  "fields": {
+    "frame": "global+1c",
+    "baseline": "global+20",
+    "rate": "global+12ef08; explicit18 at4b000c",
+    "historyClockLow32": "26aaaf0",
+    "historyElapsed": "26aaaf4"
+  },
+  "existingLifecycle": "server/GS/Lifecycle/Lifecycle.cs keeps its explicit NEW monotonic/checked-range behavior; this batch does not replace it.",
+  "sourceCaution": "Nearest objdump dynsym labels are not recovered function names. Only exact ranges/diagnostics above support names."
+}
