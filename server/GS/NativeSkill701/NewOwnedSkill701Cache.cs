@@ -22,6 +22,18 @@ public sealed class NewOwnedSkill701Cache : IDisposable
     public NewSkill701ManagerInputObservation NewInspectInputs()
     { lock (gate) { RequireHeld(); return inputs.Observe(); } }
 
+    /// <summary>Finite original5d7250 metadata lookup: only actual missing0 and701.
+    /// This reads this owner's metadata/index, not a separate skill-type projection.</summary>
+    public bool NewTryReadOriginalType(int id,out int index,out int type)
+    {
+        lock(gate)
+        {
+            RequireHeld();index=-1;type=-1;
+            if(id is not(0 or 701))return false;
+            index=inputs.Find(id);type=inputs.ReadOriginalType(id);return true;
+        }
+    }
+
     public NewSkill701CacheResult NewGetOriginal(int skillId, int level, out NewBorrowedSkill701? view)
     {
         lock (gate)

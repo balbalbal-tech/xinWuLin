@@ -1,0 +1,192 @@
+{
+  "required_selection9_final_manifest_sha256": "82b9b917bfd68f69e96852656879c033080917b2cb3440fd2e2a63fdb8ef1c18",
+  "required_selection9_published_commit": null,
+  "base_tree": "integration/active-ai-skill701-selection",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "entry": "0xe09e1c",
+      "fde_end": "0xe0a2dd",
+      "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34"
+    },
+    {
+      "entry": "0x6b13e4",
+      "fde_end": "0x6b13ff",
+      "sha256": "b65af05880f69808988f4e320a0c7a052665da1e2bc1f51a754b21ffc81126c6"
+    },
+    {
+      "entry": "0x6b1400",
+      "fde_end": "0x6b1441",
+      "sha256": "e6d55cd685aa536519861e4ac64b6ff9d1edcdf1453a9ef0b7a59bca23dfbc92"
+    },
+    {
+      "entry": "0x4d4906",
+      "fde_end": "0x4d492a",
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "entry": "0x4b9eca",
+      "fde_end": "0x4b9edb",
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "entry": "0x5aca52",
+      "fde_end": "0x5acce2",
+      "sha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858"
+    },
+    {
+      "entry": "0x5acce2",
+      "fde_end": "0x5ad3f6",
+      "sha256": "75b30480248760e5354485427a6b24c4e6ee8f55225339adb2db61f2f5028208"
+    },
+    {
+      "entry": "0x5d0566",
+      "fde_end": "0x5d0583",
+      "sha256": "c294d3ce0632b23c74d3d0cd8971ee16a804f35af6df650dc1edfbb08d0aaee4"
+    },
+    {
+      "entry": "0x5d7250",
+      "fde_end": "0x5d72ae",
+      "sha256": "0eb55919878e4a3004c2c72668208b418fa1a927deba28ec0e21f37852fb3ca2"
+    },
+    {
+      "entry": "0x5d7476",
+      "fde_end": "0x5d74e8",
+      "sha256": "0a991e2a35cf86a5e04df6fd96b3feea9e13b172a3dff9049fa8142a68704897"
+    },
+    {
+      "entry": "0x4b9f08",
+      "fde_end": "0x4b9f1c",
+      "sha256": "814a75bccdf2270f7c41a1bc259c0cb8112d82b652bcd3e1242fbf7ba19e897e"
+    },
+    {
+      "entry": "0x4d4f3c",
+      "fde_end": "0x4d4f79",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "entry": "0x4b9eee",
+      "fde_end": "0x4b9f07",
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "entry": "0x5daa0c",
+      "fde_end": "0x5daa8e",
+      "sha256": "8a0922ce805da48fd0e31e6a8804d88b78ee172f2cf5eb7bf506275ed1daa6af"
+    },
+    {
+      "entry": "0x5cdf62",
+      "fde_end": "0x5cdf80",
+      "sha256": "1f1331de0d2ff98db46a9811056ae6fe93b521456a1a5516ad87bf062608fd14"
+    },
+    {
+      "entry": "0x4d4a8a",
+      "fde_end": "0x4d4a9e",
+      "sha256": "9d43199a050ecc2733fc57538f7394b1f005d38e7fc5092e54876dec8c7db66c"
+    }
+  ],
+  "call_site": {
+    "type": "e0a19d actual KSkill virtual+10=6b13e4 selector4 ->header18",
+    "rejections": "e0a1a2/1a8 type3/25;type0 calls4d4906(source,7):actual action140 equality",
+    "level_flags": "e0a205 virtual+18=6b1400 selector1/L2 ->35c; bit2 self, otherwise held target",
+    "uid": "e0a22b/e0a287 ->4b9eca actualUID08",
+    "payload": "e0a213..e0a268 self or e0a26f..e0a2c4 target:3,-1,UID,(level<<16)+ID,0,0;two additional byte arguments0"
+  },
+  "guard": {
+    "caller_first": "5aca80/8d actual1448 bit100000",
+    "entry": "5acab1 ->5acce2",
+    "read_order": [
+      "5acd07 action5",
+      "5acd1c action6",
+      "5acd4e ->5d0566 reads1360;command3 does not match1402c000 mask",
+      "5acde1 actualflags138/200",
+      "5ace3c A8 signed>>6 ==2",
+      "5ace82 C1 bit8",
+      "5aced3 A8>>6 ==1",
+      "5acef2 A8>>6 ==3",
+      "5acf25 action20",
+      "5acf5a action23",
+      "5ad003 A8 bit2",
+      "5ad01b flag1448/400000",
+      "5ad028 current1388 signed short;5ad03c actual metadata type",
+      "5ad070 optional selected type20 gate",
+      "5ad0a2 selected type14 gate",
+      "5ad224 selected type50 gate",
+      "5ad3e7 returns1"
+    ],
+    "metadata": "5d7250 ->5d7476 same cache-owned map;negative index returns-1 at5d7279; otherwise records+4c*index+24 at5d72a9",
+    "actual_types": "0 missing/-1,701 index662/type0"
+  },
+  "player_pool": {
+    "source_index": "5acaca ->4b9f08 reads13c",
+    "lookup": "5acae4 ->4d4f3c signed index<0 or index>=count returnsnull, valid0 reads actual backing slot0",
+    "bounded": "Actual existing recovered loaded Player pool Find plus same wrappers/slots/reservations; source13c=0 and real slot0null",
+    "unsupported": "nonnull Player flag40000 and lifecycle"
+  },
+  "queue": {
+    "reserve": "5acc2b ->5daa0c same NPC144c",
+    "stores": [
+      "5acc46 word0",
+      "5acc4f word4",
+      "5acc59 word8",
+      "5acc63 wordc",
+      "5acc6d word10",
+      "5acc77 word14"
+    ],
+    "adapter": "Existing NEW recovered raw FIFO complete-value commit; no escaping native writable pointer/partial-store equivalence claim",
+    "knownness": "Actual held-root current view of same FIFO, count14c4/head14c5 and six words",
+    "suffix": [
+      "5acc81 ->4b9eee actual138/200;false skips1448clear",
+      "5accb2 ->5cdf62 directglobal1C ->5cdf78 writes18d8",
+      "5accc1 ->4d4a8a second independent global1C ->5acccc writes18e4"
+    ]
+  },
+  "next_boundary": "e0a2c9 before handler return1/common-loopF1C/EF8 updates and actual command consumption",
+  "command3_queue_production": true,
+  "command3_execution": false,
+  "damage": false,
+  "live_scene_enabled": false,
+  "validation": {
+    "staged_input_count": 445,
+    "initial_staged_manifest_sha256": "be2f0a362e660b1282818ee2bda6266754b7fd8ea12475d86073d5767d60da05",
+    "pre_build_inputs_sha256": "e3456cafad8198718d6385b010cf3e51b3b206b5d9e0d3b0731d95e4c68abedf",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:27.35",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 18839,
+        "sha256": "48d09c2380f38f0c51afdac912d0ba127035148eb57c41f8c9bc641693331bb3"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 1036,
+        "sha256": "0118c329c170ce57be82e5337df1976700c51d18a8ad78f9abf9d124c61b843a"
+      }
+    ]
+  }
+}

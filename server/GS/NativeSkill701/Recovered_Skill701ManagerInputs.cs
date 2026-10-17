@@ -58,6 +58,12 @@ internal sealed class Recovered_Skill701ManagerInputs
             throw new InvalidDataException("Canonical 701 index is outside the proven cache/release domain.");
     }
     internal int Find(int id) => records is not null && indexById.TryGetValue(id, out int index) ? index : -1;
+    internal int ReadOriginalType(int id)
+    {
+        if(records is null)throw new ObjectDisposedException(nameof(Recovered_Skill701ManagerInputs));
+        int index=Find(id); //5d726b ->5d7476, actual owned ID/index map
+        return index<0?-1:Read(index,0x24); //5d7279 /5d72a9
+    }
     internal int MaxExpand701(int id)
     {
         int index = Find(id);

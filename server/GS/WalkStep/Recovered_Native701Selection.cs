@@ -32,12 +32,12 @@ public sealed partial class NewMobileRuntimeRegistry
         public NewOriginal701SelectionObservation? InspectOriginal701Selection()
         {lock(registry.gate){Live(false);return lastOriginal701Selection;}}
         private AiCommonPrefixResult ContinueOriginal701Selection(NativeExistingFacts sourceFacts,NativeExistingFacts targetFacts,
-            AiResolvedMember member,Func<uint,string,AiCommonPrefixResult> stop)
+            AiResolvedMember member,uint sourceFrame,Func<uint,string,AiCommonPrefixResult> stop)
         {
             if(member is not{ObjectOffset:0x30,EncodedToken:0x59,ThisAdjustment:0,EntryPc:0xe09e1c})return stop(0xe0941e,"Exact actual table5 attack member required.");
             if(newOriginalSelectionAttempted)return stop(lastOriginal701Selection?.BoundaryPc??0xe09e6f,"The bounded selection already stopped; no random replay.");
             newOriginalSelectionAttempted=true;
-            lastOriginal701Selection=sourceAuthority.NewRunOriginal701Selection(this,newOriginalSelectionRand!,newOriginalSkillCache!,sourceFacts,targetFacts);
+            lastOriginal701Selection=sourceAuthority.NewRunOriginal701Selection(this,newOriginalSelectionRand!,newOriginalSkillCache!,sourceFacts,targetFacts,sourceFrame);
             return stop(lastOriginal701Selection.BoundaryPc,lastOriginal701Selection.Detail);
         }
     }
@@ -55,7 +55,7 @@ public sealed partial class FiniteWalkAuthority
         }
     }
     internal NewOriginal701SelectionObservation NewRunOriginal701Selection(NewMobileRuntimeRegistry.NativeTable5PairWorld pair,
-        NewOwnedNpcRand random,NewOwnedSkill701Cache cache,NativeExistingFacts sourceFacts,NativeExistingFacts targetFacts)
+        NewOwnedNpcRand random,NewOwnedSkill701Cache cache,NativeExistingFacts sourceFacts,NativeExistingFacts targetFacts,uint sourceFrame)
     {
         RequireLiveHeldBinding();
         if(!Monitor.IsEntered(state.Gate)||heldRoot is null||metric is not null||!ReferenceEquals(pair,nativeTable5Pair)||!ReferenceEquals(sourceFacts.Actor.Root,heldRoot))
@@ -113,6 +113,8 @@ public sealed partial class FiniteWalkAuthority
             return Stop(0xe0a16f,"Selected original attack skill cannot resolve the actual cache.");
         lookups++;
         if(!ReferenceEquals(attackSkill,skill))return Stop(0xe0a174,"Original two cache lookups did not retain the same actual KSkill.");
+        if(pair.NewTryProduceOriginal701Command(this,cache,skill,id,level,sourceFacts,targetFacts,sourceFrame,out var produced))
+            return Stop(produced.BoundaryPc,produced.Detail);
         return Stop(0xe0a183,"Original selection/current fields/strict range and two real cache lookups completed; later skill admission and command3 remain unsupported.");
     }
 }
