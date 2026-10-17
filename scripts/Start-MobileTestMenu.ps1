@@ -14,6 +14,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='JiayeTiming'; Switch='JiayeTimingCombatPreset'; Helper='MobileJiayeTimingCombatPreset.ps1'; Function='Get-MobileJiayeTimingCombatPreset'; Label='罗汉＋迦叶＋伏虎原阶段时序测试（最新组合）'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/迦叶/伏虎原193194195；不含大须弥或文殊。伤害仍沿已验证NEW时钟'}
         @{Key='WeaponInstance'; Switch='WeaponInstanceCombatPreset'; Helper='MobileWeaponInstanceCombatPreset.ps1'; Function='Get-MobileWeaponInstanceCombatPreset'; Label='武器实例持久化测试'; Detail='罗汉时序组合＋新铁枪/竹木弓原seed/time与攻击对冷重建；独立新存档，旧外观物品不补值，当前伤害不增加'}
         @{Key='SourceLoop'; Switch='SourceLoopCombatPreset'; Helper='MobileSourceLoopCombatPreset.ps1'; Function='Get-MobileSourceLoopCombatPreset'; Label='GS源循环调度测试'; Detail='迦叶时序组合原能力＋仅服务端源循环调度；独立新存档。不含武器实例、大须弥、文殊或普通攻击；不改变技能伤害适配'}
+        @{Key='BasicAttack'; Switch='BasicAttackCombatPreset'; Helper='MobileBasicAttackCombatPreset.ps1'; Function='Get-MobileBasicAttackCombatPreset'; Label='1级空手普通攻击测试'; Detail='男1011、无武器；图8无赖先点选中，再点同一目标请求一次。无需完成261或学35；不含武器实战、源循环开关或自动连击'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {

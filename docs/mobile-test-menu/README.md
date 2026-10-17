@@ -25,6 +25,8 @@
 
 10. SourceLoop：精确复用第8项 JiayeTiming helper 的能力，仅服务端追加 `--mobile-source-loop true` 调度开关。独立新save，不含武器实例、大须弥、文殊或普通攻击；客户端无新cap。首次推荐仍第8项。源门控初值18，.NET时钟/CPU观察为NEW适配，技能伤害适配保持。详见 `docs/mobile-source-loop-preset/README.md`。
 
+11. BasicAttack：独立1级男1011空手普攻测试，固定5项 ManualLevelUp/Starter261/Practice/Density/BasicAttack。前三项为现有通道父能力，无需完成任务261、升级或学习35。图8无赖先单击选中，再次点击当前同一目标提交一次请求。无自动连击、武器实战、SourceLoop；详见 `docs/mobile-basic-attack-preset/README.md`。
+
 能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。前五个旧预设均没有自动加入伏虎193时序；第6项是另外验证的独立 profile。第7项精确追加罗汉时序，第8项再显式增加迦叶及其时序，旧七项功能不变。详见 `docs/mobile-fuhu-timing-preset/README.md` 、`docs/mobile-luohan-timing-preset/README.md` 与 `docs/mobile-jiaye-timing-preset/README.md`。
 
 ## 存档与选择记录
@@ -41,6 +43,7 @@
 - `runtime/saves-mobile-jiaye-timing-combat-20261017-v1`
 - `runtime/saves-mobile-weapon-instance-combat-20261017-v1`
 - `runtime/saves-mobile-source-loop-jiaye-combat-20261017-v1`
+- `runtime/saves-mobile-basic-attack-unarmed-20261017-v1`
 
 菜单不迁移、不合并存档。原 launcher/helper 仍负责固定参数、保存目录以及 Maps、NativeLibrary、Godot 三项资源路径配置；菜单只传 Target 和一个精确 preset switch。
 
@@ -63,3 +66,5 @@ PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设
 后续武器实例独立批：第9项以原第7项加WeaponInstance形成22能力，保第8项JiayeTiming和首次推荐，原前八项save与helper字节不变。最终合并树实际菜单/helper65检查与实例参数准备38检查均自然退出0；既有严格枚举、数量、真实分派检查同步覆盖第9项。未启动游戏或验证Windows双击。
 
 后续SourceLoop独立预设批：第10项直接复用已验证第8项helper，保持23个真实客户端能力，仅服务器追加source-loop调度flag。实际参数准备48检查与菜单/helper70检查均首次自然退出0；旧九项helper、两BAT和首次推荐保持，新save独立，未运行SDK或游戏。
+
+后续BasicAttack独立预设批：第11项固定5个已验证L1链能力，原十项能力/save/helper及两个稳定BAT不变。实际参数准备49检查与菜单/helper75检查均首次自然退出0。无需完成261或学习35；本项只有图8三只有限练习目标，未开启野外29目标组合或自动连击。
