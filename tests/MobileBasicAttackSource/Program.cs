@@ -1,0 +1,67 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Jianxia2.BusinessHost.ActiveSkills;
+using GsFoundation.EquipmentAttackSource;
+
+if(args.Length!=1)throw new ArgumentException("complete source checkout root");
+int checks=0;
+void Check(bool value,string label){if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+void Reject(Action action,string label){try{action();}catch(Exception e)when(e is NotSupportedException or InvalidDataException or ArgumentOutOfRangeException or OverflowException){Check(true,label);return;}throw new Exception("accepted: "+label);}
+string Sha(byte[] b)=>Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
+Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936);
+var table=File.ReadAllBytes(Path.Combine(args[0],"server-business/Online/CombatSkills/Resources/native/skills.txt"));
+Check(Sha(table)=="6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5","original skills bytes");
+var lines=gbk.GetString(table).Split('\n').Select(x=>x.TrimEnd('\r').Split('\t')).ToArray();
+string Cell(int id,string field)=>lines.Single(x=>x[0]==id.ToString())[Array.IndexOf(lines[0],field)];
+Check(Cell(1,"Name")=="空手普通攻击"&&Cell(1,"LvlSetScript")==BasicAttackSource.RootScript,"root1 actual script binding");
+Check(Cell(1,"DamageType")=="0"&&Cell(1,"UseAR")=="1"&&Cell(1,"UseRange")=="96","Type0 hit/range fields");
+Check(Cell(1,"WeaponLimit")=="32768"&&Cell(2,"WeaponLimit")=="1","unarmed distinct from glove root2");
+Check(Cell(1,"MissleID")=="74"&&Cell(1,"MissleWaitTime")=="6"&&Cell(1,"MissleNum")=="1","single74 raw wait6");
+Check(Cell(1,"BurstTime")=="17"&&Cell(1,"BurstSpeed")=="100"&&Cell(1,"NextSkillID")=="","burst17 raw no invented child");
+using var pins=JsonDocument.Parse(File.ReadAllText(Path.Combine(args[0],"docs/mobile-basic-attack-source/SOURCE_PINS.json")));
+var source=pins.RootElement;string lua=source.GetProperty("scriptText").GetString()!;
+Check(Sha(gbk.GetBytes(lua))=="b2d12b8bdea5ef17bc9b9c5c4e4746e1d5c414d47fce24c56e59ebcd7a258df1","exact original Lua GBK bytes");
+Check(lua.Contains("damage_factor_x={{1,100},{2,100}}")&&lua.Contains("{{1,-1},{7,-1}}"),"actual X100 and one-damage interval");
+var functions=gbk.GetString(File.ReadAllBytes(Path.Combine(args[0],"server-business/Online/CombatSkills/Resources/native/skillfunctions.lua")));
+Check(functions.Contains("{\"probability_factor_d\",\t100}")&&functions.Contains("{\"probability_factor_x\",\t100}"),"source omitted P defaults");
+Check(source.GetProperty("mobileScriptText").GetString()!.Contains("{1,40}")&&source.GetProperty("mobileScriptSha256").GetString()=="e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426","mobile X40 remains separate source");
+foreach(var slice in source.GetProperty("nativeSlices").EnumerateArray())
+{var bytes=Convert.FromHexString(slice.GetProperty("hex").GetString()!);Check(bytes.Length==slice.GetProperty("bytes").GetInt32()&&Sha(bytes)==slice.GetProperty("sha256").GetString(),"pinned native bytes "+slice.GetProperty("start").GetString());}
+var row=BasicAttackSource.Row(1,1);
+Check(row is {DamageType:0,DamageX:100,UseRange:96,MissilePrototype:74}&&row.DamageVector=="damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100","L1 complete factor vector");
+Reject(()=>BasicAttackSource.Row(2,1),"glove root not admitted");Reject(()=>BasicAttackSource.Row(1,2),"higher level not admitted");
+uint Next(uint s)=>unchecked(s*3877u+29573u);
+int calls=0;
+var equal=BasicAttackSource.SampleUnarmed(new(100,100),0,0,()=>{calls++;return 9;});
+Check(equal.Attack==100&&equal.Weapon==0&&equal.ExternalDraws==0&&calls==0,"equal actor skips libc rand");
+Check(equal.SeedAfter==Next(Next(0))&&equal.MaximumOverrideDraw==73&&equal.MidpointOverrideDraw==94,"equal actor retains two P0 LCG draws");
+var sample=BasicAttackSource.SampleUnarmed(new(60,101),0,0,()=>{calls++;return 81;});
+Check(sample.Attack==100&&sample.ExternalDraws==1&&calls==1,"mode0 upper-exclusive external draw");
+var zero=BasicAttackSource.SampleUnarmed(new(0,0),0,123,()=>throw new Exception("unexpected draw"));
+Check(zero is {Attack:0,Weapon:0,ExternalDraws:0,SeedAfter:123,MaximumOverrideDraw:null,MidpointOverrideDraw:null},"nonpositive sum early return before overrides");
+Reject(()=>BasicAttackSource.SampleUnarmed(new(2,1),0,0,()=>0),"reversed input rejected");
+Reject(()=>BasicAttackSource.SampleUnarmed(new(1,2),1,0,()=>0),"raw weapon input cannot masquerade unarmed");
+Reject(()=>BasicAttackSource.SampleUnarmed(new(1,2),0,0,()=>-1),"negative external rand rejected");
+var p=new BasicAttackKnownInputs(true,new(100,100),0,100,0,4,3,10,0,0);
+var hit=BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,p,144,0,()=>throw new Exception("equal draw"));
+uint expected=0;for(int i=0;i<5;i++)expected=Next(expected);
+Check(hit.Outcome=="hit"&&hit.SeedAfter==expected&&hit.Sample!.ExternalDraws==0,"hit/override/override/factor/critical five LCG draws");
+Check(hit.Damage is {FactorValue:100,FixedDefenseAfterPenetration:3,PercentageDefense:3,Damage:94,HpAfter:50},"Type0 external fixed+percentage settlement");
+var lethal=BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,p,30,0,()=>0);
+Check(lethal.Damage is {Damage:30,HpAfter:0},"actual current HP clips finite arithmetic");
+var miss=BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,p with {Hit=0},144,0,()=>throw new Exception("miss draw"));
+Check(miss.Outcome=="miss"&&miss.SeedAfter==Next(0)&&miss.Sample is null&&miss.Damage is null,"finite miss does not enter sample/settlement");
+Reject(()=>BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,p with {Known=false},144,0,()=>0),"unknown actor attributes fail closed");
+Reject(()=>BasicAttackSource.Resolve(1,1,"",p,144,0,()=>0),"explicit finite contract required");
+Reject(()=>BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,p,0,0,()=>0),"dead target rejected by arithmetic adapter");
+var allocation=BasicAttackMissileSource.Allocation(1,1);
+Check(allocation is {Prototype:74,Width:1,Height:1,DelayFrames:5,LifeFrames:11},"source wait/life translation at explicit speed100");
+Check(BasicAttackMissileSource.InspectTick(50,54,null,null)==BasicAttackMissileSource.TickAction.Wait,"no pre-delay activation");
+Check(BasicAttackMissileSource.InspectTick(50,55,null,null)==BasicAttackMissileSource.TickAction.Activate,"fifth accepted frame activates");
+Check(BasicAttackMissileSource.InspectTick(50,55,55,null)==BasicAttackMissileSource.TickAction.Wait,"same activation visit cannot hit");
+Check(BasicAttackMissileSource.InspectTick(50,56,55,null)==BasicAttackMissileSource.TickAction.ProbeCollision,"sixth frame asks for fresh collision proof only");
+Check(BasicAttackMissileSource.InspectTick(50,61,55,null)==BasicAttackMissileSource.TickAction.Retire,"unhit life11 retires");
+Check(BasicAttackMissileSource.InspectTick(50,56,55,56)==BasicAttackMissileSource.TickAction.Wait&&BasicAttackMissileSource.InspectTick(50,57,55,56)==BasicAttackMissileSource.TickAction.Retire,"collision retains then retires next visit");
+Reject(()=>BasicAttackMissileSource.InspectTick(50,56,55,55),"same-frame activation/collision rejected");
+Console.WriteLine($"PASS {checks} checks");

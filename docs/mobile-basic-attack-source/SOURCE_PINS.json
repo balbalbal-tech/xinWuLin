@@ -1,0 +1,71 @@
+{
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "gsScriptPath": "script/skill/普通攻击/普通攻击.lua",
+  "scriptText": "--技能: 暗器普通攻击\r\n\r\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\r\n\r\nSKILL = {\r\n\t--技能属性\r\n\r\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\r\n\t{\r\n\t{\"missle_damage_interval\",{{1,-1},{7,-1}}},\r\n\t},\r\n\r\n\t--魔法属性\r\n\r\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\r\n\t--\t\t\t+ 武器外功攻击点 * F + Z\r\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\r\n\r\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\r\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\r\n\r\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\r\n\t{\r\n\t{magic=\"damage_life\",\r\n\tdamage_factor_x={{1,100},{2,100}},\r\n\t}\r\n\t},\r\n\r\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\r\n\t{\r\n\t},\r\n}\r\n",
+  "scriptSha256": "b2d12b8bdea5ef17bc9b9c5c4e4746e1d5c414d47fce24c56e59ebcd7a258df1",
+  "scriptGitBlob": "c053160a0741ef5be58f94fb331e0213ed79fa5e",
+  "skillsSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "missilesSha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870",
+  "missile74": {
+    "ID": "74",
+    "Name": "拳攻击",
+    "Type": "0",
+    "LifeTime": "2",
+    "Height": "1",
+    "Speed": "0",
+    "ZSpeed": "",
+    "ZAcceleration": "",
+    "CollidRangeW": "1",
+    "CollidRangeH": "1",
+    "DamageRangeW": "1",
+    "DamageRangeH": "1",
+    "Param1": "",
+    "Param2": "",
+    "AutoExplode": "",
+    "MoveKind": "0",
+    "DamageNumLimit": ""
+  },
+  "mobileScriptText": "function main(argName, level)\r\n\tif argName == 'attack1' then\r\n\t\treturn attack1()\r\n\tend\r\nend\r\n\r\nfunction attack1()\r\n\treturn {\r\n\t\tX={{1,40},{7,100},{17,120}},\r\n\t}\r\nend",
+  "mobileScriptSha256": "e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426",
+  "mobileScriptBytes": 165,
+  "nativeSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeSlices": [
+    {
+      "start": "0x5c372a",
+      "endExclusive": "0x5c3a54",
+      "bytes": 810,
+      "sha256": "599518a0d5d589e95735846c1771ddf60a49aece409997168daf45e37cd7c7d3",
+      "hex": "554889e54883ec6048897dc88975c4488955b848894db0448945acc745d8000000008b45d88945dc8b45c483f801743f83f802747085c0757a488b45c84805c0010000be1f0000004889c7e8c010f1ff8945d8488b45c84805c0010000be1e0000004889c7e8a610f1ff8945dceb44488b45c84805c0010000be210000004889c7e88a10f1ff8945d8488b45c84805c0010000be200000004889c7e87010f1ff8945dceb0ec745d801000000c745dc000000008b45d88b55dc8d040285c07f19488b45b8c70000000000488b45b0c70000000000e94f0200008b45ac83f8010f84ed00000083f8017f0985c0741ce91301000083f8020f84e100000083f8030f84e3000000e9fc0000008b45d83b45dc741be8a786e8ff8b55dc8b4dd829d189c2c1fa1ff7f989d00345dceb038b45dc488b55b88902488b45c84805c0010000beb60000004889c7e8c30ff1ff85c07522488b45c84805c0010000bedb0000004889c7e8a80ff1ff89c7e86711f1ff85c07407b801000000eb05b80000000084c0740b488b45b88b55d88910eb78488b45c84805c0010000bed80000004889c7e86b0ff1ff89c7e82a11f1ff85c00f95c084c074508b45dc8b55d88d040289c2c1ea1f8d0402d1f889c2488b45b88910eb34488b45b88b55dc8910eb29488b45b88b55d88910eb1e8b45dc8b55d88d040289c2c1ea1f8d0402d1f889c2488b45b88910eb0190488b45b0c70000000000488b45c84889c7e84ec20300488945e048837de0000f84fd000000488b45e04805a8030000be020000004889c7e810601a008945ec837dec000f8ed9000000488b0548ab8c01488b80f8a912008b55ec89d64889c7e8ec04f3ff488945f048837df0000f84af000000c745f800000000c745fc00000000837dc400751e488b45f08b407cc1f8108945f8488b45f08b407c25ffff00008945fceb28837dc4017522488b45f08b8080000000c1f8108945f8488b45f08b808000000025ffff00008945fc8b45f83b45fc7423e8de84e8ff8b55fc8b4df829d189c2c1fa1ff7f989d089c20355fc488b45b08910eb09488b45b08b55f88910837dac03751b8b45fc8b55f88d040289c2c1ea1f8d0402d1f889c2488b45b08910c9c3"
+    },
+    {
+      "start": "0x4d4a00",
+      "endExclusive": "0x4d4a20",
+      "bytes": 32,
+      "sha256": "e984d08b6c867a672e94caf1f08ad7981f867e51d69900e6b8da8671ec5e5360",
+      "hex": "554889e54883ec10897dfcbf64000000e8b1dea8003b45fc0f9cc00fb6c0c9c3"
+    },
+    {
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "bytes": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26",
+      "hex": "554889e5897dfc837dfc0074298b05c7a4f30069c0250f000005857300008905b6a4f3008b05b0a4f300ba00000000f775fc89d0eb05b800000000c9c3"
+    },
+    {
+      "start": "0x5b5083",
+      "endExclusive": "0x5b50f7",
+      "bytes": 116,
+      "sha256": "bad4c4db50a33b4b468369a1cb0812438206770f8d675902d2d909278a7fc6e8",
+      "hex": "488b8568ffffff488b004883c010488b00488b9568ffffffbe0e0000004889d7ffd085c07407b801000000eb05b80000000084c00f843e010000488b9558ffffff488b8d78ffffff488b8558ffffff4889ce4889c7e803ab01008945d88b45d889c7e816f9f1ff85c00f94c084c00f8404010000"
+    },
+    {
+      "start": "0x5b535f",
+      "endExclusive": "0x5b5364",
+      "bytes": 5,
+      "sha256": "0c8798b9892f22ac3824674313c1f53e418b96dd1d8635cc7f16965bcae480d4",
+      "hex": "e8980a0000"
+    }
+  ],
+  "scope": "Pure source arithmetic and missile clock decisions; no mobile admission, persistence, network, collision placement or native execution.",
+  "crossVersion": "GS root1 X100 selected; mobile11001 own Lua L1 X40 is not selected; mapping is NEW."
+}
