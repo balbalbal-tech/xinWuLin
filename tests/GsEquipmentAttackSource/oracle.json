@@ -1,0 +1,1827 @@
+{
+  "provenance": "Expected values from a separate Python transcription of statically pinned GS instructions; original ELF never executed. Not a differential-native parity claim.",
+  "cases": [
+    {
+      "name": "iron-0-1377964799",
+      "seed": 0,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2248630523,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.max.old",
+            4,
+            2,
+            114684094
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            2248630523
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-0-1377964800",
+      "seed": 0,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2248630523,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.max.old",
+            4,
+            2,
+            114684094
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            2248630523
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-0-1377964801",
+      "seed": 0,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 4284932353,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.max.band",
+            100,
+            94,
+            114684094
+          ],
+          [
+            "physical.max.offset",
+            1,
+            0,
+            2248630523
+          ],
+          [
+            "physical.min.band",
+            100,
+            60,
+            3451923660
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            4284932353
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-0-4294967295",
+      "seed": 0,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 4284932353,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.max.band",
+            100,
+            94,
+            114684094
+          ],
+          [
+            "physical.max.offset",
+            1,
+            0,
+            2248630523
+          ],
+          [
+            "physical.min.band",
+            100,
+            60,
+            3451923660
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            4284932353
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-1-1377964799",
+      "seed": 1,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          10,
+          32
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 394775512,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            4,
+            33450
+          ],
+          [
+            "physical.max.old",
+            4,
+            3,
+            129715223
+          ],
+          [
+            "physical.min.old",
+            2,
+            0,
+            394775512
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-1-1377964800",
+      "seed": 1,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          10,
+          32
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 394775512,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            4,
+            33450
+          ],
+          [
+            "physical.max.old",
+            4,
+            3,
+            129715223
+          ],
+          [
+            "physical.min.old",
+            2,
+            0,
+            394775512
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-1-1377964801",
+      "seed": 1,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          28
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 3535378134,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            4,
+            33450
+          ],
+          [
+            "physical.max.band",
+            100,
+            23,
+            129715223
+          ],
+          [
+            "physical.max.offset",
+            3,
+            1,
+            394775512
+          ],
+          [
+            "physical.min.band",
+            100,
+            21,
+            1536332221
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            3535378134
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-1-4294967295",
+      "seed": 1,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          28
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 3535378134,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            4,
+            33450
+          ],
+          [
+            "physical.max.band",
+            100,
+            23,
+            129715223
+          ],
+          [
+            "physical.max.offset",
+            3,
+            1,
+            394775512
+          ],
+          [
+            "physical.min.band",
+            100,
+            21,
+            1536332221
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            3535378134
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-2-1377964799",
+      "seed": 2,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2835887797,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            3,
+            37327
+          ],
+          [
+            "physical.max.old",
+            4,
+            0,
+            144746352
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            2835887797
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-2-1377964800",
+      "seed": 2,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2835887797,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            3,
+            37327
+          ],
+          [
+            "physical.max.old",
+            4,
+            0,
+            144746352
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            2835887797
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-2-1377964801",
+      "seed": 2,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          30
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2785823915,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            3,
+            37327
+          ],
+          [
+            "physical.max.band",
+            100,
+            52,
+            144746352
+          ],
+          [
+            "physical.max.offset",
+            2,
+            1,
+            2835887797
+          ],
+          [
+            "physical.min.band",
+            100,
+            78,
+            3915708078
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2785823915
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-2-4294967295",
+      "seed": 2,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          30
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2785823915,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            3,
+            37327
+          ],
+          [
+            "physical.max.band",
+            100,
+            52,
+            144746352
+          ],
+          [
+            "physical.max.offset",
+            2,
+            1,
+            2835887797
+          ],
+          [
+            "physical.min.band",
+            100,
+            78,
+            3915708078
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2785823915
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-42-1377964799",
+      "seed": 42,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 1696131389,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            192407
+          ],
+          [
+            "physical.max.old",
+            4,
+            0,
+            745991512
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            1696131389
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-42-1377964800",
+      "seed": 42,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 1696131389,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            192407
+          ],
+          [
+            "physical.max.old",
+            4,
+            0,
+            745991512
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            1696131389
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-42-1377964801",
+      "seed": 42,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2868426227,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            192407
+          ],
+          [
+            "physical.max.band",
+            100,
+            12,
+            745991512
+          ],
+          [
+            "physical.max.offset",
+            3,
+            2,
+            1696131389
+          ],
+          [
+            "physical.min.band",
+            100,
+            50,
+            306494550
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2868426227
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-42-4294967295",
+      "seed": 42,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2868426227,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            192407
+          ],
+          [
+            "physical.max.band",
+            100,
+            12,
+            745991512
+          ],
+          [
+            "physical.max.offset",
+            3,
+            2,
+            1696131389
+          ],
+          [
+            "physical.min.band",
+            100,
+            50,
+            306494550
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2868426227
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-305419896-1377964799",
+      "seed": 305419896,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 486782611,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            2996959965
+          ],
+          [
+            "physical.max.old",
+            4,
+            2,
+            1327278198
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            486782611
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-305419896-1377964800",
+      "seed": 305419896,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 486782611,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            2996959965
+          ],
+          [
+            "physical.max.old",
+            4,
+            2,
+            1327278198
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            486782611
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-305419896-1377964801",
+      "seed": 305419896,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          32
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 3229985497,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            2996959965
+          ],
+          [
+            "physical.max.band",
+            100,
+            98,
+            1327278198
+          ],
+          [
+            "physical.max.offset",
+            1,
+            0,
+            486782611
+          ],
+          [
+            "physical.min.band",
+            100,
+            76,
+            1765569476
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            3229985497
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-305419896-4294967295",
+      "seed": 305419896,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          32
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 3229985497,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            2996959965
+          ],
+          [
+            "physical.max.band",
+            100,
+            98,
+            1327278198
+          ],
+          [
+            "physical.max.offset",
+            1,
+            0,
+            486782611
+          ],
+          [
+            "physical.min.band",
+            100,
+            76,
+            1765569476
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            3229985497
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-4294967295-1377964799",
+      "seed": 4294967295,
+      "created": 1377964799,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          10,
+          30
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 4102485534,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            25696
+          ],
+          [
+            "physical.max.old",
+            4,
+            1,
+            99652965
+          ],
+          [
+            "physical.min.old",
+            2,
+            0,
+            4102485534
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-4294967295-1377964800",
+      "seed": 4294967295,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          10,
+          30
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 4102485534,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            25696
+          ],
+          [
+            "physical.max.old",
+            4,
+            1,
+            99652965
+          ],
+          [
+            "physical.min.old",
+            2,
+            0,
+            4102485534
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-4294967295-1377964801",
+      "seed": 4294967295,
+      "created": 1377964801,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 739519276,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            25696
+          ],
+          [
+            "physical.max.band",
+            100,
+            65,
+            99652965
+          ],
+          [
+            "physical.max.offset",
+            2,
+            0,
+            4102485534
+          ],
+          [
+            "physical.min.band",
+            100,
+            3,
+            1072547803
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            739519276
+          ]
+        ]
+      }
+    },
+    {
+      "name": "iron-4294967295-4294967295",
+      "seed": 4294967295,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          29
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 739519276,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            6,
+            25696
+          ],
+          [
+            "physical.max.band",
+            100,
+            65,
+            99652965
+          ],
+          [
+            "physical.max.offset",
+            2,
+            0,
+            4102485534
+          ],
+          [
+            "physical.min.band",
+            100,
+            3,
+            1072547803
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            739519276
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bow",
+      "seed": 42,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 50,
+      "physical": [
+        10,
+        24
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          9,
+          23
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2868426227,
+        "draws": 5,
+        "trace": [
+          [
+            "discardedDurability",
+            5,
+            2,
+            192407
+          ],
+          [
+            "physical.max.band",
+            100,
+            12,
+            745991512
+          ],
+          [
+            "physical.max.offset",
+            3,
+            2,
+            1696131389
+          ],
+          [
+            "physical.min.band",
+            100,
+            50,
+            306494550
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2868426227
+          ]
+        ]
+      }
+    },
+    {
+      "name": "series-and-magic",
+      "seed": 37,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": -1,
+      "durability": 19,
+      "physical": [
+        10,
+        30
+      ],
+      "magic": [
+        12,
+        50
+      ],
+      "expected": {
+        "physical": [
+          9,
+          30
+        ],
+        "magic": [
+          11,
+          49
+        ],
+        "series": 3,
+        "finalSeed": 533373715,
+        "draws": 10,
+        "trace": [
+          [
+            "series",
+            5,
+            2,
+            173022
+          ],
+          [
+            "discardedDurability",
+            1,
+            0,
+            670835867
+          ],
+          [
+            "physical.max.band",
+            100,
+            52,
+            2375471852
+          ],
+          [
+            "physical.max.offset",
+            2,
+            1,
+            1294517153
+          ],
+          [
+            "physical.min.band",
+            100,
+            26,
+            2321230026
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            1452355255
+          ],
+          [
+            "magic.max.band",
+            100,
+            52,
+            79228152
+          ],
+          [
+            "magic.max.offset",
+            3,
+            0,
+            2224896861
+          ],
+          [
+            "magic.min.band",
+            100,
+            2,
+            1630829302
+          ],
+          [
+            "magic.min.offset",
+            2,
+            1,
+            533373715
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero",
+      "seed": 1,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 0,
+      "physical": [
+        0,
+        0
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          0,
+          0
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 33450,
+        "draws": 1,
+        "trace": [
+          [
+            "discardedDurability",
+            1,
+            0,
+            33450
+          ]
+        ]
+      }
+    },
+    {
+      "name": "clamp-reversed",
+      "seed": 1,
+      "created": 1377964800,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        30,
+        10
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          11,
+          11
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 394775512,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            4,
+            33450
+          ],
+          [
+            "physical.max.old",
+            2,
+            1,
+            129715223
+          ],
+          [
+            "physical.min.old",
+            4,
+            0,
+            394775512
+          ]
+        ]
+      }
+    },
+    {
+      "name": "max-zero",
+      "seed": 0,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        10,
+        0
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          0,
+          0
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2248630523,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.min.band",
+            100,
+            94,
+            114684094
+          ],
+          [
+            "physical.min.offset",
+            1,
+            0,
+            2248630523
+          ]
+        ]
+      }
+    },
+    {
+      "name": "min-zero",
+      "seed": 0,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 70,
+      "physical": [
+        0,
+        30
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          0,
+          31
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2248630523,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            7,
+            5,
+            29573
+          ],
+          [
+            "physical.max.band",
+            100,
+            94,
+            114684094
+          ],
+          [
+            "physical.max.offset",
+            1,
+            0,
+            2248630523
+          ]
+        ]
+      }
+    },
+    {
+      "name": "upper-bound",
+      "seed": 99,
+      "created": 4294967295,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 65535,
+      "physical": [
+        29700,
+        29700
+      ],
+      "magic": [
+        29700,
+        29700
+      ],
+      "expected": {
+        "physical": [
+          28066,
+          30366
+        ],
+        "magic": [
+          28926,
+          28926
+        ],
+        "series": 0,
+        "finalSeed": 1435506988,
+        "draws": 9,
+        "trace": [
+          [
+            "discardedDurability",
+            6553,
+            557,
+            413396
+          ],
+          [
+            "physical.max.band",
+            100,
+            65,
+            1602765865
+          ],
+          [
+            "physical.max.offset",
+            1212,
+            678,
+            3400578162
+          ],
+          [
+            "physical.min.band",
+            100,
+            23,
+            2786932223
+          ],
+          [
+            "physical.min.offset",
+            2822,
+            1262,
+            3093508704
+          ],
+          [
+            "magic.max.band",
+            100,
+            49,
+            1984584549
+          ],
+          [
+            "magic.max.offset",
+            2822,
+            2122,
+            1947898910
+          ],
+          [
+            "magic.min.band",
+            100,
+            75,
+            1451597275
+          ],
+          [
+            "magic.min.offset",
+            1212,
+            856,
+            1435506988
+          ]
+        ]
+      }
+    },
+    {
+      "name": "old-ten-rounding",
+      "seed": 0,
+      "created": 0,
+      "genre": 0,
+      "detail": 6,
+      "series": 0,
+      "durability": 0,
+      "physical": [
+        10,
+        10
+      ],
+      "magic": [
+        0,
+        0
+      ],
+      "expected": {
+        "physical": [
+          10,
+          10
+        ],
+        "magic": [
+          0,
+          0
+        ],
+        "series": 0,
+        "finalSeed": 2248630523,
+        "draws": 3,
+        "trace": [
+          [
+            "discardedDurability",
+            1,
+            0,
+            29573
+          ],
+          [
+            "physical.max.old",
+            2,
+            0,
+            114684094
+          ],
+          [
+            "physical.min.old",
+            2,
+            1,
+            2248630523
+          ]
+        ]
+      }
+    }
+  ]
+}

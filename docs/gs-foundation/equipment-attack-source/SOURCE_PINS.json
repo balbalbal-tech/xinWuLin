@@ -1,0 +1,191 @@
+{
+  "baseCommit": "964227790559aa82660a1453365a3d5a27629b82",
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "weaponSourceBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+  "elfBytes": 26589960,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "repositoryInputs": [
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "bytes": 26186,
+      "sha256": "820b0653b079c70520e2af38f45d0e56961fe1f352aed44ccdfdd9bcda0a0c46",
+      "gitBlob": "d17e712375391247df9cf1722e126eee22d0937f"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileIronSpear.cs",
+      "bytes": 7789,
+      "sha256": "7919e598efa98fcfe12325218f2c38f2631937dc154eed72a4504fa6aa43eaa6",
+      "gitBlob": "e49ad19b671c42ed7d1b2f10bf9f7967420f17cb"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileWeaponSupplies.cs",
+      "bytes": 15667,
+      "sha256": "6ca25bfd43b9899c33eee275a874dcb03b66b35de259743b9503d2d13d403894",
+      "gitBlob": "12a62caa6c8d0de728f77afd170c1e0030a575e7"
+    }
+  ],
+  "nativeFunctions": [
+    {
+      "start": "0x4b3a3a",
+      "endExclusive": "0x4b3b5e",
+      "bytes": 292,
+      "sha256": "2887fca342448d0ebe5753e14d409f434e0efb07abb008683562302874ca31eb",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "bytes": 584,
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "bytes": 7829,
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "bytes": 182,
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "bytes": 4646,
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x77c27e",
+      "endExclusive": "0x77c6ee",
+      "bytes": 1136,
+      "sha256": "5d3dbe3037b26b26ac329d46a4f9954c77be1af7f58baff0404756381471124b",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x77c6ee",
+      "endExclusive": "0x77c9d9",
+      "bytes": 747,
+      "sha256": "5b8473d221e07fda624e99ec11ef422a0e791a1a53ffebdc7a3b04e68ddaef3a",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x74d146",
+      "endExclusive": "0x74d15a",
+      "bytes": 20,
+      "sha256": "decb3337105222647b92bdfa7a569298312ca1006c9a2f3679efeba7bef2a952",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0xf628b4",
+      "endExclusive": "0xf628c6",
+      "bytes": 18,
+      "sha256": "27bb58c7439f6e6092f32c41de04e1eb00e5b77c82a915954c7feecc9e08cf65",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "bytes": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0xf62943",
+      "endExclusive": "0xf6294f",
+      "bytes": 12,
+      "sha256": "d2c36307b84c1a50569f6f5961ee1e0c033bbce975cc59716c0272d0f6b1c7e0",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x76eb28",
+      "endExclusive": "0x76f7cc",
+      "bytes": 3236,
+      "sha256": "f531c6ff9aae4d984a6a03fc4c79143f1817a4027a704a16fc7e0902e7168ddc",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x76f7cc",
+      "endExclusive": "0x770350",
+      "bytes": 2948,
+      "sha256": "b45cc429485f482b545ecceffa03b1f094015523195f47cac73defe809f22b30",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x60731c",
+      "endExclusive": "0x60737e",
+      "bytes": 98,
+      "sha256": "70bfc7e19ce610c337dd5602223b124e0a25dba7e0081693f676ffd0e52b9e6d",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x60877c",
+      "endExclusive": "0x609580",
+      "bytes": 3588,
+      "sha256": "e05941a3174ee96e810408e3847f1738ffc498dc1f939f7ed1b95f7ff9d0df81",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x5c372a",
+      "endExclusive": "0x5c3a54",
+      "bytes": 810,
+      "sha256": "599518a0d5d589e95735846c1771ddf60a49aece409997168daf45e37cd7c7d3",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x5b5670",
+      "endExclusive": "0x5b5dfc",
+      "bytes": 1932,
+      "sha256": "afb0f8ef170c78d3cf9dbdf27f548bdc119ba30a18e5e4da8051624e12e24578",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x64b422",
+      "endExclusive": "0x64bfd5",
+      "bytes": 2995,
+      "sha256": "7edc103187b8fdab37503424a404cbc56ba1a64aba40cb79554bc0f0cf71ee2f",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    }
+  ],
+  "evidenceSha256": "7a83c9c61515c0109cee2722d87ae74a693524d998be8272001f4ff30b4cc853",
+  "originalDbPersistenceClosed": false,
+  "fullActorAttackProducerClosed": false,
+  "onlineProfileModified": false
+}
