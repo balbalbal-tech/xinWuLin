@@ -9,7 +9,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
 {
     private readonly Dictionary<ObjGuid, New_OrdinaryObject> entries = new();
     private readonly bool allowPath;
-    private readonly ObjGuid? additionalPathGuid;
+    private readonly HashSet<ObjGuid> additionalPathGuids;
     private readonly bool remotePlayer;
     private readonly Recovered_OrdinaryObjectReceiver<New_OrdinaryObject> receiver;
     private readonly ObjGuid hero;
@@ -17,13 +17,14 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public object ScopeIdentity { get; } = new();
     public bool Active { get; private set; } = true;
     public int Count => entries.Count;
-    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false, bool remotePlayer = false, ObjGuid? additionalPathGuid = null)
+    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false, bool remotePlayer = false, ObjGuid? additionalPathGuid = null, IReadOnlyCollection<ObjGuid>? additionalPathGuids = null)
     {
         if (hero.TypeId != 11 || capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
-        this.additionalPathGuid=additionalPathGuid;
+        this.additionalPathGuids=additionalPathGuids is null?[]:new(additionalPathGuids);
+        if(additionalPathGuid is {} extra)this.additionalPathGuids.Add(extra);
         this.hero = hero; this.capacity = capacity; this.allowPath = allowPath; this.remotePlayer=remotePlayer; receiver = new(this, hero);
     }
-    private bool AllowsPath(ObjGuid guid)=>allowPath||additionalPathGuid==guid;
+    private bool AllowsPath(ObjGuid guid)=>allowPath||additionalPathGuids.Contains(guid);
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }

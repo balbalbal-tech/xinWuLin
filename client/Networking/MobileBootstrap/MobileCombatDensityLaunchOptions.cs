@@ -7,7 +7,7 @@ public static class MobileCombatDensityLaunchOptions
     public const string Flag = "--mobile-combat-density";
     public static bool Parse(string[] arguments, bool mobileWorld, bool combatPractice)
     {
-        var flags = arguments.Where(value => value.StartsWith(Flag, StringComparison.Ordinal)).ToArray();
+        var flags = arguments.Where(value => value.StartsWith(Flag, StringComparison.Ordinal) && !value.StartsWith(MobileCombatDensityWanderLaunchOptions.Flag, StringComparison.Ordinal)).ToArray();
         if (flags.Length == 0) return false;
         if (flags.Length != 1 || flags[0] != Flag)
             throw new InvalidDataException("mobile_combat_density_flag_invalid");

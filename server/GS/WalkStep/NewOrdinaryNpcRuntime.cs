@@ -57,7 +57,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
         this.practiceWander=practiceWander;
-        if(practiceWander&&(sourcePoint is null||sourceId!=28732||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
+        if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
         practiceRespawn540=sourcePoint is not null&&sourceId is (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)&&template==1183;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");

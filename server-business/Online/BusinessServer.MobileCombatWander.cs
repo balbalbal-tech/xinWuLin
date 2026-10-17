@@ -7,42 +7,62 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private bool MobileCombatWanderEnabled=>_mobileOptions?.EnableCombatWander==true;
-    private object? _mobileWanderCreation;
-    private long _mobileWanderStamp;
-    // NEW independent per-host gate stream, not a claim to recover process libc rand.
-    private uint _mobileWanderGate=0x28732001;
-    // Original F628C6 arithmetic, with an explicitly NEW independent initial seed.
-    private uint _mobileWanderOffset=0x28732002;
+    private bool MobileCombatDensityWanderEnabled=>MobileCombatWanderEnabled&&MobileCombatDensityEnabled&&_mobileOptions?.EnableCombatDensityWander==true;
+    // The selected source definitions, not an ID range or all Field entries, own eligibility.
+    private bool MobileCombatWanderTarget(uint uid)=>MobileCombatWanderEnabled&&
+        MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatDensityWanderEnabled,false)
+            .Any(d=>d.SpawnId==uid&&d.PrototypeId==1183&&d.ModelId==4058);
+    private bool MobileCombatWanderAccepted(Peer peer,uint uid)=>peer.CombatWanderAccepted&&MobileCombatWanderTarget(uid)&&
+        (uid==28732||peer.CombatDensityAccepted&&peer.CombatDensityWanderAccepted);
+    private sealed class MobileWanderClock(uint uid)
+    {
+        internal object? Creation;
+        internal long Stamp;
+        // Read-only diagnostics for real scheduler decisions, never a test override.
+        internal long LastAttemptFrame;
+        internal string LastDecision="new";
+        internal string LastAttempt="none";
+        // NEW independent per-target streams. UID28732 preserves its existing seeds.
+        internal uint Gate=unchecked(0x28732001u+(uid-28732u)*0x9e3779b9u);
+        internal uint Offset=unchecked(0x28732002u+(uid-28732u)*0x9e3779b9u);
+    }
+    private readonly Dictionary<uint,MobileWanderClock> _mobileWanderClocks=[];
     private void TickMobileCombatWander()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("wander_host_gate");
-        if(!MobileCombatWanderEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired||
-            _mobileOrdinaryMaps?.Find(8,28732) is not {} entry)return;
+        if(!MobileCombatWanderEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired||_mobileOrdinaryMaps is null)return;
         long frame=_mobileCore!.Frame;
-        if(!ReferenceEquals(_mobileWanderCreation,entry.CreationIdentity))
-        {_mobileWanderCreation=entry.CreationIdentity;_mobileWanderStamp=frame;return;}
-        if(frame-_mobileWanderStamp<=36)return;
-        _mobileWanderStamp=frame;
-        var s=entry.Creature.Capture();
-        if(!s.Live||s.IsDead||s.Move.IsMoving||!entry.Creature.PracticeWanderEnabled)return;
-        if(!_peers.Values.Any(p=>p.CombatWanderAccepted&&p.MobileWorld is {Ready:true} scope&&
-            scope.Instance==entry.Instance&&scope.OrdinaryEntries.Contains(entry)&&scope.Knows(28732,entry.CreationIdentity)))return;
-        _mobileWanderGate=unchecked(_mobileWanderGate*1664525u+1013904223u);
-        if((_mobileWanderGate&15)!=0)return;
-        int Offset(){_mobileWanderOffset=unchecked(_mobileWanderOffset*0xF25u+0x7385u);return (int)(_mobileWanderOffset%512)-256;}
-        var point=entry.Creature.InspectProjectedState().SourcePoint;var projection=point.Projection;
-        int x=checked(point.ClassifiedNativeX+Offset()),y=checked(point.ClassifiedNativeY+Offset());
-        var target=new MetricPoint(projection.MetricAnchor.X+(x-(double)projection.AnchorNativeX)*MetricProjection.MetricUnitsPerScriptX/32,
-            projection.MetricAnchor.Z+(y-(double)projection.AnchorNativeY)*MetricProjection.MetricUnitsPerScriptY/32);
-        var classified=projection.Classify(projection.World.Navigation,target);
-        if(classified is null||classified.ClassifiedNativeX!=x||classified.ClassifiedNativeY!=y)return;
-        entry.Creature.TryQueuePracticeWander(s.CreationIdentity,s.Revision,target);
+        foreach(var entry in _mobileOrdinaryMaps.ForMap(8).Where(e=>MobileCombatWanderTarget(e.Subject.SourceNpcId)))
+        {
+            uint uid=entry.Subject.SourceNpcId;
+            if(!_mobileWanderClocks.TryGetValue(uid,out var clock))_mobileWanderClocks[uid]=clock=new(uid);
+            if(!ReferenceEquals(clock.Creation,entry.CreationIdentity))
+            {clock.Creation=entry.CreationIdentity;clock.Stamp=frame;clock.LastDecision="creation_changed";continue;}
+            if(frame-clock.Stamp<=36)continue;
+            clock.Stamp=frame;
+            var s=entry.Creature.Capture();
+            if(!s.Live||s.IsDead||s.Move.IsMoving||!entry.Creature.PracticeWanderEnabled){clock.LastDecision="source_not_idle";continue;}
+            if(!_peers.Values.Any(p=>MobileCombatWanderAccepted(p,uid)&&p.MobileWorld is {Ready:true} scope&&
+                scope.Instance==entry.Instance&&scope.OrdinaryEntries.Contains(entry)&&scope.Knows(uid,entry.CreationIdentity))){clock.LastDecision="no_known_observer";continue;}
+            clock.Gate=unchecked(clock.Gate*1664525u+1013904223u);
+            if((clock.Gate&15)!=0){clock.LastDecision="gate_closed";continue;}
+            clock.LastAttemptFrame=frame;
+            int Offset(){clock.Offset=unchecked(clock.Offset*0xF25u+0x7385u);return (int)(clock.Offset%512)-256;}
+            var point=entry.Creature.InspectProjectedState().SourcePoint;var projection=point.Projection;
+            int x=checked(point.ClassifiedNativeX+Offset()),y=checked(point.ClassifiedNativeY+Offset());
+            var target=new MetricPoint(projection.MetricAnchor.X+(x-(double)projection.AnchorNativeX)*MetricProjection.MetricUnitsPerScriptX/32,
+                projection.MetricAnchor.Z+(y-(double)projection.AnchorNativeY)*MetricProjection.MetricUnitsPerScriptY/32);
+            var classified=projection.Classify(projection.World.Navigation,target);
+            if(classified is null||classified.ClassifiedNativeX!=x||classified.ClassifiedNativeY!=y){clock.LastDecision=clock.LastAttempt="native_projection_rejected";continue;}
+            clock.LastDecision=clock.LastAttempt=entry.Creature.TryQueuePracticeWander(s.CreationIdentity,s.Revision,target)?"queued":"queue_rejected";
+        }
     }
     private void PublishMobileCombatWanderWalk(New_CanonicalCreatureState.WalkNotice notice)
     {
-        if(!Monitor.IsEntered(_gate)||!MobileCombatWanderEnabled||_mobileOrdinaryMaps?.Find(8,28732) is not {} entry||
-            !ReferenceEquals(entry.Creature,notice.Owner)||!ReferenceEquals(entry.CreationIdentity,notice.CreationIdentity)||
-            !notice.Owner.Live||notice.Instance!=entry.Instance||notice.Guid.Uid!=28732||notice.CommandKind is not (1 or 2))
+        uint uid=notice.Guid.Uid;
+        if(!Monitor.IsEntered(_gate)||!MobileCombatWanderTarget(uid)||_mobileOrdinaryMaps?.Find(8,uid) is not {} entry||
+            !entry.Creature.PracticeWanderEnabled||!ReferenceEquals(entry.Creature,notice.Owner)||!ReferenceEquals(entry.CreationIdentity,notice.CreationIdentity)||
+            !notice.Owner.Live||notice.Instance!=entry.Instance||notice.Guid!=ObjGuid.Create(uid,10)||notice.CommandKind is not (1 or 2))
             throw new InvalidOperationException("wander_publication_identity");
         var state=notice.Snapshot.State;
         if(state.Moving!=(notice.CommandKind==2))throw new InvalidOperationException("wander_publication_state");
@@ -56,8 +76,8 @@ public sealed partial class BusinessServer
         var packet=new Packet((ushort)(notice.CommandKind==2?215:217),w.ToArray());
         foreach(var peer in _peers.Values)
         {
-            if(!peer.CombatWanderAccepted||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
-                scope.Instance!=entry.Instance||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(28732,entry.CreationIdentity))continue;
+            if(!MobileCombatWanderAccepted(peer,uid)||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
+                scope.Instance!=entry.Instance||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity))continue;
             if(!TryValidateMobilePlayerSender(lease,out var actual)||!ReferenceEquals(actual,peer))continue;
             SendMobile(peer,packet);
         }
@@ -65,10 +85,9 @@ public sealed partial class BusinessServer
     private bool MobileWanderReportedTarget(Peer peer,MobileOrdinaryMapEntry entry,int rootSkill,Vector3f reported)
     {
         var current=entry.Creature.Capture();
-        // NEW report tolerance only. PracticeTarget still checks authoritative
-        // caster/target distance using the original skill range. Wenshu dispatch
-        // takes its aim from the actual target root, never this reported point.
-        double tolerance=peer.CombatWanderAccepted&&entry.Creature.PracticeWanderEnabled&&entry.Subject.SourceNpcId==28732&&(rootSkill is 35 or 36 or 39 or 46)?1.0:0.01;
+        // NEW report tolerance only. Actual root/caster source range stays unchanged.
+        // Wenshu uses current sourcepoint at each stage, never this reported point.
+        double tolerance=MobileCombatWanderAccepted(peer,entry.Subject.SourceNpcId)&&entry.Creature.PracticeWanderEnabled&&(rootSkill is 35 or 36 or 39 or 46)?1.0:0.01;
         return PracticeNear(reported,current.Position,tolerance);
     }
 }

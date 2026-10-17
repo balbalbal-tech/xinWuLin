@@ -87,7 +87,7 @@ public sealed partial class BusinessServer
             // Original6D22AA excludes5/6 and E25852/E2643D excludes15;
             // action1 is not an original rejection. Admit only our actual typed
             // wander movement owner, with a coherent committed motion snapshot.
-            bool movingWander=actual.Action==1&&peer.CombatWanderAccepted&&snap.Guid.Uid==28732&&
+            bool movingWander=actual.Action==1&&MobileCombatWanderAccepted(peer,snap.Guid.Uid)&&
                 entry.Creature.PracticeWanderEnabled&&snap.Move.IsMoving;
             if((actual.Action!=0&&!movingWander)||snap.ResourceState.Hp<=0||
                 (entry.Creature.PracticeWanderEnabled&&snap.Move.IsMoving!=(actual.Action==1)))

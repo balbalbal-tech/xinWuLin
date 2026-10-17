@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatWander, [switch]$MobileMedicineShortcut)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatWander, [switch]$MobileMedicineShortcut, [switch]$MobileCombatDensityWander)
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -81,8 +81,9 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatMedicine -and -not $MobileCombatWander -and -not $MobileMedicineShortcut) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatMedicine -and -not $MobileCombatWander -and -not $MobileMedicineShortcut -and -not $MobileCombatDensityWander) { return }
     if ($MobileMedicineShortcut -and -not $MobileCombatMedicine) { throw 'MobileMedicineShortcut requires MobileCombatMedicine=true.' }
+    if ($MobileCombatDensityWander -and (-not $MobileCombatWander -or -not $MobileCombatDensity)) { throw 'MobileCombatDensityWander requires MobileCombatWander=true and MobileCombatDensity=true.' }
     if ($MobileCombatWander -and -not $MobileCombatPractice) { throw 'MobileCombatWander requires MobileCombatPractice=true.' }
     if ($MobileCombatMedicine -and -not $MobileCombatPractice) { throw 'MobileCombatMedicine requires MobileCombatPractice=true.' }
     if ($MobileCombatWenshu -and -not $MobileCombatPractice) { throw 'MobileCombatWenshu requires MobileCombatPractice=true.' }
@@ -122,6 +123,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatWenshu) { $result += @('--mobile-combat-wenshu', 'true') }
     if ($MobileCombatMedicine) { $result += @('--mobile-combat-medicine', 'true') }
     if ($MobileCombatWander) { $result += @('--mobile-combat-wander', 'true') }
+    if ($MobileCombatDensityWander) { $result += @('--mobile-combat-density-wander', 'true') }
     if ($MobileMedicineShortcut) { $result += @('--mobile-medicine-shortcut', 'true') }
     return $result
 }
@@ -331,7 +333,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     if (Test-Path -LiteralPath $ConfigPath) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatMedicine','MobileCombatWander','MobileMedicineShortcut')) {
+        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatMedicine','MobileCombatWander','MobileMedicineShortcut','MobileCombatDensityWander')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -341,7 +343,8 @@ try {
     }
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
     if ($MobileMedicineShortcut) { Write-Host 'NEW finite medicine shortcut capability enabled.' -ForegroundColor Yellow }
-    if ($MobileCombatWander) { Write-Host 'NEW single-target ordinary NPC wander enabled.' -ForegroundColor Yellow }
+    if ($MobileCombatDensityWander) { Write-Host 'NEW three-target ordinary NPC wander enabled; other Field targets stay static.' -ForegroundColor Yellow }
+    elseif ($MobileCombatWander) { Write-Host 'NEW single-target ordinary NPC wander enabled.' -ForegroundColor Yellow }
     if ($MobileCombatMedicine) { Write-Host 'NEW finite practice medicine inventory and MP recovery enabled.' -ForegroundColor Yellow }
     if ($MobileCombatWenshu) { Write-Host 'NEW negotiated GS39 stationary missile practice enabled; requires actual practice learning.' -ForegroundColor Yellow }
     if ($MobileCombatFuhu) { Write-Host 'NEW negotiated GS46 practice skill enabled; requires actual practice learning.' -ForegroundColor Yellow }

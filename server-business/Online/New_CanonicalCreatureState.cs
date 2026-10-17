@@ -93,7 +93,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;
         PracticeWanderEnabled=practiceWander;
-        if(practiceWander&&(template.SpawnId!=28732||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
+        if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,false)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander?4:0,0,0,0);
         runtime=sourceProjection is not null
             ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:template.PrototypeId==1183?144:100,initialMaxHp:template.PrototypeId==1183?144:100,practiceWander:practiceWander)

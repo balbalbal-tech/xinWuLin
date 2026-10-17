@@ -30,6 +30,7 @@ public partial class BusinessMain
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatMedicineEnabled;
     private bool _mobileCombatWanderEnabled;
+    private bool _mobileCombatDensityWanderEnabled;
     private bool _mobileCombatMedicineShortcutEnabled;
     private bool _mobileCombatFieldEnabled;
     private bool _mobileCombatRetaliationEnabled;
@@ -136,7 +137,8 @@ public partial class BusinessMain
             _mobileCombatMedicineEnabled = MobileCombatMedicineLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatMedicineEnabled) GD.Print("NEW practice medicine requested: real receipt inventory and MP only; original single-use88.");
             _mobileCombatWanderEnabled = MobileCombatWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
-            if (_mobileCombatWanderEnabled) GD.Print("NEW single-target wander requested: only actual28732 received215/217 drives existing source locomotion.");
+            _mobileCombatDensityWanderEnabled = MobileCombatDensityWanderLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatWanderEnabled, _mobileCombatDensityEnabled);
+            if (_mobileCombatWanderEnabled) GD.Print(_mobileCombatDensityWanderEnabled ? "NEW density wander requested: actual28732/28733/28734 received215/217 drives existing source locomotion; other Field targets stay static." : "NEW single-target wander requested: only actual28732 received215/217 drives existing source locomotion.");
             _mobileCombatMedicineShortcutEnabled = MobileMedicineShortcutLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatMedicineEnabled);
             if (_mobileCombatMedicineShortcutEnabled) GD.Print("NEW medicine shortcut1 requested: actual433/434 configuration and real2900-to88 use only.");
             _mobileCombatFieldEnabled = MobileCombatFieldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatDensityEnabled);
