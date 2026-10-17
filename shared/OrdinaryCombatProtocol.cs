@@ -45,8 +45,22 @@ public sealed record OrdinaryCombatRebuildRequest:Versioned
 // NEW transient authorization: only a Changed(2435), never a replayable State/Reply.
 public sealed record OrdinaryCombatMissileImpact(long MissileIdentity,long ActualFrame,long Ordinal,uint TargetUid,long TargetCreationGeneration,long Damage,long FinalHp,int AttackResult);
 public sealed record OrdinaryCombatMissileImpactBatch(uint CastSerial,ulong CastInstance,int Generation,string MovementSession,uint DisplaySkillId,IReadOnlyList<OrdinaryCombatMissileImpact> Items);
+public sealed record OrdinaryBasicAttackState
+{
+    public string PolicyId{get;init;}="";
+    public bool Innate{get;init;}
+    public bool Available{get;init;}
+    public long Revision{get;init;}
+    public long ServerTimeMs{get;init;}
+    public long NextCastSequence{get;init;}
+    public string PendingCastId{get;init;}="";
+    public long CooldownUntilMs{get;init;}
+    public long OccupiedUntilMs{get;init;}
+    public string Status{get;init;}="";
+}
 public sealed record OrdinaryCombatState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryBasicAttackState? BasicAttack{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
     // NEW server-authoritative, live-scope-only resolved38 chain window.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? DaxumiAvailableUntilUnixMs{get;init;}

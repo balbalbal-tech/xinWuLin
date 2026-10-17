@@ -1,0 +1,35 @@
+# Finite innate unarmed Host integration
+
+## Explicit opt-in and scope
+
+`--mobile-combat-basic-attack true` / `EnableCombatBasicAttack` defaults false and requires the existing Practice capability chain (bounded equipment-crossmap, manual growth and Starter261 capabilities). These capabilities do not require completing261, leveling up, learning35 or altering the learned-skill list. The negotiated request/result are `CombatBasicAttack` / `CombatBasicAttackAccepted`. Existing profiles omit `BasicAttack` state and retain their paths. A saved innate ledger requires the capability on character selection.
+
+The first profile admits actual marked fresh male1011 level1/2 owners with a validated equipment-preview inventory and no equipped weapon. It reuses the authoritative `MobileEquipmentExchangePolicy.CurrentWeapon`; native GS slot2 and mobile weapon slot10 are distinct containers. Existing five weapons, spear and bow all block unarmed admission. Unknown owners do not become unarmed by default. The new UI submits one187 for a second explicit click on the same currently selected creation; this is not original continuous attack-to-death or slot33/default-action restoration.
+
+## Server authority
+
+Internal GS root1 maps to mobile11001 as an explicit NEW cross-version adapter. Server damage remains the pinned GS Type0/X100 source; mobile's own KongShouPuGong1 L1 X40 is not used. Source formula inputs and independent RNG policies are the separately validated innate ledger policy, not actual native actor attributes. This profile does not claim an equipment-combat-stat implementation or reuse inner-defense Type1 damage.
+
+Admission uses original UseRange96 through the existing NEW coordinate adapter96/32=3 units, actual player lease/position, current selected NPC source point, loaded region, navigation, visibility and creation. The client-reported target position only fences a request; it never defines the source missile origin. The selected source point is retained as stationary reference-frame1 origin. On later accepted Core visits the source projectile activates at delay5, can first probe at6 and expires at life11. Only the same selected creation still inside the width1 source cell can collide. No range recheck or local presentation clock moves a collision earlier/later. Original multi-occupant selection, complete native missile placement and shared NPC occupancy remain outside this selected-target-only NEW integration.
+
+Each action enters the existing durable whole-store commit with captured player lifetime and target health proof. Committed damage is applied once to that same actual target, then a single transient2435 `MissileImpacts` authorization is sent immediately before its actual176, including zero damage/miss. It binds scope, generation, target creation, current nonzero188 serial/instance, source frame and one missile identity. Neither a replayable state nor an arbitrary176 authorizes damage. Existing health/death sampling owns subsequent85/171 and natural creation lifecycle; no fixture writes target HP.
+
+The Host publishes readiness changes when actual movement stops, equipment changes or a scope becomes ready. It sends only changed statuses, not a2435 on every poll. A cancellation cannot leave the user indefinitely waiting on a stale not-ready snapshot. Ordinary skills and innate attacks share single-pending exclusion. A distinct high instance bit separates independent basic sequences from learned-skill cast instances. The root remains pending until source retirement and the explicit NEW1067ms minimum action occupancy both complete. Source MP/Gas/CD are zero. Cancellation preserves committed history/RNG prefixes; movement, caster death, equipment changes, scope loss and old target creation cannot transfer a cast to a new owner. A cold pending root is cancelled by the next real ready owner and never replayed.
+
+## Two clocks and presentation
+
+Original mobile stage data is193/0ms,194/667ms and195/400ms, using the previously restored receipt-only act_k1 and audio. After real188 success the server immediately sends193 then194;195 follows at accepted wall time+667. The wall-time schedule is a NEW adapter, separate from the original GS frame arithmetic and the optional SourceLoop server scheduler. Existing SourceLoop remains default-off and is not automatically enabled by Basic.
+
+Source collision may send176 before195. The client accepts it only after the current188/193 and exact transient authorization. Same-creation target death does not suppress that already-confirmed action. Normal terminal state is sent only after195 and after the source has retired; impact authorization always contains nonempty pending, then176, with terminal state on a later transition. No195 replays Chant. Unhit cancelled roots may end before195.
+
+Basic-only domain rejection uses188 with matching request serial, instance0 and NEW Error1, followed by a system reason and fresh state. Other skills retain their prior rejection behaviour. Old peers cannot receive193/194 under this capability without explicit negotiation and a ready scope.
+
+## Validation
+
+The Host plus actual Networking focused project compiled with 0 warnings and 0 errors. The final real local-TCP chain passed65 checks and exited naturally with code0. It created a genuine fresh L1 role, learned no35, used the real portal/maps and native business bridges, and drove the existing Core through an injected test clock. No target HP, seed or source action was frozen or substituted.
+
+The final run observed dispatch frame1128, activation1133, impact1134 and retirement1135. Its actual external sample was64 (one external draw); source damage60 changed the fresh target from144 to84 at impact. The authenticated176 arrived before195. Controlled wall666 sent no195;667 sent it exactly once without restarting Chant; source retirement plus1067 ended occupancy. Actual47 cancelled a separate unhit root without consuming its RNG, and stopping restored authoritative readiness without a manual2430. Real98/100 equip and unequip changed weapon readiness through the same getter. A cold pending root was cancelled without stage/damage replay, and an old-capability peer could not load the innate save.
+
+All three builds exited0 with no warnings/errors. Two earlier TCP attempts exited134 on fixture assumptions: the first counted five manual advances without accounting for the accepted frame in the187 receive poll; its durable record already showed the correct+5/+6. The second compared the entire resource structure, including legitimate source idle counters. Only the focused fixture was corrected to use actual accepted-frame observations and the six resource values. All12 production leaves retained their first-build bytes. Both failed logs and their fresh saves were preserved.
+
+Client receiver/launcher/Godot results are recorded separately by their owning client batch. This Host result does not claim a full graphical session, original Hit mesh placement, all native callbacks, native global RNG equivalence or complete original network timing.

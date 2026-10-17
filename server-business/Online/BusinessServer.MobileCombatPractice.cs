@@ -40,6 +40,7 @@ public sealed partial class BusinessServer
         if(!MobileCombatPracticeEnabled||!peer.CombatPracticeAccepted||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var player))return "mobile_practice_disabled_or_owner";
         if(MobilePlayerIsDead(peer))return "mobile_player_dead";
+        if(idle&&_store.State.MobileMetricRecords[id].BasicAttack?.Casts.LastOrDefault() is {Status:"pending"})return "mobile_basic_attack_pending";
         var denial=MobileManualGrowthAdmission(peer,new(id,player.CharacterGeneration,peer.Account!,peer.Id),idle);
         if(denial is not null)return denial;
         if(_store.State.Gameplay.Actors[id].Level!=2)return "mobile_practice_requires_level2";
@@ -144,7 +145,7 @@ public sealed partial class BusinessServer
         var learned=skill is null?Array.Empty<CombatLearnedSkill>():new[]{35}.Concat(peer.CombatSecondAccepted&&skill.SecondLearning is not null?new[]{36}:Array.Empty<int>()).Concat(peer.CombatFuhuAccepted&&skill.FuhuLearning is not null?new[]{46}:Array.Empty<int>()).Concat(peer.CombatWenshuAccepted&&skill.WenshuLearning is not null?new[]{39}:Array.Empty<int>()).Concat(peer.CombatWeituoAccepted&&skill.WeituoLearning is not null?new[]{38}:Array.Empty<int>()).Concat(peer.CombatDaxumiAccepted&&skill.DaxumiLearning is not null?new[]{41}:Array.Empty<int>()).Select(x=>new CombatLearnedSkill(x,1,1)).ToArray();
         return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,
             PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,
-            Saved=AllBusinessSaved,DaxumiAvailableUntilUnixMs=peer.CombatDaxumiAccepted?MobileDaxumiDeadline(peer):null,OfferedSkillId=contact&&offered!=35?offered:null,
+            Saved=AllBusinessSaved,BasicAttack=peer.CombatBasicAttackAccepted?MobileBasicView(peer):null,DaxumiAvailableUntilUnixMs=peer.CombatDaxumiAccepted?MobileDaxumiDeadline(peer):null,OfferedSkillId=contact&&offered!=35?offered:null,
             CanLearn=contact&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:(offered==36?peer.CombatSecondAccepted&&skill is {SecondLearning:null}:offered==46?peer.CombatFuhuAccepted&&skill is {FuhuLearning:null}:offered==41?peer.CombatDaxumiAccepted&&skill is {WeituoLearning:not null,DaxumiLearning:null}:offered==38?peer.CombatWeituoAccepted&&skill is {WeituoLearning:null}:offered==39&&peer.CombatWenshuAccepted&&skill is {WenshuLearning:null})&&skill is not null&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!="pending"&&Now>=lastLearn.CooldownUntilMs)),
             CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
                 skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
@@ -164,7 +165,7 @@ public sealed partial class BusinessServer
     {
         string? code=MobilePracticeAdmission(peer,false);
         if(packet.Opcode==OrdinaryCombatOp.StateRequest)
-        {Read<EmptyRequest>(packet);Send(peer,OrdinaryCombatOp.State,MobilePracticeView(peer,requestId,code??""));return;}
+        {Read<EmptyRequest>(packet);Send(peer,OrdinaryCombatOp.State,MobilePracticeView(peer,requestId,peer.CombatBasicAttackAccepted?"":code??""));return;}
         bool accepted=false;
         try
         {

@@ -1,6 +1,6 @@
 namespace Jianxia2.Client.SkillVisual.Unarmed;
 
-// Adapter-local ownership, never serialized. The future Networking adapter must
+// Adapter-local ownership, never serialized. The Networking adapter must
 // validate negotiation, current scope/creations and actual188 before binding it.
 public sealed record UnarmedVisualIdentity(object Scope, object CasterCreation, object TargetCreation, uint Serial, ulong Instance);
 public enum UnarmedVisualAction { None, Chant, ChannelSound, CastWithoutReplay, PositiveHurtSound, ZeroHurt }
@@ -31,7 +31,9 @@ public sealed class UnarmedReceiptSequence
         if (opcode == 193 && _stage == 0 && animationTime == 0 && damage == 0) { _stage = 1; action = UnarmedVisualAction.Chant; }
         else if (opcode == 194 && _stage == 1 && animationTime == 667 && damage == 0) { _stage = 2; action = UnarmedVisualAction.ChannelSound; }
         else if (opcode == 195 && _stage == 2 && animationTime == 400 && damage == 0) { _stage = 3; action = UnarmedVisualAction.CastWithoutReplay; }
-        else if (opcode == 176 && _stage == 3 && animationTime == 0) action = damage > 0 ? UnarmedVisualAction.PositiveHurtSound : UnarmedVisualAction.ZeroHurt;
+        // GS root1 damage can precede the mobile667ms195. Only admitted actual176
+        // after188/193 authorizes hurt; presentation never delays the server result.
+        else if (opcode == 176 && _stage >= 1 && animationTime == 0) action = damage > 0 ? UnarmedVisualAction.PositiveHurtSound : UnarmedVisualAction.ZeroHurt;
         else return UnarmedVisualAction.None;
         _lastReceipt = receipt; return action;
     }

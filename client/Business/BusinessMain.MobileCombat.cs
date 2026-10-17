@@ -90,6 +90,10 @@ public partial class BusinessMain
             "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
         if (snapshot.Lesson?.Combat is { } resources)
             reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
+        if (owner.CanUseCombatBasicAttack)
+            reason += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
+                "再次点击当前目标：提交一次空手普通攻击，不会自动连击。" : owner.CombatBasicAttackUnavailableReason(target!.Entry)) :
+                "\n空手普通攻击：第一次点击选中，第二次点击同一目标提交一次；无需学习技能。";
         if (owner.CanUseCombatFuhu)
             reason += owner.Presentation.CurrentMp is { } mp && owner.Presentation.CurrentMaxMp is { } maximumMp ?
                 $"\nMP：{mp}/{maximumMp}（服务器记录）；伏虎气功消耗8MP，不消耗练习Gas。" : "\nMP：未同步，伏虎气功不可提交。";

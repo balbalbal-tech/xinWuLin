@@ -72,6 +72,33 @@ public partial class BusinessMain
         GetViewport().SetInputAsHandled(); return true;
     }
 
+    // NEW finite intent adapter inspired by original same-target m_bAttack2Die.
+    // No automatic attack loop, default shortcut mutation or deferred approach.
+    private bool CommitMobileCombatSelection(MobileCombatSelection released)
+    {
+        if (!MobileCombatTargetCurrent(released)) return false;
+        bool repeated = _mobileCombatSelected is { } previous && MobileCombatTargetCurrent(previous) &&
+            ReferenceEquals(previous.Owner, released.Owner) && ReferenceEquals(previous.Scope, released.Scope) &&
+            ReferenceEquals(previous.Entry, released.Entry) && ReferenceEquals(previous.Creation, released.Creation) &&
+            ReferenceEquals(previous.Death, released.Death);
+        _mobileCombatSelected = released;
+        string name = released.Scope.Project(released.Entry).Name;
+        string notice;
+        bool sent = false;
+        if (!repeated)
+            notice = "已选中" + name + (released.Owner.CanUseCombatBasicAttack ?
+                "。再次点击同一目标可提交一次空手普通攻击；不会自动连击。" :
+                "。本次连接未开放普通攻击，可使用已学习的技能。");
+        else if (!released.Owner.CanUseCombatBasicAttack)
+            notice = "普通攻击尚未协商开放；目标保持选中。";
+        else if (released.Owner.TryCastCombatBasicAttack(released.Entry))
+        { sent = true; notice = "已请求一次空手普通攻击，等待服务器确认。"; }
+        else notice = released.Owner.CombatBasicAttackUnavailableReason(released.Entry);
+        _ui.SetMobileBootstrapNotice(notice);
+        _ui.SetAdventureNotice(notice, prominent: true);
+        return sent;
+    }
+
     private void ProcessMobileCombatTargetSelection()
     {
         ProcessMobileCombatCorpsePick();
@@ -80,8 +107,7 @@ public partial class BusinessMain
             !SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileCombatReleasePosition) &&
             ReferenceEquals(_adventure.PickMobileNpc(_mobileCombatReleasePosition, true), released.Entry))
         {
-            _mobileCombatSelected = released;
-            _ui.SetMobileBootstrapNotice("已选中" + released.Scope.Project(released.Entry).Name + "。靠近后点击罗汉拳技能栏，提交一次攻击。");
+            CommitMobileCombatSelection(released);
         }
         if (_mobileCombatSelected is { } deceased)
             ObserveSelectedMobileCombatDeath(deceased);

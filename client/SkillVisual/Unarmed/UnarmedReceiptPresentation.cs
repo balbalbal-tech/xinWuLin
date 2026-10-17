@@ -4,7 +4,7 @@ using Jianxia2.Client.SkillVisual.Zhanmo;
 
 namespace Jianxia2.Client.SkillVisual.Unarmed;
 
-/// <summary>Unconnected source presentation foundation. Only explicit admitted receipts
+/// <summary>Source presentation consumer. Only explicit admitted receipts
 /// drive stages/audio. No187 sender, action button, damage, HP mutation or proxy clock.</summary>
 internal partial class UnarmedReceiptPresentation : Node
 {
@@ -21,13 +21,13 @@ internal partial class UnarmedReceiptPresentation : Node
     internal int ActionCount { get; private set; }
     internal int ChannelSoundCount { get; private set; }
     internal int HurtSoundCount { get; private set; }
-    internal string Diagnostic { get; private set; } = "unconnected_source_foundation";
+    internal string Diagnostic { get; private set; } = "waiting_for_admitted_root";
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) && !n.IsQueuedForDeletion() && n.IsInsideTree();
     private bool CurrentActors => Valid(_caster) && Valid(_target) && !_caster!.Dead &&
         ReferenceEquals(_caster.GetParent(), _casterParent) && ReferenceEquals(_target!.GetParent(), _targetParent) &&
         _caster.EntityId == _casterId && _target.EntityId == _targetId && _caster.ModelPath == UnarmedSourceData.ModelPath;
 
-    // The future admitted Networking consumer owns protocol validation and current
+    // The admitted Networking consumer owns protocol validation and current
     // object creation/scope checks. This API cannot grant a combat capability.
     internal bool BindAccepted188(long owner, UnarmedVisualIdentity identity, ActorView caster, ActorView target)
     {

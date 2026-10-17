@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false);
 
 public sealed partial class BusinessServer
 {
@@ -151,6 +151,7 @@ public sealed partial class BusinessServer
         if(mobile.EnableCombatField&&!mobile.EnableCombatDensity)throw new ArgumentException("mobile_combat_field_requires_density");
         if(mobile.EnableCombatSecond&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_second_requires_practice");
         if(mobile.EnableCombatDensity&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_combat_density_requires_practice");
+        if(mobile.EnableCombatBasicAttack&&!mobile.EnableCombatPractice)throw new ArgumentException("mobile_basic_attack_requires_practice");
         if(mobile.EnableCombatPractice&&(!mobile.EnableManualLevelUp||!mobile.EnableStarter261))throw new ArgumentException("mobile_combat_practice_requires_growth");
         if(mobile.EnableStarter261&&(!mobile.EnableManualLevelUp||o.StarterStoryRoot is null))
             throw new InvalidDataException("mobile_starter261_requires_growth_and_source");
@@ -331,6 +332,7 @@ public sealed partial class BusinessServer
         if(ObserveUnpublishedRecovery())return false;
         TickMobileManualGrowth();
         TickMobilePractice();
+        TickMobileBasicAttack(false);
         if(ObserveUnpublishedRecovery()||!AllBusinessSaved)return false;
         // Expired/revoked authenticated selection is ordinary retirement, not a
         // source heartbeat failure. Unlink only here, before entering Visit.
@@ -353,6 +355,7 @@ public sealed partial class BusinessServer
         CompleteMobileCombatAutomaticRebuild();
         CompleteMobileRetaliations();
         CompleteMobileWenshu();
+        TickMobileBasicAttack(true);
         TickMobileCombatWander();
     }
     private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
@@ -395,7 +398,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false)=>((fuhuTiming||luohanTiming||jiayeTiming)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false,bool basicAttack=false)=>((fuhuTiming||luohanTiming||jiayeTiming||basicAttack)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
@@ -518,6 +521,7 @@ public sealed partial class BusinessServer
         if(MobileEquipmentPreviewEnabled!=_store.State.MobileEquipmentPreviews.ContainsKey(id))return false;
         if(MobileMetricEnabled)
         {
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var basicSaved)&&basicSaved.BasicAttack is not null&&(!MobileCombatBasicAttackEnabled||!peer.CombatBasicAttackAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var hpShortcutSaved)&&hpShortcutSaved.HpMedicineShortcut is not null&&
                 (!MobileCombatHpMedicineShortcutEnabled||!peer.CombatHpMedicineShortcutAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var hpMedicineSaved)&&hpMedicineSaved.HpMedicine is not null&&

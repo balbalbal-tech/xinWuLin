@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
         var current=entry.Creature.Capture();
         // NEW report tolerance only. Actual root/caster source range stays unchanged.
         // Wenshu uses current sourcepoint at each stage, never this reported point.
-        double tolerance=MobileCombatWanderAccepted(peer,entry.Subject.SourceNpcId)&&entry.Creature.PracticeWanderEnabled&&(rootSkill is 35 or 36 or 38 or 39 or 41 or 46)?1.0:0.01;
+        double tolerance=MobileCombatWanderAccepted(peer,entry.Subject.SourceNpcId)&&entry.Creature.PracticeWanderEnabled&&(rootSkill is 1 or 35 or 36 or 38 or 39 or 41 or 46)?1.0:0.01;
         return PracticeNear(reported,current.Position,tolerance);
     }
 }

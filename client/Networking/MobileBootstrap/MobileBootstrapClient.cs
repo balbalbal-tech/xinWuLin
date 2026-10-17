@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -123,6 +123,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatLuohanTiming=enableCombatLuohanTiming;
         if(enableCombatJiayeTiming&&(!enableCombatPractice||!enableCombatSecond))throw new ArgumentException("mobile_combat_jiaye_timing_profile_conflict");
         EnableCombatJiayeTiming=enableCombatJiayeTiming;
+        if(enableCombatBasicAttack&&!enableCombatPractice)throw new ArgumentException("mobile_combat_basic_attack_profile_conflict");
+        EnableCombatBasicAttack=enableCombatBasicAttack;
         if(enableIronSpear&&(!enableEquipmentCrossMap||!enableStarter261||!enableCombatPractice))throw new ArgumentException("mobile_iron_spear_profile_conflict");
         EnableIronSpear=enableIronSpear;
         if(enableWeaponSupply&&!enableIronSpear)throw new ArgumentException("mobile_weapon_supply_requires_iron_spear");
@@ -373,6 +375,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatLuohanTimingAccepted=auth.CombatLuohanTimingAccepted;
                     if(auth.CombatJiayeTimingAccepted!=EnableCombatJiayeTiming)throw new InvalidDataException("mobile_combat_jiaye_timing_capability_not_accepted");
                     _combatJiayeTimingAccepted=auth.CombatJiayeTimingAccepted;
+                    if(auth.CombatBasicAttackAccepted!=EnableCombatBasicAttack)throw new InvalidDataException("mobile_combat_basic_attack_capability_not_accepted");
+                    _combatBasicAttackAccepted=auth.CombatBasicAttackAccepted;
                     if(auth.CombatWenshuAccepted!=EnableCombatWenshu)throw new InvalidDataException("mobile_combat_wenshu_capability_not_accepted");
                     _combatWenshuAccepted=auth.CombatWenshuAccepted;
                     if(auth.CombatWeituoAccepted!=EnableCombatWeituo)throw new InvalidDataException("mobile_combat_weituo_capability_not_accepted");
@@ -1116,7 +1120,9 @@ internal sealed class MobilePhaseDeadline
 public sealed record MobileEquipmentItem(int Storage,uint Slot,uint SerialNumber,uint Guid,uint TypeId,uint Owner,uint Creator)
 {
     public string Name => TypeId switch {1001=>"戒刀",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
-    public uint EquipmentSlot => TypeId==7595?2u:10u;
+    // Finite admitted inventory:7595 is the sole armor; all other declared types are weapons.
+    public bool IsWeapon => TypeId!=7595;
+    public uint EquipmentSlot => IsWeapon?10u:2u;
     public ItemInSlot Wire()=>new(){Slot=Slot,Item=new(){SerialNumber=SerialNumber,Guid=Guid,TypeId=TypeId,Count=1,Owner=Owner,Creator=Creator}};
 }
 public sealed class MobileEquipmentState
@@ -1133,6 +1139,9 @@ public sealed class MobileEquipmentState
     public long AppearanceRevision {get;private set;}
     public IReadOnlyList<ItemInSlot> AppearanceEquipment=>appearance.Select(x=>x.Wire()).ToArray();
     public IReadOnlyList<ItemInSlot> Equipment=>items.Where(x=>x.Storage==0).Select(x=>x.Wire()).ToArray();
+    // Read/Validate already checked every type and storage-specific slot. Appearance
+    // may lag102; use this inventory view. Retired is unknown, never barehanded.
+    public bool? HasEquippedWeapon=>Active?items.Any(x=>x.Storage==0&&x.IsWeapon):null;
     private readonly bool reserveMedicineSlot,reserveHpMedicineSlot,allowIronSpear,allowWeaponSupply;
     public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false)
     {
