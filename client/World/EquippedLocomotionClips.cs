@@ -12,7 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private static Dictionary<string, Clip>? _clips, _walkClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -20,7 +21,12 @@ internal static class EquippedLocomotionClips
     {
         string alias = LibraryName + "/" + sourceClip;
         if (player.HasAnimation(alias)) return alias;
-        var clips = sourceClip == "z_move_m1" ? (_walkClips ??= Load(true)) : (_clips ??= Load(false));
+        var clips = sourceClip switch
+        {
+            "z_move_m1" => _walkClips ??= Load(Bundle.UnarmedWalk),
+            "d_move_m1" or "c_move_m1" => _equippedWalkClips ??= Load(Bundle.EquippedWalk),
+            _ => _clips ??= Load(Bundle.Equipped)
+        };
         if (!clips.TryGetValue(sourceClip, out var source)) throw new InvalidDataException("clip_not_exported:" + sourceClip);
         Node root = player.GetNode(player.RootNode);
         var nodes = Nodes(root).OfType<Node3D>().ToArray();
@@ -75,9 +81,15 @@ internal static class EquippedLocomotionClips
         catch { animation.Dispose(); throw; }
     }
 
-    private static Dictionary<string, Clip> Load(bool walk)
+    private static Dictionary<string, Clip> Load(Bundle bundle)
     {
-        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), walk ? "LocomotionSource/player-walk-clip.json.gz" : "LocomotionSource/equipped-clips.json.gz", CancellationToken.None, 128 * 1024);
+        string file = bundle switch
+        {
+            Bundle.UnarmedWalk => "player-walk-clip.json.gz",
+            Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
+            _ => "equipped-clips.json.gz"
+        };
+        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "LocomotionSource/" + file, CancellationToken.None, 128 * 1024);
         using var input = new MemoryStream(bytes);
         using var zip = new GZipStream(input, CompressionMode.Decompress);
         using var output = new MemoryStream();
@@ -88,7 +100,12 @@ internal static class EquippedLocomotionClips
         var root = doc.RootElement;
         if (root.GetProperty("version").GetInt32() != 1) throw new InvalidDataException("clip_bundle_version");
         var result = new Dictionary<string, Clip>(StringComparer.Ordinal);
-        var allowed = walk ? new HashSet<string>(StringComparer.Ordinal) { "z_move_m1" } : new HashSet<string>(StringComparer.Ordinal) { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" };
+        var allowed = new HashSet<string>(bundle switch
+        {
+            Bundle.UnarmedWalk => new[] { "z_move_m1" },
+            Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
+            _ => new[] { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" }
+        }, StringComparer.Ordinal);
         foreach (var value in root.GetProperty("clips").EnumerateArray())
         {
             string name = value.GetProperty("name").GetString()!;

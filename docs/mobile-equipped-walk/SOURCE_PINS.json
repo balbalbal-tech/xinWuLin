@@ -1,0 +1,287 @@
+{
+  "projectBase": "ac34cbac0411c012342719d9644fb15831621538",
+  "sourceRepository": "balbalbal-tech/jian2Code",
+  "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "path": "GameSessionHandler.cs",
+      "gitBlob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs"
+    },
+    {
+      "path": "Player.cs",
+      "gitBlob": "f70318128a01700f2da4e65e6fe8f6eaa96332f5",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Player.cs"
+    },
+    {
+      "path": "inst_item_prop.cs",
+      "gitBlob": "8ee4e0bf517199c23e0f039c2414aad85c7b9974",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs"
+    },
+    {
+      "path": "PlayerController.cs",
+      "gitBlob": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs"
+    },
+    {
+      "path": "AnimationComponent.cs",
+      "gitBlob": "725bbcd514a118be1211fa4c2ad41020a39d1221",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AnimationComponent.cs"
+    },
+    {
+      "path": "STATE_ID.cs",
+      "gitBlob": "4a1ca4409017fb18f0f1a1cda1fee1bbc0e0f1d1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/STATE_ID.cs"
+    },
+    {
+      "path": "basic_actions.cs",
+      "gitBlob": "d04d9991242963882b8d85607889cc9ef295146e",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/basic_actions.cs"
+    }
+  ],
+  "basicActions": {
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "sourceSchemaBlob": "d04d9991242963882b8d85607889cc9ef295146e",
+    "table": {
+      "name": "auto_basic_actions",
+      "length": 5149,
+      "offset": 3109055
+    },
+    "validation": {
+      "compression": "deflate",
+      "declaredRows": 896,
+      "decodedRows": 896,
+      "duplicateKeys": 0,
+      "unreadBytes": 0,
+      "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b"
+    },
+    "rows": [
+      {
+        "index": 10000,
+        "bodyType": 1,
+        "weaponTyps": 0,
+        "actionType": 0,
+        "name": "k_stand2_m1",
+        "onMountName": "ks_stand_m1"
+      },
+      {
+        "index": 10002,
+        "bodyType": 1,
+        "weaponTyps": 0,
+        "actionType": 2,
+        "name": "z_move_m1",
+        "onMountName": "ks_walk_m1"
+      },
+      {
+        "index": 10003,
+        "bodyType": 1,
+        "weaponTyps": 0,
+        "actionType": 3,
+        "name": "k_walk_m1",
+        "onMountName": "ks_walk_m1"
+      },
+      {
+        "index": 10300,
+        "bodyType": 1,
+        "weaponTyps": 3,
+        "actionType": 0,
+        "name": "d_stand2_m1",
+        "onMountName": "ks_stand_m1"
+      },
+      {
+        "index": 10302,
+        "bodyType": 1,
+        "weaponTyps": 3,
+        "actionType": 2,
+        "name": "d_move_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10303,
+        "bodyType": 1,
+        "weaponTyps": 3,
+        "actionType": 3,
+        "name": "d_walk_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10400,
+        "bodyType": 1,
+        "weaponTyps": 4,
+        "actionType": 0,
+        "name": "d_stand2_m1",
+        "onMountName": "ks_stand_m1"
+      },
+      {
+        "index": 10402,
+        "bodyType": 1,
+        "weaponTyps": 4,
+        "actionType": 2,
+        "name": "d_move_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10403,
+        "bodyType": 1,
+        "weaponTyps": 4,
+        "actionType": 3,
+        "name": "d_walk_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10900,
+        "bodyType": 1,
+        "weaponTyps": 9,
+        "actionType": 0,
+        "name": "c_stand2_m1",
+        "onMountName": "zs_stand1_m1"
+      },
+      {
+        "index": 10902,
+        "bodyType": 1,
+        "weaponTyps": 9,
+        "actionType": 2,
+        "name": "c_move_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10903,
+        "bodyType": 1,
+        "weaponTyps": 9,
+        "actionType": 3,
+        "name": "c_walk_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 20000,
+        "bodyType": 2,
+        "weaponTyps": 0,
+        "actionType": 0,
+        "name": "k_stand2_w1",
+        "onMountName": "ks_stand_w1"
+      },
+      {
+        "index": 20002,
+        "bodyType": 2,
+        "weaponTyps": 0,
+        "actionType": 2,
+        "name": "z_move_w1",
+        "onMountName": "ks_walk_w1"
+      },
+      {
+        "index": 20003,
+        "bodyType": 2,
+        "weaponTyps": 0,
+        "actionType": 3,
+        "name": "k_walk_w1",
+        "onMountName": "ks_walk_w1"
+      },
+      {
+        "index": 20300,
+        "bodyType": 2,
+        "weaponTyps": 3,
+        "actionType": 0,
+        "name": "d_stand2_w1",
+        "onMountName": "ks_stand_w1"
+      },
+      {
+        "index": 20302,
+        "bodyType": 2,
+        "weaponTyps": 3,
+        "actionType": 2,
+        "name": "d_move_w1",
+        "onMountName": "ys_walk_w1"
+      },
+      {
+        "index": 20303,
+        "bodyType": 2,
+        "weaponTyps": 3,
+        "actionType": 3,
+        "name": "d_walk_w1",
+        "onMountName": "ys_walk_w1"
+      },
+      {
+        "index": 20400,
+        "bodyType": 2,
+        "weaponTyps": 4,
+        "actionType": 0,
+        "name": "d_stand2_w1",
+        "onMountName": "ks_stand_w1"
+      },
+      {
+        "index": 20402,
+        "bodyType": 2,
+        "weaponTyps": 4,
+        "actionType": 2,
+        "name": "d_move_w1",
+        "onMountName": "ys_walk_w1"
+      },
+      {
+        "index": 20403,
+        "bodyType": 2,
+        "weaponTyps": 4,
+        "actionType": 3,
+        "name": "d_walk_w1",
+        "onMountName": "ys_walk_w1"
+      },
+      {
+        "index": 20900,
+        "bodyType": 2,
+        "weaponTyps": 9,
+        "actionType": 0,
+        "name": null,
+        "onMountName": null
+      },
+      {
+        "index": 20902,
+        "bodyType": 2,
+        "weaponTyps": 9,
+        "actionType": 2,
+        "name": null,
+        "onMountName": null
+      },
+      {
+        "index": 20903,
+        "bodyType": 2,
+        "weaponTyps": 9,
+        "actionType": 3,
+        "name": null,
+        "onMountName": null
+      }
+    ]
+  },
+  "originalClipManifest": "../../client/LocomotionSource/equipped-walk-manifest.json",
+  "currentNetworkReadOnlyEvidence": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileEquipmentPreview.cs",
+      "sha256": "8e158654862ed02a07e62567effb4b8d24e312cf68f150cf94620724c9fc66fe",
+      "gitBlob": "1ad1f03da7c60d0de1f046ab06accdd79020c2a0"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "8a6b69b1283101acbc01a6b010bdb68c94ca73313f1602d5d5cd253eb1c788a6",
+      "gitBlob": "6ab8557c707cfc24a2963e9a16c79c9b28b7e7fd"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "fceaf4bf29b45a2215a293ec5cb6b4fed762d8893a42180115ba902321ef172d",
+      "gitBlob": "62d7e267c65defc4a11082074629ea67284da124"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+      "sha256": "e984af55eaf0a3a08b7218da9325f651fa0f8d8a6a0c46ecc638216ed7345c75",
+      "gitBlob": "87607b66a48af5f8881410870e4ff00925fa597d"
+    },
+    {
+      "path": "client/Business/OrdinaryObjectActorAdapter.cs",
+      "sha256": "0b2a635500c23cd792685f0dea86818bbeea091eca79d7db6149e48e5daf0341",
+      "gitBlob": "c80702c106da5ee3820517ee432c451815860d91"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileEquipmentCodec.cs",
+      "sha256": "1d7558269d02ab1b161b161caca84ebe7ab16eaeca73641f83a616e82546dda7",
+      "gitBlob": "e19d7c68c4f99a08c376313aa86befc8576ce418"
+    }
+  ]
+}

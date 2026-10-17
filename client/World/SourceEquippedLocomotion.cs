@@ -21,9 +21,16 @@ internal static class SourceEquippedLocomotion
         string suffix = body == 1 ? "m1" : "w1";
         if (running && walking)
         {
-            // Exact auto_basic_actions10002; only the admitted unarmed Male1011 contract.
-            if (body != 1 || thirdClass != 0) throw new InvalidOperationException("source_walk_contract");
-            return new(index, "z_move_m1", "locomotion_idle", "source_basic_action:10002:z_move_m1");
+            // Exact auto_basic_actions: only the admitted Male1011 classes.
+            // Walk2 is not Run3: d_move/c_move differ from d_walk/c_walk.
+            string walk = (body, thirdClass) switch
+            {
+                (1, 0) => "z_move_m1",
+                (1, 3 or 4) => "d_move_m1",
+                (1, 9) => "c_move_m1",
+                _ => throw new InvalidOperationException("source_walk_contract")
+            };
+            return new(index, walk, "locomotion_idle", $"source_basic_action:{index}:{walk}");
         }
         // Explicit finite export of the recovered auto_basic_actions rows.
         // Equipping alone never requests Battle_Stand(1) or Walk(2).

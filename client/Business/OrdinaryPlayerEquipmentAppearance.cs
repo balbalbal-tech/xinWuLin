@@ -47,11 +47,10 @@ internal static class OrdinaryPlayerEquipmentAppearance
         string diagnostic = unmapped == 0 ? "mapped_or_base_appearance" : "unmapped_items_using_base:" + unmapped;
         if (walking && weapon is not null)
         {
-            // Equipped Walk2 clips are outside the current finite export. Keep
-            // received equipment/flags intact while using the verified unarmed
-            // Walk2 presentation. Idle/run retain the actual supported weapon.
-            weapon = null;
-            diagnostic = "unsupported_equipped_walk_using_base_weapon";
+            // The admitted Male1011 sword/blade/staff now have their exact
+            // original Walk2 curves. Keep the same authoritative weapon/socket;
+            // ActorView selects Walk2 separately from the existing Run3 clips.
+            diagnostic += ";source_equipped_walk";
         }
         return new(weapon, upperBody, unmapped, diagnostic);
     }
