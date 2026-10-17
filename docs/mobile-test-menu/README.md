@@ -13,9 +13,11 @@
 2. Weituo：Field 加韦陀。固定16能力。
 3. IronSpear：Weituo 加铁枪领取。固定17能力。
 4. Daxumi：IronSpear 加大须弥。固定18能力；不含竹木弓领取。NEW 规则是韦陀正常结束后，由服务器开启4秒一次大须弥窗口。原232限制脚本尚未还原。
-5. WeaponSupply：IronSpear 加当前唯一已发布补给项竹木弓。固定18能力；不含大须弥，并非完整技能组合。首次推荐此最新已发布组合。
+5. WeaponSupply：IronSpear 加当前唯一已发布补给项竹木弓。固定18能力；不含大须弥，并非完整技能组合。
 
-能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。这五个旧预设均没有自动加入伏虎193时序；新的时序组合须另设独立 profile 并实际验证后才进入菜单。
+6. FuhuTiming：WeaponSupply 加明确的伏虎父能力与伏虎193阶段时序。固定20能力；包括韦陀、铁枪、竹木弓，不含大须弥或文殊。独立 save，首次无记录时推荐本项。
+
+能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。前五个旧预设均没有自动加入伏虎193时序；第6项是另外验证的独立 profile。详见 `docs/mobile-fuhu-timing-preset/README.md`。
 
 ## 存档与选择记录
 
@@ -26,6 +28,7 @@
 - `runtime/saves-mobile-iron-spear-combat-20261017-v1`
 - `runtime/saves-mobile-daxumi-combat-20261017-v1`
 - `runtime/saves-mobile-weapon-supply-combat-20261017-v1`
+- `runtime/saves-mobile-fuhu-timing-combat-20261017-v1`
 
 菜单不迁移、不合并存档。原 launcher/helper 仍负责固定参数、保存目录以及 Maps、NativeLibrary、Godot 三项资源路径配置；菜单只传 Target 和一个精确 preset switch。
 
@@ -38,3 +41,5 @@
 基于正式 main `73189ed15bb664888acc322d670b3edda1be5b84`，其中 WeaponSupply 已由 `96422779` 发布。新增5文件，原 helper、launcher、BAT、JSON 和 save 都无代码改动。
 
 PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设两端同 save/同开关、15/16/17/18/18实数、41与竹木弓分开、严格枚举/JSON、原函数实际分派、服务端记录与客户端不覆盖、旧 JSON 不变。分派使用无游戏 launcher double，没有启动 SDK 或游戏；未声称 Windows BAT 双击或游戏画面已验。第一次检查仅误将 SwitchParameter 的 JSON `{IsPresent:true}` 当成裸 bool，修正测试判断后第二次通过，生产菜单字节未改。
+
+后续伏虎独立预设批：菜单已扩为六项，更新后的实际生产函数/helper53检查自然退出0，另有实际启动参数准备31检查自然退出0。仍只使用这两个稳定 BAT；前五项功能/save未改。
