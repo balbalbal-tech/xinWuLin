@@ -1,0 +1,179 @@
+{
+  "baseSnapshot": "integration/equipment-combat-attributes, EquipmentAttackSource8 validated final snapshot",
+  "baseDependencyManifestSha256": "9b54a65a6448e0e3f9b4576499cd4ae5e67d388c07409c423e413eff9f1b22a7",
+  "baseOfficialCommitPending": true,
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "sourceDependencies": [
+    {
+      "path": "server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj",
+      "sha256": "5ff077f23ad6c0d81b9cd4cb6c8a199593705a6dff2e7e4c277145b8acc2813c",
+      "gitBlob": "f2af88caf8702bfdd7140c3c4738dbb8af141920",
+      "bytes": 860
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ed7382e75f534e6b3c151bcd73a2ea5ac3caf709416da646b757fcc95dfc9869",
+      "gitBlob": "a7f179d54c083e4316dc506a979669c05b19d438",
+      "bytes": 11257
+    }
+  ],
+  "nativeFunctions": [
+    {
+      "start": "0x674478",
+      "endExclusive": "0x6745d5",
+      "bytes": 349,
+      "sha256": "131f878c5da72ebeaa7bcc15aa4aa3339d0d20e3fb17890698ff38df6adc402d",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x51ed2c",
+      "endExclusive": "0x51f643",
+      "bytes": 2327,
+      "sha256": "2db1dc198e550f75609918185af78347390b61f2ae72db8bf9b9256889bd8517",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x520d7e",
+      "endExclusive": "0x52111a",
+      "bytes": 924,
+      "sha256": "dacec19df35c2e54ee1e21687ebd0315b46fe5da98d54cc29fc57c76aec3bda0",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9ca790",
+      "endExclusive": "0x9cadcd",
+      "bytes": 1597,
+      "sha256": "497fa7f003c6a72db1a4b7c559bb4dfbf5df33f3a451d480f6402bbf738d69c1",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9cadce",
+      "endExclusive": "0x9cb24f",
+      "bytes": 1153,
+      "sha256": "2cb0f9e7abf64788e1fb52dc51808a39a9b7cd928707c88daa3e12ba701f85da",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9cb250",
+      "endExclusive": "0x9cb349",
+      "bytes": 249,
+      "sha256": "47707303a43146f8d88123fb71cf9f7cb7191a03befc63d9c6ed96062bddc2ac",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9cb34a",
+      "endExclusive": "0x9cb407",
+      "bytes": 189,
+      "sha256": "fafa2a1bf7ed0c97452f49b7aef3dd5b128410d20b07bef071eaa4653f1aa872",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x51f644",
+      "endExclusive": "0x51f86f",
+      "bytes": 555,
+      "sha256": "595cd2d54efda9c03b33869412b5ed371837b109233675c398524c7172eceaa9",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x523faa",
+      "endExclusive": "0x524381",
+      "bytes": 983,
+      "sha256": "f57ae3eabd7b68d40de3714d8135c4467e30c49b020c8e3db5a6767bb86ca560",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9c9528",
+      "endExclusive": "0x9c95db",
+      "bytes": 179,
+      "sha256": "ec81ab6e8c7cb116395b78670da710bf7aff1187dde9f3b3fa561591d94db783",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9c95dc",
+      "endExclusive": "0x9c9a27",
+      "bytes": 1099,
+      "sha256": "2146456576aa3663e9b3e27d0b16ff2d111c54e09e98744a5f2c65ab8576d274",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9c9a28",
+      "endExclusive": "0x9c9b8f",
+      "bytes": 359,
+      "sha256": "96db1d6098f0e1c552da3805414e581639d1fe5b2e3f3e0e98c33f7f58bf26ca",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x9c9b90",
+      "endExclusive": "0x9c9c38",
+      "bytes": 168,
+      "sha256": "d771f901c0ef370a87ef35c70b3b0482af209b1b3ab246ecd92ff024afacea16",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x7788f8",
+      "endExclusive": "0x779214",
+      "bytes": 2332,
+      "sha256": "ab829171e54d544abe2afcb1c0fcc917eac3e2e73543b92bd3de5f863541a896",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x74d2a2",
+      "endExclusive": "0x74d2f2",
+      "bytes": 80,
+      "sha256": "db0e9b5689a03124df4cb226aad46fdccfec353daa21f2d0c86ef4fe43a2dddc",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x74d1fe",
+      "endExclusive": "0x74d250",
+      "bytes": 82,
+      "sha256": "9887c56b89c01003479529557a943f32aef33ae28cf9a9d6320a883bc68c19b2",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x74d250",
+      "endExclusive": "0x74d2a2",
+      "bytes": 82,
+      "sha256": "d47e9575960b909bde0efb9c35d78b30cd4150bf03ba5a8a2fcb4dc37253c492",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x74f482",
+      "endExclusive": "0x74f4de",
+      "bytes": 92,
+      "sha256": "3df10886fdf9b05fcde2dac7f2fb118e0e8d62bc5135da370e19c992b17c98f6",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x7552b2",
+      "endExclusive": "0x7552e6",
+      "bytes": 52,
+      "sha256": "944b8961470c223df27040cfd18a0045f5dd4dfa7660642a74fdc9176b561029",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    }
+  ],
+  "evidenceSha256": "ca3729939a49ea53ea370a108205df652bd81d8b2d0bd125c6e6a81ba0743f2e",
+  "playerBlobSelectedFieldsClosed": true,
+  "databaseCommitAckClosed": false,
+  "currentSaveModified": false
+}
