@@ -17,8 +17,10 @@ public sealed partial class BusinessServer
             var lease=scope.PlayerConnection;
             var current=_store.State.MobileEquipmentPreviews[scope.Character];
             bool equip=packet.Opcode==98;
-            bool medicineReserved=_store.State.MobileMetricRecords.TryGetValue(scope.Character,out var medicineMetric)&&medicineMetric.Medicine is not null;
-            bool hpMedicineReserved=peer.CombatHpMedicineAccepted||medicineMetric?.HpMedicine is not null;
+            if(HandleMobileIronSpearEquipment(peer,packet,sourceSlot,targetSlot,equip))return true;
+            _store.State.MobileMetricRecords.TryGetValue(scope.Character,out var medicineMetric);
+            bool medicineReserved=peer.IronSpearAccepted||medicineMetric?.Medicine is not null;
+            bool hpMedicineReserved=peer.IronSpearAccepted||peer.CombatHpMedicineAccepted||medicineMetric?.HpMedicine is not null;
             uint equipSlot,bagSlot;
             if(equip)
             {
@@ -54,6 +56,8 @@ public sealed partial class BusinessServer
         }
         catch(Exception error) when(error is ProtocolException or InvalidDataException or OverflowException)
         {peer.Close();}
+        catch(InvalidOperationException)
+        {if(_store.WholeTransitionUnpublished||_store.WholeTransitionReplacementAttempted)EnterMobileGlobalRecovery();else peer.Close();}
         catch(IOException)
         {
             // A storage replacement failure is never acknowledged as a successful equip.

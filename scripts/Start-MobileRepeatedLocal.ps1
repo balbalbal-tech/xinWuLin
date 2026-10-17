@@ -1,17 +1,20 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset
-if ($FieldCombatPreset -and $WeituoCombatPreset) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset
+if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
 if ($PairedCombatPreset) {
-    $PresetSwitch = if ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
+    $PresetSwitch = if ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
         if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
             throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    if ($WeituoCombatPreset) {
+    if ($IronSpearCombatPreset) {
+        . (Join-Path $PSScriptRoot 'MobileIronSpearCombatPreset.ps1')
+        $FieldPreset = Get-MobileIronSpearCombatPreset $Target
+    } elseif ($WeituoCombatPreset) {
         . (Join-Path $PSScriptRoot 'MobileWeituoCombatPreset.ps1')
         $FieldPreset = Get-MobileWeituoCombatPreset $Target
     } else {
@@ -109,7 +112,8 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in $ResourceConfigPath (paths only for FieldCombat), or use the documented default location. No files were overwritten and no software was installed."
 }
 function Get-RepeatedGrowthArguments {
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander) { return }
+    if ($MobileIronSpear -and (-not $EquipmentCrossMap -or -not $MobileStarter261 -or -not $MobileCombatPractice)) { throw 'MobileIronSpear requires EquipmentCrossMap, MobileStarter261 and MobileCombatPractice.' }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander -and -not $MobileIronSpear) { return }
     if ($MobileHpMedicineShortcut -and (-not $MobileCombatHpMedicine -or -not $MobileMedicineShortcut)) { throw 'MobileHpMedicineShortcut requires MobileCombatHpMedicine=true and MobileMedicineShortcut=true.' }
     if ($MobileMedicineShortcut -and -not $MobileCombatMedicine) { throw 'MobileMedicineShortcut requires MobileCombatMedicine=true.' }
     if ($MobileCombatDensityWander -and (-not $MobileCombatWander -or -not $MobileCombatDensity)) { throw 'MobileCombatDensityWander requires MobileCombatWander=true and MobileCombatDensity=true.' }
@@ -156,6 +160,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatFuhu) { $result += @('--mobile-combat-fuhu', 'true') }
     if ($MobileCombatWenshu) { $result += @('--mobile-combat-wenshu', 'true') }
     if ($MobileCombatWeituo) { $result += @('--mobile-combat-weituo', 'true') }
+    if ($MobileIronSpear) { $result += @('--mobile-iron-spear', 'true') }
     if ($MobileCombatMedicine) { $result += @('--mobile-combat-medicine', 'true') }
     if ($MobileCombatHpMedicine) { $result += @('--mobile-combat-hp-medicine', 'true') }
     if ($MobileCombatWander) { $result += @('--mobile-combat-wander', 'true') }
@@ -275,7 +280,8 @@ function Start-RepeatedServer {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
         }
         if ($PairedCombatPreset) {
-            if ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
+            if ($IronSpearCombatPreset) { Write-Host 'NEW IronSpearCombat: Field15 plus Weituo and one separately claimed iron spear appearance. No combat-stat grant.' }
+            elseif ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
             else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
             Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.'
         } elseif ($EquipmentCrossMap) {
@@ -374,7 +380,11 @@ try {
         Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.'
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        if ($WeituoCombatPreset) {
+        if ($IronSpearCombatPreset) {
+            Write-Host 'Use Start-MobileIronSpearCombat-Server.bat with Start-MobileIronSpearCombat-Client.bat, on this new save only.'
+            Write-Host 'Talk to the wild elder on map25 and choose the NEW iron spear claim; then equip it in the original bag. Claiming adds no attack stats.'
+            Write-Host 'For Weituo, finish task261, earn level2, explicitly learn GS35 then GS38. No automatic progression or refill.'
+        } elseif ($WeituoCombatPreset) {
             Write-Host 'Use the paired Start-MobileWeituoCombat-Server.bat and Start-MobileWeituoCombat-Client.bat.'
             Write-Host 'Fresh character: complete task261, use earned EXP for level2, explicitly learn GS35 then Weituo GS38, and travel to map8. The Weituo skill button appears only after confirmed learning.'
             Write-Host 'No automatic learning, level-up, refill, revive, IronSpear, Wenshu or unrelated experimental capabilities are enabled.'
@@ -471,7 +481,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($WeituoCombatPreset) { Write-Host 'See docs/mobile-weituo-combat-launcher/README.md. Existing resource paths are reused from runtime/mobile-field-combat.local.json; saves remain separate.' }
+    if ($IronSpearCombatPreset) { Write-Host 'See docs/mobile-iron-spear-inventory/README.md. Reuse configured resource paths; this preset has its own save.' }
+    elseif ($WeituoCombatPreset) { Write-Host 'See docs/mobile-weituo-combat-launcher/README.md. Existing resource paths are reused from runtime/mobile-field-combat.local.json; saves remain separate.' }
     elseif ($FieldCombatPreset) { Write-Host 'See docs/mobile-field-combat-launcher/README.md. Missing resource paths can be set in runtime/mobile-field-combat.local.json; old configuration stays unchanged.' }
     elseif ($EquipmentCrossMap) { Write-Host 'See docs/windows-mobile-equipment-crossmap/README.md.' }
     elseif ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }

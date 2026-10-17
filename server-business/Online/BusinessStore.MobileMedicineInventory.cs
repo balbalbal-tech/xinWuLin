@@ -15,11 +15,13 @@ internal static class MobileMedicineInventoryPolicy
             if(m.HpMedicine is {} hp&&!ids.Add(hp.Grant.WireGuid))throw new InvalidDataException("mobile_medicine_guid_conflict");
         }
         foreach(var preview in state.MobileEquipmentPreviews.Values)
-            if(preview.Items.Any(i=>ids.Contains(i.Guid)))throw new InvalidDataException("mobile_medicine_preview_guid_conflict");
+            if(preview.Items.Any(i=>ids.Contains(i.Guid)||ids.Contains(i.SerialNumber)))throw new InvalidDataException("mobile_medicine_preview_guid_conflict");
+        MobileIronSpearPolicy.ValidateWireIdentifiers(state);
     }
     internal static bool GuidAvailable(OnlineState state,uint wire)=>
         state.MobileMetricRecords.Values.All(m=>m.Medicine?.Grant.WireGuid!=wire&&m.HpMedicine?.Grant.WireGuid!=wire)&&
-        state.MobileEquipmentPreviews.Values.All(p=>p.Items.All(i=>i.Guid!=wire));
+        state.MobileEquipmentPreviews.Values.All(p=>p.Items.All(i=>i.Guid!=wire&&i.SerialNumber!=wire))&&
+        MobileIronSpearPolicy.SpearGuidAvailable(state,wire);
     internal static void ValidatePlayer(OnlineState state,uint id)
     {
         var m=state.MobileMetricRecords[id];var inventory=state.AdventurePlayers[id].Inventory;

@@ -21,6 +21,7 @@ internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:J
 internal sealed class OnlineState
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileLoginHistory>? MobileLoginHistories {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileIronSpear>? MobileIronSpears {get;set;}
     public Dictionary<uint,StoredMobileEquipmentPreview> MobileEquipmentPreviews {get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTest.StoredCombatTestWorld? CombatTestWorld { get; set; }
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
@@ -127,6 +128,7 @@ internal sealed partial class BusinessStore:IDisposable
         MobileRuntimePolicy.Validate(s);
         MobileMetricStorePolicy.Validate(s);
         MobileEquipmentPreviewPolicy.Validate(s);
+        MobileIronSpearPolicy.Validate(s);
         OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
