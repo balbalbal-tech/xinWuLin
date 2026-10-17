@@ -39,7 +39,7 @@ public sealed partial class NewMobileRuntimeRegistry
         public NativeChaseObservation? InspectChaseSettings()
         {lock(registry.gate){Live(false);lock(sourceAuthority.NewSourceRegionGate)return lastChase;}}
         private AiCommonPrefixResult ContinueConfiguredExisting(NativeExistingFacts s,NativeExistingFacts p,int index,
-            AiResolvedMember resolver,AiCommonPrefixGlobals globals,Func<string,AiCommonPrefixResult> clear)
+            AiResolvedMember resolver,AiCommonPrefixGlobals globals,Action<IReadOnlyList<AiCommonFieldWrite>> apply,Func<string,AiCommonPrefixResult> clear)
         {
             AiCommonPrefixResult Stop(uint pc,string why,AiResolvedMember? pending=null)
             {
@@ -82,7 +82,11 @@ public sealed partial class NewMobileRuntimeRegistry
             bool due=attackElapsed>threshold; // signed JLE e09495 bypasses attack
             lastChase=lastChase with{LastAttackF1C=f.LastAttackF1C.Value,AttackIntervalF18=f.AttackIntervalF18.Value,
                 AttackModifier2F=f.AttackModifier2F.Value,AttackElapsed=attackElapsed,AttackThreshold=threshold,AttackDue=due};
-            if(due&&newOriginalSelectionRand is not null)return ContinueOriginal701Selection(s,p,attack,frame,(pc,why)=>Stop(pc,why,attack));
+            if(due&&newOriginalSelectionRand is not null)
+            {
+                var selected=ContinueOriginal701Selection(s,p,attack,frame,(pc,why)=>Stop(pc,why,attack));
+                return newOriginal701CommonEnabled?CompleteOriginal701Common(s,p,selected,globals,apply):selected;
+            }
             if(due)return Stop(0xe09e6f,"Actual member30 dispatch reached e09e1c; original58b442 skill selection and command3 remain unsupported.",attack);
             var follow=sourceAuthority.NewReadActualTable5Member(ai,0xc0);
             if(follow is not{EncodedToken:0xe1,ThisAdjustment:0,EntryPc:0xe0b4d0})return Stop(0xe0965a,"Actual table5 follow memberC0 is unavailable.");

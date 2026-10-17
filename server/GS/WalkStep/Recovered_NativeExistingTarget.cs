@@ -160,7 +160,7 @@ public sealed partial class NewMobileRuntimeRegistry
                 // Only the separately enabled original-settings profile continues.
                 // The old private profile keeps its original unknown-input boundary.
                 if(originalSettings is null)return Stop(0xe092c7,"Original global126f88 timeout input remains unsupported; actual target resolver passed.",index,p.Actor.Uid,true);
-                return ContinueConfiguredExisting(s,p,index,member,globals,
+                return ContinueConfiguredExisting(s,p,index,member,globals,apply,
                     why=>Clear(why,index,p.Actor.Uid,true));
             }
         }

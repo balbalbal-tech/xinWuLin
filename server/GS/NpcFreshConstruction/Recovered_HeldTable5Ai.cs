@@ -99,6 +99,8 @@ public sealed partial class Recovered_NpcFreshConstruction
             { Pc:0xe0911e,NpcOffset:0xf24,Bits:1 } or { Pc:0xe0912c,NpcOffset:0xf5c,Bits:0 } or
             { Pc:0xe0977b,NpcOffset:0xf08,Bits:0 } or { Pc:0xe09789,NpcOffset:0xf04,Bits:0 } or
             { Pc:0xe09673,NpcOffset:0xf00,Bits:0 } or { Pc:0xe09681,NpcOffset:0xf24,Bits:1 } or { Pc:0xe0968f,NpcOffset:0xf5c,Bits:0 } or
+            { Pc:0xe09512,NpcOffset:0xf68,Bits:0 } or { Pc:0xe0952a,NpcOffset:0xf20 } or
+            { Pc:0xe0953e,NpcOffset:0xf1c } or { Pc:0xe09552,NpcOffset:0xf60 } or
             { Pc:0xe09a7f,NpcOffset:0xf20 } or { Pc:0xe09aa2,NpcOffset:0xf00,Bits:>0 } or { Pc:0xe09aac,NpcOffset:0xf24,Bits:0 } =>true,
             _=>false
         };

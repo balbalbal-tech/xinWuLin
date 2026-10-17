@@ -173,6 +173,8 @@ public sealed partial class FiniteWalkAuthority
                 var reached=new ReachedCommandBoundary(owner,heldRoot,invocation,state,frame,sourceFrame);
                 if(!reached.Matches(owner,heldRoot,invocation,state,frame))throw new InvalidOperationException("Invocation binding lost.");
                 Mark(0x5aaa6a,"ReachedCommand",-1,sourceFrame);
+                if(nativeTable5Pair?.NewOriginal701AwaitingConsumer(this)==true)
+                    return Finish(HeldPrefixDisposition.UnsupportedDispatchOrAction,0x5aaa6a,"Original AI common loop completed; actual command3 FIFO consumer is not yet restored.");
                 var preparation=Prepare(frame,null,reached);
                 var apply=preparation.Ticket is null?null:ApplyCore(preparation.Ticket);
                 var commandResult=new WalkFrameResult(preparation,apply);

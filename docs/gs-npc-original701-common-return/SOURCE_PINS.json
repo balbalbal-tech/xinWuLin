@@ -1,0 +1,118 @@
+{
+  "required_command10_final_manifest_sha256": "646bc0944eb0c79527d742287fafcacb4211aa369b2b2661f44b5e6ba4f5fa48",
+  "required_command10_published_commit": null,
+  "base_tree": "integration/active-ai-skill701-command",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "point": "0xe0a2c9",
+      "entry": "0xe09e1c",
+      "fde_end": "0xe0a2dd",
+      "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34"
+    },
+    {
+      "point": "0xe09505",
+      "entry": "0xe09052",
+      "fde_end": "0xe09b42",
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "point": "0x58b432",
+      "entry": "0x58b392",
+      "fde_end": "0x58b442",
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "point": "0x5aaa6a",
+      "entry": "0x5aa094",
+      "fde_end": "0x5aaec5",
+      "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b"
+    }
+  ],
+  "handler": "e0a2c9 writes localreturn1;e0a2d0 reads it;ret at e0a2dc",
+  "caller": {
+    "test": "e09505/e0950c nonzero result selects four writes",
+    "writes": [
+      {
+        "pc": "e09512",
+        "field": "F68",
+        "value": 0
+      },
+      {
+        "pc": "e0952a",
+        "field": "F20",
+        "read_pc": "e09523",
+        "input": "global1C"
+      },
+      {
+        "pc": "e0953e",
+        "field": "F1C",
+        "read_pc": "e09537",
+        "input": "global1C"
+      },
+      {
+        "pc": "e09552",
+        "field": "F60",
+        "read_pc": "e0954b",
+        "input": "global1C"
+      }
+    ],
+    "return_site": "e09b32 returns1"
+  },
+  "outer": {
+    "read": "58b427 same global frame context",
+    "timer_write": "58b432 EF8",
+    "command_boundary": "5aaa6a",
+    "new_boundary": "explicit unpublished same-queue command3 stop before walking-only dispatcher/consumer"
+  },
+  "ownership": "same actual source/target gates, UID/pool and pending command version; actual root bridge whitelist per source PC+offset; exception release-only preserves prefix",
+  "target_loss": "existing original UID resolver/clear remains prior to selection:EFC0/F000/F241/F5C0; no successful handler completion observed",
+  "execution_adapter": "three separate accepted source-frame reads, in addition to preceding producer two; no original independently advancing global clock or wall-clock equivalence claimed",
+  "command_consumption": false,
+  "damage": false,
+  "full_heartbeat_completed": false,
+  "live_scene_enabled": false,
+  "validation": {
+    "staged_input_count": 446,
+    "initial_staged_manifest_sha256": "fa00476b3443350a867f60d3281814f4dee3fc3f275bb691486522821bd649f2",
+    "pre_build_inputs_sha256": "5abd087c7315a74ac108e0465d81fb60336daad794722d6fa5c72467f36a12d0",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:19.52",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 19453,
+        "sha256": "ebeb5232e0c6a9ad63100f069c5cf78ba5f171757495ee4c8147ca03f90289ec"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 979,
+        "sha256": "ab4cbe3576ff303427780fca8808bc052f6b5e473e50970e953d01b12d31a1ea"
+      }
+    ]
+  }
+}
