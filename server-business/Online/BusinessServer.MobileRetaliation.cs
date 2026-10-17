@@ -32,7 +32,7 @@ public sealed partial class BusinessServer
             // One pending cause per actor, including other NPCs. No replacement,
             // no backfill of causes rejected while an earlier chase is pending.
             if(_mobileRetaliations.ContainsKey(scope.Character))return;
-            if(actual.Guid.Uid==28732){TryCaptureMobileCombatChase(peer,attacker,context);return;}
+            if(MobileCombatChaseTarget(actual.Guid.Uid)){TryCaptureMobileCombatChase(peer,attacker,context);return;}
         }
         _mobileRetaliations[scope.Character]=context;
     }
@@ -45,7 +45,7 @@ public sealed partial class BusinessServer
             if(context.ScheduledFrame>=_mobileRetaliationFrame)continue;
             if(context.Chase is not null&&!AdvanceMobileCombatChase(id,context))
             {if(_unpublishedRecoveryRequired)return;continue;}
-            _mobileRetaliations.Remove(id);
+            ReleaseMobileRetaliation(id,context);
             if(!_peers.TryGetValue(context.Lease.PeerId,out var peer)||!ReferenceEquals(peer,context.Lease.Peer)||peer.IsClosing||!peer.CombatRetaliationAccepted||
                 peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
                 !ReferenceEquals(scope,context.Scope)||!ReferenceEquals(lease,context.Lease)||MobilePracticeAdmission(peer,false) is not null)continue;

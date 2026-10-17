@@ -22,10 +22,13 @@ public sealed partial class BusinessServer
     // never resurrected after another NPC has committed a later CastSequence.
     private readonly Dictionary<uint,long> _mobileRetaliationObservedThrough=[];
     private bool MobileCombatChaseOwns(MobileOrdinaryMapEntry entry)=>
-        MobileCombatChaseEnabled&&_mobileRetaliations.Values.Any(c=>c.Chase is not null&&ReferenceEquals(c.AttackerCreation,entry.CreationIdentity));
-    private void StopMobileCombatChase(MobileRetaliationContext context)
+        MobileCombatChaseEnabled&&_mobileChaseNpcOwners.TryGetValue(entry.Subject.SourceNpcId,out var owner)&&
+        ReferenceEquals(owner.AttackerCreation,entry.CreationIdentity)&&_mobileRetaliations.TryGetValue(owner.Lease.Character,out var pending)&&ReferenceEquals(pending,owner);
+    private void StopMobileCombatChase(MobileRetaliationContext context,bool capturing=false)
     {
-        if(context.Chase is not {} chase||_mobileOrdinaryMaps?.Find(8,28732) is not {} entry||
+        if(context.Chase is not {} chase||!MobileCombatChaseTarget(context.AttackerUid)||
+            !capturing&&(!_mobileChaseNpcOwners.TryGetValue(context.AttackerUid,out var held)||!ReferenceEquals(held,context))||
+            _mobileOrdinaryMaps?.Find(8,context.AttackerUid) is not {} entry||
             !ReferenceEquals(entry.CreationIdentity,context.AttackerCreation))return;
         var snap=entry.Creature.Capture();var actual=entry.Creature.InspectRuntime();
         if(!snap.Live||snap.IsDead||snap.ResourceState.Hp<=0||!actual.Live||actual.IsDead||
@@ -34,8 +37,8 @@ public sealed partial class BusinessServer
             PublishMobileCombatWanderWalk(notice);
         // Density uses independent per-UID clocks. Update only this exact
         // creation's stop stamp; retain its RNG streams and all other NPC clocks.
-        if(!_mobileWanderClocks.TryGetValue(28732,out var clock))
-            _mobileWanderClocks[28732]=clock=new(28732);
+        if(!_mobileWanderClocks.TryGetValue(context.AttackerUid,out var clock))
+            _mobileWanderClocks[context.AttackerUid]=clock=new(context.AttackerUid);
         clock.Creation=entry.CreationIdentity;clock.Stamp=_mobileCore!.Frame;
         clock.LastDecision="chase_stop";
     }
@@ -46,15 +49,16 @@ public sealed partial class BusinessServer
         try{StopMobileCombatChase(context);}
         catch(Exception e) when(e is InvalidOperationException or InvalidDataException or OverflowException)
         {EnterMobileGlobalRecovery();throw;}
-        finally{_mobileRetaliations.Remove(id);}
+        finally{ReleaseMobileRetaliation(id,context);}
     }
     private bool TryCaptureMobileCombatChase(Peer peer,MobileOrdinaryMapEntry attacker,MobileRetaliationContext context)
     {
-        if(!peer.CombatChaseAccepted||attacker.Subject.SourceNpcId!=28732||attacker.Instance.MapId!=8||
+        uint uid=attacker.Subject.SourceNpcId;
+        if(!MobileCombatChasePeerAccepted(peer,uid)||context.AttackerUid!=uid||attacker.Instance.MapId!=8||
             peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||scope.Instance!=attacker.Instance||
             !ReferenceEquals(scope,context.Scope)||!ReferenceEquals(attacker.PlayerRegistry,scope.Registry)||
-            !scope.OrdinaryEntries.Contains(attacker)||!scope.Knows(28732,attacker.CreationIdentity)||
-            !attacker.Creature.PracticeWanderEnabled||MobileCombatChaseOwns(attacker)||
+            !scope.OrdinaryEntries.Contains(attacker)||!scope.Knows(uid,attacker.CreationIdentity)||
+            !attacker.Creature.PracticeWanderEnabled||_mobileChaseNpcOwners.ContainsKey(uid)||_mobileRetaliations.ContainsKey(context.Lease.Character)||
             !TryValidateMobilePlayerSender(context.Lease,out var sender)||!ReferenceEquals(sender,peer))
         {TraceMobileCombatChase("capture_scope_rejected");return false;}
         var npc=attacker.Creature.InspectRuntime();var player=scope.Registry.Inspect(runtime);
@@ -63,10 +67,11 @@ public sealed partial class BusinessServer
             !player.AttributeOwnerIsSelf||!player.SameFifoConstruction||player.Hp<=0)
         {TraceMobileCombatChase($"capture_runtime_rejected npcLive={npc.Live} npcDead={npc.IsDead} npcPool={npc.PoolResolvesSame} npcFifo={npc.SameFifo} npcAttr={npc.AttributeOwnerIsSelf} playerPublished={player.Published} playerRoot={player.RootPoolResolvesSame} playerPool={player.PlayerPoolResolvesSame} playerAttr={player.AttributeOwnerIsSelf} playerFifo={player.SameFifoConstruction} playerHp={player.Hp}");return false;}
         var captured=context with {Chase=new(npc.RootLifetime,player.RootLifetime,runtime,_time.GetTimestamp())};
-        try{StopMobileCombatChase(captured);} // stop the real idle-wander route before capture
+        try{StopMobileCombatChase(captured,capturing:true);} // stop the real idle-wander route before capture
         catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)
         {EnterMobileGlobalRecovery();throw;}
-        _mobileRetaliations.Add(scope.Character,captured);TraceMobileCombatChase($"captured actor={scope.Character} cast={context.CastSequence}");return true;
+        _mobileRetaliations.Add(scope.Character,captured);_mobileChaseNpcOwners.Add(uid,captured);
+        TraceMobileCombatChase($"captured npc={uid} actor={scope.Character} cast={context.CastSequence}");return true;
     }
     // false means still chasing or cancelled; true means an actual live stop has
     // committed and the existing whole-save 701 path may execute this tick.
@@ -78,13 +83,14 @@ public sealed partial class BusinessServer
             double elapsed=_time.GetElapsedTime(chase.Started,_time.GetTimestamp()).TotalSeconds;
             if(!MobileCombatChaseEnabled||!double.IsFinite(elapsed)||elapsed<0||elapsed>=20||
                 !_peers.TryGetValue(context.Lease.PeerId,out var peer)||!ReferenceEquals(peer,context.Lease.Peer)||peer.IsClosing||
-                !peer.CombatChaseAccepted||peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
+                !MobileCombatChasePeerAccepted(peer,context.AttackerUid)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
                 !ReferenceEquals(scope,context.Scope)||!ReferenceEquals(lease,context.Lease)||!ReferenceEquals(runtime,chase.Runtime)||
                 scope.Instance.MapId!=8||MobilePracticeAdmission(peer,false) is not null||
                 !TryValidateMobilePlayerSender(lease,out var sender)||!ReferenceEquals(sender,peer)||
-                _mobileOrdinaryMaps?.Find(8,28732) is not {} entry||entry.Instance!=scope.Instance||
+                !_mobileChaseNpcOwners.TryGetValue(context.AttackerUid,out var held)||!ReferenceEquals(held,context)||
+                _mobileOrdinaryMaps?.Find(8,context.AttackerUid) is not {} entry||entry.Instance!=scope.Instance||
                 !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||!ReferenceEquals(entry.CreationIdentity,context.AttackerCreation)||
-                entry.LoadedWorld is not {IsRetired:false}||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(28732,context.AttackerCreation))
+                entry.LoadedWorld is not {IsRetired:false}||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(context.AttackerUid,context.AttackerCreation))
             {TraceMobileCombatChase($"advance_scope_rejected elapsed={elapsed:R}");CancelMobileRetaliation(id,context);return false;}
             var npc=entry.Creature.InspectRuntime();var player=scope.Registry.Inspect(runtime);
             var snap=entry.Creature.Capture();var metric=scope.Registry.CaptureMetric(runtime);
@@ -140,19 +146,19 @@ public sealed partial class BusinessServer
             return false;
         }
     }
-    internal (OrdinaryNpcInspection Runtime,NewMobileMetricQueueInspection Queue) InspectMobileCombatChaseMotion()
+    internal (OrdinaryNpcInspection Runtime,NewMobileMetricQueueInspection Queue) InspectMobileCombatChaseMotion(uint uid=28732)
     {
         lock(_gate)
         {
-            var entry=_mobileOrdinaryMaps?.Find(8,28732)??throw new InvalidOperationException("chase_owner_missing");
+            var entry=_mobileOrdinaryMaps?.Find(8,uid)??throw new InvalidOperationException("chase_owner_missing");
             return (entry.Creature.InspectRuntime(),entry.Creature.InspectPracticeChaseQueue());
         }
     }
-    internal (int Pending,uint Character,long CastSequence,object? NpcRoot,object? PlayerRoot) InspectMobileCombatChase()
+    internal (int Pending,uint Character,long CastSequence,object? NpcRoot,object? PlayerRoot) InspectMobileCombatChase(uint uid=28732)
     {
         lock(_gate)
         {
-            var held=_mobileRetaliations.Where(x=>x.Value.Chase is not null).ToArray();
+            var held=_mobileRetaliations.Where(x=>x.Value.Chase is not null&&x.Value.AttackerUid==uid).ToArray();
             if(held.Length==0)return (0,0,0,null,null);
             var p=held.Single();return (held.Length,p.Key,p.Value.CastSequence,p.Value.Chase!.NpcRoot,p.Value.Chase.PlayerRoot);
         }

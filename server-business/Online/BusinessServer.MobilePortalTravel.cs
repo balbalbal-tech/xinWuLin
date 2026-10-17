@@ -87,6 +87,7 @@ public sealed partial class BusinessServer
         {
             if(!MobileAuthority(peer)||peer.Stop.IsCancellationRequested||!ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||scope.PlayerConnection is not{} lease||lease.Retired)
                 throw new InvalidOperationException("portal_scope_stale");
+            if(MobileCombatDensityChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatDensityChaseAccepted)throw new InvalidOperationException("mobile_density_chase_map_requires_capability");
             if(MobileCombatChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatChaseAccepted)throw new InvalidOperationException("mobile_chase_map_requires_capability");
             if(MobileCombatWanderEnabled&&pending.Portal.TargetMapId==8&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted||MobileCombatFieldWanderEnabled&&!peer.CombatFieldWanderAccepted))
             {SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("此练习地图需要开启游走能力，请更新并启用客户端选项。"));return;}
