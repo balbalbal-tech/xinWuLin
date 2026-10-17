@@ -6,6 +6,9 @@
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../server-business/ModernLua/LuaVm.cs" Link="NewExecutionAdapter/ExistingLuaVm.cs" />
+    <EmbeddedResource Include="../../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" LogicalName="OriginalSkillFunctions.gbk" />
+    <EmbeddedResource Include="Resources/npc701.gbk.base64" LogicalName="OriginalNpc701.base64" />
     <ProjectReference Include="../Configuration/Recovered.GsConfiguration.csproj" />
     <EmbeddedResource Include="../WalkStep/Resources/skills.gbk.base64" LogicalName="OriginalSkill701Table.base64" />
   </ItemGroup>

@@ -1,0 +1,209 @@
+{
+  "published_base": "af25b64e79680d40f6c6094a32c3c3765d1c8020",
+  "required_owner8_final_manifest_sha256": "b5aa7d4717d95cc0c7abf10eceefc28e1a013ac94c5af386f7394b255be56afc",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "source_functions": [
+    {
+      "entry": "0x6a6200",
+      "fde_end": "0x6a7145",
+      "sha256": "4fee61e3bbf0c879ad973a6105d5a10bc2f8412486f2697768c5121d9b0a9582"
+    },
+    {
+      "entry": "0x6a7396",
+      "fde_end": "0x6a7765",
+      "sha256": "f01847f55541940672672ef386e62ba21656eed784571c05f1813cd20e76ec11"
+    },
+    {
+      "entry": "0x69dbec",
+      "fde_end": "0x69e64c",
+      "sha256": "a1951e50a3e343bc4f2066146d05782a0d232f31523fa8ff46c4362c3f758f30"
+    },
+    {
+      "entry": "0x6b1366",
+      "fde_end": "0x6b1387",
+      "sha256": "af74a342d19db7d92315ea8af7e7dd6c36b1cebd5dc6a1fc75c819657a447625"
+    },
+    {
+      "entry": "0xf6794e",
+      "fde_end": "0xf6798d",
+      "sha256": "aa1897d9976554bc2c492e6d0006a16ab4b1e7935f8aea2af51a80d0fc6d6664"
+    },
+    {
+      "entry": "0xf6798e",
+      "fde_end": "0xf679c7",
+      "sha256": "79c1d40584787c2cbe3c4879f32c0bb5361f1018347905be54e2448e3fa8db50"
+    },
+    {
+      "entry": "0x4b9d40",
+      "fde_end": "0x4b9e23",
+      "sha256": "420b52e20844df1c782d0c7185b762a395c01ebeab5640c218f85e87751d060a"
+    },
+    {
+      "entry": "0x4b9e24",
+      "fde_end": "0x4b9e5f",
+      "sha256": "0762be96baf381a2fbeabdcc52808a4ac0c93016c64f3f69cc37fa503097f02c"
+    },
+    {
+      "entry": "0x4b9e60",
+      "fde_end": "0x4b9e89",
+      "sha256": "7574bb3360ba708da56628f34cb2a4b54a22d41ee2cc14842db3abec63fc5971"
+    }
+  ],
+  "query": {
+    "call_pc": "0x6a6d65",
+    "function": "GetSkillLevelData",
+    "format_va": "0x13b43fa",
+    "format": "sdd",
+    "return_count": 1,
+    "category_table_va": "0x13b4980",
+    "category_stride": 32,
+    "category_order": [
+      "SKILL_LEVEL_BASE_ATTRIB",
+      "SKILL_LEVEL_COST_ATTRIB",
+      "SKILL_LEVEL_MISSLE_ATTRIB",
+      "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "SKILL_MAGIC_STATE_ATTRIB",
+      "SKILL_MAGIC_IMME_ATTRIB"
+    ],
+    "loop_bound_pc": "0x6a6f6f",
+    "initial_index_pc": "0x6a6ceb",
+    "initial_index": 1,
+    "level": 2,
+    "terminator_constant_va": "0x13c0200",
+    "terminator_double": -1.0
+  },
+  "damage_names": {
+    "va": "0x13b5c60",
+    "stride": 32,
+    "sha256": "6a1d72d37507396150245c5091d00e260dffbea6030124fa0ed887514cdcfef2",
+    "names": [
+      "common_probability",
+      "damage_destroy_zhen",
+      "damage_direct_death",
+      "damage_pn_attack_add",
+      "damage_attack_enemy_def_add",
+      "damage_ignore_rebound_per",
+      "damage_knockdown",
+      "damage_knockback",
+      "damage_recovery_delay",
+      "damage_yin_life",
+      "damage_life",
+      "damage_life2",
+      "damage_life_monster",
+      "damage_life_player",
+      "damage_mana",
+      "damage_stamina",
+      "damage_absorb_life",
+      "damage_absorb_mana",
+      "damage_absorb_stamina",
+      "damage_weapon_perdure",
+      "damage_armor_perdure",
+      "damage_cause_i_wound_level",
+      "damage_cause_o_wound_level",
+      "damage_thieve_money",
+      "damage_thieve_skill",
+      "damage_thieve_item",
+      "damage_dispell_type",
+      "damage_dispell_num",
+      "damage_self_perdure_p",
+      "damage_reserved",
+      "damage_add_enmity_p",
+      "damage_draw_near",
+      "damage_interrupt_rate_add",
+      "damage_retrusive_rate_add",
+      "damage_change_position",
+      "damage_zhen",
+      "damage_go_near",
+      "damage_condition_attribute"
+    ]
+  },
+  "damage_writes": {
+    "count": "0x1d84+level*4",
+    "record": "0x1dd8+level*0x5a0+index*0x48",
+    "name_index_pc": "0x6a748c",
+    "damage_life_index": 10,
+    "count_increment_pc": "0x6a74c4",
+    "ten_factors_offset": "0x14",
+    "ten_factors_pc": "0x6a76e6",
+    "five_probabilities_offset": "0x0",
+    "five_probabilities_pc": "0x6a7745"
+  },
+  "scripts": [
+    {
+      "repository": "balbalbal-tech/gs",
+      "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/skill/普通攻击/npc普通攻击.lua",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+      "git_blob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+      "connector_utf8_normalization_reversed_and_hash_verified": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "git_blob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    }
+  ],
+  "new_adapter": {
+    "lua_version": "5.5.1",
+    "existing_native_library_sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+    "existing_native_source_sha256": "a6489c988fb988e649354e6e11437c1f731aa59f092d167d0814499f56c14b67",
+    "existing_managed_source_sha256": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827",
+    "native_rebuild": false,
+    "legacy_transport_is_not_gameplay": true,
+    "new_compatibility": [
+      "Include exact pinned function chunk",
+      "getn only admitted dense tables",
+      "floor via Lua5 floor divide and exact integer conversion"
+    ]
+  },
+  "next_source_stop": "0x6a712e",
+  "original_loader_returned": false,
+  "original_cache_restored": false,
+  "NPC_skill_installed": false,
+  "validation": {
+    "staged_input_count": 26,
+    "staged_manifest_sha256": "ad0ebf676e814c93d6674118293b2f32c59237cd0c26c2c7f560fecfc5145acf",
+    "pre_build_inputs_sha256": "f175a1b7d1c121d91206895c0a64ed14acb911b891d9407df6bfe2828eed1700",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:06.17",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "original_queries": 7,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 1160,
+        "sha256": "c434bb670ba1e97c830bb7bdea5f03bfe8b931f9b1f7c64d4d2332718e2bcc18"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 708,
+        "sha256": "a58a22eac829a79cc4a722437166289941561e813a7b40460317267b84f7878c"
+      }
+    ]
+  }
+}

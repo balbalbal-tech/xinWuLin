@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace Jianxia2.Server.GS.NativeSkill701;
 
-public enum NewSkill701LoadState { Fresh, UnsupportedOriginalLuaScriptLookup, Released }
+public enum NewSkill701LoadState { Fresh, UnsupportedOriginalLuaScriptLookup, Released, UnsupportedOriginalLevelNormalization, FailedModernLuaAdapter }
 public readonly record struct NewSkill701LoadStop(NewSkill701LoadState State, ulong NextSourcePc, bool OriginalLoaderReturned, bool ManagerCacheAdmitted);
 public readonly record struct NewSkill701OwnershipObservation(bool Held, int AllocationSize, ulong SourceVtableStart,
     ulong SourceVptrAddressPoint, int TreeColor, bool EmptyTreeRoot, bool LeftIsOwnSentinel, bool RightIsOwnSentinel,
@@ -11,7 +11,7 @@ public readonly record struct NewSkill701OwnershipObservation(bool Held, int All
 /// <summary>NEW exclusive managed owner of the actual recovered KSkill byte layout.
 /// Source vtables are identity metadata, never executable addresses. No global manager, NPC
 /// publication, native pointer, caller-supplied field, or stand-in skill projection is accepted.</summary>
-public sealed class NewOwnedOriginalSkill701 : IDisposable
+public sealed partial class NewOwnedOriginalSkill701 : IDisposable
 {
     public const int RecoveredAllocationSize = 0x18110; // 0x6c0594 before allocator / 0x69c01c ctor
     public const int RecoveredLevelStride = 0x160;
