@@ -203,6 +203,10 @@ public partial class GameUi
             BindCombatTestPanelClick(button, () =>
             {
                 if (!CombatTestPanelEpoch(panel, epoch) || token != _combatTestRowsEpoch || !row.IsVisibleInTree() || !button.IsVisibleInTree()) return;
+                // A new detail selection retires every prior level/slot callback,
+                // including when this study is unlearned or passive.
+                _combatTestChoiceEpoch++;
+                if (_combatTestChoice is {} previousChoice) previousChoice.Visible = false;
                 VisibleIn(page, "$Tips", true);
                 TextIn(page, "$SpellName", study.Name); panel.SetRichTextWithin(page, "$SpellDesc", study.Description.Replace("\\n", "\n"));
                 TextIn(page, "$SpellUseLevel", learned is null ? "未学习或服务器映射未对应" : learned.Level + "级");
