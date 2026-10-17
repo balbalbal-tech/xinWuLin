@@ -1,0 +1,32 @@
+{
+  "runtimeVersionInspected": "8.0.32",
+  "runtimeSource": [
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v8.0.32/src/libraries/System.Diagnostics.Process/src/System/Diagnostics/Process.Linux.cs",
+      "localContentSha256": "09ce4479dd96343fa11e3787e3f82a2263e84db8f27defb0cffb8ef8d43eeaef"
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v8.0.32/src/libraries/System.Diagnostics.Process/src/System/Diagnostics/Process.Windows.cs",
+      "localContentSha256": "e52ca58485f2fa22dc0df64191ec4a3141bf21abc98587b9293066198b3e4636"
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v8.0.32/src/libraries/System.Diagnostics.Process/src/System/Diagnostics/Process.Unix.cs",
+      "localContentSha256": "d1b61eda3cf64b47a0d72a372691c6f3daa85c110017945a0f9cb9833a8bf7d7"
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v8.0.32/src/libraries/System.Private.CoreLib/src/System/TimeSpan.cs",
+      "localContentSha256": "e509f88f82156bdad72e31f4d458b7378ad7b3197046df744e4d04a39ec7484d"
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v8.0.32/src/libraries/System.Private.CoreLib/src/System/DateTimeOffset.cs",
+      "localContentSha256": "06b4901b39007fae90a168199431cd95939b471f3998f36ef49cbb00400ee58e"
+    }
+  ],
+  "officialContracts": [
+    "https://pubs.opengroup.org/onlinepubs/9699919799/functions/clock.html",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.totalprocessortime",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread.sleep"
+  ],
+  "originalEvidence": "docs/gs-source-frame-clock/NATIVE_EVIDENCE.json",
+  "scope": "Windows/Linux source inspection, only current Linux platform read planned; no exact libc observation/resolution claim"
+}
