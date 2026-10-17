@@ -1,0 +1,604 @@
+{
+  "base_commit": "ac34cbac0411c012342719d9644fb15831621538",
+  "original_elf": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "original_elf_library_file_id": "libfile_d18bbfafbae48191b9e3d29bdfc563bc",
+  "original_elf_library_archive": "Jianxia-GS-Static-Unpacked-Recovery-20261014.zip",
+  "npcs_original": {
+    "repository_path": "server-business/Online/CombatTestMap/Resources/npcs.original.txt",
+    "bytes": 699994,
+    "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+  },
+  "function_pins": [
+    {
+      "entry": "0x5f6eec",
+      "fde_end_exclusive": "0x5f7db2",
+      "file_offset": "0x1f6eec",
+      "bytes": 3782,
+      "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+    },
+    {
+      "entry": "0x5ad3f6",
+      "fde_end_exclusive": "0x5ae3ed",
+      "file_offset": "0x1ad3f6",
+      "bytes": 4087,
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+    },
+    {
+      "entry": "0x554718",
+      "fde_end_exclusive": "0x555037",
+      "file_offset": "0x154718",
+      "bytes": 2335,
+      "sha256": "2f758399395c721827f83899172dcda083ec1571b4500eae9d7c1f26a62b82f4"
+    },
+    {
+      "entry": "0xdfcec0",
+      "fde_end_exclusive": "0xdfcfac",
+      "file_offset": "0x9fcec0",
+      "bytes": 236,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633"
+    },
+    {
+      "entry": "0xe08b78",
+      "fde_end_exclusive": "0xe08be8",
+      "file_offset": "0xa08b78",
+      "bytes": 112,
+      "sha256": "4ca3b8bc324fb3963a164c3df6b95750cdaa2b8011839130d2d2d6d6062c2c10"
+    },
+    {
+      "entry": "0xe09052",
+      "fde_end_exclusive": "0xe09b42",
+      "file_offset": "0xa09052",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "entry": "0xe0a656",
+      "fde_end_exclusive": "0xe0a6d9",
+      "file_offset": "0xa0a656",
+      "bytes": 131,
+      "sha256": "94285d9778879f1aacaac5341c81fe45a87652868e80154e74752aadbef62b88"
+    },
+    {
+      "entry": "0x641c32",
+      "fde_end_exclusive": "0x641c74",
+      "file_offset": "0x241c32",
+      "bytes": 66,
+      "sha256": "32d0fcebb29ca966dce79b9300db6300d1ebc937d3a908b67658778a35cb6126"
+    },
+    {
+      "entry": "0x641ab4",
+      "fde_end_exclusive": "0x641c31",
+      "file_offset": "0x241ab4",
+      "bytes": 381,
+      "sha256": "ad6d23a2791fda5aae086366975c3551574aa4bfcda431d488eda3269df857e1"
+    },
+    {
+      "entry": "0x6422fe",
+      "fde_end_exclusive": "0x64255e",
+      "file_offset": "0x2422fe",
+      "bytes": 608,
+      "sha256": "f499e669aed9b478c48df59328bf0ce7c27e4a140c442947810fcbcfeb86202d"
+    },
+    {
+      "entry": "0x5d0b00",
+      "fde_end_exclusive": "0x5d0b8c",
+      "file_offset": "0x1d0b00",
+      "bytes": 140,
+      "sha256": "016aefb7242795c93dcbdcd4ebf7afb5a9adc912ee0209c636a5ad479b8c647a"
+    },
+    {
+      "entry": "0x4b9eca",
+      "fde_end_exclusive": "0x4b9edb",
+      "file_offset": "0xb9eca",
+      "bytes": 17,
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "entry": "0x4b9eee",
+      "fde_end_exclusive": "0x4b9f07",
+      "file_offset": "0xb9eee",
+      "bytes": 25,
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "entry": "0x4d48bc",
+      "fde_end_exclusive": "0x4d48cd",
+      "file_offset": "0xd48bc",
+      "bytes": 17,
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1"
+    },
+    {
+      "entry": "0x4d48e2",
+      "fde_end_exclusive": "0x4d4906",
+      "file_offset": "0xd48e2",
+      "bytes": 36,
+      "sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca"
+    },
+    {
+      "entry": "0x4d4906",
+      "fde_end_exclusive": "0x4d492a",
+      "file_offset": "0xd4906",
+      "bytes": 36,
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "entry": "0x4d483a",
+      "fde_end_exclusive": "0x4d4854",
+      "file_offset": "0xd483a",
+      "bytes": 26,
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4"
+    },
+    {
+      "entry": "0x5d6ef0",
+      "fde_end_exclusive": "0x5d6f05",
+      "file_offset": "0x1d6ef0",
+      "bytes": 21,
+      "sha256": "a0ecb88150090f93cbc5ea319f90b197496ab3fc33e6b96b9f21630b1f22b2d7"
+    },
+    {
+      "entry": "0x58b392",
+      "fde_end_exclusive": "0x58b442",
+      "file_offset": "0x18b392",
+      "bytes": 176,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "entry": "0xe09e1c",
+      "fde_end_exclusive": "0xe0a2dd",
+      "file_offset": "0xa09e1c",
+      "bytes": 1217,
+      "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34"
+    }
+  ],
+  "table_ai_to_registry": [
+    {
+      "table_ai_value": 0,
+      "dispatch_pc": "0x5adfca",
+      "registry_id": null
+    },
+    {
+      "table_ai_value": 1,
+      "dispatch_pc": "0x5addbe",
+      "registry_id": 1
+    },
+    {
+      "table_ai_value": 2,
+      "dispatch_pc": "0x5addf6",
+      "registry_id": 5
+    },
+    {
+      "table_ai_value": 3,
+      "dispatch_pc": "0x5ade2e",
+      "registry_id": 6
+    },
+    {
+      "table_ai_value": 4,
+      "dispatch_pc": "0x5ade66",
+      "registry_id": 4
+    },
+    {
+      "table_ai_value": 5,
+      "dispatch_pc": "0x5ade9e",
+      "registry_id": 3
+    },
+    {
+      "table_ai_value": 6,
+      "dispatch_pc": "0x5aded6",
+      "registry_id": 7
+    },
+    {
+      "table_ai_value": 7,
+      "dispatch_pc": "0x5adf19",
+      "registry_id": 10
+    },
+    {
+      "table_ai_value": 8,
+      "dispatch_pc": "0x5adf51",
+      "registry_id": 22
+    }
+  ],
+  "strategy": {
+    "table_ai": 5,
+    "registry_id": 3,
+    "class": "KActiveAttack2AI",
+    "constructor_pc": "0xdfcec0",
+    "vtable_va": "0x1c25ac0",
+    "vptr_va": "0x1c25ad0",
+    "virtual_10": "0xe09052",
+    "proactive_member_offset": "0x50",
+    "proactive_member_token": "0x79",
+    "member_adjustor": 0,
+    "proactive_virtual_offset": "0x78",
+    "proactive_entry": "0xe0a656",
+    "vtable_bytes_0_to_0x108_sha256": "1216852d9567074810582c682cdfb41ea2a12646fb46e8abef34eb0a840ccdb0"
+  },
+  "field_provenance": {
+    "vision": "1-based npcs column23 -> template+7a (signed short) -> NPC+f10",
+    "ai_type": "1-based column24 -> template+7c -> template dispatch switch",
+    "ai_interval": "1-based column25 -> template+7e (signed short) -> NPC+f14; NOT +f18",
+    "embedded_ef8": "NPC+ef8+a8 == NPC+fa0 AI pointer; +b8 == NPC+fb0 owner pointer"
+  },
+  "critical_branches": {
+    "region_order": "641ab4: current region then eight neighbor slots at region+128; negative index skipped",
+    "filter": "6422fe: nonnull pool; UID!=0; relation&8; mode0 predicate5d0b00; actions!=5/6; attrc2&1==0",
+    "relation": "source kind13 calls4c8f0a; other kinds call4c8dc8; results must be supplied known observations",
+    "distance": "6424ce..64250b int32-wrapped Manhattan; signed strict distance<vision AND distance<best; best initialized65535 for EACH region",
+    "post_nearest": "e0a6a0..e0a6cc selected target flags1448&80000 returnszero WITHOUT alternate candidate",
+    "acquisition_postfilter": "e099cf..e09a6b: resolved pointer nonnull; native4ca0a4 result<vision; flags138&200 OR signed source d6>target attrc0 OR signed source d6>signed target d6",
+    "heartbeat": "58b392 uint32(frame-stamp)>uint32(period); original AI virtual at58b41b remains unsupported by candidate",
+    "writes_unimplemented": "e09a7f f20=frame; e09a95 efc=UID; e09aa2 f00=index; e09aac f24=0"
+  },
+  "humanoid_table_candidates": [
+    {
+      "physical_row_one_based": 47,
+      "name": "地痞",
+      "table_ai": 5,
+      "registry_id": 3,
+      "line_gbk_sha256": "df1dacfa02b937e6201a1af3f3b84f3c1917ea511c8a184031395f2f7228dfb1",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "地痞"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "地痞"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "5"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "9"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "2"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "100"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "20"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "0"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "1000"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "5"
+        }
+      }
+    },
+    {
+      "physical_row_one_based": 48,
+      "name": "无赖",
+      "table_ai": 4,
+      "registry_id": 4,
+      "line_gbk_sha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "无赖"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "无赖"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "4"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "36"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "2"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "100"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "9"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "0"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "144"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "8"
+        }
+      }
+    },
+    {
+      "physical_row_one_based": 49,
+      "name": "混混",
+      "table_ai": 5,
+      "registry_id": 3,
+      "line_gbk_sha256": "f335135c71f990edd5245175b01ea32e09d2c2a9eb0d9f9b6c56b0a48d83d3bd",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "混混"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "混混"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "5"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "9"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "2"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "100"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "20"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "0"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "1000"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "5"
+        }
+      }
+    },
+    {
+      "physical_row_one_based": 107,
+      "name": "恶霸",
+      "table_ai": 5,
+      "registry_id": 3,
+      "line_gbk_sha256": "e74f6451135040dd13e642bc7dfdc40296f828d719a7573760af3249e7f9da1c",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "恶霸"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "恶霸"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "5"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "9"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "2"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "100"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "20"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "0"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "1000"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "5"
+        }
+      }
+    },
+    {
+      "physical_row_one_based": 1474,
+      "name": "回风寨精英",
+      "table_ai": 1,
+      "registry_id": 1,
+      "line_gbk_sha256": "01b2d8fdf002269c41828af75307937ff7598c795ed0c81f9eb100aba85f4f00",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "回风寨精英"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "回风寨精英"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "1"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "18"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "1"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "90"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "1"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "1"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "150000"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "12"
+        }
+      }
+    },
+    {
+      "physical_row_one_based": 1476,
+      "name": "马厩守卫",
+      "table_ai": 1,
+      "registry_id": 1,
+      "line_gbk_sha256": "99efd5dd06c4d3aedd33b4d4c9aa763fb7752466b2afe355573e4813a428af9b",
+      "selected_columns": {
+        "1": {
+          "header": "模板名字",
+          "raw": "马厩守卫"
+        },
+        "2": {
+          "header": "Npc类型",
+          "raw": "0"
+        },
+        "11": {
+          "header": "NpcResType",
+          "raw": "马厩守卫"
+        },
+        "23": {
+          "header": "视野",
+          "raw": "300"
+        },
+        "24": {
+          "header": "AI类型",
+          "raw": "1"
+        },
+        "25": {
+          "header": "AI处理时间间隔(游戏祯数)",
+          "raw": "18"
+        },
+        "26": {
+          "header": "技能1编号",
+          "raw": "701"
+        },
+        "27": {
+          "header": "技能1等级",
+          "raw": "1"
+        },
+        "28": {
+          "header": "技能1几率",
+          "raw": "90"
+        },
+        "40": {
+          "header": "等级",
+          "raw": "1"
+        },
+        "44": {
+          "header": "是否boss",
+          "raw": "1"
+        },
+        "5": {
+          "header": "生命",
+          "raw": "300000"
+        },
+        "6": {
+          "header": "移动速度",
+          "raw": "18"
+        }
+      }
+    }
+  ],
+  "research_correction": "Initial registry1/3 observation did not imply npcs table1/3. Template loader proves table1->registry1, table2->registry5, table3->registry6, table4->registry4, table5->registry3. Table3 candidates are not labelled ActiveAttack2.",
+  "scope": "Static original-byte analysis plus separately logged reconstructed pure-fixture validation. No original ELF execution; no live AI hookup, EF8 owner installation, command3, or game integration test."
+}
