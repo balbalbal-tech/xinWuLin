@@ -142,7 +142,7 @@ public sealed partial class NewMobileRuntimeRegistry
             node.Recovered_UnlinkAt4f2344();authority.NewChangeSourceNodeCount(false);SyncLinks();
         }
         public FiniteHeartbeatResult Continue(AcceptedCoreFrame frame)
-        {lock(registry.gate){Live(false);return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
+        {lock(registry.gate){Live(false);if(newOriginalSkillInstallFaulted)throw new InvalidOperationException("Original skill installation failed; pair is release-only.");return source.Continue(frame)??throw new InvalidOperationException("Missing actual source heartbeat.");}}
         internal AiCommonPrefixResult ContinueProactive(FiniteWalkAuthority caller,AiResolvedMember member,AiCommonPrefixGlobals globals,Action<IReadOnlyList<AiCommonFieldWrite>> apply)
         {
             Live(false);
@@ -243,7 +243,8 @@ public sealed partial class NewMobileRuntimeRegistry
                     if(!playerRetired)Remove(playerRoot,playerNode,playerAuthority);Remove(sourceRoot,sourceNode,sourceAuthority);
                     release=new(true,playerNode.ManagedOwner is null&&sourceNode.ManagedOwner is null,chain.ManagedCount,false,false);
                 }
-                source.Dispose();registry.Dispose();pool.Dispose();ai.ReleaseSlot3At5546B6();disposed=true;
+                source.Dispose();registry.Dispose();pool.Dispose();ai.ReleaseSlot3At5546B6();
+                newOriginalSkillCache?.Dispose();disposed=true;
                 release=release with{PoolEmpty=!registry.playerPoolState!.AvatarNpcs.HasReservations,Released=true};
             }
         }

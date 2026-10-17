@@ -34,7 +34,7 @@ public sealed class Recovered_Npc14d8Vector
 /// <summary>Fresh 6b2a58 local state with explicitly NEW owned managed allocation.
 /// Bounded prefix 0x328 is not native sizeof. Native allocator/hooks, arbitrary reuse/reset,
 /// original destruction, whole NPC construction and pool readiness are not implemented.</summary>
-public sealed class Recovered_NpcChild14d8 : IDisposable
+public sealed partial class Recovered_NpcChild14d8 : IDisposable
 {
     public const int RepresentedExtent=0x328;
     public const int BackingEntryCount=64;
@@ -50,13 +50,14 @@ public sealed class Recovered_NpcChild14d8 : IDisposable
     private int attempted,completed;
     private long cumulative,peak;
     private Recovered_Npc14d8Vector vector=null!;
+    /// <summary>Historical constructor header only; installed map state is exposed separately.</summary>
     public Recovered_FreshTreeHeader HeaderAt248 { get { EnsureLive(); return trees[0]; } }
     public Recovered_FreshTreeHeader HeaderAt278 { get { EnsureLive(); return trees[1]; } }
     public Recovered_FreshTreeHeader HeaderAt2a8 { get { EnsureLive(); return trees[2]; } }
     public Recovered_FreshTreeHeader HeaderAt2e0 { get { EnsureLive(); return trees[3]; } }
     public Recovered_Npc14d8Vector VectorAt310 { get { EnsureLive(); return vector; } }
     public int SourceCapacityAt240 { get { EnsureLive(); return BackingEntryCount; } }
-    public int SourceCountAt244 { get { EnsureLive(); return 0; } }
+    public int SourceCountAt244 { get { EnsureLive(); return newCommittedIndexCount; } }
     public bool SourceInitializerBoolForSuccessfulLocalPath => true;
     public bool NativeAllocatorOrHooksExecuted => false;
     public bool WholeNpcReady => false;
@@ -183,7 +184,7 @@ public sealed class Recovered_NpcChild14d8 : IDisposable
     /// <summary>NEW managed owned release only. Original outer destructor is not claimed.</summary>
     public void Dispose()
     {
-        EnsureLive();Array.Clear(backing!);backing=null;disposed=true;
+        EnsureLive();NewReleaseOwnedSkillMap();Array.Clear(backing!);backing=null;disposed=true;
         disposalEvents.Add("NEW owned backing release: 512 logical bytes");
     }
 }

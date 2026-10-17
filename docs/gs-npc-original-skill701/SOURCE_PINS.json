@@ -1,0 +1,211 @@
+{
+  "required_cache9_final_manifest_sha256": "8d4a8f911b2c28fa546e81515298a263cbbf0d7ef06acadabbe5ffc5387f92d1",
+  "published_base": "af25b64e79680d40f6c6094a32c3c3765d1c8020",
+  "cache9_published_commit": null,
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "source_functions": [
+    {
+      "entry": "0x5f6eec",
+      "fde_end": "0x5f7db2",
+      "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+    },
+    {
+      "entry": "0x5ad3f6",
+      "fde_end": "0x5ae3ed",
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+    },
+    {
+      "entry": "0x6b2e4c",
+      "fde_end": "0x6b385d",
+      "sha256": "1a2f2c82af49d45354f574118cced08b843553b64bc1d6779c0378f7a423a9de"
+    },
+    {
+      "entry": "0x6b57ee",
+      "fde_end": "0x6b5917",
+      "sha256": "55de78834e68ddec73291434b7575301bbf5964a7bdf2eaafaca85e96eedb191"
+    },
+    {
+      "entry": "0x6c3fbc",
+      "fde_end": "0x6c40c3",
+      "sha256": "97b7d569e2e792a37adac61324200cdaef902f17a66421c66ade25d9ee041a64"
+    },
+    {
+      "entry": "0x5d816b",
+      "fde_end": "0x5d8193",
+      "sha256": "43d0367bf168ddf2e5ba2f4d2a9364cbc7264dcacf1a866d10e69e04e164671a"
+    },
+    {
+      "entry": "0x5ffb94",
+      "fde_end": "0x5ffbe0",
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29"
+    },
+    {
+      "entry": "0x4b9eee",
+      "fde_end": "0x4b9f07",
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "entry": "0xf61386",
+      "fde_end": "0xf613ea",
+      "sha256": "5dc114f1de2436e64105c93006af716b52ccc8060ae07ffc6144a9a7f5320e3e"
+    },
+    {
+      "entry": "0xf611be",
+      "fde_end": "0xf612f1",
+      "sha256": "cecb69e3a1fbc0ed6ce5b20679cd3bb330c7e57da0a8acbd8d19a1e23624ddf7"
+    },
+    {
+      "entry": "0x4f3770",
+      "fde_end": "0x4f3857",
+      "sha256": "12de4ed838ea53b4453ac5bc6bed2d7d4536ed5bba3e79c9512bf2eb999e6185"
+    },
+    {
+      "entry": "0x4fc4f6",
+      "fde_end": "0x4fc5d9",
+      "sha256": "7b4345eae00a0309757bafa56fceeaab0a2b730f06e24db951d27678b64479ee"
+    },
+    {
+      "entry": "0x6b2c46",
+      "fde_end": "0x6b2d75",
+      "sha256": "b6a4eeb5a724917919dc6907671a676d804bdefa6171ac1e363c63bf3b1588fe"
+    }
+  ],
+  "template": {
+    "original_resource": "server/GS/NpcFreshConstruction/Resources/Table5HumanRows.json",
+    "sha256": "190f5e913f10beb6ac19db6564c27d4f1fc4c48d17f4e84aff9906332cbe8b9c",
+    "loop": "5f76a8..5f77c9 i=0..3",
+    "columns": [
+      "26+3*i",
+      "27+3*i",
+      "28+3*i"
+    ],
+    "defaults": 0,
+    "read_calls": [
+      "5f76f3",
+      "5f774d",
+      "5f77a7"
+    ],
+    "narrow_stores": [
+      "5f7706 short ID",
+      "5f7760 short level",
+      "5f77b5 byte weight"
+    ],
+    "apply_loop": "5adbec..5add4b i=0..3",
+    "call": "5adcbb child14d8,id,level,flag1,flag0",
+    "nonempty_stores": [
+      "5adce6 F2C+4i",
+      "5add11 F3C+4i",
+      "5add3a F4C+4i"
+    ],
+    "empty_stores": [
+      "5adc38 F2C+4i=0",
+      "5adc51 F3C+4i=0",
+      "5adc6a F4C+4i=0"
+    ]
+  },
+  "install": {
+    "cache_call": "6b2ea7 ->6c0140",
+    "header_selectors": [
+      "selector4 Type at+18",
+      "selector2 Route at+10"
+    ],
+    "map_default": "6b340c ->4f3770",
+    "peek": "6b3470 ->f61386(false)",
+    "stores": [
+      "6b34a2 child34+8slot ID",
+      "6b34c2 child38+8slot base byte",
+      "6b34e1 child3b+8slot flag byte"
+    ],
+    "commit": "6b34fe ->f611be: f6121f increments count, f6122c fresh equality exits without swap",
+    "map_assign": "6b351e ->4f3770;6b3529 value=slot",
+    "update": "6b353d ->6b57ee",
+    "pool_relookups": [
+      "6b5856",
+      "6b355e"
+    ],
+    "null_player": "5ffb94 ->4b9eee tests actual root138 &200; false =>null at5ffbd9, not kind inference",
+    "effective": [
+      "6b589e modifier0",
+      "6c3fe4 null-player max=-1",
+      "6b58f1 ->5d816b signed min(-1,base+0)",
+      "6b590e stores low byte ff"
+    ],
+    "source_return": "type0 skips6a2804, null-player skips notification;6b3819 returns1"
+  },
+  "container": {
+    "external_original_boundary": "4fc5a2 calls PLT44c058 _Rb_tree_insert_and_rebalance",
+    "count_store": "4fc5b7 map+28",
+    "new_adapter": "private owned SortedDictionary<int,entry>, signed comparison; root current typed references are same private entry identity, not native RB nodes",
+    "unsupported": [
+      "native rebalance/node allocator",
+      "native iterator traversal",
+      "existing update6b395a",
+      "arbitrary index swap/reuse",
+      "individual erase"
+    ]
+  },
+  "release": {
+    "map_call": "6b2d2e ->4f33a6",
+    "backing_call": "6b2d67 ->4a27d8",
+    "new_pair_order": "source-region unlink, actual root release with owned map before index backing, then cache release; borrowed KSkill invalid"
+  },
+  "still_stopped_at": "e09e6f before58b442",
+  "live_scene_enabled": false,
+  "command3": false,
+  "validation": {
+    "staged_input_count": 441,
+    "initial_staged_manifest_sha256": "96a0b7cb3482708ecfb7eed81f246c5b024a11eb2cb6311052d9f73616c52ff9",
+    "pre_build_inputs_sha256": "b4638482382a978e5cb4b83bd47eb1467827482279ce8e669d1d29ef7e74a3d1",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:20.59",
+      "attempts": 2,
+      "first_exit": 1,
+      "first_failure": "staging omitted existing runtime/MobileMetric and runtime/MobileWorldRegions projects:2 warnings/133 cascading missing-type errors",
+      "staging_source_files_added": 8
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 131766,
+        "sha256": "9df371520a2b72dc78fe4607990abd1f2e5be1f5c4819aa1130cd1d261c3ba40"
+      },
+      {
+        "path": "validation/build-second.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-second.log",
+        "bytes": 12045,
+        "sha256": "9990d6b5b71dc14742adfaab24e40013edb60de5a6cc9689d9a65a1421aada2e"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 954,
+        "sha256": "9db6f9856b9421daa668f0fb7d7b0ed43d0ffda0d3390094ae80ef7d908b0102"
+      }
+    ]
+  }
+}

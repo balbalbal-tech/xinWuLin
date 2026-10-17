@@ -3,14 +3,18 @@ using System.Text;
 using System.Text.Json;
 namespace Jianxia2.Server.GS.Actors;
 
+public readonly record struct OriginalTable5SkillSlot(short SkillId,short Level,sbyte Weight);
+
 public enum OriginalTable5Human { Dipi=47,Hunhun=49,Eba=107 }
 
 /// <summary>NEW bounded capability produced only from three pinned original GBK rows.
 /// It is not a client model, a mobile template ID or a completed native NPC template.</summary>
 public sealed class NewSourceTable5TemplateCapability
 {
-    private NewSourceTable5TemplateCapability(int row,string name,uint key,int regen,int searchD6,string rowSha)
-    { PhysicalRow=row;OriginalName=name;OriginalTemplateKey1380=key;HpRecoveryFlag14D0=regen;OriginalSearchD6=checked((short)searchD6);OriginalGbkRowSha256=rowSha; }
+    private NewSourceTable5TemplateCapability(int row,string name,uint key,int regen,int searchD6,string rowSha,OriginalTable5SkillSlot[] skills)
+    { PhysicalRow=row;OriginalName=name;OriginalTemplateKey1380=key;HpRecoveryFlag14D0=regen;OriginalSearchD6=checked((short)searchD6);OriginalGbkRowSha256=rowSha; originalSkills=skills; }
+    private readonly OriginalTable5SkillSlot[] originalSkills;
+    public OriginalTable5SkillSlot[] CopyOriginalSkillSlots()=>(OriginalTable5SkillSlot[])originalSkills.Clone();
     public int PhysicalRow { get; }
     public string OriginalName { get; }
     public uint OriginalTemplateKey1380 { get; }
@@ -58,7 +62,11 @@ public sealed class NewSourceTable5TemplateCapability
                 throw new InvalidOperationException("Original finite table5 fields differ.");
             uint key=HashNameAt4B306A(fields[0]);
             if(key!=expected.Key)throw new InvalidOperationException("Original computed template hash differs.");
-            result.Add(row.PhysicalRow,new(row.PhysicalRow,expected.Name,key,Integer(46,1),Integer(40),hash));
+            //5f76f3/5f774d/5f77a7: four triples, default0, then source short/byte stores.
+            var skills=Enumerable.Range(0,4).Select(i=>new OriginalTable5SkillSlot(unchecked((short)Integer(26+3*i)),unchecked((short)Integer(27+3*i)),unchecked((sbyte)Integer(28+3*i)))).ToArray();
+            if(skills[0]!=new OriginalTable5SkillSlot(701,2,100)||skills.Skip(1).Any(x=>x!=default))
+                throw new InvalidOperationException("Pinned finite template skill domain differs.");
+            result.Add(row.PhysicalRow,new(row.PhysicalRow,expected.Name,key,Integer(46,1),Integer(40),hash,skills));
         }
         return result;
     }

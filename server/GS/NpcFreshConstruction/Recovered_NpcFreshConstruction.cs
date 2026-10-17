@@ -206,7 +206,9 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     }
     private void NewReleaseOwnedResources()
     {
-        if(child14d8 is not null){child14d8.Dispose();child14d8=null;cleanup.Add("NEW release 14d8 backing");}
+        if(child14d8 is not null){child14d8.Dispose();
+            foreach(var e in child14d8.Recovered_CopyNewDisposalEvents().Where(e=>e=="NEW owned skill map release before index backing"))cleanup.Add(e);
+            child14d8=null;cleanup.Add("NEW release 14d8 backing");}
         if(ef8 is not null){ef8.Dispose();ef8=null;cleanup.Add("NEW release held EF8 owned regions");}
         accounting=accounting with{LiveLogicalBytes=0};disposed=true;
     }
