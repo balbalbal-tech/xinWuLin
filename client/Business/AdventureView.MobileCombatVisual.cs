@@ -107,7 +107,7 @@ internal partial class AdventureView
                 _mobileCombatCastTarget = receipt.Target; _mobileCombatCastTargetCreation = receipt.TargetCreation;
                 _player.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(direction.X, direction.Z)));
                 if (wenshu) _mobileCombatWenshuVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
-                else if (fuhu) _mobileCombatFuhuVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
+                else if (fuhu) _mobileCombatFuhuVisual.PlayConfirmedChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target, scope, receipt);
                 else if (second) _mobileCombatJiayeVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else _mobileCombatVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
             }

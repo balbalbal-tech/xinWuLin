@@ -1,4 +1,6 @@
 using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Fuhu;
@@ -37,8 +39,28 @@ public partial class FuhuUnityVisuals : Node
         _seen.Add((cast, sequence, phase)); return true;
     }
     public bool PlayChant(SkillVisualFence fence, long cast, long sequence, ActorView caster, ActorView target)
+        => PlayChantCore(fence, cast, sequence, caster, target, allowConfirmedCorpse: false);
+
+    // An already-admitted actual195 belongs to this exact creation. Pump may have
+    // projected its later171 before the ordered visual receipts are consumed.
+    // Original SpellExhibitionMgr.PlayAnim owns the caster, not the target's life.
+    // The AdventureView caller still owns connection/binding and monotonic receipt
+    // admission; this narrow path repeats current scope/creation and cast proof.
+    internal bool PlayConfirmedChant(SkillVisualFence fence, long cast, long sequence,
+        ActorView caster, ActorView target, New_OrdinaryRenderScope scope, MobileCombatPracticeEvent receipt)
     {
-        if (!Valid(target) || target.Dead || !Admit(fence, cast, sequence, caster, "Chant") || caster.Dead) return false;
+        if (!MobileFuhuConfirmedCastAdmission.IsCurrent(scope, receipt, fence.CharacterId,
+                fence.LifecycleRevision, cast, sequence, casterDead: !Valid(caster) || caster.Dead) ||
+            !Valid(target) || caster.EntityId != receipt.CasterGuid.Uid ||
+            target.EntityId != receipt.Target.Guid.Uid || target.ModelPath != HumanoidImpactTargets.Model)
+            return Reject("confirmed_cast_owner_unavailable");
+        return PlayChantCore(fence, cast, sequence, caster, target, allowConfirmedCorpse: true);
+    }
+    private bool PlayChantCore(SkillVisualFence fence, long cast, long sequence, ActorView caster,
+        ActorView target, bool allowConfirmedCorpse)
+    {
+        if (!Valid(target) || target.Dead && !allowConfirmedCorpse ||
+            !Admit(fence, cast, sequence, caster, "Chant") || caster.Dead) return false;
         FuhuSourceAnimation? animation = null;
         try
         {
