@@ -1,0 +1,146 @@
+{
+  "source": "original SO2GameSvrD unpacked ELF; statically inspected only",
+  "elfBytes": 26589960,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "outer_breathe",
+      "start": "0x45318a",
+      "endExclusive": "0x4536df",
+      "bytes": 1365,
+      "sha256": "80d422c4f6f37badc14763bf9a381bd4b261dd86508582d3c884e0879627cd95"
+    },
+    {
+      "name": "main_loop",
+      "start": "0x453868",
+      "endExclusive": "0x453f28",
+      "bytes": 1728,
+      "sha256": "634ac7c933362cc2a085eaca5e67ae67dd9ee8785295e246d88af6095c825c21"
+    },
+    {
+      "name": "send_callback",
+      "start": "0x485df4",
+      "endExclusive": "0x485e1e",
+      "bytes": 42,
+      "sha256": "73ae77579e2a67801bf3b558d33465621186d14c93a65865cd0bdbc38c7274c5"
+    },
+    {
+      "name": "flush_wrapper",
+      "start": "0x48643c",
+      "endExclusive": "0x48645e",
+      "bytes": 34,
+      "sha256": "676b9b50983d7a892f58e7e6915e8d8c54406b2de7023e461171e21e184562ba"
+    },
+    {
+      "name": "append_recipient",
+      "start": "0x49b88e",
+      "endExclusive": "0x49b95e",
+      "bytes": 208,
+      "sha256": "5a64609042ba31ac5bd76ef17bb53b0d235267dda26f6dc039b476c56df0797e"
+    },
+    {
+      "name": "drain_recipient_or_all",
+      "start": "0x49b95e",
+      "endExclusive": "0x49bab5",
+      "bytes": 343,
+      "sha256": "75746dc42f532c88c596bb5289c84d6a8bff3a88e68c5c86bcc384b8aaf93f7b"
+    },
+    {
+      "name": "append_buffer",
+      "start": "0x4a6906",
+      "endExclusive": "0x4a6c74",
+      "bytes": 878,
+      "sha256": "50cdb811db20d4b7cb5b7fa2d81a1bd845700a14b654fe545cab6df556057149"
+    },
+    {
+      "name": "drain_buffer",
+      "start": "0x4a6c74",
+      "endExclusive": "0x4a6d4d",
+      "bytes": 217,
+      "sha256": "cd6ed6e666efe49333c8314d8f0e70f55cc042de15aaf75e3454f78b68ea5aee"
+    },
+    {
+      "name": "clear_buffer",
+      "start": "0x4a6d4e",
+      "endExclusive": "0x4a6db9",
+      "bytes": 107,
+      "sha256": "0868baab0e459859188526286eef1cc59c6afe45e63c57626705017399d583c3"
+    },
+    {
+      "name": "region_broadcast",
+      "start": "0x64844a",
+      "endExclusive": "0x64863a",
+      "bytes": 496,
+      "sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038"
+    },
+    {
+      "name": "command_producer",
+      "start": "0x64935a",
+      "endExclusive": "0x6494af",
+      "bytes": 341,
+      "sha256": "746a93c6d9b0abec0ef7729b2f4ebb0c03bf0a6e90db5b41259b0a91c1932bbf"
+    },
+    {
+      "name": "shell_dispatch",
+      "start": "0x676a16",
+      "endExclusive": "0x67b1b2",
+      "bytes": 18332,
+      "sha256": "26a5aacbbb33b66c39562258178aaa4c6bddfc416c84c461fae38c703b8a214d"
+    },
+    {
+      "name": "initialize_callback",
+      "start": "0x67b1c8",
+      "endExclusive": "0x67b2b0",
+      "bytes": 232,
+      "sha256": "b90d33017145260249d16b2028ae9db5b33aa7ff7136a9489f1eb673afa141b9"
+    },
+    {
+      "name": "region_receivers",
+      "start": "0x6d1478",
+      "endExclusive": "0x6d16a4",
+      "bytes": 556,
+      "sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5"
+    },
+    {
+      "name": "socket_send_boundary",
+      "start": "0x4aa6cc",
+      "endExclusive": "0x4aab83",
+      "bytes": 1207,
+      "sha256": "b62603b2bc30b59c5f88d9c0dd3788d46c10deb921e9713650dd78746ac78349"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "callback_assignment",
+      "start": "0x452e83",
+      "endExclusive": "0x452ea8",
+      "hex": "b91e5e4800baf45d4800488b8538dbffff488b8080000000be010000004889c7e86e3b2200"
+    },
+    {
+      "name": "main_opportunity",
+      "start": "0x453e10",
+      "endExclusive": "0x453e30",
+      "hex": "488b8528ffffff8b401083e00184c0740fbeffffffffbf0058f601e80c260300"
+    },
+    {
+      "name": "outer_opportunity_and_toggle",
+      "start": "0x45324f",
+      "endExclusive": "0x453279",
+      "hex": "0fb6055298b00184c0740fbeffffffffbf0058f601e8d33103000fb6053898b00183f00188052f98b001"
+    },
+    {
+      "name": "buffer_socket_exact_one",
+      "start": "0x4a6d21",
+      "endExclusive": "0x4a6d2c",
+      "hex": "ffd08945fc837dfc01751c"
+    },
+    {
+      "name": "exact_fill_branch",
+      "start": "0x4a6a49",
+      "endExclusive": "0x4a6a68",
+      "hex": "488b45c8488b50208b45bc4801c2488b45c8488b40284839c20f86eb000000"
+    }
+  ],
+  "globalOuterToggle": "0x1f5caa8 in original .bss, initial zero",
+  "socketBoundary": "vtable KG_AsyncSocketStream address point0x1c20790 +0x28 resolves0x4aa6cc; external return only, no delivery claim"
+}
