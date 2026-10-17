@@ -39,6 +39,8 @@ internal sealed record StoredMobileMetric
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobilePracticeSkill? PracticeSkill { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileBasicAttack? BasicAttack { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<MobileRetaliationReceipt>? Retaliations { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobilePlayerDeath? PlayerDeath { get; init; }
@@ -100,6 +102,7 @@ internal static class MobileMetricStorePolicy
     {
         if(s.MobileMetricRecords is null)throw new InvalidDataException("metric_records_missing");
         MobilePracticeSkillPolicy.Validate(s);
+        MobileBasicAttackPolicy.Validate(s);
         MobileRetaliationPolicy.Validate(s);
         MobilePlayerDeathPolicy.Validate(s);
         MobileMedicinePolicy.Validate(s);

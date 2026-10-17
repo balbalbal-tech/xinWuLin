@@ -224,6 +224,7 @@ internal sealed partial class BusinessStore
         long now,MobilePracticeTargetStamp target,int rootSkill=35,long? daxumiSourceSequence=null)
     {
         var m=RequireMobilePracticeProposal(next,id,generation,now);
+        if(m.BasicAttack?.Casts.LastOrDefault()?.Status=="pending")throw new InvalidOperationException("mobile_basic_pending");
         var v=m.PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
         MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);
         if(!MobilePracticeSkillPolicy.OwnsRoot(v,rootSkill))throw new InvalidOperationException("mobile_practice_root_unlearned");

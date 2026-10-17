@@ -121,6 +121,11 @@ internal static class MobileEquipmentExchangePolicy
         if(MobileWeaponSupplyPolicy.Find(state,id) is {} v)foreach(var item in v.Items.Where(i=>i.BagSlot==-1))items.Add(new(){Slot=10,Item=MobileWeaponSupplyPolicy.Prop(id,item)});
         return items.OrderBy(x=>x.Slot).ToList();
     }
+    // Rebuilt wire storage uses equipment slot10. Original GS native equipSlot2
+    // is a separate namespace and is only constructed after resolving this ItemProp.
+    // This single authoritative combined view includes the old six items and all sidecars.
+    internal static ItemProp? CurrentWeapon(OnlineState state,uint id)=>
+        Equipped(state,id).Where(entry=>entry.Slot==10).Select(entry=>entry.Item).SingleOrDefault();
     internal static int FreeBagCell(OnlineState state,uint id,uint requested=uint.MaxValue,bool preferEight=false)
     {
         var occupied=Bag(state,id).Select(i=>i.Slot).ToHashSet();
