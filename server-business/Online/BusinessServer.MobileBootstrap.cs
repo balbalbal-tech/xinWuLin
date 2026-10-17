@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false);
 
 public sealed partial class BusinessServer
 {
@@ -47,7 +47,7 @@ public sealed partial class BusinessServer
     private MobileMapDefinition MobileMap => _mobileActiveMap??MobileMapDefinition.Resolve(_mobileOptions?.MobileMapId??25,MobileCrossMapEnabled);
     private StableCurrentRegionSampler? _mobileSampler;
     private KCoreServerShell? _mobileCore;
-    private MobileFrameClock? _mobileClock;
+    private IFrameClock? _mobileClock;
     private Task? _mobileLoop;
     private bool _mobileStaticRetired;
     private bool _mobileOrdinaryFacePending;
@@ -285,10 +285,10 @@ public sealed partial class BusinessServer
         _mobileSampler=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId)?.Sampler??new(0,0,0,0,0,MobileMap.AllowsOrdinaryCreature?[subject]:Array.Empty<StableSourceSubject>());
         if(MobileCrossMapEnabled)Console.WriteLine("NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.");
         else if(MobileMap.MobileMapId==8)Console.WriteLine("NEW mobile fresh map8 / scene8 / resource10008 / GS105 business bridge: Hero repeated movement, no ordinary NPC; no runtime cross-map travel.");
-        _mobileClock=new(_time);
+        _mobileClock=CreateMobileFrameClock(options);
         // Empty legacy world set: each accepted core event visits only the bounded
         // sampler below, so no NPC receives two updates from two region loops.
-        _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this),enableSourceBaselineReset:true);
+        _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this),enableSourceBaselineReset:true,sourceGate:_mobileSourceClock);
     }
     // Read lazily at actual Prepare, after Start initialized Core and before accept.
     private uint ReadMobileSaveOwnerFrame()=>checked((uint)(_mobileCore??throw new InvalidOperationException("mobile_core_not_initialized")).Frame);
@@ -299,9 +299,10 @@ public sealed partial class BusinessServer
     }
     private async Task MobileBootstrapLoop()
     {
-        using var timer=new PeriodicTimer(TimeSpan.FromMilliseconds(_mobileOptions!.PollMilliseconds),_time);
         try
         {
+            if(_mobileOptions!.EnableSourceLoop){RunMobileSourceLoop();return;}
+            using var timer=new PeriodicTimer(TimeSpan.FromMilliseconds(_mobileOptions.PollMilliseconds),_time);
             while(await timer.WaitForNextTickAsync(_stop.Token))lock(_gate)
             {
                 if(_disposed)break;
@@ -320,18 +321,32 @@ public sealed partial class BusinessServer
     internal void PollMobileBootstrapOnce() { lock(_gate) { if(!_disposed)PollMobileBootstrapCore(); } }
     private void PollMobileBootstrapCore()
     {
+        if(!PrepareMobileCoreStep())return;
+        var result=AdvanceMobileCoreStep();
+        if(result.Advanced)CompleteMobileCoreStep(result);
+    }
+    private bool PrepareMobileCoreStep()
+    {
         DrainMobileReceivePhase();
-        if(ObserveUnpublishedRecovery())return;
+        if(ObserveUnpublishedRecovery())return false;
         TickMobileManualGrowth();
         TickMobilePractice();
-        if(ObserveUnpublishedRecovery()||!AllBusinessSaved)return;
+        if(ObserveUnpublishedRecovery()||!AllBusinessSaved)return false;
         // Expired/revoked authenticated selection is ordinary retirement, not a
         // source heartbeat failure. Unlink only here, before entering Visit.
         foreach(var peer in _peers.Values.ToArray())
             if(peer.MobileWorld?.Runtime is not null&&!MobileAuthority(peer))
             {RetireMobileSelection(peer);peer.Close();}
+        return true;
+    }
+    private CoreBreatheResult AdvanceMobileCoreStep()
+    {
         var result=_mobileCore!.Breathe();
-        if(!result.Advanced){_mobileRejectedPolls++;return;}
+        if(!result.Advanced)_mobileRejectedPolls++;
+        return result;
+    }
+    private void CompleteMobileCoreStep(CoreBreatheResult result)
+    {
         RefreshMobileTypedRegions(); // Actual accepted tick has committed all current Metric positions.
         // Portal membership changes occur only after every region Visit has completed.
         CompletePendingMobilePortal();

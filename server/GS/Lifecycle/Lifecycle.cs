@@ -8,13 +8,13 @@ public interface IFrameClock
     long WallClockSeconds { get; }
 }
 public readonly record struct FrameContext(long Frame, long ElapsedMilliseconds, long? PlayerWallClockSeconds = null);
-public enum TimingModel { ObservedGsGate_NewMonotonicClock_CheckedRange }
+public enum TimingModel { ObservedGsGate_NewMonotonicClock_CheckedRange, ObservedGsGate_NewDotNetSourceClock_BoundedDomain }
 public sealed record FidelityStatus
 {
-    public TimingModel Timing { get; } = TimingModel.ObservedGsGate_NewMonotonicClock_CheckedRange;
+    public TimingModel Timing { get; init; } = TimingModel.ObservedGsGate_NewMonotonicClock_CheckedRange;
     public string StartupCoverage { get; } = "Injected ordering boundaries only; original dependencies not implemented";
-    public bool OriginalGettimeofdayBaselineBugImplemented { get; } = false;
-    public bool CpuClockForcedAdvanceImplemented { get; } = false;
+    public bool OriginalGettimeofdayBaselineBugImplemented { get; init; } = false;
+    public bool CpuClockForcedAdvanceImplemented { get; init; } = false;
     public bool OriginalInt32OverflowEmulated { get; } = false;
     public bool Automatic64799FrameBaselineResetImplemented { get; init; } = false;
     public bool ExternalServiceProtocolsImplemented { get; } = false;
@@ -42,9 +42,11 @@ public readonly record struct ServerBreatheResult(bool ContinueRunning, bool Fra
 
 /// <summary>Named boundary from diagnostics at 0x67b442. No business services,
 /// sockets, threads, combat, or saving are implemented by this class.</summary>
-public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Action<string, FrameContext>? boundary = null, bool enableSourceBaselineReset = false)
+public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Action<string, FrameContext>? boundary = null, bool enableSourceBaselineReset = false, IExternal_CoreFrameGate? sourceGate = null)
 {
-    public FidelityStatus Fidelity { get; } = new() { Automatic64799FrameBaselineResetImplemented = enableSourceBaselineReset };
+    public FidelityStatus Fidelity { get; } = new() { Automatic64799FrameBaselineResetImplemented = enableSourceBaselineReset,
+        Timing = sourceGate is null ? TimingModel.ObservedGsGate_NewMonotonicClock_CheckedRange : TimingModel.ObservedGsGate_NewDotNetSourceClock_BoundedDomain,
+        OriginalGettimeofdayBaselineBugImplemented = sourceGate is not null, CpuClockForcedAdvanceImplemented = sourceGate is not null };
     public const long MaximumElapsedMilliseconds = int.MaxValue / 18;
     public const long MaximumGateFrameDelta = int.MaxValue / 1000;
     public const int DefaultFramesPerSecond = 18; // 0x4b000c
@@ -55,27 +57,47 @@ public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet wo
     public void Init()
     {
         if (_initialized || _cleaned) throw new InvalidOperationException("NEW safety policy: initialize once");
-        _clockOrigin = _lastClock = clock.ElapsedMilliseconds;
-        if (_clockOrigin < 0) throw new InvalidOperationException("NEW clock requires nonnegative elapsed time");
+        if(sourceGate is not null)
+        {
+            if(!ReferenceEquals(sourceGate.Clock,clock))throw new InvalidOperationException("source_gate_clock_owner_mismatch");
+            sourceGate.Initialize(); _clockOrigin = _lastClock = 0;
+        }
+        else
+        {
+            _clockOrigin = _lastClock = clock.ElapsedMilliseconds;
+            if (_clockOrigin < 0) throw new InvalidOperationException("NEW clock requires nonnegative elapsed time");
+        }
         Frame = FrameBaseline = 0; _statisticsFrame = _statisticsElapsed = 0; _initialized = true;
     }
     public CoreBreatheResult Breathe()
     {
         if (!_initialized) throw new InvalidOperationException("Core is not initialized");
         if (_stepping) throw new InvalidOperationException("NEW safety policy: no reentrant core tick");
-        long now = clock.ElapsedMilliseconds;
-        if (now < _lastClock) throw new InvalidOperationException("NEW monotonic-clock policy rejects backward time");
-        long elapsed = checked(now - _clockOrigin);
-        // 0x67b2f8..0x67b338: signed comparison after 32-bit arithmetic.
-        // NEW checked Int64 calculation rejects the non-established overflow
-        // domain instead of silently claiming wrap-equivalence for all inputs.
-        long delta = checked(Frame - FrameBaseline);
-        if (delta < 0 || delta > MaximumGateFrameDelta || elapsed > MaximumElapsedMilliseconds || Frame >= int.MaxValue)
-            throw new OverflowException("NEW supported gate range exceeded; original wrapping is not emulated");
-        long frameProduct = checked(delta * 1000), elapsedProduct = checked(DefaultFramesPerSecond * elapsed);
-        _lastClock = now;
-        if (frameProduct > elapsedProduct)
-            return new(false, Frame);
+        long elapsed;
+        if(sourceGate is not null)
+        {
+            var observed=sourceGate.Observe(Frame,FrameBaseline);
+            elapsed=observed.ElapsedMilliseconds;
+            if(elapsed<0)throw new InvalidOperationException("source_loop_negative_elapsed_unsupported");
+            if(Frame<0||Frame>=int.MaxValue)throw new InvalidOperationException("source_loop_frame_domain_unsupported");
+            if(!observed.Accepted)return new(false,Frame,Fidelity.Timing);
+        }
+        else
+        {
+            long now = clock.ElapsedMilliseconds;
+            if (now < _lastClock) throw new InvalidOperationException("NEW monotonic-clock policy rejects backward time");
+            elapsed = checked(now - _clockOrigin);
+            // 0x67b2f8..0x67b338: signed comparison after 32-bit arithmetic.
+            // NEW checked Int64 calculation rejects the non-established overflow
+            // domain instead of silently claiming wrap-equivalence for all inputs.
+            long delta = checked(Frame - FrameBaseline);
+            if (delta < 0 || delta > MaximumGateFrameDelta || elapsed > MaximumElapsedMilliseconds || Frame >= int.MaxValue)
+                throw new OverflowException("NEW supported gate range exceeded; original wrapping is not emulated");
+            long frameProduct = checked(delta * 1000), elapsedProduct = checked(DefaultFramesPerSecond * elapsed);
+            _lastClock = now;
+            if (frameProduct > elapsedProduct)
+                return new(false, Frame);
+        }
         _stepping = true;
         try
         {
@@ -86,7 +108,7 @@ public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet wo
             worlds.MsgLoop(context); // 0x67b668
             worlds.MainLoop(context, clock); // 0x67b698
             boundary?.Invoke("UnrestoredPostWorldServices", context);
-            return new(true, Frame);
+            return new(true, Frame, Fidelity.Timing);
         }
         finally { _stepping = false; }
     }
@@ -96,7 +118,7 @@ public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet wo
     public void ResetFrameBaseline()
     {
         if (!_initialized || _stepping) throw new InvalidOperationException("Cannot reset at this boundary");
-        if (enableSourceBaselineReset) { ResetSourceBaselineTimer(); return; }
+        if (enableSourceBaselineReset || sourceGate is not null) { ResetSourceBaselineTimer(); return; }
         long now = clock.ElapsedMilliseconds;
         if (now < _lastClock) throw new InvalidOperationException("Clock moved backward");
         FrameBaseline = Frame; _clockOrigin = _lastClock = now;

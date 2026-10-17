@@ -37,8 +37,16 @@ public sealed partial class KCoreServerShell
     {
         FrameBaseline = Frame;
         _statisticsElapsed = 0;
-        _timerStopMilliseconds = ReadResetClock();
-        _clockOrigin = ReadResetClock();
+        if(sourceGate is not null)
+        {
+            _timerStopMilliseconds=sourceGate.StopAndRestartTimer();
+            _clockOrigin=_lastClock=0;
+        }
+        else
+        {
+            _timerStopMilliseconds = ReadResetClock();
+            _clockOrigin = ReadResetClock();
+        }
         _completedBaselineResets = checked(_completedBaselineResets + 1);
     }
     private long ReadResetClock()

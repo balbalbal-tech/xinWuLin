@@ -965,6 +965,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 }
                 if(_unpublishedRecoveryRequired&&!errors.Any(e=>e.SourceException.Message=="ordinary_unpublished_snapshot_shutdown"))
                     errors.Add(ExceptionDispatchInfo.Capture(new InvalidOperationException("ordinary_unpublished_snapshot_shutdown")));
+                try{_mobileSourceObservations?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_mobileOriginalTimeChain?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
