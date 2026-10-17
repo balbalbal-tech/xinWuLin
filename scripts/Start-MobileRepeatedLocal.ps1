@@ -1,4 +1,19 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset)
+# Explicit separate NEW test preset. Reject per-call overrides instead of quietly
+# combining unrelated experimental flags; existing launchers never enter this branch.
+$FieldPreset = $null
+if ($FieldCombatPreset) {
+    foreach ($key in $PSBoundParameters.Keys) {
+        if ($key -notin @('Target','FieldCombatPreset','SkipClientBuild')) {
+            throw "FieldCombatPreset has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
+        }
+    }
+    . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
+    $FieldPreset = Get-MobileFieldCombatPreset $Target
+    $EquipmentCrossMap = $FieldPreset.EquipmentCrossMap
+    $BoundedPortalLifetime = $FieldPreset.BoundedPortalLifetime
+    foreach ($key in $FieldPreset.EnabledSwitches) { Set-Variable -Name $key -Value $true }
+}
 if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
     throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
 }
@@ -49,6 +64,10 @@ if ($EquipmentCrossMap) {
     $SaveFolder = 'runtime/saves-mobile-two-player-equipment-crossmap-v1'
     $ClientLauncher = 'Start-MobileEquipmentCrossMap-Client.bat'
 }
+if ($FieldCombatPreset) {
+    $SaveFolder = $FieldPreset.SaveFolder
+    $ClientLauncher = $FieldPreset.ClientLauncher
+}
 if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview -and -not $EquipmentCrossMap) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
 $LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap
 $MarkerProfile = $Profile
@@ -60,6 +79,7 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
 }
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
+$ResourceConfigPath = if ($FieldCombatPreset) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
 $Config = @{}
 $MobileOriginalNpcDialogue = $false
 $MobileNpcDialogueTest = $false
@@ -78,7 +98,7 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     foreach ($candidate in $Candidates) {
         if (Test-Path -LiteralPath $candidate -PathType Leaf) { return Resolve-RepeatedFile $candidate $Label }
     }
-    throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
+    throw "$Label not found. Set $Key in $ResourceConfigPath (paths only for FieldCombat), or use the documented default location. No files were overwritten and no software was installed."
 }
 function Get-RepeatedGrowthArguments {
     if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander) { return }
@@ -140,7 +160,9 @@ function Get-RepeatedGrowthArguments {
 
 function Start-RepeatedServer {
     $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root $SaveFolder))
-    $NativeLibrary = Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library'
+    $NativeLibrary = if ($FieldCombatPreset) {
+        Get-RepeatedFile 'NativeLibrary' 'Windows business_lua.dll' @((Join-Path $Root 'runtime/native-win64-business-01/business_lua.dll'))
+    } else { Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library' }
     $Maps = Get-RepeatedFile 'Maps' 'maps_s.pak' @(
         (Join-Path $Root 'maps_s.pak'),
         (Join-Path $Root 'runtime/maps_s.pak'),
@@ -242,7 +264,10 @@ function Start-RepeatedServer {
         if ($MobileNpcDialogueTest) {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
         }
-        if ($EquipmentCrossMap) {
+        if ($FieldCombatPreset) {
+            Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.'
+            Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.'
+        } elseif ($EquipmentCrossMap) {
             Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
             Write-Host 'Six saved appearance-only items follow their character across the existing portal. I or F4 opens the inventory; transfer closes the old inventory scope.'
             Write-Host 'No combat stats or migration from the fixed-map25 preview save.'
@@ -261,9 +286,11 @@ function Start-RepeatedServer {
             Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
             Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
         } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
-        Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
-        Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
-        if ($OrdinaryCreature -and $MobileMap -eq 25) {
+        if (-not $FieldCombatPreset) {
+            Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
+            Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
+        }
+        if (-not $FieldCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25) {
             Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
             Write-Host 'NPC health sampling uses its current runtime state; this launcher does not inject combat or health changes.'
         }
@@ -329,7 +356,17 @@ function Start-RepeatedClient {
 try {
     Require-WindowsBusiness
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
-    if (Test-Path -LiteralPath $ConfigPath) {
+    if ($FieldCombatPreset) {
+        $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
+        Write-Host "NEW TEST PRESET: $($FieldPreset.Name)" -ForegroundColor Yellow
+        Write-Host "Fixed separate save: $SaveFolder. No old save is selected, copied, relabelled or migrated."
+        Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.'
+        Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
+        Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
+        Write-Host 'Use the paired Start-MobileFieldCombat-Server.bat and Start-MobileFieldCombat-Client.bat.'
+        Write-Host 'Fresh character: accept/finish task261 with the wild elder, use earned EXP to reach level2, then explicitly learn GS35 and travel to map8.'
+        Write-Host 'No extra lessons, automatic level-up, refill, revive, original NPC module, or unrelated experimental capabilities are enabled.'
+    } elseif (Test-Path -LiteralPath $ConfigPath) {
         $json = Get-Content -LiteralPath $ConfigPath -Raw
         if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
         $saved = $json | ConvertFrom-Json
@@ -342,7 +379,8 @@ try {
         }
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
-    if (Test-Path -LiteralPath $ConfigPath) {
+    # The explicit preset consumes resource paths only, never shared feature flags.
+    if (-not $FieldCombatPreset -and (Test-Path -LiteralPath $ConfigPath)) {
         foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatWenshu','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileCombatDensityChase','MobileMedicineShortcut','MobileHpMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
@@ -416,7 +454,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($EquipmentCrossMap) { Write-Host 'See docs/windows-mobile-equipment-crossmap/README.md.' }
+    if ($FieldCombatPreset) { Write-Host 'See docs/mobile-field-combat-launcher/README.md. Missing resource paths can be set in runtime/mobile-field-combat.local.json; old configuration stays unchanged.' }
+    elseif ($EquipmentCrossMap) { Write-Host 'See docs/windows-mobile-equipment-crossmap/README.md.' }
     elseif ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }
     elseif ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
     elseif ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
