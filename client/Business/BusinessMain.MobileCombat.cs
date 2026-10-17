@@ -75,7 +75,9 @@ public partial class BusinessMain
         bool canCastSecond = current && secondLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 36);
         bool canCastFuhu = current && fuhuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 46);
         bool canCastWenshu = current && wenshuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 39);
+        var cooldown = owner.CombatPracticeCooldown;
         string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
+            cooldown is { Known: true, RemainingMs: > 0 } ? $"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。" :
             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
             canCast || canCastSecond || canCastFuhu || canCastWenshu ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
             "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
@@ -84,7 +86,7 @@ public partial class BusinessMain
         if (owner.CanUseCombatFuhu)
             reason += owner.Presentation.CurrentMp is { } mp && owner.Presentation.CurrentMaxMp is { } maximumMp ?
                 $"\nMP：{mp}/{maximumMp}（服务器记录）；伏虎气功消耗8MP，不消耗练习Gas。" : "\nMP：未同步，伏虎气功不可提交。";
-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason);
+        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown);
         ObserveOrderedMobileCombatEvents(owner);
     }
 

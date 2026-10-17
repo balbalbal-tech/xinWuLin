@@ -1,0 +1,43 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "files": [
+    {
+      "path": "CoolDown.cs",
+      "blob": "c0ff3e2777a2f20874ee0979f85961c3a87c097e",
+      "sha256": "e0dda7aa1a3a960f85c567fabe3052a475cff18187ae14ab7ef5fa6ac0352079",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDown.cs"
+    },
+    {
+      "path": "CoolDownMgr.cs",
+      "blob": "7c0801705a24437584d4535ed8aceac25bb2b277",
+      "sha256": "898ddf49c95281d6112bb96964960e574a1da1d27baaaba91cb17a430514147d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs"
+    },
+    {
+      "path": "SpellCooldownInfo.cs",
+      "blob": "7664721d481451ce937fb5a91d5399f2a55c9d8f",
+      "sha256": "3df73315fb79a0b93577c24d73284c8afbf5d727977912d42938e532252c6ea0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs"
+    },
+    {
+      "path": "SkillBigItemSlot.cs",
+      "blob": "b3d5455ae2fbc0a9857d7e978ea3e9878f99a83b",
+      "sha256": "8038c91d7bb4255c601e01e782ba166d482164d6ba0e10a7b4d325831bf7b1d4",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SkillBigItemSlot.cs"
+    },
+    {
+      "path": "GameSessionHandler.cs",
+      "blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs"
+    }
+  ],
+  "source_flow": [
+    "GameSessionHandler.cs:3949-3972,4510-4511: original198/199 only mutate cooldown for matching Hero GUID",
+    "SpellCooldownInfo.cs:21-33: deserialize server timing fields and sample realtime at receive",
+    "CoolDownMgr.cs:95-123: exact spell cooldown dictionary and Flush",
+    "SkillBigItemSlot.cs:225-267: originalCD sprite/countdown from cooldown manager"
+  ],
+  "current_practice_boundary": "This patch consumes only existing NEW2431/2434/2435 ActiveSkillState timing. It does not implement or claim original198/199, per-skill storage counts, haste or original cooldown wire."
+}

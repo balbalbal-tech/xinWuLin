@@ -98,6 +98,7 @@ public sealed partial class MobileBootstrapClient
             if(changed.Generation!=previous.Generation||changed.MovementSession!=previous.MovementSession||changed.ActorRevision<previous.ActorRevision||changed.PlayerRevision<previous.PlayerRevision)throw new InvalidDataException("mobile_combat_changed_owner");
             BindCombatRebuildTarget(changed);
             AdmitMissileImpacts(changed);
+            ObserveCombatPracticeCooldown(changed);
             _combatLesson=changed with{MissileImpacts=null};
             if(_combatPendingSerial!=0&&changed.Combat is {PendingCastId:""})
             { if(_combatPendingRoot==39&&_combatMissileImpacts.Count>0)_combatImpactTerminal=true;else{_combatPendingSerial=0;if(_combatInstance==0)_combatTarget=null;} }
@@ -113,7 +114,7 @@ public sealed partial class MobileBootstrapClient
         if(!Correlate(id,request))return;
         if(state?.MissileImpacts is not null)throw new InvalidDataException("mobile_combat_authorization_replay");
         if(state is not null)ValidateCombatLesson(state);
-        _combatPending=null;_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;
+        _combatPending=null;ObserveCombatPracticeCooldown(state);_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;
     }
     private void AdmitMissileImpacts(OrdinaryCombatState state)
     {
@@ -147,7 +148,7 @@ public sealed partial class MobileBootstrapClient
         if((state.Learned.Count>0)!=(state.Combat is not null))throw new InvalidDataException("mobile_combat_learned_owner");
     }
     public bool CanCastCombatPractice(New_OrdinaryObject target)=>CanCastCombatPractice(target,35);
-    public bool CanCastCombatPractice(New_OrdinaryObject target,int skillId)=>CanMutateLivingHero&&OwnsCombatSkill(skillId)&&(skillId!=46||Presentation.CurrentMp is >=8)&&(skillId!=39||_combatLesson?.Combat?.Gas>=2)&&CanUseCombatPractice&&_combatState==MobileCombatPracticeLoadState.Ready&&_combatLesson is {Enabled:true,Saved:true,Combat.PendingCastId:""}&&_combatPendingSerial==0&&_combatHasSpeed&&EnteredMap?.InstanceGuid.MapId==8&&RepeatedPath is {Motion.Moving:false}&&_movementTail.IsCompletedSuccessfully&&OrdinaryScope is {} scope&&scope.Current(target)&&IsCombatPracticeTarget(target.Guid)&&!target.Snapshot().Body.Unit.IsDead;
+    public bool CanCastCombatPractice(New_OrdinaryObject target,int skillId)=>CanMutateLivingHero&&OwnsCombatSkill(skillId)&&(skillId!=46||Presentation.CurrentMp is >=8)&&(skillId!=39||_combatLesson?.Combat?.Gas>=2)&&CanUseCombatPractice&&CombatPracticeCooldown is {Known:true,RemainingMs:0}&&_combatState==MobileCombatPracticeLoadState.Ready&&_combatLesson is {Enabled:true,Saved:true,Combat.PendingCastId:""}&&_combatPendingSerial==0&&_combatHasSpeed&&EnteredMap?.InstanceGuid.MapId==8&&RepeatedPath is {Motion.Moving:false}&&_movementTail.IsCompletedSuccessfully&&OrdinaryScope is {} scope&&scope.Current(target)&&IsCombatPracticeTarget(target.Guid)&&!target.Snapshot().Body.Unit.IsDead;
     public bool TryCastCombatPractice(New_OrdinaryObject target)=>TryCastCombatPractice(target,35);
     public bool TryCastCombatPractice(New_OrdinaryObject target,int skillId)
     {
@@ -208,6 +209,7 @@ public sealed partial class MobileBootstrapClient
     {if(EnableCombatPractice&&_combatPracticeAccepted&&_combatTarget is {} current&&current.Guid==target&&OrdinaryScope is {} scope&&scope.Current(current))AddCombatEvent(MobileCombatPracticeEventKind.Death,current,0,current.Snapshot().Body.Values64[3]);}
     private void RetireCombatPractice()
     {
+        ClearCombatPracticeCooldown();
         if(_combatPending is {} id){_pending.Remove(id);_controlDeadline.Complete(id);}
         _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
     }

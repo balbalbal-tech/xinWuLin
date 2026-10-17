@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
 namespace Jianxia2.Client.UI;
 
 public partial class GameUi
@@ -23,7 +24,7 @@ public partial class GameUi
     // All levels come only from the current accepted server-owned learned book.
     // No launch flag, retained source slot or Learn submission grants ownership.
     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
-        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason)
+        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown)
     {
         if (WantedEnvelopeProbeOnly || Page != "adventure" || learnedLevel != 1)
         { ResetMobileCombatHud(); return; }
@@ -78,6 +79,14 @@ public partial class GameUi
             current.Visible = !ModalOpen && level == 1;
             bool enabled = current.Visible && allowed;
             if (enabled) _mobileCombatCastable.Add(id);
+            long remaining = cooldown.Known ? cooldown.RemainingMs : 0;
+            TextIn(current, "$CDTime", remaining > 0 ? $"{Math.Ceiling(remaining / 100d) / 10:0.0}" : "");
+            VisibleIn(current, "$SpellCD", remaining > 0);
+            if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$SpellCD") is { } cd)
+            {
+                cd.Fill = cooldown.DurationMs > 0 ? (float)Math.Clamp(remaining / (double)cooldown.DurationMs, 0, 1) : 0;
+                cd.QueueRedraw();
+            }
             current.TooltipText = name + " · 1级\n" + reason;
             foreach (var button in Tree(current).OfType<Button>())
             { button.Disabled = !enabled; button.TooltipText = current.TooltipText; }
