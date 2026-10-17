@@ -10,7 +10,8 @@ function Get-MobileTestPresetDefinitions {
         @{Key='Daxumi'; Switch='DaxumiCombatPreset'; Helper='MobileDaxumiCombatPreset.ps1'; Function='Get-MobileDaxumiCombatPreset'; Label='大须弥测试'; Detail='基础野外＋韦陀＋铁枪＋大须弥；不含竹木弓领取。NEW：韦陀正常结束后，服务器开启4秒一次大须弥'}
         @{Key='WeaponSupply'; Switch='WeaponSupplyCombatPreset'; Helper='MobileWeaponSupplyCombatPreset.ps1'; Function='Get-MobileWeaponSupplyCombatPreset'; Label='竹木弓补给测试'; Detail='基础野外＋韦陀＋铁枪＋竹木弓领取；不含大须弥，也不是完整技能组合'}
         @{Key='FuhuTiming'; Switch='FuhuTimingCombatPreset'; Helper='MobileFuhuTimingCombatPreset.ps1'; Function='Get-MobileFuhuTimingCombatPreset'; Label='伏虎原阶段时序测试'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋伏虎193动作/读条；不含大须弥。仍沿NEW633ms结算适配，非完整原GS时钟'}
-        @{Key='LuohanTiming'; Switch='LuohanTimingCombatPreset'; Helper='MobileLuohanTimingCombatPreset.ps1'; Function='Get-MobileLuohanTimingCombatPreset'; Label='罗汉＋伏虎原阶段时序测试（最新组合）'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/伏虎原193194195；不含大须弥、文殊或迦叶。伤害仍沿已验证NEW时钟'}
+        @{Key='LuohanTiming'; Switch='LuohanTimingCombatPreset'; Helper='MobileLuohanTimingCombatPreset.ps1'; Function='Get-MobileLuohanTimingCombatPreset'; Label='罗汉＋伏虎原阶段时序测试'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/伏虎原193194195；不含大须弥、文殊或迦叶。伤害仍沿已验证NEW时钟'}
+        @{Key='JiayeTiming'; Switch='JiayeTimingCombatPreset'; Helper='MobileJiayeTimingCombatPreset.ps1'; Function='Get-MobileJiayeTimingCombatPreset'; Label='罗汉＋迦叶＋伏虎原阶段时序测试（最新组合）'; Detail='基础野外＋韦陀＋铁枪＋竹木弓＋罗汉/迦叶/伏虎原193194195；不含大须弥或文殊。伤害仍沿已验证NEW时钟'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {
@@ -69,11 +70,11 @@ function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][
 try {
     $Root = Split-Path $PSScriptRoot -Parent
     $last = Read-MobileTestServerSelection $Root
-    $defaultKey = if ($null -ne $last) { $last } else { 'LuohanTiming' }
+    $defaultKey = if ($null -ne $last) { $last } else { 'JiayeTiming' }
     $entries = @(Get-MobileTestPresets $Root $Target)
     Write-Host ("新版移动测试 | {0}" -f $Target) -ForegroundColor Cyan
     Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
-    Write-Host '首次推荐：罗汉＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
+    Write-Host '首次推荐：罗汉＋迦叶＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
     for ($i=0; $i -lt $entries.Count; $i++) {
         $entry = $entries[$i]

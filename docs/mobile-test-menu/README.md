@@ -17,9 +17,11 @@
 
 6. FuhuTiming：WeaponSupply 加明确的伏虎父能力与伏虎193阶段时序。固定20能力；包括韦陀、铁枪、竹木弓，不含大须弥或文殊。独立 save。
 
-7. LuohanTiming：FuhuTiming 加罗汉原阶段时序。固定21能力；包括韦陀、铁枪、竹木弓、伏虎和罗汉阶段时序，不含大须弥、文殊或迦叶。独立 save，首次无记录时推荐本项。
+7. LuohanTiming：FuhuTiming 加罗汉原阶段时序。固定21能力；包括韦陀、铁枪、竹木弓、伏虎和罗汉阶段时序，不含大须弥、文殊或迦叶。独立 save。
 
-能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。前五个旧预设均没有自动加入伏虎193时序；第6项是另外验证的独立 profile。第7项精确追加罗汉时序，旧六项不变。详见 `docs/mobile-fuhu-timing-preset/README.md` 与 `docs/mobile-luohan-timing-preset/README.md`。
+8. JiayeTiming：LuohanTiming 显式追加迦叶父能力Second与JiayeTiming。固定23能力；包含罗汉/迦叶/伏虎原阶段、韦陀、铁枪和竹木弓，不含大须弥或文殊。独立save，首次无记录时推荐本项。
+
+能力数量来自实际 helper。功能描述以其具体开关为准，不能按数字推断包含某技能。前五个旧预设均没有自动加入伏虎193时序；第6项是另外验证的独立 profile。第7项精确追加罗汉时序，第8项再显式增加迦叶及其时序，旧七项功能不变。详见 `docs/mobile-fuhu-timing-preset/README.md` 、`docs/mobile-luohan-timing-preset/README.md` 与 `docs/mobile-jiaye-timing-preset/README.md`。
 
 ## 存档与选择记录
 
@@ -32,6 +34,7 @@
 - `runtime/saves-mobile-weapon-supply-combat-20261017-v1`
 - `runtime/saves-mobile-fuhu-timing-combat-20261017-v1`
 - `runtime/saves-mobile-luohan-timing-combat-20261017-v1`
+- `runtime/saves-mobile-jiaye-timing-combat-20261017-v1`
 
 菜单不迁移、不合并存档。原 launcher/helper 仍负责固定参数、保存目录以及 Maps、NativeLibrary、Godot 三项资源路径配置；菜单只传 Target 和一个精确 preset switch。
 
@@ -48,3 +51,5 @@ PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设
 后续伏虎独立预设批：菜单已扩为六项，更新后的实际生产函数/helper53检查自然退出0，另有实际启动参数准备31检查自然退出0。仍只使用这两个稳定 BAT；前五项功能/save未改。
 
 后续罗汉独立预设批：菜单已扩为七项，实际生产函数/helper57检查与启动参数准备35检查均自然退出0，七项实际能力数为15/16/17/18/18/20/21。新项只继承第6项后追加罗汉时序，原六项save/开关不变，仍使用这两个稳定BAT。
+
+后续迦叶独立预设批：菜单扩为八项，实际菜单/helper61检查与参数准备41检查均首次自然退出0。实际能力数15/16/17/18/18/20/21/23；第8项是第7项加Second与JiayeTiming两个明确开关，原七项save和能力不变。仍复用这两个稳定BAT。
