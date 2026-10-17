@@ -244,7 +244,7 @@ public sealed partial class NewMobileRuntimeRegistry
                     release=new(true,playerNode.ManagedOwner is null&&sourceNode.ManagedOwner is null,chain.ManagedCount,false,false);
                 }
                 source.Dispose();registry.Dispose();pool.Dispose();ai.ReleaseSlot3At5546B6();
-                newOriginalSkillCache?.Dispose();disposed=true;
+                newOriginalSkillCache?.Dispose();newOriginalSelectionRand?.NewRelease(this);disposed=true;
                 release=release with{PoolEmpty=!registry.playerPoolState!.AvatarNpcs.HasReservations,Released=true};
             }
         }

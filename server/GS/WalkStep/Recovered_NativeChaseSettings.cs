@@ -82,6 +82,7 @@ public sealed partial class NewMobileRuntimeRegistry
             bool due=attackElapsed>threshold; // signed JLE e09495 bypasses attack
             lastChase=lastChase with{LastAttackF1C=f.LastAttackF1C.Value,AttackIntervalF18=f.AttackIntervalF18.Value,
                 AttackModifier2F=f.AttackModifier2F.Value,AttackElapsed=attackElapsed,AttackThreshold=threshold,AttackDue=due};
+            if(due&&newOriginalSelectionRand is not null)return ContinueOriginal701Selection(s,p,attack,(pc,why)=>Stop(pc,why,attack));
             if(due)return Stop(0xe09e6f,"Actual member30 dispatch reached e09e1c; original58b442 skill selection and command3 remain unsupported.",attack);
             var follow=sourceAuthority.NewReadActualTable5Member(ai,0xc0);
             if(follow is not{EncodedToken:0xe1,ThisAdjustment:0,EntryPc:0xe0b4d0})return Stop(0xe0965a,"Actual table5 follow memberC0 is unavailable.");
