@@ -9,6 +9,8 @@ internal sealed record CombatTestWeaponAppearance(int Genre, int Detail, int Par
     string Name, uint UnityItem, uint Model, int HandType, string Resource)
 {
     internal string Path => "res://assets/characters/" + Resource + ".gltf";
+    // Original PlayerController handType1 -> Lweapon -> $zuoshou; handType2 -> NeedMerge -> $youshou.
+    internal string SourceSocket => HandType switch { 1 => "$zuoshou", 2 => "$youshou", _ => throw new InvalidDataException("unverified_weapon_hand") };
     internal string Identity => $"gs:{Genre}/{Detail}/{Particular}:unity:{UnityItem}:model:{Model}:hand:{HandType}";
 }
 internal static class CombatTestEquipmentAppearance
@@ -24,20 +26,21 @@ internal static class CombatTestEquipmentAppearance
     // Exact original GS(0,6,97) -> Unity1006; presentation support only.
     // Issuance/admission remains closed until a separately versioned inventory capability.
     internal static readonly CombatTestWeaponAppearance IronSpear=new(0,6,97,"铁枪",1006,3008,2,"wea_spear_4");
-    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear;
+    internal static readonly CombatTestWeaponAppearance BambooBow=new(0,4,108,"竹木弓",1008,4237,1,"wea_bow_3");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
         var binding = (item.Genre,item.Detail,item.Particular) switch
-        { (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
+        { (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,4,108) => BambooBow, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && (found==Blade||found==Staff) ? item.Name + " [外观测试]" : item.Name;
     internal static string Description(CombatTestItemSnapshot item)
     {
         if(Find(item) is { } exact)
-            return $"{(exact==Blade||exact==Staff||exact==IronSpear?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+            return $"{(exact==Blade||exact==Staff||exact==IronSpear||exact==BambooBow?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原{(exact.HandType==1?"左":"右")}手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
         if(CombatTestClothingAppearance.Find(item) is not null)
             return "原蓝鲸皮甲：男体型原衣片 mod_m1_1030_2；服务器确认后刷新，女性保留基础衣片";
         if(item.Genre != 0) return "";

@@ -25,7 +25,7 @@ public partial class ActorView
         SetLocomotionEquipment(exact?.UnityItem ?? 0u);
         if(exact is null){EquippedAppearanceIdentity=identity;return;}
         if(_model is null)throw new InvalidDataException("Equipment avatar is not loaded");
-        var socket=ResolveSourceSocket("$youshou") ?? throw new InvalidDataException("Original right-hand socket missing");
+        var socket=ResolveSourceSocket(exact.SourceSocket) ?? throw new InvalidDataException("Original weapon socket missing: "+exact.SourceSocket);
         Node3D? candidate=null;
         try
         {

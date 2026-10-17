@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "scope": "presentation only; no inventory admission, grant, damage, skill or new wire capability",
+  "baseCommit": "5703134485dda563ac8407790022ccac2a9157d0",
+  "sourceGs": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/item/weapon.txt",
+    "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+    "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "line": 168,
+    "sourceCells": [
+      "竹木弓",
+      "0",
+      "4",
+      "108",
+      "20",
+      "",
+      "0",
+      "50",
+      "1",
+      "10;24",
+      "",
+      "1",
+      "86",
+      "",
+      "1",
+      "",
+      "",
+      "新手禁用",
+      "\\image\\item\\weapon\\wea_gon_001a1.spr",
+      "\\image\\item\\weapon\\wea_gon_001a0.spr",
+      "为弓中最普遍的一种，射距较近，杀伤力小",
+      "弓1b",
+      "弓",
+      "",
+      "2",
+      "0",
+      "0",
+      "",
+      "0",
+      "999"
+    ]
+  },
+  "originalWorlddb": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "decoderSourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "schemaBlobs": {
+      "ItemPrototype.cs": "c069e020b73514e765d77552b95b8a9f912f8001",
+      "ItemEquipPrototype.cs": "a4aa72f2438e28c57ff2875c5e29066c0d206bff",
+      "ResourceModel.cs": "965bb85e9bc5e90cf9d323685ecbf240d5620cd5",
+      "basic_actions.cs": "d04d9991242963882b8d85607889cc9ef295146e"
+    },
+    "validation": {
+      "auto_item_equip_prototype": {
+        "compression": "deflate",
+        "decodedBytes": 193626,
+        "decodedSha256": "170502e8b02ac4df8e1770b1a9a473ac89327358c3622b33387d660ec27922b6",
+        "declaredRows": 1484,
+        "decodedRows": 1484,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "item_prototype": {
+        "compression": "deflate",
+        "decodedBytes": 2387266,
+        "decodedSha256": "e8eb6cc7363560d062fdef463dc07c5c998c532e1f5616038d220d9aeb08632b",
+        "declaredRows": 14802,
+        "decodedRows": 14802,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "auto_resource_model": {
+        "compression": "deflate",
+        "decodedBytes": 58645,
+        "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+        "declaredRows": 1679,
+        "decodedRows": 1679,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "auto_resource_texture": {
+        "compression": "deflate",
+        "decodedBytes": 53912,
+        "decodedSha256": "141704fcc6e4abfffffd7c679dd1bbd3c41c732ac0041faff33bbd6904c7daf3",
+        "declaredRows": 3476,
+        "decodedRows": 3476,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "auto_basic_actions": {
+        "compression": "deflate",
+        "declaredRows": 896,
+        "decodedRows": 896,
+        "duplicateKeys": 0,
+        "unreadBytes": 0,
+        "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b"
+      }
+    }
+  },
+  "itemPrototype": {
+    "itemTypeID": 1008,
+    "itemFlags": {
+      "canUse": false,
+      "canSell": true,
+      "canDestroy": false,
+      "canDiscard": true,
+      "isExpireDestroy": false,
+      "isAsyncDelayUse": false,
+      "isDestroyAfterUse": false,
+      "isShortcutField": false,
+      "isShortcutUse": false,
+      "isBatchUse": false,
+      "isSpecial": false,
+      "isCareOutOfUseItem": false,
+      "isMapLimitHave": false,
+      "isTransaction": true,
+      "isNotExtractStone": false,
+      "isRookieDisable": false,
+      "isPKStatusDisable": false,
+      "isSpecialTooltip": false,
+      "isBaGua": false,
+      "canUseWithoutMapLimit": false
+    },
+    "itemClass": 1,
+    "itemSubClass": 1,
+    "item3rdClass": 5,
+    "itemQuality": 0,
+    "itemLevel": 2,
+    "itemStack": 1,
+    "itemWeight": 1,
+    "itemIconId": 30619,
+    "itemBindType": 0,
+    "itemReqLevel": 1,
+    "itemReqGender": 0,
+    "itemReqSect": 0,
+    "itemReqCareer": 0,
+    "itemReqSizeID": 0,
+    "itemReqQuestID": 0,
+    "itemLimitMapType": 0,
+    "itemLimitMapID": 0,
+    "itemLootModelId": 4598,
+    "itemEffectSfx": null,
+    "itemSellType": 1,
+    "itemSellPrice": 70,
+    "itemExpireTime": 0,
+    "itemDuration": 0,
+    "itemConsumable": 0,
+    "itemLootId": 0,
+    "itemSpellId": 0,
+    "itemSpellLevel": 0,
+    "itemSpellTime": 0,
+    "itemScriptId": 0,
+    "itemScriptArgs": "0",
+    "itemParams": null,
+    "itemRemark": null,
+    "itemCatalog": [
+      0,
+      4,
+      108
+    ],
+    "itemDisplayType": 0,
+    "worth": 281
+  },
+  "itemEquipPrototype": {
+    "itemTypeID": 1008,
+    "handType": 1,
+    "itemModeId": 4237,
+    "fiveElements": 0,
+    "internalDamageMin": 0.0,
+    "internalDamageMax": 0.0,
+    "externalDamageMin": 10.0,
+    "externalDamageMax": 24.0,
+    "attBaseTypes": null,
+    "attBaseValues": null,
+    "attTypes": null,
+    "attValuesMin": null,
+    "attValuesMax": null,
+    "itemAttach": 11,
+    "dropModel": 4085,
+    "sharpness": 1.0,
+    "brandishSpeed": -14.0,
+    "suitId": 0,
+    "durable": 70,
+    "partsEffect": 0,
+    "repair": 2,
+    "spellID": 0,
+    "spellLevel": 0
+  },
+  "resourceModel": {
+    "Id": 4237,
+    "strFile": "wea_bow_3",
+    "funcParam": 0,
+    "defaultSfx": null,
+    "defaultScale": 1.0,
+    "deviation": null,
+    "frames": null,
+    "combination": null,
+    "modelColour": 0
+  },
+  "itemIcon": {
+    "itemTypeID": 1008,
+    "itemIconId": 30619,
+    "iconResource": {
+      "Id": 30619,
+      "strFile": "wea_gon_001a0"
+    },
+    "iconAtlas": {
+      "name": "UI_Item",
+      "prefab": {
+        "source": "Assets/Resources/UI_Item.prefab",
+        "guid": "148a32e1a2a1c014e842682d0cac9170",
+        "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+        "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+      },
+      "material": {
+        "source": "Assets/Material/UI_Item.mat",
+        "guid": "c0dd52073d56b004abbfce7860075b87",
+        "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+        "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+      },
+      "texture": {
+        "source": "Assets/Texture2D/UI_Item.png",
+        "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+        "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+        "width": 2048,
+        "height": 2048
+      },
+      "sprite": {
+        "name": "wea_gon_001a0",
+        "x": 1494,
+        "y": 980,
+        "width": 88,
+        "height": 94,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "paddingLeft": 14,
+        "paddingRight": 18,
+        "paddingTop": 14,
+        "paddingBottom": 12
+      },
+      "rect": [
+        1494,
+        980,
+        88,
+        94
+      ],
+      "padding": {
+        "left": 14,
+        "top": 14,
+        "right": 18,
+        "bottom": 12
+      },
+      "logicalSize": {
+        "width": 120,
+        "height": 120
+      }
+    }
+  },
+  "existingModelAssets": [
+    {
+      "path": "client/assets/characters/textures/0e853c539627d0b4.png",
+      "gitBlob": "33752318ae697e3eb82480c5d58113c2632b73ec",
+      "bytes": 21310
+    },
+    {
+      "path": "client/assets/characters/wea_bow_3.bin",
+      "gitBlob": "d2ef1b8abc1e1825466486134ec26b3d14cffe36",
+      "bytes": 3712
+    },
+    {
+      "path": "client/assets/characters/wea_bow_3.gltf",
+      "gitBlob": "9ff57f2f050a2182c4a385300b6d004b23e51733",
+      "bytes": 1767
+    }
+  ],
+  "existingIconAsset": {
+    "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+    "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+    "localAssetRestored": false,
+    "source": "published existing original UI_Item texture; this batch does not duplicate it"
+  },
+  "basicActions": [
+    {
+      "index": 10500,
+      "bodyType": 1,
+      "weaponTyps": 5,
+      "actionType": 0,
+      "name": "g_stand2_m1",
+      "onMountName": "zs_stand1_m1"
+    },
+    {
+      "index": 10502,
+      "bodyType": 1,
+      "weaponTyps": 5,
+      "actionType": 2,
+      "name": "g_move_m1",
+      "onMountName": "zs_walk_m1"
+    },
+    {
+      "index": 10503,
+      "bodyType": 1,
+      "weaponTyps": 5,
+      "actionType": 3,
+      "name": "g_walk_m1",
+      "onMountName": "zs_walk_m1"
+    }
+  ],
+  "curveManifest": "client/LocomotionSource/bow-manifest.json",
+  "unchangedInventorySources": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileEquipmentPreview.cs",
+      "sha256": "2e96f0ac4185099d7cebae48421cb052773f9d500f925c999c153c747be9cff4"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileIronSpear.cs",
+      "sha256": "4ef158486cbf7b22cf14d0627ae2daa08d75994f059809f9a90fd496abd88f7f"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "8de74cb3df02c8cef555e8819dfdc9c2a52bc7b161eab3e19f87c5d4190a7316"
+    }
+  ],
+  "socketSelection": {
+    "sourceRepository": "balbalbal-tech/jian2Code",
+    "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "PlayerController.cs": {
+      "gitBlob": "54b96dd48b42a5938083657009936f6b90fd9dac",
+      "lines": [
+        918,
+        932
+      ],
+      "rule": "handType1 sets loadID2 for Lweapon; handType2 sets loadID for NeedMerge; handType3 assigns both and is not admitted in this batch"
+    },
+    "FashionComponet.cs": {
+      "publishedSourcePath": "client/SkillVisual/OriginalCode/FashionComponet.cs.txt",
+      "publishedSourceCommit": "8f98767b647fba8b956f45fb15c7bd0709f8430c",
+      "gitBlob": "c468805685acb55a4adebc0e884b287ced580d1d",
+      "lines": [
+        368,
+        375
+      ],
+      "rule": "NeedMerge -> $youshou; Lweapon -> $zuoshou"
+    }
+  }
+}

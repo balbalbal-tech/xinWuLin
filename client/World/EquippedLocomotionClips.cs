@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -23,6 +23,7 @@ internal static class EquippedLocomotionClips
         if (player.HasAnimation(alias)) return alias;
         var clips = sourceClip switch
         {
+            "g_stand2_m1" or "g_move_m1" or "g_walk_m1" => _bowClips ??= Load(Bundle.Bow),
             "q_stand2_m1" or "q_move_m1" or "q_walk_m1" => _spearClips ??= Load(Bundle.Spear),
             "z_move_m1" => _walkClips ??= Load(Bundle.UnarmedWalk),
             "d_move_m1" or "c_move_m1" => _equippedWalkClips ??= Load(Bundle.EquippedWalk),
@@ -87,6 +88,7 @@ internal static class EquippedLocomotionClips
         string file = bundle switch
         {
             Bundle.Spear => "spear-clips.json.gz",
+            Bundle.Bow => "bow-clips.json.gz",
             Bundle.UnarmedWalk => "player-walk-clip.json.gz",
             Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
             _ => "equipped-clips.json.gz"
@@ -105,6 +107,7 @@ internal static class EquippedLocomotionClips
         var allowed = new HashSet<string>(bundle switch
         {
             Bundle.Spear => new[] { "q_stand2_m1", "q_move_m1", "q_walk_m1" },
+            Bundle.Bow => new[] { "g_stand2_m1", "g_move_m1", "g_walk_m1" },
             Bundle.UnarmedWalk => new[] { "z_move_m1" },
             Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
             _ => new[] { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" }
