@@ -73,9 +73,10 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
         return PrepareCore(input,null,null,null,0);
     }
-    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false,bool sourceKind5=false)
+    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false,bool sourceKind5=false,bool sourceNativePair=false)
     {
         ArgumentNullException.ThrowIfNull(input);
+        if(sourceNativePair&&!sourceKind5)throw new InvalidOperationException("native_pair_requires_source_kind5");
         if(sourceKind5 && (!IsMetric || practiceDead))throw new InvalidOperationException("source_kind5_requires_unpublished_owned_player");
         ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
@@ -156,7 +157,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                     TriggerCache110C=K(I(root,0x110c))};
                 // Strict reconciliation is mandatory: neither observation-import API is used.
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
-                if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
+                if(IsMetric&&!sourceNativePair)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 if(IsMetric&&sourceWorldOwner is {} sourceWorld)authority.BindMetricSourceWorldSlot(sourceWorld);
                 if(practiceDead)authority.InitializeUnpublishedPracticeDead();
                 if(IsMetric&&!sourceKind5){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}

@@ -60,5 +60,5 @@ public sealed partial class Recovered_NpcFreshConstruction
         for(int i=0;i<4;i++)WriteCurrent(0xef8+i,new(0xef8+i,true,unchecked((byte)(frame>>(8*i))),null,null));
     }
     internal void NewDisposeOwned(object owner)
-    { NewAssertAuthority(owner);NewReleaseOwnedResources(); }
+    { NewAssertAuthority(owner);if(sourceRegionNode?.ManagedOwner is not null)throw new InvalidOperationException("Unlink original F0 node before retiring its held root.");NewReleaseOwnedResources(); }
 }

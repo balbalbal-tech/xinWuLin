@@ -11,6 +11,8 @@ internal interface IAiCommonPrefixContext
     AiCommonPrefixState ReadState();
     AiBindingResult RestoreBaseline();
     void ApplyWrites(IReadOnlyList<AiCommonFieldWrite> writes);
+    AiCommonPrefixResult ContinueProactive(AiResolvedMember member,AiCommonPrefixGlobals globals) =>
+        new(false,0xe09991,"No actual owned native region/pool producer is bound.",Array.Empty<AiCommonFieldWrite>(),member);
 }
 internal static class Recovered_Table5CommonPrefix
 {
@@ -85,7 +87,7 @@ internal static class Recovered_Table5CommonPrefix
             if (Token(0x50) == 0) return Stop(0xe09ab8, "Null proactive member reaches unimplemented idle member.");
             var proactive = Resolve(0x50);
             if (proactive is null) return Stop(0xe09991, "Unsupported proactive token/adjustor; no fabricated dispatch.");
-            return Stop(0xe09991, "Original proactive member is reached; no real region/pool/relation producer, so search is not invoked.", proactive);
+            return context.ContinueProactive(proactive,globals);
         }
     }
 }

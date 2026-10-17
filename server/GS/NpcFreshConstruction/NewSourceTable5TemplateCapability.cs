@@ -9,12 +9,13 @@ public enum OriginalTable5Human { Dipi=47,Hunhun=49,Eba=107 }
 /// It is not a client model, a mobile template ID or a completed native NPC template.</summary>
 public sealed class NewSourceTable5TemplateCapability
 {
-    private NewSourceTable5TemplateCapability(int row,string name,uint key,int regen,string rowSha)
-    { PhysicalRow=row;OriginalName=name;OriginalTemplateKey1380=key;HpRecoveryFlag14D0=regen;OriginalGbkRowSha256=rowSha; }
+    private NewSourceTable5TemplateCapability(int row,string name,uint key,int regen,int searchD6,string rowSha)
+    { PhysicalRow=row;OriginalName=name;OriginalTemplateKey1380=key;HpRecoveryFlag14D0=regen;OriginalSearchD6=checked((short)searchD6);OriginalGbkRowSha256=rowSha; }
     public int PhysicalRow { get; }
     public string OriginalName { get; }
     public uint OriginalTemplateKey1380 { get; }
     public int HpRecoveryFlag14D0 { get; }
+    public short OriginalSearchD6 { get; }
     public string OriginalGbkRowSha256 { get; }
     public short TableAi=>5;
     public int RegistryId=>3;
@@ -53,11 +54,11 @@ public sealed class NewSourceTable5TemplateCapability
             int Integer(int column,int fallback=0)=>fields[column-1].Length==0?fallback:
                 int.Parse(Encoding.ASCII.GetString(fields[column-1]),System.Globalization.CultureInfo.InvariantCulture);
             if(fields.Count!=54||Convert.ToHexString(fields[0])!=expected.Gbk || Integer(2)!=0 ||
-                Integer(23)!=300||Integer(24)!=5||Integer(25)!=9||Integer(46,1)!=1)
+                Integer(23)!=300||Integer(24)!=5||Integer(25)!=9||Integer(40)!=20||Integer(46,1)!=1)
                 throw new InvalidOperationException("Original finite table5 fields differ.");
             uint key=HashNameAt4B306A(fields[0]);
             if(key!=expected.Key)throw new InvalidOperationException("Original computed template hash differs.");
-            result.Add(row.PhysicalRow,new(row.PhysicalRow,expected.Name,key,Integer(46,1),hash));
+            result.Add(row.PhysicalRow,new(row.PhysicalRow,expected.Name,key,Integer(46,1),Integer(40),hash));
         }
         return result;
     }
