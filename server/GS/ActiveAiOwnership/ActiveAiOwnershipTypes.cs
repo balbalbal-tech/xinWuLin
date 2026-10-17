@@ -4,7 +4,7 @@ namespace Jianxia2.Server.GS.ActiveAiOwnership;
 
 /// <summary>NEW detached identity for this standalone projection. It is never a
 /// Recovered_NpcFreshConstruction, native pointer, live-root grant or pool identity.</summary>
-public sealed class DetachedAiNpcOwner
+public sealed partial class DetachedAiNpcOwner
 {
     private DetachedAiNpcOwner() { }
     public static DetachedAiNpcOwner NewCreate() => new();
@@ -12,10 +12,10 @@ public sealed class DetachedAiNpcOwner
 
 public enum AiBindingDisposition { Applied, SourceIgnored, Unsupported }
 public sealed record AiBindingResult(AiBindingDisposition Disposition, uint BoundaryPc, string Detail);
-public enum AiTickDisposition { SourceNotDue, SourceReturnedWithoutCallback, Unsupported }
+public enum AiTickDisposition { SourceNotDue, SourceReturnedWithoutCallback, Unsupported, SourceReturnedAfterCallback }
 public sealed record AiTickResult(AiTickDisposition Disposition, uint BoundaryPc,
     bool StampWritten, uint StampBefore, uint StampAfter, uint? CallbackEntry,
-    Table5StrategyHandle? StrategyThis, DetachedAiNpcOwner? OwnerArgument, string Detail);
+    Table5StrategyHandle? StrategyThis, DetachedAiNpcOwner? OwnerArgument, string Detail, AiCommonPrefixResult? CommonPrefix = null);
 public sealed record Ef8DetachedSnapshot(uint StampAt00, uint IntervalBitsAt1C,
     Table5StrategyHandle? CurrentAtA8, Table5StrategyHandle? BaselineAtB0,
     DetachedAiNpcOwner? OwnerAtB8, int SourceNoopReleaseCalls, bool NewDetachedDisposed);

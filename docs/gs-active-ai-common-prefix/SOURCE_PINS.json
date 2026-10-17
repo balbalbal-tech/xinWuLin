@@ -1,0 +1,102 @@
+{
+  "elf_bytes": 26589960,
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_archive_library_file_id": "libfile_d18bbfafbae48191b9e3d29bdfc563bc",
+  "base_commit": "ab0702dc524f4a69440417612f34db5369c86f30",
+  "depends_on_ownership_freeze_manifest_sha256": "7ee4c47cf12f6ae8918d9501042545de510b4059ad39bb0ed1f4d92931e572ff",
+  "function_pins": [
+    {
+      "entry": "0xdfcec0",
+      "fde_end_exclusive": "0xdfcfac",
+      "file_offset": "0x9fcec0",
+      "bytes": 236,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633"
+    },
+    {
+      "entry": "0xe08b78",
+      "fde_end_exclusive": "0xe08be8",
+      "file_offset": "0xa08b78",
+      "bytes": 112,
+      "sha256": "4ca3b8bc324fb3963a164c3df6b95750cdaa2b8011839130d2d2d6d6062c2c10"
+    },
+    {
+      "entry": "0x58b1bc",
+      "fde_end_exclusive": "0x58b22a",
+      "file_offset": "0x18b1bc",
+      "bytes": 110,
+      "sha256": "1aa230a2cd97ae44e0f4202e53e388de0fe835598e40168a2a82fe62db475f0b"
+    },
+    {
+      "entry": "0x58b2a4",
+      "fde_end_exclusive": "0x58b2d1",
+      "file_offset": "0x18b2a4",
+      "bytes": 45,
+      "sha256": "383323ec7743244ace4b38e502cd119eb695af41d8ffe8a716a9977c726dca05"
+    },
+    {
+      "entry": "0x58b392",
+      "fde_end_exclusive": "0x58b442",
+      "file_offset": "0x18b392",
+      "bytes": 176,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "entry": "0xe09052",
+      "fde_end_exclusive": "0xe09b42",
+      "file_offset": "0xa09052",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360"
+    },
+    {
+      "entry": "0x5d74e8",
+      "fde_end_exclusive": "0x5d74f7",
+      "file_offset": "0x1d74e8",
+      "bytes": 15,
+      "sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28"
+    }
+  ],
+  "vtable_cells": [
+    {
+      "cell_va": "0x1c22580",
+      "file_offset": "0x1622580",
+      "target": "0x5d74e8",
+      "bytes_hex": "e8745d0000000000",
+      "sha256": "0bb4b93a35559e1cd293f1c08324ef5006d210dfd65a558eded962801e88f5a4",
+      "meaning": "KNpc address point1c22570+10"
+    },
+    {
+      "cell_va": "0x1c25ae0",
+      "file_offset": "0x1625ae0",
+      "target": "0xe09052",
+      "bytes_hex": "5290e00000000000",
+      "sha256": "f047edfd954eaa5bd9deddafec211da5967aecaed1219461fa632aa3ec7df156",
+      "meaning": "KActiveAttack2AI address point1c25ad0+10"
+    },
+    {
+      "cell_va": "0x1c25b90",
+      "file_offset": "0x1625b90",
+      "target": "0xe0b0fa",
+      "bytes_hex": "fab0e00000000000",
+      "sha256": "054c0b32912a291fa9ee566125ae67364747f863b109e3230b20e1c6f67445a0",
+      "meaning": "same address point+c0 existing-target member"
+    },
+    {
+      "cell_va": "0x1c25b48",
+      "file_offset": "0x1625b48",
+      "target": "0xe0a656",
+      "bytes_hex": "56a6e00000000000",
+      "sha256": "a2d1af2e755be84d011176d8a95604b755d1aa9f26255edcff0c928356796ceb",
+      "meaning": "same address point+78 proactive member"
+    }
+  ],
+  "source_branches": {
+    "owner_virtual10": "e09067..e0907c uses owner vptr+10; zero at e09085 ->e09b32 return1. KNpc table target5d74e8 returns1, but detached identity does not prove live KNpc vptr.",
+    "timer": "e0909e signed f64; <=0 skips globals. e090b3 global+1c; e090c2 int32 wrapping subtraction; e090cb global+126f94; e090d3,d6,d8 wrapping multiply18; signed jle e090dc skips expiry.",
+    "timeout": "e090eb calls baseline58b2a4 then five ordered writes: e090f4 NPCf64=0,e09102 efc=0,e09110 f00=0,e0911e f24=1,e0912c f5c=0; e09136 return1.",
+    "existing_target": "e09144 efc!=0; e09165 member+a0 token; e0918b adjustment+a8; oddtoken-1 vtable rule e091a4; e091dd call(registry+adjustment, owner, null). Constructor c1/0 resolves virtualc0=e0b0fa. Stop before body.",
+    "object_target": "efc0 ->e096a2 signed f08>0; e096b4 member90 null short circuits object pool. e0977b f08=0 then e09789 f04=0 thene09b32 return1.",
+    "proactive_target": "f08<=0: member60/70 ctor-null skip calls e097fe/e098be; member50 read e0992f=79,adjustor58=0,oddtoken-1 resolves virtual78=e0a656; call e09991(registry,owner,null) remains unsupported before world producer.",
+    "post_callback": "source return reaches second frame call58b427/store58b432. NEW checked continuation preserves completed callback writes if second observation missing; no callback replay or false completion stamp."
+  },
+  "scope": "Finite detached common-loop prefix only. No original ELF execution, actual KNpc bridge, pool/region producers, e0b0fa/e0a656 invocation or command3."
+}
