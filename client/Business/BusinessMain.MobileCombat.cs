@@ -20,7 +20,7 @@ public partial class BusinessMain
 
     private static bool MobileCombatLearned(OrdinaryCombatState? lesson, int skillId = 35) =>
         lesson is { Enabled: true, Saved: true, PolicyId: "new-mobile-l2-practice-gs35-v1", ContactKey: "yesou" } &&
-        skillId is 35 or 36 or 39 or 46 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
+        skillId is 35 or 36 or 38 or 39 or 46 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
 
     private void ResetMobileCombat()
     {
@@ -69,35 +69,38 @@ public partial class BusinessMain
             MobileCombatLearned(snapshot.Lesson, 46) ? 1 : null;
         int? wenshuLearned = owner.CanUseCombatWenshu && snapshot.State == MobileCombatPracticeLoadState.Ready &&
             MobileCombatLearned(snapshot.Lesson, 39) ? 1 : null;
+        int? weituoLearned = owner.CanUseCombatWeituo && snapshot.State == MobileCombatPracticeLoadState.Ready &&
+            MobileCombatLearned(snapshot.Lesson, 38) ? 1 : null;
         var target = _mobileCombatSelected;
         bool current = target is not null && MobileCombatTargetCurrent(target);
         bool canCast = current && learned == 1 && owner.CanCastCombatPractice(target!.Entry);
         bool canCastSecond = current && secondLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 36);
         bool canCastFuhu = current && fuhuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 46);
         bool canCastWenshu = current && wenshuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 39);
+        bool canCastWeituo = current && weituoLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 38);
         var cooldown = owner.CombatPracticeCooldown;
         string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
             cooldown is { Known: true, RemainingMs: > 0 } ? $"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。" :
             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
-            canCast || canCastSecond || canCastFuhu || canCastWenshu ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
+            canCast || canCastSecond || canCastFuhu || canCastWenshu || canCastWeituo ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
             "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
         if (snapshot.Lesson?.Combat is { } resources)
             reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
         if (owner.CanUseCombatFuhu)
             reason += owner.Presentation.CurrentMp is { } mp && owner.Presentation.CurrentMaxMp is { } maximumMp ?
                 $"\nMP：{mp}/{maximumMp}（服务器记录）；伏虎气功消耗8MP，不消耗练习Gas。" : "\nMP：未同步，伏虎气功不可提交。";
-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown);
+        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo);
         ObserveOrderedMobileCombatEvents(owner);
     }
 
     private void CastMobileCombat(int skillId)
     {
-        if (skillId is not (35 or 36 or 39 or 46) || !MobileCombatInputReady || _mobileCombatSelected is not { } target ||
+        if (skillId is not (35 or 36 or 38 or 39 or 46) || !MobileCombatInputReady || _mobileCombatSelected is not { } target ||
             !MobileCombatTargetCurrent(target) || !MobileCombatLearned(target.Owner.CombatPractice.Lesson, skillId) ||
             skillId == 36 && !target.Owner.CanUseCombatSecond || skillId == 46 && !target.Owner.CanUseCombatFuhu ||
-            skillId == 39 && !target.Owner.CanUseCombatWenshu) return;
+            skillId == 39 && !target.Owner.CanUseCombatWenshu || skillId == 38 && !target.Owner.CanUseCombatWeituo) return;
         bool queued = target.Owner.TryCastCombatPractice(target.Entry, skillId);
-        string name = skillId switch { 36 => "迦叶腿", 39 => "文殊出云腿", 46 => "伏虎气功", _ => "罗汉拳" };
+        string name = skillId switch { 36 => "迦叶腿", 38 => "韦陀拳", 39 => "文殊出云腿", 46 => "伏虎气功", _ => "罗汉拳" };
         _ui.SetMobileBootstrapNotice(queued ? "已提交一次" + name + "请求，动作与伤害等待服务器消息。" :
             name + "请求未发出，请停稳并核对距离、目标和服务器技能状态。");
         ProcessMobileCombat();

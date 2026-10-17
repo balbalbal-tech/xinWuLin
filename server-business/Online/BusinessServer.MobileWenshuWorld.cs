@@ -25,28 +25,30 @@ public sealed partial class BusinessServer
         internal int OriginNativeX {get;}
         internal int OriginNativeY {get;}
         internal int StageOrdinal {get;}
+        internal int RootSkill {get;}
         internal MobileWenshuWorldProof(object scope,MobilePlayerSenderLease lease,
             NewMobileRuntimeRegistry.SourcePointReader reader,NewMobileCurrentSourcePoint caster,
             New_MobileWorldRegionOwner world,IReadOnlyList<WenshuObserved> observed,
             IReadOnlyDictionary<uint,New_CanonicalCreatureState.CombatHealthLease> health,
-            IReadOnlyList<MobileWenshuCell> cells,int x,int y,int stage)
-        {Scope=scope;Lease=lease;CasterReader=reader;Caster=caster;World=world;Observed=observed;Health=health;Cells=cells;OriginNativeX=x;OriginNativeY=y;StageOrdinal=stage;}
+            IReadOnlyList<MobileWenshuCell> cells,int x,int y,int stage,int rootSkill)
+        {Scope=scope;Lease=lease;CasterReader=reader;Caster=caster;World=world;Observed=observed;Health=health;Cells=cells;OriginNativeX=x;OriginNativeY=y;StageOrdinal=stage;RootSkill=rootSkill;}
     }
 
     // Call at actual stage dispatch. ReferenceFrame1 selected-target origin is
     // projected from its current root; request.TargetPosition never supplies it.
-    private MobileWenshuWorldProof PrepareMobileWenshuWorld(Peer peer,uint aimUid,int stageOrdinal)
+    private MobileWenshuWorldProof PrepareMobileWenshuWorld(Peer peer,uint aimUid,int stageOrdinal,int rootSkill=39)
     {
         var target=PracticeTarget(peer,3,aimUid);
         var point=target.Creature.InspectProjectedState().SourcePoint;
-        return PrepareMobileWenshuWorldAt(peer,point.ClassifiedNativeX,point.ClassifiedNativeY,stageOrdinal);
+        return PrepareMobileWenshuWorldAt(peer,point.ClassifiedNativeX,point.ClassifiedNativeY,stageOrdinal,rootSkill);
     }
 
     // Later visits use the immutable origin already retained by the real cast
     // ledger. No wire packet can invoke this overload or inject a world proof.
-    private MobileWenshuWorldProof PrepareMobileWenshuWorldAt(Peer peer,int nativeX,int nativeY,int stageOrdinal)
+    private MobileWenshuWorldProof PrepareMobileWenshuWorldAt(Peer peer,int nativeX,int nativeY,int stageOrdinal,int rootSkill=39)
     {
         if(!System.Threading.Monitor.IsEntered(_gate))throw new InvalidOperationException("wenshu_host_gate_required");
+        if(!MobileMissileCapability(peer,rootSkill))throw new InvalidOperationException("mobile_missile_capability");
         if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
         if(peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||scope.Instance.MapId!=8)
             throw new InvalidOperationException("wenshu_actual_field_scope_required");
@@ -95,7 +97,7 @@ public sealed partial class BusinessServer
             var hp=entry.Creature.PrepareCombatHealth(snap.CreationIdentity,snap.Revision);
             proofs.Add(snap.Guid.Uid,hp);stamps.Add(snap.Guid.Uid,PracticeStamp(hp));
         }
-        int width=MobileWenshuCollision.Allocation(stageOrdinal,0).Width;
+        int width=MobilePracticeMissileSource.Allocation(rootSkill,stageOrdinal,0).Width;
         int cx=nativeX>>5,cy=nativeY>>5;var cells=new List<MobileWenshuCell>();
         for(int dx=-width/2;dx<(width+1)/2;dx++)for(int dy=-width/2;dy<(width+1)/2;dy++)
         {
@@ -109,7 +111,7 @@ public sealed partial class BusinessServer
             cells.Add(new(x,y,Array.AsReadOnly(candidates)));
         }
         var proof=new MobileWenshuWorldProof(scope,lease,reader,caster,world,observed.AsReadOnly(),
-            new System.Collections.ObjectModel.ReadOnlyDictionary<uint,New_CanonicalCreatureState.CombatHealthLease>(proofs),cells.AsReadOnly(),nativeX,nativeY,stageOrdinal);
+            new System.Collections.ObjectModel.ReadOnlyDictionary<uint,New_CanonicalCreatureState.CombatHealthLease>(proofs),cells.AsReadOnly(),nativeX,nativeY,stageOrdinal,rootSkill);
         ValidateMobileWenshuWorld(peer,proof);return proof;
     }
 
@@ -118,7 +120,7 @@ public sealed partial class BusinessServer
     // each prepared target capability independently guards its one final apply.
     private void ValidateMobileWenshuWorld(Peer peer,MobileWenshuWorldProof proof)
     {
-        if(!System.Threading.Monitor.IsEntered(_gate)||!ReferenceEquals(peer.MobileWorld,proof.Scope)||
+        if(!System.Threading.Monitor.IsEntered(_gate)||!MobileMissileCapability(peer,proof.RootSkill)||!ReferenceEquals(peer.MobileWorld,proof.Scope)||
             proof.Lease.Retired||!ReferenceEquals(proof.Lease.Host,this)||!ReferenceEquals(proof.Lease.Peer,peer)||
             peer.Stop.IsCancellationRequested||peer.WholeSelectionEpoch!=proof.Lease.SelectionEpoch||
             peer.MobileWorld is not {Ready:true,Runtime:{} runtime} current||

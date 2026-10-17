@@ -4,6 +4,7 @@ using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.Client.SkillVisual;
 using Jianxia2.Client.SkillVisual.Fuhu;
 using Jianxia2.Client.SkillVisual.Wenshu;
+using Jianxia2.Client.SkillVisual.Weituo;
 namespace Jianxia2.Client.Business;
 
 internal partial class AdventureView
@@ -12,6 +13,7 @@ internal partial class AdventureView
     private JiayeUnityVisuals? _mobileCombatJiayeVisual;
     private FuhuUnityVisuals? _mobileCombatFuhuVisual;
     private MobileWenshuVisuals? _mobileCombatWenshuVisual;
+    private MobileWeituoVisuals? _mobileCombatWeituoVisual;
     private MobileBootstrapClient? _mobileCombatVisualOwner;
     private MobileBootstrapViewBinding? _mobileCombatVisualBinding;
     private object? _mobileCombatVisualHero;
@@ -33,6 +35,9 @@ internal partial class AdventureView
         { fuhu.Invalidate(); fuhu.GetParent()?.RemoveChild(fuhu); fuhu.QueueFree(); }
         if (_mobileCombatWenshuVisual is { } wenshu && GodotObject.IsInstanceValid(wenshu))
         { wenshu.Invalidate(); wenshu.GetParent()?.RemoveChild(wenshu); wenshu.QueueFree(); }
+        if (_mobileCombatWeituoVisual is { } weituo && GodotObject.IsInstanceValid(weituo))
+        { weituo.Invalidate(); weituo.GetParent()?.RemoveChild(weituo); weituo.QueueFree(); }
+        _mobileCombatWeituoVisual = null;
         _mobileCombatVisual = null; _mobileCombatJiayeVisual = null; _mobileCombatFuhuVisual = null; _mobileCombatWenshuVisual = null;
         _mobileCombatVisualOwner = null; _mobileCombatVisualBinding = null;
         _mobileCombatVisualHero = null; _mobileCombatCastSequence = 0; _mobileCombatCastDisplayId = 0; _mobileCombatCastSerial = 0; _mobileCombatCastInstance = 0;
@@ -64,9 +69,9 @@ internal partial class AdventureView
             //171 and the canonical object projection own death. CorpseHP1 never revives it.
             MobileCombatVisualDiagnostic = "actual171_death_snapshot_owned"; return;
         }
-        if (receipt.SkillId is not (11069 or 11070 or 11046 or 11073) || _player.Dead ||
+        if (receipt.SkillId is not (11069 or 11070 or 11046 or 11072 or 11073) || _player.Dead ||
             receipt.SkillId == 11070 && !owner.CanUseCombatSecond || receipt.SkillId == 11046 && !owner.CanUseCombatFuhu ||
-            receipt.SkillId == 11073 && !owner.CanUseCombatWenshu) return;
+            receipt.SkillId == 11073 && !owner.CanUseCombatWenshu || receipt.SkillId == 11072 && !owner.CanUseCombatWeituo) return;
         try
         {
             if (!ReferenceEquals(_mobileCombatVisualOwner, owner) || _mobileCombatVisualBinding != binding ||
@@ -75,7 +80,8 @@ internal partial class AdventureView
                 _mobileCombatJiayeVisual is null || !GodotObject.IsInstanceValid(_mobileCombatJiayeVisual) ||
                 _mobileCombatJiayeVisual.IsQueuedForDeletion() || _mobileCombatFuhuVisual is null ||
                 !GodotObject.IsInstanceValid(_mobileCombatFuhuVisual) || _mobileCombatFuhuVisual.IsQueuedForDeletion() || _mobileCombatWenshuVisual is null ||
-                !GodotObject.IsInstanceValid(_mobileCombatWenshuVisual) || _mobileCombatWenshuVisual.IsQueuedForDeletion())
+                !GodotObject.IsInstanceValid(_mobileCombatWenshuVisual) || _mobileCombatWenshuVisual.IsQueuedForDeletion() || _mobileCombatWeituoVisual is null ||
+                !GodotObject.IsInstanceValid(_mobileCombatWeituoVisual) || _mobileCombatWeituoVisual.IsQueuedForDeletion())
             {
                 ClearMobileCombatVisual();
                 _mobileCombatVisualOwner = owner; _mobileCombatVisualBinding = binding; _mobileCombatVisualHero = hero;
@@ -85,51 +91,55 @@ internal partial class AdventureView
                 { ApplyWorldOrderCompatibility = true, ImpactPlacement = JiayeImpactPlacement.Humanoid };
                 _mobileCombatFuhuVisual = new FuhuUnityVisuals();
                 _mobileCombatWenshuVisual = new MobileWenshuVisuals();
-                _held.AddChild(_mobileCombatVisual); _held.AddChild(_mobileCombatJiayeVisual); _held.AddChild(_mobileCombatFuhuVisual); _held.AddChild(_mobileCombatWenshuVisual);
+                _mobileCombatWeituoVisual = new MobileWeituoVisuals();
+                _held.AddChild(_mobileCombatVisual); _held.AddChild(_mobileCombatJiayeVisual); _held.AddChild(_mobileCombatFuhuVisual); _held.AddChild(_mobileCombatWenshuVisual); _held.AddChild(_mobileCombatWeituoVisual);
                 // Local renderer lease, not an invented server generation.
                 _mobileCombatVisualFence = new(hero.Guid.Uid, checked(++_mobileCombatVisualEpoch), binding.ScopeEpoch);
                 if (!_mobileCombatVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatVisual.Diagnostic);
                 if (!_mobileCombatJiayeVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatJiayeVisual.Diagnostic);
                 if (!_mobileCombatFuhuVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatFuhuVisual.Diagnostic);
                 if (!_mobileCombatWenshuVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatWenshuVisual.Diagnostic);
+                if (!_mobileCombatWeituoVisual.Activate(_mobileCombatVisualFence)) throw new InvalidDataException(_mobileCombatWeituoVisual.Diagnostic);
             }
-            bool second = receipt.SkillId == 11070, fuhu = receipt.SkillId == 11046, wenshu = receipt.SkillId == 11073;
+            bool second = receipt.SkillId == 11070, fuhu = receipt.SkillId == 11046, wenshu = receipt.SkillId == 11073, weituo = receipt.SkillId == 11072;
             if (receipt.Kind == MobileCombatPracticeEventKind.Cast)
             {
                 if (receipt.CastDirection is not { } direction || !float.IsFinite(direction.X) ||
                     !float.IsFinite(direction.Z) || direction.X == 0 && direction.Z == 0)
                 { MobileCombatVisualDiagnostic = "actual195_heading_unavailable"; return; }
-                if (wenshu && (receipt.CastSerial == 0 || receipt.CastInstance == 0))
+                if ((wenshu || weituo) && (receipt.CastSerial == 0 || receipt.CastInstance == 0))
                 { MobileCombatVisualDiagnostic = "actual195_root_identity_unavailable"; return; }
                 _mobileCombatCastSequence = receipt.Sequence;
                 _mobileCombatCastSerial = receipt.CastSerial; _mobileCombatCastInstance = receipt.CastInstance;
                 _mobileCombatCastDisplayId = receipt.SkillId;
                 _mobileCombatCastTarget = receipt.Target; _mobileCombatCastTargetCreation = receipt.TargetCreation;
                 _player.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(direction.X, direction.Z)));
-                if (wenshu) _mobileCombatWenshuVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
+                if (weituo) _mobileCombatWeituoVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
+                else if (wenshu) _mobileCombatWenshuVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else if (fuhu) _mobileCombatFuhuVisual.PlayConfirmedChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target, scope, receipt);
                 else if (second) _mobileCombatJiayeVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
                 else _mobileCombatVisual.PlayChant(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player);
             }
             else if (receipt.Kind == MobileCombatPracticeEventKind.Hurt && receipt.Damage > 0 &&
                 _mobileCombatCastSequence > 0 && _mobileCombatCastDisplayId == receipt.SkillId &&
-                (wenshu ? receipt.CastSerial != 0 && receipt.CastInstance != 0 && receipt.ImpactOrdinal > 0 &&
+                (wenshu || weituo ? receipt.CastSerial != 0 && receipt.CastInstance != 0 && receipt.ImpactOrdinal > 0 &&
                     receipt.CastSerial == _mobileCombatCastSerial && receipt.CastInstance == _mobileCombatCastInstance :
                     ReferenceEquals(_mobileCombatCastTarget, receipt.Target) &&
                     ReferenceEquals(_mobileCombatCastTargetCreation, receipt.TargetCreation)))
             {
                 // Actual176 selects the resource family captured by actual195.
-                //39 region defenders are supplied only after the facade matches an
+                //38/39 region defenders are supplied only after the facade matches an
                 // actual authorization+176. UI selection never grants an extra target.
                 // A newly clicked HUD slot cannot redirect a pending impact.
-                if (wenshu) _mobileCombatWenshuVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
+                if (weituo) _mobileCombatWeituoVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
+                else if (wenshu) _mobileCombatWenshuVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
                 else if (fuhu) _mobileCombatFuhuVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
                 else if (second) _mobileCombatJiayeVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
                 else _mobileCombatVisual.PlayImpact(_mobileCombatVisualFence, _mobileCombatCastSequence, receipt.Sequence, _player, target);
                 if (!target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)
                     target.Action("hurt", target.TrainingClipLength("hurt"));
             }
-            MobileCombatVisualDiagnostic = wenshu ? _mobileCombatWenshuVisual.Diagnostic : fuhu ? _mobileCombatFuhuVisual.Diagnostic : second ? _mobileCombatJiayeVisual.Diagnostic : _mobileCombatVisual.Diagnostic;
+            MobileCombatVisualDiagnostic = weituo ? _mobileCombatWeituoVisual.Diagnostic : wenshu ? _mobileCombatWenshuVisual.Diagnostic : fuhu ? _mobileCombatFuhuVisual.Diagnostic : second ? _mobileCombatJiayeVisual.Diagnostic : _mobileCombatVisual.Diagnostic;
         }
         catch (Exception error)
         {

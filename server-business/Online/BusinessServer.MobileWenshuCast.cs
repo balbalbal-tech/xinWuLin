@@ -5,11 +5,11 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private long _mobileWenshuAllocationGeneration;
-    private MobileWenshuAllocation[] AllocateMobileWenshu(int stage)
+    private MobileWenshuAllocation[] AllocateMobileWenshu(int stage,int rootSkill)
     {
         return Enumerable.Range(0,stage==0?2:1).Select(i=>
         {
-            var original=MobileWenshuCollision.Allocation(stage,i);
+            var original=MobilePracticeMissileSource.Allocation(rootSkill,stage,i);
             return new MobileWenshuAllocation(new(stage,i,checked(++_mobileWenshuAllocationGeneration)),original.Prototype,original.DelayFrames,original.LifeFrames);
         }).ToArray();
     }
@@ -17,16 +17,16 @@ public sealed partial class BusinessServer
         proof.World.LocateNativePoint(proof.OriginNativeX,proof.OriginNativeY)!.RegionArrayIndex,
         proof.OriginNativeX,proof.OriginNativeY);
     private void AcceptMobileWenshuCast(Peer peer,MobileSpellCastRequest request,MobileOrdinaryMapEntry aim,
-        string operation,Vector3f position,Vector3f direction)
+        string operation,Vector3f position,Vector3f direction,int rootSkill)
     {
-        if(!peer.CombatWenshuAccepted||!MobileCombatWenshuEnabled)throw new InvalidOperationException("mobile_wenshu_disabled");
+        if(!MobileMissileCapability(peer,rootSkill))throw new InvalidOperationException("mobile_wenshu_disabled");
         var scope=peer.MobileWorld!;var lease=scope.PlayerConnection!;uint id=scope.Character;
-        var proof=PrepareMobileWenshuWorld(peer,request.Target.Uid,0);
+        var proof=PrepareMobileWenshuWorld(peer,request.Target.Uid,0,rootSkill);
         if(!proof.Health.TryGetValue(request.Target.Uid,out var aimed))throw new InvalidOperationException("mobile_wenshu_aim_not_eligible");
-        var origin=WenshuOrigin(proof);var allocations=AllocateMobileWenshu(0);long now=Now,frame=_mobileCore!.Frame;
+        var origin=WenshuOrigin(proof);var allocations=AllocateMobileWenshu(0,rootSkill);long now=Now,frame=_mobileCore!.Frame;
         var root=CommitMobilePractice(peer,next=>
         {
-            var staged=_store.StageMobilePracticeRoot(next,id,checked((int)lease.CharacterGeneration),operation,now,PracticeStamp(aimed),39);
+            var staged=_store.StageMobilePracticeRoot(next,id,checked((int)lease.CharacterGeneration),operation,now,PracticeStamp(aimed),rootSkill);
             return _store.StageMobileWenshuDispatch(next,id,checked((int)lease.CharacterGeneration),staged.Sequence,now,frame,0,origin,allocations,PracticeStamp(aimed));
         },()=>ValidateMobileWenshuWorld(peer,proof));
         ulong instance=((ulong)id<<32)|checked((uint)root.Sequence);
@@ -34,7 +34,7 @@ public sealed partial class BusinessServer
         SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
         // NEW zero castbar duration; the original animation clip is driven once
         // by this real root195. Missile source frames never become fake195s.
-        SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,11073,1,request.Target,request.TargetPosition,request.SpellSerial,0,0,0,1)));
+        SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,new(scope.Hero,position,direction,instance,MobileMissileDisplay(rootSkill),1,request.Target,request.TargetPosition,request.SpellSerial,0,0,0,1)));
         PracticeChanged(peer);
     }
     private void CancelMobileWenshu(Peer peer,uint id,int generation)
@@ -52,11 +52,12 @@ public sealed partial class BusinessServer
         {
             if(peer.IsClosing||peer.Character is not uint id||peer.MobileWorld is not {Ready:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
                 !_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"} root||
-                MobilePracticeSkillPolicy.RootSkill(root)!=39)continue;
+                !MobilePracticeMissileSource.IsMissileRoot(MobilePracticeSkillPolicy.RootSkill(root)))continue;
+            int rootSkill=MobilePracticeSkillPolicy.RootSkill(root);
             int generation=checked((int)lease.CharacterGeneration);
             try
             {
-                if(!peer.CombatWenshuAccepted||!MobileCombatWenshuEnabled||!_mobilePracticeCasts.TryGetValue(id,out var context)||
+                if(!MobileMissileCapability(peer,rootSkill)||!_mobilePracticeCasts.TryGetValue(id,out var context)||
                     !ReferenceEquals(context.Scope,scope)||!ReferenceEquals(context.Lease,lease)||context.Sequence!=root.Sequence||
                     context.MovementSerial!=_mobilePracticeMovement.GetValueOrDefault(peer.Id)||
                     !PracticeNear(MetricWire(scope.Registry.CaptureMetric(runtime).State.Position),context.Position,0.01))
@@ -64,7 +65,7 @@ public sealed partial class BusinessServer
                 if(MobilePracticeAdmission(peer,true) is {} denial)throw new InvalidOperationException(denial);
                 var events=root.MissileLedger?.Events??throw new InvalidOperationException("mobile_wenshu_ledger_missing");
                 var rootDispatch=events.Single(e=>e.Kind=="dispatch"&&e.StageOrdinal==0);
-                if(!events.Any(e=>e.Kind=="dispatch"&&e.StageOrdinal==1)&&frame>=rootDispatch.Frame+6)
+                if(!events.Any(e=>e.Kind=="dispatch"&&e.StageOrdinal==1)&&frame>=checked(rootDispatch.Frame+MobilePracticeMissileSource.NextWait(rootSkill)))
                 {
                     var aim=_mobileOrdinaryMaps?.FindSource(root.Target.TargetUid);
                     if(aim is null||!ReferenceEquals(aim.CreationIdentity,context.Creation))throw new InvalidOperationException("mobile_wenshu_aim_retired");
@@ -73,14 +74,14 @@ public sealed partial class BusinessServer
                     // position after death. A corpse is an aim origin, never an
                     // eligible collision/health target.
                     var aimPoint=aim.Creature.InspectProjectedState().SourcePoint;
-                    var proof=PrepareMobileWenshuWorldAt(peer,aimPoint.ClassifiedNativeX,aimPoint.ClassifiedNativeY,1);
+                    var proof=PrepareMobileWenshuWorldAt(peer,aimPoint.ClassifiedNativeX,aimPoint.ClassifiedNativeY,1,rootSkill);
                     var origin=WenshuOrigin(proof);
                     // ReferenceFrame1 resolves this same actual target creation anew
-                    // for stage184. Earlier stationary missiles keep their own origin.
+                    // for the next source stage (184 or182). Earlier stationary missiles keep their own origin.
                     var aimSnapshot=aim.Creature.Capture();
                     var aimStamp=new MobilePracticeTargetStamp(_mobilePracticeWorldEpoch,root.Target.TargetUid,PracticeCreation(aim.CreationIdentity),
                         aimSnapshot.Revision,checked((int)aimSnapshot.ResourceState.Hp),144,9);
-                    var allocations=AllocateMobileWenshu(1);
+                    var allocations=AllocateMobileWenshu(1,rootSkill);
                     root=CommitMobilePractice(peer,next=>_store.StageMobileWenshuDispatch(next,id,generation,root.Sequence,Now,frame,1,origin,allocations,aimStamp),()=>ValidateMobileWenshuWorld(peer,proof));
                     PracticeChanged(peer);
                 }
@@ -96,8 +97,8 @@ public sealed partial class BusinessServer
                     if(history.Any(e=>e.Kind=="retire"&&e.Missile==allocation.Key))continue;
                     long? activated=history.FirstOrDefault(e=>e.Kind=="activate"&&e.Missile==allocation.Key)?.Frame;
                     long? collided=history.FirstOrDefault(e=>e.Kind=="collision"&&e.Missile==allocation.Key&&
-                        e.DirectCells is not null&&MobileWenshuCollision.Resolve(e.DirectCells,e.SelectionSeedBefore!.Value,true).Selections.Count>0)?.Frame;
-                    var action=MobileWenshuCollision.InspectTick(allocation.Key.StageOrdinal,allocation.Key.MissileOrdinal,dispatch.Frame,frame,activated,collided);
+                        e.DirectCells is not null&&MobileWenshuCollision.Resolve(e.DirectCells,e.SelectionSeedBefore!.Value,true,rootSkill).Selections.Count>0)?.Frame;
+                    var action=MobilePracticeMissileSource.InspectTick(rootSkill,allocation.Key.StageOrdinal,allocation.Key.MissileOrdinal,dispatch.Frame,frame,activated,collided);
                     if(action==MobileWenshuCollision.TickAction.Wait)continue;
                     if(action==MobileWenshuCollision.TickAction.Activate)
                     {
@@ -110,9 +111,9 @@ public sealed partial class BusinessServer
                         PracticeChanged(peer);continue;
                     }
                     var origin=dispatch.Origin!;
-                    var world=PrepareMobileWenshuWorldAt(peer,origin.NativeX,origin.NativeY,allocation.Key.StageOrdinal);
+                    var world=PrepareMobileWenshuWorldAt(peer,origin.NativeX,origin.NativeY,allocation.Key.StageOrdinal,rootSkill);
                     var owner=_store.State.MobileMetricRecords[id].PracticeSkill!;
-                    var direct=MobileWenshuCollision.Resolve(world.Cells,owner.SelectionSeed!.Value,true);
+                    var direct=MobileWenshuCollision.Resolve(world.Cells,MobilePracticeMissileSource.Selection(owner,rootSkill),true,rootSkill);
                     IReadOnlyList<MobileWenshuCell> area=direct.Selections.Count==0?Array.Empty<MobileWenshuCell>():world.Cells;
                     int priorImpacts=MobilePracticeSkillPolicy.DamageImpacts(root).Count;
                     var committed=CommitMobilePractice(peer,next=>_store.StageMobileWenshuCollision(next,id,generation,root.Sequence,Now,frame,allocation.Key,world.Cells,area),()=>ValidateMobileWenshuWorld(peer,world));
@@ -129,7 +130,7 @@ public sealed partial class BusinessServer
                             var entry=_mobileOrdinaryMaps!.FindSource(group.Key)!;
                             entry.Creature.ApplyCombatDamage(hp,damage);
                         }
-                        PublishMobileWenshuImpacts(peer,context,allocation.Key,frame,priorImpacts,impacts);
+                        PublishMobileWenshuImpacts(peer,context,allocation.Key,frame,priorImpacts,impacts,rootSkill);
                         for(int i=0;i<impacts.Length;i++)
                         {
                             var entry=_mobileOrdinaryMaps!.FindSource(impacts[i].TargetBefore.TargetUid)!;

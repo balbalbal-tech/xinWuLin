@@ -4,11 +4,11 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private void PublishMobileWenshuImpacts(Peer peer,PracticeCastContext context,MobileWenshuMissileKey missile,
-        long frame,int priorImpacts,IReadOnlyList<MobilePracticeImpactReceipt> impacts)
+        long frame,int priorImpacts,IReadOnlyList<MobilePracticeImpactReceipt> impacts,int rootSkill)
     {
         if(impacts.Count==0)return;
-        if(!MobileCombatWenshuEnabled||!peer.CombatWenshuAccepted||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
-            !ReferenceEquals(context.Scope,scope)||!ReferenceEquals(context.Lease,lease)||!ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||impacts.Count>29)
+        if(!MobileMissileCapability(peer,rootSkill)||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
+            !ReferenceEquals(context.Scope,scope)||!ReferenceEquals(context.Lease,lease)||!ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||impacts.Count>(rootSkill==38?9:29))
             throw new InvalidOperationException("mobile_wenshu_impact_publication_owner");
         var items=new List<OrdinaryCombatMissileImpact>();
         foreach(var impact in impacts)
@@ -22,9 +22,9 @@ public sealed partial class BusinessServer
                 impact.TargetBefore.CreationGeneration,impact.Damage,impact.HpAfter,impact.Trace.Outcome=="hit"?2:1));
         }
         var view=MobilePracticeView(peer);
-        var authorization=new OrdinaryCombatMissileImpactBatch(context.Serial,context.Instance,view.Generation,view.MovementSession,11073,items);
+        var authorization=new OrdinaryCombatMissileImpactBatch(context.Serial,context.Instance,view.Generation,view.MovementSession,MobileMissileDisplay(rootSkill),items);
         Send(peer,OrdinaryCombatOp.Changed,view with{MissileImpacts=authorization});
         foreach(var item in items)
-            SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(ObjGuid.Create(item.TargetUid,10),scope.Hero,item.AttackResult,item.Damage,item.FinalHp,11073)));
+            SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(ObjGuid.Create(item.TargetUid,10),scope.Hero,item.AttackResult,item.Damage,item.FinalHp,MobileMissileDisplay(rootSkill))));
     }
 }
