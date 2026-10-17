@@ -36,7 +36,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
             Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
     }
-    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,AvatarNpcReservation? npcReservation,Region region,FiniteWalkAuthority authority,ulong token,NpcEntity? retainedEntity=null,object? fifoIdentityToken=null)
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,AvatarNpcReservation? npcReservation,Region region,FiniteWalkAuthority authority,ulong token,NpcEntity? retainedEntity=null,object? fifoIdentityToken=null,bool sourceKind5=false)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
         internal readonly NpcEntity Entity=retainedEntity??new(handle,root,npcPoolIndex,authority,token);
@@ -51,6 +51,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal FiniteWalkAuthority Authority=>Entity.Authority;
         internal ulong Topology=>Entity.Address;
         internal readonly object FifoIdentityToken=fifoIdentityToken??new();
+        internal readonly bool SourceKind5=sourceKind5;
         internal bool Published,Frozen;
         internal long LastFrame;
     }
@@ -72,9 +73,10 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
         return PrepareCore(input,null,null,null,0);
     }
-    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false)
+    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false,bool sourceKind5=false)
     {
         ArgumentNullException.ThrowIfNull(input);
+        if(sourceKind5 && (!IsMetric || practiceDead))throw new InvalidOperationException("source_kind5_requires_unpublished_owned_player");
         ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
         if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || (practiceDead ? input.Hp!=0 || input.MaxHp!=100 || Mode!=NewMobileAdmissionMode.MetricRepeatedV1 : input.Hp<1) || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
@@ -127,6 +129,14 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 if(IsMetric)playerPoolState!.AvatarNpcs.Bind(npcReservation!,this,root,handle.Identity);
                 root.NewInitializeUnpublishedMobile(new(player.Index,practiceDead?1:input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
                     resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
+                ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
+                if(sourceKind5)
+                {
+                    // Original4cb41b/4cb462/4cb470 actual paired storage precedes4cb491.
+                    player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);
+                    root.NewApplyUnpublishedPlayerKind5(player,player.Index,checked((uint)player.Read(8,4)),
+                        checked((int)player.Read(0x178,4)),player.Read(0x180,8),topology);
+                }
                 var region=new Region(root,originX,originY,cx,cy);
                 // Every known root value below is actual typed-writer/constructor readback.
                 var initial=ReadInitial(root,player,region);
@@ -149,9 +159,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 if(IsMetric&&sourceWorldOwner is {} sourceWorld)authority.BindMetricSourceWorldSlot(sourceWorld);
                 if(practiceDead)authority.InitializeUnpublishedPracticeDead();
-                ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
-                if(IsMetric){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
-                var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology);
+                if(IsMetric&&!sourceKind5){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
+                var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology,sourceKind5:sourceKind5);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;
                 return handle;
             }
@@ -165,7 +174,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
-    {lock(gate){var e=Resolve(handle,false);if(e.Published)throw new InvalidOperationException("Already published.");e.Published=true;}}
+    {lock(gate){var e=Resolve(handle,false);if(e.SourceKind5)throw new NotSupportedException("source_kind5_creation_is_unpublished_only");if(e.Published)throw new InvalidOperationException("Already published.");e.Published=true;}}
     public bool IsLive(NewMobileRuntimeHandle handle)
     {lock(gate){return !disposed && ReferenceEquals(handle.Registry,this) && handle.Slot>0 && handle.Slot<roots.Length && ReferenceEquals(roots[handle.Slot]?.Handle,handle) && roots[handle.Slot]!.Published && !roots[handle.Slot]!.Frozen;}}
     private Entry Resolve(NewMobileRuntimeHandle handle,bool published=true)

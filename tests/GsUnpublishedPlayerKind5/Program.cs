@@ -1,0 +1,32 @@
+using Jianxia2.MobileMetric;
+using Jianxia2.Shared;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.ActiveAiOwnership;
+using Jianxia2.Server.GS.WalkStep;
+if(args.Length!=1)throw new ArgumentException("Exact existing West navigation resource path required.");
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
+bool Throws(Action a){try{a();return false;}catch(InvalidOperationException){return true;}}
+var map=MobileMapDefinition.Resolve(8);var nav=MetricNavigation.Load(args[0],map);var point=new MetricPoint(map.SpawnX,map.SpawnZ);
+if(!MetricProjection.TryBusinessMirror(point,map,out var mirror))throw new Exception("Actual map point unavailable.");
+var input=new NewMobileAdmissionInput("source-test","7",1,"unpublished",1,100,100,mirror.XQ16,mirror.YQ16);
+var resources=new NewMobileResourceState(100,100,100,100,100,100);
+var player=NewMobileRuntimeRegistry.NewCreateUnpublishedSourcePlayerKind5(nav,input,point,new(1,0),resources);
+var p=player.Inspect();var root=(Recovered_NpcFreshConstruction)p.NpcLifetime;
+Check(p.NativeKind==5&&p.NativeFlags==0x200&&!p.Published,"real unpublished source creation writes nativekind5 and retains original playerflag200");
+Check(p.NpcUid==p.PlayerUid&&p.NpcIndex==p.PairedNpcIndex&&p.PairedNpcAddress==p.OwnedNpcAddress&&p.PlayerIndex>0,"actual Player UID/178/180 backing resolves the paired same NPC");
+Check(p.SameFifo&&p.SameNpcPool&&p.SamePlayerPool&&p.CampIsKnownNull,"existing owner/FIFO/pools remain exact and source constructor camp is known null");
+var registry=Recovered_Table5RegistryOwner.NewConstructSlot3Projection();
+using var ordinary=NewOrdinaryNpcRuntime.NewCreateWithOriginalTable5(NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),registry,82001,new object(),96,96,0);
+var relation=player.ReadRelationFromOriginalTable5(ordinary);
+Check(relation.Supported&&relation.Relation==8&&relation.BoundaryPc==0x4c8f08,"actual owned table5kind0 to actual source-created playerkind5 reads original null-camp matrix8");
+Check(root.ReadKnownDword(0xefc)==0&&root.ReadKnownDword(0xf00)==0&&root.ReadKnownDword(0x18e8)==0&&ReferenceEquals(p.FifoLifetime,player.Inspect().FifoLifetime),"read-only relation does not acquire targets, tick or replace FIFO");
+using var legacy=new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricV1);
+var old=legacy.PrepareMetric(input with{CharacterId="8"},point,new(1,0),1,resources);legacy.Publish(old);
+Check(((Recovered_NpcFreshConstruction)legacy.Inspect(old).RootLifetime).CurrentKindAt15c==1&&legacy.IsLive(old),"existing NEW business-compatible profile still initializes and publishes kind1");
+using var oldNpc=new NewOrdinaryNpcRuntime(82002,1183,new object(),128,96,0);
+Check(!player.ReadRelationFromOriginalTable5(oldNpc).Supported,"legacy AI4/numeric template cannot use the canonical table5 relation capability");
+player.Dispose();player.Dispose();
+Check(Throws(()=>player.Inspect())&&Throws(()=>player.ReadRelationFromOriginalTable5(ordinary)),"retired source-player capability refuses reads and disposal remains idempotent");
+ordinary.Dispose();registry.ReleaseSlot3At5546B6();
+Console.WriteLine($"PASS {checks} actual unpublished player-kind5 checks; no business admission, live enemy search, non-null camp cache or command3.");
