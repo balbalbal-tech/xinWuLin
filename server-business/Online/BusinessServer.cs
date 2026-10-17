@@ -105,7 +105,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         else if(options.MobileBootstrap?.MobileMapId==8)_mobileMetricNavigation=Jianxia2.MobileMetric.MetricNavigation.Load(options.MobileBootstrap.MobileNavigationPath!,Jianxia2.Shared.MobileMapDefinition.Resolve(8));
         if(options.CombatTestEnabled||options.MobileBootstrap?.MobileMapId==8||_mobilePortalNavigations is not null)requestedWorlds=requestedWorlds.Append(105).Distinct().ToHashSet();
         _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.ShaolinNavigationPath is null?requestedWorlds:requestedWorlds.Append(204).Distinct().ToHashSet());
-        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled,_mobileMetricNavigation,_mobilePortalNavigations);}catch{_worlds.Dispose();throw;}
+        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled,_mobileMetricNavigation,_mobilePortalNavigations,weaponSupplyEnabled:options.MobileBootstrap?.EnableWeaponSupply==true);}catch{_worlds.Dispose();throw;}
         try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time,
             entry=>OnlineSnapshotCapacity.NpcAdmission(_store.State,entry));}catch{_store.Dispose();_worlds.Dispose();throw;}
         _training=new(_store,_npc);
@@ -113,6 +113,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         {
             _store.ConfigureMobileIronSpear(options.MobileBootstrap?.EnableIronSpear==true);
             _store.MobileEquipmentPreviewEnabled=options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
+            _store.ConfigureMobileWeaponSupplies(options.MobileBootstrap?.EnableWeaponSupply==true);
             if(_store.MobileEquipmentPreviewEnabled ? _store.State.Characters.Keys.Any(id=>!_store.State.MobileEquipmentPreviews.ContainsKey(id)) : _store.State.MobileEquipmentPreviews.Count!=0)throw new InvalidDataException("mobile_equipment_preview_fresh_profile_required");
             if(options.StarterTownRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTown is not null))
                 throw new InvalidDataException("starter_town_catalog_required_for_existing_state");
@@ -511,6 +512,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void TurnInReply(Peer p,ushort op,string id,WantedTurnInReply reply)=>Send(p,WantedTurnInOp.Reply,reply with{RequestId=id,RequestOpcode=op,Saved=reply.Saved&&AllBusinessSaved});
     private void Authenticate(Peer p,AuthRequest request,bool register,string id)
     {
+        if(request.WeaponSupplyVersion is not(0 or MobileWeaponSupplyCatalog.Version)){AuthFailure(p,id,"mobile_weapon_supply_version");return;}
         if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
         string user=BusinessStore.NormalizeAccount(request.Username??""),password=request.Password??"";
         if(!BusinessStore.AccountNameValid(user)||password.Length is <8 or >128){AuthFailure(p,id,"invalid_credentials_format");return;}
@@ -539,6 +541,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatWeituoAccepted=request.CombatWeituo&&p.CombatPracticeAccepted&&MobileCombatWeituoEnabled;
         p.CombatDaxumiAccepted=request.CombatDaxumi&&p.CombatWeituoAccepted&&MobileCombatDaxumiEnabled;
         p.IronSpearAccepted=request.IronSpear&&p.Starter261Accepted&&p.CombatPracticeAccepted&&MobileIronSpearEnabled;
+        p.WeaponSupplyAcceptedVersion=AcceptWeaponSupplyVersion(p,request.WeaponSupplyVersion);
         p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
         p.CombatHpMedicineAccepted=request.CombatHpMedicine&&p.CombatMedicineAccepted&&MobileCombatHpMedicineEnabled;
         p.CombatMedicineShortcutAccepted=request.CombatMedicineShortcut&&p.CombatMedicineAccepted&&MobileCombatMedicineShortcutEnabled;
@@ -548,10 +551,11 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatFieldWanderAccepted=request.CombatFieldWander&&p.CombatDensityWanderAccepted&&p.CombatFieldAccepted&&MobileCombatFieldWanderEnabled;
         p.CombatChaseAccepted=request.CombatChase&&p.CombatWanderAccepted&&p.CombatRetaliationAccepted&&MobileCombatChaseEnabled;
         p.CombatDensityChaseAccepted=request.CombatDensityChase&&p.CombatChaseAccepted&&p.CombatDensityWanderAccepted&&MobileCombatDensityChaseEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatWeituoAccepted=p.CombatWeituoAccepted,CombatDaxumiAccepted=p.CombatDaxumiAccepted,IronSpearAccepted=p.IronSpearAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,CombatDensityChaseAccepted=p.CombatDensityChaseAccepted,Username=user,Token=token,Characters=Characters(user)});
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatWeituoAccepted=p.CombatWeituoAccepted,CombatDaxumiAccepted=p.CombatDaxumiAccepted,IronSpearAccepted=p.IronSpearAccepted,WeaponSupplyAcceptedVersion=p.WeaponSupplyAcceptedVersion,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,CombatDensityChaseAccepted=p.CombatDensityChaseAccepted,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
+        if(request.WeaponSupplyVersion is not(0 or MobileWeaponSupplyCatalog.Version)){AuthFailure(p,id,"mobile_weapon_supply_version");return;}
         if(request.Token is not{Length:>=20 and <=128}){AuthFailure(p,id,"invalid_session");return;}
         string hash=TokenHash(request.Token);
         if(!_tickets.TryGetValue(hash,out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
@@ -580,6 +584,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatWeituoAccepted=request.CombatWeituo&&p.CombatPracticeAccepted&&MobileCombatWeituoEnabled;
         p.CombatDaxumiAccepted=request.CombatDaxumi&&p.CombatWeituoAccepted&&MobileCombatDaxumiEnabled;
         p.IronSpearAccepted=request.IronSpear&&p.Starter261Accepted&&p.CombatPracticeAccepted&&MobileIronSpearEnabled;
+        p.WeaponSupplyAcceptedVersion=AcceptWeaponSupplyVersion(p,request.WeaponSupplyVersion);
         p.CombatMedicineAccepted=request.CombatMedicine&&p.CombatPracticeAccepted&&MobileCombatMedicineEnabled;
         p.CombatHpMedicineAccepted=request.CombatHpMedicine&&p.CombatMedicineAccepted&&MobileCombatHpMedicineEnabled;
         p.CombatMedicineShortcutAccepted=request.CombatMedicineShortcut&&p.CombatMedicineAccepted&&MobileCombatMedicineShortcutEnabled;
@@ -589,7 +594,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.CombatFieldWanderAccepted=request.CombatFieldWander&&p.CombatDensityWanderAccepted&&p.CombatFieldAccepted&&MobileCombatFieldWanderEnabled;
         p.CombatChaseAccepted=request.CombatChase&&p.CombatWanderAccepted&&p.CombatRetaliationAccepted&&MobileCombatChaseEnabled;
         p.CombatDensityChaseAccepted=request.CombatDensityChase&&p.CombatChaseAccepted&&p.CombatDensityWanderAccepted&&MobileCombatDensityChaseEnabled;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatWeituoAccepted=p.CombatWeituoAccepted,CombatDaxumiAccepted=p.CombatDaxumiAccepted,IronSpearAccepted=p.IronSpearAccepted,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,CombatDensityChaseAccepted=p.CombatDensityChaseAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,TaskValueNotificationsAccepted=p.TaskValueNotificationsAccepted,ManualLevelUpAccepted=p.ManualLevelUpAccepted,Starter261Accepted=p.Starter261Accepted,CombatPracticeAccepted=p.CombatPracticeAccepted,CombatDensityAccepted=p.CombatDensityAccepted,CombatSecondAccepted=p.CombatSecondAccepted,CombatFieldAccepted=p.CombatFieldAccepted,CombatRetaliationAccepted=p.CombatRetaliationAccepted,CombatReviveAccepted=p.CombatReviveAccepted,CombatRemoteLifeAccepted=p.CombatRemoteLifeAccepted,CombatFuhuAccepted=p.CombatFuhuAccepted,CombatWenshuAccepted=p.CombatWenshuAccepted,CombatWeituoAccepted=p.CombatWeituoAccepted,CombatDaxumiAccepted=p.CombatDaxumiAccepted,IronSpearAccepted=p.IronSpearAccepted,WeaponSupplyAcceptedVersion=p.WeaponSupplyAcceptedVersion,CombatMedicineAccepted=p.CombatMedicineAccepted,CombatHpMedicineAccepted=p.CombatHpMedicineAccepted,CombatMedicineShortcutAccepted=p.CombatMedicineShortcutAccepted,CombatHpMedicineShortcutAccepted=p.CombatHpMedicineShortcutAccepted,CombatWanderAccepted=p.CombatWanderAccepted,CombatDensityWanderAccepted=p.CombatDensityWanderAccepted,CombatFieldWanderAccepted=p.CombatFieldWanderAccepted,CombatChaseAccepted=p.CombatChaseAccepted,CombatDensityChaseAccepted=p.CombatDensityChaseAccepted,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
@@ -604,6 +609,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     {
         if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
         if(MobileIronSpearEnabled&&!p.IronSpearAccepted){Result(p,Op.CharacterSelect,id,false,"mobile_iron_spear_capability_required");return;}
+        if(MobileWeaponSupplyEnabled&&p.WeaponSupplyAcceptedVersion!=MobileWeaponSupplyCatalog.Version){Result(p,Op.CharacterSelect,id,false,"mobile_weapon_supply_capability_required");return;}
         if(!MobileSelectionSupported(p,c.Id)){Result(p,Op.CharacterSelect,id,false,"mobile_bootstrap_character_unsupported");return;}
         Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);if(ObserveUnpublishedRecovery())return;old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
@@ -719,7 +725,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal bool CombatFuhuAccepted;
         internal bool CombatWenshuAccepted;
         internal bool CombatWeituoAccepted;internal bool CombatDaxumiAccepted;
-        internal bool IronSpearAccepted;
+        internal bool IronSpearAccepted;internal int WeaponSupplyAcceptedVersion;
         internal bool CombatMedicineAccepted;
         internal bool CombatHpMedicineAccepted;
         internal bool CombatMedicineShortcutAccepted;

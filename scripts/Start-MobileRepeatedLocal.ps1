@@ -1,17 +1,20 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset
-if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset
+if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
 if ($PairedCombatPreset) {
-    $PresetSwitch = if ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
+    $PresetSwitch = if ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
         if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
             throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    if ($DaxumiCombatPreset) {
+    if ($WeaponSupplyCombatPreset) {
+        . (Join-Path $PSScriptRoot 'MobileWeaponSupplyCombatPreset.ps1')
+        $FieldPreset = Get-MobileWeaponSupplyCombatPreset $Target
+    } elseif ($DaxumiCombatPreset) {
         . (Join-Path $PSScriptRoot 'MobileDaxumiCombatPreset.ps1')
         $FieldPreset = Get-MobileDaxumiCombatPreset $Target
     } elseif ($IronSpearCombatPreset) {
@@ -115,8 +118,9 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in $ResourceConfigPath (paths only for FieldCombat), or use the documented default location. No files were overwritten and no software was installed."
 }
 function Get-RepeatedGrowthArguments {
+    if ($MobileWeaponSupply -and -not $MobileIronSpear) { throw 'MobileWeaponSupply requires MobileIronSpear=true.' }
     if ($MobileIronSpear -and (-not $EquipmentCrossMap -or -not $MobileStarter261 -or -not $MobileCombatPractice)) { throw 'MobileIronSpear requires EquipmentCrossMap, MobileStarter261 and MobileCombatPractice.' }
-    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatDaxumi -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander -and -not $MobileIronSpear) { return }
+    if (-not $MobileManualLevelUp -and -not $MobileStarter261 -and -not $MobileCombatPractice -and -not $MobileCombatDensity -and -not $MobileCombatSecond -and -not $MobileCombatField -and -not $MobileCombatRetaliation -and -not $MobileCombatRevive -and -not $MobileCombatRemoteLife -and -not $MobileCombatFuhu -and -not $MobileCombatWenshu -and -not $MobileCombatWeituo -and -not $MobileCombatDaxumi -and -not $MobileCombatMedicine -and -not $MobileCombatHpMedicine -and -not $MobileCombatWander -and -not $MobileCombatChase -and -not $MobileCombatDensityChase -and -not $MobileMedicineShortcut -and -not $MobileHpMedicineShortcut -and -not $MobileCombatDensityWander -and -not $MobileCombatFieldWander -and -not $MobileIronSpear -and -not $MobileWeaponSupply) { return }
     if ($MobileHpMedicineShortcut -and (-not $MobileCombatHpMedicine -or -not $MobileMedicineShortcut)) { throw 'MobileHpMedicineShortcut requires MobileCombatHpMedicine=true and MobileMedicineShortcut=true.' }
     if ($MobileMedicineShortcut -and -not $MobileCombatMedicine) { throw 'MobileMedicineShortcut requires MobileCombatMedicine=true.' }
     if ($MobileCombatDensityWander -and (-not $MobileCombatWander -or -not $MobileCombatDensity)) { throw 'MobileCombatDensityWander requires MobileCombatWander=true and MobileCombatDensity=true.' }
@@ -166,6 +170,7 @@ function Get-RepeatedGrowthArguments {
     if ($MobileCombatWeituo) { $result += @('--mobile-combat-weituo', 'true') }
     if ($MobileCombatDaxumi) { $result += @('--mobile-combat-daxumi', 'true') }
     if ($MobileIronSpear) { $result += @('--mobile-iron-spear', 'true') }
+    if ($MobileWeaponSupply) { $result += @('--mobile-weapon-supply', 'true') }
     if ($MobileCombatMedicine) { $result += @('--mobile-combat-medicine', 'true') }
     if ($MobileCombatHpMedicine) { $result += @('--mobile-combat-hp-medicine', 'true') }
     if ($MobileCombatWander) { $result += @('--mobile-combat-wander', 'true') }
@@ -285,7 +290,8 @@ function Start-RepeatedServer {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
         }
         if ($PairedCombatPreset) {
-            if ($DaxumiCombatPreset) { Write-Host 'NEW DaxumiCombat: IronSpear17 plus GS41/11075. Server-resolved Weituo opens one four-second Daxumi window; original232 is not restored.' }
+            if ($WeaponSupplyCombatPreset) { Write-Host 'See docs/mobile-weapon-supply-catalog/README.md. Reuse configured resource paths; this preset has its own bounded-catalog save.' }
+            elseif ($DaxumiCombatPreset) { Write-Host 'NEW DaxumiCombat: IronSpear17 plus GS41/11075. Server-resolved Weituo opens one four-second Daxumi window; original232 is not restored.' }
             elseif ($IronSpearCombatPreset) { Write-Host 'NEW IronSpearCombat: Field15 plus Weituo and one separately claimed iron spear appearance. No combat-stat grant.' }
             elseif ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
             else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
@@ -386,7 +392,12 @@ try {
         Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.'
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        if ($DaxumiCombatPreset) {
+        if ($WeaponSupplyCombatPreset) {
+            Write-Host 'Use Start-MobileWeaponSupplyCombat-Server.bat with Start-MobileWeaponSupplyCombat-Client.bat on this separate new save.'
+            Write-Host 'NEW bounded catalog: original bamboo bow1008 and published iron spear1006 share one supplier. Talk to the wild elder on map25, claim one per contact, then equip from the original bag.'
+            Write-Host 'The bow uses its original left-hand socket and male stand/walk/run. Supply adds no attack stats, bow projectiles or ranged mechanics.'
+            Write-Host 'NEW domain: character IDs must fit24 bits. Out-of-domain saves are refused without rewriting or renumbering. Existing preset saves are not migrated.'
+        } elseif ($DaxumiCombatPreset) {
             Write-Host 'Use Start-MobileDaxumiCombat-Server.bat with Start-MobileDaxumiCombat-Client.bat on the separate Daxumi save.'
             Write-Host 'Finish task261, use earned EXP for level2, explicitly learn GS35 then GS38 then GS41 from the wild elder, and travel to map8.'
             Write-Host 'NEW rule: normally resolved Weituo opens a server-controlled four-second, one-use Daxumi window. Choose a living target; actual Gas and cooldown still apply.'

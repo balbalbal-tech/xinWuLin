@@ -21,7 +21,7 @@ internal static class MobileMedicineInventoryPolicy
     internal static bool GuidAvailable(OnlineState state,uint wire)=>
         state.MobileMetricRecords.Values.All(m=>m.Medicine?.Grant.WireGuid!=wire&&m.HpMedicine?.Grant.WireGuid!=wire)&&
         state.MobileEquipmentPreviews.Values.All(p=>p.Items.All(i=>i.Guid!=wire&&i.SerialNumber!=wire))&&
-        MobileIronSpearPolicy.SpearGuidAvailable(state,wire);
+        MobileIronSpearPolicy.SpearGuidAvailable(state,wire)&&MobileWeaponSupplyPolicy.GuidAvailable(state,wire);
     internal static void ValidatePlayer(OnlineState state,uint id)
     {
         var m=state.MobileMetricRecords[id];var inventory=state.AdventurePlayers[id].Inventory;

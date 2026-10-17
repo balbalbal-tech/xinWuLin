@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false)
     {
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
@@ -119,6 +119,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatDaxumi=enableCombatDaxumi;
         if(enableIronSpear&&(!enableEquipmentCrossMap||!enableStarter261||!enableCombatPractice))throw new ArgumentException("mobile_iron_spear_profile_conflict");
         EnableIronSpear=enableIronSpear;
+        if(enableWeaponSupply&&!enableIronSpear)throw new ArgumentException("mobile_weapon_supply_requires_iron_spear");
+        EnableWeaponSupply=enableWeaponSupply;
         if(enableCombatMedicine&&!enableCombatPractice)throw new ArgumentException("mobile_medicine_profile_conflict");
         EnableCombatMedicine=enableCombatMedicine;
         if(enableCombatHpMedicine&&!enableCombatMedicine)throw new ArgumentException("mobile_hp_medicine_profile_conflict");
@@ -365,6 +367,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatDaxumiAccepted=auth.CombatDaxumiAccepted;
                     if(auth.IronSpearAccepted!=EnableIronSpear)throw new InvalidDataException("mobile_iron_spear_capability_not_accepted");
                     _ironSpearAccepted=auth.IronSpearAccepted;
+                    if(auth.WeaponSupplyAcceptedVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidDataException("mobile_weapon_supply_capability_not_accepted");
+                    _weaponSupplyAcceptedVersion=auth.WeaponSupplyAcceptedVersion;
                     if(auth.CombatFieldAccepted!=EnableCombatField)throw new InvalidDataException("mobile_combat_field_capability_not_accepted");
                     _combatFieldAccepted=auth.CombatFieldAccepted;
                     if(auth.CombatRetaliationAccepted!=EnableCombatRetaliation)throw new InvalidDataException("mobile_combat_retaliation_capability_not_accepted");
@@ -545,8 +549,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     if (obj.Body is HeroCreateBody heroBody)
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractMedicineInventory(obj.Guid,heroBody) : null;
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted);
-                        if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted);
+                        if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted);
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes, _renamedObjects);
@@ -1096,7 +1100,7 @@ internal sealed class MobilePhaseDeadline
 // NEW finite equipment-preview state. Original packets retain their complete item serialization.
 public sealed record MobileEquipmentItem(int Storage,uint Slot,uint SerialNumber,uint Guid,uint TypeId,uint Owner,uint Creator)
 {
-    public string Name => TypeId switch {1001=>"戒刀",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>throw new InvalidDataException("equipment_type")};
+    public string Name => TypeId switch {1001=>"戒刀",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
     public uint EquipmentSlot => TypeId==7595?2u:10u;
     public ItemInSlot Wire()=>new(){Slot=Slot,Item=new(){SerialNumber=SerialNumber,Guid=Guid,TypeId=TypeId,Count=1,Owner=Owner,Creator=Creator}};
 }
@@ -1114,30 +1118,33 @@ public sealed class MobileEquipmentState
     public long AppearanceRevision {get;private set;}
     public IReadOnlyList<ItemInSlot> AppearanceEquipment=>appearance.Select(x=>x.Wire()).ToArray();
     public IReadOnlyList<ItemInSlot> Equipment=>items.Where(x=>x.Storage==0).Select(x=>x.Wire()).ToArray();
-    private readonly bool reserveMedicineSlot,reserveHpMedicineSlot,allowIronSpear;
-    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false)
+    private readonly bool reserveMedicineSlot,reserveHpMedicineSlot,allowIronSpear,allowWeaponSupply;
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false)
     {
-        Hero=hero;this.allowIronSpear=allowIronSpear;this.reserveMedicineSlot=reserveMedicineSlot||allowIronSpear;this.reserveHpMedicineSlot=reserveHpMedicineSlot||allowIronSpear;
+        if(allowWeaponSupply&&!allowIronSpear)throw new InvalidDataException("equipment_weapon_supply_requires_spear");
+        Hero=hero;this.allowWeaponSupply=allowWeaponSupply;this.allowIronSpear=allowIronSpear;this.reserveMedicineSlot=reserveMedicineSlot||allowIronSpear;this.reserveHpMedicineSlot=reserveHpMedicineSlot||allowIronSpear;
         if(body.Hero.Inventory.BagCapacity!=64)throw new InvalidDataException("equipment_bag_capacity");
         var next=(inventoryBag??body.Hero.Inventory.Bag).Select(x=>Read(1,x)).Concat(body.Hero.Inventory.Equipment.Select(x=>Read(0,x))).ToList();
-        Validate(next);if(next.Count(x=>x.TypeId!=1006)!=6)throw new InvalidDataException("equipment_initial_count");items=next;
+        Validate(next);if(next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
         CheckVisible(body.Player.VisibleEquipment);
     }
     private MobileEquipmentItem Read(int storage,ItemInSlot v)
     {
         if(storage==1&&(reserveMedicineSlot&&v.Slot==6||reserveHpMedicineSlot&&v.Slot==7))throw new InvalidDataException("equipment_reserved_medicine_slot");
         var p=v.Item;
-        if(p.Status!=0||p.Count!=1||p.SerialNumber==0||p.Guid==0||p.Owner!=Hero.Uid||p.Creator!=Hero.Uid||(p.TypeId is not (1001 or 1010 or 2249 or 2171 or 2177 or 7595)&&!(allowIronSpear&&p.TypeId==1006)))throw new InvalidDataException("equipment_item_domain");
+        if(p.Status!=0||p.Count!=1||p.SerialNumber==0||p.Guid==0||p.Owner!=Hero.Uid||p.Creator!=Hero.Uid||(p.TypeId is not (1001 or 1010 or 2249 or 2171 or 2177 or 7595)&&!(allowIronSpear&&p.TypeId==1006)&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(p.TypeId) is not null)))throw new InvalidDataException("equipment_item_domain");
         if(p.TypeId==1006&&(Hero.Uid is 0 or >=0x40000000u||p.Guid!=(0x40000000u|Hero.Uid)||p.SerialNumber!=p.Guid))throw new InvalidDataException("equipment_iron_spear_identity");
+        if(MobileWeaponSupplyCatalog.FindType(p.TypeId) is {} supply&&(p.Guid!=MobileWeaponSupplyCatalog.WireGuid(Hero.Uid,supply.Ordinal)||p.SerialNumber!=p.Guid))throw new InvalidDataException("equipment_weapon_supply_identity");
         return new(storage,v.Slot,p.SerialNumber,p.Guid,p.TypeId,p.Owner,p.Creator);
     }
     private void Validate(List<MobileEquipmentItem> values)
     {
-        if(values.Count>(allowIronSpear?7:6)||values.Select(x=>(x.Storage,x.Slot)).Distinct().Count()!=values.Count||values.Select(x=>x.Guid).Distinct().Count()!=values.Count||values.Select(x=>x.SerialNumber).Distinct().Count()!=values.Count||values.Select(x=>x.TypeId).Distinct().Count()!=values.Count)throw new InvalidDataException("equipment_inventory_identity");
+        if(values.Count>(allowIronSpear?7:6)+(allowWeaponSupply?MobileWeaponSupplyCatalog.Entries.Count:0)||values.Select(x=>(x.Storage,x.Slot)).Distinct().Count()!=values.Count||values.Select(x=>x.Guid).Distinct().Count()!=values.Count||values.Select(x=>x.SerialNumber).Distinct().Count()!=values.Count||values.Select(x=>x.TypeId).Distinct().Count()!=values.Count)throw new InvalidDataException("equipment_inventory_identity");
+        if(allowWeaponSupply)MobileWeaponSupplyCatalog.RequireUniqueIdentifiers(values.Select(x=>new MobileWeaponWireIdentity(x.Guid,x.SerialNumber)));
         foreach(var x in values)if(x.Storage is not (0 or 1)||x.Storage==1&&x.Slot>=64||x.Storage==0&&x.Slot!=x.EquipmentSlot)throw new InvalidDataException("equipment_inventory_slot");
     }
     public void ApplyCreate(InventoryCreateMessage value)
-    {Require();if(allowIronSpear&&(value.Storage!=1||value.Item.Item.TypeId!=1006))throw new InvalidDataException("equipment_unexpected_create");var next=new List<MobileEquipmentItem>(items){Read(value.Storage,value.Item)};Validate(next);items=next;Revision++;}
+    {Require();if(allowIronSpear&&(value.Storage!=1||value.Item.Item.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(value.Item.Item.TypeId) is not null)))throw new InvalidDataException("equipment_unexpected_create");var next=new List<MobileEquipmentItem>(items){Read(value.Storage,value.Item)};Validate(next);items=next;Revision++;}
     public void ApplySwap(InventorySwapMessage value)
     {
         Require();if(value.TargetStorage==1&&(reserveMedicineSlot&&value.TargetSlot==6||reserveHpMedicineSlot&&value.TargetSlot==7))throw new InvalidDataException("equipment_reserved_medicine_slot");if(value.SourceStorage is not (0 or 1)||value.TargetStorage is not (0 or 1)||value.SourceStorage==value.TargetStorage)throw new InvalidDataException("equipment_swap_storage");

@@ -55,17 +55,18 @@ public partial class BusinessMain
     private void RenderMobileIronSpearClaim(MobileNpcSelection selected)
     {
         var snapshot = selected.Owner.IronSpear; var state = snapshot.Value;
-        string signature = $"{snapshot.State}:{snapshot.Error}:{state?.RequestId}:{state?.SpearRevision}:{state?.Claimed}:{state?.CanClaim}:{state?.ContactToken}:{_mobileIronSpearContactQueued}";
+        string signature = $"{snapshot.State}:{snapshot.Error}:{state?.RequestId}:{state?.SpearRevision}:{state?.Claimed}:{state?.CanClaim}:{state?.ContactToken}:{state?.SupplyRevision}:{_mobileIronSpearContactQueued}";
         if (signature == _mobileIronSpearViewSignature) return;
         _mobileIronSpearViewSignature = signature; var token = new object(); _mobileIronSpearViewToken = token;
         string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : "";
-        _ui.ShowMobileIronSpearClaim(snapshot, token, actor, _mobileIronSpearContactQueued, () =>
+        _ui.ShowMobileIronSpearClaim(snapshot, token, actor, _mobileIronSpearContactQueued, type =>
         {
             if (!ReferenceEquals(token, _mobileIronSpearViewToken) || !ReferenceEquals(selected, _mobileIronSpearContact) ||
                 !MobileIronSpearContactCurrent(selected) || !_ui.MobileIronSpearClaimCurrent(token) ||
                 !ReferenceEquals(state, selected.Owner.IronSpear.Value) || !_mobileIronSpearContactQueued ||
-                state is not { CanClaim: true, ContactToken.Length: > 0 }) return false;
-            bool queued = selected.Owner.TryClaimIronSpear();
+                state is not { ContactToken.Length: > 0 } ||
+                (type is 0 or 1006 ? !state.CanClaim : state.Supplies?.SingleOrDefault(x=>x.Type==type) is not {CanClaim:true})) return false;
+            bool queued = selected.Owner.TryClaimWeaponSupply(type);
             if (!queued) _ui.ShowMobileIronSpearClaimError("领取请求未发出，请关闭后重新交谈。");
             return queued;
         }, CloseMobileIronSpearClaim);

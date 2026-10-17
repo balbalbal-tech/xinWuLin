@@ -7,6 +7,13 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private bool MobileIronSpearEnabled=>MobileCombatPracticeEnabled&&MobileEquipmentPreviewEnabled&&_mobileOptions?.EnableIronSpear==true;
+    private bool MobileWeaponSupplyEnabled=>MobileIronSpearEnabled&&_mobileOptions?.EnableWeaponSupply==true;
+    private bool MobileWeaponSupplyAdmitted(Peer peer)=>MobileWeaponSupplyEnabled&&peer.WeaponSupplyAcceptedVersion==MobileWeaponSupplyCatalog.Version;
+    private int AcceptWeaponSupplyVersion(Peer peer,int requested)
+    {
+        if(requested is not(0 or MobileWeaponSupplyCatalog.Version))throw new InvalidDataException("mobile_weapon_supply_version");
+        return requested==MobileWeaponSupplyCatalog.Version&&peer.IronSpearAccepted&&MobileWeaponSupplyEnabled?MobileWeaponSupplyCatalog.Version:0;
+    }
     private readonly Dictionary<long,MobilePracticeLesson> _mobileIronSpearContacts=[];
     private static bool MobileIronSpearOpcode(ushort op)=>op is MobileIronSpearOp.StateRequest or MobileIronSpearOp.Open or MobileIronSpearOp.Claim;
     private void RetireMobileIronSpear(Peer peer)=>_mobileIronSpearContacts.Remove(peer.Id);
@@ -14,6 +21,7 @@ public sealed partial class BusinessServer
     {
         if(!MobileIronSpearEnabled||!peer.IronSpearAccepted||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var player)||!_store.State.MobileEquipmentPreviews.ContainsKey(id))return "mobile_iron_spear_disabled_or_owner";
+        if(MobileWeaponSupplyEnabled&&!MobileWeaponSupplyAdmitted(peer))return "mobile_weapon_supply_capability_required";
         if(MobilePlayerIsDead(peer))return "mobile_player_dead";
         if(_store.State.Gameplay.Actors[id].Level<1)return "mobile_iron_spear_requires_source_level1";
         return MobileManualGrowthAdmission(peer,new(id,player.CharacterGeneration,peer.Account!,peer.Id),true);
@@ -29,7 +37,7 @@ public sealed partial class BusinessServer
         return ()=>
         {
             if(!Monitor.IsEntered(_gate)||_disposed||_stop.IsCancellationRequested||peer.Stop.IsCancellationRequested||peer.IsClosing||
-                !peer.IronSpearAccepted||!HasLiveIdentity(peer)||peer.TravelTerminal||lease.Retired||!ReferenceEquals(lease.Host,this)||
+                !peer.IronSpearAccepted||MobileWeaponSupplyEnabled&&!MobileWeaponSupplyAdmitted(peer)||!HasLiveIdentity(peer)||peer.TravelTerminal||lease.Retired||!ReferenceEquals(lease.Host,this)||
                 !_selected.TryGetValue(lease.Character,out var owner)||owner!=peer.Id||
                 !_peers.TryGetValue(peer.Id,out var actual)||!ReferenceEquals(actual,peer)||
                 !ReferenceEquals(peer.MobileWorld,scope)||peer.WholeSelectionEpoch!=lease.SelectionEpoch||peer.Character!=lease.Character||
@@ -56,7 +64,16 @@ public sealed partial class BusinessServer
             _time.GetElapsedTime(menu.Started,_time.GetTimestamp()).TotalSeconds is >=0 and <60;
         if(contact)try{contact=SameMobileStarter261(menu!.Proof,ResolveMobileStarter261(peer));}catch(InvalidOperationException){contact=false;}
         bool identity=id is >0 and <0x40000000u;
-        return new(){RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session,
+        int catalogVersion=MobileWeaponSupplyAdmitted(peer)?MobileWeaponSupplyCatalog.Version:0;
+        var supplies=MobileWeaponSupplyPolicy.Find(_store.State,id);
+        var rows=catalogVersion==0?null:MobileWeaponSupplyCatalog.Entries.Select(entry=>
+        {
+            var item=MobileWeaponSupplyPolicy.Find(_store.State,id,entry.Type);
+            return new MobileWeaponSupplyStatus{Ordinal=entry.Ordinal,Type=entry.Type,Claimed=item is not null,WireGuid=item?.Guid??0,BagSlot=item?.BagSlot??-2,
+                CanClaim=MobileIronSpearAdmission(peer) is null&&contact&&item is null&&preview.Bag[6]==0&&preview.Bag[7]==0&&
+                    MobileEquipmentExchangePolicy.FreeBagCell(_store.State,id)>=0&&MobileIronSpearPolicy.GuidAvailable(_store.State,MobileWeaponSupplyCatalog.WireGuid(id,entry.Ordinal))};
+        }).ToArray();
+        return new(){RequestId=requestId,SupplyCatalogVersion=catalogVersion,SupplyRevision=catalogVersion==0?0:supplies?.Revision??0,Supplies=rows,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session,
             PositionRevision=actor.Revision,PreviewRevision=preview.Revision,SpearRevision=spear?.Revision??0,
             Enabled=MobileIronSpearEnabled&&peer.IronSpearAccepted,Saved=AllBusinessSaved,Claimed=spear is not null,
             WireGuid=spear?.Guid??0,BagSlot=spear?.BagSlot??-2,ContactToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,Code=code,
@@ -65,7 +82,7 @@ public sealed partial class BusinessServer
     }
     private void HandleMobileIronSpear(Peer peer,Packet packet,string requestId)
     {
-        if(!MobileIronSpearEnabled||!peer.IronSpearAccepted){peer.Close(MobileCloseReason.ProtocolInvalid);return;}
+        if(!MobileIronSpearEnabled||!peer.IronSpearAccepted||MobileWeaponSupplyEnabled&&!MobileWeaponSupplyAdmitted(peer)){peer.Close(MobileCloseReason.ProtocolInvalid);return;}
         bool accepted=false;string code="";
         try
         {
@@ -85,26 +102,32 @@ public sealed partial class BusinessServer
             else if(packet.Opcode==MobileIronSpearOp.Claim)
             {
                 var request=Read<MobileIronSpearClaimRequest>(packet);
-                if(view.Claimed)throw new InvalidOperationException("mobile_iron_spear_already_owned");
-                if(!view.CanClaim||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
+                uint type=request.RequestedType==0?MobileIronSpearPolicy.Type:request.RequestedType;
+                bool supplemental=type!=MobileIronSpearPolicy.Type;
+                if(supplemental&&(!MobileWeaponSupplyAdmitted(peer)||MobileWeaponSupplyCatalog.FindType(type) is null))throw new InvalidOperationException("mobile_weapon_supply_type_or_capability");
+                var selected=supplemental?view.Supplies?.SingleOrDefault(x=>x.Type==type):null;
+                if(supplemental?selected?.Claimed==true:view.Claimed)throw new InvalidOperationException(supplemental?"mobile_weapon_supply_already_owned":"mobile_iron_spear_already_owned");
+                if(!(supplemental?selected?.CanClaim==true:view.CanClaim)||MobileWeaponSupplyAdmitted(peer)&&request.ExpectedSupplyRevision!=view.SupplyRevision||request.Generation!=view.Generation||request.MovementSession!=view.MovementSession||
                     request.PositionRevision!=view.PositionRevision||request.ExpectedPreviewRevision!=view.PreviewRevision||request.ContactToken!=view.ContactToken)
                     throw new InvalidOperationException("mobile_iron_spear_claim_stale");
                 var menu=_mobileIronSpearContacts[peer.Id];
                 var validateContact=CaptureMobilePracticeContactValidator(peer,menu,()=>_mobileIronSpearContacts.GetValueOrDefault(peer.Id));
                 var validateOwner=CaptureMobileIronSpearOwner(peer);
+                var supplyOwner=MobileWeaponSupplyPolicy.Find(_store.State,view.CharacterId);
                 void ValidateOwner()
                 {
                     validateOwner();
                     if(_store.State.MobileEquipmentPreviews[view.CharacterId].Revision!=view.PreviewRevision)throw new InvalidOperationException("mobile_iron_spear_owner_changed");
+                    if(!ReferenceEquals(supplyOwner,MobileWeaponSupplyPolicy.Find(_store.State,view.CharacterId)))throw new InvalidOperationException("mobile_weapon_supply_owner_changed");
                     validateContact();
                 }
                 var grant=new MobileIronSpearGrant(Guid.NewGuid().ToString("N"),Now,view.MovementSession,24849,PracticeCreation(menu.Proof.Creation),
                     view.PositionRevision,_store.State.AdventurePlayers[view.CharacterId].Revision,view.PreviewRevision);
-                _store.CommitMobileIronSpear(view.CharacterId,view.Generation,next=>{MobileIronSpearPolicy.StageClaim(next,view.CharacterId,view.Generation,grant);return true;},ValidateOwner);
+                _store.CommitMobileIronSpear(view.CharacterId,view.Generation,next=>{if(supplemental)MobileWeaponSupplyPolicy.StageClaim(next,view.CharacterId,view.Generation,type,grant);else MobileIronSpearPolicy.StageClaim(next,view.CharacterId,view.Generation,grant);return true;},ValidateOwner);
                 try
                 {
-                    var spear=MobileIronSpearPolicy.Find(_store.State,view.CharacterId)??throw new InvalidOperationException("mobile_iron_spear_committed_item_missing");
-                    SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,new(){Slot=(uint)spear.BagSlot,Item=MobileIronSpearPolicy.Prop(spear)})));
+                    var item=MobileEquipmentExchangePolicy.Bag(_store.State,view.CharacterId).SingleOrDefault(x=>x.Item.TypeId==type)??throw new InvalidOperationException("mobile_weapon_supply_committed_item_missing");
+                    SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,item)));
                 }
                 catch{EnterMobileGlobalRecovery();throw;}
                 _mobileIronSpearContacts.Remove(peer.Id);accepted=true;
@@ -118,7 +141,8 @@ public sealed partial class BusinessServer
     }
     private bool HandleMobileIronSpearEquipment(Peer peer,Packet packet,uint sourceSlot,uint targetSlot,bool equip)
     {
-        if(peer.Character is not uint id||MobileIronSpearPolicy.Find(_store.State,id) is null)return false;
+        if(peer.Character is not uint id||!MobileEquipmentExchangePolicy.HasOwner(_store.State,id))return false;
+        if(MobileWeaponSupplyEnabled&&!MobileWeaponSupplyAdmitted(peer))throw new InvalidDataException("mobile_weapon_supply_capability_required");
         if(!MobileIronSpearEnabled||!peer.IronSpearAccepted)throw new InvalidDataException("mobile_iron_spear_capability_required");
         if(!ReadyRemoteRecipient(peer,out var scope)||scope.Runtime is null)throw new InvalidDataException("mobile_iron_spear_live_owner");
         int generation=_store.State.AdventurePlayers[id].CharacterGeneration;

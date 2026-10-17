@@ -13,6 +13,7 @@ internal sealed partial class BusinessStore
     {
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
         Validate(State);
+        if(MobileWeaponSupplyEnabled&&State.NextCharacterId>=Jianxia2.Shared.MobileWeaponSupplyCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_weapon_supply_character_domain");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
         uint id = next.NextCharacterId, nextId = checked(id + 1);
         var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.ProvenanceFor(gender), []);
