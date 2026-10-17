@@ -1,0 +1,33 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf": {
+    "path": "SO2GameSvrD.unpacked.elf",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "functions": [
+    {
+      "start": "0x51f870",
+      "endExclusive": "0x520d7e",
+      "bytes": 5390,
+      "sha256": "8f7642591fc04bcd8c8826363209383c774e7a73021db84dd4cf68cd988a4104",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    },
+    {
+      "start": "0x5230e0",
+      "endExclusive": "0x523faa",
+      "bytes": 3786,
+      "sha256": "a89ca049f36e5c51b3a72c0426b45b26c7bfd2167a9419036ce5565e132bb63c",
+      "boundary": "original ELF EH-frame FDE",
+      "nativeExecuted": false
+    }
+  ],
+  "dependency": {
+    "path": "server/GS/PlayerBaseAttributes/Recovered_PlayerBaseAttributePrefix.cs",
+    "sha256": "6b36da562753795786c7eabce8920cb9b513f14c74c2eb7675f60bd8ecd524c9"
+  },
+  "domain": "Already-extracted 426-byte base block; no envelope CRC, birth producer or DB commit acknowledgement"
+}
