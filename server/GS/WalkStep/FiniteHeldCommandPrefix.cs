@@ -89,7 +89,7 @@ public sealed partial class FiniteWalkAuthority
     /// accepts gameplay, advances a clock, or deduplicates an upstream region sampler.</summary>
     public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame)
     { if(metric is not null)throw new InvalidOperationException("Metric owner requires complete metric heartbeat.");return ContinueHeldPrefixCore(frame,false); }
-    private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered,Action<OrdinaryNpcDeathEvent>? onDeath=null)
+    private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered,Action<OrdinaryNpcDeathEvent>? onDeath=null,Known<int> aiTimeout126F94=default)
     {
         ArgumentNullException.ThrowIfNull(frame);
         // NEW checked mapping. The accepted long host counter has no automatic native
@@ -158,7 +158,7 @@ public sealed partial class FiniteWalkAuthority
                     if(due)
                     {
                         if(!PointerNull(0x58b3cb,0xfa0) && !PointerNull(0x58b3db,0xfb0))
-                            throw new PrefixStop(0x58b41b,"EF8 virtual callback not recovered",-1);
+                            ContinueHeldTable5CommonPrefix(sourceFrame,aiTimeout126F94,Mark);
                         Mark(0x58b427,"StableGlobalFrame",0x1c,sourceFrame);
                         heldRoot.NewWriteTimerStampAt58b432(owner,sourceFrame);
                         Mark(0x58b432,"Write",0xef8,sourceFrame);

@@ -68,79 +68,27 @@ public sealed partial class Recovered_Ef8DetachedBinding
 
     private AiCommonPrefixResult ContinueOwnedCommonPrefix(Table5StrategyHandle strategyThis,
         DetachedAiNpcOwner owner, AiCommonPrefixGlobals globals)
-    {
-        lock (owner.CommonSync)
-        {
-            AiCommonPrefixResult Stop(uint pc, string why, AiResolvedMember? member = null) =>
-                new(false, pc, why, Array.Empty<AiCommonFieldWrite>(), member);
-            var s = owner.CommonState;
-            // e0907c calls OWNER virtual+10, not AI virtual+10 a second time.
-            if (!s.OwnerVirtual10Result.IsKnown) return Stop(0xe0907c, "Unknown owner virtual+10 result; detached identity proves no real KNpc vtable.");
-            if (s.OwnerVirtual10Result.Value == 0)
-                return new(true, 0xe09b32, "Source owner virtual gate returned0; common loop returns1.", Array.Empty<AiCommonFieldWrite>());
-            if (!s.TimerF64.IsKnown) return Stop(0xe0909e, "Unknown NPC+f64 timer.");
-            if (s.TimerF64.Value > 0)
-            {
-                if (!globals.FrameAtGlobal1C.IsKnown) return Stop(0xe090b3, "Unknown common-loop global frame read.");
-                if (!globals.Config126F94.IsKnown) return Stop(0xe090cb, "Unknown original global+126f94 config.");
-                int elapsed = unchecked((int)globals.FrameAtGlobal1C.Value - s.TimerF64.Value);
-                int limit = unchecked(globals.Config126F94.Value * 18); // shift/add/add e090d3..d8
-                if (elapsed > limit)
-                {
-                    var restore = RestoreBaselineAt58B2A4();
-                    if (restore.Disposition != AiBindingDisposition.Applied)
-                        return Stop(restore.BoundaryPc, "Baseline restoration stopped: " + restore.Detail);
-                    owner.CommonState = s with
-                    {
-                        TimerF64 = SearchObserved<int>.Of(0), TargetUidEFC = SearchObserved<uint>.Of(0),
-                        TargetIndexF00 = SearchObserved<int>.Of(0), FlagF24 = SearchObserved<int>.Of(1), StateF5C = SearchObserved<int>.Of(0)
-                    };
-                    return new(true, 0xe0913b, "Source timeout restored baseline and performed five ordered NPC writes; returns1.",
-                        Array.AsReadOnly(new[] { new AiCommonFieldWrite(0xe090f4, 0xf64, 0), new AiCommonFieldWrite(0xe09102, 0xefc, 0),
-                            new AiCommonFieldWrite(0xe09110, 0xf00, 0), new AiCommonFieldWrite(0xe0911e, 0xf24, 1), new AiCommonFieldWrite(0xe0912c, 0xf5c, 0) }));
-                }
-            }
-            if (!s.TargetUidEFC.IsKnown) return Stop(0xe09144, "Unknown NPC+efc target UID.");
-            if (!registry.TryCopyScalarObservations(strategyThis, out var raw) || raw is null)
-                return Stop(0xe09165, "NEW owned strategy image is unavailable.");
+    { lock (owner.CommonSync) return Recovered_Table5CommonPrefix.Continue(strategyThis, new DetachedContext(this, owner), globals); }
 
-            // All member data comes from the held registry allocation's source image.
-            // No caller-supplied token/adjustor or arbitrary callback is accepted.
-            ulong Token(int offset)
+    private sealed class DetachedContext(Recovered_Ef8DetachedBinding binding, DetachedAiNpcOwner owner) : IAiCommonPrefixContext
+    {
+        public AiCommonPrefixState ReadState() => owner.CommonState;
+        public AiBindingResult RestoreBaseline() => binding.RestoreBaselineAt58B2A4();
+        public void ApplyWrites(IReadOnlyList<AiCommonFieldWrite> writes)
+        {
+            var s = owner.CommonState;
+            foreach (var w in writes) s = w.NpcOffset switch
             {
-                Span<byte> bytes = stackalloc byte[8];
-                for (int i = 0; i < 8; i++) bytes[i] = raw[offset + i]!.Value;
-                return BinaryPrimitives.ReadUInt64LittleEndian(bytes);
-            }
-            AiResolvedMember? Resolve(int offset)
-            {
-                ulong token = Token(offset); long adjustor = unchecked((long)Token(offset + 8));
-                var described = Recovered_Table5Strategy.Resolve(SearchObserved<short>.Of(5)).Strategy!.Members.SingleOrDefault(m => m.ObjectOffset == offset);
-                if (token == 0 || (token & 1) == 0 || adjustor != 0 || token != described.EncodedToken || described.ThisAdjustment != 0) return null;
-                return new(offset, token, adjustor, checked((int)(token - 1)), described.VirtualEntry);
-            }
-            if (s.TargetUidEFC.Value != 0)
-            {
-                if (Token(0xa0) == 0) return Stop(0xe09319, "Null existing-target resolver reaches unimplemented target validation.");
-                var member = Resolve(0xa0);
-                if (member is null) return Stop(0xe091dd, "Unsupported existing-target token/adjustor; no fabricated dispatch.");
-                return Stop(0xe091dd, "Original existing-target member call is reached; e0b0fa body remains unsupported.", member);
-            }
-            if (!s.ObjectIndexF08.IsKnown) return Stop(0xe096a2, "Unknown NPC+f08 object index.");
-            if (s.ObjectIndexF08.Value > 0)
-            {
-                if (Token(0x90) != 0) return Stop(0xe096ca, "Unexpected object-action member needs original object-pool producer.");
-                // Table5 ctor left member90 null: source short-circuits object lookup.
-                owner.CommonState = s with { ObjectIndexF08 = SearchObserved<int>.Of(0), ObjectUidF04 = SearchObserved<uint>.Of(0) };
-                return new(true, 0xe09b32, "Source null object-action member cleared f08/f04 and returns1.",
-                    Array.AsReadOnly(new[] { new AiCommonFieldWrite(0xe0977b, 0xf08, 0), new AiCommonFieldWrite(0xe09789, 0xf04, 0) }));
-            }
-            if (Token(0x60) != 0) return Stop(0xe097fe, "Object search member is outside this table5 prefix.");
-            if (Token(0x70) != 0) return Stop(0xe098be, "Alternate target member is outside this table5 prefix.");
-            if (Token(0x50) == 0) return Stop(0xe09ab8, "Null proactive member reaches unimplemented idle member.");
-            var proactive = Resolve(0x50);
-            if (proactive is null) return Stop(0xe09991, "Unsupported proactive token/adjustor; no fabricated dispatch.");
-            return Stop(0xe09991, "Original proactive member is reached; no real region/pool/relation producer, so search is not invoked.", proactive);
+                0xf64 => s with { TimerF64 = SearchObserved<int>.Of(unchecked((int)w.Bits)) },
+                0xefc => s with { TargetUidEFC = SearchObserved<uint>.Of(w.Bits) },
+                0xf00 => s with { TargetIndexF00 = SearchObserved<int>.Of(unchecked((int)w.Bits)) },
+                0xf24 => s with { FlagF24 = SearchObserved<int>.Of(unchecked((int)w.Bits)) },
+                0xf5c => s with { StateF5C = SearchObserved<int>.Of(unchecked((int)w.Bits)) },
+                0xf08 => s with { ObjectIndexF08 = SearchObserved<int>.Of(unchecked((int)w.Bits)) },
+                0xf04 => s with { ObjectUidF04 = SearchObserved<uint>.Of(w.Bits) },
+                _ => throw new InvalidOperationException("Unknown finite common-prefix write.")
+            };
+            owner.CommonState = s;
         }
     }
 }

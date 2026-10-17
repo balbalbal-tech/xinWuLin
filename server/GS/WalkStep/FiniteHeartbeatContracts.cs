@@ -13,6 +13,8 @@ public sealed record FiniteHeartbeatObservations
     public required string Provenance { get; init; }
     public Known<ulong> RootAddress { get; init; }
     public Known<int> GlobalR12EF08 { get; init; }
+    // NEW optional observation; default unknown, never invent a timeout config.
+    public Known<int> GlobalAiTimeout126F94 { get; init; }
     public FiniteHeartbeatPlayerObservations? Player { get; init; }
 }
 public sealed record FiniteHeartbeatPlayerObservations

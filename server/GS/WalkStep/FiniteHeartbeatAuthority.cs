@@ -52,7 +52,7 @@ public sealed partial class FiniteWalkAuthority
                     !string.IsNullOrWhiteSpace(observations.Provenance),0,"Pre-invocation lifetime/revision/provenance mismatch.");
                 if(revision>long.MaxValue-8)throw new OverflowException("Revision reservation exhausted before full invocation.");
                 ReserveMetricFrame(frame);
-                prefix=ContinueHeldPrefixCore(frame,true,onDeath);
+                prefix=ContinueHeldPrefixCore(frame,true,onDeath,observations.GlobalAiTimeout126F94);
                 if(prefix.Disposition==HeldPrefixDisposition.SourceReturned)
                     return Finish(FiniteHeartbeatDisposition.SourceReturned,prefix.BoundaryPc,prefix.Reason);
                 if(prefix.Disposition==HeldPrefixDisposition.UnsupportedDispatchOrAction &&
