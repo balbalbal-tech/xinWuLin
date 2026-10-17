@@ -1,0 +1,312 @@
+{
+  "published_base": "af25b64e79680d40f6c6094a32c3c3765d1c8020",
+  "required_lua9_final_manifest_sha256": "a35a0e17d096714e93f48138b91d722abd3d97ad881578a51f0dfd357fdd2b95",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "source_functions": [
+    {
+      "entry": "0x6bed0e",
+      "fde_end": "0x6c013f",
+      "sha256": "646d5391e88b09a93c62b407db7c52b634918cb65105bfa9f3930f55260a6a26"
+    },
+    {
+      "entry": "0x6ca4b6",
+      "fde_end": "0x6ca52c",
+      "sha256": "2179317ee2ccdacddb26993795a0c0f99efc7d158b50824c8471accfd9f270be"
+    },
+    {
+      "entry": "0x5d7476",
+      "fde_end": "0x5d74e8",
+      "sha256": "0a991e2a35cf86a5e04df6fd96b3feea9e13b172a3dff9049fa8142a68704897"
+    },
+    {
+      "entry": "0x5d71b8",
+      "fde_end": "0x5d724f",
+      "sha256": "bcc1397a8f9f1af5346044bd7bbcbf7c7eb3a234cf8e5013a253419d9e6e86e1"
+    },
+    {
+      "entry": "0x69dbec",
+      "fde_end": "0x69e64c",
+      "sha256": "a1951e50a3e343bc4f2066146d05782a0d232f31523fa8ff46c4362c3f758f30"
+    },
+    {
+      "entry": "0x6aa77e",
+      "fde_end": "0x6aa83b",
+      "sha256": "c0a49cd6804ae96fa0fb5cd59199264cf075abaac26885bd97274444af59a13f"
+    },
+    {
+      "entry": "0x6c0140",
+      "fde_end": "0x6c0686",
+      "sha256": "bdb6e6cc4f5f02f3f463c39db393c4fddda0177b5dffd6d513fc53edb0930323"
+    },
+    {
+      "entry": "0x6be2fc",
+      "fde_end": "0x6be613",
+      "sha256": "3a78b5892a80e141dd4fec8ad83f04f874de0e79fcecd480e2226294e08ed91f"
+    },
+    {
+      "entry": "0x6be614",
+      "fde_end": "0x6bed0d",
+      "sha256": "8aba07474b3aa1f87aa9bb9026e5a90e7f71c8718ec025a96a0e6acde4c1a76e"
+    },
+    {
+      "entry": "0x4f3770",
+      "fde_end": "0x4f3857",
+      "sha256": "12de4ed838ea53b4453ac5bc6bed2d7d4536ed5bba3e79c9512bf2eb999e6185"
+    }
+  ],
+  "metadata": {
+    "record_stride": "0x4c",
+    "records_owner_field": "0xc8",
+    "cache_owner_field": "0xd0",
+    "id_index_map_field": "0x108",
+    "row_count_field": "0x3b8",
+    "accepted_count_field": "0x3c8",
+    "id_read_pc": "0x6befa7",
+    "type_read_pc": "0x6beff1",
+    "signed_remainder_end_pc": "0x6bf019",
+    "admission_pc_range": [
+      "0x6bf01f",
+      "0x6bf04a"
+    ],
+    "physical_row_write_pc": "0x6bf10f",
+    "accepted_increment_pc": "0x6bf9f5",
+    "map_assignment_pc": "0x6bfa28",
+    "maxlevel": {
+      "pc": "0x6bf259",
+      "key_va": "0x13c1df9",
+      "key": "MaxLevel",
+      "default": 20,
+      "record_offset": "0x2c"
+    },
+    "maxexpand": {
+      "pc": "0x6bf2a8",
+      "key_va": "0x13c1e02",
+      "key": "MaxExpandLevel",
+      "default_source": "record+0x2c",
+      "record_offset": "0x30",
+      "column_present": false,
+      "cell_status": 0
+    },
+    "actual": {
+      "table_rows": 2896,
+      "accepted": 2895,
+      "skill": 701,
+      "physical_row": 663,
+      "index": 662,
+      "type": 0,
+      "maxlevel": 20,
+      "maxexpand": 20
+    }
+  },
+  "normalization": {
+    "entry": "0x69dbec",
+    "manager_read": "0x5d71b8(...,true)",
+    "held_id_offset": "0x8",
+    "level": 2,
+    "field": "0x9c+level*0x160",
+    "clear_pc": "0x69dc8e",
+    "ordered_or_writes": [
+      {
+        "input_bit": "0x2",
+        "or_bits": "0x2",
+        "pc": "0x69dccf"
+      },
+      {
+        "input_bit": "0x4",
+        "or_bits": "0x4",
+        "pc": "0x69dd38"
+      },
+      {
+        "input_bit": "0x4",
+        "or_bits": "0x6a000",
+        "pc": "0x69dd93"
+      },
+      {
+        "input_bit": "0x8",
+        "or_bits": "0x8",
+        "pc": "0x69ddff"
+      },
+      {
+        "input_bit": "0x8",
+        "or_bits": "0x72000",
+        "pc": "0x69de5a"
+      },
+      {
+        "input_bit": "0x10",
+        "or_bits": "0x10",
+        "pc": "0x69dec2"
+      },
+      {
+        "input_bit": "0x20",
+        "or_bits": "0x20",
+        "pc": "0x69df27"
+      },
+      {
+        "input_bit": "0x40",
+        "or_bits": "0x48",
+        "pc": "0x69df8c"
+      },
+      {
+        "input_bit": "0x80",
+        "or_bits": "0x88",
+        "pc": "0x69dff3"
+      },
+      {
+        "input_bit": "0x100",
+        "or_bits": "0x108",
+        "pc": "0x69e05a"
+      },
+      {
+        "input_bit": "0x200",
+        "or_bits": "0x200",
+        "pc": "0x69e0c4"
+      },
+      {
+        "input_bit": "0x400",
+        "or_bits": "0x400",
+        "pc": "0x69e12b"
+      },
+      {
+        "input_bit": "0x800",
+        "or_bits": "0x800",
+        "pc": "0x69e192"
+      },
+      {
+        "input_bit": "0x1000",
+        "or_bits": "0x1000",
+        "pc": "0x69e1f9"
+      },
+      {
+        "input_bit": "0x2000",
+        "or_bits": "0x6000",
+        "pc": "0x69e260"
+      },
+      {
+        "input_bit": "0x4000",
+        "or_bits": "0xa000",
+        "pc": "0x69e2c7"
+      },
+      {
+        "input_bit": "0x8000",
+        "or_bits": "0x12000",
+        "pc": "0x69e32e"
+      },
+      {
+        "input_bit": "0x10000",
+        "or_bits": "0x80000",
+        "pc": "0x69e398"
+      },
+      {
+        "input_bit": "0x20000",
+        "or_bits": "0x24000",
+        "pc": "0x69e402"
+      },
+      {
+        "input_bit": "0x40000",
+        "or_bits": "0x28000",
+        "pc": "0x69e46c"
+      },
+      {
+        "input_bit": "0x80000",
+        "or_bits": "0x30000",
+        "pc": "0x69e4d6"
+      },
+      {
+        "input_bit": "0x100000",
+        "or_bits": "0x44000",
+        "pc": "0x69e540"
+      },
+      {
+        "input_bit": "0x200000",
+        "or_bits": "0x48000",
+        "pc": "0x69e5aa"
+      },
+      {
+        "input_bit": "0x400000",
+        "or_bits": "0x50000",
+        "pc": "0x69e614"
+      }
+    ],
+    "expected_finite_input": 456,
+    "expected_finite_output": "0x721c8"
+  },
+  "success_order": [
+    "0x69e64b normalization return",
+    "0x6a7144 level loader return",
+    "0x6aa828 loaded=1",
+    "0x6aa82f virtual load returns1",
+    "0x6c0645 cache address computation",
+    "0x6c064d cache store",
+    "0x6c0677 same identity return"
+  ],
+  "cache_hit": [
+    "0x6c057b",
+    "0x6aa7e5",
+    "0x6aa82f"
+  ],
+  "failure_delete_pc": "0x6c066e",
+  "release": {
+    "metadata_delete": "0x6be65b",
+    "metadata_null": "0x6be664",
+    "loop_start": 0,
+    "loop_exclusive_bound": "table rows-1",
+    "skill_virtual_delete": "0x6be716",
+    "entry_null": "0x6be730",
+    "cache_array_delete": "0x6be771",
+    "cache_array_null": "0x6be77a"
+  },
+  "original_skills_sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "new_adaptation": [
+    "managed metadata slice and ID map",
+    "exclusive finite cache owner gate",
+    "borrowed read-only views",
+    "existing Lua5.5.1 adapter unchanged"
+  ],
+  "full_manager_recovered": false,
+  "npc_skill_installed": false,
+  "live_scene_enabled": false,
+  "validation": {
+    "staged_input_count": 29,
+    "staged_manifest_sha256": "bdd5643babc2cb3a05b85f3e3da881eb95c2ddcf7cd0ca6b9260e57a61c0718c",
+    "pre_build_inputs_sha256": "65e22845e2e451cbc5c6286f6ce13519179afdb40847dcb84134654e0b63a3fc",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:05.98",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "original_queries": 7,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 1192,
+        "sha256": "5e4fc46c53e37e81e99f42d262f42203c0d274c1613deddfbef3a62910ba78c0"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 743,
+        "sha256": "45db7cae3cdecf97957ea18a48b02ad4d77556490c0bebe24e443c8c9341f10e"
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@ namespace Jianxia2.Server.GS.NativeSkill701;
 internal static class Recovered_Skill701Loader
 {
     private static readonly Lazy<KTabFile> CanonicalTable = new(ReadCanonical);
+    internal static KTabFile NewCanonicalInput => CanonicalTable.Value;
     private const int Row = 663;
     private const int Level = 2;
     private const int LevelBase = Level * 0x160;

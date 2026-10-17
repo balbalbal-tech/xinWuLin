@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace Jianxia2.Server.GS.NativeSkill701;
 
-public enum NewSkill701LoadState { Fresh, UnsupportedOriginalLuaScriptLookup, Released, UnsupportedOriginalLevelNormalization, FailedModernLuaAdapter }
+public enum NewSkill701LoadState { Fresh, UnsupportedOriginalLuaScriptLookup, Released, UnsupportedOriginalLevelNormalization, FailedModernLuaAdapter, LoadedOriginal701Level2 }
 public readonly record struct NewSkill701LoadStop(NewSkill701LoadState State, ulong NextSourcePc, bool OriginalLoaderReturned, bool ManagerCacheAdmitted);
 public readonly record struct NewSkill701OwnershipObservation(bool Held, int AllocationSize, ulong SourceVtableStart,
     ulong SourceVptrAddressPoint, int TreeColor, bool EmptyTreeRoot, bool LeftIsOwnSentinel, bool RightIsOwnSentinel,
