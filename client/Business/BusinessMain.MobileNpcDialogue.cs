@@ -10,6 +10,27 @@ public partial class BusinessMain
     private object? _mobileNpcViewCreation, _mobileNpcViewToken;
     private ulong? _mobileNpcViewSequence, _mobileNpcHiddenSequence;
     private bool _mobileNpcViewWasOpen;
+    private readonly MobileNpcRequestFeedback _mobileNpcRequestFeedback = new();
+    private MobileBootstrapClient? _mobileNpcFeedbackOwner;
+    private New_OrdinaryRenderScope? _mobileNpcFeedbackScope;
+
+    private void ResetMobileNpcRequestFeedback()
+    {
+        _mobileNpcRequestFeedback.Reset();
+        _mobileNpcFeedbackOwner = null; _mobileNpcFeedbackScope = null;
+    }
+    private void ShowMobileNpcRequestFeedback(MobileBootstrapClient owner)
+    {
+        if (!ReferenceEquals(owner, _mobile) || owner.Phase != MobileBootstrapPhase.InMap ||
+            !owner.Connection.Connected || owner.OrdinaryScope is not { Registry.Active: true } scope) return;
+        if (!ReferenceEquals(owner, _mobileNpcFeedbackOwner) || !ReferenceEquals(scope, _mobileNpcFeedbackScope))
+        {
+            ResetMobileNpcRequestFeedback();
+            _mobileNpcFeedbackOwner = owner; _mobileNpcFeedbackScope = scope;
+        }
+        if (_mobileNpcRequestFeedback.Observe(owner.NpcDialogue) is { } notice)
+            _ui.SetAdventureNotice(notice, prominent: true);
+    }
 
     private void ResetMobileNpcDialogueView()
     {
@@ -24,7 +45,10 @@ public partial class BusinessMain
         if (!_mobileNpcDialogueEnabled || _mobile is not { EnableNpcDialogue: true, Phase: MobileBootstrapPhase.InMap } owner ||
             _leaving || _logoutPending || _mobileExiting || !owner.Connection.Connected ||
             owner.OrdinaryScope is not { Registry.Active: true } scope)
-        { ResetMobileNpcDialogueView(); return; }
+        { ResetMobileNpcDialogueView(); ResetMobileNpcRequestFeedback(); return; }
+        // Observe before the inactive-owner early return: timeout retires the menu
+        // while its original missing-41 safety fence still blocks another request.
+        ShowMobileNpcRequestFeedback(owner);
         var snapshot = owner.NpcDialogue;
         var target = scope.Registry.FindController(snapshot.Npc);
         if (!snapshot.Active || target is null || !scope.Current(target)) { ResetMobileNpcDialogueView(); return; }

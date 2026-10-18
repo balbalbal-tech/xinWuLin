@@ -6,7 +6,8 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public sealed record MobileNpcMenuOption(int Index, string? Text, int Order);
 public sealed record MobileNpcDialogueSnapshot(bool Active, bool Pending, ObjGuid Npc,
     string? Name, string? Text, IReadOnlyList<MobileNpcMenuOption> Options,
-    ulong? PendingSequence, ulong? CompletedSequence, int? Error, bool EndOfResponse, long KeepAliveCount);
+    ulong? PendingSequence, ulong? CompletedSequence, int? Error, bool EndOfResponse, long KeepAliveCount,
+    bool AwaitingRetiredCompletion = false, ulong? RetiredSequence = null);
 
 // NEW explicit network-test domain. No automatic input, window or Lua execution.
 public sealed partial class MobileBootstrapClient
@@ -28,7 +29,8 @@ public sealed partial class MobileBootstrapClient
     public MobileNpcDialogueSnapshot NpcDialogue => new(
         DialogueOwnerCurrent, _dialoguePending.HasValue, NpcDialogueGuid,
         _dialogueName, _dialogueText, Array.AsReadOnly(_dialogueOptions.ToArray()),
-        _dialoguePending, _dialogueCompleted, _dialogueError, _dialogueEof, _dialogueKeepAlive);
+        _dialoguePending, _dialogueCompleted, _dialogueError, _dialogueEof, _dialogueKeepAlive,
+        _retiredDialogueAwaitingCompletion, _retiredDialogueSequence);
 
     private New_OrdinaryObject? CurrentDialogueNpc => CanMutateLivingHero && EnableNpcDialogue && EnableCrossMap &&
         WorldOwnerCurrent && Phase == MobileBootstrapPhase.InMap && Connection.Connected &&
