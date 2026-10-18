@@ -43,6 +43,9 @@ public partial class MobileDaxumiVisuals : Node
         if (!Consume(fence, sequence) || cast <= _cast || cast <= 0 || !Valid(caster) || caster.Dead)
             return Reject("invalid_actual195_owner");
         _cast = cast; _caster = caster;
+        // Only a current actual195 reaches this point. This fixed resource gap
+        // is reported once per process, independently of action/audio loading.
+        OriginalParticleDiagnosticOnce.Process.TryReport(11075, message => GD.PushWarning(message));
         ZhanmoSourceAnimation? animation = null;
         bool animated = false; string status = "";
         try

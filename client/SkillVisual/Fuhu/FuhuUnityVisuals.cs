@@ -105,6 +105,9 @@ public partial class FuhuUnityVisuals : Node
         {
             if (target.ModelPath != HumanoidImpactTargets.Model)
                 return Reject("original_humanoid_target_required");
+            // Owner and remote callers reach PlayImpact only for a proved
+            // positive176. Reporting does not block the original damage sound.
+            OriginalParticleDiagnosticOnce.Process.TryReport(11046, message => GD.PushWarning(message));
             var stream = AudioStreamOggVorbis.LoadFromBuffer(FuhuSourceData.ReadVerified("bwqC.ogg", FuhuSourceData.DamageSoundHash, 20_000))
                 ?? throw new InvalidDataException("original_damage_sound_decode");
             sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" }; AddChild(sound);
