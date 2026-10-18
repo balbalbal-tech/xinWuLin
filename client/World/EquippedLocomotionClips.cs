@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -23,6 +23,7 @@ internal static class EquippedLocomotionClips
         if (player.HasAnimation(alias)) return alias;
         var clips = sourceClip switch
         {
+            "s_stand2_m1" or "s_move_m1" or "s_walk_m1" => _dualBladeClips ??= Load(Bundle.DualBlade),
             "b_stand2_m1" or "b_walk_m1" => _penClips ??= Load(Bundle.Pen),
             "gun_stand2_m1" or "gun_move_m1" or "gun_walk_m1" => _stickClips ??= Load(Bundle.Stick),
             "g_stand2_m1" or "g_move_m1" or "g_walk_m1" => _bowClips ??= Load(Bundle.Bow),
@@ -93,6 +94,7 @@ internal static class EquippedLocomotionClips
             Bundle.Bow => "bow-clips.json.gz",
             Bundle.Stick => "stick-clips.json.gz",
             Bundle.Pen => "pen-clips.json.gz",
+            Bundle.DualBlade => "dual-blade-clips.json.gz",
             Bundle.UnarmedWalk => "player-walk-clip.json.gz",
             Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
             _ => "equipped-clips.json.gz"
@@ -114,6 +116,7 @@ internal static class EquippedLocomotionClips
             Bundle.Bow => new[] { "g_stand2_m1", "g_move_m1", "g_walk_m1" },
             Bundle.Stick => new[] { "gun_stand2_m1", "gun_move_m1", "gun_walk_m1" },
             Bundle.Pen => new[] { "b_stand2_m1", "b_walk_m1" },
+            Bundle.DualBlade => new[] { "s_stand2_m1", "s_move_m1", "s_walk_m1" },
             Bundle.UnarmedWalk => new[] { "z_move_m1" },
             Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
             _ => new[] { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" }

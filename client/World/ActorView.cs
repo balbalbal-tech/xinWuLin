@@ -94,7 +94,7 @@ public partial class ActorView : Node3D
         string key=definition+"|"+modelPath;
         if(_weaponDefinition==key)return;
         if(NativePresentation)SetLocomotionEquipment(string.IsNullOrEmpty(definition)?0u:definition=="unity:1001"?1001u:uint.MaxValue);
-        if(_weaponAttachment is not null){RemoveSourceNode(_weaponAttachment);_weaponAttachment=null;}
+        ClearWeaponAttachments();
         if(string.IsNullOrEmpty(definition)||_model is null){_weaponDefinition=key;return;}
         var hand=ResolveSourceSocket("$youshou");if(hand is null)throw new InvalidDataException("Original right-hand socket missing");
         var filename=definition=="iron_blade"?"wea_knife_1.gltf":"wea_sword_1.gltf";

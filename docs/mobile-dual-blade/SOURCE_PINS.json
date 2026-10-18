@@ -1,0 +1,644 @@
+{
+  "base": {
+    "tree": "integration/mobile-judge-pen",
+    "acceptedManifestSha256": "eee9f75acf8968e7c04ce76dbdea45a306cf644b4fc226177490893b6249c322"
+  },
+  "weaponTable": {
+    "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+    "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "bytes": 671894,
+    "encoding": "GB18030",
+    "line": 196,
+    "headers": [
+      "武器名字",
+      "大类型",
+      "副类型",
+      "详细类别",
+      "重量",
+      "",
+      "五行",
+      "耐久",
+      "拿在手上的类型",
+      "外功伤害",
+      "内功伤害",
+      "锋利度",
+      "挥舞速度",
+      "套装编号",
+      "要求等级",
+      "要求性别",
+      "要求体型",
+      "要求门派",
+      "在界面上显示的小图",
+      "在界面上显示的大图",
+      "说明文字",
+      "\"装备在身上的时候,使用的显示类型名字\"",
+      "\"丢落在地面的时候,使用哪一个物件资源\"",
+      "脚本文件",
+      "等级",
+      "是否能交易(0能1不能)",
+      "是否能丢弃(0能1不能)",
+      "流派需求",
+      "是否可维修（0是/1否）",
+      "价值量"
+    ],
+    "cells": [
+      "柳叶双刀",
+      "0",
+      "7",
+      "1",
+      "35",
+      "",
+      "0",
+      "70",
+      "2",
+      "13;27",
+      "22;44",
+      "1",
+      "105",
+      "",
+      "1",
+      "",
+      "",
+      "新手禁用",
+      "\\image\\item\\weapon\\wea_ddao_001a1.spr",
+      "\\image\\item\\weapon\\wea_ddao_001a0.spr",
+      "刀形如柳叶般的双刀",
+      "双刀1b",
+      "双刀",
+      "",
+      "2",
+      "0",
+      "0",
+      "",
+      "0",
+      "999"
+    ]
+  },
+  "eligibilityDifference": {
+    "gsRequiredSect": "新手禁用",
+    "mobileItemReqSect": 0,
+    "current": "NEW bounded practice equipment admission, ordinary non-test restrictions unchanged; Basic remains current unarmed admission"
+  },
+  "coverage": {
+    "beforeCategories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "afterCategories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "after": 8,
+    "totalOriginalWeaponCategories": 15,
+    "weaponItems": 10,
+    "armorItems": 1,
+    "missing": [
+      0,
+      1,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "worlddb": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "selectedRows": {
+      "item_prototype": {
+        "itemTypeID": 1002,
+        "itemFlags": {
+          "canUse": false,
+          "canSell": true,
+          "canDestroy": false,
+          "canDiscard": true,
+          "isExpireDestroy": false,
+          "isAsyncDelayUse": false,
+          "isDestroyAfterUse": false,
+          "isShortcutField": false,
+          "isShortcutUse": false,
+          "isBatchUse": false,
+          "isSpecial": false,
+          "isCareOutOfUseItem": false,
+          "isMapLimitHave": false,
+          "isTransaction": true,
+          "isNotExtractStone": false,
+          "isRookieDisable": false,
+          "isPKStatusDisable": false,
+          "isSpecialTooltip": false,
+          "isBaGua": false,
+          "canUseWithoutMapLimit": false
+        },
+        "itemClass": 1,
+        "itemSubClass": 1,
+        "item3rdClass": 8,
+        "itemQuality": 0,
+        "itemLevel": 2,
+        "itemStack": 1,
+        "itemWeight": 1,
+        "itemIconId": 10002,
+        "itemBindType": 0,
+        "itemReqLevel": 1,
+        "itemReqGender": 0,
+        "itemReqSect": 0,
+        "itemReqCareer": 0,
+        "itemReqSizeID": 0,
+        "itemReqQuestID": 0,
+        "itemLimitMapType": 0,
+        "itemLimitMapID": 0,
+        "itemLootModelId": 4605,
+        "itemEffectSfx": null,
+        "itemSellType": 1,
+        "itemSellPrice": 71,
+        "itemExpireTime": 0,
+        "itemDuration": 0,
+        "itemConsumable": 0,
+        "itemLootId": 0,
+        "itemSpellId": 0,
+        "itemSpellLevel": 0,
+        "itemSpellTime": 0,
+        "itemScriptId": 0,
+        "itemScriptArgs": "0",
+        "itemParams": null,
+        "itemRemark": null,
+        "itemCatalog": [
+          0,
+          7,
+          1
+        ],
+        "itemDisplayType": 0,
+        "worth": 287
+      },
+      "auto_item_equip_prototype": {
+        "itemTypeID": 1002,
+        "handType": 3,
+        "itemModeId": 3011,
+        "fiveElements": 0,
+        "internalDamageMin": 22.0,
+        "internalDamageMax": 44.0,
+        "externalDamageMin": 13.0,
+        "externalDamageMax": 27.0,
+        "attBaseTypes": null,
+        "attBaseValues": null,
+        "attTypes": null,
+        "attValuesMin": null,
+        "attValuesMax": null,
+        "itemAttach": 11,
+        "dropModel": 4085,
+        "sharpness": 1.0,
+        "brandishSpeed": 5.0,
+        "suitId": 0,
+        "durable": 70,
+        "partsEffect": 0,
+        "repair": 2,
+        "spellID": 0,
+        "spellLevel": 0
+      },
+      "auto_resource_model": {
+        "Id": 3011,
+        "strFile": "wea_knife2_3",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "auto_resource_texture": {
+        "Id": 10002,
+        "strFile": "wea_ddao_001a0"
+      }
+    },
+    "basicActions": [
+      {
+        "index": 10800,
+        "bodyType": 1,
+        "weaponTyps": 8,
+        "actionType": 0,
+        "name": "s_stand2_m1",
+        "onMountName": "ss_stand_m1"
+      },
+      {
+        "index": 10802,
+        "bodyType": 1,
+        "weaponTyps": 8,
+        "actionType": 2,
+        "name": "s_move_m1",
+        "onMountName": "ks_walk_m1"
+      },
+      {
+        "index": 10803,
+        "bodyType": 1,
+        "weaponTyps": 8,
+        "actionType": 3,
+        "name": "s_walk_m1",
+        "onMountName": "ks_walk_m1"
+      }
+    ],
+    "basicActionSchemaSource": {
+      "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "sourceSchemaBlob": "d04d9991242963882b8d85607889cc9ef295146e",
+      "table": {
+        "name": "auto_basic_actions",
+        "length": 5149,
+        "offset": 3109055
+      },
+      "validation": {
+        "compression": "deflate",
+        "declaredRows": 896,
+        "decodedRows": 896,
+        "duplicateKeys": 0,
+        "unreadBytes": 0,
+        "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b"
+      }
+    }
+  },
+  "originalCode": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "files": [
+      {
+        "path": "PlayerController.cs",
+        "gitBlob": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+        "sha256": "26685fa37f9b5ea1f440471b841c643a0e8e8bd1ecb23853bf2155dc3ae3d2ba",
+        "bytes": 91156,
+        "lines": [
+          918,
+          932
+        ],
+        "meaning": "handType3 assigns GetItemModelID to both NeedMerge and Lweapon"
+      },
+      {
+        "path": "FashionComponet.cs",
+        "gitBlob": "c468805685acb55a4adebc0e884b287ced580d1d",
+        "sha256": "7e21b797a49ef3c9dca399e69d7fda3f0753a857068510b753c865dc43381659",
+        "bytes": 20925,
+        "lines": [
+          [
+            39,
+            136
+          ],
+          [
+            368,
+            375
+          ]
+        ],
+        "meaning": "independent PartInfo Instantiate with identity roots, right and left exact sockets, zero/replace destroys former per-part object"
+      }
+    ]
+  },
+  "uiPrefab": {
+    "repository": "balbalbal-tech/jianxia2",
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "path": "Assets/Resources/UI_Item.prefab",
+    "gitBlob": "58b2c69f57062b4e54a21c35d76ae95659783bff",
+    "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+    "name": "wea_ddao_001a0",
+    "rect": [
+      2,
+      612,
+      120,
+      120
+    ],
+    "paddingLTRB": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "pngVerification": [
+    {
+      "bytes": 17192,
+      "sha256": "f413d2c42db8c8a5d8a6c5da589f210d664851dee3d9388390a5a8d9b63f369d",
+      "gitBlob": "9e92e07ce0291f8dcc18846fcbbb907924b58361",
+      "dimensions": [
+        128,
+        128
+      ],
+      "pngChunksCrcChecked": 6
+    },
+    {
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "pngChunksCrcChecked": 77,
+      "sprite": {
+        "name": "wea_ddao_001a0",
+        "rect": [
+          2,
+          612,
+          120,
+          120
+        ],
+        "paddingLTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonTransparentPixels": 3332
+      }
+    }
+  ],
+  "curveBinding": {
+    "method": "Static original literal curves to original male1011 scene; not rendered validation",
+    "modelSha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+    "nodeCount": 121,
+    "reachable": 121,
+    "bothSocketsUnique": true,
+    "clips": [
+      {
+        "name": "s_move_m1",
+        "tracks": 123,
+        "duration": 0.9333334,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      },
+      {
+        "name": "s_stand2_m1",
+        "tracks": 123,
+        "duration": 2.6666667,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      },
+      {
+        "name": "s_walk_m1",
+        "tracks": 123,
+        "duration": 0.6333334,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      }
+    ]
+  },
+  "curveManifest": "client/LocomotionSource/dual-blade-manifest.json",
+  "existingOfficialBlobs": [
+    {
+      "path": "client/assets/characters/wea_knife2_3.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "d8616011d4394259f1507b2ec2d19710b45a7b1e",
+      "sha256": "cd9c4d2ac427d89714bfecbd6ee18121701103403675557303102bbb1e544361",
+      "bytes": 1782,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/wea_knife2_3.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "38405f4b6f599e27c9290c49e75f5b8e16469638",
+      "sha256": "84e19e300ab697f214a1eaac1c980ee43b45e211751447b1537443516767a3e4",
+      "bytes": 2556,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/textures/f413d2c42db8c8a5.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9e92e07ce0291f8dcc18846fcbbb907924b58361",
+      "sha256": "f413d2c42db8c8a5d8a6c5da589f210d664851dee3d9388390a5a8d9b63f369d",
+      "bytes": 17192,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/wea_spear_4.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "6f9aea80b8f475dca2603c2d69cfb4507186df06",
+      "sha256": "a15583a9c15f19d8051f0b371d2949f0149202a6035f114f037d7c6a52345583",
+      "bytes": 1774,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_spear_4.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "64efecd027907159bf357d3c8cc613dc35d93300",
+      "sha256": "97fb72372ae255a229d1cf03333abd1758cdf7b1babe8c239844e842f69fae3a",
+      "bytes": 2604,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/textures/7488d54bf15ee7ef.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "a3fa316e9c02ef3ee42a4ec23c5a831e817cc1ff",
+      "sha256": "7488d54bf15ee7ef5a606eb83e79135cd8748ab8ca2dd3afc69c4c28221d56d0",
+      "bytes": 20514,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_stick_4.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "4d93226e0caa3d801e766e0f19ffc49672180437",
+      "sha256": "fd4ca533cade900196ae888b1960bcf6a36f4c2363c5b41ebd4044edbc129d2f",
+      "bytes": 1780,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_stick_4.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "a526176192494e85df769544ed3ceff0a1cdafa7",
+      "sha256": "5e6aab16bb0ca15ff00c1a54963b21920021b4905bd1df14e13fa8cfe8de7edf",
+      "bytes": 2408,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/textures/81421336a796c008.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "5382bffa44b1fd6e38e7ed7206cc76c255eed7a1",
+      "sha256": "81421336a796c0082ef313e0e87b51cfdf8e4978115b5ff074249d27d37a0b44",
+      "bytes": 20798,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_pen_4.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "818cc7c67c59d2d2cac929dcf51de3581cb13b9e",
+      "sha256": "55e96b14b2c49529ca5cbdfd73f333cac307a69ed196420d52577900789fceb0",
+      "bytes": 1766,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_pen_4.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9d95f859a2b1b3697248a4412e5c65961a699b2e",
+      "sha256": "7efc322ef606adc3fad1292ed295943f1659f02c7364722d83d09325e1571cec",
+      "bytes": 2480,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/textures/575225a4e247d8c3.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "c0729398d77a31ea29047321b13346fccfe7498e",
+      "sha256": "575225a4e247d8c3b5656fbab770a24af98921fa9f66a60fe8b30d6459cbcb35",
+      "bytes": 16107,
+      "newPayload": false,
+      "purpose": "old right-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_bow_3.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9ff57f2f050a2182c4a385300b6d004b23e51733",
+      "sha256": "89250b58b372e95b079bd67a8d120519d07a8c14e15794dd766cf28f72b0b861",
+      "bytes": 1767,
+      "newPayload": false,
+      "purpose": "old left-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/wea_bow_3.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "d2ef1b8abc1e1825466486134ec26b3d14cffe36",
+      "sha256": "c1f9f9109947d6890d2b20480c2d480c0de4ba8657815b4bb16ba46b496f66f5",
+      "bytes": 3712,
+      "newPayload": false,
+      "purpose": "old left-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/textures/0e853c539627d0b4.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "33752318ae697e3eb82480c5d58113c2632b73ec",
+      "sha256": "0e853c539627d0b42f65ab123b9c0c7ddb0d540112fc58c2e1cad8ceab5f0043",
+      "bytes": 21310,
+      "newPayload": false,
+      "purpose": "old left-hand compatibility"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "e0d45a6df3641526eceddb525e9d51e01da0a9e7",
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "bytes": 736301,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9b1860b5301e1ed6beb0543c1b947c9ea1bd68c3",
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9",
+      "bytes": 1460480,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "f804d3eadf55a398c89534fd117cbb0115fbc798",
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "bytes": 8323,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/4f4ab5e83064641f.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "56c1da50a75308a422663f7ec08309231f180bff",
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "bytes": 10499,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "15c2d3f3e12b9b87cf98da49b2010d3f94ee3b04",
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "bytes": 34050,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "48b0a58e9a37b506fe0391d11ff3a20f54233902",
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "bytes": 23511,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "c373619c8ec4c3d7a9e2dc6a7f815a698495452f",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "bytes": 4680734,
+      "newPayload": false,
+      "purpose": "same original icon atlas"
+    }
+  ],
+  "contracts": {
+    "wireCatalogVersion": 4,
+    "storageVersion": 1,
+    "instanceVersion": 1,
+    "ordinal": 4,
+    "mobileType": 1002,
+    "tuple": [
+      0,
+      7,
+      1
+    ],
+    "thirdClass": 8,
+    "model": 3011,
+    "handType": 3,
+    "sockets": [
+      "$youshou",
+      "$zuoshou"
+    ],
+    "wireGuid": "0x74000000 | CharacterId, 0 < CharacterId < 0x01000000",
+    "physicalBase": [
+      13,
+      27
+    ],
+    "magicBase": [
+      22,
+      44
+    ],
+    "durability": 70,
+    "series": 0
+  }
+}

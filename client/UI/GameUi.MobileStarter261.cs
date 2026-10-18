@@ -75,7 +75,7 @@ public partial class GameUi
         if (testPreparation is not null)
             Add("一键准备已开放测试（NEW）", "MobileTestPreparationEntry", ready, () => { testPreparation(); return false; }, "逐项确认原261任务、真实2级及当前已开放技能；不升60、不领取药品装备，停止后保留已保存项目", false);
         if (testSupply is not null)
-            Add("领取当前测试补给（NEW）", "MobileTestSupplyEntry", ready, () => { testSupply(); return false; }, "按当前能力逐项领取HP/MP药、铁枪、竹木弓、水火棍与判官笔；每种一次，已领跳过，不升级、不换装、不传送", false);
+            Add("领取当前测试补给（NEW）", "MobileTestSupplyEntry", ready, () => { testSupply(); return false; }, "按当前能力逐项领取HP/MP药、铁枪、竹木弓、水火棍、判官笔与柳叶双刀；每种一次，已领跳过，不升级、不换装、不传送", false);
         if (practice is not null)
             Add("练习罗汉拳（NEW）", "MobileCombatPracticeLesson", ready, () => { practice(); return false; }, "明确的本地练习教学；服务器确认后才能获得技能", false);
         if (secondPractice is not null)
@@ -91,7 +91,7 @@ public partial class GameUi
         if (equipmentInspection is not null)
             Add("查看测试属性（NEW只读）", "MobileEquipmentInspectionEntry", ready, () => { equipmentInspection(); return false; }, "服务器当前实例与物攻/魔攻投影；不采样、不改变装备或战斗记录", false);
         if (ironSpear is not null)
-            Add(equipmentInspection is not null ? "领取武器（NEW实例测试）" : weaponSupply?"领取武器（铁枪/竹木弓/水火棍/判官笔，NEW外观）":"领取铁枪（NEW外观测试）", "MobileIronSpearEntry", ready, () => { ironSpear(); return false; }, equipmentInspection is not null ? "实例属性由服务器投影；罗汉拳魔攻不随物攻武器增加，不扩弓箭射程" : weaponSupply?"每件一次领取，原背包支持实际换装；不增加攻击数值或弓箭射程":"此角色一次领取原铁枪外观，不改变攻击数值；实际服务器背包与装备交换", false);
+            Add(equipmentInspection is not null ? "领取武器（NEW实例测试）" : weaponSupply?"领取武器（铁枪/竹木弓/水火棍/判官笔/柳叶双刀，NEW外观）":"领取铁枪（NEW外观测试）", "MobileIronSpearEntry", ready, () => { ironSpear(); return false; }, equipmentInspection is not null ? "实例属性由服务器投影；罗汉拳魔攻不随物攻武器增加，不扩弓箭射程" : weaponSupply?"每件一次领取，原背包支持实际换装；不增加攻击数值或弓箭射程":"此角色一次领取原铁枪外观，不改变攻击数值；实际服务器背包与装备交换", false);
         if (medicine is not null)
             Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "查看服务器允许领取的练习药品，每种一次99个，以实际背包为准", false);
         if (mapGuide is not null)

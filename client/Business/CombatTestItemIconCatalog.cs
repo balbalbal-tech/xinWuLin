@@ -27,6 +27,7 @@ internal static class CombatTestItemIconCatalog
         new(0,101,2219,"伏魔金刚之战意装",3,"f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",32686,"UI_Item_4:man1_tro_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1934,488,112,118,7,2,1,0),
         new(0,103,2219,"伏魔金刚之战意头盔",4,"d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",32576,"UI_Item_4:man1_cap_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1686,720,118,114,1,2,1,4),
         new(0,4,108,"竹木弓",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30619,"UI_Item:wea_gon_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1494,980,88,94,14,14,18,12),
+        new(0,7,1,"柳叶双刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10002,"UI_Item:wea_ddao_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",2,612,120,120,0,0,0,0),
         new(0,9,75,"判官笔",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30591,"UI_Item:wea_bru_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",246,485,116,120,0,0,4,0),
         new(0,5,29,"水火棍",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30649,"UI_Item_1:wea_sta_003a0","res://assets/ui/source/UI_Item_1_48766e6738.png",1425,354,110,116,7,1,3,3),
         new(0,6,97,"铁枪",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10006,"UI_Item_1:wea_qan_001a0","res://assets/ui/source/UI_Item_1_48766e6738.png",766,1182,112,108,8,12,0,0),
@@ -36,7 +37,7 @@ internal static class CombatTestItemIconCatalog
     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
     {
-        int iconId=itemTypeId switch{1001=>10001,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
+        int iconId=itemTypeId switch{1001=>10001,1002=>10002,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
         return Items.SingleOrDefault(x=>x.IconId==iconId);
     }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)

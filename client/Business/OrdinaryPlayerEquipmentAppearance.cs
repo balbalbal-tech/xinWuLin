@@ -34,6 +34,7 @@ internal static class OrdinaryPlayerEquipmentAppearance
                     1008 => CombatTestEquipmentAppearance.BambooBow,
                     1009 => CombatTestEquipmentAppearance.WaterFireStick,
                     1011 => CombatTestEquipmentAppearance.JudgePen,
+                    1002 => CombatTestEquipmentAppearance.WillowDualBlade,
                     1010 => CombatTestEquipmentAppearance.Staff,
                     2249 => CombatTestEquipmentAppearance.OriginalSword,
                     2171 => CombatTestEquipmentAppearance.OriginalBlade,
@@ -51,7 +52,7 @@ internal static class OrdinaryPlayerEquipmentAppearance
         string diagnostic = unmapped == 0 ? "mapped_or_base_appearance" : "unmapped_items_using_base:" + unmapped;
         if (walking && weapon is not null)
         {
-            // The admitted Male1011 sword/blade/staff/spear/bow/stick/pen now have their exact
+            // The admitted Male1011 sword/blade/staff/spear/bow/stick/pen/dual-blade now have their exact
             // original Walk2 curves. Keep the same authoritative weapon/socket;
             // ActorView selects Walk2 separately from the existing Run3 clips.
             diagnostic += ";source_equipped_walk";
