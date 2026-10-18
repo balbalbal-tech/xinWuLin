@@ -597,6 +597,7 @@ try {
         }
     }
     $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    if ($MobileWeaponSupply) { Write-Host 'Weapon supply follows the current published catalog. Both endpoints must use the same catalog version; existing per-item claim and save rules apply.' -ForegroundColor Yellow }
     if ($MobileMedicineShortcut) { Write-Host 'NEW finite medicine shortcut capability enabled.' -ForegroundColor Yellow }
     if ($MobileCombatDensityChase) { Write-Host 'NEW exact three-target received-hit chase enabled: actor/NPC exclusive ownership, actual same-map navigation, 3m live stop, 20s expiry.' -ForegroundColor Yellow }
     elseif ($MobileCombatChase) { Write-Host 'NEW single-target received-hit chase enabled: first positive hit, actual same-map owner, 3m live stop, 20s expiry.' -ForegroundColor Yellow }
