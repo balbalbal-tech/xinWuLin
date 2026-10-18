@@ -51,9 +51,10 @@ public partial class GameUi
         SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false, MobileMotionPresentation? minimapMotion = null, bool minimapMotionCurrent = false)
     {
         ObserveMobileHeroPortrait(snapshot);
+        ObserveMobileMinimap(snapshot, minimapMotion, minimapMotionCurrent && geometryReady && heroReady);
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
         _mobileMapTravelGuideProvider = mapGuide;
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
@@ -96,7 +97,7 @@ public partial class GameUi
         if (AdventureNotice != text) SetAdventureNotice(text);
         ApplyMobileSystemChat();
     }
-    private void ResetMobileBootstrapHud() { ResetMobileHeroPortrait(); _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
+    private void ResetMobileBootstrapHud() { ResetMobileMinimap(); ResetMobileHeroPortrait(); _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
 
     // A narrow NEW arrangement of the same source widgets. The larger legacy
     // arrangement binds gameplay, task tracking and an equipped bag, so it is
@@ -174,6 +175,7 @@ public partial class GameUi
             { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
         }
         BindMobileHeroPortrait(hud);
+        BindMobileMinimap(regions);
         void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)
         {
             var item = Move(name, parent, position, new(88, 104), anchor);

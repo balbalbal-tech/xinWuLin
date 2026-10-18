@@ -437,7 +437,9 @@ public partial class BusinessMain
                     return;
                 }
             }
-            _adventure.ApplyMobileMotion(owner.TransitionMotion ?? (owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion));
+            var presentationMotion = owner.TransitionMotion ?? (owner.RepeatedPath is { } rp
+                ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion);
+            _adventure.ApplyMobileMotion(presentationMotion);
             if(owner.RemotePlayerScope is { } remote && _adventure.GeometryReady)
             {
                 try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
@@ -447,7 +449,10 @@ public partial class BusinessMain
             if (!MobileHeroActionsBlocked) ProcessMobileCombat();
             else DiscardMobileDeadCombatReceipts(owner);
             ShowMobileHeroLife(owner);
-            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation, owner.ReadMapTravelGuide, owner.NextLevelExperienceCost, owner.ManualLevelUpAccepted);
+            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation, owner.ReadMapTravelGuide, owner.NextLevelExperienceCost, owner.ManualLevelUpAccepted,
+                presentationMotion, owner.Phase == MobileBootstrapPhase.InMap && owner.Connection.Connected && owner.TransitionMotion is null &&
+                (owner.RepeatedPath is { IsRetired: false } currentPath && currentPath.HeroGuid == snapshot.Hero?.Guid ||
+                 owner.OnePath is { Ready: true } currentOne && currentOne.HeroGuid == snapshot.Hero?.Guid));
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }

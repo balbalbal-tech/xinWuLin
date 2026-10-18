@@ -1,0 +1,196 @@
+{
+  "sourceClientCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sourceAssetsCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceFiles": [
+    {
+      "path": "MiniMapForm.cs",
+      "sha256": "f5c37dee97144dc6acfb40147cf66e9ef2889c30f1dd9474b4cf8836a423dbb4",
+      "blobOid": "da6cf6c0bb1c74087d198ac13d6d3beecdce91ac",
+      "bytes": 46744,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MiniMapForm.cs"
+    },
+    {
+      "path": "MiniMapForm.prefab",
+      "sha256": "620c01bee057f911742cc36b988d2572ae5704a940935bc2b8b6421ec8034390",
+      "blobOid": "cdfe979cb286a87d69d81ce37c2826add4946f68",
+      "bytes": 56516,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/MiniMapForm.prefab"
+    },
+    {
+      "path": "MapInfo.cs",
+      "sha256": "32b1ed69b98821a74bacc4e00a71db7965b43ba871f33edbad5420903d78984e",
+      "blobOid": "b7f89d78cd5059b9b6758e0ff1c7d7cfd4807f24",
+      "bytes": 5339,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MapInfo.cs"
+    },
+    {
+      "path": "SceneInfo.cs",
+      "sha256": "cd776d4075dbfe57d8fd63c9c12ec8b548caf02312b942d6462afc643f33513a",
+      "blobOid": "c37038dc97315484abe0e5d13a774ba8dc2bbf93",
+      "bytes": 2388,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SceneInfo.cs"
+    },
+    {
+      "path": "MapSetting.cs",
+      "sha256": "ec319d970d0e78292b56cd46e8b9565fefdfa4e1855ad01b396eb486303809ab",
+      "blobOid": "202672d3409b51c37763bae499827cd973cda44c",
+      "bytes": 771,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MapSetting.cs"
+    },
+    {
+      "path": "UIItemTexture.cs",
+      "sha256": "c06511112966519e6a402502880e85a62310bb801555ed4e3c245ee20310808f",
+      "blobOid": "a0282f94d0e7635e60187cc654fa5fd34e0fc92a",
+      "bytes": 4656,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/UIItemTexture.cs"
+    }
+  ],
+  "resources": [
+    {
+      "path": "client/assets/ui/source/minimap/25.png",
+      "sha256": "8450c9d8badc586abca5cf5994d91f98ba957c8e9d71ca8228b30894003e477e",
+      "blobOid": "2374cf385e6ea537a44fd5485cc70da918b1485a",
+      "bytes": 681000,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/ui/source/minimap/8.png",
+      "sha256": "5bb8a9c113bdf39a1cf4da91194b9b06aa936e193aa2c2cb6d0d56a46a46e780",
+      "blobOid": "12c37e52f95ee316732d3035f56130f75aee0623",
+      "bytes": 599790,
+      "newPayload": true
+    },
+    {
+      "path": "client/assets/ui/source_icons.png",
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "blobOid": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e",
+      "bytes": 2308429,
+      "newPayload": false
+    }
+  ],
+  "mapRows": {
+    "map_info": [
+      {
+        "Id": 8,
+        "type": 1,
+        "subType": 1,
+        "pkFlags": 0,
+        "flags": {
+          "isDungeon": false,
+          "isMainCity": false,
+          "isFastTeleport": false,
+          "isCampHostileMap": false,
+          "cantUseItemExceptMedicine": false,
+          "cantShiTuChuanSong": false,
+          "cantFuQiChuanSong": false,
+          "cantUseJiNengShi": false,
+          "cantUseZhuXieSkill": false,
+          "cantUseZhenPaiSkill": false
+        },
+        "strName": "泉州府西",
+        "sceneId": 8,
+        "viewing_distance": 8.0,
+        "line_init_num": 1,
+        "min_level": 0,
+        "max_level": 0,
+        "min_player": 0,
+        "max_player": 999,
+        "pop_map_type": 1,
+        "pop_map_id": 25,
+        "pop_pos_x": 76.0,
+        "pop_pos_y": 0.0,
+        "pop_pos_z": 73.0,
+        "pop_o": 0.0,
+        "pop_r": 0.0
+      },
+      {
+        "Id": 25,
+        "type": 1,
+        "subType": 2,
+        "pkFlags": 0,
+        "flags": {
+          "isDungeon": false,
+          "isMainCity": true,
+          "isFastTeleport": false,
+          "isCampHostileMap": false,
+          "cantUseItemExceptMedicine": false,
+          "cantShiTuChuanSong": false,
+          "cantFuQiChuanSong": false,
+          "cantUseJiNengShi": false,
+          "cantUseZhuXieSkill": false,
+          "cantUseZhenPaiSkill": false
+        },
+        "strName": "泉州",
+        "sceneId": 25,
+        "viewing_distance": 8.0,
+        "line_init_num": 1,
+        "min_level": 0,
+        "max_level": 0,
+        "min_player": 0,
+        "max_player": 999,
+        "pop_map_type": 1,
+        "pop_map_id": 25,
+        "pop_pos_x": 76.0,
+        "pop_pos_y": 0.0,
+        "pop_pos_z": 73.0,
+        "pop_o": 0.0,
+        "pop_r": 0.0
+      }
+    ],
+    "scene_info": [
+      {
+        "sceneId": 8,
+        "strSceneFile": "worlds/maincity/10008_quanzhoufuxi",
+        "world_min_x": -0.3520660102367401,
+        "world_min_y": -51.13420104980469,
+        "world_min_z": -0.3453829884529114,
+        "world_max_x": 77.152099609375,
+        "world_max_y": 51.13420104980469,
+        "world_max_z": 72.14540100097656,
+        "minimap_min_x": -0.3566470146179199,
+        "minimap_min_y": 0.0,
+        "minimap_min_z": -0.38276299834251404,
+        "minimap_max_x": 77.22129821777344,
+        "minimap_max_y": 0.0,
+        "minimap_max_z": 72.17669677734375
+      },
+      {
+        "sceneId": 25,
+        "strSceneFile": "worlds/maincity/10025_quanzhou",
+        "world_min_x": 0.2599950134754181,
+        "world_min_y": 16.323200225830078,
+        "world_min_z": 0.7300029993057251,
+        "world_max_x": 153.86000061035156,
+        "world_max_y": 17.323200225830078,
+        "world_max_z": 92.93000030517578,
+        "minimap_min_x": 0.25587499141693115,
+        "minimap_min_y": 0.0,
+        "minimap_min_z": 0.7290459871292114,
+        "minimap_max_x": 153.86099243164062,
+        "minimap_max_y": 0.0,
+        "minimap_max_z": 92.9281997680664
+      }
+    ],
+    "auto_map_setting": [
+      {
+        "id": 8,
+        "width": 720,
+        "height": 672
+      },
+      {
+        "id": 25,
+        "width": 1440,
+        "height": 864
+      }
+    ]
+  },
+  "decodeValidationSha256": "4b9883db21fca335b65747b986a79f26d0df5e40e6a2c9e400ffa380d812baf6",
+  "nativeWindow": [
+    246,
+    206
+  ],
+  "marker": "NEW existing ordinary self-dot icon_zishen rather than original rotated icon_0040 arrow; no facing claim",
+  "sourceAlgorithm": "sceneId texture -> MapSetting width/height*2; SceneInfo minimap bounds; WorldPos2LocPos centered X/Z; RefreshHeroPos edge-clamped val2; Godot Y inverse",
+  "currentPosition": "Exact same existing local predicted presentationMotion passed to AdventureView, only current InMap scope, live Hero and ready renderer. No new server-position acknowledgment."
+}
