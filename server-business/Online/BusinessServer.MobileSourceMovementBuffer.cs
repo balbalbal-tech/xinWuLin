@@ -39,10 +39,29 @@ public sealed partial class BusinessServer
             foreach(var peer in _peers.Values)peer.ObserveSourceDrain(observation);
         }
     }
+    private static bool SourceMovementSingleWanderProfile(MobileBootstrapOptions options)=>
+        options.MobileMapId is 25 or 8&&options.Audience==MobileBootstrapAudience.GodotEquipmentCrossMapAdmission&&
+        options.EnableCombatPractice&&options.EnableCombatWander&&!options.EnableCombatDensity&&!options.EnableCombatField&&
+        !options.EnableCombatDensityWander&&!options.EnableCombatFieldWander&&!options.EnableCombatChase&&!options.EnableCombatDensityChase;
     private void SendSourceWalkDemo(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice)
     {
         if(_mobileOptions?.EnableSourceMovementBuffer!=true){SendMobile(peer,packet);return;}
-        if(!Monitor.IsEntered(_gate)||!MobileNpcWalkDemoEnabled||notice.SourceDispatch is not{} proof||
+        if(!MobileNpcWalkDemoEnabled)throw new InvalidOperationException("source_walk_demo_profile_required");
+        SendProvenSourceMovement(peer,packet,notice);
+    }
+    private void SendSourceSingleWander(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice,MobileOrdinaryMapEntry entry)
+    {
+        // A callback proves dispatch, not the autonomous scheduler that queued it.
+        // Chase uses the same command queue: keep it immediate even if a future
+        // profile broadens admission. Arrival/NEW stop have no matching proof.
+        if(_mobileOptions is not {EnableSourceMovementBuffer:true} options||!SourceMovementSingleWanderProfile(options)||
+            notice.Guid.Uid!=28732||MobileCombatChaseOwns(entry)||notice.SourceDispatch is null)
+        {SendMobile(peer,packet);return;}
+        SendProvenSourceMovement(peer,packet,notice);
+    }
+    private void SendProvenSourceMovement(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice)
+    {
+        if(!Monitor.IsEntered(_gate)||notice.SourceDispatch is not{} proof||
             proof.MobileOpcode!=packet.Opcode||proof.Observation.SourceUid!=notice.Guid.Uid||
             !ReferenceEquals(proof.Observation.Creation,notice.CreationIdentity)||proof.Observation.AcceptedFrame!=_mobileCore!.Frame)
             throw new InvalidOperationException("source_walk_actual_dispatch_required");

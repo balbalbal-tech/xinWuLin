@@ -83,7 +83,7 @@ public sealed partial class BusinessServer
             if(!MobileCombatWanderAccepted(peer,uid)||peer.MobileWorld is not {Ready:true,PlayerConnection:{} lease} scope||
                 scope.Instance!=entry.Instance||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity))continue;
             if(!TryValidateMobilePlayerSender(lease,out var actual)||!ReferenceEquals(actual,peer))continue;
-            SendMobile(peer,packet);
+            SendSourceSingleWander(peer,packet,notice,entry);
         }
     }
     private bool MobileWanderReportedTarget(Peer peer,MobileOrdinaryMapEntry entry,int rootSkill,Vector3f reported)
