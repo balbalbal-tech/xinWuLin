@@ -1,0 +1,89 @@
+{
+  "scope": "Existing C# and previously recovered evidence; no new disassembly or original native execution",
+  "base": "local accepted 107; only five new paths",
+  "reader_dependency": "accepted 104; unchanged",
+  "production_dependencies": [
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "bytes": 8889,
+      "sha256": "9de1d2bec2da5e497eab1c6edbe8fc820e6621c38ac6c11d04052899fb3f0adb"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/ModernLua/LuaVm.cs",
+      "bytes": 9602,
+      "sha256": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/equipment-combat-attributes/research/COMBAT_ARITHMETIC_EVIDENCE.md",
+      "bytes": 11285,
+      "sha256": "ed45f2228489119e8ed2c0c69af3aae8f13b389fc6050b647f4cf53201bd7dd4"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/blade-root-damage-readonly/source/COMBAT_HP_BOUNDARIES.md",
+      "bytes": 16022,
+      "sha256": "4a4ace5c5868510f1ce2afb96dd9a09b14952a92fa7b3fef67e1611db685edca"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/blade-root-damage-readonly/EVIDENCE.json",
+      "bytes": 4331,
+      "sha256": "f20baccb27b01705838e70a4c9251a9d72c8eefd12b52313135241f7d8ade571"
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/active-ai-skill701-lua-source/damage-names.json",
+      "bytes": 1159,
+      "sha256": "13cc3791832b6008b8b72a4c29774dbd4f395d95602cd870171c326b9e5e1a72"
+    }
+  ],
+  "original_scripts": {
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "archive": "recovery/script.zip",
+    "archiveSha256": "444a659bf7eb053838d3a2e054ed9e23557299fa62a90371592a36e9b6352c79",
+    "members": [
+      "script/skill/少林俗家/屠魔刀法.lua",
+      "script/skill/少林俗家/无怖刀法.lua"
+    ]
+  },
+  "source_addresses": {
+    "damage_name_table": "0x13b5c60, stride32: damage_life_monster index12; name identity does not prove dispatch",
+    "generic_factor": "0x5b5670..0x5b5dfc",
+    "probability": "0x5b5bf6..0x5b5cc4",
+    "probability_lower_clamp": "0x5b5da2..0x5b5de0",
+    "unexecuted_adjustment": "0xcc214e..0xcc21ce",
+    "unexecuted_cap": "0x5d816b..0x5d8194"
+  },
+  "source_stat_order": [
+    "0x12 Strength",
+    "0x15 Vitality",
+    "0x13 Dexterity",
+    "0x14 Energy",
+    "0x16 Observe"
+  ],
+  "boundary": "before-adjustment-magic12-dispatch-Series0-settlement",
+  "native": {
+    "path": "/workspace/shared/jianxia-resume-20261017/tools/native/libbusiness_lua.so",
+    "bytes": 280520,
+    "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+  }
+}
