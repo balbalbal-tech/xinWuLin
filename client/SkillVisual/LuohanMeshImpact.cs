@@ -97,8 +97,14 @@ public partial class LuohanMeshImpact : Node3D
             try { Placement.ValidateTarget(_placementTarget!, _socket); }
             catch (InvalidDataException error) { PlacementDiagnostic = "retired:" + error.Message; Stop(); return; }
         }
+        // Original HealthComponent sets world identity once at attachment. The
+        // local effect then follows its exact hit socket, including legal turns.
+        // Keep the owned local pose and positive, orthonormal unit world basis;
+        // inherited scaling, reflection and shear remain unsupported.
         if (Placement.Id == LuohanImpactPlacement.HumanoidId &&
-            (GetParent() != _socket || Position != Vector3.Zero || !GlobalTransform.IsFinite() || !GlobalBasis.IsEqualApprox(Basis.Identity)))
+            (GetParent() != _socket || Position != Vector3.Zero || !Transform.Basis.IsEqualApprox(Basis.Identity) ||
+             !GlobalTransform.IsFinite() || GlobalBasis.Scale.DistanceTo(Vector3.One) > .0001f ||
+             Math.Abs(GlobalBasis.Determinant() - 1) > .0001f || !GlobalBasis.IsEqualApprox(GlobalBasis.Orthonormalized())))
         { PlacementDiagnostic = "retired:luohan_humanoid_root_changed"; Stop(); return; }
         Age += delta;
         // Pinned original jian2Code GoLifeTime invokes callback then destroys at this timer.

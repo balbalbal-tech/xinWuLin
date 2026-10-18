@@ -1,0 +1,49 @@
+{
+  "code_repository": "balbalbal-tech/jian2Code",
+  "code_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "path": "HealthComponent.cs",
+      "git_blob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+      "bytes": 7940,
+      "lines": "131-150"
+    },
+    {
+      "path": "SfxMgr.cs",
+      "git_blob": "c6d6b70bbfc78d80fe5598e43838427b3b6ca5a4",
+      "sha256": "7ee4b2bbe803320a0006b40405444a89e8738fd11cee07a8488b5127c3c86eb3",
+      "bytes": 1494,
+      "lines": "6-24"
+    },
+    {
+      "path": "AddressableManager.cs",
+      "git_blob": "a36ff6c328c54cf91a69ab98631f082e4244b13b",
+      "sha256": "593e12fe5424082b9a6c7f220d1206d1e9f9850b12d18d5a60ed00e623cb2358",
+      "bytes": 8774,
+      "lines": "18-44"
+    },
+    {
+      "path": "GoLifeTime.cs",
+      "git_blob": "fcdf12bda73c82e35ee085c308bed0421cb49a18",
+      "sha256": "0f9e4097481ed45c67dbaea744dc1a47d6232130a7e407506a6fa5b9bbed2c9b",
+      "bytes": 1768,
+      "lines": "12-18"
+    }
+  ],
+  "derived_original_profile": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+    "path": "client/SkillVisual/Source/luohan-unity.json",
+    "git_blob": "5cd09333f1a11c339cbdef663663a2a679f2d0ee",
+    "sha256": "b0ac4c3b1d793bbc29447684b48870eabf932cd7605e944017c0b1a397f6ccf0",
+    "bytes": 122451,
+    "source_effect": "sfx_sl_skr3003_hit",
+    "socket": "$hit/0",
+    "effect_lifetime_seconds": 1.5,
+    "active_layer_simulation_space": 0,
+    "active_layer_scaling_mode": 1
+  },
+  "current_bug": "LuohanMeshImpact.Advance repeatedly required world Basis.Identity after original once-only attachment reset. A legal current target turn changes inherited world basis and retired the effect.",
+  "change_scope": "Only original humanoid hit0 effect root validation. Local identity and exact parent remain, world basis must be finite orthonormal positive unit rotation. Network/receipt/target identity are unchanged."
+}
