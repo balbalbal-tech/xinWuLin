@@ -39,23 +39,24 @@ public sealed partial class BusinessServer
             foreach(var peer in _peers.Values)peer.ObserveSourceDrain(observation);
         }
     }
-    private static bool SourceMovementSingleWanderProfile(MobileBootstrapOptions options)=>
+    private static bool SourceMovementWanderProfile(MobileBootstrapOptions options)=>
         options.MobileMapId is 25 or 8&&options.Audience==MobileBootstrapAudience.GodotEquipmentCrossMapAdmission&&
-        options.EnableCombatPractice&&options.EnableCombatWander&&!options.EnableCombatDensity&&!options.EnableCombatField&&
-        !options.EnableCombatDensityWander&&!options.EnableCombatFieldWander&&!options.EnableCombatChase&&!options.EnableCombatDensityChase;
+        options.EnableCombatPractice&&options.EnableCombatWander&&options.EnableCombatDensity==options.EnableCombatDensityWander&&
+        options.EnableCombatField==options.EnableCombatFieldWander&&(!options.EnableCombatField||options.EnableCombatDensity)&&
+        !options.EnableCombatChase&&!options.EnableCombatDensityChase;
     private void SendSourceWalkDemo(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice)
     {
         if(_mobileOptions?.EnableSourceMovementBuffer!=true){SendMobile(peer,packet);return;}
         if(!MobileNpcWalkDemoEnabled)throw new InvalidOperationException("source_walk_demo_profile_required");
         SendProvenSourceMovement(peer,packet,notice);
     }
-    private void SendSourceSingleWander(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice,MobileOrdinaryMapEntry entry)
+    private void SendSourceWander(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice,MobileOrdinaryMapEntry entry)
     {
         // A callback proves dispatch, not the autonomous scheduler that queued it.
         // Chase uses the same command queue: keep it immediate even if a future
         // profile broadens admission. Arrival/NEW stop have no matching proof.
-        if(_mobileOptions is not {EnableSourceMovementBuffer:true} options||!SourceMovementSingleWanderProfile(options)||
-            notice.Guid.Uid!=28732||MobileCombatChaseOwns(entry)||notice.SourceDispatch is null)
+        if(_mobileOptions is not {EnableSourceMovementBuffer:true} options||!SourceMovementWanderProfile(options)||
+            !MobileCombatWanderTarget(notice.Guid.Uid)||MobileCombatChaseOwns(entry)||notice.SourceDispatch is null)
         {SendMobile(peer,packet);return;}
         SendProvenSourceMovement(peer,packet,notice);
     }
