@@ -3,11 +3,14 @@ using Jianxia2.Client.Business;
 using Jianxia2.Client.UI;
 using Jianxia2.Shared;
 using System.Text.Json;
+using System.Reflection;
+using Jianxia2.Client.Networking.MobileBootstrap;
 
 namespace Jianxia2.Client.QA;
 
 // QA-only presentation fixture. No network, task mutation, timer override or
-// private-field writes. Run in the existing composed client/resource tree.
+// production state writes. The optional mobile branch only supplies an isolated
+// page/modal shell, then uses the real read-only panel and projector.
 public partial class JournalTextLayoutProbe : Node
 {
     private const string TimeoutNotice = "任务响应超时，请重新打开窗口核对";
@@ -77,10 +80,101 @@ public partial class JournalTextLayoutProbe : Node
         await Frames(); Check(!_ui!.ModalOpen, "source_close_releases_modal");
     }
 
+
+    private async Task CheckMobileJournal()
+    {
+        Check(DisplayServer.GetName() == "headless", "mobile_headless_actual_nodes_only");
+        GetWindow().ContentScaleSize = Vector2I.Zero;
+        GetWindow().Size = new Vector2I(1440, 900); await Frames();
+        Check(GetViewport().GetVisibleRect().Size == new Vector2(1440, 900), "mobile_actual_viewport");
+        // QA shell only: skip login/map assets. No server state or task store is
+        // created. Open/Update below are the production mobile presentation.
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        _ui = new GameUi { WantedEnvelopeProbeOnly = true }; AddChild(_ui);
+        typeof(GameUi).GetProperty("WantedEnvelopeProbeOnly", flags)!.SetValue(_ui, false);
+        typeof(GameUi).GetProperty(nameof(GameUi.Page))!.SetValue(_ui, "adventure");
+        _ui.Theme = Ui.MakeTheme(); Ui.Fill(_ui);
+        var page = new Control { Name = "ProbePage", MouseFilter = Control.MouseFilterEnum.Ignore };
+        var modal = new Control { Name = "ProbeModal", Visible = false, MouseFilter = Control.MouseFilterEnum.Stop };
+        _ui.AddChild(page); Ui.Fill(page); _ui.AddChild(modal); Ui.Fill(modal);
+        typeof(GameUi).GetField("_page", flags)!.SetValue(_ui, page);
+        typeof(GameUi).GetField("_modal", flags)!.SetValue(_ui, modal);
+        int refreshes = 0;
+        var task = new StarterStoryTaskState(261, TaskJournalSource.Name(261)!, "yesou", "yesou",
+            false, true, false, false, false, "", "", [], []);
+        var state = new StarterStoryState(7, 1, 22, 1, 0, 0, 10, 0, 100, 0, 0, [task], [], 0, "fixture", "fixture");
+        var reply = new StarterStoryReply { Enabled = true, Accepted = true, RequestOpcode = StarterStoryOp.StateRequest, State = state };
+        var snapshot = new MobileStarter261Snapshot(MobileStarter261LoadState.Ready, reply, null, "");
+        var known = MobileTaskJournalDisplay.Project(snapshot, 7, 25, true, true);
+        _ui.OpenMobileTaskJournal(() => refreshes++); _ui.UpdateMobileTaskJournal(known); await Frames();
+        var panel = Panel("UnityLegacyQuestListForm");
+        Check(panel.SourcePath.EndsWith("QuestListForm.prefab", StringComparison.Ordinal), "mobile_original_journal_prefab");
+        Check(_ui.MobileTaskJournalOpen && known.Known, "mobile_confirmed_fixture_open");
+        var measurements = new List<object>();
+        void Measure(MobileTaskJournalDisplay view, string phase)
+        {
+            var name = panel.Component<Label>("$questName")!;
+            var status = panel.Component<Label>("$questStatus")!;
+            var description = panel.Component<Label>("$questDesc")!;
+            var refresh = Walk(panel).OfType<Button>().Single(b => b.Name == "MobileTaskJournalRefresh");
+            var scroll = Walk(panel).OfType<SourceScrollRegion>().Single(r => r.Name == "MobileTaskJournalDetailScroll");
+            Check(name.Text == view.Name && status.Text == view.Status &&
+                description.Text == "NEW mobile只读任务记录\n" + view.Detail, phase + "_exact_projected_text");
+            Check(!panel.Object("questReward")!.IsVisibleInTree() && !panel.Object("$rewardTable")!.IsVisibleInTree(),
+                phase + "_reward_heading_and_content_hidden");
+            Check(Rect(name).End.X <= Rect(refresh).Position.X + .5f, phase + "_name_clear_of_refresh");
+            Check(Rect(status).End.Y <= Rect(description).Position.Y + .5f, phase + "_status_clear_of_description");
+            foreach (var label in new[] { name, status, description })
+            {
+                var measured = label.GetThemeFont("font").GetMultilineStringSize(label.Text,
+                    HorizontalAlignment.Left, label.Size.X, label.GetThemeFontSize("font_size"));
+                Check(label.Size.Y + 1 >= measured.Y, phase + "_text_height_" + label.GetParent().Name);
+                measurements.Add(new { phase, node = label.GetParent().Name.ToString(), text = label.Text,
+                    rect = Rect(label).ToString(), allocatedHeight = label.Size.Y, measuredHeight = measured.Y });
+            }
+            var viewport = GetViewport().GetVisibleRect().Grow(.5f);
+            Check(viewport.Encloses(Rect(refresh)) && viewport.Encloses(Rect(scroll)), phase + "_refresh_and_clip_in_viewport");
+            // Do not repair scroll bounds from the fixture. A stale bound must
+            // fail if it makes the actual current text tail unreachable.
+            float originalOffset = scroll.Offset;
+            scroll.SetOffset(scroll.Maximum);
+            Check(Rect(description).End.Y <= Rect(scroll).End.Y + .5f, phase + "_full_detail_tail_reachable");
+            scroll.SetOffset(originalOffset);
+            Check(refresh.Disabled == !view.CanRefresh, phase + "_real_refresh_eligibility");
+            GD.Print("MOBILE_JOURNAL_MEASURE " + phase + " status=" + Rect(status) + " detail=" + Rect(description) +
+                " clip=" + Rect(scroll) + " maximum=" + scroll.Maximum);
+        }
+        Measure(known, "known");
+        Check(refreshes == 0, "mobile_open_does_not_query");
+        var refreshButton = Walk(panel).OfType<Button>().Single(b => b.Name == "MobileTaskJournalRefresh");
+        refreshButton.EmitSignal(Button.SignalName.Pressed);
+        Check(refreshes == 1, "mobile_refresh_only_explicit_read_callback");
+        var unknown = MobileTaskJournalDisplay.Project(snapshot, 7, 8, true, true);
+        _ui.UpdateMobileTaskJournal(unknown); await Frames(); Measure(unknown, "unknown_map8");
+        Check(!unknown.Known && !panel.Component<Label>("$questDesc")!.Text.Contains("记录修订 22"), "mobile_map8_drops_old_receipt");
+        Check(panel.Buttons().All(p => p.Item2.Disabled || p.Item1 is "$closeBtn"), "mobile_unknown_only_close_enabled");
+        _ui.UpdateMobileTaskJournal(known); await Frames(); Measure(known, "known_return");
+        Check(refreshes == 1, "mobile_scope_projection_does_not_query");
+        panel.Component<Button>("$closeBtn")!.EmitSignal(Button.SignalName.Pressed); await Frames();
+        Check(!_ui.MobileTaskJournalOpen && !_ui.ModalOpen, "mobile_original_close_releases_modal");
+        string output = OS.GetEnvironment("JOURNAL_TEXT_OUTPUT");
+        if (output.Length > 0)
+        {
+            Directory.CreateDirectory(output);
+            File.WriteAllText(Path.Combine(output, "mobile-journal-layout.json"), JsonSerializer.Serialize(new
+            { passed = true, display = DisplayServer.GetName(), checks = _checks, measurements,
+                scope = "Actual headless original nodes and production read-only display; synthetic receipt, no RPC, render or pointer claim" },
+                new JsonSerializerOptions { WriteIndented = true }));
+        }
+        _ui.QueueFree(); await Frames(); _ui = null;
+        GD.Print("MOBILE_JOURNAL_LAYOUT_PASS checks=" + _checks.Count); GetTree().Quit(0);
+    }
+
     public override async void _Ready()
     {
         try
         {
+            if (OS.GetEnvironment("MOBILE_JOURNAL_LAYOUT") == "1") { await CheckMobileJournal(); return; }
             GetTree().Root.Size = new(1440, 900); GetTree().Root.ContentScaleSize = new(1440, 900);
             GetTree().Root.ContentScaleMode = Window.ContentScaleModeEnum.CanvasItems;
             _ui = new GameUi { BusinessUiEnabled = true, AdventureUiEnabled = true }; AddChild(_ui); await Frames();

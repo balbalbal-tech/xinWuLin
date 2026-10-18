@@ -20,7 +20,7 @@ public partial class GameUi
         panel.SetLegacyLayerOffset(1500);
         // No ordinary quest binding: all original actions start disabled.
         foreach (var (_, button) in panel.Buttons()) { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; }
-        foreach (string name in new[] { "$recommendQuest", "$rewardTable", "$questRewardGrid?" }) panel.SetVisible(name, false);
+        foreach (string name in new[] { "$recommendQuest", "questReward", "$rewardTable", "$questRewardGrid?" }) panel.SetVisible(name, false);
         panel.SetVisible("$questInfo", true);
         if (panel.Object("$questListTable?") is { } table && panel.GridTemplate(table) is { } group)
         { TextIn(group, "$name", "当前已开放任务"); VisibleIn(group, "$showBtn", false); VisibleIn(group, "$hideBtn", false); }
