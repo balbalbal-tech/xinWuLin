@@ -6,6 +6,7 @@ public partial class BusinessMain
     private void InitializeMobileEquipment()
     {
         _ui.MobileEquipmentToggleRequested += ToggleMobileEquipment;
+        InitializeMobileBagInspection();
         _ui.MobileEquipmentRequested += (state, item) =>
         {
             if (_mobile is not { EnableEquipmentPreview: true } owner ||
@@ -28,9 +29,13 @@ public partial class BusinessMain
     private bool MobileManualLevelUpCanRequest(MobileBootstrapClient owner) =>
         !_mobileExiting && !_leaving && !_logoutPending && ReferenceEquals(owner, _mobile) &&
         owner.CanRequestManualLevelUp;
-    private void RefreshMobileEquipmentPresentation(MobileBootstrapClient owner, MobileEquipmentState state) =>
+    private void RefreshMobileEquipmentPresentation(MobileBootstrapClient owner, MobileEquipmentState state)
+    {
         _ui.ObserveMobileEquipment(state, owner.Presentation.CurrentCash, owner.Presentation,
-            owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost);
+            owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost,
+            MobileBagInspectionAvailable(owner));
+        _ui.ObserveMobileBagInspection(state, owner.CombatPractice.State, owner.EquipmentInspection);
+    }
     private void ProcessMobileEquipment()
     {
         if (!_ui.MobileEquipmentOpen) return;
@@ -62,7 +67,8 @@ public partial class BusinessMain
             if (owner.CanUseCombatMedicine) owner.TryRequestMedicineState();
             ObserveMobileMedicineBag(owner);
             _ui.ShowMobileEquipment(state, owner.Presentation.CurrentCash, owner.Presentation,
-                owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost);
+                owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost,
+                MobileBagInspectionAvailable(owner));
         }
         return true;
     }

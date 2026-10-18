@@ -15,30 +15,34 @@ public partial class GameUi
     private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
     private SourcePrefabView? _mobileEquipmentPanel;
     public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
-    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentFeedback.Reset();_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();CloseMobileMedicineTip();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentFeedback.Reset();_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();ResetMobileBagInspection();CloseMobileMedicineTip();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
     public void ShowMobileEquipment(MobileEquipmentState state,long? cash=null,MobileBootstrapSnapshot? growth=null,
-        bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null)
+        bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null,bool equipmentInspectionEnabled=false)
     {
         if(Page!="adventure"||!state.Active)return;
         _mobileEquipmentFeedback.Reset(); // A newly opened panel never revives an old presentation intent.
+        ResetMobileBagInspection(); _mobileBagInspectionEnabled=equipmentInspectionEnabled;
         _mobileEquipment=state;_mobileEquipmentCash=cash==0?0L:null;
         ObserveMobileGrowth(growth,manualLevelUpEnabled,canRequestManualLevelUp,nextLevelExperienceCost);
         RenderMobileEquipment();
     }
     public void ObserveMobileEquipment(MobileEquipmentState state,long? cash=null,MobileBootstrapSnapshot? growth=null,
-        bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null)
+        bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null,bool equipmentInspectionEnabled=false)
     {
         if(!MobileEquipmentOpen)return;
         if(!ReferenceEquals(state,_mobileEquipment)||!state.Active){ResetMobileEquipment();return;}
         if(_mobileEquipmentFeedback.Observe(state) is {} notice)SetAdventureNotice(notice,prominent:true);
+        bool inspectionChanged=_mobileBagInspectionEnabled!=equipmentInspectionEnabled;
+        _mobileBagInspectionEnabled=equipmentInspectionEnabled;
         long? knownCash=cash==0?0L:null;bool cashChanged=knownCash!=_mobileEquipmentCash;_mobileEquipmentCash=knownCash;
         ObserveMobileGrowth(growth,manualLevelUpEnabled,canRequestManualLevelUp,nextLevelExperienceCost);
-        if(state.Revision!=_mobileEquipmentRevision||cashChanged)RenderMobileEquipment();
+        if(state.Revision!=_mobileEquipmentRevision||cashChanged||inspectionChanged)RenderMobileEquipment();
         else { RefreshMobileGrowth(); RefreshMobileRoleModel(); }
     }
     private void RenderMobileEquipment()
     {
         if(_mobileEquipment is not {Active:true} state)return;
+        CloseMobileBagInspection(); // A rebuilt bag cannot retain numbers from the prior equipment revision.
         long epoch=++_mobileEquipmentEpoch;_mobileEquipmentRevision=state.Revision;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","mobile-equipment",exclusiveTextureLifetime:true);_mobileEquipmentPanel=panel;
         foreach(var (_,b) in panel.Buttons()){b.Disabled=true;b.TooltipText="该入口未接装备预览";}
@@ -55,6 +59,7 @@ public partial class GameUi
         panel.SetText("$pageLbl",state.Busy?"同步中":"装备预览");
         BindMobileGrowth(panel,state,epoch);
         BindMobileRoleModel(panel,state,epoch);
+        BindMobileBagInspection(panel,state,epoch);
         void Bind(Control slot,MobileEquipmentItem item)
         {
             VisibleIn(slot,"$itemObj",true);
