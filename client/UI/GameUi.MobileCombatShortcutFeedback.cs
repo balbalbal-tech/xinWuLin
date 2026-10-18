@@ -27,7 +27,7 @@ public partial class GameUi
         var action = MobileCombatShortcutAction.Resolve(_mobileCombatShortcuts, slot, _mobileCombatCastable, control.TooltipText);
         if (!action.Handled) return false;
         if (action.RequestCast) MobileCombatCastRequested?.Invoke(action.Skill);
-        else SetMobileBootstrapNotice(action.Message); // Once per accepted click/key; never called by Observe.
+        else SetAdventureNotice(action.Message, prominent: true); // One foreground notice per accepted click/key; routine status cannot erase it.
         return true;
     }
 }
