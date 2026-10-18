@@ -16,6 +16,9 @@ public partial class ActorView
             throw new InvalidDataException("retaliation_original_actor_unavailable");
         if (!attacker && !TrainingAssets.IsExactLoadedAvatar(_model))
             throw new InvalidDataException("retaliation_original_hero_unbound");
+        // Original HealthComponent.OnNetDamage does not interrupt spell animation.
+        // This NEW positive-damage feedback must not retire a still-owned Chant.
+        if (!attacker && SourceSkillHoldsAnimation) return;
         string clip = attacker ? "attack" : "hurt";
         string actual = TrainingClip(clip);
         double duration = TrainingClipLength(clip); // actual imported length, never a guessed timer

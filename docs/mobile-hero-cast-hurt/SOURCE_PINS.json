@@ -1,0 +1,70 @@
+{
+  "original": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "git_blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "bytes": 162975,
+      "scope": "HandleUnitStrike 1202-1279 -> OnNetDamage"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellExhibitionMgr.cs",
+      "git_blob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d",
+      "bytes": 17319,
+      "scope": "SpellStop 118-175; ShowAll 177-232; PlayAnim 260-356"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "HealthComponent.cs",
+      "git_blob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+      "bytes": 7940,
+      "scope": "OnNetDamage 73-218 has no animation transition; Die 220-231"
+    }
+  ],
+  "current_base": "/workspace/shared/jianxia-resume-20261017/integration/mobile-female-option-drag",
+  "current": [
+    {
+      "path": "client/World/ActorView.MobileCombatRetaliation.cs",
+      "sha256": "2ec8856a1baaef2b6fee2e485c311dc40f5dca1ee567d915fd8c8119ad5637bc"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha256": "b487966cc3f36dae12b69fb2cf78f10411bc9357a00935844e7c71954d9ebaa1"
+    },
+    {
+      "path": "client/World/ActorView.EquippedLocomotion.cs",
+      "sha256": "560e0c2407c8b6d66f4ba071df855fe76af84a1ea01d700d985021b97257252e"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "sha256": "e93f989a3df2309d59d952378a9165d547c7525937e1e98bb27baf8962d4778c"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceAnimation.cs",
+      "sha256": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceData.cs",
+      "sha256": "b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d"
+    },
+    {
+      "path": "client/Business/AdventureView.MobileCombatVisual.cs",
+      "sha256": "d76817167feff6915503c1f052abe04664fa06e88a4f025171488bd34a752c3c"
+    },
+    {
+      "path": "client/Business/AdventureView.MobileLuohanStop.cs",
+      "sha256": "883b07dcbe4fc68874f08d714dabfa145b957e899f88e5546a664a8dad9ad3ce"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileRetaliation.cs",
+      "sha256": "b266adb6eaf10e4b666ba0da3251fa9973d734b1977b214d132defb19292591c"
+    }
+  ]
+}
