@@ -9,7 +9,11 @@ public sealed partial class BusinessServer
     // exact-known same-instance set, not a recovered GS AOI/death broadcast.
     private void PublishMobileRemotePlayerLife(Peer sourcePeer,bool dead,ObjGuid killer=default,string killerName="")
     {
-        if(!MobileCombatRemoteLifeEnabled)return;
+        // Actual Player life changes require a compatible known-object refresh even
+        // when the optional171/172 extension is globally disabled. Authentication
+        // keeps CombatRemoteLifeAccepted false in that case, so the83/82 branch
+        // below remains the sole observer publication route.
+        if(!MobileCombatReviveEnabled)return;
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_remote_life_gate_required");
         try
         {

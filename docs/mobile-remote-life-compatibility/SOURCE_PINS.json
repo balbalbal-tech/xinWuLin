@@ -1,0 +1,51 @@
+{
+  "originalMobile": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "path": "GameSessionHandler.cs",
+    "gitBlob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+    "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+    "ranges": [
+      [
+        964,
+        978
+      ],
+      [
+        1090,
+        1181
+      ]
+    ]
+  },
+  "currentBase": "/workspace/shared/jianxia-resume-20261017/integration/mobile-remote-combat-live",
+  "currentRelevant": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileRemotePlayerLife.cs",
+      "sha256": "3397e84993a185588f9463973547261b367e45dc58354d12d7d4c833fd807ec1"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobilePlayerDeath.cs",
+      "sha256": "f665feadd5dc344bb1b6358a0991a4ba294ee1d57464368587f3e4c972e83858"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileTwoPlayers.cs",
+      "sha256": "a234c149a8b7ca6e0bc3a9c52caf132ef6be4d932564388639b7d2cd3b4934a7"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "107320cc804e722b811e9241ca7c66813e27675111804b56025c9002dbd806ca"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.RemotePlayerLife.cs",
+      "sha256": "7b61f0a9ab420d0e5a23e73ff0a5e7d9aa8e37132e9f7d4797bbef4b841e6abb"
+    },
+    {
+      "path": "server/GS/WalkStep/Recovered_SourceHpPercent.cs",
+      "sha256": "3901535b5c4b072500e09e7591f51719725bf68cb41e465fbc23763dad5ae146"
+    },
+    {
+      "path": "tests/MobilePlayerRemoteLife/Program.cs",
+      "sha256": "710026479148776f451f4ac1959cd81450cd6ea5cabff32b3a892229f83173f5"
+    }
+  ],
+  "limits": "Current NEW life bridge and legacy refresh; no claim of original GS Player death/AOI producer recovery"
+}
