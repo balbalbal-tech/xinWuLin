@@ -17,6 +17,7 @@ internal sealed partial class BusinessStore
         if(MobileWeaponSupplyEnabled&&State.NextCharacterId>=Jianxia2.Shared.MobileWeaponSupplyCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_weapon_supply_character_domain");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
         uint id = next.NextCharacterId, nextId = checked(id + 1);
+        if(MobileFemaleEquipmentEnabled&&id>=Jianxia2.Shared.MobileFemaleEquipmentCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_female_equipment_character_domain");
         var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.ProvenanceFor(gender), []);
         var actor = new LearningActor { Id = id, Generation = 1, Level = AdventureInitialPolicy.InitialLevel, Potential = 0,
             Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
@@ -28,6 +29,7 @@ internal sealed partial class BusinessStore
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
+        if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
         if(_freshMobileNavigation?.Map is { } freshMap && (MobileFemaleProfileEnabled || freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
         {
             var map=_freshMobileNavigation.Map;var oldMetric=MobileRuntimePolicy.Metric(player.Position);
@@ -64,6 +66,7 @@ internal sealed partial class BusinessStore
         State.AdventurePlayers.Add(id, player); State.AdventureCreations.Add(key, receipt); State.NextCharacterId = nextId;
         if(next.MobileMetricRecords.TryGetValue(id,out var metric))State.MobileMetricRecords.Add(id,metric);
         if(next.MobileEquipmentPreviews.TryGetValue(id,out var preview))State.MobileEquipmentPreviews.Add(id,preview);
+        if(next.MobileFemaleEquipments?.TryGetValue(id,out var femaleEquipment)==true)State.MobileFemaleEquipments!.Add(id,femaleEquipment);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

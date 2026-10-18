@@ -12,13 +12,13 @@ public partial class BusinessMain
         New_OrdinaryObject Entry, object Creation);
     private MobileNpcSelection? _mobileNpcPressed, _mobileNpcReleased;
     private Vector2 _mobileNpcReleasePosition;
-    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && (_mobileNpcDialogueEnabled || _mobileStarter261Enabled) &&
+    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && (_mobileNpcDialogueEnabled || _mobileStarter261Enabled || _mobileFemaleEquipmentEnabled) &&
         !_mobileExiting && !_leaving && !_logoutPending && !_ui.ModalOpen && _ui.Page == "adventure" &&
-        _mobile is { Phase: MobileBootstrapPhase.InMap } owner && (owner.EnableNpcDialogue || owner.CanUseStarter261) && _adventure.HeroReady;
+        _mobile is { Phase: MobileBootstrapPhase.InMap } owner && (owner.EnableNpcDialogue || owner.CanUseStarter261 || owner.CanUseFemaleEquipment) && _adventure.HeroReady;
 
     private static bool MobileNpcTargetSupported(MobileBootstrapClient owner, New_OrdinaryObject target) =>
         target.Guid == ObjGuid.Create(24860, 10) && owner.EnableNpcDialogue ||
-        target.Guid == ObjGuid.Create(24849, 10) && owner.CanUseStarter261;
+        target.Guid == ObjGuid.Create(24849, 10) && (owner.CanUseStarter261 || owner.CanUseFemaleEquipment);
 
     private bool MobileNpcSelectionCurrent(MobileNpcSelection value) => MobileNpcInputReady &&
         MobileNpcTargetSupported(value.Owner, value.Entry) &&
@@ -43,6 +43,8 @@ public partial class BusinessMain
     {
         if (MobileCombatTargetInput(e)) return true;
         if (MobileRemotePlayerInput(e)) { ClearMobileCombatTarget(); return true; }
+        if(_ui.MobileFemaleEquipmentOpen && e is InputEventKey { Pressed:true,Echo:false,Keycode:Key.Escape })
+        { CancelMobileNpcInput();CloseMobileFemaleEquipment();GetViewport().SetInputAsHandled();return true;}
         if (_ui.MobileStarter261Open && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         { CancelMobileNpcInput(); CloseMobileStarter261(); GetViewport().SetInputAsHandled(); return true; }
         // NEW test-profile protection: an open NPC form owns Escape locally.

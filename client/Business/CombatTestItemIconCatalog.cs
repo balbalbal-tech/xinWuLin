@@ -34,6 +34,9 @@ internal static class CombatTestItemIconCatalog
         new(0,7,1,"柳叶双刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10002,"UI_Item:wea_ddao_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",2,612,120,120,0,0,0,0),
         new(0,9,75,"判官笔",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30591,"UI_Item:wea_bru_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",246,485,116,120,0,0,4,0),
         new(0,5,29,"水火棍",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30649,"UI_Item_1:wea_sta_003a0","res://assets/ui/source/UI_Item_1_48766e6738.png",1425,354,110,116,7,1,3,3),
+        new(0,10,64,"玉韵琴",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30641,"UI_Item_1:wea_qin_003a0","res://assets/ui/source/UI_Item_1_48766e6738.png",541,844,120,108,0,0,0,12),
+        new(0,12,10013,"短笛",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30617,"UI_Item:Wea_di_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1629,226,98,88,14,20,8,12),
+        new(0,13,1,"白羽",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10004,"UI_Item_1:Wea_lingzhi_001a0","res://assets/ui/source/UI_Item_1_48766e6738.png",246,734,118,120,1,0,1,0),
         new(0,6,97,"铁枪",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10006,"UI_Item_1:wea_qan_001a0","res://assets/ui/source/UI_Item_1_48766e6738.png",766,1182,112,108,8,12,0,0),
         new(0,3,53,"戒刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10001,"UI_Item:wea_bla_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1523,2,104,112,9,4,7,4),
         new(0,8,86,"锡杖",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30597,"UI_Item:wea_can_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",364,363,118,118,0,0,2,2),
@@ -41,7 +44,7 @@ internal static class CombatTestItemIconCatalog
     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
     {
-        int iconId=itemTypeId switch{1001=>10001,1002=>10002,1005=>10005,1007=>10007,1013=>30663,1015=>30672,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
+        int iconId=itemTypeId switch{1012=>30641,1014=>30617,1004=>10004,1001=>10001,1002=>10002,1005=>10005,1007=>10007,1013=>30663,1015=>30672,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
         return Items.SingleOrDefault(x=>x.IconId==iconId);
     }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)

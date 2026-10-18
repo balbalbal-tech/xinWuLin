@@ -9,7 +9,7 @@ public partial class BusinessMain
         InitializeMobileBagInspection();
         _ui.MobileEquipmentRequested += (state, item) =>
         {
-            if (_mobile is not { EnableEquipmentPreview: true } owner ||
+            if (_mobile is not { EquipmentInventoryEnabled: true } owner ||
                 !ReferenceEquals(state, owner.EquipmentState) || !_ui.MobileEquipmentOpen) return;
             bool queued = owner.RequestEquipment(state, item);
             _ui.ObserveMobileEquipmentDispatch(state, item, queued);
@@ -39,14 +39,14 @@ public partial class BusinessMain
     private void ProcessMobileEquipment()
     {
         if (!_ui.MobileEquipmentOpen) return;
-        if (_mobile is not { EnableEquipmentPreview: true, Phase: MobileBootstrapPhase.InMap, EquipmentState: { Active: true } state } owner ||
+        if (_mobile is not { EquipmentInventoryEnabled: true, Phase: MobileBootstrapPhase.InMap, EquipmentState: { Active: true } state } owner ||
             _mobileExiting || _leaving || _logoutPending)
         { _ui.ResetMobileEquipment(); return; }
         RefreshMobileEquipmentPresentation(owner, state);
     }
     private bool MobileEquipmentInput(InputEvent input)
     {
-        if (_mobile is not { EnableEquipmentPreview: true } ||
+        if (_mobile is not { EquipmentInventoryEnabled: true } ||
             input is not InputEventKey { Pressed: true, Echo: false } key || _ui.TextFocused) return false;
         if (key.Keycode == Key.Escape && _ui.MobileEquipmentOpen)
         { _ui.ResetMobileEquipment(); GetViewport().SetInputAsHandled(); return true; }
@@ -59,7 +59,7 @@ public partial class BusinessMain
         // Keyboard and the original HUD bag icon use this same current-owner admission.
         if (_ui.TextFocused || _ui.ModalOpen && !_ui.MobileEquipmentOpen ||
             _mobileExiting || _leaving || _logoutPending ||
-            _mobile is not { EnableEquipmentPreview: true, Phase: MobileBootstrapPhase.InMap,
+            _mobile is not { EquipmentInventoryEnabled: true, Phase: MobileBootstrapPhase.InMap,
                 EquipmentState: { Active: true } state } owner || !owner.Connection.Connected) return false;
         if (_ui.MobileEquipmentOpen) _ui.ResetMobileEquipment();
         else

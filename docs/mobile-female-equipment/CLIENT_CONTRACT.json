@@ -1,0 +1,37 @@
+{
+  "runtime": "new-mobile-female-equipment-map25-v1",
+  "sharedDtoPath": "shared/MobileFemaleEquipmentProtocol.cs",
+  "sharedDtoSha256": "4ae80542f50f0238b3aff9f516bbfdd5168c1a09ea129a03297d7ec49085beb2",
+  "sharedProtocolSha256": "9fd10e102db25ba1bd341ebe5d12ab272a35397fb47a506df914465759295de0",
+  "opcodes": {
+    "stateRequest": 2940,
+    "open": 2941,
+    "claim": 2942,
+    "state": 2943,
+    "reply": 2944
+  },
+  "supplier": {
+    "uid": 24849,
+    "prototype": 1116,
+    "model": 4075,
+    "policy": "NEW exact-known/current creation/idle/2m; original source NPC"
+  },
+  "inventory": {
+    "slots": 64,
+    "types": [
+      1012,
+      1014,
+      1004
+    ],
+    "sourceInstance": "actual claim order 1..3; generation1",
+    "wireIdentity": "0x60000000 | (ordinal<<24) | characterId",
+    "equipmentSlot": 10,
+    "noMaleInitialItems": true
+  },
+  "presentationDependency": {
+    "manifestPath": "mobile-female-weapons-ui/FILES.json",
+    "sha256": "88d0b50935a5682de27d47d2e14be227e4f54dffd211816c5d8c94f976356281",
+    "resources": "15 original files in that candidate LOCAL_PREREQUISITES; original UI/scene resources remain project dependencies"
+  },
+  "legacyProfileTestAdaptation": "Only allow the new explicit child constructor argument in the first-profile negative reflection loop; do not overwrite the accepted first-profile test evidence."
+}

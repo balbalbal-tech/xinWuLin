@@ -19,6 +19,7 @@ internal static class MobileMedicineInventoryPolicy
         MobileIronSpearPolicy.ValidateWireIdentifiers(state);
     }
     internal static bool GuidAvailable(OnlineState state,uint wire)=>
+        MobileFemaleEquipmentPolicy.GuidAvailable(state,wire)&&
         state.MobileMetricRecords.Values.All(m=>m.Medicine?.Grant.WireGuid!=wire&&m.HpMedicine?.Grant.WireGuid!=wire)&&
         state.MobileEquipmentPreviews.Values.All(p=>p.Items.All(i=>i.Guid!=wire&&i.SerialNumber!=wire))&&
         MobileIronSpearPolicy.SpearGuidAvailable(state,wire)&&MobileWeaponSupplyPolicy.GuidAvailable(state,wire);

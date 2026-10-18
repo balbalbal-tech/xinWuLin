@@ -29,7 +29,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission, GodotFemaleMap25Admission }
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission, GodotFemaleMap25Admission, GodotFemaleEquipmentMap25Admission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false,bool EnableMultiCornerPath=false);
 
@@ -66,7 +66,7 @@ public sealed partial class BusinessServer
     private bool MobileNpcWalkDemoEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission;
     private bool MobileOrdinaryCreatureRepeatedEnabled => MobileTwoPlayersEnabled||MobileNpcWalkDemoEnabled||MobileCrossMapEnabled||_mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission;
     private bool MobileRepeatedEnabled => MobileFemaleProfileEnabled || MobileOrdinaryCreatureRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission;
-    private bool MobileOrdinaryCreatureEnabled => MobileOrdinaryCreatureRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
+    private bool MobileOrdinaryCreatureEnabled => MobileFemaleEquipmentEnabled || MobileOrdinaryCreatureRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
     private bool MobileMovementEnabled => MobileRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission;
     private New_CanonicalCreatureState? _mobileOrdinaryCreature;
     private object? _mobileOrdinaryRegionOwner;
@@ -85,7 +85,7 @@ public sealed partial class BusinessServer
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileFemaleProfileEnabled?MobileBootstrapLaunch.FemaleProfile:MobileEquipmentPreviewEnabled?(MobileCrossMapEnabled?MobileBootstrapLaunch.EquipmentCrossMapProfile:MobileEquipmentPreviewPolicy.Profile):MobileTwoPlayerCrossMapEnabled?MobileBootstrapLaunch.TwoPlayerCrossMapProfile:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileFemaleEquipmentEnabled?MobileBootstrapLaunch.FemaleEquipmentProfile:MobileFemaleProfileEnabled?MobileBootstrapLaunch.FemaleProfile:MobileEquipmentPreviewEnabled?(MobileCrossMapEnabled?MobileBootstrapLaunch.EquipmentCrossMapProfile:MobileEquipmentPreviewPolicy.Profile):MobileTwoPlayerCrossMapEnabled?MobileBootstrapLaunch.TwoPlayerCrossMapProfile:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
@@ -209,9 +209,9 @@ public sealed partial class BusinessServer
         if(!cross&&map.MobileMapId==25 && mobile.MobileNavigationPath is not null)throw new InvalidDataException("mobile_map25_navigation_override_forbidden");
         if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
             throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
-        if(mobile.Audience is not (MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission))
+        if(mobile.Audience is not (MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
-        if(mobile.Audience is MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.Audience is MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
@@ -249,6 +249,12 @@ public sealed partial class BusinessServer
             InitializeMobileTypedRegions(mapsPackage);
             ActivateMobilePortalMap(options.MobileMapId);
         }
+        else if(MobileFemaleEquipmentEnabled)
+        {
+            _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(1,ordinaryNpcCapacity:1);
+            _mobileRegistry=RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool.CreateRegistry(_mobileMetricNavigation!,rootCapacity:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
+            InitializeMobileTypedRegions(mapsPackage);
+        }
         else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=RequireMobileQueuedSuffixRegistry(new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));}
         else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
         // Static fixture remains first. The opt-in idle player is appended only
@@ -257,13 +263,19 @@ public sealed partial class BusinessServer
             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
         if(MobileOrdinaryCreatureEnabled && (MobileMap.AllowsOrdinaryCreature||MobileCrossMapEnabled))
         {
-            Console.WriteLine(MobileCombatPracticeEnabled ? "NEW bounded mobile practice GS35: explicit level2 lesson, independent Gas10, source-formula damage against actual map8 humanoid28732; preview equipment remains appearance-only." : MobileEquipmentPreviewEnabled&&MobileCrossMapEnabled ? "NEW equipment crossmap preview v1: six persistent appearance-only items; two players/map25+8; no combat." : MobileEquipmentPreviewEnabled ? "NEW equipment preview v1: six persistent appearance-only items; two players/map25, no combat attributes or original equip-level policy." : MobileTwoPlayerCrossMapEnabled ? "NEW two-player crossmap25/8: per-map authority, total two accounts, serial durable portal transitions." : MobileTwoPlayersEnabled ? "NEW two-player repeated v1: two distinct accounts, map25, independent real Player roots and leases, remote Player82/83/47/48/49; no combat or cross-map." : MobileCrossMapEnabled ? "NEW cross-map ordinary NPCs: two configured map25 instances and one map8 instance; private per-NPC runtime pools, per-map sampler; no combat or original GS identity claim." : MobileNpcWalkDemoEnabled
+            Console.WriteLine(MobileFemaleEquipmentEnabled ? "NEW female equipment map25: one true female Hero with repeated movement, actual canonical elder24849 and independent three-item once inventory; no combat or old six-item preview." : MobileCombatPracticeEnabled ? "NEW bounded mobile practice GS35: explicit level2 lesson, independent Gas10, source-formula damage against actual map8 humanoid28732; preview equipment remains appearance-only." : MobileEquipmentPreviewEnabled&&MobileCrossMapEnabled ? "NEW equipment crossmap preview v1: six persistent appearance-only items; two players/map25+8; no combat." : MobileEquipmentPreviewEnabled ? "NEW equipment preview v1: six persistent appearance-only items; two players/map25, no combat attributes or original equip-level policy." : MobileTwoPlayerCrossMapEnabled ? "NEW two-player crossmap25/8: per-map authority, total two accounts, serial durable portal transitions." : MobileTwoPlayersEnabled ? "NEW two-player repeated v1: two distinct accounts, map25, independent real Player roots and leases, remote Player82/83/47/48/49; no combat or cross-map." : MobileCrossMapEnabled ? "NEW cross-map ordinary NPCs: two configured map25 instances and one map8 instance; private per-NPC runtime pools, per-map sampler; no combat or original GS identity claim." : MobileNpcWalkDemoEnabled
                 ? $"NEW NPC walk-demo: actual nav/FIFO one westward metre; metric4/18 policy, fixed HP, no native occupancy or native speed conversion; map25 only. Stop scenario: {(options.NpcStopAfterSteps==2 ? "queue command1 after two committed movement callbacks" : "disabled, complete route")}."
                 : MobileOrdinaryCreatureRepeatedEnabled
                 ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
                 : "NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
             var template=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.TemplateFile));
-            if(MobileCrossMapEnabled)
+            if(MobileFemaleEquipmentEnabled)
+            {
+                var entry=MobileOrdinaryMapEntry.CreateProjected(template,InstGuid.Create(1,25,1),_time,48,_mobileRegistry!,_mobileTypedMembers[25].World);
+                try{_mobileOrdinaryMaps=new([entry]);}catch{entry.Dispose();throw;}
+                _mobileOrdinaryCreature=entry.Creature;_mobileOrdinaryRegionOwner=entry.RegionOwner;subject=_mobileOrdinarySubject=entry.Subject;
+            }
+            else if(MobileCrossMapEnabled)
             {
                 var entries=new List<MobileOrdinaryMapEntry>();
                 try
@@ -426,7 +438,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false,bool basicAttack=false,bool remoteCombatPreview=false,bool luohanStop=false)=>(luohanStop&&op==197)||(remoteCombatPreview&&op is (193 or 194 or 195 or 176 or 197))||((fuhuTiming||luohanTiming||jiayeTiming||basicAttack)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false,bool basicAttack=false,bool remoteCombatPreview=false,bool luohanStop=false,bool femaleEquipment=false)=>(femaleEquipment&&op is(102 or 2943 or 2944))||(luohanStop&&op==197)||(remoteCombatPreview&&op is (193 or 194 or 195 or 176 or 197))||((fuhuTiming||luohanTiming||jiayeTiming||basicAttack)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
@@ -440,6 +452,8 @@ public sealed partial class BusinessServer
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild)
         {if(MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
+        if(MobileFemaleEquipmentOpcode(packet.Opcode))
+        {if(MobileFemaleEquipmentEnabled&&peer.FemaleEquipmentAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileIronSpearOpcode(packet.Opcode))
         {if(MobileIronSpearEnabled&&peer.IronSpearAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileMedicineOpcode(packet.Opcode))
@@ -461,6 +475,7 @@ public sealed partial class BusinessServer
             peer.Close(MobileCloseReason.ProtocolInvalid);
             return true;
         }
+        if(MobileFemaleEquipmentEnabled && packet.Opcode is 98 or 100)return HandleMobileFemaleEquipmentExchange(peer,packet);
         if(MobileEquipmentPreviewEnabled && packet.Opcode is 98 or 100)return HandleMobileEquipmentPreview(peer,packet);
         if(packet.Opcode==3)
         {
@@ -547,7 +562,7 @@ public sealed partial class BusinessServer
     {
         rejection=MobileSelectionAdmission.Unsupported;
         if(!peer.MobileBootstrap)return true;
-        if(MobileFemaleProfileEnabled && (!peer.FemaleProfileAccepted||!MobileFemaleProfilePolicy.Eligible(_store.State,id)))return false;
+        if(MobileFemaleProfileEnabled && (!peer.FemaleProfileAccepted||MobileFemaleEquipmentEnabled&&!peer.FemaleEquipmentAccepted||!MobileFemaleProfilePolicy.Eligible(_store.State,id)))return false;
         if(MobileEquipmentPreviewEnabled!=_store.State.MobileEquipmentPreviews.ContainsKey(id))return false;
         if(MobileMetricEnabled)
         {
@@ -602,7 +617,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true,true)||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted,peer.CombatFieldAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled||MobileFemaleEquipmentEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true,true)||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted,peer.CombatFieldAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
         if(MobileRuntimeEnabled)
         {
             var registry=registryForScope??throw new InvalidOperationException("mobile_registry_missing");
@@ -671,6 +686,7 @@ public sealed partial class BusinessServer
         RetireMobilePractice(peer);
         RetireMobileMedicine(peer);
         RetireMobileIronSpear(peer);
+        RetireMobileFemaleEquipment(peer);
         if(peer.MobileWorld is not{} scope)return;
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
         finally
@@ -710,6 +726,12 @@ public sealed partial class BusinessServer
             body.Player.VisibleEquipment=MobileIronSpearPolicy.Equipped(_store.State,scope.Character);
             body.Hero.Inventory.Equipment=MobileIronSpearPolicy.Equipped(_store.State,scope.Character);
             body.Hero.Inventory.Bag=MobileIronSpearPolicy.Bag(_store.State,scope.Character);
+        }
+        if(MobileFemaleEquipmentEnabled)
+        {
+            body.Player.VisibleEquipment=MobileFemaleEquipmentPolicy.Equipped(_store.State,scope.Character);
+            body.Hero.Inventory.Equipment=MobileFemaleEquipmentPolicy.Equipped(_store.State,scope.Character);
+            body.Hero.Inventory.Bag=MobileFemaleEquipmentPolicy.Bag(_store.State,scope.Character);
         }
         return body;
     }

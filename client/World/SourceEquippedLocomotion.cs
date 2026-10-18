@@ -6,7 +6,7 @@ internal static class SourceEquippedLocomotion
 {
     internal readonly record struct Selection(int Index, string SourceClip, string FallbackAlias, string Diagnostic);
     internal static int ThirdClass(uint unityItem) => unityItem switch
-    { 0 => 0, 1001 or 2171 => 4, 2249 => 3, 1010 or 2177 => 9, 1006 => 7, 1008 => 5, 1009 => 6, 1011 => 10, 1002 => 8, 1005 => 1, 1007 => 2, 1013 => 12, 1015 => 15, _ => -1 };
+    { 0 => 0, 1001 or 2171 => 4, 2249 => 3, 1010 or 2177 => 9, 1006 => 7, 1008 => 5, 1009 => 6, 1011 => 10, 1002 => 8, 1005 => 1, 1007 => 2, 1013 => 12, 1015 => 15, 1012 => 11, 1014 => 13, 1004 => 14, _ => -1 };
     internal static int Body(string model) => model switch
     {
         "res://assets/characters/player_unity_1011.gltf" => 1,
@@ -19,6 +19,19 @@ internal static class SourceEquippedLocomotion
         int index = body * 10000 + thirdClass * 100 + state;
         string fallback = running ? "locomotion_run" : "locomotion_idle";
         string suffix = body == 1 ? "m1" : "w1";
+        // Exact Body2 auto_basic_actions rows. In particular flute Run3 uses
+        // b_walk_w1 and spirit-branch Walk2 uses d_move_w1: no filename inference.
+        if (body == 2 && thirdClass is 11 or 13 or 14)
+        {
+            string clip = (thirdClass, state) switch
+            {
+                (11, 0) => "qin_stand2_w1", (11, 2 or 3) => "qin_walk_w1",
+                (13, 0) => "d_stand2_w1", (13, 2) => "d_walk_w1", (13, 3) => "b_walk_w1",
+                (14, 0) => "b_stand2_w1", (14, 2) => "d_move_w1", (14, 3) => "d_walk_w1",
+                _ => throw new InvalidOperationException("female_weapon_action_contract")
+            };
+            return new(index, clip, fallback, $"source_basic_action:{index}:{clip}");
+        }
         if (running && walking)
         {
             // Exact auto_basic_actions: admitted male classes and female empty-hand20002.

@@ -1,0 +1,471 @@
+{
+  "originalCode": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "playerController": "918..932: hand1 left, hand2 right, hand3 independent both",
+    "animationComponent": "EnterState body*10000+thirdClass*100+action; states0/2/3"
+  },
+  "originalResources": {
+    "repository": "balbalbal-tech/jianxia2",
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "tableEvidence": "same fixed source rows retained in tableRows; decoded audit SHA below"
+  },
+  "tableRows": [
+    {
+      "itemTypeId": 1014,
+      "item3rdClass": 13,
+      "gs": {
+        "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+        "line": 986,
+        "name": "短笛 ",
+        "catalog": [
+          0,
+          12,
+          10013
+        ],
+        "level": "1",
+        "sex": "",
+        "size": "",
+        "sectRestrictionText": "翠烟灵女弟子配用",
+        "physicalPair": "15;27",
+        "magicPair": "7;13"
+      },
+      "handType": 2,
+      "itemAttach": 11,
+      "model": {
+        "Id": 4217,
+        "strFile": "wea_flute_2",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "maleRows": [
+        {
+          "index": 11300,
+          "bodyType": 1,
+          "weaponTyps": 13,
+          "actionType": 0,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11302,
+          "bodyType": 1,
+          "weaponTyps": 13,
+          "actionType": 2,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11303,
+          "bodyType": 1,
+          "weaponTyps": 13,
+          "actionType": 3,
+          "name": null,
+          "onMountName": null
+        }
+      ],
+      "body2Rows": [
+        {
+          "index": 21300,
+          "bodyType": 2,
+          "weaponTyps": 13,
+          "actionType": 0,
+          "name": "d_stand2_w1",
+          "onMountName": "ys_stand1_w1"
+        },
+        {
+          "index": 21302,
+          "bodyType": 2,
+          "weaponTyps": 13,
+          "actionType": 2,
+          "name": "d_walk_w1",
+          "onMountName": "ys_walk_w1"
+        },
+        {
+          "index": 21303,
+          "bodyType": 2,
+          "weaponTyps": 13,
+          "actionType": 3,
+          "name": "b_walk_w1",
+          "onMountName": "ys_walk_w1"
+        }
+      ]
+    },
+    {
+      "itemTypeId": 1012,
+      "item3rdClass": 11,
+      "gs": {
+        "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+        "line": 112,
+        "name": "玉韵琴",
+        "catalog": [
+          0,
+          10,
+          64
+        ],
+        "level": "1",
+        "sex": "",
+        "size": "",
+        "sectRestrictionText": "峨嵋俗家弟子配用",
+        "physicalPair": "13;27",
+        "magicPair": "17;33"
+      },
+      "handType": 1,
+      "itemAttach": 11,
+      "model": {
+        "Id": 4233,
+        "strFile": "wea_piano_3",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "maleRows": [
+        {
+          "index": 11100,
+          "bodyType": 1,
+          "weaponTyps": 11,
+          "actionType": 0,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11102,
+          "bodyType": 1,
+          "weaponTyps": 11,
+          "actionType": 2,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11103,
+          "bodyType": 1,
+          "weaponTyps": 11,
+          "actionType": 3,
+          "name": null,
+          "onMountName": null
+        }
+      ],
+      "body2Rows": [
+        {
+          "index": 21100,
+          "bodyType": 2,
+          "weaponTyps": 11,
+          "actionType": 0,
+          "name": "qin_stand2_w1",
+          "onMountName": "ys_stand1_w1"
+        },
+        {
+          "index": 21102,
+          "bodyType": 2,
+          "weaponTyps": 11,
+          "actionType": 2,
+          "name": "qin_walk_w1",
+          "onMountName": "ys_walk_w1"
+        },
+        {
+          "index": 21103,
+          "bodyType": 2,
+          "weaponTyps": 11,
+          "actionType": 3,
+          "name": "qin_walk_w1",
+          "onMountName": "ys_walk_w1"
+        }
+      ]
+    },
+    {
+      "itemTypeId": 1004,
+      "item3rdClass": 14,
+      "gs": {
+        "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+        "line": 224,
+        "name": "白羽",
+        "catalog": [
+          0,
+          13,
+          1
+        ],
+        "level": "1",
+        "sex": "",
+        "size": "",
+        "sectRestrictionText": "翠烟舞仙弟子配用",
+        "physicalPair": "18;33",
+        "magicPair": "13;27"
+      },
+      "handType": 2,
+      "itemAttach": 11,
+      "model": {
+        "Id": 3012,
+        "strFile": "wea_shan_2",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "maleRows": [
+        {
+          "index": 11400,
+          "bodyType": 1,
+          "weaponTyps": 14,
+          "actionType": 0,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11402,
+          "bodyType": 1,
+          "weaponTyps": 14,
+          "actionType": 2,
+          "name": null,
+          "onMountName": null
+        },
+        {
+          "index": 11403,
+          "bodyType": 1,
+          "weaponTyps": 14,
+          "actionType": 3,
+          "name": null,
+          "onMountName": null
+        }
+      ],
+      "body2Rows": [
+        {
+          "index": 21400,
+          "bodyType": 2,
+          "weaponTyps": 14,
+          "actionType": 0,
+          "name": "b_stand2_w1",
+          "onMountName": "ys_stand1_w1"
+        },
+        {
+          "index": 21402,
+          "bodyType": 2,
+          "weaponTyps": 14,
+          "actionType": 2,
+          "name": "d_move_w1",
+          "onMountName": "ys_walk_w1"
+        },
+        {
+          "index": 21403,
+          "bodyType": 2,
+          "weaponTyps": 14,
+          "actionType": 3,
+          "name": "d_walk_w1",
+          "onMountName": "ys_walk_w1"
+        }
+      ]
+    }
+  ],
+  "curves": [
+    {
+      "path": "female-body2-resource-audit/source/b_stand2_w1.anim",
+      "gitBlob": "894bbbb4887a356292d01334006ab9081dc87af7",
+      "sha256": "4743102112ac9a685d6a20f1cdd04e12e131ffc1f0f3b0e34f33e75c71afc60e",
+      "bytes": 222749,
+      "name": "b_stand2_w1",
+      "tracks": 123,
+      "targetCount": 41,
+      "keys": 466,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 2.6000001,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/b_walk_w1.anim",
+      "gitBlob": "bc51475e78dcba7f3bace1830b2edc376ba34859",
+      "sha256": "559af5951b2c5d2fb1b238402a7269a8ab70a8c3c4e6eb9aad94c55311d36189",
+      "bytes": 267425,
+      "name": "b_walk_w1",
+      "tracks": 123,
+      "targetCount": 41,
+      "keys": 544,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 0.6333334,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/d_move_w1.anim",
+      "gitBlob": "09d2a436f85f48d5db6d49e757ba680e05495417",
+      "sha256": "c5293f58de38634e8f0671bd46ecfa27f6a028fcffb5ae6893a6fb1c9c2b52e4",
+      "bytes": 240736,
+      "name": "d_move_w1",
+      "tracks": 123,
+      "targetCount": 41,
+      "keys": 489,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 0.9333334,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/d_stand2_w1.anim",
+      "gitBlob": "ac202431ccc6bf144cf9793ad4940f7fcd28fe7e",
+      "sha256": "99d1653f585a61ff0b81f2a9d3b01635f914cc3b14ba0765e7b768aa25d60af7",
+      "bytes": 222749,
+      "name": "d_stand2_w1",
+      "tracks": 123,
+      "targetCount": 41,
+      "keys": 466,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 2.6000001,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/d_walk_w1.anim",
+      "gitBlob": "7dd7fe188161cfafd127db001adccb946bb4a5b7",
+      "sha256": "60b771d0c64ffca75e6217c200de53370cd0388d3d4a70f272401920120646ea",
+      "bytes": 243068,
+      "name": "d_walk_w1",
+      "tracks": 123,
+      "targetCount": 41,
+      "keys": 492,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 0.6333334,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/qin_stand2_w1.anim",
+      "gitBlob": "e07a80bc4cd0dd8f9d04021f8bcd84c3116ddfa0",
+      "sha256": "5293e77de808e65fb38d2da84d5bf63caba4affab72e65475ee00d4f2316d4ff",
+      "bytes": 221397,
+      "name": "qin_stand2_w1",
+      "tracks": 129,
+      "targetCount": 45,
+      "keys": 460,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 1.2666668,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    },
+    {
+      "path": "female-body2-resource-audit/source/qin_walk_w1.anim",
+      "gitBlob": "3567d9b88af159d18d6a6a8957740d568549264f",
+      "sha256": "dc0cefb7926fbc2b606db697c1d4f6a25a028965a9c93344ee4597798facf730",
+      "bytes": 260406,
+      "name": "qin_walk_w1",
+      "tracks": 129,
+      "targetCount": 45,
+      "keys": 531,
+      "legacy": 1,
+      "wrap": 2,
+      "sampleRate": 30,
+      "actual_key_extent": 0.6333334,
+      "declared_stop_time": 1,
+      "targetsUniqueAndReachable": true
+    }
+  ],
+  "originalModelFiles": [
+    {
+      "path": "client/assets/characters/wea_flute_2.gltf",
+      "source": "/workspace/shared/jianxia-resume-20261017/remaining-weapon-source-audit/source/wea_flute_2.gltf",
+      "gitBlob": "984ab95f01971194a1bc6051c514c2aaa15dcbed",
+      "sha256": "20cc8982aad176d4e81c0ed103c2e4599038abffed749b45f33cef37268857f6",
+      "bytes": 1779,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/wea_flute_2.bin",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/wea_flute_2.bin",
+      "gitBlob": "c7b831481311c5e391855c1d8917ab288efbcf2b",
+      "sha256": "76c73f7c887e119b607df58daf52dd292fa5aed11da690018b55208a3df1a0cc",
+      "bytes": 784,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/textures/5d21d3ef4f3620a9.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/textures/5d21d3ef4f3620a9.png",
+      "gitBlob": "14ef3f68296ca4acffdb494186eec726b9a7a478",
+      "sha256": "5d21d3ef4f3620a935db413b681496921cd0f8a737450470f1b4424ff05e1529",
+      "bytes": 19456,
+      "image": {
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA"
+      }
+    },
+    {
+      "path": "client/assets/characters/wea_piano_3.gltf",
+      "source": "/workspace/shared/jianxia-resume-20261017/remaining-weapon-source-audit/source/wea_piano_3.gltf",
+      "gitBlob": "8e591f69fea3638fb8608d8b3515d7b5873daa8c",
+      "sha256": "cadc55498903c28bcd8c0ab730f7855fcdd2a187caea96835510cb931606d3be",
+      "bytes": 1900,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/wea_piano_3.bin",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/wea_piano_3.bin",
+      "gitBlob": "1916116f905fb428c5a5684bc2e491cf7389d17e",
+      "sha256": "a64f4f33df5bfeed1c63431b3f5c661e53160395ade029937b6544fe53d22a73",
+      "bytes": 3600,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/textures/2e391e0fbfef2b33.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/textures/2e391e0fbfef2b33.png",
+      "gitBlob": "7648ebc9420ea3c8fbe966154df5f2a04ed90d72",
+      "sha256": "2e391e0fbfef2b33502ed656805c6574acf34f76c9dde08cb387188cd9ae42ae",
+      "bytes": 20063,
+      "image": {
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA"
+      }
+    },
+    {
+      "path": "client/assets/characters/wea_shan_2.gltf",
+      "source": "/workspace/shared/jianxia-resume-20261017/remaining-weapon-source-audit/source/wea_shan_2.gltf",
+      "gitBlob": "c020aff6a7958c8afe3677bd657b4a94e0277ca3",
+      "sha256": "216ff3286b07f477f4730d64f01f733e47778bd01fe155b5b8694a5b78b60875",
+      "bytes": 1783,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/wea_shan_2.bin",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/wea_shan_2.bin",
+      "gitBlob": "a68beb972993afb36ccd1f232f03279042e46bdd",
+      "sha256": "22666d4b4f784f08af9cb6c4df3faaf2924b8cedbed77e85509e40708573b6fc",
+      "bytes": 3600,
+      "image": null
+    },
+    {
+      "path": "client/assets/characters/textures/e033ad5b80324841.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/female-body2-resource-audit/source/textures/e033ad5b80324841.png",
+      "gitBlob": "a004dd374351dc08e88f780727bd659287b8f351",
+      "sha256": "e033ad5b8032484189b4b27639496c14f3750d45abe15277ba9f843bc387fe3d",
+      "bytes": 21589,
+      "image": {
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA"
+      }
+    }
+  ],
+  "auditSha256": "3579d31ea4df1ccf32beebb4ff04af5b89bb0957de538063b46d65db79dea133"
+}

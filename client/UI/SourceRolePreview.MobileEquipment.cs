@@ -17,7 +17,8 @@ internal partial class SourceRolePreview
         try
         {
             if (!state.Active || state.Hero != hero.Guid || hero.IsDead ||
-                _actor.ModelPath != hero.ModelPath || hero.AppearanceId != 1011 || hero.Gender != "male" ||
+                _actor.ModelPath != hero.ModelPath ||
+                (state.FemaleDomain ? hero.AppearanceId != 10212 || hero.Gender != "female" : hero.AppearanceId != 1011 || hero.Gender != "male") ||
                 _mobileAppearanceOwner is not null && (!ReferenceEquals(_mobileAppearanceOwner, state) ||
                     !ReferenceEquals(_mobileAppearanceIdentity, state.Identity) || !ReferenceEquals(_mobileAppearanceHero, hero)))
                 throw new InvalidDataException("mobile_preview_owner_retired");

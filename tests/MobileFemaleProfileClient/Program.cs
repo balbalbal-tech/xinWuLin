@@ -28,7 +28,7 @@ using var male=new MobileBootstrapClient(requireGodotPresentation:true,enableRep
 Check(female.FemaleProfile&&!female.FemaleProfileAccepted&&!male.FemaleProfile,"explicit configuration is not server acceptance");
 Reject(()=>new MobileBootstrapClient(femaleProfile:true),"female cannot bypass Godot repeated prerequisites");
 var ctor=typeof(MobileBootstrapClient).GetConstructors().Single();var pars=ctor.GetParameters();
-foreach(var p in pars.Where(p=>p.ParameterType==typeof(bool)&&p.Name is not ("requireGodotPresentation" or "enableRepeatedPath" or "enableNativeClock" or "femaleProfile")))
+foreach(var p in pars.Where(p=>p.ParameterType==typeof(bool)&&p.Name is not ("requireGodotPresentation" or "enableRepeatedPath" or "enableNativeClock" or "femaleProfile" or "femaleEquipment")))
 {
  var values=pars.Select(p=>p.DefaultValue).ToArray();
  for(int i=0;i<pars.Length;i++)if(pars[i].Name is "requireGodotPresentation" or "enableRepeatedPath" or "femaleProfile" || pars[i].Name==p.Name)values[i]=true;

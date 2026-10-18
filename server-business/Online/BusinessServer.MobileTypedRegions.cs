@@ -21,7 +21,7 @@ public sealed partial class BusinessServer
     // NEW bounded deployment only. No packet recipient selection uses this state.
     private void InitializeMobileTypedRegions(string packagePath)
     {
-        if(!MobileBoundedPortalLifetimeEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
         byte[] bytes=File.ReadAllBytes(packagePath);
         if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=TransferWorldCatalog.PackageSha256)
             throw new InvalidDataException("typed_region_package_identity");
@@ -33,7 +33,7 @@ public sealed partial class BusinessServer
         }
         var mapList=Read("\\maps\\map_list.ini"u8.ToArray());
         var originalDeployment=Read("\\maps\\worldset_1.ini"u8.ToArray());
-        // NEW two-world deployment projection. Keep selected original keys in
+        // NEW finite one/two-world deployment projection. Keep selected original keys in
         // first-source order (and duplicates); never map-ID-sort loaded slots.
         var lines=new List<string>{"[WorldList]"};bool section=false;
         foreach(string line in Encoding.Latin1.GetString(originalDeployment).Split(['\r','\n']))
@@ -41,24 +41,24 @@ public sealed partial class BusinessServer
             if(line.StartsWith('[')){section=line=="[WorldList]";continue;}
             if(!section)continue;
             int equals=line.IndexOf('=');if(equals<0)continue;
-            if(line[..equals] is "World_100" or "World_105")lines.Add(line);
+            if(line[..equals]=="World_100"||!MobileFemaleEquipmentEnabled&&line[..equals]=="World_105")lines.Add(line);
         }
         var inputs=new List<New_MobileWorldSource>();
-        foreach(uint id in new uint[]{25,8})
+        foreach(uint id in MobileFemaleEquipmentEnabled?new uint[]{25}:new uint[]{25,8})
         {
-            var nav=_mobilePortalNavigations![id];
+            var nav=MobileFemaleEquipmentEnabled?_mobileMetricNavigation!:_mobilePortalNavigations![id];
             string stem=id==25?"BDADC4CFC7F85CC8AAD6DD":"BDADC4CFC7F85CC8AAD6DDB8AECEF7";
             inputs.Add(new(nav,Read(Convert.FromHexString("5C6D6170735C"+stem+"2E776F72"))));
         }
         try
         {
             _mobileTypedWorlds=New_MobileWorldRegionSet.Load(mapList,Encoding.Latin1.GetBytes(string.Join('\n',lines)),1,[1],inputs);
-            if(_mobileTypedWorlds.Count!=2)throw new InvalidDataException("typed_region_two_worlds_required");
+            if(_mobileTypedWorlds.Count!=(MobileFemaleEquipmentEnabled?1:2))throw new InvalidDataException("typed_region_profile_world_count");
             foreach(var input in inputs)
             {
                 var world=_mobileTypedWorlds.FindBySourceMapId(input.Navigation.Map.SourceGsMapId)
                     ??throw new InvalidDataException("typed_region_world_assignment_missing");
-                _mobileTypedMembers.Add(input.Navigation.Map.MobileMapId,_mobilePortalRegistries[input.Navigation.Map.MobileMapId]
+                _mobileTypedMembers.Add(input.Navigation.Map.MobileMapId,(MobileFemaleEquipmentEnabled?_mobileRegistry!:_mobilePortalRegistries[input.Navigation.Map.MobileMapId])
                     .CreateTypedRegionMembership(world,NewRegionObserverDomain.DisabledForFiniteAvatarDeployment));
             }
         }
@@ -66,7 +66,7 @@ public sealed partial class BusinessServer
     }
     private void AttachMobileTypedRegion(MobileSelection scope)
     {
-        if(!MobileBoundedPortalLifetimeEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
         if(!_mobileTypedStates.TryGetValue(scope,out var state)){state=new();_mobileTypedStates.Add(scope,state);}
         if(state.Lease is not null||state.Unsupported is not null)throw new InvalidOperationException("typed_region_scope_not_attachable");
         state.Lease=_mobileTypedMembers[scope.Instance.MapId].Attach(scope.Runtime??throw new InvalidOperationException("typed_region_runtime_missing"),state.Ticket);
@@ -74,7 +74,7 @@ public sealed partial class BusinessServer
     }
     private void RefreshMobileTypedRegions()
     {
-        if(!MobileBoundedPortalLifetimeEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
         foreach(var (scope,state) in _mobileTypedStates.ToArray())
         {
             if(!scope.Ready||state.Lease is null||state.Unsupported is not null)continue;
@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
     }
     private void ValidateMobileTypedRegionForTransfer(MobileSelection scope)
     {
-        if(!MobileBoundedPortalLifetimeEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
         if(!_mobileTypedStates.TryGetValue(scope,out var state)||state.Lease is null||state.Unsupported is not null)
             throw new NotSupportedException("typed_region_transfer_source_unavailable");
         _=state.Lease.Inspect();

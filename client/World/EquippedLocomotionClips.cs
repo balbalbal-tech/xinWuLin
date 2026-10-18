@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade, ClawDagger, FemaleWalk }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips, _clawDaggerClips, _femaleWalkClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade, ClawDagger, FemaleWalk, FemaleQin, FemaleFluteBranch }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips, _clawDaggerClips, _femaleWalkClips, _femaleQinClips, _femaleFluteBranchClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -23,6 +23,8 @@ internal static class EquippedLocomotionClips
         if (player.HasAnimation(alias)) return alias;
         var clips = sourceClip switch
         {
+            "qin_stand2_w1" or "qin_walk_w1" => _femaleQinClips ??= Load(Bundle.FemaleQin),
+            "d_stand2_w1" or "d_walk_w1" or "b_stand2_w1" or "b_walk_w1" or "d_move_w1" => _femaleFluteBranchClips ??= Load(Bundle.FemaleFluteBranch),
             "z_stand2_m1" or "z_walk_m1" or "renxia_stand2_m1" or "renxia_walk_m1" => _clawDaggerClips ??= Load(Bundle.ClawDagger),
             "s_stand2_m1" or "s_move_m1" or "s_walk_m1" => _dualBladeClips ??= Load(Bundle.DualBlade),
             "b_stand2_m1" or "b_walk_m1" => _penClips ??= Load(Bundle.Pen),
@@ -92,6 +94,8 @@ internal static class EquippedLocomotionClips
     {
         string file = bundle switch
         {
+            Bundle.FemaleQin => "female-qin-clips.json.gz",
+            Bundle.FemaleFluteBranch => "female-flute-branch-clips.json.gz",
             Bundle.Spear => "spear-clips.json.gz",
             Bundle.Bow => "bow-clips.json.gz",
             Bundle.Stick => "stick-clips.json.gz",
@@ -116,6 +120,8 @@ internal static class EquippedLocomotionClips
         var result = new Dictionary<string, Clip>(StringComparer.Ordinal);
         var allowed = new HashSet<string>(bundle switch
         {
+            Bundle.FemaleQin => new[] { "qin_stand2_w1", "qin_walk_w1" },
+            Bundle.FemaleFluteBranch => new[] { "d_stand2_w1", "d_walk_w1", "b_stand2_w1", "b_walk_w1", "d_move_w1" },
             Bundle.Spear => new[] { "q_stand2_m1", "q_move_m1", "q_walk_m1" },
             Bundle.Bow => new[] { "g_stand2_m1", "g_move_m1", "g_walk_m1" },
             Bundle.Stick => new[] { "gun_stand2_m1", "gun_move_m1", "gun_walk_m1" },
@@ -143,7 +149,7 @@ internal static class EquippedLocomotionClips
                     throw new InvalidDataException("clip_track_shape");
                 return new Track(path, kind, Enumerable.Range(0, dimensions).Select(c => new UnitySourceCurve(keys.Select(k => new UnitySourceCurve.Key(k[0].GetDouble(), k[1][c].GetDouble(), k[2][c].GetDouble(), k[3][c].GetDouble())), maximumKeyTime: duration + .00001)).ToArray());
             }).ToArray();
-            int expected = name is "gun_stand2_m1" or "gun_move_m1" or "renxia_stand2_m1" ? 129 : name is "d_walk_m1" or "c_walk_m1" or "z_walk_m1" ? 126 : 123;
+            int expected = name is "qin_stand2_w1" or "qin_walk_w1" or "gun_stand2_m1" or "gun_move_m1" or "renxia_stand2_m1" ? 129 : name is "d_walk_m1" or "c_walk_m1" or "z_walk_m1" ? 126 : 123;
             if (tracks.Length != expected || tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != expected)
                 throw new InvalidDataException("clip_track_coverage");
             result.Add(name, new Clip(name, duration, rate, tracks));

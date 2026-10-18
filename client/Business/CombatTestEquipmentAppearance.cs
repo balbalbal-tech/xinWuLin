@@ -8,6 +8,8 @@ namespace Jianxia2.Client.Business;
 internal sealed record CombatTestWeaponAppearance(int Genre, int Detail, int Particular,
     string Name, uint UnityItem, uint Model, int HandType, string Resource)
 {
+    // Only these three exact source rows are added for the verified Body2 actor.
+    internal bool RequiresFemaleBody => UnityItem is 1004 or 1012 or 1014;
     internal string Path => "res://assets/characters/" + Resource + ".gltf";
     // Original PlayerController 918..932 assigns the same model to both parts for handType3.
     internal bool HasNoHandheldModel => HandType == 0 && Model == 0 && Resource.Length == 0;
@@ -40,7 +42,10 @@ internal static class CombatTestEquipmentAppearance
     internal static readonly CombatTestWeaponAppearance WillowDart=new(0,1,42,"柳叶刀",1007,0,0,"");
     internal static readonly CombatTestWeaponAppearance BlackIronClaw=new(0,11,1,"黑铁爪",1013,4218,3,"wea_claw_3");
     internal static readonly CombatTestWeaponAppearance NoviceDagger=new(0,14,10016,"新手匕首",1015,4542,3,"wea_sword_23");
-    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade||value==FlyingFishHand||value==WillowDart||value==BlackIronClaw||value==NoviceDagger;
+    internal static readonly CombatTestWeaponAppearance JadeMelodyQin=new(0,10,64,"玉韵琴",1012,4233,1,"wea_piano_3");
+    internal static readonly CombatTestWeaponAppearance ShortFlute=new(0,12,10013,"短笛",1014,4217,2,"wea_flute_2");
+    internal static readonly CombatTestWeaponAppearance WhiteFeather=new(0,13,1,"白羽",1004,3012,2,"wea_shan_2");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade||value==FlyingFishHand||value==WillowDart||value==BlackIronClaw||value==NoviceDagger||value==JadeMelodyQin||value==ShortFlute||value==WhiteFeather;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)

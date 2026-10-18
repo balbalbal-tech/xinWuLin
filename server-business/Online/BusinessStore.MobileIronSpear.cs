@@ -32,7 +32,7 @@ internal static class MobileIronSpearPolicy
     {if(character is 0 or >=0x40000000u)throw new InvalidDataException("mobile_iron_spear_identity_domain");return 0x40000000u|character;}
     internal static StoredMobileIronSpear? Find(OnlineState state,uint character)=>state.MobileIronSpears?.GetValueOrDefault(character);
     internal static bool SpearGuidAvailable(OnlineState state,uint value)=>state.MobileIronSpears?.Values.All(x=>x.Guid!=value&&x.Serial!=value)!=false;
-    internal static bool GuidAvailable(OnlineState state,uint value)=>value!=0&&SpearGuidAvailable(state,value)&&
+    internal static bool GuidAvailable(OnlineState state,uint value)=>value!=0&&MobileFemaleEquipmentPolicy.GuidAvailable(state,value)&&SpearGuidAvailable(state,value)&&
         state.MobileEquipmentPreviews.Values.All(p=>p.Items.All(i=>i.Guid!=value&&i.SerialNumber!=value))&&
         state.MobileMetricRecords.Values.All(m=>m.Medicine?.Grant.WireGuid!=value&&m.HpMedicine?.Grant.WireGuid!=value)&&MobileWeaponSupplyPolicy.GuidAvailable(state,value);
     internal static void ValidateWireIdentifiers(OnlineState state)

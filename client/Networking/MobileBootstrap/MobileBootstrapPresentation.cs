@@ -141,9 +141,10 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false)
     {
-        if (femaleProfile && (allowEquipment || allowIronSpear || allowWeaponSupply)) throw Invalid("female_profile_basic_only");
+        if(femaleEquipment&&(!femaleProfile||!allowEquipment))throw Invalid("female_equipment_profile_required");
+        if (femaleProfile && (allowEquipment && !femaleEquipment || allowIronSpear || allowWeaponSupply)) throw Invalid("female_profile_basic_only");
         if (message.Guid != entered.HeroGuid || message.Guid.TypeId != 11 || message.Guid.Uid == 0 || message.Guid.ServerId != 0 ||
             message.Body is not HeroCreateBody body) throw Invalid("hero_identity");
         ValidateCommon(body, entered.InstanceGuid);
@@ -171,7 +172,7 @@ public static class MobileBootstrapPresentation
         if (body.Values32.Length != 38 || body.Values64.Length != 80 || body.Values32[4] < 1 ||
             body.Values64[4] <= 0 || body.Values64[3] < 0 || body.Values64[3] > body.Values64[4] || body.Values64[22] < 0)
             throw Invalid("hero_display_values");
-        if(allowEquipment)_=new MobileEquipmentState(message.Guid,body,inventoryBag,allowIronSpear:allowIronSpear,allowWeaponSupply:allowWeaponSupply);
+        if(allowEquipment)_=new MobileEquipmentState(message.Guid,body,inventoryBag,allowIronSpear:allowIronSpear,allowWeaponSupply:allowWeaponSupply,femaleEquipment:femaleEquipment);
         string name = BoundedName(player.Name);
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, body.Unit.CharPrototypeId,
             name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead)

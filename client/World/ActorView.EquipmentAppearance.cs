@@ -25,6 +25,10 @@ public partial class ActorView
         if(!NativePresentation)throw new InvalidOperationException("Equipment appearance requires original actor");
         if(exact is not null && !CombatTestEquipmentAppearance.Registered(exact))
             throw new InvalidDataException("Unregistered exact equipment binding");
+        // Original male rows for these weapon classes are null. Do not silently
+        // place a female-only source model on an admitted male actor/fallback pose.
+        if(exact is { RequiresFemaleBody:true } && SourceEquippedLocomotion.Body(ModelPath)!=2)
+            throw new InvalidDataException("female_weapon_body_mismatch");
         string identity=exact?.Identity ?? "unarmed";
         if(EquippedAppearanceIdentity==identity && EquippedAppearanceAttachmentCount==(exact?.SourceSockets.Count??0))return;
         // Clear both before loading: partial failure cannot preserve an old hand.

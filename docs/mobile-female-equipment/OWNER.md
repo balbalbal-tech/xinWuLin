@@ -1,0 +1,43 @@
+# Female three-weapon inventory and supplier owner
+
+## Explicit test boundary
+
+`new-mobile-female-equipment-map25-v1` is a separate, default-off and fresh-only test world. Both `FemaleProfile` and `FemaleEquipment` must be explicitly negotiated. The base female profile uses a different saved marker and cannot be migrated by changing launch flags. The actual saved FemaleId/version2/Gender=female/SourceSex=2 and appearance10212 identity remain intact. Initial HP/MP/AP100, movement4 and R18 remain the already documented NEW female test policy, not recovered original female birth statistics.
+
+This profile is single-player, map25 only. It does not enable practice combat, lessons, task261, Growth, portal travel or two-player capabilities. Male six-item preview records and male weapon catalogue wire6/storage1 are unchanged. Female catalogue wire1/storage1 is independent and starts with an empty 64-cell real Adventure inventory. No weapon or grant receipt exists at birth.
+
+The three supported entries are 玉韵琴1012 (GS0,10,64), 短笛1014 (GS0,12,10013), 白羽1004 (GS0,13,1). Their exact GS durability, weight, physical/magic pairs and stable instance rebuild inputs are pinned in SOURCE_PINS.json. GS hand-number fields are distinct from the mobile handType used for model attachment. Original GS sect/career wording is retained as evidence; eligibility here is explicitly NEW test equipment admission for these three items, not restored original sect qualification. No attack action or damage formula is enabled by equipping them.
+
+Together with the earlier male profile's 12 supported categories, these three female-only categories cover the 15-category test inventory across two actual character profiles. That is not a claim that one character supports all 15 or that all weapon attacks/combat have been restored. Candidate status alone is not gameplay validation.
+
+## Supplier and contact authority
+
+The sole supplier is the existing canonical 野叟24849, prototype1116, mobile model4075, at the original display position (74.41600036621094,0,79.4822998046875). It is created through the existing canonical projected-NPC path with actual root, pool identity and typed world100 membership. The same one-player registry/pool owns the female player and this one NPC. It is not a forged NPC-contact result or a static bootstrap82 with zero attributes.
+
+The NEW menu has only the three once-claim actions. Every admission requires the current selected player lease, actual known NPC creation in the same map/instance, live source/root identity, alive player, known saved business state, no pending movement, idle native queue and actual squared planar distance <=4. The source position must agree with the saved business mirror. The original NPC scripts and their ordinary quest/sect permissions are not invoked or expanded.
+
+2940 refreshes state and revokes old contact. It never supplies a token. Only a successful2941 grants a cryptographically random 60-second capability tied to the current lease, scope, NPC creation/root, position and actor revision.2942 checks the requested catalogue type, character generation, movement session, position/inventory revisions and token, then revalidates the same ownership/contact immediately around the durable whole-state commit. Leaving or changing the owner retires contact. A copied menu token does not authorize another owner or creation.
+
+## Real inventory, once receipts and publication
+
+The independent wire GUID and serial are both `0x60000000 | ordinal*0x01000000 | character`, with character checked strictly below0x01000000 before arithmetic. Ordinals1/2/3 identify the catalogue entries; source instance IDs are1..3 in actual claim order, generation1. IDs and serials are checked against all existing weapon, preview and medicine identifier domains in both directions. This is a NEW finite identity adapter, not the original GS allocator.
+
+Each claim stages a real Adventure item, bag location, source instance rebuild inputs, once receipt and inventory/player revisions into one cloned next state. The existing whole-state replacement commits them together. Only after successful publication does original102 create the item on the client, followed by saved2944. After-replacement failure uses the existing global recovery latch; no success or compensating second grant is fabricated. Existing ownership and instance data are validated again on cold load.
+
+There is no repeat grant. A duplicate requested type is refused before any new instance or original102 is produced. Cached control replay does not repeat102 or resurrect a token. Capacity/weight rejection happens before staging or consuming the receipt. A full64-cell bag is unreachable in this three-only live profile; the focused fixture checks the exact production capacity predicate's no-cell, overweight and exact-weight boundaries rather than inventing an invalid64-item world.
+
+Original98/100 requests move the actual item between native equipment slot2 and the bag. After the durable commit, original106 precedes99/101 and owner417. Visible wire slot10 is a projection of the same native equipped instance. Equip/unequip does not resample seeds, creation time or attack/durability fields. The three source instances and the held weapon must survive cold82 and correlated2943 unchanged.
+
+## Source and validation status
+
+Fixed source baseline is local accepted85 `mobile-female-profile-after-menu`, manifest1b2f2bf1d652d159f4de64f0799294edbcc9940088aecc03c0419e381cab8553. This follow-on is not part of the earlier female38 test result.
+
+The completed finite chain used the integration tree after accepted timing batch86. The original62-leaf candidate and first71-project/1876-input lock remain as history. First Host build succeeded with0 warnings/errors. First TCP exited134 after the canonical supplier became known: the client rejected a world opcode. That first log did not print the opcode; exact producer/consumer source review identified the known supplier sampler’s masked85 HP/MaxHP update and the missing female consumer branch. The diagnosis is not described as a captured offending packet.
+
+A narrowly bounded two-production-leaf fix accepts only the actually negotiated/current map25 supplier24849, Creature fields3/4, with the current known creation; retired accepted prefixes are decoded and discarded. Other NPC/opcode/field admissions remain unchanged. The same increment added real-codec consumer checks. A separate test-only diagnostic leaf appends the already observed last eight opcodes on failure. The original failed log/input locks were retained. These four exact revised leaves were re-locked with all other1876 inputs,62 candidate leaves,23 original-resource prerequisites and the existing native library unchanged.
+
+Second Host build: natural0,0 warnings/errors. One new fresh TCP run: natural0 with72 checks, including actual canonicalNPC admission, out-of-range/token refusal, three real once grants, an actual duplicate request without extra102 or ledger mutation, original98/100 exchange acknowledgements, and a cold Host/login with unchanged seeds/instances/receipts and held weapon. The focused client build and run completed naturally with0 warnings/errors and67 checks; these use actual codecs/consumer with synthetic inputs and cover retirement/correlation/strict85 boundaries. Godot build completed naturally with0 warnings/errors. The separate real Body2 actor probe completed naturally with55 checks for the three original model attachments, exact source action rows/curves/loops, repeated projection, animation ownership, unequip and retirement. The actor probe itself does not claim inventory; inventory is exercised by the TCP chain.
+
+Actual evidence is in integration/validation/mobile-female-equipment-* logs and matching.exit files. PRE_BUILD_SECOND_INPUTS.json pins71 evaluated projects and1876 inputs; PRE_ACTOR_INPUTS.json pins42 runtime-assembly/QA/bundle/manifest/prerequisite inputs. The merged launcher’s31 PowerShell checks and original873-track export checks are separate receipts, not Windows gameplay or a full scene result. No complete map25 GUI or NPC rendering result is claimed. Together with the earlier male profile, the finite test supply/equipment presentation covers15 categories across actual male and female profiles; this does not enable all categories’ combat actions.
+
+Original resources remain path-loaded under the established data-only runtime rules. Offline OID/SHA checks establish the source used for this batch; they do not add a hash-based runtime admission gate. Original NPC model resources are separate prerequisites and are not new repository payloads. Their local restoration and actual rendering are distinct claims.
