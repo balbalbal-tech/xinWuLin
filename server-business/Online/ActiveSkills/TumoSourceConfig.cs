@@ -61,6 +61,17 @@ internal static class TumoSourceConfig
             "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635");
     }
 
+    // Exact GS27/L1 only. The second magic row remains source data, never
+    // an enmity operation, missile49 or child166 dispatch.
+    internal static TumoSourceConfiguration ReadRanmu(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        if (skillId != 27 || level != 1)
+            throw new NotSupportedException("ranmu_configuration_skill_or_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, 1293,
+            "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0");
+    }
+
     private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
         ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
     {
