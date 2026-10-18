@@ -14,6 +14,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private Node? _casterParent;
     private uint _casterId;
     private ZhanmoSourceAnimation? _animation;
+    private ZhanmoWeaponTrail? _ready;
     private readonly Dictionary<int, ZhanmoSourceData> _sources = new();
     private readonly List<AudioStreamPlayer> _sounds = new();
     private Action? _ownerExit;
@@ -23,6 +24,8 @@ internal partial class TumoDemoReceiptPresentation : Node
     internal int ActionCount { get; private set; }
     internal int ChannelSoundCount { get; private set; }
     internal int PlayingSoundCount => _sounds.Count;
+    internal int ReadyStartCount { get; private set; }
+    internal string ReadyDiagnostic { get; private set; } = "no_ready_for_this_definition";
     internal string Diagnostic { get; private set; } = "waiting_for_admitted_root";
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) && !n.IsQueuedForDeletion() && n.IsInsideTree();
     private bool CurrentCaster => Valid(_caster) && !_caster!.Dead &&
@@ -55,18 +58,20 @@ internal partial class TumoDemoReceiptPresentation : Node
                     if (!_sources.TryGetValue(definition.DisplaySkillId, out var source))
                     {
                         source = definition.DisplaySkillId switch
-                        { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(),
+                        { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
                         _sources.Add(definition.DisplaySkillId, source);
                     }
                     if (!_caster!.TryReserveZhanmoAnimationOwner(out _lease)) throw new InvalidOperationException("tumo_actor_lease_unavailable");
                     _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; _caster.AddChild(_animation);
                     if (!_animation.Initialize(_caster, source, _lease)) throw new InvalidOperationException("tumo_original_track_binding");
-                    ActionCount++; break;
+                    ActionCount++;
+                    if (definition.DisplaySkillId == 11036) StartZhanmoReady();
+                    break;
                 case TumoDemoVisualAction.ChannelSound:
                     PlaySound(); ChannelSoundCount++; break;
                 case TumoDemoVisualAction.CastWithoutReplay:
-                    break; // Both original animIdGo values are empty. The v2 demo never invokes any legacy Wubu hit path.
+                    break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
                     StopAnimation(); break; // Original Hero197 does not write pose or stop a one-shot audio tail.
             }
@@ -94,6 +99,35 @@ internal partial class TumoDemoReceiptPresentation : Node
             // Original key sampling only. The existing1s endpoint never emits195/197.
             sampler.Advance(delta);
         }
+        // Sample the real hand after the action tracks. Natural Ready age does not authorize a hit.
+        if (_animation is { Finished: true, Completed: false }) StopReady();
+        else if (_ready is { Finished: false } trail)
+        {
+            try { trail.Advance(delta); }
+            catch (Exception error) { ReadyDiagnostic = "zhanmo_ready_unavailable:" + error.Message; StopReady(); GD.PushWarning(ReadyDiagnostic); }
+        }
+    }
+    private void StartZhanmoReady()
+    {
+        StopReady();
+        try
+        {
+            _ready = new ZhanmoWeaponTrail(); AddChild(_ready);
+            _ready.Initialize(_caster!, 1000, .8f);
+            ReadyStartCount++; ReadyDiagnostic = _ready.Diagnostic;
+        }
+        catch (Exception error)
+        {
+            // An optional Ready resource failure must not cancel the admitted source action.
+            ReadyDiagnostic = "zhanmo_ready_unavailable:" + error.GetType().Name + ":" + error.Message;
+            StopReady(); GD.PushWarning(ReadyDiagnostic);
+        }
+    }
+    private void StopReady()
+    {
+        var trail = _ready; _ready = null;
+        if (trail is null || !GodotObject.IsInstanceValid(trail)) return;
+        trail.Retire(); if (!trail.IsQueuedForDeletion()) trail.QueueFree();
     }
     private void PlaySound()
     {
@@ -110,6 +144,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     internal void Retire() => Clear();
     private void StopAnimation()
     {
+        StopReady();
         var animation = _animation; _animation = null;
         if (animation is not null && GodotObject.IsInstanceValid(animation)) animation.Stop();
         _lease = 0;

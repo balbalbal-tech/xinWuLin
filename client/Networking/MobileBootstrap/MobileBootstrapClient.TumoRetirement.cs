@@ -39,7 +39,7 @@ public sealed partial class MobileBootstrapClient
             var state = ReadControl<MobileTumoDemoState>(packet);
             bool owner = state.CharacterId == held.Hero.Uid && state.MapId == held.Map &&
                 state.PolicyId == (held.RootEndurance ? MobileBladeRootEnduranceContract.PolicyId : held.RootField ? MobileBladeRootFieldContract.PolicyId : held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
-                state.ActionCatalogVersion == (held.RootCombat ? 3 : 2) &&
+                state.ActionCatalogVersion == (held.RootCombat ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) &&
                 (state.RequestId.Length == 0 || state.RequestId == held.Request) &&
                 (held.Generation == 0 || state.Generation == held.Generation && state.MovementSession == held.Session);
             if (!owner || !TumoTargetStateShapeValid(state, held.RootField) || !TumoTargetHealthShapeValid(state, held.RootEndurance)) return false;

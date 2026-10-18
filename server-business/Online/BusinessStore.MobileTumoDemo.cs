@@ -35,6 +35,9 @@ internal sealed record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     // Present only in the isolated NEW combat world. V2 no-damage rejects it.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? RootImpact{get;init;}
+    // Catalog4 source24 alone freezes the real source blade and attack projection.
+    // Nullable preserves exact old two-skill/demo JSON and legacy diagnostics.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackSnapshot? PhysicalAttack{get;init;}
     // Nullable only so a legacy v1 document can reach its explicit marker
     // diagnostic. V2 validation requires every value; null never implies Tumo.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SourceSkillId{get;init;}
@@ -153,6 +156,14 @@ internal static class MobileTumoDemoPolicy
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
+                if(definition.SourceSkillId==24)
+                {
+                    if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
+                    ZhanmoRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
+                    if(v.PhysicalAttack!.WeaponGuid!=v.WeaponGuid||v.PhysicalAttack.WeaponSerial!=v.WeaponSerial)
+                        throw new InvalidDataException("zhanmo_accepted_weapon_mismatch");
+                }
+                else if(v.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
                 _=MobileBladeRootCombatPolicy.TargetUidFor(s,v);
                 _=MobileBladeRootCombatPolicy.TargetHealthFor(s,v);
                 if(v.Sequence!=i+1||!HashText(v.OperationId)||!HashText(v.RequestHash)||v.Serial==0||v.AcceptedMs<0||
@@ -186,7 +197,8 @@ internal static class MobileTumoDemoPolicy
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
         if(!weapon.Known||!weapon.Approved||expectedMaxMp!=100||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
-        var value=new StoredMobileTumoCast{Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
+        var physical=definition.SourceSkillId==24?ZhanmoRootCombatArithmetic.Capture(next,id):null;
+        var value=new StoredMobileTumoCast{PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};

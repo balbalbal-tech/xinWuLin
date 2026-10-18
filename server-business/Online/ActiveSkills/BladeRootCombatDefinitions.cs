@@ -12,10 +12,12 @@ internal static class BladeRootCombatDefinitions
     private const string WubuSha="d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479";
     internal static readonly MobileBladeActionDefinition Tumo=Create(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,666,266,TumoSha);
     internal static readonly MobileBladeActionDefinition Wubu=Create(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,500,500,WubuSha);
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu});
-    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,_=>null};
+    private const string ZhanmoSha="3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635";
+    internal static readonly MobileBladeActionDefinition Zhanmo=CreateZhanmo();
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo});
+    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
-    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,_=>null};
+    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,_=>null};
     private static MobileBladeActionDefinition Create(int source,int display,string id,uint channel,uint cast,string luaSha)
     {
         string recipe=FormattableString.Invariant($"blade-root-combat-config-v1|{id}|gs={source}|mobile={display}|level=1|mp=1|stages=0,{channel},{cast},0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={luaSha}|rules={BladeRootCombatArithmetic.CanonicalRules}");
@@ -23,9 +25,24 @@ internal static class BladeRootCombatDefinitions
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
             ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=1000};
     }
+    private static MobileBladeActionDefinition CreateZhanmo()
+    {
+        // The original source gives MP2 and damage_life X180. This 0/666/333
+        // schedule is explicitly NEW and retains the verified one-second action.
+        string recipe=FormattableString.Invariant($"blade-root-zhanmo-config-v1|{MobileBladeRootCombatContract.ZhanmoDefinitionId}|gs=24|mobile=11036|level=1|mp=2|new-stages=0,666,333,0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={ZhanmoSha}|rules={ZhanmoRootCombatArithmetic.CanonicalRules}");
+        return new(){SourceSkillId=24,DisplaySkillId=11036,Level=1,ManaCost=2,DefinitionId=MobileBladeRootCombatContract.ZhanmoDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
+            ChantMilliseconds=0,ChannelMilliseconds=666,CastMilliseconds=333,NormalStopMilliseconds=1000};
+    }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
+        var zhanmo=TumoSourceConfig.ReadZhanmo(24,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"zhanmo","24.lua")));
+        _=ZhanmoRootFactor.Parse(zhanmo);
+        if(zhanmo.SkillId!=Zhanmo.SourceSkillId||zhanmo.Level!=Zhanmo.Level||zhanmo.ManaPointCost!=Zhanmo.ManaCost)
+            throw new InvalidDataException("blade_root_zhanmo_source_configuration_domain");
         if(BladeRootCombatArithmetic.Contract!=MobileBladeRootCombatContract.RulesId||!MobileBladeRootCombatContract.IsCatalogShapeValid(All))
             throw new InvalidDataException("blade_root_combat_configuration_domain");
     }

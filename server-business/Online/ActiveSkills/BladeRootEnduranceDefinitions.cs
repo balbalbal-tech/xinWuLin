@@ -10,10 +10,11 @@ internal static class BladeRootEnduranceDefinitions
 {
     internal static readonly MobileBladeActionDefinition Tumo=Create(BladeRootCombatDefinitions.Tumo);
     internal static readonly MobileBladeActionDefinition Wubu=Create(BladeRootCombatDefinitions.Wubu);
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu});
-    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,_=>null};
+    internal static readonly MobileBladeActionDefinition Zhanmo=Create(BladeRootCombatDefinitions.Zhanmo);
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo});
+    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
-    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,_=>null};
+    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,_=>null};
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
     {
         var health=MobileBladeRootEnduranceContract.TargetHealth;
@@ -23,7 +24,7 @@ internal static class BladeRootEnduranceDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeRootCombatDefinitions.ValidateOriginalSources(resourceRoot);
-        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest)
+        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest||Zhanmo.ConfigurationDigest==BladeRootCombatDefinitions.Zhanmo.ConfigurationDigest)
             throw new InvalidDataException("blade_root_endurance_configuration_domain");
     }
 }

@@ -60,15 +60,15 @@ Check ($server[21].Detail.Contains('不造成伤害') -and $server[21].Detail.Co
 Check ($server[21].Detail.Contains('旧屠魔v1档保留') -and $server[21].Detail.Contains('须原版本读取') -and $server[21].Detail.Contains('K明确选刀法')) 'v2 guidance requires explicit action choice and separate old-save handling'
 Check (@($server[0..20]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeActionDemo'}).Count -eq 0) 'previous twenty-one never implicitly enable BladeAction'
 Check ((Resolve-MobileTestChoice '23' 'JiayeTiming') -ceq 'BladeRootCombat' -and $server[22].Switch -ceq 'BladeRootCombat') 'twenty-third selects only independent root combat'
-Check ($server[22].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-combat-20261018-v1' -and $server[22].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-combat-25-8-v1' -and ($server[22].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootCombat') 'root combat has exact independent identity and flags'
+Check ($server[22].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog4' -and $server[22].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-combat-25-8-v1' -and ($server[22].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootCombat') 'root combat has exact independent identity and flags'
 Check ($server[22].Detail.Contains('单主根试验战斗') -and $server[22].Detail.Contains('原机制未完整') -and $server[22].Detail.Contains('只开一个客户端') -and $server[22].Detail.Contains('先按I装备本档戒刀') -and $server[22].Detail.Contains('真实无赖目标')) 'root combat instructions explain finite scope and actual prerequisites'
 Check (@($server[0..21]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeRootCombat'}).Count -eq 0) 'previous twenty-two never silently enable combat'
 Check ((Resolve-MobileTestChoice '24' 'JiayeTiming') -ceq 'BladeRootField' -and $server[23].Switch -ceq 'BladeRootField') 'twenty-fourth selects independent field root combat'
-Check ($server[23].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-field-20261018-v1' -and $server[23].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-field-25-8-v1' -and ($server[23].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootField') 'field exact independent identity and flags'
+Check ($server[23].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-field-20261018-v1-catalog4' -and $server[23].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-field-25-8-v1' -and ($server[23].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootField') 'field exact independent identity and flags'
 Check ($server[23].Label.Contains('野外29人形怪单主根试验') -and $server[23].Detail.Contains('切换目标不自动攻击') -and $server[23].Detail.Contains('非完整AI或29并发压测') -and $server[23].Detail.Contains('第23项保持单怪独立档')) 'field finite scope and manual targeting instructions'
 Check (@($server[0..22]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeRootField'}).Count -eq 0) 'previous twenty-three never enable field'
 Check ((Resolve-MobileTestChoice '25' 'JiayeTiming') -ceq 'BladeRootEndurance' -and $server[24].Switch -ceq 'BladeRootEndurance') 'twenty-fifth selects independent endurance'
-Check ($server[24].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-endurance-20261018-v1' -and $server[24].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-endurance-25-8-v1' -and ($server[24].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootEndurance') 'endurance exact separate identity and flags'
+Check ($server[24].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog4' -and $server[24].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-endurance-25-8-v1' -and ($server[24].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootEndurance') 'endurance exact separate identity and flags'
 Check ($server[24].Label.Contains('单个耐打目标×10') -and $server[24].Detail.Contains('NEW基准144×10') -and $server[24].Detail.Contains('不改变第23单怪或第24野外29目标血量') -and $server[24].Detail.Contains('只开一个客户端')) 'endurance finite NEW policy and old profile boundaries'
 Check (@($server[0..23]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeRootEndurance'}).Count -eq 0) 'previous twenty-four never enable endurance'
 
@@ -165,8 +165,22 @@ if($BaselineRoot){
  $oldTokens=$null;$oldErrors=$null;$oldAst=[Management.Automation.Language.Parser]::ParseFile((Join-Path $BaselineRoot 'scripts/Start-MobileTestMenu.ps1'),[ref]$oldTokens,[ref]$oldErrors)
  $oldDefinition=$oldAst.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
  $definition=$ast.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
- $withoutNew=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='BladeRootEndurance'"}) -join "`n"
- Check ($withoutNew -ceq $oldDefinition) 'all old24 menu definitions remain byte-for-byte and in order'
+ $withoutChanged=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='BladeRoot(Combat|Field|Endurance)'"}) -join "`n"
+ $oldWithoutChanged=(($oldDefinition -split "`n")|Where-Object{$_ -notmatch "Key='BladeRoot(Combat|Field|Endurance)'"}) -join "`n"
+ Check ($withoutChanged -ceq $oldWithoutChanged) 'first22 menu definitions remain byte-for-byte and in order'
+ foreach($entry in $defs[0..21]) {
+  $rel='scripts/'+$entry.Helper
+  Check ((Get-FileHash (Join-Path $SourceRoot $rel)).Hash -ceq (Get-FileHash (Join-Path $BaselineRoot $rel)).Hash) "unchanged existing helper $($entry.Key)"
+ }
+ foreach($entry in $defs[22..24]) {
+  $rel='scripts/'+$entry.Helper
+  $oldHelper=Get-Content (Join-Path $BaselineRoot $rel) -Raw
+  $newHelper=Get-Content (Join-Path $SourceRoot $rel) -Raw
+  Check (($newHelper.Replace('-v1-catalog4','-v1')) -ceq $oldHelper) "catalog4 helper only new save and descriptive name $($entry.Key)"
+ }
+ foreach($entry in $server[22..24]) {
+  Check ($entry.Detail.Contains('斩魔11036') -and $entry.Detail.Contains('原MP2') -and $entry.Detail.Contains('以服务器为准') -and $entry.Detail.Contains('目录4使用独立新档') -and $entry.Detail.Contains('不迁移')) "catalog4 three-root guidance $($entry.Key)"
+ }
  foreach($rel in @('Start-MobileTest-Server.bat','Start-MobileTest-Client.bat')){
   Check ((Get-FileHash (Join-Path $SourceRoot $rel)).Hash -ceq (Get-FileHash (Join-Path $BaselineRoot $rel)).Hash) "unchanged existing launcher $rel"
  }

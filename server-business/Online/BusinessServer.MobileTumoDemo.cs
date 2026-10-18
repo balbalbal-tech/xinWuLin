@@ -170,7 +170,18 @@ public sealed partial class BusinessServer
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(position,request.Position,1)||
                 !PracticeNear(npc.Position,request.TargetPosition,0.25)||!PracticeNear(position,npc.Position,1.2)||
                 !MobileTargetCastDirection.IsLegal(request.Direction))throw new InvalidOperationException("mobile_tumo_position_or_range");
-            var mana=scope.Registry.PrepareTumoDemoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp);
+            // Named exact debit capabilities, selected only by the admitted
+            // immutable definition. No arbitrary caller-supplied mana amount.
+            var mana=definition switch
+            {
+                {SourceSkillId:24,DisplaySkillId:11036,Level:1,ManaCost:2} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareZhanmoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
+                {SourceSkillId:2359 or 2360,Level:1,ManaCost:1}=>
+                    scope.Registry.PrepareTumoDemoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
+                _=>throw new InvalidOperationException("blade_action_named_mana_definition")
+            };
+            if(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost)
+                throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
             var weaponOwner=_store.State.MobileTumoWeapons![id];
             void Validate()

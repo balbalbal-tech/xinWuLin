@@ -28,7 +28,7 @@ internal sealed record BladeRootCombatTrace(
     [property:JsonRequired] int ActualPlayerLevel,
     [property:JsonRequired] int ActualPlayerRoute,
     [property:JsonRequired] ProjectedFiveAttributes Attributes,
-    [property:JsonRequired] int RawFactor,
+    [property:JsonRequired] int? RawFactor,
     [property:JsonRequired] int FactorProbability,
     [property:JsonRequired] int HitRate,
     [property:JsonRequired] uint SeedBefore,
@@ -40,7 +40,10 @@ internal sealed record BladeRootCombatTrace(
     [property:JsonRequired] int HpBefore,
     [property:JsonRequired] int HpAfter,
     [property:JsonRequired] int Damage,
-    [property:JsonRequired] string Outcome);
+    [property:JsonRequired] string Outcome)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackTrace? PhysicalAttack { get; init; }
+}
 
 // Explicit NEW finite test combat. This adapts the proven generic factor and
 // arithmetic only; it is not original magic12/Series0 dispatch or original RNG
@@ -105,9 +108,19 @@ internal static class BladeRootCombatArithmetic
         // magic10/X100 resolver is deliberately not called with a fake attack.
         // Type0 defense operations mirror its already-proven bounded ordering;
         // Series0 is explicitly NEW neutral100, not the unknown original branch.
+        var settled=SettleKnownRawFactor(raw.RawFactor,currentHp,probability.NextSeed);
+        return Trace(settled.CriticalDraw.NextSeed,3,probability,settled,"hit");
+        BladeRootCombatTrace Trace(uint after,int count,ProbabilityDraw? probability,BladeRootCombatSettlement? settled,string outcome)=>
+            new(Contract,sourceSkillId,displaySkillId,level,actualPlayerLevel,actualPlayerRoute,stats,raw.RawFactor,raw.FactorProbability,
+                rate,seed,after,count,hit,probability,settled,currentHp,settled?.HpAfter??currentHp,settled?.Damage??0,outcome);
+    }
+    // Shared exact old Type0 settlement. The new source24 adapter supplies its
+    // actually sampled X180 factor; old two-root formulas/draw order are intact.
+    internal static BladeRootCombatSettlement SettleKnownRawFactor(int rawFactor,int currentHp,uint criticalSeed)
+    {
         checked
         {
-            int pre=Math.Max(raw.RawFactor,1);
+            int pre=Math.Max(rawFactor,1);
             int fixedDefense=4*(100-10)/100;
             int percentDefense=3*pre*100/10000;
             int applied=Math.Clamp(fixedDefense+percentDefense,0,pre);
@@ -116,18 +129,15 @@ internal static class BladeRootCombatArithmetic
             long afterSeries=(long)after*series/100;
             var criticalAttributes=new CriticalAttributes(0,0,0,0,0,0);
             int chance=TrainingArithmetic.CriticalChance(criticalAttributes);
-            var critical=TrainingArithmetic.DrawProbability(probability.NextSeed,chance);
+            var critical=TrainingArithmetic.DrawProbability(criticalSeed,chance);
             int bonus=critical.Passed?TrainingArithmetic.CriticalDamageBonus(criticalAttributes):0;
             long afterCritical=critical.Passed?afterSeries*(100+bonus)/100:afterSeries;
             int destiny=TrainingArithmetic.DestinyPerThousand(new(0,0));
             long final=Math.Max(afterCritical*destiny/1000,1L);
             int damage=(int)Math.Min(final,currentHp);
-            var settled=new BladeRootCombatSettlement(pre,fixedDefense,percentDefense,applied,after,series,chance,
+            return new BladeRootCombatSettlement(pre,fixedDefense,percentDefense,applied,after,series,chance,
                 critical,bonus,destiny,damage,currentHp,currentHp-damage);
-            return Trace(critical.NextSeed,3,probability,settled,"hit");
         }
-        BladeRootCombatTrace Trace(uint after,int count,ProbabilityDraw? probability,BladeRootCombatSettlement? settled,string outcome)=>
-            new(Contract,sourceSkillId,displaySkillId,level,actualPlayerLevel,actualPlayerRoute,stats,raw.RawFactor,raw.FactorProbability,
-                rate,seed,after,count,hit,probability,settled,currentHp,settled?.HpAfter??currentHp,settled?.Damage??0,outcome);
     }
+
 }

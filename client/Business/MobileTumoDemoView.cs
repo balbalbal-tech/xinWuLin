@@ -14,9 +14,9 @@ internal sealed record MobileTumoDemoView(
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
     internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
@@ -35,8 +35,8 @@ internal sealed record MobileTumoDemoView(
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
     internal string Reason => Pending ? PendingText :
         RootEndurance && !EndurancePolicyKnown ? EndurancePolicyText :
-        !SourceKnown ? (RootCombat ? "等待服务器确认两项单主根试验战斗配置。" : "等待服务器确认两项刀法演示配置。") :
-        Selected is null ? "先按K明确选择屠魔或无怖，再使用快捷1。" :
+        !SourceKnown ? (RootCombat ? "等待服务器确认当前单主根试验战斗目录。" : "等待服务器确认两项刀法演示配置。") :
+        Selected is null ? (RootCombat ? "先按K选择本档服务器已确认的刀法，再使用快捷1。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :
         ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
         !WeaponEligible ? (RootCombat ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于本模式。" : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
@@ -50,6 +50,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
+        "blade_root_catalog4_requires_new_fresh_save" => "当前为旧两根目录存档，请使用菜单23–25对应的目录4独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
