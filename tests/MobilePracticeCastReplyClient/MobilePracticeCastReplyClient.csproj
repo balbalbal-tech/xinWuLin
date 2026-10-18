@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><ProductionRoot Condition="'$(ProductionRoot)' == ''">$(MSBuildThisFileDirectory)../..</ProductionRoot><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(ProductionRoot)/shared/Jianxia2.Shared.csproj" />
+    <ProjectReference Include="$(ProductionRoot)/shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <ProjectReference Include="$(ProductionRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" />
+    <Compile Include="$(ProductionRoot)/client/Networking/**/*.cs" LinkBase="ProductionClient" />
+  </ItemGroup>
+</Project>

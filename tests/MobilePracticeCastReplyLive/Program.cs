@@ -1,0 +1,89 @@
+using System.Text.Json;
+using System.Reflection;
+using Jianxia2.BusinessHost;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared;
+if(args.Length!=6)throw new ArgumentException("source maps fresh-output growth-root experience-root starter-root");
+string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]);
+if(Directory.Exists(output))throw new IOException("fresh output required");
+Directory.CreateDirectory(output);
+var projection=MobileBootstrapLaunch.ReadProjection(Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"));
+string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz");
+string west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
+int checks=0;long ms=0;uint character=0;
+void Check(bool value,string label){if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+string save=Path.Combine(output,"save");MobileBootstrapLaunch.PrepareSaveDirectory(save,MobileBootstrapAudience.GodotEquipmentCrossMapAdmission);
+var clock=new TestClock();
+MobileBootstrapClient NewClient(bool timing)=>new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableOrdinaryCreature:true,
+ enableEquipmentCrossMap:true,enableNativeClock:true,monotonicMilliseconds:()=>ms,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatDensity:true,enableCombatLuohanTiming:timing);
+var client=NewClient(true);
+BusinessServer NewHost()=>new BusinessServer(new(Path.Combine(root,"server-business/ModernLua/data/npc-learning"),save,args[1],0,
+ AdventureNavigationPath:east,OrdinaryGrowthRoot:args[3],OrdinaryGrowthExperienceRoot:args[4],StarterStoryRoot:args[5],
+ MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,MobileNavigationPath:west,
+ EnableBoundedPortalLifetimeTransfer:true,EnableManualLevelUp:true,EnableStarter261:true,EnableCombatPractice:true,EnableCombatDensity:true,EnableCombatLuohanTiming:true)),clock);
+var host=NewHost();
+string username="practice"+Guid.NewGuid().ToString("N")[..12],password=Guid.NewGuid().ToString("N");
+void Until(Func<bool> done,string label){long end=Environment.TickCount64+15000;while(true){clock.Advance(56);host.PollMobileBootstrapOnce();client.Pump();if(done())return;if(Environment.TickCount64>end)throw new TimeoutException(label+":"+client.Phase+":"+client.Failure+":"+host.MobileAdmissionDiagnostics.LastFailure+":announcement="+client.SystemAnnouncements.LastOrDefault()+":combat="+client.CombatPractice.Error);Thread.Yield();}}
+// Transport is allowed to drain without advancing the authoritative test clock.
+// This proves193/194 now and no195 before the exact166ms presentation gate.
+void UntilFrozen(Func<bool> done,string label){long end=Environment.TickCount64+15000;while(true){host.PollMobileBootstrapOnce();client.Pump();if(done())return;if(Environment.TickCount64>end)throw new TimeoutException(label+":"+client.Phase+":"+client.Failure+":"+client.CombatPractice.Error);Thread.Yield();}}
+T Call<T>(ushort op,Versioned request)where T:Versioned{string id=client.SendControl(op,request);T? value=null;Until(()=>{while(client.ControlReplies.TryDequeue(out var r))if(r.RequestId==id)value=(T)r.Value;return value is not null;},"control");return value!;}
+void Fence(){Until(()=>!client.NativeClock.Pending,"clock idle");long count=client.NativeClock.PongCount;ms+=1001;Until(()=>client.NativeClock.PongCount>count,"native3/4 FIFO");}
+void Enter(){Until(()=>client.Phase==MobileBootstrapPhase.Loading,"44");Check(client.CompleteMapLoad(client.ScopeEpoch),"45");Until(()=>client.Phase==MobileBootstrapPhase.InMap&&client.RepeatedPath is not null,"82/56");client.RepeatedPath!.SetNavigation(NavigationMesh.Load(client.Presentation.Map!.InstanceGuid.MapId==8?west:east));Fence();}
+void WalkTo(float x,float z,double trim=0)
+{
+ var path=client.RepeatedPath!;uint map=client.Presentation.Map!.InstanceGuid.MapId;var nav=NavigationMesh.Load(map==8?west:east);
+ var start=path.Motion.Position;var route=(nav.FindPath(new(start.X,0,start.Z),nav.Closest(new(x,0,z)))??throw new Exception("actual navigation route missing")).ToList();
+ double remaining=trim;while(remaining>0&&route.Count>0){var b=route[^1];var a=route.Count>1?route[^2]:new Vec3(start.X,0,start.Z);double n=Math.Sqrt(Math.Pow(b.X-a.X,2)+Math.Pow(b.Z-a.Z,2));if(n<=remaining){remaining-=n;route.RemoveAt(route.Count-1);continue;}float f=(float)((n-remaining)/n);route[^1]=new(a.X+(b.X-a.X)*f,0,a.Z+(b.Z-a.Z)*f);break;}
+ foreach(var point in route){var current=path.Motion.Position;if(Math.Abs(current.X-point.X)<.001&&Math.Abs(current.Z-point.Z)<.001)continue;Check(client.RequestRepeatedPath(new(point.X,0,point.Z)),"actual47 route segment");Until(()=>client.MovementWritesCompleted,"47 writer completion");Fence();Until(()=>{client.AdvanceRepeated(.056);return !path.Motion.Moving&&client.MovementWritesCompleted;},"49 arrival");Fence();}
+}
+void Story(Func<bool> request,ushort op){Check(request(),"actual261 request");Until(()=>client.Starter261.State is MobileStarter261LoadState.Ready or MobileStarter261LoadState.Error,"2107");Check(client.Starter261.Reply is{Accepted:true,Saved:true} r&&r.RequestOpcode==op,"actual261 saved");}
+void Practice(Func<bool> request,string label){Check(request(),label+" submitted");Until(()=>client.CombatPractice.State is MobileCombatPracticeLoadState.Ready or MobileCombatPracticeLoadState.Error,"practice response");Check(client.CombatPractice.State==MobileCombatPracticeLoadState.Ready&&client.CombatPractice.Lesson is{Saved:true},label+" saved:"+client.CombatPractice.Error);}
+StoredMobilePracticeSkill Skill()=>host.Store.State.MobileMetricRecords[character].PracticeSkill??throw new Exception("actual practice owner missing");
+try
+{
+ host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual local TCP");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.CombatLuohanTimingAccepted,"actual independent timing capability accepted");
+ var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="练习甲",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});Check(created.Accepted&&created.Saved,"actual fresh role");character=created.CharacterId;
+ Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"actual selection");Enter();Check(client.CanUseCombatLuohanTiming,"in-map negotiated timing consumer");WalkTo(74.4160003662f,79.4822998047f);
+ Story(client.TryRequestStarter261State,StarterStoryOp.StateRequest);Story(client.TryOpenStarter261,StarterStoryOp.Open);Story(client.TryAcceptStarter261,StarterStoryOp.Accept);Story(client.TryFinishStarter261,StarterStoryOp.Finish);Story(client.TryCloseStarter261,StarterStoryOp.Close);
+ Check(host.Store.State.AdventurePlayers[character].Experience==10,"earned original261 EXP10");Check(client.TryRequestManualLevelUp(),"actual622");Until(()=>client.Presentation.CurrentLevel==2,"level2");
+ var growth=host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single();var timerDue=DateTimeOffset.FromUnixTimeMilliseconds(growth.Timer.DueUnixMs);if(clock.GetUtcNow()<timerDue)clock.SetUtc(timerDue);Until(()=>host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single().Timer.Completed,"original growth timer");
+ Practice(client.TryRequestCombatPracticeState,"practice state");Practice(client.TryOpenCombatPractice,"practice open");Practice(client.TryLearnCombatPractice,"practice learn");Check(Skill().Learning.ActualLevel==2&&Skill().Learning.SkillId==35&&Skill().Learning.SkillLevel==1&&Skill().Gas==10,"actual level2 GS35L1 practice owner Gas10");
+ Check(client.Presentation.CurrentMp==100&&client.Presentation.CurrentMaxMp==100,"actual cold82 mana100");
+ var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,3);Check(client.RequestRepeatedPath(new((float)portal.X,0,(float)portal.Z)),"actual portal final47");Until(()=>{client.AdvanceRepeated(.056);return client.Phase==MobileBootstrapPhase.Loading;},"real portal transition");Enter();Check(client.Presentation.Map!.InstanceGuid.MapId==8,"actual west map");
+ Practice(client.TryRequestCombatPracticeState,"west practice state");var guid=ObjGuid.Create(28732,10);Until(()=>client.OrdinaryScope?.Registry.FindController(guid) is not null,"actual target82");var scope=client.OrdinaryScope!;var target=scope.Registry.FindController(guid)!;
+ var body=target.Snapshot().Body;Check(body.Unit.CharPrototypeId==1183&&body.Locatable.ModelId==4058&&body.Values64[3]==144&&body.Values64[4]==144,"actual target configuration and HP144");
+ // The actual known target is far away at the real portal exit. CanCast is
+ // an input/authority gate, never a claim that the server range check passed.
+ var here=client.RepeatedPath!.Motion.Position;var there=target.Snapshot().Body.Locatable.Position;
+ Check(Math.Pow(here.X-there.X,2)+Math.Pow(here.Z-there.Z,2)>25,"actual target is outside original GS35 range5");
+ uint Pending()=>(uint)typeof(MobileBootstrapClient).GetField("_combatPendingSerial",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(client)!;
+ ulong Instance()=>(ulong)typeof(MobileBootstrapClient).GetField("_combatInstance",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(client)!;
+ ms+=5001;clock.Advance(2100);Until(()=>client.CanCastCombatPractice(target,35),"actual far target input ready");
+ int beforeReplies=client.ObservedOpcodes.Count(op=>op==188),beforeCasts=Skill().Casts.Count;int gasBefore=Skill().Gas;
+ Check(client.TryCastCombatPractice(target,35)&&Pending()!=0,"actual out-of-range187 records waiting SN");
+ UntilFrozen(()=>client.ObservedOpcodes.Count(op=>op==188)==beforeReplies+1&&Pending()==0&&client.CombatPractice.State==MobileCombatPracticeLoadState.Ready,"correlated rejection188 followed by current2435");
+ Check(client.Connection.Connected&&client.Phase==MobileBootstrapPhase.InMap&&Instance()==0,"explicit188 rejection releases wait without binding an instance or disconnecting");
+ Check(Skill().Casts.Count==beforeCasts&&Skill().Gas==gasBefore&&host.CaptureOrdinaryCreature(8,28732).ResourceState.Hp==144,"rejected187 commits no root or damage and spends no Gas");
+ Check(client.SystemAnnouncements.Any(a=>a.Contains("mobile_practice_out_of_range",StringComparison.Ordinal)),"original bounded failure reason remains in actual announcement");
+ Check(client.CanCastCombatPractice(target,35),"fresh current2435 permits retry after rejection");
+ WalkTo(35.7f,53.6f);Until(()=>client.CanCastCombatPractice(target,35),"actual near target input ready");
+ int events=client.CombatPracticeEvents.Count;
+ Check(client.TryCastCombatPractice(target,35),"next actual187 after real rejection");
+ UntilFrozen(()=>client.CombatPracticeEvents.Skip(events).Any(e=>e.Kind==MobileCombatPracticeEventKind.Channel),"successful188193194 after rejection");
+ var chant=client.CombatPracticeEvents.Skip(events).Single(e=>e.Kind==MobileCombatPracticeEventKind.Chant);long accepted=Skill().Casts[^1].AcceptedMs;
+ Check(chant.CastSerial!=0&&chant.CastInstance!=0&&Skill().Casts.Count==beforeCasts+1,"only accepted retry owns new nonzero instance and durable root");
+ clock.SetUtc(DateTimeOffset.FromUnixTimeMilliseconds(accepted+166));UntilFrozen(()=>client.CombatPracticeEvents.Skip(events).Any(e=>e.Kind==MobileCombatPracticeEventKind.Cast),"existing166 actual195");
+ clock.SetUtc(DateTimeOffset.FromUnixTimeMilliseconds(accepted+400));UntilFrozen(()=>client.CombatPracticeEvents.Skip(events).Count(e=>e.Kind==MobileCombatPracticeEventKind.Hurt)==1,"existing400 first176");
+ clock.SetUtc(DateTimeOffset.FromUnixTimeMilliseconds(accepted+900));UntilFrozen(()=>client.CombatPracticeEvents.Skip(events).Count(e=>e.Kind==MobileCombatPracticeEventKind.Hurt)==2&&Pending()==0,"existing900 second176 and terminal2435");
+ var final=Skill().Casts[^1];var hurts=client.CombatPracticeEvents.Skip(events).Where(e=>e.Kind==MobileCombatPracticeEventKind.Hurt).ToArray();
+ Check(final.Impacts.Count==2&&final.Status=="dead"&&hurts.Select(e=>(e.Damage,e.FinalHp)).SequenceEqual(final.Impacts.Select(e=>((long)e.Damage,(long)e.HpAfter))),"successful retry retains exact original two impacts and actual176");
+ Check(client.ObservedOpcodes.Count(op=>op==188)==beforeReplies+2&&client.Connection.Connected,"one explicit failure188 then one success188 without disconnect");
+ Console.WriteLine($"SOURCE_RESULT rejection=mobile_practice_out_of_range committedRejectedRoots=0 retryImpacts={final.Impacts.Count} damage={string.Join(',',final.Impacts.Select(i=>i.Damage))}");
+ Console.WriteLine($"FINALPASS {checks} actual owner rejection and success TCP checks; no observer or GUI matrix");
+}
+finally{client.Disconnect();client.Dispose();host.DisposeAsync().AsTask().GetAwaiter().GetResult();}

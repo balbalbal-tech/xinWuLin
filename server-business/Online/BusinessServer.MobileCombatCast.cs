@@ -51,9 +51,21 @@ public sealed partial class BusinessServer
     {RetireTerminalMobileRemoteCombat(peer);RetireTerminalMobileFuhuTiming(peer);RetireTerminalMobileLuohanTiming(peer);RetireTerminalMobileJiayeTiming(peer);if(!peer.IsClosing){RememberMobileBasicAvailability(peer);Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)
     {
+        MobileSpellCastRequest? decodedRequest=null;
+        var requestScope=peer.MobileWorld;long requestSelection=peer.WholeSelectionEpoch;
+        bool rootCommitted=false;
         try
         {
-            var request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
+            var request=decodedRequest=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
+            // Recognize a committed retry before current target/range checks:
+            // its old target may already be dead, removed, or out of range.
+            if(peer.Character is uint requestOwner&&_mobilePracticeSessions.TryGetValue(peer.Id,out var priorSession)&&
+                ReferenceEquals(priorSession.Scope,requestScope)&&_store.State.MobileMetricRecords.TryGetValue(requestOwner,out var priorMetric)&&
+                priorMetric.PracticeSkill is {} priorSkill)
+            {
+                string priorOperation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(priorSession.Token+":"+request.SpellSerial)));
+                rootCommitted=priorSkill.Casts.Any(c=>c.OperationId==priorOperation);
+            }
             if(request.SpellId==11001)return HandleMobileBasicCast(peer,request);
             int rootSkill=request.SpellId switch {11069=>35,11070 when peer.CombatSecondAccepted=>36,11046 when peer.CombatFuhuAccepted=>46,11073 when peer.CombatWenshuAccepted=>39,11072 when peer.CombatWeituoAccepted=>38,11075 when peer.CombatDaxumiAccepted=>41,_=>throw new InvalidOperationException("mobile_practice_skill_not_enabled")};
             if(request.Target!=ObjGuid.Create(request.Target.Uid,10)||!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,request.Target.Uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("mobile_practice_spell_or_target");
@@ -67,6 +79,7 @@ public sealed partial class BusinessServer
             string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(MobilePracticeSession(peer)+":"+request.SpellSerial)));
             if(learned.Casts.FirstOrDefault(c=>c.OperationId==operation) is {} prior)
             {
+                rootCommitted=true; // A retry/conflict cannot turn this already committed SN into a rejection.
                 if(MobilePracticeSkillPolicy.RootSkill(prior)!=rootSkill||prior.Target.TargetUid!=request.Target.Uid||prior.Target.CreationGeneration!=PracticeCreation(entry.CreationIdentity))
                     throw new InvalidOperationException("mobile_practice_cast_replay_conflict");
                 PracticeChanged(peer);return true;
@@ -92,6 +105,7 @@ public sealed partial class BusinessServer
                     throw new InvalidOperationException("mobile_practice_mana_proposal_mismatch");
                 return staged;
             },ValidateRoot);
+            rootCommitted=true; // No later publication failure may pretend the accepted root was rejected.
             if(mana is not null)
             {
                 try
@@ -114,8 +128,20 @@ public sealed partial class BusinessServer
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
         catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException or NotSupportedException)
         {
-            if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();
-            else if(!peer.IsClosing){SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("练习施招未执行："+error.Message));PracticeChanged(peer);}
+            if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired)EnterMobileGlobalRecovery();
+            else if(!peer.IsClosing)
+            {
+                // Original188 correlates failure by SN. Error1 is this bounded
+                // adapter's NEW generic failure code; the original reason stays
+                // in the announcement. Never recover SN from an unreadable187.
+                // Basic and missile roots retain their existing reply paths.
+                if(MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted&&!rootCommitted&&decodedRequest is {SpellSerial:>0} rejected&&
+                    rejected.SpellId is not (11001 or 11072 or 11073 or 11075)&&
+                    requestScope is {Ready:true}&&ReferenceEquals(requestScope,peer.MobileWorld)&&
+                    requestSelection==peer.WholeSelectionEpoch&&MobileAuthority(peer)&&!MobilePlayerIsDead(peer))
+                    SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(rejected.SpellSerial,0,1)));
+                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("练习施招未执行："+error.Message));PracticeChanged(peer);
+            }
         }
         return true;
     }

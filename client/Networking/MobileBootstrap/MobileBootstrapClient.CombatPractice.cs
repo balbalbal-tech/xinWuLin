@@ -107,7 +107,7 @@ public sealed partial class MobileBootstrapClient
             ObserveCombatPracticeCooldown(changed);ObserveCombatDaxumiWindow(changed);
             ObserveFuhuTimingTerminal(changed);ObserveLuohanTimingTerminal(changed);ObserveJiayeTimingTerminal(changed);ObserveBasicAttackState(changed);ObserveBasicAttackTerminal(changed);
             _combatLesson=changed with{MissileImpacts=null};
-            if(_combatPendingRoot!=1&&_combatPendingSerial!=0&&changed.Combat is {PendingCastId:""})
+            if(_combatPendingRoot!=1&&_combatPendingSerial!=0&&CanCompletePracticeCastFromState&&changed.Combat is {PendingCastId:""})
             { if(_combatPendingRoot is (38 or 39 or 41)&&_combatMissileImpacts.Count>0)_combatImpactTerminal=true;else{_combatPendingSerial=0;if(_combatInstance==0)_combatTarget=null;} }
             if(_combatPending is null){_combatState=changed.Enabled&&string.IsNullOrEmpty(changed.Code)?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=changed.Code;}
             return;
@@ -209,7 +209,7 @@ public sealed partial class MobileBootstrapClient
         if((packet.Opcode is 193 or 194 or 195)&&_combatPendingRoot==35&&CanUseCombatLuohanTiming){ReceiveLuohanTimingStage(packet);return;}
         if((packet.Opcode is 193 or 194 or 195)&&_combatPendingRoot==36&&CanUseCombatJiayeTiming){ReceiveJiayeTimingStage(packet);return;}
         if((packet.Opcode is 193 or 194)||packet.Opcode==195&&_combatPendingRoot==46&&CanUseCombatFuhuTiming){ReceiveFuhuTimingStage(packet);return;}
-        if(packet.Opcode==188){var r=MobileWorldCodec.DecodeSpellCastResponse(packet);if(ConsumeBasicAttackRejection(r))return;if(r.SpellSerial!=_combatPendingSerial||r.Error!=0||r.InstanceId==0||(_combatPendingRoot==1&&CanUseCombatBasicAttack||_combatPendingRoot==46&&CanUseCombatFuhuTiming||_combatPendingRoot==35&&CanUseCombatLuohanTiming||_combatPendingRoot==36&&CanUseCombatJiayeTiming)&&_combatInstance!=0)throw new InvalidDataException("mobile_combat_cast_response");_combatInstance=r.InstanceId;return;}
+        if(packet.Opcode==188){var r=MobileWorldCodec.DecodeSpellCastResponse(packet);if(ConsumeBasicAttackRejection(r)||ConsumePracticeCastReply(r))return;if(r.SpellSerial!=_combatPendingSerial||r.Error!=0||r.InstanceId==0||(_combatPendingRoot==1&&CanUseCombatBasicAttack||_combatPendingRoot==46&&CanUseCombatFuhuTiming||_combatPendingRoot==35&&CanUseCombatLuohanTiming||_combatPendingRoot==36&&CanUseCombatJiayeTiming)&&_combatInstance!=0)throw new InvalidDataException("mobile_combat_cast_response");_combatInstance=r.InstanceId;return;}
         if(packet.Opcode==195){var s=MobileWorldCodec.DecodeSpellStage(packet);var target=RequireCombatTarget(s.Target);if(s.Caster!=HeroGuid||s.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||s.Level!=1||s.SpellSerial!=_combatPendingSerial||s.InstanceId!=_combatInstance)throw new InvalidDataException("mobile_combat_stage_owner");if(_combatPendingRoot is 38 or 39 or 41){if(_combatPendingSerial==0||_combatInstance==0)throw new InvalidDataException("mobile_combat_root_not_confirmed");if(_combatWenshuCastConfirmed)throw new InvalidDataException("mobile_combat_duplicate_root_stage");_combatWenshuCastConfirmed=true;}AddCombatEvent(MobileCombatPracticeEventKind.Cast,target,0,target.Snapshot().Body.Values64[3],s.Direction,s.Position);return;}
         var hurt=MobileWorldCodec.DecodeUnitHurt(packet);
         if(hurt.Target==HeroGuid)
