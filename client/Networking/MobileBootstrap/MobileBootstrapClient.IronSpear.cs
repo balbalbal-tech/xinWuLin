@@ -66,6 +66,7 @@ public sealed partial class MobileBootstrapClient
         else if(state.WireGuid!=0||state.SpearRevision!=0||state.BagSlot!=-2||actual is not null)throw new InvalidDataException("mobile_iron_spear_unclaimed_inventory");
         ValidateWeaponSupplyState(state);
         _ironSpearValue=state;_ironSpearState=accepted?MobileIronSpearLoadState.Ready:MobileIronSpearLoadState.Error;_ironSpearError=code;
+        ObserveTestSupplyReply(id,opcode,accepted,state,code);
     }
     private void ValidateWeaponSupplyState(MobileIronSpearState state)
     {

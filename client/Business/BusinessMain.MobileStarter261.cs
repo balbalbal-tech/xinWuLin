@@ -49,6 +49,7 @@ public partial class BusinessMain
     private void ProcessMobileStarter261()
     {
         ProcessMobileTestPreparation();
+        ProcessMobileTestSupply();
         if (_mobileStarter261Selection is not { } selected) return;
         if (!MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Open)
         { CloseMobileStarter261(); return; }
@@ -130,6 +131,11 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
             OpenMobileTestPreparation(selected);
+        } : null, testSupply: selected.Owner.CanUseCombatMedicine || selected.Owner.CanUseIronSpear ? () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
+            OpenMobileTestSupply(selected);
         } : null);
     }
 }

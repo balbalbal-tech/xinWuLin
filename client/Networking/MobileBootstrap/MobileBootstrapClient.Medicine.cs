@@ -153,6 +153,7 @@ public sealed partial class MobileBootstrapClient
         _medicineValue=state;_medicineItem=state.Item is {} i?new(i.SourceInstanceId,i.SourceGeneration,i.WireGuid,i.SerialNumber,i.Storage,i.Slot,i.Count,i.DisplayTypeId):null;
         _hpMedicineItem=state.HpItem is {} hp?new(hp.SourceInstanceId,hp.SourceGeneration,hp.WireGuid,hp.SerialNumber,hp.Storage,hp.Slot,hp.Count,hp.DisplayTypeId):null;
         _medicineState=accepted?MobileMedicineLoadState.Ready:MobileMedicineLoadState.Error;_medicineError=code;
+        if(!useReply)ObserveTestSupplyReply(id,opcode,accepted,state,code);
     }
     private void InvalidateMedicineSession()
     {

@@ -52,7 +52,8 @@ public sealed partial class MobileBootstrapClient
     }
     public bool TryBeginTestPreparation()
     {
-        if(_preparationStatus==MobileTestPreparationStatus.Running||!CanUseStarter261||!CanUseCombatPractice||
+        if(_testSupplyStatus==MobileTestPreparationStatus.Running||_medicinePending is not null||_ironSpearPending is not null||_medicineUsePending||
+            _preparationStatus==MobileTestPreparationStatus.Running||!CanUseStarter261||!CanUseCombatPractice||
             _starter261Pending is not null||_combatPending is not null||EquipmentState is {Busy:true})return false;
         _preparationHero=Presentation.Hero;_preparationNpc=CurrentStarter261Npc;_preparationNpcDeath=_preparationNpc?.DeathIdentity;
         _preparationScope=ScopeEpoch;_preparationConnection=ConnectionGeneration;

@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null, Action? testSupply = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -74,6 +74,8 @@ public partial class GameUi
         Add("完成任务", "MobileStarter261Finish", ready && task is { CanFinish: true, Accepted: true, Completed: false }, () => choose(true), task?.FinishCode ?? "任务尚未同步", true);
         if (testPreparation is not null)
             Add("一键准备已开放测试（NEW）", "MobileTestPreparationEntry", ready, () => { testPreparation(); return false; }, "逐项确认原261任务、真实2级及当前已开放技能；不升60、不领取药品装备，停止后保留已保存项目", false);
+        if (testSupply is not null)
+            Add("领取当前测试补给（NEW）", "MobileTestSupplyEntry", ready, () => { testSupply(); return false; }, "按当前能力逐项领取HP/MP药、铁枪与竹木弓；每种一次，已领跳过，不升级、不换装、不传送", false);
         if (practice is not null)
             Add("练习罗汉拳（NEW）", "MobileCombatPracticeLesson", ready, () => { practice(); return false; }, "明确的本地练习教学；服务器确认后才能获得技能", false);
         if (secondPractice is not null)
