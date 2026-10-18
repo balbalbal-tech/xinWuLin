@@ -124,6 +124,31 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileTumoDemoView>(ui,"_mobileTumoView").Ready && !Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "root_owner_change_retires_qualification_without_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "root_disconnect_reset_revokes_shortcut");
+            // Field UI consumes only the current qualified selection supplied by
+            // Business/Networking. These synthetic views are not a29-NPC load test.
+            var field = combat with { RootField=true, TargetName="地痞", TargetHealth=121, TargetMaximumHealth=144 };
+            Check(field.Ready && field.ModeName=="野外29人形怪单主根试验" && field.OpenLabel=="野外试验 K", "field_explicit_mode_same_root_formula_input");
+            Check(field.Details.Contains("当前目标目录最多29条") && field.Details.Contains("并非29同时战斗或完整AI"), "field_bound_not_full_ai_or_concurrency_claim");
+            Check(combat.OpenLabel=="主根试验 K" && !combat.Details.Contains("最多29条") && known.Details.Contains("不造成伤害"), "old_single_root_and_demo_text_remain_separate");
+            Check((field with { TargetSelected=false }).Reason.Contains("切换目标不会自动攻击") && !(field with { TargetSelected=false }).Reason.Contains("28732"), "field_selection_hint_never_hardcodes_single_uid");
+            Check((field with { TargetKnown=false }).Reason.Contains("若仍在泉州") && !(field with { TargetKnown=false }).Ready && !(field with { TargetKnown=false }).TargetHealthText.Contains("121/144"), "field_unknown_directory_preserves_conditional_guide_and_unknown_hp");
+            Check(MobileTumoDemoView.ServerReason("target_invalid",null,null,true,true).Contains("活目标") && MobileTumoDemoView.ServerReason("target_invalid",null,null,true).Contains("无赖"), "field_error_and_single_target_error_are_mode_exact");
+            owner=new object(); current=field with { SelectedDisplaySkillId=0 }; ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(Field<Button>(ui,"_mobileTumoOpen").Text=="野外试验 K" && ui.ToggleMobileTumoDemo(), "field_opens_original_K_without_new_panel"); await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel"); beforeRequests=_requests;
+            wubu=Walk(panel).OfType<Button>().First(b=>b.Name=="MobileBladeActionSelect11027"); await Click(wubu);
+            Check(_requests==beforeRequests && current.RootField && _selected==11027, "field_skill_selection_does_not_attack");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("野外29人形怪") && l.Text.Contains("地痞") && l.Text.Contains("121/144")), "field_actual_original_detail_shows_supplied_selected_target");
+            current=current with { TargetName="流氓",TargetHealth=109 }; ui.ObserveMobileTumoDemo(owner,current);
+            Check(_requests==beforeRequests && current.TargetHealthText.Contains("流氓") && current.TargetHealthText.Contains("109/144") && !current.TargetHealthText.Contains("121/144"), "field_target_projection_change_is_not_cast_or_stale_health");
+            ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11027, "field_shortcut_submits_one_explicit_action");
+            current=current with { Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.TumoDefinitionId }; ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("屠魔") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "field_pending_definition_remains_frozen");
+            ui.ObserveMobileTumoDemo(new object(),current with { SourceKnown=false,TargetKnown=false,TargetSelected=false,TargetHealth=null,TargetMaximumHealth=null });
+            Check(!Field<MobileTumoDemoView>(ui,"_mobileTumoView").Ready && !Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "field_scope_change_retires_display_and_preserves_six_skill_book");
+            ui.ResetMobileTumoDemo(); await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "field_reset_prevents_stale_submit");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

@@ -19,7 +19,7 @@ public sealed partial class BusinessServer
         {
             // Closing/expired sockets and orderly Host shutdown still have an
             // exact selected identity here. No new action is accepted from them.
-            if(!peer.BladeRootCombatAccepted||!AllBusinessSaved||_mobileGrowthLease is not null||
+            if(!BladeRootPeerAccepted(peer)||!AllBusinessSaved||_mobileGrowthLease is not null||
                 peer.MobileWorld is not{Runtime:{} runtime,PlayerConnection:{} lease} scope||
                 !_store.State.AdventurePlayers.TryGetValue(id,out var player)||
                 !_store.State.Gameplay.Actors.TryGetValue(id,out var actor))
@@ -54,7 +54,7 @@ public sealed partial class BusinessServer
                     backing.SlotGeneration!=runtime.SlotGeneration)
                     throw new InvalidOperationException("blade_root_retirement_stale_creation");
                 if(context is not null&&(!ReferenceEquals(session!.Scope,scope)||!ReferenceEquals(context.Lease,lease)||
-                    context.Receipt.Sequence!=root.Sequence||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||
+                    context.Receipt.Sequence!=root.Sequence||RootAcceptedTargetUid(root)!=context.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||
                     !_mobilePracticeCreations.TryGetValue(context.TargetCreation,out long creation)||creation!=root.TargetCreation))
                     throw new InvalidOperationException("blade_root_retirement_stale_root");
                 // A former same-actor pending receipt can have no live context.

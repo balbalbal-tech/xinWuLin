@@ -9,6 +9,7 @@ public sealed partial class MobileBootstrapClient
         string? Request, int Generation, string Session, uint Serial, ulong Instance, ObjGuid Target, MobileBladeActionDefinition? Definition)
     {
         public bool RootCombat { get; init; }
+        public bool RootField { get; init; }
         public long TargetGeneration { get; init; }
         public int Stage { get; init; }
         public bool ImpactConsumed { get; init; }
@@ -26,7 +27,7 @@ public sealed partial class MobileBootstrapClient
         return new(ConnectionGeneration, ScopeEpoch, hero.Guid, (int)EnteredMap!.InstanceGuid.MapId, _tumoStateRequest,
             _tumoState?.Generation ?? 0, _tumoState?.MovementSession ?? "", _tumoRoot?.Serial ?? 0,
             _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition)
-        { RootCombat = EnableBladeRootCombat, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
+        { RootCombat = BladeRootMode, RootField = EnableBladeRootField, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
             Witness = _bladeRootWitness, ImpactConsumed = _bladeRootImpactConsumed, ImpactInvalidated = _bladeRootImpactInvalidated };
     }
     private bool TryDrainRetiredTumoPacket(Jianxia2.Shared.Packet packet)
@@ -36,17 +37,17 @@ public sealed partial class MobileBootstrapClient
         {
             var state = ReadControl<MobileTumoDemoState>(packet);
             bool owner = state.CharacterId == held.Hero.Uid && state.MapId == held.Map &&
-                state.PolicyId == (held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
+                state.PolicyId == (held.RootField ? MobileBladeRootFieldContract.PolicyId : held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
                 state.ActionCatalogVersion == (held.RootCombat ? 3 : 2) &&
                 (state.RequestId.Length == 0 || state.RequestId == held.Request) &&
                 (held.Generation == 0 || state.Generation == held.Generation && state.MovementSession == held.Session);
-            if (!owner) return false;
+            if (!owner || !TumoTargetStateShapeValid(state, held.RootField)) return false;
             if (!held.RootCombat) return state.RootImpact is null;
             if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
             if (state.RootImpact is not { } witness) return true;
             if (held.Ended || held.Stage != 3 || held.ImpactConsumed || held.ImpactInvalidated || held.Witness is not null ||
                 held.Definition is not { } stateDefinition || !state.Saved || !state.Definitions.Any(d => Equals(d, stateDefinition)) ||
-                !MobileBladeRootCombatContract.IsWitnessShapeValid(witness) || witness.CastSerial != held.Serial ||
+                !(held.RootField ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness)) || witness.CastSerial != held.Serial ||
                 witness.CastInstance != held.Instance || witness.DefinitionId != stateDefinition.DefinitionId ||
                 witness.TargetUid != held.Target.Uid || witness.TargetCreationGeneration != held.TargetGeneration ||
                 state.PendingCastSerial != held.Serial || state.PendingCastInstance != held.Instance || state.PendingDefinitionId != stateDefinition.DefinitionId)

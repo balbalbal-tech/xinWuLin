@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "base_accepted": "/workspace/shared/jianxia-recovery-20261018/accepted/111-mobile-blade-root-combat/MANIFEST.json",
+  "base_manifest_sha256": "bac4500723e2b2c2f5980f2d99fde900c10955b7df4a5b18b158c27141790995",
+  "pins": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "b28893f0b4f2015f6527349d1668c56828fa9b1115b19c9baf1fed3dde6b5d14",
+      "bytes": 17663,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "sha256": "fb3924f6a73126a89d0a2c2cb65ef5220da4cbc1454d0d4fd11f7f6d19c76f17",
+      "bytes": 10151,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "sha256": "04779686b535b321dc8dd2ac25497a92f3405f2f9542c84270670e0fdcd659e0",
+      "bytes": 13506,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "sha256": "244640aebd4007815891e6bd416a8e0a4682e14eb52347b2b1f012e017a57d95",
+      "bytes": 7601,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "sha256": "4b8dfa6f5085de8ee730d8ab25e47d31b3c5b9f59aa33505d313559483f43004",
+      "bytes": 2499,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "shared/New_MobileOrdinaryDefinitions.cs",
+      "sha256": "035472809fb6031e48a15642b196a2e7dbf1f744577d1adb1c50e0731445750d",
+      "bytes": 6521,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "sha256": "5584d2494413200c8f726de881d3f3900f0ead07f6c11dbc9c478f50f126d608",
+      "bytes": 2863,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "shared/MobileBladeActionProtocol.cs",
+      "sha256": "51ab793a895c71fd256bb16b45c4c0c71071c3f51ea94b56c825751415074a97",
+      "bytes": 2308,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "tests/MobileBladeRootCombat/BladeRootCombatReceiptChecks.cs",
+      "sha256": "9a068400043545036e3df944127a279dbc9a88ea2dea5a8134b515cc2c956eec",
+      "bytes": 5932,
+      "source": "accepted111 checkout"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "source_path": "/workspace/shared/mobile-blade-root-field-host/overlay/shared/MobileBladeRootFieldProtocol.cs",
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b",
+      "bytes": 2157,
+      "source": "separately owned Field contract draft, manifest not yet frozen"
+    }
+  ],
+  "meaning": "Existing project sources only; no new GS inspection or execution. Runtime population derives from one existing source catalog. No resource payload."
+}

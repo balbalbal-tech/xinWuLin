@@ -21,9 +21,10 @@ public static class MobileBladeRootCombatContract
     public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>
         values is{Count:2}&&IsDefinitionShapeValid(values[0])&&IsDefinitionShapeValid(values[1])&&
         values[0].SourceSkillId==2359&&values[1].SourceSkillId==2360;
-    public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&
+    public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&HasWitnessValues(w);
+    internal static bool HasWitnessValues(MobileBladeRootImpactWitness? w)=>w is not null&&
         w.CastSerial>0&&w.CastInstance>0&&w.DefinitionId is TumoDefinitionId or WubuDefinitionId&&
-        w.TargetUid==TargetUid&&w.TargetCreationGeneration>0&&w.Ordinal==1&&
+        w.TargetCreationGeneration>0&&w.Ordinal==1&&
         w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
         w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&
         (w.AttackResult!=1||w.Damage==0);

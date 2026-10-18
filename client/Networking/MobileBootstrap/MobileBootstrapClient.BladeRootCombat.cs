@@ -25,7 +25,7 @@ public sealed partial class MobileBootstrapClient
     private void ObserveBladeRootImpactState(MobileTumoDemoState state)
     {
         if (state.RootImpact is not { } witness) return;
-        if (!CanUseBladeRootCombat || !MobileBladeRootCombatContract.IsWitnessShapeValid(witness) ||
+        if (!CanUseBladeRootPresentation || !BladeRootWitnessShapeValid(witness) ||
             _tumoStage != 3 || _bladeRootImpactConsumed || _bladeRootImpactInvalidated || _bladeRootWitness is not null ||
             _tumoRoot is not { Instance: > 0 } root || !state.Saved ||
             state.PendingCastSerial != root.Serial || state.PendingCastInstance != root.Instance ||
@@ -46,7 +46,7 @@ public sealed partial class MobileBootstrapClient
 
     private void ReceiveBladeRootHurt(MobileUnitHurt hurt)
     {
-        if (!CanUseBladeRootCombat || _tumoStage != 3 || _bladeRootImpactConsumed || _bladeRootImpactInvalidated ||
+        if (!CanUseBladeRootPresentation || _tumoStage != 3 || _bladeRootImpactConsumed || _bladeRootImpactInvalidated ||
             _tumoRoot is not { Instance: > 0 } root || _bladeRootWitness is not { } witness ||
             !CurrentBladeRootTarget(root) || hurt.Attacker != HeroGuid || hurt.Target != root.Target.Guid ||
             hurt.SpellId != root.Definition.DisplaySkillId || hurt.AttackResult != witness.AttackResult ||
@@ -59,7 +59,7 @@ public sealed partial class MobileBootstrapClient
 
     private void ObserveBladeRootCombatLifecycle(MobilePacket packet)
     {
-        if (!CanUseBladeRootCombat || _tumoRoot is not { } root || packet.Opcode is not (82 or 83)) return;
+        if (!CanUseBladeRootPresentation || _tumoRoot is not { } root || packet.Opcode is not (82 or 83)) return;
         var guid = new PacketReader(packet.Payload).Guid();
         if (guid != root.Target.Guid && guid != HeroGuid) return;
         _bladeRootWitness = null; _bladeRootImpactInvalidated = true;
@@ -67,7 +67,7 @@ public sealed partial class MobileBootstrapClient
         // inherit its impact. Ordinary82/83 still performs the actual lifecycle.
     }
 
-    public bool CurrentBladeRootCombatEvent(MobileTumoDemoEvent receipt) => CanUseBladeRootCombat &&
+    public bool CurrentBladeRootCombatEvent(MobileTumoDemoEvent receipt) => CanUseBladeRootPresentation &&
         receipt.RootCombat && receipt.Kind == MobileTumoDemoEventKind.Hurt && receipt.ImpactOrdinal == 1 &&
         _tumoEvents.Any(e => ReferenceEquals(e, receipt)) && receipt.ScopeEpoch == ScopeEpoch &&
         Presentation.Hero is { } hero && hero.Guid == receipt.CasterGuid && ReferenceEquals(hero, receipt.CasterCreation) &&

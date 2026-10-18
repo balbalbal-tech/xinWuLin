@@ -42,6 +42,8 @@ public sealed record MobileTumoDemoState:Versioned
     public int ManaCost{get;init;}
     // Read-only qualification projected from HP's one authoritative inventory.
     public MobileTumoWeaponState? Weapon{get;init;}
+    // Only the separately negotiated Field29 profile uses this bounded current-known directory.
+    public MobileBladeRootFieldTarget[]? Targets{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}
