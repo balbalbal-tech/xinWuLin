@@ -65,7 +65,7 @@ try
  Check(!new MobileBootstrapOptions(projection).EnableWeaponSupply,"server catalog option default false");
  Check(!System.Text.Encoding.UTF8.GetString(WireJson.Encode(new AuthRequest())).Contains("WeaponSupply",StringComparison.OrdinalIgnoreCase),"old auth omits catalog version0");
  host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual local TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.IronSpearAccepted&&auth.WeaponSupplyAcceptedVersion==1,"explicit paired auth");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.IronSpearAccepted&&auth.WeaponSupplyAcceptedVersion==MobileWeaponSupplyCatalog.Version,"explicit paired auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="弓补给甲",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});Check(created.Accepted&&created.Saved,"actual fresh role");character=created.CharacterId;
  Check(host.Store.State.MobileIronSpears is null&&host.Store.State.MobileWeaponSupplies is null,"enabling capability creates no saved receipt");
  // Separate controlled copies only: the actual constructor must reject an

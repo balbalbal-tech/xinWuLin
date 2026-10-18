@@ -82,12 +82,12 @@ string SupplyLedger()
 try
 {
  Check(MobileBootstrapClient.TestSupplyPlan(false,false,false,false).Count==0,"no negotiated grants means empty plan");
- Check(MobileBootstrapClient.TestSupplyPlan(true,true,true,true).SequenceEqual(new[]{MobileTestSupplyKind.HpMedicine,MobileTestSupplyKind.MpMedicine,MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow}),"bounded four current supplies in order");
+ Check(MobileBootstrapClient.TestSupplyPlan(true,true,true,true).SequenceEqual(new[]{MobileTestSupplyKind.HpMedicine,MobileTestSupplyKind.MpMedicine,MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick}),"bounded five current supplies in order");
  Check(MobileBootstrapClient.TestSupplyPlan(false,true,false,true).Count==0,"dependent capability cannot enter plan alone");
- Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow}),"weapon-only plan has no medicine level2 prerequisite");
+ Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick}),"weapon-only plan has no medicine level2 prerequisite");
  host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual TCP");
  var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});
- Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==1,"real medicine supply instance capability auth");
+ Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==MobileWeaponSupplyCatalog.Version,"real medicine supply instance capability auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="独立补给测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh role saved");character=created.CharacterId;
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"real select");Enter();
@@ -113,19 +113,19 @@ try
  Story(client.TryRequestStarter261State,"supply menu state");Story(client.TryOpenStarter261,"supply menu open");
  Check(client.TryBeginTestSupply(),"independent supply coordinator started");
  Check(!client.TryBeginTestSupply()&&!client.TryBeginTestPreparation(),"duplicate and competing person coordinator refused");RunSupply();
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed,"four grants completed: "+client.TestSupply.Error);
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed,"five grants completed: "+client.TestSupply.Error);
  Check(client.Medicine is {Item:{Count:99},HpItem:{Count:99},Value:{Claimed:true,HpClaimed:true}},"actual HP and MP99 each with original wire inventory");
- Check(client.EquipmentState!.Items.Count==8&&client.IronSpear.Value is {Claimed:true} spear&&spear.Supplies!.Single(s=>s.Type==1008).Claimed,"actual spear and bow saved and received");
- Check(host.Store.State.MobileWeaponInstances is {Count:2},"two existing instance records own server seed and time");
+ Check(client.EquipmentState!.Items.Count==9&&client.IronSpear.Value is {Claimed:true} spear&&new uint[]{1008,1009}.All(type=>spear.Supplies!.Single(s=>s.Type==type).Claimed),"actual spear bow and stick saved and received");
+ Check(host.Store.State.MobileWeaponInstances is {Count:3},"three existing instance records own server seed and time");
  MobileWeaponInstancePolicy.Validate(host.Store.State);Check(true,"actual saved instance cold arithmetic remains valid");
  Check(JsonSerializer.Serialize(host.Store.State.MobileEquipmentPreviews[character].Items,BusinessStore.Json)==legacy,"original six instances unchanged");
- Check(client.TestSupply.Confirmed.Count==4&&host.Store.State.MobileMetricRecords[character].PracticeSkill!.Casts.Count==0,"four server confirmations and no casts");
+ Check(client.TestSupply.Confirmed.Count==5&&host.Store.State.MobileMetricRecords[character].PracticeSkill!.Casts.Count==0,"five server confirmations and no casts");
  string granted=SupplyLedger();int creates=client.ObservedOpcodes.Count(x=>x==102);
  Check(client.TryBeginTestSupply(),"explicit rerun reads grant ledgers");RunSupply();
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count(s=>s.Contains("已领，跳过"))==4,"all four already-claimed entries skipped");
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count(s=>s.Contains("已领，跳过"))==5,"all five already-claimed entries skipped");
  Check(SupplyLedger()==granted&&client.ObservedOpcodes.Count(x=>x==102)==creates,"rerun sends no new item and never rerolls seed/time or refills medicine");
  Check(client.TryBeginTestSupply(),"leave case begins read");Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"actual leave");client.AdvanceTestSupply();
  Check(client.TestSupply.Status==MobileTestPreparationStatus.Stopped&&SupplyLedger()==granted,"scope retirement stops continuation and preserves prior grants");
- Console.WriteLine($"FINALPASS {checks} bounded supply checks; four existing grant services and no extra ledger, implicit leveling or teleport");
+ Console.WriteLine($"FINALPASS {checks} bounded supply checks; five existing grant services and no extra ledger, implicit leveling or teleport");
 }
 finally{client.Disconnect();client.Dispose();host.DisposeAsync().AsTask().GetAwaiter().GetResult();}

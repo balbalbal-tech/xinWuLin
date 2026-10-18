@@ -6,14 +6,14 @@ void Reject(Action action,string name){bool rejected=false;try{action();}catch(I
 uint limit=MobileWeaponSupplyCatalog.CharacterLimitExclusive;
 var bow=MobileWeaponSupplyCatalog.BambooBow;
 Check(bow is {Ordinal:1,Type:1008,Genre:0,Detail:4,Particular:108,Name:"竹木弓"},"immutable_first_published_catalog_identity");
-Check(MobileWeaponSupplyCatalog.Version==1&&MobileWeaponSupplyCatalog.Entries.Count==1,"explicit_finite_version_one");
+Check(MobileWeaponSupplyCatalog.Version==2&&MobileWeaponSupplyCatalog.StorageVersion==1&&MobileWeaponSupplyCatalog.Entries.Count==2,"explicit_wire_two_storage_one");
 Check(MobileWeaponSupplyCatalog.FindType(1008)==bow&&MobileWeaponSupplyCatalog.FindOrdinal(1)==bow,"exact_type_ordinal_join");
 Check(MobileWeaponSupplyCatalog.FindType(1006) is null&&MobileWeaponSupplyCatalog.FindType(1090) is null,"legacy_spear_and_unadmitted_alias_not_new_rows");
 Check(MobileWeaponSupplyCatalog.WireGuid(1,1)==0x71000001&&MobileWeaponSupplyCatalog.WireGuid(limit-1,1)==0x71ffffff,"first_and_last_valid_owner");
 Reject(()=>MobileWeaponSupplyCatalog.WireGuid(0,1),"zero_owner_rejected");
 Reject(()=>MobileWeaponSupplyCatalog.WireGuid(limit,1),"first_invalid_owner_rejected_without_wrap");
 Reject(()=>MobileWeaponSupplyCatalog.WireGuid(uint.MaxValue,1),"maximum_uint_owner_rejected_without_truncation");
-foreach(int ordinal in new[]{0,2,15,16,-1})Reject(()=>MobileWeaponSupplyCatalog.WireGuid(1,ordinal),"unpublished_ordinal_"+ordinal);
+foreach(int ordinal in new[]{0,3,15,16,-1})Reject(()=>MobileWeaponSupplyCatalog.WireGuid(1,ordinal),"unpublished_ordinal_"+ordinal);
 foreach(int ordinal in new[]{0,16,-1,int.MaxValue})Reject(()=>MobileWeaponSupplyCatalog.ComposeGuid(1,ordinal),"partition_domain_"+ordinal);
 foreach(int ordinal in Enumerable.Range(1,15))
 foreach(uint id in new[]{1u,2u,limit-2,limit-1})

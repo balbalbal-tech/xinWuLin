@@ -53,10 +53,10 @@ public partial class GameUi
             (snapshot.State==MobileIronSpearLoadState.Loading?"正在等待服务器…":snapshot.State==MobileIronSpearLoadState.Error?"操作未完成："+snapshot.Error:"服务器已同步领取记录。")+
             "\n铁枪："+(state!.Claimed?"已领取":"未领取")+"\n"+
             string.Join("\n",rows.Select(x=>(MobileWeaponSupplyCatalog.FindType(x.Type)?.Name??"未知")+"："+(x.Claimed?"已领取":"未领取")))+
-            "\n每件仅领1把，单次交谈领取一件；领后关闭重谈可领另一件。\n原背包可在刀剑杖、铁枪、竹木弓之间换装。只供外观测试，\n不增加攻击属性或弓箭射程。药品格6/7保留。";
+            "\n每件仅领1把，单次交谈领取一件；领后关闭重谈可领另一件。\n原背包可在刀剑杖、铁枪、竹木弓、水火棍之间换装。只供外观测试，\n不增加攻击属性或弓箭射程。药品格6/7保留。";
         if(equipmentCombat)
             text="野叟\n武器实例测试（NEW）\n"+status+
-                "\n铁枪/竹木弓由服务器保存seed/time并按原算子重建实例。装备会改变当前物攻；罗汉拳走魔攻分支，不因此增伤。\n请在野叟菜单使用“查看测试属性”读取当前权威数值。每件限领1把，药品格6/7保留；不扩弓箭射程。";
+                "\n铁枪/竹木弓/水火棍由服务器保存seed/time并按原算子重建实例。装备会改变当前物攻；罗汉拳走魔攻分支，不因此增伤。\n请在野叟菜单使用“查看测试属性”读取当前权威数值。每件限领1把，药品格6/7保留；不扩弓箭射程。";
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         if (rich is not null && original is Rect2 clip)

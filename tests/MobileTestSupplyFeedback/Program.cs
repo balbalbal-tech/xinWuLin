@@ -14,7 +14,7 @@ foreach(var kind in new[]{MobileTestSupplyKind.HpMedicine,MobileTestSupplyKind.M
         Check(text.Contains("当前剩余数量未确认")&&!text.Contains("剩余0个"),kind+" unknown or invalid quantity is never zero: "+unknown);
     }
 }
-foreach(var kind in new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow})
+foreach(var kind in new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick})
 {
     string text=MobileTestSupplyFeedback.AlreadyClaimed(kind);
     Check(text.Contains("曾领取1件，本次未新增")&&!text.Contains("药")&&!text.Contains("当前持有")&&!text.Contains("剩余"),kind+" historical grant does not claim current ownership");

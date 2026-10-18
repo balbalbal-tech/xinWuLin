@@ -3,8 +3,8 @@ using Jianxia2.Client.Business;
 
 int assertions=0;
 void Check(bool success,string label){assertions++;if(!success)throw new Exception(label);}
-Check(CombatTestItemIconCatalog.Items.Count==19,"19 source-closed identities");
-Check(CombatTestItemIconCatalog.Items.Select(x=>(x.Genre,x.Detail,x.Particular)).Distinct().Count()==19,"unique GS tuples");
+Check(CombatTestItemIconCatalog.Items.Count==20,"20 source-closed identities");
+Check(CombatTestItemIconCatalog.Items.Select(x=>(x.Genre,x.Detail,x.Particular)).Distinct().Count()==20,"unique GS tuples");
 Check(CombatTestItemIconCatalog.Find(null) is null,"null item");
 foreach(var source in CombatTestItemIconCatalog.Items)
 {

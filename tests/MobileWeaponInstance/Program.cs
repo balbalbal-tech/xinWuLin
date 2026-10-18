@@ -66,7 +66,7 @@ try
  Reject(()=>MobileWeaponInstancePolicy.TimeSeconds(((long)uint.MaxValue+1)*1000),"mobile_weapon_instance_time_domain","time does not wrap");
  Check(MobileWeaponInstancePolicy.TimeSeconds((long)uint.MaxValue*1000+999)==uint.MaxValue,"last native second represented");
  host.StartAsync().GetAwaiter().GetResult();Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"actual TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==1,"paired supply plus instance auth");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==MobileWeaponSupplyCatalog.Version,"paired supply plus instance auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="实例持久甲",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh actual role");character=created.CharacterId;
  Check(host.Store.State.MobileWeaponInstances is null,"no instance until a real claim");

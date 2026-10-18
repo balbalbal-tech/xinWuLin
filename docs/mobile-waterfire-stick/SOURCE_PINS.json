@@ -1,0 +1,392 @@
+{
+  "scope": "New bounded water-fire stick catalog row; no new skill or damage rule",
+  "base": {
+    "tree": "integration/mobile-source-movement-buffer-after-binding",
+    "localAcceptedManifestSha256": "593bd2fc9662d4d0161be17cdabfdeb98cda38238ecd2bfce61d41546151333e"
+  },
+  "weaponTable": {
+    "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+    "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "bytes": 671894,
+    "encoding": "GB18030",
+    "line": 68,
+    "cells": [
+      "水火棍",
+      "0",
+      "5",
+      "29",
+      "50",
+      "",
+      "0",
+      "70",
+      "0",
+      "18;36",
+      "",
+      "1",
+      "84",
+      "",
+      "1",
+      "",
+      "",
+      "",
+      "\\image\\item\\weapon\\wea_sta_003a1.spr",
+      "\\image\\item\\weapon\\wea_sta_003a0.spr",
+      "公门差役常用器械，威风凛凛",
+      "棍1c",
+      "棍",
+      "",
+      "2",
+      "0",
+      "0",
+      "",
+      "0",
+      "999"
+    ],
+    "categoryCounts": {
+      "0": 245,
+      "1": 160,
+      "2": 389,
+      "3": 220,
+      "4": 158,
+      "5": 180,
+      "6": 158,
+      "7": 161,
+      "8": 100,
+      "9": 277,
+      "10": 100,
+      "11": 279,
+      "12": 92,
+      "13": 92,
+      "14": 127
+    }
+  },
+  "coverage": {
+    "beforeCategories": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "beforeItems": {
+      "1001": "戒刀",
+      "1010": "锡杖",
+      "2249": "无我道人之四象法剑",
+      "2171": "伏魔金刚之战意刀",
+      "2177": "传经法师之禅静杖",
+      "7595": "蓝鲸皮甲 (armor)",
+      "1006": "铁枪",
+      "1008": "竹木弓"
+    },
+    "afterCategories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "after": 6,
+    "totalOriginalWeaponCategories": 15,
+    "missing": [
+      0,
+      1,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "worlddb": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "selectedRows": {
+      "item_prototype": {
+        "itemTypeID": 1009,
+        "itemFlags": {
+          "canUse": false,
+          "canSell": true,
+          "canDestroy": false,
+          "canDiscard": true,
+          "isExpireDestroy": false,
+          "isAsyncDelayUse": false,
+          "isDestroyAfterUse": false,
+          "isShortcutField": false,
+          "isShortcutUse": false,
+          "isBatchUse": false,
+          "isSpecial": false,
+          "isCareOutOfUseItem": false,
+          "isMapLimitHave": false,
+          "isTransaction": true,
+          "isNotExtractStone": false,
+          "isRookieDisable": false,
+          "isPKStatusDisable": false,
+          "isSpecialTooltip": false,
+          "isBaGua": false,
+          "canUseWithoutMapLimit": false
+        },
+        "itemClass": 1,
+        "itemSubClass": 1,
+        "item3rdClass": 6,
+        "itemQuality": 0,
+        "itemLevel": 2,
+        "itemStack": 1,
+        "itemWeight": 1,
+        "itemIconId": 30649,
+        "itemBindType": 0,
+        "itemReqLevel": 1,
+        "itemReqGender": 0,
+        "itemReqSect": 0,
+        "itemReqCareer": 0,
+        "itemReqSizeID": 0,
+        "itemReqQuestID": 0,
+        "itemLimitMapType": 0,
+        "itemLimitMapID": 0,
+        "itemLootModelId": 4599,
+        "itemEffectSfx": null,
+        "itemSellType": 1,
+        "itemSellPrice": 71,
+        "itemExpireTime": 0,
+        "itemDuration": 0,
+        "itemConsumable": 0,
+        "itemLootId": 0,
+        "itemSpellId": 0,
+        "itemSpellLevel": 0,
+        "itemSpellTime": 0,
+        "itemScriptId": 0,
+        "itemScriptArgs": "0",
+        "itemParams": null,
+        "itemRemark": null,
+        "itemCatalog": [
+          0,
+          5,
+          29
+        ],
+        "itemDisplayType": 0,
+        "worth": 284
+      },
+      "auto_item_equip_prototype": {
+        "itemTypeID": 1009,
+        "handType": 2,
+        "itemModeId": 4226,
+        "fiveElements": 0,
+        "internalDamageMin": 0.0,
+        "internalDamageMax": 0.0,
+        "externalDamageMin": 18.0,
+        "externalDamageMax": 36.0,
+        "attBaseTypes": null,
+        "attBaseValues": null,
+        "attTypes": null,
+        "attValuesMin": null,
+        "attValuesMax": null,
+        "itemAttach": 11,
+        "dropModel": 4085,
+        "sharpness": 1.0,
+        "brandishSpeed": -16.0,
+        "suitId": 0,
+        "durable": 70,
+        "partsEffect": 0,
+        "repair": 2,
+        "spellID": 0,
+        "spellLevel": 0
+      },
+      "auto_resource_model": {
+        "Id": 4226,
+        "strFile": "wea_stick_4",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "auto_resource_texture": {
+        "Id": 30649,
+        "strFile": "wea_sta_003a0"
+      }
+    },
+    "basicActionSchemaSource": {
+      "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "sourceSchemaBlob": "d04d9991242963882b8d85607889cc9ef295146e",
+      "table": {
+        "name": "auto_basic_actions",
+        "length": 5149,
+        "offset": 3109055
+      },
+      "validation": {
+        "compression": "deflate",
+        "declaredRows": 896,
+        "decodedRows": 896,
+        "duplicateKeys": 0,
+        "unreadBytes": 0,
+        "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b"
+      }
+    },
+    "basicActions": [
+      {
+        "index": 10600,
+        "bodyType": 1,
+        "weaponTyps": 6,
+        "actionType": 0,
+        "name": "gun_stand2_m1",
+        "onMountName": "zs_stand1_m1"
+      },
+      {
+        "index": 10602,
+        "bodyType": 1,
+        "weaponTyps": 6,
+        "actionType": 2,
+        "name": "gun_move_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 10603,
+        "bodyType": 1,
+        "weaponTyps": 6,
+        "actionType": 3,
+        "name": "gun_walk_m1",
+        "onMountName": "ys_walk_m1"
+      }
+    ]
+  },
+  "uiPrefab": {
+    "repository": "balbalbal-tech/jianxia2",
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "path": "Assets/Resources/UI_Item_1.prefab",
+    "gitBlob": "b23c0e9335b5006023487549b5291c177858a644",
+    "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+    "bytes": 101160,
+    "name": "wea_sta_003a0",
+    "rect": [
+      1425,
+      354,
+      110,
+      116
+    ],
+    "paddingLTRB": [
+      7,
+      1,
+      3,
+      3
+    ]
+  },
+  "atlasVerification": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+    "path": "client/assets/ui/source/UI_Item_1_48766e6738.png",
+    "bytes": 5747703,
+    "git_blob": "827db3e893cc4a6b2df9e5ea69e7b5b98d20dc18",
+    "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+    "method": "cloud Chrome fixed-commit blob Download raw file; exact bytes; read-only",
+    "png_size": [
+      2048,
+      2048
+    ],
+    "png_mode": "RGBA",
+    "crc_chunks": 93,
+    "rect": [
+      1425,
+      354,
+      110,
+      116
+    ],
+    "nontransparent_pixels": 2595,
+    "rect_alpha_bbox": [
+      0,
+      1,
+      110,
+      116
+    ]
+  },
+  "existingOfficialBlobs": [
+    {
+      "path": "client/assets/characters/wea_stick_4.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "4d93226e0caa3d801e766e0f19ffc49672180437",
+      "sha256": "fd4ca533cade900196ae888b1960bcf6a36f4c2363c5b41ebd4044edbc129d2f",
+      "bytes": 1780,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/characters/wea_stick_4.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "a526176192494e85df769544ed3ceff0a1cdafa7",
+      "sha256": "5e6aab16bb0ca15ff00c1a54963b21920021b4905bd1df14e13fa8cfe8de7edf",
+      "bytes": 2408,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/characters/textures/81421336a796c008.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "5382bffa44b1fd6e38e7ed7206cc76c255eed7a1",
+      "sha256": "81421336a796c0082ef313e0e87b51cfdf8e4978115b5ff074249d27d37a0b44",
+      "bytes": 20798,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_1_48766e6738.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "827db3e893cc4a6b2df9e5ea69e7b5b98d20dc18",
+      "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+      "bytes": 5747703,
+      "newPayload": false
+    }
+  ],
+  "curveBindingStatic": {
+    "method": "static exact source curves matched by target node basename to current original Male1011 glTF; no Godot render assertion",
+    "model": {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "bytes": 736301
+    },
+    "clips": [
+      {
+        "name": "gun_move_m1",
+        "tracks": 129,
+        "uniqueTargetNodes": 43,
+        "allTargetNamesUniqueInOriginalModel": true
+      },
+      {
+        "name": "gun_stand2_m1",
+        "tracks": 129,
+        "uniqueTargetNodes": 43,
+        "allTargetNamesUniqueInOriginalModel": true
+      },
+      {
+        "name": "gun_walk_m1",
+        "tracks": 123,
+        "uniqueTargetNodes": 41,
+        "allTargetNamesUniqueInOriginalModel": true
+      }
+    ]
+  },
+  "curveManifest": "client/LocomotionSource/stick-manifest.json",
+  "contracts": {
+    "wireCatalogVersion": 2,
+    "persistentSupplyRecordVersion": 1,
+    "instanceVersion": 1,
+    "ordinal": 2,
+    "wireGuid": "0x72000000 | CharacterId, 0 < CharacterId < 0x01000000",
+    "tuple": [
+      0,
+      5,
+      29
+    ],
+    "mobileType": 1009,
+    "mobileThirdClass": 6,
+    "handType": 2,
+    "modelId": 4226,
+    "iconId": 30649,
+    "sourceSocket": "$youshou",
+    "nativeWeaponSlot": 2,
+    "mobileWeaponSlot": 10
+  }
+}

@@ -58,7 +58,7 @@ internal static class MobileWeaponSupplyPolicy
             if(v is null||!state.AdventurePlayers.TryGetValue(id,out var player)||!state.Gameplay.Actors.TryGetValue(id,out var actor)||
                 !state.MobileEquipmentPreviews.TryGetValue(id,out var preview)||!state.MobileMetricRecords.ContainsKey(id)||
                 v.Character!=id||v.Generation!=player.CharacterGeneration||v.Generation!=preview.Generation||
-                v.Version!=MobileWeaponSupplyCatalog.Version||v.Policy!=MobileWeaponSupplyCatalog.Policy||v.SourceSha256!=MobileWeaponSupplyCatalog.SourceSha256||
+                v.Version!=MobileWeaponSupplyCatalog.StorageVersion||v.Policy!=MobileWeaponSupplyCatalog.Policy||v.SourceSha256!=MobileWeaponSupplyCatalog.SourceSha256||
                 v.Revision is <1 or >1_000_000_000||v.Items is null||v.Items.Count<1||v.Items.Count>MobileWeaponSupplyCatalog.Entries.Count||
                 v.Items.Any(i=>i is null)||v.Items.Select(i=>i.Ordinal).Distinct().Count()!=v.Items.Count)
                 throw new InvalidDataException("mobile_weapon_supply_owner_or_version");
@@ -95,7 +95,7 @@ internal static class MobileWeaponSupplyPolicy
         uint wire=MobileWeaponSupplyCatalog.WireGuid(id,entry.Ordinal);
         if(!MobileIronSpearPolicy.GuidAvailable(next,wire)||!GuidAvailable(next,wire))throw new InvalidOperationException("mobile_weapon_supply_wire_collision");
         int cell=MobileEquipmentExchangePolicy.FreeBagCell(next,id,preferEight:true);if(cell<0)throw new InvalidOperationException("mobile_weapon_supply_bag_full");
-        var v=Find(next,id)??new(){Version=MobileWeaponSupplyCatalog.Version,Policy=MobileWeaponSupplyCatalog.Policy,SourceSha256=MobileWeaponSupplyCatalog.SourceSha256,Character=id,Generation=generation,Revision=0};
+        var v=Find(next,id)??new(){Version=MobileWeaponSupplyCatalog.StorageVersion,Policy=MobileWeaponSupplyCatalog.Policy,SourceSha256=MobileWeaponSupplyCatalog.SourceSha256,Character=id,Generation=generation,Revision=0};
         next.MobileWeaponSupplies??=[];
         next.MobileWeaponSupplies[id]=v with{Revision=checked(v.Revision+1),Items=[..v.Items,new(entry.Ordinal,type,wire,wire,cell,grant)]};
         Validate(next);
