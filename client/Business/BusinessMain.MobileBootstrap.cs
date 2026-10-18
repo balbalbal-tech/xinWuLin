@@ -60,6 +60,7 @@ public partial class BusinessMain
     private bool _mobileMultiCornerPathEnabled;
     private bool _mobileFemaleProfileEnabled;
     private bool _mobileFemaleEquipmentEnabled;
+    private bool _mobileFemaleTwoPlayerEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
     private long _mobileMotionTime;
     private MobileOnePathState? _mobileNavigationOwner;
@@ -138,6 +139,7 @@ public partial class BusinessMain
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
             _mobileFemaleProfileEnabled=MobileFemaleProfileLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileFemaleEquipmentEnabled=MobileFemaleProfileLaunchOptions.Equipment(args,_mobileFemaleProfileEnabled);
+            _mobileFemaleTwoPlayerEnabled=MobileFemaleProfileLaunchOptions.TwoPlayer(args,_mobileFemaleEquipmentEnabled);
             _mobileMultiCornerPathEnabled=MobileMultiCornerPathLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
@@ -231,7 +233,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin(_mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileFemaleTwoPlayerEnabled ? "NEW 双女侠外观互看 · 两个不同账号/角色；泉州野叟领三武器；仅一位远端，无战斗" : _mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private readonly MobileSelectionRejectionNotice _mobileSelectionRejectionNotice = new();

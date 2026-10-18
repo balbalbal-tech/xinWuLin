@@ -16,23 +16,27 @@ internal sealed record StoredMobileFemaleProfile
 internal static class MobileFemaleProfilePolicy
 {
     internal const string Id="new-mobile-female-map25-v1";
+    internal const string TwoPlayerEquipmentId="new-mobile-two-female-equipment-map25-v1";
     internal const int Version=1;
     internal static readonly string Hash=AdventureInitialPolicy.Digest(Id+"|female-create:"+AdventureInitialPolicy.FemaleSha256+
         "|true-appearance10212-genderfemale-sourceSex2|fresh-world-only|map25-single-owner|repeated-metric4-R18|new-HP100-MP100-AP100|empty-inventory-no-skills-no-growth-no-crossmap");
     internal static readonly string EquipmentHash=AdventureInitialPolicy.Digest(MobileFemaleEquipmentCatalog.RuntimeMode+"|female-create:"+AdventureInitialPolicy.FemaleSha256+"|map25-single-owner-new100-metric4-R18|empty-at-birth|real-npc24849-known2m-idle|female-three-once-source-instances-v1");
-    internal static bool EquipmentWorld(OnlineState s)=>s.MobileFemaleProfile is{Policy:MobileFemaleEquipmentCatalog.RuntimeMode,Version:Version} m&&m.Sha256==EquipmentHash;
-    internal static bool Valid(StoredMobileFemaleProfile? value)=>value is{Version:Version}&&(value.Policy==Id&&value.Sha256==Hash||value.Policy==MobileFemaleEquipmentCatalog.RuntimeMode&&value.Sha256==EquipmentHash);
-    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool equipmentEnabled=false)
+    internal static readonly string TwoPlayerEquipmentHash=AdventureInitialPolicy.Digest(TwoPlayerEquipmentId+"|female-create:"+AdventureInitialPolicy.FemaleSha256+"|map25-two-distinct-accounts-one-known-remote-new100-metric4-R18|empty-at-birth|real-npc24849-known2m-idle|female-three-once-source-instances-v1");
+    internal static bool TwoPlayerEquipmentWorld(OnlineState s)=>s.MobileFemaleProfile is{Policy:TwoPlayerEquipmentId,Version:Version} m&&m.Sha256==TwoPlayerEquipmentHash;
+    internal static bool EquipmentWorld(OnlineState s)=>TwoPlayerEquipmentWorld(s)||s.MobileFemaleProfile is{Policy:MobileFemaleEquipmentCatalog.RuntimeMode,Version:Version} m&&m.Sha256==EquipmentHash;
+    internal static bool Valid(StoredMobileFemaleProfile? value)=>value is{Version:Version}&&(value.Policy==Id&&value.Sha256==Hash||value.Policy==MobileFemaleEquipmentCatalog.RuntimeMode&&value.Sha256==EquipmentHash||value.Policy==TwoPlayerEquipmentId&&value.Sha256==TwoPlayerEquipmentHash);
+    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool equipmentEnabled=false,bool twoPlayersEnabled=false)
     {
+        if(twoPlayersEnabled&&(!enabled||!equipmentEnabled))throw new InvalidDataException("mobile_two_female_requires_equipment_profile");
         if(equipmentEnabled&&!enabled)throw new InvalidDataException("mobile_female_equipment_requires_profile");
         if(!enabled)
         {if(state.MobileFemaleProfile is not null||state.MobileFemaleEquipments is not null)throw new InvalidDataException("mobile_female_profile_required_for_save");return;}
         if(fileExisted)
-        {if(!Valid(state.MobileFemaleProfile)||EquipmentWorld(state)!=equipmentEnabled)throw new InvalidDataException("mobile_female_fresh_world_required");return;}
+        {if(!Valid(state.MobileFemaleProfile)||EquipmentWorld(state)!=equipmentEnabled||TwoPlayerEquipmentWorld(state)!=twoPlayersEnabled)throw new InvalidDataException("mobile_female_fresh_world_required");return;}
         // An existing empty or ordinary world is not silently reclassified.
         if(state.Characters.Count!=0||state.AdventurePlayers.Count!=0||state.Gameplay.Actors.Count!=0)
             throw new InvalidDataException("mobile_female_fresh_world_required");
-        state.MobileFemaleProfile=new(){Policy=equipmentEnabled?MobileFemaleEquipmentCatalog.RuntimeMode:Id,Version=Version,Sha256=equipmentEnabled?EquipmentHash:Hash};
+        state.MobileFemaleProfile=new(){Policy=twoPlayersEnabled?TwoPlayerEquipmentId:equipmentEnabled?MobileFemaleEquipmentCatalog.RuntimeMode:Id,Version=Version,Sha256=twoPlayersEnabled?TwoPlayerEquipmentHash:equipmentEnabled?EquipmentHash:Hash};
         if(equipmentEnabled)state.MobileFemaleEquipments=[];
     }
     internal static bool Eligible(OnlineState s,uint id)

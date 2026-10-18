@@ -23,7 +23,13 @@ public sealed partial class BusinessServer
     private PlayerCreateBody BuildRemotePlayer(MobileSelection source,byte? sampledPercent=null)
     {
         var stored=_store.State.AdventurePlayers[source.Character];
-        if(stored.AppearanceId!=1011||stored.Gender!="male")throw new InvalidOperationException("remote_player_appearance_not_supported");
+        if(MobileFemaleTwoPlayersEnabled)
+        {
+            if(!MobileFemaleProfilePolicy.TwoPlayerEquipmentWorld(_store.State)||
+                !MobileFemaleProfilePolicy.Eligible(_store.State,source.Character))
+                throw new InvalidOperationException("remote_female_player_identity_not_supported");
+        }
+        else if(stored.AppearanceId!=1011||stored.Gender!="male")throw new InvalidOperationException("remote_player_appearance_not_supported");
         var snapshot=source.Registry.CaptureMetric(source.Runtime!);
         var hero=BuildMobileHero(source); // Own Hero remains absolute; this separate remote body exposes only a ratio.
         byte percent=sampledPercent??Recovered_SourceHpPercent.Encode(snapshot.Resources.Hp,snapshot.Resources.MaxHp);
@@ -48,6 +54,21 @@ public sealed partial class BusinessServer
         if(target.KnownPlayers.Count!=0)throw new InvalidOperationException("remote_player_capacity");
         SendMobile(recipient,MobileWorldCodec.EncodeCreateObject(new(source.Hero,BuildRemotePlayer(source,sampledPercent)),target.Hero));
         target.KnownPlayers.Add(source.Character,source);
+    }
+    private void PublishRemoteFemaleEquipment(Peer sourcePeer,MobileSelection source,Packet reload)
+    {
+        if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_remote_equipment_gate_required");
+        if(!MobileFemaleTwoPlayersEnabled||!ReadyRemoteRecipient(sourcePeer,out var current)||
+            !ReferenceEquals(current,source)||!sourcePeer.FemaleProfileAccepted||!sourcePeer.FemaleEquipmentAccepted)return;
+        // Reuse the male profile's exact-current, same-instance, known-source
+        // recipient boundary. Only the committed public417 is shared.
+        foreach(var recipient in _peers.Values)
+        {
+            if(ReferenceEquals(recipient,sourcePeer)||!recipient.FemaleProfileAccepted||!recipient.FemaleEquipmentAccepted||
+                !ReadyRemoteRecipient(recipient,out var observer)||!observer.EquipmentPreview||observer.Instance!=source.Instance||
+                !observer.KnownPlayers.TryGetValue(source.Character,out var known)||!ReferenceEquals(known,source))continue;
+            SendMobile(recipient,reload);
+        }
     }
     private void PublishReadyRemotePlayers(Peer entering,MobileSelection scope)
     {

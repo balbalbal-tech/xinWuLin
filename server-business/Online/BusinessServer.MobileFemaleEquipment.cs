@@ -234,7 +234,9 @@ public sealed partial class BusinessServer
                 RetireMobileFemaleEquipment(peer);
                 var swap=new PacketWriter();swap.I32(equip?1:0);swap.U32(equip?slots.Bag:slots.Equipment);swap.I32(equip?0:1);swap.U32(equip?slots.Equipment:slots.Bag);
                 SendMobile(peer,new(106,swap.ToArray()));SendMobile(peer,new(equip?(ushort)99:(ushort)101,Array.Empty<byte>()));
-                SendMobile(peer,MobileWorldCodec.EncodeEquipmentReload(new(scope.Hero,MobileFemaleEquipmentPolicy.Equipped(_store.State,scope.Character))));
+                var reload=MobileWorldCodec.EncodeEquipmentReload(new(scope.Hero,MobileFemaleEquipmentPolicy.Equipped(_store.State,scope.Character)));
+                SendMobile(peer,reload);
+                PublishRemoteFemaleEquipment(peer,scope,reload);
             }
             catch{EnterMobileGlobalRecovery();throw;}
         }

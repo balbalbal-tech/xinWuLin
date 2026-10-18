@@ -1,14 +1,18 @@
-﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath, [switch]$MultiCornerCrossMapPreset, [switch]$FemaleMap25, [switch]$FemaleEquipmentMap25)
+﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath, [switch]$MultiCornerCrossMapPreset, [switch]$FemaleMap25, [switch]$FemaleEquipmentMap25, [switch]$FemaleEquipmentTwoPlayerMap25)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
+if ($FemaleEquipmentTwoPlayerMap25) {
+    if ($PSBoundParameters.ContainsKey('FemaleMap25') -or $PSBoundParameters.ContainsKey('FemaleEquipmentMap25')) { throw 'Choose only FemaleEquipmentTwoPlayerMap25.' }
+    $FemaleEquipmentMap25 = $true
+}
 if ($FemaleEquipmentMap25) {
     if ($PSBoundParameters.ContainsKey('FemaleMap25')) { throw 'Choose either FemaleMap25 or FemaleEquipmentMap25, not both.' }
     $FemaleMap25 = $true
 }
 if ($FemaleMap25) {
-    $FemaleSwitch = if ($FemaleEquipmentMap25) { 'FemaleEquipmentMap25' } else { 'FemaleMap25' }
+    $FemaleSwitch = if ($FemaleEquipmentTwoPlayerMap25) { 'FemaleEquipmentTwoPlayerMap25' } elseif ($FemaleEquipmentMap25) { 'FemaleEquipmentMap25' } else { 'FemaleMap25' }
     foreach ($key in $PSBoundParameters.Keys) {
-        if ($key -notin @('Target',$FemaleSwitch)) { throw "FemaleMap25 is an isolated fixed profile; do not combine it with $key." }
+        if ($key -notin @('Target',$FemaleSwitch) -and -not ($FemaleEquipmentTwoPlayerMap25 -and $Target -eq 'Client' -and $key -eq 'SkipClientBuild')) { throw "FemaleMap25 is an isolated fixed profile; do not combine it with $key." }
     }
     . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
 }
@@ -95,8 +99,8 @@ $Profile = 'new-mobile-repeated-v1'
 $SaveFolder = 'runtime/saves-mobile-repeated-v1'
 $ClientLauncher = 'Start-MobileRepeated-Client.bat'
 if ($FemaleMap25) {
-    $Profile = if ($FemaleEquipmentMap25) { 'new-mobile-female-equipment-map25-v1' } else { 'new-mobile-female-map25-v1' }
-    $SaveFolder = if ($FemaleEquipmentMap25) { 'runtime/saves-mobile-female-equipment-map25-v1' } else { 'runtime/saves-mobile-female-map25-v1' }
+    $Profile = if ($FemaleEquipmentTwoPlayerMap25) { 'new-mobile-two-female-equipment-map25-v1' } elseif ($FemaleEquipmentMap25) { 'new-mobile-female-equipment-map25-v1' } else { 'new-mobile-female-map25-v1' }
+    $SaveFolder = if ($FemaleEquipmentTwoPlayerMap25) { 'runtime/saves-mobile-two-female-equipment-map25-v1' } elseif ($FemaleEquipmentMap25) { 'runtime/saves-mobile-female-equipment-map25-v1' } else { 'runtime/saves-mobile-female-map25-v1' }
 }
 if ($OrdinaryCreature) {
     $Profile = 'new-mobile-ordinary-creature-repeated-v1'
@@ -142,8 +146,8 @@ if ($PairedCombatPreset) {
     $SaveFolder = $FieldPreset.SaveFolder
     $ClientLauncher = $FieldPreset.ClientLauncher
 }
-if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview -and -not $EquipmentCrossMap) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
-$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap
+if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview -and -not $EquipmentCrossMap -and -not $FemaleEquipmentTwoPlayerMap25) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
+$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap -or $FemaleEquipmentTwoPlayerMap25
 $MarkerProfile = $Profile
 if ($CrossMap -or $TwoPlayerCrossMap -or $EquipmentCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
 if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) {
@@ -481,6 +485,7 @@ function Start-RepeatedClient {
         $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
         if ($FemaleMap25) { $ClientArguments += '--mobile-female-map25-v1' }
         if ($FemaleEquipmentMap25) { $ClientArguments += '--mobile-female-equipment-map25-v1' }
+        if ($FemaleEquipmentTwoPlayerMap25) { $ClientArguments += '--mobile-two-female-equipment-map25-v1' }
         if ($OrdinaryCreature) { $ClientArguments += '--mobile-ordinary-creature-v1' }
         if ($CrossMap) { $ClientArguments += '--mobile-crossmap-v1' }
         if ($TwoPlayer) { $ClientArguments += '--mobile-two-player-v1' }
@@ -502,10 +507,12 @@ try {
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
     if ($FemaleMap25) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        if ($FemaleEquipmentMap25) { Write-Host 'NEW FemaleEquipmentMap25: female10212, original Body2 and three weapon appearances; talk to the real Yesou NPC for one-time test grants.' -ForegroundColor Yellow }
+        if ($FemaleEquipmentTwoPlayerMap25) { Write-Host 'NEW FemaleEquipmentTwoPlayerMap25: two real female10212 characters; one known remote Body2 and original equipped appearance per client.' -ForegroundColor Yellow }
+        elseif ($FemaleEquipmentMap25) { Write-Host 'NEW FemaleEquipmentMap25: female10212, original Body2 and three weapon appearances; talk to the real Yesou NPC for one-time test grants.' -ForegroundColor Yellow }
         else { Write-Host 'NEW FemaleMap25: original female10212/Body2 appearance and basic movement only.' -ForegroundColor Yellow }
         Write-Host "Separate fresh-only save: $SaveFolder. Create a new female character; no migration of old saves."
-        if ($FemaleEquipmentMap25) { Write-Host 'One client/map25, separate empty 64-slot inventory. Click Yesou, claim one item per conversation, then press I to equip. No combat, growth or cross-map.' }
+        if ($FemaleEquipmentTwoPlayerMap25) { Write-Host 'Use two DIFFERENT accounts/characters. First client builds/imports; second may use -SkipClientBuild after it finishes. Each private 64-slot bag and one-time claim ledger stays independent; only Player82/417 appearance and motion are shared. No combat or cross-map.' }
+        elseif ($FemaleEquipmentMap25) { Write-Host 'One client/map25, separate empty 64-slot inventory. Click Yesou, claim one item per conversation, then press I to equip. No combat, growth or cross-map.' }
         else { Write-Host 'One client, map25, empty inventory. No NPCs, tasks, growth, combat, cross-map or equipment claims.' }
         Write-Host "Both endpoints use -$FemaleSwitch. Only Maps, NativeLibrary and Godot paths are reused; shared feature switches are ignored."
     } elseif ($PairedCombatPreset) {

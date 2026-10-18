@@ -28,14 +28,16 @@ public sealed partial class MobileBootstrapClient
     public MobileFemaleEquipmentSnapshot FemaleEquipment=>new(_femaleEquipmentState,_femaleEquipmentValue,_femaleEquipmentError);
     // Only the old admitted connection/scope prefix before its lifecycle reply.
     // Keep one correlated control identity, not a live inventory or contact capability.
-    private sealed record FemaleEquipmentRetiredPrefix(long Connection,long Epoch,ObjGuid Hero,string? RequestId,ushort RequestOpcode);
+    private sealed record FemaleEquipmentRetiredPrefix(long Connection,long Epoch,ObjGuid Hero,string? RequestId,ushort RequestOpcode,ObjGuid Remote);
     private FemaleEquipmentRetiredPrefix? _femaleEquipmentRetiredPrefix;
     private FemaleEquipmentRetiredPrefix? CaptureFemaleEquipmentLeavingPrefix()
     {
         if(FemaleRetiredPrefixCurrent&&_femaleEquipmentRetiredPrefix is {} held)return held with{Epoch=ScopeEpoch};
         return FemaleEquipmentAccepted&&WorldOwnerCurrent&&Phase==MobileBootstrapPhase.InMap&&
             EquipmentState is {Active:true,FemaleDomain:true} equipment&&equipment.Hero==_worldOwner!.Hero
-            ?new(ConnectionGeneration,ScopeEpoch,equipment.Hero,_femaleEquipmentPending,_femaleEquipmentOpcode):null;
+            ?new(ConnectionGeneration,ScopeEpoch,equipment.Hero,_femaleEquipmentPending,_femaleEquipmentOpcode,
+                FemaleTwoPlayer&&RemotePlayerScope is {Registry.Active:true,AllowFemalePlayer:true} remote&&remote.Hero==equipment.Hero&&remote.Instance==EnteredMap?.InstanceGuid
+                    ?remote.Entries.SingleOrDefault(e=>remote.Current(e))?.Guid??default:default):null;
     }
     private bool FemaleRetiredPrefixCurrent=>_femaleEquipmentRetiredPrefix is {} held&&Phase==MobileBootstrapPhase.Leaving&&
         held.Connection==ConnectionGeneration&&held.Epoch+1==ScopeEpoch&&_worldOwner is null&&EquipmentState is null;
@@ -53,7 +55,20 @@ public sealed partial class MobileBootstrapClient
                 var reply=ReadControl<MobileFemaleEquipmentReply>(packet);
                 return held.RequestId is not null&&reply.RequestId==held.RequestId&&reply.RequestOpcode==held.RequestOpcode&&
                     reply.State is {} value&&value.CharacterId==held.Hero.Uid;
+            case 47 or 48 or 51:
+                if(held.Remote==default||new PacketReader(packet.Payload).Guid()!=held.Remote)return false;
+                // Same bounded original Player decoders; no registry or renderer is created.
+                if(packet.Opcode==51)_=MobileWorldCodec.DecodePlayerTurn(new(packet.Opcode,packet.Payload));
+                else _=New_OrdinaryRenderScope.DecodeRemotePath(new(packet.Opcode,packet.Payload));
+                return true;
             case 85:
+                if(new PacketReader(packet.Payload).Guid()==held.Remote&&held.Remote!=default)
+                {
+                    var health=AttributeCodec.Decode(new(packet.Opcode,packet.Payload),ObjectPropertyType.Player);
+                    if(health.Values.Count!=2||health.Values[0].Index!=3||health.Values[1].Index!=4||health.Values.Any(x=>x.RawBits>int.MaxValue))
+                        throw new InvalidDataException("mobile_female_remote_retired_health_payload");
+                    return true;
+                }
                 _=DecodeFemaleSupplierHealth(new(packet.Opcode,packet.Payload));return true;
             case 99 or 101:
                 new PacketReader(packet.Payload).EnsureEnd();return true;
@@ -65,7 +80,7 @@ public sealed partial class MobileBootstrapClient
                 return swap.SourceStorage!=swap.TargetStorage&&RetiredFemaleSlot(swap.SourceStorage,swap.SourceSlot)&&RetiredFemaleSlot(swap.TargetStorage,swap.TargetSlot);
             case 417:
                 var visible=MobileWorldCodec.DecodeEquipmentReload(new(packet.Opcode,packet.Payload));
-                return visible.Guid==held.Hero&&visible.Equipment.Count<=1&&visible.Equipment.All(x=>x.Slot==10&&RetiredFemaleItem(x.Item,held.Hero.Uid));
+                return (visible.Guid==held.Hero||held.Remote!=default&&visible.Guid==held.Remote)&&visible.Equipment.Count<=1&&visible.Equipment.All(x=>x.Slot==10&&RetiredFemaleItem(x.Item,visible.Guid.Uid));
             default:return false;
         }
     }

@@ -5,6 +5,9 @@ public sealed partial class MobileBootstrapClient
 {
     public const string FemaleProfileRuntimeMode = "new-mobile-female-map25-v1";
     public bool FemaleProfile { get; }
+    public const string FemaleTwoPlayerRuntimeMode = "new-mobile-two-female-equipment-map25-v1";
+    // Independent runtime admission, not the old male TwoPlayer raw flag.
+    public bool FemaleTwoPlayer { get; }
     private bool _femaleProfileAccepted;
     public bool FemaleProfileAccepted => FemaleProfile && _femaleProfileAccepted;
     private Versioned PrepareFemaleProfileAuthentication(ushort opcode, Versioned value)

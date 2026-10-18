@@ -1,5 +1,6 @@
 using Godot;
 using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.World;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
@@ -85,17 +86,18 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         {
             var stop = load.Stop.Token;
             await serial.WaitAsync(stop); acquired = true;
-            bool player = load.Asset == OrdinaryAssetContract.Male1011;
+            bool female = load.Asset == OrdinaryAssetContract.Female10212;
+            bool player = load.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212;
             bool westNpc = load.Asset == OrdinaryAssetContract.Creature1797;
             bool eastGuide = load.Asset == OrdinaryAssetContract.Creature1166;
             bool learningNpc = load.Asset == OrdinaryAssetContract.Creature1449;
             bool combatHumanoid = load.Asset == OrdinaryAssetContract.Creature1183;
-            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide, learningNpc, combatHumanoid), stop);
+            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide, learningNpc, combatHumanoid, femaleHero:female), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                player ? TrainingAssets.Model : combatHumanoid ? MobileBootstrapAssets.CombatHumanoidModel : learningNpc ? MobileBootstrapAssets.LearningNpcModel : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
+                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : combatHumanoid ? MobileBootstrapAssets.CombatHumanoidModel : learningNpc ? MobileBootstrapAssets.LearningNpcModel : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
             if (!player && !westNpc && !eastGuide && !learningNpc && !combatHumanoid) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
@@ -140,7 +142,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
-        if (value.Asset == OrdinaryAssetContract.Male1011)
+        if (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212)
         {
             // Full82/417 replace the admitted visible list on this same entry.
             // Reuse the Hero's exact model/socket/skin bindings. A missing or
@@ -161,7 +163,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
-        actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
+        actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
         actor.SetSourceScale(1);
     }
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
