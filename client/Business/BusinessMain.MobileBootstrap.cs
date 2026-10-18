@@ -32,6 +32,7 @@ public partial class BusinessMain
     private bool _mobileCombatJiayeTimingEnabled;
     private bool _mobileCombatBasicAttackEnabled;
     private bool _mobileRemoteCombatPreviewEnabled;
+    private bool _mobileRemoteCombatJiayePreviewEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatWeituoEnabled;
     private bool _mobileCombatDaxumiEnabled;
@@ -149,6 +150,7 @@ public partial class BusinessMain
             _mobileCombatJiayeTimingEnabled = MobileCombatJiayeTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatSecondEnabled);
             _mobileCombatBasicAttackEnabled = MobileCombatBasicAttackLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileRemoteCombatPreviewEnabled = MobileRemoteCombatPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileRemoteCombatJiayePreviewEnabled = MobileRemoteCombatJiayePreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileRemoteCombatPreviewEnabled);
             if (_mobileCombatFuhuEnabled) GD.Print("NEW Fuhu practice requested: real learned46 and MP85 gate the original third HUD slot. Original animation is supported; Hit Sprite19 remains unresolved.");
             _mobileIronSpearEnabled = MobileIronSpearLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileStarter261Enabled, _mobileCombatPracticeEnabled);
             _mobileWeaponSupplyEnabled = MobileWeaponSupplyLaunchOptions.Parse(args, _mobileIronSpearEnabled);

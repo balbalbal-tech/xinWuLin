@@ -4,7 +4,7 @@ using Jianxia2.Client.SkillVisual;
 namespace Jianxia2.Client.Business;
 internal partial class AdventureView
 {
-    private LuohanUnityVisuals? _remoteCombatVisual;
+    private RemoteCombatUnityVisuals? _remoteCombatVisual;
     private MobileBootstrapClient? _remoteCombatVisualOwner;
     private MobileBootstrapViewBinding? _remoteCombatVisualBinding;
     private MobileRemoteCombatEvent? _remoteCombatVisualRoot;
@@ -50,14 +50,14 @@ internal partial class AdventureView
                 {
                     ClearRemoteCombatPreview();
                     _remoteCombatVisualOwner = owner; _remoteCombatVisualBinding = binding;
-                    _remoteCombatVisual = new LuohanUnityVisuals { ApplyWorldOrderCompatibility = true, ImpactPlacement = LuohanImpactPlacement.Humanoid };
+                    _remoteCombatVisual = new RemoteCombatUnityVisuals();
                     _held.AddChild(_remoteCombatVisual);
                     _remoteCombatFence = new(receipt.Caster.Guid.Uid, checked(++_remoteCombatVisualEpoch), binding.ScopeEpoch);
                     if (!_remoteCombatVisual.Activate(_remoteCombatFence)) throw new InvalidDataException(_remoteCombatVisual.Diagnostic);
                 }
                 _remoteCombatVisualRoot = receipt; _remoteCombatVisualCast = receipt.CastId; _remoteCombatActionOpen = true;
                 caster.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(receipt.Direction.X, receipt.Direction.Z)));
-                _remoteCombatActionOpen = _remoteCombatVisual.PlayChant(_remoteCombatFence, receipt.CastId, receipt.Sequence, caster);
+                _remoteCombatActionOpen = _remoteCombatVisual.PlayChant(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster);
                 if (_remoteCombatActionOpen) remotePlayers.BindRemoteCombatHeading(receipt, () =>
                     ReferenceEquals(owner, _remoteCombatVisualOwner) && _remoteCombatVisualBinding == binding &&
                     _remoteCombatActionOpen && owner.CurrentRemoteCombatEvent(receipt));
@@ -65,12 +65,12 @@ internal partial class AdventureView
                 return;
             }
             if (_remoteCombatVisualRoot is not { } root || _remoteCombatVisual is null ||
-                receipt.CastId != _remoteCombatVisualCast || root.CastSerial != receipt.CastSerial || root.CastInstance != receipt.CastInstance ||
+                receipt.DisplaySkillId != root.DisplaySkillId || receipt.CastId != _remoteCombatVisualCast || root.CastSerial != receipt.CastSerial || root.CastInstance != receipt.CastInstance ||
                 !ReferenceEquals(root.CasterCreation, receipt.CasterCreation) || !ReferenceEquals(root.TargetCreation, receipt.TargetCreation)) return;
             switch (receipt.Kind)
             {
                 case MobileRemoteCombatEventKind.Hurt when receipt.Damage > 0:
-                    _remoteCombatVisual.PlayImpact(_remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target);
+                    _remoteCombatVisual.PlayImpact(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target);
                     RemoteCombatVisualDiagnostic = _remoteCombatVisual.Diagnostic; break;
                 case MobileRemoteCombatEventKind.Channel:
                     RemoteCombatVisualDiagnostic = "actual194_original_soundGo_empty"; break;
@@ -79,8 +79,8 @@ internal partial class AdventureView
                 case MobileRemoteCombatEventKind.Stop:
                     // Original197 ends this exact action. Confirmed impact tails
                     // finish on normal completion; cancellation retires this root.
-                    if (receipt.IsCanceled) _remoteCombatVisual.CancelCast(receipt.CastId);
-                    else _remoteCombatVisual.RetireChant(receipt.CastId);
+                    if (receipt.IsCanceled) _remoteCombatVisual.CancelCast(receipt.DisplaySkillId, receipt.CastId);
+                    else _remoteCombatVisual.RetireChant(receipt.DisplaySkillId, receipt.CastId);
                     _remoteCombatActionOpen = false;
                     remotePlayers.ClearRemoteCombatHeading(receipt.CastId);
                     RemoteCombatVisualDiagnostic = receipt.IsCanceled ? "actual197_cancelled" : "actual197_completed"; break;

@@ -9,12 +9,19 @@ public enum MobileRemoteCombatEventKind { Chant, Channel, Cast, Hurt, Stop }
 public sealed record MobileRemoteCombatEvent(long Sequence, long ScopeEpoch, long LocalEpoch, long CastId,
     MobileRemoteCombatEventKind Kind, New_OrdinaryObject Caster, object CasterCreation, object CasterDeath,
     New_OrdinaryObject Target, object TargetCreation, uint CastSerial, ulong CastInstance,
-    Vector3f Position, Vector3f Direction, long Damage = 0, long FinalHp = 0, bool IsCanceled = false);
+    Vector3f Position, Vector3f Direction, long Damage = 0, long FinalHp = 0, bool IsCanceled = false)
+{
+    public uint DisplaySkillId { get; init; } = 11069;
+}
 
 public sealed partial class MobileBootstrapClient
 {
     public bool EnableRemoteCombatPreview { get; }
     private bool _remoteCombatPreviewAccepted;
+    public bool EnableRemoteCombatJiayePreview { get; }
+    private bool _remoteCombatJiayePreviewAccepted;
+    public bool CanUseRemoteCombatJiayePreview => EnableRemoteCombatJiayePreview && _remoteCombatJiayePreviewAccepted && CanUseRemoteCombatPreview;
+    private bool RemoteSkillEnabled(uint display) => display == 11069 ? CanUseRemoteCombatPreview : display == 11070 && CanUseRemoteCombatJiayePreview;
     public bool CanUseRemoteCombatPreview => EnableRemoteCombatPreview && _remoteCombatPreviewAccepted &&
         CanUseCombatPractice && EnableTwoPlayerCrossMap && EnteredMap?.InstanceGuid.MapId == 8 &&
         RemotePlayerScope is { Registry.Active: true } && OrdinaryScope is { Registry.Active: true };
@@ -32,18 +39,20 @@ public sealed partial class MobileBootstrapClient
         if (opcode is Op.AuthLogin or Op.AuthRegister && value is AuthRequest a)
         {
             if (a.RemoteCombatPreview && !EnableRemoteCombatPreview) throw new InvalidOperationException("mobile_remote_combat_preview_not_enabled");
-            _remoteCombatPreviewAccepted = false;
-            return a with { RemoteCombatPreview = EnableRemoteCombatPreview };
+            if (a.RemoteCombatJiayePreview && !EnableRemoteCombatJiayePreview) throw new InvalidOperationException("mobile_remote_combat_jiaye_preview_not_enabled");
+            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false;
+            return a with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
             if (r.RemoteCombatPreview && !EnableRemoteCombatPreview) throw new InvalidOperationException("mobile_remote_combat_preview_not_enabled");
-            _remoteCombatPreviewAccepted = false;
-            return r with { RemoteCombatPreview = EnableRemoteCombatPreview };
+            if (r.RemoteCombatJiayePreview && !EnableRemoteCombatJiayePreview) throw new InvalidOperationException("mobile_remote_combat_jiaye_preview_not_enabled");
+            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false;
+            return r with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview };
         }
         return value;
     }
-    public bool CurrentRemoteCombatEvent(MobileRemoteCombatEvent receipt) => CanUseRemoteCombatPreview &&
+    public bool CurrentRemoteCombatEvent(MobileRemoteCombatEvent receipt) => RemoteSkillEnabled(receipt.DisplaySkillId) &&
         receipt.ScopeEpoch == ScopeEpoch && receipt.LocalEpoch == _remoteCombatEpoch && RemotePlayerScope is { } remote && OrdinaryScope is { } ordinary &&
         remote.Current(receipt.Caster) && ordinary.Current(receipt.Target) &&
         ReferenceEquals(receipt.Caster.CreationIdentity, receipt.CasterCreation) &&
@@ -102,9 +111,9 @@ public sealed partial class MobileBootstrapClient
     }
     private void ReceiveRemoteCombatStage(ushort opcode, MobileSpellStage stage)
     {
-        if (stage.SpellId != 11069 || stage.Level != 1 || stage.SpellSerial == 0 || stage.InstanceId == 0 ||
+        if (!RemoteSkillEnabled(stage.SpellId) || stage.Level != 1 || stage.SpellSerial == 0 || stage.InstanceId == 0 ||
             stage.Flags != 0 || stage.SubSkillId != 0 || stage.CastSpeed != 1 ||
-            stage.AnimationTime != MobileLuohanTiming.Stage(opcode, 0).AnimationTimeMs ||
+            stage.AnimationTime != (stage.SpellId == 11070 ? MobileJiayeTiming.Stage(opcode, 0).AnimationTimeMs : MobileLuohanTiming.Stage(opcode, 0).AnimationTimeMs) ||
             !RemoteFinite(stage.Position) || !RemoteFinite(stage.Direction) || !RemoteFinite(stage.TargetPosition) ||
             stage.Direction.X == 0 && stage.Direction.Z == 0 ||
             !RemoteActors(stage.Caster, stage.Target, out var caster, out var target)) return;
@@ -117,11 +126,11 @@ public sealed partial class MobileBootstrapClient
             long sequence = checked(++_remoteCombatSequence);
             var start = new MobileRemoteCombatEvent(sequence, ScopeEpoch, _remoteCombatEpoch, sequence, MobileRemoteCombatEventKind.Chant,
                 caster, caster.CreationIdentity, caster.DeathIdentity, target, target.CreationIdentity,
-                stage.SpellSerial, stage.InstanceId, stage.Position, stage.Direction);
+                stage.SpellSerial, stage.InstanceId, stage.Position, stage.Direction) { DisplaySkillId = stage.SpellId };
             _remoteCombatRoot = new(start); AddRemoteCombatEvent(start); return;
         }
         if (_remoteCombatRoot is not { } root || !RemoteRootMatches(root, stage.Caster, stage.Target, stage.SpellSerial, stage.InstanceId) ||
-            root.Stage != opcode - 193) return;
+            root.Start.DisplaySkillId != stage.SpellId || root.Stage != opcode - 193) return;
         root.Stage++;
         AddRemoteCombatEvent(root.Start with { Sequence = checked(++_remoteCombatSequence),
             Kind = opcode == 194 ? MobileRemoteCombatEventKind.Channel : MobileRemoteCombatEventKind.Cast });
@@ -136,7 +145,7 @@ public sealed partial class MobileBootstrapClient
         //damage is NOT a duplicate key; each received result is a separate event.
         if (_remoteCombatRoot is not { } root || root.Stage != 3 || root.Impacts >= 2 ||
             !CurrentRemoteCombatEvent(root.Start) || hurt.Attacker != root.Start.Caster.Guid || hurt.Target != root.Start.Target.Guid ||
-            hurt.SpellId != 11069 || hurt.AttackResult is not (1 or 2) || hurt.Damage < 0 || hurt.Damage > 144 ||
+            hurt.SpellId != root.Start.DisplaySkillId || hurt.AttackResult is not (1 or 2) || hurt.Damage < 0 || hurt.Damage > 144 ||
             hurt.FinalHp < 0 || hurt.FinalHp > 144) return;
         root.Impacts++;
         AddRemoteCombatEvent(root.Start with { Sequence = checked(++_remoteCombatSequence), Kind = MobileRemoteCombatEventKind.Hurt,
@@ -144,7 +153,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void ReceiveRemoteCombatStop(MobileSpellStop stop)
     {
-        if (_remoteCombatRoot is not { } root || stop.SpellId != 11069 || stop.Level != 1 || stop.Flags != 0 ||
+        if (_remoteCombatRoot is not { } root || stop.SpellId != root.Start.DisplaySkillId || stop.Level != 1 || stop.Flags != 0 ||
             stop.InterruptBy is < 0 or > 5 || !RemoteFinite(stop.Position) || !RemoteFinite(stop.Direction) || !RemoteFinite(stop.TargetPosition) ||
             !RemoteRootMatches(root, stop.Caster, stop.Target, stop.SpellSerial, stop.InstanceId)) return;
         // Original197 updates only this known remote controller's real pose and

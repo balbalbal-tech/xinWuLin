@@ -7,8 +7,12 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     // NEW exact-known same-instance audience. The original35 broadcast producer
-    // is not recovered; neither the417 audience nor this bridge is full GS AOI.
+    // is not recovered (nor the36 producer); neither the417 audience nor this bridge is full GS AOI.
     private bool MobileRemoteCombatPreviewEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableRemoteCombatPreview==true;
+    private bool MobileRemoteCombatJiayePreviewEnabled=>MobileRemoteCombatPreviewEnabled&&_mobileOptions?.EnableRemoteCombatJiayePreview==true;
+    private static int RemoteCombatRootSkill(uint display)=>display switch{11069=>35,11070=>36,_=>0};
+    private bool RemoteCombatSourceTiming(Peer source,int root)=>root switch
+    {35=>MobileLuohanTimingFor(source),36=>MobileRemoteCombatJiayePreviewEnabled&&MobileJiayeTimingFor(source),_=>false};
     private sealed record RemoteCombatObserver(Peer Peer,MobileSelection Scope,MobilePlayerSenderLease Lease);
     private sealed class RemoteCombatPublication(Peer source,MobileSelection scope,NewMobileRuntimeHandle runtime,
         object root,PracticeCastContext context,MobileSpellStage stage,List<RemoteCombatObserver> observers)
@@ -37,6 +41,7 @@ public sealed partial class BusinessServer
     private bool CurrentRemoteCombatObserver(RemoteCombatPublication held,RemoteCombatObserver observer)
     {
         if(ReferenceEquals(observer.Peer,held.Source)||!observer.Peer.RemoteCombatPreviewAccepted||
+            held.Stage.SpellId==11070&&!observer.Peer.RemoteCombatJiayePreviewAccepted||
             !ReadyRemoteRecipient(observer.Peer,out var scope)||!ReferenceEquals(scope,observer.Scope)||
             !ReferenceEquals(scope.PlayerConnection,observer.Lease)||scope.Instance!=held.Scope.Instance||
             !scope.KnownPlayers.TryGetValue(held.Scope.Character,out var known)||!ReferenceEquals(known,held.Scope))return false;
@@ -64,13 +69,13 @@ public sealed partial class BusinessServer
     }
     private void BeginMobileRemoteCombat(Peer peer,PracticeCastContext context,MobilePracticeRootReceipt root,MobileSpellStage stage)
     {
-        if(!MobileRemoteCombatPreviewEnabled)return;
+        if(!MobileRemoteCombatPreviewEnabled||!RemoteCombatSourceTiming(peer,MobilePracticeSkillPolicy.RootSkill(root)))return;
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("remote_combat_host_gate");
         uint id=context.Lease.Character;
         // An unexpected stale publication cannot be replayed across a new193.
         if(_mobileRemoteCombat.Remove(id,out var prior))CloseRemoteCombatObservers(prior);
-        if(!MobileLuohanTimingFor(peer)||MobilePracticeSkillPolicy.RootSkill(root)!=35||root.Status!="pending"||root.Sequence!=context.Sequence||
-            stage.SpellId!=11069||stage.Level!=1||stage.InstanceId==0||stage.SpellSerial==0||
+        if(RemoteCombatRootSkill(stage.SpellId)!=MobilePracticeSkillPolicy.RootSkill(root)||root.Status!="pending"||root.Sequence!=context.Sequence||
+            stage.Level!=1||stage.InstanceId==0||stage.SpellSerial==0||
             !ReadyRemoteRecipient(peer,out var scope)||!ReferenceEquals(scope,context.Scope)||!ReferenceEquals(scope.PlayerConnection,context.Lease)||
             scope.Runtime is not{} runtime)return;
         var actor=_store.State.AdventurePlayers[id];
@@ -110,9 +115,9 @@ public sealed partial class BusinessServer
         if(!_mobileRemoteCombat.TryGetValue(id,out var held))return;
         var root=_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last();
         if(!ReferenceEquals(held.Context,context)||!ReferenceEquals(held.Source,peer)||!held.CastPublished||
-            root.Sequence!=context.Sequence||MobilePracticeSkillPolicy.RootSkill(root)!=35||root.Impacts.Count!=held.NextImpact+1||
+            root.Sequence!=context.Sequence||RemoteCombatRootSkill(held.Stage.SpellId)!=MobilePracticeSkillPolicy.RootSkill(root)||root.Impacts.Count!=held.NextImpact+1||
             root.Impacts.Count>2||!Equals(root.Impacts[^1],impact)||hurt.Target!=held.Stage.Target||hurt.Attacker!=held.Stage.Caster||
-            hurt.SpellId!=11069||hurt.Damage!=impact.Damage||hurt.FinalHp!=impact.HpAfter||root.Status is not ("pending" or "resolved" or "dead"))
+            hurt.SpellId!=held.Stage.SpellId||hurt.Damage!=impact.Damage||hurt.FinalHp!=impact.HpAfter||root.Status is not ("pending" or "resolved" or "dead"))
         {CloseRemoteCombatObservers(held);_mobileRemoteCombat.Remove(id);return;}
         held.NextImpact++;
         if(!CurrentRemoteCombatSource(held)){held.Observers.Clear();_mobileRemoteCombat.Remove(id);return;}

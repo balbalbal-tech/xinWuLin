@@ -156,7 +156,7 @@ public sealed partial class BusinessServer
                 // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
                 var hurt=new MobileUnitHurt(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:rootSkill==36?11070:11046)));
                 SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(hurt));
-                if(rootSkill==35)PublishMobileRemoteCombatImpact(peer,context,impact,hurt);
+                if(rootSkill is 35 or 36)PublishMobileRemoteCombatImpact(peer,context,impact,hurt);
                 QueueMobileRetaliation(peer,entry,_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last());
                 PracticeChanged(peer);
                 if(_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last().Status!="pending")_mobilePracticeCasts.Remove(id);
