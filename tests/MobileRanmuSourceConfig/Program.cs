@@ -96,4 +96,67 @@ Check(ReadFengmo().Records.SequenceEqual(fengmoConfig.Records) &&
     fengmoConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
     Convert.ToHexString(SHA256.HashData(fengmoBytes)) == fengmoInitial && Read().Records.SequenceEqual(config.Records),
     "GS25 private VM/read-only input isolation and actual GS27 source results retained");
-Console.WriteLine($"PASS {checks}; configuration/typed factor only; no random draw, damage, enmity, child, cooldown conversion or HP write");
+// Retain the preceding 16 real27/25 checks. These eight add only original
+// source28 and independent Next1910 configuration reads; neither is cast.
+byte[] wuchangBytes = File.ReadAllBytes(Path.Combine(source, "28.lua"));
+byte[] nextBytes = File.ReadAllBytes(Path.Combine(source, "1910.lua"));
+string wuchangInitial = Convert.ToHexString(SHA256.HashData(wuchangBytes));
+string nextInitial = Convert.ToHexString(SHA256.HashData(nextBytes));
+TumoSourceConfiguration ReadWuchang(int id) => TumoSourceConfig.ReadWuchang(id, 1, functions, id == 28 ? wuchangBytes : nextBytes);
+var wuchangConfig = ReadWuchang(28); var nextConfig = ReadWuchang(1910);
+var wuchang = WuchangRootFactor.Parse(wuchangConfig); WuchangRootFactor.ValidateNextConfiguration(nextConfig);
+Check(wuchangConfig.ManaPointCost == 6 && wuchangConfig.Records.Count == 7 && nextConfig.ManaPointCost is null &&
+    nextConfig.Records.Count == 2 && wuchangConfig.Records[5].Value == WuchangRootFactor.DamageVector &&
+    nextConfig.Records[0].Value == WuchangRootFactor.NextDamageVector &&
+    wuchangConfig.Records[6].Value == WuchangRootFactor.KnockbackVector && nextConfig.Records[1].Value == WuchangRootFactor.KnockbackVector,
+    "GS28 L1 seven records MP6; independent Next1910 two records and absent cost remains unknown");
+var wa = wuchang.Evaluate(new(K(25), K(19), K(0)));
+var wb = wuchang.Evaluate(new(K(51), K(41), K(0)));
+Check(wa.RawFactor == 35 && wb.RawFactor == 71 && wa.FactorProbability == 100 && wb.FactorProbability == 100 &&
+    wa.SourceSkillId == 28 && wa.DisplaySkillId == 11041, "GS28 X140 consumes caller-known attack with truncation, never fixed140");
+Reject<NotSupportedException>(() => wuchang.Evaluate(new(default, K(19), K(0))));
+Reject<NotSupportedException>(() => wuchang.Evaluate(new(K(25), default, K(0))));
+Reject<NotSupportedException>(() => wuchang.Evaluate(new(K(25), K(19), default)));
+Reject<NotSupportedException>(() => wuchang.Evaluate(new(K(1000001), K(19), K(0))));
+Check(wuchang.Evaluate(new(K(0), K(0), K(-6))).FactorProbability == 0 &&
+    wuchang.Evaluate(new(K(25), K(19), K(1))).FactorProbability == 120,
+    "GS28 unknown inputs reject; original probability lower clamp and no upper100 clamp retained");
+Reject<NotSupportedException>(() => WuchangRootFactor.Parse(wuchangConfig with { ManaPointCost = 0 }));
+foreach (int index in Enumerable.Range(0, 7))
+{
+    var rows = wuchangConfig.Records.ToArray(); rows[index] = rows[index] with { Value = rows[index].Value + "0" };
+    Reject<NotSupportedException>(() => WuchangRootFactor.Parse(wuchangConfig with { Records = rows }));
+}
+Reject<InvalidDataException>(() => WuchangRootFactor.Parse(wuchangConfig with { Records = wuchangConfig.Records.Take(6).ToArray() }));
+Check(true, "GS28 exact MP6, primary factor and child/missile/knockback source rows required without dispatch");
+Reject<NotSupportedException>(() => WuchangRootFactor.Parse(nextConfig));
+Reject<NotSupportedException>(() => WuchangRootFactor.ValidateNextConfiguration(wuchangConfig));
+Reject<NotSupportedException>(() => WuchangRootFactor.ValidateNextConfiguration(nextConfig with { ManaPointCost = 0 }));
+foreach (int index in Enumerable.Range(0, 2))
+{
+    var rows = nextConfig.Records.ToArray(); rows[index] = rows[index] with { Value = rows[index].Value + "0" };
+    Reject<NotSupportedException>(() => WuchangRootFactor.ValidateNextConfiguration(nextConfig with { Records = rows }));
+}
+Reject<InvalidDataException>(() => WuchangRootFactor.ValidateNextConfiguration(nextConfig with { Records = nextConfig.Records.Take(1).ToArray() }));
+Check(true, "Next1910 cannot become main28 or implicit free cast; both data records stay exact");
+foreach (var pair in new[] { (Id: 28, Bytes: wuchangBytes), (Id: 1910, Bytes: nextBytes) })
+{
+    var altered = pair.Bytes.ToArray(); altered[^1] ^= 1;
+    Reject<InvalidDataException>(() => TumoSourceConfig.ReadWuchang(pair.Id, 1, functions, altered));
+    Reject<InvalidDataException>(() => TumoSourceConfig.ReadWuchang(pair.Id, 1, changedFunctions, pair.Bytes));
+}
+Reject<InvalidDataException>(() => TumoSourceConfig.ReadWuchang(28, 1, functions, nextBytes));
+Check(true, "both original server Lua identities and helper are checked independently");
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadWuchang(168, 1, functions, wuchangBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadWuchang(28, 2, functions, wuchangBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadWuchang(1910, 2, functions, nextBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.Read(28, 1, functions, wuchangBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadFengmo(28, 1, functions, wuchangBytes));
+Check(true, "named L1 reader admits only28 and1910, not child168 or prior domains");
+Check(ReadWuchang(28).Records.SequenceEqual(wuchangConfig.Records) && ReadWuchang(1910).Records.SequenceEqual(nextConfig.Records) &&
+    wuchangConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
+    nextConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
+    Convert.ToHexString(SHA256.HashData(wuchangBytes)) == wuchangInitial && Convert.ToHexString(SHA256.HashData(nextBytes)) == nextInitial &&
+    ReadFengmo().Records.SequenceEqual(fengmoConfig.Records) && Read().Records.SequenceEqual(config.Records),
+    "two isolated source VMs/read-only inputs retain old25/27 results and never schedule Next1910");
+Console.WriteLine($"PASS {checks}; original configuration and main28 typed factor only; no RNG, damage, knockback, Next1910, missile or HP write");

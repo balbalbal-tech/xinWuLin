@@ -83,6 +83,22 @@ internal static class TumoSourceConfig
             "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e");
     }
 
+    // Exact two source files, L1 only. Next1910 is an independent original
+    // record, not suppressed by root28's SubSkill168 probability0. Reading it
+    // never schedules it; absent child cost stays null rather than assumed0.
+    internal static TumoSourceConfiguration ReadWuchang(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        var source = skillId switch
+        {
+            28 => (Length: 1375, Hash: "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"),
+            1910 => (Length: 1004, Hash: "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"),
+            _ => throw new NotSupportedException("wuchang_configuration_skill_domain")
+        };
+        if (level != 1) throw new NotSupportedException("wuchang_configuration_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, source.Length, source.Hash);
+    }
+
     private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
         ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
     {
