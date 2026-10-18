@@ -45,6 +45,7 @@ internal static class MobileWeaponInstancePolicy
         1006=>new(0,0,6,97,new(0,6,0,70,SourceAttack.PackPair(new(10,30)),0)),
         1008=>new(1,0,4,108,new(0,4,0,50,SourceAttack.PackPair(new(10,24)),0)),
         1009=>new(2,0,5,29,new(0,5,0,70,SourceAttack.PackPair(new(18,36)),0)),
+        1011=>new(3,0,9,75,new(0,9,0,70,SourceAttack.PackPair(new(14,28)),0)),
         _=>throw new InvalidDataException("mobile_weapon_instance_unproven_type")
     };
     internal static uint TimeSeconds(long unixMilliseconds)

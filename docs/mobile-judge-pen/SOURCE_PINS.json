@@ -1,0 +1,390 @@
+{
+  "scope": "NEW finite practice equipment catalog, exact original source values; no new damage rule or original sect eligibility claim",
+  "base": {
+    "tree": "integration/mobile-waterfire-stick",
+    "localAcceptedManifestSha256": "47f72c37205d83c29913da50c97db8a83c6677a376e76aaa3bade6f4b41b5fbe"
+  },
+  "weaponTable": {
+    "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+    "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "bytes": 671894,
+    "encoding": "GB18030",
+    "line": 126,
+    "cells": [
+      "判官笔",
+      "0",
+      "9",
+      "75",
+      "20",
+      "",
+      "0",
+      "70",
+      "0",
+      "14;28",
+      "",
+      "1",
+      "110",
+      "",
+      "1",
+      "",
+      "",
+      "新手禁用",
+      "\\image\\item\\weapon\\wea_bru_003a1.spr",
+      "\\image\\item\\weapon\\wea_bru_003a0.spr",
+      "江湖奇门兵器，武林高手以之封穴截脉，犹如阴界判官，赦生断死，随心所欲",
+      "笔1b",
+      "笔",
+      "",
+      "2",
+      "0",
+      "0",
+      "",
+      "0",
+      "999"
+    ]
+  },
+  "eligibilityDifference": {
+    "gsWeaponColumn17": "新手禁用",
+    "mobileItemReqSect": 0,
+    "currentPolicy": "NEW bounded test equipment admission; does not restore original sect restrictions or alter ordinary non-test rules"
+  },
+  "coverage": {
+    "beforeCategories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "afterCategories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "after": 7,
+    "totalOriginalWeaponCategories": 15,
+    "weapons": 9,
+    "armor": 1,
+    "missing": [
+      0,
+      1,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "worlddb": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "selectedRows": {
+      "item_prototype": {
+        "itemTypeID": 1011,
+        "itemFlags": {
+          "canUse": false,
+          "canSell": true,
+          "canDestroy": false,
+          "canDiscard": true,
+          "isExpireDestroy": false,
+          "isAsyncDelayUse": false,
+          "isDestroyAfterUse": false,
+          "isShortcutField": false,
+          "isShortcutUse": false,
+          "isBatchUse": false,
+          "isSpecial": false,
+          "isCareOutOfUseItem": false,
+          "isMapLimitHave": false,
+          "isTransaction": true,
+          "isNotExtractStone": false,
+          "isRookieDisable": false,
+          "isPKStatusDisable": false,
+          "isSpecialTooltip": false,
+          "isBaGua": false,
+          "canUseWithoutMapLimit": false
+        },
+        "itemClass": 1,
+        "itemSubClass": 1,
+        "item3rdClass": 10,
+        "itemQuality": 0,
+        "itemLevel": 2,
+        "itemStack": 1,
+        "itemWeight": 1,
+        "itemIconId": 30591,
+        "itemBindType": 0,
+        "itemReqLevel": 1,
+        "itemReqGender": 0,
+        "itemReqSect": 0,
+        "itemReqCareer": 0,
+        "itemReqSizeID": 0,
+        "itemReqQuestID": 0,
+        "itemLimitMapType": 0,
+        "itemLimitMapID": 0,
+        "itemLootModelId": 4596,
+        "itemEffectSfx": null,
+        "itemSellType": 1,
+        "itemSellPrice": 70,
+        "itemExpireTime": 0,
+        "itemDuration": 0,
+        "itemConsumable": 0,
+        "itemLootId": 0,
+        "itemSpellId": 0,
+        "itemSpellLevel": 0,
+        "itemSpellTime": 0,
+        "itemScriptId": 0,
+        "itemScriptArgs": "0",
+        "itemParams": null,
+        "itemRemark": null,
+        "itemCatalog": [
+          0,
+          9,
+          75
+        ],
+        "itemDisplayType": 0,
+        "worth": 281
+      },
+      "auto_item_equip_prototype": {
+        "itemTypeID": 1011,
+        "handType": 2,
+        "itemModeId": 4223,
+        "fiveElements": 0,
+        "internalDamageMin": 0.0,
+        "internalDamageMax": 0.0,
+        "externalDamageMin": 14.0,
+        "externalDamageMax": 28.0,
+        "attBaseTypes": null,
+        "attBaseValues": null,
+        "attTypes": null,
+        "attValuesMin": null,
+        "attValuesMax": null,
+        "itemAttach": 11,
+        "dropModel": 4085,
+        "sharpness": 1.0,
+        "brandishSpeed": 10.0,
+        "suitId": 0,
+        "durable": 70,
+        "partsEffect": 0,
+        "repair": 2,
+        "spellID": 0,
+        "spellLevel": 0
+      },
+      "auto_resource_model": {
+        "Id": 4223,
+        "strFile": "wea_pen_4",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "auto_resource_texture": {
+        "Id": 30591,
+        "strFile": "wea_bru_003a0"
+      }
+    },
+    "basicActionSchemaSource": {
+      "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "sourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "sourceSchemaBlob": "d04d9991242963882b8d85607889cc9ef295146e",
+      "table": {
+        "name": "auto_basic_actions",
+        "length": 5149,
+        "offset": 3109055
+      },
+      "validation": {
+        "compression": "deflate",
+        "declaredRows": 896,
+        "decodedRows": 896,
+        "duplicateKeys": 0,
+        "unreadBytes": 0,
+        "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b"
+      }
+    },
+    "basicActions": [
+      {
+        "index": 11000,
+        "bodyType": 1,
+        "weaponTyps": 10,
+        "actionType": 0,
+        "name": "b_stand2_m1",
+        "onMountName": "ys_stand1_m1"
+      },
+      {
+        "index": 11002,
+        "bodyType": 1,
+        "weaponTyps": 10,
+        "actionType": 2,
+        "name": "d_move_m1",
+        "onMountName": "ys_walk_m1"
+      },
+      {
+        "index": 11003,
+        "bodyType": 1,
+        "weaponTyps": 10,
+        "actionType": 3,
+        "name": "b_walk_m1",
+        "onMountName": "ys_walk_m1"
+      }
+    ]
+  },
+  "uiPrefab": {
+    "repository": "balbalbal-tech/jianxia2",
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "path": "Assets/Resources/UI_Item.prefab",
+    "gitBlob": "58b2c69f57062b4e54a21c35d76ae95659783bff",
+    "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+    "bytes": 106212,
+    "name": "wea_bru_003a0",
+    "rect": [
+      246,
+      485,
+      116,
+      120
+    ],
+    "paddingLTRB": [
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  "pngVerification": [
+    {
+      "sha256": "575225a4e247d8c3b5656fbab770a24af98921fa9f66a60fe8b30d6459cbcb35",
+      "gitBlob": "c0729398d77a31ea29047321b13346fccfe7498e",
+      "bytes": 16107,
+      "dimensions": [
+        128,
+        128
+      ],
+      "pngChunksCrcChecked": 6
+    },
+    {
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "bytes": 4680734,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "pngChunksCrcChecked": 77,
+      "sprite": {
+        "name": "wea_bru_003a0",
+        "rect": [
+          246,
+          485,
+          116,
+          120
+        ],
+        "paddingLTRB": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "nonTransparentPixels": 2057
+      }
+    }
+  ],
+  "existingOfficialBlobs": [
+    {
+      "path": "client/assets/characters/wea_pen_4.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "818cc7c67c59d2d2cac929dcf51de3581cb13b9e",
+      "sha256": "55e96b14b2c49529ca5cbdfd73f333cac307a69ed196420d52577900789fceb0",
+      "bytes": 1766,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/characters/wea_pen_4.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9d95f859a2b1b3697248a4412e5c65961a699b2e",
+      "sha256": "7efc322ef606adc3fad1292ed295943f1659f02c7364722d83d09325e1571cec",
+      "bytes": 2480,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/characters/textures/575225a4e247d8c3.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "c0729398d77a31ea29047321b13346fccfe7498e",
+      "sha256": "575225a4e247d8c3b5656fbab770a24af98921fa9f66a60fe8b30d6459cbcb35",
+      "bytes": 16107,
+      "newPayload": false
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "c373619c8ec4c3d7a9e2dc6a7f815a698495452f",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "bytes": 4680734,
+      "newPayload": false
+    }
+  ],
+  "curveBindingStatic": {
+    "method": "Static original curves to actual original Male1011 glTF nodes, no render assertion",
+    "model": {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "bytes": 736301,
+      "nodes": 121,
+      "sceneReachable": 121
+    },
+    "clips": [
+      {
+        "name": "b_stand2_m1",
+        "tracks": 123,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      },
+      {
+        "name": "b_walk_m1",
+        "tracks": 123,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      },
+      {
+        "name": "d_move_m1",
+        "tracks": 123,
+        "uniqueTargetNodes": 41,
+        "allTargetsUniqueAndSceneReachable": true
+      }
+    ]
+  },
+  "curveManifest": "client/LocomotionSource/pen-manifest.json",
+  "reusedWalkBundle": {
+    "path": "client/LocomotionSource/equipped-walk-clips.json.gz",
+    "sha256": "2382d08dfaf6e29e5360865640e1063e8373662ab85d982ba71a3594e079c650",
+    "name": "d_move_m1"
+  },
+  "contracts": {
+    "wireCatalogVersion": 3,
+    "persistentSupplyRecordVersion": 1,
+    "instanceVersion": 1,
+    "ordinal": 3,
+    "wireGuid": "0x73000000 | CharacterId, 0 < CharacterId < 0x01000000",
+    "tuple": [
+      0,
+      9,
+      75
+    ],
+    "mobileType": 1011,
+    "mobileThirdClass": 10,
+    "handType": 2,
+    "modelId": 4223,
+    "iconId": 30591,
+    "sourceSocket": "$youshou",
+    "nativeWeaponSlot": 2,
+    "mobileWeaponSlot": 10
+  }
+}

@@ -6,8 +6,8 @@ public static class MobileTestSupplyFeedback
 {
     public static string AlreadyClaimed(MobileTestSupplyKind kind,uint? confirmedMedicineRemaining=null)
     {
-        if(kind is MobileTestSupplyKind.IronSpear or MobileTestSupplyKind.BambooBow or MobileTestSupplyKind.WaterFireStick)
-            return (kind switch{MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",_=>"水火棍"})+"已领，跳过：曾领取1件，本次未新增。";
+        if(kind is MobileTestSupplyKind.IronSpear or MobileTestSupplyKind.BambooBow or MobileTestSupplyKind.WaterFireStick or MobileTestSupplyKind.JudgePen)
+            return (kind switch{MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",MobileTestSupplyKind.WaterFireStick=>"水火棍",_=>"判官笔"})+"已领，跳过：曾领取1件，本次未新增。";
         string name=kind switch
         {
             MobileTestSupplyKind.HpMedicine=>"HP练习药",

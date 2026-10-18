@@ -16,7 +16,7 @@ public partial class GameUi
         _mobileTestSupplyPanel=panel;panel.Bind("$bgBtn",()=>{});
         var grid=panel.Object("$selectGrid?")??throw new InvalidDataException("test_supply_source_grid");
         var template=panel.GridTemplate(grid)??throw new InvalidDataException("test_supply_source_template");template.Visible=false;
-        string text="野叟\nNEW领取当前测试补给\n范围：当前已协商HP/MP药各一次99个、铁枪/竹木弓/水火棍各一件。药品需真实2级且已学罗汉拳。旧6件创建时已给；不升级、不学技能、不换装、不传送。\n"+
+        string text="野叟\nNEW领取当前测试补给\n范围：当前已协商HP/MP药各一次99个、铁枪/竹木弓/水火棍/判官笔各一件。药品需真实2级且已学罗汉拳。旧6件创建时已给；不升级、不学技能、不换装、不传送。\n"+
             snapshot.Step+(snapshot.Error.Length>0?"\n停止原因："+snapshot.Error:"")+"\n服务器已确认：\n"+
             (snapshot.Confirmed.Count==0?"尚无确认":string.Join("\n",snapshot.Confirmed.Select(s=>"· "+s)))+
             "\n可随时停止。已保存项目保留；已发出的单项仍由服务器裁决，不会后台重试。";

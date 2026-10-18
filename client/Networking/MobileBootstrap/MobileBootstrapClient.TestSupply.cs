@@ -2,7 +2,7 @@ using Jianxia2.Shared;
 using Jianxia2.Client.Networking.OrdinaryObjects;
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
-public enum MobileTestSupplyKind { HpMedicine,MpMedicine,IronSpear,BambooBow,WaterFireStick }
+public enum MobileTestSupplyKind { HpMedicine,MpMedicine,IronSpear,BambooBow,WaterFireStick,JudgePen }
 public sealed record MobileTestSupplySnapshot(MobileTestPreparationStatus Status,string Step,string Error,IReadOnlyList<string> Confirmed);
 
 // NEW explicit finite UI coordinator over existing negotiated grant services. Never originates a reward or RNG input.
@@ -30,7 +30,7 @@ public sealed partial class MobileBootstrapClient
     {
         List<MobileTestSupplyKind> result=[];
         if(medicine){if(hpMedicine)result.Add(MobileTestSupplyKind.HpMedicine);result.Add(MobileTestSupplyKind.MpMedicine);}
-        if(ironSpear){result.Add(MobileTestSupplyKind.IronSpear);if(weaponSupply){result.Add(MobileTestSupplyKind.BambooBow);result.Add(MobileTestSupplyKind.WaterFireStick);}}
+        if(ironSpear){result.Add(MobileTestSupplyKind.IronSpear);if(weaponSupply){result.Add(MobileTestSupplyKind.BambooBow);result.Add(MobileTestSupplyKind.WaterFireStick);result.Add(MobileTestSupplyKind.JudgePen);}}
         return result.AsReadOnly();
     }
     private bool TestSupplyOwnerCurrent()
@@ -88,7 +88,7 @@ public sealed partial class MobileBootstrapClient
     }
     private bool IsTestSupplyMedicine=>_testSupplyPlan[_testSupplyIndex] is MobileTestSupplyKind.HpMedicine or MobileTestSupplyKind.MpMedicine;
     private static string TestSupplyName(MobileTestSupplyKind kind)=>kind switch
-    {MobileTestSupplyKind.HpMedicine=>"HP练习药",MobileTestSupplyKind.MpMedicine=>"MP练习药",MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",MobileTestSupplyKind.WaterFireStick=>"水火棍",_=>throw new InvalidDataException("test_supply_kind")};
+    {MobileTestSupplyKind.HpMedicine=>"HP练习药",MobileTestSupplyKind.MpMedicine=>"MP练习药",MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",MobileTestSupplyKind.WaterFireStick=>"水火棍",MobileTestSupplyKind.JudgePen=>"判官笔",_=>throw new InvalidDataException("test_supply_kind")};
     private void NextTestSupply()
     {
         if(_testSupplyIndex==_testSupplyPlan.Length)
@@ -153,7 +153,7 @@ public sealed partial class MobileBootstrapClient
             if(kind==MobileTestSupplyKind.IronSpear){claimed=state.Claimed;canClaim=state.CanClaim;}
             else
             {
-                uint type=kind switch{MobileTestSupplyKind.BambooBow=>MobileWeaponSupplyCatalog.BambooBow.Type,MobileTestSupplyKind.WaterFireStick=>MobileWeaponSupplyCatalog.WaterFireStick.Type,_=>throw new InvalidDataException("test_supply_kind")};
+                uint type=kind switch{MobileTestSupplyKind.BambooBow=>MobileWeaponSupplyCatalog.BambooBow.Type,MobileTestSupplyKind.WaterFireStick=>MobileWeaponSupplyCatalog.WaterFireStick.Type,MobileTestSupplyKind.JudgePen=>MobileWeaponSupplyCatalog.JudgePen.Type,_=>throw new InvalidDataException("test_supply_kind")};
                 var row=state.Supplies?.SingleOrDefault(s=>s.Type==type);
                 if(row is null){StopTestSupply("服务器未给出已协商"+name+"目录项。");return;}
                 claimed=row.Claimed;canClaim=row.CanClaim;
@@ -170,7 +170,7 @@ public sealed partial class MobileBootstrapClient
             if(claimed){StopTestSupply("领取账在交谈期间改变，请重新读取状态。");return;}
             if(!canClaim){StopTestSupply("服务器未允许领取"+name+"（请检查库存、资格及交谈状态）；未绕过限制。");return;}
             Func<bool> claim=kind switch{MobileTestSupplyKind.HpMedicine=>TryClaimHpMedicine,MobileTestSupplyKind.MpMedicine=>TryClaimMedicine,
-                MobileTestSupplyKind.IronSpear=>TryClaimIronSpear,MobileTestSupplyKind.BambooBow=>()=>TryClaimWeaponSupply(MobileWeaponSupplyCatalog.BambooBow.Type),MobileTestSupplyKind.WaterFireStick=>()=>TryClaimWeaponSupply(MobileWeaponSupplyCatalog.WaterFireStick.Type),_=>throw new InvalidDataException("test_supply_kind")};
+                MobileTestSupplyKind.IronSpear=>TryClaimIronSpear,MobileTestSupplyKind.BambooBow=>()=>TryClaimWeaponSupply(MobileWeaponSupplyCatalog.BambooBow.Type),MobileTestSupplyKind.WaterFireStick=>()=>TryClaimWeaponSupply(MobileWeaponSupplyCatalog.WaterFireStick.Type),MobileTestSupplyKind.JudgePen=>()=>TryClaimWeaponSupply(MobileWeaponSupplyCatalog.JudgePen.Type),_=>throw new InvalidDataException("test_supply_kind")};
             QueueTestSupply(TestSupplyStep.Claim,"等待"+name+"实际保存与库存确认",IsTestSupplyMedicine?MobileMedicineOp.Claim:MobileIronSpearOp.Claim,claim);return;
         }
         if(_testSupplyStep==TestSupplyStep.Claim)
