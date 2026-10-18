@@ -31,13 +31,13 @@ public sealed partial class BusinessServer
     private bool MobileCombatReplacementBlocked(MobileOrdinaryMapEntry old)
     {
         long generation=PracticeCreation(old.CreationIdentity);
-        return !AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0||
+        return !AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0||MobileBladeRootReplacementBlocked(old,generation)||
             _store.State.MobileMetricRecords.Values.Any(m=>m.PracticeSkill?.Casts.LastOrDefault() is {Status:"pending"} c&&
                 c.Target.SessionEpoch==_mobilePracticeWorldEpoch&&c.Target.TargetUid==old.Subject.SourceNpcId&&c.Target.CreationGeneration==generation);
     }
     private object ReplaceMobileCombatPracticeTarget(MobileOrdinaryMapEntry old)
     {
-        if(!Monitor.IsEntered(_gate)||!MobileCombatPracticeEnabled||MobileCombatReplacementBlocked(old))
+        if(!Monitor.IsEntered(_gate)||(!MobileCombatPracticeEnabled&&!MobileBladeRootCombatEnabled)||MobileCombatReplacementBlocked(old))
             throw new InvalidOperationException("combat_rebuild_common_admission");
         var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
         var snap=old.Creature.Capture();
@@ -52,7 +52,7 @@ public sealed partial class BusinessServer
             .Select(p=>(Peer:p,Scope:p.MobileWorld!,Entries:p.MobileWorld!.OrdinaryEntries.ToArray())).ToArray();
         foreach(var r in replacements)
         {
-            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!r.Peer.CombatPracticeAccepted||!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,old.Subject.SourceNpcId,r.Peer.CombatDensityAccepted,r.Peer.CombatFieldAccepted))
+            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!(r.Peer.CombatPracticeAccepted&&Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,old.Subject.SourceNpcId,r.Peer.CombatDensityAccepted,r.Peer.CombatFieldAccepted)||MobileBladeRootCombatEnabled&&r.Peer.BladeRootCombatAccepted&&old.Subject.SourceNpcId==28732))
                 throw new InvalidOperationException("combat_rebuild_observer_scope");
             if(r.Scope.Ready&&!r.Peer.IsClosing&&(r.Scope.PlayerConnection is not{} lease||
                 !TryValidateMobilePlayerSender(lease,out var current)||!ReferenceEquals(current,r.Peer)))

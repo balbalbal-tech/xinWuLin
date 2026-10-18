@@ -1,0 +1,155 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text.Json.Serialization;
+using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
+
+namespace Jianxia2.BusinessHost;
+
+// NEW private test RNG ownership. The arithmetic uses the recovered LCG;
+// this per-character stream is deliberately not the original global stream.
+internal sealed record StoredMobileBladeRootCombat
+{
+    [JsonRequired] public int Version{get;init;}
+    [JsonRequired] public uint Character{get;init;}
+    [JsonRequired] public int Generation{get;init;}
+    [JsonRequired] public long Revision{get;init;}
+    [JsonRequired] public uint InitialProbabilitySeed{get;init;}
+    [JsonRequired] public uint ProbabilitySeed{get;init;}
+    [JsonRequired] public long DrawCount{get;init;}
+}
+
+// A single committed root outcome, never a command to replay health on load.
+// The Host owns the current live health lease and its publication transaction.
+internal sealed record StoredMobileBladeRootImpact
+{
+    [JsonRequired] public long ResolvedMs{get;init;}
+    [JsonRequired] public uint Frame{get;init;}
+    [JsonRequired] public string TargetSessionEpoch{get;init;}="";
+    [JsonRequired] public uint MapId{get;init;}
+    [JsonRequired] public uint TargetUid{get;init;}
+    [JsonRequired] public long TargetCreation{get;init;}
+    [JsonRequired] public long TargetRevision{get;init;}
+    [JsonRequired] public int MaximumHp{get;init;}
+    [JsonRequired] public BladeRootCombatTrace Trace{get;init;}=null!;
+}
+
+internal static class MobileBladeRootCombatPolicy
+{
+    internal const int Version=3;
+    internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(MobileBladeRootCombatContract.RuntimeMode+
+        "|male1011-fresh-only|cast-owner-v3|real-one-blade0-3-53|portal25-8-existing|known28732|"+
+        BladeRootCombatArithmetic.CanonicalRules+"|"+
+        string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static bool WorldEnabled(OnlineState state)=>state.MobileTumoWorld is
+        {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
+    internal static bool IsEpoch(string? value)=>value is{Length:32}&&value.All(char.IsAsciiHexDigit);
+
+    internal static void Open(OnlineState state,bool fileExisted)
+    {
+        // Recognize old modes before inspecting their nullable new fields. No
+        // account, item, receipt or marker is migrated into combat implicitly.
+        if(MobileTumoDemoPolicy.IsLegacyWorld(state)||MobileTumoDemoPolicy.DemoWorldEnabled(state))
+            throw new InvalidDataException(SeparateFreshError);
+        if(fileExisted)
+        {
+            if(!WorldEnabled(state)||state.MobileBladeRootCombats is null)
+                throw new InvalidDataException(SeparateFreshError);
+            return;
+        }
+        if(state.Accounts.Count!=0||state.Characters.Count!=0||state.AdventurePlayers.Count!=0||state.Gameplay.Actors.Count!=0||
+           state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||
+           state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null)
+            throw new InvalidDataException(SeparateFreshError);
+        state.MobileTumoWorld=new(){Version=Version,Policy=MobileBladeRootCombatContract.RuntimeMode,Sha256=Hash};
+        state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];
+    }
+
+    internal static void InitializeFresh(OnlineState next,uint id)
+    {
+        if(!WorldEnabled(next)||next.MobileBladeRootCombats is null||next.MobileBladeRootCombats.ContainsKey(id)||
+           !next.AdventurePlayers.TryGetValue(id,out var player)||!next.Gameplay.Actors.ContainsKey(id)||player.CharacterGeneration<1)
+            throw new InvalidOperationException("blade_root_fresh_owner_required");
+        uint seed=BinaryPrimitives.ReadUInt32LittleEndian(RandomNumberGenerator.GetBytes(sizeof(uint)));
+        next.MobileBladeRootCombats.Add(id,new(){Version=Version,Character=id,Generation=player.CharacterGeneration,
+            Revision=1,InitialProbabilitySeed=seed,ProbabilitySeed=seed,DrawCount=0});
+    }
+
+    internal static void Validate(OnlineState state)
+    {
+        if(!WorldEnabled(state))
+        {
+            if(state.MobileBladeRootCombats is not null)throw new InvalidDataException("blade_root_marker_required");
+            return;
+        }
+        if(state.MobileBladeRootCombats is null||state.MobileBladeRootCombats.Count!=state.Characters.Count||state.MobileTumoCasts is null)
+            throw new InvalidDataException("blade_root_ledger_membership");
+        foreach(var id in state.Characters.Keys)
+        {
+            if(!state.MobileBladeRootCombats.TryGetValue(id,out var owner)||owner is null||owner.Version!=Version||owner.Character!=id||
+               !state.AdventurePlayers.TryGetValue(id,out var player)||owner.Generation!=player.CharacterGeneration||
+               !state.MobileTumoCasts.TryGetValue(id,out var casts)||casts.Version!=Version||casts.Casts is null)
+                throw new InvalidDataException("blade_root_ledger_owner");
+            uint seed=owner.InitialProbabilitySeed;long draws=0,impacts=0,ended=0;
+            foreach(var cast in casts.Casts)
+            {
+                if(!IsEpoch(cast.TargetSessionEpoch))throw new InvalidDataException("blade_root_accepted_epoch");
+                var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
+                if(cast.Status!="pending")ended++;
+                if(cast.RootImpact is not{} impact)
+                {
+                    if(cast.Status=="resolved")throw new InvalidDataException("blade_root_resolved_without_impact");
+                    continue;
+                }
+                if(impact.Trace is not{} trace||impact.ResolvedMs<cast.AcceptedMs||
+                   (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
+                   impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
+                   impact.MapId!=8||impact.TargetUid!=MobileBladeRootCombatContract.TargetUid||
+                   impact.TargetCreation!=cast.TargetCreation||impact.TargetCreation<1||impact.TargetRevision<1||impact.MaximumHp!=144||
+                   trace.SourceSkillId!=definition.SourceSkillId||trace.DisplaySkillId!=definition.DisplaySkillId||trace.SkillLevel!=definition.Level||
+                   trace.ActualPlayerLevel!=1||trace.ActualPlayerRoute!=0||trace.SeedBefore!=seed||trace.HpBefore is <1 or >144)
+                    throw new InvalidDataException("blade_root_impact_identity");
+                // Complete deterministic replay verifies every derived scalar,
+                // draw and HP result; it never mutates a runtime NPC.
+                var exact=BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
+                    trace.ActualPlayerLevel,trace.ActualPlayerRoute,trace.HpBefore,seed);
+                if(trace!=exact)throw new InvalidDataException("blade_root_impact_arithmetic");
+                seed=exact.SeedAfter;draws=checked(draws+exact.DrawCount);impacts++;
+            }
+            if(owner.ProbabilitySeed!=seed||owner.DrawCount!=draws||owner.Revision!=checked(impacts+1)||
+               casts.Revision!=checked(1+casts.Casts.Count+impacts+ended))
+                throw new InvalidDataException("blade_root_rng_chain");
+        }
+    }
+
+    // Only a private whole-save proposal may be passed here. The Host verifies
+    // exact current scope/known target and holds its health lease through commit.
+    internal static StoredMobileBladeRootImpact StageImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore)
+    {
+        if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
+           next.AdventurePlayers[id].CharacterGeneration!=generation||!IsEpoch(sessionEpoch)||targetCreation<1||targetRevision<1||
+           hpBefore is <1 or >144||next.MobileBladeRootCombats?.GetValueOrDefault(id) is not{} owner||
+           owner.Version!=Version||owner.Character!=id||owner.Generation!=generation||
+           next.MobileTumoCasts?.GetValueOrDefault(id) is not{} casts||casts.Version!=Version)
+            throw new InvalidOperationException("blade_root_impact_owner");
+        var cast=casts.Casts.LastOrDefault()??throw new InvalidOperationException("blade_root_impact_cast");
+        if(cast.Sequence!=sequence||cast.Status!="pending"||cast.RootImpact is not null||now<cast.AcceptedMs||
+           cast.TargetCreation!=targetCreation||cast.TargetSessionEpoch!=sessionEpoch)
+            throw new InvalidOperationException("blade_root_impact_stale_or_duplicate");
+        var definition=MobileTumoDemoPolicy.DefinitionFor(next,cast);
+        var trace=BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
+            next.Gameplay.Actors[id].Level,next.AdventurePlayers[id].Route,hpBefore,owner.ProbabilitySeed);
+        var impact=new StoredMobileBladeRootImpact{ResolvedMs=now,Frame=frame,TargetSessionEpoch=sessionEpoch,MapId=8,
+            TargetUid=MobileBladeRootCombatContract.TargetUid,TargetCreation=targetCreation,TargetRevision=targetRevision,MaximumHp=144,Trace=trace};
+        next.MobileTumoCasts![id]=casts with{Revision=checked(casts.Revision+1),
+            Casts=[..casts.Casts.Take(casts.Casts.Count-1),cast with{RootImpact=impact}]};
+        next.MobileBladeRootCombats![id]=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,
+            DrawCount=checked(owner.DrawCount+trace.DrawCount)};
+        var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};
+        next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);
+        return impact;
+    }
+}

@@ -51,4 +51,7 @@ public sealed record MobileTumoDemoState:Versioned
     public long NextCastSequence{get;init;}
     public uint PendingCastSerial{get;init;}
     public ulong PendingCastInstance{get;init;}
+    // Only the independently negotiated root-combat producer emits this once,
+    // immediately before its single176. Queries and later snapshots leave null.
+    public MobileBladeRootImpactWitness? RootImpact{get;init;}
 }

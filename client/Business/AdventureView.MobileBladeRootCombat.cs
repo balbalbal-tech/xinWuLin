@@ -1,0 +1,60 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.SkillVisual;
+using Jianxia2.Client.World;
+namespace Jianxia2.Client.Business;
+
+internal partial class AdventureView
+{
+    private MobileCombatNumbers? _bladeRootNumbers;
+    private bool _bladeRootWubuGapReported, _bladeRootHurtGapReported;
+    private void ClearMobileBladeRootNumbers()
+    {
+        if (_bladeRootNumbers is { } numbers && GodotObject.IsInstanceValid(numbers))
+        { numbers.GetParent()?.RemoveChild(numbers); numbers.QueueFree(); }
+        _bladeRootNumbers = null;
+    }
+
+    private void ObserveMobileBladeRootHurt(MobileBootstrapClient owner, MobileBootstrapViewBinding binding, MobileTumoDemoEvent receipt)
+    {
+        if (_held is null || !MobileCurrent(binding) || !owner.CurrentBladeRootCombatEvent(receipt) ||
+            binding.ScopeEpoch != receipt.ScopeEpoch || ordinaryObjects is null ||
+            !ReferenceEquals(ordinaryObjects.Scope, owner.OrdinaryScope) ||
+            ordinaryObjects.CurrentCombatActor(receipt.Target, receipt.TargetCreation) is not { } target) return;
+        if (_bladeRootNumbers is null || !GodotObject.IsInstanceValid(_bladeRootNumbers) || _bladeRootNumbers.IsQueuedForDeletion())
+        { _bladeRootNumbers = new MobileCombatNumbers(); _held.AddChild(_bladeRootNumbers); }
+        // Own bounded queue/cursor reuses the original BattleTip style. An equal
+        // number from another actual event is not merged. Current corpses are valid.
+        _bladeRootNumbers.Observe(0, owner, binding, receipt.Sequence, target, receipt.AttackResult, receipt.Damage, () =>
+            MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
+            ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
+
+        if (receipt.Damage <= 0) return;
+        if (receipt.FinalHp > 0 && !target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)
+        {
+            try { PlayMobileBladeRootLivingHurt(target, receipt.Damage, receipt.FinalHp, receipt.Target.Snapshot().Body.Unit.IsDead); }
+            catch (Exception error) when (error is InvalidDataException or InvalidOperationException)
+            { if (!_bladeRootHurtGapReported) { _bladeRootHurtGapReported = true; GD.PushWarning("blade_root_actual176_hurt_clip_unavailable:" + error.GetType().Name); } }
+        }
+        // Tumo1038 has no originalHit. Wubu's legacy renderer uses a documented
+        // NEW origin fallback for3 null-Sprite layers; do not claim that as sourceFX.
+        if (receipt.SkillId == 11027 && !_bladeRootWubuGapReported)
+        {
+            _bladeRootWubuGapReported = true;
+            GD.PushWarning("BladeRootCombat11027/sfx_ks_hit：Shape19 Sprite未绑定，原null发射语义未恢复；真实伤害数字照常显示。");
+        }
+    }
+    // This seam receives only an admitted actual176 from the caller above. It is
+    // also exercised with synthetic receipts by the narrow original-node probe.
+    internal static bool PlayMobileBladeRootLivingHurt(ActorView target, long damage, long finalHp, bool entryDead)
+    {
+        if (damage <= 0 || finalHp <= 0 || entryDead || target.Dead) return false;
+        if (!GodotObject.IsInstanceValid(target) || !target.IsInsideTree() || target.IsQueuedForDeletion() ||
+            !target.NativePresentation || target.ModelPath != MobileBootstrapAssets.CombatHumanoidModel ||
+            target.TrainingClipTrackCount("hurt") == 0)
+            throw new InvalidDataException("blade_root_original_hurt_actor_unavailable");
+        target.Action("hurt", target.TrainingClipLength("hurt"));
+        return true;
+    }
+
+}

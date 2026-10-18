@@ -1,5 +1,16 @@
-﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath, [switch]$MultiCornerCrossMapPreset, [switch]$FemaleMap25, [switch]$FemaleEquipmentMap25, [switch]$FemaleEquipmentTwoPlayerMap25, [switch]$TumoDemo, [switch]$BladeActionDemo)
+﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath, [switch]$MultiCornerCrossMapPreset, [switch]$FemaleMap25, [switch]$FemaleEquipmentMap25, [switch]$FemaleEquipmentTwoPlayerMap25, [switch]$TumoDemo, [switch]$BladeActionDemo, [switch]$BladeRootCombat)
 if ($PSBoundParameters.ContainsKey('TumoDemo')) { throw '旧TumoDemo v1入口已由BladeActionDemo v2替代。请使用 -BladeActionDemo 和独立新档；旧存档保留，不迁移、不重发戒刀。' }
+# NEW independent root-only combat. The old menu22 action demo remains isolated.
+if ($BladeRootCombat) {
+    foreach ($key in $PSBoundParameters.Keys) {
+        if ($key -notin @('Target','BladeRootCombat')) { throw "BladeRootCombat has fixed capabilities and one client; do not combine it with $key." }
+    }
+    $EquipmentCrossMap = $true
+    $OrdinaryCreature = $true
+    $MobileMultiCornerPath = $true
+    $BoundedPortalLifetime = ($Target -eq 'Server')
+    . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
+}
 # NEW isolated action-demo entry. Read resource paths only, with its own save.
 # Do not turn a shared JSON setting or an old appearance item into demo authority.
 if ($BladeActionDemo) {
@@ -169,9 +180,10 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
     $MarkerProfile += '/fresh-mobile8-scene8-resource10008-gs105-v1'
 }
 if ($BladeActionDemo) { $MarkerProfile = 'new-mobile-blade-action-demo-25-8-v2'; $SaveFolder = 'runtime/saves-mobile-blade-action-demo-20261018-v2' }
+if ($BladeRootCombat) { $MarkerProfile = 'new-mobile-blade-root-combat-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-combat-20261018-v1' }
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
-$ResourceConfigPath = if ($PairedCombatPreset -or $FemaleMap25 -or $BladeActionDemo) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
+$ResourceConfigPath = if ($PairedCombatPreset -or $FemaleMap25 -or $BladeActionDemo -or $BladeRootCombat) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
 $Config = @{}
 $MobileOriginalNpcDialogue = $false
 $MobileNpcDialogueTest = $false
@@ -299,7 +311,7 @@ function Get-RepeatedGrowthArguments {
 
 function Start-RepeatedServer {
     $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root $SaveFolder))
-    $NativeLibrary = if ($PairedCombatPreset -or $FemaleMap25 -or $BladeActionDemo) {
+    $NativeLibrary = if ($PairedCombatPreset -or $FemaleMap25 -or $BladeActionDemo -or $BladeRootCombat) {
         Get-RepeatedFile 'NativeLibrary' 'Windows business_lua.dll' @((Join-Path $Root 'runtime/native-win64-business-01/business_lua.dll'))
     } else { Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library' }
     $Maps = Get-RepeatedFile 'Maps' 'maps_s.pak' @(
@@ -416,6 +428,8 @@ function Start-RepeatedServer {
             elseif ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
             else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
             if (-not $BasicAttackCombatPreset -and -not $CombinedCombatPreset -and -not $MultiCornerCrossMapPreset) { Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.' }
+        } elseif ($BladeRootCombat) {
+            Write-Host 'NEW isolated BladeRootCombat: one male1011 and a fresh true-blade save. K selects Tumo1038 or Wubu11027; shortcut1 submits one root-only combat test. NEW test rules, no child-skill chain or complete original balance.'
         } elseif ($BladeActionDemo) {
             Write-Host 'NEW isolated BladeActionDemo: one male1011 on its new source-instance blade save. K explicitly selects Tumo1038 or Wubu11027; shortcut1 submits the selected action only; no176 damage, no ordinary six-skill learning.'
         } elseif ($EquipmentCrossMap) {
@@ -450,6 +464,8 @@ function Start-RepeatedServer {
         Write-Host "Separate save: $SaveDirectory"
         if ($MultiCornerCrossMapPreset) {
             Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose19 in both client windows. First client: build/import; second: reuse after the first enters. No observer-only option is needed."
+        } elseif ($BladeRootCombat) {
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose23. One client only; menu22 remains the separate no-damage demo."
         } elseif ($BladeActionDemo) {
             Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then run scripts/Start-MobileRepeatedLocal.ps1 -Target Client -BladeActionDemo. One client only; Ctrl+C stops the server."
         } elseif ($MobileMultiCornerPath -and $EquipmentCrossMap) {
@@ -529,7 +545,13 @@ function Start-RepeatedClient {
 try {
     Require-WindowsBusiness
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
-    if ($BladeActionDemo) {
+    if ($BladeRootCombat) {
+        $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
+        Write-Host 'NEW BladeRootCombat: single-root experimental combat, not complete original mechanics or balance. Menu22 remains no-damage action demo.' -ForegroundColor Yellow
+        Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose23 or use -BladeRootCombat; old JSON/save data is not migrated."
+        Write-Host 'Press I and equip this profile''s true blade from bag0. K explicitly selects Tumo1038 or Wubu11027; select the actual live thug28732 in map8, then use shortcut1 once. Actual MP and target HP come from server state.'
+        Write-Host 'NEW test attributes and rules apply; misses are possible. No child skills, auto-targeting, auto-refill, auto-attacks or endpoint correction. Existing bounded25/8 portals remain.'
+    } elseif ($BladeActionDemo) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
         Write-Host 'NEW BladeActionDemo: one male1011, original GS2359 / mobile1038 or GS2360 / mobile11027 action and sound only; no damage or normal learned skill book.' -ForegroundColor Yellow
         Write-Host "Separate fresh save: $SaveFolder. Both endpoints use -BladeActionDemo. Shared JSON flags and old SaveDirectory are not read or changed."
@@ -676,7 +698,7 @@ try {
     }
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     # The explicit preset consumes resource paths only, never shared feature flags.
-    if (-not $PairedCombatPreset -and -not $FemaleMap25 -and -not $BladeActionDemo -and (Test-Path -LiteralPath $ConfigPath)) {
+    if (-not $PairedCombatPreset -and -not $FemaleMap25 -and -not $BladeActionDemo -and -not $BladeRootCombat -and (Test-Path -LiteralPath $ConfigPath)) {
         foreach ($key in @('MobileMultiCornerPath','MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatFuhuTiming','MobileCombatLuohanTiming','MobileCombatLuohanStop','MobileCombatJiayeStop','MobileCombatFuhuStop','MobileCombatJiayeTiming','MobileCombatBasicAttack','MobileCombatWenshu','MobileCombatWeituo','MobileCombatDaxumi','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileCombatDensityChase','MobileMedicineShortcut','MobileHpMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander','MobileEquipmentCombat','MobileRemoteCombatPreview','MobileRemoteCombatJiayePreview','MobileRemoteCombatFuhuPreview')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
@@ -688,10 +710,12 @@ try {
     $PathArguments = @(Get-RepeatedPathArguments)
     $GrowthArguments = @(Get-RepeatedGrowthArguments) + $PathArguments
     if ($BladeActionDemo) { $GrowthArguments += @('--mobile-blade-action-demo', 'true') }
+    if ($BladeRootCombat) { $GrowthArguments += @('--mobile-blade-root-combat', 'true') }
     if ($MobileMultiCornerPath) {
         if ($EquipmentCrossMap) {
-            if (-not $MultiCornerCrossMapPreset -and -not $BladeActionDemo) { $SaveFolder = 'runtime/saves-mobile-multicorner-equipment-crossmap-v1' }
-            if ($BladeActionDemo) { Write-Host 'NEW BladeActionDemo uses one live player and bounded portal25/8 transfer; the multi-corner capability is movement-only.' -ForegroundColor Yellow }
+            if (-not $MultiCornerCrossMapPreset -and -not $BladeActionDemo -and -not $BladeRootCombat) { $SaveFolder = 'runtime/saves-mobile-multicorner-equipment-crossmap-v1' }
+            if ($BladeRootCombat) { Write-Host 'NEW BladeRootCombat uses one live player and existing bounded25/8 movement; no move-proof or endpoint correction.' -ForegroundColor Yellow }
+            elseif ($BladeActionDemo) { Write-Host 'NEW BladeActionDemo uses one live player and bounded portal25/8 transfer; the multi-corner capability is movement-only.' -ForegroundColor Yellow }
             elseif ($MultiCornerCrossMapPreset) { Write-Host 'NEW menu19: both clients use MultiCornerPath; the server fixes bounded portal transfer. At most two accounts, fresh independent save. Final prediction/server position may differ.' -ForegroundColor Yellow }
             else { Write-Host 'NEW bounded equipment portal25/8 multi-corner movement, at most two players. Each client independently opts in; an old-cap observer keeps its original single-target movement. The server requires BoundedPortalLifetime. Final prediction/server position may differ.' -ForegroundColor Yellow }
         } else {

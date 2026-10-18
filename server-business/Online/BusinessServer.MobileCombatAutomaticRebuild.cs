@@ -15,7 +15,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileCombatAutomaticRebuild()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("combat_auto_rebuild_gate");
-        if(!MobileCombatPracticeEnabled||_unpublishedRecoveryRequired||!AllBusinessSaved||_mobileOrdinaryMaps is not{} maps)return;
+        if((!MobileCombatPracticeEnabled&&!MobileBladeRootCombatEnabled)||_unpublishedRecoveryRequired||!AllBusinessSaved||_mobileOrdinaryMaps is not{} maps)return;
         var due=maps.ForMap(8).Select(entry=>(Entry:entry,Due:entry.Creature.CapturePracticeRespawnDue()))
             .Where(item=>item.Due is not null).ToArray();
         foreach(var item in due)

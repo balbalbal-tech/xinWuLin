@@ -89,6 +89,41 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!ui.MobileTumoDemoOpen && _requests==1 && Field<MobileTumoDemoView>(ui,"_mobileTumoView").Selected is null, "new_owner_revokes_panel_and_choice");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==1, "reset_revokes_shortcut");
+            // New mode uses the same original nodes, but a separate validated catalog
+            // and current-scope health projection. These are synthetic UI inputs only.
+            MobileBladeActionDefinition[] combatDefinitions = [
+                definitions[0] with { DefinitionId=MobileBladeRootCombatContract.TumoDefinitionId },
+                definitions[1] with { DefinitionId=MobileBladeRootCombatContract.WubuDefinitionId }
+            ];
+            var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
+            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
+            Check(combat.Ready && combat.Details.Contains("单主根试验战斗") && combat.Details.Contains("可能未命中") && combat.Details.Contains("不执行子技能链") && !combat.Details.Contains("不造成伤害"), "root_mode_new_rules_not_demo_claim");
+            Check(known.Details.Contains("不造成伤害") && !known.Details.Contains("100/144") && known.OpenLabel=="动作演示 K", "old_demo_text_and_no_health_math_unchanged");
+            Check(combat.TargetHealthText.Contains("100/144") && combat.MpText.Contains("6"), "root_displays_supplied_current_hp_and_mp");
+            Check((combat with { TargetHealth=null }).TargetHealthText.Contains("生命未知") && !(combat with { TargetHealth=null }).TargetHealthText.Contains("0/"), "unknown_hp_not_zero");
+            Check((combat with { TargetHealth=145 }).TargetHealthText.Contains("生命未知") && (combat with { TargetHealth=-1 }).TargetHealthText.Contains("生命未知"), "invalid_health_not_clamped");
+            Check((combat with { TargetSelected=false }).TargetHealthText.Contains("已失效") && !(combat with { TargetSelected=false }).TargetHealthText.Contains("100/144"), "old_target_values_revoked_with_selection");
+            owner=new object(); current=combat with { SelectedDisplaySkillId=0 };
+            ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(Field<Button>(ui,"_mobileTumoOpen").Text=="主根试验 K" && !current.Ready, "root_hud_requires_explicit_selection");
+            Check(ui.ToggleMobileTumoDemo(), "root_K_opens_same_original_form"); await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            wubu=Walk(panel).OfType<Button>().First(b=>b.Name=="MobileBladeActionSelect11027");
+            int beforeRequests=_requests;
+            await Click(wubu);
+            Check(_selected==11027 && _requests==beforeRequests && current.RootCombat, "root_select_is_local_and_does_not_cast");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("单主根试验") && l.Text.Contains("100/144")), "actual_root_detail_shows_rules_and_current_health");
+            ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11027, "root_shortcut_emits_explicit_wubu_id_once");
+            current=current with { Pending=true, PendingDefinitionId=MobileBladeRootCombatContract.TumoDefinitionId, TargetHealth=97 };
+            ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("屠魔") && current.TargetHealthText.Contains("97/144") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "pending_definition_stays_frozen_health_comes_from_new_projection");
+            current=current with { Pending=false, CurrentMp=0 }; ui.ObserveMobileTumoDemo(owner,current);
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && !current.Ready, "root_actual_low_mp_does_not_send");
+            ui.ObserveMobileTumoDemo(new object(),current with { SourceKnown=false, TargetKnown=false, TargetSelected=false, TargetHealth=null, TargetMaximumHealth=null });
+            Check(!Field<MobileTumoDemoView>(ui,"_mobileTumoView").Ready && !Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "root_owner_change_retires_qualification_without_six_skill_book");
+            ui.ResetMobileTumoDemo(); await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "root_disconnect_reset_revokes_shortcut");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

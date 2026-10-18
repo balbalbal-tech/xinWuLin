@@ -58,7 +58,7 @@ public partial class GameUi
                         HandleMobileTumoDemoShortcut();
                 };
             }
-            _mobileTumoOpen = Ui.Button("动作演示 K", () => { if (TumoOwnerCurrent(owner, epoch)) ToggleMobileTumoDemo(); }, new Vector2(168, 36));
+            _mobileTumoOpen = Ui.Button(state.OpenLabel, () => { if (TumoOwnerCurrent(owner, epoch)) ToggleMobileTumoDemo(); }, new Vector2(168, 36));
             _mobileTumoOpen.Name = "MobileTumoDemoSkillsOpen"; root.AddChild(_mobileTumoOpen);
         }
         bool changed = _mobileTumoView != state;
@@ -68,12 +68,12 @@ public partial class GameUi
         VisibleIn(current, "$Icon", state.Selected is not null);
         if (state.Selected is { } definition) SpriteIn(current, "$Icon", SourceIcons.Get(MobileTumoDemoView.IconOf(definition.DisplaySkillId)));
         TextIn(current, "$level", state.Selected?.Level.ToString() ?? "");
-        string tooltip = "快捷1 · " + state.Name + " · NEW动作演示\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
+        string tooltip = "快捷1 · " + state.Name + " · NEW" + state.ModeName + "\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
         current.TooltipText = tooltip;
         foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
             icon.Modulate = state.Ready ? Colors.White : new Color(.45f, .45f, .45f, 1);
-        if (_mobileTumoOpen is { } open) { open.Visible = !ModalOpen; open.Disabled = false; }
+        if (_mobileTumoOpen is { } open) { open.Text = state.OpenLabel; open.Visible = !ModalOpen; open.Disabled = false; }
         if (changed && MobileTumoDemoOpen)
         {
             if (catalogChanged) RenderMobileBladeActionRows();
@@ -102,7 +102,7 @@ public partial class GameUi
         panel.SetVisible("$jiBenPage?", true);
         var basic = panel.Object("$jiBenPage?") ?? throw new InvalidDataException("tumo_demo_skill_page_missing");
         VisibleIn(basic, "$icon", false); VisibleIn(basic, "$Tips", true);
-        panel.SetRichTextWithin(basic, "$info", "NEW刀法动作演示，无伤害。点击一项作为下一次快捷1；关闭后按1提交。");
+        panel.SetRichTextWithin(basic, "$info", _mobileTumoView.ModeSummary + "点击一项作为下一次快捷1；关闭后按1提交。");
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("tumo_demo_list_missing");
         var scroll = panel.MakePanelScroll(list, "MobileTumoDemoSkillScroll") ?? throw new InvalidDataException("tumo_demo_list_clip_missing");
         _mobileBladeScroll = scroll;
@@ -149,10 +149,10 @@ public partial class GameUi
         if (!MobileTumoDemoOpen || _mobileTumoPanel is not { } panel || _mobileTumoView is not { } state) return;
         var basic = panel.Object("$jiBenPage?")!;
         foreach (var (id, row) in _mobileBladeRows)
-            if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW动作演示");
-        TextIn(basic, "$SpellName", state.Name); TextIn(basic, "$SpellUseLevel", "NEW动作演示资格");
+            if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW" + state.ModeName);
+        TextIn(basic, "$SpellName", state.Name); TextIn(basic, "$SpellUseLevel", "NEW" + state.ModeName + "资格");
         TextIn(basic, "$UpdataNeed", "不学习、不升级、不写正常六技快捷排列。");
-        panel.SetRichTextWithin(basic, "$SpellDesc", "本独立测试只演示原动作与声音，不造成伤害。");
+        panel.SetRichTextWithin(basic, "$SpellDesc", state.RootCombat ? "独立单主根试验：真实服务器结算，可能未命中；不含子技能链或完整原平衡。" : "本独立测试只演示原动作与声音，不造成伤害。");
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);
         VisibleIn(basic, "$SpellSkillTable", false); VisibleIn(basic, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(basic, "$infoTable") is { } details) ReflowMobileCombatSkillDetails(panel, details);

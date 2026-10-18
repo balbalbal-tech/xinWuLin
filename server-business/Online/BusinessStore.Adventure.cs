@@ -33,7 +33,9 @@ internal sealed partial class BusinessStore
         if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
         if(MobileTumoDemoEnabled)
         {
-            next.MobileTumoCasts!.Add(id,new(){Character=id,Generation=player.CharacterGeneration});
+            next.MobileTumoCasts!.Add(id,new(){Version=MobileTumoDemoPolicy.CastVersion(next),Character=id,Generation=player.CharacterGeneration});
+            if(MobileBladeRootCombatPolicy.WorldEnabled(next))
+            {MobileBladeRootCombatPolicy.InitializeFresh(next,id);State.MobileBladeRootCombats!.EnsureCapacity(State.MobileBladeRootCombats.Count+1);}
             MobileTumoEquipmentPolicy.InitializeFresh(next,id,player.CharacterGeneration,now.ToUnixTimeMilliseconds(),MobileWeaponInstancePolicy.NewInputs(now.ToUnixTimeMilliseconds()));
             State.MobileTumoCasts!.EnsureCapacity(State.MobileTumoCasts.Count+1);
             State.MobileTumoWeapons!.EnsureCapacity(State.MobileTumoWeapons.Count+1);
@@ -77,6 +79,7 @@ internal sealed partial class BusinessStore
         if(next.MobileFemaleEquipments?.TryGetValue(id,out var femaleEquipment)==true)State.MobileFemaleEquipments!.Add(id,femaleEquipment);
         if(next.MobileTumoWeapons?.TryGetValue(id,out var tumoWeapon)==true)State.MobileTumoWeapons!.Add(id,tumoWeapon);
         if(next.MobileTumoCasts?.TryGetValue(id,out var tumoCasts)==true)State.MobileTumoCasts!.Add(id,tumoCasts);
+        if(next.MobileBladeRootCombats?.TryGetValue(id,out var bladeRoot)==true)State.MobileBladeRootCombats!.Add(id,bladeRoot);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

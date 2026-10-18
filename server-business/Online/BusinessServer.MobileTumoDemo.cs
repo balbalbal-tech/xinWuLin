@@ -35,7 +35,8 @@ public sealed partial class BusinessServer
     private static void ValidateMobileTumoOptions(MobileBootstrapOptions o)
     {
         if(o.EnableTumoDemo)throw new ArgumentException(MobileBladeActionContract.LegacyReplacementError);
-        if(!o.EnableBladeActionDemo)return;
+        if(o.EnableBladeActionDemo&&o.EnableBladeRootCombat)throw new ArgumentException("mobile_blade_action_profiles_mutually_exclusive");
+        if(!o.EnableBladeActionDemo&&!o.EnableBladeRootCombat)return;
         if(o.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||o.MobileMapId!=25||
             !o.EnableBoundedPortalLifetimeTransfer||!o.EnableMultiCornerPath||o.EnableOwnerHpAdmission||o.NpcStopAfterSteps is not null||o.NpcFaceOwnerAfterStop)
             throw new ArgumentException("mobile_tumo_demo_fresh_bounded_equipment25_8_required");
@@ -43,14 +44,15 @@ public sealed partial class BusinessServer
         // this independent action-demo capability.
         foreach(var p in typeof(MobileBootstrapOptions).GetProperties())
             if(p.PropertyType==typeof(bool)&&p.Name.StartsWith("Enable",StringComparison.Ordinal)&&
-                p.Name is not(nameof(MobileBootstrapOptions.EnableBladeActionDemo) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer))&&
+                p.Name is not(nameof(MobileBootstrapOptions.EnableBladeActionDemo) or nameof(MobileBootstrapOptions.EnableBladeRootCombat) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer))&&
                 p.GetValue(o) is true)throw new ArgumentException("mobile_tumo_demo_other_capability:"+p.Name);
     }
     private void InitializeMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled)return;
         var root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        BladeActionDefinitions.ValidateOriginalSources(root);
+        if(MobileBladeRootCombatEnabled)BladeRootCombatDefinitions.ValidateOriginalSources(root);
+        else BladeActionDefinitions.ValidateOriginalSources(root);
         _mobileTumoManaCost=BladeActionDefinitions.Tumo.ManaCost;
         if(_mobileTumoManaCost!=1||BladeActionDefinitions.Wubu.ManaCost!=_mobileTumoManaCost)
             throw new InvalidDataException("blade_action_source_mana_domain");
@@ -65,7 +67,7 @@ public sealed partial class BusinessServer
     private bool TumoOwner(Peer peer,out MobileSelection scope,bool speed=false)
     {
         scope=peer.MobileWorld!;
-        return MobileTumoDemoEnabled&&peer.TumoDemoAccepted&&_mobileTumoManaCost==1&&MobileAuthority(peer)&&
+        return MobileTumoDemoEnabled&&peer.TumoDemoAccepted&&peer.BladeRootCombatAccepted==MobileBladeRootCombatEnabled&&_mobileTumoManaCost==1&&MobileAuthority(peer)&&
             scope is{Ready:true,Runtime:{} runtime,PlayerConnection:{} lease}&&(!speed||scope.SpeedReady)&&
             scope.Registry.IsLive(runtime)&&TryValidateMobilePlayerSender(lease,out var current)&&ReferenceEquals(current,peer)&&
             MobileTumoDemoPolicy.Eligible(_store.State,scope.Character);
@@ -96,7 +98,7 @@ public sealed partial class BusinessServer
         if(scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp<_mobileTumoManaCost)return "mana_insufficient";
         return "ready";
     }
-    private void PublishMobileTumoState(Peer peer,string requestId="",string code="")
+    private void PublishMobileTumoState(Peer peer,string requestId="",string code="",MobileBladeRootImpactWitness? impactWitness=null)
     {
         if(!TumoOwner(peer,out var scope))
         {if(requestId.Length!=0)Result(peer,MobileTumoDemoOp.StateRequest,requestId,false,"mobile_tumo_scope_unavailable");return;}
@@ -104,10 +106,10 @@ public sealed partial class BusinessServer
         var actor=_store.State.Gameplay.Actors[id];var ledger=_store.State.MobileTumoCasts![id];
         var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);var target=KnownTumoTarget(scope);
         string status=TumoStatus(peer,scope,weapon,target);var pending=ledger.Casts.LastOrDefault() is{Status:"pending"} held?held:null;
-        var view=new MobileTumoDemoState{RequestId=requestId,PolicyId=MobileBladeActionContract.PolicyId,Enabled=true,Saved=AllBusinessSaved,
+        var view=new MobileTumoDemoState{RequestId=requestId,PolicyId=MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.PolicyId:MobileBladeActionContract.PolicyId,Enabled=true,Saved=AllBusinessSaved,
             CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,PositionRevision=actor.Revision,PlayerRevision=player.Revision,
             Revision=ledger.Revision,StateSequence=checked(++session.StateSequence),ServerTimeMs=Now,MapId=checked((int)scope.Map.MobileMapId),
-            ActionCatalogVersion=MobileBladeActionContract.ActionCatalogVersion,Definitions=BladeActionDefinitions.All.ToArray(),
+            ActionCatalogVersion=MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.ActionCatalogVersion:MobileBladeActionContract.ActionCatalogVersion,Definitions=(MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.All:BladeActionDefinitions.All).ToArray(),RootImpact=impactWitness,
             PendingDefinitionId=pending?.DefinitionId??"",Weapon=weapon,
             TargetUid=28732,TargetKnown=target is not null,TargetCreationGeneration=target is null?0:PracticeCreation(target.CreationIdentity),
             Available=status=="ready",Status=status,Code=code,NextCastSequence=ledger.NextSequence,
@@ -132,6 +134,7 @@ public sealed partial class BusinessServer
                 player.Revision=next.AdventurePlayers[id].Revision;actor.Revision=next.Gameplay.Actors[id].Revision;
                 _store.State.MobileMetricRecords[id]=next.MobileMetricRecords[id];
                 _store.State.MobileTumoCasts=next.MobileTumoCasts;
+                _store.State.MobileBladeRootCombats=next.MobileBladeRootCombats;
             });
         }
         finally{_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}
@@ -153,7 +156,7 @@ public sealed partial class BusinessServer
                 if(prior.RequestHash!=requestHash)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");
                 PublishMobileTumoState(peer);return true; // Never replay a committed stage or charge.
             }
-            var definition=BladeActionDefinitions.Find(request.SpellId);
+            var definition=MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId):BladeActionDefinitions.Find(request.SpellId);
             if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(28732,10))
                 throw new InvalidOperationException("mobile_tumo_skill_or_target");
             var target=KnownTumoTarget(scope)??throw new InvalidOperationException("mobile_tumo_target_unavailable");
@@ -175,7 +178,7 @@ public sealed partial class BusinessServer
                     throw new InvalidOperationException("mobile_tumo_cast_authority_changed");
             }
             var receipt=CommitTumo(peer,next=>MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
-                operation,requestHash,request.SpellSerial,Now,mana.MpBefore,mana.MaxMp,PracticeCreation(target.CreationIdentity),definition),Validate);
+                operation,requestHash,request.SpellSerial,Now,mana.MpBefore,mana.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null),Validate);
             committed=true;
             try{scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}
             catch{EnterMobileGlobalRecovery();throw;}
@@ -194,7 +197,7 @@ public sealed partial class BusinessServer
             else if(!peer.IsClosing&&TumoOwner(peer,out var scope)&&ReferenceEquals(scope,requestedScope)&&requestedEpoch==peer.WholeSelectionEpoch)
             {
                 if(!committed&&request is{SpellSerial:>0})SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,0,1)));
-                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("刀动作演示未执行："+error.Message));
+                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement((MobileBladeRootCombatEnabled?"试验刀法未执行：":"刀动作演示未执行：")+error.Message));
                 PublishMobileTumoState(peer,code:error.Message);
                 // One rejection snapshot preserves its real reason. A following
                 // current-state publication clears the transient error without
@@ -223,14 +226,17 @@ public sealed partial class BusinessServer
                     else
                     {
                         bool cancelled=!ReferenceEquals(cast.Lease,scope.PlayerConnection)||session.MovementSerial!=cast.MovementSerial||!TumoIdle(scope)||
-                            KnownTumoTarget(scope) is not{} target||!ReferenceEquals(target,cast.Target)||!ReferenceEquals(target.CreationIdentity,cast.TargetCreation);
+                            !TumoHeldTargetCurrent(scope,cast,MobileBladeRootCombatEnabled&&root.RootImpact is not null);
                         double elapsed=_time.GetElapsedTime(cast.Timestamp,_time.GetTimestamp()).TotalMilliseconds;
                         if(!double.IsFinite(elapsed)||elapsed<0)throw new InvalidOperationException("mobile_tumo_monotonic_time");
                         if(!cancelled&&!cast.CastSent&&elapsed>=cast.Definition.ChannelMilliseconds)
-                        {cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));}
+                        {
+                            cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
+                            if(MobileBladeRootCombatEnabled)CommitAndPublishBladeRootImpact(peer,scope,cast,root);
+                        }
                         if(cancelled||elapsed>=cast.Definition.NormalStopMilliseconds)
                         {
-                            CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),cancelled,cancelled?"accepted_movement_or_target_retired":"demo_action_complete"));
+                            CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),cancelled,cancelled?"accepted_movement_or_target_retired":MobileBladeRootCombatEnabled?"root_combat_complete":"demo_action_complete"));
                             session.Cast=null; // Consume before enqueue; writer failure never retries a terminal.
                             var actual=scope.Registry.CaptureMetric(scope.Runtime!);
                             SendMobile(peer,MobileWorldCodec.EncodeSpellStop(new(cast.Stage.Caster,MetricWire(actual.State.Position),cast.Stage.Direction,

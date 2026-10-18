@@ -9,12 +9,12 @@ foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestGroupHeading
  Check ($null -ne $fn) "actual function $name"
  . ([scriptblock]::Create($fn.Extent.Text))
 }
-$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop,PracticeStop,MultiCornerCrossMap,FemaleEquipment,FemaleEquipmentTwoPlayer,BladeActionDemo') 'exact known enum only'
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop,PracticeStop,MultiCornerCrossMap,FemaleEquipment,FemaleEquipmentTwoPlayer,BladeActionDemo,BladeRootCombat') 'exact known enum only'
 $server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
-Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12,6,12,1,2,2,2') 'counts come from actual helpers'
-Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 22) 'twenty-two distinct saves'
+Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12,6,12,1,2,2,2,2') 'counts come from actual helpers'
+Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 23) 'twenty-three distinct saves'
 for($i=0;$i -lt $server.Count;$i++){
- Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and ($server[$i].Preset.BoundedPortalLifetime -eq ($i -lt 19 -or $i -eq 21)) -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
+ Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and ($server[$i].Preset.BoundedPortalLifetime -eq ($i -lt 19 -or $i -in @(21,22))) -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
 }
 Check ($server[3].Preset.EnabledSwitches -contains 'MobileCombatDaxumi' -and $server[3].Preset.EnabledSwitches -notcontains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -contains 'MobileWeaponSupply' -and $server[4].Preset.EnabledSwitches -notcontains 'MobileCombatDaxumi') 'Daxumi and bow supply stay separate'
 Check (@($server[0..4]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming'}).Count -eq 0 -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhu' -and $server[5].Preset.EnabledSwitches -contains 'MobileCombatFuhuTiming') 'first five unchanged and sixth retains Fuhu timing'
@@ -59,23 +59,27 @@ Check ($server[21].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-action-dem
 Check ($server[21].Detail.Contains('不造成伤害') -and $server[21].Detail.Contains('先按I装备本档戒刀') -and $server[21].Detail.Contains('真实无赖目标') -and $server[21].Detail.Contains('只开一个客户端') -and $server[21].Detail.Contains('无需升级或学习六技')) 'Blade guidance states real knife target and single-client action-only prerequisites'
 Check ($server[21].Detail.Contains('旧屠魔v1档保留') -and $server[21].Detail.Contains('须原版本读取') -and $server[21].Detail.Contains('K明确选刀法')) 'v2 guidance requires explicit action choice and separate old-save handling'
 Check (@($server[0..20]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeActionDemo'}).Count -eq 0) 'previous twenty-one never implicitly enable BladeAction'
+Check ((Resolve-MobileTestChoice '23' 'JiayeTiming') -ceq 'BladeRootCombat' -and $server[22].Switch -ceq 'BladeRootCombat') 'twenty-third selects only independent root combat'
+Check ($server[22].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-root-combat-20261018-v1' -and $server[22].Preset.RuntimeProfile -ceq 'new-mobile-blade-root-combat-25-8-v1' -and ($server[22].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeRootCombat') 'root combat has exact independent identity and flags'
+Check ($server[22].Detail.Contains('单主根试验战斗') -and $server[22].Detail.Contains('原机制未完整') -and $server[22].Detail.Contains('只开一个客户端') -and $server[22].Detail.Contains('先按I装备本档戒刀') -and $server[22].Detail.Contains('真实无赖目标')) 'root combat instructions explain finite scope and actual prerequisites'
+Check (@($server[0..21]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeRootCombat'}).Count -eq 0) 'previous twenty-two never silently enable combat'
 $repeatedText=Get-Content (Join-Path $SourceRoot 'scripts/Start-MobileRepeatedLocal.ps1') -Raw
 Check ($repeatedText.Contains('[switch]$BladeActionDemo') -and $repeatedText.Contains("if (`$BladeActionDemo) { `$MarkerProfile = 'new-mobile-blade-action-demo-25-8-v2'; `$SaveFolder = 'runtime/saves-mobile-blade-action-demo-20261018-v2' }")) 'menu metadata refers to the actual live launcher marker and save'
 $luohanStopExpected='MobileManualLevelUp,MobileStarter261,MobileCombatPractice,MobileCombatDensity,MobileCombatLuohanTiming,MobileCombatLuohanStop'
 Check ((Resolve-MobileTestChoice '17' 'JiayeTiming') -ceq 'LuohanStop' -and (Resolve-MobileTestChoice 'LuohanStop' 'Field') -ceq 'LuohanStop' -and ($server[16].Preset.EnabledSwitches -join ',') -ceq $luohanStopExpected) 'seventeenth exact six owner35 capabilities'
 Check ($server[16].Preset.SaveFolder -ceq 'runtime/saves-mobile-luohan-stop-20261017-v1' -and $server[16].Label -ceq '罗汉自身施法结束包验证' -and $server[16].Detail.Contains('单客户端专项') -and $server[16].Detail.Contains('0/166/300ms') -and $server[16].Detail.Contains('400/900ms')) 'new owner35 menu preserves timing and single-client scope'
 Check (@($server[0..15]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatLuohanStop'}).Count -eq 0) 'old sixteen never implicitly enable owner197'
-foreach($group in @(@{Number=1;Heading='专项测试（1–11）'},@{Number=12;Heading='综合测试（12）'},@{Number=13;Heading='装备专项（13）'},@{Number=14;Heading='双人同步（14–16）'},@{Number=17;Heading='自身结束包专项（17–18）'},@{Number=19;Heading='两图移动（19）'},@{Number=20;Heading='女角色装备（20）'},@{Number=21;Heading='双女换装互看（21）'},@{Number=22;Heading='单人动作演示（22）'})){
+foreach($group in @(@{Number=1;Heading='专项测试（1–11）'},@{Number=12;Heading='综合测试（12）'},@{Number=13;Heading='装备专项（13）'},@{Number=14;Heading='双人同步（14–16）'},@{Number=17;Heading='自身结束包专项（17–18）'},@{Number=19;Heading='两图移动（19）'},@{Number=20;Heading='女角色装备（20）'},@{Number=21;Heading='双女换装互看（21）'},@{Number=22;Heading='单人动作演示（22）'},@{Number=23;Heading='单主根试验战斗（23）'})){
  Check ((Get-MobileTestGroupHeading $group.Number) -ceq $group.Heading) "display group $($group.Number)"
 }
 Check (@((2..11)+@(15,16,18)|Where-Object {(Get-MobileTestGroupHeading $_) -cne ''}).Count -eq 0) 'headings do not split old grouped entries'
 $menuText=Get-Content $MenuPath -Raw
-Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔＋无怖动作演示22；专项1–11、13、17–18。')) 'first default and display-only group integration remain explicit'
+Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔＋无怖动作演示22；单主根试验战斗23；专项1–11、13、17–18。')) 'first default and display-only group integration remain explicit'
 Check ((Resolve-MobileTestChoice '' 'JiayeTiming') -ceq 'JiayeTiming') 'first recommendation explicit Enter'
 Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
 Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
 Check ($null -eq (Resolve-MobileTestChoice 'Q' 'WeaponSupply')) 'Q cancels'
-foreach($bad in @('0','23','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
+foreach($bad in @('0','24','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
  $caught=$false;try{$null=Resolve-MobileTestChoice $bad 'Field'}catch{$caught=$true};Check $caught "reject choice $bad"
 }
 $work=Join-Path ([IO.Path]::GetTempPath()) ('mobile-menu-'+[Guid]::NewGuid().ToString('N'))
@@ -97,7 +101,7 @@ try{
  $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
  # Actual production dispatch with a no-game launcher double. All helper bytes are original.
  @'
-param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$PracticeStopCombatPreset,[switch]$MultiCornerCrossMapPreset,[switch]$FemaleEquipmentMap25,[switch]$FemaleEquipmentTwoPlayerMap25,[switch]$BladeActionDemo,[switch]$SkipClientBuild)
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$PracticeStopCombatPreset,[switch]$MultiCornerCrossMapPreset,[switch]$FemaleEquipmentMap25,[switch]$FemaleEquipmentTwoPlayerMap25,[switch]$BladeActionDemo,[switch]$BladeRootCombat,[switch]$SkipClientBuild)
 $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
 '@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
  $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'
@@ -139,7 +143,7 @@ $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Pa
  Invoke-MobileTestPreset $work 'Client' 'FemaleEquipmentTwoPlayer' -ReuseClientBuild
  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
  Check (@($call.PSObject.Properties).Count -eq 3 -and $call.FemaleEquipmentTwoPlayerMap25.IsPresent -and $call.SkipClientBuild.IsPresent -and $call.Target -ceq 'Client' -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'second female client passes only exact branch plus guarded reuse'
- foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Server';Key='RemoteFuhu'},@{Target='Server';Key='MultiCornerCrossMap'},@{Target='Client';Key='JiayeTiming'},@{Target='Client';Key='LuohanStop'},@{Target='Server';Key='LuohanStop'},@{Target='Server';Key='FemaleEquipment'},@{Target='Client';Key='FemaleEquipment'},@{Target='Server';Key='FemaleEquipmentTwoPlayer'},@{Target='Server';Key='BladeActionDemo'},@{Target='Client';Key='BladeActionDemo'})){
+ foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Server';Key='RemoteFuhu'},@{Target='Server';Key='MultiCornerCrossMap'},@{Target='Client';Key='JiayeTiming'},@{Target='Client';Key='LuohanStop'},@{Target='Server';Key='LuohanStop'},@{Target='Server';Key='FemaleEquipment'},@{Target='Client';Key='FemaleEquipment'},@{Target='Server';Key='FemaleEquipmentTwoPlayer'},@{Target='Server';Key='BladeActionDemo'},@{Target='Client';Key='BladeActionDemo'},@{Target='Server';Key='BladeRootCombat'},@{Target='Client';Key='BladeRootCombat'})){
   $beforeCall=(Get-FileHash (Join-Path $work 'call.json')).Hash;$caught=$false
   try{Invoke-MobileTestPreset $work $case.Target $case.Key -ReuseClientBuild}catch{$caught=$true}
   Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) "reuse rejected for $($case.Target)/$($case.Key) before writes"
@@ -151,10 +155,9 @@ if($BaselineRoot){
  $oldTokens=$null;$oldErrors=$null;$oldAst=[Management.Automation.Language.Parser]::ParseFile((Join-Path $BaselineRoot 'scripts/Start-MobileTestMenu.ps1'),[ref]$oldTokens,[ref]$oldErrors)
  $oldDefinition=$oldAst.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
  $definition=$ast.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
- $withoutNew=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='BladeActionDemo'"}) -join "`n"
- $oldWithout22=(($oldDefinition -split "`n")|Where-Object{$_ -notmatch "Key='TumoDemo'"}) -join "`n"
- Check ($withoutNew -ceq $oldWithout22) 'all old21 menu definitions remain byte-for-byte and in order'
- foreach($rel in @('scripts/Start-MobileRepeatedLocal.ps1','Start-MobileTest-Server.bat','Start-MobileTest-Client.bat')){
+ $withoutNew=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='BladeRootCombat'"}) -join "`n"
+ Check ($withoutNew -ceq $oldDefinition) 'all old22 menu definitions remain byte-for-byte and in order'
+ foreach($rel in @('Start-MobileTest-Server.bat','Start-MobileTest-Client.bat')){
   Check ((Get-FileHash (Join-Path $SourceRoot $rel)).Hash -ceq (Get-FileHash (Join-Path $BaselineRoot $rel)).Hash) "unchanged existing launcher $rel"
  }
 }

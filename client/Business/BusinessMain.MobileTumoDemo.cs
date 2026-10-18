@@ -26,10 +26,17 @@ public partial class BusinessMain
         _ui.MobileTumoDemoSelectionRequested += SelectMobileBladeAction;
         _ui.MobileTumoDemoRefreshRequested += RefreshMobileTumoDemo;
     }
-    private bool MobileTumoOwnerCurrent(MobileBootstrapClient? owner) => _mobileBladeActionDemoEnabled &&
+    private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled;
+    private MobileTumoDemoState? MobileBladeState(MobileBootstrapClient owner) => _mobileBladeRootCombatEnabled ? owner.BladeRootCombatState : owner.BladeActionDemoState;
+    private string? MobileBladeError(MobileBootstrapClient owner) => _mobileBladeRootCombatEnabled ? owner.BladeRootCombatError : owner.BladeActionDemoError;
+    private bool MobileBladeTarget(MobileBootstrapClient owner, New_OrdinaryObject entry) => _mobileBladeRootCombatEnabled ? owner.IsBladeRootCombatTarget(entry) : owner.IsBladeActionDemoTarget(entry);
+    private bool MobileBladeCanCast(MobileBootstrapClient owner, New_OrdinaryObject entry, int id) => _mobileBladeRootCombatEnabled ? owner.CanCastBladeRootCombat(entry, id) : owner.CanCastBladeActionDemo(entry, id);
+    private void RequestMobileBladeState(MobileBootstrapClient owner)
+    { if (_mobileBladeRootCombatEnabled) owner.RequestBladeRootCombatState(); else owner.RequestBladeActionDemoState(); }
+    private bool MobileTumoOwnerCurrent(MobileBootstrapClient? owner) => MobileBladeUiEnabled &&
         MobileBootstrapEnabled && !_worldProfileRejected && !_mobileExiting && !_leaving && !_logoutPending &&
         _ui.Page == "adventure" && owner is { Phase: MobileBootstrapPhase.InMap } && ReferenceEquals(owner, _mobile) &&
-        owner.CanUseBladeActionDemo && owner.Connection.Connected && _adventure.HeroReady;
+        (_mobileBladeRootCombatEnabled ? owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo : owner.CanUseBladeActionDemo && !owner.CanUseBladeRootCombat) && owner.Connection.Connected && _adventure.HeroReady;
     private bool MobileTumoInputReady => MobileTumoOwnerCurrent(_mobile) && !MobileHeroActionsBlocked && !_ui.ModalOpen && !_ui.TextFocused;
     private void CancelMobileTumoGesture()
     { _mobileTumoClick.Cancel(); _mobileTumoPressed = _mobileTumoReleased = null; }
@@ -43,32 +50,35 @@ public partial class BusinessMain
     private bool MobileTumoSelectionCurrent(MobileTumoSelection value) => MobileTumoOwnerCurrent(value.Owner) &&
         ReferenceEquals(value.Owner.OrdinaryScope, value.Scope) && value.Scope.Current(value.Entry) &&
         ReferenceEquals(value.Entry.CreationIdentity, value.Creation) && ReferenceEquals(value.Entry.DeathIdentity, value.Death) &&
-        value.Owner.IsBladeActionDemoTarget(value.Entry);
+        MobileBladeTarget(value.Owner, value.Entry);
     private MobileTumoDemoView BuildMobileTumoView(MobileBootstrapClient owner)
     {
-        var state = owner.BladeActionDemoState;
-        bool source = state is { Enabled: true, Saved: true } && state.PolicyId == MobileBladeActionContract.PolicyId &&
-            state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion && MobileBladeActionContract.IsCatalogShapeValid(state.Definitions);
+        var state = MobileBladeState(owner);
+        bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootCombatEnabled ?
+            state.PolicyId == MobileBladeRootCombatContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootCombatContract.ActionCatalogVersion && MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions) :
+            state.PolicyId == MobileBladeActionContract.PolicyId && state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion && MobileBladeActionContract.IsCatalogShapeValid(state.Definitions));
         var definitions = source ? state!.Definitions : Array.Empty<MobileBladeActionDefinition>();
         if (!definitions.Any(d => d.DisplaySkillId == _mobileBladeSelectedDisplayId)) _mobileBladeSelectedDisplayId = 0;
         var selected = _mobileTumoSelected;
         bool current = selected is not null && MobileTumoSelectionCurrent(selected);
+        var target = current ? selected!.Scope.Project(selected.Entry) : null;
         return new(source, definitions, _mobileBladeSelectedDisplayId, state?.PendingDefinitionId ?? "", owner.Presentation.CurrentMp,
             state?.Weapon?.Known == true, state?.Weapon?.Approved == true,
-            state?.TargetKnown == true, current, current ? selected!.Scope.Project(selected.Entry).Name : "",
-            owner.BladeActionDemoPending, current && owner.CanCastBladeActionDemo(selected!.Entry, _mobileBladeSelectedDisplayId),
-            MobileTumoDemoView.ServerReason(owner.BladeActionDemoError, state?.Status, state?.Code));
+            state?.TargetKnown == true, current, target?.Name ?? "",
+            _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
+            MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, _mobileBladeRootCombatEnabled),
+            _mobileBladeRootCombatEnabled, current && _mobileBladeRootCombatEnabled ? target?.Health64 : null, current && _mobileBladeRootCombatEnabled ? target?.MaximumHealth64 : null);
     }
     private void ProcessMobileTumoDemoUi()
     {
-        if (!_mobileBladeActionDemoEnabled) return;
+        if (!MobileBladeUiEnabled) return;
         if (!MobileTumoOwnerCurrent(_mobile) || _mobile is not { OrdinaryScope: { } scope } owner || owner.Presentation.Hero is not { } hero)
         { ResetMobileTumoDemoUi(); return; }
         if (!ReferenceEquals(_mobileTumoUiOwner, owner) || !ReferenceEquals(_mobileTumoUiScope, scope) || !ReferenceEquals(_mobileTumoUiHero, hero))
         {
             ResetMobileTumoDemoUi(); _mobileTumoUiOwner = owner; _mobileTumoUiScope = scope; _mobileTumoUiHero = hero;
             // One scoped read on entry. Never repeat an unknown write or poll.
-            owner.RequestBladeActionDemoState();
+            RequestMobileBladeState(owner);
         }
         // Receipt rendering owns the captured cast root. Current UI selection
         // is deliberately not passed to it and cannot retarget a held action.
@@ -76,17 +86,17 @@ public partial class BusinessMain
         if (_mobileTumoSelected is { } selected && !MobileTumoSelectionCurrent(selected))
         { CancelMobileTumoGesture(); _mobileTumoSelected = null; _adventure.ClearMobileTumoDemoTarget(); }
         _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, BuildMobileTumoView(owner));
-        string error = owner.BladeActionDemoError ?? "";
+        string error = MobileBladeError(owner) ?? "";
         if (error != _mobileTumoLastError)
         {
             _mobileTumoLastError = error;
-            if (error.Length != 0) _ui.SetAdventureNotice(MobileTumoDemoView.ServerReason(error, null, null), prominent: true);
+            if (error.Length != 0) _ui.SetAdventureNotice(MobileTumoDemoView.ServerReason(error, null, null, _mobileBladeRootCombatEnabled), prominent: true);
         }
     }
     private void RefreshMobileTumoDemo()
     {
         if (MobileTumoOwnerCurrent(_mobile) && _mobile is { } owner)
-            owner.RequestBladeActionDemoState();
+            RequestMobileBladeState(owner);
     }
     private void SelectMobileBladeAction(int displaySkillId)
     {
@@ -103,8 +113,10 @@ public partial class BusinessMain
         var view = BuildMobileTumoView(owner);
         if (displaySkillId != _mobileBladeSelectedDisplayId || !view.Ready || _mobileTumoSelected is not { } selected || !MobileTumoSelectionCurrent(selected))
         { _ui.SetAdventureNotice(view.Reason, prominent: true); return; }
-        string notice = owner.TryCastBladeActionDemo(selected.Entry, displaySkillId) ? "已提交一次" + view.Name + "动作演示，等待服务器确认；不会自动重发。" :
-            MobileTumoDemoView.ServerReason(owner.BladeActionDemoError, owner.BladeActionDemoState?.Status, owner.BladeActionDemoState?.Code);
+        bool sent = _mobileBladeRootCombatEnabled ? owner.TryCastBladeRootCombat(selected.Entry, displaySkillId) : owner.TryCastBladeActionDemo(selected.Entry, displaySkillId);
+        var state = MobileBladeState(owner);
+        string notice = sent ? "已提交一次" + view.Name + view.ModeName + "，等待服务器确认；不会自动重发。" :
+            MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, _mobileBladeRootCombatEnabled);
         _ui.SetAdventureNotice(notice, prominent: true);
         _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, BuildMobileTumoView(owner));
     }
@@ -117,7 +129,7 @@ public partial class BusinessMain
     }
     private bool MobileTumoDemoInput(InputEvent input)
     {
-        if (!_mobileBladeActionDemoEnabled) return false;
+        if (!MobileBladeUiEnabled) return false;
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
             if ((key.Keycode == Key.K || key.Keycode == Key.Escape) && _ui.MobileTumoDemoOpen)
@@ -133,7 +145,7 @@ public partial class BusinessMain
         {
             CancelMobileTumoGesture();
             var target = _adventure.PickMobileNpc(mouse.Position, false);
-            if (target is null || _mobile is not { OrdinaryScope: { } scope } owner || !owner.IsBladeActionDemoTarget(target)) return false;
+            if (target is null || _mobile is not { OrdinaryScope: { } scope } owner || !MobileBladeTarget(owner, target)) return false;
             var selected = new MobileTumoSelection(owner, scope, target, target.CreationIdentity, target.DeathIdentity);
             if (!MobileTumoSelectionCurrent(selected)) return false;
             CancelMobileNpcInput(); CancelMobileNpcApproach(); _mobileTumoPressed = selected;
@@ -147,14 +159,14 @@ public partial class BusinessMain
     }
     private void ProcessMobileTumoDemoTarget()
     {
-        if (!_mobileBladeActionDemoEnabled) return;
+        if (!MobileBladeUiEnabled) return;
         var released = _mobileTumoReleased; _mobileTumoReleased = null;
         if (released is not null && MobileTumoInputReady && MobileTumoSelectionCurrent(released) &&
             !SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileTumoReleasePosition) &&
             ReferenceEquals(_adventure.PickMobileNpc(_mobileTumoReleasePosition, true), released.Entry))
         {
             _mobileTumoSelected = released;
-            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + "。先K选择刀法，再点击快捷1或按1提交一次动作演示。", prominent: true);
+            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + "。先K选择刀法，再点击快捷1或按1提交一次" + (_mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
         }
         if (_mobileTumoSelected is { } current && MobileTumoSelectionCurrent(current))
             _adventure.SyncMobileTumoDemoTarget(current.Scope, current.Entry, current);

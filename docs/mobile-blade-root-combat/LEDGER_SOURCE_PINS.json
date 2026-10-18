@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "base_commit": "b77f5f1c155b15e19ca66f24e39ad9773dd11c61",
+  "status": "Read-only source pins for independent uncompiled NEW root-combat candidate",
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+      "bytes": 5512,
+      "sha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9",
+      "git_blob_oid": "2a24d39505f9505ded5577f02a44fc6d4ca01586"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "bytes": 8889,
+      "sha256": "9de1d2bec2da5e497eab1c6edbe8fc820e6621c38ac6c11d04052899fb3f0adb",
+      "git_blob_oid": "3b3ac8a3d5ef965b339169f4ebfb0a28ac2742fe"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "git_blob_oid": "8b55627410a86bf74e0086665872b709f027870f"
+    },
+    {
+      "path": "server/GS/PlayerBaseAttributes/Recovered_PlayerBaseAttributePrefix.cs",
+      "bytes": 6345,
+      "sha256": "6b36da562753795786c7eabce8920cb9b513f14c74c2eb7675f60bd8ecd524c9",
+      "git_blob_oid": "16d843325312ddf30148184e6c3d5428025391cf"
+    },
+    {
+      "path": "server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt",
+      "bytes": 47833,
+      "sha256": "9f4b0a154670fc08d3869c1f2a51730e182804bcacb5062b24354cd86d059223",
+      "git_blob_oid": "e92d3c7f122568fb96eef0818c448bea1a610e5a"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "bytes": 13506,
+      "sha256": "04779686b535b321dc8dd2ac25497a92f3405f2f9542c84270670e0fdcd659e0",
+      "git_blob_oid": "71105d59386eb5ebb0d7c14f9b7f1c5963a195ed"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 15281,
+      "sha256": "fb59fa7e36e6047f448bf74ec0511e1fefb8c9f9872377cc1df23c04ab6fd76e",
+      "git_blob_oid": "73c6519c8a675a15fb71adcb06ee092997661b83"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.CombatHealth.cs",
+      "bytes": 3129,
+      "sha256": "a40be1c0550be03d41249bf6b32b1d26ca56ba71d149e4c9dfdb971e2e337097",
+      "git_blob_oid": "064c78a200617d3f08b79cf7cf6ca483a159b49e"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+      "bytes": 2831,
+      "sha256": "bea9c852956629228596fa4f062082162dd925e048b6033aee3146de3c7f7624",
+      "git_blob_oid": "f2df47ef2a346fefe75cf2a8cb1f748aad51fa79"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 4266,
+      "sha256": "f8709117367a125b589fcba36442678665b292b062183f41bb12f430e9622c84",
+      "git_blob_oid": "9df15e8bea56694b69b6b81941657e762491902f"
+    },
+    {
+      "path": "shared/MobileTumoWeaponProtocol.cs",
+      "bytes": 1646,
+      "sha256": "3fff8df75afe711dfd8b5230478b72ea16ce43fec8c4c1c9cdf8abc356649af4",
+      "git_blob_oid": "191660c3601e0410908683c57341814cf03d015d"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "git_blob_oid": "fb7040622b5b4449e4efe86afaeef7312d360246"
+    },
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "git_blob_oid": "fb7040622b5b4449e4efe86afaeef7312d360246"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "git_blob_oid": "e32401513a761483b3c1597eefb6a5887a9a4917"
+    },
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "git_blob_oid": "e32401513a761483b3c1597eefb6a5887a9a4917"
+    }
+  ],
+  "boundaries": [
+    "Original factor source already sealed109; no source reader changes",
+    "Original Lua read-only query adapter; no damage_life_monster dispatch or child execution",
+    "New explicit finite policy, not original hit/defense/Series0 production"
+  ]
+}

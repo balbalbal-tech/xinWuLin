@@ -23,6 +23,7 @@ internal sealed class OnlineState
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileTumoWorld? MobileTumoWorld {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredTumoWeaponOwner>? MobileTumoWeapons {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileTumoCasts>? MobileTumoCasts {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileBladeRootCombat>? MobileBladeRootCombats {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileFemaleProfile? MobileFemaleProfile {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredFemaleEquipmentOwner>? MobileFemaleEquipments {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileEquipmentCombatWorld? MobileEquipmentCombatWorld {get;set;}
@@ -92,9 +93,9 @@ internal sealed partial class BusinessStore:IDisposable
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false)
     {
-        MobileTumoDemoEnabled=tumoDemoEnabled;MobileFemaleProfileEnabled=femaleProfileEnabled;MobileFemaleEquipmentEnabled=femaleEquipmentEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
+        MobileTumoDemoEnabled=tumoDemoEnabled||bladeRootCombatEnabled;MobileFemaleProfileEnabled=femaleProfileEnabled;MobileFemaleEquipmentEnabled=femaleEquipmentEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
         var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||(freshMobileNavigation?.Map.MobileMapId==8||portalNavigations is not null)?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
         if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
@@ -102,7 +103,7 @@ internal sealed partial class BusinessStore:IDisposable
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
         try{State=File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
             MobileFemaleProfilePolicy.Open(State,femaleProfileEnabled,File.Exists(_file),femaleEquipmentEnabled,femaleTwoPlayersEnabled);
-            MobileTumoDemoPolicy.Open(State,tumoDemoEnabled,File.Exists(_file));
+            MobileTumoDemoPolicy.Open(State,tumoDemoEnabled||bladeRootCombatEnabled,File.Exists(_file),bladeRootCombatEnabled);
             // NEW opt-in24-bit domain is read-validated before any save or service initialization.
             if(weaponSupplyEnabled&&State.Characters is not null)MobileWeaponSupplyCatalog.RequireCharacterDomain(State.Characters.Keys,State.NextCharacterId);
             if(State.MobileWeaponSupplies is not null&&!weaponSupplyEnabled)throw new InvalidDataException("mobile_weapon_supply_capability_required_for_save");

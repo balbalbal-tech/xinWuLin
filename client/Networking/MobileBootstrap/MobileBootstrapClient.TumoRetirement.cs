@@ -6,17 +6,28 @@ public sealed partial class MobileBootstrapClient
 {
     // One admitted old owner/root only. Never retain a live inventory or registry.
     private sealed record TumoRetiredPrefix(long Connection, long Epoch, ObjGuid Hero, int Map,
-        string? Request, int Generation, string Session, uint Serial, ulong Instance, ObjGuid Target, MobileBladeActionDefinition? Definition);
+        string? Request, int Generation, string Session, uint Serial, ulong Instance, ObjGuid Target, MobileBladeActionDefinition? Definition)
+    {
+        public bool RootCombat { get; init; }
+        public long TargetGeneration { get; init; }
+        public int Stage { get; init; }
+        public bool ImpactConsumed { get; init; }
+        public bool ImpactInvalidated { get; init; }
+        public bool Ended { get; init; }
+        public MobileBladeRootImpactWitness? Witness { get; init; }
+    }
     private TumoRetiredPrefix? _tumoRetiredPrefix;
     private bool TumoRetiredPrefixCurrent => _tumoRetiredPrefix is { } held && Phase == MobileBootstrapPhase.Leaving &&
         held.Connection == ConnectionGeneration && held.Epoch + 1 == ScopeEpoch && _worldOwner is null;
     private TumoRetiredPrefix? CaptureTumoLeavingPrefix()
     {
         if (TumoRetiredPrefixCurrent && _tumoRetiredPrefix is { } old) return old with { Epoch = ScopeEpoch };
-        if (!CanUseBladeActionDemo || Presentation.Hero is not { } hero) return null;
+        if (!CanUseBladePresentation || Presentation.Hero is not { } hero) return null;
         return new(ConnectionGeneration, ScopeEpoch, hero.Guid, (int)EnteredMap!.InstanceGuid.MapId, _tumoStateRequest,
             _tumoState?.Generation ?? 0, _tumoState?.MovementSession ?? "", _tumoRoot?.Serial ?? 0,
-            _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition);
+            _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition)
+        { RootCombat = EnableBladeRootCombat, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
+            Witness = _bladeRootWitness, ImpactConsumed = _bladeRootImpactConsumed, ImpactInvalidated = _bladeRootImpactInvalidated };
     }
     private bool TryDrainRetiredTumoPacket(Jianxia2.Shared.Packet packet)
     {
@@ -24,11 +35,33 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode == MobileTumoDemoOp.State)
         {
             var state = ReadControl<MobileTumoDemoState>(packet);
-            return state.CharacterId == held.Hero.Uid && state.MapId == held.Map && state.PolicyId == MobileBladeActionContract.PolicyId && state.ActionCatalogVersion == 2 &&
+            bool owner = state.CharacterId == held.Hero.Uid && state.MapId == held.Map &&
+                state.PolicyId == (held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
+                state.ActionCatalogVersion == (held.RootCombat ? 3 : 2) &&
                 (state.RequestId.Length == 0 || state.RequestId == held.Request) &&
                 (held.Generation == 0 || state.Generation == held.Generation && state.MovementSession == held.Session);
+            if (!owner) return false;
+            if (!held.RootCombat) return state.RootImpact is null;
+            if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
+            if (state.RootImpact is not { } witness) return true;
+            if (held.Ended || held.Stage != 3 || held.ImpactConsumed || held.ImpactInvalidated || held.Witness is not null ||
+                held.Definition is not { } stateDefinition || !state.Saved || !state.Definitions.Any(d => Equals(d, stateDefinition)) ||
+                !MobileBladeRootCombatContract.IsWitnessShapeValid(witness) || witness.CastSerial != held.Serial ||
+                witness.CastInstance != held.Instance || witness.DefinitionId != stateDefinition.DefinitionId ||
+                witness.TargetUid != held.Target.Uid || witness.TargetCreationGeneration != held.TargetGeneration ||
+                state.PendingCastSerial != held.Serial || state.PendingCastInstance != held.Instance || state.PendingDefinitionId != stateDefinition.DefinitionId)
+                return false;
+            _tumoRetiredPrefix = held with { Witness = witness }; return true;
         }
-        if (held.Serial == 0 || held.Definition is not { } definition) return false;
+        if (held.Serial == 0 || held.Definition is not { } definition || held.RootCombat && held.Ended) return false;
+        if (packet.Opcode == 176 && held.RootCombat)
+        {
+            var hurt = MobileWorldCodec.DecodeUnitHurt(new(packet.Opcode, packet.Payload));
+            if (held.Stage != 3 || held.Witness is not { } witness || held.ImpactConsumed || held.ImpactInvalidated ||
+                hurt.Target != held.Target || hurt.Attacker != held.Hero || hurt.SpellId != definition.DisplaySkillId ||
+                hurt.AttackResult != witness.AttackResult || hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter) return false;
+            _tumoRetiredPrefix = held with { Witness = null, ImpactConsumed = true }; return true;
+        }
         if (packet.Opcode == 188)
         {
             var reply = MobileWorldCodec.DecodeSpellCastResponse(new(packet.Opcode, packet.Payload));
@@ -39,15 +72,21 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode is 193 or 194 or 195)
         {
             var s = MobileWorldCodec.DecodeSpellStage(new(packet.Opcode, packet.Payload));
-            return held.Instance != 0 && s.Caster == held.Hero && s.Target == held.Target && s.SpellSerial == held.Serial &&
+            bool same = held.Instance != 0 && s.Caster == held.Hero && s.Target == held.Target && s.SpellSerial == held.Serial &&
                 s.InstanceId == held.Instance && s.SpellId == definition.DisplaySkillId && s.Level == definition.Level && s.SubSkillId == 0 && s.CastSpeed == 1 && s.Flags == 0 &&
                 s.AnimationTime == (packet.Opcode == 193 ? definition.ChantMilliseconds : packet.Opcode == 194 ? definition.ChannelMilliseconds : definition.CastMilliseconds);
+            if (!same || held.RootCombat && held.Stage != packet.Opcode - 193) return false;
+            if (held.RootCombat) _tumoRetiredPrefix = held with { Stage = held.Stage + 1 };
+            return true;
         }
         if (packet.Opcode == 197)
         {
             var s = MobileWorldCodec.DecodeSpellStop(new(packet.Opcode, packet.Payload));
-            return held.Instance != 0 && s.Caster == held.Hero && s.Target == held.Target && s.SpellSerial == held.Serial &&
+            bool same = held.Instance != 0 && s.Caster == held.Hero && s.Target == held.Target && s.SpellSerial == held.Serial &&
                 s.InstanceId == held.Instance && s.SpellId == definition.DisplaySkillId && s.Level == definition.Level && s.Flags == 0;
+            if (!same || held.RootCombat && (held.Witness is not null || held.Stage < 1 || !s.IsCanceled && (held.Stage != 3 || !held.ImpactConsumed))) return false;
+            if (held.RootCombat) _tumoRetiredPrefix = held with { Ended = true };
+            return true;
         }
         return false;
     }

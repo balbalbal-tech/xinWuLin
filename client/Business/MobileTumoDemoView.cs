@@ -8,7 +8,8 @@ internal sealed record MobileTumoDemoView(
     int SelectedDisplaySkillId, string PendingDefinitionId, long? CurrentMp,
     bool WeaponKnown, bool WeaponEligible,
     bool TargetKnown, bool TargetSelected, string TargetName,
-    bool Pending, bool CanSubmit, string Status)
+    bool Pending, bool CanSubmit, string Status,
+    bool RootCombat = false, long? TargetHealth = null, long? TargetMaximumHealth = null)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -25,19 +26,19 @@ internal sealed record MobileTumoDemoView(
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
     internal string Reason => Pending ? PendingText :
-        !SourceKnown ? "等待服务器确认两项刀法演示配置。" :
+        !SourceKnown ? (RootCombat ? "等待服务器确认两项单主根试验战斗配置。" : "等待服务器确认两项刀法演示配置。") :
         Selected is null ? "先按K明确选择屠魔或无怖，再使用快捷1。" :
         ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
-        !WeaponEligible ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。" :
+        !WeaponEligible ? (RootCombat ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于本模式。" : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
         !TargetKnown ? "等待当前练习目标的服务器记录。" :
-        !TargetSelected ? "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。" :
+        !TargetSelected ? (RootCombat ? "点击场景中的真实无赖28732选中目标；不能对空处或自身提交。" : "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。") :
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
         !CanSubmit ? (string.IsNullOrWhiteSpace(Status) ? "当前操作尚不可提交，请等待服务器状态。" : Status) :
-        "已选中" + TargetName + "，快捷1将提交一次" + Name + "动作演示。";
+        "已选中" + TargetName + "，快捷1将提交一次" + Name + ModeName + "。";
     // Never expose an arbitrary server/internal exception or filesystem path.
-    internal static string ServerReason(string? error, string? status, string? code) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
+    internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
@@ -48,10 +49,18 @@ internal sealed record MobileTumoDemoView(
         "scope_changed" or "tumo_demo_scope_changed" => "地图或角色作用域已变化，等待当前服务器状态。",
         "tumo_demo_waiting_for_completion" or "response_timeout" or "tumo_demo_response_timeout" => "操作结果未知，等待迟到响应；长时间未恢复请重新连接核对，勿重复提交。",
         null or "" => "当前操作尚不可提交，请读取服务器状态。",
-        _ => "服务器尚未确认本次演示资格，请重新读取状态核对。"
+        _ => rootCombat ? "服务器尚未确认本次单主根战斗资格，请重新读取状态核对。" : "服务器尚未确认本次演示资格，请重新读取状态核对。"
     };
-    internal string Details => "NEW动作演示，不造成伤害。\n" + CostText + "；" + MpText + "。\n" +
+    internal string ModeName => RootCombat ? "单主根试验战斗" : "动作演示";
+    internal string OpenLabel => RootCombat ? "主根试验 K" : "动作演示 K";
+    internal string ModeSummary => RootCombat ? "NEW单主根试验战斗；原机制未完整。" : "NEW刀法动作演示，无伤害。";
+    internal string TargetHealthText => !TargetKnown || !TargetSelected ? "当前目标未选中或已失效，生命未知。" :
+        TargetHealth is >= 0 && TargetMaximumHealth is > 0 && TargetHealth <= TargetMaximumHealth ?
+        "当前目标：" + TargetName + "；已确认生命：" + TargetHealth.Value + "/" + TargetMaximumHealth.Value + "。" :
+        "当前目标：" + TargetName + "；生命未知，等待当前服务器状态。";
+    internal string Details => (RootCombat ? "NEW单主根试验战斗；原机制未完整。\n" : "NEW动作演示，不造成伤害。\n") + CostText + "；" + MpText + "。\n" +
         "须装备本模式确认的真实戒刀。原新手限制在本独立测试档中采用明确例外。\n" +
         (Selected is { } d ? "服务器配置：原技能" + d.SourceSkillId + " / 显示" + d.DisplaySkillId + "，" + d.Level + "级。\n" : "尚未选择已确认刀法。\n") +
-        "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n" + Reason;
+        (RootCombat ? "采用本模式NEW测试规则；可能未命中，不执行子技能链，非完整原版平衡。\n" + TargetHealthText + "\n" :
+        "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n") + Reason;
 }

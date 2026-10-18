@@ -1,0 +1,79 @@
+using Jianxia2.Shared;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
+namespace Jianxia2.Client.Networking.MobileBootstrap;
+
+public sealed partial class MobileBootstrapClient
+{
+    public bool EnableBladeRootCombat { get; }
+    private bool _bladeRootCombatAccepted, _bladeRootImpactConsumed, _bladeRootImpactInvalidated;
+    private MobileBladeRootImpactWitness? _bladeRootWitness;
+    public bool CanUseBladeRootCombat => EnableBladeRootCombat && CanUseBladePresentation;
+    public MobileTumoDemoState? BladeRootCombatState => EnableBladeRootCombat ? _tumoState : null;
+    public string BladeRootCombatError => EnableBladeRootCombat ? TumoError : "";
+    public bool BladeRootCombatPending => EnableBladeRootCombat && TumoPending;
+    public IReadOnlyList<MobileTumoDemoEvent> BladeRootCombatEvents => EnableBladeRootCombat ? TumoDemoEvents : Array.Empty<MobileTumoDemoEvent>();
+    public bool RequestBladeRootCombatState() => CanUseBladeRootCombat && RequestTumoState();
+    public bool IsBladeRootCombatTarget(New_OrdinaryObject target) => CanUseBladeRootCombat && IsTumoTarget(target);
+    public bool CanCastBladeRootCombat(New_OrdinaryObject target, int displaySkillId) => CanUseBladeRootCombat && CanCastTumo(target, displaySkillId);
+    public bool TryCastBladeRootCombat(New_OrdinaryObject target, int displaySkillId) => CanUseBladeRootCombat && TryCastTumo(target, displaySkillId);
+
+    // Original176 has no serial. This NEW one-shot witness binds all six wire
+    // fields to the already accepted188/195 root; neither HP deltas nor a timer
+    // authorize an impact. The surrounding2961 is monotonic and owner-validated.
+    private void ObserveBladeRootImpactState(MobileTumoDemoState state)
+    {
+        if (state.RootImpact is not { } witness) return;
+        if (!CanUseBladeRootCombat || !MobileBladeRootCombatContract.IsWitnessShapeValid(witness) ||
+            _tumoStage != 3 || _bladeRootImpactConsumed || _bladeRootImpactInvalidated || _bladeRootWitness is not null ||
+            _tumoRoot is not { Instance: > 0 } root || !state.Saved ||
+            state.PendingCastSerial != root.Serial || state.PendingCastInstance != root.Instance ||
+            state.PendingDefinitionId != root.Definition.DefinitionId ||
+            witness.CastSerial != root.Serial || witness.CastInstance != root.Instance ||
+            witness.DefinitionId != root.Definition.DefinitionId || witness.TargetUid != root.Target.Guid.Uid ||
+            witness.TargetCreationGeneration != root.TargetGeneration || !CurrentBladeRootTarget(root))
+            throw new InvalidDataException("mobile_blade_root_impact_witness");
+        _bladeRootWitness = witness;
+        // TargetKnown/Available can already be false after this root's own lethal
+        // settlement. The held current creation, not the input predicate, owns it.
+    }
+
+    private bool CurrentBladeRootTarget(TumoRoot root) => root.Epoch == ScopeEpoch &&
+        ReferenceEquals(root.Scope, OrdinaryScope) && ReferenceEquals(root.Hero, Presentation.Hero) &&
+        root.Scope.Current(root.Target) && ReferenceEquals(root.Target.CreationIdentity, root.TargetCreation) &&
+        root.Target.RefreshCount == root.TargetRefresh;
+
+    private void ReceiveBladeRootHurt(MobileUnitHurt hurt)
+    {
+        if (!CanUseBladeRootCombat || _tumoStage != 3 || _bladeRootImpactConsumed || _bladeRootImpactInvalidated ||
+            _tumoRoot is not { Instance: > 0 } root || _bladeRootWitness is not { } witness ||
+            !CurrentBladeRootTarget(root) || hurt.Attacker != HeroGuid || hurt.Target != root.Target.Guid ||
+            hurt.SpellId != root.Definition.DisplaySkillId || hurt.AttackResult != witness.AttackResult ||
+            hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter)
+            throw new InvalidDataException("mobile_blade_root_hurt_without_witness");
+        _bladeRootWitness = null; _bladeRootImpactConsumed = true; // Zero and dodge also consume exactly once.
+        AddTumoEvent(MobileTumoDemoEventKind.Hurt, root, default, default, 0, hurt: hurt);
+        // No HP/death write. Original85/171 remain their independent authorities.
+    }
+
+    private void ObserveBladeRootCombatLifecycle(MobilePacket packet)
+    {
+        if (!CanUseBladeRootCombat || _tumoRoot is not { } root || packet.Opcode is not (82 or 83)) return;
+        var guid = new PacketReader(packet.Payload).Guid();
+        if (guid != root.Target.Guid && guid != HeroGuid) return;
+        _bladeRootWitness = null; _bladeRootImpactInvalidated = true;
+        // Keep only the held root identity for matching197. No new entry can
+        // inherit its impact. Ordinary82/83 still performs the actual lifecycle.
+    }
+
+    public bool CurrentBladeRootCombatEvent(MobileTumoDemoEvent receipt) => CanUseBladeRootCombat &&
+        receipt.RootCombat && receipt.Kind == MobileTumoDemoEventKind.Hurt && receipt.ImpactOrdinal == 1 &&
+        _tumoEvents.Any(e => ReferenceEquals(e, receipt)) && receipt.ScopeEpoch == ScopeEpoch &&
+        Presentation.Hero is { } hero && hero.Guid == receipt.CasterGuid && ReferenceEquals(hero, receipt.CasterCreation) &&
+        OrdinaryScope is { } scope && scope.Current(receipt.Target) &&
+        ReferenceEquals(receipt.Target.CreationIdentity, receipt.TargetCreation) && receipt.Target.RefreshCount == receipt.TargetRefreshCount;
+
+    private void ResetBladeRootImpact()
+    { _bladeRootWitness = null; _bladeRootImpactConsumed = false; _bladeRootImpactInvalidated = false; }
+}

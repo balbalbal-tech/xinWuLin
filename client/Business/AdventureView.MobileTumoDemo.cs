@@ -24,7 +24,7 @@ internal partial class AdventureView
     internal string MobileTumoDemoVisualDiagnostic { get; private set; } = "inactive";
     internal void ClearMobileTumoDemoVisual()
     {
-        ClearMobileTumoIdleHeading();
+        ClearMobileTumoIdleHeading(); ClearMobileBladeRootNumbers();
         if (_tumoVisual is { } visual && GodotObject.IsInstanceValid(visual))
         { visual.Retire(); visual.GetParent()?.RemoveChild(visual); visual.QueueFree(); }
         _tumoVisual = null; _tumoVisualBinding = null; _tumoVisualIdentity = null; _tumoVisualRoot = 0;
@@ -34,7 +34,7 @@ internal partial class AdventureView
     {
         if (!ReferenceEquals(_tumoVisualOwner, owner))
         { ClearMobileTumoDemoVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
-        if (!owner.CanUseBladeActionDemo || !HeroReady || _player is null || _player.Dead || _held is null ||
+        if (!(owner.CanUseBladeActionDemo || owner.CanUseBladeRootCombat) || !HeroReady || _player is null || _player.Dead || _held is null ||
             _mobileBinding is not { } binding || !MobileCurrent(binding) || binding.ScopeEpoch != owner.ScopeEpoch ||
             owner.Presentation.Hero is not { } hero || hero.Guid != binding.HeroGuid || owner.OrdinaryScope is not { } scope ||
             ordinaryObjects is null || !ReferenceEquals(ordinaryObjects.Scope, scope))
@@ -46,7 +46,10 @@ internal partial class AdventureView
             _tumoVisualLastEvent = receipt.Sequence; // A missing actor/asset cannot replay this receipt later.
             if (receipt.ScopeEpoch != binding.ScopeEpoch || receipt.CasterGuid != hero.Guid ||
                 !ReferenceEquals(receipt.CasterCreation, hero) || receipt.CastSerial == 0 || receipt.CastInstance == 0) continue;
-            var identity = new TumoDemoVisualIdentity(scope, hero, receipt.TargetCreation, receipt.CastSerial, receipt.CastInstance, receipt.Definition);
+            if (receipt.RootCombat != owner.CanUseBladeRootCombat) continue;
+            if (receipt.Kind == MobileTumoDemoEventKind.Hurt)
+            { ObserveMobileBladeRootHurt(owner, binding, receipt); continue; }
+            var identity = new TumoDemoVisualIdentity(scope, hero, receipt.TargetCreation, receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);
             if (receipt.Kind == MobileTumoDemoEventKind.Chant)
             {
                 if (!scope.Current(receipt.Target) || !ReferenceEquals(receipt.Target.CreationIdentity, receipt.TargetCreation) ||
