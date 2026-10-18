@@ -1,0 +1,126 @@
+{
+  "source_repository": "balbalbal-tech/jianxia2",
+  "source_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "source_path": "Assets/Texture2D/UI_Item_5.png",
+  "git_blob": "8b4455f4646175dc381bdcf6dbc39f2d64ee7687",
+  "sha256": "648d497f3f526e91039fbb8b1f67cd138f98f1495448fb1a74e03e5df0cac5b4",
+  "bytes": 6058660,
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "mode": "RGBA",
+  "target_path": "client/assets/ui/source/UI_Item_5_original.png",
+  "target_classification": "New path in xinWuLin; byte-identical restoration of existing original jianxia2 source asset.",
+  "target_base_commit": "c373619c8ec4c3d7a9e2dc6a7f815a698495452f",
+  "target_base_present": false,
+  "material_guid": "43083f898e8602a47a99d52ee12bef94",
+  "texture_guid": "2ee6cda85bc23554d9447b2653fac493",
+  "source_files": [
+    {
+      "file": "UI_Item_5.prefab",
+      "blob": "146b5d8d0a6b6e6889a52606e1acd18810315c8d",
+      "sha256": "c25d10c1348831c0b2e8db7a063a7d4891e0d734018250ff8ee982667b82868f",
+      "bytes": 116253
+    },
+    {
+      "file": "UI_Item_5.prefab.meta",
+      "blob": "3de47bba6942e40ca24dcda1e852e25eec7e5b7d",
+      "sha256": "8b12458a53ce0d9ff944aa82fe34862ac0e5bca7e5ca985ea29f902c47f8496f",
+      "bytes": 321
+    },
+    {
+      "file": "UI_Item_5.mat",
+      "blob": "95e3d14775f9bd98d14d6fb249b50bf023ef7a6a",
+      "sha256": "facacd2c093fdbd347226c65ed20564e29f1ca52dcf3b1a8a55dce0db607f0b6",
+      "bytes": 743
+    },
+    {
+      "file": "UI_Item_5.mat.meta",
+      "blob": "3f728c22e60ba25160f555401f90992c1e26cfaf",
+      "sha256": "3ba087b53e754195d0b340d753992c3cb63975e030b635a740db6d68c1844096",
+      "bytes": 227
+    },
+    {
+      "file": "UI_Item_5.png.meta",
+      "blob": "c0cf7e9cee196ffff6b18a7120e538e3befe5515",
+      "sha256": "0b0e4743c9c909e18e2f0d49ce90347593cc4c49ed25104b8b59073af3c49ec6",
+      "bytes": 2519
+    }
+  ],
+  "catalog_path": "client/Business/CombatTestItemIconCatalog.cs",
+  "catalog_sha256": "b397ed319ffdea59a89a48a81bd1e5263fd7b7202ffe4e0f882ac872d109321e",
+  "consumer_path": "client/UI/CombatTestItemIcons.cs",
+  "consumer_sha256": "ddf2103f0368d5a03c8bc202ec665e85e6f69b8d259224f4efa2edd018ffb2e0",
+  "records": [
+    {
+      "gsTuple": [
+        0,
+        0,
+        4219
+      ],
+      "name": "护法罗汉之斗气手",
+      "iconId": 32808,
+      "sprite": "wea_han_014a0",
+      "rect": [
+        1425,
+        579,
+        107,
+        118
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "existing_mobile_item_type": null
+    },
+    {
+      "gsTuple": [
+        0,
+        1,
+        6219
+      ],
+      "name": "秘毒刺客之隐秘针",
+      "iconId": 32802,
+      "sprite": "wea_dar_014a0",
+      "rect": [
+        482,
+        978,
+        91,
+        113
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "existing_mobile_item_type": null
+    },
+    {
+      "gsTuple": [
+        0,
+        100,
+        13
+      ],
+      "name": "蓝鲸皮甲",
+      "iconId": 32872,
+      "sprite": "man1_arm_013a0",
+      "rect": [
+        457,
+        1816,
+        94,
+        112
+      ],
+      "padding": [
+        10,
+        4,
+        16,
+        4
+      ],
+      "existing_mobile_item_type": 7595
+    }
+  ]
+}
