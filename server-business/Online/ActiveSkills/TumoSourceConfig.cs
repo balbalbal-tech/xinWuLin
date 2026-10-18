@@ -50,6 +50,17 @@ internal static class TumoSourceConfig
         return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, source.Length, source.Hash);
     }
 
+    // Separate exact L1 source reader. Reads both primary damage_life and the
+    // enmity record as data only; neither magic dispatch nor a child is invoked.
+    internal static TumoSourceConfiguration ReadZhanmo(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        if (skillId != 24 || level != 1)
+            throw new NotSupportedException("zhanmo_configuration_skill_or_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, 1262,
+            "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635");
+    }
+
     private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
         ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
     {
