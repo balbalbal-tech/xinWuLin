@@ -51,7 +51,7 @@ public partial class GameUi
         SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false)
     {
         ObserveMobileHeroPortrait(snapshot);
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
@@ -61,13 +61,13 @@ public partial class GameUi
         {
             hud.SetText("$playerName", snapshot.CurrentName(hero.Guid)); hud.SetText("$HeroLevel", snapshot.CurrentLevel?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—");
             hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{snapshot.CurrentMaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
-            hud.SetText("$lblexp", snapshot.CurrentExperience?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—");
         }
         else
         {
             hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
-            hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0); hud.SetText("$lblexp", "—");
+            hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0);
         }
+        ObserveMobileExperience(snapshot, nextLevelExperienceCost, manualLevelUpAccepted);
         // Original MainWindow.RefreshHPMP reads actual slots5/6. Null means the
         // current network owner has not supplied MP; zero is not an unknown marker.
         bool mpKnown = snapshot.Entered && snapshot.CurrentMp is not null && snapshot.CurrentMaxMp is not null;
@@ -140,7 +140,14 @@ public partial class GameUi
         hud.SetText("$JlLbl", "—"); hud.SetFill("$myJlSlider/fg", 0);
         if (hud.Component<Label>("$JlLbl") is { } apLabel) apLabel.TooltipText = "等待当前服务器角色体力数据";
         Text("$lblexp", new(100, 196), new(304, 36));
-        if (hud.Component<Label>("$lblexp") is { } experience) experience.TooltipText = "服务器当前经验值；角色页显示当前开放的升级条件";
+        if (hud.Component<Label>("$lblexp") is { } experience)
+        { experience.AddThemeFontSizeOverride("font_size", 22); experience.MouseFilter = MouseFilterEnum.Pass; }
+        var experienceBar = Move("$expSlider", regions, new(100, 235), new(304, 18));
+        foreach (var child in experienceBar.GetChildren().OfType<Control>()) Ui.Anchor(child, LayoutPreset.TopLeft, Vector2.Zero, experienceBar.Size);
+        if (hud.At<SourcePrefabImage>("$expSlider/Background1") is { } experienceBackground)
+        { experienceBackground.Visible = true; experienceBackground.Modulate = new Color(.18f, .18f, .18f, 1); }
+        // Never flash the source prefab's authored full fill before a known projection.
+        experienceBar.Visible = false; hud.SetText("$lblexp", "经验 — · 阈值未知");
         Text("$timeLabel", new(-390, 18), new(366, 72), LayoutPreset.TopRight);
         Text("$chatLabel", new(24, -140), new(700, 116), LayoutPreset.BottomLeft, wrap: true);
         if (hud.Component<Label>("$chatLabel") is { } notice) { notice.MaxLinesVisible = 4; notice.AddThemeFontSizeOverride("font_size", 24); }

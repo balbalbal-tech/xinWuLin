@@ -7,6 +7,8 @@ public sealed partial class MobileBootstrapClient
 {
     public bool EnableManualLevelUp { get; }
     private bool _manualLevelUpAccepted;
+    public bool ManualLevelUpAccepted => EnableManualLevelUp && _manualLevelUpAccepted &&
+        WorldOwnerCurrent && Connection.Connected && Phase == MobileBootstrapPhase.InMap;
     // NEW finite GS-cost adapter. This is not mobile tblPalyLevelinfo equivalence.
     public long? NextLevelExperienceCost => EnableManualLevelUp && _manualLevelUpAccepted &&
         Presentation.CurrentLevel == 1 ? 10L : null;
