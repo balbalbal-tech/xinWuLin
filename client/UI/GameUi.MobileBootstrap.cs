@@ -74,7 +74,7 @@ public partial class GameUi
         hud.SetText("$mpLbl", mpKnown ? $"{snapshot.CurrentMp}/{snapshot.CurrentMaxMp}" : "—");
         hud.SetFill("$myMpSlider/fg", mpKnown ? snapshot.CurrentMpRatio ?? 0 : 0);
         if (hud.Component<Label>("$mpLbl") is { } mpLabel)
-            mpLabel.TooltipText = mpKnown ? "服务器角色内力；当前仅入场快照，消耗与恢复未开放" : "等待当前服务器角色内力数据";
+            mpLabel.TooltipText = mpKnown ? "当前服务器角色内力 / 最大内力" : "等待当前服务器角色内力数据";
         // Original RefreshPhysicalPower reads AP/MaxAP slots11/12 (GS stamina).
         bool apKnown = snapshot.Entered && snapshot.CurrentAp is not null && snapshot.CurrentMaxAp is not null;
         hud.SetText("$JlLbl", apKnown ? $"{snapshot.CurrentAp}/{snapshot.CurrentMaxAp}" : "—");
