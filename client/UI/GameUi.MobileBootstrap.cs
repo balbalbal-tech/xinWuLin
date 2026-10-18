@@ -40,6 +40,10 @@ public partial class GameUi
         {
             if (MobileEquipmentToggleRequested?.Invoke() == true && _adventureHudMenu is { } menu) menu.Visible = false;
         }, "MobileEquipmentOpen", "背包与装备 · I / F4");
+        Bind("$QuestListBtn", () =>
+        {
+            if (MobileTaskJournalToggleRequested?.Invoke() == true && _adventureHudMenu is { } menu) menu.Visible = false;
+        }, "MobileTaskJournalOpen", "任务记录（只读） · F6");
         Bind("$Setting", () => AdventureLeaveRequested?.Invoke(), "MobileBootstrapReturn", "返回角色列表 · Esc");
         Bind("$Setting1", () => Logout?.Invoke(), "MobileBootstrapLogout", "退出登录");
         _status = new Label { Name = "MobileBootstrapStatus", Visible = false }; _page.AddChild(_status);
@@ -145,18 +149,19 @@ public partial class GameUi
         }
         _adventureHudMenu = new Control { Name = "MobileBootstrapSystemMenu", Visible = false, MouseFilter = MouseFilterEnum.Ignore };
         regions.AddChild(_adventureHudMenu);
-        Ui.Anchor(_adventureHudMenu, LayoutPreset.BottomRight, new(-556, -246), new(430, 114));
+        Ui.Anchor(_adventureHudMenu, LayoutPreset.BottomRight, new(-666, -246), new(540, 114));
         Caption("$menuBtn", "系统", regions, new(-118, -116), LayoutPreset.BottomRight);
         Caption("$Setting", "角色列表", _adventureHudMenu, Vector2.Zero, LayoutPreset.TopLeft);
         Caption("$Setting1", "退出登录", _adventureHudMenu, new(110, 0), LayoutPreset.TopLeft);
         Caption("$WorldMapBtn", "地图说明", _adventureHudMenu, new(220, 0), LayoutPreset.TopLeft);
         Caption("$bagBtn", "背包", _adventureHudMenu, new(330, 0), LayoutPreset.TopLeft);
+        Caption("$QuestListBtn", "任务", _adventureHudMenu, new(440, 0), LayoutPreset.TopLeft);
         foreach (var label in SourcePrefabView.Descendants(regions).OfType<Label>())
         { label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 3); }
         foreach (var (name, button) in hud.Buttons())
         {
             button.FocusMode = FocusModeEnum.None;
-            if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$WorldMapBtn" or "$bagBtn"))
+            if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$WorldMapBtn" or "$bagBtn" or "$QuestListBtn"))
             { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
         }
         void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)
@@ -164,7 +169,7 @@ public partial class GameUi
             var item = Move(name, parent, position, new(88, 104), anchor);
             foreach (var graphic in SourcePrefabView.Descendants(item).OfType<SourcePrefabImage>())
             {
-                if (name == "$bagBtn") graphic.PreserveAspect = true;
+                if (name is "$bagBtn" or "$QuestListBtn") graphic.PreserveAspect = true;
                 else if (graphic.Texture is AtlasTexture atlas)
                     graphic.Texture = new AtlasTexture { Atlas = atlas.Atlas, Region = new Rect2(atlas.Region.Position,
                         new(atlas.Region.Size.X, atlas.Region.Size.Y * .72f)), FilterClip = true };

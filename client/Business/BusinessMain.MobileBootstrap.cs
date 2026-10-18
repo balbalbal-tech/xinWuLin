@@ -210,6 +210,7 @@ public partial class BusinessMain
         _adventure = new(); AddChild(_adventure);
         InitializeMobileEquipment();
         InitializeMobileLifeSkillJournal();
+        InitializeMobileTaskJournal();
         InitializeMobileCombat();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.Reconnect += RetryMobileReconnect;
@@ -226,6 +227,7 @@ public partial class BusinessMain
     {
         CancelMobileNpcApproach(); ResetMobileCombat(endShortcutSession: true); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim();
         if (!preserveReconnect) _mobileReconnect.Clear();
+        CloseMobileTaskJournal();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;
         // Retire protocol ownership before hiding or cancelling the renderer.
@@ -372,6 +374,7 @@ public partial class BusinessMain
         ProcessMobileHeroLifeGate(owner);
         ProcessMobileMedicine();
         ProcessMobileIronSpear();
+        ProcessMobileTaskJournal();
         if (!MobileHeroActionsBlocked)
         { ProcessMobileEquipment(); ProcessMobileLifeSkillJournal(); }
         if (!ReferenceEquals(owner, _mobile)) return;
@@ -574,6 +577,7 @@ public partial class BusinessMain
         if (MobileHeroLifeInput(e)) return;
         if(MobileCombatInput(e))return;
         if(MobileLifeSkillJournalInput(e))return;
+        if(MobileTaskJournalInput(e))return;
         if(MobileEquipmentInput(e))return;
         if(MobileNpcInput(e))return;
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
