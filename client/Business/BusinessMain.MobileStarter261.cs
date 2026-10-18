@@ -136,6 +136,13 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
             OpenMobileTestSupply(selected);
-        } : null);
+        } : null, mapGuide: () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
+            // Read-only local navigation help: no task close, move or transfer request.
+            CloseMobileStarter261(false);
+            _ui.ShowMobileMapTravelGuide();
+        });
     }
 }

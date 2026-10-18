@@ -34,6 +34,7 @@ public partial class GameUi
             { button.Disabled = false; button.TooltipText = hint; button.FocusMode = FocusModeEnum.None; }
         }
         Bind("$menuBtn", ToggleAdventureHudMenu, "MobileBootstrapMenu", "系统菜单");
+        Bind("$WorldMapBtn", ShowMobileMapTravelGuide, "MobileMapTravelGuide", "地图与返回说明（只读，不会传送）");
         Bind("$Setting", () => AdventureLeaveRequested?.Invoke(), "MobileBootstrapReturn", "返回角色列表 · Esc");
         Bind("$Setting1", () => Logout?.Invoke(), "MobileBootstrapLogout", "退出登录");
         _status = new Label { Name = "MobileBootstrapStatus", Visible = false }; _page.AddChild(_status);
@@ -41,9 +42,10 @@ public partial class GameUi
         SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null)
     {
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
+        _mobileMapTravelGuideProvider = mapGuide;
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
@@ -84,7 +86,7 @@ public partial class GameUi
         if (AdventureNotice != text) SetAdventureNotice(text);
         ApplyMobileSystemChat();
     }
-    private void ResetMobileBootstrapHud() { _mobileHudMap = null; _mobileSystemChatText = ""; }
+    private void ResetMobileBootstrapHud() { _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
 
     // A narrow NEW arrangement of the same source widgets. The larger legacy
     // arrangement binds gameplay, task tracking and an equipped bag, so it is
@@ -138,16 +140,17 @@ public partial class GameUi
         }
         _adventureHudMenu = new Control { Name = "MobileBootstrapSystemMenu", Visible = false, MouseFilter = MouseFilterEnum.Ignore };
         regions.AddChild(_adventureHudMenu);
-        Ui.Anchor(_adventureHudMenu, LayoutPreset.BottomRight, new(-336, -246), new(210, 114));
+        Ui.Anchor(_adventureHudMenu, LayoutPreset.BottomRight, new(-446, -246), new(320, 114));
         Caption("$menuBtn", "系统", regions, new(-118, -116), LayoutPreset.BottomRight);
         Caption("$Setting", "角色列表", _adventureHudMenu, Vector2.Zero, LayoutPreset.TopLeft);
         Caption("$Setting1", "退出登录", _adventureHudMenu, new(110, 0), LayoutPreset.TopLeft);
+        Caption("$WorldMapBtn", "地图说明", _adventureHudMenu, new(220, 0), LayoutPreset.TopLeft);
         foreach (var label in SourcePrefabView.Descendants(regions).OfType<Label>())
         { label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 3); }
         foreach (var (name, button) in hud.Buttons())
         {
             button.FocusMode = FocusModeEnum.None;
-            if (name is not ("$menuBtn" or "$Setting" or "$Setting1"))
+            if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$WorldMapBtn"))
             { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
         }
         void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)

@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null, Action? testSupply = null)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null, Action? testSupply = null, Action? mapGuide = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -94,6 +94,8 @@ public partial class GameUi
             Add(equipmentInspection is not null ? "领取武器（NEW实例测试）" : weaponSupply?"领取武器（铁枪/竹木弓，NEW外观）":"领取铁枪（NEW外观测试）", "MobileIronSpearEntry", ready, () => { ironSpear(); return false; }, equipmentInspection is not null ? "实例属性由服务器投影；罗汉拳魔攻不随物攻武器增加，不扩弓箭射程" : weaponSupply?"每件一次领取，原背包支持实际换装；不增加攻击数值或弓箭射程":"此角色一次领取原铁枪外观，不改变攻击数值；实际服务器背包与装备交换", false);
         if (medicine is not null)
             Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "查看服务器允许领取的练习药品，每种一次99个，以实际背包为准", false);
+        if (mapGuide is not null)
+            Add("地图与返回说明（只读）", "MobileMapTravelGuideEntry", true, () => { mapGuide(); return false; }, "查看当前地图、原门户位置与返回角色列表的方法；不会移动或传送", false);
         Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);
         if (original is not null)
         {

@@ -1,0 +1,50 @@
+using System.Globalization;
+using Jianxia2.Shared;
+
+namespace Jianxia2.Client.Networking.MobileBootstrap;
+
+// NEW read-only help. Map identity is the current admitted 44/42 projection;
+// names/endpoints use the same original-worlddb policy data as Host portals.
+public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, bool CrossMapNegotiated,
+    string? CurrentMapName, string? TargetMapName, MobileWalkPortal? Portal)
+{
+    public static MobileMapTravelGuideSnapshot Create(MobileMapPresentation map, bool crossMapNegotiated)
+    {
+        if (map.InstanceGuid.MapId is not (25 or 8)) return new(map, crossMapNegotiated, null, null, null);
+        var portal = MobileWalkPortal.ForMap(map.InstanceGuid.MapId);
+        string[] names = portal.Name.Split('-', 2);
+        // Do not invent a map name if the pinned finite source contract changes.
+        if (portal.SourceMapId != map.InstanceGuid.MapId || names.Length != 2 || names.Any(string.IsNullOrWhiteSpace))
+            return new(map, crossMapNegotiated, null, null, null);
+        return new(map, crossMapNegotiated, names[0], names[1], portal);
+    }
+    public string Describe()
+    {
+        string text = "地图与返回说明（NEW只读）\n当前地图：" +
+            (CurrentMapName ?? "名称尚未开放") + "（" + Map.InstanceGuid.MapId.ToString(CultureInfo.InvariantCulture) + "）\n";
+        if (!CrossMapNegotiated)
+            text += "当前会话未启用跨图。请使用匹配的跨图测试入口重新连接；本说明不会开启地图。\n";
+        else if (Portal is not { } portal || TargetMapName is null)
+            text += "当前地图的门户说明尚未开放，不能据此确认可前往的地图。\n";
+        else
+            text += "当前会话支持跨图；切换仍由服务器最终校验。\n前往" + TargetMapName + "：自行走近“" + portal.Name + "”。\n门户 X " +
+                portal.X.ToString("0.###", CultureInfo.InvariantCulture) + " / Z " + portal.Z.ToString("0.###", CultureInfo.InvariantCulture) +
+                "，触发半径 " + MobileWalkPortal.ActivationRadius.ToString(CultureInfo.InvariantCulture) + "。\n";
+        return text + "这里只提供25↔8原门户说明，不提供其他地图传送。\n返回角色列表：先关闭对话，再用系统→角色列表（或 Esc）；这不会把角色传回城。\n本说明不会移动、传送或提交任何业务请求。";
+    }
+}
+
+public sealed partial class MobileBootstrapClient
+{
+    public MobileMapTravelGuideSnapshot? ReadMapTravelGuide()
+    {
+        // Successful AuthResult must match the exact RuntimeMode before selection
+        // can establish this owner. Thus EnableCrossMap is used only behind the
+        // live authenticated 44/42/82 chain, never as proof from a local flag alone.
+        if (!WorldOwnerCurrent || Phase != MobileBootstrapPhase.InMap || !Connection.Connected ||
+            EnteredMap is not { } entered || Presentation is not { Entered: true, Map: { } map, Hero: { } hero } ||
+            map.FacadeId != InstanceId || map.ConnectionGeneration != ConnectionGeneration || map.ScopeEpoch != ScopeEpoch ||
+            map.InstanceGuid != entered.InstanceGuid || hero.Guid != HeroGuid) return null;
+        return MobileMapTravelGuideSnapshot.Create(map, EnableCrossMap && map.PortalTravel);
+    }
+}
