@@ -1,0 +1,156 @@
+{
+  "source": "original ELF, static inspection only; PC packet ids are not mobile wire ids",
+  "elfBytes": 26589960,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "dispatcher",
+      "start": "0x5ae43e",
+      "endExclusive": "0x5ae881",
+      "bytes": 1091,
+      "sha256": "a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127"
+    },
+    {
+      "name": "readiness",
+      "start": "0x5ae9ee",
+      "endExclusive": "0x5af3cc",
+      "bytes": 2526,
+      "sha256": "f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098"
+    },
+    {
+      "name": "queue_consumer_notification",
+      "start": "0x5af3cc",
+      "endExclusive": "0x5afb19",
+      "bytes": 1869,
+      "sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758"
+    },
+    {
+      "name": "command_packet",
+      "start": "0x64935a",
+      "endExclusive": "0x6494af",
+      "bytes": 341,
+      "sha256": "746a93c6d9b0abec0ef7729b2f4ebb0c03bf0a6e90db5b41259b0a91c1932bbf"
+    },
+    {
+      "name": "region_broadcast",
+      "start": "0x64844a",
+      "endExclusive": "0x64863a",
+      "bytes": 496,
+      "sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038"
+    },
+    {
+      "name": "receiver_callback",
+      "start": "0x6d1478",
+      "endExclusive": "0x6d16a4",
+      "bytes": 556,
+      "sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5"
+    },
+    {
+      "name": "append_callback",
+      "start": "0x485df4",
+      "endExclusive": "0x485e1e",
+      "bytes": 42,
+      "sha256": "73ae77579e2a67801bf3b558d33465621186d14c93a65865cd0bdbc38c7274c5"
+    },
+    {
+      "name": "append_recipient",
+      "start": "0x49b88e",
+      "endExclusive": "0x49b95e",
+      "bytes": 208,
+      "sha256": "5a64609042ba31ac5bd76ef17bb53b0d235267dda26f6dc039b476c56df0797e"
+    },
+    {
+      "name": "append_buffer",
+      "start": "0x4a6906",
+      "endExclusive": "0x4a6c74",
+      "bytes": 878,
+      "sha256": "50cdb811db20d4b7cb5b7fa2d81a1bd845700a14b654fe545cab6df556057149"
+    },
+    {
+      "name": "drain_recipient_or_all",
+      "start": "0x49b95e",
+      "endExclusive": "0x49bab5",
+      "bytes": 343,
+      "sha256": "75746dc42f532c88c596bb5289c84d6a8bff3a88e68c5c86bcc384b8aaf93f7b"
+    }
+  ],
+  "dispatchJumpTable": {
+    "start": "0x1387714",
+    "entries": 31,
+    "bytes": 124,
+    "sha256": "0a7f5c81e069378f6c4be59a890cc9dd9d3334213773d62370ceb21825021247",
+    "command1Target": "0x5ae4b8",
+    "command2Target": "0x5ae4cc"
+  },
+  "callbackAssignment": {
+    "start": "0x452e83",
+    "endExclusive": "0x452ea8",
+    "sha256": "445981b906e79ffe48d87b50cd46a5b824eefecd7c5dc8d66b5731faeb847e1b",
+    "meaning": "installs485DF4 through case1 setter; slot store67B1F8"
+  },
+  "association": [
+    "5AF456 pop ->5AF494 dispatch ->5AF4AE successful C-to-S copy",
+    "nonplayer5AFB01 ->64935A ->64844A ->6D1478 ->global130B20 callback",
+    "485DF4 ->49B88E ->4A6906 recipient buffer"
+  ],
+  "rebuiltEvidence": [
+    {
+      "path": "server/GS/WalkDispatch/WalkDispatcher.cs",
+      "bytes": 18934,
+      "sha256": "f95126afad8601866d8aa1653144703247b75615c0044a332b8c516dfacbc1cd"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileMetricHeartbeat.cs",
+      "bytes": 21043,
+      "sha256": "032b44aa04e5963334a51e5028431c95392524f4263c24e25680a30c2a688b1c"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteOrdinaryChase.cs",
+      "bytes": 4521,
+      "sha256": "2e834f0e5e83b487a8f4fd11b1b2a664fedfe4d4e24b13446bcb1c5dd70a1e5f"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "bytes": 25330,
+      "sha256": "df2a66d2c426e8a3adfcf2bdea71d778f05168f1a9fda51bfddb7e36416e26eb"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.PracticeChase.cs",
+      "bytes": 874,
+      "sha256": "00cdc119f83c4e7efb32a9fd625f5d0afc0777e82a68193c602e9fb8b98690d2"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 73836,
+      "sha256": "aeb7263ad010bc00aa75456d66b18f7ea057cd3c2707c371626ea9e18e7ab04a"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileOrdinaryWalk.cs",
+      "bytes": 7103,
+      "sha256": "ef611a3b5d63c3381eedd93b6e46adb7602c499760a61f598c52bb28469f066c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileCombatWander.cs",
+      "bytes": 7181,
+      "sha256": "0e0dd3ce3c3dca4053497b223304279bcdf7f5ed7c10b7c55c21a25330c42fca"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileCombatChase.cs",
+      "bytes": 12593,
+      "sha256": "6b5a3115c8c28176258cb708f45de38bd5e291df275e7f8af1cd9f32353c3d42"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 94153,
+      "sha256": "428d9eafbbd5d897cb0a26c1d5d5b4494e331ee76c22e005b6803cf90840cc66"
+    },
+    {
+      "path": "server/GS/SendBuffer/Recovered_DrainOpportunities.cs",
+      "bytes": 2132,
+      "sha256": "412b1cd334f4d0f5c9b3834764e9676080eeaa3f6e937bd0935dd7e8918ae09e"
+    }
+  ],
+  "rebuiltEvidenceStatus": "local validated integration checkpoint, not an assertion of current remote main",
+  "knownException": "NEW StopPracticeChase directly constructs kind1 WalkNotice; shared wander publisher does not imply successful queued dispatch",
+  "wire": "existing jian2Code-derived mobile215/217 serializers retained; original PC0x26 never substituted"
+}
