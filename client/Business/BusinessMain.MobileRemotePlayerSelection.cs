@@ -30,7 +30,7 @@ public partial class BusinessMain
     { _mobileRemoteClick.Cancel(); _mobileRemotePressed = _mobileRemoteReleased = null; }
 
     private void ClearMobileRemotePlayerSelection()
-    { CancelMobileRemoteGesture(); _mobileRemoteChosen = null; _ui?.ClearMobileRemotePlayer(); }
+    { CancelMobileRemoteGesture(); _mobileRemoteChosen = null; _adventure?.ClearMobileRemotePlayerVisualSelection(); _ui?.ClearMobileRemotePlayer(); }
 
     private void ObserveMobileRemotePlayerInput(InputEvent e)
     {
@@ -78,12 +78,13 @@ public partial class BusinessMain
         var selected = _mobileRemoteChosen;
         if (selected is null || !MobileRemoteSelectionCurrent(selected) ||
             !_adventure.MobileRemotePlayerInSourceRange(selected.Scope, selected.Entry))
-        { _mobileRemoteChosen = null; _ui?.ClearMobileRemotePlayer(); return; }
+        { _mobileRemoteChosen = null; _adventure.ClearMobileRemotePlayerVisualSelection(); _ui?.ClearMobileRemotePlayer(); return; }
         var projection = selected.Scope.Project(selected.Entry);
         if (projection.Dead || projection.Health64 == 0)
         { ClearMobileRemotePlayerSelection(); return; }
         // NEW live snapshot refresh: original SecondHeadForm only rereads Level
         // on OnReset; its attribute listener handles HP/MP, not slot4 Level.
+        _adventure.SyncMobileRemotePlayerVisualSelection(selected.Scope, selected.Entry, selected);
         _ui.ObserveMobileRemotePlayer(projection);
     }
 }
