@@ -4,7 +4,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 
 public sealed partial class FiniteWalkAuthority
 {
-    // Exact live Player MP8 capability for the original GS46 L1 mana cost.
+    // Exact live Player MP8 (GS46) and NEW isolated MP1 (GS2359 demo) capabilities.
     // Only attrs15 changes; original regeneration counters and movement are retained.
     internal sealed class MetricManaPreparation
     {
@@ -29,12 +29,16 @@ public sealed partial class FiniteWalkAuthority
             !state.Data.Attributes.TryGetValue(2,out int hp) || hp<1)
             throw new InvalidOperationException("metric_mana_alive_boundary");
     }
-    internal MetricManaPreparation PrepareMetricMana(long expectedRevision,int mp,int maxMp,int mpAfter)
+    internal MetricManaPreparation PrepareMetricMana(long expectedRevision,int mp,int maxMp,int mpAfter)=>
+        PrepareMetricManaExact(expectedRevision,mp,maxMp,mpAfter,8);
+    internal MetricManaPreparation PrepareTumoDemoMana(long expectedRevision,int mp,int maxMp)=>
+        PrepareMetricManaExact(expectedRevision,mp,maxMp,checked(mp-1),1);
+    private MetricManaPreparation PrepareMetricManaExact(long expectedRevision,int mp,int maxMp,int mpAfter,int exactCost)
     {
         lock(state.Gate)
         {
             RequireMetricManaBoundary();
-            if(revision!=expectedRevision || maxMp is <1 or >1000000 || mp<8 || mp>maxMp || mpAfter!=mp-8 ||
+            if(revision!=expectedRevision || maxMp is <1 or >1000000 || mp<exactCost || mp>maxMp || mpAfter!=mp-exactCost ||
                 !state.Data.Attributes.TryGetValue(14,out int actualMax) || actualMax!=maxMp ||
                 !state.Data.Attributes.TryGetValue(15,out int actualMp) || actualMp!=mp)
                 throw new InvalidOperationException("metric_mana_expected_owner");

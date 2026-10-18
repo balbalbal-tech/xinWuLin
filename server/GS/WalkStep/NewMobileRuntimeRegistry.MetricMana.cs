@@ -28,6 +28,19 @@ public sealed partial class NewMobileRuntimeRegistry
             return new(this,handle,e,connection,e.Authority.PrepareMetricMana(expectedRootRevision,expectedMp,expectedMaxMp,checked(expectedMp-cost)));
         }
     }
+    // NEW bounded cost1 capability. The Host separately requires the fresh
+    // Tumo profile and commits its durable debit receipt before ApplyMetricMana.
+    // No caller-selectable cost and no change to the existing cost8 entry.
+    public MetricManaPreparation PrepareTumoDemoMana(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedMp,int expectedMaxMp)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_mana_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareTumoDemoMana(expectedRootRevision,expectedMp,expectedMaxMp));
+        }
+    }
     private Entry RequireMetricManaPreparation(MetricManaPreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);
