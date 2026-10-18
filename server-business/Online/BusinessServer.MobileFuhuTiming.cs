@@ -19,6 +19,7 @@ public sealed partial class BusinessServer
         // Actual188 success has already been sent. Error0 is not a duration.
         _mobileFuhuPresentations[context.Lease.Character]=new(context,stage,root.AcceptedMs);
         SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=timing.AnimationTimeMs}));
+        BeginMobileRemoteCombat(peer,context,root,stage);
     }
     private MobileFuhuPresentation ValidateMobileFuhuTiming(Peer peer,PracticeCastContext context,MobilePracticeRootReceipt root)
     {
@@ -41,6 +42,7 @@ public sealed partial class BusinessServer
             var timing=MobileFuhuTiming.Stage(opcode,held.AcceptedMs);
             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(opcode,held.Stage with{AnimationTime=timing.AnimationTimeMs}));
         }
+        PublishMobileRemoteCombatCast(peer,context);
         _mobileFuhuPresentations.Remove(context.Lease.Character);
     }
     private void RetireTerminalMobileFuhuTiming(Peer peer)

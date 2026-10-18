@@ -7,12 +7,18 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     // NEW exact-known same-instance audience. The original35 broadcast producer
-    // is not recovered (nor the36 producer); neither the417 audience nor this bridge is full GS AOI.
+    // is not recovered (nor36/46); neither the417 audience nor this bridge is full GS AOI.
     private bool MobileRemoteCombatPreviewEnabled=>MobileCombatPracticeEnabled&&_mobileOptions?.EnableRemoteCombatPreview==true;
     private bool MobileRemoteCombatJiayePreviewEnabled=>MobileRemoteCombatPreviewEnabled&&_mobileOptions?.EnableRemoteCombatJiayePreview==true;
-    private static int RemoteCombatRootSkill(uint display)=>display switch{11069=>35,11070=>36,_=>0};
+    private bool MobileRemoteCombatFuhuPreviewEnabled=>MobileRemoteCombatPreviewEnabled&&_mobileOptions?.EnableRemoteCombatFuhuPreview==true;
+    private static int RemoteCombatRootSkill(uint display)=>display switch{11069=>35,11070=>36,11046=>46,_=>0};
+    private static int RemoteCombatImpactLimit(uint display)=>display==11046?1:2;
+    private static uint RemoteCombatStageDuration(uint display,ushort opcode)=>display switch
+    {11069=>MobileLuohanTiming.Stage(opcode,0).AnimationTimeMs,11070=>MobileJiayeTiming.Stage(opcode,0).AnimationTimeMs,
+        11046=>MobileFuhuTiming.Stage(opcode,0).AnimationTimeMs,_=>throw new InvalidOperationException("remote_combat_skill_domain")};
     private bool RemoteCombatSourceTiming(Peer source,int root)=>root switch
-    {35=>MobileLuohanTimingFor(source),36=>MobileRemoteCombatJiayePreviewEnabled&&MobileJiayeTimingFor(source),_=>false};
+    {35=>MobileLuohanTimingFor(source),36=>MobileRemoteCombatJiayePreviewEnabled&&MobileJiayeTimingFor(source),
+        46=>MobileRemoteCombatFuhuPreviewEnabled&&MobileFuhuTimingFor(source),_=>false};
     private sealed record RemoteCombatObserver(Peer Peer,MobileSelection Scope,MobilePlayerSenderLease Lease);
     private sealed class RemoteCombatPublication(Peer source,MobileSelection scope,NewMobileRuntimeHandle runtime,
         object root,PracticeCastContext context,MobileSpellStage stage,List<RemoteCombatObserver> observers)
@@ -42,6 +48,7 @@ public sealed partial class BusinessServer
     {
         if(ReferenceEquals(observer.Peer,held.Source)||!observer.Peer.RemoteCombatPreviewAccepted||
             held.Stage.SpellId==11070&&!observer.Peer.RemoteCombatJiayePreviewAccepted||
+            held.Stage.SpellId==11046&&!observer.Peer.RemoteCombatFuhuPreviewAccepted||
             !ReadyRemoteRecipient(observer.Peer,out var scope)||!ReferenceEquals(scope,observer.Scope)||
             !ReferenceEquals(scope.PlayerConnection,observer.Lease)||scope.Instance!=held.Scope.Instance||
             !scope.KnownPlayers.TryGetValue(held.Scope.Character,out var known)||!ReferenceEquals(known,held.Scope))return false;
@@ -90,8 +97,11 @@ public sealed partial class BusinessServer
             }
         if(held.Observers.Count==0)return;
         _mobileRemoteCombat.Add(id,held);
-        SendRemoteCombatBatch(held,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=0}),
-            MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=166}));
+        var chant=MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=RemoteCombatStageDuration(stage.SpellId,193)});
+        //46 has an actual633ms Chant. Its194 must wait for the existing committed
+        //settlement callback;35/36 retain their immediate zero-Chant pair.
+        if(stage.SpellId==11046)SendRemoteCombatBatch(held,chant);
+        else SendRemoteCombatBatch(held,chant,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=RemoteCombatStageDuration(stage.SpellId,194)}));
     }
     private void PublishMobileRemoteCombatCast(Peer peer,PracticeCastContext context)
     {
@@ -99,7 +109,10 @@ public sealed partial class BusinessServer
         if(!ReferenceEquals(held.Context,context)||!ReferenceEquals(held.Source,peer)||held.CastPublished)
         {CloseRemoteCombatObservers(held);_mobileRemoteCombat.Remove(context.Lease.Character);return;}
         held.CastPublished=true; // consumed before enqueue, including failed recipients
-        SendRemoteCombatBatch(held,MobileWorldCodec.EncodeSpellStage(195,held.Stage with{AnimationTime=300}));
+        var cast=MobileWorldCodec.EncodeSpellStage(195,held.Stage with{AnimationTime=RemoteCombatStageDuration(held.Stage.SpellId,195)});
+        if(held.Stage.SpellId==11046)
+            SendRemoteCombatBatch(held,MobileWorldCodec.EncodeSpellStage(194,held.Stage with{AnimationTime=RemoteCombatStageDuration(held.Stage.SpellId,194)}),cast);
+        else SendRemoteCombatBatch(held,cast);
     }
     private MobilePacket RemoteCombatStop(RemoteCombatPublication held,bool cancelled)
     {
@@ -116,7 +129,7 @@ public sealed partial class BusinessServer
         var root=_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last();
         if(!ReferenceEquals(held.Context,context)||!ReferenceEquals(held.Source,peer)||!held.CastPublished||
             root.Sequence!=context.Sequence||RemoteCombatRootSkill(held.Stage.SpellId)!=MobilePracticeSkillPolicy.RootSkill(root)||root.Impacts.Count!=held.NextImpact+1||
-            root.Impacts.Count>2||!Equals(root.Impacts[^1],impact)||hurt.Target!=held.Stage.Target||hurt.Attacker!=held.Stage.Caster||
+            root.Impacts.Count>RemoteCombatImpactLimit(held.Stage.SpellId)||!Equals(root.Impacts[^1],impact)||hurt.Target!=held.Stage.Target||hurt.Attacker!=held.Stage.Caster||
             hurt.SpellId!=held.Stage.SpellId||hurt.Damage!=impact.Damage||hurt.FinalHp!=impact.HpAfter||root.Status is not ("pending" or "resolved" or "dead"))
         {CloseRemoteCombatObservers(held);_mobileRemoteCombat.Remove(id);return;}
         held.NextImpact++;

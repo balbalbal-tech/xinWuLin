@@ -10,6 +10,7 @@ public partial class RemoteCombatUnityVisuals : Node
     private JiayeUnityVisuals? _jiaye;
     private SkillVisualFence _fence;
     private bool _enabled;
+    public int ActiveCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0);
     public string Diagnostic { get; private set; } = "inactive";
     public bool Activate(SkillVisualFence fence)
     {
@@ -26,7 +27,7 @@ public partial class RemoteCombatUnityVisuals : Node
         if (!_enabled || fence != _fence || display is not (11069 or 11070))
         { Diagnostic = "stale_or_unsupported_remote_visual"; return false; }
         // Preserve the pre-extension total live-node bound across both renderers.
-        if ((_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + nodes > LuohanUnityVisuals.MaximumActiveVisuals)
+        if (ActiveCount + nodes > LuohanUnityVisuals.MaximumActiveVisuals)
         { Diagnostic = "visual_capacity"; return false; }
         return true;
     }

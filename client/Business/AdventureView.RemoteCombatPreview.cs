@@ -1,10 +1,12 @@
 using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.SkillVisual;
+using Jianxia2.Client.SkillVisual.Fuhu;
 namespace Jianxia2.Client.Business;
 internal partial class AdventureView
 {
     private RemoteCombatUnityVisuals? _remoteCombatVisual;
+    private FuhuUnityVisuals? _remoteCombatFuhuVisual;
     private MobileBootstrapClient? _remoteCombatVisualOwner;
     private MobileBootstrapViewBinding? _remoteCombatVisualBinding;
     private MobileRemoteCombatEvent? _remoteCombatVisualRoot;
@@ -17,10 +19,14 @@ internal partial class AdventureView
         remotePlayers?.ClearRemoteCombatHeading();
         if (_remoteCombatVisual is { } visual && GodotObject.IsInstanceValid(visual))
         { visual.Invalidate(); visual.GetParent()?.RemoveChild(visual); visual.QueueFree(); }
+        if (_remoteCombatFuhuVisual is { } fuhu && GodotObject.IsInstanceValid(fuhu))
+        { fuhu.Invalidate(); fuhu.GetParent()?.RemoveChild(fuhu); fuhu.QueueFree(); }
+        _remoteCombatFuhuVisual = null;
         _remoteCombatVisual = null; _remoteCombatVisualOwner = null; _remoteCombatVisualBinding = null;
         _remoteCombatVisualRoot = null; _remoteCombatVisualCast = 0; _remoteCombatActionOpen = false;
         RemoteCombatVisualDiagnostic = "retired";
     }
+    private bool RemoteVisualRoom(int nodes) => (_remoteCombatVisual?.ActiveCount ?? 0) + (_remoteCombatFuhuVisual?.RemoteActiveCount ?? 0) + nodes <= LuohanUnityVisuals.MaximumActiveVisuals;
     internal void ReconcileRemoteCombatPreview(MobileBootstrapClient owner)
     {
         if (_remoteCombatVisualRoot is not { } root) return;
@@ -57,11 +63,21 @@ internal partial class AdventureView
                 }
                 _remoteCombatVisualRoot = receipt; _remoteCombatVisualCast = receipt.CastId; _remoteCombatActionOpen = true;
                 caster.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(receipt.Direction.X, receipt.Direction.Z)));
-                _remoteCombatActionOpen = _remoteCombatVisual.PlayChant(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster);
+                if (receipt.DisplaySkillId == 11046)
+                {
+                    if (_remoteCombatFuhuVisual is null)
+                    {
+                        _remoteCombatFuhuVisual = new FuhuUnityVisuals(); _held.AddChild(_remoteCombatFuhuVisual);
+                        if (!_remoteCombatFuhuVisual.Activate(_remoteCombatFence)) throw new InvalidDataException(_remoteCombatFuhuVisual.Diagnostic);
+                    }
+                    _remoteCombatActionOpen = RemoteVisualRoom(1) && _remoteCombatFuhuVisual.PlayRemoteChant(
+                        _remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target, owner, receipt);
+                }
+                else _remoteCombatActionOpen = RemoteVisualRoom(1) && _remoteCombatVisual.PlayChant(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster);
                 if (_remoteCombatActionOpen) remotePlayers.BindRemoteCombatHeading(receipt, () =>
                     ReferenceEquals(owner, _remoteCombatVisualOwner) && _remoteCombatVisualBinding == binding &&
                     _remoteCombatActionOpen && owner.CurrentRemoteCombatEvent(receipt));
-                RemoteCombatVisualDiagnostic = _remoteCombatVisual.Diagnostic;
+                RemoteCombatVisualDiagnostic = receipt.DisplaySkillId == 11046 ? _remoteCombatFuhuVisual!.Diagnostic : _remoteCombatVisual.Diagnostic;
                 return;
             }
             if (_remoteCombatVisualRoot is not { } root || _remoteCombatVisual is null ||
@@ -70,8 +86,19 @@ internal partial class AdventureView
             switch (receipt.Kind)
             {
                 case MobileRemoteCombatEventKind.Hurt when receipt.Damage > 0:
-                    _remoteCombatVisual.PlayImpact(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target);
-                    RemoteCombatVisualDiagnostic = _remoteCombatVisual.Diagnostic; break;
+                    if (!RemoteVisualRoom(receipt.DisplaySkillId == 11046 ? 1 : 2))
+                    { RemoteCombatVisualDiagnostic = "visual_capacity"; break; }
+                    if (receipt.DisplaySkillId == 11046)
+                    {
+                        _remoteCombatFuhuVisual?.PlayImpact(_remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target);
+                        RemoteCombatVisualDiagnostic = _remoteCombatFuhuVisual?.Diagnostic ?? "remote_fuhu_chant_required";
+                    }
+                    else
+                    {
+                        _remoteCombatVisual.PlayImpact(receipt.DisplaySkillId, _remoteCombatFence, receipt.CastId, receipt.Sequence, caster, target);
+                        RemoteCombatVisualDiagnostic = _remoteCombatVisual.Diagnostic;
+                    }
+                    break;
                 case MobileRemoteCombatEventKind.Channel:
                     RemoteCombatVisualDiagnostic = "actual194_original_soundGo_empty"; break;
                 case MobileRemoteCombatEventKind.Cast:
@@ -81,7 +108,8 @@ internal partial class AdventureView
                     // terminal kind. HealthComponent's already-confirmed hit SFX
                     // and sound are independent; actor/scope retirement still
                     // invalidates them through the existing ownership fence.
-                    _remoteCombatVisual.RetireChant(receipt.DisplaySkillId, receipt.CastId);
+                    if (receipt.DisplaySkillId == 11046) _remoteCombatFuhuVisual?.RetireRemoteChant(_remoteCombatFence, receipt.CastId);
+                    else _remoteCombatVisual.RetireChant(receipt.DisplaySkillId, receipt.CastId);
                     _remoteCombatActionOpen = false;
                     remotePlayers.ClearRemoteCombatHeading(receipt.CastId);
                     RemoteCombatVisualDiagnostic = receipt.IsCanceled ? "actual197_cancelled" : "actual197_completed"; break;

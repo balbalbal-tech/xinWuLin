@@ -1,0 +1,2120 @@
+{
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "truncated": false,
+  "files": [
+    {
+      "path": "GameSessionHandler.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "size": 162975,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "localBytesVerified": true
+    },
+    {
+      "path": "SpellExhibitionMgr.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "size": 17319,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d",
+      "localBytesVerified": true
+    },
+    {
+      "path": "SpellLevelInfo.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5372de4c2cba0cb665766a7202dd0c6f93cc9cd8",
+      "size": 5574,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/5372de4c2cba0cb665766a7202dd0c6f93cc9cd8",
+      "sha256": "346c40607ffde3210f6c8f7925f63855b0aceb17bcb69ad05a51716792f94fdc",
+      "localBytesVerified": true
+    },
+    {
+      "path": "SpellMgr.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6b23a4dfbaf10f92aeb69615ca5c6f5edec7e0a",
+      "size": 4104,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/c6b23a4dfbaf10f92aeb69615ca5c6f5edec7e0a",
+      "sha256": "4a2f8691af4ab5e68bdf29986e068c440e30b6e3ee087480835a51100e22e8c1",
+      "localBytesVerified": true
+    },
+    {
+      "path": "SpellStageType.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa60d94db14f19de4cbeea32ad5d9e33eacc00b7",
+      "size": 80,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/fa60d94db14f19de4cbeea32ad5d9e33eacc00b7",
+      "sha256": "d81bc9eb7db75f6958a801c2745a74a7916200b65feb5e637fcd42617d6da553",
+      "localBytesVerified": true
+    },
+    {
+      "path": "Spell_Cast.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "135fdfe93f7397d580bff724538dc31739ca7f94",
+      "size": 4536,
+      "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/135fdfe93f7397d580bff724538dc31739ca7f94",
+      "sha256": "502ecb7012ba767a32c55ef30a0101e4141cccb76eeb5a04ecbba0bd43217b35",
+      "localBytesVerified": true
+    }
+  ],
+  "worldDbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "mobileRows": {
+    "auto_Spell_Cast": [
+      {
+        "id": 11046,
+        "castName": "伏虎气功",
+        "casterType": 0,
+        "animIdChant": "skill_sl_2001",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": null,
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 1066,
+        "soundGo": null,
+        "missileSoundGo": "fhqgA",
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": "sfx_sl_skr2001_hit|1",
+        "spellSoundCatalog": "bwqC",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      },
+      {
+        "id": 11069,
+        "castName": "罗汉拳",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3011",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": null,
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 466,
+        "soundGo": null,
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": "sfx_sl_skr3003_hit|0",
+        "spellSoundCatalog": "lhq",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      },
+      {
+        "id": 11070,
+        "castName": "迦叶腿",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3010",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": null,
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 0,
+        "soundGo": null,
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": "sfx_sl_skr3010_hit|1",
+        "spellSoundCatalog": "jyt",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      },
+      {
+        "id": 11072,
+        "castName": "韦陀拳",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3008",
+        "animIdGo": null,
+        "sfxReady": "sfx_sl_skr3008_sf|true|self",
+        "sfxGo": "sfx_sl_skr3008|true|self",
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 600,
+        "soundGo": null,
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": "sfx_sl_skr3008_hit|0",
+        "spellSoundCatalog": "wtq",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      },
+      {
+        "id": 11073,
+        "castName": "文殊出云腿",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3007",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": null,
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 433,
+        "soundGo": null,
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": "sfx_sl_skr3007_hit|1",
+        "spellSoundCatalog": "wscyt",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      },
+      {
+        "id": 11075,
+        "castName": "大须弥掌",
+        "casterType": 0,
+        "animIdChant": "skill_sl_3014",
+        "animIdGo": null,
+        "sfxReady": null,
+        "sfxGo": "sfx_sl_skr3014|false|targetpos",
+        "sfxMissile": null,
+        "sfxMissileSpeed": 0,
+        "sfxMissileType": 0,
+        "sfxMissileHit": null,
+        "targetType": 0,
+        "readyTime": 0,
+        "chantTime": 0,
+        "channelTime": 0,
+        "goTime": 700,
+        "soundGo": "dxmzA|0;dxmzA|0;dxmzA|0;dxmzA|0",
+        "missileSoundGo": null,
+        "spellHintType": 0,
+        "spellHintRange": 0,
+        "spellHintSfx": null,
+        "spellHurtSfx": null,
+        "spellSoundCatalog": "lhq",
+        "spellNameSfx": null,
+        "UiSfxMisse": null,
+        "UiSfxAction": null,
+        "UiSpecial": null,
+        "UiXianJin": null,
+        "shadowSign": 0,
+        "ProgressStage": 0
+      }
+    ],
+    "spell_info": [
+      {
+        "spellID": 11046,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": true,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30025,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 512,
+        "spellLimitCareers": 4,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": null,
+        "spellLimitScriptArgs": null,
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_chanzong/FuHuQiGong.lua",
+        "spellRemark": null
+      },
+      {
+        "spellID": 11069,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": false,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": true,
+          "isUseInPeace": true,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30089,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": null,
+        "spellLimitScriptArgs": null,
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/LuoHanQuan.lua",
+        "spellRemark": null
+      },
+      {
+        "spellID": 11070,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": true,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30098,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": null,
+        "spellLimitScriptArgs": null,
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/JiaYeTui.lua",
+        "spellRemark": null
+      },
+      {
+        "spellID": 11072,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": true,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30105,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": [
+          232
+        ],
+        "spellLimitScriptArgs": [
+          "11069,4,11070,4"
+        ],
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/WeiTuoQuan.lua",
+        "spellRemark": null
+      },
+      {
+        "spellID": 11073,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": true,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30043,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": [
+          232
+        ],
+        "spellLimitScriptArgs": [
+          "11069,4,11070,4"
+        ],
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/WenShuChuYunTui.lua",
+        "spellRemark": null
+      },
+      {
+        "spellID": 11075,
+        "spellFlags": {
+          "isExclusive": true,
+          "isPassive": false,
+          "isBasic": false,
+          "isCombo": false,
+          "isAttack": true,
+          "isSprint": false,
+          "isAppearance": true,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isCastMovable": true,
+          "isTargetDeadable": false,
+          "isCheckCastDist": false,
+          "isIgnoreOutOfControl": false,
+          "isTargetNullable": false,
+          "isTargetInvalidable": false,
+          "isUseInSafeZone": false,
+          "isUseInPeace": false,
+          "isUseInDead": false,
+          "isCanCancel": false,
+          "isJudgeHit": true,
+          "isNoNeedLearned": false,
+          "isSummonSpell": false,
+          "isRangedSpell": false,
+          "isSwitchSpell": false,
+          "isReferSpell": false,
+          "isMountCastable": false,
+          "isMountNecessary": false,
+          "isInteruptInvisiable": true,
+          "isCDPKMode": false,
+          "isChannelSkippable": false,
+          "isUseBagItem": false,
+          "isCantInterrupt": false,
+          "isMedicine": false
+        },
+        "spellIconId": 30031,
+        "spellSpeedType": 2,
+        "spellFuncType": 0,
+        "spellShowType": 0,
+        "spellElemType": 0,
+        "spellBuffType": 1,
+        "spellCooldownType": 1,
+        "spellTargetType": 2,
+        "spellPassiveMode": 0,
+        "spellPassiveBy": 0,
+        "spellPassiveArgsType": 0,
+        "spellSpecialTypes": 32,
+        "spellSpecialHits": 0,
+        "spellLimitWeapons": 2,
+        "spellLimitCareers": 8,
+        "spellLimitMapType": 0,
+        "spellLimitMapID": 0,
+        "spellLimitScriptIDs": [
+          232
+        ],
+        "spellLimitScriptArgs": [
+          "11072,4,11075,3"
+        ],
+        "spellInterruptBys": 2,
+        "spellCooldownGroup": 0,
+        "spellLevelScript": "skills/shaolin_wuseng/DaXuMiZhang.lua",
+        "spellRemark": null
+      }
+    ],
+    "spell_level_info": [
+      {
+        "spellLevelID": 11046,
+        "spellID": 11046,
+        "spellCastID": 11046,
+        "spellLimitLevel": 1,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 6.0,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          633,
+          0,
+          433,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      },
+      {
+        "spellLevelID": 11069,
+        "spellID": 11069,
+        "spellCastID": 11069,
+        "spellLimitLevel": 6,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 0.8999999761581421,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          166,
+          300,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      },
+      {
+        "spellLevelID": 11070,
+        "spellID": 11070,
+        "spellCastID": 11070,
+        "spellLimitLevel": 13,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 0.8999999761581421,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          166,
+          300,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      },
+      {
+        "spellLevelID": 11072,
+        "spellID": 11072,
+        "spellCastID": 11072,
+        "spellLimitLevel": 15,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 0.8999999761581421,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          166,
+          300,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      },
+      {
+        "spellLevelID": 11073,
+        "spellID": 11073,
+        "spellCastID": 11073,
+        "spellLimitLevel": 15,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 0.8999999761581421,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          166,
+          300,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      },
+      {
+        "spellLevelID": 11075,
+        "spellID": 11075,
+        "spellCastID": 11075,
+        "spellLimitLevel": 15,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 1.600000023841858,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          433,
+          266,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      }
+    ]
+  },
+  "decodeValidation": {
+    "auto_Spell_Cast": {
+      "offset": 28192,
+      "storedSha256": "5cb54f95a0d97377adaa8e2827f5bc52a764a966b590d422905f391e3e498a65",
+      "compression": "deflate",
+      "decodedBytes": 149072,
+      "decodedSha256": "6d3ab51ceb37627f9f51cc4b1efd513c4caa132d8b105db7059b25703e89e3d3",
+      "declaredRows": 1231,
+      "decodedRows": 1231,
+      "duplicateKeys": 0,
+      "unreadBytes": 0,
+      "schema": {
+        "class": "Spell_Cast",
+        "driver": "Hash",
+        "key": "id",
+        "source": "Spell_Cast.cs",
+        "sourceSha256": "514739e34cb20263d0ef1b3bd7823e5b3f69e671e0bf157259da06081116b7e3",
+        "fields": {
+          "id": {
+            "type": "uint",
+            "length": null
+          },
+          "castName": {
+            "type": "string",
+            "length": null
+          },
+          "casterType": {
+            "type": "uint",
+            "length": null
+          },
+          "animIdChant": {
+            "type": "string",
+            "length": null
+          },
+          "animIdGo": {
+            "type": "string",
+            "length": null
+          },
+          "sfxReady": {
+            "type": "string",
+            "length": null
+          },
+          "sfxGo": {
+            "type": "string",
+            "length": null
+          },
+          "sfxMissile": {
+            "type": "string",
+            "length": null
+          },
+          "sfxMissileSpeed": {
+            "type": "uint",
+            "length": null
+          },
+          "sfxMissileType": {
+            "type": "uint",
+            "length": null
+          },
+          "sfxMissileHit": {
+            "type": "string",
+            "length": null
+          },
+          "targetType": {
+            "type": "uint",
+            "length": null
+          },
+          "readyTime": {
+            "type": "uint",
+            "length": null
+          },
+          "chantTime": {
+            "type": "uint",
+            "length": null
+          },
+          "channelTime": {
+            "type": "uint",
+            "length": null
+          },
+          "goTime": {
+            "type": "uint",
+            "length": null
+          },
+          "soundGo": {
+            "type": "string",
+            "length": null
+          },
+          "missileSoundGo": {
+            "type": "string",
+            "length": null
+          },
+          "spellHintType": {
+            "type": "uint",
+            "length": null
+          },
+          "spellHintRange": {
+            "type": "uint",
+            "length": null
+          },
+          "spellHintSfx": {
+            "type": "string",
+            "length": null
+          },
+          "spellHurtSfx": {
+            "type": "string",
+            "length": null
+          },
+          "spellSoundCatalog": {
+            "type": "string",
+            "length": null
+          },
+          "spellNameSfx": {
+            "type": "string",
+            "length": null
+          },
+          "UiSfxMisse": {
+            "type": "string",
+            "length": null
+          },
+          "UiSfxAction": {
+            "type": "string",
+            "length": null
+          },
+          "UiSpecial": {
+            "type": "string",
+            "length": null
+          },
+          "UiXianJin": {
+            "type": "string",
+            "length": null
+          },
+          "shadowSign": {
+            "type": "uint",
+            "length": null
+          },
+          "ProgressStage": {
+            "type": "uint",
+            "length": null
+          }
+        },
+        "reads": [
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "id"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "castName"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "casterType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "animIdChant"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "animIdGo"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxReady"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxGo"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxMissile"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxMissileSpeed"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxMissileType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "sfxMissileHit"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "targetType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "readyTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "chantTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "channelTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "goTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "soundGo"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "missileSoundGo"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellHintType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellHintRange"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellHintSfx"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellHurtSfx"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellSoundCatalog"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellNameSfx"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "UiSfxMisse"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "UiSfxAction"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "UiSpecial"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "UiXianJin"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "shadowSign"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "ProgressStage"
+          }
+        ]
+      }
+    },
+    "spell_info": {
+      "offset": 817388,
+      "storedSha256": "768706d93099a1baeeabe440ce6c10225f06eb36ab954a8b23940902f4dc8b1c",
+      "compression": "deflate",
+      "decodedBytes": 217677,
+      "decodedSha256": "5fff82ca45302ac97ffe1748c5390c5e4440d66261d0735188b8376b7b5b2dec",
+      "declaredRows": 1851,
+      "decodedRows": 1851,
+      "duplicateKeys": 0,
+      "unreadBytes": 0,
+      "schema": {
+        "class": "SpellInfo",
+        "driver": "Hash",
+        "key": "spellID",
+        "source": "SpellInfo.cs",
+        "sourceSha256": "f8aac3fcdbb6d4546bf71c86caf43deb216cfba0efde8edc86deef04121a87de",
+        "fields": {
+          "spellID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellFlags": {
+            "type": "Flags",
+            "length": null
+          },
+          "spellIconId": {
+            "type": "uint",
+            "length": null
+          },
+          "spellSpeedType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellFuncType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellShowType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellElemType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellBuffType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellCooldownType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellTargetType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellPassiveMode": {
+            "type": "byte",
+            "length": null
+          },
+          "spellPassiveBy": {
+            "type": "byte",
+            "length": null
+          },
+          "spellPassiveArgsType": {
+            "type": "byte",
+            "length": null
+          },
+          "spellSpecialTypes": {
+            "type": "uint",
+            "length": null
+          },
+          "spellSpecialHits": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitWeapons": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitCareers": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitMapType": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitMapID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitScriptIDs": {
+            "type": "List<uint>",
+            "length": null
+          },
+          "spellLimitScriptArgs": {
+            "type": "List<string>",
+            "length": null
+          },
+          "spellInterruptBys": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCooldownGroup": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLevelScript": {
+            "type": "string",
+            "length": null
+          },
+          "spellRemark": {
+            "type": "string",
+            "length": null
+          }
+        },
+        "reads": [
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellID"
+          },
+          {
+            "operation": "LoadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellFlags"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellIconId"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellSpeedType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellFuncType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellShowType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellElemType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellBuffType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCooldownType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellTargetType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveMode"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveBy"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveArgsType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellSpecialTypes"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellSpecialHits"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitWeapons"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitCareers"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitMapType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitMapID"
+          },
+          {
+            "operation": "SequenceReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitScriptIDs"
+          },
+          {
+            "operation": "SequenceReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitScriptArgs"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellInterruptBys"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCooldownGroup"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLevelScript"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellRemark"
+          }
+        ]
+      }
+    },
+    "spell_level_info": {
+      "offset": 882186,
+      "storedSha256": "b15dce4c1035e3bd392ab38d522c093594ef74381100879219b33e8b806f6760",
+      "compression": "deflate",
+      "decodedBytes": 252285,
+      "decodedSha256": "3f1c2866a1c4de15d76405156de8b30401272c22ba49ee97f046b0e6644b3fe8",
+      "declaredRows": 1865,
+      "decodedRows": 1865,
+      "duplicateKeys": 0,
+      "unreadBytes": 0,
+      "schema": {
+        "class": "SpellLevelInfo",
+        "driver": "Hash",
+        "key": "spellLevelID",
+        "source": "SpellLevelInfo.cs",
+        "sourceSha256": "d96bfbd8ffe9275cecc73ad95bcbaed643e89f18587a7f57f06458453059d5d3",
+        "fields": {
+          "spellLevelID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCastID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellLimitLevel": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCastDistMin": {
+            "type": "float",
+            "length": null
+          },
+          "spellCastDistMax": {
+            "type": "float",
+            "length": null
+          },
+          "spellCastAngleLeft": {
+            "type": "float",
+            "length": null
+          },
+          "spellCastAngleRight": {
+            "type": "float",
+            "length": null
+          },
+          "spellStageTime": {
+            "type": "uint[]",
+            "length": 4
+          },
+          "spellPassiveArgs": {
+            "type": "List<float>",
+            "length": null
+          },
+          "spellPassiveChance": {
+            "type": "float",
+            "length": null
+          },
+          "spellPassiveInterval": {
+            "type": "uint",
+            "length": null
+          },
+          "spellEvalScore": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostHP": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostHPPct": {
+            "type": "float",
+            "length": null
+          },
+          "spellCostMP": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostMPPct": {
+            "type": "float",
+            "length": null
+          },
+          "spellCostMPPK": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostMPPctPK": {
+            "type": "float",
+            "length": null
+          },
+          "spellCostBuffID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostBuffEIdx": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostBuffNum": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostItemID": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostItemType": {
+            "type": "List<uint>",
+            "length": null
+          },
+          "spellCostItemNum": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostBattlePoint": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostShaQiPoint": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostJuQiPoint": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCostTiLiPoint": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCDCount": {
+            "type": "uint",
+            "length": null
+          },
+          "spellCDTime": {
+            "type": "uint",
+            "length": null
+          },
+          "spellGroupCDTime": {
+            "type": "uint",
+            "length": null
+          },
+          "spellDetailArgs": {
+            "type": "string",
+            "length": null
+          }
+        },
+        "reads": [
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLevelID"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellID"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCastID"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellLimitLevel"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCastDistMin"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCastDistMax"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCastAngleLeft"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCastAngleRight"
+          },
+          {
+            "operation": "ArrayReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellStageTime"
+          },
+          {
+            "operation": "SequenceReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveArgs"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveChance"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellPassiveInterval"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellEvalScore"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostHP"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostHPPct"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostMP"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostMPPct"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostMPPK"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostMPPctPK"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostBuffID"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostBuffEIdx"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostBuffNum"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostItemID"
+          },
+          {
+            "operation": "SequenceReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostItemType"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostItemNum"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostBattlePoint"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostShaQiPoint"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostJuQiPoint"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCostTiLiPoint"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCDCount"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellCDTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellGroupCDTime"
+          },
+          {
+            "operation": "ReadFromBuffer",
+            "helper": "BinaryHelper",
+            "field": "spellDetailArgs"
+          }
+        ]
+      }
+    }
+  },
+  "gsRowsSeparateDomain": [
+    {
+      "ID": "35",
+      "Name": "罗汉拳",
+      "MaxLevel": "7",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "4",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "1",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "177",
+      "NextSkillWaitTime": "9",
+      "MissleID": "45",
+      "MissleWaitTime": "4",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "5",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "144",
+      "EffectRadius": "1",
+      "BurstTime": "27",
+      "BurstSpeed": "150",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\罗汉拳.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "1",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "3",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    },
+    {
+      "ID": "36",
+      "Name": "迦叶腿",
+      "MaxLevel": "7",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "4",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "1",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "179",
+      "NextSkillWaitTime": "9",
+      "MissleID": "75",
+      "MissleWaitTime": "3",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "4",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "160",
+      "EffectRadius": "1",
+      "BurstTime": "27",
+      "BurstSpeed": "150",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\迦叶腿.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "1",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "3",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    },
+    {
+      "ID": "38",
+      "Name": "韦陀拳",
+      "MaxLevel": "9",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "5",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "0",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "35876",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "182",
+      "NextSkillWaitTime": "15",
+      "MissleID": "46",
+      "MissleWaitTime": "3",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "5",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "96",
+      "EffectRadius": "1",
+      "BurstTime": "36",
+      "BurstSpeed": "133",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\韦陀拳.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "2",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "2",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    },
+    {
+      "ID": "39",
+      "Name": "文殊出云腿",
+      "MaxLevel": "9",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "5",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "0",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "35876",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "184",
+      "NextSkillWaitTime": "6",
+      "MissleID": "76",
+      "MissleWaitTime": "2",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "3",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "96",
+      "EffectRadius": "1",
+      "BurstTime": "27",
+      "BurstSpeed": "100",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\文殊出云腿.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "2",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "2",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    },
+    {
+      "ID": "41",
+      "Name": "大须弥掌",
+      "MaxLevel": "7",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "6",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "0",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "38",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "",
+      "NextSkillWaitTime": "",
+      "MissleID": "48",
+      "MissleWaitTime": "10",
+      "SubSkill1ID": "186",
+      "SubSkill2ID": "187",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "96",
+      "EffectRadius": "1",
+      "BurstTime": "11",
+      "BurstSpeed": "100",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "1",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\大须弥掌.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "2",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "2",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    },
+    {
+      "ID": "46",
+      "Name": "伏虎气功",
+      "MaxLevel": "7",
+      "Faction": "1",
+      "Route": "3",
+      "Series": "0",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "4",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "256",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "1",
+      "UseAR": "0",
+      "Retrusive": "0",
+      "FormerSkillID": "",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "",
+      "NextSkillWaitTime": "",
+      "MissleID": "4",
+      "MissleWaitTime": "18",
+      "SubSkill1ID": "195",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "2",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "600",
+      "EffectRadius": "1",
+      "BurstTime": "19",
+      "BurstSpeed": "100",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "1",
+      "LvlSetScript": "\\script\\skill\\少林禅僧\\伏虎气功.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "skill_interrupt_rate",
+      "DefaultValue1": "25",
+      "DefaultAttrib2": "",
+      "DefaultValue2": "",
+      "DefaultAttrib3": "",
+      "DefaultValue3": "",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    }
+  ],
+  "gsSkillsSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+}

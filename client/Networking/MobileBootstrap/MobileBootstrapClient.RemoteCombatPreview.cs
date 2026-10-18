@@ -21,7 +21,11 @@ public sealed partial class MobileBootstrapClient
     public bool EnableRemoteCombatJiayePreview { get; }
     private bool _remoteCombatJiayePreviewAccepted;
     public bool CanUseRemoteCombatJiayePreview => EnableRemoteCombatJiayePreview && _remoteCombatJiayePreviewAccepted && CanUseRemoteCombatPreview;
-    private bool RemoteSkillEnabled(uint display) => display == 11069 ? CanUseRemoteCombatPreview : display == 11070 && CanUseRemoteCombatJiayePreview;
+    public bool EnableRemoteCombatFuhuPreview { get; }
+    private bool _remoteCombatFuhuPreviewAccepted;
+    public bool CanUseRemoteCombatFuhuPreview => EnableRemoteCombatFuhuPreview && _remoteCombatFuhuPreviewAccepted && CanUseRemoteCombatPreview;
+    private bool RemoteSkillEnabled(uint display) => display switch
+    { 11069 => CanUseRemoteCombatPreview, 11070 => CanUseRemoteCombatJiayePreview, 11046 => CanUseRemoteCombatFuhuPreview, _ => false };
     public bool CanUseRemoteCombatPreview => EnableRemoteCombatPreview && _remoteCombatPreviewAccepted &&
         CanUseCombatPractice && EnableTwoPlayerCrossMap && EnteredMap?.InstanceGuid.MapId == 8 &&
         RemotePlayerScope is { Registry.Active: true } && OrdinaryScope is { Registry.Active: true };
@@ -40,15 +44,17 @@ public sealed partial class MobileBootstrapClient
         {
             if (a.RemoteCombatPreview && !EnableRemoteCombatPreview) throw new InvalidOperationException("mobile_remote_combat_preview_not_enabled");
             if (a.RemoteCombatJiayePreview && !EnableRemoteCombatJiayePreview) throw new InvalidOperationException("mobile_remote_combat_jiaye_preview_not_enabled");
-            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false;
-            return a with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview };
+            if (a.RemoteCombatFuhuPreview && !EnableRemoteCombatFuhuPreview) throw new InvalidOperationException("mobile_remote_combat_fuhu_preview_not_enabled");
+            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false; _remoteCombatFuhuPreviewAccepted = false;
+            return a with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview, RemoteCombatFuhuPreview = EnableRemoteCombatFuhuPreview };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
             if (r.RemoteCombatPreview && !EnableRemoteCombatPreview) throw new InvalidOperationException("mobile_remote_combat_preview_not_enabled");
             if (r.RemoteCombatJiayePreview && !EnableRemoteCombatJiayePreview) throw new InvalidOperationException("mobile_remote_combat_jiaye_preview_not_enabled");
-            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false;
-            return r with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview };
+            if (r.RemoteCombatFuhuPreview && !EnableRemoteCombatFuhuPreview) throw new InvalidOperationException("mobile_remote_combat_fuhu_preview_not_enabled");
+            _remoteCombatPreviewAccepted = false; _remoteCombatJiayePreviewAccepted = false; _remoteCombatFuhuPreviewAccepted = false;
+            return r with { RemoteCombatPreview = EnableRemoteCombatPreview, RemoteCombatJiayePreview = EnableRemoteCombatJiayePreview, RemoteCombatFuhuPreview = EnableRemoteCombatFuhuPreview };
         }
         return value;
     }
@@ -113,7 +119,7 @@ public sealed partial class MobileBootstrapClient
     {
         if (!RemoteSkillEnabled(stage.SpellId) || stage.Level != 1 || stage.SpellSerial == 0 || stage.InstanceId == 0 ||
             stage.Flags != 0 || stage.SubSkillId != 0 || stage.CastSpeed != 1 ||
-            stage.AnimationTime != (stage.SpellId == 11070 ? MobileJiayeTiming.Stage(opcode, 0).AnimationTimeMs : MobileLuohanTiming.Stage(opcode, 0).AnimationTimeMs) ||
+            stage.AnimationTime != (stage.SpellId switch { 11046 => MobileFuhuTiming.Stage(opcode, 0).AnimationTimeMs, 11070 => MobileJiayeTiming.Stage(opcode, 0).AnimationTimeMs, _ => MobileLuohanTiming.Stage(opcode, 0).AnimationTimeMs }) ||
             !RemoteFinite(stage.Position) || !RemoteFinite(stage.Direction) || !RemoteFinite(stage.TargetPosition) ||
             stage.Direction.X == 0 && stage.Direction.Z == 0 ||
             !RemoteActors(stage.Caster, stage.Target, out var caster, out var target)) return;
@@ -143,7 +149,7 @@ public sealed partial class MobileBootstrapClient
         //176 has no serial. This bounded mapping relies on the Host's actual-root
         //producer and per-peer FIFO: all old176 then197 precede any next193. Equal
         //damage is NOT a duplicate key; each received result is a separate event.
-        if (_remoteCombatRoot is not { } root || root.Stage != 3 || root.Impacts >= 2 ||
+        if (_remoteCombatRoot is not { } root || root.Stage != 3 || root.Impacts >= (root.Start.DisplaySkillId == 11046 ? 1 : 2) ||
             !CurrentRemoteCombatEvent(root.Start) || hurt.Attacker != root.Start.Caster.Guid || hurt.Target != root.Start.Target.Guid ||
             hurt.SpellId != root.Start.DisplaySkillId || hurt.AttackResult is not (1 or 2) || hurt.Damage < 0 || hurt.Damage > 144 ||
             hurt.FinalHp < 0 || hurt.FinalHp > 144) return;
