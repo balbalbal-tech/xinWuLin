@@ -83,16 +83,21 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     private bool live = true;
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
     internal bool Live => live;
+    internal Jianxia2.Shared.MobileBladeTargetHealthPolicy? CombatTargetHealth {get;}
     internal object CreationIdentity => creation;
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
         if (instance != InstGuid.Create(1, template.PrototypeId is 1797 or 1183?(ushort)8:(ushort)25, 1) || nativeDirection > 63)
             throw new InvalidDataException("ordinary_creature_region_contract");
         if(template.PrototypeId==1183 && (sourceProjection is null || walkNavigation is not null))throw new InvalidDataException("combat_creature_projected_stationary_owner_required");
+        if(targetHealth is not null&&(!Jianxia2.Shared.MobileBladeRootEnduranceContract.IsKnownHealthPolicy(targetHealth)||template.PrototypeId!=1183||sourceProjection is null||
+            targetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth&&(template.SpawnId!=28732||template.ModelId!=4058||practiceWander||walkNavigation is not null)))
+            throw new InvalidDataException("ordinary_target_health_policy");
+        CombatTargetHealth=template.PrototypeId==1183?targetHealth??Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth:null;
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;
@@ -100,18 +105,18 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,true)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:template.PrototypeId==1183?144:100,initialMaxHp:template.PrototypeId==1183?144:100,practiceWander:practiceWander)
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:CombatTargetHealth?.MaxHp??100,initialMaxHp:CombatTargetHealth?.MaxHp??100,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
     internal static New_CanonicalCreatureState CreateProjected(Template template,InstGuid instance,object regionOwner,
-        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false)
+        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null)
     {
         if(world.Map.MobileMapId!=instance.MapId)throw new InvalidOperationException("ordinary_projected_instance_world");
         var projection=New_MobileSourcePointProjection.CreateFiniteNewPolicy(world);
         var point=projection.Classify(world.Navigation,new(template.X,template.Z))
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection,practiceWander:practiceWander);
+        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection,practiceWander:practiceWander,targetHealth:targetHealth);
     }
     internal OrdinaryProjectedInspection InspectProjectedState()=>runtime.InspectProjectedState();
 

@@ -44,6 +44,9 @@ public sealed record MobileTumoDemoState:Versioned
     public MobileTumoWeaponState? Weapon{get;init;}
     // Only the separately negotiated Field29 profile uses this bounded current-known directory.
     public MobileBladeRootFieldTarget[]? Targets{get;init;}
+    // Exact negotiated endurance policy; null in every previously sealed mode.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

@@ -3,7 +3,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private bool TumoTargetAllowed(uint uid)=>MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsTarget(uid):uid==28732;
-    private bool BladeRootPeerAccepted(Peer peer)=>MobileBladeRootFieldEnabled?peer.BladeRootFieldAccepted:peer.BladeRootCombatAccepted;
+    private bool BladeRootPeerAccepted(Peer peer)=>MobileBladeRootEnduranceEnabled?peer.BladeRootEnduranceAccepted:MobileBladeRootFieldEnabled?peer.BladeRootFieldAccepted:peer.BladeRootCombatAccepted;
     private uint RootAcceptedTargetUid(StoredMobileTumoCast root)=>MobileBladeRootCombatPolicy.TargetUidFor(_store.State,root);
     private IReadOnlyList<MobileOrdinaryMapEntry> KnownTumoTargets(MobileSelection scope)
     {

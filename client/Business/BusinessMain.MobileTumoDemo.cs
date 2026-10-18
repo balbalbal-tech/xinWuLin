@@ -26,20 +26,21 @@ public partial class BusinessMain
         _ui.MobileTumoDemoSelectionRequested += SelectMobileBladeAction;
         _ui.MobileTumoDemoRefreshRequested += RefreshMobileTumoDemo;
     }
-    private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled;
-    private bool MobileBladeDamageUiEnabled => _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled;
-    private MobileTumoDemoState? MobileBladeState(MobileBootstrapClient owner) => _mobileBladeRootFieldEnabled ? owner.BladeRootFieldState : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatState : owner.BladeActionDemoState;
-    private string? MobileBladeError(MobileBootstrapClient owner) => _mobileBladeRootFieldEnabled ? owner.BladeRootFieldError : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatError : owner.BladeActionDemoError;
-    private bool MobileBladeTarget(MobileBootstrapClient owner, New_OrdinaryObject entry) => _mobileBladeRootFieldEnabled ? owner.IsBladeRootFieldTarget(entry) : _mobileBladeRootCombatEnabled ? owner.IsBladeRootCombatTarget(entry) : owner.IsBladeActionDemoTarget(entry);
-    private bool MobileBladeCanCast(MobileBootstrapClient owner, New_OrdinaryObject entry, int id) => _mobileBladeRootFieldEnabled ? owner.CanCastBladeRootField(entry, id) : _mobileBladeRootCombatEnabled ? owner.CanCastBladeRootCombat(entry, id) : owner.CanCastBladeActionDemo(entry, id);
+    private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
+    private bool MobileBladeDamageUiEnabled => _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
+    private MobileTumoDemoState? MobileBladeState(MobileBootstrapClient owner) => _mobileBladeRootEnduranceEnabled ? owner.BladeRootEnduranceState : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldState : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatState : owner.BladeActionDemoState;
+    private string? MobileBladeError(MobileBootstrapClient owner) => _mobileBladeRootEnduranceEnabled ? owner.BladeRootEnduranceError : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldError : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatError : owner.BladeActionDemoError;
+    private bool MobileBladeTarget(MobileBootstrapClient owner, New_OrdinaryObject entry) => _mobileBladeRootEnduranceEnabled ? owner.IsBladeRootEnduranceTarget(entry) : _mobileBladeRootFieldEnabled ? owner.IsBladeRootFieldTarget(entry) : _mobileBladeRootCombatEnabled ? owner.IsBladeRootCombatTarget(entry) : owner.IsBladeActionDemoTarget(entry);
+    private bool MobileBladeCanCast(MobileBootstrapClient owner, New_OrdinaryObject entry, int id) => _mobileBladeRootEnduranceEnabled ? owner.CanCastBladeRootEndurance(entry, id) : _mobileBladeRootFieldEnabled ? owner.CanCastBladeRootField(entry, id) : _mobileBladeRootCombatEnabled ? owner.CanCastBladeRootCombat(entry, id) : owner.CanCastBladeActionDemo(entry, id);
     private void RequestMobileBladeState(MobileBootstrapClient owner)
-    { if (_mobileBladeRootFieldEnabled) owner.RequestBladeRootFieldState(); else if (_mobileBladeRootCombatEnabled) owner.RequestBladeRootCombatState(); else owner.RequestBladeActionDemoState(); }
+    { if (_mobileBladeRootEnduranceEnabled) owner.RequestBladeRootEnduranceState(); else if (_mobileBladeRootFieldEnabled) owner.RequestBladeRootFieldState(); else if (_mobileBladeRootCombatEnabled) owner.RequestBladeRootCombatState(); else owner.RequestBladeActionDemoState(); }
     private bool MobileTumoOwnerCurrent(MobileBootstrapClient? owner) => MobileBladeUiEnabled &&
         MobileBootstrapEnabled && !_worldProfileRejected && !_mobileExiting && !_leaving && !_logoutPending &&
         _ui.Page == "adventure" && owner is { Phase: MobileBootstrapPhase.InMap } && ReferenceEquals(owner, _mobile) &&
-        (_mobileBladeRootFieldEnabled ? owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :
-         _mobileBladeRootCombatEnabled ? owner.CanUseBladeRootCombat && !owner.CanUseBladeRootField && !owner.CanUseBladeActionDemo :
-         owner.CanUseBladeActionDemo && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat) && owner.Connection.Connected && _adventure.HeroReady;
+        (_mobileBladeRootEnduranceEnabled ? owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :
+         _mobileBladeRootFieldEnabled ? owner.CanUseBladeRootField && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :
+         _mobileBladeRootCombatEnabled ? owner.CanUseBladeRootCombat && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeActionDemo :
+         owner.CanUseBladeActionDemo && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat) && owner.Connection.Connected && _adventure.HeroReady;
     private bool MobileTumoInputReady => MobileTumoOwnerCurrent(_mobile) && !MobileHeroActionsBlocked && !_ui.ModalOpen && !_ui.TextFocused;
     private void CancelMobileTumoGesture()
     { _mobileTumoClick.Cancel(); _mobileTumoPressed = _mobileTumoReleased = null; }
@@ -57,7 +58,9 @@ public partial class BusinessMain
     private MobileTumoDemoView BuildMobileTumoView(MobileBootstrapClient owner)
     {
         var state = MobileBladeState(owner);
-        bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootFieldEnabled ?
+        bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootEnduranceEnabled ?
+            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootEnduranceContract.ActionCatalogVersion && MobileBladeRootEnduranceContract.IsCatalogShapeValid(state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) :
+            _mobileBladeRootFieldEnabled ?
             state.PolicyId == MobileBladeRootFieldContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootFieldContract.ActionCatalogVersion && MobileBladeRootFieldContract.IsCatalogShapeValid(state.Definitions) && MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) :
             _mobileBladeRootCombatEnabled ?
             state.PolicyId == MobileBladeRootCombatContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootCombatContract.ActionCatalogVersion && MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions) :
@@ -70,9 +73,10 @@ public partial class BusinessMain
         return new(source, definitions, _mobileBladeSelectedDisplayId, state?.PendingDefinitionId ?? "", owner.Presentation.CurrentMp,
             state?.Weapon?.Known == true, state?.Weapon?.Approved == true,
             _mobileBladeRootFieldEnabled ? source && state!.Targets is { Length: > 0 } : state?.TargetKnown == true, current, target?.Name ?? "",
-            _mobileBladeRootFieldEnabled ? owner.BladeRootFieldPending : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
+            _mobileBladeRootEnduranceEnabled ? owner.BladeRootEndurancePending : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldPending : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled),
-            MobileBladeDamageUiEnabled, current && MobileBladeDamageUiEnabled ? target?.Health64 : null, current && MobileBladeDamageUiEnabled ? target?.MaximumHealth64 : null, _mobileBladeRootFieldEnabled);
+            MobileBladeDamageUiEnabled, current && MobileBladeDamageUiEnabled ? target?.Health64 : null, current && MobileBladeDamageUiEnabled ? target?.MaximumHealth64 : null, _mobileBladeRootFieldEnabled,
+            _mobileBladeRootEnduranceEnabled, source && _mobileBladeRootEnduranceEnabled ? state!.TargetHealth : null);
     }
     private void ProcessMobileTumoDemoUi()
     {
@@ -118,7 +122,7 @@ public partial class BusinessMain
         var view = BuildMobileTumoView(owner);
         if (displaySkillId != _mobileBladeSelectedDisplayId || !view.Ready || _mobileTumoSelected is not { } selected || !MobileTumoSelectionCurrent(selected))
         { _ui.SetAdventureNotice(view.Reason, prominent: true); return; }
-        bool sent = _mobileBladeRootFieldEnabled ? owner.TryCastBladeRootField(selected.Entry, displaySkillId) : _mobileBladeRootCombatEnabled ? owner.TryCastBladeRootCombat(selected.Entry, displaySkillId) : owner.TryCastBladeActionDemo(selected.Entry, displaySkillId);
+        bool sent = _mobileBladeRootEnduranceEnabled ? owner.TryCastBladeRootEndurance(selected.Entry, displaySkillId) : _mobileBladeRootFieldEnabled ? owner.TryCastBladeRootField(selected.Entry, displaySkillId) : _mobileBladeRootCombatEnabled ? owner.TryCastBladeRootCombat(selected.Entry, displaySkillId) : owner.TryCastBladeActionDemo(selected.Entry, displaySkillId);
         var state = MobileBladeState(owner);
         string notice = sent ? "已提交一次" + view.Name + view.ModeName + "，等待服务器确认；不会自动重发。" :
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled);
@@ -171,7 +175,7 @@ public partial class BusinessMain
             ReferenceEquals(_adventure.PickMobileNpc(_mobileTumoReleasePosition, true), released.Entry))
         {
             _mobileTumoSelected = released;
-            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + "。先K选择刀法，再点击快捷1或按1提交一次" + (_mobileBladeRootFieldEnabled ? "野外单主根试验；切换目标不会自动攻击。" : _mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
+            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + "。先K选择刀法，再点击快捷1或按1提交一次" + (_mobileBladeRootEnduranceEnabled ? "单个耐打目标试验；切换目标不会自动攻击。" : _mobileBladeRootFieldEnabled ? "野外单主根试验；切换目标不会自动攻击。" : _mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
         }
         if (_mobileTumoSelected is { } current && MobileTumoSelectionCurrent(current))
             _adventure.SyncMobileTumoDemoTarget(current.Scope, current.Entry, current);

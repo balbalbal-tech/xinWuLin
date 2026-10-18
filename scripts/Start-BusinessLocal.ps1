@@ -93,10 +93,11 @@ function Import-LocalConfig {
     if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
     $saved = $json | ConvertFrom-Json
     foreach ($property in $saved.PSObject.Properties) {
-        if ($property.Name -in @('TumoDemo','BladeActionDemo','BladeRootCombat','BladeRootField')) {
+        if ($property.Name -in @('TumoDemo','BladeActionDemo','BladeRootCombat','BladeRootField','BladeRootEndurance')) {
             if ($property.Value -isnot [bool]) { throw "$($property.Name) must be a JSON boolean." }
             if ($property.Value) {
                 if ($property.Name -eq 'TumoDemo') { throw '旧TumoDemo v1已替换，请使用 -BladeActionDemo 和独立新档；旧存档不会迁移。' }
+                if ($property.Name -eq 'BladeRootEndurance') { throw 'BladeRootEndurance is an isolated fresh mobile profile. Use test menu25 or scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -BladeRootEndurance; this ordinary launcher cannot enable it.' }
                 if ($property.Name -eq 'BladeRootField') { throw 'BladeRootField is an isolated fresh mobile profile. Use test menu24 or scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -BladeRootField; this ordinary launcher cannot enable it.' }
                 if ($property.Name -eq 'BladeRootCombat') { throw 'BladeRootCombat is an isolated fresh mobile profile. Use test menu23 or scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -BladeRootCombat; this ordinary launcher cannot enable it.' }
                 throw 'BladeActionDemo is an isolated fresh mobile profile. Use scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -BladeActionDemo; this ordinary launcher cannot enable it.'

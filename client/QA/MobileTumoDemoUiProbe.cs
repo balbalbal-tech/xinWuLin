@@ -149,6 +149,42 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileTumoDemoView>(ui,"_mobileTumoView").Ready && !Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "field_scope_change_retires_display_and_preserves_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "field_reset_prevents_stale_submit");
+            // Supplied synthetic policy/state only. This node does not grant
+            // endurance authority or substitute for Host/Networking1440 checks.
+            var endurance = combat with { RootEndurance=true, RootField=false,
+                TargetHealthPolicy=MobileBladeRootEnduranceContract.TargetHealth,
+                TargetName="无赖", TargetHealth=1249, TargetMaximumHealth=1440 };
+            Check(endurance.Ready && endurance.EndurancePolicyKnown && endurance.OpenLabel=="耐打试验 K", "endurance_exact_confirmed_policy_mode");
+            Check(endurance.Details.Contains("NEW测试基准144×10") && endurance.Details.Contains("最大生命1440") && endurance.Details.Contains("仅单个无赖目标") && endurance.Details.Contains("不改变野外29目标血量"), "endurance_server_policy_not_damage_multiplier_or_field_expansion");
+            Check(endurance.TargetHealthText.Contains("1249/1440") && !endurance.TargetHealthText.Contains("1440/1440"), "endurance_current_hp_not_filled_from_policy_max");
+            Check(!known.Details.Contains("144×10") && !combat.Details.Contains("144×10") && !field.Details.Contains("144×10") && combat.OpenLabel=="主根试验 K" && field.OpenLabel=="野外试验 K", "endurance_old_three_modes_unchanged");
+            var unknownEndurance=endurance with { TargetHealthPolicy=null };
+            Check(!unknownEndurance.Ready && !unknownEndurance.EndurancePolicyKnown && unknownEndurance.Reason.Contains("等待服务器确认") && !unknownEndurance.Details.Contains("144×10") && !unknownEndurance.TargetHealthText.Contains("1249/1440"), "endurance_no_policy_cannot_infer_from_real1440");
+            Check(!(endurance with { SourceKnown=false }).Ready && !(endurance with { SourceKnown=false }).ModeSummary.Contains("144×10"), "endurance_unconfirmed_owner_does_not_show_old_multiplier");
+            var hpPolicy=MobileBladeRootEnduranceContract.TargetHealth;
+            Check(new[]{hpPolicy with {Id="unknown"},hpPolicy with {Version=2},hpPolicy with {BaseHp=1},hpPolicy with {Multiplier=100},hpPolicy with {MaxHp=144}}.All(p=>!(endurance with {TargetHealthPolicy=p}).Ready), "endurance_each_wrong_policy_field_rejects_without_clamp");
+            Check(!(endurance with {TargetMaximumHealth=144}).Ready && !(endurance with {TargetMaximumHealth=144}).TargetHealthText.Contains("1249/144"), "endurance_actual_max_mismatch_remains_unknown");
+            Check(!(endurance with {TargetHealth=null}).Ready && !(endurance with {TargetHealth=1441}).Ready && !(endurance with {TargetHealth=-1}).Ready, "endurance_unknown_or_invalid_health_not_zero_or_clamped");
+            Check(!(endurance with {TargetSelected=false}).Ready && !(endurance with {TargetSelected=false}).TargetHealthText.Contains("1249/1440"), "endurance_no_selection_does_not_retain_health");
+            owner=new object(); current=endurance with {SelectedDisplaySkillId=0}; ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(Field<Button>(ui,"_mobileTumoOpen").Text=="耐打试验 K" && ui.ToggleMobileTumoDemo(), "endurance_reuses_original_K"); await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel"); beforeRequests=_requests;
+            wubu=Walk(panel).OfType<Button>().First(b=>b.Name=="MobileBladeActionSelect11027"); await Click(wubu);
+            Check(_requests==beforeRequests && current.RootEndurance && _selected==11027, "endurance_choose_next_action_does_not_cast");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("NEW测试基准144×10") && l.Text.Contains("1249/1440")), "endurance_original_detail_shows_policy_and_actual_hp");
+            current=current with {TargetHealth=1096};ui.ObserveMobileTumoDemo(owner,current);
+            Check(_requests==beforeRequests && current.TargetHealthText.Contains("1096/1440") && !current.TargetHealthText.Contains("1249/1440"), "endurance_only_new_supplied_hp_updates_readout");
+            ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11027, "endurance_one_explicit_shortcut");
+            current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.TumoDefinitionId};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("屠魔") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_pending_not_rebound_by_next_selection");
+            current=current with {Pending=false,CurrentMp=0};ui.ObserveMobileTumoDemo(owner,current);
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && current.Reason.Contains("内力不足"), "endurance_low_actual_mp_never_casts");
+            ui.ObserveMobileTumoDemo(new object(),current with {SourceKnown=false,TargetHealthPolicy=null,TargetKnown=false,TargetSelected=false,TargetHealth=null,TargetMaximumHealth=null});
+            Check(!Field<MobileTumoDemoView>(ui,"_mobileTumoView").Ready && !Field<MobileTumoDemoView>(ui,"_mobileTumoView").ModeSummary.Contains("144×10"), "endurance_new_scope_revokes_policy_and_old_health");
+            Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
+            ui.ResetMobileTumoDemo(); await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

@@ -43,17 +43,17 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
     // Explicit NEW actual-source-point constructor; legacy numeric constructor retains its fixture domain.
     public static NewOrdinaryNpcRuntime CreateProjected(uint sourceId,int template,object regionOwner,
-        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false)
+        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false,bool enduranceTarget=false)
     {
         ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(playerRegistry);
         playerRegistry.ValidateOrdinarySourceWorld(projection.World);
         var point=projection.Classify(projection.World.Navigation,actualTemplateMetric)
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander);
+        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander,enduranceTarget:enduranceTarget);
     }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
         :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}
-    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false)
+    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false,bool enduranceTarget=false)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
@@ -62,6 +62,8 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
              !NewSourceTable5TemplateCapability.IsCanonical(originalTable5) || template!=originalTable5.HpRecoveryFlag14D0))
             throw new ArgumentException("table5_capability_requires_explicit_isolated_native_profile");
         if(nativeSourcePair&&(originalTable5 is null||playerRegistry is null||regionOwner is not NewMobileRuntimeRegistry.NativeTable5PairWorld))throw new ArgumentException("exact_private_native_pair_required");
+        if(enduranceTarget&&(sourcePoint is null||sourceId!=28732||template!=1183||practiceWander||walkNavigation is not null||hp!=1440||maxHp!=1440||originalTable5 is not null||nativeSourcePair))
+            throw new ArgumentException("ordinary_endurance_requires_exact_projected_stationary28732");
         this.practiceWander=practiceWander;
         if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
@@ -81,7 +83,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
             if(originalTable5 is not null)root.NewInitializeUnpublishedTable5Identity(originalTable5);
             if(nativeSourcePair)root.NewInitializeUnpublishedTable5SearchD6(originalTable5!);
-            if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540();
+            if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540(enduranceTarget);
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
             // terrain never becomes passable; no navigation or native occupancy claim.

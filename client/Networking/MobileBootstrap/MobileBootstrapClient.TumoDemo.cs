@@ -39,7 +39,7 @@ public sealed partial class MobileBootstrapClient
     private New_OrdinaryObject? _tumoKnownTarget;
     private object? _tumoKnownCreation;
     private readonly List<MobileTumoDemoEvent> _tumoEvents = [];
-    private bool TumoDemoAdmitted => EnableBladeActionDemo && _tumoDemoAccepted || EnableBladeRootCombat && _bladeRootCombatAccepted || BladeRootFieldAdmitted;
+    private bool TumoDemoAdmitted => EnableBladeActionDemo && _tumoDemoAccepted || EnableBladeRootCombat && _bladeRootCombatAccepted || BladeRootFieldAdmitted || BladeRootEnduranceAdmitted;
     private bool CanUseBladePresentation => TumoDemoAdmitted && WorldOwnerCurrent && Connection.Connected &&
         Phase == MobileBootstrapPhase.InMap && Presentation.Hero is { AppearanceId: 1011, Gender: "male" };
     public bool CanUseBladeActionDemo => EnableBladeActionDemo && CanUseBladePresentation;
@@ -107,7 +107,8 @@ public sealed partial class MobileBootstrapClient
             if (a.BladeActionDemo && !EnableBladeActionDemo) throw new InvalidOperationException("mobile_blade_action_demo_not_enabled");
             if (a.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (a.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; return a with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField };
+            if (a.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
@@ -115,16 +116,17 @@ public sealed partial class MobileBootstrapClient
             if (r.BladeActionDemo && !EnableBladeActionDemo) throw new InvalidOperationException("mobile_blade_action_demo_not_enabled");
             if (r.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (r.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; return r with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField };
+            if (r.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
-        if (opcode == Op.Logout) { _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; }
+        if (opcode == Op.Logout) { _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
         return value;
     }
     private void AcceptTumoDemoAuthentication(AuthResult auth)
     {
-        if (auth.TumoDemoAccepted || auth.BladeActionDemoAccepted != EnableBladeActionDemo || auth.BladeRootCombatAccepted != EnableBladeRootCombat || auth.BladeRootFieldAccepted != EnableBladeRootField)
+        if (auth.TumoDemoAccepted || auth.BladeActionDemoAccepted != EnableBladeActionDemo || auth.BladeRootCombatAccepted != EnableBladeRootCombat || auth.BladeRootFieldAccepted != EnableBladeRootField || auth.BladeRootEnduranceAccepted != EnableBladeRootEndurance)
             throw new InvalidDataException("mobile_blade_action_demo_capability_not_accepted");
-        _tumoDemoAccepted = auth.BladeActionDemoAccepted; _bladeRootCombatAccepted = auth.BladeRootCombatAccepted; _bladeRootFieldAccepted = auth.BladeRootFieldAccepted;
+        _tumoDemoAccepted = auth.BladeActionDemoAccepted; _bladeRootCombatAccepted = auth.BladeRootCombatAccepted; _bladeRootFieldAccepted = auth.BladeRootFieldAccepted; _bladeRootEnduranceAccepted = auth.BladeRootEnduranceAccepted;
     }
     private void ReceiveTumoDemoState(Jianxia2.Shared.Packet packet)
     {
@@ -168,14 +170,14 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateTumoDemoState(MobileTumoDemoState s)
     {
-        if (s.PolicyId != (EnableBladeRootField ? MobileBladeRootFieldContract.PolicyId : EnableBladeRootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
+        if (s.PolicyId != (EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.PolicyId : EnableBladeRootField ? MobileBladeRootFieldContract.PolicyId : EnableBladeRootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
             s.Generation <= 0 || string.IsNullOrEmpty(s.MovementSession) || s.MovementSession.Length > 128 ||
             s.MapId != EnteredMap!.InstanceGuid.MapId || s.StateSequence <= 0 || s.PositionRevision < 0 || s.PlayerRevision < 0 ||
             s.Revision < 0 || s.ServerTimeMs < 0 || s.SourceSkillId != 0 || s.DisplaySkillId != 0 || s.Level != 0 || s.ManaCost != 0 ||
             s.ActionCatalogVersion != (BladeRootMode ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) ||
             !(BladeRootMode ? MobileBladeRootCombatContract.IsCatalogShapeValid(s.Definitions) : MobileBladeActionContract.IsCatalogShapeValid(s.Definitions)) ||
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
-            s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) ||
+            s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "ready") ||

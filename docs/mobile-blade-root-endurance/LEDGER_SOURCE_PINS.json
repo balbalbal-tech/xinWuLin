@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "base_accepted": "/workspace/shared/jianxia-recovery-20261018/accepted/113-mobile-blade-root-field/MANIFEST.json",
+  "base_manifest_sha256": "66eaecbf68b9b1dbbed6af4e4bb1bf0d4c4c1ac8a7f52b0896b1e430f97f1906",
+  "pins": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "5be76040a28dd8a8add228bdd5b80872724e6414d81c77ef3e658aa58c034001",
+      "bytes": 18375,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "sha256": "87ab1f4a96f44aba16cfabfaa566170aa62d7d49ee0392c611b6d5955bd5f311",
+      "bytes": 11829,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "sha256": "04779686b535b321dc8dd2ac25497a92f3405f2f9542c84270670e0fdcd659e0",
+      "bytes": 13506,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "sha256": "244640aebd4007815891e6bd416a8e0a4682e14eb52347b2b1f012e017a57d95",
+      "bytes": 7601,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "sha256": "4b8dfa6f5085de8ee730d8ab25e47d31b3c5b9f59aa33505d313559483f43004",
+      "bytes": 2499,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "sha256": "4826f33b71de0c7468253f00c0f51901143e4d51085dd203383a77ae7eaaed02",
+      "bytes": 2975,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b",
+      "bytes": 2157,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "tests/MobileBladeRootField/BladeRootFieldReceiptChecks.cs",
+      "sha256": "45720e31ae7d86a56361630a635119390c97a87e0d5621e5b0676edb2b29a1a0",
+      "bytes": 7220,
+      "source": "accepted113 checkout; immutable base"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "source_path": "/workspace/shared/mobile-blade-root-endurance-host/overlay/shared/MobileBladeRootEnduranceProtocol.cs",
+      "sha256": "50e6776b06dc651b2cae20ed9c54fe49e3600b38845fa815ceb7a31c4fc8caf2",
+      "bytes": 1848,
+      "source": "separately owned endurance contract/definition draft, not yet joint-manifest locked"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "source_path": "/workspace/shared/mobile-blade-root-endurance-host/overlay/server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "sha256": "f386610bf020da65ea78d77a4cc3668579a9f3ef006b85318e960d4a0059e6ec",
+      "bytes": 2091,
+      "source": "separately owned endurance contract/definition draft, not yet joint-manifest locked"
+    }
+  ],
+  "meaning": "Existing self-written C# and sealed source-reader evidence only. No new GS inspection/execution or original resource payload."
+}

@@ -25,7 +25,7 @@ public static class MobileBladeRootCombatContract
     internal static bool HasWitnessValues(MobileBladeRootImpactWitness? w)=>w is not null&&
         w.CastSerial>0&&w.CastInstance>0&&w.DefinitionId is TumoDefinitionId or WubuDefinitionId&&
         w.TargetCreationGeneration>0&&w.Ordinal==1&&
-        w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
+        w.TargetHealth is null&&w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
         w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&
         (w.AttackResult!=1||w.Damage==0);
 }
@@ -47,4 +47,6 @@ public sealed record MobileBladeRootImpactWitness
     public long HpBefore{get;init;}
     public long HpAfter{get;init;}
     public long MaximumHp{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
 }

@@ -30,6 +30,9 @@ internal sealed record StoredMobileTumoCast
     // Field-v4 must store the actual admitted UID. Null remains the exact old
     // single-target document shape, never an implicit field target.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? TargetUid{get;init;}
+    // V5 freezes the complete NEW target-health policy at acceptance. Earlier
+    // modes retain their exact nullable JSON shape and reject a non-null value.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     // Present only in the isolated NEW combat world. V2 no-damage rejects it.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? RootImpact{get;init;}
     // Nullable only so a legacy v1 document can reach its explicit marker
@@ -63,13 +66,15 @@ internal static class MobileTumoDemoPolicy
     internal static bool WorldEnabled(OnlineState state)=>DemoWorldEnabled(state)||MobileBladeRootCombatPolicy.WorldEnabled(state);
     internal static int CastVersion(OnlineState state)=>MobileBladeRootCombatPolicy.WorldEnabled(state)?MobileBladeRootCombatPolicy.LedgerVersion(state):Version;
     internal static bool IsLegacyWorld(OnlineState state)=>state.MobileTumoWorld is{Version:1,Policy:MobileTumoDemoContract.RuntimeMode} marker&&marker.Sha256==LegacyHash;
-    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool rootCombat=false,bool rootField=false)
+    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool rootCombat=false,bool rootField=false,bool rootEndurance=false)
     {
+        if(rootField&&rootEndurance)throw new InvalidDataException("blade_root_target_modes_exclusive");
         if(rootField&&!rootCombat)throw new InvalidDataException("blade_root_field_executor_required");
+        if(rootEndurance&&!rootCombat)throw new InvalidDataException("blade_root_endurance_executor_required");
         if(rootCombat)
         {
             if(!enabled)throw new InvalidDataException("blade_root_executor_required");
-            MobileBladeRootCombatPolicy.Open(state,fileExisted,rootField);return;
+            MobileBladeRootCombatPolicy.Open(state,fileExisted,rootField,rootEndurance);return;
         }
         if(state.MobileBladeRootCombats is not null)throw new InvalidDataException("blade_root_fresh_separate_world_required");
         // Before v2 field validation, report the recognized old document without
@@ -102,7 +107,8 @@ internal static class MobileTumoDemoPolicy
     private static bool HashText(string? s)=>s is{Length:64}&&s.All(char.IsAsciiHexDigit);
     private static MobileBladeActionDefinition RequireDefinition(OnlineState state,MobileBladeActionDefinition? definition)
     {
-        var exact=definition is null?null:MobileBladeRootCombatPolicy.WorldEnabled(state)?
+        var exact=definition is null?null:MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
+            BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId):MobileBladeRootCombatPolicy.WorldEnabled(state)?
             BladeRootCombatDefinitions.Find(definition.DisplaySkillId):BladeActionDefinitions.Find(definition.DisplaySkillId);
         if(definition is null||exact is null||definition!=exact)
             throw new InvalidDataException("blade_action_cast_definition");
@@ -110,12 +116,17 @@ internal static class MobileTumoDemoPolicy
     }
     internal static MobileBladeActionDefinition DefinitionFor(StoredMobileTumoCast receipt)
     {
-        if(receipt is null||receipt.DefinitionId is null||(BladeActionDefinitions.Find(receipt.DefinitionId)??BladeRootCombatDefinitions.Find(receipt.DefinitionId)) is not{} definition||
-           receipt.SourceSkillId!=definition.SourceSkillId||receipt.DisplaySkillId!=definition.DisplaySkillId||
-           receipt.SkillLevel!=definition.Level||receipt.ManaCost!=definition.ManaCost||
-           receipt.ConfigurationDigest!=definition.ConfigurationDigest)
+        if(receipt is null||receipt.DefinitionId is null)
             throw new InvalidDataException("blade_action_cast_definition");
-        return definition;
+        // Root and endurance deliberately share source/display IDs, but not the
+        // complete configuration digest. Do not take the first ID-only match.
+        var matches=new[]{BladeActionDefinitions.Find(receipt.DefinitionId),BladeRootCombatDefinitions.Find(receipt.DefinitionId),
+            BladeRootEnduranceDefinitions.Find(receipt.DefinitionId)}.OfType<MobileBladeActionDefinition>().Where(definition=>
+            receipt.SourceSkillId==definition.SourceSkillId&&receipt.DisplaySkillId==definition.DisplaySkillId&&
+            receipt.SkillLevel==definition.Level&&receipt.ManaCost==definition.ManaCost&&
+            receipt.ConfigurationDigest==definition.ConfigurationDigest).ToArray();
+        if(matches.Length!=1)throw new InvalidDataException("blade_action_cast_definition");
+        return matches[0];
     }
     internal static MobileBladeActionDefinition DefinitionFor(OnlineState state,StoredMobileTumoCast receipt)=>RequireDefinition(state,DefinitionFor(receipt));
     internal static void Validate(OnlineState s)
@@ -143,6 +154,7 @@ internal static class MobileTumoDemoPolicy
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
                 _=MobileBladeRootCombatPolicy.TargetUidFor(s,v);
+                _=MobileBladeRootCombatPolicy.TargetHealthFor(s,v);
                 if(v.Sequence!=i+1||!HashText(v.OperationId)||!HashText(v.RequestHash)||v.Serial==0||v.AcceptedMs<0||
                    v.MaxMp!=100||v.MpBefore<definition.ManaCost||v.MpBefore>v.MaxMp||v.MpAfter!=v.MpBefore-definition.ManaCost||
                    v.WeaponGuid!=MobileTumoWeaponCatalog.WireGuid(id)||v.WeaponSerial!=v.WeaponGuid||v.TargetCreation<1||
@@ -160,6 +172,7 @@ internal static class MobileTumoDemoPolicy
     {
         definition=RequireDefinition(next,definition);
         MobileBladeRootCombatPolicy.RequireAcceptedTargetUid(next,targetUid);
+        var targetHealth=MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next)?MobileBladeRootEnduranceContract.TargetHealth:null;
         if(MobileBladeRootCombatPolicy.WorldEnabled(next)?!MobileBladeRootCombatPolicy.IsEpoch(targetSessionEpoch):targetSessionEpoch is not null)
             throw new InvalidOperationException("blade_root_cast_epoch_domain");
         if(!WorldEnabled(next)||!Eligible(next,id)||next.AdventurePlayers[id].CharacterGeneration!=generation||!HashText(operation)||!HashText(requestHash)||serial==0||now<0||targetCreation<1)
@@ -167,14 +180,14 @@ internal static class MobileTumoDemoPolicy
         var casts=next.MobileTumoCasts![id];
         if(casts.Version!=CastVersion(next))throw new InvalidOperationException("mobile_tumo_cast_ledger");
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
-        {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||
-            (MobileBladeRootCombatPolicy.FieldWorldEnabled(next)&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+        {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||
+            ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
         if(casts.Casts.Count>=MaximumCasts||casts.Casts.LastOrDefault() is{Status:"pending"})throw new InvalidOperationException("mobile_tumo_cast_busy_or_capacity");
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
         if(!weapon.Known||!weapon.Approved||expectedMaxMp!=100||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
         var value=new StoredMobileTumoCast{Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
-            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,
+            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
         next.MobileTumoCasts[id]=casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Casts=[..casts.Casts,value]};

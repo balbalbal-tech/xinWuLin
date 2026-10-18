@@ -32,29 +32,46 @@ internal sealed record StoredMobileBladeRootImpact
     [JsonRequired] public long TargetCreation{get;init;}
     [JsonRequired] public long TargetRevision{get;init;}
     [JsonRequired] public int MaximumHp{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     [JsonRequired] public BladeRootCombatTrace Trace{get;init;}=null!;
 }
 
 internal static class MobileBladeRootCombatPolicy
 {
-    internal const int Version=3,FieldVersion=4;
+    internal const int Version=3,FieldVersion=4,EnduranceVersion=5;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
+    internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
     internal static readonly string Hash=AdventureInitialPolicy.Digest(MobileBladeRootCombatContract.RuntimeMode+
         "|male1011-fresh-only|cast-owner-v3|real-one-blade0-3-53|portal25-8-existing|known28732|"+
         BladeRootCombatArithmetic.CanonicalRules+"|"+
         string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string FieldHash=AdventureInitialPolicy.Digest(MobileBladeRootFieldContract.RuntimeMode+
         "|cast-owner-v4|exact-target-uid-epoch-creation|hp144|"+MobileBladeRootFieldContract.DirectoryDigest+"|"+Hash);
+    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(MobileBladeRootEnduranceContract.RuntimeMode+
+        "|cast-owner-v5|exact-target-uid-epoch-creation-health-policy|NEW-single28732-test144x10-v1|base-world="+Hash+"|"+
+        string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:FieldVersion,Policy:MobileBladeRootFieldContract.RuntimeMode} marker&&marker.Sha256==FieldHash;
-    internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state);
-    internal static int LedgerVersion(OnlineState state)=>FieldWorldEnabled(state)?FieldVersion:Version;
+    internal static bool EnduranceWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
+        {Version:EnduranceVersion,Policy:MobileBladeRootEnduranceContract.RuntimeMode} marker&&marker.Sha256==EnduranceHash;
+    internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state)||EnduranceWorldEnabled(state);
+    internal static int LedgerVersion(OnlineState state)=>EnduranceWorldEnabled(state)?EnduranceVersion:FieldWorldEnabled(state)?FieldVersion:Version;
+    internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>EnduranceWorldEnabled(state)?
+        MobileBladeRootEnduranceContract.TargetHealth:MobileBladeRootEnduranceContract.StandardHealth;
+    internal static MobileBladeTargetHealthPolicy TargetHealthFor(OnlineState state,StoredMobileTumoCast cast)
+    {
+        bool endurance=EnduranceWorldEnabled(state);
+        if(endurance?cast.TargetHealth!=MobileBladeRootEnduranceContract.TargetHealth:cast.TargetHealth is not null)
+            throw new InvalidDataException("blade_root_accepted_target_health");
+        return HealthPolicy(state);
+    }
     internal static void RequireAcceptedTargetUid(OnlineState state,uint? uid)
     {
-        if(FieldWorldEnabled(state)?uid is not uint actual||!MobileBladeRootFieldContract.IsTarget(actual):uid is not null)
+        if(EnduranceWorldEnabled(state)?uid!=MobileBladeRootEnduranceContract.TargetUid:
+           FieldWorldEnabled(state)?uid is not uint actual||!MobileBladeRootFieldContract.IsTarget(actual):uid is not null)
             throw new InvalidDataException("blade_root_accepted_target_uid");
     }
     internal static uint TargetUidFor(OnlineState state,StoredMobileTumoCast cast)
@@ -64,16 +81,17 @@ internal static class MobileBladeRootCombatPolicy
     }
     internal static bool IsEpoch(string? value)=>value is{Length:32}&&value.All(char.IsAsciiHexDigit);
 
-    internal static void Open(OnlineState state,bool fileExisted,bool field=false)
+    internal static void Open(OnlineState state,bool fileExisted,bool field=false,bool endurance=false)
     {
         // Recognize old modes before inspecting their nullable new fields. No
         // account, item, receipt or marker is migrated into combat implicitly.
-        string error=field?FieldSeparateFreshError:SeparateFreshError;
+        if(field&&endurance)throw new InvalidDataException("blade_root_target_modes_exclusive");
+        string error=endurance?EnduranceSeparateFreshError:field?FieldSeparateFreshError:SeparateFreshError;
         if(MobileTumoDemoPolicy.IsLegacyWorld(state)||MobileTumoDemoPolicy.DemoWorldEnabled(state))
             throw new InvalidDataException(error);
         if(fileExisted)
         {
-            if(!(field?FieldWorldEnabled(state):SingleWorldEnabled(state))||state.MobileBladeRootCombats is null)
+            if(!(endurance?EnduranceWorldEnabled(state):field?FieldWorldEnabled(state):SingleWorldEnabled(state))||state.MobileBladeRootCombats is null)
                 throw new InvalidDataException(error);
             return;
         }
@@ -81,8 +99,9 @@ internal static class MobileBladeRootCombatPolicy
            state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||
            state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null)
             throw new InvalidDataException(error);
-        state.MobileTumoWorld=new(){Version=field?FieldVersion:Version,
-            Policy=field?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,Sha256=field?FieldHash:Hash};
+        state.MobileTumoWorld=new(){Version=endurance?EnduranceVersion:field?FieldVersion:Version,
+            Policy=endurance?MobileBladeRootEnduranceContract.RuntimeMode:field?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,
+            Sha256=endurance?EnduranceHash:field?FieldHash:Hash};
         state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];
     }
 
@@ -118,6 +137,7 @@ internal static class MobileBladeRootCombatPolicy
                 if(!IsEpoch(cast.TargetSessionEpoch))throw new InvalidDataException("blade_root_accepted_epoch");
                 var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
                 uint targetUid=TargetUidFor(state,cast);
+                var health=TargetHealthFor(state,cast);
                 if(cast.Status!="pending")ended++;
                 if(cast.RootImpact is not{} impact)
                 {
@@ -128,14 +148,14 @@ internal static class MobileBladeRootCombatPolicy
                    (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
                    impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
                    impact.MapId!=8||impact.TargetUid!=targetUid||
-                   impact.TargetCreation!=cast.TargetCreation||impact.TargetCreation<1||impact.TargetRevision<1||impact.MaximumHp!=144||
+                   impact.TargetCreation!=cast.TargetCreation||impact.TargetCreation<1||impact.TargetRevision<1||impact.MaximumHp!=health.MaxHp||impact.TargetHealth!=cast.TargetHealth||
                    trace.SourceSkillId!=definition.SourceSkillId||trace.DisplaySkillId!=definition.DisplaySkillId||trace.SkillLevel!=definition.Level||
-                   trace.ActualPlayerLevel!=1||trace.ActualPlayerRoute!=0||trace.SeedBefore!=seed||trace.HpBefore is <1 or >144)
+                   trace.ActualPlayerLevel!=1||trace.ActualPlayerRoute!=0||trace.SeedBefore!=seed||trace.HpBefore<1||trace.HpBefore>health.MaxHp)
                     throw new InvalidDataException("blade_root_impact_identity");
                 // Complete deterministic replay verifies every derived scalar,
                 // draw and HP result; it never mutates a runtime NPC.
                 var exact=BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
-                    trace.ActualPlayerLevel,trace.ActualPlayerRoute,trace.HpBefore,seed);
+                    trace.ActualPlayerLevel,trace.ActualPlayerRoute,trace.HpBefore,seed,health);
                 if(trace!=exact)throw new InvalidDataException("blade_root_impact_arithmetic");
                 seed=exact.SeedAfter;draws=checked(draws+exact.DrawCount);impacts++;
             }
@@ -152,9 +172,10 @@ internal static class MobileBladeRootCombatPolicy
     {
         RequireAcceptedTargetUid(next,targetUid);
         int version=LedgerVersion(next);
+        var health=HealthPolicy(next);
         if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
            next.AdventurePlayers[id].CharacterGeneration!=generation||!IsEpoch(sessionEpoch)||targetCreation<1||targetRevision<1||
-           hpBefore is <1 or >144||next.MobileBladeRootCombats?.GetValueOrDefault(id) is not{} owner||
+           hpBefore<1||hpBefore>health.MaxHp||next.MobileBladeRootCombats?.GetValueOrDefault(id) is not{} owner||
            owner.Version!=version||owner.Character!=id||owner.Generation!=generation||
            next.MobileTumoCasts?.GetValueOrDefault(id) is not{} casts||casts.Version!=version)
             throw new InvalidOperationException("blade_root_impact_owner");
@@ -162,11 +183,12 @@ internal static class MobileBladeRootCombatPolicy
         if(cast.Sequence!=sequence||cast.Status!="pending"||cast.RootImpact is not null||now<cast.AcceptedMs||
            cast.TargetCreation!=targetCreation||cast.TargetSessionEpoch!=sessionEpoch||cast.TargetUid!=targetUid)
             throw new InvalidOperationException("blade_root_impact_stale_or_duplicate");
+        _=TargetHealthFor(next,cast);
         var definition=MobileTumoDemoPolicy.DefinitionFor(next,cast);
         var trace=BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
-            next.Gameplay.Actors[id].Level,next.AdventurePlayers[id].Route,hpBefore,owner.ProbabilitySeed);
+            next.Gameplay.Actors[id].Level,next.AdventurePlayers[id].Route,hpBefore,owner.ProbabilitySeed,health);
         var impact=new StoredMobileBladeRootImpact{ResolvedMs=now,Frame=frame,TargetSessionEpoch=sessionEpoch,MapId=8,
-            TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,TargetRevision=targetRevision,MaximumHp=144,Trace=trace};
+            TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
         next.MobileTumoCasts![id]=casts with{Revision=checked(casts.Revision+1),
             Casts=[..casts.Casts.Take(casts.Casts.Count-1),cast with{RootImpact=impact}]};
         next.MobileBladeRootCombats![id]=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,

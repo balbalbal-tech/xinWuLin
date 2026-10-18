@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using GsFoundation.PlayerBaseAttributes;
 using Jianxia2.BusinessHost.Training;
+using Jianxia2.Shared;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -81,9 +82,16 @@ internal static class BladeRootCombatArithmetic
     }
 
     internal static BladeRootCombatTrace Resolve(int sourceSkillId,int displaySkillId,int level,
-        int actualPlayerLevel,int actualPlayerRoute,int currentHp,uint seed)
+        int actualPlayerLevel,int actualPlayerRoute,int currentHp,uint seed)=>
+        Resolve(sourceSkillId,displaySkillId,level,actualPlayerLevel,actualPlayerRoute,currentHp,seed,
+            MobileBladeRootEnduranceContract.StandardHealth);
+
+    // Only the two named test policies are admitted. This changes the finite
+    // HP domain/clamp, not raw factor, defense, RNG draws or original formulas.
+    internal static BladeRootCombatTrace Resolve(int sourceSkillId,int displaySkillId,int level,
+        int actualPlayerLevel,int actualPlayerRoute,int currentHp,uint seed,MobileBladeTargetHealthPolicy health)
     {
-        if(level!=1||currentHp is <1 or >144||!Factors.Value.TryGetValue(sourceSkillId,out var factor)||factor.DisplaySkillId!=displaySkillId)
+        if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||level!=1||currentHp<1||currentHp>health.MaxHp||!Factors.Value.TryGetValue(sourceSkillId,out var factor)||factor.DisplaySkillId!=displaySkillId)
             throw new NotSupportedException("blade_root_known_finite_domain");
         var stats=ProjectTestAttributes(actualPlayerLevel,actualPlayerRoute);
         KnownBladeFactorInt K(int value)=>KnownBladeFactorInt.FromKnown(value);

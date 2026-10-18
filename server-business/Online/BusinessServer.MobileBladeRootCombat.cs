@@ -27,6 +27,9 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("blade_root_impact_admission");
         var entry=cast.Target;var snap=entry.Creature.Capture();
         var proof=entry.Creature.PrepareCombatHealth(cast.TargetCreation,snap.Revision);
+        if(proof.TargetHealth!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||
+            root.TargetHealth!=(MobileBladeRootEnduranceEnabled?proof.TargetHealth:null))
+            throw new InvalidOperationException("blade_root_impact_health_policy");
         var weaponOwner=_store.State.MobileTumoWeapons![scope.Character];
         void Validate()
         {
@@ -45,7 +48,7 @@ public sealed partial class BusinessServer
         uint frame=checked((uint)entry.Creature.InspectRuntime().LastFrame);
         var result=CommitTumo(peer,next=>MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,
             checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
-            PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),MobileBladeRootFieldEnabled?entry.Subject.SourceNpcId:null),Validate);
+            PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null),Validate);
         try
         {
             long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);
@@ -54,8 +57,8 @@ public sealed partial class BusinessServer
         catch{EnterMobileGlobalRecovery();throw;}
         var witness=new MobileBladeRootImpactWitness{CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,
             DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=1,
-            AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=144};
-        if(!(MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
+            AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth};
+        if(!(MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
         // Single writer: the one-shot witness precedes exactly one native176.
         // Later queries return ordinary state, never another witness or damage.
         PublishMobileTumoState(peer,impactWitness:witness);

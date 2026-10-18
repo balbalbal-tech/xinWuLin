@@ -8,7 +8,7 @@ public sealed partial class MobileBootstrapClient
     public bool EnableBladeRootField { get; }
     private bool _bladeRootFieldAccepted;
     private bool BladeRootFieldAdmitted => EnableBladeRootField && _bladeRootFieldAccepted;
-    private bool BladeRootMode => EnableBladeRootCombat || EnableBladeRootField;
+    private bool BladeRootMode => EnableBladeRootCombat || EnableBladeRootField || EnableBladeRootEndurance;
     private bool CanUseBladeRootPresentation => BladeRootMode && CanUseBladePresentation;
     public bool CanUseBladeRootField => BladeRootFieldAdmitted && CanUseBladePresentation;
     public MobileTumoDemoState? BladeRootFieldState => EnableBladeRootField ? _tumoState : null;
@@ -34,7 +34,8 @@ public sealed partial class MobileBootstrapClient
         !target.Snapshot().Body.Unit.IsDead && scope.Project(target).Asset == OrdinaryAssetContract.Creature1183;
     private long TumoTargetGeneration(New_OrdinaryObject target) => EnableBladeRootField
         ? _bladeFieldTargets[target.Guid.Uid].Generation : _tumoState!.TargetCreationGeneration;
-    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableBladeRootField
+    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableBladeRootEndurance
+        ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : EnableBladeRootField
         ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness);
     private bool TumoTargetStateShapeValid(MobileTumoDemoState state) => TumoTargetStateShapeValid(state, EnableBladeRootField);
     private static bool TumoTargetStateShapeValid(MobileTumoDemoState state, bool field) => field

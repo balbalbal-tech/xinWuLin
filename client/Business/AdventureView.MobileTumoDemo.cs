@@ -34,7 +34,7 @@ internal partial class AdventureView
     {
         if (!ReferenceEquals(_tumoVisualOwner, owner))
         { ClearMobileTumoDemoVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
-        if (!(owner.CanUseBladeActionDemo || owner.CanUseBladeRootCombat || owner.CanUseBladeRootField) || !HeroReady || _player is null || _player.Dead || _held is null ||
+        if (!(owner.CanUseBladeActionDemo || owner.CanUseBladeRootCombat || owner.CanUseBladeRootField || owner.CanUseBladeRootEndurance) || !HeroReady || _player is null || _player.Dead || _held is null ||
             _mobileBinding is not { } binding || !MobileCurrent(binding) || binding.ScopeEpoch != owner.ScopeEpoch ||
             owner.Presentation.Hero is not { } hero || hero.Guid != binding.HeroGuid || owner.OrdinaryScope is not { } scope ||
             ordinaryObjects is null || !ReferenceEquals(ordinaryObjects.Scope, scope))
@@ -46,7 +46,7 @@ internal partial class AdventureView
             _tumoVisualLastEvent = receipt.Sequence; // A missing actor/asset cannot replay this receipt later.
             if (receipt.ScopeEpoch != binding.ScopeEpoch || receipt.CasterGuid != hero.Guid ||
                 !ReferenceEquals(receipt.CasterCreation, hero) || receipt.CastSerial == 0 || receipt.CastInstance == 0) continue;
-            if (receipt.RootCombat != (owner.CanUseBladeRootCombat || owner.CanUseBladeRootField)) continue;
+            if (receipt.RootCombat != (owner.CanUseBladeRootCombat || owner.CanUseBladeRootField || owner.CanUseBladeRootEndurance)) continue;
             if (receipt.Kind == MobileTumoDemoEventKind.Hurt)
             { ObserveMobileBladeRootHurt(owner, binding, receipt); continue; }
             var identity = new TumoDemoVisualIdentity(scope, hero, receipt.TargetCreation, receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);

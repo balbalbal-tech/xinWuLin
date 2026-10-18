@@ -12,11 +12,12 @@ internal sealed partial class New_CanonicalCreatureState
         internal readonly object Root;
         internal bool Consumed;
         internal CombatHealthLease(New_CanonicalCreatureState owner,object root,Snapshot snapshot)
-        {Owner=owner;Root=root;CreationIdentity=snapshot.CreationIdentity;Revision=snapshot.Revision;Hp=snapshot.ResourceState.Hp;Guid=snapshot.Guid;Instance=snapshot.Instance;}
+        {Owner=owner;Root=root;CreationIdentity=snapshot.CreationIdentity;Revision=snapshot.Revision;Hp=snapshot.ResourceState.Hp;Guid=snapshot.Guid;Instance=snapshot.Instance;TargetHealth=owner.CombatTargetHealth??throw new InvalidOperationException("combat_target_health_policy_missing");}
         internal object CreationIdentity {get;}
         internal long Revision {get;}
         internal long Hp {get;}
-        internal long MaxHp=>144;
+        internal Jianxia2.Shared.MobileBladeTargetHealthPolicy TargetHealth {get;}
+        internal long MaxHp=>TargetHealth.MaxHp;
         internal ObjGuid Guid {get;}
         internal InstGuid Instance {get;}
     }
@@ -26,7 +27,7 @@ internal sealed partial class New_CanonicalCreatureState
     {
         var current=Capture();
         if(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true,true)||configuration.PrototypeId!=1183||instance!=InstGuid.Create(1,8,1)||
-            !live||current.IsDead||current.ResourceState.Hp<=0||current.ResourceState.MaxHp!=144||
+            !live||current.IsDead||current.ResourceState.Hp<=0||(CombatTargetHealth is null||current.ResourceState.MaxHp!=CombatTargetHealth.MaxHp)||
             !ReferenceEquals(expectedCreation,creation)||expectedRevision!=revision)
             throw new InvalidOperationException("combat_target_health_admission");
         // A new prepare supersedes the previous uncommitted capability.
@@ -39,7 +40,7 @@ internal sealed partial class New_CanonicalCreatureState
         var current=Capture();
         if(!ReferenceEquals(proof,combatHealthLease)||!ReferenceEquals(proof.Owner,this)||proof.Consumed||!live||current.IsDead||
             !ReferenceEquals(proof.CreationIdentity,creation)||proof.Revision!=revision||proof.Hp!=current.ResourceState.Hp||
-            current.ResourceState.MaxHp!=144||proof.Hp<=0||proof.Guid!=Guid||proof.Instance!=instance||
+            (CombatTargetHealth is null||current.ResourceState.MaxHp!=CombatTargetHealth.MaxHp)||proof.TargetHealth!=CombatTargetHealth||proof.Hp<=0||proof.Guid!=Guid||proof.Instance!=instance||
             !ReferenceEquals(proof.Root,runtime.InspectProjectedState().RootLifetime))
             throw new InvalidOperationException("combat_target_health_stale");
     }
@@ -50,7 +51,7 @@ internal sealed partial class New_CanonicalCreatureState
         long nextHp=proof.Hp-Math.Min(proof.Hp,resolvedDamage);
         // The caller supplies the server's actual resolved source outcome. Hit
         // direction0 remains an explicit NEW bounded rule, not a GS hit writer.
-        if(nextHp!=proof.Hp)SetHealth(proof.CreationIdentity,proof.Revision,nextHp,144);
+        if(nextHp!=proof.Hp)SetHealth(proof.CreationIdentity,proof.Revision,nextHp,proof.MaxHp);
         proof.Consumed=true;combatHealthLease=null;
         return nextHp;
     }
