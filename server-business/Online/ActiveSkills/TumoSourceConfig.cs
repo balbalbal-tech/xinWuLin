@@ -31,8 +31,30 @@ internal static class TumoSourceConfig
             _ => throw new NotSupportedException("tumo_configuration_skill_domain")
         };
         if (level != 1) throw new NotSupportedException("tumo_configuration_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, source.Length, source.Hash);
+    }
+
+    // A separate bounded source-only entry preserves Read's original three-ID
+    // contract. The legacy record names are shared transport containers, not a
+    // claim that Wubu2360/2364 are Tumo2359/2363/2362 or current mobile skills.
+    internal static TumoSourceConfiguration ReadWubu(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        var source = skillId switch
+        {
+            2360 => (Length: 1352, Hash: "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"),
+            2364 => (Length: 1140, Hash: "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252"),
+            _ => throw new NotSupportedException("wubu_configuration_skill_domain")
+        };
+        if (level != 1) throw new NotSupportedException("wubu_configuration_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, source.Length, source.Hash);
+    }
+
+    private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
+    {
         byte[] functions = RequireOriginal(originalFunctions, 7016, FunctionsHash);
-        byte[] script = RequireOriginal(originalScript, source.Length, source.Hash);
+        byte[] script = RequireOriginal(originalScript, length, hash);
         using var reader = new PrivateReader(functions, script);
         var records = new List<TumoSourceRecord>();
         for (int category = 0; category < Categories.Length; category++)

@@ -1,0 +1,52 @@
+{
+  "scope": "original GS source configuration only",
+  "base": "/workspace/shared/jianxia-resume-20261017/integration/mobile-skill-slider",
+  "dependsOnAcceptedBatch101": "df684f85e46201c4dfa41440e06197d256e675fdd54f740e89380bc99b2b0461",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scripts": [
+    {
+      "skill": 2360,
+      "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+      "originalPath": "script/skill/少林俗家/无怖刀法.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "gitBlobOid": "e32401513a761483b3c1597eefb6a5887a9a4917",
+      "encoding": "GB18030",
+      "archive": "recovery/script.zip",
+      "archiveMember": "script/skill/少林俗家/无怖刀法.lua"
+    },
+    {
+      "skill": 2364,
+      "path": "server-business/Online/CombatSkills/Resources/wubu/2364.lua",
+      "originalPath": "script/skill/少林俗家/无怖刀法(招).lua",
+      "bytes": 1140,
+      "sha256": "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252",
+      "gitBlobOid": "3b2b0857339b27838661bd1a36db20976029d9bf",
+      "encoding": "GB18030",
+      "archive": "recovery/script.zip",
+      "archiveMember": "script/skill/少林俗家/无怖刀法(招).lua"
+    }
+  ],
+  "scriptArchiveSha256": "444a659bf7eb053838d3a2e054ed9e23557299fa62a90371592a36e9b6352c79",
+  "helper": {
+    "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "mobileDifference": {
+    "displayId": 11027,
+    "rootAtoE": 2227,
+    "childAtoE": 2783,
+    "scriptSha256": "cd14cd96c23195d9956b23556336ef2ad3cd64cd5c584a0a751e3f5b29d3e9bb",
+    "costFromScript": 1,
+    "staticCostField": 0,
+    "staticCooldownMs": 10000
+  },
+  "gsStaticCooldown": {
+    "attribute": "skill_cast_interval",
+    "value": 72,
+    "unitConversion": "unsupported/not performed"
+  },
+  "sourceQuery": "GetSkillLevelData(category,index,1), six categories, explicit -1 terminal",
+  "adapter": "existing bounded private Lua5.5 read-only host transport, no gameplay callbacks"
+}
