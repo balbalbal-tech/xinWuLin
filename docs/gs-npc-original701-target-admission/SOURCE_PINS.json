@@ -1,0 +1,134 @@
+{
+  "status": "First focused build0/0 and8 actual-owner checks passed; actual6a0776 prefix reaches6a0a55 without callee success",
+  "original_elf": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "required_cooldown12_final_manifest_sha256": "838f30d166432e4fd59ac8827cc6d2a181880ca147202aecfdde38e811f0bcff",
+  "required_cooldown12_local_manifest_sha256": "27319b57ac977def1dc2680c95c3d7e284d92e1194abc4cab2488b1d7c04a605",
+  "spans": [
+    {
+      "name": "actual caller reference arguments",
+      "start": "0x5b920b",
+      "end_exclusive": "0x5b925e",
+      "sha256": "a1d244ec700f8a283a110c6cc2104440f1b6df7b9b3adfe88c6dd2a0563aa9ab"
+    },
+    {
+      "name": "callee target prefix",
+      "start": "0x6a0776",
+      "end_exclusive": "0x6a0a55",
+      "sha256": "8a101885c8a5e30c71216f51843acb77d5139ef8343901d73100b74b01013283"
+    },
+    {
+      "name": "original target status",
+      "start": "0x5d0c1a",
+      "end_exclusive": "0x5d0d24",
+      "sha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939"
+    },
+    {
+      "name": "action equality getter",
+      "start": "0x4d4906",
+      "end_exclusive": "0x4d492a",
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "name": "action5 or6 short circuit",
+      "start": "0x4d492a",
+      "end_exclusive": "0x4d4971",
+      "sha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250"
+    },
+    {
+      "name": "indexed attribute getter",
+      "start": "0x4d483a",
+      "end_exclusive": "0x4d4854",
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4"
+    },
+    {
+      "name": "same manager MaxExpand",
+      "start": "0x5d71b8",
+      "end_exclusive": "0x5d724f",
+      "sha256": "bcc1397a8f9f1af5346044bd7bbcbf7c7eb3a234cf8e5013a253419d9e6e86e1"
+    },
+    {
+      "name": "attribute reset zero store",
+      "start": "0x6070a2",
+      "end_exclusive": "0x6070c6",
+      "sha256": "1e7f9f87a930946a66dbe5e6e1aa5db9d5e83101367b801f8d9a075ac4357dc1"
+    }
+  ],
+  "source_sites": {
+    "source_pool": "6a07bc calls4bb42e; null6a07d2 return0",
+    "level": "6a07dc positive;6a07ec reads KSkill+8;6a0800 calls5d71b8(true);6a081d returns0 if invalid",
+    "C_reference": "5b9212 &root12F8;5b9220 &root12F4;6a082e dereference first;6a0849 second",
+    "UID": "6a0854 region7C then6a085e world74;6a0871 calls64140a;6a089a invalid-index return0;6a08bd pool relookup;6a08d5 null return0",
+    "protection": "6a08e9 calls5d0c1a;5d0c2a E8;5d0c43 pool;nonnull5d0c5a UID and5d0c63 EC;matching5d0c84 recursion unsupported",
+    "action_correction": "4d4915 reads140;4d4942 compares5 then4d4957 compares6;NOT kind15C",
+    "attributes": "5d0cc3 C1;mask0x2\u21925d0cd5 status1;C000==4000\u21925d0ceb status1;5d0d04 C2;mask0x1\u21925d0d16 status1 else5d0d1d status0",
+    "attribute_producer": "606ee2 actual same Attribute reset\u21926070b3 memset[0,7CC); root plan store1C0/1996; unpublished initialization validates each actual byte against same reset instance",
+    "boundary": "statusfalse6a08f5\u21926a0a51\u21926a0a55;statustrue6a090f unknown5d0f6c;no successful6a0776 return"
+  },
+  "new_adaptations": [
+    "Typed current-C references bound to the actual held root and gate",
+    "Existing finite owned NPC pool exclusive capacity supplies bounded global-limit role; no full original allocator/global object claim",
+    "Read-only DiagnosticOnly re-evaluation after actual target retirement; no suspended-handler resume"
+  ],
+  "unsupported": [
+    "matching nonnull owner recursion",
+    "status1 permission function5d0f6c",
+    "missile/coordinate targeting",
+    "cross-region/world and nonempty kind4",
+    "alternate-skill suffix6a0a55",
+    "skill allow/deny containers, resource/action/damage gates and final callee success"
+  ],
+  "prior_document_check": "Existing gs-native-existing-target/SCOPE.md already correctly identifies action140; cooldown12 does not contain the erroneous planning description.",
+  "validation": {
+    "tracked_input_count": 462,
+    "input_kinds": {
+      "resource_or_build_input": 11,
+      "project": 73,
+      "source": 376,
+      "documentation": 2
+    },
+    "initial_staged_manifest_sha256": "6e3b89454c8c358e139aece9ea699bb639971db93c1ee5486d2abefeb5df62e5",
+    "pre_build_inputs_sha256": "2d421204ccbe65b6e1121540fe6b61f8c826f9df719e6f3ea196a7f505070e59",
+    "preceding_shared_updates": [],
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:22.74",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 19771,
+        "sha256": "d18dbee50dcbe6f1b57550a1bee7a882061b13d9ac60705bce6d717d414d3083"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 1098,
+        "sha256": "0a53dad620cf82707f181ad335abcb305fe0e0f93fca963e0511fa7ec96cf0f5"
+      }
+    ]
+  }
+}
