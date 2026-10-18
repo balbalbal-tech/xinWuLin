@@ -27,6 +27,8 @@ internal static class CombatTestItemIconCatalog
         new(0,101,2219,"伏魔金刚之战意装",3,"f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",32686,"UI_Item_4:man1_tro_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1934,488,112,118,7,2,1,0),
         new(0,103,2219,"伏魔金刚之战意头盔",4,"d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",32576,"UI_Item_4:man1_cap_017a0","res://assets/ui/source/UI_Item_4_cf87ba3a63.png",1686,720,118,114,1,2,1,4),
         new(0,4,108,"竹木弓",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30619,"UI_Item:wea_gon_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1494,980,88,94,14,14,18,12),
+        new(0,11,1,"黑铁爪",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30663,"UI_Item_1:wea_zhua_001a0","res://assets/ui/source/UI_Item_1_48766e6738.png",309,1619,80,86,18,19,22,15),
+        new(0,14,10016,"新手匕首",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30672,"UI_Item:wea_dagger_01aa0","res://assets/ui/source/UI_Item_d6c2b728b1.png",124,124,120,118,0,0,0,2),
         new(0,0,3,"飞鱼手",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10005,"UI_Item:wea_han_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1931,2,90,94,17,17,13,9),
         new(0,1,42,"柳叶刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10007,"UI_Item:wea_dar_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",2,856,120,120,0,0,0,0),
         new(0,7,1,"柳叶双刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10002,"UI_Item:wea_ddao_001a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",2,612,120,120,0,0,0,0),
@@ -39,7 +41,7 @@ internal static class CombatTestItemIconCatalog
     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
     {
-        int iconId=itemTypeId switch{1001=>10001,1002=>10002,1005=>10005,1007=>10007,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
+        int iconId=itemTypeId switch{1001=>10001,1002=>10002,1005=>10005,1007=>10007,1013=>30663,1015=>30672,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
         return Items.SingleOrDefault(x=>x.IconId==iconId);
     }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)

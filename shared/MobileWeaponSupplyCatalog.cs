@@ -7,7 +7,7 @@ public readonly record struct MobileWeaponWireIdentity(uint Guid,uint Serial);
 public static class MobileWeaponSupplyCatalog
 {
     // Wire catalog revision changes only with an explicitly negotiated row set.
-    public const int Version=5, StorageVersion=1, MaximumOrdinal=15;
+    public const int Version=6, StorageVersion=1, MaximumOrdinal=15;
     public const uint CharacterLimitExclusive=0x01000000u;
     public const string Policy="new-mobile-bounded-weapon-supply-v1";
     public const string SourceSha256="6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
@@ -17,7 +17,9 @@ public static class MobileWeaponSupplyCatalog
     public static readonly MobileWeaponSupplyEntry WillowDualBlade=new(4,1002,"柳叶双刀",0,7,1);
     public static readonly MobileWeaponSupplyEntry FlyingFishHand=new(5,1005,"飞鱼手",0,0,3);
     public static readonly MobileWeaponSupplyEntry WillowDart=new(6,1007,"柳叶刀",0,1,42);
-    public static IReadOnlyList<MobileWeaponSupplyEntry> Entries{get;}=Array.AsReadOnly(new[]{BambooBow,WaterFireStick,JudgePen,WillowDualBlade,FlyingFishHand,WillowDart});
+    public static readonly MobileWeaponSupplyEntry BlackIronClaw=new(7,1013,"黑铁爪",0,11,1);
+    public static readonly MobileWeaponSupplyEntry NoviceDagger=new(8,1015,"新手匕首",0,14,10016);
+    public static IReadOnlyList<MobileWeaponSupplyEntry> Entries{get;}=Array.AsReadOnly(new[]{BambooBow,WaterFireStick,JudgePen,WillowDualBlade,FlyingFishHand,WillowDart,BlackIronClaw,NoviceDagger});
     public static MobileWeaponSupplyEntry? FindOrdinal(int ordinal)=>Entries.SingleOrDefault(x=>x.Ordinal==ordinal);
     public static MobileWeaponSupplyEntry? FindType(uint type)=>Entries.SingleOrDefault(x=>x.Type==type);
     public static uint WireGuid(uint character,int ordinal)

@@ -49,7 +49,7 @@ string Resources(){var r=host.Store.State.MobileMetricRecords[character].Resourc
 
 try
 {
- Check(MobileWeaponSupplyCatalog.Version==5&&MobileWeaponSupplyCatalog.StorageVersion==1&&MobileWeaponSupplyCatalog.Entries.Count==6,"wire5 storage1 six persistent ordinals");
+ Check(MobileWeaponSupplyCatalog.Version==6&&MobileWeaponSupplyCatalog.StorageVersion==1&&MobileWeaponSupplyCatalog.Entries.Count==8,"wire6 storage1 six persistent ordinals");
  Check(Enumerable.Range(1,6).All(o=>MobileWeaponSupplyCatalog.WireGuid(1,o)==(0x70000001u|((uint)o<<24))),"old partitions retained and ordinal5/6 unique");
  foreach(var (entry,appearance,third,physical,magic,icon,key,x,y,w,h,left,top,right,bottom) in new[]{
   (MobileWeaponSupplyCatalog.FlyingFishHand,CombatTestEquipmentAppearance.FlyingFishHand,1,(20,40),(17,33),10005,"UI_Item:wea_han_003a0",1931,2,90,94,17,17,13,9),
@@ -64,7 +64,7 @@ try
   var template=MobileWeaponInstancePolicy.Resolve(entry.Type);
   Check(template.Ordinal==entry.Ordinal&&template.Genre==entry.Genre&&template.Detail==entry.Detail&&template.Particular==entry.Particular&&template.Fields.MaximumDurability==70&&template.Fields.PhysicalPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(physical.Item1,physical.Item2))&&template.Fields.MagicPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(magic.Item1,magic.Item2)),"exact source durability and damage fields "+entry.Type);
  }
- Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart}),"same one-click coordinator extends by two source rows");
+ Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart,MobileTestSupplyKind.BlackIronClaw,MobileTestSupplyKind.NoviceDagger}),"same one-click coordinator extends by two source rows");
  host.StartAsync().GetAwaiter().GetResult();
  using(var old=new GameConnection())
  {
@@ -74,7 +74,7 @@ try
   Check(refusal is {Success:false,Error:"mobile_weapon_supply_version"},"wire4 explicitly refused before unsupported item");
  }
  Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"current TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==5,"actual wire5 instance auth");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==6,"actual wire6 instance auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="无手持模型补给测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh NEW practice role");character=created.CharacterId;
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"select");Enter();
@@ -84,8 +84,8 @@ try
  Check(hand.Ordinal==5&&hand.Guid==MobileWeaponSupplyCatalog.WireGuid(character,5)&&instance.Type==1005&&instance.Grant==hand.Grant&&instance.MaximumDurability==70&&MobileWeaponSupplyPolicy.Find(host.Store.State,character) is {Version:1,Items.Count:1},"first no-model hand uses stable identity same storage1 and authoritative instance");
  string handBefore=JsonSerializer.Serialize(instance,BusinessStore.Json);
  Check(client.TryBeginTestSupply(),"existing weapon coordinator begins");Until(()=>{client.AdvanceTestSupply();return client.TestSupply.Status!=MobileTestPreparationStatus.Running;},"current seven weapons");
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==7&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("飞鱼手已领，跳过")),"old services plus second no-model row complete and hand skips true prior grant: "+client.TestSupply.Error);
- Check(client.EquipmentState!.Items.Count==13&&new uint[]{1006,1008,1009,1011,1002,1005,1007}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"thirteen actual equipment items and original medicine reserved cells");
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==9&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("飞鱼手已领，跳过")),"old services plus second no-model row complete and hand skips true prior grant: "+client.TestSupply.Error);
+ Check(client.EquipmentState!.Items.Count==15&&new uint[]{1006,1008,1009,1011,1002,1005,1007,1013,1015}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"fifteen actual equipment items and original medicine reserved cells");
  MobileWeaponSupplyPolicy.ValidateWireIdentifiers(host.Store.State);MobileWeaponInstancePolicy.Validate(host.Store.State);Check(true,"whole real identity set and all seven rebuilt instances valid");
  Check(JsonSerializer.Serialize(host.Store.State.MobileWeaponInstances![hand.Guid],BusinessStore.Json)==handBefore&&JsonSerializer.Serialize(host.Store.State.MobileEquipmentPreviews[character].Items)==oldSix&&Resources()==resources,"old six resources and first hand seed inputs unchanged");
  string granted=Ledger();int creates=client.ObservedOpcodes.Count(x=>x==102);

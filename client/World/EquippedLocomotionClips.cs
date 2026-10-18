@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade, ClawDagger }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips, _clawDaggerClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -23,6 +23,7 @@ internal static class EquippedLocomotionClips
         if (player.HasAnimation(alias)) return alias;
         var clips = sourceClip switch
         {
+            "z_stand2_m1" or "z_walk_m1" or "renxia_stand2_m1" or "renxia_walk_m1" => _clawDaggerClips ??= Load(Bundle.ClawDagger),
             "s_stand2_m1" or "s_move_m1" or "s_walk_m1" => _dualBladeClips ??= Load(Bundle.DualBlade),
             "b_stand2_m1" or "b_walk_m1" => _penClips ??= Load(Bundle.Pen),
             "gun_stand2_m1" or "gun_move_m1" or "gun_walk_m1" => _stickClips ??= Load(Bundle.Stick),
@@ -95,6 +96,7 @@ internal static class EquippedLocomotionClips
             Bundle.Stick => "stick-clips.json.gz",
             Bundle.Pen => "pen-clips.json.gz",
             Bundle.DualBlade => "dual-blade-clips.json.gz",
+            Bundle.ClawDagger => "claw-dagger-clips.json.gz",
             Bundle.UnarmedWalk => "player-walk-clip.json.gz",
             Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
             _ => "equipped-clips.json.gz"
@@ -116,6 +118,7 @@ internal static class EquippedLocomotionClips
             Bundle.Bow => new[] { "g_stand2_m1", "g_move_m1", "g_walk_m1" },
             Bundle.Stick => new[] { "gun_stand2_m1", "gun_move_m1", "gun_walk_m1" },
             Bundle.Pen => new[] { "b_stand2_m1", "b_walk_m1" },
+            Bundle.ClawDagger => new[] { "z_stand2_m1", "z_walk_m1", "renxia_stand2_m1", "renxia_walk_m1" },
             Bundle.DualBlade => new[] { "s_stand2_m1", "s_move_m1", "s_walk_m1" },
             Bundle.UnarmedWalk => new[] { "z_move_m1" },
             Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
@@ -137,7 +140,7 @@ internal static class EquippedLocomotionClips
                     throw new InvalidDataException("clip_track_shape");
                 return new Track(path, kind, Enumerable.Range(0, dimensions).Select(c => new UnitySourceCurve(keys.Select(k => new UnitySourceCurve.Key(k[0].GetDouble(), k[1][c].GetDouble(), k[2][c].GetDouble(), k[3][c].GetDouble())), maximumKeyTime: duration + .00001)).ToArray());
             }).ToArray();
-            int expected = name is "gun_stand2_m1" or "gun_move_m1" ? 129 : name is "d_walk_m1" or "c_walk_m1" ? 126 : 123;
+            int expected = name is "gun_stand2_m1" or "gun_move_m1" or "renxia_stand2_m1" ? 129 : name is "d_walk_m1" or "c_walk_m1" or "z_walk_m1" ? 126 : 123;
             if (tracks.Length != expected || tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != expected)
                 throw new InvalidDataException("clip_track_coverage");
             result.Add(name, new Clip(name, duration, rate, tracks));

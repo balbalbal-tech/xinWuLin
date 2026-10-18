@@ -29,6 +29,8 @@ internal static class OrdinaryPlayerEquipmentAppearance
             {
                 weapon = entry.Item.TypeId switch
                 {
+                    1013 => CombatTestEquipmentAppearance.BlackIronClaw,
+                    1015 => CombatTestEquipmentAppearance.NoviceDagger,
                     1005 => CombatTestEquipmentAppearance.FlyingFishHand,
                     1007 => CombatTestEquipmentAppearance.WillowDart,
                     1001 => CombatTestEquipmentAppearance.Blade,

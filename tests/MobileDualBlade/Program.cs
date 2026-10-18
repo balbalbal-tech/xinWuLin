@@ -50,7 +50,7 @@ string Resources(){var r=host.Store.State.MobileMetricRecords[character].Resourc
 try
 {
  var entry=MobileWeaponSupplyCatalog.WillowDualBlade;var appearance=CombatTestEquipmentAppearance.WillowDualBlade;
- Check(MobileWeaponSupplyCatalog.Version==5&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:4,Type:1002,Genre:0,Detail:7,Particular:1,Name:"柳叶双刀"}&&MobileWeaponSupplyCatalog.Entries.Count==6,"wire5 storage1 exact ordinal4 source tuple");
+ Check(MobileWeaponSupplyCatalog.Version==6&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:4,Type:1002,Genre:0,Detail:7,Particular:1,Name:"柳叶双刀"}&&MobileWeaponSupplyCatalog.Entries.Count==8,"wire6 storage1 exact ordinal4 source tuple");
  Check(MobileWeaponSupplyCatalog.WireGuid(1,1)==0x71000001&&MobileWeaponSupplyCatalog.WireGuid(1,2)==0x72000001&&MobileWeaponSupplyCatalog.WireGuid(1,3)==0x73000001&&MobileWeaponSupplyCatalog.WireGuid(1,4)==0x74000001,"published bow stick identities and new dual partition");
  Check(appearance is {UnityItem:1002,Model:3011,HandType:3,Resource:"wea_knife2_3"}&&appearance.SourceSockets.SequenceEqual(new[]{"$youshou","$zuoshou"})&&CombatTestEquipmentAppearance.Registered(appearance),"exact original same-model two-socket route");
  Check(OrdinaryPlayerEquipmentAppearance.Select([new(){Slot=10,Item=new(){TypeId=1002,Count=1}}],true).Weapon==appearance&&OrdinaryPlayerEquipmentAppearance.Select([]).Weapon is null,"dual equipped projection and unequip reset");
@@ -68,7 +68,7 @@ try
  }
  var template=MobileWeaponInstancePolicy.Resolve(1002);
  Check(template is {Ordinal:4,Genre:0,Detail:7,Particular:1}&&template.Fields.MaximumDurability==70&&template.Fields.PhysicalPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(13,27))&&template.Fields.MagicPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(22,44)),"exact original physical13 to27 and magic22 to44 durability70 through existing producer");
- Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart}),"same one-click coordinator extends by one current row");
+ Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart,MobileTestSupplyKind.BlackIronClaw,MobileTestSupplyKind.NoviceDagger}),"same one-click coordinator extends by one current row");
  host.StartAsync().GetAwaiter().GetResult();
  using(var old=new GameConnection())
  {
@@ -78,7 +78,7 @@ try
   Check(refusal is {Success:false,Error:"mobile_weapon_supply_version"},"wire3 explicitly refused before unsupported item");
  }
  Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"current TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==5,"actual wire5 instance auth");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==6,"actual wire6 instance auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="柳叶双刀补给测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh NEW practice role");character=created.CharacterId;
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"select");Enter();
@@ -88,8 +88,8 @@ try
  Check(dual.Ordinal==4&&dual.Guid==MobileWeaponSupplyCatalog.WireGuid(character,4)&&instance.Type==1002&&instance.Grant==dual.Grant&&instance.MaximumDurability==70&&MobileWeaponSupplyPolicy.Find(host.Store.State,character) is {Version:1,Items.Count:1},"first dual uses stable identity same storage1 and authoritative instance");
  string penBefore=JsonSerializer.Serialize(instance,BusinessStore.Json);
  Check(client.TryBeginTestSupply(),"existing weapon coordinator begins");Until(()=>{client.AdvanceTestSupply();return client.TestSupply.Status!=MobileTestPreparationStatus.Running;},"current five weapons");
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==7&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("柳叶双刀已领，跳过")),"four old weapon services complete and dual skips its true prior grant: "+client.TestSupply.Error);
- Check(client.EquipmentState!.Items.Count==13&&new uint[]{1006,1008,1009,1011,1002,1005,1007}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"thirteen actual equipment items and original medicine reserved cells");
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==9&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("柳叶双刀已领，跳过")),"four old weapon services complete and dual skips its true prior grant: "+client.TestSupply.Error);
+ Check(client.EquipmentState!.Items.Count==15&&new uint[]{1006,1008,1009,1011,1002,1005,1007,1013,1015}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"fifteen actual equipment items and original medicine reserved cells");
  MobileWeaponSupplyPolicy.ValidateWireIdentifiers(host.Store.State);MobileWeaponInstancePolicy.Validate(host.Store.State);Check(true,"whole real identity set and all five rebuilt instances valid");
  Check(JsonSerializer.Serialize(host.Store.State.MobileWeaponInstances![dual.Guid],BusinessStore.Json)==penBefore&&JsonSerializer.Serialize(host.Store.State.MobileEquipmentPreviews[character].Items)==oldSix&&Resources()==resources,"old six resources and first dual seed inputs unchanged");
  string granted=Ledger();int creates=client.ObservedOpcodes.Count(x=>x==102);

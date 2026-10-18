@@ -38,13 +38,15 @@ internal static class CombatTestEquipmentAppearance
     internal static readonly CombatTestWeaponAppearance WillowDualBlade=new(0,7,1,"柳叶双刀",1002,3011,3,"wea_knife2_3");
     internal static readonly CombatTestWeaponAppearance FlyingFishHand=new(0,0,3,"飞鱼手",1005,0,0,"");
     internal static readonly CombatTestWeaponAppearance WillowDart=new(0,1,42,"柳叶刀",1007,0,0,"");
-    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade||value==FlyingFishHand||value==WillowDart;
+    internal static readonly CombatTestWeaponAppearance BlackIronClaw=new(0,11,1,"黑铁爪",1013,4218,3,"wea_claw_3");
+    internal static readonly CombatTestWeaponAppearance NoviceDagger=new(0,14,10016,"新手匕首",1015,4542,3,"wea_sword_23");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade||value==FlyingFishHand||value==WillowDart||value==BlackIronClaw||value==NoviceDagger;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
         var binding = (item.Genre,item.Detail,item.Particular) switch
-        { (0,0,3) => FlyingFishHand, (0,1,42) => WillowDart, (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,4,108) => BambooBow, (0,5,29) => WaterFireStick, (0,9,75) => JudgePen, (0,7,1) => WillowDualBlade, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
+        { (0,11,1) => BlackIronClaw, (0,14,10016) => NoviceDagger, (0,0,3) => FlyingFishHand, (0,1,42) => WillowDart, (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,4,108) => BambooBow, (0,5,29) => WaterFireStick, (0,9,75) => JudgePen, (0,7,1) => WillowDualBlade, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && (found==Blade||found==Staff) ? item.Name + " [外观测试]" : item.Name;
@@ -53,7 +55,7 @@ internal static class CombatTestEquipmentAppearance
         if(Find(item) is { HasNoHandheldModel:true })
             return "原配置无手持模型，仍占武器槽；服务器确认装备后清除旧手持模型，空手普通攻击仍需先卸下武器";
         if(Find(item) is { } exact)
-            return $"{(exact==Blade||exact==Staff||exact==IronSpear||exact==BambooBow||exact==WaterFireStick||exact==JudgePen||exact==WillowDualBlade?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原{(exact.HandType==3?"双":exact.HandType==1?"左":"右")}手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+            return $"{(exact==Blade||exact==Staff||exact==IronSpear||exact==BambooBow||exact==WaterFireStick||exact==JudgePen||exact==WillowDualBlade||exact==BlackIronClaw||exact==NoviceDagger?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原{(exact.HandType==3?"双":exact.HandType==1?"左":"右")}手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
         if(CombatTestClothingAppearance.Find(item) is not null)
             return "原蓝鲸皮甲：男体型原衣片 mod_m1_1030_2；服务器确认后刷新，女性保留基础衣片";
         if(item.Genre != 0) return "";

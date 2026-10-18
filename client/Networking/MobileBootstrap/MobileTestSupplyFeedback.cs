@@ -6,8 +6,8 @@ public static class MobileTestSupplyFeedback
 {
     public static string AlreadyClaimed(MobileTestSupplyKind kind,uint? confirmedMedicineRemaining=null)
     {
-        if(kind is MobileTestSupplyKind.IronSpear or MobileTestSupplyKind.BambooBow or MobileTestSupplyKind.WaterFireStick or MobileTestSupplyKind.JudgePen or MobileTestSupplyKind.WillowDualBlade or MobileTestSupplyKind.FlyingFishHand or MobileTestSupplyKind.WillowDart)
-            return (kind switch{MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",MobileTestSupplyKind.WaterFireStick=>"水火棍",MobileTestSupplyKind.JudgePen=>"判官笔",MobileTestSupplyKind.WillowDualBlade=>"柳叶双刀",MobileTestSupplyKind.FlyingFishHand=>"飞鱼手",_=>"柳叶刀"})+"已领，跳过：曾领取1件，本次未新增。";
+        if(kind is MobileTestSupplyKind.IronSpear or MobileTestSupplyKind.BambooBow or MobileTestSupplyKind.WaterFireStick or MobileTestSupplyKind.JudgePen or MobileTestSupplyKind.WillowDualBlade or MobileTestSupplyKind.FlyingFishHand or MobileTestSupplyKind.WillowDart or MobileTestSupplyKind.BlackIronClaw or MobileTestSupplyKind.NoviceDagger)
+            return (kind switch{MobileTestSupplyKind.IronSpear=>"铁枪",MobileTestSupplyKind.BambooBow=>"竹木弓",MobileTestSupplyKind.WaterFireStick=>"水火棍",MobileTestSupplyKind.JudgePen=>"判官笔",MobileTestSupplyKind.WillowDualBlade=>"柳叶双刀",MobileTestSupplyKind.FlyingFishHand=>"飞鱼手",MobileTestSupplyKind.WillowDart=>"柳叶刀",MobileTestSupplyKind.BlackIronClaw=>"黑铁爪",_=>"新手匕首"})+"已领，跳过：曾领取1件，本次未新增。";
         string name=kind switch
         {
             MobileTestSupplyKind.HpMedicine=>"HP练习药",
