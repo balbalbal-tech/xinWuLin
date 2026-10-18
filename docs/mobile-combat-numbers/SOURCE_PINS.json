@@ -1,0 +1,144 @@
+{
+  "code_repository": "balbalbal-tech/jian2Code",
+  "code_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "asset_repository": "balbalbal-tech/jianxia2",
+  "asset_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "sources": [
+    {
+      "path": "HealthComponent.cs",
+      "git_blob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+      "bytes": 7940
+    },
+    {
+      "path": "MessageManager.cs",
+      "git_blob": "864799415bbcdb4d2c04b5bee1d9401ec8212058",
+      "sha256": "400582df82c633e7090fcedff5b9fbb775af819bd5b3e9f09747f44c823e4a1e",
+      "bytes": 10521
+    },
+    {
+      "path": "BattleTip.cs",
+      "git_blob": "6b3377e964c95c47d2862a65eded9af8e2cb2a91",
+      "sha256": "4ab48a21041eb6ed98408923b371eb4ad41ef876457656b8268dfbe172c2c4f0",
+      "bytes": 10123
+    },
+    {
+      "path": "BattleTipForm.cs",
+      "git_blob": "733724014fc098645eb02d7b9b90c250796fcf4a",
+      "sha256": "1d8fd2e047d3d2571740335d86d8861aba1a342c437fb497508e5a3cb8e836b3",
+      "bytes": 9564
+    },
+    {
+      "path": "BattleTipType.cs",
+      "git_blob": "16e21bc352780be409485690ab9f1d29b5f6d1aa",
+      "sha256": "8a4f61ef45096baf57560516ace95cd044d1f22335ce4543dbf2a2319783ff14",
+      "bytes": 253
+    },
+    {
+      "path": "BattleTipOffetType.cs",
+      "git_blob": "9523ab0929aae285d39017ed35d3babb2445d209",
+      "sha256": "b418e1027b7e78596d80afef7ab0d06fcf97331c8e86d18535074219cb64ce9d",
+      "bytes": 62
+    },
+    {
+      "path": "Text4UI.cs",
+      "git_blob": "ce20ffe779b150daea2ecbe9c675c3b5be1c0f2d",
+      "sha256": "80737fe11f00cdaba31dae6dcc812ceb9db7719d9d7e73145b02a94c784fe687",
+      "bytes": 28739
+    },
+    {
+      "path": "TextMgr.cs",
+      "git_blob": "2256e4fcea9b972b06941f97a19c2974b80f598c",
+      "sha256": "f456bb8f9f3784a461c54cd5336fb45b15f57fdb7762841a710c145647157b5e",
+      "bytes": 14807
+    },
+    {
+      "path": "DBMgr.cs",
+      "git_blob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "sha256": "d6fdb19840fbcb15db0d6a535ee0c86b584338ebe5c7a772c5b28f090787f3a7",
+      "bytes": 25605
+    },
+    {
+      "path": "STRING_TEXT_TYPE.cs",
+      "git_blob": "bce16437a6dff653e0a08054c87d4d1fc2112027",
+      "sha256": "4d0728cfeea26e89827da886f030e45804fc15f4be5afd1a7c929c59d1c62ab9",
+      "bytes": 579
+    },
+    {
+      "path": "StringDef.cs",
+      "git_blob": "31c0b5375add2b5c39b1097a28c48bd48a236f17",
+      "sha256": "2b692ce87796b684377d7cee76e1b2e872f92551f41bc1aaef646086a94631c3",
+      "bytes": 659
+    },
+    {
+      "path": "Assets/Resources/BattleTipForm.prefab",
+      "git_blob": "970e168b293698121d8ca4e70f82d9c579cdd215",
+      "sha256": "3f3f9baa5bfd390b4081edfed646d7f17083176fdd6db1e102064f012e02de36",
+      "bytes": 6647
+    },
+    {
+      "path": "Assets/Resources/BattleTipForm.prefab.meta",
+      "git_blob": "b721b3bca96df7a7472fd512accaa39fa42fbacb",
+      "sha256": "a5119d167407875bc0329d17b93684a00d7bd52d0d6994d034cfb754b4eebf00",
+      "bytes": 321
+    },
+    {
+      "path": "Assets/Font/UTM CAFETA_121.ttf.meta",
+      "git_blob": "719ac1e23796eb3996a1bf2b4159346668595bdf",
+      "sha256": "1334a0acc1225cfffd3f6cb6965ddd00240d2c398f4cd32b944e68ff458f959f",
+      "bytes": 619
+    }
+  ],
+  "font": {
+    "original_path": "Assets/Font/UTM CAFETA_121.ttf",
+    "prefab_guid": "f92c2c662b5a501489e54084b110e9d7",
+    "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+    "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+    "bytes": 166836,
+    "existing_godot_path": "client/assets/ui/source/UTM CAFETA_66_04d2424978.ttf",
+    "alias_note": "Original121 and existing66 alias are byte-identical; no new binary."
+  },
+  "cjk_fallback": {
+    "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+    "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+    "adapter": "Existing SourceFonts explicit original SimHei fallback; system fallback disabled."
+  },
+  "dodge_text": {
+    "id_formula": "(CLIENT_TEXT=1 << 32) + BattleTips_Dodge=1400",
+    "rows": [
+      {
+        "stringID": 4294968696,
+        "stringEN": null,
+        "stringCN": "闪避",
+        "stringVN": "Né tránh"
+      }
+    ],
+    "worlddb_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "validation": {
+      "compression": "deflate",
+      "decodedBytes": 11525512,
+      "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+      "declaredRows": 130767,
+      "decodedRows": 130767,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  },
+  "original_values": {
+    "lifetime_seconds": 0.5,
+    "rise_ui_units": 100,
+    "ordinary_rise_seconds": 0.25,
+    "dodge_rise_seconds": 0.1,
+    "font_size": 48,
+    "dodge_font_size": 43,
+    "outline": 2,
+    "root_ui_y": 150,
+    "batch_seconds": 0.1,
+    "per_target_delay_seconds": 0.1,
+    "alternate_x": [
+      -30,
+      30
+    ],
+    "multi_y": 30
+  }
+}

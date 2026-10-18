@@ -1,0 +1,19 @@
+# Mobile actual176 combat numbers
+
+## Supported presentation
+
+Owner skill35/36/38/39/41/46 and innate BasicAttack, plus the existing negotiated remote35/36/46 previews, now project admitted actual176 against the current ordinary target. AttackResult1 means the original Chinese “闪避”; AttackResult2 displays the server Damage exactly, including0. Unknown/unavailable results display nothing. No HP subtraction, local damage formula, guessed hit outcome, or damage-value deduplication is used. Two equal176 results remain two separate entries. This batch does not add Hero incoming retaliation/red text or other result families.
+
+The existing receivers retain AttackResult in their presentation receipts. Owner receipts also retain full82 RefreshCount. Number admission requires the exact received event reference and the current scope/creation/refresh. A target already dead in the same Pump remains valid;83/new82, full82 refresh, changed scope, retired actor, or disconnected owner removes old text.197 does not truncate an already-confirmed number. No cast/HP/inventory/admission rule changes.
+
+## Original evidence and compatibility
+
+SOURCE_PINS.json pins jian2Code28a9d045 and jianxia210997606. HealthComponent routes AttackResult1/2 to Dodge/Attack. BattleTipForm selects client-text1400; the original worlddb composite key4294968696 resolves to “闪避”. Its prefab is text-only. The true-type GUID resolves to UTM CAFETA_121; the project's existing UTM CAFETA_66 alias has the identical original bytes/OID. Existing SourceFonts supplies the pinned original SimHei only for missing glyphs.
+
+BattleTip/BattleTipForm supply48/43 sizes,2-unit outline,0.5-second life,100-unit rise over0.25/0.1 seconds, root+150Y,0.1-second batch and per-target delay, alternating±30 and30-unit stacked entries. All are preserved in the queue. The current176 domain carries no CurSubSkillid, so ordinary text uses the original default white branch; no root/level-derived color is invented. Dodge uses the original encoded1A1A1A and white outline.
+
+NEW compatibility: Godot camera projection maps the original screen/UI offsets to pixels with reversed Y; it does not reproduce the NGUI camera or screen scaling exactly. The queue is capped at32 pending/active entries and consumes overflow once. The original HealthComponent's pre-update-HP clamp is intentionally not reused: the current176 already supplies actual server Damage, so no snapshot-derived reclamp is applied. Text processing is separate from skill FX creation/failure. Missing fonts consume that event's drawing attempt once; there is no delayed resource retry/replay.
+
+## Focused validation plan
+
+Build/run tests/MobileCombatNumbers (actual production Networking/codec/registry plus production text queue; synthetic admitted-owner state and protocol samples). Cover ordinary/area/Basic/remote result propagation, equal damage as distinct events, zero hit versus miss, unknown result, current corpse, full82/83 recreation, replay and scope retirement, original numeric timing/style/spacing, and bounded queue. Then build client/Jianxia2.Client.csproj with the shared Godot SDK. No Host world battle or GUI/font/pixel rendering is claimed by these checks. Actual integrated validation: the first production-Networking/queue build passed with0 warnings/0 errors; the focused consumer passed30 assertions with natural exit0. The first Godot C# client build passed with0 warnings/0 errors. No production or fixture source changed during either run. The13 payload leaves and939 source/project/test inputs remained identical before and after. The two original font byte hashes were separately checked from the existing recovery cache; font rendering, on-screen layout and visual acceptance were not exercised. The real receiver fixture uses synthetic admitted-owner/authorization state and samples, not a new Host battle. No earlier pending SourceMovementBuffer test is counted as passing here.

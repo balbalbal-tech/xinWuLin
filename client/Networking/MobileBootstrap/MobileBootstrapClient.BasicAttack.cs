@@ -152,7 +152,7 @@ public sealed partial class MobileBootstrapClient
             hurt.Damage != item.Damage || hurt.FinalHp != item.FinalHp)
             throw new InvalidDataException("mobile_basic_attack_hurt_authorization");
         _basicAttackReceivedHurt = true; _basicAttackImpact = null;
-        AddCombatEvent(MobileCombatPracticeEventKind.Hurt, target, hurt.Damage, hurt.FinalHp, impactOrdinal: item.Ordinal);
+        AddCombatEvent(MobileCombatPracticeEventKind.Hurt, target, hurt.Damage, hurt.FinalHp, impactOrdinal: item.Ordinal, attackResult: hurt.AttackResult);
     }
     private void ObserveBasicAttackTerminal(OrdinaryCombatState state)
     {

@@ -11,6 +11,7 @@ public sealed record MobileRemoteCombatEvent(long Sequence, long ScopeEpoch, lon
     New_OrdinaryObject Target, object TargetCreation, uint CastSerial, ulong CastInstance,
     Vector3f Position, Vector3f Direction, long Damage = 0, long FinalHp = 0, bool IsCanceled = false)
 {
+    public int AttackResult { get; init; }
     public uint DisplaySkillId { get; init; } = 11069;
     // Full82 may reuse the target entry and creation; its refresh is still a boundary.
     public int TargetRefreshCount { get; init; }
@@ -166,7 +167,7 @@ public sealed partial class MobileBootstrapClient
             hurt.FinalHp < 0 || hurt.FinalHp > 144) return;
         root.Impacts++;
         AddRemoteCombatEvent(root.Start with { Sequence = checked(++_remoteCombatSequence), Kind = MobileRemoteCombatEventKind.Hurt,
-            Damage = hurt.Damage, FinalHp = hurt.FinalHp });
+            Damage = hurt.Damage, FinalHp = hurt.FinalHp, AttackResult = hurt.AttackResult });
     }
     private void ReceiveRemoteCombatStop(MobileSpellStop stop)
     {

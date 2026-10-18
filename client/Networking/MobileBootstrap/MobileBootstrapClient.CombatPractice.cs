@@ -8,6 +8,9 @@ public enum MobileCombatPracticeEventKind { Cast,Hurt,Death,Chant,Channel,ChantC
 public sealed record MobileCombatPracticeSnapshot(MobileCombatPracticeLoadState State,OrdinaryCombatState? Lesson,string Error);
 public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPracticeEventKind Kind,long ScopeEpoch,ObjGuid CasterGuid,New_OrdinaryObject Target,object TargetCreation,uint SkillId,long Damage,long FinalHp,Vector3f? CastDirection=null,Vector3f? CastPosition=null,uint CastSerial=0,ulong CastInstance=0,long ImpactOrdinal=0)
 {
+    // Actual176 field; zero means unavailable, never inferred from damage.
+    public int AttackResult { get; init; }
+    public int TargetRefreshCount { get; init; }
     public bool IsCanceled { get; init; }
     public int InterruptBy { get; init; }
     public object? CasterCreation { get; init; }
@@ -194,10 +197,10 @@ public sealed partial class MobileBootstrapClient
     {
         if(!CanUseCombatPractice||OrdinaryScope is not {} scope||_combatTarget is not {} current||current.Guid!=target||!scope.Current(current))throw new InvalidDataException("mobile_combat_target_owner");return current;
     }
-    private void AddCombatEvent(MobileCombatPracticeEventKind kind,New_OrdinaryObject target,long damage,long hp,Vector3f? direction=null,Vector3f? position=null,long impactOrdinal=0)
+    private void AddCombatEvent(MobileCombatPracticeEventKind kind,New_OrdinaryObject target,long damage,long hp,Vector3f? direction=null,Vector3f? position=null,long impactOrdinal=0,int attackResult=0)
     {
         if(_combatEvents.Count==128)_combatEvents.RemoveAt(0);
-        _combatEvents.Add(new(checked(++_combatEventSequence),kind,ScopeEpoch,HeroGuid,target,target.CreationIdentity,_combatPendingDisplay,damage,hp,direction,position,_combatPendingSerial,_combatInstance,impactOrdinal));
+        _combatEvents.Add(new(checked(++_combatEventSequence),kind,ScopeEpoch,HeroGuid,target,target.CreationIdentity,_combatPendingDisplay,damage,hp,direction,position,_combatPendingSerial,_combatInstance,impactOrdinal){AttackResult=attackResult,TargetRefreshCount=target.RefreshCount});
     }
     private void ReceiveCombatPracticeWorld(MobilePacket packet)
     {
@@ -230,7 +233,7 @@ public sealed partial class MobileBootstrapClient
             if(!OwnsCombatSkill(_combatPendingRoot)||_combatMissileImpacts.Count==0||OrdinaryScope is not {} impactScope)throw new InvalidDataException("mobile_combat_impact_authorization_missing");
             var next=_combatMissileImpacts.Peek();var item=next.Item;
             if(!impactScope.Current(next.Target)||!ReferenceEquals(next.Creation,next.Target.CreationIdentity)||hurt.Target!=next.Target.Guid||hurt.Attacker!=HeroGuid||hurt.SpellId!=_combatPendingDisplay||hurt.Damage!=item.Damage||hurt.FinalHp!=item.FinalHp||hurt.AttackResult!=item.AttackResult)throw new InvalidDataException("mobile_combat_impact_authorization_mismatch");
-            AddCombatEvent(MobileCombatPracticeEventKind.Hurt,next.Target,hurt.Damage,hurt.FinalHp,impactOrdinal:item.Ordinal);
+            AddCombatEvent(MobileCombatPracticeEventKind.Hurt,next.Target,hurt.Damage,hurt.FinalHp,impactOrdinal:item.Ordinal,attackResult:hurt.AttackResult);
             _combatMissileImpacts.Dequeue();
             if(_combatMissileImpacts.Count==0&&_combatImpactTerminal){_combatPendingSerial=0;_combatImpactTerminal=false;}
             return;
@@ -241,7 +244,7 @@ public sealed partial class MobileBootstrapClient
         { if(_luohanTimingStage!=3)throw new InvalidDataException("mobile_combat_luohan_hurt_before_cast");_luohanTimingReceivedHurt=true; }
         if(_combatPendingRoot==36&&CanUseCombatJiayeTiming)
         { if(_jiayeTimingStage!=3)throw new InvalidDataException("mobile_combat_jiaye_hurt_before_cast");_jiayeTimingReceivedHurt=true; }
-        AddCombatEvent(MobileCombatPracticeEventKind.Hurt,actor,hurt.Damage,hurt.FinalHp);
+        AddCombatEvent(MobileCombatPracticeEventKind.Hurt,actor,hurt.Damage,hurt.FinalHp,attackResult:hurt.AttackResult);
     }
     private void ObserveCombatDeath(ObjGuid target)
     {if(EnableCombatPractice&&_combatPracticeAccepted&&_combatTarget is {} current&&current.Guid==target&&OrdinaryScope is {} scope&&scope.Current(current))AddCombatEvent(MobileCombatPracticeEventKind.Death,current,0,current.Snapshot().Body.Values64[3]);}

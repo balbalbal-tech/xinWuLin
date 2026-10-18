@@ -38,6 +38,7 @@ internal partial class AdventureView
     }
     internal void ObserveRemoteCombatEvent(MobileBootstrapClient owner, MobileRemoteCombatEvent receipt)
     {
+        ObserveRemoteCombatNumber(owner, receipt); // Actual176 text survives unrelated FX load failure.
         // BusinessMain consumes first, including while either actual asset is still
         // loading. Loading completion can never replay an old action or hit.
         if (_held is null || _mobileBinding is not { } binding || !MobileCurrent(binding) ||

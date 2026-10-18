@@ -57,6 +57,7 @@ internal partial class AdventureView
 
     internal void ObserveMobileCombatEvent(MobileBootstrapClient owner, MobileCombatPracticeEvent receipt)
     {
+        ObserveMobileCombatNumber(owner, receipt); // Independent of original FX availability.
         if (!ReferenceEquals(_mobileCombatVisualOwner, owner)) _mobileCombatVisualLastSequence = 0;
         if (receipt.Sequence <= _mobileCombatVisualLastSequence) return;
         _mobileCombatVisualLastSequence = receipt.Sequence;
