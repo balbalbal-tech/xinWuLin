@@ -7,21 +7,13 @@ namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
-    // NEW fixed-map25 two-account admission. Exact existing ownership is the
-    // only exception for replacement; this preflight never revokes a lease.
-    private bool CanAdmitSecondMobilePlayer(Peer incoming,uint character)
-    {
-        int others=0;
-        foreach(var peer in _peers.Values)
-        {
-            if(ReferenceEquals(peer,incoming)||peer.MobileWorld?.Runtime is null)continue;
-            if(peer.Character==character)
-            {if(BlocksMobileSelectionTakeover(incoming,peer,character))return false;continue;}
-            if(peer.Account==incoming.Account)return false;
-            others++;
-        }
-        return others<2;
-    }
+    // Read existing held peer state only. Filtering is identical to the old
+    // two-player loop and the single-player BlocksMobileSelectionTakeover gate.
+    private string? MobilePlayerAdmissionRejection(Peer incoming,uint character) =>
+        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled,
+            _peers.Values.Where(peer=>!ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null)
+                .Select(peer=>new MobileSelectionOccupant(peer.Character==character,peer.Account==incoming.Account,
+                    BlocksMobileSelectionTakeover(incoming,peer,character))));
     private bool ReadyRemoteRecipient(Peer peer,out MobileSelection scope)
     {
         scope=peer.MobileWorld!;

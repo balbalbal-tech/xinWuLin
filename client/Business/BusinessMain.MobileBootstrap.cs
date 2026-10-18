@@ -228,8 +228,11 @@ public partial class BusinessMain
         _ui.ShowBusinessLogin(_mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
+    private readonly MobileSelectionRejectionNotice _mobileSelectionRejectionNotice = new();
+
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
+        _mobileSelectionRejectionNotice.Clear();
         CancelMobileNpcApproach(); ResetMobileCombat(endShortcutSession: true); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim();
         if (!preserveReconnect) _mobileReconnect.Clear();
         CloseMobileTaskJournal();
@@ -275,6 +278,7 @@ public partial class BusinessMain
         if (opcode == Op.CharacterSelect && request is CharacterSelectRequest selection && selection.CharacterId != 0 &&
             _mobileSelectIntent is null && _mobileCreateIntent is null)
         {
+            _mobileSelectionRejectionNotice.Clear(); _ui.ClearMobileLoginNotice();
             _mobileSelectingCharacter = selection.CharacterId;
             _mobileReconnect.RememberCharacter(selection.CharacterId);
             _mobileListIntent = _mobileCatalogIntent = null; _mobileCatalog = null; _ui.ResetAdventureCreation();
@@ -291,11 +295,16 @@ public partial class BusinessMain
             _mobile is { Phase: MobileBootstrapPhase.Authenticated })
             _mobileListIntent = MobileSend(Op.CharacterList, new EmptyRequest());
     }
-    private void MobileRequestCatalog()
+    private void MobileRequestCatalog(string? selectionRejection = null, uint rejectedCharacter = 0)
     {
         if (_authenticated && !_leaving && !_logoutPending && _mobileCatalogIntent is null && _mobileCreateIntent is null &&
-            _mobile is { Phase: MobileBootstrapPhase.Authenticated })
-        { _mobileCatalogIntent = MobileSend(AdventureOp.CreationCatalogRequest, new EmptyRequest()); _ui.SetAdventureCreationBusy(_mobileCatalogIntent is not null); }
+            _mobile is { Phase: MobileBootstrapPhase.Authenticated } catalogOwner)
+        {
+            _mobileCatalogIntent = MobileSend(AdventureOp.CreationCatalogRequest, new EmptyRequest());
+            _mobileSelectionRejectionNotice.Bind(new(catalogOwner.InstanceId, catalogOwner.ConnectionGeneration,
+                catalogOwner.AuthenticationGeneration, rejectedCharacter), _mobileCatalogIntent, selectionRejection);
+            _ui.SetAdventureCreationBusy(_mobileCatalogIntent is not null);
+        }
     }
 
     private void MobileCreateCharacter(string name, uint appearance, string gender)
@@ -321,6 +330,7 @@ public partial class BusinessMain
     {
         // Cancellation retires UI intent only. An accepted server create survives;
         // the new list request observes authoritative state after that request.
+        _mobileSelectionRejectionNotice.Clear();
         _mobileCreateIntent = _mobileCatalogIntent = null; _mobileCatalog = null;
         _ui.ResetAdventureCreation(); MobileRequestList();
     }
@@ -484,12 +494,17 @@ public partial class BusinessMain
                 _mobileListIntent = null;
                 if (!list.Success) { _ui.SetStatus(BoundedMobileReason(list.Error), true); return; }
                 _ui.ResetBusinessUi(); _ui.ShowCharacters(list.Characters, _mobileAccount); MobileRequestCatalog(); return;
-            case AdventureCreationCatalog catalog when catalog.RequestId == _mobileCatalogIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
+            case AdventureCreationCatalog catalog when catalog.RequestId == _mobileCatalogIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated } catalogOwner:
+                string? selectionNotice = _mobileSelectionRejectionNotice.Consume(new(catalogOwner.InstanceId,
+                    catalogOwner.ConnectionGeneration, catalogOwner.AuthenticationGeneration, _ui.MobileSelectedCharacter), catalog.RequestId);
                 _mobileCatalogIntent = null;
                 if (catalog.Choices is null || catalog.Choices.Count > 1 || catalog.Choices.Any(c => c is null || c.AppearanceId != 1011 || c.Gender != "male") ||
                     catalog.Enabled && catalog.CanCreate && catalog.Choices.Count != 1)
                 { _mobile?.FailPresentation("mobile_ui_creation_catalog_unsupported"); MobileConnectionLost("服务器创建目录不符合静态引导协议"); return; }
-                _mobileCatalog = catalog; _ui.SetAdventureCreationCatalog(catalog); return;
+                _mobileCatalog = catalog; _ui.SetAdventureCreationCatalog(catalog);
+                // The confirmed catalog rebuild hides the old source notice.
+                if (selectionNotice is not null) _ui.SetStatus(selectionNotice, true);
+                return;
             case AdventureCreateResult created when created.RequestId == _mobileCreateIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
                 _mobileCreateIntent = null; _ui.SetAdventureCreationBusy(false);
                 if (!created.Accepted) { _ui.SetStatus("创建未完成：" + BoundedMobileReason(created.Code), true); return; }
@@ -533,7 +548,13 @@ public partial class BusinessMain
             if (action.Success) { _selected = _mobileSelectingCharacter; _mobileReconnect.SelectionComplete(); }
             else if (_mobileReconnect.Current == NewMobileReconnectState.Stage.Selecting)
             { MobileConnectionLost("原角色恢复未获确认，请重新登录"); return; }
-            else { _mobileSelectingCharacter = 0; _ui.SetStatus("选择角色未完成：" + BoundedMobileReason(action.Error), true); MobileRequestCatalog(); }
+            else
+            {
+                uint rejectedCharacter = _mobileSelectingCharacter; _mobileSelectingCharacter = 0;
+                string notice = "选择角色未完成：" + BoundedMobileReason(action.Error);
+                if (_ui.MobileSelectedCharacter == rejectedCharacter) _ui.SetStatus(notice, true);
+                MobileRequestCatalog(notice, rejectedCharacter);
+            }
         }
         else if (action.RequestOpcode == Op.CharacterLeave && action.RequestId == _mobileLeaveIntent)
         {
@@ -546,7 +567,7 @@ public partial class BusinessMain
         else if (action.RequestId == _mobileCreateIntent || action.RequestId == _mobileCatalogIntent)
         {
             if (action.RequestId == _mobileCreateIntent) _mobileCreateIntent = null;
-            if (action.RequestId == _mobileCatalogIntent) _mobileCatalogIntent = null;
+            if (action.RequestId == _mobileCatalogIntent) { _mobileCatalogIntent = null; _mobileSelectionRejectionNotice.Clear(); }
             _ui.SetAdventureCreationBusy(false); _ui.SetStatus("创建入口暂不可用：" + BoundedMobileReason(action.Error), true);
         }
         else if (action.RequestId == _mobileListIntent)
@@ -610,6 +631,5 @@ public partial class BusinessMain
             if (_mobileRepeatedEnabled ? _mobile.RequestRepeatedStop() : _mobile.RequestOnePathStop()) GetViewport().SetInputAsHandled();
         }
     }
-    private static string BoundedMobileReason(string? reason) => string.IsNullOrEmpty(reason) ? "连接中断" :
-        new string(reason.Where(c => !char.IsControl(c)).Take(160).ToArray());
+    private static string BoundedMobileReason(string? reason) => MobileLoginFeedback.Describe(reason);
 }

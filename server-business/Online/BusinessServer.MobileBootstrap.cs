@@ -524,8 +524,9 @@ public sealed partial class BusinessServer
         !peer.TravelTerminal&&(PortalPublicationAuthority(peer)||!ObserveUnpublishedRecovery()&&AllBusinessSaved)&&HasLiveIdentity(peer)&&
         peer.Character is uint id&&_selected.TryGetValue(id,out var owner)&&owner==peer.Id&&
         _store.State.AdventurePlayers.TryGetValue(id,out var player)&&(MobileCrossMapEnabled?MobileMetricStorePolicy.PortalBinding(_store.State,id):player.Position.Map==MobileMap.SourceGsMapId);
-    private bool MobileSelectionSupported(Peer peer,uint id)
+    private bool MobileSelectionSupported(Peer peer,uint id,out string rejection)
     {
+        rejection=MobileSelectionAdmission.Unsupported;
         if(!peer.MobileBootstrap)return true;
         if(MobileEquipmentPreviewEnabled!=_store.State.MobileEquipmentPreviews.ContainsKey(id))return false;
         if(MobileMetricEnabled)
@@ -542,7 +543,8 @@ public sealed partial class BusinessServer
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var growthRecord)&&growthRecord.GrowthPolicy is not null&&(!MobileManualLevelUpEnabled||!peer.ManualLevelUpAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var skillRecord)&&skillRecord.PracticeSkill?.SecondLearning is not null&&(!MobileCombatSecondEnabled||!peer.CombatSecondAccepted))return false;
             if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
-            if(MobileTwoPlayersEnabled ? !CanAdmitSecondMobilePlayer(peer,id) : _peers.Values.Any(p=>BlocksMobileSelectionTakeover(peer,p,id)))return false;
+            if(MobilePlayerAdmissionRejection(peer,id) is {} admissionRejection)
+            {rejection=admissionRejection;return false;}
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return (MobileCrossMapEnabled?MobileMetricStorePolicy.PortalBinding(_store.State,id):saved.WorldPolicy==MobileMap.WorldPolicy)&&saved.Policy==(MobileRepeatedEnabled?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)&&(MobileCrossMapEnabled?_mobilePortalNavigations![MobileMetricStorePolicy.MapOf(saved).MobileMapId]:_mobileMetricNavigation!).Contains(MobileMetricStorePolicy.Point(saved));
             return (!MobileRepeatedEnabled&&_store.State.MobileRuntimeRecords.ContainsKey(id))||(!_store.State.MobileRuntimeRecords.ContainsKey(id)&&_store.State.AdventurePlayers[id].Position==AdventureInitialPolicy.Spawn);
         }

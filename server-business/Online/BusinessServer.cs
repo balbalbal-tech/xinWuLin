@@ -635,7 +635,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(MobileWeaponInstanceEnabled&&!p.WeaponInstanceAccepted){Result(p,Op.CharacterSelect,id,false,"mobile_weapon_instance_capability_required");return;}
         if(MobileEquipmentCombatEnabled&&!p.EquipmentCombatAccepted){Result(p,Op.CharacterSelect,id,false,"mobile_equipment_combat_capability_required");return;}
         if(MobileWeaponSupplyEnabled&&p.WeaponSupplyAcceptedVersion!=MobileWeaponSupplyCatalog.Version){Result(p,Op.CharacterSelect,id,false,"mobile_weapon_supply_capability_required");return;}
-        if(!MobileSelectionSupported(p,c.Id)){Result(p,Op.CharacterSelect,id,false,"mobile_bootstrap_character_unsupported");return;}
+        if(!MobileSelectionSupported(p,c.Id,out string selectionRejection)){Result(p,Op.CharacterSelect,id,false,selectionRejection);return;}
         Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);if(ObserveUnpublishedRecovery())return;old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
         p.WholeSelectionEpoch=checked(++_wholeSelectionEpoch);p.Character=c.Id;_selected[c.Id]=p.Id;
