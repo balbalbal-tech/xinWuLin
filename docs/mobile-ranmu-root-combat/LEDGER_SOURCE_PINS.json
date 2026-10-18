@@ -1,0 +1,100 @@
+{
+  "status": "offline sources and sealed118 exact recipes; actual live validation pending",
+  "base118": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/accepted/118-mobile-zhanmo-root-combat/MANIFEST.json",
+    "sha256": "bf88f38d8fc126e52db5820f4aa0a5f1df04c33c49bc72483c87be748f7185b5",
+    "bytes": 21864
+  },
+  "sourceTinyReceipt": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-ranmu-source-config/FINAL_VALIDATION_RECEIPT.json",
+    "sha256": "6686a260c6f5c999ac95cb0be6c65dd79ea3d671a639beacb96eb509d1cb257b",
+    "bytes": 2509
+  },
+  "dependencies": [
+    {
+      "repo_path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "sha256": "b3edcb46ec27e9aee9867ba80aaa4332585bc5e5f30f117daccb0b93179e5281",
+      "bytes": 8736
+    },
+    {
+      "repo_path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "sha256": "2da81eb3d688e2c6a32607219aac486c0a196e61a0b30478a41e152f83f6e330",
+      "bytes": 9909
+    },
+    {
+      "repo_path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "sha256": "f191ba92cec57410ef1b41ec526d07069955587fc3de181c8bc01430dcf29f1e",
+      "bytes": 18274
+    },
+    {
+      "repo_path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "690f31c646db6c07422d47c1f497bc1c6bcefe7cab14537978c355265d90a179",
+      "bytes": 20822
+    },
+    {
+      "repo_path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "sha256": "7a3bdad560be77146a389b9cb3576343d1b462de78b3eec3972cb3f51f500adb",
+      "bytes": 4171
+    },
+    {
+      "repo_path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "sha256": "4e0131d15c53e76028caab6cfb8af3633817decaa7c1e04040c0bf1d69deba2d",
+      "bytes": 2359
+    },
+    {
+      "repo_path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-ranmu-source-config/overlay/server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "sha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4",
+      "bytes": 3828
+    },
+    {
+      "repo_path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "5ce41b89de3bffde71a0eed61ab22f54edd14e133a8868b43795c19109f458b1",
+      "bytes": 9532
+    },
+    {
+      "repo_path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/Training/TrainingArithmetic.cs",
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "bytes": 12920
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-ranmu-source-config/overlay/server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "bytes": 1293
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "bytes": 470245
+    }
+  ],
+  "source27": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "script/skill/少林俗家/燃木刀法.lua",
+    "git_blob": "1a294364117c6b700cd1f282895cd4bc332abf86",
+    "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+    "bytes": 1293
+  },
+  "staticReuseProof": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-ranmu-root-ledger/STATIC_REUSE_CHECK.json",
+    "sha256": "e8a75e3dc9db5a9b26bae09bdbc43f642429810ad89713f7b92433b3181a6a43",
+    "bytes": 1043
+  },
+  "catalog4Hashes": {
+    "single6": "4bd8950367064246a5469754ab4150b268172403a7ad3f033e1bf960be782bb0",
+    "field7": "c5a1c286808a7fd4f92f19e8f6dcaa3f781d7d65fa90b6aacd96007dec2aefce",
+    "endurance8": "1279060d5637284c65ac97420beaa2254d1ab7d58816af348520cd77207eb042"
+  },
+  "sdkRuns": 0
+}

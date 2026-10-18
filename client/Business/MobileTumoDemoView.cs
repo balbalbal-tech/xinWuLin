@@ -14,9 +14,9 @@ internal sealed record MobileTumoDemoView(
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
     internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
@@ -50,7 +50,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog4_requires_new_fresh_save" => "当前为旧两根目录存档，请使用菜单23–25对应的目录4独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog5_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录5独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
@@ -74,6 +74,7 @@ internal sealed record MobileTumoDemoView(
     internal string Details => (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText + "\n" : RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。\n" : RootCombat ? "NEW单主根试验战斗；原机制未完整。\n" : "NEW动作演示，不造成伤害。\n") + CostText + "；" + MpText + "。\n" +
         "须装备本模式确认的真实戒刀。原新手限制在本独立测试档中采用明确例外。\n" +
         (Selected is { } d ? "服务器配置：原技能" + d.SourceSkillId + " / 显示" + d.DisplaySkillId + "，" + d.Level + "级。\n" : "尚未选择已确认刀法。\n") +
+        (Selected is { DisplaySkillId: 11037 } ? "燃木原Channel声音、Go/Hit为空；未接missile与子技能链。\n" : "") +
         (RootCombat ? "采用本模式NEW测试规则；可能未命中，不执行子技能链，非完整原版平衡。\n" + TargetHealthText + "\n" :
         "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n") + Reason;
 }

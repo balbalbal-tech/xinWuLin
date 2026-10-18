@@ -200,9 +200,9 @@ if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) 
     $MarkerProfile += '/fresh-mobile8-scene8-resource10008-gs105-v1'
 }
 if ($BladeActionDemo) { $MarkerProfile = 'new-mobile-blade-action-demo-25-8-v2'; $SaveFolder = 'runtime/saves-mobile-blade-action-demo-20261018-v2' }
-if ($BladeRootCombat) { $MarkerProfile = 'new-mobile-blade-root-combat-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog4' }
-if ($BladeRootField) { $MarkerProfile = 'new-mobile-blade-root-field-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-field-20261018-v1-catalog4' }
-if ($BladeRootEndurance) { $MarkerProfile = 'new-mobile-blade-root-endurance-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog4' }
+if ($BladeRootCombat) { $MarkerProfile = 'new-mobile-blade-root-combat-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog5' }
+if ($BladeRootField) { $MarkerProfile = 'new-mobile-blade-root-field-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-field-20261018-v1-catalog5' }
+if ($BladeRootEndurance) { $MarkerProfile = 'new-mobile-blade-root-endurance-25-8-v1'; $SaveFolder = 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog5' }
 $Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $ResourceConfigPath = if ($PairedCombatPreset -or $FemaleMap25 -or $BladeActionDemo -or $BladeRootCombat -or $BladeRootField -or $BladeRootEndurance) { Join-Path $Root 'runtime/mobile-field-combat.local.json' } else { $ConfigPath }
@@ -451,11 +451,11 @@ function Start-RepeatedServer {
             else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
             if (-not $BasicAttackCombatPreset -and -not $CombinedCombatPreset -and -not $MultiCornerCrossMapPreset) { Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.' }
         } elseif ($BladeRootEndurance) {
-            Write-Host 'NEW isolated BladeRootEndurance: one male1011, one target28732. Server-confirmed NEW base144 x10, max1440; not original balance or Field29 HP changes. Catalog4 adds Zhanmo11036; original Tumo/Wubu formulas remain, actual mana is server-confirmed.'
+            Write-Host 'NEW isolated BladeRootEndurance: one male1011, one target28732. Server-confirmed NEW base144 x10, max1440; not original balance or Field29 HP changes. Catalog5 adds Ranmu11037; existing three-root formulas remain, actual mana is server-confirmed (Zhanmo source MP2, Ranmu source MP5).'
         } elseif ($BladeRootField) {
             Write-Host 'NEW isolated BladeRootField: one male1011, original field29 humanoid identities and a fresh true-blade save. Only current server-known live targets qualify. Manual K/shortcut1 root-only combat; not full AI or a29-concurrent load test.'
         } elseif ($BladeRootCombat) {
-            Write-Host 'NEW isolated BladeRootCombat: one male1011 and a fresh true-blade save. K selects Tumo1038, Wubu11027 or Zhanmo11036 from confirmed catalog4; shortcut1 submits one root-only combat test. NEW test rules, no child-skill chain or complete original balance.'
+            Write-Host 'NEW isolated BladeRootCombat: one male1011 and a fresh true-blade save. K selects Tumo1038, Wubu11027, Zhanmo11036 or Ranmu11037 from confirmed catalog5; shortcut1 submits one root-only combat test. NEW test rules, no child-skill chain or complete original balance.'
         } elseif ($BladeActionDemo) {
             Write-Host 'NEW isolated BladeActionDemo: one male1011 on its new source-instance blade save. K explicitly selects Tumo1038 or Wubu11027; shortcut1 submits the selected action only; no176 damage, no ordinary six-skill learning.'
         } elseif ($EquipmentCrossMap) {
@@ -577,24 +577,24 @@ try {
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
     if ($BladeRootEndurance) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录4使用独立新档：屠魔1038、无怖11027、斩魔11036；实际耗蓝读取服务器。旧两根目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
+        Write-Host '目录5使用独立新档：屠魔1038、无怖11027、斩魔11036、燃木11037；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW 单个耐打目标×10：仅无赖28732，服务器确认NEW基准144×10，最大生命1440；不改变Field29全场血量。' -ForegroundColor Yellow
         Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose25 or use -BladeRootEndurance; old saves remain unchanged. One client only."
-        Write-Host 'I equips this profile blade; use map guidance and the original25-to8 portal. K selects Tumo/Wubu/Zhanmo from confirmed catalog4, click the actual current target, then shortcut1 once. Selection never auto-attacks.'
-        Write-Host 'Existing Tumo/Wubu formulas remain; Zhanmo is an original physical-attack root with source MP2, shown from server state. Current HP and target-health policy are server data. Misses remain possible; no child chains, automatic refill or arbitrary HP settings. Menus22/23/24 remain unchanged.'
+        Write-Host 'I equips this profile blade; use map guidance and the original25-to8 portal. K selects Tumo/Wubu/Zhanmo/Ranmu from confirmed catalog5, click the actual current target, then shortcut1 once. Selection never auto-attacks.'
+        Write-Host 'Existing Tumo/Wubu/Zhanmo formulas remain; catalog5 adds Ranmu source MP5, while Zhanmo source MP2 remains. Mana, current HP and target-health policy are server data. Misses remain possible; no child chains, automatic refill or arbitrary HP settings. Menu22 keeps two demo actions;23/24 retain their own target-health policies.'
     } elseif ($BladeRootField) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录4使用独立新档：屠魔1038、无怖11027、斩魔11036；实际耗蓝读取服务器。旧两根目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
+        Write-Host '目录5使用独立新档：屠魔1038、无怖11027、斩魔11036、燃木11037；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW 野外29人形怪单主根试验：只接受本图服务器已确认的当前活目标，不表示完整AI或29并发压测。' -ForegroundColor Yellow
         Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose24 or use -BladeRootField; old saves remain unchanged. One client only."
-        Write-Host 'I equips this profile blade; use map guidance for the original25-to8 portal. K selects Tumo/Wubu/Zhanmo from confirmed catalog4; click an actual current target, then shortcut1 once. Changing selection never auto-attacks.'
-        Write-Host 'Existing Tumo/Wubu formulas and original target HP remain; catalog4 adds Zhanmo root with source MP2 shown from server state. Actual MP/target HP are server data; misses remain possible. No child chains, automatic refill or endpoint correction. Menu22 and23 remain separate.'
+        Write-Host 'I equips this profile blade; use map guidance for the original25-to8 portal. K selects Tumo/Wubu/Zhanmo/Ranmu from confirmed catalog5; click an actual current target, then shortcut1 once. Changing selection never auto-attacks.'
+        Write-Host 'Existing Tumo/Wubu formulas and original target HP remain; catalog5 adds Ranmu root with source MP5; Zhanmo source MP2 remains, both shown from server state. Actual MP/target HP are server data; misses remain possible. No child chains, automatic refill or endpoint correction. Menu22 and23 remain separate.'
     } elseif ($BladeRootCombat) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录4使用独立新档：屠魔1038、无怖11027、斩魔11036；实际耗蓝读取服务器。旧两根目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
+        Write-Host '目录5使用独立新档：屠魔1038、无怖11027、斩魔11036、燃木11037；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW BladeRootCombat: single-root experimental combat, not complete original mechanics or balance. Menu22 remains no-damage action demo.' -ForegroundColor Yellow
         Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose23 or use -BladeRootCombat; old JSON/save data is not migrated."
-        Write-Host 'Press I and equip this profile''s true blade from bag0. K explicitly selects Tumo1038, Wubu11027 or Zhanmo11036 from confirmed catalog4; select the actual live thug28732 in map8, then use shortcut1 once. Actual MP and target HP come from server state.'
+        Write-Host 'Press I and equip this profile''s true blade from bag0. K explicitly selects Tumo1038, Wubu11027, Zhanmo11036 or Ranmu11037 from confirmed catalog5; select the actual live thug28732 in map8, then use shortcut1 once. Actual MP and target HP come from server state.'
         Write-Host 'NEW test attributes and rules apply; misses are possible. No child skills, auto-targeting, auto-refill, auto-attacks or endpoint correction. Existing bounded25/8 portals remain.'
     } elseif ($BladeActionDemo) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath

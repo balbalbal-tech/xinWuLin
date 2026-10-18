@@ -1,8 +1,8 @@
 # NEW default-off single-root combat, independent of menu22 action demonstration.
 function Get-MobileBladeRootCombatPreset([ValidateSet('Server','Client')][string]$Target) {
     return @{
-        Name = 'blade-root-combat-menu-20261018-v1-catalog4'
-        SaveFolder = 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog4'
+        Name = 'blade-root-combat-menu-20261018-v1-catalog5'
+        SaveFolder = 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog5'
         ClientLauncher = 'Start-MobileTest-Client.bat'
         RuntimeProfile = 'new-mobile-blade-root-combat-25-8-v1'
         EquipmentCrossMap = $true

@@ -2,6 +2,7 @@ using Godot;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.SkillVisual.Wubu;
+using Jianxia2.Client.SkillVisual.Ranmu;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -59,6 +60,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
+                            11037 => RanmuPresentationProfile.Load(),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
                         _sources.Add(definition.DisplaySkillId, source);
                     }
@@ -66,10 +68,13 @@ internal partial class TumoDemoReceiptPresentation : Node
                     _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; _caster.AddChild(_animation);
                     if (!_animation.Initialize(_caster, source, _lease)) throw new InvalidOperationException("tumo_original_track_binding");
                     ActionCount++;
-                    if (definition.DisplaySkillId == 11036) StartZhanmoReady();
+                    if (definition.DisplaySkillId == 11036) StartOriginalReady(1000);
+                    else if (definition.DisplaySkillId == 11037) StartOriginalReady(RanmuPresentationProfile.ReadyDurationMilliseconds);
                     break;
                 case TumoDemoVisualAction.ChannelSound:
-                    PlaySound(); ChannelSoundCount++; break;
+                    // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
+                    if (definition.DisplaySkillId != 11037) { PlaySound(); ChannelSoundCount++; }
+                    break;
                 case TumoDemoVisualAction.CastWithoutReplay:
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
@@ -96,7 +101,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_animation is { Finished: false } sampler)
         {
             if (!Valid(sampler) || !_caster!.OwnsZhanmoAnimation(sampler, _lease)) { StopAnimation(); return; }
-            // Original key sampling only. The existing1s endpoint never emits195/197.
+            // Original full-key sampling only. The keyed endpoint never emits195/197.
             sampler.Advance(delta);
         }
         // Sample the real hand after the action tracks. Natural Ready age does not authorize a hit.
@@ -107,13 +112,13 @@ internal partial class TumoDemoReceiptPresentation : Node
             catch (Exception error) { ReadyDiagnostic = "zhanmo_ready_unavailable:" + error.Message; StopReady(); GD.PushWarning(ReadyDiagnostic); }
         }
     }
-    private void StartZhanmoReady()
+    private void StartOriginalReady(int durationMilliseconds)
     {
         StopReady();
         try
         {
             _ready = new ZhanmoWeaponTrail(); AddChild(_ready);
-            _ready.Initialize(_caster!, 1000, .8f);
+            _ready.Initialize(_caster!, durationMilliseconds, .8f);
             ReadyStartCount++; ReadyDiagnostic = _ready.Diagnostic;
         }
         catch (Exception error)

@@ -98,7 +98,20 @@ internal static class ZhanmoRootCombatArithmetic
             (s with { InventoryRevision = current.InventoryRevision }) != current)
             throw new InvalidDataException("zhanmo_attack_snapshot_source_identity");
     }
+    // The only callers select one of these two exact source specifications.
+    // Sampling, RNG order, defense and health settlement share this one body.
+    private sealed record PhysicalRootSpec(int Source, int Display, string Contract, bool SourceSeries7);
+    private static readonly PhysicalRootSpec ZhanmoSpec = new(24, 11036, Contract, true);
+    private static readonly PhysicalRootSpec RanmuSpec = new(27, 11037, RanmuRootCombatArithmetic.Contract, false);
     internal static BladeRootCombatTrace Resolve(BladePhysicalAttackSnapshot s, int currentHp,
+        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
+        ResolveSource(24, s, currentHp, probabilitySeed, externalSeed, health);
+    internal static BladeRootCombatTrace ResolveSource(int source, BladePhysicalAttackSnapshot s, int currentHp,
+        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
+        ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec,
+            _ => throw new NotSupportedException("blade_physical_root_source") },
+            s, currentHp, probabilitySeed, externalSeed, health);
+    private static BladeRootCombatTrace ResolveCore(PhysicalRootSpec spec, BladePhysicalAttackSnapshot s, int currentHp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health)
     {
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || currentHp < 1 || currentHp > health.MaxHp ||
@@ -138,18 +151,30 @@ internal static class ZhanmoRootCombatArithmetic
             throw new InvalidDataException("zhanmo_source_sample_draws");
         attack = sampled.Values.Attack; weapon = sampled.Values.Weapon;
         KnownBladeFactorInt K(int v) => KnownBladeFactorInt.FromKnown(v);
-        var result = Factor.Value.Evaluate(new(K(attack.Value), K(weapon.Value), K(0))); raw = result.RawFactor;
-        factorDraw = TrainingArithmetic.DrawProbability(probability, result.FactorProbability);
+        int factorProbability;
+        if (spec.Source == 24)
+        {
+            var result = Factor.Value.Evaluate(new(K(attack.Value), K(weapon.Value), K(0)));
+            raw = result.RawFactor; factorProbability = result.FactorProbability;
+        }
+        else
+        {
+            var result = RanmuRootCombatArithmetic.Evaluate(attack.Value, weapon.Value);
+            raw = result.RawFactor; factorProbability = result.FactorProbability;
+        }
+        factorDraw = TrainingArithmetic.DrawProbability(probability, factorProbability);
         probability = factorDraw.Value.NextSeed; probabilityDraws++;
         if (!factorDraw.Value.Passed) return Trace("factor_miss");
-        // The source Series7 branch is selected with explicit NEW table0/0.
-        // This is the same100 result as old neutral tests, with distinct provenance.
-        if (TrainingArithmetic.SeriesFactor(0, 0) != 100) throw new InvalidDataException("zhanmo_series_table");
+        // Only source24 retains its original Series7/table branch with NEW0/0.
+        // Source27 has original Series1: its explicit NEW neutral100 policy is
+        // not a claim that this missing original Series1 dispatch was recovered.
+        if (spec.SourceSeries7 && TrainingArithmetic.SeriesFactor(0, 0) != 100)
+            throw new InvalidDataException("zhanmo_series_table");
         settled = BladeRootCombatArithmetic.SettleKnownRawFactor(raw.Value, currentHp, probability);
         probability = settled.CriticalDraw.NextSeed; probabilityDraws++;
         return Trace("hit");
 
-        BladeRootCombatTrace Trace(string outcome) => new(Contract, 24, 11036, 1, s.PlayerLevel, s.PlayerRoute,
+        BladeRootCombatTrace Trace(string outcome) => new(spec.Contract, spec.Source, spec.Display, 1, s.PlayerLevel, s.PlayerRoute,
             s.Attributes, raw, 100, rate, probabilitySeed, probability, probabilityDraws, hit, factorDraw, settled,
             currentHp, settled?.HpAfter ?? currentHp, settled?.Damage ?? 0, outcome)
         { PhysicalAttack = new(s, externalSeed, external, externalDraws, actorDraw, weaponDraw, maximum, midpoint, attack, weapon, raw) };
