@@ -43,6 +43,7 @@ public partial class GameUi
         if (statusRect.Size.Y <= 0) throw new InvalidDataException("mobile_combat_skill_status_bounds");
         _mobileCombatSkillStatusScroll = panel.MakeScroll(statusHost, statusRect, statusOwner, "MobileCombatSkillStatusScroll");
         RefreshMobileCombatSkillStatusBounds();
+        BindMobileCombatSkillSlider(panel, basic, list, _mobileCombatSkillScroll);
         RenderMobileCombatSkillRows(); return true;
     }
     private void RefreshMobileCombatSkillStatusBounds()
