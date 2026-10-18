@@ -22,6 +22,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='RemoteFuhu'; Switch='RemoteFuhuCombatPreset'; Helper='MobileRemoteFuhuCombatPreset.ps1'; Function='Get-MobileRemoteFuhuCombatPreset'; Label='双人三技能同步（35/36/46，当前推荐）'; Detail='第15项的46扩展：含35/36/46，不含其他技能同步。施法者实际学三技，观察者无需学；两不同账号/角色，每端一位远端。独立新存档，无药品/枪弓补给，46仍需MP≥8'}
         @{Key='LuohanStop'; Switch='LuohanStopCombatPreset'; Helper='MobileLuohanStopCombatPreset.ps1'; Function='Get-MobileLuohanStopCombatPreset'; Label='罗汉自身施法结束包验证'; Detail='单客户端专项，仅自身35的197结束包；完成261→2级→学35。原0/166/300ms表现与400/900ms伤害时序保持；独立新存档，无远端或其他技能能力'}
         @{Key='PracticeStop'; Switch='PracticeStopCombatPreset'; Helper='MobilePracticeStopCombatPreset.ps1'; Function='Get-MobilePracticeStopCombatPreset'; Label='三技能自身结束包验证（35/36/46）'; Detail='第17项的36/46扩展，单客户端专项；三技必须实际学习，伏虎MP≥8。仅自身197结束包，无远端同步或其他技能；独立新存档，原伤害时序保持'}
+        @{Key='MultiCornerCrossMap'; Switch='MultiCornerCrossMapPreset'; Helper='MobileMultiCornerCrossMapPreset.ps1'; Function='Get-MobileMultiCornerCrossMapPreset'; Label='双人两图多拐点移动'; Detail='泉州25↔泉州府西8，最多两人；两个客户端均启用新路径。独立新存档，两不同账号/角色；首客户端构建、第二复用，无需旧cap观察者选项。不含战斗/药品/新武器补给，末端位置差异仍可能存在'}
     )
 }
 # Display-only headings; original array order and number-to-key mapping stay fixed.
@@ -32,6 +33,7 @@ function Get-MobileTestGroupHeading([int]$Number) {
         13 { return '装备专项（13）' }
         14 { return '双人同步（14–16）' }
         17 { return '自身结束包专项（17–18）' }
+        19 { return '两图移动（19）' }
         default { return '' }
     }
 }
@@ -85,7 +87,7 @@ function Resolve-MobileRemoteClientBuildChoice([string]$Text) {
     }
 }
 function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
-    if ($ReuseClientBuild -and ($Target -cne 'Client' -or $Key -cnotin @('RemoteCombat','RemoteJiaye','RemoteFuhu'))) { throw '第二客户端复用只适用于第14、15、16项双人同步测试的客户端。' }
+    if ($ReuseClientBuild -and ($Target -cne 'Client' -or $Key -cnotin @('RemoteCombat','RemoteJiaye','RemoteFuhu','MultiCornerCrossMap'))) { throw '第二客户端复用只适用于第14、15、16项双人同步或第19项两图移动的客户端。' }
     $selected = @(Get-MobileTestPresets $Root $Target | Where-Object {$_.Key -ceq $Key})
     if ($selected.Count -ne 1) { throw '未知测试预设，没有启动进程。' }
     $entry = $selected[0]
@@ -113,7 +115,7 @@ try {
     Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
     Write-Host '首次推荐：罗汉＋迦叶＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
-    Write-Host '快速定位：综合测试12；双人同步14–16；专项1–11、13、17–18。编号和首次默认保持。'
+    Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；专项1–11、13、17–18。旧编号和首次默认保持。'
     for ($i=0; $i -lt $entries.Count; $i++) {
         $heading = Get-MobileTestGroupHeading ($i+1)
         if ($heading) { Write-Host ("`n{0}" -f $heading) -ForegroundColor Cyan }
@@ -130,7 +132,7 @@ try {
     if ($null -eq $key) { exit 0 }
     $global:LASTEXITCODE = 0
     $reuseClientBuild = $false
-    if ($Target -ceq 'Client' -and $key -cin @('RemoteCombat','RemoteJiaye','RemoteFuhu')) {
+    if ($Target -ceq 'Client' -and $key -cin @('RemoteCombat','RemoteJiaye','RemoteFuhu','MultiCornerCrossMap')) {
         Write-Host '需要两个不同账号/角色。现有容量为两人，每端一位已知远端；两端选择同一预设和服务器。'
         Write-Host '首次打开选 1，等构建/导入成功并进入游戏后，第二个窗口选 2。源码更新后请关闭两个客户端再重新构建。'
         while ($true) {

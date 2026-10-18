@@ -1,17 +1,20 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath, [switch]$MultiCornerCrossMapPreset)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
-$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset -or $LuohanTimingCombatPreset -or $WeaponInstanceCombatPreset -or $JiayeTimingCombatPreset -or $SourceLoopCombatPreset -or $BasicAttackCombatPreset -or $CombinedCombatPreset -or $EquipmentCombatPreset -or $RemoteCombatPreset -or $RemoteJiayeCombatPreset -or $RemoteFuhuCombatPreset -or $LuohanStopCombatPreset -or $PracticeStopCombatPreset
-if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset,$LuohanTimingCombatPreset,$WeaponInstanceCombatPreset,$JiayeTimingCombatPreset,$SourceLoopCombatPreset,$BasicAttackCombatPreset,$CombinedCombatPreset,$EquipmentCombatPreset,$RemoteCombatPreset,$RemoteJiayeCombatPreset,$RemoteFuhuCombatPreset,$LuohanStopCombatPreset,$PracticeStopCombatPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
+$PairedCombatPreset = $FieldCombatPreset -or $WeituoCombatPreset -or $IronSpearCombatPreset -or $DaxumiCombatPreset -or $WeaponSupplyCombatPreset -or $FuhuTimingCombatPreset -or $LuohanTimingCombatPreset -or $WeaponInstanceCombatPreset -or $JiayeTimingCombatPreset -or $SourceLoopCombatPreset -or $BasicAttackCombatPreset -or $CombinedCombatPreset -or $EquipmentCombatPreset -or $RemoteCombatPreset -or $RemoteJiayeCombatPreset -or $RemoteFuhuCombatPreset -or $LuohanStopCombatPreset -or $PracticeStopCombatPreset -or $MultiCornerCrossMapPreset
+if (@($FieldCombatPreset,$WeituoCombatPreset,$IronSpearCombatPreset,$DaxumiCombatPreset,$WeaponSupplyCombatPreset,$FuhuTimingCombatPreset,$LuohanTimingCombatPreset,$WeaponInstanceCombatPreset,$JiayeTimingCombatPreset,$SourceLoopCombatPreset,$BasicAttackCombatPreset,$CombinedCombatPreset,$EquipmentCombatPreset,$RemoteCombatPreset,$RemoteJiayeCombatPreset,$RemoteFuhuCombatPreset,$LuohanStopCombatPreset,$PracticeStopCombatPreset,$MultiCornerCrossMapPreset | Where-Object { $_ }).Count -gt 1) { throw 'Choose one fixed paired combat preset; presets cannot be combined.' }
 if ($PairedCombatPreset) {
-    $PresetSwitch = if ($PracticeStopCombatPreset) { 'PracticeStopCombatPreset' } elseif ($LuohanStopCombatPreset) { 'LuohanStopCombatPreset' } elseif ($RemoteFuhuCombatPreset) { 'RemoteFuhuCombatPreset' } elseif ($RemoteJiayeCombatPreset) { 'RemoteJiayeCombatPreset' } elseif ($RemoteCombatPreset) { 'RemoteCombatPreset' } elseif ($CombinedCombatPreset) { 'CombinedCombatPreset' } elseif ($BasicAttackCombatPreset) { 'BasicAttackCombatPreset' } elseif ($EquipmentCombatPreset) { 'EquipmentCombatPreset' } elseif ($SourceLoopCombatPreset) { 'SourceLoopCombatPreset' } elseif ($WeaponInstanceCombatPreset) { 'WeaponInstanceCombatPreset' } elseif ($JiayeTimingCombatPreset) { 'JiayeTimingCombatPreset' } elseif ($LuohanTimingCombatPreset) { 'LuohanTimingCombatPreset' } elseif ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
+    $PresetSwitch = if ($MultiCornerCrossMapPreset) { 'MultiCornerCrossMapPreset' } elseif ($PracticeStopCombatPreset) { 'PracticeStopCombatPreset' } elseif ($LuohanStopCombatPreset) { 'LuohanStopCombatPreset' } elseif ($RemoteFuhuCombatPreset) { 'RemoteFuhuCombatPreset' } elseif ($RemoteJiayeCombatPreset) { 'RemoteJiayeCombatPreset' } elseif ($RemoteCombatPreset) { 'RemoteCombatPreset' } elseif ($CombinedCombatPreset) { 'CombinedCombatPreset' } elseif ($BasicAttackCombatPreset) { 'BasicAttackCombatPreset' } elseif ($EquipmentCombatPreset) { 'EquipmentCombatPreset' } elseif ($SourceLoopCombatPreset) { 'SourceLoopCombatPreset' } elseif ($WeaponInstanceCombatPreset) { 'WeaponInstanceCombatPreset' } elseif ($JiayeTimingCombatPreset) { 'JiayeTimingCombatPreset' } elseif ($LuohanTimingCombatPreset) { 'LuohanTimingCombatPreset' } elseif ($FuhuTimingCombatPreset) { 'FuhuTimingCombatPreset' } elseif ($WeaponSupplyCombatPreset) { 'WeaponSupplyCombatPreset' } elseif ($DaxumiCombatPreset) { 'DaxumiCombatPreset' } elseif ($IronSpearCombatPreset) { 'IronSpearCombatPreset' } elseif ($WeituoCombatPreset) { 'WeituoCombatPreset' } else { 'FieldCombatPreset' }
     foreach ($key in $PSBoundParameters.Keys) {
         if ($key -notin @('Target',$PresetSwitch,'SkipClientBuild')) {
             throw "$PresetSwitch has fixed paired capabilities; do not combine it with $key. Use an existing launcher for custom settings."
         }
     }
-    if ($PracticeStopCombatPreset) {
+    if ($MultiCornerCrossMapPreset) {
+        . (Join-Path $PSScriptRoot 'MobileMultiCornerCrossMapPreset.ps1')
+        $FieldPreset = Get-MobileMultiCornerCrossMapPreset $Target
+    } elseif ($PracticeStopCombatPreset) {
         . (Join-Path $PSScriptRoot 'MobilePracticeStopCombatPreset.ps1')
         $FieldPreset = Get-MobilePracticeStopCombatPreset $Target
     } elseif ($LuohanStopCombatPreset) {
@@ -163,7 +166,7 @@ function Get-RepeatedServerOnlyArguments {
 }
 function Get-RepeatedPathArguments {
     if (-not $MobileMultiCornerPath) { return }
-    if ($CrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $MobileMap -ne 25 -or $PairedCombatPreset -or
+    if ($CrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $MobileMap -ne 25 -or ($PairedCombatPreset -and -not $MultiCornerCrossMapPreset) -or
         ([bool]$OrdinaryCreature -ne [bool]$EquipmentCrossMap) -or
         ($EquipmentCrossMap -and $Target -eq 'Server' -and -not $BoundedPortalLifetime)) {
         throw 'MobileMultiCornerPath requires the isolated single-player repeated map25 or bounded EquipmentCrossMap profile. Start at map25; persisted portal25/8 may resume. The EquipmentCrossMap server requires BoundedPortalLifetime.'
@@ -371,14 +374,15 @@ function Start-RepeatedServer {
             $HostArguments += @('--mobile-npc-dialogue-test', 'true')
         }
         if ($PairedCombatPreset) {
-            if ($CombinedCombatPreset) { Write-Host 'NEW CombinedCombat: actual Jiaye23 plus Daxumi, WeaponInstance and BasicAttack. Independent save, no EquipmentCombat or SourceLoop.' }
+            if ($MultiCornerCrossMapPreset) { Write-Host 'NEW multi-corner25/8 movement: both clients choose menu19 and use different accounts. Existing six appearance-only equipment items; no combat or supply capabilities.' }
+            elseif ($CombinedCombatPreset) { Write-Host 'NEW CombinedCombat: actual Jiaye23 plus Daxumi, WeaponInstance and BasicAttack. Independent save, no EquipmentCombat or SourceLoop.' }
             elseif ($BasicAttackCombatPreset) { Write-Host 'NEW BasicAttack: current male1011, level1 unarmed, one explicit request. No261 completion or learned35 is required.' }
             elseif ($WeaponSupplyCombatPreset) { Write-Host 'See docs/mobile-weapon-supply-catalog/README.md. Reuse configured resource paths; this preset has its own bounded-catalog save.' }
             elseif ($DaxumiCombatPreset) { Write-Host 'NEW DaxumiCombat: IronSpear17 plus GS41/11075. Server-resolved Weituo opens one four-second Daxumi window; original232 is not restored.' }
             elseif ($IronSpearCombatPreset) { Write-Host 'NEW IronSpearCombat: Field15 plus Weituo and one separately claimed iron spear appearance. No combat-stat grant.' }
             elseif ($WeituoCombatPreset) { Write-Host 'NEW WeituoCombat test: existing Field15 capabilities plus negotiated GS38/11072. Explicit teacher learning is required.' }
             else { Write-Host 'NEW FieldCombat test: Field29 wander, received-hit chase only for28732/28733/28734, and HP/MP shortcut consumers.' }
-            if (-not $BasicAttackCombatPreset -and -not $CombinedCombatPreset) { Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.' }
+            if (-not $BasicAttackCombatPreset -and -not $CombinedCombatPreset -and -not $MultiCornerCrossMapPreset) { Write-Host 'The six equipment items remain appearance-only. Combat skills still require actual level2 and explicit teacher learning.' }
         } elseif ($EquipmentCrossMap) {
             Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
             Write-Host 'Six saved appearance-only items follow their character across the existing portal. I or F4 opens the inventory; transfer closes the old inventory scope.'
@@ -409,7 +413,9 @@ function Start-RepeatedServer {
         }
         Write-Host "Profile: $Profile"
         Write-Host "Separate save: $SaveDirectory"
-        if ($MobileMultiCornerPath -and $EquipmentCrossMap) {
+        if ($MultiCornerCrossMapPreset) {
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose19 in both client windows. First client: build/import; second: reuse after the first enters. No observer-only option is needed."
+        } elseif ($MobileMultiCornerPath -and $EquipmentCrossMap) {
             Write-Host "Wait for business-ui listening 127.0.0.1:$Port. Mover: scripts/Start-MobileRepeatedLocal.ps1 -Target Client -EquipmentCrossMap -MobileMultiCornerPath. Old-cap observer: same command with -MobileMultiCornerPath:`$false -SkipClientBuild. Use two DIFFERENT accounts; Ctrl+C stops the server."
         } elseif ($MobileMultiCornerPath) { Write-Host "Wait for business-ui listening 127.0.0.1:$Port; start scripts/Start-MobileRepeatedLocal.ps1 -Target Client -MobileMultiCornerPath. Both processes require the flag. Ctrl+C stops the server." }
         else { Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click $ClientLauncher. Ctrl+C stops the server." }
@@ -431,6 +437,7 @@ function Start-RepeatedClient {
     if ($RemoteCombatPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
     if ($RemoteJiayeCombatPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
     if ($RemoteFuhuCombatPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
+    if ($MultiCornerCrossMapPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
     $ClientBuildLease = $null
     $ClientBuildLock = Join-Path $Root 'runtime/mobile-two-player-crossmap-client-build.lock'
     Push-Location $Root
@@ -479,7 +486,8 @@ try {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
         Write-Host "NEW TEST PRESET: $($FieldPreset.Name)" -ForegroundColor Yellow
         Write-Host "Fixed separate save: $SaveFolder. No old save is selected, copied, relabelled or migrated."
-        if ($PracticeStopCombatPreset) { Write-Host 'Owner GS35/36/46 cast-stop197 verification; single-client twelve-capability focused test.' }
+        if ($MultiCornerCrossMapPreset) { Write-Host 'Two-player original47 multi-corner movement on25/8, both clients opted in. Independent save; existing appearance equipment only, no combat teaching, medicine or weapon supply.' }
+        elseif ($PracticeStopCombatPreset) { Write-Host 'Owner GS35/36/46 cast-stop197 verification; single-client twelve-capability focused test.' }
         elseif ($LuohanStopCombatPreset) { Write-Host 'Owner GS35 cast-stop197 verification with three map8 practice targets; single-client focused test.' }
         elseif ($RemoteFuhuCombatPreset) { Write-Host 'Recommended for current three-skill two-player sync: GS35/36/46 only; still one known remote player per client.' }
         elseif ($RemoteJiayeCombatPreset) { Write-Host 'Two-player GS35/36 remote preview; extension of menu14, still one known remote player per client.' }
@@ -490,7 +498,11 @@ try {
         else {Write-Host 'Field29 wander + exact three-target received-hit chase + HP/MP shortcuts; original active enemy search is NOT enabled.' }
         Write-Host 'Shared JSON feature switches and SaveDirectory are ignored by this explicit preset; all configuration files remain unchanged.'
         Write-Host 'Optional path overrides only: runtime/mobile-field-combat.local.json (Maps, NativeLibrary, Godot).'
-        if ($PracticeStopCombatPreset) {
+        if ($MultiCornerCrossMapPreset) {
+            Write-Host 'Select19 MultiCornerCrossMap on the server and each client. First client builds/imports; the second reuses the completed build. Use two different accounts and characters.'
+            Write-Host 'Ground clicks use the existing planner and original47 point list. Travel through the existing25/8 portal after actual movement/FIFO is idle; no new teleport button.'
+            Write-Host 'No level-up or skill learning is required. Final predicted and actual stop positions can differ; this preset does not enable54 or automatic correction.'
+        } elseif ($PracticeStopCombatPreset) {
             Write-Host 'Select18 PracticeStop in the server and one client menu. This independently verifies the casting Hero GS35/36/46 stop197 roots; no remote preview capability is enabled.'
             Write-Host 'Explicit preparation follows261, level2 and actual35/36/46 learning. Enter map8 practice targets; Fuhu still requires current MP>=8. No second client is needed.'
             Write-Host 'Exact twelve capabilities: ManualLevelUp, Starter261, Practice, Density, Second, Fuhu, FuhuTiming, LuohanTiming, LuohanStop, JiayeStop, FuhuStop, JiayeTiming.'
@@ -613,8 +625,9 @@ try {
     $GrowthArguments = @(Get-RepeatedGrowthArguments) + $PathArguments
     if ($MobileMultiCornerPath) {
         if ($EquipmentCrossMap) {
-            $SaveFolder = 'runtime/saves-mobile-multicorner-equipment-crossmap-v1'
-            Write-Host 'NEW bounded equipment portal25/8 multi-corner movement, at most two players. Each client independently opts in; an old-cap observer keeps its original single-target movement. The server requires BoundedPortalLifetime. Final prediction/server position may differ.' -ForegroundColor Yellow
+            if (-not $MultiCornerCrossMapPreset) { $SaveFolder = 'runtime/saves-mobile-multicorner-equipment-crossmap-v1' }
+            if ($MultiCornerCrossMapPreset) { Write-Host 'NEW menu19: both clients use MultiCornerPath; the server fixes bounded portal transfer. At most two accounts, fresh independent save. Final prediction/server position may differ.' -ForegroundColor Yellow }
+            else { Write-Host 'NEW bounded equipment portal25/8 multi-corner movement, at most two players. Each client independently opts in; an old-cap observer keeps its original single-target movement. The server requires BoundedPortalLifetime. Final prediction/server position may differ.' -ForegroundColor Yellow }
         } else {
             $SaveFolder = 'runtime/saves-mobile-multicorner-path-v1'
             Write-Host 'NEW isolated map25 multi-corner movement: original47 point list;256points/256m bounds. Final prediction/server position may differ. Both endpoints must explicitly enable this capability.' -ForegroundColor Yellow

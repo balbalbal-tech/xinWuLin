@@ -116,3 +116,12 @@ RemoteCombat使用独立新存档与六个明确父能力。需要两个不同�
 第17项的36/46扩展。服务端和一个客户端选择18 / PracticeStop，明确准备261→2级→实际学习35/36/46后，到图8现有三目标施法；伏虎仍需MP≥8。仅自身197，不包含远端同步或其他技能。12项精确父依赖、独立新存档及验证边界见 ../mobile-practice-stop-preset/README.md。原17保持35专项、首次JiayeTiming默认不变。
 
 Actual finite PowerShell first results: new preparation and old17 exact argument/save/channel equivalence 101; menu/helper/dispatch136. Both natural exit0; no production/fixture repairs. Inputs include the original Python/.NET preflight changes, whose bytes remain identical. No SDK, Host, native or rendered GUI run in this entry batch.
+
+
+## 第19项：双人两图多拐点移动
+
+服务端与两个客户端均选择19 / MultiCornerCrossMap，使用两个不同账号/角色；两个客户端默认都启用新路径，不需要旧cap观察者参数。首客户端选择构建，成功进入游戏后第二客户端选择复用；仍使用根目录原两BAT及原构建锁。此项是最多两人、泉州25与泉州府西8的移动专项，另建 `runtime/saves-mobile-multicorner-crossmap-menu-20261018-v1`；不会迁移旧档。无需完成261或学习技能，原六件外观装备仍随正常新角色生成，无战斗、药品或新武器领取能力。旧18项与首次JiayeTiming推荐保持。
+
+实际地面点击复用现导航规划，完整路线发送一次原47；原门户保持真实idle/空FIFO准入，原49与末端位置差异不变。详见 `../mobile-multicorner-preset/README.md`。本入口只做有限PowerShell参数/菜单检查；Windows双击、完整画面与网络实链不在本入口批新增验证范围。
+
+第19项首轮实际PowerShell参数/旧18项对照89、菜单/helper/分派146、既有路径资格/JSON27均自然退出0；生产和fixture无运行修改。没有新增SDK、Host、TCP或GUI执行。
