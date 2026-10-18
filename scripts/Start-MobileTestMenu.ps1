@@ -25,6 +25,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='MultiCornerCrossMap'; Switch='MultiCornerCrossMapPreset'; Helper='MobileMultiCornerCrossMapPreset.ps1'; Function='Get-MobileMultiCornerCrossMapPreset'; Label='双人两图多拐点移动'; Detail='泉州25↔泉州府西8，最多两人；两个客户端均启用新路径。独立新存档，两不同账号/角色；首客户端构建、第二复用，无需旧cap观察者选项。不含战斗/药品/新武器补给，末端位置差异仍可能存在'}
         @{Key='FemaleEquipment'; Switch='FemaleEquipmentMap25'; Helper='MobileFemaleEquipmentPreset.ps1'; Function='Get-MobileFemaleEquipmentPreset'; Label='单人女角色三武器（琴/笛/灵枝）'; Detail='真实女角色，泉州25基础移动；接近野叟2米内领取玉韵琴、短笛、白羽各一次，在背包装卸查看原外观。独立女装备档；无攻击/技能、跨图或多人'}
         @{Key='FemaleEquipmentTwoPlayer'; Switch='FemaleEquipmentTwoPlayerMap25'; Helper='MobileFemaleEquipmentTwoPlayerPreset.ps1'; Function='Get-MobileFemaleEquipmentTwoPlayerPreset'; Label='双人女角色换装互看（琴/笛/灵枝）'; Detail='泉州25，两不同账号/角色；接近野叟2米内各领三武器一次，背包装卸互看。独立双女档，每端一位远端；首客户端构建、第二复用，无攻击/技能或跨图'}
+        @{Key='TumoDemo'; Switch='TumoDemo'; Helper='MobileTumoDemoPreset.ps1'; Function='Get-MobileTumoDemoPreset'; Label='屠魔刀法动作与耗蓝演示（单人）'; Detail='NEW单人独立新档，泉州25↔泉州府西8；仅屠魔1038动作与实际耗蓝，不造成伤害。先按I装备本档戒刀，再到图8选中真实无赖目标，以快捷1演示；K查看资格。只开一个客户端，无需升级或学习六技'}
     )
 }
 # Display-only headings; original array order and number-to-key mapping stay fixed.
@@ -38,6 +39,7 @@ function Get-MobileTestGroupHeading([int]$Number) {
         19 { return '两图移动（19）' }
         20 { return '女角色装备（20）' }
         21 { return '双女换装互看（21）' }
+        22 { return '单人动作演示（22）' }
         default { return '' }
     }
 }
@@ -119,7 +121,7 @@ try {
     Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
     Write-Host '首次推荐：罗汉＋迦叶＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
-    Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；专项1–11、13、17–18。旧编号和首次默认保持。'
+    Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔动作演示22；专项1–11、13、17–18。旧编号和首次默认保持。'
     for ($i=0; $i -lt $entries.Count; $i++) {
         $heading = Get-MobileTestGroupHeading ($i+1)
         if ($heading) { Write-Host ("`n{0}" -f $heading) -ForegroundColor Cyan }
