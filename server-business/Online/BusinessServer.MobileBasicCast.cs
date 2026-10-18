@@ -16,10 +16,14 @@ public sealed partial class BusinessServer
             if(MobileBasicAdmission(peer,true) is {} denied)throw new InvalidOperationException(denied);
             if(_store.State.MobileMetricRecords[id].BasicAttack?.Casts.LastOrDefault() is {Status:"pending"} stale&&!_mobileBasicCasts.ContainsKey(id))CancelMobileBasic(peer,stale,"reload");
             var proof=PrepareMobileBasicTarget(peer,request.Target.Uid,true);var sample=scope.Registry.CaptureMetric(scope.Runtime!);
-            var position=MetricWire(sample.State.Position);var direction=MetricWire(sample.State.Facing);
+            var position=MetricWire(sample.State.Position);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1)||!MobileWanderReportedTarget(peer,proof.Entry,1,request.TargetPosition)||
-                Math.Abs(request.Direction.X-direction.X)>.01||Math.Abs(request.Direction.Z-direction.Z)>.01||Math.Abs(request.Direction.Y)>.01)
+                !MobileTargetCastDirection.IsLegal(request.Direction))
                 throw new InvalidOperationException("basic_position_fence");
+            // Same NEW cast-local direction policy as targeted practice skills.
+            // The real unarmed/target/range proof above is unchanged; no metric
+            // facing, movement or source-missile timing is modified here.
+            var direction=request.Direction;
             string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(MobilePracticeSession(peer)+":basic:"+request.SpellSerial)));
             if(_store.State.MobileMetricRecords[id].BasicAttack?.Casts.FirstOrDefault(c=>c.OperationId==operation) is {} prior)
             {

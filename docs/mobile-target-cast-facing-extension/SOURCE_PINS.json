@@ -1,0 +1,82 @@
+{
+  "original_sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "HeroController.cs",
+      "git_blob": "1ac3955964aba00a5c891c2774fd2f17d1437737",
+      "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+      "bytes": 20999,
+      "line_scope": "349-389"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LocatableController.cs",
+      "git_blob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48",
+      "sha256": "72a2060968fae9432dc1164d46cc10980194a5b02498aba0ba94e7e81ff17321",
+      "bytes": 16255,
+      "line_scope": "146-173"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "bytes": 56694,
+      "line_scope": "574-588"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AutoState.cs",
+      "git_blob": "ec8935e54e127ec872a334fb4273accfbe49b29f",
+      "sha256": "5e6aa2cfe3c6307e110c952eef5760feb2ec220b5a071c4468c63e7246689595",
+      "bytes": 41107,
+      "line_scope": "497-548;1011-1035"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellTargetType.cs",
+      "git_blob": "7861188702977aeb21c5b1afce5c2c63268ebe03",
+      "sha256": "046b3a19e9bdb326bc0cfe91a0dd8dcede5b357172d03ed591d362ad088be8cd",
+      "bytes": 214,
+      "line_scope": "enum Enemy=2"
+    }
+  ],
+  "worlddb_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "decoded_inputs": [
+    {
+      "name": "decoded-six-skills.json",
+      "sha256": "1bfcb222c80b35d387d882c18f8892074efc9a6627aba5d927d8406a099c50ec"
+    },
+    {
+      "name": "basic-spell-selected.json",
+      "sha256": "2df44b84d55fe2cd0157ca43294f310b760052fe8f5c8523525e6720653e312a"
+    }
+  ],
+  "spell_info": [
+    {
+      "spellID": 11072,
+      "spellTargetType": 2,
+      "isTargetNullable": true
+    },
+    {
+      "spellID": 11073,
+      "spellTargetType": 2,
+      "isTargetNullable": true
+    },
+    {
+      "spellID": 11075,
+      "spellTargetType": 2,
+      "isTargetNullable": false
+    },
+    {
+      "spellID": 11001,
+      "spellTargetType": 2,
+      "isTargetNullable": false
+    }
+  ]
+}

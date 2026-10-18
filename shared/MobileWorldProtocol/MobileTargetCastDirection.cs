@@ -1,10 +1,10 @@
 namespace Jianxia2.MobileWorldProtocol;
 
 // Targeted HeroController.CastSpell faces target-self before packing original187.
-// This bounded mobile adapter restores the plane direction for35/36/46 only.
+// This bounded mobile adapter restores the plane direction only for the implemented known-NPC requests.
 public static class MobileTargetCastDirection
 {
-    public static bool Applies(int rootSkill) => rootSkill is 35 or 36 or 46;
+    public static bool Applies(int rootSkill) => rootSkill is 1 or 35 or 36 or 38 or 39 or 41 or 46;
 
     // Vec3 is three float32 values, not an angle or integer direction index.
     // Reuse the existing Host direction tolerance; zero/nonfinite is never legal.

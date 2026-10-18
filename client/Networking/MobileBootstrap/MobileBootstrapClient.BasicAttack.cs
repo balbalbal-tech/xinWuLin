@@ -78,8 +78,10 @@ public sealed partial class MobileBootstrapClient
     {
         if (!CanCastCombatBasicAttack(target) || _combatSerial == uint.MaxValue) return false;
         var motion = RepeatedPath!.Motion;
+        var targetPosition = target.Snapshot().Body.Locatable.Position;
+        if (!MobileTargetCastDirection.TryResolve(motion.Position, targetPosition, motion.Direction, out var direction)) return false;
         var packet = MobileWorldCodec.EncodeSpellCastRequest(new(11001, ++_combatSerial, target.Guid,
-            target.Snapshot().Body.Locatable.Position, _combatSpeedEpoch, motion.Position, motion.Direction));
+            targetPosition, _combatSpeedEpoch, motion.Position, direction));
         ClearFuhuTiming(); ClearLuohanTiming(); ClearJiayeTiming(); ClearBasicAttackRoot();
         _combatMissileImpacts.Clear(); _combatImpactOrdinal = 0; _combatImpactTerminal = false; _combatWenshuCastConfirmed = false;
         _combatPendingRoot = 1; _combatPendingDisplay = 11001; _combatTarget = target;
