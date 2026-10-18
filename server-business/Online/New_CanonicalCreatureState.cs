@@ -74,7 +74,10 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal sealed record DeathNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,
         ObjGuid Guid,InstGuid Instance,string Name,OrdinaryNpcDeathEvent Source);
     internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,int CommandKind,NewMobileMetricSnapshot Snapshot)
-    { internal Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance? SourceDispatch {get;init;} }
+    {
+        internal Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance? SourceDispatch {get;init;}
+        internal New_OrdinarySuccessfulCommand? SuccessfulCommand {get;init;}
+    }
     private long lastDeathTransition;
     private long revision = 1;
     private bool live = true;
@@ -225,20 +228,25 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(!live)return;
         var before=ReadResources();var motionRevision=runtime.CaptureMotion()?.State.Revision;
         if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
-        runtime.Continue(frame,e=>
+        var expectedRoot=runtime.Inspect().RootLifetime;var expectedCreation=creation;
+        var expectedLifetime=runtime.CaptureMotion()?.State.Lifetime;
+        runtime.ContinueWithWalkNotifications(frame,e=>
         {
             if(!live||e.SourceId!=configuration.SpawnId||e.Transition!=lastDeathTransition+1)
                 throw new InvalidOperationException("ordinary_death_transition_identity");
             lastDeathTransition=e.Transition; // No retry/replay after the committed source event.
             onDeath?.Invoke(new(this,creation,regionOwner,Guid,instance,configuration.Name,e));
-        },(kind,m)=>
+        },notice=>
         {
-            // Only walkDemo receives this closure directly from the successful,
-            // notification-permitted queued-command callback. Wander's later
-            // synthesized arrival/current-snapshot path must remain unproven.
-            var proof=walkDemo?Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance.FromKnownSuccessfulCallback(
-                new(frame.Context.Frame,Guid.Uid,creation,kind,true,true,true,true)):null;
-            onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,kind,m){SourceDispatch=proof});
+            var actual=notice.SuccessfulCommand;
+            // The original callback and the public post-sync snapshot are distinct.
+            // Same-frame arrival217 cannot borrow a preceding command2 proof.
+            var proof=live&&ReferenceEquals(expectedCreation,creation)&&expectedLifetime is {} lifetime&&lifetime.Character==Guid.Uid&&
+                actual?.MatchesPublication(frame.Context.Frame,expectedRoot,lifetime,notice.CommandKind,notice.Snapshot)==true
+                ?Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance.FromKnownSuccessfulCallback(
+                    new(frame.Context.Frame,Guid.Uid,creation,notice.CommandKind,true,true,true,true)):null;
+            onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,notice.CommandKind,notice.Snapshot)
+                {SourceDispatch=proof,SuccessfulCommand=actual});
         });
         if(ReadResources()!=before||runtime.CaptureMotion()?.State.Revision!=motionRevision)revision++;
     }

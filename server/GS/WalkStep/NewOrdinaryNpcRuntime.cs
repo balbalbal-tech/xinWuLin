@@ -171,6 +171,8 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         }
     }
     public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null,Action<int,NewMobileMetricSnapshot>? onWalk=null)
+        =>ContinueWithWalkNotifications(frame,onDeath,onWalk is null?null:n=>onWalk(n.CommandKind,n.Snapshot));
+    public FiniteHeartbeatResult? ContinueWithWalkNotifications(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null,Action<New_OrdinaryWalkNotification>? onWalk=null)
     {
         ArgumentNullException.ThrowIfNull(frame);
         lock(gate)
@@ -187,16 +189,23 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
                 if(practiceWander)
                 {
                     var wasMoving=authority.CaptureMetricOwned().State.Moving;
-                    var result=authority.NewContinuePracticeWander(frame,observations,null);
+                    New_OrdinarySuccessfulCommand? established=null;
+                    var result=authority.NewContinuePracticeWander(frame,observations,(kind,sourceSnapshot)=>
+                    {
+                        if(established is not null)throw new InvalidOperationException("ordinary_duplicate_successful_command_callback");
+                        established=New_OrdinarySuccessfulCommand.Capture(frame.Context.Frame,root,kind,sourceSnapshot);
+                    });
                     lastResult=result.Heartbeat;
                     authority.NewSyncPracticeWanderPoint();projectedSource=authority.NewReadPracticeWanderPoint();
-                    // NEW ordinary wire notifications after committed motion/source-point sync.
-                    // Preserve the source Player-only establishment notification gate unchanged.
+                    // Preserve the existing notification and post-sync snapshot. Only
+                    // the actual permitted callback above supplies source provenance;
+                    // diagnostic Events.Any or natural arrival cannot mint it.
                     var current=authority.CaptureMetricOwned();
                     if(result.Events.Any(e=>e.Kind=="established")||wasMoving&&!current.State.Moving)
-                        onWalk?.Invoke(current.State.Moving?2:1,current);
+                        onWalk?.Invoke(new(current.State.Moving?2:1,current,established));
                 }
-                else lastResult=authority.ContinueHeldMetricWithActualStop(frame,observations,onWalk,new ActualWalkDemoStopSource(this,root)).Heartbeat;
+                else lastResult=authority.ContinueHeldMetricWithActualStop(frame,observations,(kind,sourceSnapshot)=>
+                    onWalk?.Invoke(new(kind,sourceSnapshot,New_OrdinarySuccessfulCommand.Capture(frame.Context.Frame,root,kind,sourceSnapshot))),new ActualWalkDemoStopSource(this,root)).Heartbeat;
             }
             else lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,observations,e=>
                 {
