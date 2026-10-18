@@ -9,10 +9,10 @@ foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestGroupHeading
  Check ($null -ne $fn) "actual function $name"
  . ([scriptblock]::Create($fn.Extent.Text))
 }
-$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop') 'exact known enum only'
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop,PracticeStop') 'exact known enum only'
 $server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
-Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12,6') 'counts come from actual helpers'
-Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 17) 'seventeen distinct saves'
+Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12,6,12') 'counts come from actual helpers'
+Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 18) 'eighteen distinct saves'
 for($i=0;$i -lt $server.Count;$i++){
  Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and $server[$i].Preset.BoundedPortalLifetime -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
 }
@@ -42,21 +42,24 @@ $remoteFuhuExpected=@($server[14].Preset.EnabledSwitches)+@('MobileCombatFuhu','
 Check ((Resolve-MobileTestChoice '16' 'JiayeTiming') -ceq 'RemoteFuhu' -and ($server[15].Preset.EnabledSwitches -join ',') -ceq ($remoteFuhuExpected -join ',') -and @($remoteFuhuExpected|Select-Object -Unique).Count -eq 12) 'sixteenth exact remote15 plus three capabilities'
 Check ($server[15].Detail.Contains('含35/36/46，不含其他技能同步') -and $server[15].Detail.Contains('观察者无需学') -and $server[15].Label.Contains('当前推荐')) 'new three-skill instructions have explicit finite scope'
 Check (@($server[0..14]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileRemoteCombatFuhuPreview'}).Count -eq 0) 'first fifteen never implicitly enable remote46'
+$practiceStopExpected='MobileManualLevelUp,MobileStarter261,MobileCombatPractice,MobileCombatDensity,MobileCombatSecond,MobileCombatFuhu,MobileCombatFuhuTiming,MobileCombatLuohanTiming,MobileCombatLuohanStop,MobileCombatJiayeStop,MobileCombatFuhuStop,MobileCombatJiayeTiming'
+Check ((Resolve-MobileTestChoice '18' 'JiayeTiming') -ceq 'PracticeStop' -and ($server[17].Preset.EnabledSwitches -join ',') -ceq $practiceStopExpected) 'eighteenth exact twelve owner-stop dependencies'
+Check ($server[17].Preset.SaveFolder -ceq 'runtime/saves-mobile-practice-stop-20261017-v1' -and $server[17].Detail.Contains('单客户端') -and $server[17].Detail.Contains('无远端同步')) 'new three-owner scope and isolated save explicit'
 $luohanStopExpected='MobileManualLevelUp,MobileStarter261,MobileCombatPractice,MobileCombatDensity,MobileCombatLuohanTiming,MobileCombatLuohanStop'
 Check ((Resolve-MobileTestChoice '17' 'JiayeTiming') -ceq 'LuohanStop' -and (Resolve-MobileTestChoice 'LuohanStop' 'Field') -ceq 'LuohanStop' -and ($server[16].Preset.EnabledSwitches -join ',') -ceq $luohanStopExpected) 'seventeenth exact six owner35 capabilities'
 Check ($server[16].Preset.SaveFolder -ceq 'runtime/saves-mobile-luohan-stop-20261017-v1' -and $server[16].Label -ceq '罗汉自身施法结束包验证' -and $server[16].Detail.Contains('单客户端专项') -and $server[16].Detail.Contains('0/166/300ms') -and $server[16].Detail.Contains('400/900ms')) 'new owner35 menu preserves timing and single-client scope'
 Check (@($server[0..15]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileCombatLuohanStop'}).Count -eq 0) 'old sixteen never implicitly enable owner197'
-foreach($group in @(@{Number=1;Heading='专项测试（1–11）'},@{Number=12;Heading='综合测试（12）'},@{Number=13;Heading='装备专项（13）'},@{Number=14;Heading='双人同步（14–16）'},@{Number=17;Heading='罗汉结束包专项（17）'})){
+foreach($group in @(@{Number=1;Heading='专项测试（1–11）'},@{Number=12;Heading='综合测试（12）'},@{Number=13;Heading='装备专项（13）'},@{Number=14;Heading='双人同步（14–16）'},@{Number=17;Heading='自身结束包专项（17–18）'})){
  Check ((Get-MobileTestGroupHeading $group.Number) -ceq $group.Heading) "display group $($group.Number)"
 }
-Check (@((2..11)+@(15,16)|Where-Object {(Get-MobileTestGroupHeading $_) -cne ''}).Count -eq 0) 'headings do not split old grouped entries'
+Check (@((2..11)+@(15,16,18)|Where-Object {(Get-MobileTestGroupHeading $_) -cne ''}).Count -eq 0) 'headings do not split old grouped entries'
 $menuText=Get-Content $MenuPath -Raw
-Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；专项1–11、13、17。')) 'first default and display-only group integration remain explicit'
+Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；专项1–11、13、17–18。')) 'first default and display-only group integration remain explicit'
 Check ((Resolve-MobileTestChoice '' 'JiayeTiming') -ceq 'JiayeTiming') 'first recommendation explicit Enter'
 Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
 Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
 Check ($null -eq (Resolve-MobileTestChoice 'Q' 'WeaponSupply')) 'Q cancels'
-foreach($bad in @('0','18','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
+foreach($bad in @('0','19','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
  $caught=$false;try{$null=Resolve-MobileTestChoice $bad 'Field'}catch{$caught=$true};Check $caught "reject choice $bad"
 }
 $work=Join-Path ([IO.Path]::GetTempPath()) ('mobile-menu-'+[Guid]::NewGuid().ToString('N'))
@@ -74,7 +77,7 @@ try{
  $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
  # Actual production dispatch with a no-game launcher double. All helper bytes are original.
  @'
-param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$SkipClientBuild)
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$PracticeStopCombatPreset,[switch]$SkipClientBuild)
 $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
 '@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
  $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'

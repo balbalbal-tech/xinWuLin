@@ -1,4 +1,4 @@
-﻿# 新版移动测试：两个固定入口
+# 新版移动测试：两个固定入口
 
 平时使用根目录这一对文件即可：
 
@@ -109,3 +109,10 @@ RemoteCombat使用独立新存档与六个明确父能力。需要两个不同�
 本入口批只做PowerShell实际生产函数与参数准备检查；未启动SDK、Host、native或游戏，也未做Windows BAT双击/GUI验收。Host真实TCP与客户端consumer/Godot结果属于各自独立验证，不作为本入口批的新验收结果。
 
 实际轻PowerShell结果：新预设参数准备及旧16项精确基线对照230项、菜单/helper/实际分派131项，均自然退出0。首次pwsh进程在加载脚本前因默认缓存目录只读而退出134；保留原日志后，仅将HOME/XDG缓存配置到可写的独立目录，脚本首次实际执行即通过，未作生产或测试源码修复。
+
+
+## 第18项：三技能自身结束包验证（35/36/46）
+
+第17项的36/46扩展。服务端和一个客户端选择18 / PracticeStop，明确准备261→2级→实际学习35/36/46后，到图8现有三目标施法；伏虎仍需MP≥8。仅自身197，不包含远端同步或其他技能。12项精确父依赖、独立新存档及验证边界见 ../mobile-practice-stop-preset/README.md。原17保持35专项、首次JiayeTiming默认不变。
+
+Actual finite PowerShell first results: new preparation and old17 exact argument/save/channel equivalence 101; menu/helper/dispatch136. Both natural exit0; no production/fixture repairs. Inputs include the original Python/.NET preflight changes, whose bytes remain identical. No SDK, Host, native or rendered GUI run in this entry batch.
