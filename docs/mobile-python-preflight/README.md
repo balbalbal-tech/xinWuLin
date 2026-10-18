@@ -1,0 +1,11 @@
+# Python runtime diagnosis before the mobile server ABI probe
+
+The paired BAT menus reach Start-MobileRepeatedLocal.ps1. Previously that server checked only whether its configured Python command existed. The original probe_native.py correctly checks pointer width before loading the library, but its nonzero exit was then uniformly described as a native DLL validation failure with advice to rebuild. A32-bit interpreter or non-working WindowsApps command alias could therefore receive misleading DLL repair advice.
+
+This change queries the same selected command with Python standard-library sys.version_info, struct.calcsize('P') and sys.executable before invoking the unchanged ABI probe. A successful Python3/64-bit identity is printed. Missing command, failed execution, invalid/alias output, wrong major version or pointer width stops with a runtime-specific explanation and terminal commands to inspect the installed interpreter. Merely finding WindowsApps/python.exe is not treated as success; an actual valid interpreter response is required.
+
+No automatic PATH/configuration changes, software installation, DLL rebuild, save migration or deletion is performed. The existing native ABI check still runs after a valid interpreter and retains all DLL safety checks. The client path is unchanged. Only the narrow server pre-probe anchor changes in the shared launcher; no preset/menu/capability arguments change.
+
+The test substitutes a function for the Python command and checks eight bounded outcomes. It does not load a DLL, invoke real dotnet/Godot, start a server or use user files. Windows execution itself is not claimed from Linux PowerShell. Actual validation on2026-10-17: the isolated PowerShell runtime completed8 mocked checks with natural exit0. All3 PowerShell files also parsed with zero errors, without invoking the full launcher. Source and tests required no repairs.
+
+The first process failed before entering the script (exit134) because PowerShell attempted its default read-only home cache. That original log/exit is preserved. Running the same bytes under the existing project environment.sh isolated HOME/XDG succeeded; no system directory or user settings were changed. The8 results belong to that environment-configured run, not the failed process.

@@ -289,7 +289,9 @@ function Start-RepeatedServer {
     $Maps = Require-BusinessPath $Maps
     $NativeLibrary = Require-BusinessPath $NativeLibrary
     if ([IO.Path]::GetFileName($NativeLibrary) -ne 'business_lua.dll') { throw 'Expected business_lua.dll.' }
-    if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) { throw 'x64 Python is required for the native ABI probe.' }
+    . (Join-Path $Root 'scripts/MobilePythonPreflight.ps1')
+    $pythonRuntime = Assert-MobilePython64 $Python
+    Write-Host ("Python runtime: {0} | Python {1} | {2}-bit." -f $pythonRuntime.Executable, $pythonRuntime.Major, $pythonRuntime.Bits)
     & $Python (Join-Path $Root 'tools/modern_lua_business/probe_native.py') --library $NativeLibrary
     if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started. Rebuild business_lua.dll from the current repository with tools/modern_lua_business/build_native_windows.py and your existing source/output arguments. The current growth_lua_ordinary_api_version must be 1.' }
     $ModuleLibrary = $null
