@@ -5,6 +5,7 @@ public partial class BusinessMain
 {
     private void InitializeMobileEquipment()
     {
+        _ui.MobileEquipmentToggleRequested += ToggleMobileEquipment;
         _ui.MobileEquipmentRequested += (state, item) =>
         {
             if (_mobile is not { EnableEquipmentPreview: true } owner ||
@@ -40,20 +41,30 @@ public partial class BusinessMain
     }
     private bool MobileEquipmentInput(InputEvent input)
     {
-        if (_mobile is not { EnableEquipmentPreview: true } owner ||
+        if (_mobile is not { EnableEquipmentPreview: true } ||
             input is not InputEventKey { Pressed: true, Echo: false } key || _ui.TextFocused) return false;
         if (key.Keycode == Key.Escape && _ui.MobileEquipmentOpen)
         { _ui.ResetMobileEquipment(); GetViewport().SetInputAsHandled(); return true; }
         if (key.Keycode is not (Key.I or Key.F4)) return false;
+        if (!ToggleMobileEquipment()) return false;
+        GetViewport().SetInputAsHandled(); return true;
+    }
+    private bool ToggleMobileEquipment()
+    {
+        // Keyboard and the original HUD bag icon use this same current-owner admission.
+        if (_ui.TextFocused || _ui.ModalOpen && !_ui.MobileEquipmentOpen ||
+            _mobileExiting || _leaving || _logoutPending ||
+            _mobile is not { EnableEquipmentPreview: true, Phase: MobileBootstrapPhase.InMap,
+                EquipmentState: { Active: true } state } owner || !owner.Connection.Connected) return false;
         if (_ui.MobileEquipmentOpen) _ui.ResetMobileEquipment();
-        else if (!_mobileExiting && !_leaving && !_logoutPending &&
-            owner.Phase == MobileBootstrapPhase.InMap && owner.EquipmentState is { Active: true } state)
+        else
         {
             if (owner.CanUseCombatMedicine) owner.TryRequestMedicineState();
             ObserveMobileMedicineBag(owner);
             _ui.ShowMobileEquipment(state, owner.Presentation.CurrentCash, owner.Presentation,
                 owner.EnableManualLevelUp, MobileManualLevelUpCanRequest(owner), owner.NextLevelExperienceCost);
         }
-        GetViewport().SetInputAsHandled(); return true;
+        return true;
     }
+
 }
