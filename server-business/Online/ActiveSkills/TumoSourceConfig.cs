@@ -1,0 +1,132 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using Jianxia2.BusinessScripts;
+
+namespace Jianxia2.BusinessHost.ActiveSkills;
+
+internal sealed record TumoSourceRecord(string Category, int Index, string Value);
+internal sealed record TumoSourceConfiguration(int SkillId, int Level,
+    IReadOnlyList<TumoSourceRecord> Records, int? ManaPointCost);
+
+// Reads original GS configuration only. There is deliberately no damage, sub-skill,
+// state, inventory, player, world, RNG or cast entry point in this module.
+internal static class TumoSourceConfig
+{
+    internal const int RootSkill = 2359, FirstSubSkill = 2363, StateSubSkill = 2362;
+    internal const int MobilePresentationSkill = 1038;
+    private const string FunctionsHash = "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
+    private static readonly string[] Categories = ["SKILL_LEVEL_BASE_ATTRIB", "SKILL_LEVEL_COST_ATTRIB",
+        "SKILL_LEVEL_MISSLE_ATTRIB", "SKILL_MAGIC_DAMAGE_ATTRIB", "SKILL_MAGIC_STATE_ATTRIB", "SKILL_MAGIC_IMME_ATTRIB"];
+
+    internal static TumoSourceConfiguration Read(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        // These hashes identify server rules, not replaceable client appearance assets.
+        var source = skillId switch
+        {
+            RootSkill => (Length: 1353, Hash: "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"),
+            FirstSubSkill => (Length: 1140, Hash: "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91"),
+            StateSubSkill => (Length: 1035, Hash: "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b"),
+            _ => throw new NotSupportedException("tumo_configuration_skill_domain")
+        };
+        if (level != 1) throw new NotSupportedException("tumo_configuration_level_domain");
+        byte[] functions = RequireOriginal(originalFunctions, 7016, FunctionsHash);
+        byte[] script = RequireOriginal(originalScript, source.Length, source.Hash);
+        using var reader = new PrivateReader(functions, script);
+        var records = new List<TumoSourceRecord>();
+        for (int category = 0; category < Categories.Length; category++)
+        {
+            bool ended = false;
+            // The largest actual category has two entries. A finite extra slot
+            // observes the original -1 end marker; missing termination is rejected.
+            for (int index = 1; index <= 3; index++)
+            {
+                byte[] value = reader.Query(category, index);
+                if (value.Length == 1 && value[0] == 0) { ended = true; break; }
+                if (value.Any(b => b is < 32 or > 126)) throw new InvalidDataException("tumo_configuration_non_ascii_record");
+                records.Add(new(Categories[category], index, Encoding.ASCII.GetString(value)));
+            }
+            if (!ended) throw new InvalidDataException("tumo_configuration_unterminated_category");
+        }
+        int? cost = null;
+        foreach (var row in records.Where(r => r.Category == Categories[1]))
+        {
+            string[] fields = row.Value.Split(',');
+            if (fields.Length != 2 || fields[0] != "cost_mana_point" || cost is not null ||
+                !int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out int value))
+                throw new InvalidDataException("tumo_configuration_cost_shape");
+            cost = value;
+        }
+        // A missing cost category remains unknown/not supplied, never implicit zero.
+        return new(skillId, level, records.AsReadOnly(), cost);
+    }
+
+    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes, int length, string sha)
+    {
+        if (bytes.Length != length || !Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("tumo_configuration_source_identity");
+        return bytes.ToArray();
+    }
+
+    // NEW bounded Lua5.5 execution adapter. Reuses the existing bridge; all host
+    // calls except the three argument reads and one result write are rejected.
+    // Its ABI entry is named OnDeath but no death event/gameplay state is installed.
+    private sealed class PrivateReader : IDisposable
+    {
+        private readonly LuaVm vm;
+        private int category, index, reads;
+        private byte[]? reply;
+        private bool running;
+        internal PrivateReader(byte[] functions, byte[] script)
+        {
+            vm = new LuaVm(Transport, 2 * 1024 * 1024, 100000);
+            try
+            {
+                var loaded = vm.Load(Chunks(functions, script));
+                if (!loaded.Success) throw new InvalidDataException("tumo_configuration_load:" + loaded.Error);
+            }
+            catch { vm.Dispose(); throw; }
+        }
+        internal byte[] Query(int category, int index)
+        {
+            if (running || category is < 0 or > 5 || index is < 1 or > 3)
+                throw new InvalidOperationException("tumo_configuration_query_domain");
+            this.category = category; this.index = index; reads = 0; reply = null; running = true;
+            try
+            {
+                var result = vm.Run(1);
+                if (!result.Success || reads != 3 || reply is null)
+                    throw new InvalidDataException("tumo_configuration_query:" + result.Error);
+                return reply.ToArray();
+            }
+            finally { running = false; }
+        }
+        private HostReply Transport(HostCall call)
+        {
+            if (!running || call.Player != 1) throw new NotSupportedException("tumo_configuration_no_gameplay_context");
+            if (call.Operation == 1 && reply is null && call.A == reads + 1 && call.B == 0 && call.C == 0 && call.D == 0)
+            {
+                reads++;
+                return new(call.A switch { 1 => category, 2 => index, 3 => 1, _ => throw new InvalidDataException("tumo_configuration_argument_count") });
+            }
+            if (call.Operation == 4 && reads == 3 && reply is null && call.Message.Length is > 0 and <= 319)
+            { reply = call.Message.ToArray(); return new(); }
+            throw new NotSupportedException("tumo_configuration_host_operation");
+        }
+        private static byte[] Chunks(byte[] functions, byte[] script)
+        {
+            // Compatibility for the original finite tables only. Exact original
+            // chunks are inserted unchanged, with their one real Include resolved.
+            const string prefix = "function getn(t) return #t end\nfunction floor(x) return (x // 1) | 0 end\n" +
+                "function Include(p) if p ~= '\\\\script\\\\skill\\\\skillfunctions.lua' then MissingPinnedInclude() end\n";
+            const string suffix = "\nlocal categories={'SKILL_LEVEL_BASE_ATTRIB','SKILL_LEVEL_COST_ATTRIB','SKILL_LEVEL_MISSLE_ATTRIB','SKILL_MAGIC_DAMAGE_ATTRIB','SKILL_MAGIC_STATE_ATTRIB','SKILL_MAGIC_IMME_ATTRIB'}\n" +
+                "function OnDeath() local c=GetTask(1); local i=GetTask(2); local l=GetTask(3); local r=GetSkillLevelData(categories[c+1],i,l); if r == -1 then Msg2Player('\\0') else Msg2Player(r) end end\n";
+            using var output = new MemoryStream();
+            output.Write(Encoding.ASCII.GetBytes(prefix)); output.Write(functions);
+            output.Write(Encoding.ASCII.GetBytes("\nend\n")); output.Write(script);
+            output.Write(Encoding.ASCII.GetBytes(suffix)); return output.ToArray();
+        }
+        public void Dispose() => vm.Dispose();
+    }
+}

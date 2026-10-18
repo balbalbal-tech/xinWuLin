@@ -1,0 +1,56 @@
+{
+  "scope": "Original GS L1 configuration only; no gameplay execution",
+  "base": "/workspace/shared/jianxia-resume-20261017/integration/mobile-combat-map-visual-data-only",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scripts": [
+    {
+      "skill": 2359,
+      "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+      "originalPath": "script/skill/少林俗家/屠魔刀法.lua",
+      "bytes": 1353,
+      "gitBlobOid": "fb7040622b5b4449e4efe86afaeef7312d360246",
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "encoding": "GB18030",
+      "archive": "recovery/script.zip",
+      "archiveMember": "script/skill/少林俗家/屠魔刀法.lua"
+    },
+    {
+      "skill": 2363,
+      "path": "server-business/Online/CombatSkills/Resources/tumo/2363.lua",
+      "originalPath": "script/skill/少林俗家/屠魔刀法(招).lua",
+      "bytes": 1140,
+      "gitBlobOid": "63724126aad85e26149f384cbf01683cc9d4ed3e",
+      "sha256": "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91",
+      "encoding": "GB18030",
+      "archive": "recovery/script.zip",
+      "archiveMember": "script/skill/少林俗家/屠魔刀法(招).lua"
+    },
+    {
+      "skill": 2362,
+      "path": "server-business/Online/CombatSkills/Resources/tumo/2362.lua",
+      "originalPath": "script/skill/少林俗家/屠魔刀法(招子).lua",
+      "bytes": 1035,
+      "gitBlobOid": "9f0936b8e735dfec25f6f035d73e67667b6a78ee",
+      "sha256": "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b",
+      "encoding": "GB18030",
+      "archive": "recovery/script.zip",
+      "archiveMember": "script/skill/少林俗家/屠魔刀法(招子).lua"
+    }
+  ],
+  "scriptArchiveSha256": "444a659bf7eb053838d3a2e054ed9e23557299fa62a90371592a36e9b6352c79",
+  "existingHelper": {
+    "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+    "bytes": 7016,
+    "gitBlobOid": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+  },
+  "mobileDifference": {
+    "display": 1038,
+    "rootAtoE": 1611,
+    "subAtoE": 2014,
+    "scriptSha256": "3df9bb9467285e0412e4981ab09105e79350724e22452e1f790e1e4f649dd065",
+    "containerSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3"
+  },
+  "sourceQuery": "GetSkillLevelData(category,index,1); exact six original categories; end -1 observed",
+  "adapter": "NEW private existing Lua5.5 bridge, original bytes unchanged, pinned Include only; no host gameplay callbacks"
+}
