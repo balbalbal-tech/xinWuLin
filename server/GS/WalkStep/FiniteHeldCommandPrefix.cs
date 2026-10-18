@@ -178,7 +178,11 @@ public sealed partial class FiniteWalkAuthority
                     if(nativeTable5Pair.NewTryOriginal701CurrentAdmission(this,nativeConsumer,Mark,out var admission))
                     {
                         if(nativeTable5Pair.NewTryOriginal701TargetResolution(this,admission,Mark,out var target))
+                        {
+                            if(nativeTable5Pair.NewTryOriginal701HandlerRandom(this,target,frame,Mark,out var handler))
+                                return Finish(HeldPrefixDisposition.UnsupportedDispatchOrAction,handler.BoundaryPc,handler.Detail);
                             return Finish(HeldPrefixDisposition.UnsupportedDispatchOrAction,target.BoundaryPc,target.Detail);
+                        }
                         return Finish(HeldPrefixDisposition.UnsupportedDispatchOrAction,admission.BoundaryPc,admission.Detail);
                     }
                     return Finish(HeldPrefixDisposition.UnsupportedDispatchOrAction,nativeConsumer.BoundaryPc,nativeConsumer.Detail);

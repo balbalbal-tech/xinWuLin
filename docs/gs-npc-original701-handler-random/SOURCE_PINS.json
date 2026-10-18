@@ -1,0 +1,124 @@
+{
+  "status": "Closed bounded701/L2 handler seed/draw/cleanup through5b9155; modern private random adaptation is not original GLIBC",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "source_hash_kind": "SHA256 of exact raw ELF bytes [entry,end), static only",
+  "functions": [
+    {
+      "point": "0x5b880c",
+      "entry": "0x5b880c",
+      "end": "0x5b9fb8",
+      "sha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5"
+    },
+    {
+      "point": "0x4d4a8a",
+      "entry": "0x4d4a8a",
+      "end": "0x4d4a9e",
+      "sha256": "9d43199a050ecc2733fc57538f7394b1f005d38e7fc5092e54876dec8c7db66c"
+    },
+    {
+      "point": "0x5d7612",
+      "entry": "0x5d7612",
+      "end": "0x5d764a",
+      "sha256": "9af603f62877c09fcba0566f12c02ea17211bed0c8d63d21cc0a30a78bc51925"
+    },
+    {
+      "point": "0x5d75a8",
+      "entry": "0x5d75a8",
+      "end": "0x5d75d0",
+      "sha256": "78fe39a2395589da6a94548a5dea2309b668e6f36e99563fba6369571c1ef541"
+    },
+    {
+      "point": "0x5d6f06",
+      "entry": "0x5d6f06",
+      "end": "0x5d6f4b",
+      "sha256": "1966cd9b1e506b431bbc61c1881bc09f408a4afaab83382e94fbd663520a499c"
+    },
+    {
+      "entry": "0x44c198",
+      "end": "0x44c1a8",
+      "external_symbol": "srand@GLIBC_2.2.5",
+      "sha256": "058474b5bbfc7b8092d86994675305f18ec5b6bac72758ab0f9b1be0c3a678bc"
+    },
+    {
+      "entry": "0x44bee8",
+      "end": "0x44bef8",
+      "external_symbol": "rand@GLIBC_2.2.5",
+      "sha256": "8ba11cd73afc2c69bcb660e14e03d5e4bf7abefb42d0d5b3013abf01d084e995"
+    }
+  ],
+  "base_tree": "integration/active-ai-skill701-target-resolution",
+  "required_target7_final_manifest_sha256": "e11c1e692c18ee0fe15d075cd00391345bb79a5b05cd70859815e604413510ef",
+  "target7_local_freeze_manifest_sha256": "83b379799db608aa74d2f60abfff8f1aaf4c9bd4a3e8ac5a1b6bca3e58d5b307",
+  "published_commit": null,
+  "closed_boundary": "0x5b9155",
+  "ordered_steps": [
+    "5b8fb6 obtains g_SubWorldSet;5b8fc0 ->4d4a8a reads global g_GlobalVariable+1C at4d4a99, receiver argument does not supply another clock",
+    "5b8fc7 calls external srand@PLT44c198 with returned frame bits;5b8fcc calls external rand@PLT44bee8 exactly once",
+    "5b8fd1 sign-extends returned AL to signed int;5b8fe5 ->5d7612(firstarg=signextendedlowbyte,secondarg=1)",
+    "5d7630 writes1440 lowbyte;5d7643 ->5d75a8 writes1441=1 at5d75bd then1442=1 at5d75c7;1443 is not written here",
+    "5b8fea actual type0 branches5b90ef;97/98 mutation path5b9011..5b90ea is skipped",
+    "5b90ff ->5d6f06 receives actualroot+13C4;5d6f12 clearsbyte0;5d6f35 clearsbyte+C+12*i fori0..9, bound5d6f3e",
+    "5b910b clearsactual13A0;actualtype0 skips6,7,14 calls and stops5b9155 before following metadata reads"
+  ],
+  "new_adapters": [
+    "One immutable accepted core-frame context supplies this separate logged original getter read; prior common-loop reads are not reused as an observation",
+    "Exclusively owned NEW System.Random uint32-bit-pattern seed mapping and one nonnegative int32 draw, or a bounded injected sample; not original GLIBC algorithm, seed state, sequence or global disturbance",
+    "Zero supplied samples stops at5b8fcc after one seed/one draw attempt, with no inferred sample, source writes, cleanup, rollback or replay"
+  ],
+  "unsupported": [
+    "Original GLIBC shared process state and future-selection disturbance",
+    "Other source owners/skill types",
+    "Following5b9155 metadata/action dispatch",
+    "Completed attack, successful command S, damage and full heartbeat"
+  ],
+  "validation": {
+    "tracked_input_count": 454,
+    "input_kinds": {
+      "resource_or_build_input": 10,
+      "project": 73,
+      "source": 369,
+      "documentation": 2
+    },
+    "initial_staged_manifest_sha256": "649f9e5779323ce99e8ebc7c0d91bf56e92a4924369e8d17c8277cbe18c9e5da",
+    "pre_build_inputs_sha256": "23c618fb0c0b9e654560584af9c030dc1111e8152d054bc937927cad123ec6a9",
+    "preceding_shared_updates": [],
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:21.49",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 19558,
+        "sha256": "d26858a401f8ce3340590e849192829f58134460e905aafb290fad80b7998178"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 981,
+        "sha256": "87610e167ef48a12fb939bf9c858365c0fc5e61a4e1dd98cbfce32300387ac13"
+      }
+    ]
+  }
+}
