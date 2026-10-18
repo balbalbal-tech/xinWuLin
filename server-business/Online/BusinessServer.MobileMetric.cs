@@ -47,6 +47,7 @@ public sealed partial class BusinessServer
                 var origin=scope.Registry.CaptureMetric(runtime).State.Position;
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
                 NewMobileQueueResult result;
+                bool isolatedTimingStart=false;
                 if(MobileMultiCornerPathEnabled&&!peer.MultiCornerPathAccepted&&!MobileMultiCornerPathMixedAudience)
                 {RefuseMetricInput(peer,"metric_supplied_path_capability");return true;}
                 if(MobileMultiCornerPathEnabled&&peer.MultiCornerPathAccepted)
@@ -58,6 +59,7 @@ public sealed partial class BusinessServer
                     var points=walk.Points.Select(p=>new MetricPoint(p.X,p.Z)).ToArray();
                     if(!scope.Navigation.TryAcceptPath(origin,target,points,out _,out var reason))
                     {RefuseMetricInput(peer,reason);return true;}
+                    isolatedTimingStart=MobilePathTimingCanBegin(peer,scope,runtime);
                     result=scope.Registry.EnqueueMetricPath(runtime,walk.SpeedEpoch,target,points);
                 }
                 else
@@ -66,13 +68,14 @@ public sealed partial class BusinessServer
                     result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
                 }
                 if(result.Accepted&&!result.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
-                if(result.Accepted){scope.PathAccepted=true;MarkMobilePracticeMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
+                if(result.Accepted){ObserveMobilePath47(peer,scope,origin,target,isolatedTimingStart);scope.PathAccepted=true;MarkMobilePracticeMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
             if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.IsKeepServerMoving||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
+            ObserveMobilePath49(scope); // diagnostic consumption boundary; never socket arrival or authority position
             var stopResult=scope.Registry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
             if(stopResult.Accepted&&!stopResult.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
             if(stopResult.Accepted)scope.StopQueued=true;
@@ -104,8 +107,8 @@ public sealed partial class BusinessServer
             var beforeMetric=scope.Registry.CaptureMetric(runtime);
             var previous=beforeMetric.State.Position;
             var remoteMotion=new List<RemoteMotionDelivery>();
-            var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
-                ?(command,snapshot)=>CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion):null);
+            var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled||ObservesMobilePath(scope)
+                ?(command,snapshot)=>{ObserveMobilePathCommand(scope,command,snapshot);if(MobileTwoPlayersEnabled)CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion);}:null);
             MobileLastMetricHeartbeatResult=result;MobileLastHeartbeatResult=result.Heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
             if(result.Heartbeat.Disposition==FiniteHeartbeatDisposition.NewPracticeDeadHold)
@@ -117,6 +120,7 @@ public sealed partial class BusinessServer
             }
             if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||result.Heartbeat.BoundaryPc!=0x5aaec4)
                 throw new InvalidOperationException("mobile_metric_heartbeat_refused:"+result.Heartbeat.Reason);
+            ObserveMobilePathStep(scope,beforeMetric.State,result.Snapshot.State);
             var terminals=result.Events.Where(e=>e.Kind=="stopped").ToArray();
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");

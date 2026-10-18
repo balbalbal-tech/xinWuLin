@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using Jianxia2.Shared.Diagnostics;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
 using Packet = Jianxia2.MobileWorldProtocol.Packet;
@@ -45,6 +47,13 @@ public sealed class MobileRepeatedPathState
     private MobileSpeedSettings? _settings;
     private MobilePathOperation? _active;
     private readonly bool _multiCornerPath;
+    private MobileClientPathTimingRecorder? _timing;
+    internal MobileClientPathTimingRecorder EnableTimingDiagnosticsForTest()
+    {
+        AssertThread();
+        if(!_multiCornerPath||_hasStarted||_retired||_timing is not null)throw new InvalidOperationException("path_timing_before_multicorner_start_required");
+        return _timing=new(Stopwatch.Frequency);
+    }
     private Vector3f[]? _route;
     private int _routeIndex;
     private Vector3f _target, _direction;
@@ -138,6 +147,7 @@ public sealed class MobileRepeatedPathState
         var start=MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch,origin,_direction,target,0,0,Array.AsReadOnly(points)));
         var operation=new MobilePathOperation();AppendMovement(start);
         ReachedOperation=null;_active=operation;_target=target;_route=points;_routeIndex=0;_hasStarted=true;
+        _timing?.Started47(operation,Stopwatch.GetTimestamp(),new(target.X,target.Z));
         if(length==0)Finish(reached:true);
         return operation;
     }
@@ -185,6 +195,7 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
+        _timing?.Advance(operation,Stopwatch.GetTimestamp(),seconds);
         if (_route is not null) { AdvanceRoute(seconds); return; }
         EnsureRoom(2); // includes proof room when enabled, before changing P/D
         _proof?.EnsureAppendable();
@@ -227,17 +238,20 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();if(_retired)return;
         if(_proof is not null)throw new InvalidOperationException("death_stop_proof_domain");
+        if(_active is {} timingOperation)_timing?.Retire(timingOperation);
         ReachedOperation=null;ClearActive();_outbox.Clear();
     }
     public void Retire()
     {
-        AssertThread(); _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;
+        AssertThread();if(_active is {} timingOperation)_timing?.Retire(timingOperation);
+        _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;
         _settings = null; _proof?.Retire(); _outbox.Clear(); // old scope's untransferred packets must never reach new selection
     }
     private void Finish(bool reached = false)
     {
         EnsureRoom(2); var stop = EncodeStop();
         AppendMovement(stop); // irrevocably ordered before any later47 in this live scope
+        if(_active is {} timingOperation)_timing?.Finished49(timingOperation,Stopwatch.GetTimestamp(),new(_x,_z),reached);
         ReachedOperation = reached ? _active : null;
         ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
     }
