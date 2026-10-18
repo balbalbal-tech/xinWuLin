@@ -1,0 +1,76 @@
+{
+  "source_json": {
+    "path": "client/assets/ui/source/MainWindow.json",
+    "sha256": "67cbeab7c693046de47eb08d4f896038bc4723b7e340a430aae8d6959bfff8a8",
+    "original_source": "Assets/Resources/UI/Forms/MainWindow.prefab",
+    "original_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "original_prefab_sha256": "52463f1999cfbb3591ac009a8ea029c6597cf0c1056cb0a18c9d1364cc128516"
+  },
+  "original_atlas": {
+    "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+    "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+    "bytes": 2741649
+  },
+  "nodes": [
+    {
+      "name": "$TargetOff",
+      "id": "2311711068029935570",
+      "sprites": [
+        {
+          "name": "CoTarget",
+          "texture": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+          "rect": [
+            1279,
+            1380,
+            100,
+            76
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "guid": "6030921b2976e6a48976bfaeaaa0ad5a",
+          "fileId": "5563855341512092086",
+          "pixelsPerUnit": 100
+        }
+      ]
+    },
+    {
+      "name": "$TargetOn",
+      "id": "2471619960928961502",
+      "sprites": [
+        {
+          "name": "OpTarget",
+          "texture": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+          "rect": [
+            1072,
+            1544,
+            70,
+            76
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "guid": "6030921b2976e6a48976bfaeaaa0ad5a",
+          "fileId": "6421762986040440099",
+          "pixelsPerUnit": 100
+        }
+      ]
+    },
+    {
+      "name": "$TargetBtn",
+      "id": "4123357325258260233",
+      "sprites": []
+    }
+  ],
+  "source_handler": {
+    "read_only_source_sha256": "61b4e4bc449c8b133df622eb905ba6f740bfd66f42f3d258784cf5b24c5ccc9e",
+    "method": "OnClick_TargetBtn",
+    "meaning": "toggles mTargetState and queues SpellInfoRefresh; NEW cycle deliberately differs"
+  }
+}

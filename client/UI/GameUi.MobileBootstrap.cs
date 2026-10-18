@@ -97,7 +97,7 @@ public partial class GameUi
         if (AdventureNotice != text) SetAdventureNotice(text);
         ApplyMobileSystemChat();
     }
-    private void ResetMobileBootstrapHud() { ResetMobileMinimap(); ResetMobileHeroPortrait(); _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
+    private void ResetMobileBootstrapHud() { ResetMobileTargetCycleHud(); ResetMobileMinimap(); ResetMobileHeroPortrait(); _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
 
     // A narrow NEW arrangement of the same source widgets. The larger legacy
     // arrangement binds gameplay, task tracking and an equipped bag, so it is
@@ -175,6 +175,7 @@ public partial class GameUi
             { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
         }
         BindMobileHeroPortrait(hud);
+        BindMobileTargetCycle(hud, regions);
         BindMobileMinimap(regions);
         void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)
         {

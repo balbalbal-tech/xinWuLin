@@ -11,7 +11,8 @@ public partial class BusinessMain
     private long _mobileCombatEventCursor;
     private MobileBootstrapClient? _mobileCombatReceiptOwner;
     private string _mobileCombatNoticeError = "";
-    private void InitializeMobileCombat() => _ui.MobileCombatCastRequested += CastMobileCombat;
+    private void InitializeMobileCombat()
+    { _ui.MobileCombatCastRequested += CastMobileCombat; _ui.MobileTargetCycleRequested += RequestMobileTargetCycle; }
 
     private bool MobileCombatOwnerCurrent(MobileBootstrapClient? owner) => _mobileCombatPracticeEnabled &&
         !_mobileExiting && !_leaving && !_logoutPending && !_worldProfileRejected && _ui.Page == "adventure" &&
@@ -24,7 +25,7 @@ public partial class BusinessMain
 
     private void ResetMobileCombat(bool endShortcutSession = false)
     {
-        ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
+        ResetMobileTargetCycle(); ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
         _mobileCombatOwner = null; _mobileCombatHero = null; _mobileCombatNoticeError = "";
         _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(clearShortcutSession: endShortcutSession); _ui?.ResetMobileFuhuCastbar(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
     }

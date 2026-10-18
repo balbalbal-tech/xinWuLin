@@ -28,7 +28,7 @@ public partial class BusinessMain
         selected.Scope.Project(selected.Entry).Asset == OrdinaryAssetContract.Creature1183;
 
     private void CancelMobileCombatGesture()
-    { _mobileCombatClick.Cancel(); _mobileCombatPressed = _mobileCombatReleased = null; }
+    { _mobileTargetCycleIntent = null; _mobileCombatClick.Cancel(); _mobileCombatPressed = _mobileCombatReleased = null; }
     private void ClearMobileCombatTarget()
     { CancelMobileCombatGesture(); _mobileCombatSelected = null; _adventure?.ClearMobileCombatTarget(); _ui?.ClearMobileCombatTargetInfo(); }
 
@@ -101,6 +101,7 @@ public partial class BusinessMain
 
     private void ProcessMobileCombatTargetSelection()
     {
+        ProcessMobileTargetCycle();
         ProcessMobileCombatCorpsePick();
         var released = _mobileCombatReleased; _mobileCombatReleased = null;
         if (released is not null && MobileCombatInputReady && MobileCombatTargetCurrent(released) &&
