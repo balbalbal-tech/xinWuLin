@@ -53,6 +53,7 @@ public partial class GameUi
 
     public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null)
     {
+        ObserveMobileHeroPortrait(snapshot);
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
         _mobileMapTravelGuideProvider = mapGuide;
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
@@ -95,7 +96,7 @@ public partial class GameUi
         if (AdventureNotice != text) SetAdventureNotice(text);
         ApplyMobileSystemChat();
     }
-    private void ResetMobileBootstrapHud() { _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
+    private void ResetMobileBootstrapHud() { ResetMobileHeroPortrait(); _mobileHudMap = null; _mobileSystemChatText = ""; _mobileMapTravelGuideProvider = null; CloseMobileMapTravelGuide(); }
 
     // A narrow NEW arrangement of the same source widgets. The larger legacy
     // arrangement binds gameplay, task tracking and an equipped bag, so it is
@@ -121,8 +122,9 @@ public partial class GameUi
             label.VerticalAlignment = VerticalAlignment.Center; Ui.Fill(label);
         }
         Text("$playerName", new(24, 16), new(430, 44));
-        Move("$bg", regions, new(24, 68), new(56, 60));
-        Text("$HeroLevel", new(28, 81), new(48, 36));
+        Move("$ptotoBtn", regions, new(8, 76), new(84, 84));
+        Move("$bg", regions, new(24, 168), new(56, 60));
+        Text("$HeroLevel", new(28, 181), new(48, 36));
         var hp = Move("$myHpSlider", regions, new(100, 76), new(304, 32));
         foreach (var child in hp.GetChildren().OfType<Control>()) Ui.Anchor(child, LayoutPreset.TopLeft, Vector2.Zero, hp.Size);
         var mp = Move("$myMpSlider", regions, new(100, 116), new(304, 32));
@@ -164,6 +166,7 @@ public partial class GameUi
             if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$WorldMapBtn" or "$bagBtn" or "$QuestListBtn"))
             { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
         }
+        BindMobileHeroPortrait(hud);
         void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)
         {
             var item = Move(name, parent, position, new(88, 104), anchor);

@@ -1,0 +1,128 @@
+{
+  "base_local_tree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-combat-shortcut-notice",
+  "accepted_notice_manifest_sha256": "30414039a544a815caaaaa2a0cb97f2c4683d2642a63dbad28164eef6acdc23d",
+  "existing_code": [
+    {
+      "path": "client/UI/GameUi.MobileBootstrap.cs",
+      "sha256": "f1fc0da1cfa40b53b8026841c6254a5aab8a00ba31eedae24875289714809ee1"
+    },
+    {
+      "path": "client/UI/GameUi.MainHudData.cs",
+      "sha256": "e611c54da2c4af4a18b2ef60036f27aceedf66808a49a656055a123bde686127"
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "sha256": "59bd9c7bf7e670fbbe48b0c5f25888f91d4826926cbcbd0106839cd6ef543c1f"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "sha256": "38e4e88dc90fb5124a00244ec267b4b3a12561dd41f308cc3cd5a3c0cdc4af15"
+    }
+  ],
+  "portrait": {
+    "image_key": "icon_0014",
+    "atlas_path": "client/assets/ui/source_icons.png",
+    "blob_oid": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e",
+    "bytes": 2308429,
+    "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+    "region_top_origin": [
+      1023,
+      104,
+      84,
+      84
+    ],
+    "png_validation": {
+      "signature_valid": true,
+      "all_chunk_bounds_valid": true,
+      "all_chunk_crcs_valid": true,
+      "iend_present": true,
+      "trailing_bytes": 0,
+      "chunk_count": 41,
+      "pillow_verify": true,
+      "full_decode": true,
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGBA"
+    },
+    "region_validation": {
+      "name": "icon_0014",
+      "rect_top_origin": [
+        1023,
+        104,
+        84,
+        84
+      ],
+      "bounds_xyxy_exclusive": [
+        1023,
+        104,
+        1107,
+        188
+      ],
+      "inside_atlas": true,
+      "size": [
+        84,
+        84
+      ],
+      "pixel_count": 7056,
+      "nontransparent_pixels": 7056,
+      "fully_transparent_pixels": 0,
+      "fully_opaque_pixels": 7056,
+      "partially_transparent_pixels": 0,
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        84,
+        84
+      ],
+      "decoded_rgba_sha256": "eccdcaf544fdef65ef01a3e321d825b16227662a48d8a08165471112a9b0fb03",
+      "coordinate_source": "integration/mobile-combat-shortcut-notice/client/UI/SourceIcons.cs:48"
+    },
+    "materialization": "Existing fixed-commit UI_Icon_0329f7e3ca.png blob cache reused at the exact source_icons.png repository path; no new image/network retrieval.",
+    "proof_path": "/workspace/shared/jianxia-resume-20261017/recovery/mobile-hero-portrait-source/proof.json",
+    "proof_sha256": "5de8f997d761b74f5f6410c291dfd85c461a93b08ce726754b4d479b2f7f4bf4",
+    "tree_pin_evidence": [
+      {
+        "path": "publication/trees/57c4283b8b024ae6a79006a816376328a7270428.json",
+        "sha256": "4df4c1e1e5c2d8e10e33fe66515915cf127b5999a2e3c536dc45e49262fe8507",
+        "tree_oid": "57c4283b8b024ae6a79006a816376328a7270428",
+        "tree_oid_recomputed": "57c4283b8b024ae6a79006a816376328a7270428",
+        "source": "locally-computed-publication-plan",
+        "target_entry": {
+          "path": "source_icons.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+        }
+      },
+      {
+        "path": "publication/trees/805480f306783ae9636abd78589612bb2cfa464e.json",
+        "sha256": "91ec83c38a82f65f76f3e9ef1c364629d53130d56a7bd5a4df25d07713fbb6c8",
+        "tree_oid": "805480f306783ae9636abd78589612bb2cfa464e",
+        "tree_oid_recomputed": "805480f306783ae9636abd78589612bb2cfa464e",
+        "source": "GitHub tree response",
+        "target_entry": {
+          "path": "source_icons.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e",
+          "size": 2308429,
+          "url": "https://api.github.com/repos/balbalbal-tech/xinWuLin/git/blobs/f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+        }
+      }
+    ],
+    "visual_inspection": "Complete original atlas viewed; no rendered live HUD claim."
+  },
+  "current_mobile_source_node": {
+    "path": "client/assets/ui/source/MainWindow.json",
+    "blob_oid": "404f3b6b0736576619c85354a96102299e52c289",
+    "sha256": "67cbeab7c693046de47eb08d4f896038bc4723b7e340a430aae8d6959bfff8a8",
+    "node_id": "742785922890916355",
+    "image_id": "7066863790470198744",
+    "button_id": "8426956734297894579"
+  },
+  "boundary": "This input is already admitted male1011 display profile, not a newly read wire appearance field."
+}
