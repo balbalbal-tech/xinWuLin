@@ -42,9 +42,13 @@ public sealed partial class BusinessServer
     }
     private void RetireTerminalMobileLuohanTiming(Peer peer)
     {
-        if(peer.Character is uint id&&_mobileLuohanPresentations.ContainsKey(id)&&
-            (!_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"}))
-            _mobileLuohanPresentations.Remove(id);
+        if(peer.Character is not uint id||!_mobileLuohanPresentations.TryGetValue(id,out var held))return;
+        var root=_store.State.MobileMetricRecords.GetValueOrDefault(id)?.PracticeSkill?.Casts.LastOrDefault();
+        if(root is {Status:"pending"})return;
+        // Consume before publication. A failed owner write never retries damage
+        // or creates another stop for this accepted root.
+        _mobileLuohanPresentations.Remove(id);
+        PublishMobileLuohanStop(peer,held,root);
     }
     private void RetireMobileLuohanTiming(Peer peer)
     {

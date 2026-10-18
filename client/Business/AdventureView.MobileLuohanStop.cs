@@ -1,0 +1,29 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+namespace Jianxia2.Client.Business;
+
+internal partial class AdventureView
+{
+    private void ObserveMobileLuohanStop(MobileBootstrapClient owner, MobileCombatPracticeEvent receipt)
+    {
+        // Original SpellStop's Hero branch retires the matching foreground
+        // action; PositionReal/DirectionReal/SmoothMove.Abort belong to non-Hero.
+        if (!owner.CanUseCombatLuohanStop || receipt.SkillId != 11069 || !HeroReady || _player is null || _player.Dead ||
+            _mobileBinding is not { } binding || !MobileCurrent(binding) || receipt.ScopeEpoch != binding.ScopeEpoch ||
+            !ReferenceEquals(_mobileCombatVisualOwner, owner) || _mobileCombatVisualBinding != binding ||
+            owner.Presentation.Hero is not { } hero || hero.Guid != receipt.CasterGuid ||
+            !ReferenceEquals(receipt.CasterCreation, hero) || !ReferenceEquals(_mobileCombatVisualHero, hero) ||
+            _mobileCombatCastSequence <= 0 || _mobileCombatCastDisplayId != 11069 ||
+            receipt.CastSerial == 0 || receipt.CastInstance == 0 || receipt.CastSerial != _mobileCombatCastSerial ||
+            receipt.CastInstance != _mobileCombatCastInstance || !ReferenceEquals(_mobileCombatCastTarget, receipt.Target) ||
+            !ReferenceEquals(_mobileCombatCastTargetCreation, receipt.TargetCreation) ||
+            _mobileCombatVisual is not { } visual || !GodotObject.IsInstanceValid(visual) || visual.IsQueuedForDeletion())
+        { MobileCombatVisualDiagnostic = "actual197_owner_or_root_retired"; return; }
+        // No target lookup: its accepted creation may already have retired.
+        // Keep every confirmed impact/audio tail; only the owned chant is stopped.
+        visual.RetireChant(_mobileCombatCastSequence);
+        _mobileCombatCastSequence = 0; _mobileCombatCastDisplayId = 0; _mobileCombatCastSerial = 0; _mobileCombatCastInstance = 0;
+        _mobileCombatCastTarget = null; _mobileCombatCastTargetCreation = null;
+        MobileCombatVisualDiagnostic = receipt.IsCanceled ? "actual197_cancelled_chant_retired" : "actual197_completed_chant_retired";
+    }
+}

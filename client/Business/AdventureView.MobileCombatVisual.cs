@@ -60,6 +60,7 @@ internal partial class AdventureView
         if (!ReferenceEquals(_mobileCombatVisualOwner, owner)) _mobileCombatVisualLastSequence = 0;
         if (receipt.Sequence <= _mobileCombatVisualLastSequence) return;
         _mobileCombatVisualLastSequence = receipt.Sequence;
+        if (receipt.Kind == MobileCombatPracticeEventKind.Stop) { ObserveMobileLuohanStop(owner, receipt); return; }
         bool timingFuhu = receipt.SkillId == 11046 && owner.CanUseCombatFuhuTiming;
         bool timingLuohan = receipt.SkillId == 11069 && owner.CanUseCombatLuohanTiming;
         bool timingJiaye = receipt.SkillId == 11070 && owner.CanUseCombatJiayeTiming;

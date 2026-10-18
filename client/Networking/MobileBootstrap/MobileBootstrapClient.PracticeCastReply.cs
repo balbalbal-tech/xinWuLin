@@ -5,7 +5,7 @@ public sealed partial class MobileBootstrapClient
 {
     // A pre188 request and an accepted instance are separate fences. An older
     // uncorrelated empty2435 cannot decide a request which has no response yet.
-    private bool CanCompletePracticeCastFromState => _combatPendingRoot is not (35 or 36 or 46) || _combatInstance != 0;
+    private bool CanCompletePracticeCastFromState => !AwaitingLuohanStop && (_combatPendingRoot is not (35 or 36 or 46) || _combatInstance != 0);
 
     private bool ConsumePracticeCastReply(MobileSpellCastResponse reply)
     {

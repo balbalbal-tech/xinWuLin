@@ -29,6 +29,7 @@ public partial class BusinessMain
     private bool _mobileCombatFuhuEnabled;
     private bool _mobileCombatFuhuTimingEnabled;
     private bool _mobileCombatLuohanTimingEnabled;
+    private bool _mobileCombatLuohanStopEnabled;
     private bool _mobileCombatJiayeTimingEnabled;
     private bool _mobileCombatBasicAttackEnabled;
     private bool _mobileRemoteCombatPreviewEnabled;
@@ -148,6 +149,7 @@ public partial class BusinessMain
             _mobileCombatFuhuEnabled = MobileCombatFuhuLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatFuhuTimingEnabled = MobileCombatFuhuTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatFuhuEnabled);
             _mobileCombatLuohanTimingEnabled = MobileCombatLuohanTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileCombatLuohanStopEnabled = MobileCombatLuohanStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatLuohanTimingEnabled);
             _mobileCombatJiayeTimingEnabled = MobileCombatJiayeTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatSecondEnabled);
             _mobileCombatBasicAttackEnabled = MobileCombatBasicAttackLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileRemoteCombatPreviewEnabled = MobileRemoteCombatPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);

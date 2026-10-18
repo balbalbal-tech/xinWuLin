@@ -4,9 +4,14 @@ using Jianxia2.Client.Networking.OrdinaryObjects;
 using MobilePacket=Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 public enum MobileCombatPracticeLoadState { Unknown,Loading,Ready,Error }
-public enum MobileCombatPracticeEventKind { Cast,Hurt,Death,Chant,Channel,ChantCancelled }
+public enum MobileCombatPracticeEventKind { Cast,Hurt,Death,Chant,Channel,ChantCancelled,Stop }
 public sealed record MobileCombatPracticeSnapshot(MobileCombatPracticeLoadState State,OrdinaryCombatState? Lesson,string Error);
-public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPracticeEventKind Kind,long ScopeEpoch,ObjGuid CasterGuid,New_OrdinaryObject Target,object TargetCreation,uint SkillId,long Damage,long FinalHp,Vector3f? CastDirection=null,Vector3f? CastPosition=null,uint CastSerial=0,ulong CastInstance=0,long ImpactOrdinal=0);
+public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPracticeEventKind Kind,long ScopeEpoch,ObjGuid CasterGuid,New_OrdinaryObject Target,object TargetCreation,uint SkillId,long Damage,long FinalHp,Vector3f? CastDirection=null,Vector3f? CastPosition=null,uint CastSerial=0,ulong CastInstance=0,long ImpactOrdinal=0)
+{
+    public bool IsCanceled { get; init; }
+    public int InterruptBy { get; init; }
+    public object? CasterCreation { get; init; }
+}
 public sealed record MobileCombatRetaliationEvent(long Sequence,long ScopeEpoch,New_OrdinaryObject Attacker,object AttackerCreation,object AttackerDeath,ObjGuid HeroGuid,object HeroCreation,long Damage,long FinalHp,uint SkillId);
 public sealed partial class MobileBootstrapClient
 {
@@ -209,7 +214,7 @@ public sealed partial class MobileBootstrapClient
         if((packet.Opcode is 193 or 194 or 195)&&_combatPendingRoot==35&&CanUseCombatLuohanTiming){ReceiveLuohanTimingStage(packet);return;}
         if((packet.Opcode is 193 or 194 or 195)&&_combatPendingRoot==36&&CanUseCombatJiayeTiming){ReceiveJiayeTimingStage(packet);return;}
         if((packet.Opcode is 193 or 194)||packet.Opcode==195&&_combatPendingRoot==46&&CanUseCombatFuhuTiming){ReceiveFuhuTimingStage(packet);return;}
-        if(packet.Opcode==188){var r=MobileWorldCodec.DecodeSpellCastResponse(packet);if(ConsumeBasicAttackRejection(r)||ConsumePracticeCastReply(r))return;if(r.SpellSerial!=_combatPendingSerial||r.Error!=0||r.InstanceId==0||(_combatPendingRoot==1&&CanUseCombatBasicAttack||_combatPendingRoot==46&&CanUseCombatFuhuTiming||_combatPendingRoot==35&&CanUseCombatLuohanTiming||_combatPendingRoot==36&&CanUseCombatJiayeTiming)&&_combatInstance!=0)throw new InvalidDataException("mobile_combat_cast_response");_combatInstance=r.InstanceId;return;}
+        if(packet.Opcode==188){var r=MobileWorldCodec.DecodeSpellCastResponse(packet);if(ConsumeBasicAttackRejection(r)||ConsumePracticeCastReply(r))return;if(r.SpellSerial!=_combatPendingSerial||r.Error!=0||r.InstanceId==0||(_combatPendingRoot==1&&CanUseCombatBasicAttack||_combatPendingRoot==46&&CanUseCombatFuhuTiming||_combatPendingRoot==35&&CanUseCombatLuohanTiming||_combatPendingRoot==36&&CanUseCombatJiayeTiming)&&_combatInstance!=0)throw new InvalidDataException("mobile_combat_cast_response");_combatInstance=r.InstanceId;CaptureAcceptedLuohanStop();return;}
         if(packet.Opcode==195){var s=MobileWorldCodec.DecodeSpellStage(packet);var target=RequireCombatTarget(s.Target);if(s.Caster!=HeroGuid||s.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||s.Level!=1||s.SpellSerial!=_combatPendingSerial||s.InstanceId!=_combatInstance)throw new InvalidDataException("mobile_combat_stage_owner");if(_combatPendingRoot is 38 or 39 or 41){if(_combatPendingSerial==0||_combatInstance==0)throw new InvalidDataException("mobile_combat_root_not_confirmed");if(_combatWenshuCastConfirmed)throw new InvalidDataException("mobile_combat_duplicate_root_stage");_combatWenshuCastConfirmed=true;}AddCombatEvent(MobileCombatPracticeEventKind.Cast,target,0,target.Snapshot().Body.Values64[3],s.Direction,s.Position);return;}
         var hurt=MobileWorldCodec.DecodeUnitHurt(packet);
         if(hurt.Target==HeroGuid)
@@ -242,7 +247,7 @@ public sealed partial class MobileBootstrapClient
     {if(EnableCombatPractice&&_combatPracticeAccepted&&_combatTarget is {} current&&current.Guid==target&&OrdinaryScope is {} scope&&scope.Current(current))AddCombatEvent(MobileCombatPracticeEventKind.Death,current,0,current.Snapshot().Body.Values64[3]);}
     private void RetireCombatPractice()
     {
-        DismissEquipmentInspection();ClearCombatPracticeCooldown();ClearCombatDaxumiWindow();ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();RetireBasicAttack();
+        ClearLuohanStopRoot();DismissEquipmentInspection();ClearCombatPracticeCooldown();ClearCombatDaxumiWindow();ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();RetireBasicAttack();
         if(_combatPending is {} id){_pending.Remove(id);_controlDeadline.Complete(id);}
         _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
     }
