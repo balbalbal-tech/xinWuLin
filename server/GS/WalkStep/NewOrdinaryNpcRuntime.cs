@@ -196,7 +196,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
                     if(result.Events.Any(e=>e.Kind=="established")||wasMoving&&!current.State.Moving)
                         onWalk?.Invoke(current.State.Moving?2:1,current);
                 }
-                else lastResult=authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,observations,onWalk).Heartbeat;
+                else lastResult=authority.ContinueHeldMetricWithActualStop(frame,observations,onWalk,new ActualWalkDemoStopSource(this,root)).Heartbeat;
             }
             else lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,observations,e=>
                 {
@@ -224,6 +224,21 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             else blocked=true; // Preserve source prefix, contain only this NPC. Sampling remains live.
             return lastResult;
         }
+    }
+    // Bind the actual ordinary root to the already recovered companion-prefix reader.
+    // NonPlayer is selected only by its live +138 flags; no Player data is invented.
+    private sealed class ActualWalkDemoStopSource(NewOrdinaryNpcRuntime owner,Recovered_NpcFreshConstruction expected):IExternal_CompanionStopPrefix
+    {
+        public uint ReadNpc32(int offset)
+        {
+            if(!Monitor.IsEntered(owner.gate)||!owner.walkDemo||!ReferenceEquals(expected,owner.root)||offset!=0x138)
+                throw new InvalidOperationException("ordinary_walk_stop_actual_owner");
+            owner.RequireLive();
+            return expected.ReadKnownDword(offset);
+        }
+        public ulong ResolvePlayer4d4f3c(int index)=>throw new NotSupportedException("ordinary_walk_stop_player_branch");
+        public byte ReadPlayer8(ulong player,int offset)=>throw new NotSupportedException("ordinary_walk_stop_player_branch");
+        public uint ReadPlayer32(ulong player,int offset)=>throw new NotSupportedException("ordinary_walk_stop_player_branch");
     }
     public NewMobileMetricSnapshot? FaceIdleTarget(AcceptedCoreFrame frame,Func<NewMobileMetricSnapshot?> resolveTarget)
     {
