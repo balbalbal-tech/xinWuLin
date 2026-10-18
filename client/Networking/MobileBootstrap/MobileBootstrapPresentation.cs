@@ -24,10 +24,10 @@ public sealed record MobileHeroPresentation(ObjGuid Guid, InstGuid InstanceGuid,
     public long? Ap { get; init; }
     public long? MaxAp { get; init; }
     public long? Cash { get; init; }
-    public uint AppearanceId => 1011;
+    public uint AppearanceId { get; init; } = 1011;
     public uint WireModelId => 0;
-    public string Gender => "male";
-    public string ModelPath => MobileBootstrapPresentation.HeroModelPath;
+    public string Gender => AppearanceId == 10212 ? "female" : "male";
+    public string ModelPath => AppearanceId == 10212 ? MobileBootstrapPresentation.FemaleHeroModelPath : MobileBootstrapPresentation.HeroModelPath;
     // NEW static Godot display policy, not a recovered conversion of wire heading.
     public float HeadingDegrees => 0;
     public double HpRatio => Math.Clamp((double)Hp / MaxHp, 0, 1);
@@ -118,6 +118,7 @@ public sealed record MobileBootstrapSnapshot
 public static class MobileBootstrapPresentation
 {
     public const string HeroModelPath = "res://assets/characters/player_unity_1011.gltf";
+    public const string FemaleHeroModelPath = "res://assets/characters/player_unity_10212.gltf";
     public const string NpcModelPath = "res://assets/characters/npc_10045.gltf";
     public const string NpcRightPropModelPath = "res://assets/characters/wea_npc_10040_spear.gltf";
     public static Vector3f NpcSourcePosition => new(74.41600036621094f, 0, 79.4822998046875f);
@@ -140,12 +141,14 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false)
     {
+        if (femaleProfile && (allowEquipment || allowIronSpear || allowWeaponSupply)) throw Invalid("female_profile_basic_only");
         if (message.Guid != entered.HeroGuid || message.Guid.TypeId != 11 || message.Guid.Uid == 0 || message.Guid.ServerId != 0 ||
             message.Body is not HeroCreateBody body) throw Invalid("hero_identity");
         ValidateCommon(body, entered.InstanceGuid);
-        if (body.Locatable.ModelId != 0 || body.Unit.CharPrototypeId == 0 || body.Player.CreateConfigId != 1011 ||
+        if (body.Locatable.ModelId != 0 || body.Unit.CharPrototypeId == 0 || body.Player.CreateConfigId != (femaleProfile ? 10212u : 1011u) ||
+            femaleProfile && entered.InstanceGuid.MapId != 25 ||
             body.Locatable.Position != entered.Position) throw Invalid("hero_appearance_or_position");
         var player = body.Player;
         var path = player.PlayerNavPath;
@@ -173,6 +176,7 @@ public static class MobileBootstrapPresentation
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, body.Unit.CharPrototypeId,
             name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead)
         {
+            AppearanceId = body.Player.CreateConfigId,
             // Actual wire slots, held by this82 creation. Do not fabricate a value
             // for the old restricted0/0 bootstrap or consume unrelated84/85 updates.
             Mp = allowMetricMp && body.Values64[6] is >= 1 and <= 1_000_000 &&

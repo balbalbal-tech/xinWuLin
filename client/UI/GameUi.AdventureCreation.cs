@@ -6,6 +6,7 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     public bool AdventureUiEnabled { get; set; }
+    public bool MobileFemaleProfileUiEnabled { get; set; }
     public event Action<string, uint, string>? AdventureCreateRequested;
     public event Action? AdventureCreationCancelled;
     private AdventureCreationCatalog? _adventureCreationCatalog;
@@ -50,7 +51,8 @@ public partial class GameUi
     private void OpenAdventureCharacterCreator()
     {
         if (_adventureCreationCatalog is not { Enabled: true, CanCreate: true } catalog || _adventureCreationBusy) return;
-        var choice = catalog.Choices.Single(c => c.AppearanceId == 1011 && c.Gender == "male");
+        var choice = Jianxia2.Client.Networking.MobileBootstrap.MobileCreationProfile.InitialChoice(catalog);
+        if (choice is null) return;
         var p = OpenSourceCharacterPage("LegacyRoleCreatorForm"); _adventureCreatorOpen = true;
         _sourceCreateAppearance = choice.AppearanceId; _sourceCreateGender = choice.Gender;
         _sourceCreateName = p.Component<LineEdit>("$inputLbl")!; _sourceCreateName.Name = "CharacterName";
@@ -102,6 +104,6 @@ public partial class GameUi
             }
         bool ready = ShowCharacterPreview(page,_sourceCreateAppearance,_sourceCreateGender,true);
         page.SetText("$miaosu", "未入门派\n" + (_sourceCreateGender == "female" ? "女侠体型" : "侠客体型") +
-            "\n\n角色创建后从泉州出发。\n门派须在江湖中拜师加入。\n\n" + (ready ? "可点击模型或箭头旋转。" : "原角色资源加载失败。"));
+            (MobileFemaleProfileUiEnabled ? "\n\nNEW 女侠展示与移动测试。\n仅新建角色、泉州基本移动；任务、战斗、跨图与装备领取尚未开放。\n\n" : "\n\n角色创建后从泉州出发。\n门派须在江湖中拜师加入。\n\n") + (ready ? "可点击模型或箭头旋转。" : "原角色资源加载失败。"));
     }
 }

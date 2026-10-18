@@ -24,10 +24,11 @@ public sealed partial class BusinessServer
         string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
             !AllBusinessSaved?"world_save_pending":count>=AdventureInitialPolicy.MaximumCharactersPerAccount?"adventure_character_slots_full":"";
         Send(peer,AdventureOp.CreationCatalog,new AdventureCreationCatalog{RequestId=requestId,Enabled=_adventureCreation is not null,
-            CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":AdventureInitialPolicy.Id,
-            PolicyVersion=_adventureCreation is null?0:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":AdventureInitialPolicy.Sha256,
+            CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleId:AdventureInitialPolicy.Id,
+            PolicyVersion=_adventureCreation is null?0:MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleVersion:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleSha256:AdventureInitialPolicy.Sha256,
             MaximumCharacters=AdventureInitialPolicy.MaximumCharactersPerAccount,OwnedCharacters=count,
-            Choices=_adventureCreation is null?[]:_starterStory?.CityTourEnabled==true?
+            Choices=_adventureCreation is null?[]:MobileFemaleProfileEnabled?
+                [new(AdventureInitialPolicy.FemaleAppearanceId,"female","女侠移动测试",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:_starterStory?.CityTourEnabled==true?
                 [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人"),
                  new(AdventureInitialPolicy.FemaleAppearanceId,"female","江湖女侠",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:
                 [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人")]});
@@ -36,7 +37,8 @@ public sealed partial class BusinessServer
     {
         string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
             (!AdventureInitialPolicy.RequestPolicyValid(request.PolicyId,request.PolicyVersion,request.Gender)||
-             request.Gender=="female"&&_starterStory?.CityTourEnabled!=true)?"adventure_policy_mismatch":
+             MobileFemaleProfileEnabled && (!peer.FemaleProfileAccepted||request.AppearanceId!=AdventureInitialPolicy.FemaleAppearanceId||request.Gender!="female")||
+             request.Gender=="female"&&!MobileFemaleProfileEnabled&&_starterStory?.CityTourEnabled!=true)?"adventure_policy_mismatch":
             !AllBusinessSaved?"world_save_pending":"";
         if(code.Length!=0)
         {Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Code=code,Saved=AllBusinessSaved,Characters=Characters(peer.Account!)});return;}

@@ -95,6 +95,7 @@ internal static class MobileMetricStorePolicy
         if(p.XQ16<65536||p.YQ16<65536||p.XQ16>100000L*65536||p.YQ16>100000L*65536)throw new InvalidDataException("metric_business_position_domain");return p;
     }
     internal static bool Eligible(OnlineState s,uint id)=>
+        s.MobileFemaleProfile is not null ? MobileFemaleProfilePolicy.Eligible(s,id) :
         s.MobileMetricRecords.TryGetValue(id,out var metric)&&metric?.GrowthPolicy is not null
             ? MobileMetricGrowthPolicy.Eligible(s,id)
             : MobileRuntimePolicy.BaseEligible(s,id,preserveActualHp:true);
@@ -125,6 +126,7 @@ internal static class MobileMetricStorePolicy
     internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false,MobileMapDefinition? map=null)
     {
         map ??= MobileMapDefinition.Default;
+        if(s.MobileFemaleProfile is not null && (!repeated||map.MobileMapId!=25||map.AllowsPortalTravel))throw new InvalidDataException("mobile_female_metric_scope");
         if(repeated && s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("repeated_fresh_save_required");
         if(!Eligible(s,id))throw new InvalidDataException("metric_enrollment_ineligible");
         var p=s.AdventurePlayers[id];MetricPoint point;NewMobileResourceState resources;string migration;

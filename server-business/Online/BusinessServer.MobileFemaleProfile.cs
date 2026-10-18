@@ -1,0 +1,15 @@
+namespace Jianxia2.BusinessHost;
+
+public sealed partial class BusinessServer
+{
+    private bool MobileFemaleProfileEnabled=>_mobileOptions?.Audience==MobileBootstrapAudience.GodotFemaleMap25Admission;
+    private static void ValidateMobileFemaleProfileOptions(MobileBootstrapOptions options)
+    {
+        if(options.Audience!=MobileBootstrapAudience.GodotFemaleMap25Admission)return;
+        // Explicit single-map first stage. Any new or existing optional mode must
+        // remain at its declared default; future additions cannot silently join.
+        var normalized=options with{Audience=MobileBootstrapAudience.HeadlessFixture,PollMilliseconds=5};
+        if(normalized!=new MobileBootstrapOptions(options.Projection))
+            throw new ArgumentException("mobile_female_profile_map25_basic_only");
+    }
+}

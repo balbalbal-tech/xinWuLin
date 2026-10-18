@@ -12,8 +12,8 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade, ClawDagger }
-    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips, _clawDaggerClips;
+    private enum Bundle { Equipped, UnarmedWalk, EquippedWalk, Spear, Bow, Stick, Pen, DualBlade, ClawDagger, FemaleWalk }
+    private static Dictionary<string, Clip>? _clips, _walkClips, _equippedWalkClips, _spearClips, _bowClips, _stickClips, _penClips, _dualBladeClips, _clawDaggerClips, _femaleWalkClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -30,6 +30,7 @@ internal static class EquippedLocomotionClips
             "g_stand2_m1" or "g_move_m1" or "g_walk_m1" => _bowClips ??= Load(Bundle.Bow),
             "q_stand2_m1" or "q_move_m1" or "q_walk_m1" => _spearClips ??= Load(Bundle.Spear),
             "z_move_m1" => _walkClips ??= Load(Bundle.UnarmedWalk),
+            "z_move_w1" => _femaleWalkClips ??= Load(Bundle.FemaleWalk),
             "d_move_m1" or "c_move_m1" => _equippedWalkClips ??= Load(Bundle.EquippedWalk),
             _ => _clips ??= Load(Bundle.Equipped)
         };
@@ -98,6 +99,7 @@ internal static class EquippedLocomotionClips
             Bundle.DualBlade => "dual-blade-clips.json.gz",
             Bundle.ClawDagger => "claw-dagger-clips.json.gz",
             Bundle.UnarmedWalk => "player-walk-clip.json.gz",
+            Bundle.FemaleWalk => "female-walk-clip.json.gz",
             Bundle.EquippedWalk => "equipped-walk-clips.json.gz",
             _ => "equipped-clips.json.gz"
         };
@@ -121,6 +123,7 @@ internal static class EquippedLocomotionClips
             Bundle.ClawDagger => new[] { "z_stand2_m1", "z_walk_m1", "renxia_stand2_m1", "renxia_walk_m1" },
             Bundle.DualBlade => new[] { "s_stand2_m1", "s_move_m1", "s_walk_m1" },
             Bundle.UnarmedWalk => new[] { "z_move_m1" },
+            Bundle.FemaleWalk => new[] { "z_move_w1" },
             Bundle.EquippedWalk => new[] { "d_move_m1", "c_move_m1" },
             _ => new[] { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" }
         }, StringComparer.Ordinal);

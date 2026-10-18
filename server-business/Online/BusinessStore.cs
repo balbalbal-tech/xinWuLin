@@ -20,6 +20,7 @@ internal sealed class LocalAccount
 internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:JsonRequired]string Account,[property:JsonRequired]string Name,[property:JsonRequired]string ProvenanceKind,[property:JsonRequired]string ProvenanceDescription,[property:JsonRequired]List<string> AuthorizedBusinessNpcs);
 internal sealed class OnlineState
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileFemaleProfile? MobileFemaleProfile {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileEquipmentCombatWorld? MobileEquipmentCombatWorld {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileLoginHistory>? MobileLoginHistories {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileIronSpear>? MobileIronSpears {get;set;}
@@ -87,15 +88,16 @@ internal sealed partial class BusinessStore:IDisposable
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false)
     {
-        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
+        MobileFemaleProfileEnabled=femaleProfileEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
         var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||(freshMobileNavigation?.Map.MobileMapId==8||portalNavigations is not null)?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
         if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
         try{State=File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
+            MobileFemaleProfilePolicy.Open(State,femaleProfileEnabled,File.Exists(_file));
             // NEW opt-in24-bit domain is read-validated before any save or service initialization.
             if(weaponSupplyEnabled&&State.Characters is not null)MobileWeaponSupplyCatalog.RequireCharacterDomain(State.Characters.Keys,State.NextCharacterId);
             if(State.MobileWeaponSupplies is not null&&!weaponSupplyEnabled)throw new InvalidDataException("mobile_weapon_supply_capability_required_for_save");
@@ -136,6 +138,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedRecoveryService.Validate(s);
         PlayerGrowthService.Validate(s);
         AdventureCreationService.Validate(s);
+        MobileFemaleProfilePolicy.Validate(s);
         MobileRuntimePolicy.Validate(s);
         MobileMetricStorePolicy.Validate(s);
         MobileEquipmentPreviewPolicy.Validate(s);
@@ -214,6 +217,11 @@ internal sealed partial class BusinessStore:IDisposable
     }
     private void ValidateHeldDomain(OnlineState state)
     {
+        if(MobileFemaleProfileEnabled)
+        {
+            if(_freshMobileNavigation is not {Map.MobileMapId:25,Map.AllowsPortalTravel:false})throw new InvalidDataException("mobile_female_map25_navigation_required");
+            if(state.MobileMetricRecords.Values.Any(r=>!_freshMobileNavigation.Contains(MobileMetricStorePolicy.Point(r))))throw new InvalidDataException("mobile_female_saved_position_not_walkable");
+        }
         foreach(var (id,r) in state.MobileMetricRecords)
         {
             if(MobileMetricStorePolicy.MapOf(r).AllowsPortalTravel)

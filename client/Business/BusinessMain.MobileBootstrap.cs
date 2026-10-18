@@ -58,6 +58,7 @@ public partial class BusinessMain
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
     private bool _mobileMultiCornerPathEnabled;
+    private bool _mobileFemaleProfileEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
     private long _mobileMotionTime;
     private MobileOnePathState? _mobileNavigationOwner;
@@ -134,6 +135,7 @@ public partial class BusinessMain
             if(_mobileTwoPlayerEnabled&&(!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileNpcWalkEnabled||_mobileOwnerHpFixtureEnabled||args.Count(a=>a=="--mobile-two-player-v1")!=1))throw new InvalidOperationException("mobile_two_player_cli_conflict");
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
+            _mobileFemaleProfileEnabled=MobileFemaleProfileLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileMultiCornerPathEnabled=MobileMultiCornerPathLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
@@ -213,7 +215,7 @@ public partial class BusinessMain
 
     private void InitializeMobileBootstrap()
     {
-        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled }; AddChild(_ui);
+        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled, MobileFemaleProfileUiEnabled = _mobileFemaleProfileEnabled }; AddChild(_ui);
         _adventure = new(); AddChild(_adventure);
         InitializeMobileEquipment();
         InitializeMobileLifeSkillJournal();
@@ -227,7 +229,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin(_mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private readonly MobileSelectionRejectionNotice _mobileSelectionRejectionNotice = new();
@@ -314,16 +316,16 @@ public partial class BusinessMain
         name = name.Trim();
         if (!_authenticated || _leaving || _logoutPending || _mobileCreateIntent is not null ||
             _mobile is not { Phase: MobileBootstrapPhase.Authenticated } || _mobileCatalog is not { Enabled: true, CanCreate: true } catalog ||
-            appearance != 1011 || gender != "male" || name.Length is < 2 or > 16 ||
-            catalog.Choices.Count(c => c.AppearanceId == 1011 && c.Gender == "male") != 1) return;
-        var choice = catalog.Choices.Single(c => c.AppearanceId == 1011 && c.Gender == "male");
+            !MobileCreationProfile.Matches(appearance,gender,_mobile.FemaleProfileAccepted) || name.Length is < 2 or > 16 ||
+            catalog.Choices.Count(c => MobileCreationProfile.Matches(c.AppearanceId,c.Gender,_mobile.FemaleProfileAccepted)) != 1) return;
+        var choice = catalog.Choices.Single(c => MobileCreationProfile.Matches(c.AppearanceId,c.Gender,_mobile.FemaleProfileAccepted));
         var policy = AdventureEnvelope.ChoicePolicy(catalog, choice);
         if (_mobileCreation is not { } prior || prior.Account != _mobileAccount || prior.Name != name ||
             prior.Policy != policy.Id || prior.PolicyVersion != policy.Version)
             _mobileCreation = new(_mobileAccount, name, policy.Id, policy.Version, Guid.NewGuid().ToString("N"));
         var intent = _mobileCreation;
         _mobileCreateIntent = MobileSend(AdventureOp.Create, new AdventureCreateRequest {
-            CreationId = intent.Id, Name = name, AppearanceId = 1011, Gender = "male",
+            CreationId = intent.Id, Name = name, AppearanceId = appearance, Gender = gender,
             PolicyId = intent.Policy, PolicyVersion = intent.PolicyVersion });
         _ui.SetAdventureCreationBusy(_mobileCreateIntent is not null);
     }
@@ -481,7 +483,7 @@ public partial class BusinessMain
     {
         // Values are already decoded, envelope-validated and correlated by the facade.
         // No call to Handle/HandleAction/Json and no secondary network pending map.
-        if (!MobileControlShapeValid(reply.Value))
+        if (!MobileControlShapeValid(reply.Value,_mobile?.FemaleProfileAccepted == true))
         { _mobile?.FailPresentation("mobile_ui_control_shape_invalid"); MobileConnectionLost("服务器控制结果无效，请重新登录核对状态"); return; }
         switch (reply.Value)
         {
@@ -500,7 +502,7 @@ public partial class BusinessMain
                 string? selectionNotice = _mobileSelectionRejectionNotice.Consume(new(catalogOwner.InstanceId,
                     catalogOwner.ConnectionGeneration, catalogOwner.AuthenticationGeneration, _ui.MobileSelectedCharacter), catalog.RequestId);
                 _mobileCatalogIntent = null;
-                if (catalog.Choices is null || catalog.Choices.Count > 1 || catalog.Choices.Any(c => c is null || c.AppearanceId != 1011 || c.Gender != "male") ||
+                if (catalog.Choices is null || catalog.Choices.Count > 1 || catalog.Choices.Any(c => c is null || !MobileCreationProfile.Matches(c.AppearanceId,c.Gender,catalogOwner.FemaleProfileAccepted)) ||
                     catalog.Enabled && catalog.CanCreate && catalog.Choices.Count != 1)
                 { _mobile?.FailPresentation("mobile_ui_creation_catalog_unsupported"); MobileConnectionLost("服务器创建目录不符合静态引导协议"); return; }
                 _mobileCatalog = catalog; _ui.SetAdventureCreationCatalog(catalog);
@@ -524,23 +526,18 @@ public partial class BusinessMain
             c.Name is { Length: > 0 and <= 64 } && !c.Name.Any(char.IsControl) && c.Level is >= 1 and <= 10000 &&
             c.Gender is "male" or "female" && c.Archetype is { Length: <= 64 }) &&
         characters.Select(c => c.Id).Distinct().Count() == characters.Count;
-    private static bool MobileControlShapeValid(Versioned value) => value switch
+    private static bool MobileControlShapeValid(Versioned value, bool femaleProfile = false) => value switch
     {
         AuthResult a => a.Username is { Length: <= 64 } && (!a.Success || a.Username.Length > 0) && a.Error is { Length: <= 1024 } && MobileCharactersValid(a.Characters),
         CharacterListResult l => l.Error is { Length: <= 1024 } && MobileCharactersValid(l.Characters),
-        AdventureCreationCatalog c => MobileCatalogValid(c),
+        AdventureCreationCatalog c => MobileCatalogValid(c,femaleProfile),
         AdventureCreateResult c => c.Code is { Length: <= 1024 } && MobileCharactersValid(c.Characters),
         ActionResult a => a.Error is { Length: <= 1024 },
         _ => false
     };
 
-    private static bool MobileCatalogValid(AdventureCreationCatalog c) =>
-        c.Code is { Length: <= 1024 } && c.Choices is not null && c.MaximumCharacters == 4 && c.OwnedCharacters is >= 0 and <= 4 &&
-        (!c.CanCreate || c.Enabled && c.OwnedCharacters < c.MaximumCharacters) &&
-        (c.Enabled ? c.PolicyId == AdventureEnvelope.CreationPolicy && c.PolicyVersion == 1 &&
-            c.PolicySha256 is { Length: 64 } && c.PolicySha256.All(x => char.IsAsciiHexDigit(x) && !char.IsAsciiLetterUpper(x)) &&
-            c.Choices.Count == 1 && c.Choices[0] is { AppearanceId: 1011, Gender: "male" } && AdventureEnvelope.ChoiceValid(c.Choices[0]) :
-            !c.CanCreate && c.PolicyId == "" && c.PolicyVersion == 0 && c.PolicySha256 == "" && c.Choices.Count == 0);
+    private static bool MobileCatalogValid(AdventureCreationCatalog c, bool femaleProfile = false) =>
+        MobileCreationProfile.CatalogValid(c,femaleProfile);
 
     private void MobileHandleAction(ActionResult action)
     {

@@ -1,0 +1,90 @@
+{
+  "repository": "balbalbal-tech/jianxia2",
+  "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "code_repository": "balbalbal-tech/jian2Code",
+  "code_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "actor": {
+    "gltf": "/workspace/shared/jianxia-resume-20261017/female-profile-readonly/source/player_unity_10212.gltf",
+    "gitBlob": "3f1ba4d88fce449002969895c6097ab06081c370",
+    "sha256": "83fa3bb3c969e033df05ff13ed4a285827eed3b79392b828f4e6c5ebfa7162cd",
+    "bin": "/workspace/shared/jianxia-resume-20261017/female-profile-readonly/source/player_unity_10212.bin",
+    "binGitBlob": "99b336f4cec7c6cb67f8dc0ec2e74bc7b126338f",
+    "binSha256": "692e1997e9b80ccc1d1412b0ce3f64d599829a68c5cb9ce2b32ddef013f6f8a4",
+    "reachableNodes": 126,
+    "uniqueNodeNames": true,
+    "sockets": [
+      {
+        "name": "$youshou",
+        "index": 12,
+        "parent": 2,
+        "parentName": "Bip001"
+      },
+      {
+        "name": "$zuoshou",
+        "index": 13,
+        "parent": 2,
+        "parentName": "Bip001"
+      }
+    ],
+    "skins": [
+      {
+        "node": 122,
+        "name": "mod_w1_1010_0_mesh",
+        "skin": 0,
+        "joints": 31,
+        "vertices": 98,
+        "indices": 354,
+        "max_weight_sum_error": 0.0,
+        "all_joint_indices_and_weights_valid": true
+      },
+      {
+        "node": 123,
+        "name": "mod_w1_1010_1_mesh",
+        "skin": 1,
+        "joints": 13,
+        "vertices": 68,
+        "indices": 300,
+        "max_weight_sum_error": 0.0,
+        "all_joint_indices_and_weights_valid": true
+      },
+      {
+        "node": 124,
+        "name": "mod_w1_1010_2_mesh",
+        "skin": 2,
+        "joints": 40,
+        "vertices": 357,
+        "indices": 1428,
+        "max_weight_sum_error": 0.0,
+        "all_joint_indices_and_weights_valid": true
+      },
+      {
+        "node": 125,
+        "name": "mod_w1_1010_3_mesh",
+        "skin": 3,
+        "joints": 32,
+        "vertices": 223,
+        "indices": 882,
+        "max_weight_sum_error": 2.2351741790771484e-08,
+        "all_joint_indices_and_weights_valid": true
+      }
+    ]
+  },
+  "walk": {
+    "path": "female-body2-resource-audit/source/z_move_w1.anim",
+    "gitBlob": "2e57fa721b94944bfc572447029615b645e1766d",
+    "sha256": "5a11f647076b7700bc3aa1eefd3fc691736f79c07a7a7cf0576b7e824c3375f2",
+    "bytes": 223232,
+    "name": "z_move_w1",
+    "tracks": 123,
+    "targetCount": 41,
+    "keys": 449,
+    "legacy": 1,
+    "wrap": 2,
+    "sampleRate": 30,
+    "actual_key_extent": 0.9333334,
+    "declared_stop_time": 1,
+    "targetsUniqueAndReachable": true
+  },
+  "embedded_base": "/workspace/shared/jianxia-resume-20261017/mobile-female-assets/source-check/PROOF.json",
+  "new_adapter": "Explicit negotiated true female10212 map25 identity and existing NEW4m/s repeated movement; no GS body or gameplay mapping inferred."
+}

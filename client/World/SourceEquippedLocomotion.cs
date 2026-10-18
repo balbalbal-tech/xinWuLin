@@ -21,11 +21,12 @@ internal static class SourceEquippedLocomotion
         string suffix = body == 1 ? "m1" : "w1";
         if (running && walking)
         {
-            // Exact auto_basic_actions: only the admitted Male1011 classes.
+            // Exact auto_basic_actions: admitted male classes and female empty-hand20002.
             // Walk2 is not Run3: d_move/c_move differ from d_walk/c_walk.
             string walk = (body, thirdClass) switch
             {
                 (1, 0 or 1 or 2 or 12 or 15) => "z_move_m1",
+                (2, 0) => "z_move_w1",
                 (1, 3 or 4 or 10) => "d_move_m1",
                 (1, 9) => "c_move_m1",
                 (1, 7) => "q_move_m1",

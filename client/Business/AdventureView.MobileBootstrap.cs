@@ -198,7 +198,7 @@ internal partial class AdventureView
             var stop = pending.Cancellation.Token;
             await _serial.WaitAsync(stop); entered = true;
             bool hero = pending.Projection is MobileHeroPresentation;
-            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, hero, stop), stop);
+            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, hero, stop, femaleHero: pending.Projection is MobileHeroPresentation { AppearanceId: 10212, Gender: "female" }), stop);
             stop.ThrowIfCancellationRequested(); if (!MobileActorCurrent(binding, guid, pending)) return;
             candidate = new ActorView { Visible = false }; _held!.AddChild(candidate);
             if (pending.Projection is MobileHeroPresentation player)

@@ -1,0 +1,65 @@
+{
+  "base_local_batch": 81,
+  "base_tree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-female-assets",
+  "base_manifest_sha256": "d0741fc79f172b1c72487b6d8777a3723699798d6ad4610a6d97e82181568317",
+  "identity": "Existing FemaleId/version2/Gender female/SourceSex2; explicit original10212->size2 binding; no blanket appearance-to-config inference",
+  "inputs": [
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "bytes": 5784,
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "bytes": 13079,
+      "sha256": "bee82707e07916cbde20be63bc81fc8abce9f8303042f831b984693593d86660"
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-visual-identity.json",
+      "bytes": 4617,
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc"
+    },
+    {
+      "path": "client/Business/AdventureAvatarAssets.cs",
+      "bytes": 3484,
+      "sha256": "d87b2b299551d3c7bb3a2c78c23f5abacb5314c73fdb9adaca7df5791b3cc1a2"
+    },
+    {
+      "path": "client/assets/characters/female-characters-manifest.json",
+      "bytes": 2993,
+      "sha256": "c3dbe516d84a67934f2cce8e8d5e08b222e620a6c251fae54857b55f972bd246"
+    }
+  ],
+  "previous_offline_proof": {
+    "path": "docs/mobile-female-assets/SOURCE_PROOF.json",
+    "sha256": "98a4e6867b36602c25ebc13283787f3a7fa0e028b08e087d09a4e32d0b3bc65b"
+  },
+  "original_mapping_receipt": [
+    {
+      "path": "equipment-readonly/source/Player.cs",
+      "bytes": 4271,
+      "sha256": "8088f7455cbfb57c8e9c5cd3ae134dba523f87f12df889cd77978fde2c342660",
+      "local_git_blob": "83940cc55d06365d8e419844be85f03583492464"
+    },
+    {
+      "path": "ui-readonly/source/PlayerController.cs",
+      "bytes": 88290,
+      "sha256": "ff7e302c61d6f028f48244898031ecec80a93da9ba9a69e2943951ca0c8dad1e",
+      "local_git_blob": "54b96dd48b42a5938083657009936f6b90fd9dac"
+    },
+    {
+      "path": "mobile-waterfire-stick-ui-review/source/FashionComponet.cs",
+      "bytes": 20925,
+      "sha256": "7e21b797a49ef3c9dca399e69d7fda3f0753a857068510b753c865dc43381659",
+      "local_git_blob": "c468805685acb55a4adebc0e884b287ced580d1d"
+    },
+    {
+      "path": "equipment-readonly/source/AnimationComponent.cs",
+      "bytes": 18728,
+      "sha256": "b8d19da6c926e39c5623a8f9e2a80b176edd43dfe3f92487ae70793e0042ff83",
+      "local_git_blob": "99d6b84257e5b7cef0618231dfc421b6bd104f21"
+    }
+  ],
+  "runtime_hash_gate_added": false,
+  "source_GS_elf_executed_or_analyzed": false
+}

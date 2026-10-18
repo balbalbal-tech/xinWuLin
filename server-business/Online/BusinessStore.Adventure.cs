@@ -13,6 +13,7 @@ internal sealed partial class BusinessStore
     {
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
         Validate(State);
+        if(MobileFemaleProfileEnabled && (appearanceId!=AdventureInitialPolicy.FemaleAppearanceId||gender!="female"))throw new InvalidDataException("mobile_female_creation_identity_required");
         if(MobileWeaponSupplyEnabled&&State.NextCharacterId>=Jianxia2.Shared.MobileWeaponSupplyCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_weapon_supply_character_domain");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
         uint id = next.NextCharacterId, nextId = checked(id + 1);
@@ -27,14 +28,15 @@ internal sealed partial class BusinessStore
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
-        if(_freshMobileNavigation?.Map is { } freshMap && (freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
+        if(_freshMobileNavigation?.Map is { } freshMap && (MobileFemaleProfileEnabled || freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
         {
             var map=_freshMobileNavigation.Map;var oldMetric=MobileRuntimePolicy.Metric(player.Position);
             var point=map.MobileMapId==25?Jianxia2.MobileMetric.MetricProjection.ImportInitialFixedMillion(oldMetric.X,oldMetric.Z):new Jianxia2.MobileMetric.MetricPoint(map.SpawnX,map.SpawnZ);
             if(!_freshMobileNavigation.Contains(point))throw new InvalidDataException("mobile_map8_spawn_not_walkable");
             if(map.MobileMapId==8)player.Position=MobileMetricStorePolicy.Mirror(point,map);
             var metricRecord=MobileMetricStorePolicy.Create(next,id,true,map);
-            player.Position=MobileMetricStorePolicy.Mirror(point,map);player.MovementProfileId=map.WorldPolicy;player.MovementProfileRevision=1;
+            player.Position=MobileMetricStorePolicy.Mirror(point,map);
+            if(!MobileFemaleProfileEnabled){player.MovementProfileId=map.WorldPolicy;player.MovementProfileRevision=1;}
             actor.Map=player.Position.Map;actor.X=player.Position.ScriptX;actor.Y=player.Position.ScriptY;
             next.MobileMetricRecords.Add(id,metricRecord);
             State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
