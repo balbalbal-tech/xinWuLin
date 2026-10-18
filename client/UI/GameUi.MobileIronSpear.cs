@@ -25,7 +25,7 @@ public partial class GameUi
     {
         foreach(var button in _mobileIronSpearClaimButtons)if(GodotObject.IsInstanceValid(button))button.Disabled=true;
     }
-    internal void ShowMobileIronSpearClaim(MobileIronSpearSnapshot snapshot, object token, string actor, bool contactQueued, Func<uint,bool> claim, Action close)
+    internal void ShowMobileIronSpearClaim(MobileIronSpearSnapshot snapshot, object token, string actor, bool contactQueued, Func<uint,bool> claim, Action close, bool equipmentCombat = false)
     {
         if (Page != "adventure" || ModalOpen && !MobileIronSpearClaimOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-iron-spear-claim", exclusiveTextureLifetime: true);
@@ -54,6 +54,9 @@ public partial class GameUi
             "\n铁枪："+(state!.Claimed?"已领取":"未领取")+"\n"+
             string.Join("\n",rows.Select(x=>(MobileWeaponSupplyCatalog.FindType(x.Type)?.Name??"未知")+"："+(x.Claimed?"已领取":"未领取")))+
             "\n每件仅领1把，单次交谈领取一件；领后关闭重谈可领另一件。\n原背包可在刀剑杖、铁枪、竹木弓之间换装。只供外观测试，\n不增加攻击属性或弓箭射程。药品格6/7保留。";
+        if(equipmentCombat)
+            text="野叟\n武器实例测试（NEW）\n"+status+
+                "\n铁枪/竹木弓由服务器保存seed/time并按原算子重建实例。装备会改变当前物攻；罗汉拳走魔攻分支，不因此增伤。\n请在野叟菜单使用“查看测试属性”读取当前权威数值。每件限领1把，药品格6/7保留；不扩弓箭射程。";
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         if (rich is not null && original is Rect2 clip)
@@ -67,14 +70,14 @@ public partial class GameUi
             float top = rect.Position.Y + shown + 17 - grid.Position.Y;
             bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
         }
-        Add(state is { Claimed: true } ? "铁枪已领取" : "领取铁枪1把（NEW外观测试）", "MobileIronSpearClaimConfirm", 0, canClaim,
+        Add(state is { Claimed: true } ? "铁枪已领取" : equipmentCombat ? "领取铁枪1把（NEW实例测试）" : "领取铁枪1把（NEW外观测试）", "MobileIronSpearClaimConfirm", 0, canClaim,
             () => { if (claim(0)) DisableMobileIronSpearClaimButtons(); }, true);
         int nextRow=1;
         foreach(var supplied in rows.OrderBy(x=>x.Ordinal))
         {
             var entry=MobileWeaponSupplyCatalog.FindOrdinal(supplied.Ordinal)??throw new InvalidDataException("mobile_weapon_supply_ui_identity");
             bool allowed=contactQueued&&snapshot.State==MobileIronSpearLoadState.Ready&&state is {Enabled:true,Saved:true,ContactToken.Length:>0}&&supplied.CanClaim&&!supplied.Claimed;
-            Add(supplied.Claimed?entry.Name+"已领取":"领取"+entry.Name+"1把（NEW外观测试）","MobileWeaponSupplyClaimConfirm"+entry.Type,nextRow++,allowed,
+            Add(supplied.Claimed?entry.Name+"已领取":"领取"+entry.Name+(equipmentCombat?"1把（NEW实例测试）":"1把（NEW外观测试）"),"MobileWeaponSupplyClaimConfirm"+entry.Type,nextRow++,allowed,
                 ()=>{if(claim(entry.Type))DisableMobileIronSpearClaimButtons();},true);
         }
         Add("离开", "MobileIronSpearClaimClose", nextRow, true, close, false);

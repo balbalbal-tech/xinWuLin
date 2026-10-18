@@ -21,7 +21,7 @@ public partial class GameUi
         panel.SetRichText("$connectLbl", GsText(message), "野叟");
         if (_mobileCombatLessonActionButton is { } button && GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, int skillId, bool contactQueued, Func<bool> learn, Func<bool> supply, Action close)
+    internal void ShowMobileCombatLesson(MobileCombatPracticeSnapshot snapshot, object token, string actor, int skillId, bool contactQueued, Func<bool> learn, Func<bool> supply, Action close, bool inspectOnly = false, string inspectionText = "")
     {
         if (skillId is not (35 or 36 or 38 or 39 or 41 or 46) || Page != "adventure" || ModalOpen && !MobileCombatLessonOpen) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-combat-lesson", exclusiveTextureLifetime: true);
@@ -68,6 +68,7 @@ public partial class GameUi
         if (skillId == 41) text += "\nNEW有限大须弥练习：韦陀拳经服务器正常结算后4秒内可提交一次；消耗服务器Gas2。原232限制脚本尚未恢复。动作/音以195确认启动，Go形状尚未恢复。";
         if (skillId == 38) text += "\nNEW有限韦陀练习：消耗服务器Gas2；原38与Next182逐帧结算，不预设实际命中次数。";
         if (skillId == 39) text += "\nNEW有限区域练习：消耗服务器Gas2；实际命中逐条确认，不预设命中次数。";
+        if (inspectOnly) text = "野叟\n查看测试属性\n" + inspectionText;
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y;
         Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
@@ -84,11 +85,11 @@ public partial class GameUi
             float top = labelRect.Position.Y + shown + 17 - grid.Position.Y;
             bounds = new(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
         }
-        string actionText = learned ? secondary ? name + "已学习" : "补充练习资源 Gas" : "确认学习" + name;
-        Add(actionText, learned && !secondary ? "MobileCombatSupplyGas" : "MobileCombatLearn" + skillId, 0,
-            canLearn || canSupply, () =>
+        string actionText = inspectOnly ? "刷新服务器测试属性" : learned ? secondary ? name + "已学习" : "补充练习资源 Gas" : "确认学习" + name;
+        Add(actionText, inspectOnly ? "MobileEquipmentInspectionRefresh" : learned && !secondary ? "MobileCombatSupplyGas" : "MobileCombatLearn" + skillId, 0,
+            inspectOnly ? snapshot.State != MobileCombatPracticeLoadState.Loading : canLearn || canSupply, () =>
         {
-            bool queued = canSupply ? supply() : learn();
+            bool queued = !inspectOnly && canSupply ? supply() : learn();
             if (queued && _mobileCombatLessonActionButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;
         }, true);
         Add("离开", "MobileCombatLessonClose", 1, true, close, false);

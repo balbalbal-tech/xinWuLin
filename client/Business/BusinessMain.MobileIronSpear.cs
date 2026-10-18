@@ -69,6 +69,6 @@ public partial class BusinessMain
             bool queued = selected.Owner.TryClaimWeaponSupply(type);
             if (!queued) _ui.ShowMobileIronSpearClaimError("领取请求未发出，请关闭后重新交谈。");
             return queued;
-        }, CloseMobileIronSpearClaim);
+        }, CloseMobileIronSpearClaim, selected.Owner.EnableEquipmentCombat);
     }
 }

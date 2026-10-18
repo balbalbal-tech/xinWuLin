@@ -121,6 +121,7 @@ public sealed partial class MobileBootstrapClient
         if(!Correlate(id,request))return;
         if(state?.MissileImpacts is not null)throw new InvalidDataException("mobile_combat_authorization_replay");
         if(state is not null)ValidateCombatLesson(state);
+        ObserveEquipmentInspection(id,state);
         _combatPending=null;ObserveCombatPracticeCooldown(state);ObserveCombatDaxumiWindow(state);ObserveBasicAttackState(state);if(state is not null)ObserveBasicAttackTerminal(state);_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;
     }
     private void AdmitMissileImpacts(OrdinaryCombatState state)
@@ -144,7 +145,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateCombatLesson(OrdinaryCombatState state)
     {
-        ValidateCombatDaxumiWindow(state);ValidateBasicAttackState(state);
+        ValidateCombatDaxumiWindow(state);ValidateBasicAttackState(state);ValidateEquipmentInspection(state);
         if(EnableEquipmentCombat&&(state.Learned is null||state.Learned.Any(s=>s.Id!=35)||state.Combat is {} projected&&projected.CompatibilityPolicy!=MobileEquipmentCombatLaunchOptions.Policy))
             throw new InvalidDataException("mobile_equipment_combat_only_gs35");
         if(state.Targets is not null)
@@ -239,7 +240,7 @@ public sealed partial class MobileBootstrapClient
     {if(EnableCombatPractice&&_combatPracticeAccepted&&_combatTarget is {} current&&current.Guid==target&&OrdinaryScope is {} scope&&scope.Current(current))AddCombatEvent(MobileCombatPracticeEventKind.Death,current,0,current.Snapshot().Body.Values64[3]);}
     private void RetireCombatPractice()
     {
-        ClearCombatPracticeCooldown();ClearCombatDaxumiWindow();ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();RetireBasicAttack();
+        DismissEquipmentInspection();ClearCombatPracticeCooldown();ClearCombatDaxumiWindow();ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();RetireBasicAttack();
         if(_combatPending is {} id){_pending.Remove(id);_controlDeadline.Complete(id);}
         _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
     }

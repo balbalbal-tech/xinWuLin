@@ -118,6 +118,11 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseIronSpear) return;
             OpenMobileIronSpearClaim(selected);
-        } : null, weaponSupply: selected.Owner.CanUseWeaponSupply);
+        } : null, weaponSupply: selected.Owner.CanUseWeaponSupply, equipmentInspection: selected.Owner.EnableEquipmentCombat ? () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
+            OpenMobileCombatLesson(selected, 35, inspectOnly: true);
+        } : null);
     }
 }

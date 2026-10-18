@@ -140,12 +140,12 @@ internal static class MobileEquipmentCombatPolicy
             item.PhysicalPacked!=stamp.PhysicalPacked||item.MagicPacked!=stamp.MagicPacked||item.Series!=stamp.Series||item.Grant.AcceptedMs>resolvedMs)
             throw new InvalidDataException("mobile_equipment_combat_source_instance_stamp");
     }
-    internal static (LuohanImpactTrace Trace,MobileEquipmentCombatImpact Receipt) Resolve(OnlineState state,uint id,int skill,
-        int hp,uint skillProbabilitySeed,long resolvedMs,StoredMobileEquipmentCombatRng before,
-        MobileEquipmentCombatWeapon weapon,int actualLevel,int actualRoute)
+    // Pure and shared: no RNG initialization, sampling, receipt or persistence.
+    internal static (ProjectedFiveAttributes Attributes,ExplicitZeroAttackDomain Domain,ProjectedPlayerAttack Attack)
+        ProjectKnown(OnlineState state,uint id,MobileEquipmentCombatWeapon weapon,int actualLevel,int actualRoute,long resolvedMs)
     {
         ValidateWorld(state);var world=state.MobileEquipmentCombatWorld??throw new InvalidDataException("mobile_equipment_combat_world_required");
-        if(skill is not(35 or 177 or 178)||actualLevel!=state.Gameplay.Actors[id].Level||actualLevel!=2||actualRoute!=state.AdventurePlayers[id].Route||actualRoute!=0)
+        if(actualLevel!=state.Gameplay.Actors[id].Level||actualLevel!=2||actualRoute!=state.AdventurePlayers[id].Route||actualRoute!=0)
             throw new InvalidDataException("mobile_equipment_combat_actual_level_route");
         RequireWeapon(state,id,weapon,resolvedMs);
         var values=PlayerPackedFiveCodec.Decode(Convert.FromHexString(world.PackedFiveHex));
@@ -160,6 +160,28 @@ internal static class MobileEquipmentCombatPolicy
         var item=weapon.Guid==0?new EquippedWeapon(true,0,false,0,0,0,0,0):
             new EquippedWeapon(true,1,true,weapon.Detail,weapon.Durability,1,weapon.PhysicalPacked,weapon.MagicPacked);
         var projected=SourceAttack.Project(new(5,actualRoute,attributes,item,weapon.Series),domain);
+        return(attributes,domain,projected);
+    }
+    internal static Jianxia2.Shared.MobileEquipmentInspection? InspectKnown(OnlineState state,uint id,long now)
+    {
+        if(state.MobileEquipmentCombatWorld is null||!state.Gameplay.Actors.TryGetValue(id,out var actor)||actor.Level!=2||
+            !state.AdventurePlayers.TryGetValue(id,out var player)||player.Route!=0||!state.MobileEquipmentPreviews.ContainsKey(id))return null;
+        MobileEquipmentCombatWeapon weapon;
+        try{weapon=CaptureWeapon(state,id);}
+        catch(InvalidOperationException e)when(e.Message=="mobile_equipment_combat_weapon_instance_required"){return null;}
+        var known=ProjectKnown(state,id,weapon,actor.Level,player.Route,now);
+        Jianxia2.Shared.MobileEquipmentAttackRange Range(AttackPair p)=>new(p.Minimum,p.Maximum);
+        Jianxia2.Shared.MobileEquipmentWeaponInspection? item=weapon.Guid==0?null:new(weapon.Guid,weapon.Serial,weapon.Type,weapon.Durability,
+            Range(GsFoundation.EquipmentAttackSource.EquipmentAttackSource.DecodePair(weapon.PhysicalPacked)),
+            Range(GsFoundation.EquipmentAttackSource.EquipmentAttackSource.DecodePair(weapon.MagicPacked)));
+        return new(id,player.CharacterGeneration,actor.Revision,weapon.PreviewRevision,Range(known.Attack.Physical),Range(known.Attack.Magic),item);
+    }
+    internal static (LuohanImpactTrace Trace,MobileEquipmentCombatImpact Receipt) Resolve(OnlineState state,uint id,int skill,
+        int hp,uint skillProbabilitySeed,long resolvedMs,StoredMobileEquipmentCombatRng before,
+        MobileEquipmentCombatWeapon weapon,int actualLevel,int actualRoute)
+    {
+        if(skill is not(35 or 177 or 178))throw new InvalidDataException("mobile_equipment_combat_actual_level_route");
+        var (attributes,domain,projected)=ProjectKnown(state,id,weapon,actualLevel,actualRoute,resolvedMs);
         uint external=before.ExternalSeed,probability=before.ProbabilitySeed;int externalDraws=0,probabilityDraws=0;
         int Rand(){external=unchecked(external*1664525u+1013904223u);externalDraws++;return (int)(external>>1);}
         uint Lcg(uint limit){if(limit==0)return 0;probability=unchecked(probability*3877u+29573u);probabilityDraws++;return probability%limit;}

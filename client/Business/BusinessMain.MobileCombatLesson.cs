@@ -9,6 +9,7 @@ public partial class BusinessMain
     private bool _mobileCombatLessonOpenAfterState, _mobileCombatLessonOpenQueued;
     private object? _mobileCombatLessonPriorState;
     private int _mobileCombatLessonSkillId = 35;
+    private bool _mobileCombatInspectOnly;
     private string _mobileCombatLessonSignature = "";
 
     private bool MobileCombatLessonOwnerCurrent(MobileNpcSelection selected) =>
@@ -19,25 +20,26 @@ public partial class BusinessMain
         selected.Owner.RepeatedPath is { ActiveOperation: null } path && selected.Owner.MovementWritesCompleted &&
         !selected.Owner.MovementWritesFailed && MobileNpcDistance(path.Motion.Position, selected.Entry.Snapshot().Body.Locatable.Position) <= 2d;
 
-    private void OpenMobileCombatLesson(MobileNpcSelection selected, int skillId = 35)
+    private void OpenMobileCombatLesson(MobileNpcSelection selected, int skillId = 35, bool inspectOnly = false)
     {
         if(selected.Owner.EnableEquipmentCombat&&skillId!=35)
         { _ui.SetStatus("NEW装备属性测试仅开放罗汉拳；其他技能尚未接入原属性算子。");return; }
         if (skillId is not (35 or 36 or 38 or 39 or 41 or 46) || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu || skillId == 39 && !selected.Owner.CanUseCombatWenshu || skillId == 38 && !selected.Owner.CanUseCombatWeituo || skillId == 41 && !selected.Owner.CanUseCombatDaxumi) return;
-        _mobileCombatLessonSkillId = skillId; _mobileCombatLessonOpenQueued = false;
+        _mobileCombatLessonSkillId = skillId; _mobileCombatInspectOnly = inspectOnly; _mobileCombatLessonOpenQueued = false;
         _mobileCombatLessonDeath = selected.Entry.DeathIdentity;
         if (!MobileCombatLessonOwnerCurrent(selected)) return;
         CloseMobileStarter261();
         _mobileCombatLessonSelection = selected;
         _mobileCombatLessonPriorState = selected.Owner.CombatPractice.Lesson;
         _mobileCombatLessonSignature = "";
-        bool queued = selected.Owner.TryRequestCombatPracticeState();
-        _mobileCombatLessonOpenAfterState = queued;
+        bool queued = inspectOnly ? selected.Owner.TryRequestEquipmentInspection() : selected.Owner.TryRequestCombatPracticeState();
+        _mobileCombatLessonOpenAfterState = !inspectOnly && queued;
         RenderMobileCombatLesson(selected);
         if (!queued) _ui.ShowMobileCombatLessonError("练习状态查询未发出，请关闭后重新交谈。");
     }
     private void CloseMobileCombatLesson()
     {
+        _mobileCombatLessonSelection?.Owner.DismissEquipmentInspection(); _mobileCombatInspectOnly = false;
         _mobileCombatLessonSelection = null; _mobileCombatLessonDeath = _mobileCombatLessonToken = null;
         _mobileCombatLessonOpenAfterState = _mobileCombatLessonOpenQueued = false;
         _mobileCombatLessonPriorState = null; _mobileCombatLessonSkillId = 35; _mobileCombatLessonSignature = "";
@@ -63,13 +65,17 @@ public partial class BusinessMain
     {
         var snapshot = selected.Owner.CombatPractice; var lesson = snapshot.Lesson;
         int skillId = _mobileCombatLessonSkillId;
-        string signature = $"{skillId}:{_mobileCombatLessonOpenQueued}:{lesson?.OfferedSkillId}:{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.CanSupply}:{lesson?.Learned.Count}:{lesson?.Combat?.Gas}:{lesson?.Combat?.MaxGas}:{lesson?.Combat?.PendingCastId}";
+        string inspectionText = MobileEquipmentInspectionText.Format(selected.Owner.EquipmentInspection);
+        string signature = $"{_mobileCombatInspectOnly}:{inspectionText}:{skillId}:{_mobileCombatLessonOpenQueued}:{lesson?.OfferedSkillId}:{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.CanSupply}:{lesson?.Learned.Count}:{lesson?.Combat?.Gas}:{lesson?.Combat?.MaxGas}:{lesson?.Combat?.PendingCastId}";
         if (_mobileCombatLessonSignature == signature) return;
         _mobileCombatLessonSignature = signature;
         var token = new object(); _mobileCombatLessonToken = token;
         string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : "";
         _ui.ShowMobileCombatLesson(snapshot, token, actor, skillId, _mobileCombatLessonOpenQueued, () =>
         {
+            if (_mobileCombatInspectOnly)
+                return ReferenceEquals(_mobileCombatLessonToken, token) && ReferenceEquals(_mobileCombatLessonSelection, selected) &&
+                    MobileCombatLessonOwnerCurrent(selected) && _ui.MobileCombatLessonCurrent(token) && selected.Owner.TryRequestEquipmentInspection();
             if (!ReferenceEquals(_mobileCombatLessonToken, token) || !ReferenceEquals(_mobileCombatLessonSelection, selected) ||
                 !MobileCombatLessonOwnerCurrent(selected) || !_ui.MobileCombatLessonCurrent(token) ||
                 !ReferenceEquals(lesson, selected.Owner.CombatPractice.Lesson) || !_mobileCombatLessonOpenQueued ||
@@ -88,6 +94,6 @@ public partial class BusinessMain
             bool queued = selected.Owner.TrySupplyCombatPractice();
             if (!queued) _ui.ShowMobileCombatLessonError("补给请求未发出，请关闭后重新交谈。");
             return queued;
-        }, CloseMobileCombatLesson);
+        }, CloseMobileCombatLesson, _mobileCombatInspectOnly, inspectionText);
     }
 }

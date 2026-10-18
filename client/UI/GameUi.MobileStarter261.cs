@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -84,8 +84,10 @@ public partial class GameUi
             Add("练习大须弥掌（NEW）", "MobileCombatDaxumiLesson", ready, () => { daxumiPractice(); return false; }, "需真实已学韦陀拳；发动窗口和Gas均由服务器确认", false);
         if (weituoPractice is not null)
             Add("练习韦陀拳（NEW）", "MobileCombatWeituoLesson", ready, () => { weituoPractice(); return false; }, "需真实已学罗汉拳与服务器保存38；消耗Gas2，逐条实际命中反馈", false);
+        if (equipmentInspection is not null)
+            Add("查看测试属性（NEW只读）", "MobileEquipmentInspectionEntry", ready, () => { equipmentInspection(); return false; }, "服务器当前实例与物攻/魔攻投影；不采样、不改变装备或战斗记录", false);
         if (ironSpear is not null)
-            Add(weaponSupply?"领取武器（铁枪/竹木弓，NEW外观）":"领取铁枪（NEW外观测试）", "MobileIronSpearEntry", ready, () => { ironSpear(); return false; }, weaponSupply?"每件一次领取，原背包支持实际换装；不增加攻击数值或弓箭射程":"此角色一次领取原铁枪外观，不改变攻击数值；实际服务器背包与装备交换", false);
+            Add(equipmentInspection is not null ? "领取武器（NEW实例测试）" : weaponSupply?"领取武器（铁枪/竹木弓，NEW外观）":"领取铁枪（NEW外观测试）", "MobileIronSpearEntry", ready, () => { ironSpear(); return false; }, equipmentInspection is not null ? "实例属性由服务器投影；罗汉拳魔攻不随物攻武器增加，不扩弓箭射程" : weaponSupply?"每件一次领取，原背包支持实际换装；不增加攻击数值或弓箭射程":"此角色一次领取原铁枪外观，不改变攻击数值；实际服务器背包与装备交换", false);
         if (medicine is not null)
             Add("领取练习药品（NEW）", "MobileMedicineClaimEntry", ready, () => { medicine(); return false; }, "查看服务器允许领取的练习药品，每种一次99个，以实际背包为准", false);
         Add("离开", "MobileStarter261Close", true, () => { close(); return false; }, "关闭当前交谈", false);

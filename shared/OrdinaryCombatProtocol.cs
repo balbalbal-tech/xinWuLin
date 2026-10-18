@@ -60,6 +60,7 @@ public sealed record OrdinaryBasicAttackState
 }
 public sealed record OrdinaryCombatState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileEquipmentInspection? EquipmentInspection{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryBasicAttackState? BasicAttack{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
     // NEW server-authoritative, live-scope-only resolved38 chain window.
