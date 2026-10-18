@@ -1,0 +1,189 @@
+{
+  "status": "Closed bounded701/L2 current admission, locally compiled and exercised; target/action suffix remains unsupported",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_executed": false,
+  "functions": [
+    {
+      "point": "0x5bfcb6",
+      "entry": "0x5bfcb6",
+      "end": "0x5c0fbb",
+      "sha256": "67c2b8eb07acda72a41a11856b71f80229e9510ee03e01d45ccb96151501e8fa"
+    },
+    {
+      "point": "0x56d5ee",
+      "entry": "0x56d5ee",
+      "end": "0x56d63b",
+      "sha256": "8bafc6e55650feb03124c137a9392595ba76b626bdb66dcd64c25b502f5cb6cd"
+    },
+    {
+      "point": "0x4f24e6",
+      "entry": "0x4f24e6",
+      "end": "0x4f256a",
+      "sha256": "ff4773eab66945bda9f82ca93d8bb1b61b0e126ea98aa630348f8db50783d1de"
+    },
+    {
+      "point": "0x5d7150",
+      "entry": "0x5d7150",
+      "end": "0x5d716d",
+      "sha256": "d167f24370c4770d28e17aab5a039680246c4e1f1d993cde5ad25745dbb6da05"
+    },
+    {
+      "point": "0x5b8a93",
+      "entry": "0x5b880c",
+      "end": "0x5b9fb8",
+      "sha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5"
+    }
+  ],
+  "ordered_steps": [
+    "5b88c4 ->5bfcb6 with actual packed701,L2",
+    "5bfcde short1394=0;5bfcee byte1396=0 before metadata lookup",
+    "5bfd12 ->5d7250 original701 type0; type<0 reject, type50 shortcut excluded",
+    "5bfd81 ->4b9eee actual flags138&200=false selects5bfecf",
+    "5bfee8 ->56d5ee actual14d8 existing701 map slot>0, no map insertion needed",
+    "5bfef1 level>0;5bff18 ->4f24e6 argumenttrue reads actual effective slot byteFF as unsigned255 >=2",
+    "5c007e..5c0123 four actual attr pairs145+i/149+i in source order; canonical observed producer must supply known values, never substitute zero",
+    "5c0147 ->5d7150(selector0) reads signed short at child14d8+4, not slot1 ID; actual reset/default producer must be verified",
+    "Canonical type0/defaultID0 skips non-nullPlayer branch5c016e and type4/12/13/11 branches",
+    "5c0f66 short1388=701;5c0f7c byte138a=2;actual localPlayer null skips5c0fa5 anti-bot;5c0faa return1",
+    "caller5b88c9 seestrue;5b88f1 readsactual attr177; onlyknown<=0 skips accumulation/notification",
+    "5b8a37/4c read actual1388signedshort/138asignedbyte;5b8a93 ->6c0140 reuses sameactualKSkill"
+  ],
+  "unsupported": [
+    "Nonzero attribute replacement selection",
+    "Nonzero child default skill branch requiring Player object",
+    "Other metadata types",
+    "Positive177 accumulation",
+    "Following5b8ab3 target/action state, callbacks and damage"
+  ],
+  "consumer_prefix_required_manifest_sha256": "d0c57b38c4ce2d16dbf9c66918763e7f6202178604d2b191515c385544a5b7f6",
+  "consumer_prefix_published_commit": null,
+  "closed_boundary": "0x5b8ab3",
+  "boundary_correction": {
+    "scratch_plan": "0x5b8aa6",
+    "reason": "Final immediate byte of cmpq at5b8a9f, not an instruction boundary",
+    "actual_stop": "0x5b8ab3 after nonnull cache check"
+  },
+  "root_current_fields": [
+    {
+      "pc": "0x5bfcde",
+      "offset": "0x1394",
+      "width": 2,
+      "value": 0
+    },
+    {
+      "pc": "0x5bfcee",
+      "offset": "0x1396",
+      "width": 1,
+      "value": 0
+    },
+    {
+      "pc": "0x5c0f66",
+      "offset": "0x1388",
+      "width": 2,
+      "value": 701
+    },
+    {
+      "pc": "0x5c0f7c",
+      "offset": "0x138a",
+      "width": 1,
+      "value": 2
+    }
+  ],
+  "original_default_producer": {
+    "pc": "0x6b2b1c",
+    "call": "0x44b268 memset",
+    "child_offset": "0x4",
+    "width": 16,
+    "value": 0,
+    "getter": "0x5d7150 selector0 ->signedshort(child+4)",
+    "distinct_from": "slot1 ID at child+0x34+8; effective level byte at child+0x39+8"
+  },
+  "actual_read_order": [
+    "0x5c009c attr145+i",
+    "0x5c00c2 attr149+i",
+    "repeat for i0..3",
+    "0x5c0147 default short14DC",
+    "0x5b88f1 attr177",
+    "0x5b8a37 short1388",
+    "0x5b8a4c byte138A",
+    "0x5b8a63 byte138A",
+    "0x5b8a74 short1388",
+    "0x5b8a93 actualcacheget"
+  ],
+  "type_zero_skip_branch_pcs": [
+    "0x5c0259 !=4",
+    "0x5c032c !=12",
+    "0x5c08d2 !=13",
+    "0x5c0df5 !=11 ->0x5c0f57"
+  ],
+  "validation": {
+    "tracked_input_count": 448,
+    "input_kinds": {
+      "resource_or_build_input": 10,
+      "project": 73,
+      "source": 363,
+      "documentation": 2
+    },
+    "initial_staged_manifest_sha256": "aa09055994ead8ee1c78aa59d6cd6a02715e9abf24792d052d0ba2ce7aeb3cc6",
+    "pre_build_inputs_sha256": "1107323c0df35f244b256e2b1e82b37318106c6b28901116c3f68ed92f5b1649",
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:24.86",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 19861,
+        "sha256": "14f271e34b10d6ded386446f37acb40ba70f9b936204253b633105d9853e1637"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 1038,
+        "sha256": "76567bbfec72a81a006cf727ed35f339538d4c0972c236a0ed20ab4d9b81b4cd"
+      }
+    ]
+  },
+  "consumer_prefix_validation": "First build0 warnings0 errors, actual8 natural exit0; final manifest is local exact dependency, no publication claim.",
+  "base_tree": "integration/active-ai-skill701-consumer-prefix-after-equipment",
+  "source_hash_kind": "SHA256 of exact raw ELF bytes for [entry,end), static only",
+  "additional_producer_proof": {
+    "elf_executed": false,
+    "functions": [
+      {
+        "point": "0x6b2b1c",
+        "entry": "0x6b2a58",
+        "fde_end": "0x6b2c45",
+        "raw_elf_sha256": "6a0436fba5d23405081a0a5384ae09b406a2642e6bfd2f0c10dfac550c1bd023",
+        "purpose": "Actual owned child14d8 default-field producer: memset(child+4,0,16)"
+      },
+      {
+        "point": "0x4d483a",
+        "entry": "0x4d483a",
+        "fde_end": "0x4d4854",
+        "raw_elf_sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+        "purpose": "Original scalar-attribute getter called for145..14C and177"
+      }
+    ]
+  }
+}
