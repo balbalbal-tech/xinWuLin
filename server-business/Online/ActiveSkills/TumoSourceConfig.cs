@@ -72,6 +72,17 @@ internal static class TumoSourceConfig
             "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0");
     }
 
+    // Exact GS25/L1 only. Missile and enmity rows are retained as source
+    // configuration; no projectile, child162, area or enmity is dispatched.
+    internal static TumoSourceConfiguration ReadFengmo(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        if (skillId != 25 || level != 1)
+            throw new NotSupportedException("fengmo_configuration_skill_or_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, 1357,
+            "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e");
+    }
+
     private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
         ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
     {

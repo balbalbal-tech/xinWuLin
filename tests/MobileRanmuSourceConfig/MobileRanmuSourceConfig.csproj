@@ -2,11 +2,13 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
   <ItemGroup>
     <Compile Include="../../server-business/Online/ActiveSkills/TumoSourceConfig.cs" Link="Production/TumoSourceConfig.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/FengmoRootFactor.cs" Link="Production/FengmoRootFactor.cs" />
     <Compile Include="../../server-business/Online/ActiveSkills/RanmuRootFactor.cs" Link="Production/RanmuRootFactor.cs" />
     <Compile Include="../../server-business/Online/ActiveSkills/ZhanmoRootFactor.cs" Link="Production/ZhanmoRootFactor.cs" />
     <Compile Include="../../server-business/Online/ActiveSkills/BladeRootFactor.cs" Link="Production/BladeRootFactor.cs" />
     <Compile Include="../../server-business/Online/Training/TrainingArithmetic.cs" Link="Production/TrainingArithmetic.cs" />
     <Compile Include="../../server-business/ModernLua/LuaVm.cs" Link="Production/LuaVm.cs" />
+    <None Include="../../server-business/Online/CombatSkills/Resources/fengmo/25.lua" Link="Source/25.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/ranmu/27.lua" Link="Source/27.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/zhanmo/24.lua" Link="Source/24.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" Link="Source/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />

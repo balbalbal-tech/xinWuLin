@@ -1,0 +1,121 @@
+{
+  "status": "original source and current121 preimages; no runtime validation claimed",
+  "source": {
+    "name": "fengmo",
+    "path": "fengmo.lua",
+    "bytes": 1357,
+    "gitOid": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+    "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+    "source": "script/skill/少林俗家/封魔棍法.lua",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "recovery": "base64 UTF-8 display text re-encoded GB18030; exact Git blob OID verified",
+    "executed": false,
+    "repository": "balbalbal-tech/gs"
+  },
+  "originalGSRow": {
+    "ID": "25",
+    "Name": "封魔刀法",
+    "MaxLevel": "5",
+    "Faction": "1",
+    "Route": "2",
+    "Series": "7",
+    "ExtraSeries": "",
+    "Type": "1",
+    "Style1": "0",
+    "Style2": "2",
+    "DamageType": "0",
+    "TargetType": "2",
+    "WeaponLimit": "8",
+    "HorseLimit": "1",
+    "MoveType": "",
+    "CastInCity": "0",
+    "CastInLeftKey": "1",
+    "UseAR": "1",
+    "Retrusive": "1",
+    "FormerSkillID": "",
+    "FollowingSkillID": "",
+    "FollowingSkillBurstMode": "",
+    "FollowingSkillTargetType": "",
+    "NextSkillID": "",
+    "NextSkillWaitTime": "",
+    "MissleID": "57",
+    "MissleWaitTime": "12",
+    "SubSkill1ID": "162",
+    "SubSkill2ID": "",
+    "PoisonFlag": "",
+    "PoisonSeries": "",
+    "MisslesForm": "1",
+    "MissleReferenceFrame": "1",
+    "MissleGenerateOrder": "2",
+    "MissleRelativePosType": "",
+    "MissleGenerateData": "",
+    "MissleClientOnly": "",
+    "MissleStopWhenMove": "",
+    "ValidObject": "456",
+    "UseRange": "144",
+    "EffectRadius": "1",
+    "BurstTime": "18",
+    "BurstSpeed": "100",
+    "AnkyloseTime": "",
+    "AnkyloseSpeed": "",
+    "MissleNum": "1",
+    "LvlSetScript": "\\script\\skill\\少林俗家\\封魔棍法.lua",
+    "LevelUpScript": "",
+    "DefaultAttrib1": "skill_cast_interval",
+    "DefaultValue1": "36",
+    "DefaultAttrib2": "skill_interrupt_rate",
+    "DefaultValue2": "-55",
+    "DefaultAttrib3": "",
+    "DefaultValue3": "",
+    "DefaultAttrib4": "",
+    "DefaultValue4": "",
+    "PersistTimeEnhanceCoefficient": "",
+    "PersistTimeUpperLimitSec": "",
+    "SpecialStateLimit": "",
+    "": ""
+  },
+  "files": [
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "client/assets/ui/source/runtime-skill-ui.json",
+      "bytes": 2251927,
+      "sha256": "e486762fff513d7fc0bb34ff35b725c63c27b4b2d383719a2ccb84dfb5022a3f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "bytes": 10147,
+      "sha256": "8ec83451a75c4414ca1af3ad415c1c5c9abd5eafc917da261e666fdd62bddcac"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "bytes": 3828,
+      "sha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+      "bytes": 3841,
+      "sha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "server-business/ModernLua/LuaVm.cs",
+      "bytes": 9602,
+      "sha256": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827"
+    }
+  ],
+  "visualEvidence": "separate read-only client resource review; not accepted by this batch",
+  "luaExecutionBeforeValidation": 0
+}

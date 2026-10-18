@@ -47,4 +47,53 @@ Check(zhanmo.ManaPointCost == 2 && oldFactor.SourceSkillId == 24 && oldFactor.Di
     oldFactor.RawFactor == 91 && oldFactor.FactorProbability == 100, "prior exact24 reader and X180 factor remain unchanged");
 Check(Read().Records.SequenceEqual(config.Records) && config.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
     Convert.ToHexString(SHA256.HashData(bytes)) == initial, "private source VM and input/read-only output remain isolated");
+// Additional bounded source25 checks. The preceding original eight checks
+// and their actual27/24 source files remain unchanged in this same tiny project.
+byte[] fengmoBytes = File.ReadAllBytes(Path.Combine(source, "25.lua"));
+string fengmoInitial = Convert.ToHexString(SHA256.HashData(fengmoBytes));
+TumoSourceConfiguration ReadFengmo() => TumoSourceConfig.ReadFengmo(25, 1, functions, fengmoBytes);
+var fengmoConfig = ReadFengmo();
+var fengmo = FengmoRootFactor.Parse(fengmoConfig);
+Check(fengmoConfig.SkillId == 25 && fengmoConfig.Level == 1 && fengmoConfig.ManaPointCost == 3 && fengmoConfig.Records.Count == 7 &&
+    fengmoConfig.Records[3].Value == "missle_vanish_after_collide,1" && fengmoConfig.Records[4].Value == "missle_damage_interval,-1" &&
+    fengmoConfig.Records[5].Value == FengmoRootFactor.DamageVector && fengmoConfig.Records[6].Value == FengmoRootFactor.EnmityVector,
+    "original GS25 L1 seven records, MP3, child probability0 and missile/enmity data only");
+var fengmoA = fengmo.Evaluate(new(K(25), K(19), K(0)));
+var fengmoB = fengmo.Evaluate(new(K(51), K(41), K(0)));
+Check(fengmoA.RawFactor == 45 && fengmoB.RawFactor == 91 && fengmoA.FactorProbability == 100 &&
+    fengmoA.SourceSkillId == 25 && fengmoA.DisplaySkillId == 11040 && fengmoB.RawFactor == oldFactor.RawFactor,
+    "GS25 X180 uses caller-known attack and source truncation, never fixed180 or another skill configuration");
+Reject<NotSupportedException>(() => fengmo.Evaluate(new(default, K(19), K(0))));
+Reject<NotSupportedException>(() => fengmo.Evaluate(new(K(25), default, K(0))));
+Reject<NotSupportedException>(() => fengmo.Evaluate(new(K(25), K(19), default)));
+Reject<NotSupportedException>(() => fengmo.Evaluate(new(K(25), K(1000001), K(0))));
+Check(fengmo.Evaluate(new(K(0), K(0), K(-6))).FactorProbability == 0 &&
+    fengmo.Evaluate(new(K(25), K(19), K(1))).FactorProbability == 120,
+    "GS25 unknown inputs fail closed and probability preserves lower clamp without upper100 clamp");
+Reject<NotSupportedException>(() => FengmoRootFactor.Parse(fengmoConfig with { ManaPointCost = 2 }));
+var fengmoChangedRows = fengmoConfig.Records.ToArray();
+fengmoChangedRows[5] = fengmoChangedRows[5] with { Value = FengmoRootFactor.DamageVector.Replace(",180,", ",181,") };
+Reject<NotSupportedException>(() => FengmoRootFactor.Parse(fengmoConfig with { Records = fengmoChangedRows }));
+Reject<InvalidDataException>(() => FengmoRootFactor.Parse(fengmoConfig with { Records = fengmoConfig.Records.Take(5).ToArray() }));
+Check(true, "GS25 exact seven-row shape, MP3 and primary vector required");
+foreach (int index in new[] { 0, 3, 4, 6 })
+{
+    var rows = fengmoConfig.Records.ToArray(); rows[index] = rows[index] with { Value = rows[index].Value + "0" };
+    Reject<NotSupportedException>(() => FengmoRootFactor.Parse(fengmoConfig with { Records = rows }));
+}
+Check(true, "GS25 exact child, missile and enmity records retained without side-effect execution");
+byte[] fengmoChanged = fengmoBytes.ToArray(); fengmoChanged[^1] ^= 1;
+Reject<InvalidDataException>(() => TumoSourceConfig.ReadFengmo(25, 1, functions, fengmoChanged));
+Reject<InvalidDataException>(() => TumoSourceConfig.ReadFengmo(25, 1, changedFunctions, fengmoBytes));
+Check(true, "GS25 exact original server script and helper identities required");
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadFengmo(24, 1, functions, fengmoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadFengmo(25, 2, functions, fengmoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.Read(25, 1, functions, fengmoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadZhanmo(25, 1, functions, fengmoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadRanmu(25, 1, functions, fengmoBytes));
+Check(true, "GS25 named L1 entry and previous source reader domains remain disjoint");
+Check(ReadFengmo().Records.SequenceEqual(fengmoConfig.Records) &&
+    fengmoConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
+    Convert.ToHexString(SHA256.HashData(fengmoBytes)) == fengmoInitial && Read().Records.SequenceEqual(config.Records),
+    "GS25 private VM/read-only input isolation and actual GS27 source results retained");
 Console.WriteLine($"PASS {checks}; configuration/typed factor only; no random draw, damage, enmity, child, cooldown conversion or HP write");
