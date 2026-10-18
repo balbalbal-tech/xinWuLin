@@ -17,6 +17,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='BasicAttack'; Switch='BasicAttackCombatPreset'; Helper='MobileBasicAttackCombatPreset.ps1'; Function='Get-MobileBasicAttackCombatPreset'; Label='1级空手普通攻击测试'; Detail='男1011、无武器；图8无赖先点选中，再点同一目标请求一次。无需完成261或学35；不含武器实战、源循环开关或自动连击'}
         @{Key='CombinedCombat'; Switch='CombinedCombatPreset'; Helper='MobileCombinedCombatPreset.ps1'; Function='Get-MobileCombinedCombatPreset'; Label='综合战斗测试'; Detail='同档野外29、双药、罗汉/迦叶/伏虎阶段、韦陀/大须弥、枪弓补给实例、空手普攻；持武器须卸下才普攻，技能仍需学习。不含武器实战、源循环、文殊或复活'}
         @{Key='EquipmentCombat'; Switch='EquipmentCombatPreset'; Helper='MobileEquipmentCombatPreset.ps1'; Function='Get-MobileEquipmentCombatPreset'; Label='装备原属性测试（五基值各10）'; Detail='NEW独立新存档，仅罗汉拳原魔攻分支；新枪/弓改变物攻，罗汉拳伤害不因此增加。旧100组合与旧物品不变，不含普通攻击或其他教学'}
+        @{Key='RemoteCombat'; Switch='RemoteCombatPreset'; Helper='MobileRemoteCombatPreset.ps1'; Function='Get-MobileRemoteCombatPreset'; Label='双人罗汉技能同步测试'; Detail='仅罗汉35、三目标；两不同账号/角色，每端最多一位已知远端。施法者可一键261→2级→35，观察者可保持1级不准备；本项无药品/枪弓补给。首客户端构建成功后第二客户端复用'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {
@@ -58,16 +59,32 @@ function Resolve-MobileTestChoice([string]$Text,[string]$DefaultKey) {
     }
     throw '请输入菜单编号、精确预设名称，或 Q 退出。'
 }
-function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key) {
+function Resolve-MobileRemoteClientBuildChoice([string]$Text) {
+    switch -CaseSensitive ($Text.Trim()) {
+        '' { return 'Build' }
+        '1' { return 'Build' }
+        '2' { return 'Reuse' }
+        'q' { return $null }
+        'Q' { return $null }
+        default { throw '请输入 1 首客户端构建、2 第二客户端复用，或 Q 退出。' }
+    }
+}
+function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
+    if ($ReuseClientBuild -and ($Target -cne 'Client' -or $Key -cne 'RemoteCombat')) { throw '第二客户端复用只适用于双人罗汉测试的客户端。' }
     $selected = @(Get-MobileTestPresets $Root $Target | Where-Object {$_.Key -ceq $Key})
     if ($selected.Count -ne 1) { throw '未知测试预设，没有启动进程。' }
     $entry = $selected[0]
+    if ($ReuseClientBuild) {
+        . (Join-Path $Root 'scripts/MobileRemoteCombatPreset.ps1')
+        Assert-MobileRemoteClientReuse $Root
+    }
     Write-Host ("选择：{0} | {1}" -f $entry.Label,$Target) -ForegroundColor Cyan
     Write-Host ("独立存档：{0}" -f (Join-Path $Root $entry.Preset.SaveFolder))
     Write-Host '两端必须选择同一项。菜单记录仅是服务器上次选择，不能证明当前正在运行的服务器实例。'
     if ($Target -ceq 'Server') { Save-MobileTestServerSelection $Root $Key }
     $arguments = @{Target=$Target}
     $arguments[$entry.Switch] = $true
+    if ($ReuseClientBuild) { $arguments.SkipClientBuild = $true }
     # Keep the existing preset's exact save, three resource paths and capability validation.
     & (Join-Path $Root 'scripts/Start-MobileRepeatedLocal.ps1') @arguments
 }
@@ -94,7 +111,18 @@ try {
     }
     if ($null -eq $key) { exit 0 }
     $global:LASTEXITCODE = 0
-    Invoke-MobileTestPreset $Root $Target $key
+    $reuseClientBuild = $false
+    if ($Target -ceq 'Client' -and $key -ceq 'RemoteCombat') {
+        Write-Host '需要两个不同账号/角色。现有容量为两人，每端一位已知远端；两端选择同一预设和服务器。'
+        Write-Host '首次打开选 1，等构建/导入成功并进入游戏后，第二个窗口选 2。源码更新后请关闭两个客户端再重新构建。'
+        while ($true) {
+            try { $mode = Resolve-MobileRemoteClientBuildChoice (Read-Host '1 首客户端构建（默认） / 2 第二客户端复用 / Q退出'); break }
+            catch { Write-Host $_.Exception.Message -ForegroundColor Yellow }
+        }
+        if ($null -eq $mode) { exit 0 }
+        $reuseClientBuild = $mode -ceq 'Reuse'
+    }
+    Invoke-MobileTestPreset $Root $Target $key -ReuseClientBuild:$reuseClientBuild
     exit $LASTEXITCODE
 } catch {
     Write-Host ("启动停止：{0}" -f $_.Exception.Message) -ForegroundColor Red

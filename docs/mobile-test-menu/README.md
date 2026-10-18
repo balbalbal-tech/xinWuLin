@@ -1,4 +1,4 @@
-# 新版移动测试：两个固定入口
+﻿# 新版移动测试：两个固定入口
 
 平时使用根目录这一对文件即可：
 
@@ -78,3 +78,8 @@ PowerShell 实际生产函数及原 helper：50 项自然退出0，覆盖5预设
 ## EquipmentCombat (13)
 
 NEW explicit five-base-10, zero-correction fresh-save test. Only GS35/177/178 use source magic Attack. New spear/bow physical Attack changes, but GS35 damage does not gain from physical-only pairs. The paired profile has20 exact capabilities; other lessons and BasicAttack are excluded. See `docs/mobile-equipment-combat/README.md`. Previous12 definitions and JiayeTiming default are unchanged. On the final merged tree, actual PowerShell preparation40 and menu/helper84 checks exited0. The separate EquipmentCombat controlled-clock TCP chain passed126 after one test-only HP-clock correction; Host/Networking and Godot C# builds passed0 warnings/errors. Windows double-click and rendered visuals were not exercised.
+
+
+## 第14项：双人罗汉技能同步（本地已验：实际参数60与菜单97）
+
+RemoteCombat使用独立新存档与六个明确父能力。需要两个不同账号/角色；现有两人、每端一位已知远端容量保持。首客户端选构建，成功进入游戏后第二客户端选复用；缺少构建/导入产物则停止并提示先开首客户端。施法者的一键人物准备在此只到261→2级→35；观察者可保持1级不准备。本项未开启药品与枪弓补给，补给入口不会显示。旧13项和首次JiayeTiming默认不变。详细步骤与实测边界见 ../mobile-remote-combat-preset/README.md。
