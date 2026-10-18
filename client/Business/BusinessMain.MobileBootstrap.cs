@@ -224,7 +224,7 @@ public partial class BusinessMain
 
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
-        CancelMobileNpcApproach(); ResetMobileCombat(); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim();
+        CancelMobileNpcApproach(); ResetMobileCombat(endShortcutSession: true); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim();
         if (!preserveReconnect) _mobileReconnect.Clear();
         var retired = _mobile; _mobile = null;
         _connectionGeneration++; _authenticationGeneration++;

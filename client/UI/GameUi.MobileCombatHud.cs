@@ -14,10 +14,14 @@ public partial class GameUi
     private readonly MobileCombatShortcutBook _mobileCombatShortcuts = new();
     private Button? _mobileCombatSkillsButton;
 
-    internal void ResetMobileCombatHud()
+    internal void ObserveMobileCombatShortcutSession(object connection, long connectionGeneration, long authenticationGeneration, uint character) =>
+        _mobileCombatShortcuts.BeginSession(connection, connectionGeneration, authenticationGeneration, character);
+
+    internal void ResetMobileCombatHud(bool clearShortcutSession = false)
     {
         ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null;
-        _mobileCombatShortcuts.Clear(); ResetMobileCombatShortcutFeedback(); ResetMobileCombatResourceFeedback(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
+        if (clearShortcutSession) _mobileCombatShortcuts.Clear(); else _mobileCombatShortcuts.Suspend();
+        ResetMobileCombatShortcutFeedback(); ResetMobileCombatResourceFeedback(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
         _mobileCombatCastable.Clear(); _mobileCombatSlots.Clear();
         if (_mobileCombatHud is not { } old) return;
         _mobileCombatHud = null;

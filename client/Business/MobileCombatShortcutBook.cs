@@ -1,6 +1,7 @@
 namespace Jianxia2.Client.Business;
 
-// NEW presentation-only preference for the current mobile owner/creation.
+// NEW presentation-only preference; optional session identity preserves only
+// the six skill-ID positions across temporary HUD/creation resets.
 // The accepted learned/profile list is supplied by the existing business gate.
 // This never grants a skill, changes cooldowns, sends a packet or saves a file.
 internal sealed record MobileCombatShortcutSkill(int Id, string Name, string Icon);
@@ -16,6 +17,23 @@ internal sealed class MobileCombatShortcutBook
         new MobileCombatShortcutSkill(41,"大须弥掌","UI_Skill:da_xu_mi_zhang")
     });
     private object? _owner;
+    private object? _sessionConnection;
+    private long _sessionConnectionGeneration, _sessionAuthenticationGeneration;
+    private uint _sessionCharacter;
+    internal void BeginSession(object connection, long connectionGeneration, long authenticationGeneration, uint character)
+    {
+        ArgumentNullException.ThrowIfNull(connection);
+        if (character == 0) throw new ArgumentOutOfRangeException(nameof(character));
+        if (ReferenceEquals(connection, _sessionConnection) && connectionGeneration == _sessionConnectionGeneration &&
+            authenticationGeneration == _sessionAuthenticationGeneration && character == _sessionCharacter) return;
+        Clear();
+        _sessionConnection = connection; _sessionConnectionGeneration = connectionGeneration;
+        _sessionAuthenticationGeneration = authenticationGeneration; _sessionCharacter = character;
+    }
+    // Suspend ownership/learned truth and invalidate callbacks, retaining only the permutation.
+    internal void Suspend()
+    { _owner = null; Ready = false; _learned.Clear(); Epoch++; }
+
     private int[] _slots = Skills.Select(s => s.Id).ToArray();
     private HashSet<int> _learned = [];
     internal long Epoch { get; private set; }
@@ -28,7 +46,11 @@ internal sealed class MobileCombatShortcutBook
     internal void Observe(object owner, IReadOnlyList<int>? learned)
     {
         ArgumentNullException.ThrowIfNull(owner);
-        if (!ReferenceEquals(owner, _owner)) { Clear(); _owner = owner; }
+        if (!ReferenceEquals(owner, _owner))
+        {
+            if (_sessionConnection is null) Clear(); else Suspend();
+            _owner = owner;
+        }
         bool valid = learned is { Count: > 0 and <= 6 } && learned.Distinct().Count() == learned.Count &&
             learned.All(id => Skills.Any(s => s.Id == id));
         var next = valid ? learned!.ToHashSet() : [];
@@ -45,6 +67,7 @@ internal sealed class MobileCombatShortcutBook
     }
     internal void Clear()
     {
-        _owner = null; Ready = false; _learned.Clear(); _slots = Skills.Select(s => s.Id).ToArray(); Epoch++;
+        Suspend(); _slots = Skills.Select(s => s.Id).ToArray();
+        _sessionConnection = null; _sessionConnectionGeneration = _sessionAuthenticationGeneration = 0; _sessionCharacter = 0;
     }
 }

@@ -22,11 +22,11 @@ public partial class BusinessMain
         lesson is { Enabled: true, Saved: true, PolicyId: "new-mobile-l2-practice-gs35-v1", ContactKey: "yesou" } &&
         skillId is 35 or 36 or 38 or 39 or 41 or 46 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
 
-    private void ResetMobileCombat()
+    private void ResetMobileCombat(bool endShortcutSession = false)
     {
         ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
         _mobileCombatOwner = null; _mobileCombatHero = null; _mobileCombatNoticeError = "";
-        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(); _ui?.ResetMobileFuhuCastbar(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
+        _mobileCombatUiIdentity = new(); _ui?.ResetMobileCombatHud(clearShortcutSession: endShortcutSession); _ui?.ResetMobileFuhuCastbar(); _adventure?.ClearMobileCombatVisual(); _adventure?.ClearMobileCombatRetaliation();
     }
 
     private void ProcessMobileCombat()
@@ -98,6 +98,8 @@ public partial class BusinessMain
             reason += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
                 $"\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。" :
                 "\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。";
+        // Preference identity survives map/death creation changes; button identity does not.
+        _ui.ObserveMobileCombatShortcutSession(owner, owner.ConnectionGeneration, owner.AuthenticationGeneration, owner.HeroGuid.Uid);
         _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
         _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
         ObserveOrderedMobileCombatEvents(owner);

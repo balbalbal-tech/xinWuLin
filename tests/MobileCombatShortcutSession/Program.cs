@@ -1,0 +1,22 @@
+using Jianxia2.Client.Business;
+int checks = 0;
+void Check(bool value, string description) { if (!value) throw new Exception(description); ++checks; Console.WriteLine("PASS " + description); }
+var book = new MobileCombatShortcutBook(); object connection = new(), firstUi = new(), revivedUi = new(), nextMapUi = new();
+book.BeginSession(connection, 1, 2, 301); book.Observe(firstUi, [35, 46]);
+Check(book.Swap(firstUi, book.Epoch, 46, 0) && book.Resolve(0) == 46, "current learned skill swaps normally");
+long oldEpoch = book.Epoch; book.Suspend();
+Check(!book.Ready && book.Resolve(0) is null && !book.Swap(firstUi, oldEpoch, 35, 1), "death suspension retires learned state and old callbacks");
+book.BeginSession(connection, 1, 2, 301); book.Observe(revivedUi, null);
+Check(!book.Ready && book.Resolve(0) is null && book.Slots[0] == 46, "revive with unknown book retains only positions");
+book.Observe(revivedUi, [35, 46]);
+Check(book.Resolve(0) == 46 && !book.Current(firstUi, book.Epoch), "confirmed revived book uses preserved layout and new UI identity");
+book.Suspend(); book.BeginSession(connection, 1, 2, 301); book.Observe(nextMapUi, [35]);
+Check(book.Resolve(0) is null && book.Resolve(2) == 35 && !book.Current(revivedUi, book.Epoch), "map creation keeps positions but removed capability cannot dispatch");
+book.Observe(nextMapUi, [35, 46]);
+Check(book.Resolve(0) == 46, "current confirmed capability becoming known reuses its prior position");
+book.BeginSession(connection, 1, 2, 302); book.Observe(new object(), [35, 46]);
+Check(book.Resolve(0) == 35 && book.Resolve(2) == 46, "different character starts with default layout");
+object secondUi = new(); book.Observe(secondUi, [35, 46]); book.Swap(secondUi, book.Epoch, 46, 0); book.Clear();
+book.BeginSession(connection, 1, 2, 302); book.Observe(new object(), [35, 46]);
+Check(book.Resolve(0) == 35 && book.Slots.Distinct().Count() == 6, "explicit connection retirement clears preferences and preserves bounded permutation");
+Console.WriteLine($"FINALPASS {checks} shortcut session model checks; no packet, live lifecycle or visual claim");

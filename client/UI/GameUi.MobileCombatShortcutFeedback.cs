@@ -6,7 +6,7 @@ public partial class GameUi
 {
     private string _mobileCombatShortcutReason = "";
     private string MobileCombatSkillsStatusText =>
-        "已确认学会且本连接支持的战斗技能。点击技能后选择快捷槽。\nNEW本会话换位；换角色、断线或重建场景后恢复默认。\n数字键1—6与鼠标图标使用同一绑定。灰色图标可点击查看当前原因，不会提交施放。生活技能仍使用F5。\n" +
+        "已确认学会且本连接支持的战斗技能。点击技能后选择快捷槽。\nNEW本会话换位；同角色复活、切图保留；换角色或断线恢复默认。\n数字键1—6与鼠标图标使用同一绑定。灰色图标可点击查看当前原因，不会提交施放。生活技能仍使用F5。\n" +
         _mobileCombatShortcutReason;
     private void ResetMobileCombatShortcutFeedback() => _mobileCombatShortcutReason = "";
     private void ObserveMobileCombatShortcutFeedback(string currentReason)
