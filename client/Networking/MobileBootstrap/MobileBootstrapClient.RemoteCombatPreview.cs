@@ -12,6 +12,8 @@ public sealed record MobileRemoteCombatEvent(long Sequence, long ScopeEpoch, lon
     Vector3f Position, Vector3f Direction, long Damage = 0, long FinalHp = 0, bool IsCanceled = false)
 {
     public uint DisplaySkillId { get; init; } = 11069;
+    // Full82 may reuse the target entry and creation; its refresh is still a boundary.
+    public int TargetRefreshCount { get; init; }
 }
 
 public sealed partial class MobileBootstrapClient
@@ -64,6 +66,7 @@ public sealed partial class MobileBootstrapClient
         ReferenceEquals(receipt.Caster.CreationIdentity, receipt.CasterCreation) &&
         ReferenceEquals(receipt.Caster.DeathIdentity, receipt.CasterDeath) &&
         ReferenceEquals(receipt.Target.CreationIdentity, receipt.TargetCreation) &&
+        receipt.Target.RefreshCount == receipt.TargetRefreshCount &&
         !receipt.Caster.Snapshot().Body.Unit.IsDead;
     private void PruneRemoteCombatPreview()
     {
@@ -78,8 +81,16 @@ public sealed partial class MobileBootstrapClient
         // A full82 refresh resets actor/path state even if the registry reuses its
         // entry. Do not let that reset inherit a prior action.83/82 recreation also
         // changes the canonical creation identity. Neither is a replay trigger.
-        if (!_remoteCombatEvents.Any(e => e.Caster.Guid == guid || e.Target.Guid == guid)) return;
-        _remoteCombatRoot = null; _remoteCombatEvents.Clear(); checked { _remoteCombatEpoch++; }
+        if (_remoteCombatRoot?.Start.Caster.Guid == guid || _remoteCombatEvents.Any(e => e.Caster.Guid == guid))
+        {
+            _remoteCombatRoot = null; _remoteCombatEvents.Clear(); checked { _remoteCombatEpoch++; }
+            return;
+        }
+        // A previous target leaving/refreshing must not retire a newer root on
+        // another target. The actual registry83/82 invalidates old receipts via
+        // Current/CreationIdentity/RefreshCount before the next render pass.
+        if (_remoteCombatRoot?.Start.Target.Guid == guid) _remoteCombatRoot = null;
+        _remoteCombatEvents.RemoveAll(e => e.Target.Guid == guid);
     }
     private void AddRemoteCombatEvent(MobileRemoteCombatEvent receipt)
     {
@@ -132,7 +143,7 @@ public sealed partial class MobileBootstrapClient
             long sequence = checked(++_remoteCombatSequence);
             var start = new MobileRemoteCombatEvent(sequence, ScopeEpoch, _remoteCombatEpoch, sequence, MobileRemoteCombatEventKind.Chant,
                 caster, caster.CreationIdentity, caster.DeathIdentity, target, target.CreationIdentity,
-                stage.SpellSerial, stage.InstanceId, stage.Position, stage.Direction) { DisplaySkillId = stage.SpellId };
+                stage.SpellSerial, stage.InstanceId, stage.Position, stage.Direction) { DisplaySkillId = stage.SpellId, TargetRefreshCount = target.RefreshCount };
             _remoteCombatRoot = new(start); AddRemoteCombatEvent(start); return;
         }
         if (_remoteCombatRoot is not { } root || !RemoteRootMatches(root, stage.Caster, stage.Target, stage.SpellSerial, stage.InstanceId) ||
