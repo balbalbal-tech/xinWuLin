@@ -5,6 +5,7 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     private SourcePrefabView? _mobileCombatSkillPanel;
+    private int? _mobileCombatSkillDetailId;
     private readonly List<Control> _mobileCombatSkillRows = [];
     private readonly Dictionary<Button, Action> _mobileCombatSkillClicks = [];
     private SourceScrollRegion? _mobileCombatSkillScroll, _mobileCombatSkillStatusScroll;
@@ -14,14 +15,14 @@ public partial class GameUi
     internal void CloseMobileCombatSkills()
     {
         if (MobileCombatSkillsOpen) CloseModal();
-        _mobileCombatSkillPanel = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear(); _mobileCombatSkillScroll = null; _mobileCombatSkillStatusScroll = null;
+        _mobileCombatSkillPanel = null; _mobileCombatSkillDetailId = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear(); _mobileCombatSkillScroll = null; _mobileCombatSkillStatusScroll = null;
     }
     internal bool ToggleMobileCombatSkills()
     {
         if (MobileCombatSkillsOpen) { CloseMobileCombatSkills(); return true; }
         if (Page != "adventure" || ModalOpen || !_mobileCombatShortcuts.Ready || _mobileCombatHudOwner is null) return false;
         var panel = OpenRetainedPanel("LegacySkillForm", "mobile-combat-skills", exclusiveTextureLifetime: true);
-        _mobileCombatSkillPanel = panel; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear();
+        _mobileCombatSkillPanel = panel; _mobileCombatSkillDetailId = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear();
         panel.SetLegacyLayerOffset(1500);
         foreach (var (_, button) in panel.Buttons()) button.Disabled = true;
         foreach (var close in panel.Objects("$closeBtn")) if (FirstButton(close) is { } button) button.Disabled = false;
@@ -130,11 +131,18 @@ public partial class GameUi
             }
         }
         _mobileCombatSkillScroll?.RefreshBounds();
+        if (_mobileCombatSkillDetailId is { } selected)
+        {
+            if (!_mobileCombatShortcuts.Learned(selected))
+            { _mobileCombatSkillDetailId = null; VisibleIn(page, "$Tips", false); }
+            else if (SourcePrefabView.ChildNamed(page, "$Tips") is { Visible: true })
+                RenderMobileCombatSkillDetail(panel, page, owner, epoch,
+                    MobileCombatShortcutBook.Skills.Single(skill => skill.Id == selected));
+        }
     }
-    private void ShowMobileCombatSkillDestinations(SourcePrefabView panel, Control page, Control choice,
+    private void RenderMobileCombatSkillDetail(SourcePrefabView panel, Control page,
         object owner, long epoch, MobileCombatShortcutSkill skill)
     {
-        VisibleIn(page, "$Tips", true);
         TextIn(page, "$SpellName", skill.Name); TextIn(page, "$SpellUseLevel", "已学1级");
         TextIn(page, "$UpdataNeed", "选择快捷槽，只交换本会话排列；关闭面板后施放");
         panel.SetRichTextWithin(page, "$SpellDesc", "施放仍由服务器判断目标、距离、资源与冷却。");
@@ -142,14 +150,20 @@ public partial class GameUi
         VisibleIn(page, "$SpellSkillTable", false); VisibleIn(page, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(page, "$infoTable") is { } details)
         {
-            // JiBenPage.ShowWuGongInfo repositions its one-column source table
-            // after binding text. Reuse the existing adapter and measured heights.
             ReflowMobileCombatSkillDetails(panel, details);
             Callable.From(() =>
             {
-                if (MobileCombatSkillPanelCurrent(panel, owner, epoch)) ReflowMobileCombatSkillDetails(panel, details);
+                if (MobileCombatSkillPanelCurrent(panel, owner, epoch) && _mobileCombatSkillDetailId == skill.Id)
+                    ReflowMobileCombatSkillDetails(panel, details);
             }).CallDeferred();
         }
+    }
+    private void ShowMobileCombatSkillDestinations(SourcePrefabView panel, Control page, Control choice,
+        object owner, long epoch, MobileCombatShortcutSkill skill)
+    {
+        _mobileCombatSkillDetailId = skill.Id;
+        VisibleIn(page, "$Tips", true);
+        RenderMobileCombatSkillDetail(panel, page, owner, epoch, skill);
         choice.Visible = true;
         VisibleIn(choice, "$canUseSkillGrid?", false);
         var destinations = SourcePrefabView.ChildNamed(choice, "$equipSkillGrid?") ?? throw new InvalidDataException("mobile_combat_skill_destinations_missing");
