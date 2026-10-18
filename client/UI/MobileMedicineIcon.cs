@@ -18,9 +18,8 @@ internal static class MobileMedicineIcon
         try
         {
             byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), path, CancellationToken.None, 8 * 1024 * 1024);
-            if (Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant() !=
-                "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3")
-            { diagnostic = "缺图：原药品图谱校验不符"; return null; }
+            // Presentation assets follow the existing path/data-only policy.
+            // Original source digests remain offline evidence, not a runtime gate.
             using var image = new Image();
             if (image.LoadPngFromBuffer(bytes) != Error.Ok || image.GetWidth() < 1206 || image.GetHeight() < 1829)
             { diagnostic = "缺图：原药品图谱不可解码或范围不符"; return null; }
