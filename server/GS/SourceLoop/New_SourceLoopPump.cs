@@ -35,13 +35,14 @@ public sealed class New_SourceLoopPump
     private readonly IExternal_SourceLoopWait wait;
     private readonly New_SourceLoopOptions options;
     private int executing;
+    private readonly Action<CoreBreatheResult>? normalAcceptedReturn;
     public New_SourceLoopPump(object gate,Action receivePhase,Func<CoreBreatheResult> coreStep,
-        Action<CoreBreatheResult> acceptedTail,IExternal_SourceLoopWait wait,New_SourceLoopOptions? options=null)
+        Action<CoreBreatheResult> acceptedTail,IExternal_SourceLoopWait wait,New_SourceLoopOptions? options=null,Action<CoreBreatheResult>? normalAcceptedReturn=null)
     {
         ArgumentNullException.ThrowIfNull(gate);ArgumentNullException.ThrowIfNull(receivePhase);
         ArgumentNullException.ThrowIfNull(coreStep);ArgumentNullException.ThrowIfNull(acceptedTail);ArgumentNullException.ThrowIfNull(wait);
         this.gate=gate;this.receivePhase=receivePhase;this.coreStep=coreStep;this.acceptedTail=acceptedTail;this.wait=wait;
-        this.options=options??new();
+        this.options=options??new();this.normalAcceptedReturn=normalAcceptedReturn;
     }
     public CoreBreatheResult Step(CancellationToken cancellationToken=default)
     {
@@ -68,6 +69,10 @@ public sealed class New_SourceLoopPump
                 if(result.Advanced)acceptedTail(result);
             }
             finally { if(lockTaken)Monitor.Exit(gate); }
+            // Only a normal accepted main/tail return reaches this hook. It is
+            // outside the main gate, before the original accepted0us wait.
+            cancellationToken.ThrowIfCancellationRequested();
+            if(result.Advanced)normalAcceptedReturn?.Invoke(result);
             // There is no wait, sleep, or await while holding this gate.
             cancellationToken.ThrowIfCancellationRequested();
             wait.Wait(result.Advanced?0:1000,cancellationToken);

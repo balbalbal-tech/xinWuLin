@@ -87,7 +87,7 @@ public sealed partial class BusinessServer
             if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true} scope||
                 scope.Instance!=notice.Instance||scope.PlayerConnection is not{} lease||lease.Link!=receiver.Link)return;
             if(!TryValidateMobilePlayerSender(lease,out var recipient)||!ReferenceEquals(recipient,peer))return;
-            SendMobile(peer,packet);
+            SendSourceWalkDemo(peer,packet,notice);
         });
     }
 }

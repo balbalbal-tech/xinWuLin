@@ -2,7 +2,7 @@ using Jianxia2.Server.GS.SendBuffer;
 namespace Jianxia2.MobileSourceMovementOrder;
 
 // NEW single-consumer ordering model, not a socket writer or a timer. It owns no
-// payload bytes. Actual Host integration and provenance minting remain deferred.
+// payload bytes. Host owns exact authority gates and the single socket writer.
 public sealed class New_MovementSendOrder
 {
     public const int MaximumReservedFrames=64;
@@ -11,6 +11,11 @@ public sealed class New_MovementSendOrder
     private New_OrderedWrite? active;
     private long sequence,releasedThrough;
     private byte outerToggle;
+    private object? observedClock;
+    private long observedDrainSequence;
+    public long LastEnqueuedSequence=>sequence;
+    public int HeldSourceFrames=>pending.Count(f=>f.Provenance is not null&&f.Sequence>releasedThrough);
+    public bool CanReserve(int frames,long bytes)=>!Closed&&frames>0&&bytes>0&&(long)ReservedFrames+frames<=MaximumReservedFrames&&(long)ReservedBytes+bytes<=MaximumReservedBytes;
     public int ReservedFrames {get;private set;}
     public int ReservedBytes {get;private set;}
     public bool Closed {get;private set;}
@@ -58,6 +63,38 @@ public sealed class New_MovementSendOrder
         if(result.DrainAll)ReleaseCurrentPrefix();
     }
     private void ReleaseCurrentPrefix(){if(!Closed)releasedThrough=sequence;}
+
+    // Live peers consume the scheduler's global observation. A late peer never
+    // starts a second outer toggle. The old local APIs remain pure-model helpers.
+    public void AtObservedDrain(New_GlobalDrainObservation observation)
+    {
+        ArgumentNullException.ThrowIfNull(observation);
+        if(Closed)return;
+        if(observedClock is not null&&!ReferenceEquals(observedClock,observation.Owner)||observation.Sequence<=observedDrainSequence)
+            throw new InvalidOperationException("source_drain_observation_replay_or_owner");
+        observedClock=observation.Owner;observedDrainSequence=observation.Sequence;
+        if(observation.Drain)ReleaseCurrentPrefix();
+    }
+    public bool ExactHeadReleased(long expectedSequence)
+    {
+        if(Closed)return false;
+        if(active is not null||!pending.TryPeek(out var head)||head.Sequence!=expectedSequence)
+            throw new InvalidOperationException("source_order_channel_head_mismatch");
+        return head.Sequence<=releasedThrough;
+    }
+    public New_OrderedWrite BeginExactWrite(long expectedSequence)
+    {
+        // Caller has just checked real authority under its send/ticket gates.
+        if(!ExactHeadReleased(expectedSequence))throw new InvalidOperationException("source_order_head_not_released");
+        active=pending.Dequeue();return active;
+    }
+    public void RetireExactHead(long expectedSequence)
+    {
+        if(Closed)return;
+        if(active is not null||!pending.TryPeek(out var head)||head.Sequence!=expectedSequence)
+            throw new InvalidOperationException("source_order_retire_head_mismatch");
+        pending.Dequeue();ReleaseReservation(head);RetiredBeforeWrite++;
+    }
 
     // The callback is a KNOWN synchronous observation, not an await or a Host
     // dictionary read. A real writer must call this under its existing exact

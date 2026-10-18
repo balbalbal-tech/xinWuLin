@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
         if(!options.EnableSourceLoop)return new MobileFrameClock(_time);
         _mobileSourceObservations=new New_DotNetSourceClock(_time);
         _mobileSourceClock=new(_mobileSourceObservations);
-        Console.WriteLine("NEW opt-in source-loop: original gate and source0/1000us wait requests; .NET wall/process CPU observations; positive managed consumer domain; transport writer unchanged.");
+        Console.WriteLine(options.EnableSourceMovementBuffer?"NEW source-loop + source movement buffer: one writer; proven walk-demo callbacks only; observed original drain opportunities and NEW immediate prefix barriers.":"NEW opt-in source-loop: original gate and source0/1000us wait requests; .NET wall/process CPU observations; positive managed consumer domain; transport writer unchanged.");
         return _mobileSourceClock;
     }
     private void RunMobileSourceLoop()
@@ -29,7 +29,7 @@ public sealed partial class BusinessServer
                 // NEW save/recovery pause: zero core calls and the rejected1ms
                 // wait, so a blocked owner never turns into a yield0 retry spin.
                 return new(false,_mobileCore!.Frame,TimingModel.ObservedGsGate_NewDotNetSourceClock_BoundedDomain);
-            },CompleteMobileCoreStep,new New_DotNetSourceLoopWait(),new(true));
+            },CompleteMobileCoreStep,new New_DotNetSourceLoopWait(),new(true),PublishSourceMovementOuterReturn);
         loop.Run(_stop.Token);
     }
 }

@@ -1,3 +1,4 @@
+using Jianxia2.MobileSourceMovementOrder;
 using System.Net;
 using System.Runtime.ExceptionServices;
 using System.Net.Sockets;
@@ -266,7 +267,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 var client=await _listener.AcceptTcpClientAsync(_stop.Token);
                 try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
                 lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client,ObserveUnpublishedRecovery,(op,ct)=>BeforeOutboundWriteForTest?.Invoke(op,ct)??Task.CompletedTask,
-                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now,_mobileOptions is not null);_peers.Add(peer.Id,peer);}}
+                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now,_mobileOptions is not null,_mobileOptions?.EnableSourceMovementBuffer==true);_peers.Add(peer.Id,peer);}}
                 if(peer is null){client.Dispose();continue;}
                 // An async method can execute synchronously up to its first
                 // incomplete await. Never enter a peer loop while holding gate.
@@ -733,8 +734,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         p.Capture?.Add(frame);
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
-    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket,object SessionStamp);
-    private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false)
+    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket,object SessionStamp,long SourceOrderSequence=0);
+    private sealed partial class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false,bool sourceMovementBuffer=false)
     {
         internal readonly bool MobileBootstrap=mobileBootstrap;
         internal bool TaskValueNotificationsAccepted;
@@ -850,7 +851,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _ => false
             };
         }
-        internal bool Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false)
+        internal bool Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false,New_SourceWalkEnvelope? source=null)
         {
             if(Stop.IsCancellationRequested)return false;
             ushort outboundOpcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2));
@@ -874,6 +875,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 // Missing authority is an actor-publication failure, never a
                 // connection-only fallback. Capture the exact object now.
                 if(actorBound&&exactTicket is null)return false;
+                if(_sourceOrder is not null)
+                    return EnqueueSourceOrdered(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket,_sessionReplyStamp),source);
+                if(source is not null)throw new InvalidOperationException("source_order_disabled");
                 if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket,_sessionReplyStamp)))
                 {Close(MobileCloseReason.OutboundCapacity);return false;}
                 return true;
@@ -893,8 +897,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     if(frame is null||frame.Length<4)throw new ArgumentException("visible_batch_frame");
                     bytes+=frame.Length;
                 }
-                if(frames.Count is <1 or >64||!_out.Reader.CanCount||_out.Reader.Count+frames.Count>64||
-                    bytes+Volatile.Read(ref _queuedBytes)>1024*1024)
+                if(frames.Count is <1 or >64||(_sourceOrder is not null?!_sourceOrder.CanReserve(frames.Count,bytes):
+                    !_out.Reader.CanCount||_out.Reader.Count+frames.Count>64||bytes+Volatile.Read(ref _queuedBytes)>1024*1024))
                 {Close(MobileCloseReason.OutboundCapacity);return false;}
                 foreach(var frame in frames)
                     if(!Enqueue(frame)){Close(MobileCloseReason.PeerClosed);return false;}
@@ -907,14 +911,17 @@ public sealed partial class BusinessServer:IAsyncDisposable
             {
                 await foreach(var frame in _out.Reader.ReadAllAsync(ct))
                 {
+                    New_OrderedWrite? sourceWrite=null;bool sourceWriteSucceeded=false;
                     try
                     {
+                        if(!await WaitSourceOrderAsync(frame,ct))continue;
                         await beforeWrite(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
                         if(Volatile.Read(ref _recoveryMode)!=0&&!frame.RecoverySafe||TravelTerminal&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
                         await afterCheck(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
                         ValueTask write;
                         lock(_sendGate)
                         {
+                            if(_sourceOrder?.Closed==true)continue;
                             // The optimistic check above is NOT the send authority.
                             // Starting the write and entering recovery share this gate;
                             // once started, bytes are in flight and cannot be recalled.
@@ -933,7 +940,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                                     !ReferenceEquals(authority.Ticket,frame.ExactTicket))continue;
                                 ticket=frame.ExactTicket;
                             }
-                            if(!frame.ActorBound)write=Stream.WriteAsync(frame.Bytes,ct);
+                            if(!frame.ActorBound){sourceWrite=BeginSourceOrder(frame);write=Stream.WriteAsync(frame.Bytes,ct);}
                             else lock(ticket!.PublicationGate)
                             {
                                 // No Store/dictionary/host lock is touched here.
@@ -941,12 +948,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
                                 // the shared ticket, including other resumed peers.
                                 if(ticket.Revoked||utcNow()>=ticket.Expires)
                                 { _travelTerminal=1;Close(MobileCloseReason.TicketExpired);continue; }
-                                write=Stream.WriteAsync(frame.Bytes,ct);
+                                sourceWrite=BeginSourceOrder(frame);write=Stream.WriteAsync(frame.Bytes,ct);
                             }
                         }
-                        await write;
+                        await write;sourceWriteSucceeded=true;
                     }
-                    finally{Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
+                    finally{CompleteSourceOrder(frame,sourceWrite,sourceWriteSucceeded);Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
                 }
             }
             catch(Exception error)
@@ -972,7 +979,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void RecordCloseReason(MobileCloseReason reason,Exception? error=null)=>_diagnostics.Record(reason,DiagnosticPhase,error);
         internal void ReportClose()=>_diagnostics.ReportClose(Id,DiagnosticPhase,Console.Error);
         internal void ReportAdmission(Exception error)=>_diagnostics.ReportAdmission(Id,DiagnosticPhase,error,Console.Error);
-        internal void Close(MobileCloseReason? reason=null){if(reason is {} value)RecordCloseReason(value);_close.TrySetResult();}
+        internal void Close(MobileCloseReason? reason=null){if(reason is {} value)RecordCloseReason(value);CloseSourceOrder();_close.TrySetResult();}
         internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
     }
     public async ValueTask DisposeAsync()

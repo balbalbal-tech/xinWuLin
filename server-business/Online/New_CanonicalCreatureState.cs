@@ -73,7 +73,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     }
     internal sealed record DeathNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,
         ObjGuid Guid,InstGuid Instance,string Name,OrdinaryNpcDeathEvent Source);
-    internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,int CommandKind,NewMobileMetricSnapshot Snapshot);
+    internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,int CommandKind,NewMobileMetricSnapshot Snapshot)
+    { internal Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance? SourceDispatch {get;init;} }
     private long lastDeathTransition;
     private long revision = 1;
     private bool live = true;
@@ -230,7 +231,15 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
                 throw new InvalidOperationException("ordinary_death_transition_identity");
             lastDeathTransition=e.Transition; // No retry/replay after the committed source event.
             onDeath?.Invoke(new(this,creation,regionOwner,Guid,instance,configuration.Name,e));
-        },(kind,m)=>onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,kind,m)));
+        },(kind,m)=>
+        {
+            // Only walkDemo receives this closure directly from the successful,
+            // notification-permitted queued-command callback. Wander's later
+            // synthesized arrival/current-snapshot path must remain unproven.
+            var proof=walkDemo?Jianxia2.MobileSourceMovementOrder.New_DispatchProvenance.FromKnownSuccessfulCallback(
+                new(frame.Context.Frame,Guid.Uid,creation,kind,true,true,true,true)):null;
+            onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,kind,m){SourceDispatch=proof});
+        });
         if(ReadResources()!=before||runtime.CaptureMotion()?.State.Revision!=motionRevision)revision++;
     }
 

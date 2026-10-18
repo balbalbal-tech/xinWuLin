@@ -36,5 +36,6 @@
     <EmbeddedResource Include="../../server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt" LogicalName="MobileEquipmentCombat.OriginalFactionBounce" />
   </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/SourceLoop/GsFoundation.SourceLoop.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../runtime/MobileSourceMovementOrder/Jianxia2.MobileSourceMovementOrder.csproj" /></ItemGroup>
 </Project>
 

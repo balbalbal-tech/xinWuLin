@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false);
 
 public sealed partial class BusinessServer
 {
@@ -124,6 +124,8 @@ public sealed partial class BusinessServer
     private static void ValidateMobileBootstrapOptions(BusinessServerOptions o)
     {
         if(o.MobileBootstrap is not{} mobile)return;
+        if(mobile.EnableSourceMovementBuffer&&(!mobile.EnableSourceLoop||mobile.MobileMapId!=25||mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission))
+            throw new ArgumentException("mobile_source_movement_buffer_requires_source_loop_walk_demo25");
         if(mobile.EnableEquipmentCombat&&mobile.EnableCombatBasicAttack)throw new ArgumentException("mobile_equipment_combat_basic_attack_incompatible");
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
@@ -328,7 +330,7 @@ public sealed partial class BusinessServer
         }
     }
     // Both production timer and controlled-clock tests use this one Breathe path.
-    internal void PollMobileBootstrapOnce() { lock(_gate) { if(!_disposed)PollMobileBootstrapCore(); } }
+    internal void PollMobileBootstrapOnce() { lock(_gate) { if(_mobileOptions?.EnableSourceMovementBuffer==true)throw new InvalidOperationException("source_buffer_requires_single_production_scheduler");if(!_disposed)PollMobileBootstrapCore(); } }
     private void PollMobileBootstrapCore()
     {
         if(!PrepareMobileCoreStep())return;
@@ -366,6 +368,7 @@ public sealed partial class BusinessServer
         CompleteMobileWenshu();
         TickMobileBasicAttack(true);
         TickMobileCombatWander();
+        PublishSourceMovementMainTail(result);
     }
     private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
     {
