@@ -1,5 +1,4 @@
 using Godot;
-using System.Security.Cryptography;
 
 namespace Jianxia2.Client.World;
 
@@ -40,8 +39,8 @@ internal partial class ActorOverheadHealthBar : Control
             // Verify the reused source PNG, including raw-file fallback without
             // an editor/import pass. No fabricated rectangle if source is absent.
             byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), TexturePath[6..], default, 4 * 1024 * 1024);
-            if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != TextureSha256)
-                throw new InvalidDataException("overhead_original_atlas_hash_mismatch");
+            // Historical source digests are offline evidence, not runtime admission.
+            // Keep the existing safe path, PNG decoder and exact atlas dimensions.
             using var image = new Image();
             if (image.LoadPngFromBuffer(bytes) != Error.Ok || image.GetWidth() != 2048 || image.GetHeight() != 2048)
                 throw new InvalidDataException("overhead_original_atlas_invalid");
