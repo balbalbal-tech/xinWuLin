@@ -20,7 +20,19 @@ function Get-MobileTestPresetDefinitions {
         @{Key='RemoteCombat'; Switch='RemoteCombatPreset'; Helper='MobileRemoteCombatPreset.ps1'; Function='Get-MobileRemoteCombatPreset'; Label='双人罗汉技能同步测试'; Detail='仅罗汉35、三目标；两不同账号/角色，每端最多一位已知远端。施法者可一键261→2级→35，观察者可保持1级不准备；本项无药品/枪弓补给。首客户端构建成功后第二客户端复用'}
         @{Key='RemoteJiaye'; Switch='RemoteJiayeCombatPreset'; Helper='MobileRemoteJiayeCombatPreset.ps1'; Function='Get-MobileRemoteJiayeCombatPreset'; Label='双人迦叶同步（第14项的36扩展）'; Detail='第14项35同步＋36；施法者必须实际学35再学36，观察者无需学。两不同账号/角色，原双人容量；独立新存档，无药品/枪弓补给'}
         @{Key='RemoteFuhu'; Switch='RemoteFuhuCombatPreset'; Helper='MobileRemoteFuhuCombatPreset.ps1'; Function='Get-MobileRemoteFuhuCombatPreset'; Label='双人三技能同步（35/36/46，当前推荐）'; Detail='第15项的46扩展：含35/36/46，不含其他技能同步。施法者实际学三技，观察者无需学；两不同账号/角色，每端一位远端。独立新存档，无药品/枪弓补给，46仍需MP≥8'}
+        @{Key='LuohanStop'; Switch='LuohanStopCombatPreset'; Helper='MobileLuohanStopCombatPreset.ps1'; Function='Get-MobileLuohanStopCombatPreset'; Label='罗汉自身施法结束包验证'; Detail='单客户端专项，仅自身35的197结束包；完成261→2级→学35。原0/166/300ms表现与400/900ms伤害时序保持；独立新存档，无远端或其他技能能力'}
     )
+}
+# Display-only headings; original array order and number-to-key mapping stay fixed.
+function Get-MobileTestGroupHeading([int]$Number) {
+    switch ($Number) {
+        1 { return '专项测试（1–11）' }
+        12 { return '综合测试（12）' }
+        13 { return '装备专项（13）' }
+        14 { return '双人同步（14–16）' }
+        17 { return '罗汉结束包专项（17）' }
+        default { return '' }
+    }
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {
     foreach ($entry in Get-MobileTestPresetDefinitions) {
@@ -100,7 +112,10 @@ try {
     Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
     Write-Host '首次推荐：罗汉＋迦叶＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
+    Write-Host '快速定位：综合测试12；双人同步14–16；专项1–11、13、17。编号和首次默认保持。'
     for ($i=0; $i -lt $entries.Count; $i++) {
+        $heading = Get-MobileTestGroupHeading ($i+1)
+        if ($heading) { Write-Host ("`n{0}" -f $heading) -ForegroundColor Cyan }
         $entry = $entries[$i]
         Write-Host ("{0}. {1} [{2}] / 固定能力 {3}" -f ($i+1),$entry.Label,$entry.Key,@($entry.Preset.EnabledSwitches).Count)
         Write-Host ("   {0}" -f $entry.Detail)
