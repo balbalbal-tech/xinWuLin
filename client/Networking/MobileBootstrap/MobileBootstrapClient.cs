@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false)
     {
         if(enableEquipmentCombat&&enableCombatBasicAttack)throw new ArgumentException("mobile_equipment_combat_basic_attack_incompatible");
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
@@ -135,6 +135,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatLuohanStop=enableCombatLuohanStop;
         if(enableCombatJiayeTiming&&(!enableCombatPractice||!enableCombatSecond))throw new ArgumentException("mobile_combat_jiaye_timing_profile_conflict");
         EnableCombatJiayeTiming=enableCombatJiayeTiming;
+        if(enableCombatJiayeStop&&(!enableCombatPractice||!enableCombatJiayeTiming))throw new ArgumentException("mobile_combat_jiaye_stop_profile_conflict");
+        EnableCombatJiayeStop=enableCombatJiayeStop;
+        if(enableCombatFuhuStop&&(!enableCombatPractice||!enableCombatFuhuTiming))throw new ArgumentException("mobile_combat_fuhu_stop_profile_conflict");
+        EnableCombatFuhuStop=enableCombatFuhuStop;
         if(enableCombatBasicAttack&&!enableCombatPractice)throw new ArgumentException("mobile_combat_basic_attack_profile_conflict");
         EnableCombatBasicAttack=enableCombatBasicAttack;
         if(enableIronSpear&&(!enableEquipmentCrossMap||!enableStarter261||!enableCombatPractice))throw new ArgumentException("mobile_iron_spear_profile_conflict");
@@ -392,6 +396,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatLuohanTimingAccepted=auth.CombatLuohanTimingAccepted;
                     if(auth.CombatLuohanStopAccepted!=EnableCombatLuohanStop)throw new InvalidDataException("mobile_combat_luohan_stop_capability_not_accepted");
                     _combatLuohanStopAccepted=auth.CombatLuohanStopAccepted;
+                    if(auth.CombatJiayeStopAccepted!=EnableCombatJiayeStop)throw new InvalidDataException("mobile_combat_jiaye_stop_capability_not_accepted");
+                    _combatJiayeStopAccepted=auth.CombatJiayeStopAccepted;
+                    if(auth.CombatFuhuStopAccepted!=EnableCombatFuhuStop)throw new InvalidDataException("mobile_combat_fuhu_stop_capability_not_accepted");
+                    _combatFuhuStopAccepted=auth.CombatFuhuStopAccepted;
                     if(auth.CombatJiayeTimingAccepted!=EnableCombatJiayeTiming)throw new InvalidDataException("mobile_combat_jiaye_timing_capability_not_accepted");
                     _combatJiayeTimingAccepted=auth.CombatJiayeTimingAccepted;
                     if(auth.CombatBasicAttackAccepted!=EnableCombatBasicAttack)throw new InvalidDataException("mobile_combat_basic_attack_capability_not_accepted");
@@ -494,7 +502,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         PruneRemoteCombatPreview();
         ObserveRemoteCombatLifecycle(packet);
         if (TryReceiveRemoteCombatPreview(packet)) return;
-        if(packet.Opcode==197){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveLuohanStop(MobileWorldCodec.DecodeSpellStop(packet));return;}
+        if(packet.Opcode==197){if(Phase==MobileBootstrapPhase.Leaving)return;ReceivePracticeStop(MobileWorldCodec.DecodeSpellStop(packet));return;}
         if(EnableCombatPractice&&packet.Opcode is 188 or 193 or 194 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
         if(TryReceiveMedicineShortcutWorld(packet))return;
         if(TryReceiveWanderWorld(packet))return;

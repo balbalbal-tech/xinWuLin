@@ -39,7 +39,7 @@ public sealed partial class MobileBootstrapClient
     {
         // NEW cancellation adapter:195 alone does not prove a hit. Even a zero-
         // damage actual176 is a received impact and must not become cancellation.
-        if (!CanUseCombatJiayeTiming || _combatPendingRoot != 36 || _combatPendingSerial == 0 ||
+        if (CanUseCombatJiayeStop || !CanUseCombatJiayeTiming || _combatPendingRoot != 36 || _combatPendingSerial == 0 ||
             _jiayeTimingStage == 0 || _jiayeTimingReceivedHurt ||
             state is not { Enabled: true, Saved: true, Combat: { Saved: true, PendingCastId: "" } }) return;
         if (_combatTarget is { } target && OrdinaryScope is { } scope && scope.Current(target))

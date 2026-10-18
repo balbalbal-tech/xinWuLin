@@ -42,9 +42,11 @@ public sealed partial class BusinessServer
     }
     private void RetireTerminalMobileJiayeTiming(Peer peer)
     {
-        if(peer.Character is uint id&&_mobileJiayePresentations.ContainsKey(id)&&
-            (!_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"}))
-            _mobileJiayePresentations.Remove(id);
+        if(peer.Character is not uint id||!_mobileJiayePresentations.TryGetValue(id,out var held))return;
+        var root=_store.State.MobileMetricRecords.GetValueOrDefault(id)?.PracticeSkill?.Casts.LastOrDefault();
+        if(root is {Status:"pending"})return;
+        _mobileJiayePresentations.Remove(id); // Consumed before any enqueue; never replay on write failure.
+        PublishMobilePracticeStop(peer,36,held.Context,held.Stage,held.AcceptedMs,held.CastPublished,root);
     }
     private void RetireMobileJiayeTiming(Peer peer)
     {

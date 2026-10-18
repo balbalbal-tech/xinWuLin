@@ -56,7 +56,7 @@ public sealed partial class MobileBootstrapClient
     {
         // NEW cancellation notification adapter. No synthetic197 is claimed.
         // Normal completion sends194/195/176 before this terminal state.
-        if (!CanUseCombatFuhuTiming || _combatPendingRoot != 46 || _fuhuTimingStage is not (1 or 2) ||
+        if (CanUseCombatFuhuStop || !CanUseCombatFuhuTiming || _combatPendingRoot != 46 || _fuhuTimingStage is not (1 or 2) ||
             state is not { Enabled: true, Saved: true, Combat: { Saved: true, PendingCastId: "" } }) return;
         if (_combatTarget is { } target && OrdinaryScope is { } scope && scope.Current(target))
             AddCombatEvent(MobileCombatPracticeEventKind.ChantCancelled, target, 0, target.Snapshot().Body.Values64[3]);

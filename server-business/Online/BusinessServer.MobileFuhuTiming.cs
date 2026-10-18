@@ -5,7 +5,8 @@ public sealed partial class BusinessServer
 {
     private bool MobileCombatFuhuTimingEnabled=>MobileCombatFuhuEnabled&&_mobileOptions?.EnableCombatFuhuTiming==true;
     private bool MobileFuhuTimingFor(Peer peer)=>MobileCombatFuhuTimingEnabled&&peer.CombatFuhuTimingAccepted;
-    private sealed record MobileFuhuPresentation(PracticeCastContext Context,MobileSpellStage Stage,long AcceptedMs);
+    private sealed record MobileFuhuPresentation(PracticeCastContext Context,MobileSpellStage Stage,long AcceptedMs)
+    {public bool CastPublished{get;init;}}
     private readonly Dictionary<uint,MobileFuhuPresentation> _mobileFuhuPresentations=[];
 
     private void BeginMobileFuhuTiming(Peer peer,PracticeCastContext context,MobilePracticeRootReceipt root,MobileSpellStage stage)
@@ -43,13 +44,19 @@ public sealed partial class BusinessServer
             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(opcode,held.Stage with{AnimationTime=timing.AnimationTimeMs}));
         }
         PublishMobileRemoteCombatCast(peer,context);
-        _mobileFuhuPresentations.Remove(context.Lease.Character);
+        // Only opted-in owners retain the accepted presentation until the actual
+        //176 is enqueued and PracticeChanged observes its committed terminal root.
+        // Old-capability owners preserve the original removal point exactly.
+        if(MobileFuhuStopFor(peer))_mobileFuhuPresentations[context.Lease.Character]=held with{CastPublished=true};
+        else _mobileFuhuPresentations.Remove(context.Lease.Character);
     }
     private void RetireTerminalMobileFuhuTiming(Peer peer)
     {
-        if(peer.Character is uint id&&_mobileFuhuPresentations.ContainsKey(id)&&
-            (!_store.State.MobileMetricRecords.TryGetValue(id,out var metric)||metric.PracticeSkill?.Casts.LastOrDefault() is not {Status:"pending"}))
-            _mobileFuhuPresentations.Remove(id);
+        if(peer.Character is not uint id||!_mobileFuhuPresentations.TryGetValue(id,out var held))return;
+        var root=_store.State.MobileMetricRecords.GetValueOrDefault(id)?.PracticeSkill?.Casts.LastOrDefault();
+        if(root is {Status:"pending"})return;
+        _mobileFuhuPresentations.Remove(id); // Consumed before any enqueue; never replay on write failure.
+        PublishMobilePracticeStop(peer,46,held.Context,held.Stage,held.AcceptedMs,held.CastPublished,root);
     }
     private void RetireMobileFuhuTiming(Peer peer)
     {

@@ -17,6 +17,7 @@ namespace Jianxia2.Client.Business
         internal long StoppedCast;
         internal int ConfirmedTailCount = 1;
         internal bool IsQueuedForDeletion() => false;
+        internal void RetireChant(object fence, long cast) => RetireChant(cast);
         internal void RetireChant(long cast) { Stops++; StoppedCast = cast; }
     }
     internal partial class AdventureView
@@ -31,10 +32,13 @@ namespace Jianxia2.Client.Business
         private ulong _mobileCombatCastInstance;
         private New_OrdinaryObject? _mobileCombatCastTarget;
         private object? _mobileCombatCastTargetCreation;
-        private StopVisualDouble? _mobileCombatVisual;
+        private StopVisualDouble? _mobileCombatVisual, _mobileCombatJiayeVisual, _mobileCombatFuhuVisual;
+        private object _mobileCombatVisualFence = new();
         private string MobileCombatVisualDiagnostic = "";
         private bool MobileCurrent(StopBindingDouble value) => ReferenceEquals(value, _mobileBinding);
-        internal StopVisualDouble Visual => _mobileCombatVisual!;
+        internal StopVisualDouble Visual => _mobileCombatCastDisplayId switch { 11070 => _mobileCombatJiayeVisual!, 11046 => _mobileCombatFuhuVisual!, _ => _mobileCombatVisual! };
+        internal StopVisualDouble Jiaye => _mobileCombatJiayeVisual!;
+        internal StopVisualDouble Fuhu => _mobileCombatFuhuVisual!;
         internal long ActiveCast => _mobileCombatCastSequence;
         internal void Configure(MobileBootstrapClient owner, MobileCombatPracticeEvent receipt)
         {
@@ -43,7 +47,7 @@ namespace Jianxia2.Client.Business
             _mobileCombatCastSequence = 42; _mobileCombatCastDisplayId = receipt.SkillId;
             _mobileCombatCastSerial = receipt.CastSerial; _mobileCombatCastInstance = receipt.CastInstance;
             _mobileCombatCastTarget = receipt.Target; _mobileCombatCastTargetCreation = receipt.TargetCreation;
-            _mobileCombatVisual = new(); _player.Dead = false;
+            _mobileCombatVisual = new(); _mobileCombatJiayeVisual = new(); _mobileCombatFuhuVisual = new(); _player.Dead = false;
         }
         internal void Observe(MobileBootstrapClient owner, MobileCombatPracticeEvent receipt) => ObserveMobileLuohanStop(owner, receipt);
     }

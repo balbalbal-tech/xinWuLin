@@ -30,6 +30,7 @@ public partial class BusinessMain
     private bool _mobileCombatFuhuTimingEnabled;
     private bool _mobileCombatLuohanTimingEnabled;
     private bool _mobileCombatLuohanStopEnabled;
+    private bool _mobileCombatJiayeStopEnabled, _mobileCombatFuhuStopEnabled;
     private bool _mobileCombatJiayeTimingEnabled;
     private bool _mobileCombatBasicAttackEnabled;
     private bool _mobileRemoteCombatPreviewEnabled;
@@ -151,6 +152,8 @@ public partial class BusinessMain
             _mobileCombatLuohanTimingEnabled = MobileCombatLuohanTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatLuohanStopEnabled = MobileCombatLuohanStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatLuohanTimingEnabled);
             _mobileCombatJiayeTimingEnabled = MobileCombatJiayeTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatSecondEnabled);
+            _mobileCombatJiayeStopEnabled = MobileCombatJiayeStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatJiayeTimingEnabled);
+            _mobileCombatFuhuStopEnabled = MobileCombatFuhuStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatFuhuTimingEnabled);
             _mobileCombatBasicAttackEnabled = MobileCombatBasicAttackLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileRemoteCombatPreviewEnabled = MobileRemoteCombatPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileRemoteCombatJiayePreviewEnabled = MobileRemoteCombatJiayePreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileRemoteCombatPreviewEnabled);

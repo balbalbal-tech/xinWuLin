@@ -1,0 +1,29 @@
+# Owner197 shared completion for35/36/46
+
+The verified owner35 adapter is extended through one held identity and one197 receiver. `CombatJiayeStop` and `CombatFuhuStop` are independent default-off capabilities. Each requires Practice and its own Timing/skill parent; neither requires LuohanStop or Remote. Login, resume and accepted capability must agree. Both strict launch flags are persisted as JSON booleans and forwarded to both mobile processes. Existing presets remain unchanged.
+
+## Source and precise scope
+
+Fixed original jian2Code `28a9d045635b830e32b03ef55364de13c1c4f6d8`, GameSessionHandler.cs lines3928–3950 (blob `ef5b39ffab35c8c9971403ab4e5480fc86dd59b0`) reads original197's twelve fields. SpellExhibitionMgr.cs lines111–145 (blob `1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c`) dispatches the matching caster SN/instance stop. The recovered11069/11070/11046 spell_info rows all mark `isExclusive=true`. See the existing `docs/mobile-luohan-stop/CLIENT.md` source closure and backend HOST.md.
+
+Only the Hero foreground action is retired. The non-Hero position, direction and smoothing branch is never run for this owner event. Held target identity can have died/left; a replacement GUID is not resolved. Stale SN, mismatching instance, caster creation, scope or skill cannot clear the current action. A pre188 rejection keeps its separately correlated188 path.
+
+For an accepted new-capability35/36/46, private empty2435 cannot synthesize completion/cancellation. The matching actual197 emits the existing Stop receipt with its own display ID, cancellation bit and original reason0..5, clears the corresponding timing/bar and waits in Loading for the following current state. Legacy caps retain their existing2435 behavior. Server completion publication remains a NEW durable-terminal adapter, with36's300/600ms and46's existing633ms settlement unchanged.
+
+## Animation and confirmed tails
+
+One visual identity gate dispatches35 to Luohan.RetireChant,36 to Jiaye.RetireChant and46 to the Fuhu animation-only core. Fuhu's existing remote retirement now delegates to that same core; the owner caller uses its own accepted-root proof, not a remote/188 substitute. It removes only matching FuhuSourceAnimation nodes. Already confirmed bwqC damage audio is allowed to finish.194 remains silent and195 does not replay193's action.
+
+## Actual local validation
+
+On the complete integrated tree, Host/linked Networking built with zero warnings/errors and the first real finite TCP run passed96 with natural exit0. GS36's two authoritative results were70/0 and resolved; GS46 dealt144 and reached dead. The real chain covered both normal stop ordering,36 cancellation after195 before damage,46 cancellation during the633ms chant/bar, and both legacy-capability branches. These are separate backend results recorded in its fixed validation receipt.
+
+The linked production client consumer built with zero warnings/errors and passed53 with natural exit0. Its protocol state and inbound packets are synthetic admitted fixtures; outgoing187 uses actual loopback framing. It executes the actual owner visual method using explicit control doubles, and the actual Fuhu renderer using engine/audio resource doubles. It confirms strict capability/auth/parser separation;35 regression and cross-skill stale197;36 post195 cancellation;46 chant/bar cancellation and a single lethal176 before197; no Hero pose/motion write; retired-target identity; Loading until fresh state; legacy behavior; and Fuhu animation retirement while its already confirmed bwqC tail completes naturally. This is not a new Host combat result or GUI/audio rendering acceptance.
+
+The affected original35 consumer passed its unchanged44 assertions with natural exit0. Final Godot C# compilation also completed with zero warnings/errors. All1041 actual source/project/scene/fixture inputs were pinned and remained byte-identical across the successful consumer/regression/Godot chain. The integrated tree retains the prior journal, avatar/experience and HP/MP tooltip changes; this compilation does not claim rendered validation of those panels.
+
+PowerShell actual-function checks passed41 for the new capabilities. The existing menu17 preparation checks passed171; a separate comparison against the sealed menu17 tree passed89, checking all17 server/client prepared argument/save/path/channel outputs, identical helpers and menu/default bytes, and that the new two capabilities remain off. No game, process, SDK or save was launched by these PowerShell probes.
+
+Preserved failed attempts: the first consumer build passed, but run134 exposed two synthetic independent-cap constructor checks missing existing EquipmentCrossMap presentation/repeated/ordinary prerequisites. Only that test Program changed; production code did not change during validation. The first prebuild input lock encountered the already-applied final Host documentation instead of the initial candidate documentation, and the shell continued into that first build; it is not recorded as a successful prebuild lock. The corrected second lock explicitly incorporates the approved test delta and final Host document before successful compilation. A further prebuild comparison stopped on the old merge-report test SHA before that approved delta was applied to the expected map; no compiler ran from that stopped invocation.
+
+Two earlier PowerShell attempts are also retained: an incorrect SourceRoot invocation parameter, and a historical full-function byte comparison that is intentionally inapplicable after adding these two flags. The old230 result is not claimed for this layer. All still-applicable behavior is checked by the actual171 plus sealed17 comparison89 above. No GUI, pixels, native interrupt scheduler, expanded skill matrix or remote-capacity claim is made.

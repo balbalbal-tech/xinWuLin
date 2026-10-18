@@ -14,7 +14,10 @@ public partial class FuhuUnityVisuals
             return Reject("remote_confirmed_chant_owner_unavailable");
         return PlayChantCore(fence, cast, sequence, caster, target, allowConfirmedCorpse: true);
     }
-    internal void RetireRemoteChant(SkillVisualFence fence, long cast)
+    internal void RetireRemoteChant(SkillVisualFence fence, long cast) => RetireChant(fence, cast);
+    // Caller owns its distinct remote/owner root proof; retirement itself only
+    // touches this fence's animation, never a confirmed damage-sound tail.
+    internal void RetireChant(SkillVisualFence fence, long cast)
     {
         if (!_enabled || fence != _fence || cast <= 0) return;
         //197 ends the action; a prior actual176's damage sound may finish.
