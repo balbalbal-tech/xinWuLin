@@ -3,6 +3,7 @@ using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.SkillVisual.Ranmu;
+using Jianxia2.Client.SkillVisual.Fengmo;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -10,6 +11,7 @@ namespace Jianxia2.Client.SkillVisual.Tumo;
 internal partial class TumoDemoReceiptPresentation : Node
 {
     internal const string OriginalSoundPath = "assets/audio/zmdf.ogg";
+    internal const string OriginalFengmoSoundPath = "assets/audio/fmgf.ogg";
     private readonly TumoDemoReceiptSequence _sequence = new();
     private ActorView? _caster;
     private Node? _casterParent;
@@ -60,7 +62,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
-                            11037 => RanmuPresentationProfile.Load(),
+                            11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
                         _sources.Add(definition.DisplaySkillId, source);
                     }
@@ -70,10 +72,15 @@ internal partial class TumoDemoReceiptPresentation : Node
                     ActionCount++;
                     if (definition.DisplaySkillId == 11036) StartOriginalReady(1000);
                     else if (definition.DisplaySkillId == 11037) StartOriginalReady(RanmuPresentationProfile.ReadyDurationMilliseconds);
+                    else if (definition.DisplaySkillId == 11040) StartOriginalReady(FengmoPresentationProfile.ReadyDurationMilliseconds, FengmoPresentationProfile.ReadyScale);
                     break;
                 case TumoDemoVisualAction.ChannelSound:
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
-                    if (definition.DisplaySkillId != 11037) { PlaySound(); ChannelSoundCount++; }
+                    if (definition.DisplaySkillId != 11037)
+                    {
+                        PlaySound(definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
+                        ChannelSoundCount++;
+                    }
                     break;
                 case TumoDemoVisualAction.CastWithoutReplay:
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
@@ -112,13 +119,13 @@ internal partial class TumoDemoReceiptPresentation : Node
             catch (Exception error) { ReadyDiagnostic = "zhanmo_ready_unavailable:" + error.Message; StopReady(); GD.PushWarning(ReadyDiagnostic); }
         }
     }
-    private void StartOriginalReady(int durationMilliseconds)
+    private void StartOriginalReady(int durationMilliseconds, float scale = .8f)
     {
         StopReady();
         try
         {
             _ready = new ZhanmoWeaponTrail(); AddChild(_ready);
-            _ready.Initialize(_caster!, durationMilliseconds, .8f);
+            _ready.Initialize(_caster!, durationMilliseconds, scale);
             ReadyStartCount++; ReadyDiagnostic = _ready.Diagnostic;
         }
         catch (Exception error)
@@ -134,9 +141,9 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (trail is null || !GodotObject.IsInstanceValid(trail)) return;
         trail.Retire(); if (!trail.IsQueuedForDeletion()) trail.QueueFree();
     }
-    private void PlaySound()
+    private void PlaySound(string path)
     {
-        byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), OriginalSoundPath, default, 1_048_576);
+        byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), path, default, 1_048_576);
         if (bytes.Length < 4 || bytes[0] != 'O' || bytes[1] != 'g' || bytes[2] != 'g' || bytes[3] != 'S')
             throw new InvalidDataException("tumo_original_ogg");
         var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("tumo_ogg_decode");

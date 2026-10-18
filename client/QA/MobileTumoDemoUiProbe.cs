@@ -127,7 +127,9 @@ public partial class MobileTumoDemoUiProbe : Node
                 definitions[1] with { DefinitionId=MobileBladeRootCombatContract.WubuDefinitionId },
                 new() { SourceSkillId=24,DisplaySkillId=11036,DefinitionId=MobileBladeRootCombatContract.ZhanmoDefinitionId,ConfigurationDigest=new('2',64),Level=1,ManaCost=2,ChannelMilliseconds=666,CastMilliseconds=333,NormalStopMilliseconds=1000 },
                 // NEW server schedule is separate from the original1033ms Ready/1033.3334ms last key.
-                new() { SourceSkillId=27,DisplaySkillId=11037,DefinitionId=MobileBladeRootCombatContract.RanmuDefinitionId,ConfigurationDigest=new('3',64),Level=1,ManaCost=5,ChannelMilliseconds=666,CastMilliseconds=333,NormalStopMilliseconds=1034 }
+                new() { SourceSkillId=27,DisplaySkillId=11037,DefinitionId=MobileBladeRootCombatContract.RanmuDefinitionId,ConfigurationDigest=new('3',64),Level=1,ManaCost=5,ChannelMilliseconds=666,CastMilliseconds=333,NormalStopMilliseconds=1034 },
+                // Original mobile stages0/600/433; final1034ms server stop is explicitly NEW.
+                new() { SourceSkillId=25,DisplaySkillId=11040,DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,ConfigurationDigest=new('4',64),Level=1,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034 }
             ];
             var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
             Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
@@ -219,7 +221,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog5_requires_new_fresh_save",null,null,true).Contains("目录5独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog6_requires_new_fresh_save",null,null,true).Contains("目录6独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
@@ -286,6 +288,40 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "fourth_root_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fourth_owner_reset_revokes_shortcut");
+            // Fifth root: only a supplied confirmed server descriptor enables
+            // the original row. This UI input does not execute GS Lua or grant MP.
+            var fengmo=combat with {SelectedDisplaySkillId=11040,CurrentMp=3};
+            Check(MobileTumoDemoView.NameOf(11040)=="封魔刀法" && MobileTumoDemoView.IconOf(11040)=="UI_Skill:feng_mo_gun_fa", "fengmo_original_name_icon30033_key_is_not_a_rename");
+            Check(fengmo.Ready && fengmo.ManaCost==3 && fengmo.CostText=="消耗内力3" && fengmo.Details.Contains("原技能25 / 显示11040"), "fengmo_confirmed_fifth_descriptor_mp3");
+            Check(!(fengmo with {CurrentMp=2}).Ready && (fengmo with {CurrentMp=2}).Reason.Contains("需要3"), "fengmo_actual_mp2_cannot_pay_mp3");
+            Check(!(fengmo with {SourceKnown=false}).Ready && (fengmo with {SourceKnown=false}).Selected is null, "unconfirmed_fifth_definition_is_unknown");
+            Check((known with {SelectedDisplaySkillId=11040}).Selected is null && !(known with {SelectedDisplaySkillId=11040}).Ready, "old_demo_cannot_admit_fengmo_by_icon");
+            Check((field with {SelectedDisplaySkillId=11040}).ManaCost==3 && (endurance with {SelectedDisplaySkillId=11040}).ManaCost==3, "field_endurance_read_fifth_cost_not_local_constant");
+            Check(fengmo.Details.Contains("封魔原Go地址与Hit依赖未闭") && fengmo.Details.Contains("未接missile与子技能链") && !known.Details.Contains("封魔"), "fengmo_missing_mapping_not_a_replacement_or_full_original_claim");
+            owner=new object();current=fengmo with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "fengmo_uses_same_original_K");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
+            var fengmoButton=Walk(panel).OfType<Button>().Single(b=>b.Name=="MobileBladeActionSelect11040");
+            Check(panel.SourceNodeCount==3903 && new[]{1038,11027,11036,11037,11040}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)), "original_K_five_confirmed_rows");
+            var fifthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),fengmoButton);
+            await Click(fengmoButton,fifthPoint);
+            Check(_selected==11040 && current.SelectedDisplaySkillId==11040 && _requests==beforeRequests, "fifth_real_scroll_and_clipped_pointer_selection_is_not_attack");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力3") && l.Text.Contains("原技能25 / 显示11040") && l.Text.Contains("Go地址与Hit依赖未闭")), "original_fengmo_detail_reads_cost_and_source_boundary");
+            ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
+            Check(icon?.Texture is AtlasTexture {Region:var fengmoRect,Atlas:{} fengmoAtlas} && fengmoRect==new Rect2(760,1352,48,48) && fengmoAtlas.GetWidth()==2048, "original_fengmo30033_atlas_rect");
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11040, "fifth_shortcut_explicit_id_once");
+            current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.RanmuDefinitionId,SelectedDisplaySkillId=11040};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("燃木") && current.SelectedDisplaySkillId==11040 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "old_pending_ranmu_not_rebound_to_selected_fengmo");
+            current=current with {PendingDefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,SelectedDisplaySkillId=1038};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("封魔") && current.SelectedDisplaySkillId==1038 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "pending_fengmo_not_rebound_to_next_tumo");
+            owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "return_demo_after_fifth_reopens_original_catalog");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            Check(!Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11040"||b.Name=="MobileBladeActionSelect11037"||b.Name=="MobileBladeActionSelect11036") && new[]{1038,11027}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)) && current.Details.Contains("不造成伤害"), "old_demo_retires_three_new_root_rows");
+            Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "fifth_root_never_enables_six_skill_book");
+            ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fifth_owner_reset_revokes_shortcut");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

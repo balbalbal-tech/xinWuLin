@@ -9,13 +9,14 @@ internal static class MobileBladeRootAdmissionShapes
     private readonly record struct Shape(int Source, int Display, string Id, int Level,
         int Mana, uint Chant, uint Channel, uint Cast, int NormalStop);
 
-    // Order is part of catalog5. No mutable collection or row escapes this class.
+    // Order is part of the current catalog. No mutable collection or row escapes this class.
     private static readonly IReadOnlyList<Shape> Rows=Array.AsReadOnly(new[]
     {
         new Shape(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,1,1,0,666,266,1000),
         new Shape(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,1,1,0,500,500,1000),
         new Shape(24,11036,MobileBladeRootCombatContract.ZhanmoDefinitionId,1,2,0,666,333,1000),
-        new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,0,666,333,1034)
+        new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,0,666,333,1034),
+        new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,0,600,433,1034)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>

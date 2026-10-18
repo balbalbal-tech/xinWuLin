@@ -1,0 +1,105 @@
+{
+  "status": "static source pins; joint test pending",
+  "base_accepted": 121,
+  "originalGS": {
+    "name": "fengmo",
+    "path": "fengmo.lua",
+    "bytes": 1357,
+    "gitOid": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+    "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+    "source": "script/skill/少林俗家/封魔棍法.lua",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "recovery": "base64 UTF-8 display text re-encoded GB18030; exact Git blob OID verified",
+    "executed": false,
+    "repository": "balbalbal-tech/gs"
+  },
+  "baseline": [
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "bytes": 11565,
+      "sha256": "144ef59fc27b7b27ff9241bdd17928a0045597c5b34fc8d0bbe452f0a6a2b0ce"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+      "bytes": 2155,
+      "sha256": "675bfd786c623fb7ec8061261fa63290f1bc119221fc06320c31dc31517f600c"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 19674,
+      "sha256": "768a1275d8bec7d96add423f361f385a43e72a679d369f108e41f868e5b3347e"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 20834,
+      "sha256": "aefdeaf1ec78b2e87df391e207b7a94d5ad1484da1e3777c176305d041613b07"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "bytes": 6035,
+      "sha256": "f8dd48d8339b252888595e18295ada4634f137baee9661ae1fc98e1d9dea7ee8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "bytes": 2619,
+      "sha256": "e850834b1aab8b064275a6020cb45e0cbfa682e18012a190ae1b2ab1a8b5605d"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "bytes": 4048,
+      "sha256": "8b17a438ca6a02dfd68c4305111846596d0cb5ede69aa02bd28e72b63ba1abc9"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "bytes": 1951,
+      "sha256": "0bfa144f2da765128856562bfbef6252c7c116c011e5ca9ee5c44f5b22e7fbd4"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "bytes": 2157,
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-fengmo-source-config/FINAL_VALIDATION_RECEIPT.json",
+      "bytes": 9976,
+      "sha256": "810ceda33f31a4369d8640ef30fed7902333fb504c0ff6c6294508abaf8fab4d"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-fengmo-root-ledger/STATIC_REUSE_CHECK.json",
+      "bytes": 460,
+      "sha256": "8f024fd697783b332f1eab08a87eec5396cd9c8099eaab1834faa446ba512e3b"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-fengmo-root-ledger/CATALOG5_HASH_PROOF.json",
+      "bytes": 1686,
+      "sha256": "10022edc8bbc6eb8467476ba17866856e7ea23df1aea062c5e96b2b83ae8d5f1"
+    },
+    {
+      "path": "/workspace/shared/zhanmo-sfx-address-review/SOURCE_PROOF.json",
+      "bytes": 40591,
+      "sha256": "f9d03f769aec43d973010697442253d590986a3f46f0fdd4b0149e1211130f4c"
+    }
+  ],
+  "versions": {
+    "catalog": 6,
+    "single": 12,
+    "field": 13,
+    "endurance": 14
+  },
+  "sourceOnlyResult": {
+    "actualInputs": 13,
+    "checks": 16,
+    "buildExit": 0,
+    "pureExit": 0
+  },
+  "productionWrites": 4,
+  "rngBodyReusedByteExact": true,
+  "jointSDKRuns": 0
+}
