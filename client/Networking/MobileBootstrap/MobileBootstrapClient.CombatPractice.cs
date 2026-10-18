@@ -177,8 +177,10 @@ public sealed partial class MobileBootstrapClient
     {
         if(!CanCastCombatPractice(target,skillId)||_combatSerial==uint.MaxValue)return false;
         var motion=RepeatedPath!.Motion;var position=target.Snapshot().Body.Locatable.Position;
+        var direction=motion.Direction;
+        if(MobileTargetCastDirection.Applies(skillId)&&!MobileTargetCastDirection.TryResolve(motion.Position,position,direction,out direction))return false;
         var serial=++_combatSerial;uint display=skillId switch{35=>11069u,36=>11070u,46=>11046u,39=>11073u,38=>11072u,41=>11075u,_=>throw new InvalidOperationException("mobile_combat_skill_domain")};
-        var packet=MobileWorldCodec.EncodeSpellCastRequest(new(checked((int)display),serial,target.Guid,position,_combatSpeedEpoch,motion.Position,motion.Direction));
+        var packet=MobileWorldCodec.EncodeSpellCastRequest(new(checked((int)display),serial,target.Guid,position,_combatSpeedEpoch,motion.Position,direction));
         ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();ClearBasicAttackRoot();
         _combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;
         _combatPendingRoot=skillId;_combatPendingDisplay=display;_combatTarget=target;_combatPendingSerial=serial;_combatInstance=0;_combatRequestedAt=_milliseconds();

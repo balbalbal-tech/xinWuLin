@@ -73,8 +73,15 @@ public sealed partial class BusinessServer
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var position=MetricWire(metric.State.Position);var direction=MetricWire(metric.State.Facing);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(request.Position,position,1.0)||
                 !MobileWanderReportedTarget(peer,entry,rootSkill,request.TargetPosition)||
-                Math.Abs(request.Direction.X-direction.X)>0.01||Math.Abs(request.Direction.Z-direction.Z)>0.01||Math.Abs(request.Direction.Y)>0.01)
+                (MobileTargetCastDirection.Applies(rootSkill)?!MobileTargetCastDirection.IsLegal(request.Direction):
+                    Math.Abs(request.Direction.X-direction.X)>0.01||Math.Abs(request.Direction.Z-direction.Z)>0.01||Math.Abs(request.Direction.Y)>0.01))
                 throw new InvalidOperationException("mobile_practice_position_fence");
+            // Original187 carries the targeted cast's facing, not necessarily the
+            // last movement facing. NEW cast-local compatibility: keep the real
+            // target/range and reported-position fences above, without comparing
+            // angles derived from two differently predicted positions. Do not
+            // mutate metric facing or movement; only this root echoes the vector.
+            if(MobileTargetCastDirection.Applies(rootSkill))direction=request.Direction;
             var learned=_store.State.MobileMetricRecords[id].PracticeSkill??throw new InvalidOperationException("mobile_practice_not_learned");
             string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(MobilePracticeSession(peer)+":"+request.SpellSerial)));
             if(learned.Casts.FirstOrDefault(c=>c.OperationId==operation) is {} prior)
