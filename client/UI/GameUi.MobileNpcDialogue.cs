@@ -73,7 +73,7 @@ public partial class GameUi
             var content = new Control { Name = "MobileNpcOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);
             foreach (var child in grid.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_file_id")).ToArray())
             { var position = child.Position; child.Reparent(content, false); child.Position = position; }
-            panel.MakeScroll(grid, bounds, content, "MobileNpcOptionsScroll");
+            panel.MakeScroll(grid, bounds, content, "MobileNpcOptionsScroll").BindOptionButtonDrag();
         }
         // Preserve native hit ordering above the authored later full-panel background.
         grid.GetParent().MoveChild(grid, -1);
