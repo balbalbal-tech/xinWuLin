@@ -99,19 +99,39 @@ internal static class TumoSourceConfig
         return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, source.Length, source.Hash);
     }
 
-    private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
-        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash)
+    // Exact31 root and independent Next172, L1 only. The latter has FIVE
+    // BASE records, so only this pinned child gets a sixth termination slot.
+    // Reading these records never activates Next172, vertigo,173/174 or missile59.
+    internal static TumoSourceConfiguration ReadDamo(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
     {
+        var source = skillId switch
+        {
+            31 => (Length: 1052, Hash: "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"),
+            172 => (Length: 1418, Hash: "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"),
+            _ => throw new NotSupportedException("damo_configuration_skill_domain")
+        };
+        if (level != 1) throw new NotSupportedException("damo_configuration_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript,
+            source.Length, source.Hash, damo172BaseFive: skillId == 172);
+    }
+
+    private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash, bool damo172BaseFive = false)
+    {
+        if (damo172BaseFive && (skillId != 172 || level != 1 || length != 1418 ||
+            hash != "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"))
+            throw new NotSupportedException("damo_configuration_category_domain");
         byte[] functions = RequireOriginal(originalFunctions, 7016, FunctionsHash);
         byte[] script = RequireOriginal(originalScript, length, hash);
-        using var reader = new PrivateReader(functions, script);
+        using var reader = new PrivateReader(functions, script, damo172BaseFive);
         var records = new List<TumoSourceRecord>();
         for (int category = 0; category < Categories.Length; category++)
         {
             bool ended = false;
-            // The largest actual category has two entries. A finite extra slot
-            // observes the original -1 end marker; missing termination is rejected.
-            for (int index = 1; index <= 3; index++)
+            // Existing domains retain two entries plus their termination slot.
+            // Only pinned172 BASE admits five entries plus slot6; no truncation.
+            for (int index = 1; index <= reader.TerminatorIndex(category); index++)
             {
                 byte[] value = reader.Query(category, index);
                 if (value.Length == 1 && value[0] == 0) { ended = true; break; }
@@ -146,11 +166,13 @@ internal static class TumoSourceConfig
     private sealed class PrivateReader : IDisposable
     {
         private readonly LuaVm vm;
+        private readonly bool damo172BaseFive;
         private int category, index, reads;
         private byte[]? reply;
         private bool running;
-        internal PrivateReader(byte[] functions, byte[] script)
+        internal PrivateReader(byte[] functions, byte[] script, bool damo172BaseFive)
         {
+            this.damo172BaseFive = damo172BaseFive;
             vm = new LuaVm(Transport, 2 * 1024 * 1024, 100000);
             try
             {
@@ -159,9 +181,14 @@ internal static class TumoSourceConfig
             }
             catch { vm.Dispose(); throw; }
         }
+        internal int TerminatorIndex(int category)
+        {
+            if (category is < 0 or > 5) throw new InvalidOperationException("tumo_configuration_category_domain");
+            return damo172BaseFive && category == 0 ? 6 : 3;
+        }
         internal byte[] Query(int category, int index)
         {
-            if (running || category is < 0 or > 5 || index is < 1 or > 3)
+            if (running || category is < 0 or > 5 || index < 1 || index > TerminatorIndex(category))
                 throw new InvalidOperationException("tumo_configuration_query_domain");
             this.category = category; this.index = index; reads = 0; reply = null; running = true;
             try

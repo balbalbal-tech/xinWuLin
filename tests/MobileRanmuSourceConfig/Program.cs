@@ -159,4 +159,68 @@ Check(ReadWuchang(28).Records.SequenceEqual(wuchangConfig.Records) && ReadWuchan
     Convert.ToHexString(SHA256.HashData(wuchangBytes)) == wuchangInitial && Convert.ToHexString(SHA256.HashData(nextBytes)) == nextInitial &&
     ReadFengmo().Records.SequenceEqual(fengmoConfig.Records) && Read().Records.SequenceEqual(config.Records),
     "two isolated source VMs/read-only inputs retain old25/27 results and never schedule Next1910");
-Console.WriteLine($"PASS {checks}; original configuration and main28 typed factor only; no RNG, damage, knockback, Next1910, missile or HP write");
+// Retain all preceding24 source checks. Only pinned31/172 L1 are added.
+byte[] damoBytes = File.ReadAllBytes(Path.Combine(source, "31.lua"));
+byte[] damoNextBytes = File.ReadAllBytes(Path.Combine(source, "172.lua"));
+string damoInitial = Convert.ToHexString(SHA256.HashData(damoBytes));
+string damoNextInitial = Convert.ToHexString(SHA256.HashData(damoNextBytes));
+TumoSourceConfiguration ReadDamo(int id) => TumoSourceConfig.ReadDamo(id, 1, functions, id == 31 ? damoBytes : damoNextBytes);
+var damoConfig = ReadDamo(31); var damoNextConfig = ReadDamo(172);
+var damo = DamoRootFactor.Parse(damoConfig); DamoRootFactor.ValidateNextConfiguration(damoNextConfig);
+Check(damoConfig.ManaPointCost == 14 && damoConfig.Records.Count == 2 &&
+    damoConfig.Records[1].Value == DamoRootFactor.DamageVector && damoNextConfig.ManaPointCost is null &&
+    damoNextConfig.Records.Count == 7 && damoNextConfig.Records.Take(5).All(r => r.Category == "SKILL_LEVEL_BASE_ATTRIB") &&
+    damoNextConfig.Records[4] == new TumoSourceRecord("SKILL_LEVEL_BASE_ATTRIB", 5, "skill_effect_persist_time,2") &&
+    damoNextConfig.Records[5].Value == DamoRootFactor.NextDamageVector && damoNextConfig.Records[6].Value == DamoRootFactor.NextVertigoVector,
+    "GS31 MP14/X120; Next172 all five BASE plus damage and vertigo, cost remains absent");
+var da = damo.Evaluate(new(K(25), K(19), K(0)));
+var db = damo.Evaluate(new(K(51), K(41), K(0)));
+Check(da.RawFactor == 30 && db.RawFactor == 61 && da.FactorProbability == 100 && db.FactorProbability == 100 &&
+    da.SourceSkillId == 31 && da.DisplaySkillId == 11038, "GS31 X120 uses known sampled attack with original truncation, not fixed120");
+Reject<NotSupportedException>(() => damo.Evaluate(new(default, K(19), K(0))));
+Reject<NotSupportedException>(() => damo.Evaluate(new(K(25), default, K(0))));
+Reject<NotSupportedException>(() => damo.Evaluate(new(K(25), K(19), default)));
+Reject<NotSupportedException>(() => damo.Evaluate(new(K(1000001), K(19), K(0))));
+Check(damo.Evaluate(new(K(0), K(0), K(-6))).FactorProbability == 0 &&
+    damo.Evaluate(new(K(25), K(19), K(1))).FactorProbability == 120, "GS31 unknown inputs fail closed, original probability bounds retained");
+Reject<NotSupportedException>(() => DamoRootFactor.Parse(damoConfig with { ManaPointCost = 0 }));
+foreach (int index in Enumerable.Range(0, 2))
+{
+    var rows = damoConfig.Records.ToArray(); rows[index] = rows[index] with { Value = rows[index].Value + "0" };
+    Reject<NotSupportedException>(() => DamoRootFactor.Parse(damoConfig with { Records = rows }));
+}
+Reject<InvalidDataException>(() => DamoRootFactor.Parse(damoConfig with { Records = damoConfig.Records.Take(1).ToArray() }));
+Check(true, "GS31 exact two records and cost required, no added auxiliary operation");
+Reject<NotSupportedException>(() => DamoRootFactor.Parse(damoNextConfig));
+Reject<NotSupportedException>(() => DamoRootFactor.ValidateNextConfiguration(damoConfig));
+Reject<NotSupportedException>(() => DamoRootFactor.ValidateNextConfiguration(damoNextConfig with { ManaPointCost = 0 }));
+foreach (int index in Enumerable.Range(0, 7))
+{
+    var rows = damoNextConfig.Records.ToArray(); rows[index] = rows[index] with { Value = rows[index].Value + "0" };
+    Reject<NotSupportedException>(() => DamoRootFactor.ValidateNextConfiguration(damoNextConfig with { Records = rows }));
+}
+Reject<InvalidDataException>(() => DamoRootFactor.ValidateNextConfiguration(damoNextConfig with { Records = damoNextConfig.Records.Take(6).ToArray() }));
+Check(true, "172 all five BASE and both magic records exact; child has no root factor or implicit free cast");
+foreach (var pair in new[] { (Id: 31, Bytes: damoBytes), (Id: 172, Bytes: damoNextBytes) })
+{
+    var altered = pair.Bytes.ToArray(); altered[^1] ^= 1;
+    Reject<InvalidDataException>(() => TumoSourceConfig.ReadDamo(pair.Id, 1, functions, altered));
+    Reject<InvalidDataException>(() => TumoSourceConfig.ReadDamo(pair.Id, 1, changedFunctions, pair.Bytes));
+}
+Reject<InvalidDataException>(() => TumoSourceConfig.ReadDamo(31, 1, functions, damoNextBytes));
+Check(true, "root and child server originals plus helper identities remain mandatory");
+foreach (int id in new[] { 29, 30, 173, 174 })
+    Reject<NotSupportedException>(() => TumoSourceConfig.ReadDamo(id, 1, functions, damoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadDamo(31, 2, functions, damoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadDamo(172, 2, functions, damoNextBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.Read(31, 1, functions, damoBytes));
+Reject<NotSupportedException>(() => TumoSourceConfig.ReadWuchang(172, 1, functions, damoNextBytes));
+Check(true, "only named31/172 L1 domain; no implicit29/30/173/174 or earlier reader widening");
+Check(ReadDamo(31).Records.SequenceEqual(damoConfig.Records) && ReadDamo(172).Records.SequenceEqual(damoNextConfig.Records) &&
+    damoConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
+    damoNextConfig.Records is System.Collections.ObjectModel.ReadOnlyCollection<TumoSourceRecord> &&
+    Convert.ToHexString(SHA256.HashData(damoBytes)) == damoInitial && Convert.ToHexString(SHA256.HashData(damoNextBytes)) == damoNextInitial &&
+    ReadWuchang(28).Records.SequenceEqual(wuchangConfig.Records) && ReadWuchang(1910).Records.SequenceEqual(nextConfig.Records) &&
+    ReadFengmo().Records.SequenceEqual(fengmoConfig.Records) && Read().Records.SequenceEqual(config.Records),
+    "isolated VMs retain all24 previous checks and source bytes; Next172 and vertigo never executed");
+Console.WriteLine($"PASS {checks}; original31/172 configuration and first-root typed factor only; no RNG, damage, Next172, vertigo, missile or HP write");
