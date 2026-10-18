@@ -7,14 +7,14 @@ public partial class GameUi
     private SourcePrefabView? _mobileCombatSkillPanel;
     private readonly List<Control> _mobileCombatSkillRows = [];
     private readonly Dictionary<Button, Action> _mobileCombatSkillClicks = [];
-    private SourceScrollRegion? _mobileCombatSkillScroll;
+    private SourceScrollRegion? _mobileCombatSkillScroll, _mobileCombatSkillStatusScroll;
     internal bool MobileCombatSkillsOpen => Page == "adventure" && ModalOpen && _section == "mobile-combat-skills" &&
         _mobileCombatSkillPanel is { } panel && GodotObject.IsInstanceValid(panel) && !panel.IsQueuedForDeletion() && ReferenceEquals(panel, _sourcePanel);
 
     internal void CloseMobileCombatSkills()
     {
         if (MobileCombatSkillsOpen) CloseModal();
-        _mobileCombatSkillPanel = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear(); _mobileCombatSkillScroll = null;
+        _mobileCombatSkillPanel = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear(); _mobileCombatSkillScroll = null; _mobileCombatSkillStatusScroll = null;
     }
     internal bool ToggleMobileCombatSkills()
     {
@@ -29,10 +29,57 @@ public partial class GameUi
         panel.SetVisible("$jiBenPage?", true);
         var basic = panel.Object("$jiBenPage?") ?? throw new InvalidDataException("mobile_combat_skill_page_missing");
         VisibleIn(basic, "$icon", false); VisibleIn(basic, "$Tips", false);
-        panel.SetRichTextWithin(basic, "$info", MobileCombatSkillsStatusText);
+        var status = panel.SetRichTextWithin(basic, "$info", MobileCombatSkillsStatusText) ?? throw new InvalidDataException("mobile_combat_skill_status_missing");
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("mobile_combat_skill_scroll_missing");
         _mobileCombatSkillScroll = panel.MakePanelScroll(list, "MobileCombatSkillsScroll") ?? throw new InvalidDataException("mobile_combat_skill_clip_missing");
+        // Keep the original status origin, width and font. Its NEW long text
+        // scrolls inside the existing space above the authored item-list clip.
+        var statusOwner = (Control)status.GetParent();
+        var statusHost = (Control)statusOwner.GetParent();
+        var statusBounds = SourcePrefabView.BoundsIn(status, statusHost);
+        float listTop = (statusHost.GetGlobalTransform().AffineInverse() * _mobileCombatSkillScroll.GetGlobalTransform()).Origin.Y;
+        var statusRect = new Rect2(statusBounds.Position, new Vector2(statusBounds.Size.X, listTop - statusBounds.Position.Y));
+        if (statusRect.Size.Y <= 0) throw new InvalidDataException("mobile_combat_skill_status_bounds");
+        _mobileCombatSkillStatusScroll = panel.MakeScroll(statusHost, statusRect, statusOwner, "MobileCombatSkillStatusScroll");
+        RefreshMobileCombatSkillStatusBounds();
         RenderMobileCombatSkillRows(); return true;
+    }
+    private void RefreshMobileCombatSkillStatusBounds()
+    {
+        _mobileCombatSkillStatusScroll?.RefreshBounds();
+        if (_mobileCombatSkillPanel is not { } panel || _mobileCombatSkillStatusScroll is not { } scroll) return;
+        Callable.From(() =>
+        {
+            if (MobileCombatSkillsOpen && ReferenceEquals(_mobileCombatSkillPanel, panel) &&
+                ReferenceEquals(_mobileCombatSkillStatusScroll, scroll)) scroll.RefreshBounds();
+        }).CallDeferred();
+    }
+    private static void ReflowMobileCombatSkillDetails(SourcePrefabView panel, Control table)
+    {
+        // Bind the same one-column text sequence as JiBenPage, using source
+        // widths/font sizes and the current text rather than dormant widgets.
+        string[] names = ["$SpellName", "$SpellDesc", "$SpellUseLevel", "$SpellDetail", "$UpdataNeed"];
+        var labels = names.Select(name => SourcePrefabView.ChildComponent<Label>(table, name)!).ToArray();
+        foreach (var unused in SourcePrefabView.Descendants(table).OfType<Label>().Except(labels)) unused.Visible = false;
+        float nextY = 1; // Authored source table top padding.
+        foreach (var label in labels)
+        {
+            var owner = (Control)label.GetParent();
+            var component = panel.SerializedNode(owner).GetProperty("components").EnumerateArray()
+                .First(c => c.TryGetProperty("kind", out var kind) && kind.GetString() == "text");
+            var rect = component.GetProperty("rect"); float width = rect[2].GetSingle();
+            int fontSize = component.GetProperty("fontSize").GetInt32();
+            var font = label.GetThemeFont("font");
+            float height = Math.Max(rect[3].GetSingle(), font.GetMultilineStringSize(label.Text, HorizontalAlignment.Left, width, fontSize).Y);
+            var size = new Vector2(width, height); var origin = new Vector2(rect[0].GetSingle(), rect[1].GetSingle());
+            label.SetMeta("unity_bound_text_rect", size); label.AddThemeFontSizeOverride("font_size", fontSize);
+            label.Position = origin; label.Size = size; label.VerticalAlignment = VerticalAlignment.Top;
+            if (owner.GetChildren().OfType<RichTextLabel>().FirstOrDefault() is { } rich)
+            {
+                rich.AddThemeFontSizeOverride("normal_font_size", fontSize); rich.Position = origin; rich.Size = size;
+            }
+            owner.Position = new Vector2(owner.Position.X, nextY - origin.Y); nextY += height + 2;
+        }
     }
     private bool MobileCombatSkillPanelCurrent(SourcePrefabView panel, object owner, long epoch) =>
         MobileCombatSkillsOpen && ReferenceEquals(_mobileCombatSkillPanel, panel) && ReferenceEquals(_mobileCombatHudOwner, owner) &&
@@ -93,6 +140,16 @@ public partial class GameUi
         panel.SetRichTextWithin(page, "$SpellDesc", "施放仍由服务器判断目标、距离、资源与冷却。");
         panel.SetRichTextWithin(page, "$SpellDetail", "本次选择不会学习、升级、自动攻击或写入存档。" + MobileCombatResourceDetail(skill.Id));
         VisibleIn(page, "$SpellSkillTable", false); VisibleIn(page, "$NextDetail", false);
+        if (SourcePrefabView.ChildNamed(page, "$infoTable") is { } details)
+        {
+            // JiBenPage.ShowWuGongInfo repositions its one-column source table
+            // after binding text. Reuse the existing adapter and measured heights.
+            ReflowMobileCombatSkillDetails(panel, details);
+            Callable.From(() =>
+            {
+                if (MobileCombatSkillPanelCurrent(panel, owner, epoch)) ReflowMobileCombatSkillDetails(panel, details);
+            }).CallDeferred();
+        }
         choice.Visible = true;
         VisibleIn(choice, "$canUseSkillGrid?", false);
         var destinations = SourcePrefabView.ChildNamed(choice, "$equipSkillGrid?") ?? throw new InvalidDataException("mobile_combat_skill_destinations_missing");

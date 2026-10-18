@@ -14,7 +14,10 @@ public partial class GameUi
         if (_mobileCombatShortcutReason == currentReason) return;
         _mobileCombatShortcutReason = currentReason;
         if (MobileCombatSkillsOpen && _mobileCombatSkillPanel is { } panel && panel.Object("$jiBenPage?") is { } page)
+        {
             panel.SetRichTextWithin(page, "$info", MobileCombatSkillsStatusText);
+            RefreshMobileCombatSkillStatusBounds();
+        }
     }
     internal bool HandleMobileCombatShortcut(int slot)
     {
