@@ -23,6 +23,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='LuohanStop'; Switch='LuohanStopCombatPreset'; Helper='MobileLuohanStopCombatPreset.ps1'; Function='Get-MobileLuohanStopCombatPreset'; Label='罗汉自身施法结束包验证'; Detail='单客户端专项，仅自身35的197结束包；完成261→2级→学35。原0/166/300ms表现与400/900ms伤害时序保持；独立新存档，无远端或其他技能能力'}
         @{Key='PracticeStop'; Switch='PracticeStopCombatPreset'; Helper='MobilePracticeStopCombatPreset.ps1'; Function='Get-MobilePracticeStopCombatPreset'; Label='三技能自身结束包验证（35/36/46）'; Detail='第17项的36/46扩展，单客户端专项；三技必须实际学习，伏虎MP≥8。仅自身197结束包，无远端同步或其他技能；独立新存档，原伤害时序保持'}
         @{Key='MultiCornerCrossMap'; Switch='MultiCornerCrossMapPreset'; Helper='MobileMultiCornerCrossMapPreset.ps1'; Function='Get-MobileMultiCornerCrossMapPreset'; Label='双人两图多拐点移动'; Detail='泉州25↔泉州府西8，最多两人；两个客户端均启用新路径。独立新存档，两不同账号/角色；首客户端构建、第二复用，无需旧cap观察者选项。不含战斗/药品/新武器补给，末端位置差异仍可能存在'}
+        @{Key='FemaleEquipment'; Switch='FemaleEquipmentMap25'; Helper='MobileFemaleEquipmentPreset.ps1'; Function='Get-MobileFemaleEquipmentPreset'; Label='单人女角色三武器（琴/笛/灵枝）'; Detail='真实女角色，泉州25基础移动；接近野叟2米内领取玉韵琴、短笛、白羽各一次，在背包装卸查看原外观。独立女装备档；无攻击/技能、跨图或多人'}
     )
 }
 # Display-only headings; original array order and number-to-key mapping stay fixed.
@@ -34,6 +35,7 @@ function Get-MobileTestGroupHeading([int]$Number) {
         14 { return '双人同步（14–16）' }
         17 { return '自身结束包专项（17–18）' }
         19 { return '两图移动（19）' }
+        20 { return '女角色装备（20）' }
         default { return '' }
     }
 }
@@ -115,7 +117,7 @@ try {
     Write-Host '先启动服务端，等 listening 127.0.0.1:9001，再打开客户端并选择同一项。'
     Write-Host '首次推荐：罗汉＋迦叶＋伏虎原阶段时序组合。包括韦陀、铁枪与竹木弓；大须弥仍是独立选项。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
-    Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；专项1–11、13、17–18。旧编号和首次默认保持。'
+    Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；专项1–11、13、17–18。旧编号和首次默认保持。'
     for ($i=0; $i -lt $entries.Count; $i++) {
         $heading = Get-MobileTestGroupHeading ($i+1)
         if ($heading) { Write-Host ("`n{0}" -f $heading) -ForegroundColor Cyan }

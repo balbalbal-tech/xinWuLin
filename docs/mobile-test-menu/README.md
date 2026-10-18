@@ -125,3 +125,14 @@ Actual finite PowerShell first results: new preparation and old17 exact argument
 实际地面点击复用现导航规划，完整路线发送一次原47；原门户保持真实idle/空FIFO准入，原49与末端位置差异不变。详见 `../mobile-multicorner-preset/README.md`。本入口只做有限PowerShell参数/菜单检查；Windows双击、完整画面与网络实链不在本入口批新增验证范围。
 
 第19项首轮实际PowerShell参数/旧18项对照89、菜单/helper/分派146、既有路径资格/JSON27均自然退出0；生产和fixture无运行修改。没有新增SDK、Host、TCP或GUI执行。
+
+
+## 第20项：单人女角色三武器（琴/笛/灵枝）
+
+双击原 `Start-MobileTest-Server.bat`，选择20；服务端监听后双击原 `Start-MobileTest-Client.bat`，也选20。创建真实女性角色后，在泉州25接近野叟2米内，通过三项菜单分别领取玉韵琴、短笛和白羽各一次，再在背包中装卸查看原模型与站走跑。此项已包含女基础展示/移动，因此不再增加一个重复的女基础菜单项。
+
+入口只传既有 `-FemaleEquipmentMap25`，复用已验证的独立 `new-mobile-female-equipment-map25-v1` profile 与 `runtime/saves-mobile-female-equipment-map25-v1`。新档标记和旧档拒绝规则不变，不迁移、不合并男档或女基础档。已直接使用该开关创建的相同女装备档可正常重开；不是为菜单另造新存档协议。显示的两个能力是实际协商的 FemaleProfile/FemaleEquipment 元数据，不是再组合两条启动开关。
+
+这是单人、泉州25、一次补给与外观移动专项。没有攻击技能、跨图或多人入口，也不能使用“第二客户端复用”。原19项、首次JiayeTiming默认、两个BAT及Repeated底层启动器保持原样。新项只是让既有已验功能可从两个双击菜单进入。只进行轻PowerShell的真实菜单/helper/分派检查，分派使用无游戏launcher double；本入口批不重复TCP/SDK，也不宣称Windows双击或完整画面已验。
+
+第20项首次实际轻PowerShell检查159项自然退出0；原19项定义剥离新增行后逐字一致，旧Repeated启动器和两个BAT哈希不变，新项仅分派Target加FemaleEquipmentMap25。服务端选择记录与客户端不覆盖、二客户端复用拒绝、旧JSON不变均沿实际菜单函数检查。所有生产/fixture输入零运行修订，未启动SDK、Host、native或游戏。底层女装备功能的独立TCP72、consumer67和原模型节点55属于前序功能批，不计为本菜单新执行。
