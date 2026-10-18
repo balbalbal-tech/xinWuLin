@@ -1,0 +1,193 @@
+{
+  "status": "First focused build0/0 and8 actual-owner checks passed; finite original cooldown query reaches5b920b; full manager and target admission unsupported",
+  "original_elf": {
+    "path": "recovery/gs-static/SO2GameSvrD.unpacked.elf",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "required_handler9_final_manifest_sha256": "f8a9359a0a1463708fb15c5e0a4a77e89c09a3ac2fe289b8f634ee5470ea64b5",
+  "required_handler9_local_manifest_sha256": "c9e4661afd116e4a6b282be160a7a7a239240671dc2d311768ea83ccd1a3a6eb",
+  "resource": {
+    "archive": "recovery/maps-source/settings_s.pak",
+    "archive_sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "directory_crc32": "0x886d1a71",
+    "original_path_ascii": "\\settings\\skill\\skill_mutex.ini",
+    "file_id": 3600604002,
+    "offset": 2406591,
+    "decoded_size": 2175,
+    "size_flags": "0x2000033a",
+    "stored_size": 826,
+    "payload_sha256": "0c85ed21f14f7b3e56f1543d65a2b9e4ccd02f9dd2168a883e1570845e3e8150",
+    "output_sha256": "601b729f443319894a32cabcb0b03d738946fff53bc1ce6380190744017b2c2a",
+    "decode": "Exact recovered f83c78 byte-refilled MSB-first NRV2B-style loop; bounded and exact consumed/output; static data only."
+  },
+  "spans": [
+    {
+      "name": "handler repeated metadata and cooldown call",
+      "start": "0x5b9155",
+      "end_exclusive": "0x5b920b",
+      "sha256": "e8cd4271355f3a7625ee886a437f2f061744bb5d5a7ff4f27d44818239f0948a"
+    },
+    {
+      "name": "cooldown query",
+      "start": "0x6b5432",
+      "end_exclusive": "0x6b5523",
+      "sha256": "a1578591fa5b6040f5ace3001299d70ce63362dbe6eb11c8590391365def77f0"
+    },
+    {
+      "name": "group getter",
+      "start": "0x6c3e76",
+      "end_exclusive": "0x6c3fbc",
+      "sha256": "c1d8cb51b6b550f3f8de64b06ef955922ed602ed1b73a9412711509d047feb04"
+    },
+    {
+      "name": "full mutex loader separate sections and returns",
+      "start": "0x6c3228",
+      "end_exclusive": "0x6c3b52",
+      "sha256": "c132040899063c15596ed6e5f1eff8ef175cfe9f33d74595da3f2fb13c458961"
+    },
+    {
+      "name": "caller logs and continues",
+      "start": "0x6c009e",
+      "end_exclusive": "0x6c00d3",
+      "sha256": "dfb484aafd6c249fc57aa64bda5a5e2b40319a5cda1602b1d88ffc7cbee5793b"
+    },
+    {
+      "name": "map168 own and SubSkill writes",
+      "start": "0x6bf4fe",
+      "end_exclusive": "0x6bf82f",
+      "sha256": "01711459bed6962b2c6d1841a143de805042db07537e5141d5a0bdc6a03fc41d"
+    },
+    {
+      "name": "INI integer vector virtual",
+      "start": "0xf58aae",
+      "end_exclusive": "0xf58ba6",
+      "sha256": "9fe2a6a23a39530fe8d0491c59a703eb4f9d414fe526232ea782ff1c399eac37"
+    },
+    {
+      "name": "INI integer parser",
+      "start": "0xf61f48",
+      "end_exclusive": "0xf6209a",
+      "sha256": "92959f76b6f7d594310256ab7239ceb454431303934c893416dbafbfe5343649"
+    },
+    {
+      "name": "INI comma parser",
+      "start": "0xf6209a",
+      "end_exclusive": "0xf6212e",
+      "sha256": "0413b27523eeadd41b5acfb20c5834ac533ba4c53c5c1767e781fb13faf97c34"
+    },
+    {
+      "name": "INI no-default string getter",
+      "start": "0xf57c12",
+      "end_exclusive": "0xf57d6f",
+      "sha256": "3eb2e13a4987c1b585512663c8748dfbaeae990dff062379d15b255750f058f2"
+    },
+    {
+      "name": "timer count",
+      "start": "0x6bba64",
+      "end_exclusive": "0x6bbac0",
+      "sha256": "b4a6f705420e09ec99831b4548a41eea6145e1f68c7b96e3d9a0aeb8b5fa6bdb"
+    },
+    {
+      "name": "timer find",
+      "start": "0x6bc39e",
+      "end_exclusive": "0x6bc454",
+      "sha256": "f4554b1abf74abe67d3d81b1878e974ca519c3167be9b471d501bad47f2888e0"
+    },
+    {
+      "name": "timer lower bound",
+      "start": "0x6bd168",
+      "end_exclusive": "0x6bd1fa",
+      "sha256": "b7e827c12b9efa1c64d0467d2fbaff3d7aae58f811367ca56cdb50e8cadac7f9"
+    },
+    {
+      "name": "timer root getter",
+      "start": "0x6bd144",
+      "end_exclusive": "0x6bd156",
+      "sha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e"
+    },
+    {
+      "name": "timer end getter",
+      "start": "0x6bc372",
+      "end_exclusive": "0x6bc39e",
+      "sha256": "9263c514357d0b75482969545e6f73ac21662e2e3823fb83116903c04b761a1e"
+    }
+  ],
+  "vtable": {
+    "start": "0x1c265c0",
+    "address_point": "0x1c265d0",
+    "slot_offset": "0x78",
+    "slot_va": "0x1c26648",
+    "entry": "0xf58aae"
+  },
+  "limits": [
+    "Current finite metadata does not establish the original GS full table contents.",
+    "Full25 raw audit retains20 unknown metadata roots; no assertion all25 were installed.",
+    "FullINI function returns and caller logging are static evidence; this candidate executes only CD slice.",
+    "Nonempty278 timestamp producer and6a0776 C-reference target admission remain unsupported.",
+    "External publication and Library transfer paused."
+  ],
+  "validation": {
+    "tracked_input_count": 460,
+    "input_kinds": {
+      "resource_or_build_input": 11,
+      "project": 73,
+      "source": 374,
+      "documentation": 2
+    },
+    "initial_staged_manifest_sha256": "3c818e4d6a902de865c19933e8ceee5109bb95d15ecc13d6bc1a0ed9ce0571a4",
+    "pre_build_inputs_sha256": "007370f2a7aefb6fae0bc2f130ef8e737ecd0d86342bd06911027e84b9f77694",
+    "preceding_shared_updates": [
+      {
+        "path": "shared/Protocol.cs",
+        "before_sha256": "1bebce5e196f6131710e90103d7b0206f39e039c08ffa49f6077c98a3ac81df0",
+        "after_sha256": "066b5487630058062e97695f24aad856eb5332d893658c804bab8fbee2e2e976",
+        "source": "integration/mobile-remote-combat-live/shared/Protocol.cs"
+      },
+      {
+        "path": "shared/MobileWorldProtocol/MobileSpellStopCodec.cs",
+        "before_sha256": null,
+        "after_sha256": "c410b5733448704f1cb6499988e884e0d32439a413f5e13eef3772cebd730a1c",
+        "source": "integration/mobile-remote-combat-live/shared/MobileWorldProtocol/MobileSpellStopCodec.cs"
+      }
+    ],
+    "build": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:20.64",
+      "attempts": 1
+    },
+    "run": {
+      "exit": 0,
+      "actual_checks": 8,
+      "attempts": 1
+    },
+    "production_repairs": 0,
+    "fixture_repairs": 0,
+    "elf_executed": false,
+    "logs": [
+      {
+        "path": "validation/build-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/build-first.log",
+        "bytes": 18938,
+        "sha256": "9871369d5bfcb5fb24d7b1a46c153c1b5d1f98801f43114ce0e878a4d54290fd"
+      },
+      {
+        "path": "validation/run-first.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "validation/run-first.log",
+        "bytes": 1116,
+        "sha256": "4aea85e7cff99584a3ecd0f8d1d49790bb4ceedc70f502745197ab83b304dec9"
+      }
+    ]
+  }
+}

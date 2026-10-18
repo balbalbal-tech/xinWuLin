@@ -6,7 +6,7 @@ public readonly record struct NewSkill701CacheLifetime(bool Held, int Allocation
 
 /// <summary>NEW isolated exclusive owner of the recovered ordinary 701/L2 cache slice.
 /// No global manager replacement, original script cache, NPC installation or scene exposure.</summary>
-public sealed class NewOwnedSkill701Cache : IDisposable
+public sealed partial class NewOwnedSkill701Cache : IDisposable
 {
     private readonly object gate = new();
     private readonly Recovered_Skill701ManagerInputs inputs = new();
@@ -121,7 +121,7 @@ public sealed class NewOwnedSkill701Cache : IDisposable
                 entries[index] = null; // 6be730, after delete
             }
             entries = null; // 6be771/6be77a delete[] cache and null
-            inputs.ReleaseIndex(); borrowed = null; released = true;
+            inputs.ReleaseIndex(); newCooldownGroups?.Release(); borrowed = null; released = true;
         }
     }
     private void Record(NewOwnedOriginalSkill701 skill, ulong pc)
