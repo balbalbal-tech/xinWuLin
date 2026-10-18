@@ -9,10 +9,10 @@ foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestPresets','Re
  Check ($null -ne $fn) "actual function $name"
  . ([scriptblock]::Create($fn.Extent.Text))
 }
-$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye') 'exact known enum only'
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu') 'exact known enum only'
 $server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
-Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9') 'counts come from actual helpers'
-Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 15) 'fifteen distinct saves'
+Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12') 'counts come from actual helpers'
+Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 16) 'sixteen distinct saves'
 for($i=0;$i -lt $server.Count;$i++){
  Check ($server[$i].Preset.Name -ceq $client[$i].Preset.Name -and $server[$i].Preset.SaveFolder -ceq $client[$i].Preset.SaveFolder -and ($server[$i].Preset.EnabledSwitches -join ',') -ceq ($client[$i].Preset.EnabledSwitches -join ',') -and $server[$i].Preset.BoundedPortalLifetime -and -not $client[$i].Preset.BoundedPortalLifetime) "paired exact helper $($server[$i].Key)"
 }
@@ -38,11 +38,15 @@ $remoteJiayeExpected=@($server[13].Preset.EnabledSwitches)+@('MobileCombatSecond
 Check ((Resolve-MobileTestChoice '15' 'JiayeTiming') -ceq 'RemoteJiaye' -and ($server[14].Preset.EnabledSwitches -join ',') -ceq ($remoteJiayeExpected -join ',') -and @($remoteJiayeExpected|Select-Object -Unique).Count -eq 9) 'fifteenth adds exact three to old remote six in a separate save'
 Check ($server[14].Detail.Contains('施法者必须实际学35再学36，观察者无需学') -and $server[14].Label.Contains('第14项的36扩展')) 'new remote menu clearly distinguishes caster learning and old35 option'
 Check (@($server[0..13]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileRemoteCombatJiayePreview'}).Count -eq 0) 'first fourteen never implicitly enable remote36'
+$remoteFuhuExpected=@($server[14].Preset.EnabledSwitches)+@('MobileCombatFuhu','MobileCombatFuhuTiming','MobileRemoteCombatFuhuPreview')
+Check ((Resolve-MobileTestChoice '16' 'JiayeTiming') -ceq 'RemoteFuhu' -and ($server[15].Preset.EnabledSwitches -join ',') -ceq ($remoteFuhuExpected -join ',') -and @($remoteFuhuExpected|Select-Object -Unique).Count -eq 12) 'sixteenth exact remote15 plus three capabilities'
+Check ($server[15].Detail.Contains('含35/36/46，不含其他技能同步') -and $server[15].Detail.Contains('观察者无需学') -and $server[15].Label.Contains('当前推荐')) 'new three-skill instructions have explicit finite scope'
+Check (@($server[0..14]|Where-Object {$_.Preset.EnabledSwitches -contains 'MobileRemoteCombatFuhuPreview'}).Count -eq 0) 'first fifteen never implicitly enable remote46'
 Check ((Resolve-MobileTestChoice '' 'JiayeTiming') -ceq 'JiayeTiming') 'first recommendation explicit Enter'
 Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
 Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
 Check ($null -eq (Resolve-MobileTestChoice 'Q' 'WeaponSupply')) 'Q cancels'
-foreach($bad in @('0','16','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
+foreach($bad in @('0','17','weaponsupply','WeaponSupply;exit','--mobile-combat-fuhu-timing')){
  $caught=$false;try{$null=Resolve-MobileTestChoice $bad 'Field'}catch{$caught=$true};Check $caught "reject choice $bad"
 }
 $work=Join-Path ([IO.Path]::GetTempPath()) ('mobile-menu-'+[Guid]::NewGuid().ToString('N'))
@@ -59,7 +63,7 @@ try{
  $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
  # Actual production dispatch with a no-game launcher double. All helper bytes are original.
  @'
-param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$SkipClientBuild)
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$SkipClientBuild)
 $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
 '@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
  $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'
@@ -88,7 +92,10 @@ $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Pa
  Invoke-MobileTestPreset $work 'Client' 'RemoteJiaye' -ReuseClientBuild
  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
  Check (@($call.PSObject.Properties).Count -eq 3 -and $call.RemoteJiayeCombatPreset.IsPresent -and $call.SkipClientBuild.IsPresent -and $call.Target -ceq 'Client' -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'second remote36 client reuses same preflight and preserves selection'
- foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Client';Key='JiayeTiming'})){
+ Invoke-MobileTestPreset $work 'Client' 'RemoteFuhu' -ReuseClientBuild
+ $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
+ Check (@($call.PSObject.Properties).Count -eq 3 -and $call.RemoteFuhuCombatPreset.IsPresent -and $call.SkipClientBuild.IsPresent -and $call.Target -ceq 'Client' -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'second remote46 client uses unchanged guarded reuse'
+ foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Server';Key='RemoteFuhu'},@{Target='Client';Key='JiayeTiming'})){
   $beforeCall=(Get-FileHash (Join-Path $work 'call.json')).Hash;$caught=$false
   try{Invoke-MobileTestPreset $work $case.Target $case.Key -ReuseClientBuild}catch{$caught=$true}
   Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) "reuse rejected for $($case.Target)/$($case.Key) before writes"
