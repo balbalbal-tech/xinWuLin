@@ -17,7 +17,7 @@ public partial class GameUi
     internal void ResetMobileCombatHud()
     {
         ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null;
-        _mobileCombatShortcuts.Clear(); ResetMobileCombatResourceFeedback(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
+        _mobileCombatShortcuts.Clear(); ResetMobileCombatShortcutFeedback(); ResetMobileCombatResourceFeedback(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
         _mobileCombatCastable.Clear(); _mobileCombatSlots.Clear();
         if (_mobileCombatHud is not { } old) return;
         _mobileCombatHud = null;
@@ -86,9 +86,9 @@ public partial class GameUi
                         if (epoch != _mobileCombatHudEpoch || !ReferenceEquals(_mobileCombatHudOwner, owner) ||
                             !ReferenceEquals(_mobileCombatHud, source) || !_mobileCombatSlots.TryGetValue(skillId, out var current) ||
                             !ReferenceEquals(current, slot) || !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() ||
-                            !button.IsVisibleInTree() || button.Disabled || !_mobileCombatCastable.Contains(skillId) ||
+                            !button.IsVisibleInTree() || button.Disabled ||
                             Page != "adventure" || ModalOpen) return;
-                        TryCastMobileCombatShortcut(_mobileCombatShortcuts.SlotOf(skillId));
+                        HandleMobileCombatShortcut(_mobileCombatShortcuts.SlotOf(skillId));
                     };
                 }
             }
@@ -109,6 +109,7 @@ public partial class GameUi
         ObserveSlot(38, weituoLearnedLevel, canCastWeituo, "韦陀拳");
         ObserveSlot(41, daxumiLearnedLevel, canCastDaxumi, "大须弥掌");
         FitMobileCombatHud();
+        ObserveMobileCombatShortcutFeedback(reason);
         void ObserveSlot(int id, int? level, bool allowed, string name)
         {
             var current = _mobileCombatSlots[id];
@@ -127,7 +128,7 @@ public partial class GameUi
             if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
             current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason + MobileCombatResourceDetail(id);
             foreach (var button in Tree(current).OfType<Button>())
-            { button.Disabled = !enabled; button.TooltipText = current.TooltipText; }
+            { button.Disabled = !current.Visible; button.TooltipText = current.TooltipText; }
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
                 icon.Modulate = enabled ? Colors.White : new Color(.45f, .45f, .45f, 1);
         }

@@ -29,7 +29,7 @@ public partial class GameUi
         panel.SetVisible("$jiBenPage?", true);
         var basic = panel.Object("$jiBenPage?") ?? throw new InvalidDataException("mobile_combat_skill_page_missing");
         VisibleIn(basic, "$icon", false); VisibleIn(basic, "$Tips", false);
-        panel.SetRichTextWithin(basic, "$info", "已确认学会且本连接支持的战斗技能。点击技能后选择快捷槽。\nNEW本会话换位；换角色、断线或重建场景后恢复默认。\n数字键1—6与鼠标图标使用同一绑定。生活技能仍使用F5。");
+        panel.SetRichTextWithin(basic, "$info", MobileCombatSkillsStatusText);
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("mobile_combat_skill_scroll_missing");
         _mobileCombatSkillScroll = panel.MakePanelScroll(list, "MobileCombatSkillsScroll") ?? throw new InvalidDataException("mobile_combat_skill_clip_missing");
         RenderMobileCombatSkillRows(); return true;
@@ -119,11 +119,5 @@ public partial class GameUi
             }
         }
         FitCombatTestChoice(choice);
-    }
-    internal bool TryCastMobileCombatShortcut(int slot)
-    {
-        if (Page != "adventure" || ModalOpen || TextFocused || _mobileCombatHudOwner is null ||
-            _mobileCombatShortcuts.Resolve(slot) is not { } skill || !_mobileCombatCastable.Contains(skill)) return false;
-        MobileCombatCastRequested?.Invoke(skill); return true;
     }
 }
