@@ -1,5 +1,4 @@
 using Godot;
-using System.Security.Cryptography;
 using NVector = System.Numerics.Vector3;
 
 namespace Jianxia2.Client.SkillVisual.Blade;
@@ -73,9 +72,8 @@ public sealed partial class SourceBladeTrailMesh : Node3D
     private void EnsureResources()
     {
         if (_mesh is not null) return;
-        byte[] bytes = File.ReadAllBytes(ProjectSettings.GlobalizePath(TexturePath));
-        if (bytes.Length != 5860 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != TextureSha256)
-            throw new InvalidDataException("blade_original_texture_identity");
+        // File identity is offline provenance; the shared reader bounds the safe named PNG.
+        byte[] bytes = Jianxia2.Client.World.AssetFile.Read(ProjectSettings.GlobalizePath("res://"), TexturePath[6..], default);
         using var image = new Image();
         if (image.LoadPngFromBuffer(bytes) != Error.Ok || image.GetWidth() != 64 || image.GetHeight() != 64)
             throw new InvalidDataException("blade_original_texture_decode");

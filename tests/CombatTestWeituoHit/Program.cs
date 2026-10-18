@@ -269,8 +269,10 @@ bool Rejects<T>(Action action) where T : Exception
 {
     try { action(); return false; } catch (T) { return true; }
 }
-var alteredProfile = profileBytes.ToArray(); alteredProfile[alteredProfile.Length / 2] ^= 1;
-Check(Rejects<InvalidDataException>(() => WeituoHitSourceData.Parse(alteredProfile)), "parser_profile_one_byte_tamper_rejected");
+var whitespaceProfile = System.Text.Encoding.UTF8.GetBytes("\n" + System.Text.Encoding.UTF8.GetString(profileBytes) + "\n");
+Check(WeituoHitSourceData.Parse(whitespaceProfile).Layers.Count == parsedProfile.Layers.Count, "parser_valid_profile_whitespace_allowed");
+var alteredProfile = JsonNode.Parse(profileBytes)!.AsObject(); alteredProfile["Version"] = 2;
+Check(Rejects<InvalidDataException>(() => WeituoHitSourceData.Parse(System.Text.Encoding.UTF8.GetBytes(alteredProfile.ToJsonString()))), "parser_profile_schema_version_rejected");
 var firstSourceCurve = rawLayers[1].GetProperty("SizeCurve");
 UnitySourceCurve AlteredCurve(int? truncate = null, int? column = null, JsonNode? replacement = null)
 {

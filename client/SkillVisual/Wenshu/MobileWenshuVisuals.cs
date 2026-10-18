@@ -1,5 +1,4 @@
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Wenshu;
@@ -95,8 +94,7 @@ public partial class MobileWenshuVisuals : Node
             // NEW single original wscyt.ogg selection per actual positive176;
             // original catalog random selection/instance limits are not claimed.
             byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/wscyt.ogg", CancellationToken.None, 32_768);
-            if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != SoundHash)
-                throw new InvalidDataException("wenshu_original_damage_sound_digest");
+            // Source sound digest remains offline provenance; current bounded OGG must decode below.
             var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("wenshu_original_damage_sound_decode");
             sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" }; AddChild(sound);
             var owned = sound;

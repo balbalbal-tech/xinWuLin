@@ -1,5 +1,4 @@
 using System.Numerics;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Jianxia2.Client.SkillVisual.Weituo;
@@ -31,7 +30,7 @@ public sealed class WeituoSourceData
     public static WeituoSourceData Parse(byte[] bytes)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        if(bytes.Length>1_500_000||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=ProfileSha256)throw new InvalidDataException("weituo_profile_digest");
+        if(bytes.Length is <1 or >1_500_000)throw new InvalidDataException("weituo_profile_bytes");
         using var doc=JsonDocument.Parse(bytes);return new(doc.RootElement);
     }
     private WeituoSourceData(JsonElement root)

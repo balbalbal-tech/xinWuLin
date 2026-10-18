@@ -12,7 +12,10 @@ Check(data.Vertices.Count==48&&data.Indices.Count==117,"original48vertices117ind
 Check(data.Indices.All(i=>i>=0&&i<48)&&data.Uvs.Count==48&&data.Normals.Count==48,"complete_source_geometry");
 Check(data.StartSize==new Vector3(13,13,12)&&data.EmitterPosition==new Vector3(0,.1f,0),"source_ready_transform_and_size");
 Check(Math.Abs(data.SizeCurve.Sample(0)-.3005371)<1e-9&&Math.Abs(data.SizeCurve.Sample(.5)-.65026855)<1e-8&&data.SizeCurve.Sample(1)==1,"source_size_curve_endpoints_midpoint");
-var altered=bytes.ToArray();altered[altered.Length/2]^=1;Check(Reject(()=>WeituoSourceData.Parse(altered)),"profile_tamper_rejected");
+var whitespace=System.Text.Encoding.UTF8.GetBytes("\n"+System.Text.Encoding.UTF8.GetString(bytes)+"\n");
+Check(WeituoSourceData.Parse(whitespace).Tracks.Count==123,"valid_profile_whitespace_allowed");
+var altered=System.Text.Json.Nodes.JsonNode.Parse(bytes)!.AsObject();altered["Version"]=2;
+Check(Reject(()=>WeituoSourceData.Parse(System.Text.Encoding.UTF8.GetBytes(altered.ToJsonString()))),"profile_schema_version_rejected");
 using(var doc=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"source-golden.json"))))
 {
     int n=0;

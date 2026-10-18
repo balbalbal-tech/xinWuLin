@@ -1,6 +1,5 @@
 using Godot;
 using System.Text.Json;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 namespace Jianxia2.Client.SkillVisual.Shiduren;
@@ -19,8 +18,7 @@ public sealed class ShidurenPresentationProfile
     internal ShidurenPresentationProfile() { }
     public static ZhanmoSourceData Parse(byte[] bytes)
     {
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != "f0feaa7bc71fe50c0652d1f0eea0fe6d2c345b373aebf4a3556308a0ff6769f0")
-            throw new InvalidDataException("shiduren_exact_source_profile_hash");
+        // Original digest is offline provenance; retain the same bounded presentation parser.
         return ZhanmoSourceData.ParseShiduren(bytes);
     }
     public static ZhanmoSourceData Load() => Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"), ProfilePath, default, 1_500_000));

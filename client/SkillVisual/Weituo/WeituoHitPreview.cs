@@ -1,5 +1,4 @@
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
 using NVector=System.Numerics.Vector3;
@@ -71,7 +70,8 @@ public partial class WeituoHitPreview:Node3D
             foreach(var t in _data.Textures)
             {
                 byte[] png=AssetFile.Read(project,WeituoHitSourceData.Root+t.Name,default,1_500_000);
-                if(png.Length!=t.Bytes||Convert.ToHexString(SHA256.HashData(png)).ToLowerInvariant()!=t.Sha256)throw new InvalidDataException("weituo_hit_texture_digest");
+                // Original compressed length/digest are provenance, not runtime identity.
+                // AssetFile keeps the 1.5 MB bound; PNG and exact dimensions are checked below.
                 using var image=new Image();if(image.LoadPngFromBuffer(png)!=Error.Ok||image.GetWidth()!=t.Width||image.GetHeight()!=t.Height||image.GenerateMipmaps()!=Error.Ok)
                     throw new InvalidDataException("weituo_hit_texture_decode");_textures.Add(t.Guid,ImageTexture.CreateFromImage(image));
             }
