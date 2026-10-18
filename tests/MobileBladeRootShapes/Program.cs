@@ -1,0 +1,134 @@
+using Jianxia2.Shared;
+
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
+MobileBladeActionDefinition Make(int source,int display,string id,int mana,uint channel,uint cast,int stop)=>new()
+{SourceSkillId=source,DisplaySkillId=display,DefinitionId=id,Level=1,ManaCost=mana,ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=stop,ConfigurationDigest=new string('a',64)};
+MobileBladeActionDefinition[] exact=
+[
+    Make(2359,1038,"gs2359-mobile1038-l1-root-combat-v1",1,666,266,1000),
+    Make(2360,11027,"gs2360-mobile11027-l1-root-combat-v1",1,500,500,1000),
+    Make(24,11036,"gs24-mobile11036-l1-root-combat-v1",2,666,333,1000),
+    Make(27,11037,"gs27-mobile11037-l1-root-combat-v1",5,666,333,1034)
+];
+void Definition(MobileBladeActionDefinition? d,bool expected,string name)=>Check(
+    MobileBladeRootCombatContract.IsDefinitionShapeValid(d)==OriginalRootContract.IsDefinitionShapeValid(d)&&
+    MobileBladeRootCombatContract.IsDefinitionShapeValid(d)==expected,name);
+void Catalog(IReadOnlyList<MobileBladeActionDefinition>? d,bool expected,string name)=>Check(
+    MobileBladeRootCombatContract.IsCatalogShapeValid(d)==OriginalRootContract.IsCatalogShapeValid(d)&&
+    MobileBladeRootCombatContract.IsCatalogShapeValid(d)==expected&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(d)==expected,name);
+void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExpected,string name)=>Check(
+    MobileBladeRootCombatContract.IsWitnessShapeValid(w)==OriginalRootContract.IsWitnessShapeValid(w)&&
+    MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==OriginalEnduranceContract.IsWitnessShapeValid(w)&&
+    MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==5&&MobileBladeActionContract.ActionCatalogVersion==2,"catalog_versions_unchanged");
+foreach(var d in exact)
+{
+    Definition(d,true,$"legal_{d.DisplaySkillId}");
+    Definition(d with{ConfigurationDigest=new string('F',64)},true,$"uppercase_digest_{d.DisplaySkillId}");
+    MobileBladeActionDefinition[] bad=
+    [
+        d with{SourceSkillId=d.SourceSkillId+1},d with{DisplaySkillId=d.DisplaySkillId+1},d with{DefinitionId=d.DefinitionId+"x"},
+        d with{Level=2},d with{ManaCost=d.ManaCost+1},d with{ChantMilliseconds=1},d with{ChannelMilliseconds=d.ChannelMilliseconds+1},
+        d with{CastMilliseconds=d.CastMilliseconds+1},d with{NormalStopMilliseconds=d.NormalStopMilliseconds+1},
+        d with{ConfigurationDigest=new string('a',63)},d with{ConfigurationDigest=new string('G',64)},
+        d with{ConfigurationDigest=new string('中',64)},d with{DefinitionId=null!},d with{ConfigurationDigest=null!}
+    ];
+    for(int i=0;i<bad.Length;i++)Definition(bad[i],false,$"one_field_rejected_{d.DisplaySkillId}_{i}");
+    var hit=new MobileBladeRootImpactWitness{CastSerial=1,CastInstance=1,DefinitionId=d.DefinitionId,TargetUid=28732,TargetCreationGeneration=1,Ordinal=1,AttackResult=2,Damage=1,HpBefore=144,HpAfter=143,MaximumHp=144};
+    Witness(hit,true,false,$"known_root144_{d.DisplaySkillId}");
+    var endurance=hit with{TargetHealth=MobileBladeRootEnduranceContract.TargetHealth,MaximumHp=1440,HpBefore=1440,HpAfter=1439};
+    Witness(endurance,false,true,$"known_endurance1440_{d.DisplaySkillId}");
+    Witness(endurance with{MaximumHp=1441},false,false,$"endurance_max_boundary_{d.DisplaySkillId}");
+}
+Definition(null,false,"null_definition");
+Definition(Make(25,11040,"unadmitted-source25",3,666,333,1000),false,"no_implicit_future_skill_or_mp3");
+Definition(exact[3] with{NormalStopMilliseconds=1000},false,"ranmu_tail_not_truncated_to1000");
+Catalog(exact,true,"exact_four_in_sealed_order");
+Catalog(null,false,"null_catalog");
+Catalog(exact.Take(3).ToArray(),false,"missing_row");
+Catalog([..exact,exact[0]],false,"extra_row");
+Catalog(exact.Reverse().ToArray(),false,"reordered_catalog");
+Catalog([exact[0],exact[0],exact[2],exact[3]],false,"duplicate_row");
+Catalog([exact[0],null!,exact[2],exact[3]],false,"null_catalog_entry");
+Catalog([exact[0],exact[1],exact[2],exact[3] with{ManaCost=2}],false,"wrong_cost_in_catalog");
+Witness(null,false,false,"null_witness");
+var w=new MobileBladeRootImpactWitness{CastSerial=1,CastInstance=1,DefinitionId=exact[0].DefinitionId,TargetUid=28732,TargetCreationGeneration=1,Ordinal=1,AttackResult=1,Damage=0,HpBefore=144,HpAfter=144,MaximumHp=144};
+Witness(w,true,false,"zero_miss_still_admitted");
+Witness(w with{DefinitionId="unknown"},false,false,"unknown_witness_definition");
+Witness(w with{CastSerial=0},false,false,"zero_serial");
+Witness(w with{CastInstance=0},false,false,"zero_instance");
+Witness(w with{TargetCreationGeneration=0},false,false,"zero_creation");
+Witness(w with{TargetUid=28733},false,false,"single_target_not_widened");
+Witness(w with{Ordinal=2},false,false,"ordinal_stays_one");
+Witness(w with{MaximumHp=143},false,false,"root_max_stays144");
+Witness(w with{TargetHealth=MobileBladeRootEnduranceContract.StandardHealth},false,false,"old_root_policy_must_stay_null");
+Witness(w with{HpBefore=0,HpAfter=0},false,false,"zero_before_rejected");
+Witness(w with{Damage=1},false,false,"damage_difference_rejected");
+Witness(w with{AttackResult=3},false,false,"unknown_attack_result_rejected");
+var e=w with{TargetHealth=MobileBladeRootEnduranceContract.TargetHealth,MaximumHp=1440,HpBefore=1440,HpAfter=1440};
+Witness(e,false,true,"endurance_zero_miss");
+Witness(e with{HpBefore=1441,HpAfter=1441},false,false,"endurance_before_above_max");
+Witness(e with{TargetHealth=MobileBladeRootEnduranceContract.TargetHealth with{Multiplier=9}},false,false,"endurance_policy_exact_record");
+Witness(e with{HpAfter=1441},false,false,"health_after_above_before");
+Witness(e with{AttackResult=2,Damage=1440,HpAfter=0},false,true,"endurance_lethal_boundary");
+MobileBladeActionDefinition[] demo=
+[
+ exact[0] with{DefinitionId=MobileBladeActionContract.TumoDefinitionId},
+ exact[1] with{DefinitionId=MobileBladeActionContract.WubuDefinitionId}
+];
+Check(MobileBladeActionContract.IsCatalogShapeValid(demo),"demo22_old_two_preserved");
+Check(!MobileBladeActionContract.IsCatalogShapeValid(exact)&&!MobileBladeRootCombatContract.IsCatalogShapeValid(demo),"demo_and_root_not_interchangeable");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; pure equivalent catalog/witness predicates only, no authority or source arithmetic claim");
+
+// Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
+internal static class OriginalRootContract
+{
+    public const string RuntimeMode="new-mobile-blade-root-combat-25-8-v1";
+    public const string PolicyId="new-blade-gs2359-2360-root-combat-v1";
+    public const int ActionCatalogVersion=5;
+    public const string CatalogFreshError="blade_root_catalog5_requires_new_fresh_save";
+    public const string TumoDefinitionId="gs2359-mobile1038-l1-root-combat-v1";
+    public const string WubuDefinitionId="gs2360-mobile11027-l1-root-combat-v1";
+    public const string ZhanmoDefinitionId="gs24-mobile11036-l1-root-combat-v1";
+    public const string RanmuDefinitionId="gs27-mobile11037-l1-root-combat-v1";
+    public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";
+    public const uint TargetUid=28732;
+    public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)
+    {
+        if(d is null||d.Level!=1||d.ChantMilliseconds!=0||
+            d.ConfigurationDigest is not{Length:64}||!d.ConfigurationDigest.All(char.IsAsciiHexDigit))return false;
+        return d.SourceSkillId==2359&&d.DisplaySkillId==1038&&d.DefinitionId==TumoDefinitionId&&d.ManaCost==1&&d.ChannelMilliseconds==666&&d.CastMilliseconds==266&&d.NormalStopMilliseconds==1000||
+            d.SourceSkillId==2360&&d.DisplaySkillId==11027&&d.DefinitionId==WubuDefinitionId&&d.ManaCost==1&&d.ChannelMilliseconds==500&&d.CastMilliseconds==500&&d.NormalStopMilliseconds==1000||
+            d.SourceSkillId==24&&d.DisplaySkillId==11036&&d.DefinitionId==ZhanmoDefinitionId&&d.ManaCost==2&&d.ChannelMilliseconds==666&&d.CastMilliseconds==333&&d.NormalStopMilliseconds==1000||
+            d.SourceSkillId==27&&d.DisplaySkillId==11037&&d.DefinitionId==RanmuDefinitionId&&d.ManaCost==5&&d.ChannelMilliseconds==666&&d.CastMilliseconds==333&&d.NormalStopMilliseconds==1034;
+    }
+    public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>
+        values is{Count:4}&&IsDefinitionShapeValid(values[0])&&IsDefinitionShapeValid(values[1])&&IsDefinitionShapeValid(values[2])&&IsDefinitionShapeValid(values[3])&&
+        values[0].SourceSkillId==2359&&values[1].SourceSkillId==2360&&values[2].SourceSkillId==24&&values[3].SourceSkillId==27;
+    public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&HasWitnessValues(w);
+    internal static bool HasWitnessValues(MobileBladeRootImpactWitness? w)=>w is not null&&
+        w.CastSerial>0&&w.CastInstance>0&&w.DefinitionId is TumoDefinitionId or WubuDefinitionId or ZhanmoDefinitionId or RanmuDefinitionId&&
+        w.TargetCreationGeneration>0&&w.Ordinal==1&&
+        w.TargetHealth is null&&w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
+        w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&
+        (w.AttackResult!=1||w.Damage==0);
+}
+
+internal static class OriginalEnduranceContract
+{
+    public const string RuntimeMode="new-mobile-blade-root-endurance-25-8-v1";
+    public const string PolicyId="new-blade-root-endurance1440-v1";
+    public const int ActionCatalogVersion=MobileBladeRootCombatContract.ActionCatalogVersion;
+    public const uint TargetUid=28732;
+    public static readonly MobileBladeTargetHealthPolicy StandardHealth=new("NEW-single28732-test144-v1",1,144,1,144);
+    public static readonly MobileBladeTargetHealthPolicy TargetHealth=new("NEW-single28732-test144x10-v1",1,144,10,1440);
+    public static bool IsTargetHealthValid(MobileBladeTargetHealthPolicy? value)=>value==TargetHealth;
+    public static bool IsKnownHealthPolicy(MobileBladeTargetHealthPolicy? value)=>value==StandardHealth||value==TargetHealth;
+    public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>OriginalRootContract.IsCatalogShapeValid(values);
+    public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&
+        w.CastSerial>0&&w.CastInstance>0&&w.DefinitionId is MobileBladeRootCombatContract.TumoDefinitionId or MobileBladeRootCombatContract.WubuDefinitionId or MobileBladeRootCombatContract.ZhanmoDefinitionId or MobileBladeRootCombatContract.RanmuDefinitionId&&
+        w.TargetCreationGeneration>0&&w.Ordinal==1&&IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==TargetHealth.MaxHp&&
+        w.HpBefore>0&&w.HpBefore<=TargetHealth.MaxHp&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
+        w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&(w.AttackResult!=1||w.Damage==0);
+}

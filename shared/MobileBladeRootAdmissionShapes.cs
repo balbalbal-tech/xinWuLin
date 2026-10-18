@@ -1,0 +1,40 @@
+namespace Jianxia2.Shared;
+
+// Closed, code-owned wire shapes for the current root catalog. This is not a
+// registration API, a Lua/source proof, a mana capability or a learned-skill grant.
+// Domain negotiation, exact server digests, held-root identity and health/target
+// policies remain enforced by their existing owners. Demo22 is a separate catalog.
+internal static class MobileBladeRootAdmissionShapes
+{
+    private readonly record struct Shape(int Source, int Display, string Id, int Level,
+        int Mana, uint Chant, uint Channel, uint Cast, int NormalStop);
+
+    // Order is part of catalog5. No mutable collection or row escapes this class.
+    private static readonly IReadOnlyList<Shape> Rows=Array.AsReadOnly(new[]
+    {
+        new Shape(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,1,1,0,666,266,1000),
+        new Shape(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,1,1,0,500,500,1000),
+        new Shape(24,11036,MobileBladeRootCombatContract.ZhanmoDefinitionId,1,2,0,666,333,1000),
+        new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,0,666,333,1034)
+    });
+
+    internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
+        HasDigestShape(value)&&Rows.Any(row=>Matches(row,value!));
+
+    internal static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)
+    {
+        if(values is null||values.Count!=Rows.Count)return false;
+        for(int i=0;i<Rows.Count;i++)
+            if(!HasDigestShape(values[i])||!Matches(Rows[i],values[i]))return false;
+        return true;
+    }
+
+    internal static bool ContainsDefinitionId(string? id)=>Rows.Any(row=>row.Id==id);
+
+    private static bool HasDigestShape(MobileBladeActionDefinition? value)=>
+        value is not null&&value.ConfigurationDigest is{Length:64}&&value.ConfigurationDigest.All(char.IsAsciiHexDigit);
+    private static bool Matches(Shape row,MobileBladeActionDefinition value)=>
+        value.SourceSkillId==row.Source&&value.DisplaySkillId==row.Display&&value.DefinitionId==row.Id&&
+        value.Level==row.Level&&value.ManaCost==row.Mana&&value.ChantMilliseconds==row.Chant&&
+        value.ChannelMilliseconds==row.Channel&&value.CastMilliseconds==row.Cast&&value.NormalStopMilliseconds==row.NormalStop;
+}
