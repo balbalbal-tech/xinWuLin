@@ -31,22 +31,35 @@ public partial class MobileTumoDemoUiProbe : Node
     }
     private async Task<Vector2> RevealBladeRow(SourcePrefabView panel, SourceScrollRegion scroll, Button row)
     {
-        // The original initial clip exposes two rows. IsVisibleInTree does not
-        // imply a later collider is inside that clip. Use the already-bound
-        // original slider through Viewport input before testing the row click.
+        // Aim the chosen row at the visible clip centre. With six rows,
+        // always dragging to the bottom can hide an earlier row (e.g. third).
+        // Read the same original foreground endpoints as the production binder;
+        // use only real pointer input, never SetOffset or a selection callback.
         Control SourceId(string id) => Walk(panel).OfType<Control>().Single(c =>
             c.HasMeta("unity_file_id") && c.GetMeta("unity_file_id").AsString() == id);
         Rect2 CanvasRect(Control c) => c.GetGlobalTransformWithCanvas() * new Rect2(Vector2.Zero,c.Size);
         var thumb=SourceId("1062737349233234");
         var graphic=thumb.GetChildren().OfType<SourcePrefabImage>().Single();
         var foreground=SourceId("1621432279273718");
-        var from=graphic.GetGlobalTransformWithCanvas()*(graphic.Size/2);
-        // Same actual mFG top endpoint used by the existing K-slider probe.
-        // Five original units past its travel clamps without leaving the window.
-        var to=foreground.GetGlobalTransformWithCanvas()*new Vector2(0,-200);
+        var slider=(Control)thumb.GetParent();
+        var sourceRect=panel.SerializedNode(foreground).GetProperty("components").EnumerateArray()
+            .Single(c=>c.TryGetProperty("kind",out var kind)&&kind.GetString()=="image").GetProperty("rect");
+        var bounds=new Rect2(sourceRect[0].GetSingle(),sourceRect[1].GetSingle(),sourceRect[2].GetSingle(),sourceRect[3].GetSingle());
+        var bottom=foreground.GetTransform()*new Vector2(bounds.GetCenter().X,bounds.End.Y);
+        var top=foreground.GetTransform()*new Vector2(bounds.GetCenter().X,bounds.Position.Y);
         var viewport=GetViewport().GetVisibleRect();
-        GD.Print($"BLADE_UI_ROW_BEFORE row={CanvasRect(row)} clip={CanvasRect(scroll)} offset={scroll.Offset} maximum={scroll.Maximum} center={row.GetGlobalTransformWithCanvas()*(row.Size/2)} from={from} to={to}");
-        if(!viewport.HasPoint(from)||!viewport.HasPoint(to)||scroll.Maximum<=0)
+        var clip=CanvasRect(scroll).Intersection(viewport);
+        if(scroll.Maximum<=0||clip.Size.X<=20||clip.Size.Y<=20)
+            throw new InvalidDataException("blade_original_slider_input_domain");
+        var rowCentre=row.GetGlobalTransformWithCanvas()*(row.Size/2);
+        var local=scroll.GetGlobalTransformWithCanvas().AffineInverse();
+        float wanted=Math.Clamp(scroll.Offset+(local*rowCentre).Y-(local*clip.GetCenter()).Y,0,scroll.Maximum);
+        var from=graphic.GetGlobalTransformWithCanvas()*(graphic.Size/2);
+        var sliderCanvas=slider.GetGlobalTransformWithCanvas();
+        var to=sliderCanvas*(sliderCanvas.AffineInverse()*from+new Vector2(0,
+            (wanted-scroll.Offset)/scroll.Maximum*(top.Y-bottom.Y)));
+        GD.Print($"BLADE_UI_ROW_BEFORE row={CanvasRect(row)} clip={clip} offset={scroll.Offset} maximum={scroll.Maximum} wanted={wanted} center={rowCentre} from={from} to={to}");
+        if(!viewport.HasPoint(from)||!viewport.HasPoint(to))
             throw new InvalidDataException("blade_original_slider_input_domain");
         int requests=_requests,selection=_selected;
         GetViewport().GuiReleaseFocus();
@@ -56,7 +69,7 @@ public partial class MobileTumoDemoUiProbe : Node
         GetViewport().PushInput(new InputEventMouseButton {ButtonIndex=MouseButton.Left,Pressed=false,Position=to,GlobalPosition=to},true);await Frames();
         var hit=CanvasRect(row).Intersection(CanvasRect(scroll)).Intersection(viewport);
         GD.Print($"BLADE_UI_ROW_AFTER row={CanvasRect(row)} clip={CanvasRect(scroll)} hit={hit} offset={scroll.Offset} maximum={scroll.Maximum} selection={_selected} requests={_requests}");
-        if(!scroll.AtBottom||scroll.Offset<=0||hit.Size.X<=20||hit.Size.Y<=20||_requests!=requests||_selected!=selection)
+        if(Math.Abs(scroll.Offset-wanted)>1.5f||hit.Size.X<=20||hit.Size.Y<=20||_requests!=requests||_selected!=selection)
             throw new InvalidDataException("blade_original_slider_must_reveal_without_select_or_cast");
         return hit.GetCenter();
     }
@@ -129,7 +142,9 @@ public partial class MobileTumoDemoUiProbe : Node
                 // NEW server schedule is separate from the original1033ms Ready/1033.3334ms last key.
                 new() { SourceSkillId=27,DisplaySkillId=11037,DefinitionId=MobileBladeRootCombatContract.RanmuDefinitionId,ConfigurationDigest=new('3',64),Level=1,ManaCost=5,ChannelMilliseconds=666,CastMilliseconds=333,NormalStopMilliseconds=1034 },
                 // Original mobile stages0/600/433; final1034ms server stop is explicitly NEW.
-                new() { SourceSkillId=25,DisplaySkillId=11040,DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,ConfigurationDigest=new('4',64),Level=1,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034 }
+                new() { SourceSkillId=25,DisplaySkillId=11040,DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,ConfigurationDigest=new('4',64),Level=1,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034 },
+                // Original mobile0/600/266; normal1000ms is explicitly NEW.
+                new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000 }
             ];
             var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
             Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
@@ -221,7 +236,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog6_requires_new_fresh_save",null,null,true).Contains("目录6独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog7_requires_new_fresh_save",null,null,true).Contains("目录7独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
@@ -322,6 +337,39 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "fifth_root_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fifth_owner_reset_revokes_shortcut");
+            // Sixth root: supplied confirmed state, not local skill/MP admission.
+            var wuchang=combat with {SelectedDisplaySkillId=11041,CurrentMp=6};
+            Check(MobileTumoDemoView.NameOf(11041)=="无常刀法" && MobileTumoDemoView.IconOf(11041)=="UI_Skill:wu_chang_gun_fa", "wuchang_original_name_icon30047_key_not_renamed");
+            Check(wuchang.Ready && wuchang.ManaCost==6 && wuchang.CostText=="消耗内力6" && wuchang.Details.Contains("原技能28 / 显示11041"), "wuchang_confirmed_sixth_descriptor_mp6");
+            Check(!(wuchang with {CurrentMp=5}).Ready && (wuchang with {CurrentMp=5}).Reason.Contains("需要6"), "wuchang_actual_mp5_cannot_pay_mp6");
+            Check(!(wuchang with {SourceKnown=false}).Ready && (wuchang with {SourceKnown=false}).Selected is null, "unconfirmed_sixth_definition_is_unknown");
+            Check((known with {SelectedDisplaySkillId=11041}).Selected is null && !(known with {SelectedDisplaySkillId=11041}).Ready, "old_demo_cannot_admit_wuchang_by_icon");
+            Check((field with {SelectedDisplaySkillId=11041}).ManaCost==6 && (endurance with {SelectedDisplaySkillId=11041}).ManaCost==6, "field_endurance_read_sixth_cost_not_local_constant");
+            Check(wuchang.Details.Contains("原UseAR0/TargetType1") && wuchang.Details.Contains("NEW单个已确认敌人命中试验") && wuchang.Details.Contains("未执行击退、Next1910、子168或missile58") && wuchang.Details.Contains("Go/Hit网格身份未闭") && !known.Details.Contains("无常"), "wuchang_source_differences_and_missing_effects_are_explicit");
+            owner=new object();current=wuchang with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "wuchang_uses_same_original_K");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
+            var wuchangButton=Walk(panel).OfType<Button>().Single(b=>b.Name=="MobileBladeActionSelect11041");
+            Check(panel.SourceNodeCount==3903 && new[]{1038,11027,11036,11037,11040,11041}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)), "original_K_six_confirmed_rows");
+            var sixthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),wuchangButton);
+            await Click(wuchangButton,sixthPoint);
+            Check(_selected==11041 && current.SelectedDisplaySkillId==11041 && _requests==beforeRequests, "sixth_real_scroll_and_clipped_pointer_selection_is_not_attack");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力6") && l.Text.Contains("原技能28 / 显示11041") && l.Text.Contains("Next1910")), "original_wuchang_detail_reads_cost_and_source_boundary");
+            ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
+            Check(icon?.Texture is AtlasTexture {Region:var wuchangRect,Atlas:{} wuchangAtlas} && wuchangRect==new Rect2(460,1426,48,48) && wuchangAtlas.GetWidth()==2048, "original_wuchang30047_atlas_rect");
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11041, "sixth_shortcut_explicit_id_once");
+            current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,SelectedDisplaySkillId=11041};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("封魔") && current.SelectedDisplaySkillId==11041 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "old_pending_fengmo_not_rebound_to_selected_wuchang");
+            current=current with {PendingDefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,SelectedDisplaySkillId=1038};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("无常") && current.SelectedDisplaySkillId==1038 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "pending_wuchang_not_rebound_to_next_tumo");
+            owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "return_demo_after_sixth_reopens_original_catalog");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            Check(!Walk(panel).OfType<Button>().Any(b=>new[]{11036,11037,11040,11041}.Any(id=>b.Name=="MobileBladeActionSelect"+id)) && new[]{1038,11027}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)) && current.Details.Contains("不造成伤害"), "old_demo_retires_four_new_root_rows");
+            Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "sixth_root_never_enables_six_skill_book");
+            ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "sixth_owner_reset_revokes_shortcut");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

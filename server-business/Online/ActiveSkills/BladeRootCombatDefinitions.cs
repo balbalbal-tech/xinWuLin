@@ -18,10 +18,12 @@ internal static class BladeRootCombatDefinitions
     internal static readonly MobileBladeActionDefinition Ranmu=CreateRanmu();
     private const string FengmoSha="20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e";
     internal static readonly MobileBladeActionDefinition Fengmo=CreateFengmo();
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo});
-    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,_=>null};
+    private const string WuchangSha="c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d";
+    internal static readonly MobileBladeActionDefinition Wuchang=CreateWuchang();
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang});
+    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
-    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,_=>null};
+    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,MobileBladeRootCombatContract.WuchangDefinitionId=>Wuchang,_=>null};
     private static MobileBladeActionDefinition Create(int source,int display,string id,uint channel,uint cast,string luaSha)
     {
         string recipe=FormattableString.Invariant($"blade-root-combat-config-v1|{id}|gs={source}|mobile={display}|level=1|mp=1|stages=0,{channel},{cast},0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={luaSha}|rules={BladeRootCombatArithmetic.CanonicalRules}");
@@ -60,6 +62,18 @@ internal static class BladeRootCombatDefinitions
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
             ChantMilliseconds=0,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034};
     }
+    private static MobileBladeActionDefinition CreateWuchang()
+    {
+        // Source28 supplies MP6/X140/Series7, UseAR0/TargetType1 and an
+        // independent Next1910. The current known-Enemy selection and95%
+        // sampling remain NEW; no knockback, Next, child or missile executes.
+        // Original display0/600/266/0, Ready700/null and key tail866.66673ms
+        // differ from serializedStop1000ms and this NEW normal-stop threshold.
+        string recipe=FormattableString.Invariant($"blade-root-wuchang-config-v1|{MobileBladeRootCombatContract.WuchangDefinitionId}|gs=28|mobile=11041|level=1|mp=6|new-stages=0,600,266,0|new-stop=1000|original-ready=700|original-ready-scale=null|original-clip-stop=1000|original-key-extent=866.66673|original-use-ar=0|original-target-type=1|new-hit=existing95-percent|new-target=single-known-enemy|excluded=knockbackZ1,Next1910,Sub168,Missile58|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={WuchangSha}|rules={WuchangRootCombatArithmetic.CanonicalRules}");
+        return new(){SourceSkillId=28,DisplaySkillId=11041,Level=1,ManaCost=6,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
+            ChantMilliseconds=0,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000};
+    }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
@@ -81,6 +95,16 @@ internal static class BladeRootCombatDefinitions
         _=FengmoRootFactor.Parse(fengmo);
         if(fengmo.SkillId!=Fengmo.SourceSkillId||fengmo.Level!=Fengmo.Level||fengmo.ManaPointCost!=Fengmo.ManaCost)
             throw new InvalidDataException("blade_root_fengmo_source_configuration_domain");
+        var wuchang=TumoSourceConfig.ReadWuchang(28,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","28.lua")));
+        _=WuchangRootFactor.Parse(wuchang);
+        if(wuchang.SkillId!=Wuchang.SourceSkillId||wuchang.Level!=Wuchang.Level||wuchang.ManaPointCost!=Wuchang.ManaCost)
+            throw new InvalidDataException("blade_root_wuchang_source_configuration_domain");
+        // Independent source proof only: this grants no child executor.
+        WuchangRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadWuchang(1910,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","1910.lua"))));
         if(BladeRootCombatArithmetic.Contract!=MobileBladeRootCombatContract.RulesId||!MobileBladeRootCombatContract.IsCatalogShapeValid(All))
             throw new InvalidDataException("blade_root_combat_configuration_domain");
     }

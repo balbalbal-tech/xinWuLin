@@ -1,6 +1,7 @@
 using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.SkillVisual;
+using Jianxia2.Client.SkillVisual.Tumo;
 using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
@@ -28,6 +29,17 @@ internal partial class AdventureView
         _bladeRootNumbers.Observe(0, owner, binding, receipt.Sequence, target, receipt.AttackResult, receipt.Damage, () =>
             MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
             ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
+
+        // Original wcgfB is authorized by this admitted actual176, not animation time.
+        // Current corpses remain valid; the closure retires the sound on83/new creation.
+        if (receipt.SkillId == 11041 && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
+        {
+            var identity = new TumoDemoVisualIdentity(owner.OrdinaryScope!, receipt.CasterCreation, receipt.TargetCreation,
+                receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);
+            visual.ObserveConfirmedDamage(_tumoVisualRoot, identity, receipt.Sequence, receipt.AttackResult, receipt.Damage, target, () =>
+                MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
+                ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
+        }
 
         if (receipt.Damage <= 0) return;
         if (receipt.FinalHp > 0 && !target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)

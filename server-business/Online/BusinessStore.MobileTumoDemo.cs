@@ -35,7 +35,7 @@ internal sealed record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     // Present only in the isolated NEW combat world. V2 no-damage rejects it.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? RootImpact{get;init;}
-    // Catalog6 source24/25/27 freeze the real source blade and attack projection.
+    // Catalog7 source24/25/27/28 freeze the real source blade and attack projection.
     // Nullable preserves exact old two-skill/demo JSON and legacy diagnostics.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackSnapshot? PhysicalAttack{get;init;}
     // Nullable only so a legacy v1 document can reach its explicit marker
@@ -156,7 +156,7 @@ internal static class MobileTumoDemoPolicy
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
-                if(definition.SourceSkillId is 24 or 27 or 25)
+                if(definition.SourceSkillId is 24 or 27 or 25 or 28)
                 {
                     if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
                     ZhanmoRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
@@ -197,7 +197,7 @@ internal static class MobileTumoDemoPolicy
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
         if(!weapon.Known||!weapon.Approved||expectedMaxMp!=100||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
-        var physical=definition.SourceSkillId is 24 or 27 or 25?ZhanmoRootCombatArithmetic.Capture(next,id):null;
+        var physical=definition.SourceSkillId is 24 or 27 or 25 or 28?ZhanmoRootCombatArithmetic.Capture(next,id):null;
         var value=new StoredMobileTumoCast{PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,

@@ -1,0 +1,138 @@
+{
+  "scope": "Static deterministic extraction and exact original skeleton reachability; no SDK or node result.",
+  "source": {
+    "path": "/workspace/shared/mobile-wuchang-presentation-review/source/skill_sl_1008_m1.anim",
+    "bytes": 594604,
+    "sha256": "c92dada4cf9714c595662a453922fe497db14e7da24b4850adb62c401131a5d4",
+    "gitBlob": "ae17da29655645965d1ee43ecc2017cf3fe150fc"
+  },
+  "exporter": {
+    "path": "/workspace/shared/mobile-blade-wuchang-client/overlay/tools/export_wuchang_visual.py",
+    "bytes": 3035,
+    "sha256": "ab6376792a5e36c3f7176e4b7127908f76677c6eb40b2c5415bd2d78f0c910ef",
+    "gitBlob": "3e8b978375dbd87641595a961d4a2d4b26513f9d"
+  },
+  "derivedPayload": {
+    "path": "/workspace/shared/mobile-blade-wuchang-client/overlay/client/SkillVisual/Wuchang/Source/wuchang-m1.json",
+    "bytes": 293260,
+    "sha256": "ec44a1a07e2d9086262a9c55506896df66d1cedff4455cc2d0aea9af28512ada",
+    "gitBlob": "18c7c91464eaad24fa2736e004e2d40d49796164"
+  },
+  "sourceReview": {
+    "path": "/workspace/shared/mobile-wuchang-presentation-review/PROOF.json",
+    "bytes": 16863,
+    "sha256": "aacba186a56546053a223e94ef99f2a081ca38d2df0ec83919ecfc740e51b599",
+    "gitBlob": "cc522ef6fd6edfc766380ced19f7ecca8c65325c"
+  },
+  "sourceCatalogue": {
+    "path": "/workspace/shared/mobile-wuchang-presentation-review/source/unity_skills.json",
+    "bytes": 4165000,
+    "sha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e",
+    "gitBlob": "0dd5cde58559f31d53077998bb5fbb8b4c1670a0"
+  },
+  "selectedRow": {
+    "path": "/workspace/shared/mobile-wuchang-presentation-review/source/WUCHANG_SOURCE_ROW.json",
+    "bytes": 8063,
+    "sha256": "6c4993eb41bf1b6755976681189f4f04abf10bdac22d5c34877a98d17ee2b4b3",
+    "gitBlob": "b0ca6f819eb15400fa35f7fb391ebb54d8bff5e4"
+  },
+  "originalCode": [
+    {
+      "path": "/workspace/shared/zhanmo-sfx-address-review/source-trace/client/SkillVisual/OriginalCode/ParserCache.cs.txt",
+      "bytes": 4366,
+      "sha256": "a77db332dd7ec8561339c7fc8eb34f0dacea6b38a3e931571d8f0a3132701423",
+      "gitBlob": "c60c8d0940d1292bcb67be0a78e2e088f58f5120"
+    },
+    {
+      "path": "/workspace/shared/zhanmo-sfx-address-review/source-trace/client/SkillVisual/OriginalCode/SpellEffect.cs.txt",
+      "bytes": 24145,
+      "sha256": "a33ab70493552b37dcef2fac86f35baf7be05c476e3835f9f2ae799a035d0636",
+      "gitBlob": "86886e3e2f676af58a433ad26fe806e01923392c"
+    },
+    {
+      "path": "/workspace/shared/zhanmo-sfx-address-review/source-trace/client/SkillVisual/OriginalCode/HealthComponent.cs.txt",
+      "bytes": 7940,
+      "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+      "gitBlob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94"
+    }
+  ],
+  "tracks": 123,
+  "keys": 1261,
+  "keyExtent": 0.86666673,
+  "serializedStopTime": 1,
+  "playbackPolicy": "NEW 1x original keys, hold final keyed pose until serialized1s; exact197 may retire earlier. No local hit callback.",
+  "model": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/client/assets/characters/player_unity_1011.gltf",
+    "bytes": 736301,
+    "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+    "gitBlob": "e0d45a6df3641526eceddb525e9d51e01da0a9e7"
+  },
+  "sourcePaths": [
+    "Bip001",
+    "Bip001/$wing",
+    "Bip001/$youshou",
+    "Bip001/$zuoshou",
+    "Bip001/Bip001 Footsteps",
+    "Bip001/Bip001 Pelvis",
+    "Bip001/Bip001 Pelvis/Bip001 Spine",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub"
+  ],
+  "reachableUnique": true,
+  "audio": [
+    {
+      "path": "/workspace/shared/mobile-wuchang-presentation-review/source/wcgfA.ogg",
+      "bytes": 11385,
+      "sha256": "a84b46f00d85285df8ca82482c2db2d23be262928e7d5a6f2d158edb2ea89788",
+      "gitBlob": "497bc4807abd7905a542f3f56b9214f0b0f9690b"
+    },
+    {
+      "path": "/workspace/shared/mobile-wuchang-presentation-review/source/wcgfB.ogg",
+      "bytes": 8217,
+      "sha256": "0d754fc55498dfa456cd696e8c2f4a79b391fc2c8260aa1bc231e8b5969baedd",
+      "gitBlob": "c3c59cd438367295a27b84634b5f626305149e7c"
+    }
+  ],
+  "ready": {
+    "binding": "sfx_sl_ty_dg|true|self|$youshou|700|null|CasterRotation",
+    "durationMs": 700,
+    "scale": "preserve original root1/child.002; null parser0 means no override"
+  },
+  "unrestored": [
+    "Go and Hit exact mesh identities lost in exported deadbeef/4300000 refs; native parent material10308 also unclosed. No guessed primitive or fake geometry.",
+    "Original knockbackZ1 / Next1910 not executed in this single-root trial."
+  ],
+  "damageSound": "wcgfB comes only from admitted actual176 positive result2, exact held root and current target creation. Zero/miss consumes once silently; no local timer authorization."
+}

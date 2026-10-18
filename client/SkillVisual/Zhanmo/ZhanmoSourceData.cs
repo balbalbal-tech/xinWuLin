@@ -105,6 +105,31 @@ public sealed class ZhanmoSourceData
         if (times.Min() != 0 || times.Max() != SourceKeyExtent || daxumi && times.Length != 866) throw new InvalidDataException("zhanmo_clip_extent");
     }
 
+    internal static ZhanmoSourceData ParseWuchang(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("wuchang_profile_bytes");
+        using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 24 });
+        RejectSourceSingleDuplicateProperties(doc.RootElement);
+        return new ZhanmoSourceData(doc.RootElement, new Wuchang.WuchangPresentationProfile());
+    }
+    private ZhanmoSourceData(JsonElement root, Wuchang.WuchangPresentationProfile profile)
+    {
+        profile.Validate(root); CastOffsetMilliseconds = 600;
+        SourceKeyExtent = Wuchang.WuchangPresentationProfile.KeyExtent;
+        PlaybackDurationSeconds = Wuchang.WuchangPresentationProfile.PlaybackDurationSeconds;
+        AppearanceId = 1011; UnitySizeId = 1; Gender = "male";
+        ClipName = Wuchang.WuchangPresentationProfile.ClipName; ModelPath = MaleModelPath; SkeletonName = "skeleton_m1";
+        OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
+        Tracks = root.GetProperty("Tracks").EnumerateArray().Select(t => ReadSourceSingleTrack(t, SourceKeyExtent)).ToArray();
+        if (Tracks.Count != 123 || Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != 123 ||
+            Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != 123 || Tracks.Select(t => t.Path).Distinct().Count() != 41 ||
+            Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k).SequenceEqual(new[] { "Position", "Rotation", "Scale" })))
+            throw new InvalidDataException("wuchang_exact_skeleton_tracks");
+        var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
+        if (times.Length != 1261 || times.Min() != 0 || times.Max() != SourceKeyExtent)
+            throw new InvalidDataException("wuchang_exact_keys");
+    }
+
     // NEW descriptor path only. The source object remains an independently validated curve asset;
     // no JSON skill relabeling, no new boolean, and no migration of existing skill profiles.
     internal ZhanmoSourceData(ZhanmoSourceData curves, Shixue.ShixuePresentationProfile presentation)

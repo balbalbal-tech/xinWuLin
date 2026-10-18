@@ -98,18 +98,19 @@ internal static class ZhanmoRootCombatArithmetic
             (s with { InventoryRevision = current.InventoryRevision }) != current)
             throw new InvalidDataException("zhanmo_attack_snapshot_source_identity");
     }
-    // The only callers select one of these three exact source specifications.
+    // The only callers select one of these four exact source specifications.
     // Sampling, RNG order, defense and health settlement share this one body.
     private sealed record PhysicalRootSpec(int Source, int Display, string Contract, bool SourceSeries7);
     private static readonly PhysicalRootSpec ZhanmoSpec = new(24, 11036, Contract, true);
     private static readonly PhysicalRootSpec RanmuSpec = new(27, 11037, RanmuRootCombatArithmetic.Contract, false);
     private static readonly PhysicalRootSpec FengmoSpec = new(25, 11040, FengmoRootCombatArithmetic.Contract, true);
+    private static readonly PhysicalRootSpec WuchangSpec = new(28, 11041, WuchangRootCombatArithmetic.Contract, true);
     internal static BladeRootCombatTrace Resolve(BladePhysicalAttackSnapshot s, int currentHp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
         ResolveSource(24, s, currentHp, probabilitySeed, externalSeed, health);
     internal static BladeRootCombatTrace ResolveSource(int source, BladePhysicalAttackSnapshot s, int currentHp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
-        ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec, 25 => FengmoSpec,
+        ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec, 25 => FengmoSpec, 28 => WuchangSpec,
             _ => throw new NotSupportedException("blade_physical_root_source") },
             s, currentHp, probabilitySeed, externalSeed, health);
     private static BladeRootCombatTrace ResolveCore(PhysicalRootSpec spec, BladePhysicalAttackSnapshot s, int currentHp,
@@ -163,6 +164,11 @@ internal static class ZhanmoRootCombatArithmetic
             var result = FengmoRootCombatArithmetic.Evaluate(attack.Value, weapon.Value);
             raw = result.RawFactor; factorProbability = result.FactorProbability;
         }
+        else if (spec.Source == 28)
+        {
+            var result = WuchangRootCombatArithmetic.Evaluate(attack.Value, weapon.Value);
+            raw = result.RawFactor; factorProbability = result.FactorProbability;
+        }
         else
         {
             var result = RanmuRootCombatArithmetic.Evaluate(attack.Value, weapon.Value);
@@ -171,7 +177,7 @@ internal static class ZhanmoRootCombatArithmetic
         factorDraw = TrainingArithmetic.DrawProbability(probability, factorProbability);
         probability = factorDraw.Value.NextSeed; probabilityDraws++;
         if (!factorDraw.Value.Passed) return Trace("factor_miss");
-        // Sources24/25 retain their original Series7/table branch with NEW0/0.
+        // Sources24/25/28 retain their original Series7/table branch with NEW0/0.
         // Source27 has original Series1: its explicit NEW neutral100 policy is
         // not a claim that this missing original Series1 dispatch was recovered.
         if (spec.SourceSeries7 && TrainingArithmetic.SeriesFactor(0, 0) != 100)

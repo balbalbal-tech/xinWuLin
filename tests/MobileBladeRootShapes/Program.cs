@@ -10,18 +10,19 @@ MobileBladeActionDefinition[] exact=
     Make(2360,11027,"gs2360-mobile11027-l1-root-combat-v1",1,500,500,1000),
     Make(24,11036,"gs24-mobile11036-l1-root-combat-v1",2,666,333,1000),
     Make(27,11037,"gs27-mobile11037-l1-root-combat-v1",5,666,333,1034),
-    Make(25,11040,"gs25-mobile11040-l1-root-combat-v1",3,600,433,1034)
+    Make(25,11040,"gs25-mobile11040-l1-root-combat-v1",3,600,433,1034),
+    Make(28,11041,"gs28-mobile11041-l1-root-combat-v1",6,600,266,1000)
 ];
 void Definition(MobileBladeActionDefinition? d,bool expected,string name)=>Check(
-    OriginalRootContract.IsDefinitionShapeValid(d)==(d?.DefinitionId==MobileBladeRootCombatContract.FengmoDefinitionId?false:expected)&&
+    OriginalRootContract.IsDefinitionShapeValid(d)==(d?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId?false:expected)&&
     MobileBladeRootCombatContract.IsDefinitionShapeValid(d)==expected,name);
 void Catalog(IReadOnlyList<MobileBladeActionDefinition>? d,bool expected,string name)=>Check(
     MobileBladeRootCombatContract.IsCatalogShapeValid(d)==expected&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(d)==expected,name);
 void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExpected,string name)=>Check(
-    OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId==MobileBladeRootCombatContract.FengmoDefinitionId?false:rootExpected)&&
-    OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId==MobileBladeRootCombatContract.FengmoDefinitionId?false:enduranceExpected)&&
+    OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId?false:rootExpected)&&
+    OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId?false:enduranceExpected)&&
     MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==6&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog6_demo22_still2");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==7&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog7_demo22_still2");
 foreach(var d in exact)
 {
     Definition(d,true,$"legal_{d.DisplaySkillId}");
@@ -47,14 +48,16 @@ Definition(exact[3] with{NormalStopMilliseconds=1000},false,"ranmu_tail_not_trun
 Definition(exact[4] with{NormalStopMilliseconds=1000},false,"fengmo_tail_not_truncated_to1000");
 Definition(exact[4] with{ChannelMilliseconds=666,CastMilliseconds=333},false,"fengmo_does_not_inherit_ranmu_stages");
 Check(OriginalRootContract.IsCatalogShapeValid(exact.Take(4).ToArray())&&!MobileBladeRootCombatContract.IsCatalogShapeValid(exact.Take(4).ToArray()),"legacy_four_catalog_requires_new_version");
-Catalog(exact,true,"exact_five_in_admitted_order");
+Definition(exact[5] with{ManaCost=3},false,"wuchang_rejects_fengmo_cost");
+Definition(exact[5] with{CastMilliseconds=433,NormalStopMilliseconds=1034},false,"wuchang_rejects_fengmo_stage_envelope");
+Catalog(exact,true,"exact_six_in_admitted_order");
 Catalog(null,false,"null_catalog");
-Catalog(exact.Take(4).ToArray(),false,"missing_row");
+Catalog(exact.Take(5).ToArray(),false,"previous_five_catalog_requires_new_version");
 Catalog([..exact,exact[0]],false,"extra_row");
 Catalog(exact.Reverse().ToArray(),false,"reordered_catalog");
-Catalog([exact[0],exact[0],exact[2],exact[3],exact[4]],false,"duplicate_row");
-Catalog([exact[0],null!,exact[2],exact[3],exact[4]],false,"null_catalog_entry");
-Catalog([exact[0],exact[1],exact[2],exact[3],exact[4] with{ManaCost=2}],false,"wrong_cost_in_catalog");
+Catalog([exact[0],exact[0],exact[2],exact[3],exact[4],exact[5]],false,"duplicate_row");
+Catalog([exact[0],null!,exact[2],exact[3],exact[4],exact[5]],false,"null_catalog_entry");
+Catalog([exact[0],exact[1],exact[2],exact[3],exact[4],exact[5] with{ManaCost=2}],false,"wrong_cost_in_catalog");
 Witness(null,false,false,"null_witness");
 var w=new MobileBladeRootImpactWitness{CastSerial=1,CastInstance=1,DefinitionId=exact[0].DefinitionId,TargetUid=28732,TargetCreationGeneration=1,Ordinal=1,AttackResult=1,Damage=0,HpBefore=144,HpAfter=144,MaximumHp=144};
 Witness(w,true,false,"zero_miss_still_admitted");
@@ -82,7 +85,7 @@ MobileBladeActionDefinition[] demo=
 ];
 Check(MobileBladeActionContract.IsCatalogShapeValid(demo),"demo22_old_two_preserved");
 Check(!MobileBladeActionContract.IsCatalogShapeValid(exact)&&!MobileBladeRootCombatContract.IsCatalogShapeValid(demo),"demo_and_root_not_interchangeable");
-Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog6 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog7 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
 
 // Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
 internal static class OriginalRootContract

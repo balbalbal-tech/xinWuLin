@@ -1,0 +1,110 @@
+{
+  "status": "static source pins; joint test pending",
+  "base_accepted": 126,
+  "originalGS": {
+    "name": "wuchang",
+    "path": "wuchang.lua",
+    "bytes": 1375,
+    "gitOid": "eb97250735abc05ca0b82f857f439321adb97d36",
+    "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+    "source": "script/skill/少林俗家/无常棍法.lua",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "recovery": "base64 UTF-8 display text re-encoded GB18030; exact Git blob OID verified",
+    "executed": false,
+    "repository": "balbalbal-tech/gs"
+  },
+  "baseline": [
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "bytes": 11930,
+      "sha256": "c6bb2122a1d42611a16037d5266e06d66ba2d33c27f2d163253abc5d633dd284"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+      "bytes": 2192,
+      "sha256": "ce5954f7696c6cba868bdbeb17e91a1775fb3bbdb5e9ccc859624dcf72b258dc"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 21057,
+      "sha256": "42dcf787ca7c0bc5dfb167718828df654feb40e77474087bd166f2d4134a374d"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 20849,
+      "sha256": "e6e12ca114e9454216baab06bd3cf2acb394b57bd27e410cad12db69748e3dfe"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "bytes": 7905,
+      "sha256": "b7565c02307f1728d39b33793765803755210545857d867c439af1412cdb1ebe"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "bytes": 2887,
+      "sha256": "72bcc92e726a2c004f43cbee8ce33378dd8c6e1a3e2d85e96167f79b0ed068b5"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "bytes": 2943,
+      "sha256": "661445f824d641d73ea6ace5cbe9d6585f41a03010b48e8bc526ad860fb9825f"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "bytes": 1801,
+      "sha256": "537d4ed3b87d5b88d37ce83121eb0fd0961ae38824cf006b665f946da63efc3d"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "bytes": 2157,
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-wuchang-source-config/FINAL_VALIDATION_RECEIPT.json",
+      "bytes": 12493,
+      "sha256": "2c8e7325666c53b29ce55e99c5bbbe4998f7f6d549c8fd68f245ae7448848057"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-wuchang-root-ledger/STATIC_REUSE_CHECK.json",
+      "bytes": 580,
+      "sha256": "f32475b8cb4ade0fee4b8ffbf24e849a8a7c3466ba5443bdf95f541b6618edf7"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-wuchang-root-ledger/CATALOG6_HASH_PROOF.json",
+      "bytes": 1947,
+      "sha256": "487b457bd4461dc16d00897f9a16d45ee1f17d21dfecbecb7a3c894320dfff78"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-wuchang-source-review/REVIEW_RECEIPT.json",
+      "bytes": 3495,
+      "sha256": "1e9ae96a4f7eb52ae6c2dd538d36564a0b6d6fc1c1d4e56ec94198034d6ff701"
+    },
+    {
+      "path": "/workspace/shared/mobile-wuchang-presentation-review/PLAN.md",
+      "bytes": 5391,
+      "sha256": "2340a65bfad380787dd2b5b4dc8c9eb059a0459f7070cc6a2ce504f0a0f703dc"
+    }
+  ],
+  "versions": {
+    "catalog": 7,
+    "single": 15,
+    "field": 16,
+    "endurance": 17
+  },
+  "sourceOnlyResult": {
+    "actualInputs": 16,
+    "checks": 24,
+    "buildExit": 0,
+    "pureExit": 0
+  },
+  "productionWrites": 4,
+  "rngBodyReusedByteExact": true,
+  "jointSDKRuns": 0
+}

@@ -4,6 +4,7 @@ using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.SkillVisual.Ranmu;
 using Jianxia2.Client.SkillVisual.Fengmo;
+using Jianxia2.Client.SkillVisual.Wuchang;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -22,6 +23,14 @@ internal partial class TumoDemoReceiptPresentation : Node
     private readonly List<AudioStreamPlayer> _sounds = new();
     private Action? _ownerExit;
     private long _lease;
+    private TumoDemoVisualIdentity? _damageIdentity;
+    private long _damageOwner, _castReceipt;
+    private bool _damageConsumed;
+    private AudioStreamPlayer? _damageSound;
+    private ActorView? _damageTarget;
+    private Func<bool>? _damageTargetCurrent;
+    private Action? _damageTargetExit;
+    internal int DamageSoundCount { get; private set; }
     internal bool Active => _sequence.Active;
     internal bool AutomaticAdvance { get; set; } = true;
     internal int ActionCount { get; private set; }
@@ -41,6 +50,8 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
         if (_caster is not null && !ReferenceEquals(_caster, caster)) ClearSounds();
+        ClearDamageSound();
+        _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _damageConsumed = false;
         UnbindCaster(); StopAnimation();
         _caster = caster; _casterParent = caster.GetParent(); _casterId = caster.EntityId;
         _ownerExit = Clear; caster.TreeExiting += _ownerExit;
@@ -62,7 +73,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
-                            11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(),
+                            11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(), 11041 => WuchangPresentationProfile.Load(),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
                         _sources.Add(definition.DisplaySkillId, source);
                     }
@@ -73,16 +84,18 @@ internal partial class TumoDemoReceiptPresentation : Node
                     if (definition.DisplaySkillId == 11036) StartOriginalReady(1000);
                     else if (definition.DisplaySkillId == 11037) StartOriginalReady(RanmuPresentationProfile.ReadyDurationMilliseconds);
                     else if (definition.DisplaySkillId == 11040) StartOriginalReady(FengmoPresentationProfile.ReadyDurationMilliseconds, FengmoPresentationProfile.ReadyScale);
+                    else if (definition.DisplaySkillId == 11041) StartOriginalReady(WuchangPresentationProfile.ReadyDurationMilliseconds, WuchangPresentationProfile.ReadyScale);
                     break;
                 case TumoDemoVisualAction.ChannelSound:
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
                     if (definition.DisplaySkillId != 11037)
                     {
-                        PlaySound(definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
+                        PlaySound(definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
                     }
                     break;
                 case TumoDemoVisualAction.CastWithoutReplay:
+                    _castReceipt = receipt;
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
                     StopAnimation(); break; // Original Hero197 does not write pose or stop a one-shot audio tail.
@@ -98,10 +111,47 @@ internal partial class TumoDemoReceiptPresentation : Node
         }
         return true;
     }
+    // Called only after the Networking actual176 witness and current actor gate.
+    // This is independent of Ready/animation resource success and never issues damage.
+    internal bool ObserveConfirmedDamage(long owner, TumoDemoVisualIdentity current, long receipt,
+        int attackResult, long damage, ActorView target, Func<bool> targetCurrent)
+    {
+        if (!CurrentCaster || !_sequence.Active || _damageConsumed || _castReceipt == 0 || receipt <= _castReceipt ||
+            owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
+            held.Definition?.DisplaySkillId != 11041 || !Equals(held.Definition, current.Definition) ||
+            !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
+            !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
+            !Valid(target) || !targetCurrent() || attackResult is not (1 or 2) || damage < 0 || attackResult == 1 && damage != 0)
+            return false;
+        _damageConsumed = true; // Zero/miss consumes this root's single confirmed impact too.
+        if (attackResult != 2 || damage == 0) return false;
+        try
+        {
+            ClearDamageSound(); _damageTarget = target; _damageTargetCurrent = targetCurrent;
+            _damageTargetExit = ClearDamageSound; target.TreeExiting += _damageTargetExit;
+            _damageSound = PlaySound(WuchangPresentationProfile.DamageSoundPath); DamageSoundCount++;
+            return true;
+        }
+        catch (Exception error)
+        {
+            ClearDamageSound(); GD.PushWarning("wuchang_actual176_sound_unavailable_once:" + error.GetType().Name);
+            return false; // A missing OGG never blocks numbers, hurt, or Death.
+        }
+    }
+    private void ClearDamageSound()
+    {
+        if (_damageTargetExit is { } exit && _damageTarget is not null && GodotObject.IsInstanceValid(_damageTarget))
+            _damageTarget.TreeExiting -= exit;
+        _damageTargetExit = null; _damageTarget = null; _damageTargetCurrent = null;
+        if (_damageSound is { } sound && GodotObject.IsInstanceValid(sound))
+        { sound.Stop(); _sounds.Remove(sound); if (!sound.IsQueuedForDeletion()) sound.QueueFree(); }
+        _damageSound = null;
+    }
     public override void _Process(double delta) { if (AutomaticAdvance) Advance(delta); }
     internal void Advance(double delta)
     {
         _sounds.RemoveAll(n => !GodotObject.IsInstanceValid(n) || n.IsQueuedForDeletion());
+        if (_damageTargetCurrent is { } current && (!Valid(_damageTarget) || !current())) ClearDamageSound();
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }
         if (!double.IsFinite(delta) || delta < 0 || delta > 60) return;
@@ -141,7 +191,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (trail is null || !GodotObject.IsInstanceValid(trail)) return;
         trail.Retire(); if (!trail.IsQueuedForDeletion()) trail.QueueFree();
     }
-    private void PlaySound(string path)
+    private AudioStreamPlayer PlaySound(string path)
     {
         byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), path, default, 1_048_576);
         if (bytes.Length < 4 || bytes[0] != 'O' || bytes[1] != 'g' || bytes[2] != 'g' || bytes[3] != 'S')
@@ -152,6 +202,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         var sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" }; AddChild(sound); _sounds.Add(sound);
         sound.Finished += () => { _sounds.Remove(sound); if (GodotObject.IsInstanceValid(sound) && !sound.IsQueuedForDeletion()) sound.QueueFree(); };
         sound.Play(); // NEW Master mix; original source bytes, no claim of original mixer parity.
+        return sound;
     }
     internal void Retire() => Clear();
     private void StopAnimation()
@@ -174,7 +225,8 @@ internal partial class TumoDemoReceiptPresentation : Node
     }
     private void Clear()
     {
-        _sequence.Retire(_sequence.Owner); UnbindCaster(); StopAnimation(); ClearSounds();
+        _sequence.Retire(_sequence.Owner); _damageIdentity = null; _castReceipt = 0;
+        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds();
         _caster = null; _casterParent = null;
     }
     public override void _ExitTree() => Clear();

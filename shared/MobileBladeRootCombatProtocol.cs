@@ -6,13 +6,14 @@ public static class MobileBladeRootCombatContract
 {
     public const string RuntimeMode="new-mobile-blade-root-combat-25-8-v1";
     public const string PolicyId="new-blade-gs2359-2360-root-combat-v1";
-    public const int ActionCatalogVersion=6;
-    public const string CatalogFreshError="blade_root_catalog6_requires_new_fresh_save";
+    public const int ActionCatalogVersion=7;
+    public const string CatalogFreshError="blade_root_catalog7_requires_new_fresh_save";
     public const string TumoDefinitionId="gs2359-mobile1038-l1-root-combat-v1";
     public const string WubuDefinitionId="gs2360-mobile11027-l1-root-combat-v1";
     public const string ZhanmoDefinitionId="gs24-mobile11036-l1-root-combat-v1";
     public const string RanmuDefinitionId="gs27-mobile11037-l1-root-combat-v1";
     public const string FengmoDefinitionId="gs25-mobile11040-l1-root-combat-v1";
+    public const string WuchangDefinitionId="gs28-mobile11041-l1-root-combat-v1";
     public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";
     public const uint TargetUid=28732;
     public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)=>MobileBladeRootAdmissionShapes.MatchesDefinition(d);
