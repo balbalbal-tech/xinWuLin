@@ -41,6 +41,18 @@ public sealed partial class NewMobileRuntimeRegistry
             return new(this,handle,e,connection,e.Authority.PrepareTumoDemoMana(expectedRootRevision,expectedMp,expectedMaxMp));
         }
     }
+    // Named GS24 level1 cost2. This cannot select a generic debit amount and
+    // does not grant a skill. The admitted Host definition/wholecommit owns use.
+    public MetricManaPreparation PrepareZhanmoMana(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedMp,int expectedMaxMp)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_mana_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareZhanmoMana(expectedRootRevision,expectedMp,expectedMaxMp));
+        }
+    }
     private Entry RequireMetricManaPreparation(MetricManaPreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);
