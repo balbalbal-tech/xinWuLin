@@ -6,7 +6,7 @@ public sealed partial class BusinessServer
     // source heartbeat. A lifecycle notification does not synthesize MP.
     private void PublishMobilePracticeMana(Peer peer,MobileSelection scope,int mp,int maxMp)
     {
-        if(!(MobileCombatFuhuEnabled&&peer.CombatFuhuAccepted)&&!(MobileCombatMedicineEnabled&&peer.CombatMedicineAccepted))return;
+        if(!(MobileCombatFuhuEnabled&&peer.CombatFuhuAccepted)&&!(MobileCombatMedicineEnabled&&peer.CombatMedicineAccepted)&&!(MobileTumoDemoEnabled&&peer.TumoDemoAccepted))return;
         if(!Monitor.IsEntered(_gate)||!ReferenceEquals(peer.MobileWorld,scope)||!scope.Ready||
             scope.Runtime is not{} runtime||scope.PlayerConnection is not{} lease||
             !ReferenceEquals(ValidateMobilePlayerSender(lease),peer))

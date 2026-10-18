@@ -58,6 +58,7 @@ public partial class BusinessMain
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
     private bool _mobileMultiCornerPathEnabled;
+    private bool _mobileTumoDemoEnabled;
     private bool _mobileFemaleProfileEnabled;
     private bool _mobileFemaleEquipmentEnabled;
     private bool _mobileFemaleTwoPlayerEnabled;
@@ -141,6 +142,7 @@ public partial class BusinessMain
             _mobileFemaleEquipmentEnabled=MobileFemaleProfileLaunchOptions.Equipment(args,_mobileFemaleProfileEnabled);
             _mobileFemaleTwoPlayerEnabled=MobileFemaleProfileLaunchOptions.TwoPlayer(args,_mobileFemaleEquipmentEnabled);
             _mobileMultiCornerPathEnabled=MobileMultiCornerPathLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
+            _mobileTumoDemoEnabled=MobileTumoDemoLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
@@ -225,6 +227,7 @@ public partial class BusinessMain
         InitializeMobileLifeSkillJournal();
         InitializeMobileTaskJournal();
         InitializeMobileCombat();
+        InitializeMobileTumoDemoUi();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.Reconnect += RetryMobileReconnect;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -233,7 +236,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin(_mobileFemaleTwoPlayerEnabled ? "NEW 双女侠外观互看 · 两个不同账号/角色；泉州野叟领三武器；仅一位远端，无战斗" : _mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileTumoDemoEnabled ? "NEW 屠魔动作演示 · 新档真戒刀；K查看、1提交；真实内力消耗，无伤害" : _mobileFemaleTwoPlayerEnabled ? "NEW 双女侠外观互看 · 两个不同账号/角色；泉州野叟领三武器；仅一位远端，无战斗" : _mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private readonly MobileSelectionRejectionNotice _mobileSelectionRejectionNotice = new();
@@ -241,7 +244,7 @@ public partial class BusinessMain
     private void MobileRetireConnection(bool preserveReconnect = false)
     {
         _mobileSelectionRejectionNotice.Clear();
-        CancelMobileNpcApproach(); ResetMobileCombat(endShortcutSession: true); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim(); CloseMobileFemaleEquipment();
+        CancelMobileNpcApproach(); ResetMobileTumoDemoUi(); ResetMobileCombat(endShortcutSession: true); ResetMobileHeroLife(); ResetMobileMedicine(); CloseMobileIronSpearClaim(); CloseMobileFemaleEquipment();
         if (!preserveReconnect) _mobileReconnect.Clear();
         CloseMobileTaskJournal();
         var retired = _mobile; _mobile = null;
@@ -348,7 +351,7 @@ public partial class BusinessMain
         if (!_authenticated || _leaving || _logoutPending || _mobile is not { } owner ||
             owner.Phase is not (MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)) return;
         _mobileReconnect.ForgetCharacter();
-        _leaving = true;
+        _leaving = true; ResetMobileTumoDemoUi();
         _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
         if (_mobileLeaveIntent is null) return;
         _ui.ResetMobileEquipment(); ResetMobileHeroLife();
@@ -362,7 +365,7 @@ public partial class BusinessMain
         _mobileReconnect.Clear();
         if (_logoutPending) return;
         if (!_authenticated || _mobile is null) { MobileConnectionLost("已取消登录"); return; }
-        _logoutPending = true;
+        _logoutPending = true; ResetMobileTumoDemoUi();
         _mobileLogoutIntent = MobileSend(Op.Logout, new EmptyRequest()); // retires facade scope first
         if (_mobileLogoutIntent is null) return;
         _ui.ResetMobileEquipment();
@@ -464,6 +467,7 @@ public partial class BusinessMain
                 catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
             }
             ProcessRemoteCombatPreview(owner);
+            ProcessMobileTumoDemoUi();
             if (!MobileHeroActionsBlocked) ProcessMobileCombat();
             else DiscardMobileDeadCombatReceipts(owner, presentCompletion: true);
             ShowMobileHeroLife(owner);
@@ -476,7 +480,7 @@ public partial class BusinessMain
         }
         else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
         {
-            ResetMobileCombat(); ResetMobileHeroLife();
+            ResetMobileTumoDemoUi(); ResetMobileCombat(); ResetMobileHeroLife();
             _ui.ResetMobileEquipment();
         _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
             if (!_leaving && !_logoutPending) MobileRequestList();
@@ -609,6 +613,7 @@ public partial class BusinessMain
     private void MobileUnhandledInput(InputEvent e)
     {
         if (MobileHeroLifeInput(e)) return;
+        if (MobileTumoDemoInput(e)) return;
         if(MobileCombatInput(e))return;
         if(MobileLifeSkillJournalInput(e))return;
         if(MobileTaskJournalInput(e))return;

@@ -13,6 +13,7 @@ internal sealed partial class BusinessStore
     {
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
         Validate(State);
+        if(MobileTumoDemoEnabled&&(appearanceId!=1011||gender!="male"))throw new InvalidDataException("mobile_tumo_creation_identity_required");
         if(MobileFemaleProfileEnabled && (appearanceId!=AdventureInitialPolicy.FemaleAppearanceId||gender!="female"))throw new InvalidDataException("mobile_female_creation_identity_required");
         if(MobileWeaponSupplyEnabled&&State.NextCharacterId>=Jianxia2.Shared.MobileWeaponSupplyCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_weapon_supply_character_domain");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
@@ -30,6 +31,13 @@ internal sealed partial class BusinessStore
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
         if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
+        if(MobileTumoDemoEnabled)
+        {
+            next.MobileTumoCasts!.Add(id,new(){Character=id,Generation=player.CharacterGeneration});
+            MobileTumoEquipmentPolicy.InitializeFresh(next,id,player.CharacterGeneration,now.ToUnixTimeMilliseconds(),MobileWeaponInstancePolicy.NewInputs(now.ToUnixTimeMilliseconds()));
+            State.MobileTumoCasts!.EnsureCapacity(State.MobileTumoCasts.Count+1);
+            State.MobileTumoWeapons!.EnsureCapacity(State.MobileTumoWeapons.Count+1);
+        }
         if(_freshMobileNavigation?.Map is { } freshMap && (MobileFemaleProfileEnabled || freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
         {
             var map=_freshMobileNavigation.Map;var oldMetric=MobileRuntimePolicy.Metric(player.Position);
@@ -67,6 +75,8 @@ internal sealed partial class BusinessStore
         if(next.MobileMetricRecords.TryGetValue(id,out var metric))State.MobileMetricRecords.Add(id,metric);
         if(next.MobileEquipmentPreviews.TryGetValue(id,out var preview))State.MobileEquipmentPreviews.Add(id,preview);
         if(next.MobileFemaleEquipments?.TryGetValue(id,out var femaleEquipment)==true)State.MobileFemaleEquipments!.Add(id,femaleEquipment);
+        if(next.MobileTumoWeapons?.TryGetValue(id,out var tumoWeapon)==true)State.MobileTumoWeapons!.Add(id,tumoWeapon);
+        if(next.MobileTumoCasts?.TryGetValue(id,out var tumoCasts)==true)State.MobileTumoCasts!.Add(id,tumoCasts);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

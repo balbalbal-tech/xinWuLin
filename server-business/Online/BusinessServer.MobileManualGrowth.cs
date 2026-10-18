@@ -69,7 +69,11 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_growth_publication_lifetime");
             _mobilePracticeTargetValidator?.Invoke();
         }
-        try {_store.CommitMobileGrowth(proposal,publish,Validate);}
+        try
+        {
+            if(MobileTumoDemoEnabled)_store.CommitMobileTumoCastProposal(proposal,publish,Validate);
+            else _store.CommitMobileGrowth(proposal,publish,Validate);
+        }
         catch
         {
             if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();

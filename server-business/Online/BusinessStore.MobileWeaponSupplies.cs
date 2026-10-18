@@ -28,6 +28,7 @@ internal static class MobileWeaponSupplyPolicy
     internal static IEnumerable<MobileWeaponWireIdentity> AllIdentifiers(OnlineState state)
     {
         foreach(var item in MobileFemaleEquipmentPolicy.WireIdentities(state))yield return item;
+        foreach(var item in MobileTumoEquipmentPolicy.WireIdentities(state))yield return item;
         foreach(var p in state.MobileEquipmentPreviews.Values)foreach(var i in p.Items)yield return new(i.Guid,i.SerialNumber);
         foreach(var m in state.MobileMetricRecords.Values)
         {

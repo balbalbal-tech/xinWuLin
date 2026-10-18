@@ -68,7 +68,7 @@ public sealed partial class BusinessServer
                     result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
                 }
                 if(result.Accepted&&!result.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
-                if(result.Accepted){ObserveMobilePath47(peer,scope,origin,target,isolatedTimingStart);scope.PathAccepted=true;MarkMobilePracticeMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
+                if(result.Accepted){ObserveMobilePath47(peer,scope,origin,target,isolatedTimingStart);scope.PathAccepted=true;MarkMobilePracticeMovement(peer);MarkMobileTumoMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
@@ -127,7 +127,7 @@ public sealed partial class BusinessServer
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
             if((peer.CombatRetaliationAccepted||peer.CombatHpMedicineAccepted)&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
                 PublishMobileRetaliationHealth(peer,scope,result.Snapshot.Resources.Hp,result.Snapshot.Resources.MaxHp);
-            if((peer.CombatFuhuAccepted||peer.CombatMedicineAccepted)&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))
+            if((peer.CombatFuhuAccepted||peer.CombatMedicineAccepted||peer.TumoDemoAccepted)&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))
                 PublishMobilePracticeMana(peer,scope,result.Snapshot.Resources.Mp,result.Snapshot.Resources.MaxMp);
             // Outbox permissions appear only after the combined canonical/resources/mirrors replacement.
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);

@@ -10,7 +10,7 @@ public sealed partial class BusinessServer
     // Read existing held peer state only. Filtering is identical to the old
     // two-player loop and the single-player BlocksMobileSelectionTakeover gate.
     private string? MobilePlayerAdmissionRejection(Peer incoming,uint character) =>
-        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled,
+        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&!MobileTumoDemoEnabled,
             _peers.Values.Where(peer=>!ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null)
                 .Select(peer=>new MobileSelectionOccupant(peer.Character==character,peer.Account==incoming.Account,
                     BlocksMobileSelectionTakeover(incoming,peer,character))));

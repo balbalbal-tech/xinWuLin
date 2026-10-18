@@ -1,0 +1,111 @@
+using System.Reflection;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using Jianxia2.Shared;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.Client.SkillVisual.Tumo;
+using Wire = Jianxia2.Shared.Packet;
+using Mobile = Jianxia2.MobileWorldProtocol.Packet;
+int checks=0;
+void Check(bool value,string name){if(!value)throw new Exception("FAIL "+name);Console.WriteLine("PASS "+name);checks++;}
+void Field(MobileBootstrapClient c,string name,object? value)=>typeof(MobileBootstrapClient).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(c,value);
+object? Call(MobileBootstrapClient c,string name,params object[] args){try{return typeof(MobileBootstrapClient).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(c,args);}catch(TargetInvocationException e)when(e.InnerException is not null){System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw();throw;}}
+void Reject(Action action,string code,string name){bool caught=false;try{action();}catch(InvalidDataException e){caught=e.Message==code;}Check(caught,name);}
+string[] flags=["--mobile-tumo-demo","true","--mobile-repeated-v1","--mobile-ordinary-creature-v1","--mobile-equipment-crossmap-v1","--mobile-multicorner-path","true"];
+Check(!MobileTumoDemoLaunchOptions.Parse([],true,true),"default_off");
+Check(MobileTumoDemoLaunchOptions.Parse(flags,true,true),"exact_isolated_launch_flags");
+Reject(()=>MobileTumoDemoLaunchOptions.Parse([..flags,"--mobile-combat-practice","true"],true,true),"mobile_tumo_demo_isolated_profile_required","other_gameplay_flag_rejected");
+Reject(()=>MobileTumoDemoLaunchOptions.Parse(["--mobile-tumo-demo-extra","true"],true,true),"mobile_tumo_demo_flag_invalid","lookalike_flag_rejected");
+Check(!Encoding.UTF8.GetString(WireJson.Encode(new AuthRequest())).Contains("TumoDemo",StringComparison.OrdinalIgnoreCase)&&!Encoding.UTF8.GetString(WireJson.Encode(new ResumeRequest())).Contains("TumoDemo",StringComparison.OrdinalIgnoreCase)&&!Encoding.UTF8.GetString(WireJson.Encode(new AuthResult())).Contains("TumoDemo",StringComparison.OrdinalIgnoreCase),"legacy_auth_omits_false");
+long clock=0;
+using var client=new MobileBootstrapClient(requireGodotPresentation:true,monotonicMilliseconds:()=>clock,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableTumoDemo:true);
+Check(!client.EnableCombatPractice&&!client.EnableStarter261&&!client.CanUseTumoDemo,"isolated_without_practice_or_local_cap_authority");
+using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();
+Check(await client.Connection.ConnectAsync("127.0.0.1",((IPEndPoint)listener.LocalEndpoint).Port),"real_loopback_connected");
+using var peer=await accepting;var stream=peer.GetStream();
+async Task<Wire> Read(){using var timeout=new CancellationTokenSource(3000);return await FrameCodec.ReadAsync(stream,timeout.Token)??throw new IOException("closed");}
+var hero=ObjGuid.Create(42,11);var npc=ObjGuid.Create(28732,10);var map=InstGuid.Create(1,8,1);
+var scope=new New_OrdinaryRenderScope(hero,map,2,OrdinaryAdmissionPolicy.CanonicalCreatureV1,crossMapEntries:true,allowCombatNpc:true);
+Mobile Create(){var d=MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true).Single(d=>d.SpawnId==npc.Uid);var body=new CreatureCreateBody{Locatable=new(){InstanceGuidConsumedDiscarded=map,Position=new(d.X,d.Y,d.Z),Direction=new(-1,0,0),ModelId=d.ModelId,LifeTimeMilliseconds=-1},Unit=new(){CharPrototypeId=d.PrototypeId},Creature=new(){SpawnId=npc.Uid,NameOverride=d.Name}};body.Values32[4]=1;body.Values64[3]=body.Values64[4]=144;return MobileWorldCodec.EncodeCreateObject(new(npc,body),hero);}
+scope.Receive(Create());var target=scope.Registry.FindController(npc)!;
+Field(client,"<Phase>k__BackingField",MobileBootstrapPhase.InMap);Field(client,"<EnteredMap>k__BackingField",new PlayerEnterMap(hero,map,default,new(0,0,1)));
+Field(client,"<RepeatedPath>k__BackingField",new MobileRepeatedPathState(hero,default,new(0,0,1)));Field(client,"<OrdinaryScope>k__BackingField",scope);
+Field(client,"<Presentation>k__BackingField",new MobileBootstrapSnapshot(null,true,new MobileHeroPresentation(hero,map,default,1011,"fixture",1,100,100,0,false){Mp=20,MaxMp=20},new Dictionary<ObjGuid,MobileNpcPresentation>()));
+var ownerType=typeof(MobileBootstrapClient).GetNestedType("SelectedWorldOwner",BindingFlags.NonPublic)!;Field(client,"_worldOwner",Activator.CreateInstance(ownerType,client.InstanceId,0L,0L,hero));
+Field(client,"_combatHasSpeed",true);Field(client,"_tumoDemoAccepted",true);
+var weaponId=MobileTumoWeaponCatalog.WireGuid(42);
+ItemInSlot Blade(uint slot)=>new(){Slot=slot,Item=new(){Guid=weaponId,SerialNumber=weaponId,TypeId=1001,Count=1,Creator=42,Owner=42}};
+var body=new HeroCreateBody();body.Hero.Inventory.BagCapacity=64;body.Hero.Inventory.Equipment.Add(Blade(10));body.Player.VisibleEquipment.Add(Blade(10));
+var equipment=new MobileEquipmentState(hero,body,tumoDemo:true);Field(client,"<EquipmentState>k__BackingField",equipment);
+Check(equipment.TumoDomain&&equipment.Items.Count==1&&equipment.HasEquippedWeapon==true,"real_single_blade_inventory_stays_occupied");
+Reject(()=>new MobileEquipmentState(hero,body),"equipment_initial_count","legacy_domain_still_requires_original_six");
+var invalid=new HeroCreateBody();invalid.Hero.Inventory.BagCapacity=64;invalid.Hero.Inventory.Bag.Add(Blade(0));
+// A matching display type never grants a different GUID/source domain.
+invalid.Hero.Inventory.Bag[0].Item.Guid=17;
+Reject(()=>new MobileEquipmentState(hero,invalid,tumoDemo:true),"tumo_equipment_item_domain","single_blade_wrong_identity_rejected");
+Check(client.CanUseTumoDemo&&client.TumoDemoState is null&&!client.IsTumoDemoTarget(target),"scope_cap_allows_initial_query_before_state");
+var state=new MobileTumoDemoState{PolicyId=MobileTumoDemoContract.PolicyId,Enabled=true,Saved=true,CharacterId=42,Generation=1,MovementSession="tumo-fixture",MapId=8,StateSequence=1,PlayerRevision=10,Revision=0,ServerTimeMs=100,SourceSkillId=2359,DisplaySkillId=1038,Level=1,ManaCost=1,NextCastSequence=1,TargetUid=28732,TargetKnown=true,TargetCreationGeneration=1,Available=true,Status="ready",Weapon=new(){Known=true,Approved=true,WireGuid=weaponId,Serial=weaponId,Type=1001,SourceInstanceId=1,SourceGeneration=1,BagSlot=-1,InventoryRevision=1}};
+void State(MobileTumoDemoState s)=>Call(client,"ReceiveTumoDemoState",new Wire(MobileTumoDemoOp.State,WireJson.Encode(s)));
+void Fresh(){state=state with{StateSequence=state.StateSequence+1};State(state);}
+void World(Mobile p)=>Call(client,"HandleWorld",p);
+// Actual MP85 must reach the same admitted Hero overlay used by real gameplay.
+body.Values64[3]=body.Values64[4]=100;body.Values64[5]=body.Values64[6]=20;
+var heroCreation=client.Presentation.Hero!;
+var attributes=new MobileAttributeState(new(client.InstanceId,client.ConnectionGeneration,client.ScopeEpoch,hero,heroCreation),ObjectPropertyType.Hero,body.Values64,body.Values32);
+Field(client,"<HeroAttributes>k__BackingField",attributes);
+((Dictionary<ObjGuid,CreateObjectMessage>)typeof(MobileBootstrapClient).GetField("_objects",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(client)!).Add(hero,new(hero,body));
+Mobile Mana(ObjGuid who,params AttributeValue[] values)=>AttributeCodec.Encode(AttributeCodec.CreateMasked(85,who,ObjectPropertyType.Hero,values));
+Field(client,"_tumoDemoAccepted",false);
+Reject(()=>World(Mana(hero,new(5,19),new(6,20))),"hero_attribute_mask","unaccepted_Tumo_cannot_receive_MP85");
+Field(client,"_tumoDemoAccepted",true);
+World(Mana(hero,new(5,19),new(6,20)));
+Check(ReferenceEquals(client.Presentation.Hero,heroCreation)&&client.Presentation.CurrentMp==19&&client.Presentation.CurrentMaxMp==20&&client.Presentation.CurrentHp==100&&client.TumoDemoEvents.Count==0,"actual_Tumo_MP85_updates_only_current_Hero_resources");
+Reject(()=>World(Mana(hero,new(5,18),new(7,1))),"hero_attribute_mask","Tumo_MP85_cannot_expand_other_attribute_bits");
+Reject(()=>World(Mana(hero,new(5,21),new(6,20))),"hero_attribute_mana_pair","Tumo_MP85_preserves_original_pair_bounds");
+Reject(()=>World(Mana(ObjGuid.Create(43,11),new AttributeValue(5,19))),"mobile_remote_attributes_scope","Tumo_MP85_cannot_bind_unknown_Hero");
+Field(client,"<HeroAttributes>k__BackingField",new MobileAttributeState(new(client.InstanceId,client.ConnectionGeneration,client.ScopeEpoch,hero,new object()),ObjectPropertyType.Hero,body.Values64,body.Values32));
+Reject(()=>World(Mana(hero,new AttributeValue(5,19))),"mobile_hero_attributes_creation","Tumo_MP85_requires_current_creation");
+Field(client,"<HeroAttributes>k__BackingField",attributes);
+World(Mana(hero,new AttributeValue(5,20)));
+Check(client.Presentation.CurrentMp==20&&attributes.AppliedMessages==2,"rejected_MP85_never_partially_commits");
+State(state);Check(client.IsTumoDemoTarget(target)&&client.CanCastTumoDemo(target),"actual_known_target_and_server_qualification_ready");
+var noWeapon=state with{StateSequence=2,Status="weapon_required",Available=false,Weapon=state.Weapon! with{Approved=false,BagSlot=0}};State(noWeapon);
+Check(client.IsTumoDemoTarget(target)&&!client.CanCastTumoDemo(target),"target_selection_independent_of_weapon_qualification");state=state with{StateSequence=3};State(state);
+async Task<MobileSpellCastRequest> Cast(){Check(client.TryCastTumoDemo(target),"actual187_requested_once");var p=await Read();Check(p.Opcode==187,"original187_wire_opcode");return MobileWorldCodec.DecodeSpellCastRequest(new(p.Opcode,p.Payload));}
+void Stage(ushort op,MobileSpellCastRequest c,ulong instance,uint duration)=>World(MobileWorldCodec.EncodeSpellStage(op,new(hero,default,c.Direction,instance,1038,1,npc,c.TargetPosition,c.SpellSerial,0,duration,0,1)));
+void Accept(MobileSpellCastRequest c,ulong instance){World(MobileWorldCodec.EncodeSpellCastResponse(new(c.SpellSerial,instance,0)));Stage(193,c,instance,0);Stage(194,c,instance,666);}
+MobileSpellStop Stop(MobileSpellCastRequest c,ulong instance,bool cancel=false)=>new(hero,new(11,0,22),new(-1,0,0),instance,1038,1,npc,c.TargetPosition,c.SpellSerial,0,cancel,0);
+var first=await Cast();Check(first.SpellId==1038&&MobileTargetCastDirection.IsLegal(first.Direction)&&client.TumoDemoEvents.Count==0,"187_source_identity_direction_without_predicted_visual");
+Fresh();Check(client.TumoDemoPending&&!client.TryCastTumoDemo(target),"empty_state_does_not_clear_await188");
+clock=5001;Check(client.TumoDemoError=="tumo_demo_waiting_for_completion"&&client.TumoDemoPending,"wait_notice_never_grants_timeout_cast");
+Accept(first,77);Fresh();Check(client.TumoDemoEvents.Select(e=>e.Kind).SequenceEqual(new[]{MobileTumoDemoEventKind.Chant,MobileTumoDemoEventKind.Channel})&&client.TumoDemoPending,"actual193194_only_and_empty_state_cannot_stop");
+Stage(195,first,77,266);var beforeHero=client.Presentation.Hero;var beforeMotion=client.RepeatedPath!.Motion;
+World(MobileWorldCodec.EncodeSpellStop(Stop(first,77)));Check(client.TumoDemoEvents[^1].Kind==MobileTumoDemoEventKind.Stop&&client.TumoDemoPending&&!client.CanCastTumoDemo(target),"actual197_waits_for_fresh2961");
+Check(ReferenceEquals(beforeHero,client.Presentation.Hero)&&beforeMotion==client.RepeatedPath.Motion&&client.Presentation.CurrentMp==20,"client_receipts_do_not_write_Hero_pose_MP_or_damage");
+State(state);Check(client.TumoDemoPending,"equal_state_sequence_cannot_release_after197");Fresh();Check(!client.TumoDemoPending&&client.CanCastTumoDemo(target),"higher_state_sequence_releases_without_PlayerRevision_invention");
+var second=await Cast();int count=client.TumoDemoEvents.Count;World(MobileWorldCodec.EncodeSpellStop(Stop(first,77)));Check(client.TumoDemoPending&&client.TumoDemoEvents.Count==count,"late_old197_cannot_clear_new_pre188");
+World(MobileWorldCodec.EncodeSpellCastResponse(new(second.SpellSerial,0,1)));Check(client.TumoDemoPending&&client.TumoDemoError=="tumo_demo_request_rejected","exact188_error_releases_root_but_waits_state");Fresh();
+var third=await Cast();Accept(third,79);
+Reject(()=>World(MobileWorldCodec.EncodeSpellStop(Stop(third,80,true))),"mobile_tumo_demo_root_owner","wrong_instance_stop_rejected");
+var captured=target.CreationIdentity;scope.Receive(MobileWorldCodec.EncodeRemoveObject(npc));scope.Receive(Create());var replacement=scope.Registry.FindController(npc)!;
+World(MobileWorldCodec.EncodeSpellStop(Stop(third,79,true)));Check(ReferenceEquals(client.TumoDemoEvents[^1].Target,target)&&ReferenceEquals(client.TumoDemoEvents[^1].TargetCreation,captured)&&!ReferenceEquals(captured,replacement.CreationIdentity),"cancel_retires_held_target_not_recreated_entry");
+target=replacement;Fresh();
+Check(client.RequestTumoDemoState()&&!client.RequestTumoDemoState(),"one_explicit_readonly_query_at_a_time");var query=await Read();var requested=WireJson.Decode<EmptyRequest>(query.Payload);
+Call(client,"HandleControl",new Wire(Op.Result,WireJson.Encode(new ActionResult{RequestOpcode=MobileTumoDemoOp.StateRequest,RequestId=requested.RequestId,Success=false,Error="session_expired_or_revoked"})),null!);
+Check(!client.TumoDemoPending&&client.TumoDemoError=="session_expired_or_revoked","correlated_failure_clears_only_state_query");Fresh();
+var fourth=await Cast();var leaving=Call(client,"CaptureTumoLeavingPrefix");Call(client,"RetireScope");Field(client,"<Phase>k__BackingField",MobileBootstrapPhase.Leaving);Field(client,"_tumoRetiredPrefix",leaving);
+bool Drain(Mobile p)=>(bool)Call(client,"TryDrainRetiredTumoPacket",new Wire(p.Opcode,p.Payload))!;
+Check(Drain(MobileWorldCodec.EncodeSpellCastResponse(new(fourth.SpellSerial,80,0))),"retired_same_connection_actual188_prefix_decodes_without_rebind");
+Check(Drain(MobileWorldCodec.EncodeSpellStage(193,new(hero,default,new(0,0,1),80,1038,1,npc,default,fourth.SpellSerial,0,0,0,1)))&&client.TumoDemoEvents.Count==0,"retired_actual193_is_discarded_not_visualized");
+Field(client,"<ConnectionGeneration>k__BackingField",client.ConnectionGeneration+1);Check(!Drain(MobileWorldCodec.EncodeSpellStop(Stop(fourth,80,true))),"new_connection_cannot_consume_old_retired_prefix");
+var sequence=new TumoDemoReceiptSequence();var proof=new TumoDemoVisualIdentity(new(),new(),new(),1,77);
+Check(sequence.BindAccepted188(1,proof)&&sequence.Observe(1,proof,1,193,1038,1)==TumoDemoVisualAction.Chant,"pure_actual193_action");
+Check(sequence.Observe(1,proof,2,194,1038,1,666)==TumoDemoVisualAction.ChannelSound&&sequence.Observe(1,proof,2,194,1038,1,666)==TumoDemoVisualAction.None,"actual194_one_sound_duplicate_inert");
+Check(sequence.Observe(1,proof,3,195,1038,1,266)==TumoDemoVisualAction.CastWithoutReplay&&sequence.Observe(1,proof,4,176,1038,1)==TumoDemoVisualAction.None,"emptyGo_no_replay_and_no176_support");
+Check(sequence.Observe(1,proof with{TargetCreation=new()},5,197,1038,1)==TumoDemoVisualAction.None&&sequence.Active,"wrong_creation_cannot_stop_sequence");
+Check(sequence.Observe(1,proof,6,197,1038,1)==TumoDemoVisualAction.Stop&&!sequence.Active,"exact197_retires_sequence");
+Console.WriteLine($"FINALPASS {checks} production consumer checks; synthetic inbound and actual loopback187; no Host or GUI claim");

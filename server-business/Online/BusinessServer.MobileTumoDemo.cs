@@ -1,0 +1,280 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared;
+using LegacyPacket=Jianxia2.Shared.Packet;
+namespace Jianxia2.BusinessHost;
+
+public sealed partial class BusinessServer
+{
+    private int _mobileTumoManaCost;
+    private sealed class TumoSession(MobileSelection scope)
+    {
+        internal readonly MobileSelection Scope=scope;
+        internal readonly string Token=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+        internal long StateSequence,MovementSerial;
+        internal string LastAvailability="";
+        internal TumoCast? Cast;
+    }
+    private sealed class TumoCast(MobilePlayerSenderLease lease,MobileOrdinaryMapEntry target,StoredMobileTumoCast receipt,
+        MobileSpellStage stage,long timestamp,long movementSerial)
+    {
+        internal readonly MobilePlayerSenderLease Lease=lease;
+        internal readonly MobileOrdinaryMapEntry Target=target;
+        internal readonly object TargetCreation=target.CreationIdentity;
+        internal readonly StoredMobileTumoCast Receipt=receipt;
+        internal readonly MobileSpellStage Stage=stage;
+        internal readonly long Timestamp=timestamp,MovementSerial=movementSerial;
+        internal bool CastSent;
+    }
+    private readonly Dictionary<long,TumoSession> _mobileTumoSessions=[];
+    private static void ValidateMobileTumoOptions(MobileBootstrapOptions o)
+    {
+        if(!o.EnableTumoDemo)return;
+        if(o.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||o.MobileMapId!=25||
+            !o.EnableBoundedPortalLifetimeTransfer||!o.EnableMultiCornerPath||o.EnableOwnerHpAdmission||o.NpcStopAfterSteps is not null||o.NpcFaceOwnerAfterStop)
+            throw new ArgumentException("mobile_tumo_demo_fresh_bounded_equipment25_8_required");
+        // Startup-only exact option exclusion. No old gameplay is enabled by
+        // this independent action-demo capability.
+        foreach(var p in typeof(MobileBootstrapOptions).GetProperties())
+            if(p.PropertyType==typeof(bool)&&p.Name.StartsWith("Enable",StringComparison.Ordinal)&&
+                p.Name is not(nameof(MobileBootstrapOptions.EnableTumoDemo) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer))&&
+                p.GetValue(o) is true)throw new ArgumentException("mobile_tumo_demo_other_capability:"+p.Name);
+    }
+    private void InitializeMobileTumoDemo()
+    {
+        if(!MobileTumoDemoEnabled)return;
+        var root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        var source=TumoSourceConfig.Read(2359,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,"tumo","2359.lua")));
+        _mobileTumoManaCost=source.ManaPointCost??throw new InvalidDataException("mobile_tumo_source_mana_unknown");
+        if(_mobileTumoManaCost!=MobileTumoDemoContract.ManaCost)throw new InvalidDataException("mobile_tumo_source_mana_domain");
+    }
+    private TumoSession TumoSessionFor(Peer peer)
+    {
+        var scope=peer.MobileWorld??throw new InvalidOperationException("mobile_tumo_scope_missing");
+        if(!_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope))
+            _mobileTumoSessions[peer.Id]=session=new(scope);
+        return session;
+    }
+    private bool TumoOwner(Peer peer,out MobileSelection scope,bool speed=false)
+    {
+        scope=peer.MobileWorld!;
+        return MobileTumoDemoEnabled&&peer.TumoDemoAccepted&&_mobileTumoManaCost==1&&MobileAuthority(peer)&&
+            scope is{Ready:true,Runtime:{} runtime,PlayerConnection:{} lease}&&(!speed||scope.SpeedReady)&&
+            scope.Registry.IsLive(runtime)&&TryValidateMobilePlayerSender(lease,out var current)&&ReferenceEquals(current,peer)&&
+            MobileTumoDemoPolicy.Eligible(_store.State,scope.Character);
+    }
+    private MobileOrdinaryMapEntry? KnownTumoTarget(MobileSelection scope)
+    {
+        if(scope.Map.MobileMapId!=8||_mobileOrdinaryMaps?.Find(8,28732) is not{} entry||
+            entry.Instance!=scope.Instance||!ReferenceEquals(entry.PlayerRegistry,scope.Registry)||
+            !scope.OrdinaryEntries.Contains(entry)||!scope.Knows(28732,entry.CreationIdentity))return null;
+        var actual=entry.Creature.Capture();var root=entry.Creature.InspectRuntime();
+        return actual.Live&&!actual.IsDead&&actual.ResourceState.Hp>0&&actual.Guid==ObjGuid.Create(28732,10)&&
+            ReferenceEquals(actual.CreationIdentity,entry.CreationIdentity)&&root.Live&&!root.IsDead&&root.PoolResolvesSame?entry:null;
+    }
+    private bool TumoIdle(MobileSelection scope)
+    {
+        var actual=scope.Registry.CaptureMetric(scope.Runtime!);
+        return actual.Resources.Hp>0&&!actual.State.Moving&&scope.Registry.IsMetricSpatialTransferReady(scope.Runtime!);
+    }
+    private string TumoStatus(Peer peer,MobileSelection scope,MobileTumoWeaponState weapon,MobileOrdinaryMapEntry? target)
+    {
+        if(!AllBusinessSaved)return "save_pending";
+        if(!scope.SpeedReady)return "loading";
+        if(_store.State.MobileTumoCasts![scope.Character] is{} ledger&&(ledger.Casts.Count>=MobileTumoDemoPolicy.MaximumCasts||ledger.Casts.LastOrDefault() is{Status:"pending"}))return "busy";
+        if(scope.Map.MobileMapId!=8)return "wrong_map";
+        if(!weapon.Known||!weapon.Approved)return "weapon_required";
+        if(target is null)return "target_unavailable";
+        if(!TumoIdle(scope))return "moving";
+        if(scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp<_mobileTumoManaCost)return "mana_insufficient";
+        return "ready";
+    }
+    private void PublishMobileTumoState(Peer peer,string requestId="",string code="")
+    {
+        if(!TumoOwner(peer,out var scope))
+        {if(requestId.Length!=0)Result(peer,MobileTumoDemoOp.StateRequest,requestId,false,"mobile_tumo_scope_unavailable");return;}
+        var session=TumoSessionFor(peer);var id=scope.Character;var player=_store.State.AdventurePlayers[id];
+        var actor=_store.State.Gameplay.Actors[id];var ledger=_store.State.MobileTumoCasts![id];
+        var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);var target=KnownTumoTarget(scope);
+        string status=TumoStatus(peer,scope,weapon,target);var pending=ledger.Casts.LastOrDefault() is{Status:"pending"} held?held:null;
+        var view=new MobileTumoDemoState{RequestId=requestId,PolicyId=MobileTumoDemoContract.PolicyId,Enabled=true,Saved=AllBusinessSaved,
+            CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,PositionRevision=actor.Revision,PlayerRevision=player.Revision,
+            Revision=ledger.Revision,StateSequence=checked(++session.StateSequence),ServerTimeMs=Now,MapId=checked((int)scope.Map.MobileMapId),
+            SourceSkillId=2359,DisplaySkillId=1038,Level=1,ManaCost=_mobileTumoManaCost,Weapon=weapon,
+            TargetUid=28732,TargetKnown=target is not null,TargetCreationGeneration=target is null?0:PracticeCreation(target.CreationIdentity),
+            Available=status=="ready",Status=status,Code=code,NextCastSequence=ledger.NextSequence,
+            PendingCastSerial=pending?.Serial??0,PendingCastInstance=pending is null?0:((ulong)id<<32)|checked((uint)pending.Sequence)};
+        session.LastAvailability=TumoAvailability(status,weapon,target);
+        Send(peer,MobileTumoDemoOp.State,view);
+    }
+    private string TumoAvailability(string status,MobileTumoWeaponState weapon,MobileOrdinaryMapEntry? target)=>
+        status+":"+weapon.InventoryRevision+":"+(target is null?0:PracticeCreation(target.CreationIdentity));
+    private T CommitTumo<T>(Peer peer,Func<OnlineState,T> stage,Action? validate=null)
+    {
+        if(!AllBusinessSaved||!TumoOwner(peer,out var scope)||_mobileGrowthLease is not null)
+            throw new InvalidOperationException("mobile_tumo_transaction_owner");
+        var id=scope.Character;var player=_store.State.AdventurePlayers[id];var actor=_store.State.Gameplay.Actors[id];
+        var next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(_store.State,BusinessStore.Json),BusinessStore.Json)!;
+        var result=stage(next);BusinessStore.Validate(next);validate?.Invoke();
+        _mobileGrowthLease=scope.PlayerConnection;_mobilePracticeTargetValidator=validate;
+        try
+        {
+            CommitMobileManualGrowth(next,()=>
+            {
+                player.Revision=next.AdventurePlayers[id].Revision;actor.Revision=next.Gameplay.Actors[id].Revision;
+                _store.State.MobileMetricRecords[id]=next.MobileMetricRecords[id];
+                _store.State.MobileTumoCasts=next.MobileTumoCasts;
+            });
+        }
+        finally{_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}
+        return result;
+    }
+    private bool HandleMobileTumoCast(Peer peer,LegacyPacket packet)
+    {
+        MobileSpellCastRequest? request=null;var requestedScope=peer.MobileWorld;long requestedEpoch=peer.WholeSelectionEpoch;bool committed=false;
+        try
+        {
+            request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
+            if(!TumoOwner(peer,out var scope,true))throw new InvalidOperationException("mobile_tumo_owner_unavailable");
+            var session=TumoSessionFor(peer);var id=scope.Character;
+            string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(session.Token+":"+request.SpellSerial)));
+            string requestHash=Convert.ToHexString(SHA256.HashData(packet.Payload));
+            if(_store.State.MobileTumoCasts![id].Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
+            {
+                committed=true;
+                if(prior.RequestHash!=requestHash)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");
+                PublishMobileTumoState(peer);return true; // Never replay a committed stage or charge.
+            }
+            if(request.SpellId!=1038||request.SpellSerial==0||request.Target!=ObjGuid.Create(28732,10))
+                throw new InvalidOperationException("mobile_tumo_skill_or_target");
+            var target=KnownTumoTarget(scope)??throw new InvalidOperationException("mobile_tumo_target_unavailable");
+            var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);
+            if(TumoStatus(peer,scope,weapon,target)!="ready")throw new InvalidOperationException("mobile_tumo_not_ready");
+            var metric=scope.Registry.CaptureMetric(scope.Runtime!);var npc=target.Creature.Capture();
+            var position=MetricWire(metric.State.Position);
+            if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(position,request.Position,1)||
+                !PracticeNear(npc.Position,request.TargetPosition,0.25)||!PracticeNear(position,npc.Position,1.2)||
+                !MobileTargetCastDirection.IsLegal(request.Direction))throw new InvalidOperationException("mobile_tumo_position_or_range");
+            var mana=scope.Registry.PrepareTumoDemoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp);
+            var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
+            var weaponOwner=_store.State.MobileTumoWeapons![id];
+            void Validate()
+            {
+                scope.Registry.ValidateMetricMana(mana);target.Creature.ValidateCombatHealth(proof);
+                if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(_store.State.MobileTumoWeapons![id],weaponOwner)||
+                    !scope.Knows(28732,target.CreationIdentity)||!ReferenceEquals(target.CreationIdentity,proof.CreationIdentity))
+                    throw new InvalidOperationException("mobile_tumo_cast_authority_changed");
+            }
+            var receipt=CommitTumo(peer,next=>MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
+                operation,requestHash,request.SpellSerial,Now,mana.MpBefore,mana.MaxMp,PracticeCreation(target.CreationIdentity)),Validate);
+            committed=true;
+            try{scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}
+            catch{EnterMobileGlobalRecovery();throw;}
+            ulong instance=((ulong)id<<32)|checked((uint)receipt.Sequence);
+            var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,1038,1,request.Target,npc.Position,request.SpellSerial,0,0,0,1);
+            session.Cast=new(scope.PlayerConnection!,target,receipt,stage,_time.GetTimestamp(),session.MovementSerial);
+            SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=666}));
+            PublishMobileTumoState(peer);
+        }
+        catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
+        catch(Exception error)when(error is InvalidOperationException or InvalidDataException or OverflowException or NotSupportedException)
+        {
+            if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired)EnterMobileGlobalRecovery();
+            else if(!peer.IsClosing&&TumoOwner(peer,out var scope)&&ReferenceEquals(scope,requestedScope)&&requestedEpoch==peer.WholeSelectionEpoch)
+            {
+                if(!committed&&request is{SpellSerial:>0})SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,0,1)));
+                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("屠魔演示未执行："+error.Message));
+                PublishMobileTumoState(peer,code:error.Message);
+                // One rejection snapshot preserves its real reason. A following
+                // current-state publication clears the transient error without
+                // clearing any client held root or replaying188.
+                TumoSessionFor(peer).LastAvailability="";
+            }
+        }
+        return true;
+    }
+    private void MarkMobileTumoMovement(Peer peer)
+    {if(peer.TumoDemoAccepted&&_mobileTumoSessions.TryGetValue(peer.Id,out var s))s.MovementSerial=checked(s.MovementSerial+1);}
+    private void RetireMobileTumoDemo(Peer peer)=>_mobileTumoSessions.Remove(peer.Id);
+    private void TickMobileTumoDemo()
+    {
+        if(!MobileTumoDemoEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        foreach(var peer in _peers.Values.ToArray())
+        {
+            if(!TumoOwner(peer,out var scope))continue;
+            try
+            {
+                var session=TumoSessionFor(peer);var root=_store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault();
+                if(root is{Status:"pending"})
+                {
+                    if(session.Cast is not{} cast)
+                        CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),true,"interrupted_scope_or_cold_load"));
+                    else
+                    {
+                        bool cancelled=!ReferenceEquals(cast.Lease,scope.PlayerConnection)||session.MovementSerial!=cast.MovementSerial||!TumoIdle(scope)||
+                            KnownTumoTarget(scope) is not{} target||!ReferenceEquals(target,cast.Target)||!ReferenceEquals(target.CreationIdentity,cast.TargetCreation);
+                        double elapsed=_time.GetElapsedTime(cast.Timestamp,_time.GetTimestamp()).TotalMilliseconds;
+                        if(!double.IsFinite(elapsed)||elapsed<0)throw new InvalidOperationException("mobile_tumo_monotonic_time");
+                        if(!cancelled&&!cast.CastSent&&elapsed>=666)
+                        {cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=266}));}
+                        if(cancelled||elapsed>=1000)
+                        {
+                            CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),cancelled,cancelled?"accepted_movement_or_target_retired":"demo_action_complete"));
+                            session.Cast=null; // Consume before enqueue; writer failure never retries a terminal.
+                            var actual=scope.Registry.CaptureMetric(scope.Runtime!);
+                            SendMobile(peer,MobileWorldCodec.EncodeSpellStop(new(cast.Stage.Caster,MetricWire(actual.State.Position),cast.Stage.Direction,
+                                cast.Stage.InstanceId,1038,1,cast.Stage.Target,cast.Stage.TargetPosition,cast.Stage.SpellSerial,0,cancelled,0)));
+                            PublishMobileTumoState(peer);continue;
+                        }
+                    }
+                }
+                var weapon=MobileTumoEquipmentPolicy.View(_store.State,scope.Character);var targetNow=KnownTumoTarget(scope);
+                string key=TumoAvailability(TumoStatus(peer,scope,weapon,targetNow),weapon,targetNow);
+                if(key!=session.LastAvailability)PublishMobileTumoState(peer);
+            }
+            catch(Exception error)when(error is InvalidOperationException or InvalidDataException or OverflowException)
+            {if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired)EnterMobileGlobalRecovery();else peer.Close(MobileCloseReason.InternalException);}
+        }
+    }
+    private bool HandleMobileTumoEquipment(Peer peer,LegacyPacket packet)
+    {
+        try
+        {
+            var reader=new PacketReader(packet.Payload);uint source=reader.U32(),target=reader.U32();reader.EnsureEnd();
+            if(!TumoOwner(peer,out var scope,true)||!TumoIdle(scope)||!AllBusinessSaved||
+                _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is{Status:"pending"})
+                throw new InvalidOperationException("mobile_tumo_equipment_busy");
+            var lease=scope.PlayerConnection;var runtime=scope.Runtime;bool equip=packet.Opcode==98;
+            void Validate()
+            {
+                if(peer.IsClosing||!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,lease)||
+                    !ReferenceEquals(scope.Runtime,runtime)||!scope.Registry.IsLive(runtime!)||lease!.Retired||
+                    !scope.Registry.IsPlayerConnectionCurrent(runtime!,lease,lease.Link))throw new InvalidOperationException("mobile_tumo_equipment_owner_retired");
+            }
+            var swap=_store.CommitMobileTumoEquipment(scope.Character,checked((int)lease!.CharacterGeneration),
+                next=>MobileTumoEquipmentPolicy.StageSwap(next,scope.Character,source,target,equip),Validate);
+            var writer=new PacketWriter();writer.I32(equip?1:0);writer.U32(equip?swap.Bag:swap.Equipment);writer.I32(equip?0:1);writer.U32(equip?swap.Equipment:swap.Bag);
+            SendMobile(peer,new(106,writer.ToArray()));SendMobile(peer,new(equip?(ushort)99:(ushort)101,[]));
+            SendMobile(peer,MobileWorldCodec.EncodeEquipmentReload(new(scope.Hero,MobileTumoEquipmentPolicy.Equipped(_store.State,scope.Character))));
+            PublishMobileTumoState(peer);
+        }
+        catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
+        catch(Exception error)when(error is InvalidOperationException or InvalidDataException or OverflowException or IOException)
+        {
+            if(_store.WholeTransitionUnpublished||_store.WholeTransitionReplacementAttempted||error is IOException)EnterMobileGlobalRecovery();
+            else
+            {
+                // Original98/100 has no failure correlation field. Closing a
+                // malformed/busy exchange preserves the existing fail-closed gate.
+                peer.Close(MobileCloseReason.ProtocolInvalid);
+            }
+        }
+        return true;
+    }
+}

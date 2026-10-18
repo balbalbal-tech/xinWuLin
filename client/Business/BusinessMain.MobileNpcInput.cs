@@ -30,6 +30,7 @@ public partial class BusinessMain
 
     private void ObserveMobileNpcInput(InputEvent e)
     {
+        ObserveMobileTumoDemoInput(e);
         ObserveMobileCombatInput(e);
         ObserveMobileRemotePlayerInput(e);
         if (!MobileNpcInputReady || e is InputEventKey { Pressed: true, Keycode: Key.Escape })
@@ -79,6 +80,7 @@ public partial class BusinessMain
         ProcessMobileCombatTargetSelection();
         ProcessMobileRemotePlayerSelection();
         SyncMobileNpcVisualSelection();
+        ProcessMobileTumoDemoTarget();
         var selected = _mobileNpcReleased; _mobileNpcReleased = null;
         if (selected is null) return;
         if (!MobileNpcSelectionCurrent(selected) || SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileNpcReleasePosition) ||

@@ -1,0 +1,214 @@
+{
+  "base_tree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-skill-slider",
+  "source_files": [
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "bytes": 671894
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ad31bf183ae2eccbe04b1010603733fa6322c78efe603a4abcc4003155c6b63d",
+      "bytes": 12498
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileWeaponInstance.cs",
+      "sha256": "a7c9e0353760ccb7e23eedb8f5fd4427b06485cccd6deb456a845bf2a812cf48",
+      "bytes": 8451
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "sha256": "bee82707e07916cbde20be63bc81fc8abce9f8303042f831b984693593d86660",
+      "bytes": 13079
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "bytes": 5784
+    }
+  ],
+  "weapon_table_line_one_based": 98,
+  "source_identity": {
+    "genre": 0,
+    "detail": 3,
+    "particular": 53
+  },
+  "original_columns": [
+    {
+      "column": 0,
+      "name": "武器名字",
+      "value": "戒刀"
+    },
+    {
+      "column": 1,
+      "name": "大类型",
+      "value": "0"
+    },
+    {
+      "column": 2,
+      "name": "副类型",
+      "value": "3"
+    },
+    {
+      "column": 3,
+      "name": "详细类别",
+      "value": "53"
+    },
+    {
+      "column": 4,
+      "name": "重量",
+      "value": "30"
+    },
+    {
+      "column": 5,
+      "name": "",
+      "value": ""
+    },
+    {
+      "column": 6,
+      "name": "五行",
+      "value": "0"
+    },
+    {
+      "column": 7,
+      "name": "耐久",
+      "value": "70"
+    },
+    {
+      "column": 8,
+      "name": "拿在手上的类型",
+      "value": "0"
+    },
+    {
+      "column": 9,
+      "name": "外功伤害",
+      "value": "20;40"
+    },
+    {
+      "column": 10,
+      "name": "内功伤害",
+      "value": ""
+    },
+    {
+      "column": 11,
+      "name": "锋利度",
+      "value": "1"
+    },
+    {
+      "column": 12,
+      "name": "挥舞速度",
+      "value": "100"
+    },
+    {
+      "column": 13,
+      "name": "套装编号",
+      "value": ""
+    },
+    {
+      "column": 14,
+      "name": "要求等级",
+      "value": "1"
+    },
+    {
+      "column": 15,
+      "name": "要求性别",
+      "value": ""
+    },
+    {
+      "column": 16,
+      "name": "要求体型",
+      "value": ""
+    },
+    {
+      "column": 17,
+      "name": "要求门派",
+      "value": "新手禁用"
+    },
+    {
+      "column": 18,
+      "name": "在界面上显示的小图",
+      "value": "\\image\\item\\weapon\\wea_bla_003a1.spr"
+    },
+    {
+      "column": 19,
+      "name": "在界面上显示的大图",
+      "value": "\\image\\item\\weapon\\wea_bla_003a0.spr"
+    },
+    {
+      "column": 20,
+      "name": "说明文字",
+      "value": "佛门僧人云游时随身十八法器之一，只得割切三衣，不得杀生，故名曰“戒”"
+    },
+    {
+      "column": 21,
+      "name": "\"装备在身上的时候,使用的显示类型名字\"",
+      "value": "单刀1c"
+    },
+    {
+      "column": 22,
+      "name": "\"丢落在地面的时候,使用哪一个物件资源\"",
+      "value": "单刀"
+    },
+    {
+      "column": 23,
+      "name": "脚本文件",
+      "value": ""
+    },
+    {
+      "column": 24,
+      "name": "等级",
+      "value": "2"
+    },
+    {
+      "column": 25,
+      "name": "是否能交易(0能1不能)",
+      "value": "0"
+    },
+    {
+      "column": 26,
+      "name": "是否能丢弃(0能1不能)",
+      "value": "0"
+    },
+    {
+      "column": 27,
+      "name": "流派需求",
+      "value": ""
+    },
+    {
+      "column": 28,
+      "name": "是否可维修（0是/1否）",
+      "value": "0"
+    },
+    {
+      "column": 29,
+      "name": "价值量",
+      "value": "999"
+    }
+  ],
+  "display_identity": {
+    "type": 1001,
+    "model": 3009,
+    "mobile_hand_type": 2,
+    "asset": "wea_knife_5",
+    "note": "Mobile handType2 is a different field/domain from GS table hand column0."
+  },
+  "source_template": {
+    "durability": 70,
+    "physical_min": 20,
+    "physical_max": 40,
+    "magic_packed": 0,
+    "series": 0,
+    "weight": 30
+  },
+  "instance_note": "20..40 is the template. Final packed instance values are rebuilt by the existing bounded source routine with the stored random seed and creation time, not hard-coded as template values.",
+  "policy_difference": "Original row says 新手禁用. The fresh-only demo explicitly grants this source item under a NEW testing exception; it does not restore or weaken ordinary faction rules.",
+  "resource_proof": {
+    "path": "/workspace/shared/jianxia-resume-20261017/mobile-tumo-client-review/BLADE_ORIGINAL_PROOF.json",
+    "sha256": "08accd8ea4d95fb4d852c426d3eb58959feeadfc3365d55f578a16e8799752a3"
+  },
+  "source_configuration_batch": {
+    "final_manifest": "/workspace/shared/jianxia-resume-20261017/mobile-tumo-source-config/FINAL_FILES.json",
+    "sha256": "421473ac0b438e911e81dd45fe83148baae968c0cdda8c249d0aa3e9a8c4b334"
+  },
+  "runtime_bounds": "No attack formula, durability loss, additional item, NPC grant, damage event or item migration is implemented by this inventory batch."
+}
