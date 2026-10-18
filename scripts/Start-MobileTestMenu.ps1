@@ -18,6 +18,7 @@ function Get-MobileTestPresetDefinitions {
         @{Key='CombinedCombat'; Switch='CombinedCombatPreset'; Helper='MobileCombinedCombatPreset.ps1'; Function='Get-MobileCombinedCombatPreset'; Label='综合战斗测试'; Detail='同档野外29、双药、罗汉/迦叶/伏虎阶段、韦陀/大须弥、枪弓补给实例、空手普攻；持武器须卸下才普攻，技能仍需学习。不含武器实战、源循环、文殊或复活'}
         @{Key='EquipmentCombat'; Switch='EquipmentCombatPreset'; Helper='MobileEquipmentCombatPreset.ps1'; Function='Get-MobileEquipmentCombatPreset'; Label='装备原属性测试（五基值各10）'; Detail='NEW独立新存档，仅罗汉拳原魔攻分支；新枪/弓改变物攻，罗汉拳伤害不因此增加。旧100组合与旧物品不变，不含普通攻击或其他教学'}
         @{Key='RemoteCombat'; Switch='RemoteCombatPreset'; Helper='MobileRemoteCombatPreset.ps1'; Function='Get-MobileRemoteCombatPreset'; Label='双人罗汉技能同步测试'; Detail='仅罗汉35、三目标；两不同账号/角色，每端最多一位已知远端。施法者可一键261→2级→35，观察者可保持1级不准备；本项无药品/枪弓补给。首客户端构建成功后第二客户端复用'}
+        @{Key='RemoteJiaye'; Switch='RemoteJiayeCombatPreset'; Helper='MobileRemoteJiayeCombatPreset.ps1'; Function='Get-MobileRemoteJiayeCombatPreset'; Label='双人迦叶同步（第14项的36扩展）'; Detail='第14项35同步＋36；施法者必须实际学35再学36，观察者无需学。两不同账号/角色，原双人容量；独立新存档，无药品/枪弓补给'}
     )
 }
 function Get-MobileTestPresets([string]$Root,[ValidateSet('Server','Client')][string]$Target) {
@@ -70,7 +71,7 @@ function Resolve-MobileRemoteClientBuildChoice([string]$Text) {
     }
 }
 function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
-    if ($ReuseClientBuild -and ($Target -cne 'Client' -or $Key -cne 'RemoteCombat')) { throw '第二客户端复用只适用于双人罗汉测试的客户端。' }
+    if ($ReuseClientBuild -and ($Target -cne 'Client' -or $Key -cnotin @('RemoteCombat','RemoteJiaye'))) { throw '第二客户端复用只适用于双人罗汉/迦叶测试的客户端。' }
     $selected = @(Get-MobileTestPresets $Root $Target | Where-Object {$_.Key -ceq $Key})
     if ($selected.Count -ne 1) { throw '未知测试预设，没有启动进程。' }
     $entry = $selected[0]
@@ -112,7 +113,7 @@ try {
     if ($null -eq $key) { exit 0 }
     $global:LASTEXITCODE = 0
     $reuseClientBuild = $false
-    if ($Target -ceq 'Client' -and $key -ceq 'RemoteCombat') {
+    if ($Target -ceq 'Client' -and $key -cin @('RemoteCombat','RemoteJiaye')) {
         Write-Host '需要两个不同账号/角色。现有容量为两人，每端一位已知远端；两端选择同一预设和服务器。'
         Write-Host '首次打开选 1，等构建/导入成功并进入游戏后，第二个窗口选 2。源码更新后请关闭两个客户端再重新构建。'
         while ($true) {
