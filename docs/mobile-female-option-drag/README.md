@@ -1,0 +1,11 @@
+# Female elder option rows: reuse the accepted drag adapter
+
+The real female three-weapon menu uses the same original `Assets/Resources/NpcMainWindow.prefab` and cloned option buttons as the normal NPC dialogue. The latter already calls `BindOptionButtonDrag` on its option scroll. `GameUi.MobileFemaleEquipment.cs` created the female option scroll without that call, leaving its stop-filtered buttons outside the accepted row drag/click arbitration.
+
+This patch adds exactly that one opt-in call. It reuses `SourceScrollRegion.ButtonDrag.cs`, including the documented NEW six-screen-pixel boundary, native BaseButton scroll-begin cancellation, scale checks and retirement. It adds no second gesture controller. Existing current-contact token, server claim eligibility, `Disabled`, pending and claim callbacks are unchanged. No networking, receipt or inventory code changes.
+
+The narrow node probe uses the actual female menu and original retained prefab at960×600, actual Viewport mouse input, and synthetic confirmed contact/callback. It checks ordinary/subthreshold clicks, vertical/horizontal drag without claim, pending/error Disabled, old-contact release and close. It does not force a larger item list or alter the real three-item layout. Original resource prerequisites are the same six blobs used for the accepted ordinary NPC drag test.
+
+Actual results: the combined Godot compilation completed first with0 warnings/errors and natural exit0 (1:29.71). Its873 evaluated Compile entries explicitly included the exact female production and QA files. The separate female node run passed18 checks at960×600 with natural exit0: real short/subthreshold clicks, vertical/horizontal drag without a claim, pending/error Disabled, replaced-contact release, new contact and close. Production and fixture bytes required no runtime correction.
+
+The common build was labelled “K slider baseline” for that independent task; it already contained this female patch's final production/QA bytes. This result therefore uses that actual compilation and its separate female node log without an extra build. The contact and callback are synthetic, while the retained original nodes and Viewport pointer dispatch are real. Six original resource hashes were checked. No Host/TCP, full-map rendering or user visual acceptance was added.

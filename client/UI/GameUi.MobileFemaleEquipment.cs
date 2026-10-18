@@ -55,7 +55,7 @@ public partial class GameUi
             var content=new Control{Name="FemaleEquipmentOptions",MouseFilter=MouseFilterEnum.Ignore};grid.AddChild(content);
             foreach(var child in grid.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_file_id")).ToArray())
             {var position=child.Position;child.Reparent(content,false);child.Position=position;}
-            panel.MakeScroll(grid,bounds,content,"FemaleEquipmentOptionsScroll");
+            panel.MakeScroll(grid,bounds,content,"FemaleEquipmentOptionsScroll").BindOptionButtonDrag();
         }
         grid.GetParent().MoveChild(grid,-1);
         void Add(string label,string key,int ordinal,bool enabled,Action action,bool primary)
