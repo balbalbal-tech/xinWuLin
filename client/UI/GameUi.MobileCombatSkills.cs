@@ -69,12 +69,12 @@ public partial class GameUi
         {
             var row = panel.CloneSubtree(template, grid); _mobileCombatSkillRows.Add(row); row.Visible = true;
             row.Position = template.Position + new Vector2(0, rowIndex++ * cell.Y);
-            TextIn(row, "$skillName", skill.Name); TextIn(row, "$skillInfo", "1级 · 快捷" + (_mobileCombatShortcuts.SlotOf(skill.Id) + 1));
+            TextIn(row, "$skillName", skill.Name); TextIn(row, "$skillInfo", "1级 · 快捷" + (_mobileCombatShortcuts.SlotOf(skill.Id) + 1) + MobileCombatResourceSummary(skill.Id));
             SpriteIn(row, "$skillIcon", SourceIcons.Get(skill.Icon));
             foreach (var button in Tree(row).OfType<Button>())
             {
                 button.Disabled = false; button.Name = "MobileLearnedSkill" + skill.Id;
-                button.TooltipText = skill.Name + " · 已学1级；点击选择快捷槽，不会施放";
+                button.TooltipText = skill.Name + " · 已学1级；点击选择快捷槽，不会施放" + MobileCombatResourceDetail(skill.Id);
                 BindMobileCombatSkillClick(button, () =>
                 {
                     if (!MobileCombatSkillPanelCurrent(panel, owner, epoch) || !row.IsVisibleInTree() || !button.IsVisibleInTree()) return;
@@ -91,7 +91,7 @@ public partial class GameUi
         TextIn(page, "$SpellName", skill.Name); TextIn(page, "$SpellUseLevel", "已学1级");
         TextIn(page, "$UpdataNeed", "选择快捷槽，只交换本会话排列；关闭面板后施放");
         panel.SetRichTextWithin(page, "$SpellDesc", "施放仍由服务器判断目标、距离、资源与冷却。");
-        panel.SetRichTextWithin(page, "$SpellDetail", "本次选择不会学习、升级、自动攻击或写入存档。");
+        panel.SetRichTextWithin(page, "$SpellDetail", "本次选择不会学习、升级、自动攻击或写入存档。" + MobileCombatResourceDetail(skill.Id));
         VisibleIn(page, "$SpellSkillTable", false); VisibleIn(page, "$NextDetail", false);
         choice.Visible = true;
         VisibleIn(choice, "$canUseSkillGrid?", false);

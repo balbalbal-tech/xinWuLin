@@ -17,7 +17,7 @@ public partial class GameUi
     internal void ResetMobileCombatHud()
     {
         ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null;
-        _mobileCombatShortcuts.Clear(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
+        _mobileCombatShortcuts.Clear(); ResetMobileCombatResourceFeedback(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
         _mobileCombatCastable.Clear(); _mobileCombatSlots.Clear();
         if (_mobileCombatHud is not { } old) return;
         _mobileCombatHud = null;
@@ -28,7 +28,7 @@ public partial class GameUi
     // All levels come only from the current accepted server-owned learned book.
     // No launch flag, retained source slot or Learn submission grants ownership.
     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
-        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi)
+        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi, long? currentMp)
     {
         if (WantedEnvelopeProbeOnly || Page != "adventure")
         { ResetMobileCombatHud(); return; }
@@ -98,7 +98,8 @@ public partial class GameUi
         _mobileCombatShortcuts.Observe(owner, new[] { (35, learnedLevel), (36, secondLearnedLevel),
             (46, fuhuLearnedLevel), (39, wenshuLearnedLevel), (38, weituoLearnedLevel), (41, daxumiLearnedLevel) }
             .Where(s => s.Item2 == 1).Select(s => s.Item1).ToArray());
-        if (priorBookEpoch != _mobileCombatShortcuts.Epoch && MobileCombatSkillsOpen) RenderMobileCombatSkillRows();
+        bool resourceChanged = ObserveMobileCombatResourceFeedback(currentMp);
+        if ((priorBookEpoch != _mobileCombatShortcuts.Epoch || resourceChanged) && MobileCombatSkillsOpen) RenderMobileCombatSkillRows();
         if (_mobileCombatSkillsButton is { } open) { open.Visible = !ModalOpen; open.Disabled = !_mobileCombatShortcuts.Ready; }
         _mobileCombatCastable.Clear();
         ObserveSlot(35, learnedLevel, canCast, "罗汉拳");
@@ -124,7 +125,7 @@ public partial class GameUi
             }
             int shortcut = _mobileCombatShortcuts.SlotOf(id) + 1;
             if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
-            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason;
+            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason + MobileCombatResourceDetail(id);
             foreach (var button in Tree(current).OfType<Button>())
             { button.Disabled = !enabled; button.TooltipText = current.TooltipText; }
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)

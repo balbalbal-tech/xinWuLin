@@ -94,14 +94,11 @@ public partial class BusinessMain
             reason += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
                 "再次点击当前目标：提交一次空手普通攻击，不会自动连击。" : owner.CombatBasicAttackUnavailableReason(target!.Entry)) :
                 "\n空手普通攻击：第一次点击选中，第二次点击同一目标提交一次；无需学习技能。";
-        if (owner.CanUseCombatFuhu)
-            reason += owner.Presentation.CurrentMp is { } mp && owner.Presentation.CurrentMaxMp is { } maximumMp ?
-                $"\nMP：{mp}/{maximumMp}（服务器记录）；伏虎气功消耗8MP，不消耗练习Gas。" : "\nMP：未同步，伏虎气功不可提交。";
         if (owner.CanUseCombatDaxumi)
             reason += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
                 $"\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。" :
                 "\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。";
-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi);
+        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
         _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
         ObserveOrderedMobileCombatEvents(owner);
     }
