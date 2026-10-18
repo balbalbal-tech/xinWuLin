@@ -136,3 +136,16 @@ Actual finite PowerShell first results: new preparation and old17 exact argument
 这是单人、泉州25、一次补给与外观移动专项。没有攻击技能、跨图或多人入口，也不能使用“第二客户端复用”。原19项、首次JiayeTiming默认、两个BAT及Repeated底层启动器保持原样。新项只是让既有已验功能可从两个双击菜单进入。只进行轻PowerShell的真实菜单/helper/分派检查，分派使用无游戏launcher double；本入口批不重复TCP/SDK，也不宣称Windows双击或完整画面已验。
 
 第20项首次实际轻PowerShell检查159项自然退出0；原19项定义剥离新增行后逐字一致，旧Repeated启动器和两个BAT哈希不变，新项仅分派Target加FemaleEquipmentMap25。服务端选择记录与客户端不覆盖、二客户端复用拒绝、旧JSON不变均沿实际菜单函数检查。所有生产/fixture输入零运行修订，未启动SDK、Host、native或游戏。底层女装备功能的独立TCP72、consumer67和原模型节点55属于前序功能批，不计为本菜单新执行。
+
+
+## 第21项：双人女角色换装互看（琴/笛/灵枝）
+
+双击原 `Start-MobileTest-Server.bat` 选择21，服务端监听后双击原 `Start-MobileTest-Client.bat`，选择21并选1构建首客户端。构建/导入完成并进入游戏后，再开同一客户端BAT，选择21并选2复用。用两个不同账号，各创建真实女性角色；最多两人、每端一位远端。两个客户端必须连接同一服务端并选择同项。
+
+在泉州25各自接近野叟2米内，领取玉韵琴、短笛和白羽各一次，再从背包装卸；另一端可看到当前角色原模型/挂点和站走跑外观变化。本项只有女角色移动、补给、装卸互看，没有攻击/技能或跨图。无需261、升级或学习技能。
+
+入口复用已验证的 `-FemaleEquipmentTwoPlayerMap25` 分支和 `new-mobile-two-female-equipment-map25-v1`，存档为 `runtime/saves-mobile-two-female-equipment-map25-v1`。它是独立fresh-only双女档，不迁移或合并第20项单女档；直接通过同一双女开关创建的档可重开。只复用现有三项资源路径。两个协商字段仍是 FemaleProfile/FemaleEquipment，没有新增能力。旧20项、首次JiayeTiming默认、原两个BAT及底层Repeated分支保持。
+
+本菜单批只做有限PowerShell实际函数/helper/分派检查，分派目标为不启动游戏的测试替身。前序功能已分别实际TCP50、consumer34、Godot编译和原Body2/Qin adapter节点11通过；本入口不重复网络链或SDK，不宣称Windows双击/完整画面验收。
+
+第21项首轮实际PowerShell菜单/helper/分派检查169项自然退出0。旧20项定义剥离新行后逐字一致，Repeated启动器与两个BAT哈希不变；新项仅传Target与FemaleEquipmentTwoPlayerMap25，第二客户端另加原SkipClientBuild。缺首构建停止、服务器禁止复用、旧单女继续禁止复用、选择记录/旧JSON保持均通过。此批没有运行SDK、Host、TCP或游戏。
