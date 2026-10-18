@@ -122,6 +122,7 @@ public sealed partial class MobileBootstrapClient
         if(state?.MissileImpacts is not null)throw new InvalidDataException("mobile_combat_authorization_replay");
         if(state is not null)ValidateCombatLesson(state);
         ObserveEquipmentInspection(id,state);
+        ObserveTestPreparationCombat(id,request,accepted,state);
         _combatPending=null;ObserveCombatPracticeCooldown(state);ObserveCombatDaxumiWindow(state);ObserveBasicAttackState(state);if(state is not null)ObserveBasicAttackTerminal(state);_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;
     }
     private void AdmitMissileImpacts(OrdinaryCombatState state)

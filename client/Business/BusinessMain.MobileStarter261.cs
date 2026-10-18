@@ -34,7 +34,8 @@ public partial class BusinessMain
         RenderMobileStarter261(selected);
     }
 
-    private void CloseMobileStarter261()
+    private void CloseMobileStarter261()=>CloseMobileStarter261(true);
+    private void CloseMobileStarter261(bool closeServer)
     {
         // Dismissal always wins locally. A late real receipt may update the
         // facade but cannot reopen this panel or issue the chained Open request.
@@ -42,11 +43,12 @@ public partial class BusinessMain
         _mobileStarter261Selection = null; _mobileStarter261Death = _mobileStarter261ViewToken = null;
         _mobileStarter261OpenAfterState = false; _mobileStarter261ViewSignature = "";
         _ui.CloseMobileStarter261();
-        if (selected is not null && ReferenceEquals(_mobile, selected.Owner)) selected.Owner.TryCloseStarter261();
+        if (closeServer && selected is not null && ReferenceEquals(_mobile, selected.Owner)) selected.Owner.TryCloseStarter261();
     }
 
     private void ProcessMobileStarter261()
     {
+        ProcessMobileTestPreparation();
         if (_mobileStarter261Selection is not { } selected) return;
         if (!MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Open)
         { CloseMobileStarter261(); return; }
@@ -123,6 +125,11 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
             OpenMobileCombatLesson(selected, 35, inspectOnly: true);
+        } : null, testPreparation: selected.Owner.CanUseCombatPractice ? () =>
+        {
+            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
+            OpenMobileTestPreparation(selected);
         } : null);
     }
 }
