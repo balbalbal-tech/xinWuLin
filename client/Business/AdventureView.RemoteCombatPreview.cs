@@ -77,10 +77,11 @@ internal partial class AdventureView
                 case MobileRemoteCombatEventKind.Cast:
                     RemoteCombatVisualDiagnostic = "actual195_original_animIdGo_empty_no_restart"; break;
                 case MobileRemoteCombatEventKind.Stop:
-                    // Original197 ends this exact action. Confirmed impact tails
-                    // finish on normal completion; cancellation retires this root.
-                    if (receipt.IsCanceled) _remoteCombatVisual.CancelCast(receipt.DisplaySkillId, receipt.CastId);
-                    else _remoteCombatVisual.RetireChant(receipt.DisplaySkillId, receipt.CastId);
+                    // Original SpellStop ends the casting action for either
+                    // terminal kind. HealthComponent's already-confirmed hit SFX
+                    // and sound are independent; actor/scope retirement still
+                    // invalidates them through the existing ownership fence.
+                    _remoteCombatVisual.RetireChant(receipt.DisplaySkillId, receipt.CastId);
                     _remoteCombatActionOpen = false;
                     remotePlayers.ClearRemoteCombatHeading(receipt.CastId);
                     RemoteCombatVisualDiagnostic = receipt.IsCanceled ? "actual197_cancelled" : "actual197_completed"; break;
