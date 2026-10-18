@@ -87,8 +87,18 @@ public sealed partial class BusinessServer
         {
             if(!MobileAuthority(peer)||peer.Stop.IsCancellationRequested||!ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||scope.PlayerConnection is not{} lease||lease.Retired)
                 throw new InvalidOperationException("portal_scope_stale");
-            if(MobileCombatDensityChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatDensityChaseAccepted)throw new InvalidOperationException("mobile_density_chase_map_requires_capability");
-            if(MobileCombatChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatChaseAccepted)throw new InvalidOperationException("mobile_chase_map_requires_capability");
+            if(MobileCombatDensityChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatDensityChaseAccepted)
+            {
+                // Fixed NEW feedback from this authoritative refusal, before any transfer proposal.
+                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("此练习地图需要三目标受击追近能力，当前客户端尚未协商。请使用与服务器匹配的测试入口重新连接。"));
+                throw new InvalidOperationException("mobile_density_chase_map_requires_capability");
+            }
+            if(MobileCombatChaseEnabled&&pending.Portal.TargetMapId==8&&!peer.CombatChaseAccepted)
+            {
+                // Fixed NEW feedback from this authoritative refusal, before any transfer proposal.
+                SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("此练习地图需要受击追近能力，当前客户端尚未协商。请使用与服务器匹配的测试入口重新连接。"));
+                throw new InvalidOperationException("mobile_chase_map_requires_capability");
+            }
             if(MobileCombatWanderEnabled&&pending.Portal.TargetMapId==8&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted||MobileCombatFieldWanderEnabled&&!peer.CombatFieldWanderAccepted))
             {SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("此练习地图需要开启游走能力，请更新并启用客户端选项。"));return;}
             var target=MobileMapDefinition.Resolve(pending.Portal.TargetMapId,true);var arrival=new MetricPoint(pending.Portal.TargetX,pending.Portal.TargetZ);
