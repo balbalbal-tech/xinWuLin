@@ -373,7 +373,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 case Op.AuthRegister:case Op.AuthLogin:Authenticate(p,Read<AuthRequest>(packet),packet.Opcode==Op.AuthRegister,id);return;
                 case Op.AuthResume:Resume(p,Read<ResumeRequest>(packet),id);return;
                 case Op.Ping:Read<EmptyRequest>(packet);Send(p,Op.Pong,new ActionResult{RequestId=id,RequestOpcode=Op.Ping,Success=true});return;
-                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(p.TokenHash is not null)RevokeTicket(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(ObserveUnpublishedRecovery())return;if(p.TokenHash is not null)RevokeTicket(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Account is null){Result(p,packet.Opcode,id,false,"authentication_required");return;}
             switch(packet.Opcode)
@@ -383,7 +383,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 case Op.CharacterList:Read<EmptyRequest>(packet);Send(p,Op.CharacterListResult,new CharacterListResult{RequestId=id,Characters=Characters(p.Account)});return;
                 case Op.CharacterCreate:Read<CharacterCreateRequest>(packet);Result(p,packet.Opcode,id,false,"trusted_character_import_required");return;
                 case Op.CharacterSelect:Select(p,Read<CharacterSelectRequest>(packet),id);return;
-                case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+                case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
             if(CombatTestOpcode(packet.Opcode)){HandleCombatTest(p,packet,id);return;}
@@ -686,6 +686,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        CommitMobilePracticeDeparture(p);
         RetireMobileSelection(p);
         p.SkillSync = null; p.WorldSyncSkillSession = null; p.WorldSyncScope = null;
         p.RevokeQuest283PublicationAuthority();
