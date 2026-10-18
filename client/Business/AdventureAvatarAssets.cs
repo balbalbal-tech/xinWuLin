@@ -3,14 +3,15 @@ using Godot;
 using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
-// Exact original cosmetic closure. Unity's size/sect fields never become GS Body or route.
+// Original cosmetic source metadata; Bytes/Hash are offline provenance, not runtime admission.
+// The current source loader uses actual named files. Unity size/sect never become GS Body or route.
 internal static class AdventureAvatarAssets
 {
     internal const string FemaleModel = "res://assets/characters/player_unity_10212.gltf";
     private static readonly (string Name, int Bytes, string Hash)[] FemaleFiles =
     [
-        ("player_unity_10212.gltf",122811,"d97fd625e03320d8897a3dd0f22fb8718bf02f4aff19c6034a4c6f6365274b29"),
-        ("player_unity_10212.bin",292788,"902fc2c375a015c3cb87f8ae568bf918104bac150a25f316e573817fda5088d0"),
+        ("player_unity_10212.gltf",281449,"83fa3bb3c969e033df05ff13ed4a285827eed3b79392b828f4e6c5ebfa7162cd"),
+        ("player_unity_10212.bin",576344,"692e1997e9b80ccc1d1412b0ce3f64d599829a68c5cb9ce2b32ddef013f6f8a4"),
         ("textures/e7ce1807b611a0b2.png",16782,"e7ce1807b611a0b2fe6db91adb889b7a8fa473568d62901404f0adcde95ffd5a"),
         ("textures/022b3cbe4b5220c1.png",10200,"022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff"),
         ("textures/b9627b39f3407c46.png",29760,"b9627b39f3407c4629f1d4d76197517fc92a875ce6e980a8b3f8f2bcd1464a6e"),

@@ -23,6 +23,24 @@
           "tracks": 123,
           "unmatched_paths": [],
           "loop": true
+        },
+        "locomotion_idle": {
+          "source": "Assets/Resources/k_stand2_w1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true,
+          "basicActionIndex": 20000,
+          "source_key_extent": 1.2666668
+        },
+        "locomotion_run": {
+          "source": "Assets/Resources/k_walk_w1.anim",
+          "duration": 0.6333334,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true,
+          "basicActionIndex": 20003,
+          "source_key_extent": 0.6333334
         }
       },
       "warnings": [],
@@ -45,10 +63,15 @@
         "Assets/Texture2D/mod_w1_1010_0.png",
         "Assets/Texture2D/mod_w1_1010_1_7.png",
         "Assets/Texture2D/mod_w1_1010_2.png",
-        "Assets/Texture2D/mod_w1_1010_3.png"
+        "Assets/Texture2D/mod_w1_1010_3.png",
+        "Assets/Resources/k_stand1_w1.anim",
+        "Assets/Resources/k_stand2_w1.anim",
+        "Assets/Resources/k_walk_w1.anim"
       ],
-      "buffer_bytes": 292788,
-      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale."
+      "buffer_bytes": 576344,
+      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
+      "source_metadata_revision": "original-female10212-with-verified-basic-action-aliases",
+      "metadata_note": "Offline provenance only. Existing named-file runtime loading and mobile1011 admission are unchanged. Earlier unused locomotion exports remain in the preserved buffer history."
     }
   ]
 }

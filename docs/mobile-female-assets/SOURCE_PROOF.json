@@ -1,0 +1,110 @@
+{
+  "original_gltf_exact_reconstructed": true,
+  "original_bin_prefix_exact": true,
+  "geometry_skeleton_materials_unchanged": true,
+  "current_gltf_sha256": "83fa3bb3c969e033df05ff13ed4a285827eed3b79392b828f4e6c5ebfa7162cd",
+  "current_bin_sha256": "692e1997e9b80ccc1d1412b0ce3f64d599829a68c5cb9ce2b32ddef013f6f8a4",
+  "current_bin_bytes": 576344,
+  "all_buffer_views_in_bounds": true,
+  "animations": [
+    {
+      "alias": "locomotion_idle",
+      "source": "k_stand2_w1",
+      "source_sha256": "937e02fb2ccef3fb9452ac60ea750d97cba5a2e8f0d7f03db3f7933efb0bcddc",
+      "source_git_blob": "a6c0321451f35e6aede38a2ef554ce1f101da9f1",
+      "actual_float32_curves_equal_original_export": true,
+      "tracks": 123,
+      "duration": 1.0,
+      "raw_legacy": 1,
+      "raw_wrap": 2,
+      "actual_key_extent": 1.2666668,
+      "exporter_warnings": []
+    },
+    {
+      "alias": "locomotion_run",
+      "source": "k_walk_w1",
+      "source_sha256": "6c6f6b0762deac657a9c06658c838687ceda1fd75b13c861fad7263ccc16b2c7",
+      "source_git_blob": "8ebcb6b321ab36118943a02c747ab3ad4ee9ed80",
+      "actual_float32_curves_equal_original_export": true,
+      "tracks": 123,
+      "duration": 0.6333334,
+      "raw_legacy": 1,
+      "raw_wrap": 2,
+      "actual_key_extent": 0.6333334,
+      "exporter_warnings": []
+    }
+  ],
+  "textures": [
+    {
+      "path": "textures/e7ce1807b611a0b2.png",
+      "bytes": 16782,
+      "sha256": "e7ce1807b611a0b2fe6db91adb889b7a8fa473568d62901404f0adcde95ffd5a",
+      "png_crc_chunks": 6
+    },
+    {
+      "path": "textures/022b3cbe4b5220c1.png",
+      "bytes": 10200,
+      "sha256": "022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff",
+      "png_crc_chunks": 6
+    },
+    {
+      "path": "textures/b9627b39f3407c46.png",
+      "bytes": 29760,
+      "sha256": "b9627b39f3407c4629f1d4d76197517fc92a875ce6e980a8b3f8f2bcd1464a6e",
+      "png_crc_chunks": 6
+    },
+    {
+      "path": "textures/d0222b8ca8b37a1d.png",
+      "bytes": 25270,
+      "sha256": "d0222b8ca8b37a1dd1e28daeb6a102e47b5df34ba18848b88f2d6386b4b1c4a7",
+      "png_crc_chunks": 6
+    }
+  ],
+  "scope": "Light Python static original data verification only; no SDK/headless/visual result. Current data-only runtime admission unchanged.",
+  "fixed_converted_commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+  "fixed_original_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "source_code_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "appearance": 10212,
+  "unity_body": 2,
+  "gender": "female",
+  "gs_body_inferred": false,
+  "current_loader_checks": "actual named-file closure; numeric tuple/hash fields are not runtime gates",
+  "original_source_gltf_git_blob": "3f1ba4d88fce449002969895c6097ab06081c370",
+  "original_source_bin_git_blob": "99b336f4cec7c6cb67f8dc0ec2e74bc7b126338f",
+  "preserved_original_contract": {
+    "gltfBytes": 122811,
+    "gltfSha256": "d97fd625e03320d8897a3dd0f22fb8718bf02f4aff19c6034a4c6f6365274b29",
+    "binBytes": 292788,
+    "binSha256": "902fc2c375a015c3cb87f8ae568bf918104bac150a25f316e573817fda5088d0"
+  },
+  "current_tree_inputs": [
+    {
+      "path": "client/World/SourceModelLoader.cs",
+      "sha256": "30709523785577e16062bf1c5fe33cc9fcb948da7357cce2da7d51b16e5ec360"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639"
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-visual-identity.json",
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "04871a37990e18776efa0aa8cb95f997a3f86f40411324ef53a72cbcf7aa0cde"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "sha256": "38e4e88dc90fb5124a00244ec267b4b3a12561dd41f308cc3cd5a3c0cdc4af15"
+    },
+    {
+      "path": "tools/convert_characters.py",
+      "sha256": "1d8001140154c677ea7f916c5907f244da476152835995aaa6d7c684ce2d7221"
+    },
+    {
+      "path": "tools/avatar-locomotion/export_verified_states.py",
+      "sha256": "13b014f65802588e44cc49b47c44613d9b0c8a66874a958f20e027d9c89e4cc8"
+    }
+  ]
+}
