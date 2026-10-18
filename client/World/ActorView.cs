@@ -118,6 +118,7 @@ public partial class ActorView : Node3D
     public void SetSourceHeading(float degrees)
     {
         if(!float.IsFinite(degrees))throw new InvalidDataException("Nonfinite source heading");
+        _mobileBladeIdleHeadingOwner=null; // A new explicit heading supersedes the blade-only idle owner.
         _npcFacingOwner=null;SourceHeadingDegrees=degrees;_heading=_desiredHeading=-Mathf.DegToRad(degrees);_facing.Rotation=new Vector3(0,_heading,0);
     }
     public void SetSourceScale(float scale)

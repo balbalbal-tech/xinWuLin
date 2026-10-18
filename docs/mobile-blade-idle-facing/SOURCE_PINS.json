@@ -1,0 +1,137 @@
+{
+  "base_local_batch": 107,
+  "base_tree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live",
+  "original_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "original_sources": [
+    {
+      "path": "mobile-click-attack/source/AutoState.cs",
+      "bytes": 41107,
+      "sha256": "5e6aa2cfe3c6307e110c952eef5760feb2ec220b5a071c4468c63e7246689595",
+      "gitBlob": "ec8935e54e127ec872a334fb4273accfbe49b29f"
+    },
+    {
+      "path": "mobile-click-attack/source/HeroController.cs",
+      "bytes": 20999,
+      "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+      "gitBlob": "1ac3955964aba00a5c891c2774fd2f17d1437737"
+    },
+    {
+      "path": "mobile-click-attack/source/LocatableController.cs",
+      "bytes": 16255,
+      "sha256": "72a2060968fae9432dc1164d46cc10980194a5b02498aba0ba94e7e81ff17321",
+      "gitBlob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48"
+    },
+    {
+      "path": "mobile-daxumi-ui/source/SpellExhibitionMgr.cs",
+      "bytes": 16843,
+      "sha256": "accb139a98a2d3079e6777147aecf6079754352d061f79c9e23442696f8fb070",
+      "gitBlob": "3d4812bdbd07dd42fb467b3a894a4ba770de5ffc"
+    },
+    {
+      "path": "equipment-readonly/source/AnimationComponent.cs",
+      "bytes": 18728,
+      "sha256": "b8d19da6c926e39c5623a8f9e2a80b176edd43dfe3f92487ae70793e0042ff83",
+      "gitBlob": "99d6b84257e5b7cef0618231dfc421b6bd104f21"
+    },
+    {
+      "path": "scene-occlusion-audit/source/exact.jian2Code.MovementComponent.cs",
+      "bytes": 41088,
+      "sha256": "aa3829d88ddfc9ccbb9f131e3b1141b58178cf520b4d24ad825e92983e98d0e4",
+      "gitBlob": "40ccf9e64d6154322185db7f9f0f7a26ab89cbfb"
+    }
+  ],
+  "current_sources": [
+    {
+      "path": "client/World/ActorView.MobileCombat.cs",
+      "bytes": 652,
+      "sha256": "ae178721726ebd490b883930d08c680952c5f07c23ab52769f6a3edea47881bd",
+      "gitBlob": "0d9647b297b743cfb2dbe57b5f2d636b68aa9f52"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "bytes": 17638,
+      "sha256": "b487966cc3f36dae12b69fb2cf78f10411bc9357a00935844e7c71954d9ebaa1",
+      "gitBlob": "c8ebe6dce555bea2286c5a04f52f840782be8641"
+    },
+    {
+      "path": "client/Business/AdventureView.MobileTumoDemo.cs",
+      "bytes": 5926,
+      "sha256": "f1ecd11877dff0c6f51708f036e09e89015e078e101c1b9b8757d876bc3edf52",
+      "gitBlob": "4f494d8a15cc33863bc4cdf9f9f9b51c55c7a2dd"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.Zhanmo.cs",
+      "bytes": 4355,
+      "sha256": "b87a7e95bd70151ad4f0eab75fb9a56bbb0884bea6f59f952064e5c0585b9caa",
+      "gitBlob": "fb0d054d4680355de4197798ab0e103b5b7638e3"
+    },
+    {
+      "path": "client/SkillVisual/Tumo/TumoDemoReceiptPresentation.cs",
+      "bytes": 7393,
+      "sha256": "22da0b4281547f66b72bbf00055b5cf1ccb0d12b00fea844b34567927493fc44",
+      "gitBlob": "f82190ec044422d6dcf48a0b1a72362dfcf6b7f2"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "bytes": 9476,
+      "sha256": "b15cfedf4bbd439a07a02a77ac307f8761425fd1766b86c7611956bdfa710a5a",
+      "gitBlob": "7ab86d38d4341a6a2be11f1ebed13f1e900fd4a9"
+    },
+    {
+      "path": "client/World/SourceEquippedLocomotion.cs",
+      "bytes": 3623,
+      "sha256": "553b3d7e58054a4ff1688989c74870c963eacc386eaba41fde65114de0d55767",
+      "gitBlob": "16b5ad09f445f9b6276cb4762c9033a0578b7522"
+    },
+    {
+      "path": "client/World/ActorView.EquippedLocomotion.cs",
+      "bytes": 3742,
+      "sha256": "560e0c2407c8b6d66f4ba071df855fe76af84a1ea01d700d985021b97257252e",
+      "gitBlob": "0123aabadeec5ba1d89b742b3a73a5a1ce76fcd1"
+    },
+    {
+      "path": "client/Business/AdventureView.MobileBootstrap.cs",
+      "bytes": 18458,
+      "sha256": "ac61fb8c39f0e34ee8c0703ec5cdfc9aa31b54605a3d818a5f5e068597529de8",
+      "gitBlob": "16f6a4f65bebb49e1b024a50d68a1ba81c43f25a"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs",
+      "bytes": 18666,
+      "sha256": "796ae3adadb2a837c69ecb0f294c0ceac5584e85a61f9ab00cc9ae4c3736e425",
+      "gitBlob": "9156bc6181cfb2f1df64b158f6457bb7383bde5c"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "bytes": 17010,
+      "sha256": "93c3c99a4bfd74e50187c79685645ac3ce8601d220766624ad7c9f663305a046",
+      "gitBlob": "19370d1130fa733c8cc4a48e29e6a73d8f9a66ca"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 110259,
+      "sha256": "73d683e0f1da6066038d3130afa8320f1ce6a064d919474e98ccb2a34d73d22d",
+      "gitBlob": "6917ed3c4d2d3db0290ec2a00838dc962e2863a6"
+    }
+  ],
+  "production_before": [
+    {
+      "path": "client/World/ActorView.MobileCombat.cs",
+      "bytes": 652,
+      "sha256": "ae178721726ebd490b883930d08c680952c5f07c23ab52769f6a3edea47881bd",
+      "gitBlob": "0d9647b297b743cfb2dbe57b5f2d636b68aa9f52"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "bytes": 17638,
+      "sha256": "b487966cc3f36dae12b69fb2cf78f10411bc9357a00935844e7c71954d9ebaa1",
+      "gitBlob": "c8ebe6dce555bea2286c5a04f52f840782be8641"
+    },
+    {
+      "path": "client/Business/AdventureView.MobileTumoDemo.cs",
+      "bytes": 5926,
+      "sha256": "f1ecd11877dff0c6f51708f036e09e89015e078e101c1b9b8757d876bc3edf52",
+      "gitBlob": "4f494d8a15cc33863bc4cdf9f9f9b51c55c7a2dd"
+    }
+  ]
+}

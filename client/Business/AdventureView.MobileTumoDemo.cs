@@ -13,9 +13,18 @@ internal partial class AdventureView
     private TumoDemoVisualIdentity? _tumoVisualIdentity;
     private long _tumoVisualLastEvent, _tumoVisualRoot;
     private OriginalTargetSelection? _tumoTargetMarker;
+    private ActorView? _tumoIdleHeadingActor;
+    private object? _tumoIdleHeadingToken;
+    private void ClearMobileTumoIdleHeading()
+    {
+        if (_tumoIdleHeadingActor is { } actor && GodotObject.IsInstanceValid(actor) && _tumoIdleHeadingToken is { } token)
+            actor.ClearMobileBladeIdleHeading(token);
+        _tumoIdleHeadingActor = null; _tumoIdleHeadingToken = null;
+    }
     internal string MobileTumoDemoVisualDiagnostic { get; private set; } = "inactive";
     internal void ClearMobileTumoDemoVisual()
     {
+        ClearMobileTumoIdleHeading();
         if (_tumoVisual is { } visual && GodotObject.IsInstanceValid(visual))
         { visual.Retire(); visual.GetParent()?.RemoveChild(visual); visual.QueueFree(); }
         _tumoVisual = null; _tumoVisualBinding = null; _tumoVisualIdentity = null; _tumoVisualRoot = 0;
@@ -51,7 +60,9 @@ internal partial class AdventureView
                 if (!_tumoVisual.BindAccepted188(receipt.Sequence, identity, _player))
                 { MobileTumoDemoVisualDiagnostic = "actual193_visual_owner_rejected"; continue; }
                 _tumoVisualBinding = binding; _tumoVisualRoot = receipt.Sequence; _tumoVisualIdentity = identity;
-                _player.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(direction.X, direction.Z)));
+                ClearMobileTumoIdleHeading();
+                _tumoIdleHeadingActor = _player; _tumoIdleHeadingToken = new object();
+                _player.SetMobileBladeIdleHeading(_tumoIdleHeadingToken, Mathf.RadToDeg(Mathf.Atan2(direction.X, direction.Z)));
             }
             if (_tumoVisualIdentity is not { } held || _tumoVisual is null || !GodotObject.IsInstanceValid(_tumoVisual) ||
                 !ReferenceEquals(held.Scope, scope) || !ReferenceEquals(held.CasterCreation, hero) ||
