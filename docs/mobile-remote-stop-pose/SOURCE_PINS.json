@@ -1,0 +1,57 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "path": "SpellExhibitionMgr.cs",
+      "git_blob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "local_sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d",
+      "local_bytes": 17319,
+      "local_matches_original_git_blob": true,
+      "local_file": "mobile-cast-timing/research/original/SpellExhibitionMgr.cs",
+      "evidence": "111-161: SpellStop remote real transform + Smooth.Abort + Normal_Stand; 260-318 Player spell animation independent of equipped weapon",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs"
+    },
+    {
+      "path": "SmoothMoveComponent.cs",
+      "git_blob": "9b5b68c8fda9ae8fd04bdf757aeb9a7d6aeb8840",
+      "local_sha256": "d0723af14596fe8d69749dbcac21469d9101a13512298ce312c174c071412847",
+      "local_bytes": 9040,
+      "local_matches_original_git_blob": true,
+      "local_file": "mobile-remote-stop-pose/research/SmoothMoveComponent.cs",
+      "evidence": "Abort: m_mode=None only",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SmoothMoveComponent.cs"
+    },
+    {
+      "path": "LocatableController.cs",
+      "git_blob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48",
+      "local_sha256": "72a2060968fae9432dc1164d46cc10980194a5b02498aba0ba94e7e81ff17321",
+      "local_bytes": 16255,
+      "local_matches_original_git_blob": true,
+      "local_file": "mobile-click-attack/source/LocatableController.cs",
+      "evidence": "99-177 PositionReal/DirectionReal flatten Y and do not write network transform",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LocatableController.cs"
+    },
+    {
+      "path": "AnimationComponent.cs",
+      "git_blob": "725bbcd514a118be1211fa4c2ad41020a39d1221",
+      "local_sha256": "b8d19da6c926e39c5623a8f9e2a80b176edd43dfe3f92487ae70793e0042ff83",
+      "local_bytes": 18728,
+      "local_matches_original_git_blob": false,
+      "local_file": "equipment-readonly/source/AnimationComponent.cs",
+      "evidence": "337-410 Normal_Stand by real weapon third class;456-485 PlaySpellAnim hideWeapon=false",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AnimationComponent.cs"
+    },
+    {
+      "path": "HealthComponent.cs",
+      "git_blob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "local_sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+      "local_bytes": 7940,
+      "local_matches_original_git_blob": true,
+      "local_file": "fuhu-corpse/source/HealthComponent.cs",
+      "evidence": "70-222 OnNetDamage sound/effect/tip, no universal hurt animation;224-232 Die enters Dead",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HealthComponent.cs"
+    }
+  ],
+  "normalized_source_note": "AnimationComponent local research text may use normalized LF; original blob remains separately pinned. SmoothMoveComponent raw CRLF was fetched read-only at the fixed ref."
+}

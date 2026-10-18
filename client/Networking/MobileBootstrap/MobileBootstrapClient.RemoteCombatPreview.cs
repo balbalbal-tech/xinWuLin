@@ -147,8 +147,12 @@ public sealed partial class MobileBootstrapClient
         if (_remoteCombatRoot is not { } root || stop.SpellId != 11069 || stop.Level != 1 || stop.Flags != 0 ||
             stop.InterruptBy is < 0 or > 5 || !RemoteFinite(stop.Position) || !RemoteFinite(stop.Direction) || !RemoteFinite(stop.TargetPosition) ||
             !RemoteRootMatches(root, stop.Caster, stop.Target, stop.SpellSerial, stop.InstanceId)) return;
+        // Original197 updates only this known remote controller's real pose and
+        // aborts SmoothMove; it does not replace PathMove or network transforms.
+        if (RemotePlayerScope is not { } remote || !remote.Registry.ApplyRemoteSpellStop(
+            root.Start.Caster, root.Start.CasterCreation, stop.Position, stop.Direction)) return;
         AddRemoteCombatEvent(root.Start with { Sequence = checked(++_remoteCombatSequence), Kind = MobileRemoteCombatEventKind.Stop,
-            IsCanceled = stop.IsCanceled });
+            Position = stop.Position, Direction = stop.Direction, IsCanceled = stop.IsCanceled });
         _remoteCombatRoot = null;
     }
 }

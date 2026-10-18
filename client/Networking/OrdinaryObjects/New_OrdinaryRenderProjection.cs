@@ -302,7 +302,7 @@ public sealed class New_OrdinaryRenderScope
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
         var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowsPath(entry.Guid),AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment);
-        return value with { Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
+        return value with { Position=entry.RemoteSpellStopPosition ?? value.Position, Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);

@@ -123,6 +123,16 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyStopCorrection(position, direction); return true;
     }
+    // Called only after the facade matches the current remote197 root. Passing
+    // the actual entry and creation prevents a stale GUID from moving its replacement.
+    internal bool ApplyRemoteSpellStop(New_OrdinaryObject expected, object creation, Vector3f position, Vector3f direction)
+    {
+        CheckActive();
+        if (!remotePlayer || !expected.Alive || !ReferenceEquals(expected.CreationIdentity, creation) ||
+            !entries.TryGetValue(expected.Guid, out var current) || !ReferenceEquals(current, expected)) return false;
+        RequireCurrent(expected);
+        expected.ApplyRemoteSpellStop(position, direction); return true;
+    }
     public void AdvanceStopCorrections(float seconds)
     {
         CheckActive();
@@ -194,6 +204,9 @@ public sealed class New_OrdinaryObject
     private bool? deadOverlay;
     private (Vector3f Position, Vector3f Direction)? relocation;
     public bool HasRelocation => relocation.HasValue;
+    // PositionReal is not Locatable.netPosition. Only the render projection
+    // consumes this value; the next actual movement/relocate/full82 owns it again.
+    internal Vector3f? RemoteSpellStopPosition { get; private set; }
     public Vector3f? StopTarget { get; private set; }
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
@@ -234,7 +247,7 @@ public sealed class New_OrdinaryObject
             next ??= OrdinaryPathState.Empty(true);
             next.CopySmoothSyncFrom(old);
         }
-        HasRename=false;RenamedName=null;
+        HasRename=false;RenamedName=null;RemoteSpellStopPosition=null;
         wire=bytes;path=next;PathHeadingDegrees=null;presentationDirection=null;LastUnappliedFaceDirection=null;equipmentOverlay=null;
         moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=levelOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
         relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
@@ -303,7 +316,7 @@ public sealed class New_OrdinaryObject
         if(!Alive||path is null||!path.Running)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
         var transform=path.Advance(seconds,current.Body.Locatable.Position,current.Body.Locatable.Direction,
             BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
-        relocation=transform;RememberPathHeading(transform.Direction);
+        RemoteSpellStopPosition=null;relocation=transform;RememberPathHeading(transform.Direction);
     }
     internal void ApplyMoveSpeed32(int? raw, int? turnRaw, int? flagsRaw)
     {
@@ -333,6 +346,22 @@ public sealed class New_OrdinaryObject
         if (dead) { DeathIdentity = new(); path?.StopMoveForDeath(); }
         deadOverlay = dead;
     }
+    internal void ApplyRemoteSpellStop(Vector3f position, Vector3f direction)
+    {
+        if (!Alive || !remotePlayer) throw new InvalidOperationException("remote_spell_stop_creation");
+        // LocatableController.PositionReal/DirectionReal flatten Y. Keep the
+        // current finite horizontal profile; never inject these into netPosition.
+        if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) || !float.IsFinite(position.Z) ||
+            !float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || !float.IsFinite(direction.Z))
+            throw new InvalidDataException("remote_spell_stop_transform");
+        RemoteSpellStopPosition = new(position.X, 0, position.Z);
+        ApplyObjectFace(direction);
+        // SmoothMoveComponent.Abort only changes its mode to None. Its two
+        // represented modes are StopCorrectionActive and path's sync scaler.
+        // Do not clear the path, cursor, turn target or network transform.
+        StopCorrectionActive = false;
+        path?.AbortSmoothSync();
+    }
     internal void ApplyRelocate(Vector3f position, Vector3f direction)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -340,7 +369,7 @@ public sealed class New_OrdinaryObject
         // or reset Unit.SmoothMove4Stop. The next active route/correction frame
         // continues from this new position with its existing cursor/target.
         ApplyObjectFace(direction);
-        relocation = (position, direction);
+        RemoteSpellStopPosition = null; relocation = (position, direction);
     }
     internal void ApplyTurn(ushort opcode, Vector3f position, Vector3f direction, Vector3f target)
     {
@@ -382,6 +411,7 @@ public sealed class New_OrdinaryObject
     internal void AdvanceStopCorrection(float seconds)
     {
         if (!Alive || !StopCorrectionActive || StopTarget is not { } target || relocation is not { } current) return;
+        RemoteSpellStopPosition = null;
         float distance = Distance(target, current.Position), step = stopSpeed * seconds;
         if (step < distance)
         {
@@ -479,6 +509,7 @@ internal sealed class OrdinaryPathState
         else face = V(update.FacePosition);
     }
     internal bool HasSmoothSync => adjusting;
+    internal void AbortSmoothSync() => adjusting = false;
     internal void CopySmoothSyncFrom(OrdinaryPathState previous)
     { adjusting=previous.adjusting;adjustTime=previous.adjustTime;scale=previous.scale; }
     internal bool Moving {get;private set;}=true;
