@@ -4,19 +4,30 @@ namespace Jianxia2.Client.Business;
 // weapon eligibility and target eligibility from the current accepted server
 // demo state. This type cannot grant a weapon, skill or MP and sends no packet.
 internal sealed record MobileTumoDemoView(
-    bool SourceKnown, long? ManaCost, long? CurrentMp,
+    bool SourceKnown, IReadOnlyList<Jianxia2.Shared.MobileBladeActionDefinition> Definitions,
+    int SelectedDisplaySkillId, string PendingDefinitionId, long? CurrentMp,
     bool WeaponKnown, bool WeaponEligible,
     bool TargetKnown, bool TargetSelected, string TargetName,
     bool Pending, bool CanSubmit, string Status)
 {
-    internal const int SourceSkillId = 2359, DisplaySkillId = 1038;
-    internal const string Name = "屠魔刀法", Icon = "UI_Skill:tu_mo_dao_fa";
-    internal string CostText => SourceKnown && ManaCost is >= 0 ? "消耗内力" + ManaCost.Value : "内力消耗待服务器确认";
+    internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
+    internal static string NameOf(int displaySkillId) => displaySkillId switch
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", _ => "尚未选择刀法" };
+    internal static string IconOf(int displaySkillId) => displaySkillId switch
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", _ => "" };
+    internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
+    internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : NameOf(0);
+    internal long? ManaCost => Selected?.ManaCost;
+    internal string CostText => Selected is { ManaCost: >= 0 } d ? "消耗内力" + d.ManaCost : "内力消耗待选择已确认刀法";
     internal string MpText => CurrentMp is >= 0 ? "当前内力：" + CurrentMp.Value : "当前内力未知";
-    internal bool Ready => SourceKnown && ManaCost is >= 0 && CurrentMp is >= 0 && CurrentMp.Value >= ManaCost.Value &&
+    internal bool Ready => SourceKnown && Selected is { ManaCost: >= 0 } d && CurrentMp is >= 0 && CurrentMp.Value >= d.ManaCost &&
         WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && CanSubmit;
-    internal string Reason => Pending ? "已提交，等待服务器确认；不会自动重发。" :
-        !SourceKnown || ManaCost is null or < 0 ? "等待服务器确认本次演示配置。" :
+    internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
+        "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
+    internal string Reason => Pending ? PendingText :
+        !SourceKnown ? "等待服务器确认两项刀法演示配置。" :
+        Selected is null ? "先按K明确选择屠魔或无怖，再使用快捷1。" :
+        ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
         !WeaponEligible ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。" :
         !TargetKnown ? "等待当前练习目标的服务器记录。" :
@@ -24,7 +35,7 @@ internal sealed record MobileTumoDemoView(
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
         !CanSubmit ? (string.IsNullOrWhiteSpace(Status) ? "当前操作尚不可提交，请等待服务器状态。" : Status) :
-        "已选中" + TargetName + "，点击原快捷图标或按1提交一次动作演示。";
+        "已选中" + TargetName + "，快捷1将提交一次" + Name + "动作演示。";
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
@@ -41,5 +52,6 @@ internal sealed record MobileTumoDemoView(
     };
     internal string Details => "NEW动作演示，不造成伤害。\n" + CostText + "；" + MpText + "。\n" +
         "须装备本模式确认的真实戒刀。原新手限制在本独立测试档中采用明确例外。\n" +
-        "原屠魔1038的Ready/Go/Hit/飞行特效配置为空，不替用斩魔11036的特效。\n" + Reason;
+        (Selected is { } d ? "服务器配置：原技能" + d.SourceSkillId + " / 显示" + d.DisplaySkillId + "，" + d.Level + "级。\n" : "尚未选择已确认刀法。\n") +
+        "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n" + Reason;
 }

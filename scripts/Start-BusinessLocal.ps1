@@ -93,9 +93,12 @@ function Import-LocalConfig {
     if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
     $saved = $json | ConvertFrom-Json
     foreach ($property in $saved.PSObject.Properties) {
-        if ($property.Name -eq 'TumoDemo') {
-            if ($property.Value -isnot [bool]) { throw 'TumoDemo must be a JSON boolean.' }
-            if ($property.Value) { throw 'TumoDemo is an isolated fresh mobile profile. Use scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -TumoDemo; this ordinary launcher cannot enable it.' }
+        if ($property.Name -in @('TumoDemo','BladeActionDemo')) {
+            if ($property.Value -isnot [bool]) { throw "$($property.Name) must be a JSON boolean." }
+            if ($property.Value) {
+                if ($property.Name -eq 'TumoDemo') { throw '旧TumoDemo v1已替换，请使用 -BladeActionDemo 和独立新档；旧存档不会迁移。' }
+                throw 'BladeActionDemo is an isolated fresh mobile profile. Use scripts/Start-MobileRepeatedLocal.ps1 -Target Server or Client -BladeActionDemo; this ordinary launcher cannot enable it.'
+            }
             $Config[$property.Name] = $property.Value
             continue
         }

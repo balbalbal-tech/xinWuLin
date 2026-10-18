@@ -5,7 +5,8 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
-    internal event Action? MobileTumoDemoRequested;
+    internal event Action<int>? MobileTumoDemoRequested;
+    internal event Action<int>? MobileTumoDemoSelectionRequested;
     internal event Action? MobileTumoDemoRefreshRequested;
     private object? _mobileTumoOwner;
     private long _mobileTumoEpoch;
@@ -13,19 +14,21 @@ public partial class GameUi
     private SourcePrefabView? _mobileTumoHud, _mobileTumoPanel;
     private Control? _mobileTumoSlot;
     private Button? _mobileTumoOpen;
+    private SourceScrollRegion? _mobileBladeScroll;
+    private readonly List<(int Id, Control Row)> _mobileBladeRows = [];
     internal bool MobileTumoDemoOpen => Page == "adventure" && ModalOpen && _section == "mobile-tumo-demo" &&
         _mobileTumoPanel is { } panel && GodotObject.IsInstanceValid(panel) && !panel.IsQueuedForDeletion() && ReferenceEquals(panel, _sourcePanel);
 
     internal void ResetMobileTumoDemo()
     {
         ++_mobileTumoEpoch; _mobileTumoOwner = null; _mobileTumoView = null;
-        CloseMobileTumoDemo(); _mobileTumoSlot = null; _mobileTumoOpen = null;
+        CloseMobileTumoDemo(); _mobileBladeRows.Clear(); _mobileTumoSlot = null; _mobileTumoOpen = null;
         if (_mobileTumoHud is { } old && GodotObject.IsInstanceValid(old))
         { old.Visible = false; old.GetParent()?.RemoveChild(old); old.QueueFree(); }
         _mobileTumoHud = null;
     }
     internal void CloseMobileTumoDemo()
-    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; }
+    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; _mobileBladeScroll = null; _mobileBladeRows.Clear(); }
     private bool TumoOwnerCurrent(object owner, long epoch) => ReferenceEquals(owner, _mobileTumoOwner) && epoch == _mobileTumoEpoch &&
         Page == "adventure" && _mobileTumoView is not null;
 
@@ -43,7 +46,7 @@ public partial class GameUi
             var slot = source.Object("BaseSkill1") ?? throw new InvalidDataException("tumo_demo_original_slot_missing");
             _mobileTumoSlot = slot; slot.Reparent(root, false); slot.Rotation = 0; slot.SetAnchorsPreset(LayoutPreset.TopLeft);
             foreach (string hidden in new[] { "SpellJoyStick", "$OnClicksfx", "$SpellCD", "BackGround" }) VisibleIn(slot, hidden, false);
-            SpriteIn(slot, "$Icon", SourceIcons.Get(MobileTumoDemoView.Icon)); TextIn(slot, "$level", "1"); TextIn(slot, "$CDTime", "");
+            VisibleIn(slot, "$Icon", false); TextIn(slot, "$level", ""); TextIn(slot, "$CDTime", "");
             long epoch = _mobileTumoEpoch;
             foreach (var button in Tree(slot).OfType<Button>())
             {
@@ -58,22 +61,31 @@ public partial class GameUi
             _mobileTumoOpen = Ui.Button("动作演示 K", () => { if (TumoOwnerCurrent(owner, epoch)) ToggleMobileTumoDemo(); }, new Vector2(168, 36));
             _mobileTumoOpen.Name = "MobileTumoDemoSkillsOpen"; root.AddChild(_mobileTumoOpen);
         }
-        bool changed = _mobileTumoView != state; _mobileTumoView = state;
+        bool changed = _mobileTumoView != state;
+        bool catalogChanged = _mobileTumoView?.SourceKnown != state.SourceKnown || !ReferenceEquals(_mobileTumoView?.Definitions, state.Definitions);
+        _mobileTumoView = state;
         var current = _mobileTumoSlot!; current.Visible = !ModalOpen;
-        string tooltip = "快捷1 · " + MobileTumoDemoView.Name + " · NEW动作演示\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
+        VisibleIn(current, "$Icon", state.Selected is not null);
+        if (state.Selected is { } definition) SpriteIn(current, "$Icon", SourceIcons.Get(MobileTumoDemoView.IconOf(definition.DisplaySkillId)));
+        TextIn(current, "$level", state.Selected?.Level.ToString() ?? "");
+        string tooltip = "快捷1 · " + state.Name + " · NEW动作演示\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
         current.TooltipText = tooltip;
         foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
             icon.Modulate = state.Ready ? Colors.White : new Color(.45f, .45f, .45f, 1);
         if (_mobileTumoOpen is { } open) { open.Visible = !ModalOpen; open.Disabled = false; }
-        if (changed && MobileTumoDemoOpen) RenderMobileTumoDemoDetails();
+        if (changed && MobileTumoDemoOpen)
+        {
+            if (catalogChanged) RenderMobileBladeActionRows();
+            RenderMobileTumoDemoDetails();
+        }
         FitMobileTumoDemoHud();
     }
     internal bool HandleMobileTumoDemoShortcut()
     {
         if (Page != "adventure" || ModalOpen || TextFocused || _mobileTumoOwner is null || _mobileTumoView is not { } state ||
             _mobileTumoSlot is not { } slot || !GodotObject.IsInstanceValid(slot) || slot.IsQueuedForDeletion() || !slot.IsVisibleInTree()) return false;
-        if (state.Ready) MobileTumoDemoRequested?.Invoke();
+        if (state.Ready) MobileTumoDemoRequested?.Invoke(state.SelectedDisplaySkillId);
         else SetAdventureNotice(state.Reason, prominent: true);
         return true;
     }
@@ -90,29 +102,55 @@ public partial class GameUi
         panel.SetVisible("$jiBenPage?", true);
         var basic = panel.Object("$jiBenPage?") ?? throw new InvalidDataException("tumo_demo_skill_page_missing");
         VisibleIn(basic, "$icon", false); VisibleIn(basic, "$Tips", true);
-        panel.SetRichTextWithin(basic, "$info", "NEW动作演示，无伤害。关闭后按1提交；重新打开本页可读取状态。");
+        panel.SetRichTextWithin(basic, "$info", "NEW刀法动作演示，无伤害。点击一项作为下一次快捷1；关闭后按1提交。");
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("tumo_demo_list_missing");
         var scroll = panel.MakePanelScroll(list, "MobileTumoDemoSkillScroll") ?? throw new InvalidDataException("tumo_demo_list_clip_missing");
-        var grid = SourcePrefabView.ChildNamed(basic, "$skillGrid?") ?? throw new InvalidDataException("tumo_demo_grid_missing");
-        var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("tumo_demo_template_missing"); template.Visible = false;
-        var row = panel.CloneSubtree(template, grid); row.Visible = true; row.Position = template.Position;
-        TextIn(row, "$skillName", MobileTumoDemoView.Name); TextIn(row, "$skillInfo", "NEW动作演示 · 快捷1"); SpriteIn(row, "$skillIcon", SourceIcons.Get(MobileTumoDemoView.Icon));
+        _mobileBladeScroll = scroll;
         long epoch = _mobileTumoEpoch;
         MobileCombatSkillSlider.Bind(panel, basic, list, scroll,
             () => TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel), () => _mobileTumoEpoch);
-        foreach (var button in Tree(row).OfType<Button>())
-        {
-            button.Disabled = false; button.Name = "MobileTumoDemoSkillDetail"; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
-            button.TooltipText = "查看屠魔动作演示说明；不会施放或学习。";
-            button.Pressed += () => { if (TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel)) RenderMobileTumoDemoDetails(); };
-        }
+        RenderMobileBladeActionRows();
         VisibleIn(basic, "$SpellChoseForm?", false); scroll.RefreshBounds(); RenderMobileTumoDemoDetails(); return true;
+    }
+    private void RenderMobileBladeActionRows()
+    {
+        if (!MobileTumoDemoOpen || _mobileTumoPanel is not { } panel || _mobileTumoOwner is not { } owner || _mobileTumoView is not { } state) return;
+        foreach (var (_, old) in _mobileBladeRows)
+            if (GodotObject.IsInstanceValid(old)) { old.Visible = false; old.GetParent()?.RemoveChild(old); old.QueueFree(); }
+        _mobileBladeRows.Clear();
+        var basic = panel.Object("$jiBenPage?")!;
+        var grid = SourcePrefabView.ChildNamed(basic, "$skillGrid?") ?? throw new InvalidDataException("blade_demo_grid_missing");
+        var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("blade_demo_template_missing"); template.Visible = false;
+        long epoch = _mobileTumoEpoch; int rowIndex = 0; var cell = panel.GridCell(grid);
+        if (state.SourceKnown) foreach (var definition in state.Definitions)
+        {
+            int id = definition.DisplaySkillId;
+            var row = panel.CloneSubtree(template, grid); row.Visible = true;
+            row.Position = template.Position + new Vector2(0, rowIndex++ * cell.Y); _mobileBladeRows.Add((id, row));
+            TextIn(row, "$skillName", MobileTumoDemoView.NameOf(id));
+            SpriteIn(row, "$skillIcon", SourceIcons.Get(MobileTumoDemoView.IconOf(id)));
+            foreach (var button in Tree(row).OfType<Button>())
+            {
+                button.Disabled = false; button.Name = "MobileBladeActionSelect" + id; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
+                button.TooltipText = "选择" + MobileTumoDemoView.NameOf(id) + "供下次快捷1使用；不立即施放或学习。";
+                button.Pressed += () =>
+                {
+                    if (TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel) &&
+                        GodotObject.IsInstanceValid(row) && row.IsVisibleInTree() && !button.Disabled &&
+                        _mobileTumoView is { SourceKnown: true } current && current.Definitions.Any(d => d.DisplaySkillId == id))
+                        MobileTumoDemoSelectionRequested?.Invoke(id);
+                };
+            }
+        }
+        _mobileBladeScroll?.RefreshBounds();
     }
     private void RenderMobileTumoDemoDetails()
     {
         if (!MobileTumoDemoOpen || _mobileTumoPanel is not { } panel || _mobileTumoView is not { } state) return;
         var basic = panel.Object("$jiBenPage?")!;
-        TextIn(basic, "$SpellName", MobileTumoDemoView.Name); TextIn(basic, "$SpellUseLevel", "NEW动作演示资格");
+        foreach (var (id, row) in _mobileBladeRows)
+            if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW动作演示");
+        TextIn(basic, "$SpellName", state.Name); TextIn(basic, "$SpellUseLevel", "NEW动作演示资格");
         TextIn(basic, "$UpdataNeed", "不学习、不升级、不写正常六技快捷排列。");
         panel.SetRichTextWithin(basic, "$SpellDesc", "本独立测试只演示原动作与声音，不造成伤害。");
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);

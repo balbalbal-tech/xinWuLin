@@ -10,39 +10,43 @@ public sealed record MobileTumoDemoEvent(long Sequence, MobileTumoDemoEventKind 
     uint CastSerial, ulong CastInstance, Vector3f Position, Vector3f Direction, uint AnimationTime,
     bool IsCanceled = false, int InterruptBy = 0)
 {
-    public uint SkillId => 1038;
+    public MobileBladeActionDefinition Definition { get; init; } = new();
+    public uint SkillId => checked((uint)Definition.DisplaySkillId);
+    public string DefinitionId => Definition.DefinitionId;
 }
 
 public sealed partial class MobileBootstrapClient
 {
-    public bool EnableTumoDemo { get; }
+    public bool EnableBladeActionDemo { get; }
     private bool _tumoDemoAccepted, _tumoSending, _tumoAwaitFresh;
     private string? _tumoStateRequest;
     private MobileTumoDemoState? _tumoState;
+    private MobileBladeActionDefinition[]? _tumoCatalog;
     private string _tumoError = "";
     private uint _tumoSerial;
     private long _tumoEventSequence, _tumoRequestedAt, _tumoFreshFloor;
     private int _tumoStage;
     private CancellationTokenSource _tumoCancellation = new();
     private sealed record TumoRoot(long Epoch, New_OrdinaryRenderScope Scope, object Hero, New_OrdinaryObject Target,
-        object TargetCreation, uint Serial, ulong Instance);
+        object TargetCreation, uint Serial, ulong Instance, MobileBladeActionDefinition Definition);
     private TumoRoot? _tumoRoot;
     private New_OrdinaryObject? _tumoKnownTarget;
     private object? _tumoKnownCreation;
     private readonly List<MobileTumoDemoEvent> _tumoEvents = [];
-    private bool TumoDemoAdmitted => EnableTumoDemo && _tumoDemoAccepted;
-    public bool CanUseTumoDemo => TumoDemoAdmitted && WorldOwnerCurrent && Connection.Connected &&
+    private bool TumoDemoAdmitted => EnableBladeActionDemo && _tumoDemoAccepted;
+    public bool CanUseBladeActionDemo => TumoDemoAdmitted && WorldOwnerCurrent && Connection.Connected &&
         Phase == MobileBootstrapPhase.InMap && Presentation.Hero is { AppearanceId: 1011, Gender: "male" };
-    public MobileTumoDemoState? TumoDemoState => _tumoState;
-    public string TumoDemoError => _tumoError.Length != 0 ? _tumoError :
+    public MobileTumoDemoState? BladeActionDemoState => _tumoState;
+    public string BladeActionDemoError => _tumoError.Length != 0 ? _tumoError :
         (_tumoRoot is not null || _tumoAwaitFresh) && _milliseconds() >= _tumoRequestedAt &&
         _milliseconds() - _tumoRequestedAt >= 5000 ? "tumo_demo_waiting_for_completion" : "";
     // NEW feedback deadline only; it never clears a pending root or grants a cast.
-    public bool TumoDemoPending => _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh;
+    public bool BladeActionDemoPending => _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh;
     public IReadOnlyList<MobileTumoDemoEvent> TumoDemoEvents => _tumoEvents.AsReadOnly();
+    public IReadOnlyList<MobileTumoDemoEvent> BladeActionDemoEvents => TumoDemoEvents;
     private bool TumoIdle => CanMutateLivingHero && Presentation.CurrentHp is > 0 &&
         RepeatedPath is { ActiveOperation: null, Motion.Moving: false } && MovementWritesCompleted && !MovementWritesFailed;
-    public bool IsTumoDemoTarget(New_OrdinaryObject target) => CanUseTumoDemo && EnteredMap?.InstanceGuid.MapId == 8 &&
+    public bool IsBladeActionDemoTarget(New_OrdinaryObject target) => CanUseBladeActionDemo && EnteredMap?.InstanceGuid.MapId == 8 &&
         OrdinaryScope is { } scope && scope.Current(target) && scope.AllowsCreature(target.Guid) &&
         target.Guid == ObjGuid.Create(MobileTumoDemoContract.TargetUid, 10) &&
         ReferenceEquals(target, _tumoKnownTarget) && ReferenceEquals(target.CreationIdentity, _tumoKnownCreation) &&
@@ -52,54 +56,61 @@ public sealed partial class MobileBootstrapClient
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
         equipment.Items.Count == 1 && equipment.Items[0] is { Storage: 0, Slot: 10, TypeId: 1001 } item &&
         item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial;
-    public bool CanCastTumoDemo(New_OrdinaryObject target) => IsTumoDemoTarget(target) && !TumoDemoPending &&
-        TumoIdle && _combatHasSpeed && Presentation.CurrentMp is >= 1 && TumoWeaponEquipped &&
+    private MobileBladeActionDefinition? BladeDefinition(int displaySkillId) =>
+        _tumoCatalog?.SingleOrDefault(d => d.DisplaySkillId == displaySkillId);
+    public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) =>
+        BladeDefinition(displaySkillId) is { } definition && IsBladeActionDemoTarget(target) && !BladeActionDemoPending &&
+        TumoIdle && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
         _tumoState is { Enabled: true, Saved: true, Available: true, Status: "ready", PendingCastSerial: 0, Code: "" };
-    public bool TryCastTumoDemo(New_OrdinaryObject target)
+    public bool TryCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId)
     {
-        if (!CanCastTumoDemo(target) || _tumoSerial == uint.MaxValue) return false;
+        if (!CanCastBladeActionDemo(target, displaySkillId) || _tumoSerial == uint.MaxValue ||
+            BladeDefinition(displaySkillId) is not { } definition) return false;
         var motion = RepeatedPath!.Motion; var position = target.Snapshot().Body.Locatable.Position;
         if (!MobileTargetCastDirection.TryResolve(motion.Position, position, motion.Direction, out var direction)) return false;
         uint serial = ++_tumoSerial;
-        var packet = MobileWorldCodec.EncodeSpellCastRequest(new(1038, serial, target.Guid, position,
+        var packet = MobileWorldCodec.EncodeSpellCastRequest(new(definition.DisplaySkillId, serial, target.Guid, position,
             _combatSpeedEpoch, motion.Position, direction));
-        _tumoRoot = new(ScopeEpoch, OrdinaryScope!, Presentation.Hero!, target, target.CreationIdentity, serial, 0);
+        _tumoRoot = new(ScopeEpoch, OrdinaryScope!, Presentation.Hero!, target, target.CreationIdentity, serial, 0, definition);
         _tumoStage = 0; _tumoRequestedAt = _milliseconds(); _tumoError = "";
         _ = Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), _tumoCancellation.Token);
         return true; // No predictedMP, stage, animation, damage or learned skill.
     }
-    public bool RequestTumoDemoState()
+    public bool RequestBladeActionDemoState()
     {
-        if (!CanUseTumoDemo || _tumoStateRequest is not null) return false;
+        if (!CanUseBladeActionDemo || _tumoStateRequest is not null) return false;
         _tumoSending = true;
         try { _tumoStateRequest = SendControl(MobileTumoDemoOp.StateRequest, new EmptyRequest()); return true; }
         finally { _tumoSending = false; }
     }
     private bool AdmitTumoDemoControl(ushort opcode, Versioned value) => opcode == MobileTumoDemoOp.StateRequest &&
-        _tumoSending && CanUseTumoDemo && value is EmptyRequest;
+        _tumoSending && CanUseBladeActionDemo && value is EmptyRequest;
     private Versioned PrepareTumoDemoAuthentication(ushort opcode, Versioned value)
     {
         if (opcode is Op.AuthLogin or Op.AuthRegister && value is AuthRequest a)
         {
-            if (a.TumoDemo && !EnableTumoDemo) throw new InvalidOperationException("mobile_tumo_demo_not_enabled");
-            _tumoDemoAccepted = false; return a with { TumoDemo = EnableTumoDemo };
+            if (a.TumoDemo) throw new InvalidOperationException(MobileBladeActionContract.LegacyReplacementError);
+            if (a.BladeActionDemo && !EnableBladeActionDemo) throw new InvalidOperationException("mobile_blade_action_demo_not_enabled");
+            _tumoDemoAccepted = false; return a with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
-            if (r.TumoDemo && !EnableTumoDemo) throw new InvalidOperationException("mobile_tumo_demo_not_enabled");
-            _tumoDemoAccepted = false; return r with { TumoDemo = EnableTumoDemo };
+            if (r.TumoDemo) throw new InvalidOperationException(MobileBladeActionContract.LegacyReplacementError);
+            if (r.BladeActionDemo && !EnableBladeActionDemo) throw new InvalidOperationException("mobile_blade_action_demo_not_enabled");
+            _tumoDemoAccepted = false; return r with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo };
         }
         if (opcode == Op.Logout) _tumoDemoAccepted = false;
         return value;
     }
     private void AcceptTumoDemoAuthentication(AuthResult auth)
     {
-        if (auth.TumoDemoAccepted != EnableTumoDemo) throw new InvalidDataException("mobile_tumo_demo_capability_not_accepted");
-        _tumoDemoAccepted = auth.TumoDemoAccepted;
+        if (auth.TumoDemoAccepted || auth.BladeActionDemoAccepted != EnableBladeActionDemo)
+            throw new InvalidDataException("mobile_blade_action_demo_capability_not_accepted");
+        _tumoDemoAccepted = auth.BladeActionDemoAccepted;
     }
     private void ReceiveTumoDemoState(Jianxia2.Shared.Packet packet)
     {
-        if (!CanUseTumoDemo) throw new InvalidDataException("mobile_tumo_demo_state_scope");
+        if (!CanUseBladeActionDemo) throw new InvalidDataException("mobile_tumo_demo_state_scope");
         var state = ReadControl<MobileTumoDemoState>(packet);
         if (state.RequestId.Length != 0)
         {
@@ -117,6 +128,12 @@ public sealed partial class MobileBootstrapClient
                 state.ServerTimeMs < previous.ServerTimeMs || state.NextCastSequence < previous.NextCastSequence)
                 throw new InvalidDataException("mobile_tumo_demo_state_regression");
         }
+        if (_tumoCatalog is not null && !_tumoCatalog.SequenceEqual(state.Definitions))
+            throw new InvalidDataException("mobile_blade_action_catalog_changed_in_scope");
+        if (_tumoRoot is { } pending && state.PendingCastSerial == pending.Serial &&
+            (state.PendingDefinitionId != pending.Definition.DefinitionId || pending.Instance != 0 && state.PendingCastInstance != pending.Instance))
+            throw new InvalidDataException("mobile_blade_action_pending_definition");
+        _tumoCatalog ??= state.Definitions.ToArray();
         _tumoKnownTarget = null; _tumoKnownCreation = null;
         if (state.TargetKnown)
         {
@@ -130,13 +147,15 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateTumoDemoState(MobileTumoDemoState s)
     {
-        if (s.PolicyId != MobileTumoDemoContract.PolicyId || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
+        if (s.PolicyId != MobileBladeActionContract.PolicyId || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
             s.Generation <= 0 || string.IsNullOrEmpty(s.MovementSession) || s.MovementSession.Length > 128 ||
             s.MapId != EnteredMap!.InstanceGuid.MapId || s.StateSequence <= 0 || s.PositionRevision < 0 || s.PlayerRevision < 0 ||
-            s.Revision < 0 || s.ServerTimeMs < 0 || s.SourceSkillId != 2359 || s.DisplaySkillId != 1038 || s.Level != 1 || s.ManaCost != 1 ||
+            s.Revision < 0 || s.ServerTimeMs < 0 || s.SourceSkillId != 0 || s.DisplaySkillId != 0 || s.Level != 0 || s.ManaCost != 0 ||
+            s.ActionCatalogVersion != MobileBladeActionContract.ActionCatalogVersion || !MobileBladeActionContract.IsCatalogShapeValid(s.Definitions) ||
             s.NextCastSequence <= 0 || s.TargetUid != MobileTumoDemoContract.TargetUid ||
             s.TargetKnown && (s.MapId != 8 || s.TargetCreationGeneration <= 0) ||
-            (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) ||
+            (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
+            (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "ready") ||
             s.Available != (s.Status == "ready") || s.Available && (!s.Saved || s.PendingCastSerial != 0) ||
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
@@ -155,8 +174,8 @@ public sealed partial class MobileBootstrapClient
     }
     private bool TryReceiveTumoDemoWorld(MobilePacket packet)
     {
-        if (!EnableTumoDemo || packet.Opcode is not (188 or 193 or 194 or 195 or 197)) return false;
-        if (!CanUseTumoDemo) throw new InvalidDataException("mobile_tumo_demo_world_scope");
+        if (!EnableBladeActionDemo || packet.Opcode is not (188 or 193 or 194 or 195 or 197)) return false;
+        if (!CanUseBladeActionDemo) throw new InvalidDataException("mobile_tumo_demo_world_scope");
         if (packet.Opcode == 188) { ReceiveTumoReply(MobileWorldCodec.DecodeSpellCastResponse(packet)); return true; }
         if (packet.Opcode == 197) { ReceiveTumoStop(MobileWorldCodec.DecodeSpellStop(packet)); return true; }
         ReceiveTumoStage(packet); return true;
@@ -193,12 +212,15 @@ public sealed partial class MobileBootstrapClient
     private void ReceiveTumoStage(MobilePacket packet)
     {
         var s = MobileWorldCodec.DecodeSpellStage(packet);
-        if (s.SpellId != 1038 || s.Level != 1 || s.SubSkillId != 0 || s.Flags != 0 || s.CastSpeed != 1 ||
+        if (s.SpellId > int.MaxValue || BladeDefinition((int)s.SpellId) is null || s.Level != 1 || s.SubSkillId != 0 || s.Flags != 0 || s.CastSpeed != 1 ||
             s.Caster != HeroGuid || !MobileTargetCastDirection.IsLegal(s.Direction))
             throw new InvalidDataException("mobile_tumo_demo_stage_shape");
         if (OldTumoSerial(s.SpellSerial)) return;
         var root = RequireTumoRoot(s.SpellSerial, s.InstanceId, s.Caster, s.Target, true);
-        uint duration = packet.Opcode switch { 193 => 0, 194 => 666, 195 => 266, _ => throw new InvalidDataException("mobile_tumo_demo_stage_opcode") };
+        if (s.SpellId != root.Definition.DisplaySkillId || s.Level != root.Definition.Level)
+            throw new InvalidDataException("mobile_blade_action_stage_definition");
+        uint duration = packet.Opcode switch { 193 => root.Definition.ChantMilliseconds, 194 => root.Definition.ChannelMilliseconds,
+            195 => root.Definition.CastMilliseconds, _ => throw new InvalidDataException("mobile_tumo_demo_stage_opcode") };
         int expected = packet.Opcode - 193;
         if (_tumoStage != expected || s.AnimationTime != duration) throw new InvalidDataException("mobile_tumo_demo_stage_order");
         _tumoStage = expected + 1;
@@ -206,10 +228,12 @@ public sealed partial class MobileBootstrapClient
     }
     private void ReceiveTumoStop(MobileSpellStop stop)
     {
-        if (stop.SpellId != 1038 || stop.Level != 1 || stop.Flags != 0 || stop.Caster != HeroGuid ||
+        if (stop.SpellId > int.MaxValue || BladeDefinition((int)stop.SpellId) is null || stop.Level != 1 || stop.Flags != 0 || stop.Caster != HeroGuid ||
             !MobileTargetCastDirection.IsLegal(stop.Direction)) throw new InvalidDataException("mobile_tumo_demo_stop_shape");
         if (OldTumoSerial(stop.SpellSerial)) return;
         var root = RequireTumoRoot(stop.SpellSerial, stop.InstanceId, stop.Caster, stop.Target, false);
+        if (stop.SpellId != root.Definition.DisplaySkillId || stop.Level != root.Definition.Level)
+            throw new InvalidDataException("mobile_blade_action_stop_definition");
         if (_tumoStage < 1 || !stop.IsCanceled && _tumoStage != 3) throw new InvalidDataException("mobile_tumo_demo_stop_order");
         AddTumoEvent(MobileTumoDemoEventKind.Stop, root, stop.Position, stop.Direction, 0, stop.IsCanceled, stop.InterruptBy);
         _tumoRoot = null; _tumoStage = 0; _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
@@ -220,13 +244,13 @@ public sealed partial class MobileBootstrapClient
     {
         if (_tumoEvents.Count == 128) _tumoEvents.RemoveAt(0);
         _tumoEvents.Add(new(checked(++_tumoEventSequence), kind, root.Epoch, HeroGuid, root.Hero, root.Target,
-            root.TargetCreation, root.Serial, root.Instance, position, direction, duration, canceled, interruptBy));
+            root.TargetCreation, root.Serial, root.Instance, position, direction, duration, canceled, interruptBy) { Definition = root.Definition });
     }
     private void RetireTumoDemo()
     {
         if (_tumoStateRequest is { } id) { _pending.Remove(id); _controlDeadline.Complete(id); }
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();
-        _tumoStateRequest = null; _tumoState = null; _tumoRoot = null; _tumoStage = 0;
+        _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0;
         _tumoKnownTarget = null; _tumoKnownCreation = null; _tumoEvents.Clear(); _tumoError = ""; _tumoAwaitFresh = false;
         _tumoRetiredPrefix = null;
         // Local issued SN/event high-water never resets or replays on a new scope.

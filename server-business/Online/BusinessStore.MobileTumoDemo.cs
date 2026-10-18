@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.ActiveSkills;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost;
 
@@ -25,10 +26,18 @@ internal sealed record StoredMobileTumoCast
     [JsonRequired] public uint WeaponGuid{get;init;}
     [JsonRequired] public uint WeaponSerial{get;init;}
     [JsonRequired] public long TargetCreation{get;init;}
+    // Nullable only so a legacy v1 document can reach its explicit marker
+    // diagnostic. V2 validation requires every value; null never implies Tumo.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SourceSkillId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? DisplaySkillId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SkillLevel{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? ManaCost{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? DefinitionId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ConfigurationDigest{get;init;}
 }
 internal sealed record StoredMobileTumoCasts
 {
-    [JsonRequired] public int Version{get;init;}=1;
+    [JsonRequired] public int Version{get;init;}=2;
     [JsonRequired] public uint Character{get;init;}
     [JsonRequired] public int Generation{get;init;}
     [JsonRequired] public long Revision{get;init;}=1;
@@ -37,18 +46,28 @@ internal sealed record StoredMobileTumoCasts
 }
 internal static class MobileTumoDemoPolicy
 {
-    internal const int Version=1,MaximumCasts=1024;
-    internal static readonly string Hash=AdventureInitialPolicy.Digest(MobileTumoDemoContract.RuntimeMode+"|male1011-fresh-only|source2359-mobile1038-L1-MP1|real-one-blade0-3-53|portal25-8-existing|known28732|no-damage|new-stage0-666-266-stop1000");
-    internal static bool WorldEnabled(OnlineState state)=>state.MobileTumoWorld is{Version:Version,Policy:MobileTumoDemoContract.RuntimeMode} marker&&marker.Sha256==Hash;
+    internal const int Version=2,MaximumCasts=1024;
+    private static readonly string LegacyHash=AdventureInitialPolicy.Digest(MobileTumoDemoContract.RuntimeMode+"|male1011-fresh-only|source2359-mobile1038-L1-MP1|real-one-blade0-3-53|portal25-8-existing|known28732|no-damage|new-stage0-666-266-stop1000");
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(MobileBladeActionContract.RuntimeMode+
+        "|male1011-fresh-only|cast-owner-v2|real-one-blade0-3-53|portal25-8-existing|known28732|no-damage|"+
+        string.Join("|",BladeActionDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    // Storage identity only. The Host must separately require the new launch
+    // mode and this peer's BladeActionDemoAccepted capability.
+    internal static bool WorldEnabled(OnlineState state)=>state.MobileTumoWorld is{Version:Version,Policy:MobileBladeActionContract.RuntimeMode} marker&&marker.Sha256==Hash;
+    internal static bool IsLegacyWorld(OnlineState state)=>state.MobileTumoWorld is{Version:1,Policy:MobileTumoDemoContract.RuntimeMode} marker&&marker.Sha256==LegacyHash;
     internal static void Open(OnlineState state,bool enabled,bool fileExisted)
     {
+        // Before v2 field validation, report the recognized old document without
+        // rewriting its owner, grant, accounts, inventory or receipts.
+        if(IsLegacyWorld(state))throw new InvalidDataException(MobileBladeActionContract.LegacySaveError);
         if(!enabled)
-        {if(state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||state.MobileTumoCasts is not null)throw new InvalidDataException("mobile_tumo_capability_required_for_save");return;}
+        {if(state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||state.MobileTumoCasts is not null)throw new InvalidDataException("blade_action_capability_required_for_save");return;}
         if(fileExisted)
-        {if(!WorldEnabled(state))throw new InvalidDataException("mobile_tumo_fresh_world_required");return;}
-        if(state.Characters.Count!=0||state.AdventurePlayers.Count!=0||state.Gameplay.Actors.Count!=0||state.MobileFemaleProfile is not null)
-            throw new InvalidDataException("mobile_tumo_fresh_world_required");
-        state.MobileTumoWorld=new(){Version=Version,Policy=MobileTumoDemoContract.RuntimeMode,Sha256=Hash};
+        {if(!WorldEnabled(state))throw new InvalidDataException("blade_action_fresh_world_required");return;}
+        if(state.Accounts.Count!=0||state.Characters.Count!=0||state.AdventurePlayers.Count!=0||state.Gameplay.Actors.Count!=0||
+           state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||state.MobileTumoCasts is not null)
+            throw new InvalidDataException("blade_action_fresh_world_required");
+        state.MobileTumoWorld=new(){Version=Version,Policy=MobileBladeActionContract.RuntimeMode,Sha256=Hash};
         state.MobileTumoWeapons=[];state.MobileTumoCasts=[];
     }
     internal static bool Eligible(OnlineState s,uint id)
@@ -64,9 +83,25 @@ internal static class MobileTumoDemoPolicy
             p.FactionTravel is null&&p.CityTour is null&&p.StarterTraining is null&&p.StarterTown is null&&
             !s.ActiveSkills.ContainsKey(id)&&!s.CombatSkills.ContainsKey(id);
     }
-    private static bool HashText(string s)=>s is{Length:64}&&s.All(char.IsAsciiHexDigit);
+    private static bool HashText(string? s)=>s is{Length:64}&&s.All(char.IsAsciiHexDigit);
+    private static MobileBladeActionDefinition RequireDefinition(MobileBladeActionDefinition? definition)
+    {
+        if(definition is null||BladeActionDefinitions.Find(definition.DisplaySkillId) is not{} exact||definition!=exact)
+            throw new InvalidDataException("blade_action_cast_definition");
+        return exact;
+    }
+    internal static MobileBladeActionDefinition DefinitionFor(StoredMobileTumoCast receipt)
+    {
+        if(receipt is null||receipt.DefinitionId is null||BladeActionDefinitions.Find(receipt.DefinitionId) is not{} definition||
+           receipt.SourceSkillId!=definition.SourceSkillId||receipt.DisplaySkillId!=definition.DisplaySkillId||
+           receipt.SkillLevel!=definition.Level||receipt.ManaCost!=definition.ManaCost||
+           receipt.ConfigurationDigest!=definition.ConfigurationDigest)
+            throw new InvalidDataException("blade_action_cast_definition");
+        return definition;
+    }
     internal static void Validate(OnlineState s)
     {
+        if(IsLegacyWorld(s))throw new InvalidDataException(MobileBladeActionContract.LegacySaveError);
         if(s.MobileTumoWorld is null)
         {if(s.MobileTumoWeapons is not null||s.MobileTumoCasts is not null)throw new InvalidDataException("mobile_tumo_marker_required");return;}
         if(!WorldEnabled(s)||s.MobileTumoWeapons is null||s.MobileTumoCasts is null||s.MobileTumoWeapons.Count!=s.Characters.Count||
@@ -82,14 +117,14 @@ internal static class MobileTumoDemoPolicy
                m.Medicine is not null||m.HpMedicine is not null||m.MedicineShortcut is not null||m.HpMedicineShortcut is not null)
                 throw new InvalidDataException("mobile_tumo_role_domain");
             var c=s.MobileTumoCasts[id];var p=s.AdventurePlayers[id];
-            if(c is null||c.Version!=1||c.Character!=id||c.Generation!=p.CharacterGeneration||c.Revision<1||c.Casts is null||
-               c.Casts.Count>MaximumCasts||c.NextSequence!=c.Casts.Count+1||c.Casts.Select(x=>x.OperationId).Distinct().Count()!=c.Casts.Count)
+            if(c is null||c.Version!=Version||c.Character!=id||c.Generation!=p.CharacterGeneration||c.Revision<1||c.Casts is null||
+               c.Casts.Count>MaximumCasts||c.NextSequence!=c.Casts.Count+1||c.Casts.Any(x=>x is null)||c.Casts.Select(x=>x.OperationId).Distinct().Count()!=c.Casts.Count)
                 throw new InvalidDataException("mobile_tumo_cast_ledger");
             for(int i=0;i<c.Casts.Count;i++)
             {
-                var v=c.Casts[i];
+                var v=c.Casts[i];var definition=DefinitionFor(v);
                 if(v.Sequence!=i+1||!HashText(v.OperationId)||!HashText(v.RequestHash)||v.Serial==0||v.AcceptedMs<0||
-                   v.MaxMp!=100||v.MpBefore<1||v.MpBefore>v.MaxMp||v.MpAfter!=v.MpBefore-1||
+                   v.MaxMp!=100||v.MpBefore<definition.ManaCost||v.MpBefore>v.MaxMp||v.MpAfter!=v.MpBefore-definition.ManaCost||
                    v.WeaponGuid!=MobileTumoWeaponCatalog.WireGuid(id)||v.WeaponSerial!=v.WeaponGuid||v.TargetCreation<1||
                    v.Status is not("pending" or "resolved" or "cancelled")||
                    (v.Status=="pending"?(i!=c.Casts.Count-1||v.EndedMs!=0||v.Reason.Length!=0):v.EndedMs<v.AcceptedMs||v.Reason.Length is <1 or >128))
@@ -98,28 +133,34 @@ internal static class MobileTumoDemoPolicy
         }
     }
     internal static StoredMobileTumoCast StageAccept(OnlineState next,uint id,int generation,string operation,string requestHash,uint serial,long now,
-        int expectedMp,int expectedMaxMp,long targetCreation)
+        int expectedMp,int expectedMaxMp,long targetCreation,MobileBladeActionDefinition definition)
     {
+        definition=RequireDefinition(definition);
         if(!WorldEnabled(next)||!Eligible(next,id)||next.AdventurePlayers[id].CharacterGeneration!=generation||!HashText(operation)||!HashText(requestHash)||serial==0||now<0||targetCreation<1)
             throw new InvalidOperationException("mobile_tumo_cast_owner");
         var casts=next.MobileTumoCasts![id];
+        if(casts.Version!=Version)throw new InvalidOperationException("mobile_tumo_cast_ledger");
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
-        {if(prior.RequestHash!=requestHash)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+        {if(prior.RequestHash!=requestHash||DefinitionFor(prior)!=definition)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
         if(casts.Casts.Count>=MaximumCasts||casts.Casts.LastOrDefault() is{Status:"pending"})throw new InvalidOperationException("mobile_tumo_cast_busy_or_capacity");
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
-        if(!weapon.Known||!weapon.Approved||expectedMaxMp!=100||expectedMp<1||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
+        if(!weapon.Known||!weapon.Approved||expectedMaxMp!=100||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
         var value=new StoredMobileTumoCast{Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
-            MpBefore=expectedMp,MpAfter=expectedMp-1,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation};
+            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,
+            SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
+            DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
         next.MobileTumoCasts[id]=casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Casts=[..casts.Casts,value]};
-        next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-1}};
+        next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;
     }
     internal static StoredMobileTumoCast StageEnd(OnlineState next,uint id,long sequence,long now,bool cancelled,string reason)
     {
         var ledger=next.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("mobile_tumo_end_owner");
+        if(!WorldEnabled(next)||ledger.Version!=Version)throw new InvalidOperationException("mobile_tumo_end_owner");
         var root=ledger.Casts.LastOrDefault()??throw new InvalidOperationException("mobile_tumo_end_root");
+        _=DefinitionFor(root); // End/cancel cannot erase or reinterpret the accepted skill.
         if(root.Sequence!=sequence||now<root.AcceptedMs||reason.Length is <1 or >128)throw new InvalidOperationException("mobile_tumo_end_identity");
         if(root.Status!="pending")return root;
         var ended=root with{Status=cancelled?"cancelled":"resolved",EndedMs=now,Reason=reason};

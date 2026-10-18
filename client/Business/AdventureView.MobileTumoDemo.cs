@@ -25,7 +25,7 @@ internal partial class AdventureView
     {
         if (!ReferenceEquals(_tumoVisualOwner, owner))
         { ClearMobileTumoDemoVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
-        if (!owner.CanUseTumoDemo || !HeroReady || _player is null || _player.Dead || _held is null ||
+        if (!owner.CanUseBladeActionDemo || !HeroReady || _player is null || _player.Dead || _held is null ||
             _mobileBinding is not { } binding || !MobileCurrent(binding) || binding.ScopeEpoch != owner.ScopeEpoch ||
             owner.Presentation.Hero is not { } hero || hero.Guid != binding.HeroGuid || owner.OrdinaryScope is not { } scope ||
             ordinaryObjects is null || !ReferenceEquals(ordinaryObjects.Scope, scope))
@@ -37,7 +37,7 @@ internal partial class AdventureView
             _tumoVisualLastEvent = receipt.Sequence; // A missing actor/asset cannot replay this receipt later.
             if (receipt.ScopeEpoch != binding.ScopeEpoch || receipt.CasterGuid != hero.Guid ||
                 !ReferenceEquals(receipt.CasterCreation, hero) || receipt.CastSerial == 0 || receipt.CastInstance == 0) continue;
-            var identity = new TumoDemoVisualIdentity(scope, hero, receipt.TargetCreation, receipt.CastSerial, receipt.CastInstance);
+            var identity = new TumoDemoVisualIdentity(scope, hero, receipt.TargetCreation, receipt.CastSerial, receipt.CastInstance, receipt.Definition);
             if (receipt.Kind == MobileTumoDemoEventKind.Chant)
             {
                 if (!scope.Current(receipt.Target) || !ReferenceEquals(receipt.Target.CreationIdentity, receipt.TargetCreation) ||
@@ -55,7 +55,7 @@ internal partial class AdventureView
             }
             if (_tumoVisualIdentity is not { } held || _tumoVisual is null || !GodotObject.IsInstanceValid(_tumoVisual) ||
                 !ReferenceEquals(held.Scope, scope) || !ReferenceEquals(held.CasterCreation, hero) ||
-                !ReferenceEquals(held.TargetCreation, receipt.TargetCreation) || held.Serial != receipt.CastSerial || held.Instance != receipt.CastInstance)
+                !ReferenceEquals(held.TargetCreation, receipt.TargetCreation) || held.Serial != receipt.CastSerial || held.Instance != receipt.CastInstance || !Equals(held.Definition, receipt.Definition))
                 continue;
             ushort opcode = receipt.Kind switch
             { MobileTumoDemoEventKind.Chant => 193, MobileTumoDemoEventKind.Channel => 194, MobileTumoDemoEventKind.Cast => 195, MobileTumoDemoEventKind.Stop => 197, _ => 0 };

@@ -9,7 +9,7 @@ foreach($name in @('Get-MobileTestPresetDefinitions','Get-MobileTestGroupHeading
  Check ($null -ne $fn) "actual function $name"
  . ([scriptblock]::Create($fn.Extent.Text))
 }
-$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop,PracticeStop,MultiCornerCrossMap,FemaleEquipment,FemaleEquipmentTwoPlayer,TumoDemo') 'exact known enum only'
+$defs=@(Get-MobileTestPresetDefinitions);Check (($defs.Key -join ',') -ceq 'Field,Weituo,IronSpear,Daxumi,WeaponSupply,FuhuTiming,LuohanTiming,JiayeTiming,WeaponInstance,SourceLoop,BasicAttack,CombinedCombat,EquipmentCombat,RemoteCombat,RemoteJiaye,RemoteFuhu,LuohanStop,PracticeStop,MultiCornerCrossMap,FemaleEquipment,FemaleEquipmentTwoPlayer,BladeActionDemo') 'exact known enum only'
 $server=@(Get-MobileTestPresets $SourceRoot 'Server');$client=@(Get-MobileTestPresets $SourceRoot 'Client')
 Check (($server|ForEach-Object {@($_.Preset.EnabledSwitches).Count}) -join ',' -ceq '15,16,17,18,18,20,21,23,22,23,5,26,20,6,9,12,6,12,1,2,2,2') 'counts come from actual helpers'
 Check (@($server.Preset.SaveFolder | Select-Object -Unique).Count -eq 22) 'twenty-two distinct saves'
@@ -54,12 +54,13 @@ Check ($server[19].Detail.Contains('各一次') -and $server[19].Detail.Contains
 Check ((Resolve-MobileTestChoice '21' 'JiayeTiming') -ceq 'FemaleEquipmentTwoPlayer' -and (Resolve-MobileTestChoice 'FemaleEquipmentTwoPlayer' 'Field') -ceq 'FemaleEquipmentTwoPlayer' -and $server[20].Switch -ceq 'FemaleEquipmentTwoPlayerMap25') 'twenty-first selects only the validated female pair branch'
 Check ($server[20].Preset.SaveFolder -ceq 'runtime/saves-mobile-two-female-equipment-map25-v1' -and $server[20].Preset.RuntimeProfile -ceq 'new-mobile-two-female-equipment-map25-v1' -and ($server[20].Preset.EnabledSwitches -join ',') -ceq 'FemaleProfile,FemaleEquipment' -and -not $server[20].Preset.EquipmentCrossMap -and -not $server[20].Preset.BoundedPortalLifetime) 'female pair reuses exact two auth capabilities independent pair save and no portal'
 Check ($server[20].Detail.Contains('两不同账号/角色') -and $server[20].Detail.Contains('每端一位远端') -and $server[20].Detail.Contains('第二复用') -and $server[20].Detail.Contains('无攻击/技能或跨图')) 'female pair guidance has explicit accounts capacity reuse and finite domain'
-Check ((Resolve-MobileTestChoice '22' 'JiayeTiming') -ceq 'TumoDemo' -and (Resolve-MobileTestChoice 'TumoDemo' 'Field') -ceq 'TumoDemo' -and $server[21].Switch -ceq 'TumoDemo') 'twenty-second selects the isolated action demo branch only'
-Check ($server[21].Preset.SaveFolder -ceq 'runtime/saves-mobile-tumo-demo-20261018-v1' -and $server[21].Preset.RuntimeProfile -ceq 'new-mobile-tumo-demo-25-8-v1' -and ($server[21].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,TumoDemo' -and $server[21].Preset.EquipmentCrossMap) 'Tumo metadata matches the independent route/demo save and runtime'
-Check ($server[21].Detail.Contains('不造成伤害') -and $server[21].Detail.Contains('先按I装备本档戒刀') -and $server[21].Detail.Contains('真实无赖目标') -and $server[21].Detail.Contains('只开一个客户端') -and $server[21].Detail.Contains('无需升级或学习六技')) 'Tumo guidance states real knife target and single-client action-only prerequisites'
-Check (@($server[0..20]|Where-Object {$_.Preset.EnabledSwitches -contains 'TumoDemo'}).Count -eq 0) 'previous twenty-one never implicitly enable Tumo'
+Check ((Resolve-MobileTestChoice '22' 'JiayeTiming') -ceq 'BladeActionDemo' -and (Resolve-MobileTestChoice 'BladeActionDemo' 'Field') -ceq 'BladeActionDemo' -and $server[21].Switch -ceq 'BladeActionDemo') 'twenty-second selects the isolated action demo branch only'
+Check ($server[21].Preset.SaveFolder -ceq 'runtime/saves-mobile-blade-action-demo-20261018-v2' -and $server[21].Preset.RuntimeProfile -ceq 'new-mobile-blade-action-demo-25-8-v2' -and ($server[21].Preset.EnabledSwitches -join ',') -ceq 'MobileMultiCornerPath,BladeActionDemo' -and $server[21].Preset.EquipmentCrossMap) 'Blade metadata matches the independent route/demo save and runtime'
+Check ($server[21].Detail.Contains('不造成伤害') -and $server[21].Detail.Contains('先按I装备本档戒刀') -and $server[21].Detail.Contains('真实无赖目标') -and $server[21].Detail.Contains('只开一个客户端') -and $server[21].Detail.Contains('无需升级或学习六技')) 'Blade guidance states real knife target and single-client action-only prerequisites'
+Check ($server[21].Detail.Contains('旧屠魔v1档保留') -and $server[21].Detail.Contains('须原版本读取') -and $server[21].Detail.Contains('K明确选刀法')) 'v2 guidance requires explicit action choice and separate old-save handling'
+Check (@($server[0..20]|Where-Object {$_.Preset.EnabledSwitches -contains 'BladeActionDemo'}).Count -eq 0) 'previous twenty-one never implicitly enable BladeAction'
 $repeatedText=Get-Content (Join-Path $SourceRoot 'scripts/Start-MobileRepeatedLocal.ps1') -Raw
-Check ($repeatedText.Contains('[switch]$TumoDemo') -and $repeatedText.Contains("if (`$TumoDemo) { `$MarkerProfile = 'new-mobile-tumo-demo-25-8-v1'; `$SaveFolder = 'runtime/saves-mobile-tumo-demo-20261018-v1' }")) 'menu metadata refers to the actual live launcher marker and save'
+Check ($repeatedText.Contains('[switch]$BladeActionDemo') -and $repeatedText.Contains("if (`$BladeActionDemo) { `$MarkerProfile = 'new-mobile-blade-action-demo-25-8-v2'; `$SaveFolder = 'runtime/saves-mobile-blade-action-demo-20261018-v2' }")) 'menu metadata refers to the actual live launcher marker and save'
 $luohanStopExpected='MobileManualLevelUp,MobileStarter261,MobileCombatPractice,MobileCombatDensity,MobileCombatLuohanTiming,MobileCombatLuohanStop'
 Check ((Resolve-MobileTestChoice '17' 'JiayeTiming') -ceq 'LuohanStop' -and (Resolve-MobileTestChoice 'LuohanStop' 'Field') -ceq 'LuohanStop' -and ($server[16].Preset.EnabledSwitches -join ',') -ceq $luohanStopExpected) 'seventeenth exact six owner35 capabilities'
 Check ($server[16].Preset.SaveFolder -ceq 'runtime/saves-mobile-luohan-stop-20261017-v1' -and $server[16].Label -ceq '罗汉自身施法结束包验证' -and $server[16].Detail.Contains('单客户端专项') -and $server[16].Detail.Contains('0/166/300ms') -and $server[16].Detail.Contains('400/900ms')) 'new owner35 menu preserves timing and single-client scope'
@@ -69,7 +70,7 @@ foreach($group in @(@{Number=1;Heading='专项测试（1–11）'},@{Number=12;H
 }
 Check (@((2..11)+@(15,16,18)|Where-Object {(Get-MobileTestGroupHeading $_) -cne ''}).Count -eq 0) 'headings do not split old grouped entries'
 $menuText=Get-Content $MenuPath -Raw
-Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔动作演示22；专项1–11、13、17–18。')) 'first default and display-only group integration remain explicit'
+Check ($menuText.Contains("else { 'JiayeTiming' }") -and $menuText.Contains('Get-MobileTestGroupHeading ($i+1)') -and $menuText.Contains('快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔＋无怖动作演示22；专项1–11、13、17–18。')) 'first default and display-only group integration remain explicit'
 Check ((Resolve-MobileTestChoice '' 'JiayeTiming') -ceq 'JiayeTiming') 'first recommendation explicit Enter'
 Check ((Resolve-MobileTestChoice '' 'Daxumi') -ceq 'Daxumi') 'previous server choice can be the prompt default'
 Check ((Resolve-MobileTestChoice '4' 'WeaponSupply') -ceq 'Daxumi' -and (Resolve-MobileTestChoice 'WeaponSupply' 'Field') -ceq 'WeaponSupply') 'number and exact enum select known item'
@@ -88,11 +89,15 @@ try{
  foreach($bad in @('[]','null','{"Version":1,"ServerPreset":"Unknown"}','{"Version":1,"ServerPreset":"weaponsupply"}','{"Version":true,"ServerPreset":"Field"}','{"Version":1.0,"ServerPreset":"Field"}','{"Version":1,"ServerPreset":"Field","SaveFolder":"x"}','{"version":1,"ServerPreset":"Field"}','{"Version":1,"ServerPreset":true}')){
   Set-Content -LiteralPath $selection $bad;$caught=$false;try{$null=Read-MobileTestServerSelection $work}catch{$caught=$true};Check $caught "strict selection $bad"
  }
+ Set-Content -LiteralPath $selection '{"Version":1,"ServerPreset":"TumoDemo"}'
+ $oldSelectionHash=(Get-FileHash $selection).Hash
+ Check ($null -eq (Read-MobileTestServerSelection $work) -and (Get-FileHash $selection).Hash -ceq $oldSelectionHash) 'exact old v1 selection explains fresh v2 and remains untouched'
+ Check ((Resolve-MobileTestChoice '' 'JiayeTiming') -ceq 'JiayeTiming') 'old v1 selection never silently selects v2'
  Save-MobileTestServerSelection $work 'Field'
  $prior=(Get-FileHash $selection).Hash;$caught=$false;try{Save-MobileTestServerSelection $work 'Invalid'}catch{$caught=$true};Check ($caught -and (Get-FileHash $selection).Hash -ceq $prior) 'unknown enum cannot overwrite last selection'
  # Actual production dispatch with a no-game launcher double. All helper bytes are original.
  @'
-param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$PracticeStopCombatPreset,[switch]$MultiCornerCrossMapPreset,[switch]$FemaleEquipmentMap25,[switch]$FemaleEquipmentTwoPlayerMap25,[switch]$TumoDemo,[switch]$SkipClientBuild)
+param([string]$Target,[switch]$FieldCombatPreset,[switch]$WeituoCombatPreset,[switch]$IronSpearCombatPreset,[switch]$DaxumiCombatPreset,[switch]$WeaponSupplyCombatPreset,[switch]$FuhuTimingCombatPreset,[switch]$LuohanTimingCombatPreset,[switch]$JiayeTimingCombatPreset,[switch]$WeaponInstanceCombatPreset,[switch]$SourceLoopCombatPreset,[switch]$BasicAttackCombatPreset,[switch]$CombinedCombatPreset,[switch]$EquipmentCombatPreset,[switch]$RemoteCombatPreset,[switch]$RemoteJiayeCombatPreset,[switch]$RemoteFuhuCombatPreset,[switch]$LuohanStopCombatPreset,[switch]$PracticeStopCombatPreset,[switch]$MultiCornerCrossMapPreset,[switch]$FemaleEquipmentMap25,[switch]$FemaleEquipmentTwoPlayerMap25,[switch]$BladeActionDemo,[switch]$SkipClientBuild)
 $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'call.json')
 '@ | Set-Content -LiteralPath (Join-Path $work 'scripts/Start-MobileRepeatedLocal.ps1')
  $old=Join-Path $work 'runtime/business.local.json';Set-Content $old '{"SaveDirectory":"old-save","MobileCombatDaxumi":false}'
@@ -134,7 +139,7 @@ $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Pa
  Invoke-MobileTestPreset $work 'Client' 'FemaleEquipmentTwoPlayer' -ReuseClientBuild
  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
  Check (@($call.PSObject.Properties).Count -eq 3 -and $call.FemaleEquipmentTwoPlayerMap25.IsPresent -and $call.SkipClientBuild.IsPresent -and $call.Target -ceq 'Client' -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'second female client passes only exact branch plus guarded reuse'
- foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Server';Key='RemoteFuhu'},@{Target='Server';Key='MultiCornerCrossMap'},@{Target='Client';Key='JiayeTiming'},@{Target='Client';Key='LuohanStop'},@{Target='Server';Key='LuohanStop'},@{Target='Server';Key='FemaleEquipment'},@{Target='Client';Key='FemaleEquipment'},@{Target='Server';Key='FemaleEquipmentTwoPlayer'},@{Target='Server';Key='TumoDemo'},@{Target='Client';Key='TumoDemo'})){
+ foreach($case in @(@{Target='Server';Key='RemoteCombat'},@{Target='Server';Key='RemoteJiaye'},@{Target='Server';Key='RemoteFuhu'},@{Target='Server';Key='MultiCornerCrossMap'},@{Target='Client';Key='JiayeTiming'},@{Target='Client';Key='LuohanStop'},@{Target='Server';Key='LuohanStop'},@{Target='Server';Key='FemaleEquipment'},@{Target='Client';Key='FemaleEquipment'},@{Target='Server';Key='FemaleEquipmentTwoPlayer'},@{Target='Server';Key='BladeActionDemo'},@{Target='Client';Key='BladeActionDemo'})){
   $beforeCall=(Get-FileHash (Join-Path $work 'call.json')).Hash;$caught=$false
   try{Invoke-MobileTestPreset $work $case.Target $case.Key -ReuseClientBuild}catch{$caught=$true}
   Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) "reuse rejected for $($case.Target)/$($case.Key) before writes"
@@ -146,8 +151,9 @@ if($BaselineRoot){
  $oldTokens=$null;$oldErrors=$null;$oldAst=[Management.Automation.Language.Parser]::ParseFile((Join-Path $BaselineRoot 'scripts/Start-MobileTestMenu.ps1'),[ref]$oldTokens,[ref]$oldErrors)
  $oldDefinition=$oldAst.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
  $definition=$ast.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Get-MobileTestPresetDefinitions'},$true).Extent.Text
- $withoutNew=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='TumoDemo'"}) -join "`n"
- Check ($withoutNew -ceq $oldDefinition) 'all old21 menu definitions remain byte-for-byte and in order'
+ $withoutNew=(($definition -split "`n")|Where-Object{$_ -notmatch "Key='BladeActionDemo'"}) -join "`n"
+ $oldWithout22=(($oldDefinition -split "`n")|Where-Object{$_ -notmatch "Key='TumoDemo'"}) -join "`n"
+ Check ($withoutNew -ceq $oldWithout22) 'all old21 menu definitions remain byte-for-byte and in order'
  foreach($rel in @('scripts/Start-MobileRepeatedLocal.ps1','Start-MobileTest-Server.bat','Start-MobileTest-Client.bat')){
   Check ((Get-FileHash (Join-Path $SourceRoot $rel)).Hash -ceq (Get-FileHash (Join-Path $BaselineRoot $rel)).Hash) "unchanged existing launcher $rel"
  }

@@ -21,6 +21,9 @@ public static class MobileTumoDemoOp
 public sealed record MobileTumoDemoState:Versioned
 {
     public string PolicyId{get;init;}="";
+    public int ActionCatalogVersion{get;init;}
+    public MobileBladeActionDefinition[] Definitions{get;init;}=[];
+    public string PendingDefinitionId{get;init;}="";
     public bool Enabled{get;init;}
     public bool Saved{get;init;}
     public uint CharacterId{get;init;}
@@ -32,6 +35,7 @@ public sealed record MobileTumoDemoState:Versioned
     public long StateSequence{get;init;}
     public long ServerTimeMs{get;init;}
     public int MapId{get;init;}
+    // Legacy v1 scalar fields are zero in v2; only Definitions grants skill identity.
     public int SourceSkillId{get;init;}
     public int DisplaySkillId{get;init;}
     public int Level{get;init;}

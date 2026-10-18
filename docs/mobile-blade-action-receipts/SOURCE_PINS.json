@@ -1,0 +1,51 @@
+{
+  "base_local_batch": 104,
+  "base_tree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live",
+  "old_runtime": "new-mobile-tumo-demo-25-8-v1",
+  "old_world_digest": "a8885dad333358f8a44e50e72243fcb3732daa48891af82a7dc6928449bb5491",
+  "new_runtime": "new-mobile-blade-action-demo-25-8-v2",
+  "new_world_version": 2,
+  "new_cast_owner_version": 2,
+  "unchanged_inventory_owner_version": 1,
+  "old_marker_error": "blade_demo_old_save_requires_separate_fresh_file",
+  "definition_contract_owner": "mobile-blade-action-host",
+  "inputs": [
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "a8d69d5840241ea58778820c18ef96d69aabda093cffc878c3532317d60404e2",
+      "bytes": 11527
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "sha256": "04779686b535b321dc8dd2ac25497a92f3405f2f9542c84270670e0fdcd659e0",
+      "bytes": 13506
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/shared/MobileTumoWeaponProtocol.cs",
+      "sha256": "3fff8df75afe711dfd8b5230478b72ea16ce43fec8c4c1c9cdf8abc356649af4",
+      "bytes": 1646
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "9de1d2bec2da5e497eab1c6edbe8fc820e6621c38ac6c11d04052899fb3f0adb",
+      "bytes": 8889
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/mobile-blade-action-host/overlay/shared/MobileBladeActionProtocol.cs",
+      "sha256": "51ab793a895c71fd256bb16b45c4c0c71071c3f51ea94b56c825751415074a97",
+      "bytes": 2308
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/mobile-blade-action-host/overlay/server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+      "sha256": "bea9c852956629228596fa4f062082162dd925e048b6033aee3146de3c7f7624",
+      "bytes": 2831
+    },
+    {
+      "path": "/workspace/shared/jianxia-resume-20261017/mobile-blade-action-host/overlay/shared/MobileTumoDemoProtocol.cs",
+      "sha256": "f68b036a39a5c9e639121e0d76a44c8347a8616317eaa3ee0dba01e20c8ebb61",
+      "bytes": 2420
+    }
+  ],
+  "source_reader_accepted_batch": 104,
+  "note": "Existing original source and rule definitions only. No new original-resource extraction or old binary execution."
+}

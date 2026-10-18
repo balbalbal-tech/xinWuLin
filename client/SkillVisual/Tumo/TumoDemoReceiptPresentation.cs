@@ -1,10 +1,11 @@
 using Godot;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
+using Jianxia2.Client.SkillVisual.Wubu;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
-/// <summary>Admitted1038 receipts drive original animation/audio, with no local CastPoint.</summary>
+/// <summary>One admitted blade-action definition drives original animation/audio; no local CastPoint or legacy hit.</summary>
 internal partial class TumoDemoReceiptPresentation : Node
 {
     internal const string OriginalSoundPath = "assets/audio/zmdf.ogg";
@@ -13,7 +14,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private Node? _casterParent;
     private uint _casterId;
     private ZhanmoSourceAnimation? _animation;
-    private ZhanmoSourceData? _source;
+    private readonly Dictionary<int, ZhanmoSourceData> _sources = new();
     private readonly List<AudioStreamPlayer> _sounds = new();
     private Action? _ownerExit;
     private long _lease;
@@ -43,22 +44,29 @@ internal partial class TumoDemoReceiptPresentation : Node
         int animationTime = 0, bool isCanceled = false)
     {
         if (!CurrentCaster) { Clear(); return false; }
-        var action = _sequence.Observe(owner, current, receipt, opcode, 1038, 1, animationTime, isCanceled);
+        if (current.Definition is not { } definition) return false;
+        var action = _sequence.Observe(owner, current, receipt, opcode, definition.DisplaySkillId, definition.Level, animationTime, isCanceled);
         if (action == TumoDemoVisualAction.None) return false;
         try
         {
             switch (action)
             {
                 case TumoDemoVisualAction.Chant:
-                    _source ??= TumoPresentationProfile.Load();
+                    if (!_sources.TryGetValue(definition.DisplaySkillId, out var source))
+                    {
+                        source = definition.DisplaySkillId switch
+                        { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(),
+                            _ => throw new InvalidDataException("blade_demo_source_definition") };
+                        _sources.Add(definition.DisplaySkillId, source);
+                    }
                     if (!_caster!.TryReserveZhanmoAnimationOwner(out _lease)) throw new InvalidOperationException("tumo_actor_lease_unavailable");
                     _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; _caster.AddChild(_animation);
-                    if (!_animation.Initialize(_caster, _source, _lease)) throw new InvalidOperationException("tumo_original_track_binding");
+                    if (!_animation.Initialize(_caster, source, _lease)) throw new InvalidOperationException("tumo_original_track_binding");
                     ActionCount++; break;
                 case TumoDemoVisualAction.ChannelSound:
                     PlaySound(); ChannelSoundCount++; break;
                 case TumoDemoVisualAction.CastWithoutReplay:
-                    break; // Original animIdGo/Go/Hit/missile are empty.
+                    break; // Both original animIdGo values are empty. The v2 demo never invokes any legacy Wubu hit path.
                 case TumoDemoVisualAction.Stop:
                     StopAnimation(); break; // Original Hero197 does not write pose or stop a one-shot audio tail.
             }

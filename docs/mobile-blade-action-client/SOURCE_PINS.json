@@ -1,0 +1,108 @@
+{
+  "scope": "Evidence and bounded test-input pins, not runtime digest loading gates. Existing source profiles remain unchanged.",
+  "baseLocalBatch": 103,
+  "sourceTree": "/workspace/shared/jianxia-resume-20261017/integration/mobile-tumo-live",
+  "files": [
+    {
+      "path": "client/SkillVisual/Tumo/Source/tumo-m1.json",
+      "sha256": "f76d72c97bc631eb7ea00ae4b8abdcbb9a6bb54cd5f0e01d13f04485ef8e0b91",
+      "gitBlob": "ea9ff157de108a3159b0264166073864e8436049",
+      "bytes": 229254
+    },
+    {
+      "path": "client/SkillVisual/Tumo/TumoPresentationProfile.cs",
+      "sha256": "067bf278a421ac90dca3c96f5e6b7de1b6150d926a5e54605f5e5a31235870be",
+      "gitBlob": "b9496f656a8bb7fdf89337c140f0210b4a9acce4",
+      "bytes": 1022
+    },
+    {
+      "path": "client/SkillVisual/Wubu/Source/wubu-m1.json",
+      "sha256": "879c9804f9c862f8b413ff90438ba86e7c51b91ffa0cd65efaca40ef8d9d4b8e",
+      "gitBlob": "20e457c029c9e38524c278832afb67a573aac7d1",
+      "bytes": 219280
+    },
+    {
+      "path": "client/SkillVisual/Wubu/WubuPresentationProfile.cs",
+      "sha256": "4ce120c6a69896bda2ab55a36faf06b6f4207ab398f1f7dc775dc76cc036c8a9",
+      "gitBlob": "348b68f3a8bf74af32377acc6f912aa4b4d09456",
+      "bytes": 5398
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs",
+      "sha256": "0b25dc52eb8b2b5ad9c6af22327769ab56177859170caa01bb6deb6abffeb7dd",
+      "gitBlob": "dbe459851eac3c25ff12c9d893b7efbfa55b41e8",
+      "bytes": 31489
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "sha256": "b15cfedf4bbd439a07a02a77ac307f8761425fd1766b86c7611956bdfa710a5a",
+      "gitBlob": "7ab86d38d4341a6a2be11f1ebed13f1e900fd4a9",
+      "bytes": 9476
+    },
+    {
+      "path": "client/SkillVisual/ActorView.Zhanmo.cs",
+      "sha256": "b87a7e95bd70151ad4f0eab75fb9a56bbb0884bea6f59f952064e5c0585b9caa",
+      "gitBlob": "fb0d054d4680355de4197798ab0e103b5b7638e3",
+      "bytes": 4355
+    },
+    {
+      "path": "client/assets/audio/zmdf.ogg",
+      "sha256": "513f15b272be90b79e459858cd8db7f948ae6a5b4c0f39801fc270db2faceb00",
+      "gitBlob": "8053ac332063a671f749845516045b6f0e130a3a",
+      "bytes": 11681
+    }
+  ],
+  "sharedContract": [
+    {
+      "path": "shared/MobileBladeActionProtocol.cs",
+      "sha256": "51ab793a895c71fd256bb16b45c4c0c71071c3f51ea94b56c825751415074a97"
+    },
+    {
+      "path": "shared/MobileTumoDemoProtocol.cs",
+      "sha256": "f68b036a39a5c9e639121e0d76a44c8347a8616317eaa3ee0dba01e20c8ebb61"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "sha256": "e116a102ad2103c8854d067cb3d438ad2d91ea261d7f3a89936e850eccfe4536"
+    }
+  ],
+  "definitions": [
+    {
+      "gs": 2359,
+      "mobile": 1038,
+      "clip": "skill_sl_1005_m1",
+      "tracks": 123,
+      "keys": 976,
+      "keyExtent": 0.9333334,
+      "serializedStop": 1,
+      "stageMs": [
+        0,
+        666,
+        266
+      ],
+      "newNormalStopMs": 1000
+    },
+    {
+      "gs": 2360,
+      "mobile": 11027,
+      "clip": "skill_sl_01_m1",
+      "tracks": 123,
+      "keys": 922,
+      "keyExtent": 1,
+      "serializedStop": 1,
+      "stageMs": [
+        0,
+        500,
+        500
+      ],
+      "newNormalStopMs": 1000
+    }
+  ],
+  "originalAudio": {
+    "key": "zmdf",
+    "originalAudioTree": "7371ee0a898a8a4fe0acbb94973b88325fb82cf7",
+    "gitBlob": "8053ac332063a671f749845516045b6f0e130a3a",
+    "sha256": "513f15b272be90b79e459858cd8db7f948ae6a5b4c0f39801fc270db2faceb00"
+  },
+  "exclusions": "No local CastPoint, WubuHitEffect/WubuHitTimeline, 176, missile, sector, damage or learning. Original Wubu source hit metadata is not executed."
+}

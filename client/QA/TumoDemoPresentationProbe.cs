@@ -1,4 +1,6 @@
 using Godot;
+using Jianxia2.Shared;
+using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Tumo;
@@ -25,7 +27,9 @@ public partial class TumoDemoPresentationProbe : Node3D
             var data=TumoPresentationProfile.Load();
             Check(data.Tracks.Count==123&&data.Tracks.Sum(t=>t.Original.GetProperty("Keys").GetArrayLength())==976&&data.PlaybackDurationSeconds==1&&Math.Abs(data.SourceKeyExtent-.9333334)<1e-8,"original1038_curve_identity_and_endpoints");
             var visual=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(visual);
-            var identity=new TumoDemoVisualIdentity(new object(),new object(),new object(),1,70);
+            var tumo=new MobileBladeActionDefinition{DefinitionId=MobileBladeActionContract.TumoDefinitionId,ConfigurationDigest=new string('a',64),SourceSkillId=2359,DisplaySkillId=1038,Level=1,ManaCost=1,ChantMilliseconds=0,ChannelMilliseconds=666,CastMilliseconds=266,NormalStopMilliseconds=1000};
+            var wubu=tumo with{DefinitionId=MobileBladeActionContract.WubuDefinitionId,ConfigurationDigest=new string('b',64),SourceSkillId=2360,DisplaySkillId=11027,ChannelMilliseconds=500,CastMilliseconds=500};
+            var identity=new TumoDemoVisualIdentity(new object(),new object(),new object(),1,70,tumo);
             Check(visual.BindAccepted188(1,identity,actor)&&visual.ActionCount==0&&visual.ChannelSoundCount==0,"accepted188_alone_starts_nothing");
             Check(visual.Observe(1,identity,1,193),"actual193_starts_source_action");
             var sampler=Nodes(actor).OfType<ZhanmoSourceAnimation>().Single(a=>!a.Finished);
@@ -46,10 +50,25 @@ public partial class TumoDemoPresentationProbe : Node3D
             var second=Nodes(actor).OfType<ZhanmoSourceAnimation>().Single(a=>!a.Finished);
             Check(!visual.Observe(1,identity,6,197)&&!second.Finished,"old197_cannot_retire_new_animation_lease");
             Check(visual.Observe(2,next,7,197,isCanceled:true)&&second.Finished&&!visual.Active,"actual_canceled197_before195_retires_matching_action");
-            var third=next with{Serial=3,Instance=72};
-            Check(visual.BindAccepted188(3,third,actor)&&visual.Observe(3,third,8,193),"third_root_admitted_for_scope_retirement");
+            var wubuSource=WubuPresentationProfile.Load();
+            Check(wubuSource.Tracks.Count==123&&wubuSource.Tracks.Sum(t=>t.Original.GetProperty("Keys").GetArrayLength())==922&&wubuSource.PlaybackDurationSeconds==1,"original11027_123tracks922keys_one_second");
+            var third=next with{Serial=3,Instance=72,Definition=wubu};
+            Check(visual.BindAccepted188(3,third,actor)&&visual.Observe(3,third,8,193),"same_executor_explicit_wubu_root");
+            var thirdSampler=Nodes(actor).OfType<ZhanmoSourceAnimation>().Single(a=>!a.Finished);
+            Check(thirdSampler.BoundTrackCount==123&&actor.CurrentClip==WubuPresentationProfile.ClipName,"actual11027_original_clip_not1038_alias");
+            Check(!visual.Observe(3,third with{Definition=tumo},9,197,isCanceled:true)&&!thirdSampler.Finished,"same_serial_different_definition_cannot_stop_wubu");
+            Check(!visual.Observe(3,third,9,194,666)&&visual.ChannelSoundCount==1,"wubu_rejects_tumo_channel_duration");
+            Check(visual.Observe(3,third,9,194,500)&&visual.ChannelSoundCount==2,"wubu_actual194_original_zmdf_once");
+            visual.Advance(.5);
+            Check(visual.Observe(3,third,10,195,500)&&visual.ActionCount==3&&thirdSampler.Age==.5,"wubu_actual195_never_restarts_or_invokes_legacy_hit");
+            Check(!Nodes(actor).Concat(Nodes(visual)).Any(n=>n.GetType().Name is "WubuHitEffect" or "WubuHitTimeline"),"demo_never_instantiates_legacy_wubu_hit_nodes");
+            visual.Advance(.5);
+            Check(thirdSampler.Finished&&thirdSampler.Completed&&thirdSampler.Age==1&&visual.Active,"wubu_original_endpoint_does_not_invent197");
+            Check(visual.Observe(3,third,11,197)&&!visual.Active,"wubu_exact197_retires_same_executor");
+            var fourth=third with{Serial=4,Instance=73};
+            Check(visual.BindAccepted188(4,fourth,actor)&&visual.Observe(4,fourth,12,193),"fourth_root_admitted_for_scope_retirement");
             visual.Retire();Check(!visual.Active&&visual.PlayingSoundCount==0&&Nodes(actor).OfType<ZhanmoSourceAnimation>().All(a=>a.Finished),"explicit_scope_retirement_clears_action_and_audio");
-            Check(!visual.Observe(3,third,9,194,666)&&visual.ChannelSoundCount==1,"retired_scope_cannot_replay_late_audio");
+            Check(!visual.Observe(4,fourth,13,194,500)&&visual.ChannelSoundCount==2,"retired_scope_cannot_replay_late_audio");
             visual.QueueFree();actor.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
             GD.Print($"FINALPASS TUMO_PRESENTATION {_checks}");GetTree().Quit(0);
         }
