@@ -159,7 +159,7 @@ if ($PairedCombatPreset) {
     $ClientLauncher = $FieldPreset.ClientLauncher
 }
 if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview -and -not $EquipmentCrossMap -and -not $FemaleEquipmentTwoPlayerMap25) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
-$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap -or $FemaleEquipmentTwoPlayerMap25
+$LockedClientBuild = $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap -or $FemaleEquipmentTwoPlayerMap25
 $MarkerProfile = $Profile
 if ($CrossMap -or $TwoPlayerCrossMap -or $EquipmentCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
 if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) {
@@ -465,6 +465,7 @@ function Start-RepeatedServer {
 
 }
 function Start-RepeatedClient {
+    if ($LockedClientBuild) { . (Join-Path $Root 'scripts/MobileClientBuildReceipt.ps1') }
     $Godot = Require-BusinessPath $Godot
     $Version = & $Godot --version
     if ($LASTEXITCODE -ne 0 -or ($Version -join '') -notmatch '^4\.6\.3\..*mono') {
@@ -476,6 +477,7 @@ function Start-RepeatedClient {
     if ($RemoteFuhuCombatPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
     if ($MultiCornerCrossMapPreset -and $SkipClientBuild) { Assert-MobileRemoteClientReuse $Root }
     $ClientBuildLease = $null
+    $ClientBuildGeneration = $null
     $ClientBuildLock = Join-Path $Root 'runtime/mobile-two-player-crossmap-client-build.lock'
     Push-Location $Root
     try {
@@ -486,17 +488,21 @@ function Start-RepeatedClient {
         } catch { throw 'Client build is running, or an existing client holds this build. Use option 2 only after the first successful build/import; close clients before rebuilding.' }
     }
         if (-not $SkipClientBuild) {
+        if ($LockedClientBuild) { $ClientBuildGeneration = Start-MobileClientBuildGeneration $Root $ClientBuildLease }
         & dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
         if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
         & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
         if ($LockedClientBuild) {
+            Complete-MobileClientBuildGeneration $Root $ClientBuildLease $ClientBuildGeneration
             $ClientBuildLease.Dispose(); $ClientBuildLease = $null
             $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+            Assert-MobileClientBuildReceipt $Root $ClientBuildLease $ClientBuildGeneration.Generation
         }
         } else {
+            Assert-MobileClientBuildReceipt $Root $ClientBuildLease
             $null = Require-BusinessPath (Join-Path $Root 'client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll')
-            Write-Host 'Reusing the first client build/import. Close both clients and build again after updating source.'
+            Write-Host 'Verified the recorded successful build/import generation. Reusing it under the shared client lock; choose option1 after source updates.'
         }
         $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
         $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
