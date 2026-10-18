@@ -65,7 +65,7 @@ try
 }
 finally { Directory.Delete(temp,true); }
 Check(CombatTestMapAssets.VerifyMap(Path.Combine(root,"client"),CancellationToken.None)==AdventureMapProfiles.CombatTest.MapPath,"full client asset closure");
-// New recovered binaries must be present and retain exact original bytes, not just byteLength.
+// Visual files are data-only; named-path, required schema and buffer length remain enforced.
 string visualTemp=Path.Combine(Path.GetTempPath(),"combat-test-visual-"+Guid.NewGuid().ToString("N"));
 string originalCharacters=Path.Combine(root,"client/assets/characters");
 try
@@ -78,8 +78,11 @@ try
     foreach(string model in new[]{"monster_10026","monster_10027"})
     {
         string path=Path.Combine(visualTemp,"assets/characters",model+".bin");byte[] original=File.ReadAllBytes(path);
-        byte[] modified=(byte[])original.Clone();modified[0]^=1;File.WriteAllBytes(path,modified);
-        Reject(()=>CombatTestMapAssets.VerifyMonsterModels(visualTemp,CancellationToken.None),model+" same-size tamper rejected");
+        string gltfPath=Path.ChangeExtension(path,".gltf");string originalGltf=File.ReadAllText(gltfPath);
+        File.WriteAllText(gltfPath," "+originalGltf+"\n");
+        CombatTestMapAssets.VerifyMonsterModels(visualTemp,CancellationToken.None);
+        Check(true,model+" valid changed JSON formatting accepted");
+        File.WriteAllText(gltfPath,originalGltf);
         File.WriteAllBytes(path,original[..^1]);
         Reject(()=>CombatTestMapAssets.VerifyMonsterModels(visualTemp,CancellationToken.None),model+" truncated rejected");
         File.Delete(path);

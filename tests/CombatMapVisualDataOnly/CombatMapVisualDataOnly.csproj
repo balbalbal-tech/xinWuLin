@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../shared/Jianxia2.Shared.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Business/CombatTestMapAssets.cs" Link="Production/CombatTestMapAssets.cs" />
+    <Compile Include="../../client/Business/AdventureMapProfiles.cs" Link="Production/AdventureMapProfiles.cs" />
+    <Compile Include="../../client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+    <Compile Include="../../client/World/SourceGroundSampler.cs" Link="Production/SourceGroundSampler.cs" />
+  </ItemGroup>
+</Project>

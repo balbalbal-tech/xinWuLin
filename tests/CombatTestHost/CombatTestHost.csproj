@@ -5,5 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile the production visual reader; retain the old snapshot only as historical source. -->
+    <Compile Remove="CombatTestMapAssets.cs" />
+    <Compile Include="../../client/Business/CombatTestMapAssets.cs" Link="Production/CombatTestMapAssets.cs" />
+  </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
 </Project>

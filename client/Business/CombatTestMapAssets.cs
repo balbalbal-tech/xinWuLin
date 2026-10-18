@@ -17,9 +17,10 @@ internal static class CombatTestMapAssets
         byte[] nav = AssetFile.Read(project, Folder + "navigation.json.gz", stop, 48208);
         if (nav.Length != 48208 || Digest(nav) != AdventureMapProfiles.CombatTest.NavigationHash) throw new InvalidDataException("combat_test_navigation_binding");
         byte[] ground = AssetFile.Read(project, Folder + "ground.json.gz", stop, 62601);
-        byte[] rendering = AssetFile.Read(project, Folder + "rendering.json.gz", stop, 959228);
-        if (ground.Length != 62601 || Digest(ground) != "5d721eed48584d1caa9091158f8e6c69743ff34533c41f63c21e83c97d2ee07d" ||
-            rendering.Length != 959228 || Digest(rendering) != "e9ad878d373f2e0e33865413d68e1e2314656742e4e0b847054ef976e747511b")
+        // Rendering is local presentation. Keep a finite encoded-size bound, not a historical byte count.
+        byte[] rendering = AssetFile.Read(project, Folder + "rendering.json.gz", stop, 4 * 1024 * 1024);
+        // Ground is also used for actor placement and source rays; retain its exact binding.
+        if (ground.Length != 62601 || Digest(ground) != "5d721eed48584d1caa9091158f8e6c69743ff34533c41f63c21e83c97d2ee07d")
             throw new InvalidDataException("combat_test_sidecar_integrity");
         using var doc = JsonDocument.Parse(manifest); var data = doc.RootElement;
         if (data.GetProperty("schemaVersion").GetInt32() != 1 || data.GetProperty("id").GetInt32() != 10008 || !data.GetProperty("newTestManifest").GetBoolean())
@@ -31,23 +32,31 @@ internal static class CombatTestMapAssets
             string path = "res://assets/maps/textures/" + entry.Name + ".png";
             if (entry.Value.GetProperty("path").GetString() != path) throw new InvalidDataException("combat_test_texture_path");
             byte[] bytes = AssetFile.Read(project, path[6..], stop);
-            if (Digest(bytes) != entry.Value.GetProperty("sha256").GetString()) throw new InvalidDataException("combat_test_texture_integrity");
+            // Manifest digests remain provenance; bounded PNG format/dimensions and safe paths are checked by AssetFile.
             total += bytes.Length;
             if (seen.Count > 382 || total > 32 * 1024 * 1024) throw new InvalidDataException("combat_test_asset_budget");
         }
         if (seen.Count != 382) throw new InvalidDataException("combat_test_texture_closure");
-        using var rendered = JsonDocument.Parse(NavigationMesh.DecodePayload(rendering, true));
-        if (!rendered.RootElement.GetProperty("meshes").EnumerateObject().Select(m => m.Value.GetProperty("texture").GetString()!).ToHashSet(StringComparer.Ordinal).SetEquals(seen))
-            throw new InvalidDataException("combat_test_renderer_texture_closure");
+        VerifyRendering(rendering, seen);
         using var grounded = JsonDocument.Parse(NavigationMesh.DecodePayload(ground, true));
         _ = SourceGroundSampler.FromJson(grounded.RootElement);
         _ = AssetFile.Read(project, "assets/fonts/simhei.ttf", stop);
         VerifyMonsterModels(project, stop);
         return AdventureMapProfiles.CombatTest.MapPath;
     }
+    // Only MeshInstance/material/animation data consumes this sidecar. Native collision uses navigation separately.
+    internal static void VerifyRendering(byte[] rendering, IReadOnlySet<string> textures)
+    {
+        using var rendered = JsonDocument.Parse(NavigationMesh.DecodePayload(rendering, true));
+        if (rendered.RootElement.GetProperty("schemaVersion").GetInt32() != 1)
+            throw new InvalidDataException("combat_test_renderer_schema");
+        if (!rendered.RootElement.GetProperty("meshes").EnumerateObject().Select(m => m.Value.GetProperty("texture").GetString()!).ToHashSet(StringComparer.Ordinal).SetEquals(textures))
+            throw new InvalidDataException("combat_test_renderer_texture_closure");
+    }
     internal static void VerifyMonsterModels(string project, CancellationToken stop)
     {
-        foreach (var (model, gltfSha256, binSha256) in new[]
+        // Historical source hashes below document provenance; they are not runtime admission gates.
+        foreach (var (model, _, _) in new[]
         {
             ("monster_10025", "36a4fb4549ffee5ca39a829c7b0b1de9e350b861a91230113dbe9ee714eb9f13", "d11412d293de69666a503e9b932bc18f448ca0512252c25573b7c3901c5efd04"),
             ("monster_10026", "d0e73a3ce05d49df02a1a4b945979f19dc1ebe8aec69911514218af0dd91171c", "77329118b570a78cb79fe2069b59ec2537495c00f0a338d714c600030d619cb5"),
@@ -58,8 +67,7 @@ internal static class CombatTestMapAssets
         {
             byte[] gltf = AssetFile.Read(project, "assets/characters/" + model + ".gltf", stop);
             byte[] binary = AssetFile.Read(project, "assets/characters/" + model + ".bin", stop);
-            if (Digest(gltf) != gltfSha256 || Digest(binary) != binSha256)
-                throw new InvalidDataException("combat_test_model_integrity");
+            // Structure, local buffer identity/length, animations and texture paths are still required.
             using var doc = JsonDocument.Parse(gltf);
             var data = doc.RootElement; var buffers = data.GetProperty("buffers");
             if (buffers.GetArrayLength() != 1 || buffers[0].GetProperty("uri").GetString() != model + ".bin" ||
