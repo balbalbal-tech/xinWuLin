@@ -32,6 +32,13 @@ public partial class ActorView
         SetLocomotionEquipment(exact?.UnityItem ?? 0u);
         if(exact is null){EquippedAppearanceIdentity=identity;return;}
         if(_model is null)throw new InvalidDataException("Equipment avatar is not loaded");
+        // A verified hand0/model0 weapon is equipped, with no hand object.
+        // Keep its identity/class distinct from null/unarmed and never load an empty path.
+        if(exact.HasNoHandheldModel)
+        {
+            _weaponDefinition=identity+"|no_hand_model";
+            EquippedAppearanceIdentity=identity;EquippedAppearanceResource="";return;
+        }
         Node3D? candidate=null;
         try
         {

@@ -10,11 +10,13 @@ internal sealed record CombatTestWeaponAppearance(int Genre, int Detail, int Par
 {
     internal string Path => "res://assets/characters/" + Resource + ".gltf";
     // Original PlayerController 918..932 assigns the same model to both parts for handType3.
+    internal bool HasNoHandheldModel => HandType == 0 && Model == 0 && Resource.Length == 0;
+    private static readonly IReadOnlyList<string> NoSockets=Array.Empty<string>();
     private static readonly IReadOnlyList<string> Left=Array.AsReadOnly(new[]{"$zuoshou"});
     private static readonly IReadOnlyList<string> Right=Array.AsReadOnly(new[]{"$youshou"});
     private static readonly IReadOnlyList<string> Both=Array.AsReadOnly(new[]{"$youshou","$zuoshou"});
-    internal IReadOnlyList<string> SourceSockets => HandType switch { 1=>Left,2=>Right,3=>Both,_=>throw new InvalidDataException("unverified_weapon_hand") };
-    internal string SourceSocket => SourceSockets.Count==1?SourceSockets[0]:throw new InvalidDataException("weapon_has_two_source_sockets");
+    internal IReadOnlyList<string> SourceSockets => HandType switch { 0 when HasNoHandheldModel=>NoSockets,1=>Left,2=>Right,3=>Both,_=>throw new InvalidDataException("unverified_weapon_hand") };
+    internal string SourceSocket => SourceSockets.Count==1?SourceSockets[0]:throw new InvalidDataException(SourceSockets.Count==0?"weapon_has_no_source_socket":"weapon_has_two_source_sockets");
     internal string Identity => $"gs:{Genre}/{Detail}/{Particular}:unity:{UnityItem}:model:{Model}:hand:{HandType}";
 }
 internal static class CombatTestEquipmentAppearance
@@ -34,18 +36,22 @@ internal static class CombatTestEquipmentAppearance
     internal static readonly CombatTestWeaponAppearance WaterFireStick=new(0,5,29,"水火棍",1009,4226,2,"wea_stick_4");
     internal static readonly CombatTestWeaponAppearance JudgePen=new(0,9,75,"判官笔",1011,4223,2,"wea_pen_4");
     internal static readonly CombatTestWeaponAppearance WillowDualBlade=new(0,7,1,"柳叶双刀",1002,3011,3,"wea_knife2_3");
-    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade;
+    internal static readonly CombatTestWeaponAppearance FlyingFishHand=new(0,0,3,"飞鱼手",1005,0,0,"");
+    internal static readonly CombatTestWeaponAppearance WillowDart=new(0,1,42,"柳叶刀",1007,0,0,"");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff||value==IronSpear||value==BambooBow||value==WaterFireStick||value==JudgePen||value==WillowDualBlade||value==FlyingFishHand||value==WillowDart;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
         var binding = (item.Genre,item.Detail,item.Particular) switch
-        { (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,4,108) => BambooBow, (0,5,29) => WaterFireStick, (0,9,75) => JudgePen, (0,7,1) => WillowDualBlade, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
+        { (0,0,3) => FlyingFishHand, (0,1,42) => WillowDart, (0,3,53) => Blade, (0,8,86) => Staff, (0,6,97) => IronSpear, (0,4,108) => BambooBow, (0,5,29) => WaterFireStick, (0,9,75) => JudgePen, (0,7,1) => WillowDualBlade, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && (found==Blade||found==Staff) ? item.Name + " [外观测试]" : item.Name;
     internal static string Description(CombatTestItemSnapshot item)
     {
+        if(Find(item) is { HasNoHandheldModel:true })
+            return "原配置无手持模型，仍占武器槽；服务器确认装备后清除旧手持模型，空手普通攻击仍需先卸下武器";
         if(Find(item) is { } exact)
             return $"{(exact==Blade||exact==Staff||exact==IronSpear||exact==BambooBow||exact==WaterFireStick||exact==JudgePen||exact==WillowDualBlade?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原{(exact.HandType==3?"双":exact.HandType==1?"左":"右")}手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
         if(CombatTestClothingAppearance.Find(item) is not null)
@@ -103,7 +109,7 @@ internal sealed class CombatTestEquipmentProjection
                 return Reject("equipment_same_revision_conflict");
         }
         var exact=CombatTestEquipmentAppearance.Find(weapon);
-        string diagnostic=weapon is null?"unarmed":exact is null?"unmapped_weapon:"+$"{weapon.Genre}/{weapon.Detail}/{weapon.Particular}":"exact_weapon:"+exact.Resource;
+        string diagnostic=weapon is null?"unarmed":exact is null?"unmapped_weapon:"+$"{weapon.Genre}/{weapon.Detail}/{weapon.Particular}":exact.HasNoHandheldModel?"exact_weapon_without_hand_model:"+exact.UnityItem:"exact_weapon:"+exact.Resource;
         if(equipped.Any(i=>i.EquipmentSlot is 1 or 3 or 4 && CombatTestClothingAppearance.Find(i) is null))diagnostic+=";unmapped_clothing_using_base";
         Frame = new(_binding,state.Revision,state.ActorRevision,state.PlayerRevision,
             new ReadOnlyCollection<CombatTestItemSnapshot>(equipped),exact,diagnostic)

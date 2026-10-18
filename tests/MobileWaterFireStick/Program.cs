@@ -50,7 +50,7 @@ string Resources(){var r=host.Store.State.MobileMetricRecords[character].Resourc
 try
 {
  var entry=MobileWeaponSupplyCatalog.WaterFireStick;var appearance=CombatTestEquipmentAppearance.WaterFireStick;
- Check(MobileWeaponSupplyCatalog.Version==4&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:2,Type:1009,Genre:0,Detail:5,Particular:29,Name:"水火棍"}&&MobileWeaponSupplyCatalog.Entries.Count==4,"wire4 storage1 exact ordinal2 source tuple");
+ Check(MobileWeaponSupplyCatalog.Version==5&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:2,Type:1009,Genre:0,Detail:5,Particular:29,Name:"水火棍"}&&MobileWeaponSupplyCatalog.Entries.Count==6,"wire5 storage1 exact ordinal2 source tuple");
  Check(MobileWeaponSupplyCatalog.WireGuid(1,1)==0x71000001&&MobileWeaponSupplyCatalog.WireGuid(1,2)==0x72000001&&MobileWeaponSupplyCatalog.WireGuid(0x00ffffff,2)==0x72ffffff,"new partition distinct and old bow unchanged");
  Check(appearance is {UnityItem:1009,Model:4226,HandType:2,Resource:"wea_stick_4"}&&appearance.SourceSocket=="$youshou"&&CombatTestEquipmentAppearance.Registered(appearance),"exact source model and original right socket");
  var view=OrdinaryPlayerEquipmentAppearance.Select([new(){Slot=10,Item=new(){TypeId=1009,Count=1}}],true);
@@ -68,7 +68,7 @@ try
  }
  var template=MobileWeaponInstancePolicy.Resolve(1009);
  Check(template is {Ordinal:2,Genre:0,Detail:5,Particular:29}&&template.Fields.MaximumDurability==70&&template.Fields.PhysicalPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(18,36)),"exact weapon table base values through existing instance producer");
- Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade})&&MobileTestSupplyFeedback.AlreadyClaimed(MobileTestSupplyKind.WaterFireStick).StartsWith("水火棍已领，跳过"),"weapon-only one-click sequence and honest historical receipt");
+ Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart})&&MobileTestSupplyFeedback.AlreadyClaimed(MobileTestSupplyKind.WaterFireStick).StartsWith("水火棍已领，跳过"),"weapon-only one-click sequence and honest historical receipt");
  host.StartAsync().GetAwaiter().GetResult();
  using(var old=new GameConnection())
  {
@@ -78,7 +78,7 @@ try
   Check(refusal is {Success:false,Error:"mobile_weapon_supply_version"}&&!old.Incoming.Any(p=>p.Opcode==82),"version1 peer explicitly refused before inventory");
  }
  Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"current TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==4,"actual exact wire4 plus instance negotiation");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==5,"actual exact wire5 plus instance negotiation");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="水火棍补给测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh real role");character=created.CharacterId;
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"select");Enter();
@@ -89,12 +89,12 @@ try
  client.Disconnect();DisposeHost();host=NewHost();
  Check(JsonSerializer.Serialize(host.Store.State.MobileWeaponInstances![MobileWeaponSupplyCatalog.WireGuid(character,1)],BusinessStore.Json)==bowRecord&&MobileWeaponSupplyPolicy.Find(host.Store.State,character) is {Version:1,Items.Count:1},"cold old bow-only record retains exact seed time identity");
  Check(client.ConnectAsync("127.0.0.1",Start()).GetAwaiter().GetResult(),"cold bow TCP");
- Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).WeaponSupplyAcceptedVersion==4,"cold auth4");
+ Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).WeaponSupplyAcceptedVersion==5,"cold auth5");
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"cold selection");Enter();
  Check(client.TryBeginTestSupply(),"current weapon-only coordinator begins");
  Until(()=>{client.AdvanceTestSupply();return client.TestSupply.Status!=MobileTestPreparationStatus.Running;},"four weapon supplies");
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==5&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("竹木弓已领，跳过")),"bow skipped and spear stick acknowledged by actual existing services: "+client.TestSupply.Error);
- Check(client.EquipmentState!.Items.Count==11&&new uint[]{1006,1008,1009,1011,1002}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"real inventory eleven items with reserved medicine slots");
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==7&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("竹木弓已领，跳过")),"bow skipped and spear stick acknowledged by actual existing services: "+client.TestSupply.Error);
+ Check(client.EquipmentState!.Items.Count==13&&new uint[]{1006,1008,1009,1011,1002,1005,1007}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"real inventory thirteen items with reserved medicine slots");
  var stick=MobileWeaponSupplyPolicy.Find(host.Store.State,character,1009)!;var instance=host.Store.State.MobileWeaponInstances![stick.Guid];
  Check(stick.Ordinal==2&&stick.Guid==MobileWeaponSupplyCatalog.WireGuid(character,2)&&instance.Type==1009&&instance.Grant==stick.Grant&&instance.MaximumDurability==70&&instance.CreationTime==MobileWeaponInstancePolicy.TimeSeconds(stick.Grant.AcceptedMs),"actual once grant identity and persisted instance inputs");
  MobileWeaponSupplyPolicy.ValidateWireIdentifiers(host.Store.State);MobileWeaponInstancePolicy.Validate(host.Store.State);Check(true,"all real GUID families and source rebuild validate together");

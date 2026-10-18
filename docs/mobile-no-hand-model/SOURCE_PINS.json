@@ -1,0 +1,205 @@
+{
+  "originalWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "originalWeaponTableSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+  "fixedJian2CodeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "playerController": {
+    "path": "/workspace/shared/jianxia-resume-20261017/scene-occlusion-audit/source/exact.jian2Code.PlayerController.cs",
+    "sha256": "26685fa37f9b5ea1f440471b841c643a0e8e8bd1ecb23853bf2155dc3ae3d2ba",
+    "bytes": 91156
+  },
+  "fashionComponent": {
+    "path": "/workspace/shared/jianxia-resume-20261017/mobile-waterfire-stick-ui-review/source/FashionComponet.cs",
+    "sha256": "7e21b797a49ef3c9dca399e69d7fda3f0753a857068510b753c865dc43381659",
+    "bytes": 20925
+  },
+  "iconPrefab": {
+    "path": "/workspace/shared/jianxia-resume-20261017/hp-icon-evidence/UI_Item.prefab",
+    "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+    "bytes": 106212
+  },
+  "iconProof": {
+    "atlas": {
+      "path": "/workspace/shared/jianxia-resume-20261017/integration/mobile-dual-blade/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "bytes": 4680734
+    },
+    "size": [
+      2048,
+      2048
+    ],
+    "allChunkCrc": 77,
+    "icons": [
+      {
+        "item": 1005,
+        "name": "wea_han_003a0",
+        "rect": [
+          1931,
+          2,
+          90,
+          94
+        ],
+        "padding": [
+          17,
+          17,
+          13,
+          9
+        ],
+        "nontransparent": 4229
+      },
+      {
+        "item": 1007,
+        "name": "wea_dar_003a0",
+        "rect": [
+          2,
+          856,
+          120,
+          120
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nontransparent": 9155
+      }
+    ]
+  },
+  "sourceRowsSha256": "b3104e4bd84bc0f07fa948d3469bb7a9717ba837dcf7c8f5ef8a3ff1c8916b6a",
+  "baseLocalAcceptedManifest": "eeabeebe1dbb8fd293db9f2c2457784686b999e436516e7a814600bbebd430ae",
+  "existingResources": [
+    {
+      "path": "client/assets/characters/wea_knife2_3.gltf",
+      "source": "/workspace/shared/jianxia-resume-20261017/mobile-dual-blade/source/wea_knife2_3.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "d8616011d4394259f1507b2ec2d19710b45a7b1e",
+      "sha256": "cd9c4d2ac427d89714bfecbd6ee18121701103403675557303102bbb1e544361",
+      "bytes": 1782,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/wea_knife2_3.bin",
+      "source": "/workspace/shared/jianxia-resume-20261017/mobile-dual-blade/source/wea_knife2_3.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "38405f4b6f599e27c9290c49e75f5b8e16469638",
+      "sha256": "84e19e300ab697f214a1eaac1c980ee43b45e211751447b1537443516767a3e4",
+      "bytes": 2556,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/textures/f413d2c42db8c8a5.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/mobile-dual-blade/source/f413d2c42db8c8a5.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9e92e07ce0291f8dcc18846fcbbb907924b58361",
+      "sha256": "f413d2c42db8c8a5d8a6c5da589f210d664851dee3d9388390a5a8d9b63f369d",
+      "bytes": 17192,
+      "newPayload": false,
+      "purpose": "new dual blade"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/player_unity_1011.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "e0d45a6df3641526eceddb525e9d51e01da0a9e7",
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "bytes": 736301,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.bin",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/player_unity_1011.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "9b1860b5301e1ed6beb0543c1b947c9ea1bd68c3",
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9",
+      "bytes": 1460480,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "f804d3eadf55a398c89534fd117cbb0115fbc798",
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "bytes": 8323,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/4f4ab5e83064641f.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/textures/4f4ab5e83064641f.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "56c1da50a75308a422663f7ec08309231f180bff",
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "bytes": 10499,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "15c2d3f3e12b9b87cf98da49b2010d3f94ee3b04",
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "bytes": 34050,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/integration/mobile-judge-pen/client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "beea1d03d133817cea4fdc9a1e4ab2e14a9a1511",
+      "gitBlob": "48b0a58e9a37b506fe0391d11ff3a20f54233902",
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "bytes": 23511,
+      "newPayload": false,
+      "purpose": "actual male actor probe"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "source": "/workspace/shared/jianxia-resume-20261017/recovery/skill-panel-resources/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "c373619c8ec4c3d7a9e2dc6a7f815a698495452f",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "bytes": 4680734,
+      "newPayload": false,
+      "purpose": "same original icon atlas"
+    },
+    {
+      "path": "client/LocomotionSource/player-walk-clip.json.gz",
+      "source": "/workspace/shared/jianxia-resume-20261017/mobile-no-hand-model/source/player-walk-clip.json.gz",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "d7f465c9150b0c486def8d8d4cd7008fb357a15a",
+      "gitBlob": "0eb35ac38099c3e7600293a4352add8e0406fdd4",
+      "sha256": "669d5e50522e6195239abd42470952ec383defdb36b7544cb0a771d777f02beb",
+      "bytes": 15706,
+      "newPayload": false,
+      "purpose": "existing actual z_move_m1 runtime bundle"
+    }
+  ],
+  "runtimeWalkBundle": {
+    "path": "client/LocomotionSource/player-walk-clip.json.gz",
+    "source": "/workspace/shared/jianxia-resume-20261017/mobile-no-hand-model/source/player-walk-clip.json.gz",
+    "repository": "balbalbal-tech/xinWuLin",
+    "commit": "d7f465c9150b0c486def8d8d4cd7008fb357a15a",
+    "gitBlob": "0eb35ac38099c3e7600293a4352add8e0406fdd4",
+    "sha256": "669d5e50522e6195239abd42470952ec383defdb36b7544cb0a771d777f02beb",
+    "bytes": 15706,
+    "newPayload": false,
+    "purpose": "existing actual z_move_m1 runtime bundle",
+    "note": "Existing official runtime bundle is distinct from original Unity anim OID975275e3. Initially missing local materialization; exact official bundle restored before SDK."
+  }
+}

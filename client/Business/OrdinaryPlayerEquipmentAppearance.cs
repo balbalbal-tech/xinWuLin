@@ -29,6 +29,8 @@ internal static class OrdinaryPlayerEquipmentAppearance
             {
                 weapon = entry.Item.TypeId switch
                 {
+                    1005 => CombatTestEquipmentAppearance.FlyingFishHand,
+                    1007 => CombatTestEquipmentAppearance.WillowDart,
                     1001 => CombatTestEquipmentAppearance.Blade,
                     1006 => CombatTestEquipmentAppearance.IronSpear,
                     1008 => CombatTestEquipmentAppearance.BambooBow,
@@ -47,9 +49,12 @@ internal static class OrdinaryPlayerEquipmentAppearance
                 upperBody = CombatTestClothingAppearance.BlueWhale;
             else unmapped++;
         }
-        // Null means unarmed/base body through the existing exact Actor setters.
+        // Null selects the base appearance; only authoritative inventory decides unarmed.
+        // Known model0 equipment remains a nonnull weapon with its own class/identity.
         // Unknown full network records remain in the registry, never a guessed model.
         string diagnostic = unmapped == 0 ? "mapped_or_base_appearance" : "unmapped_items_using_base:" + unmapped;
+        if (weapon is { HasNoHandheldModel:true })
+            diagnostic += ";exact_weapon_without_hand_model:" + weapon.UnityItem;
         if (walking && weapon is not null)
         {
             // The admitted Male1011 sword/blade/staff/spear/bow/stick/pen/dual-blade now have their exact

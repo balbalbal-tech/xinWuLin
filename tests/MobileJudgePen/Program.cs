@@ -50,7 +50,7 @@ string Resources(){var r=host.Store.State.MobileMetricRecords[character].Resourc
 try
 {
  var entry=MobileWeaponSupplyCatalog.JudgePen;var appearance=CombatTestEquipmentAppearance.JudgePen;
- Check(MobileWeaponSupplyCatalog.Version==4&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:3,Type:1011,Genre:0,Detail:9,Particular:75,Name:"判官笔"}&&MobileWeaponSupplyCatalog.Entries.Count==4,"wire4 storage1 exact ordinal3 source tuple");
+ Check(MobileWeaponSupplyCatalog.Version==5&&MobileWeaponSupplyCatalog.StorageVersion==1&&entry is {Ordinal:3,Type:1011,Genre:0,Detail:9,Particular:75,Name:"判官笔"}&&MobileWeaponSupplyCatalog.Entries.Count==6,"wire5 storage1 exact ordinal3 source tuple");
  Check(MobileWeaponSupplyCatalog.WireGuid(1,1)==0x71000001&&MobileWeaponSupplyCatalog.WireGuid(1,2)==0x72000001&&MobileWeaponSupplyCatalog.WireGuid(1,3)==0x73000001,"published bow stick identities and new pen partition");
  Check(appearance is {UnityItem:1011,Model:4223,HandType:2,Resource:"wea_pen_4"}&&appearance.SourceSocket=="$youshou"&&CombatTestEquipmentAppearance.Registered(appearance),"exact source right-hand model");
  Check(OrdinaryPlayerEquipmentAppearance.Select([new(){Slot=10,Item=new(){TypeId=1011,Count=1}}],true).Weapon==appearance&&OrdinaryPlayerEquipmentAppearance.Select([]).Weapon is null,"pen equipped projection and unequip reset");
@@ -70,7 +70,7 @@ try
   Check(bundle.RootElement.GetProperty("clips").EnumerateArray().Any(c=>c.GetProperty("name").GetString()=="d_move_m1"&&c.GetProperty("tracks").GetArrayLength()==123),"Walk2 reuses actual already restored d_move bundle");
  var template=MobileWeaponInstancePolicy.Resolve(1011);
  Check(template is {Ordinal:3,Genre:0,Detail:9,Particular:75}&&template.Fields.MaximumDurability==70&&template.Fields.PhysicalPacked==GsFoundation.EquipmentAttackSource.EquipmentAttackSource.PackPair(new(14,28)),"exact original base14 to28 durability70 through existing producer");
- Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade}),"same one-click coordinator extends by one current row");
+ Check(MobileBootstrapClient.TestSupplyPlan(false,false,true,true).SequenceEqual(new[]{MobileTestSupplyKind.IronSpear,MobileTestSupplyKind.BambooBow,MobileTestSupplyKind.WaterFireStick,MobileTestSupplyKind.JudgePen,MobileTestSupplyKind.WillowDualBlade,MobileTestSupplyKind.FlyingFishHand,MobileTestSupplyKind.WillowDart}),"same one-click coordinator extends by one current row");
  host.StartAsync().GetAwaiter().GetResult();
  using(var old=new GameConnection())
  {
@@ -80,7 +80,7 @@ try
   Check(refusal is {Success:false,Error:"mobile_weapon_supply_version"},"wire2 explicitly refused before unsupported item");
  }
  Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"current TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==4,"actual wire4 instance auth");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.WeaponInstanceAccepted&&auth.WeaponSupplyAcceptedVersion==5,"actual wire5 instance auth");
  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="判官笔补给测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
  Check(created.Accepted&&created.Saved,"fresh NEW practice role");character=created.CharacterId;
  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"select");Enter();
@@ -90,8 +90,8 @@ try
  Check(pen.Ordinal==3&&pen.Guid==MobileWeaponSupplyCatalog.WireGuid(character,3)&&instance.Type==1011&&instance.Grant==pen.Grant&&instance.MaximumDurability==70&&MobileWeaponSupplyPolicy.Find(host.Store.State,character) is {Version:1,Items.Count:1},"first pen uses stable identity same storage1 and authoritative instance");
  string penBefore=JsonSerializer.Serialize(instance,BusinessStore.Json);
  Check(client.TryBeginTestSupply(),"existing weapon coordinator begins");Until(()=>{client.AdvanceTestSupply();return client.TestSupply.Status!=MobileTestPreparationStatus.Running;},"current four weapons");
- Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==5&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("判官笔已领，跳过")),"three old weapon services complete and pen skips its true prior grant: "+client.TestSupply.Error);
- Check(client.EquipmentState!.Items.Count==11&&new uint[]{1006,1008,1009,1011,1002}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"eleven actual equipment items and original medicine reserved cells");
+ Check(client.TestSupply.Status==MobileTestPreparationStatus.Completed&&client.TestSupply.Confirmed.Count==7&&client.TestSupply.Confirmed.Any(s=>s.StartsWith("判官笔已领，跳过")),"three old weapon services complete and pen skips its true prior grant: "+client.TestSupply.Error);
+ Check(client.EquipmentState!.Items.Count==13&&new uint[]{1006,1008,1009,1011,1002,1005,1007}.All(type=>client.EquipmentState.Items.Count(i=>i.TypeId==type)==1)&&client.EquipmentState.Items.Where(i=>i.Storage==1).All(i=>i.Slot is not(6 or 7)),"thirteen actual equipment items and original medicine reserved cells");
  MobileWeaponSupplyPolicy.ValidateWireIdentifiers(host.Store.State);MobileWeaponInstancePolicy.Validate(host.Store.State);Check(true,"whole real identity set and all four rebuilt instances valid");
  Check(JsonSerializer.Serialize(host.Store.State.MobileWeaponInstances![pen.Guid],BusinessStore.Json)==penBefore&&JsonSerializer.Serialize(host.Store.State.MobileEquipmentPreviews[character].Items)==oldSix&&Resources()==resources,"old six resources and first pen seed inputs unchanged");
  string granted=Ledger();int creates=client.ObservedOpcodes.Count(x=>x==102);

@@ -57,7 +57,11 @@ public partial class ActorView
         var selection = SourceEquippedLocomotion.Select(body, _sourceEquipmentThirdClass, name == "run", _sourcePlayerWalkMode);
         string lookup = selection.FallbackAlias;
         string diagnostic = selection.Diagnostic;
-        if ((_sourceEquipmentThirdClass != 0 || name == "run" && _sourcePlayerWalkMode) && selection.SourceClip.Length > 0)
+        // Original male class1/2 rows share the already embedded k_* stand/run.
+        // Model absence does not change their real weapon class or authorize BasicAttack.
+        bool embeddedBaseClip = _sourceEquipmentThirdClass == 0 || body == 1 &&
+            (_sourceEquipmentThirdClass is 1 or 2) && (selection.SourceClip is "k_stand2_m1" or "k_walk_m1");
+        if ((!embeddedBaseClip || name == "run" && _sourcePlayerWalkMode) && selection.SourceClip.Length > 0)
         {
             try
             {
