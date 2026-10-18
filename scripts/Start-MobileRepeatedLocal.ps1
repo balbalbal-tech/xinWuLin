@@ -163,8 +163,10 @@ function Get-RepeatedServerOnlyArguments {
 }
 function Get-RepeatedPathArguments {
     if (-not $MobileMultiCornerPath) { return }
-    if ($OrdinaryCreature -or $CrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap -or $MobileMap -ne 25 -or $PairedCombatPreset) {
-        throw 'MobileMultiCornerPath requires the isolated single-player repeated map25 profile. Two-player/equipment/cross-map profiles are not supported.'
+    if ($CrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $MobileMap -ne 25 -or $PairedCombatPreset -or
+        ([bool]$OrdinaryCreature -ne [bool]$EquipmentCrossMap) -or
+        ($EquipmentCrossMap -and $Target -eq 'Server' -and -not $BoundedPortalLifetime)) {
+        throw 'MobileMultiCornerPath requires the isolated single-player repeated map25 or bounded EquipmentCrossMap profile. Start at map25; persisted portal25/8 may resume. The EquipmentCrossMap server requires BoundedPortalLifetime.'
     }
     return @('--mobile-multicorner-path', 'true')
 }
@@ -407,7 +409,9 @@ function Start-RepeatedServer {
         }
         Write-Host "Profile: $Profile"
         Write-Host "Separate save: $SaveDirectory"
-        if ($MobileMultiCornerPath) { Write-Host "Wait for business-ui listening 127.0.0.1:$Port; start scripts/Start-MobileRepeatedLocal.ps1 -Target Client -MobileMultiCornerPath. Both processes require the flag. Ctrl+C stops the server." }
+        if ($MobileMultiCornerPath -and $EquipmentCrossMap) {
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port. Mover: scripts/Start-MobileRepeatedLocal.ps1 -Target Client -EquipmentCrossMap -MobileMultiCornerPath. Old-cap observer: same command with -MobileMultiCornerPath:`$false -SkipClientBuild. Use two DIFFERENT accounts; Ctrl+C stops the server."
+        } elseif ($MobileMultiCornerPath) { Write-Host "Wait for business-ui listening 127.0.0.1:$Port; start scripts/Start-MobileRepeatedLocal.ps1 -Target Client -MobileMultiCornerPath. Both processes require the flag. Ctrl+C stops the server." }
         else { Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click $ClientLauncher. Ctrl+C stops the server." }
         & dotnet @HostArguments
         if ($LASTEXITCODE -ne 0) { throw "BusinessHost exited with code $LASTEXITCODE" }
@@ -608,8 +612,13 @@ try {
     $PathArguments = @(Get-RepeatedPathArguments)
     $GrowthArguments = @(Get-RepeatedGrowthArguments) + $PathArguments
     if ($MobileMultiCornerPath) {
-        $SaveFolder = 'runtime/saves-mobile-multicorner-path-v1'
-        Write-Host 'NEW isolated map25 multi-corner movement: original47 point list;256points/256m bounds. Final prediction/server position may differ. Both endpoints must explicitly enable this capability.' -ForegroundColor Yellow
+        if ($EquipmentCrossMap) {
+            $SaveFolder = 'runtime/saves-mobile-multicorner-equipment-crossmap-v1'
+            Write-Host 'NEW bounded equipment portal25/8 multi-corner movement, at most two players. Each client independently opts in; an old-cap observer keeps its original single-target movement. The server requires BoundedPortalLifetime. Final prediction/server position may differ.' -ForegroundColor Yellow
+        } else {
+            $SaveFolder = 'runtime/saves-mobile-multicorner-path-v1'
+            Write-Host 'NEW isolated map25 multi-corner movement: original47 point list;256points/256m bounds. Final prediction/server position may differ. Both endpoints must explicitly enable this capability.' -ForegroundColor Yellow
+        }
     }
     if ($MobileWeaponSupply) { Write-Host 'Weapon supply follows the current published catalog. Both endpoints must use the same catalog version; existing per-item claim and save rules apply.' -ForegroundColor Yellow }
     if ($MobileMedicineShortcut) { Write-Host 'NEW finite medicine shortcut capability enabled.' -ForegroundColor Yellow }

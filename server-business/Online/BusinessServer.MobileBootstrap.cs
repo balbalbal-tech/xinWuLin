@@ -39,6 +39,15 @@ public sealed partial class BusinessServer
     private MobileBootstrapOptions? _mobileOptions;
     private NewMobileRuntimeRegistry.SharedPlayerPool? _mobilePortalPlayerPool;
     private bool MobileMultiCornerPathEnabled=>_mobileOptions?.EnableMultiCornerPath==true;
+    // Only this bounded two-player audience admits a legacy observer alongside
+    // an opted-in mover. Single-player25 retains exact capability matching.
+    private bool MobileMultiCornerPathMixedAudience=>_mobileOptions is {EnableMultiCornerPath:true,
+        Audience:MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,EnableBoundedPortalLifetimeTransfer:true,MobileMapId:25 or 8};
+    private bool MobileMultiCornerPathRequestAllowed(bool requested)=>requested==MobileMultiCornerPathEnabled||
+        !requested&&MobileMultiCornerPathMixedAudience;
+    private bool MobileMultiCornerPathScopeSupported(MobileSelection scope)=>
+        MobileMultiCornerPathMixedAudience?scope.Map.AllowsPortalTravel&&scope.Map.MobileMapId is 25 or 8:
+        _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission&&scope.Map.MobileMapId==25&&!scope.Map.AllowsPortalTravel;
     private bool MobileBoundedPortalLifetimeEnabled=>_mobileOptions?.EnableBoundedPortalLifetimeTransfer==true;
     private MobileMapDefinition? _mobileActiveMap;
     private bool MobileTwoPlayerCrossMapEnabled => _mobileOptions?.Audience is MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
@@ -125,8 +134,10 @@ public sealed partial class BusinessServer
     private static void ValidateMobileBootstrapOptions(BusinessServerOptions o)
     {
         if(o.MobileBootstrap is not{} mobile)return;
-        if(mobile.EnableMultiCornerPath && (mobile.Audience!=MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission || mobile.MobileMapId!=25 || mobile.EnableOwnerHpAdmission))
-            throw new ArgumentException("mobile_multicorner_path_single_player_map25_required");
+        bool multiCornerSingle=mobile.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission&&mobile.MobileMapId==25;
+        bool multiCornerEquipment=mobile.Audience==MobileBootstrapAudience.GodotEquipmentCrossMapAdmission&&mobile.MobileMapId is 25 or 8&&mobile.EnableBoundedPortalLifetimeTransfer;
+        if(mobile.EnableMultiCornerPath && (mobile.EnableOwnerHpAdmission||!multiCornerSingle&&!multiCornerEquipment))
+            throw new ArgumentException("mobile_multicorner_path_single25_or_bounded_equipment25_8_required");
         bool sourceWalkDemo=mobile.MobileMapId==25&&mobile.Audience==MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission;
         if(mobile.EnableSourceMovementBuffer&&(!mobile.EnableSourceLoop||!sourceWalkDemo&&!SourceMovementWanderProfile(mobile)))
             throw new ArgumentException("mobile_source_movement_buffer_requires_source_loop_walk_demo25_or_bounded_wander");

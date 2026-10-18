@@ -514,7 +514,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void TurnInReply(Peer p,ushort op,string id,WantedTurnInReply reply)=>Send(p,WantedTurnInOp.Reply,reply with{RequestId=id,RequestOpcode=op,Saved=reply.Saved&&AllBusinessSaved});
     private void Authenticate(Peer p,AuthRequest request,bool register,string id)
     {
-        if(request.MultiCornerPath!=MobileMultiCornerPathEnabled){AuthFailure(p,id,"mobile_multicorner_path_capability_mismatch");return;}
+        if(!MobileMultiCornerPathRequestAllowed(request.MultiCornerPath)){AuthFailure(p,id,"mobile_multicorner_path_capability_mismatch");return;}
         if(request.WeaponSupplyVersion is not(0 or MobileWeaponSupplyCatalog.Version)){AuthFailure(p,id,"mobile_weapon_supply_version");return;}
         if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
         string user=BusinessStore.NormalizeAccount(request.Username??""),password=request.Password??"";
@@ -570,7 +570,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
-        if(request.MultiCornerPath!=MobileMultiCornerPathEnabled){AuthFailure(p,id,"mobile_multicorner_path_capability_mismatch");return;}
+        if(!MobileMultiCornerPathRequestAllowed(request.MultiCornerPath)){AuthFailure(p,id,"mobile_multicorner_path_capability_mismatch");return;}
         if(request.WeaponSupplyVersion is not(0 or MobileWeaponSupplyCatalog.Version)){AuthFailure(p,id,"mobile_weapon_supply_version");return;}
         if(request.Token is not{Length:>=20 and <=128}){AuthFailure(p,id,"invalid_session");return;}
         string hash=TokenHash(request.Token);

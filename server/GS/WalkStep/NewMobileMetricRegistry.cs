@@ -22,7 +22,10 @@ public sealed partial class NewMobileRuntimeRegistry
  public NewMobileQueueResult EnqueueMetricPath(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target,IReadOnlyList<MetricPoint> points)
  {
   ArgumentNullException.ThrowIfNull(points);
-  if(Mode!=NewMobileAdmissionMode.MetricRepeatedV1 || navigation is null || navigation.Map.MobileMapId!=25 || navigation.Map.AllowsPortalTravel)
+  // Host owns the exact audience/peer capability gate. Core admits only repeated
+  // Player paths on the original map25 or the explicit portal25/8 domain.
+  if(Mode!=NewMobileAdmissionMode.MetricRepeatedV1 || navigation is null ||
+   !(navigation.Map.MobileMapId==25 || navigation.Map.MobileMapId==8&&navigation.Map.AllowsPortalTravel))
    throw new InvalidOperationException("metric_supplied_path_mode");
   return QueueMetricChecked(handle,speedEpoch,target,false,points);
  }

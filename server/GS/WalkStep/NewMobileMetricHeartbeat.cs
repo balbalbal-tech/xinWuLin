@@ -75,8 +75,9 @@ public sealed partial class FiniteWalkAuthority
    RefuseReentry();RequireLiveHeldBinding();
    if(metricPracticeDead)return new(false,"metric_practice_dead");
    if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
-   if(suppliedPoints is not null && (stop || !metricRepeated || ordinaryWanderPoint is not null || metricNavigation.Map.MobileMapId!=25 ||
-    metricNavigation.Map.AllowsPortalTravel || !state.Data.Flags138.IsKnown || (state.Data.Flags138.Value&0x200)==0))return new(false,"metric_supplied_path_mode");
+   if(suppliedPoints is not null && (stop || !metricRepeated || ordinaryWanderPoint is not null ||
+    !(metricNavigation.Map.MobileMapId==25 || metricNavigation.Map.MobileMapId==8&&metricNavigation.Map.AllowsPortalTravel) ||
+    !state.Data.Flags138.IsKnown || (state.Data.Flags138.Value&0x200)==0))return new(false,"metric_supplied_path_mode");
    IReadOnlyList<MetricPoint>? acceptedPoints=null;
    var sourcePrefixRejection=RejectMetricQueuedSourcePrefix(stop,readActualPlayerFlags);
    if(sourcePrefixRejection is not null)return new(false,sourcePrefixRejection);

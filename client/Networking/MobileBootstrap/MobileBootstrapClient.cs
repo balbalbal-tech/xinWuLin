@@ -132,8 +132,11 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if(enableCombatLuohanTiming&&!enableCombatPractice)throw new ArgumentException("mobile_combat_luohan_timing_profile_conflict");
         EnableCombatLuohanTiming=enableCombatLuohanTiming;
         if(enableCombatLuohanStop&&(!enableCombatPractice||!enableCombatLuohanTiming))throw new ArgumentException("mobile_combat_luohan_stop_profile_conflict");
-        if(enableMultiCornerPath && (!requireGodotPresentation || !enableRepeatedPath || enableOnePath || enableOwnerHpAdmission || enableOrdinaryCreature || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableTwoPlayerCrossMap || enableEquipmentPreview || enableEquipmentCrossMap))
-            throw new ArgumentException("mobile_multicorner_path_single_player_map25_required");
+        // Raw ctor shape: either standalone repeated, or exact equipment-cross-map.
+        // Its server-only bounded-lifetime requirement is proved by Auth Accepted,
+        // not by inventing a client flag for a setting the client never receives.
+        if(enableMultiCornerPath && (!requireGodotPresentation || !enableRepeatedPath || enableOnePath || enableOwnerHpAdmission || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableTwoPlayerCrossMap || enableEquipmentPreview || enableOrdinaryCreature != enableEquipmentCrossMap))
+            throw new ArgumentException("mobile_multicorner_path_profile_required");
         EnableMultiCornerPath=enableMultiCornerPath;
         EnableCombatLuohanStop=enableCombatLuohanStop;
         if(enableCombatJiayeTiming&&(!enableCombatPractice||!enableCombatSecond))throw new ArgumentException("mobile_combat_jiaye_timing_profile_conflict");
@@ -555,7 +558,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
-                if(EnableMultiCornerPath&&enter.InstanceGuid.MapId!=25)throw new InvalidDataException("mobile_multicorner_path_map25_required");
+                if(EnableMultiCornerPath&&enter.InstanceGuid.MapId!=25&&!(EnableEquipmentCrossMap&&enter.InstanceGuid.MapId==8))throw new InvalidDataException("mobile_multicorner_path_map_domain");
                 if (Phase != MobileBootstrapPhase.AwaitingEnter || LoadingMap is not { } expected ||
                     enter.HeroGuid != expected.HeroGuid || enter.InstanceGuid != expected.InstanceGuid)
                     throw new InvalidDataException("mobile_enter_owner_or_phase");

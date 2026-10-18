@@ -260,8 +260,10 @@ public static class MobileBootstrapLaunch
         bool multiCornerPath=false;
         if(values.TryGetValue("--mobile-multicorner-path",out var multiCornerText))
             multiCornerPath=multiCornerText switch{"true"=>true,"false"=>false,_=>throw new ArgumentException("mobile_multicorner_path_expected_true_or_false")};
-        if(multiCornerPath&&(map!=25||values["--mobile-bootstrap-profile"]!=RepeatedProfile))
-            throw new ArgumentException("mobile_multicorner_path_single_player_map25_required");
+        bool multiCornerSingle=map==25&&values["--mobile-bootstrap-profile"]==RepeatedProfile;
+        bool multiCornerEquipment=map is 25 or 8&&values["--mobile-bootstrap-profile"]==EquipmentCrossMapProfile&&boundedLifetime;
+        if(multiCornerPath&&!multiCornerSingle&&!multiCornerEquipment)
+            throw new ArgumentException("mobile_multicorner_path_single25_or_bounded_equipment25_8_required");
         bool sourceLoop=false;
         if(values.TryGetValue("--mobile-source-loop",out var sourceLoopText))
             sourceLoop=sourceLoopText switch{"true"=>true,"false"=>false,_=>throw new ArgumentException("mobile-source-loop must be true or false")};

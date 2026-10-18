@@ -47,10 +47,13 @@ public sealed partial class BusinessServer
                 var origin=scope.Registry.CaptureMetric(runtime).State.Position;
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
                 NewMobileQueueResult result;
-                if(MobileMultiCornerPathEnabled)
+                if(MobileMultiCornerPathEnabled&&!peer.MultiCornerPathAccepted&&!MobileMultiCornerPathMixedAudience)
+                {RefuseMetricInput(peer,"metric_supplied_path_capability");return true;}
+                if(MobileMultiCornerPathEnabled&&peer.MultiCornerPathAccepted)
                 {
-                    // Fresh original47 only. The default target-only branch is unchanged.
-                    if(!peer.MultiCornerPathAccepted || walk.PathIndex!=0 || walk.Points.Count is <1 or >MetricNavigation.MaximumWaypoints)
+                    // Only this peer's accepted capability admits fresh original47
+                    // points. A legacy EquipmentCrossMap peer keeps target-only input.
+                    if(!MobileMultiCornerPathScopeSupported(scope) || walk.PathIndex!=0 || walk.Points.Count is <1 or >MetricNavigation.MaximumWaypoints)
                     {RefuseMetricInput(peer,"metric_supplied_path_shape");return true;}
                     var points=walk.Points.Select(p=>new MetricPoint(p.X,p.Z)).ToArray();
                     if(!scope.Navigation.TryAcceptPath(origin,target,points,out _,out var reason))
