@@ -45,6 +45,9 @@ public sealed partial class FiniteWalkAuthority
     // Exact source GS28 level1 cost6; Host catalog/wholecommit authority is separate.
     internal MetricManaPreparation PrepareWuchangMana(long expectedRevision,int mp,int maxMp)=>
         PrepareMetricManaExact(expectedRevision,mp,maxMp,checked(mp-6),6);
+    // Exact source GS31 level1 cost14; Host catalog/wholecommit authority is separate.
+    internal MetricManaPreparation PrepareDamoMana(long expectedRevision,int mp,int maxMp)=>
+        PrepareMetricManaExact(expectedRevision,mp,maxMp,checked(mp-14),14);
     private MetricManaPreparation PrepareMetricManaExact(long expectedRevision,int mp,int maxMp,int mpAfter,int exactCost)
     {
         lock(state.Gate)
