@@ -1,0 +1,34 @@
+using Jianxia2.Client.Business;
+
+int checks = 0;
+void Check(bool ok, string text) { if (!ok) throw new Exception(text); checks++; Console.WriteLine("PASS " + text); }
+var book = new MobileCombatShortcutBook(); object owner = new(), other = new();
+Check(!book.Ready && book.Resolve(0) is null, "unknown book cannot resolve a cast");
+book.Observe(owner, [35, 46]);
+Check(book.Ready && book.Resolve(0) == 35 && book.Resolve(2) == 46, "known supported skills retain published default order");
+Check(book.Resolve(1) is null && book.Resolve(-1) is null && book.Resolve(6) is null, "unlearned and invalid slots stay unavailable");
+long epoch = book.Epoch;
+Check(!book.Swap(other, epoch, 35, 1) && !book.Swap(owner, epoch - 1, 35, 1), "foreign owner and stale callbacks cannot bind");
+Check(!book.Swap(owner, epoch, 36, 0) && !book.Swap(owner, epoch, 999, 0), "binding cannot grant unsupported or unlearned skills");
+Check(!book.Swap(owner, epoch, 35, 0) && !book.Swap(owner, epoch, 35, 6), "same slot and invalid destination do not mutate");
+Check(book.Swap(owner, epoch, 46, 0) && book.Resolve(0) == 46 && book.Resolve(2) == 35, "one swap preserves both learned skills");
+Check(book.Slots.Distinct().Count() == 6 && book.Slots.Order().SequenceEqual(MobileCombatShortcutBook.Skills.Select(s => s.Id).Order()), "swap preserves bounded permutation without duplicates");
+Check(!book.Swap(owner, epoch, 35, 1), "previous choice epoch cannot issue a second swap");
+book.Observe(owner, [35, 46]);
+Check(book.Resolve(0) == 46 && book.Resolve(2) == 35, "repeated authoritative observations preserve preference");
+epoch = book.Epoch; book.Observe(owner, null);
+Check(!book.Ready && book.Resolve(0) is null && !book.Swap(owner, epoch, 46, 1), "unknown or pending book suspends all binding and dispatch");
+book.Observe(owner, [35, 46]);
+Check(book.Resolve(0) == 46, "same owner recovery does not silently reset preference");
+book.Observe(owner, [35]);
+Check(book.Resolve(0) is null && book.Resolve(2) == 35, "removed learned skill cannot dispatch through retained slot");
+book.Observe(owner, [35, 35]); Check(!book.Ready, "duplicate learned input fails closed");
+book.Observe(owner, [35, 999]); Check(!book.Ready, "foreign profile skill fails closed");
+book.Observe(owner, MobileCombatShortcutBook.Skills.Select(s => s.Id).ToArray());
+Check(book.Swap(owner, book.Epoch, 41, 1) && book.Resolve(1) == 41 && book.SlotOf(41) == 1, "sixth skill resolves through the same slot map used by HUD and keys");
+int[] emitted = Enumerable.Range(0, 6).Select(i => book.Resolve(i)!.Value).ToArray();
+Check(emitted.SequenceEqual(book.Slots) && emitted.Distinct().Count() == 6, "consumer slot projection has one exact skill per key");
+book.Observe(other, [35, 46]);
+Check(book.Resolve(0) == 35 && book.Resolve(2) == 46 && !book.Current(owner, book.Epoch), "new character or creation resets preference and fences previous owner");
+book.Clear(); Check(!book.Ready && book.Resolve(0) is null, "disconnect reset leaves no usable retained shortcut");
+Console.WriteLine($"FINALPASS {checks} mobile combat shortcut model checks; no gameplay, network or visual claim");

@@ -121,6 +121,7 @@ public partial class BusinessMain
 
     private bool MobileCombatInput(InputEvent input)
     {
+        if (MobileCombatShortcutInput(input)) return true;
         if (input is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape } && _ui.MobileCombatRebuildOpen)
         { CloseMobileCombatRebuild(); GetViewport().SetInputAsHandled(); return true; }
         if (input is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape } && _ui.MobileCombatLessonOpen)

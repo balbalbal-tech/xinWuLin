@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Business;
 using Jianxia2.Client.Networking.MobileBootstrap;
 namespace Jianxia2.Client.UI;
 
@@ -10,10 +11,13 @@ public partial class GameUi
     private readonly HashSet<int> _mobileCombatCastable = [];
     private object? _mobileCombatHudOwner;
     private long _mobileCombatHudEpoch;
+    private readonly MobileCombatShortcutBook _mobileCombatShortcuts = new();
+    private Button? _mobileCombatSkillsButton;
 
     internal void ResetMobileCombatHud()
     {
         ++_mobileCombatHudEpoch; _mobileCombatHudOwner = null;
+        _mobileCombatShortcuts.Clear(); CloseMobileCombatSkills(); _mobileCombatSkillsButton = null;
         _mobileCombatCastable.Clear(); _mobileCombatSlots.Clear();
         if (_mobileCombatHud is not { } old) return;
         _mobileCombatHud = null;
@@ -26,8 +30,15 @@ public partial class GameUi
     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
         int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi)
     {
-        if (WantedEnvelopeProbeOnly || Page != "adventure" || learnedLevel != 1)
+        if (WantedEnvelopeProbeOnly || Page != "adventure")
         { ResetMobileCombatHud(); return; }
+        if (learnedLevel != 1)
+        {
+            _mobileCombatShortcuts.Observe(owner, null); CloseMobileCombatSkills();
+            _mobileCombatCastable.Clear();
+            if (_mobileCombatHud is { } unavailable && GodotObject.IsInstanceValid(unavailable)) unavailable.Visible = false;
+            return;
+        }
         if (!ReferenceEquals(_mobileCombatHudOwner, owner) || _mobileCombatHud is null ||
             !GodotObject.IsInstanceValid(_mobileCombatHud) || _mobileCombatHud.IsQueuedForDeletion())
         {
@@ -37,6 +48,12 @@ public partial class GameUi
             source.RetainOnlySubtrees("BaseSkill1", "BaseSkill2", "BaseSkill3", "BaseSkill4", "BaseSkill5", "BaseSkillT1");
             var root = source.Object("MainWindow") ?? throw new InvalidDataException("mobile_combat_original_root_missing");
             foreach (var (_, button) in source.Buttons()) button.Disabled = true;
+            var skillsButton = Ui.Button("战斗技能 K", () =>
+            {
+                if (ReferenceEquals(_mobileCombatHudOwner, owner) && ReferenceEquals(_mobileCombatHud, source))
+                    ToggleMobileCombatSkills();
+            }, new Vector2(168, 36));
+            skillsButton.Name = "MobileCombatSkillsOpen"; root.AddChild(skillsButton); _mobileCombatSkillsButton = skillsButton;
             foreach (var identity in new[] { (Id: 35, Slot: "BaseSkill1", Icon: "UI_Skill:luo_han_quan"),
                 (Id: 36, Slot: "BaseSkill2", Icon: "UI_Skill:jia_ye_tui"),
                 (Id: 46, Slot: "BaseSkill3", Icon: "UI_Skill:fu_hu_qi_gong"),
@@ -52,6 +69,13 @@ public partial class GameUi
                     VisibleIn(slot, hidden, false);
                 SpriteIn(slot, "$Icon", SourceIcons.Get(identity.Icon));
                 TextIn(slot, "$level", "1"); TextIn(slot, "$CDTime", "");
+                if (slot.GetChildren().OfType<Button>().FirstOrDefault() is { } collider)
+                {
+                    var key = Ui.Label("", 18, Ui.Gold); key.Name = "MobileCombatShortcutKey";
+                    key.Position = collider.Position + new Vector2(4, 2); key.ZAsRelative = false;
+                    key.ZIndex = Math.Min(4000, Tree(slot).OfType<CanvasItem>().Select(c => c.ZIndex).DefaultIfEmpty(0).Max() + 1);
+                    slot.AddChild(key);
+                }
                 long epoch = _mobileCombatHudEpoch; int skillId = identity.Id;
                 foreach (var button in Tree(slot).OfType<Button>())
                 {
@@ -64,11 +88,18 @@ public partial class GameUi
                             !ReferenceEquals(current, slot) || !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() ||
                             !button.IsVisibleInTree() || button.Disabled || !_mobileCombatCastable.Contains(skillId) ||
                             Page != "adventure" || ModalOpen) return;
-                        MobileCombatCastRequested?.Invoke(skillId);
+                        TryCastMobileCombatShortcut(_mobileCombatShortcuts.SlotOf(skillId));
                     };
                 }
             }
         }
+        _mobileCombatHud!.Visible = true;
+        long priorBookEpoch = _mobileCombatShortcuts.Epoch;
+        _mobileCombatShortcuts.Observe(owner, new[] { (35, learnedLevel), (36, secondLearnedLevel),
+            (46, fuhuLearnedLevel), (39, wenshuLearnedLevel), (38, weituoLearnedLevel), (41, daxumiLearnedLevel) }
+            .Where(s => s.Item2 == 1).Select(s => s.Item1).ToArray());
+        if (priorBookEpoch != _mobileCombatShortcuts.Epoch && MobileCombatSkillsOpen) RenderMobileCombatSkillRows();
+        if (_mobileCombatSkillsButton is { } open) { open.Visible = !ModalOpen; open.Disabled = !_mobileCombatShortcuts.Ready; }
         _mobileCombatCastable.Clear();
         ObserveSlot(35, learnedLevel, canCast, "罗汉拳");
         ObserveSlot(36, secondLearnedLevel, canCastSecond, "迦叶腿");
@@ -91,7 +122,9 @@ public partial class GameUi
                 cd.Fill = cooldown.DurationMs > 0 ? (float)Math.Clamp(remaining / (double)cooldown.DurationMs, 0, 1) : 0;
                 cd.QueueRedraw();
             }
-            current.TooltipText = name + " · 1级\n" + reason;
+            int shortcut = _mobileCombatShortcuts.SlotOf(id) + 1;
+            if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
+            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason;
             foreach (var button in Tree(current).OfType<Button>())
             { button.Disabled = !enabled; button.TooltipText = current.TooltipText; }
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
@@ -102,7 +135,7 @@ public partial class GameUi
     private void FitMobileCombatHud()
     {
         if (_mobileCombatHud?.Object("MainWindow") is not { } root) return;
-        var active = _mobileCombatSlots.OrderBy(pair => pair.Key switch { 35 => 1, 36 => 2, 46 => 3, 39 => 4, 38 => 5, 41 => 6, _ => int.MaxValue }).Where(pair => pair.Value.Visible).ToArray();
+        var active = _mobileCombatSlots.OrderBy(pair => _mobileCombatShortcuts.SlotOf(pair.Key)).Where(pair => pair.Value.Visible).ToArray();
         if (active.Length == 0) return;
         // NEW finite desktop arrangement retains the original BaseSkill1..5 plus BaseSkillT1 collider/art subtrees.
         var toScreen = GetViewport().GetScreenTransform();
@@ -110,6 +143,12 @@ public partial class GameUi
         var source = toScreen * root.GetGlobalTransformWithCanvas();
         float sourceScale = source.X.Length();
         if (!float.IsFinite(sourceScale) || sourceScale <= 0) return;
+        if (_mobileCombatSkillsButton is { } open)
+        {
+            open.Scale = Vector2.One / sourceScale;
+            open.Position = source.AffineInverse() * new Vector2(viewport.Position.X + viewport.Size.X / 2, viewport.End.Y - 125)
+                - new Vector2(84, 18) / sourceScale;
+        }
         for (int index = 0; index < active.Length; ++index)
         {
             var slot = active[index].Value;
