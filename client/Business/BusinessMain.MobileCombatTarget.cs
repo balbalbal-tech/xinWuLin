@@ -30,7 +30,7 @@ public partial class BusinessMain
     private void CancelMobileCombatGesture()
     { _mobileCombatClick.Cancel(); _mobileCombatPressed = _mobileCombatReleased = null; }
     private void ClearMobileCombatTarget()
-    { CancelMobileCombatGesture(); _mobileCombatSelected = null; _adventure?.ClearMobileCombatTarget(); }
+    { CancelMobileCombatGesture(); _mobileCombatSelected = null; _adventure?.ClearMobileCombatTarget(); _ui?.ClearMobileCombatTargetInfo(); }
 
     private void ObserveMobileCombatInput(InputEvent input)
     {
@@ -114,5 +114,6 @@ public partial class BusinessMain
         if (_mobileCombatSelected is not { } current || !MobileCombatTargetCurrent(current))
         { ClearMobileCombatTarget(); return; }
         _adventure.SyncMobileCombatTarget(current.Scope, current.Entry, current);
+        SyncMobileCombatTargetInfo(current);
     }
 }

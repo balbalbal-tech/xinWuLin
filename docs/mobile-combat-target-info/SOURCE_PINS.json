@@ -1,0 +1,179 @@
+{
+  "scope": "NEW selected practice-creature display; original Boss artwork only",
+  "retained_json": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "path": "client/assets/ui/source/LegacyMainWindow.json",
+    "blob_sha": "8cc2d99dd50e79697ba3edfe5b61e04d352442ce",
+    "bytes": 2458056
+  },
+  "original_prefab": {
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "path": "Assets/Resources/MainWindow.prefab",
+    "sha256": "4041f656a7e2ddebf4ce15f2860f949f1eb9db0ee0fcc1650c998d12707709a4"
+  },
+  "source_widgets": [
+    {
+      "id": "1780420287156677",
+      "name": "$myBossSlider",
+      "active": false,
+      "line": 48855,
+      "transform_id": "4373468335080352",
+      "parent_transform": "4262690429106505",
+      "components": []
+    },
+    {
+      "id": "1331506522853182",
+      "name": "fg",
+      "active": true,
+      "line": 48913,
+      "transform_id": "4080827738962224",
+      "parent_transform": "4373468335080352",
+      "components": [
+        {
+          "kind": "image",
+          "sprite": {
+            "name": "progressFg",
+            "texture": "res://assets/ui/source/UI_CardBook_5177e895ee.png",
+            "rect": [
+              2,
+              37,
+              466,
+              17
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "guid": "a95388e6fd0d0cb4e8d045cede503dad"
+          },
+          "rect": [
+            -334.5,
+            -16,
+            669,
+            32
+          ],
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "1517651793312996",
+      "name": "$boxmpLbl",
+      "active": false,
+      "line": 49026,
+      "transform_id": "4876182898453680",
+      "parent_transform": "4373468335080352",
+      "components": [
+        {
+          "kind": "text",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 25,
+          "rect": [
+            -83,
+            -13,
+            166,
+            26
+          ],
+          "depth": 10
+        }
+      ]
+    },
+    {
+      "id": "1135156146580954",
+      "name": "bg1",
+      "active": true,
+      "line": 49141,
+      "transform_id": "4855539186823121",
+      "parent_transform": "4373468335080352",
+      "components": [
+        {
+          "kind": "image",
+          "sprite": {
+            "name": "progressBg",
+            "texture": "res://assets/ui/source/UI_CardBook_5177e895ee.png",
+            "rect": [
+              2,
+              2,
+              515,
+              33
+            ],
+            "border": [
+              100,
+              0,
+              100,
+              0
+            ],
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "guid": "a95388e6fd0d0cb4e8d045cede503dad"
+          },
+          "rect": [
+            -369,
+            -28,
+            738,
+            56
+          ],
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "id": "1859377740332898",
+      "name": "$BossNamelab",
+      "active": true,
+      "line": 49254,
+      "transform_id": "4460828746694972",
+      "parent_transform": "4373468335080352",
+      "components": [
+        {
+          "kind": "text",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 29,
+          "rect": [
+            -97,
+            -15,
+            194,
+            30
+          ],
+          "depth": 10
+        }
+      ]
+    }
+  ],
+  "repository_resources": [
+    {
+      "path": "client/assets/ui/source/UI_CardBook_5177e895ee.png",
+      "blob_sha": "69835221231e70d09cf5eecefb4b39c316608fc2",
+      "bytes": 960688
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+      "blob_sha": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+      "bytes": 166836
+    }
+  ],
+  "original_behavior": "MainWindow.cs UpdataWorldBossINFO: original special/Boss conditional; actual HP/MaxHP and name; hides on missing/dead/unqualified target. New profile generalizes display only, not original eligibility.",
+  "no_resource_changes": true,
+  "active_mobile_hud": {
+    "path": "client/assets/ui/source/MainWindow.json",
+    "blob_sha": "404f3b6b0736576619c85354a96102299e52c289",
+    "bytes": 297772,
+    "runtime": "UGUI",
+    "source": "Assets/Resources/UI/Forms/MainWindow.prefab",
+    "nodes": 117,
+    "contains_legacy_boss_widgets": false,
+    "implementation": "Separate owned LegacyMainWindow view; no borrowing from this active HUD."
+  }
+}
