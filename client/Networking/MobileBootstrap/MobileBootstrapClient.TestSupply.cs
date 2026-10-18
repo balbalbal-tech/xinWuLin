@@ -134,11 +134,15 @@ public sealed partial class MobileBootstrapClient
         }
         var kind=_testSupplyPlan[_testSupplyIndex];string name=TestSupplyName(kind);
         bool claimed,canClaim;
+        uint? confirmedMedicineRemaining=null;
         if(IsTestSupplyMedicine)
         {
             if(_testSupplyReply is not MobileMedicineState{Enabled:true,Saved:true,Code:""} state||!ReferenceEquals(Medicine.Value,state))
             {StopTestSupply("药品状态未获当前服务器确认。");return;}
             bool hp=kind==MobileTestSupplyKind.HpMedicine;claimed=hp?state.HpClaimed:state.Claimed;canClaim=hp?state.CanClaimHp:state.CanClaim;
+            // The original receiver already matched this complete state to the current wire inventory.
+            // Only its confirmed claimed ledger + absent item means zero; a missing/partial reply never reaches here.
+            if(claimed)confirmedMedicineRemaining=(hp?state.HpItem:state.Item)?.Count??0u;
             if(_testSupplyStep==TestSupplyStep.Claim&&(hp?Medicine.HpItem:Medicine.Item) is not {Count:99})
             {StopTestSupply("药品领取未确认原99个库存；后续停止。");return;}
         }
@@ -156,7 +160,7 @@ public sealed partial class MobileBootstrapClient
         }
         if(_testSupplyStep==TestSupplyStep.State)
         {
-            if(claimed){ConfirmTestSupply(name+"已领，跳过（药品耗尽也不补发）");return;}
+            if(claimed){ConfirmTestSupply(MobileTestSupplyFeedback.AlreadyClaimed(kind,confirmedMedicineRemaining));return;}
             QueueTestSupply(TestSupplyStep.Open,"取得"+name+"原领取许可",IsTestSupplyMedicine?MobileMedicineOp.Open:MobileIronSpearOp.Open,
                 IsTestSupplyMedicine?TryOpenMedicine:TryOpenIronSpear);return;
         }
