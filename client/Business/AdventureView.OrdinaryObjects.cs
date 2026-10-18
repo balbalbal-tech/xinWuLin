@@ -68,6 +68,7 @@ internal partial class AdventureView
     }
     private void DetachRemotePlayers()
     {
+        ClearRemoteCombatPreview();
         if (remotePlayers is not { } adapter) return;
         remotePlayers = null; adapter.Retire();
         if (GodotObject.IsInstanceValid(adapter)) { adapter.GetParent()?.RemoveChild(adapter); adapter.QueueFree(); }

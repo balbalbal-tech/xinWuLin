@@ -20,6 +20,7 @@ public sealed partial class BusinessServer
         // soundGo or damage is invented by either presentation packet.
         foreach(ushort opcode in new ushort[]{193,194})
             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(opcode,stage with{AnimationTime=MobileLuohanTiming.Stage(opcode,root.AcceptedMs).AnimationTimeMs}));
+        BeginMobileRemoteCombat(peer,context,root,stage);
     }
     private void AdvanceMobileLuohanTiming(Peer peer,PracticeCastContext context,MobilePracticeRootReceipt root)
     {
@@ -37,6 +38,7 @@ public sealed partial class BusinessServer
         // range, fresh health, source formula, durable commit and176 authority.
         SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,held.Stage with{AnimationTime=MobileLuohanTiming.CastMilliseconds}));
         _mobileLuohanPresentations[context.Lease.Character]=held with{CastPublished=true};
+        PublishMobileRemoteCombatCast(peer,context);
     }
     private void RetireTerminalMobileLuohanTiming(Peer peer)
     {

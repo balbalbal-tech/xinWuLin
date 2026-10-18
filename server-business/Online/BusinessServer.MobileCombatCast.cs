@@ -21,6 +21,7 @@ public sealed partial class BusinessServer
         RetireMobileBasicAttack(peer);
         RetireMobileFuhuTiming(peer);
         RetireMobileLuohanTiming(peer);
+        RetireMobileRemoteCombat(peer);
         RetireMobileJiayeTiming(peer);
         _mobileDaxumiWindows.Remove(peer.Id);
         _mobilePracticeLessons.Remove(peer.Id);_mobilePracticeSessions.Remove(peer.Id);_mobilePracticeMovement.Remove(peer.Id);
@@ -47,7 +48,7 @@ public sealed partial class BusinessServer
     private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
         new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);
     private void PracticeChanged(Peer peer)
-    {RetireTerminalMobileFuhuTiming(peer);RetireTerminalMobileLuohanTiming(peer);RetireTerminalMobileJiayeTiming(peer);if(!peer.IsClosing){RememberMobileBasicAvailability(peer);Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}}
+    {RetireTerminalMobileRemoteCombat(peer);RetireTerminalMobileFuhuTiming(peer);RetireTerminalMobileLuohanTiming(peer);RetireTerminalMobileJiayeTiming(peer);if(!peer.IsClosing){RememberMobileBasicAvailability(peer);Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)
     {
         try
@@ -153,7 +154,9 @@ public sealed partial class BusinessServer
                 catch{EnterMobileGlobalRecovery();throw;}
                 if(rootSkill==46&&MobileFuhuTimingFor(peer))PublishMobileFuhuTiming(peer,context,root);
                 // Original176 is the hurt presentation. Only the source85 sampler owns held HP; source171 owns death.
-                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:rootSkill==36?11070:11046)))));
+                var hurt=new MobileUnitHurt(snap.Guid,scope.Hero,impact.Trace.Outcome=="hit"?2:1,impact.Damage,impact.HpAfter,checked((uint)(rootSkill==35?11069:rootSkill==36?11070:11046)));
+                SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(hurt));
+                if(rootSkill==35)PublishMobileRemoteCombatImpact(peer,context,impact,hurt);
                 QueueMobileRetaliation(peer,entry,_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last());
                 PracticeChanged(peer);
                 if(_store.State.MobileMetricRecords[id].PracticeSkill!.Casts.Last().Status!="pending")_mobilePracticeCasts.Remove(id);

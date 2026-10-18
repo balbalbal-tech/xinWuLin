@@ -31,6 +31,7 @@ public partial class BusinessMain
     private bool _mobileCombatLuohanTimingEnabled;
     private bool _mobileCombatJiayeTimingEnabled;
     private bool _mobileCombatBasicAttackEnabled;
+    private bool _mobileRemoteCombatPreviewEnabled;
     private bool _mobileCombatWenshuEnabled;
     private bool _mobileCombatWeituoEnabled;
     private bool _mobileCombatDaxumiEnabled;
@@ -147,6 +148,7 @@ public partial class BusinessMain
             _mobileCombatLuohanTimingEnabled = MobileCombatLuohanTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileCombatJiayeTimingEnabled = MobileCombatJiayeTimingLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatSecondEnabled);
             _mobileCombatBasicAttackEnabled = MobileCombatBasicAttackLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileRemoteCombatPreviewEnabled = MobileRemoteCombatPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             if (_mobileCombatFuhuEnabled) GD.Print("NEW Fuhu practice requested: real learned46 and MP85 gate the original third HUD slot. Original animation is supported; Hit Sprite19 remains unresolved.");
             _mobileIronSpearEnabled = MobileIronSpearLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileStarter261Enabled, _mobileCombatPracticeEnabled);
             _mobileWeaponSupplyEnabled = MobileWeaponSupplyLaunchOptions.Parse(args, _mobileIronSpearEnabled);
@@ -429,6 +431,7 @@ public partial class BusinessMain
                 try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
                 catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
             }
+            ProcessRemoteCombatPreview(owner);
             if (!MobileHeroActionsBlocked) ProcessMobileCombat();
             else DiscardMobileDeadCombatReceipts(owner);
             ShowMobileHeroLife(owner);

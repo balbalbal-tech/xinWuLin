@@ -161,7 +161,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
-        actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
+        actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
         actor.SetSourceScale(1);
     }
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
