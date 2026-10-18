@@ -31,7 +31,7 @@ internal sealed record MobileTumoDemoView(
         ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
         !WeaponEligible ? (RootCombat ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于本模式。" : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
-        !TargetKnown ? "等待当前练习目标的服务器记录。" :
+        !TargetKnown ? (RootCombat ? "当前目标记录未就绪。若仍在泉州，请关闭K，在系统菜单点“地图说明”，按原门户位置前往泉州府西8；到达后等待当前目标同步。" : "等待当前练习目标的服务器记录。") :
         !TargetSelected ? (RootCombat ? "点击场景中的真实无赖28732选中目标；不能对空处或自身提交。" : "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。") :
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
