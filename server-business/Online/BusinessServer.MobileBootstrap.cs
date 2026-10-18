@@ -140,8 +140,8 @@ public sealed partial class BusinessServer
         if(mobile.EnableMultiCornerPath && (mobile.EnableOwnerHpAdmission||!multiCornerSingle&&!multiCornerEquipment))
             throw new ArgumentException("mobile_multicorner_path_single25_or_bounded_equipment25_8_required");
         bool sourceWalkDemo=mobile.MobileMapId==25&&mobile.Audience==MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission;
-        if(mobile.EnableSourceMovementBuffer&&(!mobile.EnableSourceLoop||!sourceWalkDemo&&!SourceMovementWanderProfile(mobile)))
-            throw new ArgumentException("mobile_source_movement_buffer_requires_source_loop_walk_demo25_or_bounded_wander");
+        if(mobile.EnableSourceMovementBuffer&&(!mobile.EnableSourceLoop||!sourceWalkDemo&&!SourceMovementPracticeProfile(mobile)))
+            throw new ArgumentException("mobile_source_movement_buffer_requires_source_loop_walk_demo25_bounded_wander_or_single_chase");
         if(mobile.EnableEquipmentCombat&&mobile.EnableCombatBasicAttack)throw new ArgumentException("mobile_equipment_combat_basic_attack_incompatible");
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();

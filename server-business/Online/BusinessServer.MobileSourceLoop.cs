@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
         if(!options.EnableSourceLoop)return new MobileFrameClock(_time);
         _mobileSourceObservations=new New_DotNetSourceClock(_time);
         _mobileSourceClock=new(_mobileSourceObservations);
-        Console.WriteLine(options.EnableSourceMovementBuffer?"NEW source-loop + source movement buffer: one writer; proven walk-demo or bounded-Wander callbacks only; observed original drain opportunities and NEW immediate prefix barriers.":"NEW opt-in source-loop: original gate and source0/1000us wait requests; .NET wall/process CPU observations; positive managed consumer domain; transport writer unchanged.");
+        Console.WriteLine(options.EnableSourceMovementBuffer?"NEW source-loop + source movement buffer: one writer; proven walk-demo, bounded-Wander or single-Chase walk callbacks only; observed original drain opportunities and NEW immediate prefix barriers.":"NEW opt-in source-loop: original gate and source0/1000us wait requests; .NET wall/process CPU observations; positive managed consumer domain; transport writer unchanged.");
         return _mobileSourceClock;
     }
     private void RunMobileSourceLoop()

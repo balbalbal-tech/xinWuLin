@@ -10,6 +10,15 @@ public sealed partial class BusinessServer
     private readonly New_GlobalDrainClock _mobileMovementDrain=new();
     private long _mobileMovementMainObservations,_mobileMovementOuterObservations;
     private sealed record New_SourceWalkEnvelope(uint Uid,object Creation,New_DispatchProvenance Proof);
+    // Bounded read-only evidence of this exact source lane, not a second event log.
+    // Admission is distinct from write completion; the actual TCP consumer still
+    // has to observe the matching packet before a test can claim it was delivered.
+    internal sealed record SourceChaseAdmission(long Count,long PeerId,uint Uid,object Creation,object NpcRoot,
+        long AcceptedFrame,ushort Opcode,long PeerAdmitted);
+    private SourceChaseAdmission? _mobileLastSourceChaseAdmission;
+    internal SourceChaseAdmission? InspectSourceChaseAdmission()
+    {lock(_gate)return _mobileLastSourceChaseAdmission;}
+
     internal sealed record SourceMovementPeerSnapshot(long Id,long Admitted,long Written,long HeldAtAdmission,
         int ReservedFrames,int ReservedBytes,int PeakFrames,bool Closed,long ReleasedAtOpportunity,long ReleasedByBarrier);
     internal (bool Enabled,long Main,long Outer,byte Toggle,IReadOnlyList<SourceMovementPeerSnapshot> Peers) InspectSourceMovementBuffer()
@@ -44,6 +53,13 @@ public sealed partial class BusinessServer
         options.EnableCombatPractice&&options.EnableCombatWander&&options.EnableCombatDensity==options.EnableCombatDensityWander&&
         options.EnableCombatField==options.EnableCombatFieldWander&&(!options.EnableCombatField||options.EnableCombatDensity)&&
         !options.EnableCombatChase&&!options.EnableCombatDensityChase;
+    private static bool SourceMovementSingleChaseProfile(MobileBootstrapOptions options)=>
+        options.MobileMapId is 25 or 8&&options.Audience==MobileBootstrapAudience.GodotEquipmentCrossMapAdmission&&
+        options.EnableCombatPractice&&options.EnableCombatWander&&options.EnableCombatRetaliation&&options.EnableCombatChase&&
+        !options.EnableCombatDensity&&!options.EnableCombatDensityWander&&!options.EnableCombatField&&
+        !options.EnableCombatFieldWander&&!options.EnableCombatDensityChase;
+    private static bool SourceMovementPracticeProfile(MobileBootstrapOptions options)=>
+        SourceMovementWanderProfile(options)||SourceMovementSingleChaseProfile(options);
     private void SendSourceWalkDemo(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice)
     {
         if(_mobileOptions?.EnableSourceMovementBuffer!=true){SendMobile(peer,packet);return;}
@@ -52,13 +68,32 @@ public sealed partial class BusinessServer
     }
     private void SendSourceWander(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice,MobileOrdinaryMapEntry entry)
     {
-        // A callback proves dispatch, not the autonomous scheduler that queued it.
-        // Chase uses the same command queue: keep it immediate even if a future
-        // profile broadens admission. Arrival/NEW stop have no matching proof.
-        if(_mobileOptions is not {EnableSourceMovementBuffer:true} options||!SourceMovementWanderProfile(options)||
-            !MobileCombatWanderTarget(notice.Guid.Uid)||MobileCombatChaseOwns(entry)||notice.SourceDispatch is null)
+        // The actual source callback proves dispatch, not the NEW scheduler.
+        // All NEW Chase stops and natural arrivals have no proof and keep the
+        // immediate prefix barrier. A current Chase can only admit its walk215.
+        if(_mobileOptions is not {EnableSourceMovementBuffer:true} options||!SourceMovementPracticeProfile(options)||
+            !MobileCombatWanderTarget(notice.Guid.Uid)||notice.SourceDispatch is null)
         {SendMobile(peer,packet);return;}
+        bool chaseOwned=MobileCombatChaseOwns(entry);
+        if(chaseOwned&&
+            (!SourceMovementSingleChaseProfile(options)||notice.Guid.Uid!=28732||packet.Opcode!=215||
+             !MobileCombatChasePeerAccepted(peer,28732)||
+             !_mobileChaseNpcOwners.TryGetValue(28732,out var held)||held.Chase is not {} chase||
+             !ReferenceEquals(held.AttackerCreation,notice.CreationIdentity)||
+             notice.SuccessfulCommand is not {} callback||!ReferenceEquals(chase.NpcRoot,callback.RootLifetime)))
+        {SendMobile(peer,packet);return;}
+        long admittedBefore=chaseOwned?peer.SourceMovementSnapshot().Admitted:0;
         SendProvenSourceMovement(peer,packet,notice);
+        if(chaseOwned)
+        {
+            var admittedAfter=peer.SourceMovementSnapshot();
+            // Failed admission, closing/revoked-ticket refusal or capacity failure
+            // does not create this observation. No control or writer decision uses it.
+            if(admittedAfter.Admitted>admittedBefore&&!admittedAfter.Closed&&!peer.IsClosing)
+                _mobileLastSourceChaseAdmission=new((_mobileLastSourceChaseAdmission?.Count??0)+1,
+                    peer.Id,notice.Guid.Uid,notice.CreationIdentity,notice.SuccessfulCommand!.RootLifetime,
+                    notice.SourceDispatch.Observation.AcceptedFrame,packet.Opcode,admittedAfter.Admitted);
+        }
     }
     private void SendProvenSourceMovement(Peer peer,Packet packet,New_CanonicalCreatureState.WalkNotice notice)
     {
