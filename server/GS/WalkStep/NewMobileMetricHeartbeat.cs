@@ -40,7 +40,7 @@ public sealed partial class FiniteWalkAuthority
 {
  private MetricState? metric;
  private readonly Dictionary<ulong,MetricQueued> metricLedger=new();
- private sealed record MetricQueued(ulong Token,int Kind,MetricPoint Target,long InsertVersion);
+ private sealed record MetricQueued(ulong Token,int Kind,MetricPoint Target,long InsertVersion,IReadOnlyList<MetricPoint>? SuppliedPoints=null);
  private ulong metricToken,metricWorldRevision,metricEventIdentity;
  private bool metricPathUsed,metricRepeated;
  private ulong metricExecutionSequence;
@@ -68,13 +68,16 @@ public sealed partial class FiniteWalkAuthority
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
- internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop,Func<int,uint?>? readActualPlayerFlags=null,Func<uint>? readSourceGlobalFrame=null)
+ internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop,Func<int,uint?>? readActualPlayerFlags=null,Func<uint>? readSourceGlobalFrame=null,IReadOnlyList<MetricPoint>? suppliedPoints=null)
  {
   lock(state.Gate)
   {
    RefuseReentry();RequireLiveHeldBinding();
    if(metricPracticeDead)return new(false,"metric_practice_dead");
    if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
+   if(suppliedPoints is not null && (stop || !metricRepeated || ordinaryWanderPoint is not null || metricNavigation.Map.MobileMapId!=25 ||
+    metricNavigation.Map.AllowsPortalTravel || !state.Data.Flags138.IsKnown || (state.Data.Flags138.Value&0x200)==0))return new(false,"metric_supplied_path_mode");
+   IReadOnlyList<MetricPoint>? acceptedPoints=null;
    var sourcePrefixRejection=RejectMetricQueuedSourcePrefix(stop,readActualPlayerFlags);
    if(sourcePrefixRejection is not null)return new(false,sourcePrefixRejection);
    if(stop && !metricRepeated)
@@ -85,7 +88,10 @@ public sealed partial class FiniteWalkAuthority
    else if(!stop)
    {
     if(!metricRepeated && (metricPathUsed || metric.Moving || metricLedger.Count!=0))return new(false,"metric_one_path_per_selection");
-    if(!metricNavigation.TryPlan(metric.Position,target,out var route,out var code))return new(false,code);
+    MetricRoute? route;string code;
+    bool valid=suppliedPoints is null?metricNavigation.TryPlan(metric.Position,target,out route,out code):metricNavigation.TryAcceptPath(metric.Position,target,suppliedPoints,out route,out code);
+    if(!valid)return new(false,code);
+    if(suppliedPoints is not null)acceptedPoints=route!.Waypoints;
     try {RequireMirror(target);foreach(var p in route!.Waypoints)RequireMirror(p);}catch(InvalidOperationException){return new(false,"metric_mirror_domain");}
    }
    if(readSourceGlobalFrame is not null&&revision==long.MaxValue)throw new OverflowException("Queue suffix revision exhausted before FIFO store.");
@@ -94,7 +100,7 @@ public sealed partial class FiniteWalkAuthority
    // NEW opaque local token, not GS coordinates or speeds. Source kind is unchanged.
    var raw=new Recovered_RawNpcCommand(kind,unchecked((int)(uint)token),unchecked((int)(uint)(token>>32)),0,0x4d455452,1);
    metricLedger.EnsureCapacity(5);
-   var metadata=new MetricQueued(token,kind,target,checked(state.Queue.MutationVersion+1));
+   var metadata=new MetricQueued(token,kind,target,checked(state.Queue.MutationVersion+1),acceptedPoints);
    var stored=state.Queue.Recovered_StoreRaw(raw);
    if(stored!=Recovered_RawCommandStoreResult.StoredLocally)return new(false,"metric_fifo_full");
    metricLedger.Add(token,metadata);metricToken=token;
@@ -103,6 +109,11 @@ public sealed partial class FiniteWalkAuthority
    return new(true,"queued_actual_source_fifo",SourceSuffixExecuted:readSourceGlobalFrame is not null);
   }
  }
+ // Re-anchor the SAME received ordered list at actual execution position, without
+ // teleporting to wire Position or replacing it with a newly planned target path.
+ private bool TryPlanQueuedMetric(MetricQueued command,out MetricRoute? route,out string code) => command.SuppliedPoints is {} points
+  ?metricNavigation!.TryAcceptPath(metric!.Position,command.Target,points,out route,out code)
+  :metricNavigation!.TryPlan(metric!.Position,command.Target,out route,out code);
  private void ReserveMetricFrame(AcceptedCoreFrame frame)
  {
   if(metric is null)return;
@@ -206,11 +217,12 @@ public sealed partial class FiniteWalkAuthority
    Check(s,visit);var q=popped??throw new InvalidOperationException("Missing popped walk metadata.");
    if(q.Kind!=2)throw new InvalidOperationException("Wrong popped kind.");
    if(!WalkDispatcher.NewEstablishmentPrelude(s,mark))return false;
-   if(!authority.metricNavigation!.TryPlan(authority.metric!.Position,q.Target,out var route,out var code))throw new InvalidOperationException(code);
+   var current=authority.metric??throw new InvalidOperationException("Metric binding required.");
+   if(!authority.TryPlanQueuedMetric(q,out var route,out var code))throw new InvalidOperationException(code);
    foreach(var point in route!.Waypoints)authority.RequireMirror(point);
-   var boundary=new MetricCommandBoundary(authority.metric.Lifetime,authority.MetricSequence(q.Token),2);
+   var boundary=new MetricCommandBoundary(current.Lifetime,authority.MetricSequence(q.Token),2);
    MetricActionPlan? plan;
-   bool accepted=authority.metricRepeated?MetricAction.TryReplace(authority.metric,boundary,route,false,out plan,out code):MetricAction.TryEstablish(authority.metric,boundary,route,out plan,out code);
+   bool accepted=authority.metricRepeated?MetricAction.TryReplace(current,boundary,route,false,out plan,out code):MetricAction.TryEstablish(current,boundary,route,out plan,out code);
    if(!accepted)throw new InvalidOperationException(code);
    var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewInstallWalk(s,mark);authority.CommitMetric(plan!,fence);authority.metricRouteToken=q.Token;mark("NEW.metric.established-no-position-write");return true;
   }
@@ -258,7 +270,7 @@ public sealed partial class FiniteWalkAuthority
     if(current.Kind!=2)throw new InvalidOperationException("Selected walk current kind is not walk.");
     if(authority.metricRouteToken!=current.Token)
     {
-     if(!authority.metricNavigation!.TryPlan(authority.metric!.Position,current.Target,out var route,out var failure))throw new InvalidOperationException(failure);
+     if(!authority.TryPlanQueuedMetric(current,out var route,out var failure))throw new InvalidOperationException(failure);
      foreach(var point in route!.Waypoints)authority.RequireMirror(point);
      if(!MetricAction.TryReplace(authority.metric!,new(authority.metric!.Lifetime,authority.MetricSequence(current.Token),2),route,true,out var replacement,out failure))throw new InvalidOperationException(failure);
      var replacementFence=authority.ValidateMetricPlan(replacement!);authority.CommitMetric(replacement!,replacementFence);

@@ -98,7 +98,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false)
     {
         if(enableEquipmentCombat&&enableCombatBasicAttack)throw new ArgumentException("mobile_equipment_combat_basic_attack_incompatible");
         if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
@@ -132,6 +132,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if(enableCombatLuohanTiming&&!enableCombatPractice)throw new ArgumentException("mobile_combat_luohan_timing_profile_conflict");
         EnableCombatLuohanTiming=enableCombatLuohanTiming;
         if(enableCombatLuohanStop&&(!enableCombatPractice||!enableCombatLuohanTiming))throw new ArgumentException("mobile_combat_luohan_stop_profile_conflict");
+        if(enableMultiCornerPath && (!requireGodotPresentation || !enableRepeatedPath || enableOnePath || enableOwnerHpAdmission || enableOrdinaryCreature || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableTwoPlayerCrossMap || enableEquipmentPreview || enableEquipmentCrossMap))
+            throw new ArgumentException("mobile_multicorner_path_single_player_map25_required");
+        EnableMultiCornerPath=enableMultiCornerPath;
         EnableCombatLuohanStop=enableCombatLuohanStop;
         if(enableCombatJiayeTiming&&(!enableCombatPractice||!enableCombatSecond))throw new ArgumentException("mobile_combat_jiaye_timing_profile_conflict");
         EnableCombatJiayeTiming=enableCombatJiayeTiming;
@@ -196,6 +199,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public async Task<bool> ConnectAsync(string host, int port)
     {
+        _multiCornerPathAccepted=false;
         RetireTaskNotificationAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         ResetNpcDialogueConnection(); ResetLifeSkillConnection();
@@ -219,6 +223,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new InvalidOperationException("mobile_control_metadata_invalid");
         if (RequireGodotPresentation && !AdmitPresentationControl(opcode, value))
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
+        value = PrepareMultiCornerPathAuthentication(opcode,value);
         value = PrepareTaskNotificationRequest(opcode, value);
         value = PrepareManualLevelUpAuthentication(opcode,value);
         value = PrepareStarter261Authentication(opcode,value);
@@ -394,6 +399,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _combatFuhuTimingAccepted=auth.CombatFuhuTimingAccepted;
                     if(auth.CombatLuohanTimingAccepted!=EnableCombatLuohanTiming)throw new InvalidDataException("mobile_combat_luohan_timing_capability_not_accepted");
                     _combatLuohanTimingAccepted=auth.CombatLuohanTimingAccepted;
+                    if(auth.MultiCornerPathAccepted!=EnableMultiCornerPath)throw new InvalidDataException("mobile_multicorner_path_capability_not_accepted");
+                    _multiCornerPathAccepted=auth.MultiCornerPathAccepted;
                     if(auth.CombatLuohanStopAccepted!=EnableCombatLuohanStop)throw new InvalidDataException("mobile_combat_luohan_stop_capability_not_accepted");
                     _combatLuohanStopAccepted=auth.CombatLuohanStopAccepted;
                     if(auth.CombatJiayeStopAccepted!=EnableCombatJiayeStop)throw new InvalidDataException("mobile_combat_jiaye_stop_capability_not_accepted");
@@ -548,6 +555,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
+                if(EnableMultiCornerPath&&enter.InstanceGuid.MapId!=25)throw new InvalidDataException("mobile_multicorner_path_map25_required");
                 if (Phase != MobileBootstrapPhase.AwaitingEnter || LoadingMap is not { } expected ||
                     enter.HeroGuid != expected.HeroGuid || enter.InstanceGuid != expected.InstanceGuid)
                     throw new InvalidDataException("mobile_enter_owner_or_phase");
@@ -624,7 +632,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 {
                     if (_movementInitialized) throw new InvalidDataException("mobile_one_path_hero_recreation");
                     _movementInitialized = true;
-                    if (EnableRepeatedPath) RepeatedPath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                    if (EnableRepeatedPath) RepeatedPath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction, enableMultiCornerPath: _multiCornerPathAccepted);
                     else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
@@ -1001,6 +1009,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
+        _multiCornerPathAccepted=false;
         RetireTaskNotificationAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
@@ -1031,7 +1040,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; RetireTaskNotificationAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; _multiCornerPathAccepted=false; RetireTaskNotificationAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
         ushort opcode = _pending[keepId]; _pending.Clear(); _controlDeadline.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();

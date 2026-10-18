@@ -48,6 +48,25 @@ public sealed class MetricNavigation
     }
     public bool Contains(MetricPoint point) => point.IsValid && _mesh.Contains((float)point.X,(float)point.Z);
     public bool ContainsSegment(MetricPoint from,MetricPoint to) => from.IsValid && to.IsValid && _mesh.ContainsSegment(from.ToWire(),to.ToWire());
+    // NEW bounded admission of the original47 remaining-points list. The caller
+    // supplies a fresh index0 path; we preserve every index, including zero segments.
+    public bool TryAcceptPath(MetricPoint from,MetricPoint target,IReadOnlyList<MetricPoint> supplied,out MetricRoute? route,out string code)
+    {
+        route=null; code="metric_supplied_path_shape";
+        if(supplied is null || supplied.Count is <1 or >MaximumWaypoints || !from.IsValid || !target.IsValid) return false;
+        var points=supplied.ToArray();
+        if(points.Length is <1 or >MaximumWaypoints || points[^1]!=target) return false;
+        if(!Contains(from)) {code="metric_not_walkable";return false;}
+        double length=0;var previous=from;
+        foreach(var point in points)
+        {
+            if(!point.IsValid || !ContainsSegment(previous,point)) {code="metric_path_segment_invalid";return false;}
+            length+=MetricPoint.Distance(previous,point);
+            if(!double.IsFinite(length)||length>MaximumPathLength) {code="metric_path_budget";return false;}
+            previous=point;
+        }
+        route=new(this,from,points,length);code="";return true;
+    }
     public bool TryPlan(MetricPoint from,MetricPoint requestedTarget,out MetricRoute? route,out string code)
     {
         route=null; code="invalid_metric_target";

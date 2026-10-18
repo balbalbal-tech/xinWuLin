@@ -19,11 +19,18 @@ public sealed partial class NewMobileRuntimeRegistry
  {lock(gate){return Resolve(handle).Authority.IsMetricSpatialTransferReady();}}
  public NewMobileQueueResult EnqueueMetricWalk(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target)
  {return QueueMetricChecked(handle,speedEpoch,target,false);}
+ public NewMobileQueueResult EnqueueMetricPath(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target,IReadOnlyList<MetricPoint> points)
+ {
+  ArgumentNullException.ThrowIfNull(points);
+  if(Mode!=NewMobileAdmissionMode.MetricRepeatedV1 || navigation is null || navigation.Map.MobileMapId!=25 || navigation.Map.AllowsPortalTravel)
+   throw new InvalidOperationException("metric_supplied_path_mode");
+  return QueueMetricChecked(handle,speedEpoch,target,false,points);
+ }
  public NewMobileQueueResult EnqueueMetricStop(NewMobileRuntimeHandle handle,uint speedEpoch)
  {return QueueMetricChecked(handle,speedEpoch,default,true);}
  public NewMobileMetricQueueInspection InspectMetricQueue(NewMobileRuntimeHandle handle)
  {lock(gate){return Resolve(handle,false).Authority.InspectMetricQueue();}}
- private NewMobileQueueResult QueueMetricChecked(NewMobileRuntimeHandle handle,uint epoch,MetricPoint target,bool stop)
+ private NewMobileQueueResult QueueMetricChecked(NewMobileRuntimeHandle handle,uint epoch,MetricPoint target,bool stop,IReadOnlyList<MetricPoint>? suppliedPoints=null)
  {
   lock(gate)
   {
@@ -32,7 +39,7 @@ public sealed partial class NewMobileRuntimeRegistry
    var actual=new ActualCompanionStopSource(this,e);
    uint? ReadFlags(int index)
    {var address=actual.ResolvePlayer4d4f3c(index);return address==0?null:actual.ReadPlayer32(address,0x8720c);}
-   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags,readSaveOwnerFrame);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1 && result.Code!="metric_practice_dead")e.Frozen=true;return result;}
+   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags,readSaveOwnerFrame,suppliedPoints);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1 && result.Code!="metric_practice_dead")e.Frozen=true;return result;}
    catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1 || readSaveOwnerFrame is not null)e.Frozen=true;throw;}
   }
  }

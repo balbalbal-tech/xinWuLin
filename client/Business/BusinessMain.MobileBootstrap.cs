@@ -57,6 +57,7 @@ public partial class BusinessMain
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
+    private bool _mobileMultiCornerPathEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
     private long _mobileMotionTime;
     private MobileOnePathState? _mobileNavigationOwner;
@@ -133,6 +134,7 @@ public partial class BusinessMain
             if(_mobileTwoPlayerEnabled&&(!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileNpcWalkEnabled||_mobileOwnerHpFixtureEnabled||args.Count(a=>a=="--mobile-two-player-v1")!=1))throw new InvalidOperationException("mobile_two_player_cli_conflict");
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
+            _mobileMultiCornerPathEnabled=MobileMultiCornerPathLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);

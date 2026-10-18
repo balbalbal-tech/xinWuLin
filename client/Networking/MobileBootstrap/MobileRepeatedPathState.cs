@@ -26,7 +26,8 @@ public sealed class MobilePathWriterAction
 }
 
 /// <summary>
-/// NEW bounded repeated-clear-segment predictor, not server authority and connected only by the explicit repeated facade.
+/// NEW bounded repeated predictor, not server authority. Default is one clear segment;
+/// the separately negotiated multicorner subset preserves one47/operation over the full route.
 /// ALL access belongs to the constructing thread (normally Godot's main thread). Marshal input,
 /// frame callbacks and lifecycle events there; do not await or call user callbacks within a
 /// transition. Drain on that same thread and append the ENTIRE batch to one scope's ordered
@@ -43,14 +44,19 @@ public sealed class MobileRepeatedPathState
     private NavigationMesh? _navigation;
     private MobileSpeedSettings? _settings;
     private MobilePathOperation? _active;
+    private readonly bool _multiCornerPath;
+    private Vector3f[]? _route;
+    private int _routeIndex;
     private Vector3f _target, _direction;
     private double _x, _z;
     private bool _ready, _retired, _hasStarted;
 
-    public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction, bool enableMoveProofCollection = false)
+    public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction, bool enableMoveProofCollection = false, bool enableMultiCornerPath = false)
     {
         if (hero.TypeId != 11 || !Domain(position) || !Direction(direction))
             throw new InvalidDataException("repeated_motion_initial");
+        if(enableMultiCornerPath&&enableMoveProofCollection)throw new ArgumentException("multicorner_proof54_not_enabled");
+        _multiCornerPath=enableMultiCornerPath;
         _hero = hero; _x = position.X; _z = position.Z; _direction = direction;
         if (enableMoveProofCollection) _proof = new(); // NEW opt-in; no live facade enables it.
     }
@@ -95,6 +101,7 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();
         if (!CanClick || !Domain(target)) return null;
+        if (_multiCornerPath) return TryWalkRoute(target);
         double dx = target.X - _x, dz = target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz);
         var origin = Position;
         if (distance > 256 || !_navigation!.ContainsSegment(new(origin.X, 0, origin.Z), new(target.X, 0, target.Z))) return null;
@@ -108,6 +115,48 @@ public sealed class MobileRepeatedPathState
         if (distance > 0) _direction = new((float)(dx / distance), 0, (float)(dz / distance));
         else { AppendMovement(zeroStop!); ReachedOperation = operation; ClearActive(); }
         return operation;
+    }
+
+    // Original47 fresh index0/list shape over the existing NEW polygon provider.
+    // Limits are NEW:256 points and256m total, never a claim of a GS limit.
+    private MobilePathOperation? TryWalkRoute(Vector3f target)
+    {
+        var origin=Position;
+        var raw=_navigation!.FindPath(new(origin.X,0,origin.Z),new(target.X,0,target.Z));
+        if(raw is null || raw.Count is <1 or >256)return null;
+        var points=raw.Select(p=>new Vector3f(p.X,p.Y,p.Z)).ToArray();
+        if(points[^1]!=target)return null;
+        double length=0;var previous=origin;
+        foreach(var point in points)
+        {
+            if(!Domain(point)||!_navigation.ContainsSegment(new(previous.X,0,previous.Z),new(point.X,0,point.Z)))return null;
+            length+=Math.Sqrt(Math.Pow(point.X-previous.X,2)+Math.Pow(point.Z-previous.Z,2));
+            if(!double.IsFinite(length)||length>256)return null;
+            previous=point;
+        }
+        EnsureRoom(length==0?4:2);
+        var start=MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch,origin,_direction,target,0,0,Array.AsReadOnly(points)));
+        var operation=new MobilePathOperation();AppendMovement(start);
+        ReachedOperation=null;_active=operation;_target=target;_route=points;_routeIndex=0;_hasStarted=true;
+        if(length==0)Finish(reached:true);
+        return operation;
+    }
+    private void AdvanceRoute(double seconds)
+    {
+        EnsureRoom(2);
+        double remaining=_settings!.Speed*Math.Min(seconds,.125d);
+        // Preserve one operation and one total frame budget across all corners.
+        while(_route is {} points && _routeIndex<points.Length && remaining>0)
+        {
+            var next=points[_routeIndex];double dx=next.X-_x,dz=next.Z-_z,distance=Math.Sqrt(dx*dx+dz*dz);
+            if(distance==0){_routeIndex++;continue;}
+            _direction=new((float)(dx/distance),0,(float)(dz/distance));
+            double take=Math.Min(distance,remaining);
+            if(take==distance){_x=next.X;_z=next.Z;_routeIndex++;}
+            else{_x+=dx/distance*take;_z+=dz/distance*take;}
+            remaining-=take;
+        }
+        if(_route is {} route && _routeIndex==route.Length)Finish(reached:true);
     }
 
     /// <summary>Explicit stop snapshots current prediction synchronously; no owner terminal ACK wait.</summary>
@@ -126,16 +175,17 @@ public sealed class MobileRepeatedPathState
     public bool TryComplete(MobilePathOperation operation)
     {
         AssertThread();
-        if (_retired || _active is null || !ReferenceEquals(operation, _active) || _x != _target.X || _z != _target.Z) return false;
+        if (_retired || _active is null || !ReferenceEquals(operation, _active) || _x != _target.X || _z != _target.Z || (_route is {} route && _routeIndex<route.Length)) return false;
         Finish(reached: true); return true;
     }
 
     /// <summary>Source-shaped render delta capped at0.125s (Hero.GetMoveDeltaTime).
-    /// NEW clear-segment spatial subset: speed4, immediate turn and exact endpoint, not GS near16.</summary>
+    /// NEW spatial subset: speed4, immediate turn and exact local endpoint, not GS near16.</summary>
     public void Advance(MobilePathOperation operation, double seconds)
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
+        if (_route is not null) { AdvanceRoute(seconds); return; }
         EnsureRoom(2); // includes proof room when enabled, before changing P/D
         _proof?.EnsureAppendable();
         double dx = _target.X - _x, dz = _target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz);
@@ -192,7 +242,7 @@ public sealed class MobileRepeatedPathState
         ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
     }
     private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));
-    private void ClearActive() { _active = null; _target = default; }
+    private void ClearActive() { _active = null; _target = default; _route=null; _routeIndex=0; }
     private void AppendMovement(Packet packet) { FlushCollectedProof(); _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }
     private void EnsureRoom(int count)
     { if (_outbox.Count > MaximumPendingActions - count - (_proof is null ? 0 : 1)) throw new InvalidOperationException("repeated_writer_backpressure"); }

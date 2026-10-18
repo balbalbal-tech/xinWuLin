@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime, [switch]$MobileManualLevelUp, [switch]$MobileStarter261, [switch]$MobileCombatPractice, [switch]$MobileCombatDensity, [switch]$MobileCombatSecond, [switch]$MobileCombatField, [switch]$MobileCombatRetaliation, [switch]$MobileCombatRevive, [switch]$MobileCombatRemoteLife, [switch]$MobileCombatFuhu, [switch]$MobileCombatFuhuTiming, [switch]$MobileCombatLuohanTiming, [switch]$MobileCombatLuohanStop, [switch]$MobileCombatJiayeStop, [switch]$MobileCombatFuhuStop, [switch]$MobileCombatJiayeTiming, [switch]$MobileCombatBasicAttack, [switch]$MobileCombatWenshu, [switch]$MobileCombatWeituo, [switch]$MobileCombatDaxumi, [switch]$MobileCombatMedicine, [switch]$MobileCombatHpMedicine, [switch]$MobileCombatWander, [switch]$MobileCombatChase, [switch]$MobileCombatDensityChase, [switch]$MobileMedicineShortcut, [switch]$MobileHpMedicineShortcut, [switch]$MobileCombatDensityWander, [switch]$MobileCombatFieldWander, [switch]$FieldCombatPreset, [switch]$WeituoCombatPreset, [switch]$MobileIronSpear, [switch]$IronSpearCombatPreset, [switch]$DaxumiCombatPreset, [switch]$MobileWeaponSupply, [switch]$WeaponSupplyCombatPreset, [switch]$FuhuTimingCombatPreset, [switch]$LuohanTimingCombatPreset, [switch]$MobileWeaponInstance, [switch]$WeaponInstanceCombatPreset, [switch]$JiayeTimingCombatPreset, [switch]$SourceLoopCombatPreset, [switch]$BasicAttackCombatPreset, [switch]$CombinedCombatPreset, [switch]$MobileEquipmentCombat, [switch]$EquipmentCombatPreset, [switch]$MobileRemoteCombatPreview, [switch]$MobileRemoteCombatJiayePreview, [switch]$MobileRemoteCombatFuhuPreview, [switch]$RemoteCombatPreset, [switch]$RemoteJiayeCombatPreset, [switch]$RemoteFuhuCombatPreset, [switch]$LuohanStopCombatPreset, [switch]$PracticeStopCombatPreset, [switch]$MobileMultiCornerPath)
 # Explicit separate NEW test preset. Reject per-call overrides instead of quietly
 # combining unrelated experimental flags; existing launchers never enter this branch.
 $FieldPreset = $null
@@ -160,6 +160,13 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
 # fixed preset opts in; shared JSON and every existing profile keep the old path.
 function Get-RepeatedServerOnlyArguments {
     if ($Target -ceq 'Server' -and $SourceLoopCombatPreset) { return @('--mobile-source-loop', 'true') }
+}
+function Get-RepeatedPathArguments {
+    if (-not $MobileMultiCornerPath) { return }
+    if ($OrdinaryCreature -or $CrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap -or $MobileMap -ne 25 -or $PairedCombatPreset) {
+        throw 'MobileMultiCornerPath requires the isolated single-player repeated map25 profile. Two-player/equipment/cross-map profiles are not supported.'
+    }
+    return @('--mobile-multicorner-path', 'true')
 }
 function Get-RepeatedGrowthArguments {
     if ($MobileRemoteCombatFuhuPreview -and -not $MobileRemoteCombatPreview) { throw 'MobileRemoteCombatFuhuPreview requires MobileRemoteCombatPreview=true.' }
@@ -390,7 +397,8 @@ function Start-RepeatedServer {
             Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
         } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
         if (-not $PairedCombatPreset) {
-            Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
+            if ($MobileMultiCornerPath) { Write-Host 'Multi-corner movement uses one original47; no automatic endpoint correction or combat.' }
+            else { Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.' }
             Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
         }
         if (-not $PairedCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25) {
@@ -399,7 +407,8 @@ function Start-RepeatedServer {
         }
         Write-Host "Profile: $Profile"
         Write-Host "Separate save: $SaveDirectory"
-        Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click $ClientLauncher. Ctrl+C stops the server."
+        if ($MobileMultiCornerPath) { Write-Host "Wait for business-ui listening 127.0.0.1:$Port; start scripts/Start-MobileRepeatedLocal.ps1 -Target Client -MobileMultiCornerPath. Both processes require the flag. Ctrl+C stops the server." }
+        else { Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click $ClientLauncher. Ctrl+C stops the server." }
         & dotnet @HostArguments
         if ($LASTEXITCODE -ne 0) { throw "BusinessHost exited with code $LASTEXITCODE" }
     } finally {
@@ -588,7 +597,7 @@ try {
     # Optional JSON booleans are strict: the string "false" must never enable a feature.
     # The explicit preset consumes resource paths only, never shared feature flags.
     if (-not $PairedCombatPreset -and (Test-Path -LiteralPath $ConfigPath)) {
-        foreach ($key in @('MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatFuhuTiming','MobileCombatLuohanTiming','MobileCombatLuohanStop','MobileCombatJiayeStop','MobileCombatFuhuStop','MobileCombatJiayeTiming','MobileCombatBasicAttack','MobileCombatWenshu','MobileCombatWeituo','MobileCombatDaxumi','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileCombatDensityChase','MobileMedicineShortcut','MobileHpMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander','MobileEquipmentCombat','MobileRemoteCombatPreview','MobileRemoteCombatJiayePreview','MobileRemoteCombatFuhuPreview')) {
+        foreach ($key in @('MobileMultiCornerPath','MobileNpcDialogueTest','MobileNpcDialogue','MobileTaskValueNotifications','MobileTaskValueNotificationsServer','MobileOriginalNpcDialogue','MobileManualLevelUp','MobileStarter261','MobileCombatPractice','MobileCombatDensity','MobileCombatSecond','MobileCombatField','MobileCombatRetaliation','MobileCombatRevive','MobileCombatRemoteLife','MobileCombatFuhu','MobileCombatFuhuTiming','MobileCombatLuohanTiming','MobileCombatLuohanStop','MobileCombatJiayeStop','MobileCombatFuhuStop','MobileCombatJiayeTiming','MobileCombatBasicAttack','MobileCombatWenshu','MobileCombatWeituo','MobileCombatDaxumi','MobileCombatMedicine','MobileCombatHpMedicine','MobileCombatWander','MobileCombatChase','MobileCombatDensityChase','MobileMedicineShortcut','MobileHpMedicineShortcut','MobileCombatDensityWander','MobileCombatFieldWander','MobileEquipmentCombat','MobileRemoteCombatPreview','MobileRemoteCombatJiayePreview','MobileRemoteCombatFuhuPreview')) {
             $property = $saved.PSObject.Properties[$key]
             if ($null -ne $property) {
                 if ($property.Value -isnot [bool]) { throw "$key must be a JSON boolean (true or false) in $ConfigPath" }
@@ -596,7 +605,12 @@ try {
             }
         }
     }
-    $GrowthArguments = @(Get-RepeatedGrowthArguments)
+    $PathArguments = @(Get-RepeatedPathArguments)
+    $GrowthArguments = @(Get-RepeatedGrowthArguments) + $PathArguments
+    if ($MobileMultiCornerPath) {
+        $SaveFolder = 'runtime/saves-mobile-multicorner-path-v1'
+        Write-Host 'NEW isolated map25 multi-corner movement: original47 point list;256points/256m bounds. Final prediction/server position may differ. Both endpoints must explicitly enable this capability.' -ForegroundColor Yellow
+    }
     if ($MobileWeaponSupply) { Write-Host 'Weapon supply follows the current published catalog. Both endpoints must use the same catalog version; existing per-item claim and save rules apply.' -ForegroundColor Yellow }
     if ($MobileMedicineShortcut) { Write-Host 'NEW finite medicine shortcut capability enabled.' -ForegroundColor Yellow }
     if ($MobileCombatDensityChase) { Write-Host 'NEW exact three-target received-hit chase enabled: actor/NPC exclusive ownership, actual same-map navigation, 3m live stop, 20s expiry.' -ForegroundColor Yellow }
