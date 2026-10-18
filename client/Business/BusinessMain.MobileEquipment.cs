@@ -9,7 +9,8 @@ public partial class BusinessMain
         {
             if (_mobile is not { EnableEquipmentPreview: true } owner ||
                 !ReferenceEquals(state, owner.EquipmentState) || !_ui.MobileEquipmentOpen) return;
-            if (!owner.RequestEquipment(state, item)) _ui.SetMobileBootstrapNotice("装备操作未发出，请等待同步后重试");
+            bool queued = owner.RequestEquipment(state, item);
+            _ui.ObserveMobileEquipmentDispatch(state, item, queued);
             RefreshMobileEquipmentPresentation(owner, state);
         };
         _ui.MobileManualLevelUpRequested += (state, hero) =>
