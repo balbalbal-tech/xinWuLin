@@ -53,6 +53,18 @@ public sealed partial class NewMobileRuntimeRegistry
             return new(this,handle,e,connection,e.Authority.PrepareZhanmoMana(expectedRootRevision,expectedMp,expectedMaxMp));
         }
     }
+    // Named GS27 level1 cost5, without a caller-selectable debit amount.
+    // The admitted Host definition and matching durable proposal own its use.
+    public MetricManaPreparation PrepareRanmuMana(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedMp,int expectedMaxMp)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_mana_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareRanmuMana(expectedRootRevision,expectedMp,expectedMaxMp));
+        }
+    }
     private Entry RequireMetricManaPreparation(MetricManaPreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);
