@@ -21,9 +21,12 @@ internal partial class AdventureView
         { _mobileRetaliationOwner = owner; _mobileRetaliationLastSequence = 0; }
         if (receipt.Sequence <= _mobileRetaliationLastSequence) return false;
         _mobileRetaliationLastSequence = receipt.Sequence;
-        if (!HeroReady || _player is null || _player.Dead || _held is null ||
+        if (!HeroReady || _player is null || _held is null ||
             _mobileBinding is not { } binding || !MobileCurrent(binding) || !owner.CanUseCombatRetaliation ||
-            receipt.ScopeEpoch != binding.ScopeEpoch || receipt.SkillId != 0 || receipt.Damage < 0 || receipt.FinalHp < 1 ||
+            receipt.ScopeEpoch != binding.ScopeEpoch || receipt.SkillId != 0 || receipt.Damage < 0 || receipt.FinalHp < 0 ||
+            (receipt.FinalHp == 0 && (!owner.EnableCombatRevive || !_player.Dead ||
+                receipt.HeroDeathIdentity is null || !ReferenceEquals(receipt.HeroDeathIdentity, owner.HeroLife.DeathIdentity) ||
+                owner.HeroLife.State is not (MobileHeroLifeState.Dead or MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth))) || (_player.Dead && receipt.FinalHp != 0) ||
             owner.Presentation.Hero is not { } hero || hero.Guid != receipt.HeroGuid ||
             !ReferenceEquals(hero, receipt.HeroCreation) || _player.EntityId != hero.Guid.Uid ||
             owner.OrdinaryScope is not { } scope || scope.Instance.MapId != 8 || ordinaryObjects is null ||
@@ -42,13 +45,14 @@ internal partial class AdventureView
         // this message contains no direction and cannot authorize a new heading.
         try { attacker.PlayMobileRetaliationAction(attacker: true); }
         catch (Exception error) { errors.Add("attack:" + error.GetType().Name + ":" + error.Message); }
-        if (receipt.Damage > 0)
+        if (receipt.Damage > 0 && receipt.FinalHp > 0 && !_player.Dead)
         {
             try { _player.PlayMobileRetaliationAction(attacker: false); }
             catch (Exception error) { errors.Add("hurt:" + error.GetType().Name + ":" + error.Message); }
         }
         // No HP assignment, damage prediction, impact FX, sound or player death.
-        MobileRetaliationVisualDiagnostic = errors.Count == 0 ? "actual176_NEW_completion_attack_and_positive_damage_hurt" :
+        MobileRetaliationVisualDiagnostic = errors.Count == 0 ? (receipt.FinalHp == 0 ?
+            "actual176_NEW_completion_attack_hero_death_preserved" : "actual176_NEW_completion_attack_and_positive_damage_hurt") :
             "original_retaliation_visual_failed:" + string.Join(";", errors);
         if (errors.Count > 0) GD.PushWarning(MobileRetaliationVisualDiagnostic);
         return true;

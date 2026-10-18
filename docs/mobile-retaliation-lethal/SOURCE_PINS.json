@@ -1,0 +1,37 @@
+{
+  "originalCode": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "path": "HealthComponent.cs",
+    "gitBlob": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+    "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947",
+    "lines": {
+      "OnNetDamage": "73-218; consumes received combat data; not a creature cast-start producer",
+      "Die": "220-231; enters Dead independently",
+      "Revive": "234-243; enters Normal_Stand independently"
+    }
+  },
+  "existingConvertedModel": {
+    "manifest": "client/assets/characters/manifest.json",
+    "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+    "model": "monster_10019",
+    "attack": {
+      "source": "Assets/Resources/act_274.anim",
+      "duration": 1.0,
+      "tracks": 99,
+      "unmatched_paths": [],
+      "loop": false
+    }
+  },
+  "currentProducer": {
+    "path": "server-business/Online/BusinessServer.MobileRetaliation.cs",
+    "sha256": "b266adb6eaf10e4b666ba0da3251fa9973d734b1977b214d132defb19292591c",
+    "order": "durable701 receipt -> original176 spell0 -> actual85 HP -> actual171 on lethal result",
+    "status": "existing NEW completion-time presentation; no recovered701 mobile stage prototype"
+  },
+  "unchangedActorAction": {
+    "path": "client/World/ActorView.MobileCombatRetaliation.cs",
+    "sha256": "2ec8856a1baaef2b6fee2e485c311dc40f5dca1ee567d915fd8c8119ad5637bc",
+    "meaning": "actual imported attack alias / act_274; no guessed duration; dead Hero action remains rejected"
+  }
+}

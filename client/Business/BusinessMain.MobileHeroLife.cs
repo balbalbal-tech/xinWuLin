@@ -40,9 +40,21 @@ public partial class BusinessMain
         DiscardMobileDeadCombatReceipts(owner);
     }
 
-    private void DiscardMobileDeadCombatReceipts(MobileBootstrapClient owner)
+    private void DiscardMobileDeadCombatReceipts(MobileBootstrapClient owner, bool presentCompletion = false)
     {
-        PrepareMobileRetaliationReceipts(owner, unavailable: true);
+        // The early death gate retires input/casts before scene reconciliation.
+        // Only the later world pass may consume a lethal actual176 presentation.
+        if (presentCompletion)
+        {
+            PrepareMobileRetaliationReceipts(owner, unavailable: false);
+            foreach (var receipt in owner.CombatRetaliationEvents)
+            {
+                if (receipt.Sequence <= _mobileRetaliationEventCursor) continue;
+                _mobileRetaliationEventCursor = receipt.Sequence; // consume even if current actor is unavailable
+                if (receipt.FinalHp == 0 && owner.CanUseCombatRetaliation && MobileCombatOwnerCurrent(owner))
+                    _adventure.ObserveMobileCombatRetaliation(owner, receipt);
+            }
+        }
         if (!ReferenceEquals(_mobileCombatReceiptOwner, owner))
         { _mobileCombatReceiptOwner = owner; _mobileCombatEventCursor = 0; }
         foreach (var receipt in owner.CombatPracticeEvents)

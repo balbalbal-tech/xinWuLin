@@ -15,7 +15,8 @@ public sealed record MobileCombatPracticeEvent(long Sequence,MobileCombatPractic
     public int InterruptBy { get; init; }
     public object? CasterCreation { get; init; }
 }
-public sealed record MobileCombatRetaliationEvent(long Sequence,long ScopeEpoch,New_OrdinaryObject Attacker,object AttackerCreation,object AttackerDeath,ObjGuid HeroGuid,object HeroCreation,long Damage,long FinalHp,uint SkillId);
+public sealed record MobileCombatRetaliationEvent(long Sequence,long ScopeEpoch,New_OrdinaryObject Attacker,object AttackerCreation,object AttackerDeath,ObjGuid HeroGuid,object HeroCreation,long Damage,long FinalHp,uint SkillId)
+{ public object? HeroDeathIdentity { get; init; } }
 public sealed partial class MobileBootstrapClient
 {
     public bool EnableCombatPractice {get;}
@@ -225,8 +226,7 @@ public sealed partial class MobileBootstrapClient
         if(hurt.Target==HeroGuid)
         {
             if(!CanUseCombatRetaliation||EnteredMap?.InstanceGuid.MapId!=8||OrdinaryScope is not {} retaliationScope||!IsCombatPracticeTarget(hurt.Attacker)||retaliationScope.Registry.FindController(hurt.Attacker) is not {} attacker||!retaliationScope.Current(attacker)||attacker.Snapshot().Body.Unit.IsDead||Presentation.Hero is not {} hero||Presentation.CurrentMaxHp is not {} maxHp||hurt.SpellId!=0||hurt.AttackResult is not (1 or 2)||hurt.Damage<0||hurt.Damage>maxHp||hurt.FinalHp<(EnableCombatRevive&&_combatReviveAccepted?0:1)||hurt.FinalHp>maxHp)throw new InvalidDataException("mobile_combat_retaliation_owner");
-            if(_combatRetaliationEvents.Count==128)_combatRetaliationEvents.RemoveAt(0);
-            _combatRetaliationEvents.Add(new(checked(++_combatEventSequence),ScopeEpoch,attacker,attacker.CreationIdentity,attacker.DeathIdentity,HeroGuid,hero,hurt.Damage,hurt.FinalHp,hurt.SpellId));
+            RecordMobileRetaliation(new(checked(++_combatEventSequence),ScopeEpoch,attacker,attacker.CreationIdentity,attacker.DeathIdentity,HeroGuid,hero,hurt.Damage,hurt.FinalHp,hurt.SpellId));
             return;
         }
         if(_combatPendingRoot==1){ReceiveBasicAttackHurt(hurt);return;}
@@ -254,6 +254,6 @@ public sealed partial class MobileBootstrapClient
     {
         ClearPracticeStopRoot();DismissEquipmentInspection();ClearCombatPracticeCooldown();ClearCombatDaxumiWindow();ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();RetireBasicAttack();
         if(_combatPending is {} id){_pending.Remove(id);_controlDeadline.Complete(id);}
-        _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
+        _combatCancellation.Cancel();_combatCancellation.Dispose();_combatCancellation=new();_combatPending=null;_combatLesson=null;_combatTarget=null;_combatRebuildTargets.Clear();_combatPendingSerial=0;_combatInstance=0;_combatPendingRoot=0;_combatPendingDisplay=0;_combatHasSpeed=false;_combatEvents.Clear();_combatRetaliationEvents.Clear();RetireLethalRetaliation();_combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;_combatState=MobileCombatPracticeLoadState.Unknown;_combatError="";
     }
 }

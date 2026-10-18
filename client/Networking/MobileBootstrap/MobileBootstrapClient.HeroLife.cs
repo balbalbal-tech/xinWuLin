@@ -29,6 +29,7 @@ public sealed partial class MobileBootstrapClient
     private void InstallHeroLife(bool dead)
     {
         if(!EnableCombatRevive)return;
+        RetireLethalRetaliation();
         if(!_combatReviveAccepted||Presentation.Hero is null)throw new InvalidDataException("hero_life_creation");
         _heroLifeCreation=Presentation.Hero;_heroLife=MobileHeroLifeState.Alive;
         _heroDeathIdentity=null;_heroReviveNotified=false;_heroRecoveryHealth=false;
@@ -38,11 +39,13 @@ public sealed partial class MobileBootstrapClient
     {
         if(_heroLife is MobileHeroLifeState.Dead or MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth)return;
         if(HeroAttributes is not {Active:true} attributes||!ReferenceEquals(attributes.Scope.CreationIdentity,_heroLifeCreation))throw new InvalidDataException("hero_death_attributes");
+        var lethalRetaliation = TakeLethalRetaliation();
         _heroLife=MobileHeroLifeState.Dead;_heroDeathIdentity=new();_heroKiller=killer;_heroKillerName=killerName;
         _heroReviveNotified=false;_heroRecoveryHealth=false;
         _deadCombatTarget=_combatTarget;_deadCombatSerial=_combatPendingSerial;_deadCombatDisplay=_combatPendingDisplay;_deadCombatInstance=_combatInstance;
         bool hadSpeed=_combatHasSpeed;
         RetireCombatPractice();_combatHasSpeed=hadSpeed;
+        PublishLethalRetaliation(lethalRetaliation);
         RepeatedPath?.StopForDeath();
         _movementScope.Cancel();_movementScope.Dispose();_movementScope=new();
         // Keep the existing tail as an ordering barrier; cancelled writes cannot be revived.
@@ -64,6 +67,7 @@ public sealed partial class MobileBootstrapClient
         {
             if(_heroLife!=MobileHeroLifeState.Reviving)throw new InvalidDataException("hero_revive_without_current_request");
             _deadCombatTarget=null;_deadCombatSerial=0;_deadCombatDisplay=0;_deadCombatInstance=0;
+            RetireLethalRetaliation();
             _heroReviveNotified=true;_heroLife=MobileHeroLifeState.AwaitingHealth;CompleteHeroRevive();
         }
         return true;
@@ -97,5 +101,5 @@ public sealed partial class MobileBootstrapClient
         return true;
     }
     private void RetireHeroLife()
-    {_deadCombatTarget=null;_deadCombatSerial=0;_deadCombatDisplay=0;_deadCombatInstance=0;_heroLife=MobileHeroLifeState.Unknown;_heroLifeCreation=null;_heroDeathIdentity=null;_heroKiller=default;_heroKillerName="";_heroReviveNotified=false;_heroRecoveryHealth=false;}
+    {RetireLethalRetaliation();_deadCombatTarget=null;_deadCombatSerial=0;_deadCombatDisplay=0;_deadCombatInstance=0;_heroLife=MobileHeroLifeState.Unknown;_heroLifeCreation=null;_heroDeathIdentity=null;_heroKiller=default;_heroKillerName="";_heroReviveNotified=false;_heroRecoveryHealth=false;}
 }

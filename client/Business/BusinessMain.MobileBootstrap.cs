@@ -459,7 +459,7 @@ public partial class BusinessMain
             }
             ProcessRemoteCombatPreview(owner);
             if (!MobileHeroActionsBlocked) ProcessMobileCombat();
-            else DiscardMobileDeadCombatReceipts(owner);
+            else DiscardMobileDeadCombatReceipts(owner, presentCompletion: true);
             ShowMobileHeroLife(owner);
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation, owner.ReadMapTravelGuide, owner.NextLevelExperienceCost, owner.ManualLevelUpAccepted,
                 presentationMotion, owner.Phase == MobileBootstrapPhase.InMap && owner.Connection.Connected && owner.TransitionMotion is null &&
