@@ -536,19 +536,36 @@ function Start-RepeatedClient {
     }
         if (-not $SkipClientBuild) {
         if ($LockedClientBuild) { $ClientBuildGeneration = Start-MobileClientBuildGeneration $Root $ClientBuildLease }
+        $ClientStageWatch = [Diagnostics.Stopwatch]::StartNew()
+        Write-Host ("[client 1/4 build] Started {0}. Waiting for the compiler process to exit." -f (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
         & dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
+        $ClientStageWatch.Stop()
+        Write-Host ("[client 1/4 build] Process exited: code={0}; elapsed={1:F1}s." -f $LASTEXITCODE,$ClientStageWatch.Elapsed.TotalSeconds)
         if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
+        $ClientStageWatch = [Diagnostics.Stopwatch]::StartNew()
+        Write-Host ("[client 2/4 import] Started {0}. Waiting for Godot to import resources and exit." -f (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
+        Write-Host '[client 2/4 import] A first_scan_filesystem DONE line is only a sub-step, not process completion. Keep this window open; do not start another build.'
         & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
+        $ClientStageWatch.Stop()
+        Write-Host ("[client 2/4 import] Process exited: code={0}; elapsed={1:F1}s." -f $LASTEXITCODE,$ClientStageWatch.Elapsed.TotalSeconds)
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
         if ($LockedClientBuild) {
+            $ClientStageWatch = [Diagnostics.Stopwatch]::StartNew()
+            Write-Host ("[client 3/4 receipt] Started {0}. Recording the completed build/import and checking its shared read lock." -f (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
             Complete-MobileClientBuildGeneration $Root $ClientBuildLease $ClientBuildGeneration
             $ClientBuildLease.Dispose(); $ClientBuildLease = $null
             $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
             Assert-MobileClientBuildReceipt $Root $ClientBuildLease $ClientBuildGeneration.Generation
+            $ClientStageWatch.Stop()
+            Write-Host ("[client 3/4 receipt] Generation verified; elapsed={0:F1}s." -f $ClientStageWatch.Elapsed.TotalSeconds)
         }
         } else {
+            $ClientStageWatch = [Diagnostics.Stopwatch]::StartNew()
+            Write-Host ("[client 3/4 reuse] Started {0}. Checking the recorded generation; build/import are skipped only after this succeeds." -f (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
             Assert-MobileClientBuildReceipt $Root $ClientBuildLease
             $null = Require-BusinessPath (Join-Path $Root 'client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll')
+            $ClientStageWatch.Stop()
+            Write-Host ("[client 3/4 reuse] Generation verified; elapsed={0:F1}s." -f $ClientStageWatch.Elapsed.TotalSeconds)
             Write-Host 'Verified the recorded successful build/import generation. Reusing it under the shared client lock; choose option1 after source updates.'
         }
         $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
@@ -565,7 +582,11 @@ function Start-RepeatedClient {
         if ($MobileNpcDialogue) { $ClientArguments += '--mobile-npc-dialogue-v1' }
         if ($MobileTaskValueNotifications) { $ClientArguments += '--mobile-task-value-notifications-v1' }
         $ClientArguments += $GrowthArguments
+        $ClientStageWatch = [Diagnostics.Stopwatch]::StartNew()
+        Write-Host ("[client 4/4 game] Launching {0}. Look for the game window; this console waits until the game exits." -f (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
         & $Godot @ClientArguments
+        $ClientStageWatch.Stop()
+        Write-Host ("[client 4/4 game] Process exited: code={0}; elapsed={1:F1}s." -f $LASTEXITCODE,$ClientStageWatch.Elapsed.TotalSeconds)
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
 
