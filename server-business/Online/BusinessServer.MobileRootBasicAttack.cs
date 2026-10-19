@@ -6,11 +6,17 @@ public sealed partial class BusinessServer
 {
     private bool RootBasicEmpty(MobileSelection scope)=>MobileBladeRootCombatEnabled&&
         MobileTumoEquipmentPolicy.CurrentWeapon(_store.State,scope.Character) is null;
-    private bool RootBasicReady(Peer peer,MobileSelection scope,long now)=>peer.BladeRootBasicAttackAccepted&&
-        AllBusinessSaved&&scope.SpeedReady&&scope.Map.MobileMapId==8&&TumoIdle(scope)&&RootBasicEmpty(scope)&&
+    private bool RootOrdinaryEquipment(MobileSelection scope,MobileBladeActionDefinition definition)=>
+        MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?RootBasicEmpty(scope):
+        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
+    private static bool RootOrdinaryCapability(Peer peer,MobileBladeActionDefinition definition)=>
+        MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootBasicAttackAccepted:
+        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)&&peer.BladeRootBladeBasicAttackAccepted;
+    private bool RootBasicReady(Peer peer,MobileSelection scope,long now,MobileBladeActionDefinition definition)=>RootOrdinaryCapability(peer,definition)&&
+        AllBusinessSaved&&scope.SpeedReady&&scope.Map.MobileMapId==8&&TumoIdle(scope)&&RootOrdinaryEquipment(scope,definition)&&
         _store.State.MobileTumoCasts![scope.Character] is{} owner&&owner.Casts.Count<MobileTumoDemoPolicy.MaximumCasts&&
         owner.Casts.LastOrDefault()?.Status!="pending"&&now>=MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,scope.Character);
-    // The source74 adapter freezes the initially selected target's source cell,
+    // The closed source74/source71 adapters freezes the initially selected target's source cell,
     // exactly as the sealed ordinary attack adapter. It never searches a target.
     private MobileWenshuOrigin RootBasicTargetPoint(MobileSelection scope,MobileOrdinaryMapEntry entry)
     {
@@ -38,16 +44,18 @@ public sealed partial class BusinessServer
         if(!MobileBladeRootCombatEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
         foreach(var peer in _peers.Values.ToArray())
         {
-            if(!peer.BladeRootBasicAttackAccepted||!TumoOwner(peer,out var scope)||
-                TumoSessionFor(peer).Cast is not{} cast||!MobileBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)||
+            if(!TumoOwner(peer,out var scope)||
+                TumoSessionFor(peer).Cast is not{} cast||!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition)||!RootOrdinaryCapability(peer,cast.Definition)||
                 _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is not{Status:"pending",OrdinaryMissile:{} missile} root||
                 missile.RetiredFrame is not null)continue;
             try
             {
                 // Receive/leave/death barriers run before this accepted source visit.
-                if(peer.IsClosing||!RootBasicEmpty(scope)||!TumoIdle(scope)||cast.MovementSerial!=TumoSessionFor(peer).MovementSerial)continue;
+                if(peer.IsClosing||!RootOrdinaryEquipment(scope,cast.Definition)||!TumoIdle(scope)||cast.MovementSerial!=TumoSessionFor(peer).MovementSerial)continue;
                 long frame=_mobileCore!.Frame;
-                var action=BasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame);
+                var action=MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
+                    BladeBasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame):
+                    BasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame);
                 if(action==BasicAttackMissileSource.TickAction.Wait)continue;
                 if(action==BasicAttackMissileSource.TickAction.Activate)
                 {CommitTumo(peer,next=>MobileTumoDemoPolicy.StageOrdinaryActivate(next,scope.Character,root.Sequence,Now,frame));PublishMobileTumoState(peer);continue;}

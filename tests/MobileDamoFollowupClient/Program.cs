@@ -678,6 +678,48 @@ var basicAuth=(AuthRequest)basicObserver.Call("PrepareTumoDemoAuthentication",Op
 Check(basicAuth.BladeRootBasicAttack&&basicResume.BladeRootBasicAttack,"Root_login_resume_requests_basic_without_new_CLI");
 Reject(()=>basicObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootBasicAttackAccepted=true}),"blade_basic_unrequested_capability","basic_acceptance_requires_existing_public_parent_cap");
 basicObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true});Check(!basicObserver.Client.CanUseBladeRootBasicAttack,"old_server_keeps_original13_without_basic_capability");
+//155 Exact source3/71 + real1001, separate confirmed state and publicv5.
+await using var bladeBasic=await Harness.Create();bladeBasic.Ready();bladeBasic.EnableBasic();
+Check(!bladeBasic.Client.CanUseBladeRootBladeBasicAttack&&!bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"legacy_basic_cap_still_only_admits_true_empty_slot");
+Reject(()=>bladeBasic.BladeBasicReady(),"mobile_tumo_demo_state_domain","new_blade_state_without_new_cap_is_rejected");bladeBasic.EnableBladeBasic();
+bladeBasic.ReceiveMp(0);bladeBasic.PublishState(bladeBasic.StateValue with{StateSequence=bladeBasic.StateValue.StateSequence+1,Gas=bladeBasic.StateValue.Gas! with{Current=0,Revision=2}});
+Check(bladeBasic.Client.CanUseBladeRootBladeBasicAttack&&bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target)&&!bladeBasic.Client.CanCastBladeRootEndurance(bladeBasic.Target,11017)&&bladeBasic.Client.BladeRootEnduranceState!.Definitions.Length==13,"true1001_zero_MP_Gas_ordinary_is_not_fourteenth_K_skill");
+var bladePosition=bladeBasic.Target.Snapshot().Body.Locatable.Position;bladeBasic.PlaceHero(new(bladePosition.X-3.5f,bladePosition.Y,bladePosition.Z));
+Check(bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target)&&bladeBasic.Client.BladeTargetLocallyInRange(bladeBasic.Target)==false,"blade_exact3_5_admission_distinct_from_empty3_and_skill1_2");
+bladeBasic.PlaceHero(new(bladePosition.X-3.51f,bladePosition.Y,bladePosition.Z));Check(!bladeBasic.Client.TryCastBladeRootBasicAttack(bladeBasic.Target)&&!bladeBasic.PacketWaiting,"blade_beyond3_5_does_not_send_or_chase");bladeBasic.PlaceNearTarget();
+var bladeCast=await bladeBasic.BasicCast();Check(bladeCast.SpellId==11017&&bladeBasic.Client.BladeRootEndurancePending,"dedicated_187_chooses_confirmed_blade11017_from_real_slot");
+var bladeHit=bladeBasic.Witness(bladeCast,2,30,1440,1410);Reject(()=>bladeBasic.Publish(bladeHit),"mobile_blade_root_impact_witness","blade_witness_before193_has_no_authority");
+bladeBasic.World(MobileWorldCodec.EncodeSpellCastResponse(new(bladeCast.SpellSerial,1000UL+bladeCast.SpellSerial,0)));bladeBasic.World(bladeBasic.StagePacket(193,bladeCast,0));bladeBasic.Publish(bladeHit);bladeBasic.Hurt(bladeHit,bladeCast);
+Check(bladeBasic.Client.BladeRootEnduranceEvents.Last() is{Kind:MobileTumoDemoEventKind.Hurt,ImpactOrdinal:1,Damage:30}&&bladeBasic.Client.Presentation.CurrentMp==0&&bladeBasic.Client.BladeRootEnduranceState!.Gas!.Current==0,"source71_synthetic_early176_consumes_without_resource_prediction");
+Reject(()=>bladeBasic.Hurt(bladeHit,bladeCast),"mobile_blade_root_hurt_without_witness","blade_duplicate_early176_rejected");
+bladeBasic.World(bladeBasic.StagePacket(194,bladeCast,500));Reject(()=>bladeBasic.Stop(bladeCast),"mobile_tumo_demo_stop_order","blade_normal197_still_requires195_after_early_hit");bladeBasic.CastStage(bladeCast);bladeBasic.Stop(bladeCast);bladeBasic.BladeBasicReady();
+var bladeNone=await bladeBasic.BasicCast();bladeBasic.Accept(bladeNone);bladeBasic.CastStage(bladeNone);int bladeHits=bladeBasic.Client.BladeRootEnduranceEvents.Count(e=>e.Kind==MobileTumoDemoEventKind.Hurt);bladeBasic.Stop(bladeNone);bladeBasic.BladeBasicReady();
+Check(bladeBasic.Client.BladeRootEnduranceEvents.Count(e=>e.Kind==MobileTumoDemoEventKind.Hurt)==bladeHits&&!bladeBasic.Client.BladeRootEnduranceEvents.Last().IsCanceled,"source71_no_collision_normal197_has_no_fake_hurt");
+var bladeMiss=await bladeBasic.BasicCast();bladeBasic.Accept(bladeMiss);var bladeMissHit=bladeBasic.Witness(bladeMiss,1,0,1410,1410);bladeBasic.Publish(bladeMissHit);bladeBasic.Hurt(bladeMissHit,bladeMiss);bladeBasic.CastStage(bladeMiss);bladeBasic.Stop(bladeMiss);bladeBasic.BladeBasicReady();
+Check(bladeBasic.Client.BladeRootEnduranceEvents.Any(e=>e.CastSerial==bladeMiss.SpellSerial&&e.Kind==MobileTumoDemoEventKind.Hurt&&e.Damage==0),"blade_miss_zero_consumes_single_ordinal");
+var originalEmpty=bladeBasic.Client.BladeRootEnduranceState!.BasicAttack;var originalSkillCd=bladeBasic.Client.BladeCooldownFor(1038);bladeBasic.BladeBasicReady(1100,100);
+Check(!bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target)&&bladeBasic.Client.BladeRootEnduranceState!.BasicAttack==originalEmpty&&bladeBasic.Client.BladeCooldownFor(1038)==originalSkillCd,"blade1000_deadline_does_not_modify_empty1067_or_K_cooldowns");
+Reject(()=>bladeBasic.BladeBasicReady(1099,100),"blade_blade_basic_cooldown_regression","blade_deadline_regression_rejected");bladeBasic.ClockMs=1000;
+Check(bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"blade1000_local_estimate_only_releases_precheck");bladeBasic.ReplayState(bladeBasic.StateValue);Check(bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"duplicate_sequence_does_not_reanchor_blade_deadline");
+bladeBasic.BladeBasicReady(1100,200);bladeBasic.BladeBasicReady(1100,190);Check(!bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"new_sequence_UTC_rollback_reanchors_blade_deadline");
+await bladeBasic.Swap(1001,false);bladeBasic.BasicReady();Check(bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"true_unequip_selects_independent_ready_GS1_during_blade_cooldown");
+var switchedEmpty=await bladeBasic.BasicCast();Check(switchedEmpty.SpellId==11001,"same_dedicated_API_selects_GS1_after_original_unequip");bladeBasic.Accept(switchedEmpty);bladeBasic.CastStage(switchedEmpty);bladeBasic.Stop(switchedEmpty);bladeBasic.BasicReady();
+foreach(uint unsupported in new uint[]{1005,1010}){await bladeBasic.Swap(unsupported);Check(!bladeBasic.Client.TryCastBladeRootBasicAttack(bladeBasic.Target)&&bladeBasic.Client.BladeRootBasicAttackUnavailableReason(bladeBasic.Target)==MobileBladeBladeBasicAttackContract.WeaponRequiredError&&!bladeBasic.PacketWaiting,"unsupported_real_default_weapon_is_not_GS1_or_GS3_"+unsupported);}
+await bladeBasic.Swap(1001);bladeBasic.ClockMs+=1010;Check(bladeBasic.Client.CanCastBladeRootBasicAttack(bladeBasic.Target),"actual_requip1001_restores_only_confirmed_blade_ordinary");
+// New ordinary capability remains default-off for older observer peers.
+await using var bladeObserver=await Harness.Create();bladeObserver.PublishState(bladeObserver.StateValue with{StateSequence=1,MovementSession=new string('a',32)});bladeObserver.EnableObserver();bladeObserver.EnableBasic();bladeObserver.CreateObserverCaster();
+var bladePublic=bladeObserver.ObserverStart(900,11017);Reject(()=>bladeObserver.ObserverControl(bladePublic),"blade_observer_blade_basic_capability","public_v4_does_not_silently_authorize_blade_v5");bladeObserver.EnableBladeBasic();
+bladeObserver.ObserverControl(bladePublic);bladeObserver.ObserverStage(bladePublic,193);Check(bladeObserver.Client.BladeObserverEvents.Count==0,"blade_v5_requires_remote_real1001_not_glove");bladeObserver.ObserverEquip(1001);
+var bladePrivate=bladeObserver.Client.BladeRootEnduranceState;var bladePrivateCd=bladeObserver.Client.BladeCooldownFor(1038);int bladePrivateEvents=bladeObserver.Client.BladeRootEnduranceEvents.Count;
+bladePublic=bladeObserver.ObserverStart(901,11017);bladeObserver.ObserverControl(bladePublic);bladeObserver.ObserverStage(bladePublic,193);var bladePublicHit=bladeObserver.ObserverImpact(bladePublic,2,30,1440,1410);bladeObserver.ObserverControl(bladePublicHit);bladeObserver.ObserverHurt(bladePublicHit);bladeObserver.ObserverStage(bladePublic,194);bladeObserver.ObserverStage(bladePublic,195);bladeObserver.ObserverStop(bladePublic);
+Check(bladeObserver.Client.BladeObserverEvents.Count(e=>e.Kind==MobileTumoDemoEventKind.Hurt)==1&&bladeObserver.Client.BladeObserverEvents.Last().Kind==MobileTumoDemoEventKind.Stop,"v5_exact_blade_early176_and_normal197");
+Check(ReferenceEquals(bladePrivate,bladeObserver.Client.BladeRootEnduranceState)&&bladeObserver.Client.BladeCooldownFor(1038)==bladePrivateCd&&bladeObserver.Client.Presentation.CurrentMp==100&&bladeObserver.Client.BladeRootEnduranceState!.Gas!.Current==10&&bladeObserver.Client.BladeRootEnduranceEvents.Count==bladePrivateEvents&&!bladeObserver.Client.BladeRootEndurancePending,"v5_does_not_mutate_actual_owner_private_state_resources_CD_events_pending");
+var bladePublicEvent=bladeObserver.Client.BladeObserverEvents.Single(e=>e.Kind==MobileTumoDemoEventKind.Hurt);bladeObserver.Recreate();Check(!bladeObserver.Client.CurrentBladeObserverEvent(bladePublicEvent),"v5_target83_new82_retires_old_confirmed_feedback");
+await using var bladeLeaving=await Harness.Create();bladeLeaving.Ready();bladeLeaving.EnableBasic();bladeLeaving.EnableBladeBasic();var bladeLeavingCast=await bladeLeaving.BasicCast();bladeLeaving.Accept(bladeLeavingCast);var bladeLeavingHit=bladeLeaving.Witness(bladeLeavingCast,2,30,1440,1410);var bladeLeavingState=bladeLeaving.PendingState(bladeLeavingHit);var bladeLeavingPrefix=bladeLeaving.Call("CaptureTumoLeavingPrefix");bladeLeaving.Call("RetireScope");bladeLeaving.Field("_tumoRetiredPrefix",bladeLeavingPrefix);bladeLeaving.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);bladeLeaving.Field("_bladeRootEnduranceAccepted",false);
+Check(!bladeLeaving.DrainState(bladeLeavingState with{BladeBasicAttack=bladeLeavingState.BladeBasicAttack! with{Definition=bladeLeaving.Basic}}),"Leaving_blade_prefix_rejects_GS1_relabel");
+Check(bladeLeaving.DrainState(bladeLeavingState)&&bladeLeaving.Drain(bladeLeaving.HurtPacket(bladeLeavingHit,bladeLeavingCast))&&bladeLeaving.Drain(bladeLeaving.StagePacket(195,bladeLeavingCast,500))&&bladeLeaving.Drain(MobileWorldCodec.EncodeSpellStop(bladeLeaving.StopValue(bladeLeavingCast))),"Leaving_exact_blade_prefix_drains_early176_and_normal197");
+var bladeAuth=(AuthRequest)bladeObserver.Call("PrepareTumoDemoAuthentication",Op.AuthLogin,new AuthRequest())!;var bladeResume=(ResumeRequest)bladeObserver.Call("PrepareTumoDemoAuthentication",Op.AuthResume,new ResumeRequest())!;Check(bladeAuth.BladeRootBladeBasicAttack&&bladeResume.BladeRootBladeBasicAttack,"Root_requests_new_blade_basic_cap_without_extra_CLI");
+Reject(()=>bladeObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootBladeBasicAttackAccepted=true}),"blade_blade_basic_unrequested_capability","new_blade_cap_requires_old_Basic_parent");bladeObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootBasicAttackAccepted=true});Check(!bladeObserver.Client.CanUseBladeRootBladeBasicAttack,"old_server_response_keeps_only_original_empty_basic");
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
@@ -725,7 +767,8 @@ sealed class Harness : IAsyncDisposable
     public MobileBladeActionDefinition Daxumi { get; }
     public MobileBladeActionDefinition Fuhu { get; }
     public MobileBladeActionDefinition Basic { get; } = new(){DefinitionId=MobileBladeBasicAttackContract.DefinitionId,ConfigurationDigest=new string('d',64),SourceSkillId=1,DisplaySkillId=11001,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=667,CastMilliseconds=400,NormalStopMilliseconds=1067,Requirement=MobileBladeBasicAttackContract.Requirement,Cooldown=MobileBladeBasicAttackContract.Cooldown};
-    public MobileBladeActionDefinition Definition(int display) => display switch {11001=>Basic,1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,11069=>Luohan,11070=>Jiaye,11072=>Weituo,11073=>Wenshu,11075=>Daxumi,11046=>Fuhu,_=>throw new InvalidDataException("fixture_definition")};
+    public MobileBladeActionDefinition BladeBasic { get; } = new(){DefinitionId=MobileBladeBladeBasicAttackContract.DefinitionId,ConfigurationDigest=new string('b',64),SourceSkillId=3,DisplaySkillId=11017,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=500,CastMilliseconds=500,NormalStopMilliseconds=1000,Requirement=MobileBladeBladeBasicAttackContract.Requirement,Cooldown=MobileBladeBladeBasicAttackContract.Cooldown};
+    public MobileBladeActionDefinition Definition(int display) => display switch {11017=>BladeBasic,11001=>Basic,1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,11069=>Luohan,11070=>Jiaye,11072=>Weituo,11073=>Wenshu,11075=>Daxumi,11046=>Fuhu,_=>throw new InvalidDataException("fixture_definition")};
     private MobileTumoDemoState _state = new();
     private TcpListener _listener = null!; private TcpClient _peer = null!;
     private long _generation = 1;
@@ -848,7 +891,7 @@ sealed class Harness : IAsyncDisposable
         World(new((ushort)(equip?99:101),Array.Empty<byte>()));
         World(MobileWorldCodec.EncodeEquipmentReload(new(Hero,equipment.Equipment)));
         var actual=equipment.Items.SingleOrDefault(i=>i.Storage==0)??equipment.Items.Single(i=>i.TypeId==1001);
-        PublishState(_state with{StateSequence=_state.StateSequence+1,BasicAttack=_state.BasicAttack is {} basic ? basic with{EmptyWeapon=actual.Storage!=0}:null,Weapon=new(){Known=true,Approved=actual.Storage==0,WireGuid=actual.Guid,Serial=actual.SerialNumber,Type=actual.TypeId,SourceInstanceId=actual.TypeId==1010?3:actual.TypeId==1005?2:1,SourceGeneration=1,BagSlot=actual.Storage==0?-1:checked((int)actual.Slot),InventoryRevision=(_state.Weapon ?? throw new InvalidDataException("fixture_weapon_state")).InventoryRevision+1}});
+        PublishState(_state with{StateSequence=_state.StateSequence+1,BasicAttack=_state.BasicAttack is {} basic ? basic with{EmptyWeapon=actual.Storage!=0}:null,BladeBasicAttack=_state.BladeBasicAttack is {} bladeBasic ? bladeBasic with{WeaponEquipped=actual.Storage==0&&actual.TypeId==1001}:null,Weapon=new(){Known=true,Approved=actual.Storage==0,WireGuid=actual.Guid,Serial=actual.SerialNumber,Type=actual.TypeId,SourceInstanceId=actual.TypeId==1010?3:actual.TypeId==1005?2:1,SourceGeneration=1,BagSlot=actual.Storage==0?-1:checked((int)actual.Slot),InventoryRevision=(_state.Weapon ?? throw new InvalidDataException("fixture_weapon_state")).InventoryRevision+1}});
         return wire.Opcode;
     }
     public HeroCreateBody EquipmentBody(bool includeGlove)
@@ -867,6 +910,15 @@ sealed class Harness : IAsyncDisposable
     { PublishState(_state with{StateSequence=_state.StateSequence+1,ServerTimeMs=serverTime,RootImpact=null,TargetKnown=true,TargetCreationGeneration=_generation,
         PendingCastSerial=0,PendingCastInstance=0,PendingDefinitionId="",Status="weapon_required",Available=false,
         BasicAttack=new(MobileBladeBasicAttackContract.PolicyId,1,Basic,Client.EquipmentState!.HasEquippedWeapon==false,deadline)}); }
+    public void EnableBladeBasic()
+    {
+        Field("_bladeRootBladeBasicAttackAccepted",true);
+        BladeBasicReady();
+    }
+    public void BladeBasicReady(long deadline=0,long serverTime=100)
+    { PublishState(_state with{StateSequence=_state.StateSequence+1,ServerTimeMs=serverTime,RootImpact=null,TargetKnown=true,TargetCreationGeneration=_generation,
+        PendingCastSerial=0,PendingCastInstance=0,PendingDefinitionId="",Status="ready",Available=true,
+        BladeBasicAttack=new(MobileBladeBladeBasicAttackContract.PolicyId,1,BladeBasic,Client.EquipmentState!.Equipment.Any(i=>i.Item.TypeId==1001),deadline)}); }
     public async Task<MobileSpellCastRequest> BasicCast()
     {
         if(!Client.TryCastBladeRootBasicAttack(Target))throw new InvalidDataException("fixture_basic_cast_"+Client.BladeRootBasicAttackUnavailableReason(Target));
@@ -956,7 +1008,7 @@ sealed class Harness : IAsyncDisposable
         Witness=new(){CastSerial=start.CastSerial,CastInstance=start.CastInstance,DefinitionId=start.Definition!.DefinitionId,TargetUid=start.TargetUid,
             TargetCreationGeneration=start.TargetCreationGeneration,Ordinal=ordinal,FollowupSkipReason=fatalSkip?"first-impact-lethal":null,AttackResult=result,Damage=damage,HpBefore=before,HpAfter=after,MaximumHp=1440,
             TargetHealth=MobileBladeRootEnduranceContract.TargetHealth}};
-    public void ObserverHurt(MobileBladeObserverImpact impact){var w=impact.Witness!;World(MobileWorldCodec.EncodeUnitHurt(new(Npc,ObserverGuid,w.AttackResult,w.Damage,w.HpAfter,checked((uint)(w.DefinitionId==Basic.DefinitionId?Basic:_state.Definitions.Single(d=>d.DefinitionId==w.DefinitionId)).DisplaySkillId))));}
+    public void ObserverHurt(MobileBladeObserverImpact impact){var w=impact.Witness!;World(MobileWorldCodec.EncodeUnitHurt(new(Npc,ObserverGuid,w.AttackResult,w.Damage,w.HpAfter,checked((uint)(w.DefinitionId==Basic.DefinitionId?Basic:w.DefinitionId==BladeBasic.DefinitionId?BladeBasic:_state.Definitions.Single(d=>d.DefinitionId==w.DefinitionId)).DisplaySkillId))));}
     public void ObserverStop(MobileBladeObserverStart start,bool canceled=false)
     {var position=Target.Snapshot().Body.Locatable.Position;World(MobileWorldCodec.EncodeSpellStop(new(ObserverGuid,position,new(1,0,0),start.CastInstance,checked((uint)start.Definition!.DisplaySkillId),1,Npc,position,start.CastSerial,0,canceled,0)));}
 

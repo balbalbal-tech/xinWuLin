@@ -233,11 +233,11 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(GetViewport().GetVisibleRect().HasPoint(point)&&
                 !Jianxia2.Client.World.SourceClickGesture.IsPointerOverGui(GetViewport(),point),"basic_fixture_pointer_is_outside_current_original_GUI");
             await Tap();
-            Check(commits==1&&submitted==0&&attempts==0&&notice.Contains("再次点击同一目标"),"basic_first_real_press_release_only_selects");
+            Check(commits==1&&submitted==0&&attempts==0&&notice.Contains("再次点击同一目标")&&!notice.Contains("空手"),"basic_first_real_press_release_only_selects");
             await Pointer(true,point);
             Check(submitted==0&&attempts==0,"basic_second_press_alone_cannot_submit");
             await Pointer(false,point);
-            Check(commits==2&&submitted==1&&attempts==1&&notice.Contains("不会自动连击"),"basic_second_same_identity_release_submits_once");
+            Check(commits==2&&submitted==1&&attempts==1&&notice.Contains("不会自动连击")&&!notice.Contains("空手"),"basic_second_same_identity_release_submits_once");
             Check(Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,"basic_dispatch_does_not_read_or_mutate_selected_K_skill");
             await Frames(5);Check(submitted==1&&attempts==1,"basic_idle_frames_do_not_repeat_or_autoqueue");
             await Tap();Check(submitted==1&&attempts==2&&notice.Contains("待确认"),"basic_pending_repeat_preserves_selection_without_second_submission");
@@ -253,7 +253,7 @@ public partial class MobileTumoDemoUiProbe : Node
                 Check(attempts==oldAttempts&&submitted==2,"basic_identity_component_change_is_first_click_"+Array.IndexOf(changed,next));
             }
             previous=key;admitted=false;canSubmit=true;int before=attempts;await Tap();
-            Check(attempts==before&&submitted==2&&notice.Contains("未开放"),"basic_unaccepted_cap_never_calls_submission_adapter");
+            Check(attempts==before&&submitted==2&&notice.Contains("未开放")&&!notice.Contains("空手"),"basic_unaccepted_cap_never_calls_submission_adapter");
             admitted=true;canSubmit=false;
             // Actual three-item equipment qualification is in the Networking
             // consumer; here the common denial code uses the production UI map.
@@ -285,6 +285,18 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(commits==oldCommits&&attempts==before,"basic_explicit_retirement_cancels_old_release");
             previous=null;await Tap();await Tap();
             Check(submitted==3&&attempts==before+1,"basic_fresh_gesture_after_cancellation_requires_selection_then_repeat");
+            // Exact empty/1001/1005/1010 equipment state is checked by the
+            // Networking consumer. This adapter only receives its confirmed
+            // outcome; it does not infer a definition from UI or K selection.
+            canSubmit=false;reason=MobileBladeBladeBasicAttackContract.WeaponRequiredError;
+            before=attempts;await Tap();
+            Check(submitted==3&&attempts==before+1&&previous==key&&notice.Contains("当前武器")&&
+                notice.Contains("I/F4")&&notice.Contains("换上戒刀或卸下武器")&&!notice.Contains("requires_real1001"),
+                "blade_basic_unsupported_weapon_reason_retains_selection_without_submission");
+            canSubmit=true;before=attempts;await Tap();await Frames(5);
+            Check(submitted==4&&attempts==before+1&&previous==key&&notice.Contains("一次普通攻击")&&
+                !notice.Contains("空手")&&Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,
+                "blade_basic_new_confirmed_gate_requires_explicit_single_click_and_keeps_K");
         }
         finally{_basicClickProbeInput=null;gesture.Cancel();business.Free();}
     }

@@ -101,6 +101,10 @@ internal static class ZhanmoRootCombatArithmetic
     // The only callers select one of these exact root/continuation specifications.
     // Sampling, RNG order, defense and health settlement share this one body.
     private sealed record PhysicalRootSpec(int Source, int Display, string Contract, bool SourceSeries7);
+    private static readonly PhysicalRootSpec OrdinaryBladeSpec = new(3, 11017, OrdinaryBladeRootCombatArithmetic.Contract, true);
+    internal static BladeRootCombatTrace ResolveOrdinaryBlade(BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
+        ResolveCore(OrdinaryBladeSpec,s,hp,probabilitySeed,externalSeed,health,grant);
     private static readonly PhysicalRootSpec ZhanmoSpec = new(24, 11036, Contract, true);
     private static readonly PhysicalRootSpec RanmuSpec = new(27, 11037, RanmuRootCombatArithmetic.Contract, false);
     private static readonly PhysicalRootSpec FengmoSpec = new(25, 11040, FengmoRootCombatArithmetic.Contract, true);
@@ -158,7 +162,12 @@ internal static class ZhanmoRootCombatArithmetic
         attack = sampled.Values.Attack; weapon = sampled.Values.Weapon;
         KnownBladeFactorInt K(int v) => KnownBladeFactorInt.FromKnown(v);
         int factorProbability;
-        if (spec.Source == 24)
+        if (spec.Source == 3)
+        {
+            // Original ordinary Lua X100; no skill PB20 or GS24 X180.
+            raw = attack.Value; factorProbability = 100;
+        }
+        else if (spec.Source == 24)
         {
             var result = Factor.Value.Evaluate(new(K(attack.Value), K(weapon.Value), K(0)));
             raw = result.RawFactor; factorProbability = result.FactorProbability;

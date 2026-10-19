@@ -21,7 +21,7 @@ public sealed partial class BusinessServer
 
     private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)
     {
-        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
+        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
             (ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
                 root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||
             RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||
@@ -50,8 +50,8 @@ public sealed partial class BusinessServer
                 !_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope)||!ReferenceEquals(session.Cast,cast)||
                 session.MovementSerial!=cast.MovementSerial||!TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope)||
                 !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||
-                (MobileBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
-                    !RootBasicEmpty(scope)||ordinaryPoint is null||RootBasicTargetPoint(scope,entry)!=ordinaryPoint||ordinaryCoreFrame!=_mobileCore!.Frame:
+                (MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition)?
+                    !RootOrdinaryEquipment(scope,cast.Definition)||ordinaryPoint is null||RootBasicTargetPoint(scope,entry)!=ordinaryPoint||ordinaryCoreFrame!=_mobileCore!.Frame:
                     !weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||
                     !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,1.2)))
                 throw new InvalidOperationException("blade_root_impact_stale_owner");

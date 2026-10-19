@@ -19,7 +19,20 @@ internal sealed record OrdinaryRootCollision(
 // recomputes proofs and seeds only; it never schedules a missile or HP write.
 internal static class MobileOrdinaryRootCastPolicy
 {
-    internal static bool IsOrdinary(StoredMobileTumoCast cast)=>cast.DefinitionId==MobileBladeBasicAttackContract.DefinitionId;
+    internal static bool IsOrdinary(StoredMobileTumoCast cast)=>cast.DefinitionId is MobileBladeBasicAttackContract.DefinitionId or MobileBladeBladeBasicAttackContract.DefinitionId;
+    internal static bool IsCurrentWeaponValid(OnlineState state,uint id,StoredMobileTumoCast cast)=>cast.DefinitionId switch
+    {
+        MobileBladeBasicAttackContract.DefinitionId=>OrdinaryRootCombatArithmetic.IsEmpty(state,id),
+        MobileBladeBladeBasicAttackContract.DefinitionId=>OrdinaryBladeRootCombatArithmetic.IsEquipped(state,id),
+        _=>false
+    };
+    private static BasicAttackMissileSource.TickAction Inspect(StoredMobileTumoCast cast,long frame,long? activation,long? collision)=>
+        cast.DefinitionId switch
+        {
+            MobileBladeBasicAttackContract.DefinitionId=>BasicAttackMissileSource.InspectTick(cast.OrdinaryMissile!.DispatchFrame,frame,activation,collision),
+            MobileBladeBladeBasicAttackContract.DefinitionId=>BladeBasicAttackMissileSource.InspectTick(cast.OrdinaryMissile!.DispatchFrame,frame,activation,collision),
+            _=>throw new InvalidDataException("ordinary_root_source_not_closed")
+        };
     internal static bool Complete(StoredMobileTumoCast cast)=>cast.OrdinaryMissile?.RetiredFrame is not null&&
         cast.FollowupImpact is null&&cast.FollowupSkipReason is null;
     internal static int EventCount(StoredMobileTumoCast cast)=>(cast.OrdinaryMissile?.ActivatedFrame is null?0:1)+(cast.OrdinaryMissile?.RetiredFrame is null?0:1);
@@ -36,17 +49,29 @@ internal static class MobileOrdinaryRootCastPolicy
                 throw new InvalidDataException("ordinary_root_fields_forbidden");
             return;
         }
-        if(!MobileBladeRootCombatPolicy.WorldEnabled(state)||!MobileBladeBasicAttackContract.IsDefinitionShapeValid(MobileTumoDemoPolicy.DefinitionFor(state,cast))||
-           cast.PhysicalAttack is not null||cast.MagicAttack is not null||cast.WeaponGuid!=0||cast.WeaponSerial!=0||
+        if(!MobileBladeRootCombatPolicy.WorldEnabled(state)||!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(MobileTumoDemoPolicy.DefinitionFor(state,cast))||
+           cast.MagicAttack is not null||
            cast.FollowupImpact is not null||cast.FirstImpactAcceptedCoreFrame is not null||cast.FollowupDueAcceptedCoreFrame is not null||cast.FollowupSkipReason is not null||
            cast.OrdinaryMissile is not{} missile||missile.DispatchFrame<0)
             throw new InvalidDataException("ordinary_root_receipt_domain");
-        OrdinaryRootCombatArithmetic.ValidateSnapshot(state,id,cast.OrdinaryAttack);RequireOrigin(missile.Origin);
+        if(cast.DefinitionId==MobileBladeBasicAttackContract.DefinitionId)
+        {
+            if(cast.PhysicalAttack is not null||cast.WeaponGuid!=0||cast.WeaponSerial!=0)
+                throw new InvalidDataException("ordinary_root_empty_weapon_snapshot");
+            OrdinaryRootCombatArithmetic.ValidateSnapshot(state,id,cast.OrdinaryAttack);
+        }
+        else
+        {
+            if(cast.OrdinaryAttack is not null||cast.WeaponGuid!=MobileTumoWeaponCatalog.WireGuid(id)||cast.WeaponSerial!=cast.WeaponGuid)
+                throw new InvalidDataException("ordinary_root_blade_weapon_snapshot");
+            ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
+        }
+        RequireOrigin(missile.Origin);
         long time=cast.AcceptedMs;
         if(missile.ActivatedFrame is long activated)
         {
             if(missile.ActivatedMs is not long activatedMs||activatedMs<time||
-               BasicAttackMissileSource.InspectTick(missile.DispatchFrame,activated,null,null)!=BasicAttackMissileSource.TickAction.Activate)
+               Inspect(cast,activated,null,null)!=BasicAttackMissileSource.TickAction.Activate)
                 throw new InvalidDataException("ordinary_root_activation");
             time=activatedMs;
         }
@@ -61,13 +86,13 @@ internal static class MobileOrdinaryRootCastPolicy
         if(missile.RetiredFrame is long retired)
         {
             if(missile.RetiredMs is not long retiredMs||retiredMs<time||
-               BasicAttackMissileSource.InspectTick(missile.DispatchFrame,retired,missile.ActivatedFrame,cast.RootImpact?.OrdinaryCollision?.CoreFrame)!=BasicAttackMissileSource.TickAction.Retire)
+               Inspect(cast,retired,missile.ActivatedFrame,cast.RootImpact?.OrdinaryCollision?.CoreFrame)!=BasicAttackMissileSource.TickAction.Retire)
                 throw new InvalidDataException("ordinary_root_retirement");
             time=retiredMs;
         }
         else if(missile.RetiredMs is not null)throw new InvalidDataException("ordinary_root_retirement_pair");
         if(cast.Status!="pending"&&(cast.EndedMs<time||cast.Status=="resolved"&&
-           (!Complete(cast)||cast.EndedMs-cast.AcceptedMs<MobileBladeBasicAttackContract.NormalStopMilliseconds)))
+           (!Complete(cast)||cast.EndedMs-cast.AcceptedMs<MobileTumoDemoPolicy.DefinitionFor(state,cast).NormalStopMilliseconds)))
             throw new InvalidDataException("ordinary_root_completion_order");
     }
     internal static void RequireCollision(StoredMobileTumoCast cast,long frame,MobileWenshuOrigin? point,bool requireUnretired=true)
@@ -76,7 +101,7 @@ internal static class MobileOrdinaryRootCastPolicy
         if(!IsOrdinary(cast)||cast.OrdinaryMissile is not{} missile||missile.ActivatedFrame is null||
            requireUnretired&&missile.RetiredFrame is not null||point!.Region!=missile.Origin.Region||
            (point.NativeX>>5)!=(missile.Origin.NativeX>>5)||(point.NativeY>>5)!=(missile.Origin.NativeY>>5)||
-           BasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,null)!=BasicAttackMissileSource.TickAction.ProbeCollision)
+           Inspect(cast,frame,missile.ActivatedFrame,null)!=BasicAttackMissileSource.TickAction.ProbeCollision)
             throw new InvalidOperationException("ordinary_root_collision_proof");
     }
     internal static StoredMobileTumoCast Stage(OnlineState next,uint id,long sequence,long now,long frame,bool retire)
@@ -89,7 +114,7 @@ internal static class MobileOrdinaryRootCastPolicy
         Validate(next,id,cast);
         long lastTime=cast.RootImpact?.ResolvedMs??missile.ActivatedMs??cast.AcceptedMs;
         if(now<lastTime||!retire&&missile.ActivatedFrame is not null||
-           BasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,cast.RootImpact?.OrdinaryCollision?.CoreFrame)!=
+           Inspect(cast,frame,missile.ActivatedFrame,cast.RootImpact?.OrdinaryCollision?.CoreFrame)!=
                (retire?BasicAttackMissileSource.TickAction.Retire:BasicAttackMissileSource.TickAction.Activate))
             throw new InvalidOperationException("ordinary_root_lifecycle_order");
         var changed=retire?missile with{RetiredFrame=frame,RetiredMs=now}:missile with{ActivatedFrame=frame,ActivatedMs=now};

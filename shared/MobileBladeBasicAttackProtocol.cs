@@ -26,6 +26,9 @@ public static class MobileBladeBasicAttackContract
     public static bool IsStateValid(MobileBladeBasicAttackState? s,long serverTimeMs,bool? clockValid)=>s is not null&&
         s.PolicyId==PolicyId&&s.Version==Version&&IsDefinitionShapeValid(s.Definition)&&serverTimeMs>=0&&s.ReadyAtMs>=0&&
         (clockValid!=true||s.ReadyAtMs<=serverTimeMs||s.ReadyAtMs-serverTimeMs<=NormalStopMilliseconds);
+    // Closed executor union only; the original GS1 state validator above remains exact.
+    public static bool IsOrdinaryDefinitionShapeValid(MobileBladeActionDefinition? d)=>IsDefinitionShapeValid(d)||MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(d);
+    public static double AdmissionRangeMeters(MobileBladeActionDefinition d)=>IsDefinitionShapeValid(d)?3:MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(d)?3.5:throw new ArgumentException("ordinary_definition");
     // Only matching normal197 after195 may acknowledge a source-retired missile
     // which found no collision. It grants no hurt/HP authority.
     public static bool IsCompletedImpactCount(int consumed)=>consumed is 0 or 1;

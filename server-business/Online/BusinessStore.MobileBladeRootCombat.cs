@@ -364,7 +364,7 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
                 else if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
-                if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
+                if(definition.SourceSkillId is 3 or 24 or 27 or 25 or 28 or 31)
                 {
                     ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                     if(cast.PhysicalAttack!.WeaponGuid!=cast.WeaponGuid||cast.PhysicalAttack.WeaponSerial!=cast.WeaponSerial)
@@ -451,7 +451,7 @@ internal static class MobileBladeRootCombatPolicy
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))
         {
             if(followup||ordinaryCoreFrame is not long sourceFrame||now<(cast.OrdinaryMissile?.ActivatedMs??cast.AcceptedMs)||
-               !OrdinaryRootCombatArithmetic.IsEmpty(next,id))throw new InvalidOperationException("ordinary_root_impact_lifecycle_or_weapon");
+               !MobileOrdinaryRootCastPolicy.IsCurrentWeaponValid(next,id,cast))throw new InvalidOperationException("ordinary_root_impact_lifecycle_or_weapon");
             MobileOrdinaryRootCastPolicy.RequireCollision(cast,sourceFrame,ordinaryTargetPoint);
             ordinaryCollision=new(sourceFrame,ordinaryTargetPoint!);
         }
@@ -480,7 +480,14 @@ internal static class MobileBladeRootCombatPolicy
         MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))
         {
-            if(followup||cast.PhysicalAttack is not null||cast.MagicAttack is not null)throw new InvalidDataException("ordinary_root_primary_only");
+            if(followup||cast.MagicAttack is not null)throw new InvalidDataException("ordinary_root_primary_only");
+            if(cast.SourceSkillId==3)
+            {
+                if(cast.OrdinaryAttack is not null)throw new InvalidDataException("ordinary_blade_empty_snapshot_forbidden");
+                ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
+                return OrdinaryBladeRootCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+            }
+            if(cast.PhysicalAttack is not null)throw new InvalidDataException("ordinary_root_primary_only");
             OrdinaryRootCombatArithmetic.ValidateSnapshot(state,id,cast.OrdinaryAttack);
             return OrdinaryRootCombatArithmetic.Resolve(cast.OrdinaryAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
@@ -508,7 +515,7 @@ internal static class MobileBladeRootCombatPolicy
                 LuohanRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
-        if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
+        if(definition.SourceSkillId is 3 or 24 or 27 or 25 or 28 or 31)
         {
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
             return ZhanmoRootCombatArithmetic.ResolveSource(definition.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);

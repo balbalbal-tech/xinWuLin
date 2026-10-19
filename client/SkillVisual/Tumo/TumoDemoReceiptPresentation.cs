@@ -9,6 +9,7 @@ using Jianxia2.Client.SkillVisual.Wuchang;
 using Jianxia2.Client.SkillVisual.Damo;
 using Jianxia2.Client.SkillVisual.Daxumi;
 using Jianxia2.Client.SkillVisual.Unarmed;
+using Jianxia2.Client.SkillVisual.BladeBasic;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -73,7 +74,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (current.Definition is not { } definition) return false;
         var action = _sequence.Observe(owner, current, receipt, opcode, definition.DisplaySkillId, definition.Level, animationTime, isCanceled);
         if (action == TumoDemoVisualAction.None) return false;
-        if (action == TumoDemoVisualAction.Chant && MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)) _castReceipt = receipt;
+        if (action == TumoDemoVisualAction.Chant && MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition)) _castReceipt = receipt;
         try
         {
             switch (action)
@@ -99,6 +100,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 11001 => ZhanmoSourceData.FromUnarmed(UnarmedSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"), UnarmedSourceData.Root + "unarmed-m1.json", default, 1_500_000))),
+                            11017 => BladeBasicPresentationProfile.Load(),
                             1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
                             11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(), 11041 => WuchangPresentationProfile.Load(), 11038 => DamoPresentationProfile.Load(), 11075 => DaxumiPresentationProfile.Load(),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
@@ -118,7 +120,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
                     if (definition.DisplaySkillId is not (11037 or 11069 or 11070 or 11072 or 11073 or 11046))
                     {
-                        PlaySound(definition.DisplaySkillId == 11001 ? UnarmedSourceData.ChannelSoundPath : definition.DisplaySkillId == 11075 ? "assets/audio/dxmzA.ogg" : definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
+                        PlaySound(definition.DisplaySkillId == 11001 ? UnarmedSourceData.ChannelSoundPath : definition.DisplaySkillId == 11017 ? BladeBasicPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11075 ? "assets/audio/dxmzA.ogg" : definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
                     }
                     break;
@@ -126,7 +128,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     _castReceipt = receipt;
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
-                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); if(definition.DisplaySkillId is 11001 or 11075 or 11046)ClearDamageSound();} break; // Normal Hero197 preserves pose/audio tails; matching41/46 cancellation revokes its owned damage tail.
+                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); if(definition.DisplaySkillId is 11001 or 11017 or 11075 or 11046)ClearDamageSound();} break; // Normal Hero197 preserves pose/audio tails; matching41/46 cancellation revokes its owned damage tail.
             }
             Diagnostic = "receipt_" + opcode + "_" + action;
         }
@@ -146,7 +148,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!CurrentCaster || !_sequence.Active || _castReceipt == 0 || receipt <= _castReceipt || receipt <= _lastDamageReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
-            held.Definition?.DisplaySkillId is not (11001 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) || !Equals(held.Definition, current.Definition) ||
+            held.Definition?.DisplaySkillId is not (11001 or 11017 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) || !Equals(held.Definition, current.Definition) ||
             impactOrdinal != _damageOrdinal + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(held.Definition, impactOrdinal) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
@@ -174,7 +176,7 @@ internal partial class TumoDemoReceiptPresentation : Node
             // Original HealthComponent invokes the damage sound for each nonzero176.
             // Keep the at-most-two confirmed tails; a second impact does not cut the first.
             if (held.Definition!.DisplaySkillId == 11046) OriginalParticleDiagnosticOnce.Process.TryReport(11046, message => GD.PushWarning(message));
-            _damageSounds.Add(PlaySound(held.Definition!.DisplaySkillId == 11001 ? UnarmedSourceData.HurtSoundPath : held.Definition!.DisplaySkillId == 11046 ? "SkillVisual/Fuhu/Source/bwqC.ogg" : held.Definition!.DisplaySkillId == 11075 ? "assets/audio/lhq.ogg" : held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath)); DamageSoundCount++;
+            _damageSounds.Add(PlaySound(held.Definition!.DisplaySkillId is 11001 or 11017 ? UnarmedSourceData.HurtSoundPath : held.Definition!.DisplaySkillId == 11046 ? "SkillVisual/Fuhu/Source/bwqC.ogg" : held.Definition!.DisplaySkillId == 11075 ? "assets/audio/lhq.ogg" : held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath)); DamageSoundCount++;
             return true;
         }
         catch (Exception error)

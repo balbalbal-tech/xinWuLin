@@ -65,6 +65,8 @@ public sealed record MobileTumoDemoState:Versioned
     // Independently negotiated innate action; never part of the thirteen-item K catalog.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileBladeBasicAttackState? BasicAttack{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeBladeBasicAttackState? BladeBasicAttack{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

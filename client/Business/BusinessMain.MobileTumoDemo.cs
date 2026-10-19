@@ -220,25 +220,26 @@ public partial class BusinessMain
         if (previous is not { } old || !SameMobileBladeClick(old,current))
         {
             notice = "已选中" + targetName + (basicAdmitted ?
-                "。再次点击同一目标可提交一次空手普通攻击；技能仍用K选择后按1。" :
+                "。再次点击同一目标可提交一次普通攻击；技能仍用K选择后按1。" :
                 "。先K选择技能，再点击快捷1或按1提交一次技能。");
             return false;
         }
         if (!basicAdmitted)
-        { notice = "本次连接未开放空手普通攻击；目标保持选中，可用K选择技能后按1。"; return false; }
+        { notice = "本次连接未开放普通攻击；目标保持选中，可用K选择技能后按1。"; return false; }
         bool sent = trySubmit();
-        notice = sent ? "已请求一次空手普通攻击，等待服务器确认；不会自动连击。" : MobileRootBasicClickReason(unavailableReason());
+        notice = sent ? "已请求一次普通攻击，等待服务器确认；不会自动连击。" : MobileRootBasicClickReason(unavailableReason());
         return sent;
     }
     internal static string MobileRootBasicClickReason(string? code) => code switch
     {
         "blade_root_basic_attack_requires_empty_slot" => "本次普通攻击需要空手。按 I/F4 打开装备，点击已装备的武器卸下；等待同步后再点目标。",
+        "blade_root_blade_basic_attack_requires_real1001" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上戒刀或卸下武器；等待同步后再点目标。",
         "busy" => "仍有施法、补气或状态请求待确认；本次点击不会排队，请完成后再点目标。",
         "moving" => "请先停稳并等待位置同步，再次点击目标；不会自动停步或追击。",
         "target_unavailable" => "目标已失效或死亡，请重新选择当前目标。",
         "mobile_tumo_position_or_range" => "当前位置或目标距离未符合普通攻击要求，请手动靠近、停稳并等待位置同步后再点目标。",
         "blade_root_basic_attack_cooldown" => "普通攻击尚未恢复，请稍后再次点击；不会自动连击。",
-        "blade_root_basic_attack_unavailable" => "本次连接尚未确认空手普通攻击，请等待同步；目标保持选中。",
+        "blade_root_basic_attack_unavailable" => "本次连接尚未确认普通攻击，请等待同步；目标保持选中。",
         "blade_root_basic_attack_waiting_for_state" => "普通攻击或时钟状态正在同步，请等待后再次点击。",
         _ => "普通攻击尚不可用，请确认角色、装备和服务器状态后再次点击。"
     };
