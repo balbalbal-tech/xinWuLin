@@ -91,6 +91,10 @@ public sealed partial class BusinessServer
         {
             _mobileLastFailure=reason;
             peer.EnterRecoveryMode(); // revoke not-yet-started actor writes on this refused connection
+            // Cancel while the exact captured scope/lease still exists. Local
+            // writer revocation is preserved; durable failure remains recovery.
+            CommitMobilePracticeDeparture(peer);
+            CommitMobileBladeRootDeparture(peer);
             if(peer.MobileWorld is { } scope)
             {
                 scope.Ready=false;scope.SpeedReady=false;
