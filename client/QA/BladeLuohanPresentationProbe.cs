@@ -14,6 +14,7 @@ using Jianxia2.Client.SkillVisual.Daxumi;
 using Jianxia2.Client.SkillVisual.Fuhu;
 using Jianxia2.Client.SkillVisual.Unarmed;
 using Jianxia2.Client.SkillVisual.BladeBasic;
+using Jianxia2.Client.SkillVisual.StaffBasic;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 namespace Jianxia2.Client.QA;
 
@@ -29,6 +30,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_STAFF_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(staff:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GLOVE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(glove:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_BLADE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe();return;}
@@ -220,22 +222,24 @@ public partial class BladeLuohanPresentationProbe : Node3D
         }
         catch(Exception error){GD.PushError("FAIL BLADE_LUOHAN "+error);GetTree().Quit(1);}
     }
-    private async Task BasicAttackProbe(bool blade=false,bool glove=false)
+    private async Task BasicAttackProbe(bool blade=false,bool glove=false,bool staff=false)
     {
         ActorView Make(uint uid,string model){var a=new ActorView();AddChild(a);a.Initialize(uid,"",model,Colors.White,true);a.SetProcess(false);a.ConfigureDirectSourceLocomotion();a.UpdateState(Vector3.Zero,false,false,true);a._Process(.01);return a;}
         var caster=Make(42,TrainingAssets.Model);var target=Make(28732,HumanoidImpactTargets.Model);
         Check(caster.SourceMeshCount==4&&caster.EquippedAppearanceAttachmentCount==0&&target.SourceMeshCount>0,"basic_true_unarmed1011_and_original1183_body_models");
         if(glove){caster.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.FlyingFishHand);caster._Process(.01);Check(caster.EquippedAppearanceIdentity==CombatTestEquipmentAppearance.FlyingFishHand.Identity&&caster.SourceMeshCount==4&&caster.EquippedAppearanceAttachmentCount==0,"GS2_real1005_hand0_identity_is_not_unarmed_or_fake_mesh");}
+        if(staff){caster.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.Staff);caster._Process(.01);Check(caster.EquippedAppearanceIdentity==CombatTestEquipmentAppearance.Staff.Identity&&caster.EquippedAppearanceAttachmentCount==1&&caster.SourceMeshCount>4,"staff_basic_real1010_original_weapon_mesh_attached");}
         if(blade){caster.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.Blade);caster._Process(.01);Check(caster.EquippedAppearanceAttachmentCount==1&&caster.SourceMeshCount>4,"blade_basic_real1001_original_weapon_mesh_attached");}
-        var adapted=blade?BladeBasicPresentationProfile.Load():ZhanmoSourceData.FromUnarmed(UnarmedSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),UnarmedSourceData.Root+"unarmed-m1.json",default,1500000)));
-        double extent=blade?BladeBasicPresentationProfile.KeyExtent:UnarmedSourceData.KeyExtent;
-        string clip=blade?BladeBasicPresentationProfile.ClipName:UnarmedSourceData.ClipName;
+        var adapted=staff?StaffBasicPresentationProfile.Load():blade?BladeBasicPresentationProfile.Load():ZhanmoSourceData.FromUnarmed(UnarmedSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),UnarmedSourceData.Root+"unarmed-m1.json",default,1500000)));
+        double extent=staff?StaffBasicPresentationProfile.KeyExtent:blade?BladeBasicPresentationProfile.KeyExtent:UnarmedSourceData.KeyExtent;
+        string clip=staff?StaffBasicPresentationProfile.ClipName:blade?BladeBasicPresentationProfile.ClipName:UnarmedSourceData.ClipName;
         string channelSound=blade?BladeBasicPresentationProfile.ChannelSoundPath:UnarmedSourceData.ChannelSoundPath;
-        int channel=blade?500:667,cast=blade?500:400;
-        Check(adapted.Tracks.Count==123&&adapted.Tracks.Select(t=>t.Path).Distinct().Count()==41&&adapted.PlaybackDurationSeconds==extent&&adapted.SourceKeyExtent==extent,"basic_full123_curves_preserve_exact_source_key_extent");
+        int channel=(staff||blade)?500:667,cast=staff?433:blade?500:400;
+        Check(adapted.Tracks.Count==123&&adapted.Tracks.Select(t=>t.Path).Distinct().Count()==41&&adapted.PlaybackDurationSeconds==(staff?1:extent)&&adapted.SourceKeyExtent==extent,"basic_full123_curves_preserve_exact_source_key_extent");
         var definition=blade?
             new MobileBladeActionDefinition{DefinitionId=MobileBladeBladeBasicAttackContract.DefinitionId,ConfigurationDigest=new string('b',64),SourceSkillId=3,DisplaySkillId=11017,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=500,CastMilliseconds=500,NormalStopMilliseconds=1000,Requirement=MobileBladeBladeBasicAttackContract.Requirement,Cooldown=MobileBladeBladeBasicAttackContract.Cooldown}:
             new MobileBladeActionDefinition{DefinitionId=MobileBladeBasicAttackContract.DefinitionId,ConfigurationDigest=new string('d',64),SourceSkillId=1,DisplaySkillId=11001,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=667,CastMilliseconds=400,NormalStopMilliseconds=1067,Requirement=MobileBladeBasicAttackContract.Requirement,Cooldown=MobileBladeBasicAttackContract.Cooldown};
+        if(staff) definition=definition with{DefinitionId=MobileBladeStaffBasicAttackContract.DefinitionId,SourceSkillId=6,DisplaySkillId=11277,ChannelMilliseconds=500,CastMilliseconds=433,NormalStopMilliseconds=1000,Requirement=MobileBladeStaffBasicAttackContract.Requirement,Cooldown=MobileBladeStaffBasicAttackContract.Cooldown};
         if(glove) definition=definition with{DefinitionId=MobileBladeGloveBasicAttackContract.DefinitionId,SourceSkillId=2,Requirement=MobileBladeGloveBasicAttackContract.Requirement,Cooldown=MobileBladeGloveBasicAttackContract.Cooldown};
         var visual=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(visual);
         TumoDemoVisualIdentity Root(long owner,bool observer=false)
@@ -255,11 +259,15 @@ public partial class BladeLuohanPresentationProbe : Node3D
         using(var expected=AudioStreamOggVorbis.LoadFromBuffer(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),UnarmedSourceData.HurtSoundPath,default,20000)))
             Check(expected is not null&&Nodes(visual).OfType<AudioStreamPlayer>().Any(p=>Live(p)&&Math.Abs(p.Stream.GetLength()-expected.GetLength())<1e-8),"basic_actual_positive_sound_uses_exact_original_yjpfqB_bytes");
         Check(!visual.ObserveConfirmedDamage(1,first,3,2,5,target,()=>true)&&!visual.ObserveConfirmedDamage(1,first,3,2,5,target,()=>true,2),"basic_duplicate_or_ordinal2_never_replays_audio");
+        if(staff) Check(visual.Observe(1,first,3,194,channel)&&visual.ChannelSoundCount==0,"staff_original_empty194_stays_silent");
+        else
+        {
         Check(visual.Observe(1,first,3,194,channel)&&visual.ChannelSoundCount==1,"basic_actual194_plays_original_channel");
         using(var expected=AudioStreamOggVorbis.LoadFromBuffer(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),channelSound,default,20000)))
             Check(expected is not null&&Nodes(visual).OfType<AudioStreamPlayer>().Any(p=>Live(p)&&Math.Abs(p.Stream.GetLength()-expected.GetLength())<1e-8),"basic_actual_channel_sound_uses_exact_original_channel_bytes");
+        }
         visual.Advance(channel/1000d);Check(visual.Observe(1,first,4,195,cast)&&visual.ActionCount==1&&visual.DamageSoundCount==1,"basic195_does_not_replay_action_or_infer_collision");
-        double beforeTail=blade?.9:1;visual.Advance(beforeTail-channel/1000d);Check(!sampler.Finished&&Math.Abs(sampler.Age-beforeTail)<1e-9,"basic_sampler_lease_is_current_before_exact_endpoint");
+        double beforeTail=(staff||blade)?.9:1;visual.Advance(beforeTail-channel/1000d);Check(!sampler.Finished&&Math.Abs(sampler.Age-beforeTail)<1e-9,"basic_sampler_lease_is_current_before_exact_endpoint");
         await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
         // Read the exact endpoint while the original lease still owns these bones.
         // ReadBoundPose intentionally rejects a completed/released sampler.
@@ -270,7 +278,16 @@ public partial class BladeLuohanPresentationProbe : Node3D
             "Rotation"=>Math.Abs(p.Rotation.Dot(t.Rotation(extent)))>.99999f,_=>false});});
         Check(finalPose,"basic_exact_all123_last_key_poses_reach_actual_bones");
         visual.Advance(extent-beforeTail);
-        Check(sampler.Completed&&sampler.Finished&&Math.Abs(sampler.Age-extent)<1e-8,"basic_full_extent_naturally_releases_sampler");
+        if(staff)
+        {
+            visual.Advance(.98-extent);
+            Check(!sampler.Finished&&Math.Abs(sampler.Age-.98)<1e-8&&adapted.Tracks.All(t=>{var p=sampler.ReadBoundPose(t.Path);return p is not null&&(t.Kind switch{
+                "Position"=>p.Position.DistanceTo(ZhanmoSourceData.Reflect(t.Vector(extent)))<1e-5f,
+                "Scale"=>p.Scale.DistanceTo(t.Vector(extent))<1e-5f,
+                "Rotation"=>Math.Abs(p.Rotation.Dot(t.Rotation(extent)))>.99999f,_=>false});}),"staff_original_postInfinity2_keeps_last_pose_after_key_extent_until_serialized1s");
+            visual.Advance(.02);
+        }
+        Check(sampler.Completed&&sampler.Finished&&Math.Abs(sampler.Age-(staff?1:extent))<1e-8,"basic_full_playback_envelope_naturally_releases_sampler");
         Check(visual.Active&&visual.DamageSoundCount==1,"basic_source_completion_never_synthesizes197_or176");
         Check(visual.Observe(1,first,5,197)&&!visual.Active,"basic_matching_normal197_retires_only_held_source_root");
         var none=Root(2);visual.Observe(2,none,1,193);visual.Observe(2,none,2,194,channel);visual.Observe(2,none,3,195,cast);int before=visual.DamageSoundCount;
@@ -283,7 +300,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
         Check(!visual.ObserveConfirmedDamage(5,retired,2,2,5,target,()=>current),"basic_retired83_newcreation_closure_has_no_feedback");
         visual.Retire();Check(!visual.Active&&visual.PlayingSoundCount==0,"basic_scope_retirement_clears_action_channel_and_damage_tails");
         visual.QueueFree();caster.QueueFree();target.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
-        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} {(glove?"glove-basic-only":blade?"blade-basic-only":"basic-only")}");GetTree().Quit(0);
+        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} {(staff?"staff-basic-only":glove?"glove-basic-only":blade?"blade-basic-only":"basic-only")}");GetTree().Quit(0);
     }
     private async Task EnemyLifeProbe()
     {

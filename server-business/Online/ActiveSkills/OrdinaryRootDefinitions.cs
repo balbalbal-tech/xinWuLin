@@ -8,7 +8,9 @@ internal static class OrdinaryRootDefinitions
     internal static MobileBladeActionDefinition ForBlade(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?BladeEndurance:BladeNormal;
     internal static readonly MobileBladeActionDefinition GloveNormal=CreateGlove(false),GloveEndurance=CreateGlove(true);
     internal static MobileBladeActionDefinition ForGlove(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?GloveEndurance:GloveNormal;
-    internal static MobileBladeActionDefinition? Find(string id,string digest)=>new[]{Normal,Endurance,BladeNormal,BladeEndurance,GloveNormal,GloveEndurance}.SingleOrDefault(d=>d.DefinitionId==id&&d.ConfigurationDigest==digest);
+    internal static readonly MobileBladeActionDefinition StaffNormal=CreateStaff(false),StaffEndurance=CreateStaff(true);
+    internal static MobileBladeActionDefinition ForStaff(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?StaffEndurance:StaffNormal;
+    internal static MobileBladeActionDefinition? Find(string id,string digest)=>new[]{Normal,Endurance,BladeNormal,BladeEndurance,GloveNormal,GloveEndurance,StaffNormal,StaffEndurance}.SingleOrDefault(d=>d.DefinitionId==id&&d.ConfigurationDigest==digest);
     private static MobileBladeActionDefinition Create(bool endurance)
     {
         string recipe=MobileBladeBasicAttackContract.CanonicalRules+"|source="+MobileBasicAttackPolicy.SourceSha256+"|"+
@@ -37,5 +39,15 @@ internal static class OrdinaryRootDefinitions
         return new(){DefinitionId=MobileBladeGloveBasicAttackContract.DefinitionId,ConfigurationDigest=Adventure.AdventureInitialPolicy.Digest(recipe),
             SourceSkillId=2,DisplaySkillId=11001,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=667,CastMilliseconds=400,
             NormalStopMilliseconds=1067,Requirement=MobileBladeGloveBasicAttackContract.Requirement,Cooldown=MobileBladeGloveBasicAttackContract.Cooldown};
+    }
+    private static MobileBladeActionDefinition CreateStaff(bool endurance)
+    {
+        string recipe=MobileBladeStaffBasicAttackContract.CanonicalRules+"|lua="+OrdinaryStaffRootCombatArithmetic.SourceLuaSha256+
+            "|skills="+OrdinaryStaffRootCombatArithmetic.SourceSkillsSha256+"|missiles="+OrdinaryStaffRootCombatArithmetic.SourceMissilesSha256+"|"+
+            OrdinaryStaffRootCombatArithmetic.CanonicalRules+"|"+StaffBasicAttackMissileSource.ClockAdapter+"|health="+
+            (endurance?"NEW-single28732-test144x10-v1:1440":"known-root-target144");
+        return new(){DefinitionId=MobileBladeStaffBasicAttackContract.DefinitionId,ConfigurationDigest=Adventure.AdventureInitialPolicy.Digest(recipe),
+            SourceSkillId=6,DisplaySkillId=11277,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=500,CastMilliseconds=433,
+            NormalStopMilliseconds=1000,Requirement=MobileBladeStaffBasicAttackContract.Requirement,Cooldown=MobileBladeStaffBasicAttackContract.Cooldown};
     }
 }

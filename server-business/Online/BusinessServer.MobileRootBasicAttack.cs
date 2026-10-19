@@ -9,16 +9,18 @@ public sealed partial class BusinessServer
     private bool RootOrdinaryEquipment(MobileSelection scope,MobileBladeActionDefinition definition)=>
         MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?RootBasicEmpty(scope):
         MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character):
-        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
+        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)?OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,scope.Character):
+        MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryStaffRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
     private static bool RootOrdinaryCapability(Peer peer,MobileBladeActionDefinition definition)=>
         MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootBasicAttackAccepted:
         MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootBladeBasicAttackAccepted:
-        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)&&peer.BladeRootGloveBasicAttackAccepted;
+        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootGloveBasicAttackAccepted:
+        MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(definition)&&peer.BladeRootStaffBasicAttackAccepted;
     private bool RootBasicReady(Peer peer,MobileSelection scope,long now,MobileBladeActionDefinition definition)=>RootOrdinaryCapability(peer,definition)&&
         AllBusinessSaved&&scope.SpeedReady&&scope.Map.MobileMapId==8&&TumoIdle(scope)&&RootOrdinaryEquipment(scope,definition)&&
         _store.State.MobileTumoCasts![scope.Character] is{} owner&&owner.Casts.Count<MobileTumoDemoPolicy.MaximumCasts&&
         owner.Casts.LastOrDefault()?.Status!="pending"&&now>=MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,scope.Character);
-    // The closed source74/source71 adapters freezes the initially selected target's source cell,
+    // Closed source74/source71/source1 adapters freeze the initially selected target's source point,
     // exactly as the sealed ordinary attack adapter. It never searches a target.
     private MobileWenshuOrigin RootBasicTargetPoint(MobileSelection scope,MobileOrdinaryMapEntry entry)
     {
@@ -55,7 +57,9 @@ public sealed partial class BusinessServer
                 // Receive/leave/death barriers run before this accepted source visit.
                 if(peer.IsClosing||!RootOrdinaryEquipment(scope,cast.Definition)||!TumoIdle(scope)||cast.MovementSerial!=TumoSessionFor(peer).MovementSerial)continue;
                 long frame=_mobileCore!.Frame;
-                var action=MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
+                var action=MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
+                    StaffBasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame):
+                    MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
                     BladeBasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame):
                     BasicAttackMissileSource.InspectTick(missile.DispatchFrame,frame,missile.ActivatedFrame,root.RootImpact?.OrdinaryCollision?.CoreFrame);
                 if(action==BasicAttackMissileSource.TickAction.Wait)continue;
@@ -65,7 +69,12 @@ public sealed partial class BusinessServer
                 {CommitTumo(peer,next=>MobileTumoDemoPolicy.StageOrdinaryRetire(next,scope.Character,root.Sequence,Now,frame));PublishMobileTumoState(peer);continue;}
                 if(!TumoHeldTargetCurrent(scope,cast,false))continue;
                 var point=RootBasicTargetPoint(scope,cast.Target);
-                if(point.Region!=missile.Origin.Region||(point.NativeX>>5)!=(missile.Origin.NativeX>>5)||(point.NativeY>>5)!=(missile.Origin.NativeY>>5))continue;
+                if(MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(cast.Definition))
+                {
+                    // Original5x5 cell geometry; NEW candidate domain remains only this held target.
+                    if(!StaffBasicAttackMissileSource.ContainsSelectedCollision(missile.Origin,point))continue;
+                }
+                else if(point.Region!=missile.Origin.Region||(point.NativeX>>5)!=(missile.Origin.NativeX>>5)||(point.NativeY>>5)!=(missile.Origin.NativeY>>5))continue;
                 CommitAndPublishBladeRootImpact(peer,scope,cast,root,1,point,frame);
             }
             catch(Exception error)when(error is InvalidOperationException or InvalidDataException or OverflowException)

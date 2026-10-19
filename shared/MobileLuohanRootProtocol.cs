@@ -16,7 +16,7 @@ public static class MobileLuohanRootContract
         "source35-Type1-X95-PB20|real-source1005-0,0,3|NEW-L1-route0-fivebase10|"+
         "NEW-single-known-target-first-impact-on195|source-stages0,166,300,0|NEW-stop1000-preserves-serialized1s|"+
         "key-tail466.6667ms|NEW-cooldown2000ms|no-fetter177178-or-original-learning-claim";
-    public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Requirement:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Requirement:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Requirement:MobileBladeRootAdmissionShapes.RequirementFor(id);
+    public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>id==MobileBladeStaffBasicAttackContract.DefinitionId?MobileBladeStaffBasicAttackContract.Requirement:id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Requirement:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Requirement:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Requirement:MobileBladeRootAdmissionShapes.RequirementFor(id);
     public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
         MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d)||d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
         (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38 or 39 or 41&&d.ManaCost==0);

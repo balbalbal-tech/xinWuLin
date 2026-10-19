@@ -54,6 +54,8 @@ public sealed partial class MobileBootstrapClient
             var start = ReadControl<MobileBladeObserverStart>(packet);
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
+            if (MobileBladeObserverContract.RequiresStaffBasicAttackCapability(start.Definition) && !_bladeRootStaffBasicAttackAccepted)
+                throw new InvalidDataException("blade_observer_staff_basic_capability");
             if (MobileBladeObserverContract.RequiresGloveBasicAttackCapability(start.Definition) && !_bladeRootGloveBasicAttackAccepted)
                 throw new InvalidDataException("blade_observer_glove_basic_capability");
             if (MobileBladeObserverContract.RequiresBladeBasicAttackCapability(start.Definition) && !_bladeRootBladeBasicAttackAccepted)
@@ -69,7 +71,7 @@ public sealed partial class MobileBootstrapClient
             if (_bladeObserverRoot is { } previous && !CurrentBladeObserverIdentity(previous.Seed)) _bladeObserverRoot = null;
             if (_bladeObserverSeen.Count >= 4096) return;
             _bladeObserverSeen.Add(start.PublicationId); // A rejected/unknown sighting can never become a late replay.
-            if (_bladeObserverRoot is not null || start.Definition != (MobileBladeBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.BasicAttack?.Definition : MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.BladeBasicAttack?.Definition : MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.GloveBasicAttack?.Definition : _tumoState!.Definitions.SingleOrDefault(d => d.DefinitionId == start.Definition!.DefinitionId))) return;
+            if (_bladeObserverRoot is not null || start.Definition != (MobileBladeBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.BasicAttack?.Definition : MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.BladeBasicAttack?.Definition : MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.GloveBasicAttack?.Definition : MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? _tumoState!.StaffBasicAttack?.Definition : _tumoState!.Definitions.SingleOrDefault(d => d.DefinitionId == start.Definition!.DefinitionId))) return;
             var casterGuid = ObjGuid.Create(start.CasterUid, 11); var targetGuid = ObjGuid.Create(start.TargetUid, 10);
             if (RemotePlayerScope!.Registry.FindController(casterGuid) is not { } caster || !RemotePlayerScope.Current(caster) ||
                 caster.Snapshot().Body.Unit.IsDead || RemotePlayerScope.Project(caster).Asset != OrdinaryAssetContract.Male1011 ||

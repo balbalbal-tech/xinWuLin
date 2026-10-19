@@ -308,6 +308,17 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(submitted==5&&attempts==before+1&&previous==key&&notice.Contains("一次普通攻击")&&
                 !notice.Contains("空手")&&Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,
                 "glove_basic_confirmed_outcome_needs_explicit_click_and_preserves_K");
+            // The optional staff capability does not grant blade/glove defaults.
+            // The same adapter receives its exact server/equipment preflight.
+            canSubmit=false;reason=MobileBladeStaffBasicAttackContract.WeaponRequiredError;
+            before=attempts;await Tap();
+            Check(submitted==5&&attempts==before+1&&previous==key&&notice.Contains("I/F4")&&
+                notice.Contains("换上锡杖或卸下武器")&&!notice.Contains("戒刀")&&!notice.Contains("飞鱼手")&&!notice.Contains("requires_real1010"),
+                "staff_basic_specific_denial_keeps_selection_without_granting_other_defaults");
+            canSubmit=true;before=attempts;await Tap();await Frames(5);
+            Check(submitted==6&&attempts==before+1&&previous==key&&notice.Contains("一次普通攻击")&&
+                !notice.Contains("空手")&&Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,
+                "staff_basic_confirmed_outcome_needs_explicit_click_and_preserves_K");
         }
         finally{_basicClickProbeInput=null;gesture.Cancel();business.Free();}
     }

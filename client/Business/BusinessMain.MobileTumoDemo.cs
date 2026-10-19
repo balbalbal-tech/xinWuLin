@@ -235,6 +235,7 @@ public partial class BusinessMain
         "blade_root_basic_attack_requires_empty_slot" => "本次普通攻击需要空手。按 I/F4 打开装备，点击已装备的武器卸下；等待同步后再点目标。",
         "blade_root_blade_basic_attack_requires_real1001" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上戒刀或卸下武器；等待同步后再点目标。",
         "blade_root_glove_basic_attack_requires_real1005" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上飞鱼手或卸下武器；等待同步后再点目标。",
+        "blade_root_staff_basic_attack_requires_real1010" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上锡杖或卸下武器；等待同步后再点目标。",
         "busy" => "仍有施法、补气或状态请求待确认；本次点击不会排队，请完成后再点目标。",
         "moving" => "请先停稳并等待位置同步，再次点击目标；不会自动停步或追击。",
         "target_unavailable" => "目标已失效或死亡，请重新选择当前目标。",

@@ -36,7 +36,7 @@ public static class MobileBladeRootCombatContract
     internal static bool HasImpactOrdinalAndSkip(MobileBladeRootImpactWitness w)
     {
         bool followup=MobileBladeRootAdmissionShapes.HasFollowup(w.DefinitionId);
-        return (MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)||w.DefinitionId==MobileBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId)&&
+        return (MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)||w.DefinitionId==MobileBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeStaffBasicAttackContract.DefinitionId)&&
             (followup?w.Ordinal is 1 or 2:w.Ordinal==1)&&
             (w.FollowupSkipReason is null||followup&&w.Ordinal==1&&
                 w.FollowupSkipReason==FirstImpactLethalSkip&&w.HpAfter==0)&&
