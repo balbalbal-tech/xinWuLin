@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Root,[string]$Overlay="")
+﻿param([Parameter(Mandatory=$true)][string]$Root,[string]$Overlay="")
 function InputFile([string]$relative){if($Overlay){$candidate=Join-Path $Overlay $relative;if(Test-Path -LiteralPath $candidate){return $candidate}};return (Join-Path $Root $relative)}
 $ErrorActionPreference='Stop';$checks=0
 function Check([bool]$ok,[string]$name){if(-not $ok){throw $name};$script:checks++;Write-Output "PASS $name"}
@@ -12,7 +12,7 @@ try {
  $null=New-Item -ItemType Directory (Join-Path $temp 'scripts') -Force
  $null=New-Item -ItemType Directory (Join-Path $temp 'runtime') -Force
  foreach($name in @('MobileFieldCombatPreset.ps1','Windows-BusinessCommon.ps1')){Copy-Item (Join-Path $Root ('scripts/'+$name)) (Join-Path $temp 'scripts')}
- $tail='[pscustomobject]@{Target=$Target;Save=$SaveFolder;Args=@($GrowthArguments);Paths=$Config;Bounded=[bool]$BoundedPortalLifetime;Equipment=[bool]$EquipmentCrossMap;Ordinary=[bool]$OrdinaryCreature;Profile=$Profile;Marker=$MarkerProfile;SourceOnly=@(Get-RepeatedServerOnlyArguments)}'
+ $tail='[pscustomobject]@{Target=$Target;Save=$SaveFolder;Args=@($GrowthArguments);Paths=$Config;Bounded=[bool]$BoundedPortalLifetime;Equipment=[bool]$EquipmentCrossMap;Ordinary=[bool]$OrdinaryCreature;Profile=$Profile;Marker=$MarkerProfile;SourceOnly=@(Get-RepeatedServerOnlyArguments);Skip=[bool]$SkipClientBuild;Locked=[bool]$LockedClientBuild}'
  $h=Join-Path $temp 'scripts/Harness.ps1';($text.Substring(0,$outer.Extent.StartOffset)+($setup -join "`n")+"`n"+$tail)|Set-Content $h -Encoding UTF8
  $configFile=Join-Path $temp 'runtime/business-launcher.local.json'
  Set-Content $configFile '{"Maps":"saved-map.pak","NativeLibrary":"saved-native.dll","Godot":"saved-godot.exe","SaveDirectory":"old-world","MobileCombatPractice":true,"MobileWeaponSupply":true,"BladeActionDemo":false}'
@@ -45,7 +45,17 @@ try {
   Check ($v.Profile -ceq 'new-mobile-two-player-equipment-crossmap-v1' -and $v.Marker -ceq 'new-mobile-blade-root-endurance-25-8-v1') "$target endurance distinct marker"
   Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog18' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target endurance fresh save paths-only"
  }
- foreach($key in @('BladeActionDemo','BladeRootCombat','BladeRootField','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap','SkipClientBuild','MobileMap')) {
+ foreach($mode in @('BladeRootCombat','BladeRootField','BladeRootEndurance')) {
+  $first=@{Target='Client'};$first[$mode]=$true;$normal=& $h @first
+  foreach($reuse in @($true,$false)) {
+   $second=@{Target='Client';SkipClientBuild=$reuse};$second[$mode]=$true;$reused=& $h @second
+   Check ($normal.Locked -and $reused.Locked -and $reused.Skip -eq $reuse -and $normal.Save -ceq $reused.Save -and $normal.Marker -ceq $reused.Marker -and $normal.Profile -ceq $reused.Profile -and ($normal.Args -join '|') -ceq ($reused.Args -join '|') -and ($reused.Args -notcontains '--mobile-two-player-v1')) "$mode client reuse keeps exact profile flags save and existing receipt lock ($reuse)"
+   $serverReuse=@{Target='Server';SkipClientBuild=$reuse};$serverReuse[$mode]=$true
+   $caught=$false;try{$null=& $h @serverReuse}catch{$caught=$_.Exception.Message -like '*only Client may use SkipClientBuild*'}
+   Check $caught "$mode server rejects explicit SkipClientBuild ($reuse)"
+  }
+ }
+ foreach($key in @('BladeActionDemo','BladeRootCombat','BladeRootField','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap','MobileMap')) {
   $params=@{Target='Client';BladeRootEndurance=$true};$params[$key]=if($key -eq 'MobileMap'){25}else{$false}
   $caught=$false;try{$null=& $h @params}catch{$caught=$_.Exception.Message -like '*fixed capabilities*'}
   Check $caught "endurance rejects explicit override $key"
@@ -58,7 +68,7 @@ try {
   $caught=$false;try{$null=& $h @params}catch{$caught=$_.Exception.Message -like '*fixed capabilities*'}
   Check $caught "$other rejects explicit endurance false override"
  }
- foreach($key in @('BladeActionDemo','BladeRootCombat','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap','SkipClientBuild')) {
+ foreach($key in @('BladeActionDemo','BladeRootCombat','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap')) {
   $params=@{Target='Client';BladeRootField=$true};$params[$key]=$false
   $caught=$false;try{$null=& $h @params}catch{$caught=$_.Exception.Message -like '*fixed capabilities*'}
   Check $caught "field rejects explicit override $key"
@@ -68,7 +78,7 @@ try {
   $caught=$false;try{$null=& $h @params}catch{$caught=$_.Exception.Message -like '*fixed capabilities*'}
   Check $caught "field rejects enabled $other"
  }
- foreach($key in @('BladeActionDemo','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap','SkipClientBuild')) {
+ foreach($key in @('BladeActionDemo','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap')) {
   $params=@{Target='Client';BladeRootCombat=$true};$params[$key]=$false
   $caught=$false;try{$null=& $h @params}catch{$caught=$_.Exception.Message -like '*fixed capabilities*'}
   Check $caught "root combat rejects explicit override $key"

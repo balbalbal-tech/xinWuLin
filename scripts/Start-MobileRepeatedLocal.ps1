@@ -3,7 +3,7 @@ if ($PSBoundParameters.ContainsKey('TumoDemo')) { throw '旧TumoDemo v1入口已
 # NEW independent root-only combat. The old menu22 action demo remains isolated.
 if ($BladeRootEndurance) {
     foreach ($key in $PSBoundParameters.Keys) {
-        if ($key -notin @('Target','BladeRootEndurance')) { throw "BladeRootEndurance has fixed capabilities and one client; do not combine it with $key." }
+        if ($key -notin @('Target','BladeRootEndurance') -and -not ($Target -eq 'Client' -and $key -eq 'SkipClientBuild')) { throw "BladeRootEndurance has fixed capabilities; only Client may use SkipClientBuild; do not combine it with $key." }
     }
     $EquipmentCrossMap = $true
     $OrdinaryCreature = $true
@@ -13,7 +13,7 @@ if ($BladeRootEndurance) {
 }
 if ($BladeRootField) {
     foreach ($key in $PSBoundParameters.Keys) {
-        if ($key -notin @('Target','BladeRootField')) { throw "BladeRootField has fixed capabilities and one client; do not combine it with $key." }
+        if ($key -notin @('Target','BladeRootField') -and -not ($Target -eq 'Client' -and $key -eq 'SkipClientBuild')) { throw "BladeRootField has fixed capabilities; only Client may use SkipClientBuild; do not combine it with $key." }
     }
     $EquipmentCrossMap = $true
     $OrdinaryCreature = $true
@@ -23,7 +23,7 @@ if ($BladeRootField) {
 }
 if ($BladeRootCombat) {
     foreach ($key in $PSBoundParameters.Keys) {
-        if ($key -notin @('Target','BladeRootCombat')) { throw "BladeRootCombat has fixed capabilities and one client; do not combine it with $key." }
+        if ($key -notin @('Target','BladeRootCombat') -and -not ($Target -eq 'Client' -and $key -eq 'SkipClientBuild')) { throw "BladeRootCombat has fixed capabilities; only Client may use SkipClientBuild; do not combine it with $key." }
     }
     $EquipmentCrossMap = $true
     $OrdinaryCreature = $true
@@ -477,12 +477,12 @@ function Start-RepeatedServer {
             Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
             Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
         } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
-        if (-not $PairedCombatPreset) {
+        if (-not $PairedCombatPreset -and -not ($BladeRootCombat -or $BladeRootField -or $BladeRootEndurance)) {
             if ($MobileMultiCornerPath) { Write-Host 'Multi-corner movement uses one original47; no automatic endpoint correction or combat.' }
             else { Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.' }
             Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
         }
-        if (-not $PairedCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25) {
+        if (-not $PairedCombatPreset -and $OrdinaryCreature -and $MobileMap -eq 25 -and -not ($BladeRootCombat -or $BladeRootField -or $BladeRootEndurance)) {
             Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
             Write-Host 'NPC health sampling uses its current runtime state; this launcher does not inject combat or health changes.'
         }
@@ -491,11 +491,11 @@ function Start-RepeatedServer {
         if ($MultiCornerCrossMapPreset) {
             Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose19 in both client windows. First client: build/import; second: reuse after the first enters. No observer-only option is needed."
         } elseif ($BladeRootEndurance) {
-            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose25. One client only; menu22/23/24 remain separate."
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose25 in both client windows. First: build/import; second: reuse with a different account/character; menu22/23/24 remain separate."
         } elseif ($BladeRootField) {
-            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose24. One client only; menu23 remains the separate single-target root test."
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose24 in both client windows. First: build/import; second: reuse with a different account/character; menu23 remains the separate single-target root test."
         } elseif ($BladeRootCombat) {
-            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose23. One client only; menu22 remains the separate no-damage demo."
+            Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then open $ClientLauncher and choose23 in both client windows. First: build/import; second: reuse with a different account/character; menu22 remains the separate no-damage demo."
         } elseif ($BladeActionDemo) {
             Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then run scripts/Start-MobileRepeatedLocal.ps1 -Target Client -BladeActionDemo. One client only; Ctrl+C stops the server."
         } elseif ($MobileMultiCornerPath -and $EquipmentCrossMap) {
@@ -577,21 +577,21 @@ try {
     # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
     if ($BladeRootEndurance) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录18使用独立新档：新增伏虎气功11046，须手动装备本档真实锡杖1010，消耗内力8、不扣Gas；HitShape19、195/196与missile4未接。大须弥掌11075，同需飞鱼手1005、消耗Gas2；NEW直选主击，不继承旧韦陀窗口，186/187未接。文殊出云腿11073，与韦陀拳11072同需飞鱼手1005、消耗Gas2；仅一次主击，定身、文殊184/185未接，韦陀182/183未接。罗汉拳11069与迦叶腿11070，先按I卸刀并装备飞鱼手1005，消耗Gas1；NEW初始Gas10且不自动补充。仅一次主击，定身、罗汉177/178及迦叶179/180未接；装回戒刀使用原七项。十三项采用NEW独立冷却，K及快捷显示当前剩余，取消不返还冷却，最终施放由服务器确认。屠魔1038、无怖11027、斩魔11036、燃木11037、封魔11040、无常11041、达摩武经11038；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。NEW创建时一次授予启用大乘如来心法1级，初始生命100/105、内力100/110；K只读实际授予及当前资源，不补满，不提供运行中开关或原学技。' -ForegroundColor Yellow
+        Write-Host '目录18：十三项试验技能。I按所选技能装备本档戒刀、飞鱼手或锡杖；K选择，靠近真实活目标后按1。实际MP/Gas与独立冷却以服务器为准。K可显式补满测试气（NEW），只补Gas10，不补生命/内力或清冷却。原完整子链和特效仍有缺项，详见docs/mobile-skill-coverage/README.md。旧目录档不迁移、不覆盖；22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW 单个耐打目标×10：仅无赖28732，服务器确认NEW基准144×10，最大生命1440；不改变Field29全场血量。' -ForegroundColor Yellow
-        Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose25 or use -BladeRootEndurance; old saves remain unchanged. One client only."
+        Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose25 or use -BladeRootEndurance; old saves remain unchanged. Up to two clients: first build/import successfully, then select reuse for the second; use different accounts/characters."
         Write-Host 'I equips this profile blade, glove or staff as required by the selected skill; use map guidance and the original25-to8 portal. K selects Tumo/Wubu/Zhanmo/Ranmu/Fengmo/Wuchang/Damo or Luohan11069/Jiaye11070/Weituo11072/Wenshu11073/Daxumi11075/Fuhu11046 from confirmed catalog18, click the actual current target, then shortcut1 once. Selection never auto-attacks.'
         Write-Host 'Existing first-root formulas remain; catalog18 adds independent NEW cooldowns; Wuchang retains one Next1910 hit after 11 accepted Core frames, MP6 once; Damo keeps one Next172 hit after 18 accepted Core frames, skipped on first-hit death. MP14 once; no knockback, child168/missile58, vertigo, child173/174 or missile59. Selected definition requires its server-confirmed instance: blade1001 for the original seven, glove1005 for Luohan35 or Jiaye36/Gas1 and Weituo38/Wenshu39/Daxumi41/Gas2, Fuhu46 requires staff1010 and MP8 without Gas debit; not original skill learning. Mana, current HP and target-health policy are server data. Misses remain possible; no other child chains, automatic refill or arbitrary HP settings. Menu22 keeps two demo actions;23/24 retain their own target-health policies.'
     } elseif ($BladeRootField) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录18使用独立新档：新增伏虎气功11046，须手动装备本档真实锡杖1010，消耗内力8、不扣Gas；HitShape19、195/196与missile4未接。大须弥掌11075，同需飞鱼手1005、消耗Gas2；NEW直选主击，不继承旧韦陀窗口，186/187未接。文殊出云腿11073，与韦陀拳11072同需飞鱼手1005、消耗Gas2；仅一次主击，定身、文殊184/185未接，韦陀182/183未接。罗汉拳11069与迦叶腿11070，先按I卸刀并装备飞鱼手1005，消耗Gas1；NEW初始Gas10且不自动补充。仅一次主击，定身、罗汉177/178及迦叶179/180未接；装回戒刀使用原七项。十三项采用NEW独立冷却，K及快捷显示当前剩余，取消不返还冷却，最终施放由服务器确认。屠魔1038、无怖11027、斩魔11036、燃木11037、封魔11040、无常11041、达摩武经11038；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。NEW创建时一次授予启用大乘如来心法1级，初始生命100/105、内力100/110；K只读实际授予及当前资源，不补满，不提供运行中开关或原学技。' -ForegroundColor Yellow
+        Write-Host '目录18：十三项试验技能。I按所选技能装备本档戒刀、飞鱼手或锡杖；K选择，靠近真实活目标后按1。实际MP/Gas与独立冷却以服务器为准。K可显式补满测试气（NEW），只补Gas10，不补生命/内力或清冷却。原完整子链和特效仍有缺项，详见docs/mobile-skill-coverage/README.md。旧目录档不迁移、不覆盖；22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW 野外29人形怪单主根试验：只接受本图服务器已确认的当前活目标，不表示完整AI或29并发压测。' -ForegroundColor Yellow
-        Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose24 or use -BladeRootField; old saves remain unchanged. One client only."
+        Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose24 or use -BladeRootField; old saves remain unchanged. Up to two clients: first build/import successfully, then select reuse for the second; use different accounts/characters."
         Write-Host 'I equips this profile blade, glove or staff as required by the selected skill; use map guidance for the original25-to8 portal. K selects Tumo/Wubu/Zhanmo/Ranmu/Fengmo/Wuchang/Damo or Luohan11069/Jiaye11070/Weituo11072/Wenshu11073/Daxumi11075/Fuhu11046 from confirmed catalog18; click an actual current target, then shortcut1 once. Changing selection never auto-attacks.'
-        Write-Host 'Existing first-root formulas and target HP remain; catalog18 adds independent NEW cooldowns; Wuchang retains one Next1910 hit after 11 accepted Core frames, MP6 once; Damo keeps one Next172 hit after 18 accepted Core frames, skipped on first-hit death. Server MP14 once; no knockback, child168/missile58, vertigo, child173/174 or missile59; selected definition requires real blade1001, glove1005 or staff1010; Luohan35/Jiaye36 spend Gas1 and Weituo38/Wenshu39/Daxumi41 spend Gas2 from NEW initial10 without refill; Fuhu46 requires staff1010 and MP8 without Gas debit. Actual MP/target HP are server data; misses remain possible. No other child chains, automatic refill or endpoint correction. Menu22 and23 remain separate.'
+        Write-Host 'Existing first-root formulas and target HP remain; catalog18 adds independent NEW cooldowns; Wuchang retains one Next1910 hit after 11 accepted Core frames, MP6 once; Damo keeps one Next172 hit after 18 accepted Core frames, skipped on first-hit death. Server MP14 once; no knockback, child168/missile58, vertigo, child173/174 or missile59; selected definition requires real blade1001, glove1005 or staff1010; Luohan35/Jiaye36 spend Gas1 and Weituo38/Wenshu39/Daxumi41 spend Gas2 from NEW initial10 with explicit K Gas-only refill; Fuhu46 requires staff1010 and MP8 without Gas debit. Actual MP/target HP are server data; misses remain possible. No other child chains, automatic refill or endpoint correction. Menu22 and23 remain separate.'
     } elseif ($BladeRootCombat) {
         $Config = Import-MobileFieldCombatPaths $ConfigPath $ResourceConfigPath
-        Write-Host '目录18使用独立新档：新增伏虎气功11046，须手动装备本档真实锡杖1010，消耗内力8、不扣Gas；HitShape19、195/196与missile4未接。大须弥掌11075，同需飞鱼手1005、消耗Gas2；NEW直选主击，不继承旧韦陀窗口，186/187未接。文殊出云腿11073，与韦陀拳11072同需飞鱼手1005、消耗Gas2；仅一次主击，定身、文殊184/185未接，韦陀182/183未接。罗汉拳11069与迦叶腿11070，先按I卸刀并装备飞鱼手1005，消耗Gas1；NEW初始Gas10且不自动补充。仅一次主击，定身、罗汉177/178及迦叶179/180未接；装回戒刀使用原七项。十三项采用NEW独立冷却，K及快捷显示当前剩余，取消不返还冷却，最终施放由服务器确认。屠魔1038、无怖11027、斩魔11036、燃木11037、封魔11040、无常11041、达摩武经11038；实际耗蓝读取服务器。旧目录存档保留，须用对应原版本读取；本次不迁移、不覆盖旧档。菜单22仍为两项无伤害演示。NEW创建时一次授予启用大乘如来心法1级，初始生命100/105、内力100/110；K只读实际授予及当前资源，不补满，不提供运行中开关或原学技。' -ForegroundColor Yellow
+        Write-Host '目录18：十三项试验技能。I按所选技能装备本档戒刀、飞鱼手或锡杖；K选择，靠近真实活目标后按1。实际MP/Gas与独立冷却以服务器为准。K可显式补满测试气（NEW），只补Gas10，不补生命/内力或清冷却。原完整子链和特效仍有缺项，详见docs/mobile-skill-coverage/README.md。旧目录档不迁移、不覆盖；22仍为两项无伤害演示。' -ForegroundColor Yellow
         Write-Host 'NEW BladeRootCombat: single-root experimental combat, not complete original mechanics or balance. Menu22 remains no-damage action demo.' -ForegroundColor Yellow
         Write-Host "Separate fresh save: $SaveFolder. Both endpoints choose23 or use -BladeRootCombat; old JSON/save data is not migrated."
         Write-Host 'Press I and equip this profile''s confirmed blade, glove or staff as required by the skill. K explicitly selects Tumo1038, Wubu11027, Zhanmo11036, Ranmu11037, Fengmo11040, Wuchang11041 or Damo11038 or Luohan11069/Jiaye11070/Weituo11072/Wenshu11073/Daxumi11075/Fuhu11046 from confirmed catalog18; select the actual live thug28732 in map8, then use shortcut1 once. Actual MP and target HP come from server state.'
