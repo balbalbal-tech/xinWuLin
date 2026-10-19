@@ -18,7 +18,8 @@ internal static class MobileBladeRootAdmissionShapes
         new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,4000,0,666,333,1034),
         new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,3000,0,600,433,1034),
         new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,8000,0,600,266,1000,MobileBladeRootCombatContract.WuchangFollowup),
-        new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,6500,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup)
+        new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,6500,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup),
+        new Shape(35,11069,MobileBladeRootCombatContract.LuohanDefinitionId,1,0,2000,0,166,300,1000)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
@@ -39,16 +40,24 @@ internal static class MobileBladeRootAdmissionShapes
     internal static MobileBladeCooldownPolicy? CooldownFor(string? id)
     {
         foreach(var row in Rows)
-            if(row.Id==id)return new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
+            if(row.Id==id)return row.Source==35?new(MobileLuohanRootContract.CooldownPolicyId,1,row.CooldownMs):new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
         return null;
     }
-    internal static string CooldownCanonicalRows=>string.Join("|",Rows.Select(row=>FormattableString.Invariant($"{row.Source}:{row.Display}:{row.Id}:{row.CooldownMs}")));
+    // Exact sealed catalog12 canonical prefix. Appending a row cannot reinterpret old hashes.
+    internal static string CooldownCanonicalRows=>string.Join("|",Rows.Take(7).Select(row=>FormattableString.Invariant($"{row.Source}:{row.Display}:{row.Id}:{row.CooldownMs}")));
 
+    internal static MobileBladeCastRequirement? RequirementFor(string? id)
+    {
+        foreach(var row in Rows)
+            if(row.Id==id)return new(MobileLuohanRootContract.RequirementPolicyId,1,
+                row.Source==35?1005u:1001u,row.Source==35?"gas":"mp",row.Source==35?1:row.Mana);
+        return null;
+    }
     private static bool HasDigestShape(MobileBladeActionDefinition? value)=>
         value is not null&&value.ConfigurationDigest is{Length:64}&&value.ConfigurationDigest.All(char.IsAsciiHexDigit);
     private static bool Matches(Shape row,MobileBladeActionDefinition value)=>
         value.SourceSkillId==row.Source&&value.DisplaySkillId==row.Display&&value.DefinitionId==row.Id&&
         value.Level==row.Level&&value.ManaCost==row.Mana&&value.ChantMilliseconds==row.Chant&&
         value.ChannelMilliseconds==row.Channel&&value.CastMilliseconds==row.Cast&&value.NormalStopMilliseconds==row.NormalStop&&
-        value.Followup==row.Followup&&value.Cooldown==new MobileBladeCooldownPolicy(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
+        value.Followup==row.Followup&&value.Cooldown==CooldownFor(row.Id)&&value.Requirement==RequirementFor(row.Id);
 }

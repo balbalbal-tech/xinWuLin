@@ -51,7 +51,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
-        if (_caster is not null && !ReferenceEquals(_caster, caster)) ClearSounds();
+        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); }
         ClearDamageSound();
         _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _lastDamageReceipt = 0; _damageOrdinal = 0;
         UnbindCaster(); StopAnimation();
@@ -71,6 +71,10 @@ internal partial class TumoDemoReceiptPresentation : Node
             switch (action)
             {
                 case TumoDemoVisualAction.Chant:
+                    if (definition.DisplaySkillId == 11069)
+                    {
+                        StartLuohanChant(owner, receipt); ActionCount++; break;
+                    }
                     if (!_sources.TryGetValue(definition.DisplaySkillId, out var source))
                     {
                         source = definition.DisplaySkillId switch
@@ -91,7 +95,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     break;
                 case TumoDemoVisualAction.ChannelSound:
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
-                    if (definition.DisplaySkillId != 11037)
+                    if (definition.DisplaySkillId is not (11037 or 11069))
                     {
                         PlaySound(definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
@@ -121,7 +125,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!CurrentCaster || !_sequence.Active || _castReceipt == 0 || receipt <= _castReceipt || receipt <= _lastDamageReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
-            held.Definition?.DisplaySkillId is not (11041 or 11038) || !Equals(held.Definition, current.Definition) ||
+            held.Definition?.DisplaySkillId is not (11041 or 11038 or 11069) || !Equals(held.Definition, current.Definition) ||
             impactOrdinal != _damageOrdinal + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(held.Definition, impactOrdinal) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
@@ -131,6 +135,8 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (attackResult != 2 || damage == 0) return false;
         try
         {
+            if (held.Definition!.DisplaySkillId == 11069)
+                return PlayLuohanImpact(owner, receipt, target, targetCurrent);
             if (_damageTarget is null || !ReferenceEquals(_damageTarget, target))
             {
                 ClearDamageSound(); _damageTarget = target;
@@ -166,6 +172,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }
         if (!double.IsFinite(delta) || delta < 0 || delta > 60) return;
+        AdvanceLuohan(delta);
         if (_animation is { Finished: false } sampler)
         {
             if (!Valid(sampler) || !_caster!.OwnsZhanmoAnimation(sampler, _lease)) { StopAnimation(); return; }
@@ -218,7 +225,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     internal void Retire() => Clear();
     private void StopAnimation()
     {
-        StopReady();
+        RetireLuohanChant(); StopReady();
         var animation = _animation; _animation = null;
         if (animation is not null && GodotObject.IsInstanceValid(animation)) animation.Stop();
         _lease = 0;
@@ -237,7 +244,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private void Clear()
     {
         _sequence.Retire(_sequence.Owner); _damageIdentity = null; _castReceipt = 0;
-        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds();
+        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan();
         _caster = null; _casterParent = null;
     }
     public override void _ExitTree() => Clear();

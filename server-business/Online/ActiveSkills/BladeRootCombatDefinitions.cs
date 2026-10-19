@@ -35,17 +35,42 @@ internal static class BladeRootCombatDefinitions
     private static readonly MobileBladeActionDefinition Catalog11Damo=WithDachengPassive(Catalog9Damo);
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog10All{get;}=Array.AsReadOnly(new[]{Catalog11Tumo,Catalog11Wubu,Catalog11Zhanmo,Catalog11Ranmu,Catalog11Fengmo,Catalog10Wuchang,Catalog11Damo});
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog11All{get;}=Array.AsReadOnly(new[]{Catalog11Tumo,Catalog11Wubu,Catalog11Zhanmo,Catalog11Ranmu,Catalog11Fengmo,Catalog11Wuchang,Catalog11Damo});
-    internal static readonly MobileBladeActionDefinition Tumo=WithCooldown(Catalog11Tumo);
-    internal static readonly MobileBladeActionDefinition Wubu=WithCooldown(Catalog11Wubu);
-    internal static readonly MobileBladeActionDefinition Zhanmo=WithCooldown(Catalog11Zhanmo);
-    internal static readonly MobileBladeActionDefinition Ranmu=WithCooldown(Catalog11Ranmu);
-    internal static readonly MobileBladeActionDefinition Fengmo=WithCooldown(Catalog11Fengmo);
-    internal static readonly MobileBladeActionDefinition Wuchang=WithCooldown(Catalog11Wuchang);
-    internal static readonly MobileBladeActionDefinition Damo=WithCooldown(Catalog11Damo);
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
-    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
-    internal static MobileBladeActionDefinition? Find(string id)=>id switch
-    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,MobileBladeRootCombatContract.WuchangDefinitionId=>Wuchang,MobileBladeRootCombatContract.DamoDefinitionId=>Damo,_=>null};
+    private static readonly MobileBladeActionDefinition Catalog12Tumo=WithCooldown(Catalog11Tumo);
+    private static readonly MobileBladeActionDefinition Catalog12Wubu=WithCooldown(Catalog11Wubu);
+    private static readonly MobileBladeActionDefinition Catalog12Zhanmo=WithCooldown(Catalog11Zhanmo);
+    private static readonly MobileBladeActionDefinition Catalog12Ranmu=WithCooldown(Catalog11Ranmu);
+    private static readonly MobileBladeActionDefinition Catalog12Fengmo=WithCooldown(Catalog11Fengmo);
+    private static readonly MobileBladeActionDefinition Catalog12Wuchang=WithCooldown(Catalog11Wuchang);
+    private static readonly MobileBladeActionDefinition Catalog12Damo=WithCooldown(Catalog11Damo);
+    // Exact sealed catalog12 records remain available only for legacy recognition.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog12All{get;}=Array.AsReadOnly(new[]{Catalog12Tumo,Catalog12Wubu,Catalog12Zhanmo,Catalog12Ranmu,Catalog12Fengmo,Catalog12Wuchang,Catalog12Damo});
+    internal static readonly MobileBladeActionDefinition Tumo=WithRequirement(Catalog12Tumo);
+    internal static readonly MobileBladeActionDefinition Wubu=WithRequirement(Catalog12Wubu);
+    internal static readonly MobileBladeActionDefinition Zhanmo=WithRequirement(Catalog12Zhanmo);
+    internal static readonly MobileBladeActionDefinition Ranmu=WithRequirement(Catalog12Ranmu);
+    internal static readonly MobileBladeActionDefinition Fengmo=WithRequirement(Catalog12Fengmo);
+    internal static readonly MobileBladeActionDefinition Wuchang=WithRequirement(Catalog12Wuchang);
+    internal static readonly MobileBladeActionDefinition Damo=WithRequirement(Catalog12Damo);
+    internal static readonly MobileBladeActionDefinition Luohan=WithRequirement(WithCooldown(WithDachengPassive(CreateLuohan())));
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan});
+    internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
+    {
+        var requirement=MobileLuohanRootContract.RequirementForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_requirement_definition");
+        string recipe=FormattableString.Invariant($"blade-root-requirement-config-v1|base-definition={original.ConfigurationDigest}|policy={requirement.PolicyId}|version={requirement.Version}|weapon={requirement.WeaponType}|cost={requirement.CostKind}|amount={requirement.Amount}|rules={MobileLuohanRootContract.CanonicalRules}");
+        return original with{Requirement=requirement,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+    }
+    internal static MobileBladeActionDefinition CreateLuohan()
+    {
+        // Original display defaults0/166/300/0 are source presentation data.
+        // Primary damage on195 and normalStop1000 are the NEW single-root
+        // schedule; the0.4666667 key tail is not extended to the stop threshold.
+        string recipe=FormattableString.Invariant($"blade-root-luohan-config-v1|{MobileBladeRootCombatContract.LuohanDefinitionId}|gs=35|mobile=11069|level=1|mp=0|gas=1|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=466.6667|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.SourceSha256}|rules={LuohanRootCombatArithmetic.CanonicalRules}|no-fetter177178");
+        return new(){SourceSkillId=35,DisplaySkillId=11069,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.LuohanDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
+            ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};
+    }
     internal static MobileBladeActionDefinition WithCooldown(MobileBladeActionDefinition original)
     {
         var policy=MobileBladeCooldownContract.ForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_cooldown_definition");
@@ -139,6 +164,7 @@ internal static class BladeRootCombatDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
+        LuohanRootCombatArithmetic.ValidateSource();
         _=DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"dacheng","30.lua"))));

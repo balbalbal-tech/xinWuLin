@@ -657,8 +657,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     if (obj.Body is HeroCreateBody heroBody)
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractMedicineInventory(obj.Guid,heroBody) : null;
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted);
-                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted);
+                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted);
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes, _renamedObjects);
@@ -1214,7 +1214,7 @@ internal sealed class MobilePhaseDeadline
 // NEW finite equipment-preview state. Original packets retain their complete item serialization.
 public sealed record MobileEquipmentItem(int Storage,uint Slot,uint SerialNumber,uint Guid,uint TypeId,uint Owner,uint Creator)
 {
-    public string Name => TypeId switch {1001=>"戒刀",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??MobileFemaleEquipmentCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
+    public string Name => TypeId switch {1001=>"戒刀",1005=>"飞鱼手",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??MobileFemaleEquipmentCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
     // Finite admitted inventory:7595 is the sole armor; all other declared types are weapons.
     public bool IsWeapon => TypeId!=7595;
     public uint EquipmentSlot => IsWeapon?10u:2u;
@@ -1238,9 +1238,10 @@ public sealed partial class MobileEquipmentState
     // may lag102; use this inventory view. Retired is unknown, never barehanded.
     public bool? HasEquippedWeapon=>Active?items.Any(x=>x.Storage==0&&x.IsWeapon):null;
     private readonly bool reserveMedicineSlot,reserveHpMedicineSlot,allowIronSpear,allowWeaponSupply;
-    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false)
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false)
     {
-        this.tumoDemo=tumoDemo;
+        this.tumoDemo=tumoDemo;this.luohanRoot=luohanRoot;
+        if(luohanRoot&&!tumoDemo)throw new InvalidDataException("luohan_equipment_requires_root_domain");
         if(tumoDemo&&(femaleEquipment||reserveMedicineSlot||reserveHpMedicineSlot||allowIronSpear||allowWeaponSupply))throw new InvalidDataException("tumo_equipment_mixed_domain");
         this.femaleEquipment=femaleEquipment;
         if(femaleEquipment&&(reserveMedicineSlot||reserveHpMedicineSlot||allowIronSpear||allowWeaponSupply))throw new InvalidDataException("female_equipment_mixed_domain");
@@ -1248,7 +1249,7 @@ public sealed partial class MobileEquipmentState
         Hero=hero;this.allowWeaponSupply=allowWeaponSupply;this.allowIronSpear=allowIronSpear;this.reserveMedicineSlot=reserveMedicineSlot||allowIronSpear;this.reserveHpMedicineSlot=reserveHpMedicineSlot||allowIronSpear;
         if(body.Hero.Inventory.BagCapacity!=64)throw new InvalidDataException("equipment_bag_capacity");
         var next=(inventoryBag??body.Hero.Inventory.Bag).Select(x=>Read(1,x)).Concat(body.Hero.Inventory.Equipment.Select(x=>Read(0,x))).ToList();
-        Validate(next);if(tumoDemo&&next.Count!=1)throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
+        Validate(next);if(tumoDemo&&next.Count!=(luohanRoot?2:1))throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
         CheckVisible(body.Player.VisibleEquipment);
     }
     private MobileEquipmentItem Read(int storage,ItemInSlot v)

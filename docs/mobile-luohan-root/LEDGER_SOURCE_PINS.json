@@ -1,0 +1,276 @@
+{
+  "baseAccepted": 139,
+  "originalSkill": {
+    "file": {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "bytes": 470245
+    },
+    "gitBlobOid": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "line": 35,
+    "fields": {
+      "ID": "35",
+      "Name": "罗汉拳",
+      "MaxLevel": "7",
+      "Faction": "1",
+      "Route": "4",
+      "Series": "7",
+      "ExtraSeries": "",
+      "Type": "1",
+      "Style1": "4",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "MoveType": "",
+      "CastInCity": "0",
+      "CastInLeftKey": "1",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "FormerSkillID": "",
+      "FollowingSkillID": "",
+      "FollowingSkillBurstMode": "",
+      "FollowingSkillTargetType": "",
+      "NextSkillID": "177",
+      "NextSkillWaitTime": "9",
+      "MissleID": "45",
+      "MissleWaitTime": "4",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "PoisonFlag": "",
+      "PoisonSeries": "",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "MissleRelativePosType": "",
+      "MissleGenerateData": "5",
+      "MissleClientOnly": "",
+      "MissleStopWhenMove": "",
+      "ValidObject": "456",
+      "UseRange": "144",
+      "EffectRadius": "1",
+      "BurstTime": "27",
+      "BurstSpeed": "150",
+      "AnkyloseTime": "",
+      "AnkyloseSpeed": "",
+      "MissleNum": "",
+      "LvlSetScript": "\\script\\skill\\少林武僧\\罗汉拳.lua",
+      "LevelUpScript": "",
+      "DefaultAttrib1": "cost_gas_point",
+      "DefaultValue1": "1",
+      "DefaultAttrib2": "skill_cast_effect_time",
+      "DefaultValue2": "3",
+      "DefaultAttrib3": "skill_interrupt_rate",
+      "DefaultValue3": "-55",
+      "DefaultAttrib4": "",
+      "DefaultValue4": "",
+      "PersistTimeEnhanceCoefficient": "",
+      "PersistTimeUpperLimitSec": "",
+      "SpecialStateLimit": "",
+      "": ""
+    }
+  },
+  "originalWeapon": {
+    "file": {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "bytes": 671894
+    },
+    "gitBlobOid": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+    "line": 27,
+    "fields": {
+      "武器名字": "飞鱼手",
+      "大类型": "0",
+      "副类型": "0",
+      "详细类别": "3",
+      "重量": "35",
+      "": "",
+      "五行": "0",
+      "耐久": "70",
+      "拿在手上的类型": "0",
+      "外功伤害": "20;40",
+      "内功伤害": "17;33",
+      "锋利度": "1",
+      "挥舞速度": "90",
+      "套装编号": "",
+      "要求等级": "1",
+      "要求性别": "",
+      "要求体型": "",
+      "要求门派": "",
+      "在界面上显示的小图": "\\image\\item\\weapon\\wea_han_003a1.spr",
+      "在界面上显示的大图": "\\image\\item\\weapon\\wea_han_003a0.spr",
+      "说明文字": "将上好的钢铁制成鳞片，再将鳞片密密缝制在整个护手内衬上，自手至肘防护的滴水不漏",
+      "装备在身上的时候,使用的显示类型名字": "空手",
+      "丢落在地面的时候,使用哪一个物件资源": "护手",
+      "脚本文件": "",
+      "等级": "2",
+      "是否能交易(0能1不能)": "0",
+      "是否能丢弃(0能1不能)": "0",
+      "流派需求": "",
+      "是否可维修（0是/1否）": "0",
+      "价值量": "999"
+    }
+  },
+  "original35LuaRecordedIdentity": {
+    "path": "script/skill/少林武僧/罗汉拳.lua",
+    "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+    "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+    "bytes": 1319,
+    "recovery": "reverse-utf8-to-gbk",
+    "text_decoding": "gb18030-strict",
+    "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E7%BD%97%E6%B1%89%E6%8B%B3.lua"
+  },
+  "sourceManifest": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/tests/ActiveSkillHost/SourceEvidence/source-manifest.json",
+    "sha256": "84b86cf3928a8b46a8948c7e8dd1e14230cafd03b4e136c30482ca91746d1d65",
+    "bytes": 4856
+  },
+  "levelVector": {
+    "file": {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/tests/ActiveSkillHost/SourceEvidence/skill35-level-vectors.json",
+      "sha256": "7a937cc022599c5775c4b9c6fcf07fcc91ec8d6281ccf2f6e59c3ab44fb4c259",
+      "bytes": 38860
+    },
+    "L1": {
+      "skill_id": 35,
+      "level": 1,
+      "base": {
+        "skill_burst_time": 12,
+        "skill_effect_persist_time": 2,
+        "skill_nextskill_wait_time": 9
+      },
+      "cost": {},
+      "missile": {
+        "skill_missle_num": 1
+      },
+      "damage": [
+        {
+          "source_index_1based": 1,
+          "symbol": "damage_life",
+          "numeric_id": 10,
+          "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+          "factors": {
+            "damage_factor_a": 0,
+            "damage_factor_b": 0,
+            "damage_factor_c": 0,
+            "damage_factor_d": 0,
+            "damage_factor_e": 0,
+            "damage_factor_f": 0,
+            "damage_factor_m": 0,
+            "damage_factor_x": 95,
+            "damage_factor_y": 0,
+            "damage_factor_z": 0,
+            "probability_factor_a": 0,
+            "probability_factor_b": 20,
+            "probability_factor_c": 0,
+            "probability_factor_d": 100,
+            "probability_factor_x": 100
+          },
+          "serialized_source_result": "damage_life,0,0,0,0,0,0,0,95,0,0,0,20,0,100,100"
+        }
+      ],
+      "state": [
+        {
+          "source_index_1based": 1,
+          "symbol": "state_fetter",
+          "numeric_id": null,
+          "numeric_id_evidence": "unknown",
+          "factors": {
+            "damage_factor_a": 0,
+            "damage_factor_b": 0,
+            "damage_factor_c": 0,
+            "damage_factor_d": 0,
+            "damage_factor_e": 0,
+            "damage_factor_f": 0,
+            "damage_factor_m": 0,
+            "damage_factor_x": 0,
+            "damage_factor_y": 0,
+            "damage_factor_z": 1,
+            "probability_factor_a": 0,
+            "probability_factor_b": 0,
+            "probability_factor_c": 0,
+            "probability_factor_d": 100,
+            "probability_factor_x": 25
+          },
+          "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+        }
+      ],
+      "immediate": []
+    }
+  },
+  "reusedModules": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/LuohanSource.cs",
+      "sha256": "9673b58e35997c2c53c7352efa43e438d3593cf226b0dbced348a8b3f7be9ab7",
+      "bytes": 3527
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+      "sha256": "401525375afca4ee07735a680255553c6564f38555433b711c42d777c137075a",
+      "bytes": 4140
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "sha256": "d128d10ac2665e4e4177b542e565c33e10ca44145fac917751ff8ca3f3e404f8",
+      "bytes": 29079
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileWeaponInstance.cs",
+      "sha256": "a7c9e0353760ccb7e23eedb8f5fd4427b06485cccd6deb456a845bf2a812cf48",
+      "bytes": 8451
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43",
+      "bytes": 17855
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server/GS/PlayerZeroAttackSource/Recovered_PlayerZeroAttack.cs",
+      "sha256": "a2f29113f7ef0f092c5c7f0c044f0e37d0158785dd16aad062085def1b1b5ae0",
+      "bytes": 6615
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ad31bf183ae2eccbe04b1010603733fa6322c78efe603a4abcc4003155c6b63d",
+      "bytes": 12498
+    }
+  ],
+  "originalWeaponLimit": 1,
+  "trueSourceDetail": 0,
+  "newBitAdmission": "Existing NEW mask&(1<<Detail):1&(1<<0)=1; not native complete learning/eligibility proof.",
+  "actualRuntimeDependencies": {
+    "additionalLuaFiles": [],
+    "additionalOriginalWeaponFiles": [],
+    "additionalNativeLibraries": [],
+    "mechanism": "ValidateSource guards already restored LuohanSource.Row(35,1), source template is existing Resolve(1005), actor prefix uses already linked embedded OriginalFactionBounce. The existing13 runtime Lua set is unchanged.",
+    "compileOnly": [
+      "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "server-business/Online/ActiveSkills/LuohanRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs"
+    ]
+  },
+  "sourceBoundary": "Read existing allowed C# and recovered source evidence only. No old GS execution, no blocked successor analysis, no new reader.",
+  "contract": {
+    "catalog": 13,
+    "worldVersions": [
+      33,
+      34,
+      35
+    ],
+    "gasInitial": 10,
+    "sourceGasCost": 1,
+    "mpCost": 0,
+    "initialInventory": "NEW private whole-create grant: blade1 bag0, glove2 bag1;64 cells;one equipment slot10;not a quest reward",
+    "sampleSchedule": "NEW parent root hit/factor, exact source Type1 mode0 actor sample/two P0 overrides/raw weapon, source Type1 defense/critical; no fetter random draw or effect",
+    "excluded": [
+      "state_fetter",
+      "177",
+      "178",
+      "missile",
+      "original native learning admission"
+    ]
+  }
+}

@@ -40,7 +40,7 @@ public sealed partial class BusinessServer
             if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,cast.Lease)||
                 !_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope)||!ReferenceEquals(session.Cast,cast)||
                 session.MovementSerial!=cast.MovementSerial||!TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope)||
-                !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||!weapon.Approved||
+                !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||!weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||
                 weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||
                 !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,1.2))
                 throw new InvalidOperationException("blade_root_impact_stale_owner");

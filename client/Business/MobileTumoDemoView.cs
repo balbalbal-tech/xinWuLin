@@ -14,17 +14,30 @@ internal sealed record MobileTumoDemoView(
     Jianxia2.Shared.MobileDachengPassiveGrant? DachengPassive = null,
     long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null,
     bool? TargetLocallyInRange = null,
-    Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot Cooldown = default)
+    Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot Cooldown = default,
+    Jianxia2.Shared.MobileBladeGasState? Gas = null)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", 11069 => "罗汉拳", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", 11069 => "UI_Skill:luo_han_quan", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
-    internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : NameOf(0);
+    internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : RootCombat ? "尚未选择技能" : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
-    internal string CostText => Selected is { ManaCost: >= 0 } d ? "消耗内力" + d.ManaCost : "内力消耗待选择已确认刀法";
+    internal bool RequirementKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsRequirementValid(Selected);
+    internal bool GasKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsGasStateValid(Gas);
+    internal string GasText => !RootCombat ? "" : GasKnown ? "当前Gas：" + Gas!.Current + "/" + Gas.Maximum + "（服务器记录，不自动补充）" : "当前Gas未知，等待服务器同步。";
+    internal string CostText => RootCombat ? !RequirementKnown ? "技能消耗待服务器确认" :
+        Selected!.Requirement!.CostKind == "gas" ? "消耗Gas" + Selected.Requirement.Amount : "消耗内力" + Selected.Requirement.Amount :
+        Selected is { ManaCost: >= 0 } d ? "消耗内力" + d.ManaCost : "内力消耗待选择已确认刀法";
+    internal bool ResourcesEnough => CurrentMp is >= 0 && (RootCombat ? RequirementKnown && GasKnown &&
+        (Selected!.Requirement!.CostKind == "gas" ? Gas!.Current >= Selected.Requirement.Amount : CurrentMp >= Selected.Requirement.Amount) :
+        Selected is { ManaCost: >= 0 } d && CurrentMp >= d.ManaCost);
+    internal string WeaponRequirementText => !RootCombat ? "须装备本模式服务器确认的真实戒刀。" :
+        !RequirementKnown ? "装备要求待选择服务器已确认的技能。" : Selected!.Requirement!.WeaponType == 1005 ?
+        "须装备本档服务器确认的飞鱼手；按I卸下戒刀，再装备飞鱼手。" :
+        "须装备本档服务器确认的真实戒刀；按I卸下飞鱼手，再装备戒刀。";
     internal string MpText => CurrentMp is >= 0 ? "当前内力：" + CurrentMp.Value : "当前内力未知";
     internal bool EndurancePolicyKnown => RootEndurance && SourceKnown &&
         Jianxia2.Shared.MobileBladeRootEnduranceContract.IsTargetHealthValid(TargetHealthPolicy);
@@ -47,7 +60,7 @@ internal sealed record MobileTumoDemoView(
         (DachengPassiveKnown ? "大乘如来心法" + DachengPassive!.Level + "级：NEW授予已启用。" :
             "大乘如来心法：等待服务器授予确认。") + "\n" + HeroResourceText +
         (DachengPassiveKnown && (CurrentMaxHp != DachengPassive!.MaxHp || CurrentMaxMp != DachengPassive.MaxMp) ?
-            "（上限待同步）" : "");
+            "（上限待同步）" : "") + "\n" + GasText;
     // Snapshot is the Networking projection for the current selection. A local
     // countdown never authorizes a cast or substitutes for the accepted server state.
     internal bool CooldownKnown => RootCombat && SourceKnown && Selected is { Cooldown: { } policy } d &&
@@ -59,21 +72,24 @@ internal sealed record MobileTumoDemoView(
         !CooldownKnown ? "冷却状态待服务器同步。" : !Cooldown.ClockValid ? "服务器冷却时钟待同步，暂不能施放。" :
         (Cooldown.RemainingMs > 0 ? "独立冷却：约剩" + CooldownSeconds(Cooldown.RemainingMs) + "秒" : "独立冷却已就绪") +
         "（NEW " + CooldownSeconds(Cooldown.DurationMs) + "秒）；施放仍由服务器确认。";
-    internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } d && CurrentMp is >= 0 && CurrentMp.Value >= d.ManaCost &&
+    internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } && ResourcesEnough &&
         WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && TargetLocallyInRange == true && CooldownReady && CanSubmit;
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
     internal string Reason => Pending ? PendingText :
         RootEndurance && !EndurancePolicyKnown ? EndurancePolicyText :
         !SourceKnown ? (RootCombat ? "等待服务器确认当前单主根试验战斗目录。" : "等待服务器确认两项刀法演示配置。") :
-        Selected is null ? (RootCombat ? "先按K选择本档服务器已确认的刀法，再使用快捷1。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :
+        Selected is null ? (RootCombat ? "先按K选择本档服务器已确认的技能，再使用快捷1。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :
+        RootCombat && !RequirementKnown ? "技能装备与资源要求尚待服务器确认。" :
         ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
-        !WeaponEligible ? (RootCombat ? "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于本模式。" : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
+        !WeaponEligible ? (RootCombat ? WeaponRequirementText : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
         !TargetKnown ? (RootCombat ? "当前目标记录未就绪。若仍在泉州，请关闭K，在系统菜单点“地图说明”，按原门户位置前往泉州府西8；到达后等待当前目标同步。" : "等待当前练习目标的服务器记录。") :
         !TargetSelected ? (RootField ? "点击场景中服务器已确认的当前活目标；切换目标不会自动攻击，不能对空处或自身提交。" : RootCombat ? "点击场景中的真实无赖28732选中目标；不能对空处或自身提交。" : "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。") :
         RootEndurance && !EnduranceHealthCurrent ? "当前目标生命尚未与服务器耐打策略同步，请等待当前状态。" :
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
+        RootCombat && !GasKnown ? GasText :
+        RootCombat && Selected!.Requirement!.CostKind == "gas" && Gas!.Current < Selected.Requirement.Amount ? "当前Gas不足，需要" + Selected.Requirement.Amount + "；不会自动补充。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
         TargetLocallyInRange == false ? "目标超出当前可施放范围，请手动走近并停止后再操作。" :
         RootCombat && (!CooldownKnown || !Cooldown.ClockValid || Cooldown.RemainingMs > 0) ? CooldownText :
@@ -83,11 +99,13 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog12_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录12独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog13_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录13独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
-        "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
+        "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => rootCombat ? "请按所选技能要求装备本档服务器确认的戒刀或飞鱼手。" : "请装备本模式服务器确认的真实戒刀。",
         "mp_insufficient" or "mana_insufficient" or "tumo_demo_mp_insufficient" => "当前内力不足。",
+        "blade_root_gas_insufficient" => "当前Gas不足；请读取服务器状态，不会自动补充。",
+        "blade_root_definition_weapon_required" => "当前装备不符合所选技能；请按I按技能要求手动换装。",
         "target_unknown" or "target_invalid" or "tumo_demo_target_unknown" => rootField ? "当前目标未知或已失效，请重新选择场景中已确认的活目标。" : "当前目标未知或已失效，请重新选择场景中的无赖。",
         "out_of_range" or "tumo_demo_out_of_range" => "目标超出服务器允许范围，请手动走近并停止后再操作。",
         "mobile_tumo_position_or_range" => "当前位置或目标距离尚未符合施放要求，请手动走近目标、停止后等待位置同步。",
@@ -119,6 +137,7 @@ internal sealed record MobileTumoDemoView(
         11040 => "已接原动作、刀光与声音；施放、命中特效的依赖未齐。",
         11041 => "已接原动作、刀光与声音；施放、命中特效未齐，击退与其他后续招式未接。",
         11038 => "已接原动作、刀光与声音；施放特效未齐，原命中特效为空。",
+        11069 => "本模式仅一次主击；原动作、命中特效与声可用，定身及177/178后续未接。",
         _ => "先选择服务器已确认的技能，查看当前可用内容。"
     };
     // Display only a current, exactly admitted continuation descriptor. Neither

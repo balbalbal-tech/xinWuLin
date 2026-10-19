@@ -83,16 +83,25 @@ public sealed partial class MobileBootstrapClient
         double x = a.X - b.X, z = a.Z - b.Z;
         return double.IsFinite(x) && double.IsFinite(z) && Math.Abs(a.Y - b.Y) < 1 && x * x + z * z <= 1.2 * 1.2;
     }
-    private bool TumoWeaponEquipped => _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
+    private bool TumoWeaponEquipped(MobileBladeActionDefinition definition) =>
+        _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
-        equipment.Items.Count == 1 && equipment.Items[0] is { Storage: 0, Slot: 10, TypeId: 1001 } item &&
-        item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial;
+        equipment.LuohanRootDomain == BladeRootMode && equipment.Items.Count == (BladeRootMode ? 2 : 1) &&
+        equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10) is { } item &&
+        item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&
+        (BladeRootMode ? MobileLuohanRootContract.MatchesEquipment(definition, weapon) : item.TypeId == 1001);
+    private bool TumoResourcesAvailable(MobileBladeActionDefinition definition) => BladeRootMode
+        ? Presentation.CurrentMp is long mp && mp is >= 0 and <= int.MaxValue && MobileLuohanRootContract.HasResources(definition, (int)mp, _tumoState?.Gas)
+        : Presentation.CurrentMp >= definition.ManaCost;
+    private static bool TumoGasStateShapeValid(MobileTumoDemoState state, bool root) => root
+        ? MobileLuohanRootContract.IsGasStateValid(state.Gas)
+        : state.Gas is null && state.Definitions is not null && state.Definitions.All(d => d is not null && d.Requirement is null);
     private MobileBladeActionDefinition? BladeDefinition(int displaySkillId) =>
         _tumoCatalog?.SingleOrDefault(d => d.DisplaySkillId == displaySkillId);
     public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && CanCastTumo(target, displaySkillId);
     private bool CanCastTumo(New_OrdinaryObject target, int displaySkillId) =>
         BladeDefinition(displaySkillId) is { } definition && IsTumoTarget(target) && !TumoPending &&
-        TumoIdle && BladeTargetLocallyInRange(target) == true && BladeCooldownReady(displaySkillId) && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
+        TumoIdle && BladeTargetLocallyInRange(target) == true && BladeCooldownReady(displaySkillId) && _combatHasSpeed && TumoResourcesAvailable(definition) && TumoWeaponEquipped(definition) &&
         _tumoState is { Enabled: true, Saved: true, Available: true, Status: "ready", PendingCastSerial: 0, Code: "" };
     public bool TryCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && TryCastTumo(target, displaySkillId);
     private bool TryCastTumo(New_OrdinaryObject target, int displaySkillId)
@@ -174,6 +183,9 @@ public sealed partial class MobileBootstrapClient
         if (_tumoRoot is { } pending && state.PendingCastSerial == pending.Serial &&
             (state.PendingDefinitionId != pending.Definition.DefinitionId || pending.Instance != 0 && state.PendingCastInstance != pending.Instance))
             throw new InvalidDataException("mobile_blade_action_pending_definition");
+        if (BladeRootMode && _tumoState?.Gas is { } oldGas && state.Gas is { } gas &&
+            (gas.Revision < oldGas.Revision || gas.Current > oldGas.Current || gas.Revision == oldGas.Revision && gas.Current != oldGas.Current))
+            throw new InvalidDataException("mobile_blade_gas_regression");
         var fieldTargets = EnableBladeRootField ? BindBladeRootFieldTargets(state) : null;
         ObserveBladeCooldownState(state);
         ObserveBladeRootImpactState(state);
@@ -201,15 +213,17 @@ public sealed partial class MobileBootstrapClient
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
-            !TumoCooldownStateShapeValid(s, BladeRootMode) ||
+            !TumoCooldownStateShapeValid(s, BladeRootMode) || !TumoGasStateShapeValid(s, BladeRootMode) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "clock_unavailable" or "ready") ||
             s.Available != (s.Status == "ready") || s.Available && (!s.Saved || s.PendingCastSerial != 0) ||
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
             throw new InvalidDataException("mobile_tumo_demo_state_domain");
-        if (w.Known && (w.WireGuid != MobileTumoWeaponCatalog.WireGuid(HeroGuid.Uid) || w.Serial != w.WireGuid || w.Type != 1001 ||
-            w.SourceInstanceId != 1 || w.SourceGeneration != 1 || w.BagSlot is < -1 or > 63) ||
+        bool glove = BladeRootMode && w.Type == MobileLuohanWeaponCatalog.Type;
+        if (w.Known && (w.WireGuid != (glove ? MobileLuohanWeaponCatalog.WireGuid(HeroGuid.Uid) : MobileTumoWeaponCatalog.WireGuid(HeroGuid.Uid)) ||
+            w.Serial != w.WireGuid || w.Type != (glove ? MobileLuohanWeaponCatalog.Type : MobileTumoWeaponCatalog.Type) ||
+            w.SourceInstanceId != (glove ? MobileLuohanWeaponCatalog.SourceInstanceId : 1) || w.SourceGeneration != 1 || w.BagSlot is < -1 or > 63) ||
             w.Approved && !w.Known || !w.Known && w.BagSlot != -2)
             throw new InvalidDataException("mobile_tumo_demo_weapon_qualification");
     }

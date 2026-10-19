@@ -67,11 +67,13 @@ public partial class BusinessMain
             state.PolicyId == MobileBladeActionContract.PolicyId && state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion && MobileBladeActionContract.IsCatalogShapeValid(state.Definitions));
         var definitions = source ? state!.Definitions : Array.Empty<MobileBladeActionDefinition>();
         if (!definitions.Any(d => d.DisplaySkillId == _mobileBladeSelectedDisplayId)) _mobileBladeSelectedDisplayId = 0;
+        var selectedDefinition = definitions.SingleOrDefault(d => d.DisplaySkillId == _mobileBladeSelectedDisplayId);
+        bool weaponEligible = MobileBladeDamageUiEnabled ? MobileLuohanRootContract.MatchesEquipment(selectedDefinition, state?.Weapon) : state?.Weapon?.Approved == true;
         var selected = _mobileTumoSelected;
         bool current = selected is not null && MobileTumoSelectionCurrent(selected);
         var target = current ? selected!.Scope.Project(selected.Entry) : null;
         return new(source, definitions, _mobileBladeSelectedDisplayId, state?.PendingDefinitionId ?? "", owner.Presentation.CurrentMp,
-            state?.Weapon?.Known == true, state?.Weapon?.Approved == true,
+            state?.Weapon?.Known == true, weaponEligible,
             _mobileBladeRootFieldEnabled ? source && state!.Targets is { Length: > 0 } : state?.TargetKnown == true, current, target?.Name ?? "",
             _mobileBladeRootEnduranceEnabled ? owner.BladeRootEndurancePending : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldPending : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled),
@@ -82,7 +84,8 @@ public partial class BusinessMain
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxHp : null,
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxMp : null,
             current ? owner.BladeTargetLocallyInRange(selected!.Entry) : null,
-            MobileBladeDamageUiEnabled ? owner.BladeCooldownFor(_mobileBladeSelectedDisplayId) : default);
+            MobileBladeDamageUiEnabled ? owner.BladeCooldownFor(_mobileBladeSelectedDisplayId) : default,
+            source && MobileBladeDamageUiEnabled ? state!.Gas : null);
     }
     private void ProcessMobileTumoDemoUi()
     {
@@ -181,7 +184,7 @@ public partial class BusinessMain
             ReferenceEquals(_adventure.PickMobileNpc(_mobileTumoReleasePosition, true), released.Entry))
         {
             _mobileTumoSelected = released;
-            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + "。先K选择刀法，再点击快捷1或按1提交一次" + (_mobileBladeRootEnduranceEnabled ? "单个耐打目标试验；切换目标不会自动攻击。" : _mobileBladeRootFieldEnabled ? "野外单主根试验；切换目标不会自动攻击。" : _mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
+            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + (MobileBladeDamageUiEnabled ? "。先K选择技能，再点击快捷1或按1提交一次" : "。先K选择刀法，再点击快捷1或按1提交一次") + (_mobileBladeRootEnduranceEnabled ? "单个耐打目标试验；切换目标不会自动攻击。" : _mobileBladeRootFieldEnabled ? "野外单主根试验；切换目标不会自动攻击。" : _mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
         }
         if (_mobileTumoSelected is { } current && MobileTumoSelectionCurrent(current))
             _adventure.SyncMobileTumoDemoTarget(current.Scope, current.Entry, current);

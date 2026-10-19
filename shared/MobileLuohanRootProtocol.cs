@@ -1,0 +1,30 @@
+namespace Jianxia2.Shared;
+
+// Closed catalog13 requirements. This is not a generic resource or equipment registration API.
+public sealed record MobileBladeCastRequirement(string PolicyId,int Version,uint WeaponType,string CostKind,int Amount);
+public sealed record MobileBladeGasState(string PolicyId,int Version,int Current,int Maximum,long Revision);
+public static class MobileLuohanRootContract
+{
+    public const string RequirementPolicyId="NEW-root-defined-weapon-resource-v1";
+    public const string GasPolicyId="NEW-root-gas10-no-refill-v1";
+    public const string CooldownPolicyId="NEW-luohan35-cooldown-utc-ms-v1";
+    public const int InitialGas=10,GasCost=1;
+    public const string GasInsufficientError="blade_root_gas_insufficient";
+    public const string WeaponRequiredError="blade_root_definition_weapon_required";
+    public const string CanonicalRules="catalog13|closed-seven-real1001-MP-and-one35-real1005-Gas1|"+
+        "NEW-initial-Gas10-no-refill|accepted-wholecommit|cancel-no-refund|replay-no-charge|cold-no-reset|"+
+        "source35-Type1-X95-PB20|real-source1005-0,0,3|NEW-L1-route0-fivebase10|"+
+        "NEW-single-known-target-first-impact-on195|source-stages0,166,300,0|NEW-stop1000-preserves-serialized1s|"+
+        "key-tail466.6667ms|NEW-cooldown2000ms|no-fetter177178-or-original-learning-claim";
+    public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>MobileBladeRootAdmissionShapes.RequirementFor(id);
+    public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
+        d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
+        (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId==35&&d.ManaCost==0);
+    public static bool IsGasStateValid(MobileBladeGasState? gas)=>gas is not null&&
+        gas.PolicyId==GasPolicyId&&gas.Version==1&&gas.Maximum==InitialGas&&gas.Current is >=0 and <=InitialGas&&gas.Revision>0;
+    public static bool MatchesEquipment(MobileBladeActionDefinition? d,MobileTumoWeaponState? weapon)=>
+        IsRequirementValid(d)&&weapon is{Known:true,Approved:true}&&weapon.Type==d!.Requirement!.WeaponType;
+    public static bool HasResources(MobileBladeActionDefinition? d,int currentMp,MobileBladeGasState? gas)=>
+        IsRequirementValid(d)&&IsGasStateValid(gas)&&currentMp>=0&&
+        (d!.Requirement!.CostKind=="mp"?currentMp>=d.Requirement.Amount:gas!.Current>=d.Requirement.Amount);
+}

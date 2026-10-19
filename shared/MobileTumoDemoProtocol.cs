@@ -56,6 +56,9 @@ public sealed record MobileTumoDemoState:Versioned
     public MobileBladeCooldownState[]? Cooldowns{get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public bool? CooldownClockValid{get;init;}
+    // Root catalog13: committed independent test Gas, never inferred from MP.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeGasState? Gas{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

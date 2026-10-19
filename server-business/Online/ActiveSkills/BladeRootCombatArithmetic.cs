@@ -43,6 +43,7 @@ internal sealed record BladeRootCombatTrace(
     [property:JsonRequired] string Outcome)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackTrace? PhysicalAttack { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LuohanMagicAttackTrace? MagicAttack { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileDachengPassiveGrant? DachengPassive { get; init; }
 }
 

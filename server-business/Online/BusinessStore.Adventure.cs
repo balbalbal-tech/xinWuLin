@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Jianxia2.Shared;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessScripts;
@@ -33,7 +34,7 @@ internal sealed partial class BusinessStore
         if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
         if(MobileTumoDemoEnabled)
         {
-            next.MobileTumoCasts!.Add(id,new(){Version=MobileTumoDemoPolicy.CastVersion(next),Character=id,Generation=player.CharacterGeneration});
+            next.MobileTumoCasts!.Add(id,new(){Version=MobileTumoDemoPolicy.CastVersion(next),Character=id,Generation=player.CharacterGeneration,Gas=MobileBladeRootCombatPolicy.WorldEnabled(next)?MobileLuohanRootContract.InitialGas:null,GasRevision=MobileBladeRootCombatPolicy.WorldEnabled(next)?1L:null});
             if(MobileBladeRootCombatPolicy.WorldEnabled(next))
             {MobileBladeRootCombatPolicy.InitializeFresh(next,id);State.MobileBladeRootCombats!.EnsureCapacity(State.MobileBladeRootCombats.Count+1);}
             MobileTumoEquipmentPolicy.InitializeFresh(next,id,player.CharacterGeneration,now.ToUnixTimeMilliseconds(),MobileWeaponInstancePolicy.NewInputs(now.ToUnixTimeMilliseconds()));

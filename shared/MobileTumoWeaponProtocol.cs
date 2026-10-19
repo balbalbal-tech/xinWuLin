@@ -33,3 +33,22 @@ public sealed record MobileTumoWeaponState
     public int BagSlot { get; init; } = -2;
     public long InventoryRevision { get; init; }
 }
+
+// NEW catalog13 Root inventory adds one source-built glove; the old demo stays
+// one blade. Detail0 is admitted by the explicitly NEW mask1/detail-bit rule.
+public static class MobileLuohanWeaponCatalog
+{
+    public const int StorageVersion=2;
+    public const string Policy="NEW-root-blade-and-source-glove-inventory-v1";
+    public const string InitialGrant="NEW-fresh-root-initial-flying-fish-hand";
+    public const uint Type=1005;
+    public const int SourceInstanceId=2,Genre=0,Detail=0,Particular=3,Weight=35;
+    public const string Name="飞鱼手";
+    public const string SourceSha256=MobileTumoWeaponCatalog.SourceSha256;
+    public static uint WireGuid(uint character)
+    {
+        if(character is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive)
+            throw new InvalidDataException("mobile_luohan_weapon_character_domain");
+        return 0x65000000u|character;
+    }
+}

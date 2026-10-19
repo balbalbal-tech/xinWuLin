@@ -3,7 +3,7 @@ using Jianxia2.Shared;
 int checks=0;
 void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
 MobileBladeActionDefinition Make(int source,int display,string id,int mana,uint channel,uint cast,int stop)=>new()
-{SourceSkillId=source,DisplaySkillId=display,DefinitionId=id,Level=1,ManaCost=mana,ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=stop,ConfigurationDigest=new string('a',64),Cooldown=MobileBladeCooldownContract.ForDefinitionId(id)};
+{SourceSkillId=source,DisplaySkillId=display,DefinitionId=id,Level=1,ManaCost=mana,ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=stop,ConfigurationDigest=new string('a',64),Cooldown=MobileBladeCooldownContract.ForDefinitionId(id),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(id)};
 MobileBladeActionDefinition[] exact=
 [
     Make(2359,1038,"gs2359-mobile1038-l1-root-combat-v1",1,666,266,1000),
@@ -12,18 +12,19 @@ MobileBladeActionDefinition[] exact=
     Make(27,11037,"gs27-mobile11037-l1-root-combat-v1",5,666,333,1034),
     Make(25,11040,"gs25-mobile11040-l1-root-combat-v1",3,600,433,1034),
     Make(28,11041,"gs28-mobile11041-l1-root-combat-v1",6,600,266,1000) with{Followup=MobileBladeRootCombatContract.WuchangFollowup},
-    Make(31,11038,"gs31-mobile11038-l1-root-combat-v1",14,466,400,1301) with{Followup=MobileBladeRootCombatContract.DamoFollowup}
+    Make(31,11038,"gs31-mobile11038-l1-root-combat-v1",14,466,400,1301) with{Followup=MobileBladeRootCombatContract.DamoFollowup},
+    Make(35,11069,"gs35-mobile11069-l1-root-combat-v1",0,166,300,1000)
 ];
 void Definition(MobileBladeActionDefinition? d,bool expected,string name)=>Check(
-    OriginalRootContract.IsDefinitionShapeValid(d)==(d?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:expected)&&
+    OriginalRootContract.IsDefinitionShapeValid(d)==(d?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId or MobileBladeRootCombatContract.LuohanDefinitionId?false:expected)&&
     MobileBladeRootCombatContract.IsDefinitionShapeValid(d)==expected,name);
 void Catalog(IReadOnlyList<MobileBladeActionDefinition>? d,bool expected,string name)=>Check(
     MobileBladeRootCombatContract.IsCatalogShapeValid(d)==expected&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(d)==expected,name);
 void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExpected,string name)=>Check(
-    OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:rootExpected)&&
-    OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:enduranceExpected)&&
+    OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId or MobileBladeRootCombatContract.LuohanDefinitionId?false:rootExpected)&&
+    OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId or MobileBladeRootCombatContract.LuohanDefinitionId?false:enduranceExpected)&&
     MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==12&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog12_demo22_still2");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==13&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog13_demo22_still2");
 foreach(var d in exact)
 {
     Definition(d,true,$"legal_{d.DisplaySkillId}");
@@ -54,14 +55,14 @@ Definition(exact[5] with{CastMilliseconds=433,NormalStopMilliseconds=1034},false
 Definition(exact[6] with{ManaCost=6},false,"damo_rejects_wuchang_cost");
 Definition(exact[6] with{NormalStopMilliseconds=1000},false,"damo_key_tail_not_truncated_to1000");
 Definition(exact[6] with{ChannelMilliseconds=600,CastMilliseconds=266},false,"damo_does_not_inherit_wuchang_stages");
-Catalog(exact,true,"exact_seven_in_admitted_order");
+Catalog(exact,true,"exact_eight_in_admitted_order");
 Catalog(null,false,"null_catalog");
 Catalog(exact.Take(6).ToArray(),false,"previous_six_catalog_requires_new_version");
 Catalog([..exact,exact[0]],false,"extra_row");
 Catalog(exact.Reverse().ToArray(),false,"reordered_catalog");
-Catalog([exact[0],exact[0],exact[2],exact[3],exact[4],exact[5],exact[6]],false,"duplicate_row");
-Catalog([exact[0],null!,exact[2],exact[3],exact[4],exact[5],exact[6]],false,"null_catalog_entry");
-Catalog([exact[0],exact[1],exact[2],exact[3],exact[4],exact[5],exact[6] with{ManaCost=2}],false,"wrong_cost_in_catalog");
+Catalog([exact[0],exact[0],exact[2],exact[3],exact[4],exact[5],exact[6],exact[7]],false,"duplicate_row");
+Catalog([exact[0],null!,exact[2],exact[3],exact[4],exact[5],exact[6],exact[7]],false,"null_catalog_entry");
+Catalog([exact[0],exact[1],exact[2],exact[3],exact[4],exact[5],exact[6] with{ManaCost=2},exact[7]],false,"wrong_cost_in_catalog");
 Witness(null,false,false,"null_witness");
 var w=new MobileBladeRootImpactWitness{CastSerial=1,CastInstance=1,DefinitionId=exact[0].DefinitionId,TargetUid=28732,TargetCreationGeneration=1,Ordinal=1,AttackResult=1,Damage=0,HpBefore=144,HpAfter=144,MaximumHp=144};
 Witness(w,true,false,"zero_miss_still_admitted");
@@ -84,8 +85,8 @@ Witness(e with{HpAfter=1441},false,false,"health_after_above_before");
 Witness(e with{AttackResult=2,Damage=1440,HpAfter=0},false,true,"endurance_lethal_boundary");
 MobileBladeActionDefinition[] demo=
 [
- exact[0] with{DefinitionId=MobileBladeActionContract.TumoDefinitionId,Cooldown=null},
- exact[1] with{DefinitionId=MobileBladeActionContract.WubuDefinitionId,Cooldown=null}
+ exact[0] with{DefinitionId=MobileBladeActionContract.TumoDefinitionId,Cooldown=null,Requirement=null},
+ exact[1] with{DefinitionId=MobileBladeActionContract.WubuDefinitionId,Cooldown=null,Requirement=null}
 ];
 Check(MobileBladeActionContract.IsCatalogShapeValid(demo),"demo22_old_two_preserved");
 Check(!MobileBladeActionContract.IsCatalogShapeValid(exact)&&!MobileBladeRootCombatContract.IsCatalogShapeValid(demo),"demo_and_root_not_interchangeable");
@@ -124,11 +125,11 @@ Witness(wf,false,false,"wuchang_first_fatal_requires_skip");
 Witness(wf with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,true,"wuchang_first_fatal_exact_skip");
 Witness(wn with{Ordinal=1,FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,false,"wuchang_nonfatal_cannot_skip");
 // NEW cooldown table and snapshot validation; historical four-row oracle below remains byte exact.
-int[] cooldowns=[1500,5000,2000,4000,3000,8000,6500];
+int[] cooldowns=[1500,5000,2000,4000,3000,8000,6500,2000];
 for(int i=0;i<exact.Length;i++)
 {
     var d=exact[i];var policy=d.Cooldown!;
-    Check(policy.PolicyId==MobileBladeCooldownContract.PolicyId&&policy.Version==1&&policy.DurationMs==cooldowns[i],"closed_seven_cooldown_values_"+d.DisplaySkillId);
+    Check(policy.PolicyId==(d.SourceSkillId==35?MobileLuohanRootContract.CooldownPolicyId:MobileBladeCooldownContract.PolicyId)&&policy.Version==1&&policy.DurationMs==cooldowns[i],"closed_seven_cooldown_values_"+d.DisplaySkillId);
     foreach(var wrong in new MobileBladeCooldownPolicy?[]{null,policy with{PolicyId="unknown"},policy with{Version=2},policy with{DurationMs=policy.DurationMs+1}})
         Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{Cooldown=wrong}),"wrong_cooldown_policy_rejected_"+d.DisplaySkillId);
 }
@@ -147,7 +148,25 @@ Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held.Reverse().ToArray(
 Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,[held[0],held[0],..held.Skip(2)],true,10000),"cooldown_rows_cannot_duplicate");
 Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,[held[0] with{ReadyAtMs=-1},..held.Skip(1)],true,10000),"negative_deadline_rejected");
 Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held,true,-1),"negative_snapshot_time_rejected");
-Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog12 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
+var luohan=exact[7];
+Check(!MobileBladeRootCombatContract.IsCatalogShapeValid(exact.Take(7).ToArray()),"previous_seven_require_new_catalog");
+Check(MobileBladeRootCombatContract.ExpectedImpactCount(luohan)==1,"luohan_single_primary_no177178");
+Check(luohan.ManaCost==0&&luohan.Requirement is{WeaponType:1005,CostKind:"gas",Amount:1},"source35_Gas1_distinct_from_mana");
+Check(exact.Take(7).All(d=>d.Requirement is{WeaponType:1001,CostKind:"mp"}&&d.Requirement.Amount==d.ManaCost),"old_seven_exact_blade_mana_requirements");
+foreach(var d in exact)
+ foreach(var wrong in new MobileBladeCastRequirement?[]{null,d.Requirement! with{PolicyId="unknown"},d.Requirement! with{Version=2},d.Requirement! with{WeaponType=0},d.Requirement! with{CostKind="ap"},d.Requirement! with{Amount=0}})
+  Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{Requirement=wrong}),"requirement_tamper_rejected_"+d.DisplaySkillId);
+var gas=new MobileBladeGasState(MobileLuohanRootContract.GasPolicyId,1,10,10,1);
+Check(MobileLuohanRootContract.IsGasStateValid(gas)&&MobileLuohanRootContract.IsGasStateValid(gas with{Current=0,Revision=11}),"gas_bounded_full_and_empty");
+foreach(var wrong in new MobileBladeGasState?[]{null,gas with{PolicyId="unknown"},gas with{Version=2},gas with{Current=-1},gas with{Current=11},gas with{Maximum=11},gas with{Revision=0}})
+ Check(!MobileLuohanRootContract.IsGasStateValid(wrong),"gas_exact_shape_rejects_tamper");
+Check(MobileLuohanRootContract.HasResources(luohan,0,gas)&&!MobileLuohanRootContract.HasResources(luohan,110,gas with{Current=0}),"gas_cost_not_paid_by_mp");
+Check(MobileLuohanRootContract.HasResources(exact[0],1,gas with{Current=0})&&!MobileLuohanRootContract.HasResources(exact[0],0,gas),"mp_cost_not_paid_by_gas");
+var glove=new MobileTumoWeaponState{Known=true,Approved=true,Type=1005};var blade=glove with{Type=1001};
+Check(MobileLuohanRootContract.MatchesEquipment(luohan,glove)&&!MobileLuohanRootContract.MatchesEquipment(luohan,blade)&&!MobileLuohanRootContract.MatchesEquipment(exact[0],glove)&&MobileLuohanRootContract.MatchesEquipment(exact[0],blade),"closed_definition_weapon_pair");
+Check(!MobileLuohanRootContract.MatchesEquipment(luohan,glove with{Approved=false})&&!MobileLuohanRootContract.MatchesEquipment(luohan,glove with{Known=false}),"wire_type_alone_never_approves_equipment");
+Check(!MobileBladeActionContract.IsDefinitionShapeValid(demo[0] with{Requirement=exact[0].Requirement}),"demo22_cannot_gain_requirement");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog13 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
 
 // Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
 internal static class OriginalRootContract

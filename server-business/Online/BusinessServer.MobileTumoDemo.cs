@@ -97,7 +97,14 @@ public sealed partial class BusinessServer
         if(!weapon.Known||!weapon.Approved)return "weapon_required";
         if(target is null)return "target_unavailable";
         if(!TumoIdle(scope))return "moving";
-        if(scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp<_mobileTumoManaCost)return "mana_insufficient";
+        int mp=scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp;
+        if(MobileBladeRootCombatEnabled)
+        {
+            var definitions=MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.All:BladeRootCombatDefinitions.All;
+            var eligible=definitions.Where(d=>MobileLuohanRootContract.MatchesEquipment(d,weapon)).ToArray();
+            if(eligible.Length==0)return "weapon_required";
+        }
+        else if(mp<_mobileTumoManaCost)return "mana_insufficient";
         return "ready";
     }
     private void PublishMobileTumoState(Peer peer,string requestId="",string code="",MobileBladeRootImpactWitness? impactWitness=null)
@@ -117,7 +124,7 @@ public sealed partial class BusinessServer
             Cooldowns=MobileBladeRootCombatEnabled?definitions.Select(d=>new MobileBladeCooldownState(d.DefinitionId,MobileTumoDemoPolicy.ReadyAt(_store.State,id,d))).ToArray():null,
             CooldownClockValid=MobileBladeRootCombatEnabled?now>=MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,id):null,
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
-            DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),
+            DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),Gas=MobileTumoDemoPolicy.Gas(_store.State,id),
             PendingDefinitionId=pending?.DefinitionId??"",Weapon=weapon,
             Targets=MobileBladeRootFieldEnabled?known.Select(t=>new MobileBladeRootFieldTarget(t.Subject.SourceNpcId,PracticeCreation(t.CreationIdentity))).ToArray():null,
             TargetUid=MobileBladeRootFieldEnabled?0u:28732u,TargetKnown=!MobileBladeRootFieldEnabled&&target is not null,TargetCreationGeneration=MobileBladeRootFieldEnabled||target is null?0:PracticeCreation(target.CreationIdentity),
@@ -171,6 +178,8 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_tumo_skill_or_target");
             var target=KnownTumoTarget(scope,request.Target.Uid)??throw new InvalidOperationException("mobile_tumo_target_unavailable");
             var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);
+            if(MobileBladeRootCombatEnabled&&!MobileLuohanRootContract.MatchesEquipment(definition,weapon))
+                throw new InvalidOperationException(MobileLuohanRootContract.WeaponRequiredError);
             // UTC absolute deadlines are authoritative. Replays returned above;
             // a failed request never reaches a mana or receipt mutation. Store
             // repeats both checks inside the accepted whole-commit proposal.
@@ -182,13 +191,20 @@ public sealed partial class BusinessServer
             }
             if(TumoStatus(peer,scope,weapon,target,acceptedAt)!="ready")throw new InvalidOperationException("mobile_tumo_not_ready");
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var npc=target.Creature.Capture();
+            if(MobileBladeRootCombatEnabled&&!MobileLuohanRootContract.HasResources(definition,metric.Resources.Mp,MobileTumoDemoPolicy.Gas(_store.State,id)))
+                throw new InvalidOperationException(definition.Requirement!.CostKind=="gas"?MobileLuohanRootContract.GasInsufficientError:"mobile_tumo_mana_insufficient");
             var position=MetricWire(metric.State.Position);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(position,request.Position,1)||
                 !PracticeNear(npc.Position,request.TargetPosition,0.25)||!PracticeNear(position,npc.Position,1.2)||
                 !MobileTargetCastDirection.IsLegal(request.Direction))throw new InvalidOperationException("mobile_tumo_position_or_range");
             // Named exact debit capabilities, selected only by the admitted
             // immutable definition. No arbitrary caller-supplied mana amount.
-            var mana=definition switch
+            // Gas is a separate persisted test resource. Its accepted proposal
+            // uses the same whole-commit and exact live metric compare, without
+            // inventing a zero-mana lease or charging either MP/AP.
+            bool gasCost=MobileBladeRootCombatEnabled&&definition is{SourceSkillId:35,DisplaySkillId:11069,Level:1,ManaCost:0}&&
+                definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(MobileBladeRootCombatContract.LuohanDefinitionId);
+            NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost?null:definition switch
             {
                 {SourceSkillId:31,DisplaySkillId:11038,Level:1,ManaCost:14} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareDamoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
@@ -204,21 +220,28 @@ public sealed partial class BusinessServer
                     scope.Registry.PrepareTumoDemoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 _=>throw new InvalidOperationException("blade_action_named_mana_definition")
             };
-            if(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost)
+            if(mana is not null&&(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost))
                 throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
             var weaponOwner=_store.State.MobileTumoWeapons![id];
             void Validate()
             {
-                scope.Registry.ValidateMetricMana(mana);target.Creature.ValidateCombatHealth(proof);
+                if(mana is not null)scope.Registry.ValidateMetricMana(mana);
+                else
+                {
+                    var current=scope.Registry.CaptureMetric(scope.Runtime!);
+                    if(current.RootRevision!=metric.RootRevision||current.Resources!=metric.Resources)
+                        throw new InvalidOperationException("mobile_luohan_metric_resources_changed");
+                }
+                target.Creature.ValidateCombatHealth(proof);
                 if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(_store.State.MobileTumoWeapons![id],weaponOwner)||
                     !scope.Knows(target.Subject.SourceNpcId,target.CreationIdentity)||!ReferenceEquals(target.CreationIdentity,proof.CreationIdentity))
                     throw new InvalidOperationException("mobile_tumo_cast_authority_changed");
             }
             var receipt=CommitTumo(peer,next=>MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
-                operation,requestHash,request.SpellSerial,acceptedAt,mana.MpBefore,mana.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null),Validate);
+                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null),Validate);
             committed=true;
-            try{scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}
+            try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}
             catch{EnterMobileGlobalRecovery();throw;}
             ulong instance=((ulong)id<<32)|checked((uint)receipt.Sequence);
             var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);

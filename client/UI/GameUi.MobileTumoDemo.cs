@@ -80,7 +80,7 @@ public partial class GameUi
         }
         string tooltip = "快捷1 · " + state.Name + " · NEW" + state.ModeName + "\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
         if (state.RootCombat && state.Selected is not null) tooltip += "\n" + state.SupportText + (state.FollowupText.Length == 0 ? "" : "\n" + state.FollowupText);
-        if (state.RootCombat) tooltip += "\n" + state.CooldownText;
+        if (state.RootCombat) tooltip += "\n" + state.CooldownText + "\n" + state.GasText + "\n" + state.WeaponRequirementText;
         current.TooltipText = tooltip;
         foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
@@ -163,7 +163,7 @@ public partial class GameUi
         foreach (var (id, row) in _mobileBladeRows)
             if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW" + state.ModeName);
         TextIn(basic, "$SpellName", state.Name);
-        TextIn(basic, "$SpellUseLevel", state.RootCombat ? "须装备本档服务器确认的真实戒刀。" : "NEW" + state.ModeName + "资格");
+        TextIn(basic, "$SpellUseLevel", state.RootCombat ? state.WeaponRequirementText : "NEW" + state.ModeName + "资格");
         TextIn(basic, "$UpdataNeed", state.RootCombat ? state.DachengPassiveText : "不学习、不升级、不写正常六技快捷排列。");
         panel.SetRichTextWithin(basic, "$SpellDesc", state.RootCombat ? state.SupportText : "本独立测试只演示原动作与声音，不造成伤害。");
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);
