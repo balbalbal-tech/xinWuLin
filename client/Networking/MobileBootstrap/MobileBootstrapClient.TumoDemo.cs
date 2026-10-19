@@ -138,7 +138,8 @@ public sealed partial class MobileBootstrapClient
             if (a.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (a.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (a.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeObserverAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { BladeRootObserver = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
@@ -147,13 +148,16 @@ public sealed partial class MobileBootstrapClient
             if (r.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (r.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (r.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeObserverAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { BladeRootObserver = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
-        if (opcode == Op.Logout) { _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
+        if (opcode == Op.Logout) { _bladeObserverAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
         return value;
     }
     private void AcceptTumoDemoAuthentication(AuthResult auth)
     {
+        if(auth.BladeRootObserverAccepted&&!BladeRootMode)throw new InvalidDataException("blade_observer_unrequested_capability");
+        _bladeObserverAccepted=BladeRootMode&&auth.BladeRootObserverAccepted;
         if (auth.TumoDemoAccepted || auth.BladeActionDemoAccepted != EnableBladeActionDemo || auth.BladeRootCombatAccepted != EnableBladeRootCombat || auth.BladeRootFieldAccepted != EnableBladeRootField || auth.BladeRootEnduranceAccepted != EnableBladeRootEndurance)
             throw new InvalidDataException("mobile_blade_action_demo_capability_not_accepted");
         _tumoDemoAccepted = auth.BladeActionDemoAccepted; _bladeRootCombatAccepted = auth.BladeRootCombatAccepted; _bladeRootFieldAccepted = auth.BladeRootFieldAccepted; _bladeRootEnduranceAccepted = auth.BladeRootEnduranceAccepted;
@@ -315,6 +319,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void RetireTumoDemo()
     {
+        RetireBladeObserver();
         RetireBladeGasSupply();
         if (_tumoStateRequest is { } id) { _pending.Remove(id); _controlDeadline.Complete(id); }
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();

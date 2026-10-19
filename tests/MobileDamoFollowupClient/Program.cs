@@ -349,7 +349,76 @@ await using var supplyCold=await Harness.Create();
 supplyCold.PublishState(supplyCold.StateValue with{StateSequence=1,MovementSession=new string('d',32),NextCastSequence=3,PlayerRevision=21,Revision=8,Gas=supplyThirdReply.Receipt!.GasAfter,GasSupplyPolicy=MobileBladeGasSupplyContract.Policy});
 Check(supplyCold.Client.HasBladeTestGasSupply&&supplyCold.Client.BladeRootEnduranceState!.Gas!.Current==10&&!supplyCold.Client.BladeTestGasRefillPending,"new_scope_admits_confirmed_new_policy_without_old_authorization");
 Reject(()=>supplyCold.PublishState(supplyCold.StateValue with{StateSequence=2,GasSupplyPolicy=null}),"mobile_tumo_demo_state_domain","new_gas_policy_requires_exact_supply_capability");
-Console.WriteLine($"FINALPASS {checks} Root client checks including explicit2962 supply and synthetic correlated2963/2961; no Store commit or cold persistence claim");
+// Public observer controls are synthetic wire receipts, independent of local187.
+await using var observer = await Harness.Create();
+observer.PublishState(observer.StateValue with { StateSequence=1, MovementSession=new string('a',32) });
+Check(!observer.Client.CanUseBladeObserver,"old_server_without_observer_acceptance_keeps_owner_only");
+observer.EnableObserver();
+var observerStart=observer.ObserverStart(1);
+Check(MobileBladeObserverContract.IsStartValid(observerStart)&&observer.Client.CanUseBladeObserver,"exact_public35_observer_scope_and_catalog");
+observer.ObserverControl(observerStart); // Unknown caster is permanently non-replayable.
+observer.CreateObserverCaster();observer.ObserverControl(observerStart);observer.ObserverStage(observerStart,193);
+Check(observer.Client.BladeObserverEvents.Count==0,"unknown_then_known82_does_not_replay_start_or193");
+var observerDigest=observer.ObserverStart(2) with {Definition=observer.Luohan with{ConfigurationDigest=new string('e',64)}};
+observer.ObserverControl(observerDigest);observer.ObserverStage(observerDigest,193);
+Check(observer.Client.BladeObserverEvents.Count==0,"shape_only_other_digest_cannot_authorize_public_action");
+var observerWrongScope=observer.ObserverStart(3) with{ObserverMovementSession=new string('b',32)};
+observer.ObserverControl(observerWrongScope);observer.ObserverStage(observerWrongScope,193);
+Check(observer.Client.BladeObserverEvents.Count==0,"other_observer_session_cannot_authorize_public_action");
+Reject(()=>observer.ObserverControl(observer.ObserverStart(4) with{Definition=observer.Jiaye}),"blade_observer_start_shape","only_public35_not_another_gas_skill");
+observer.ObserverEquip(1001);observer.ObserverControl(observer.ObserverStart(5));observer.ObserverStage(observer.ObserverStart(5),193);
+Check(observer.Client.BladeObserverEvents.Count==0,"known_remote_blade_does_not_claim_glove35");
+observer.ObserverEquip(1010);Check(((PlayerCreateBody)observer.ObserverCaster.Snapshot().Body).Player.VisibleEquipment.Single().Item.TypeId==1010,"remote417_true_staff_identity_is_projected");
+Reject(()=>observer.World(MobileWorldCodec.EncodeEquipmentReload(new(observer.ObserverGuid,[observer.ObserverItem(1005,wrongIdentity:true)]))),"blade_observer_equipment_identity","remote417_cannot_borrow_owner_or_blade_identity");
+observer.ObserverEquip(1005);
+Check(((PlayerCreateBody)observer.ObserverCaster.Snapshot().Body).Player.VisibleEquipment.Single().Item.Guid==MobileLuohanWeaponCatalog.WireGuid(43),"remote417_true_glove43_identity_is_projected");
+var observerOwn=await observer.Cast(1038); // This real local187 remains independently pending.
+var observerOwnState=observer.Client.BladeRootEnduranceState;var observerOwnCooldown=observer.Client.BladeCooldownFor(1038);int observerOwnEvents=observer.Client.BladeRootEnduranceEvents.Count;
+var observerNormal=observer.ObserverStart(6);observer.ObserverControl(observerNormal);observer.ObserverStage(observerNormal,193);
+Check(observer.Client.BladeObserverEvents.Count==1&&observer.Client.BladeObserverEvents[^1].Start.CastSerial==6&&observer.Client.BladeRootEndurancePending,"remote193_does_not_require_or_replace_local_pending");
+var observerChant=observer.Client.BladeObserverEvents[^1];
+Check(observer.Client.CurrentBladeObserverEvent(observerChant)&&ReferenceEquals(observerChant.Caster,observer.ObserverCaster)&&observerChant.Caster.Guid!=observer.Hero,"public_receipt_captures_exact_remote82_creation");
+Check(observer.Client.RemotePlayerScope!.Project(observer.ObserverCaster).HeadingDegrees==90,"actual_remote193_updates_original_real_facing");
+observer.ObserverStage(observerNormal with{CastSerial=99},194);
+Check(observer.Client.BladeObserverEvents.Count==1,"other_serial_cannot_advance_public_root");
+observer.ObserverStage(observerNormal,194);observer.ObserverStage(observerNormal,195);
+var observerImpact=observer.ObserverImpact(observerNormal,2,25,1440,1415);
+Reject(()=>observer.ObserverHurt(observerImpact),"blade_observer_hurt_without_witness","remote176_requires_exact_prior_public_witness");
+Reject(()=>observer.ObserverControl(observerImpact with{Witness=observerImpact.Witness! with{TargetCreationGeneration=2}}),"blade_observer_impact_witness","wrong_target_server_generation_witness_rejected");
+observer.ObserverControl(observerImpact);observer.ObserverHurt(observerImpact);
+Check(observer.Client.BladeObserverEvents.Count==4&&observer.Client.BladeObserverEvents[^1] is{Kind:MobileTumoDemoEventKind.Hurt,Damage:25,FinalHp:1415},"matched_public_witness176_consumed_once");
+Reject(()=>observer.ObserverHurt(observerImpact),"blade_observer_hurt_without_witness","duplicate_no_serial176_cannot_repeat_feedback");
+observer.ObserverStop(observerNormal);
+Check(observer.Client.BladeObserverEvents.Count==5&&observer.Client.BladeObserverEvents[^1].Kind==MobileTumoDemoEventKind.Stop&&observer.Client.CurrentBladeObserverEvent(observerChant),"normal197_retires_action_but_current_creation_feedback_remains_valid");
+Check(ReferenceEquals(observerOwnState,observer.Client.BladeRootEnduranceState)&&observer.Client.Presentation.CurrentMp==100&&observer.Client.BladeRootEnduranceState!.Gas!.Current==10&&observer.Client.BladeCooldownFor(1038)==observerOwnCooldown&&observer.Client.BladeRootEnduranceEvents.Count==observerOwnEvents&&observer.Client.BladeRootEndurancePending,"public_root_does_not_mutate_private_state_resources_cooldowns_or_events");
+observer.Accept(observerOwn);observer.Stop(observerOwn,true);observer.Ready();
+observer.ObserverControl(observerNormal);observer.ObserverStage(observerNormal,193);
+Check(observer.Client.BladeObserverEvents.Count==5,"retired_publication_is_not_rearmed");
+var observerZero=observer.ObserverStart(7);observer.ObserverControl(observerZero);observer.ObserverStage(observerZero,193);observer.ObserverStage(observerZero,194);observer.ObserverStage(observerZero,195);
+Reject(()=>observer.ObserverStop(observerZero),"blade_observer_stop_order","normal197_requires_consumed_public_impact");
+var observerMiss=observer.ObserverImpact(observerZero,1,0,1415,1415);observer.ObserverControl(observerMiss);observer.ObserverHurt(observerMiss);observer.ObserverStop(observerZero);
+Check(observer.Client.BladeObserverEvents[^2] is{AttackResult:1,Damage:0},"public_zero_miss_consumes_ordinal_and_allows_normal197");
+var observerFatal=observer.ObserverStart(8);observer.ObserverControl(observerFatal);observer.ObserverStage(observerFatal,193);observer.ObserverStage(observerFatal,194);observer.ObserverStage(observerFatal,195);
+observer.Health(0);observer.Die();var observerFatalWitness=observer.ObserverImpact(observerFatal,2,1415,1415,0);observer.ObserverControl(observerFatalWitness);observer.ObserverHurt(observerFatalWitness);observer.ObserverStop(observerFatal);
+var observerFatalEvent=observer.Client.BladeObserverEvents[^2];
+Check(observer.Target.Snapshot().Body.Unit.IsDead&&observer.Scope.Project(observer.Target).Health64==0&&observer.Client.CurrentBladeObserverEvent(observerFatalEvent),"real85_171_same_creation_retains_confirmed_fatal_tail");
+observer.Recreate();
+Check(!observer.Client.CurrentBladeObserverEvent(observerFatalEvent)&&observer.Client.BladeObserverEvents.Count==0&&observer.Scope.Project(observer.Target).Health64==1440,"83_new82_invalidates_old_receipts_and_resets_actual_hp");
+var observerOldLife=observer.ObserverStart(9);observer.ObserverControl(observerOldLife);observer.ObserverStage(observerOldLife,193);
+Check(observer.Client.BladeObserverEvents.Count==0,"new_target82_does_not_accept_old_server_creation");
+var observerNewLife=observer.ObserverStart(10) with{TargetCreationGeneration=2};observer.ObserverControl(observerNewLife);observer.ObserverStage(observerNewLife,193);
+Check(observer.Client.BladeObserverEvents.Count==1,"new_target82_accepts_fresh_server_generation_only");
+observer.ObserverStop(observerNewLife,true);var observerBeforeLeave=observer.Client.BladeObserverEvents[^1];
+observer.World(MobileWorldCodec.EncodeRemoveObject(observer.ObserverGuid));observer.CreateObserverCaster();
+Check(!observer.Client.CurrentBladeObserverEvent(observerBeforeLeave)&&observer.Client.BladeObserverEvents.Count==0,"remote83_new82_retires_previous_caster_creation");
+var observerOldCaster=observer.ObserverStart(11) with{TargetCreationGeneration=2};observer.ObserverControl(observerOldCaster);observer.ObserverStage(observerOldCaster,193);
+Check(observer.Client.BladeObserverEvents.Count==0,"new_caster82_rejects_old_public_generation");
+var observerNewCaster=observer.ObserverStart(12) with{CasterCreationGeneration=2,TargetCreationGeneration=2};observer.ObserverControl(observerNewCaster);observer.ObserverStage(observerNewCaster,193);
+Check(observer.Client.BladeObserverEvents.Count==1,"fresh_caster_and_target_generations_bind_new_root");
+observer.Call("RetireTumoDemo");observer.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);observer.ObserverStage(observerNewCaster,194);observer.ObserverControl(observer.ObserverImpact(observerNewCaster,2,10,1440,1430));
+Check(!observer.Client.CanUseBladeObserver&&observer.Client.BladeObserverEvents.Count==0,"leaving_discards_controls_and_stages_without_rebinding_or_local_pending");
+
+Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public35 observer controls; synthetic wire, no Host or Store claim");
 
 
 });
@@ -561,5 +630,48 @@ sealed class Harness : IAsyncDisposable
     }
     public void SupplyReply(MobileBladeGasSupplyReply reply)=>Call("ReceiveBladeGasSupplyReply",new Wire(MobileBladeGasSupplyContract.Reply,WireJson.Encode(reply)));
     public bool DrainSupplyReply(MobileBladeGasSupplyReply reply)=>(bool)Call("TryDrainRetiredTumoPacket",new Wire(MobileBladeGasSupplyContract.Reply,WireJson.Encode(reply)))!;
+    public ObjGuid ObserverGuid => ObjGuid.Create(43,11);
+    public New_OrdinaryObject ObserverCaster => Client.RemotePlayerScope!.Registry.FindController(ObserverGuid)!;
+    public void EnableObserver()
+    {
+        Field("_bladeObserverAccepted",true);
+        Field("<RemotePlayerScope>k__BackingField",new New_OrdinaryRenderScope(Hero,Map,1,OrdinaryAdmissionPolicy.RemotePlayerV1,allowPathMotion:true,allowCrossMapRemote:true,allowEquipment:true));
+    }
+    public ItemInSlot ObserverItem(uint type,bool wrongIdentity=false)
+    {
+        uint id=type switch{1001=>MobileTumoWeaponCatalog.WireGuid(43),1005=>MobileLuohanWeaponCatalog.WireGuid(43),1010=>MobileFuhuWeaponCatalog.WireGuid(43),_=>0};
+        return new(){Slot=10,Item=new(){Guid=wrongIdentity?id-1:id,SerialNumber=id,TypeId=type,Count=1,Creator=43,Owner=43}};
+    }
+    public void CreateObserverCaster()
+    {
+        var body=new PlayerCreateBody{Locatable=new(){InstanceGuidConsumedDiscarded=Map,Position=Target.Snapshot().Body.Locatable.Position,Direction=new(0,0,1)},Unit=new(){CharPrototypeId=900}};
+        body.Player.CreateConfigId=1011;body.Player.Name="observer-caster";body.Player.VisibleEquipment.Add(ObserverItem(1005));
+        body.Values32[4]=1;body.Values32[9]=BitConverter.SingleToInt32Bits(2);body.Values64[3]=100;body.Values64[4]=105;
+        World(MobileWorldCodec.EncodeCreateObject(new(ObserverGuid,body),Hero));
+    }
+    public void ObserverEquip(uint type)=>World(MobileWorldCodec.EncodeEquipmentReload(new(ObserverGuid,[ObserverItem(type)])));
+    public MobileBladeObserverStart ObserverStart(uint serial)=>new(){PolicyId=MobileBladeObserverContract.PolicyId,PolicyVersion=1,
+        PublicationId=serial.ToString("x32"),ObserverCharacterId=42,ObserverGeneration=1,ObserverMovementSession=_state.MovementSession,MapId=8,
+        RuntimeMode=MobileBladeRootEnduranceContract.RuntimeMode,CasterUid=43,CasterCharacterGeneration=1,CasterCreationGeneration=1,
+        TargetSessionEpoch=new string('f',32),TargetUid=28732,TargetCreationGeneration=1,CastSerial=serial,CastInstance=(43UL<<32)|serial,
+        Definition=Luohan,TargetHealth=MobileBladeRootEnduranceContract.TargetHealth,MaximumHp=1440};
+    public void ObserverControl(MobileBladeObserverStart start)=>Call("ReceiveBladeObserverControl",new Wire(MobileBladeObserverContract.Start,WireJson.Encode(start)));
+    public void ObserverControl(MobileBladeObserverImpact impact)=>Call("ReceiveBladeObserverControl",new Wire(MobileBladeObserverContract.Impact,WireJson.Encode(impact)));
+    public void ObserverStage(MobileBladeObserverStart start,ushort opcode)
+    {
+        uint duration=opcode switch{193=>0,194=>166,_=>300};var position=Target.Snapshot().Body.Locatable.Position;
+        World(MobileWorldCodec.EncodeSpellStage(opcode,new(ObserverGuid,position,new(1,0,0),start.CastInstance,11069,1,Npc,position,start.CastSerial,0,duration,0,1)));
+    }
+    public MobileBladeObserverImpact ObserverImpact(MobileBladeObserverStart start,int result,long damage,long before,long after)=>new(){
+        PolicyId=MobileBladeObserverContract.PolicyId,PolicyVersion=1,PublicationId=start.PublicationId,ObserverCharacterId=start.ObserverCharacterId,
+        ObserverGeneration=start.ObserverGeneration,ObserverMovementSession=start.ObserverMovementSession,MapId=start.MapId,CasterUid=start.CasterUid,
+        CasterCreationGeneration=start.CasterCreationGeneration,TargetSessionEpoch=start.TargetSessionEpoch,
+        Witness=new(){CastSerial=start.CastSerial,CastInstance=start.CastInstance,DefinitionId=Luohan.DefinitionId,TargetUid=start.TargetUid,
+            TargetCreationGeneration=start.TargetCreationGeneration,Ordinal=1,AttackResult=result,Damage=damage,HpBefore=before,HpAfter=after,MaximumHp=1440,
+            TargetHealth=MobileBladeRootEnduranceContract.TargetHealth}};
+    public void ObserverHurt(MobileBladeObserverImpact impact){var w=impact.Witness!;World(MobileWorldCodec.EncodeUnitHurt(new(Npc,ObserverGuid,w.AttackResult,w.Damage,w.HpAfter,11069)));}
+    public void ObserverStop(MobileBladeObserverStart start,bool canceled=false)
+    {var position=Target.Snapshot().Body.Locatable.Position;World(MobileWorldCodec.EncodeSpellStop(new(ObserverGuid,position,new(1,0,0),start.CastInstance,11069,1,Npc,position,start.CastSerial,0,canceled,0)));}
+
     public ValueTask DisposeAsync() { Client.Dispose(); _peer.Dispose(); _listener.Stop(); return ValueTask.CompletedTask; }
 }

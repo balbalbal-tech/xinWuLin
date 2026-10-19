@@ -49,6 +49,11 @@ internal partial class TumoDemoReceiptPresentation : Node
 
     // Networking has already validated actual188, current scope and both creations.
     internal bool BindAccepted188(long owner, TumoDemoVisualIdentity identity, ActorView caster)
+        => BindConfirmedRoot(owner, identity, caster, "admitted188_waiting_for_actual193");
+    // Public observer authorization is distinct from an owner188 acceptance.
+    internal bool BindObservedRoot(long owner, TumoDemoVisualIdentity identity, ActorView caster)
+        => BindConfirmedRoot(owner, identity, caster, "admitted_public_root_waiting_for_actual193");
+    private bool BindConfirmedRoot(long owner, TumoDemoVisualIdentity identity, ActorView caster, string diagnostic)
     {
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
@@ -58,7 +63,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         UnbindCaster(); StopAnimation();
         _caster = caster; _casterParent = caster.GetParent(); _casterId = caster.EntityId;
         _ownerExit = Clear; caster.TreeExiting += _ownerExit;
-        Diagnostic = "admitted188_waiting_for_actual193"; return true;
+        Diagnostic = diagnostic; return true;
     }
     internal bool Observe(long owner, TumoDemoVisualIdentity current, long receipt, ushort opcode,
         int animationTime = 0, bool isCanceled = false)

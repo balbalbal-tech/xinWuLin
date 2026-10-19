@@ -83,6 +83,8 @@ public sealed partial class BusinessServer
         // Each ordinal has one committed witness and exactly one native176.
         // Later queries return ordinary state, never another witness or damage.
         PublishMobileTumoState(peer,impactWitness:witness);
-        SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,witness.AttackResult,witness.Damage,witness.HpAfter,cast.Stage.SpellId)));
+        var hurt=new MobileUnitHurt(snap.Guid,scope.Hero,witness.AttackResult,witness.Damage,witness.HpAfter,cast.Stage.SpellId);
+        SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(hurt));
+        PublishMobileBladeObserverImpact(peer,cast,witness,hurt);
     }
 }

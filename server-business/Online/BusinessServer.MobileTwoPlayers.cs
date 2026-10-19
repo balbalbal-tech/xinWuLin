@@ -10,7 +10,7 @@ public sealed partial class BusinessServer
     // Read existing held peer state only. Filtering is identical to the old
     // two-player loop and the single-player BlocksMobileSelectionTakeover gate.
     private string? MobilePlayerAdmissionRejection(Peer incoming,uint character) =>
-        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&!MobileTumoDemoEnabled,
+        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&(!MobileTumoDemoEnabled||MobileBladeObserverAdmission(incoming)),
             _peers.Values.Where(peer=>!ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null)
                 .Select(peer=>new MobileSelectionOccupant(peer.Character==character,peer.Account==incoming.Account,
                     BlocksMobileSelectionTakeover(incoming,peer,character))));
@@ -54,6 +54,7 @@ public sealed partial class BusinessServer
         if(target.KnownPlayers.Count!=0)throw new InvalidOperationException("remote_player_capacity");
         SendMobile(recipient,MobileWorldCodec.EncodeCreateObject(new(source.Hero,BuildRemotePlayer(source,sampledPercent)),target.Hero));
         target.KnownPlayers.Add(source.Character,source);
+        PublishBladeObserverEquipmentTo(recipient,target,source);
     }
     private void PublishRemoteFemaleEquipment(Peer sourcePeer,MobileSelection source,Packet reload)
     {

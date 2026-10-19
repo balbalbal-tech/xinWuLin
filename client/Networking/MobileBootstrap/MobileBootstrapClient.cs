@@ -331,6 +331,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if(TryDrainRetiredTumoPacket(packet))continue;
                 if(packet.Opcode==MobileTumoDemoOp.State){ReceiveTumoDemoState(packet);continue;}
                 if(packet.Opcode==MobileBladeGasSupplyContract.Reply){ReceiveBladeGasSupplyReply(packet);continue;}
+                if(packet.Opcode is MobileBladeObserverContract.Start or MobileBladeObserverContract.Impact){ReceiveBladeObserverControl(packet);continue;}
                 if(TryDrainRetiredFemaleEquipmentPacket(packet))continue;
                 if(packet.Opcode is MobileFemaleEquipmentOp.State or MobileFemaleEquipmentOp.Reply){ReceiveFemaleEquipmentControl(packet);continue;}
                 if(packet.Opcode is MobileIronSpearOp.State or MobileIronSpearOp.Reply){ReceiveIronSpearControl(packet);continue;}
@@ -546,6 +547,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private void HandleWorld(MobilePacket packet)
     {
         ObserveBladeRootCombatLifecycle(packet);
+        ObserveBladeObserverLifecycle(packet);
+        if(TryReceiveBladeObserverWorld(packet))return;
         if(TryReceiveTumoDemoWorld(packet))return;
         PruneRemoteCombatPreview();
         ObserveRemoteCombatLifecycle(packet);
@@ -595,7 +598,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     Presentation = new(projected, false, null, EmptyNpcs());
                 if(FemaleEquipmentAccepted)OrdinaryScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.CanonicalCreatureV1);
                 if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,includeCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,includeCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,allowCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,allowCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted,allowCombatWander:EnableCombatWander&&_combatWanderAccepted,allowCombatDensityWander:EnableCombatDensityWander&&_combatDensityWanderAccepted,allowCombatFieldWander:EnableCombatFieldWander&&_combatFieldWanderAccepted);
-                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview||FemaleTwoPlayer,allowFemalePlayer:FemaleTwoPlayer);
+                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview||FemaleTwoPlayer||BladeRootMode&&_bladeObserverAccepted,allowFemalePlayer:FemaleTwoPlayer);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -632,6 +635,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if(EnableTwoPlayer && incomingGuid!=HeroGuid && incomingGuid.TypeId==11)
                 {
                     if(!WorldOwnerCurrent||!_objects.TryGetValue(HeroGuid,out var self)||self.Body is not HeroCreateBody||RemotePlayerScope is not { } remote||!remote.Registry.Active)throw new InvalidDataException("remote_before_hero");
+                    if(BladeRootMode&&_bladeObserverAccepted&&MobileWorldCodec.DecodeCreateObject(packet,HeroGuid).Body is PlayerCreateBody remoteBody)ValidateBladeObserverEquipment(incomingGuid,remoteBody.Player.VisibleEquipment);
                     bool existed=remote.Registry.FindController(incomingGuid)is not null;remote.Receive(packet);if(!existed)CreateCount++;return;
                 }
                 if (RequireGodotPresentation && incomingGuid != HeroGuid &&
@@ -771,7 +775,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 {
                     var equipmentUpdate=MobileWorldCodec.DecodeEquipmentReload(packet);
                     if(equipmentUpdate.Guid==HeroGuid)equipment.CheckVisible(equipmentUpdate.Equipment);
-                    else if(RemotePlayerScope is {} remoteEquipment)remoteEquipment.ReceiveRemoteEquipment(packet);
+                    else if(RemotePlayerScope is {} remoteEquipment){ValidateBladeObserverEquipment(equipmentUpdate.Guid,equipmentUpdate.Equipment);remoteEquipment.ReceiveRemoteEquipment(packet);}
                     else throw new InvalidDataException("mobile_equipment_remote_scope");
                 }
                 else if(packet.Opcode==102)equipment.ApplyCreate(MobileWorldCodec.DecodeInventoryCreate(packet));

@@ -1,0 +1,11 @@
+# Original packet and NEW timing boundaries
+
+The original mobile193/194/195/197/176 and existing target85/171 codecs remain in use. This batch does not claim to have recovered the original GS caster broadcast producer or full AOI. The source35 root's existing NEW accepted-stage schedule, one-target damage policy and single primary stay unchanged. NEW controls2964/2965 establish a current-known observer relationship around those original packets. They are server-to-client only and admitted only for the negotiated Root capability.
+
+The target epoch is the Host world epoch and the target generation is the current canonical creature creation. Caster creation generation is a NEW runtime-only monotonic counter attached to the exact MobileSelection; it is not a recovered native field or a persisted timer. Observer scope/lease, caster scope/runtime/root, target creation and same-instance membership are checked again at every public publication. Original82/83/current-entry identity supplies client lifetime fences. Joining mid-root has no historical replay.
+
+Only source35/display11069 L1 is presented remotely. Source177/178 and binding status remain outside this batch. The other12 Root skills are not broadcast. The original private2961 state and188 acceptance are not sent to an observer. Each player keeps its own inventory, Gas, cooldowns and two random streams. Existing85/171 recipient rules are reused; bounded validation does not claim a live kill or respawn.
+
+## Actual validation
+
+The second Host chain completed naturally with 87 main assertions plus 72 same-gate transition assertions. 3 actual source35 roots consumed 3 Gas and no MP; 3 hit and 0 natural miss. Both TCP streams matched the public/native sequence and target85; observer departure after193 and subsequent reentry retired the old public scope. Every accepted/impact/end was independently audited in the durable-before-publication gate. The observer ledger and both random streams stayed unchanged. No live death was manufactured or observed. Shape and Host build/run each exited0. The first Host test build stopped on two nullable fixture references before TCP; one Program-only correction is retained separately. Detailed inputs, logs, exact counters and packet facts are in the validation receipt.

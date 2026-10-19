@@ -267,6 +267,7 @@ public sealed partial class BusinessServer
                 session.Cast.ChannelSent=true;
                 SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=definition.ChannelMilliseconds}));
             }
+            BeginMobileBladeObserver(peer,scope,session.Cast);
             PublishMobileTumoState(peer);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
@@ -288,7 +289,8 @@ public sealed partial class BusinessServer
     }
     private void MarkMobileTumoMovement(Peer peer)
     {if(peer.TumoDemoAccepted&&_mobileTumoSessions.TryGetValue(peer.Id,out var s))s.MovementSerial=checked(s.MovementSerial+1);}
-    private void RetireMobileTumoDemo(Peer peer)=>_mobileTumoSessions.Remove(peer.Id);
+    private void RetireMobileTumoDemo(Peer peer)
+    {RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
     private void TickMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
@@ -316,6 +318,7 @@ public sealed partial class BusinessServer
                         if(!cancelled&&cast.ChannelSent&&!cast.CastSent&&elapsed>=(double)cast.Definition.ChantMilliseconds+cast.Definition.ChannelMilliseconds)
                         {
                             cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
+                            PublishMobileBladeObserverCast(peer,cast);
                             if(MobileBladeRootCombatEnabled)CommitAndPublishBladeRootImpact(peer,scope,cast,root);
                         }
                         // Reload the committed record: the first transaction may
@@ -343,6 +346,7 @@ public sealed partial class BusinessServer
                             var actual=scope.Registry.CaptureMetric(scope.Runtime!);
                             SendMobile(peer,MobileWorldCodec.EncodeSpellStop(new(cast.Stage.Caster,MetricWire(actual.State.Position),cast.Stage.Direction,
                                 cast.Stage.InstanceId,cast.Stage.SpellId,cast.Stage.Level,cast.Stage.Target,cast.Stage.TargetPosition,cast.Stage.SpellSerial,0,cancelled,0)));
+                            EndMobileBladeObserver(peer,cast,cancelled);
                             PublishMobileTumoState(peer);continue;
                         }
                     }
@@ -375,6 +379,7 @@ public sealed partial class BusinessServer
             var writer=new PacketWriter();writer.I32(equip?1:0);writer.U32(equip?swap.Bag:swap.Equipment);writer.I32(equip?0:1);writer.U32(equip?swap.Equipment:swap.Bag);
             SendMobile(peer,new(106,writer.ToArray()));SendMobile(peer,new(equip?(ushort)99:(ushort)101,[]));
             SendMobile(peer,MobileWorldCodec.EncodeEquipmentReload(new(scope.Hero,MobileTumoEquipmentPolicy.Equipped(_store.State,scope.Character))));
+            PublishMobileBladeObserverEquipment(peer,scope);
             PublishMobileTumoState(peer);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}

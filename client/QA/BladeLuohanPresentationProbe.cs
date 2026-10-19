@@ -76,6 +76,35 @@ public partial class BladeLuohanPresentationProbe : Node3D
             var fatalImpact=Nodes(target).OfType<LuohanMeshImpact>().Single(n=>!n.Finished);
             RemoveChild(target);Check(fatalImpact.Finished,"actual_actor_tree_exit_immediately_retires_hit");target.QueueFree();
             visual.Retire();Check(!visual.Active&&visual.LuohanActiveCount==0,"scope_retirement_clears_all_source_visuals");
+            // A second actual actor uses public authorization, without owner188 or the local Hero.
+            var remote=new ActorView();AddChild(remote);remote.Initialize(43,"",TrainingAssets.Model,Colors.White,true);remote.SetProcess(false);
+            remote.ConfigureDirectSourceLocomotion();remote.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.FlyingFishHand);remote.UpdateState(Vector3.Zero,false,false,true);remote._Process(.01);
+            var remoteTarget=new ActorView();AddChild(remoteTarget);remoteTarget.Initialize(28732,"",HumanoidImpactTargets.Model,Colors.White,true);remoteTarget.SetProcess(false);remoteTarget.UpdateState(Vector3.Zero,false,false,true);
+            var observed=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(observed);
+            var remoteScope=new object();var remoteCreation=new object();var remoteTargetCreation=new object();
+            var publicRoot=new TumoDemoVisualIdentity(remoteScope,remoteCreation,remoteTargetCreation,41,(43UL<<32)|1,definition,true);
+            string heroClip=actor.CurrentClip;bool remoteCurrent=true;
+            Check(remote.SourceMeshCount==4&&remote.EquippedAppearanceAttachmentCount==0&&observed.BindObservedRoot(100,publicRoot,remote)&&observed.Diagnostic=="admitted_public_root_waiting_for_actual193","public_authorization_binds_true_second_glove_actor_without188");
+            Check(observed.ActionCount==0&&observed.Observe(100,publicRoot,101,193)&&remote.CurrentClip==LuohanSourceData.ClipName&&actor.CurrentClip==heroClip,"remote193_animates_only_remote_actor");
+            Check(!observed.Observe(100,publicRoot with{CasterCreation=new object()},102,194,166),"remote_stage_wrong_caster_creation_cannot_advance");
+            Check(observed.Observe(100,publicRoot,102,194,166)&&observed.Observe(100,publicRoot,103,195,300)&&observed.LuohanImpactCount==0&&observed.PlayingSoundCount==0,"remote194_195_do_not_guess_damage_or_sound");
+            Check(observed.ObserveConfirmedDamage(100,publicRoot,104,2,25,remoteTarget,()=>remoteCurrent)&&observed.LuohanImpactCount==1&&observed.LuohanHitSoundCount==1,"public_correlated_positive176_drives_exact_original_hit_and_lhq");
+            var remoteImpact=Nodes(remoteTarget).OfType<LuohanMeshImpact>().Single(n=>!n.Finished);
+            Check(remoteImpact.GetParent()==remoteTarget.ResolveSourceSocket("$hit/0")&&remoteImpact.AllocatedParticleCount==8,"remote_hit_uses_current_target_original_socket_mesh");
+            Check(!observed.ObserveConfirmedDamage(100,publicRoot,105,2,25,remoteTarget,()=>remoteCurrent),"public_duplicate_ordinal1_cannot_repeat_effect");
+            observed.Advance(1);
+            Check(observed.Observe(100,publicRoot,106,197)&&!observed.Active&&!remoteImpact.Finished&&actor.CurrentClip==heroClip,"public197_preserves_confirmed_hit_tail_and_local_actor");
+            remoteCurrent=false;observed.Advance(0);
+            Check(remoteImpact.Finished&&observed.LuohanActiveCount==0,"observer83_creation_closure_clears_old_hit_tail");
+            var newPublicRoot=publicRoot with{TargetCreation=new object(),Serial=42,Instance=(43UL<<32)|2};
+            Check(observed.BindObservedRoot(110,newPublicRoot,remote)&&observed.Observe(110,newPublicRoot,111,193)&&observed.Observe(110,newPublicRoot,112,194,166)&&observed.Observe(110,newPublicRoot,113,195,300),"fresh_public_root_uses_new_target_creation");
+            Check(!observed.ObserveConfirmedDamage(110,newPublicRoot,114,1,0,remoteTarget,()=>true)&&observed.LuohanImpactCount==1,"public_real_miss_has_no_hit_or_audio");
+            Check(observed.Observe(110,newPublicRoot,115,197,isCanceled:true)&&!observed.Active,"public_cancel_retires_remote_action");
+            var fatalPublicRoot=newPublicRoot with{Serial=43,Instance=(43UL<<32)|3};observed.BindObservedRoot(120,fatalPublicRoot,remote);observed.Observe(120,fatalPublicRoot,121,193);observed.Observe(120,fatalPublicRoot,122,194,166);observed.Observe(120,fatalPublicRoot,123,195,300);
+            remoteTarget.UpdateState(Vector3.Zero,false,true,true);string remoteDeath=remoteTarget.CurrentClip;
+            Check(observed.ObserveConfirmedDamage(120,fatalPublicRoot,124,2,25,remoteTarget,()=>true)&&remoteTarget.Dead&&remoteTarget.CurrentClip==remoteDeath,"public_fatal_same_creation_feedback_does_not_cover_Death");
+            RemoveChild(remote);Check(!observed.Active&&observed.LuohanActiveCount==0,"remote_caster_tree_exit_retires_action_and_confirmed_tail");
+            remote.QueueFree();remoteTarget.QueueFree();observed.QueueFree();
             visual.QueueFree();actor.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
             GD.Print($"FINALPASS BLADE_LUOHAN {_checks}");GetTree().Quit(0);
         }

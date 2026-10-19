@@ -126,6 +126,10 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     // Called only after the facade matches the current remote197 root. Passing
     // the actual entry and creation prevents a stale GUID from moving its replacement.
     internal bool ApplyRemoteSpellStop(New_OrdinaryObject expected, object creation, Vector3f position, Vector3f direction)
+        => ApplyRemoteSpellStagePose(expected, creation, position, direction);
+    // Original SpellExhibitionMgr also applies this same real pose/AbortSmoothMove
+    // for admitted remote193/194/195. No path or network-position replacement.
+    internal bool ApplyRemoteSpellStagePose(New_OrdinaryObject expected, object creation, Vector3f position, Vector3f direction)
     {
         CheckActive();
         if (!remotePlayer || !expected.Alive || !ReferenceEquals(expected.CreationIdentity, creation) ||

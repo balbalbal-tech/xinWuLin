@@ -23,6 +23,8 @@ internal partial class AdventureView
     }
     internal string MobileTumoDemoVisualDiagnostic { get; private set; } = "inactive";
     internal void ClearMobileTumoDemoVisual()
+    { ClearMobileTumoOwnerVisual(); ClearMobileBladeObserverVisual(); }
+    private void ClearMobileTumoOwnerVisual()
     {
         ClearMobileTumoIdleHeading(); ClearMobileBladeRootNumbers();
         if (_tumoVisual is { } visual && GodotObject.IsInstanceValid(visual))
@@ -32,14 +34,15 @@ internal partial class AdventureView
     }
     internal void ProcessMobileTumoDemo(MobileBootstrapClient owner)
     {
+        ProcessMobileBladeObserver(owner);
         if (!ReferenceEquals(_tumoVisualOwner, owner))
-        { ClearMobileTumoDemoVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
+        { ClearMobileTumoOwnerVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
         if (!(owner.CanUseBladeActionDemo || owner.CanUseBladeRootCombat || owner.CanUseBladeRootField || owner.CanUseBladeRootEndurance) || !HeroReady || _player is null || _player.Dead || _held is null ||
             _mobileBinding is not { } binding || !MobileCurrent(binding) || binding.ScopeEpoch != owner.ScopeEpoch ||
             owner.Presentation.Hero is not { } hero || hero.Guid != binding.HeroGuid || owner.OrdinaryScope is not { } scope ||
             ordinaryObjects is null || !ReferenceEquals(ordinaryObjects.Scope, scope))
-        { ClearMobileTumoDemoVisual(); return; }
-        if (_tumoVisualBinding is not null && _tumoVisualBinding != binding) ClearMobileTumoDemoVisual();
+        { ClearMobileTumoOwnerVisual(); return; }
+        if (_tumoVisualBinding is not null && _tumoVisualBinding != binding) ClearMobileTumoOwnerVisual();
         foreach (var receipt in owner.TumoDemoEvents)
         {
             if (receipt.Sequence <= _tumoVisualLastEvent) continue;
