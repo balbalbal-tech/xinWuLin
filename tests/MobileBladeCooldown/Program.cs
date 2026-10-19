@@ -42,7 +42,7 @@ BusinessServer NewHost()
 var host=NewHost();var wires=new BladeRootWireProbe?[2];
 var clients=Enumerable.Range(0,2).Select(_=>new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootEndurance:true)).ToArray();
 MobileBootstrapClient Client()=>clients[active];BladeRootWireProbe Wire()=>wires[active]??throw new InvalidOperationException("wire");
-long lastPump=Stopwatch.GetTimestamp();string[] usernames=Enumerable.Range(0,2).Select(_=>"staffbasic"+Guid.NewGuid().ToString("N")[..12]).ToArray();string password=Guid.NewGuid().ToString("N");
+long lastPump=Stopwatch.GetTimestamp();string[] usernames=Enumerable.Range(0,2).Select(_=>"rootmed"+Guid.NewGuid().ToString("N")[..12]).ToArray();string password=Guid.NewGuid().ToString("N");
 object Gate()=>typeof(BusinessServer).GetField("_gate",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
 (MetricState State,NewMobileMetricQueueInspection Queue,bool Ready) Actual()
 {lock(Gate()){var owner=owners[Character()];if(!owner.Registry.IsLive(owner.Handle))throw new InvalidOperationException("retired_metric_handle");return(owner.Registry.CaptureMetric(owner.Handle).State,owner.Registry.InspectMetricQueue(owner.Handle),owner.Registry.IsMetricSpatialTransferReady(owner.Handle));}}
@@ -111,45 +111,84 @@ void MoveToTarget()
  if(MetricPoint.Distance(Actual().State.Position,new(npc.Position.X,npc.Position.Z))>0.8)WalkTo(npc.Position.X,npc.Position.Z);
  Until(()=>Client().OrdinaryScope?.Registry.FindController(ObjGuid.Create(targetUid,10)) is{} target&&Client().IsBladeRootEnduranceTarget(target),"current target82");Refresh();
 }
+
 void BothKnown()
 {
- Until(()=>clients.All(c=>c.CanUseBladeRootBasicAttack&&c.CanUseBladeRootStaffBasicAttack&&c.CanUseBladeObserver)&&
+ Until(()=>clients.All(c=>c.CanUseBladeRootMedicine&&c.CanUseBladeRootEnemyCombat)&&
   clients[0].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[1],11)) is not null&&
-  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is not null,"both actual remote82/basic capability");
+  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is not null,"two actual Root medicine owners/current remote82");
 }
-void SendRaw(MobileSpellCastRequest request)
-{var packet=MobileWorldCodec.EncodeSpellCastRequest(request);Client().Connection.SendPacketAsync(new(packet.Opcode,packet.Payload)).GetAwaiter().GetResult();}
-void RejectUnsupportedWeapon()
+void RefreshMedicine()
 {
- Check(!Client().BladeRootEndurancePending&&Current().StaffBasicAttack is{WeaponEquipped:false}&&Current().BladeBasicAttack is{WeaponEquipped:true},"held true1001 authorizes GS3 but does not grant GS6");
- var field=typeof(MobileBootstrapClient).GetField("_tumoSerial",BindingFlags.Instance|BindingFlags.NonPublic)!;
- uint serial=checked((uint)field.GetValue(Client())!+1);field.SetValue(Client(),serial);
- var position=Client().RepeatedPath!.Motion.Position;var target=host.CaptureOrdinaryCreature(8,targetUid).Position;
- var request=new MobileSpellCastRequest(11277,serial,ObjGuid.Create(targetUid,10),target,(uint)typeof(MobileBootstrapClient).GetField("_combatSpeedEpoch",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Client())!,position,new(0,0,1));
- string before=Json(Ledger()),rng=Json(host.Store.State.MobileBladeRootCombats![Character()]);int begin=Wire().Observations.Count;
- SendRaw(request);
- Until(()=>Wire().Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode==188),"actual rejected GS6-display11277 on true1001 request187/188");
- var reply=MobileWorldCodec.DecodeSpellCastResponse(new(188,Wire().Observations.Skip(begin).Single(p=>!p.Upload&&p.Packet.Opcode==188).Packet.Payload));
- Check(reply.SpellSerial==serial&&reply.Error==1&&reply.InstanceId==0,"actual wrong-weapon11277 request error1/instance0");
- Check(Json(Ledger())==before&&Json(host.Store.State.MobileBladeRootCombats![Character()])==rng,"wrong-weapon11277 rejection no receipt or RNG");
+ long before=Client().RootMedicine.Value?.StateSequence??0;
+ Check(Client().TryRequestRootMedicineState(),"explicit medicine state request2967");
+ Until(()=>Client().RootMedicine.Value?.StateSequence>before&&!Client().RootMedicine.Pending,"matching2968 current inventory");
 }
-void WaitReady()
+StoredMobileRootMedicine? Medicines(){lock(Gate())return MobileRootMedicinePolicy.Find(host.Store.State,Character());}
+MobileRootMedicineRequest RawRequest(string action,MobileRootMedicineItem? item=null)
 {
- Refresh();
- while(Current().StaffBasicAttack is{} basic&&Current().ServerTimeMs<basic.ReadyAtMs)
- {long remaining=basic.ReadyAtMs-Current().ServerTimeMs;long wake=Stopwatch.GetTimestamp();Until(()=>Stopwatch.GetElapsedTime(wake).TotalMilliseconds>=remaining,"authoritative frequency wake",5);Refresh();}
- Until(()=>Client().CanCastBladeRootBasicAttack(Target()),"real1010 same-scope staff innate ready");
+ var state=Client().RootMedicine.Value!;
+ return new(){RequestId=Guid.NewGuid().ToString("N"),Action=action,CharacterId=state.CharacterId,Generation=state.Generation,
+  MovementSession=state.MovementSession,MapId=state.MapId,ExpectedMedicineRevision=state.Revision,ExpectedPlayerRevision=state.PlayerRevision,Item=item};
+}
+MobileRootMedicineReply RawControl(MobileRootMedicineRequest request)
+{
+ int begin=Wire().Observations.Count;
+ Client().Connection.SendPacketAsync(new(MobileRootMedicineContract.Request,WireJson.Encode(request))).GetAwaiter().GetResult();
+ Until(()=>Wire().Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode==2969&&p.Packet.Json<MobileRootMedicineReply>().RequestId==request.RequestId),"actual dedicated2969");
+ return Wire().Observations.Skip(begin).Last(p=>!p.Upload&&p.Packet.Opcode==2969&&p.Packet.Json<MobileRootMedicineReply>().RequestId==request.RequestId).Packet.Json<MobileRootMedicineReply>();
 }
 void AuditCommit()
 {
  if(characters.Any(id=>id==0))return;
  var before=host.Store.State;var after=JsonSerializer.Deserialize<OnlineState>(File.ReadAllBytes(Path.Combine(save,"business-world.json")),BusinessStore.Json)!;
- uint id=characters[0],observer=characters[1];var a=before.MobileTumoCasts![id];var b=after.MobileTumoCasts![id];
- if(a.Revision==b.Revision)return;
- Check(before.MobileMetricRecords[id].Resources==after.MobileMetricRecords[id].Resources&&MobileTumoDemoPolicy.Gas(before,id)==MobileTumoDemoPolicy.Gas(after,id),"sameGate innate transition costs zero actual MP/Gas/HP");
- Check(Json(before.MobileTumoWeapons![id])==Json(after.MobileTumoWeapons![id])&&Json(before.AdventurePlayers[id].Inventory)==Json(after.AdventurePlayers[id].Inventory),"sameGate true1010 inventory unchanged");
- Check(Json(before.MobileTumoCasts[observer])==Json(after.MobileTumoCasts[observer])&&Json(before.MobileBladeRootCombats![observer])==Json(after.MobileBladeRootCombats![observer])&&Json(before.MobileMetricRecords[observer])==Json(after.MobileMetricRecords[observer]),"sameGate observer private domains unchanged");
- Check(b.Casts.Count>=a.Casts.Count&&b.Casts.Count<=a.Casts.Count+1&&b.Casts.All(c=>c.SourceSkillId==6&&c.ManaCost==0&&c.GasCost==0),"sameGate only exact innate accepted or source lifecycle transition");audits+=4;
+ uint id=characters[0],other=characters[1];var a=before.MobileMetricRecords[id];var b=after.MobileMetricRecords[id];
+ if(MobileRootMedicinePolicy.Revision(before,id)==MobileRootMedicinePolicy.Revision(after,id))return;
+ Check(Json(before.MobileTumoCasts![id])==Json(after.MobileTumoCasts![id])&&Json(before.MobileBladeRootCombats![id])==Json(after.MobileBladeRootCombats![id])&&
+  Json(before.MobileTumoWeapons![id])==Json(after.MobileTumoWeapons![id])&&MobileTumoDemoPolicy.Gas(before,id)==MobileTumoDemoPolicy.Gas(after,id),"sameGate medicine preserves all cast cooldowns/Gas/equipment/RNG owners");
+ Check(Json(a.RootEnemyCombat)==Json(b.RootEnemyCombat)&&a.Resources.Third==b.Resources.Third&&a.Resources.MaxThird==b.Resources.MaxThird&&
+  after.AdventurePlayers[id].Hp==b.Resources.Hp&&b.Resources.MaxHp==105&&b.Resources.MaxMp==110,"sameGate resources exact105/110 and enemy ledger unchanged");
+ Check(Json(before.MobileMetricRecords[other])==Json(after.MobileMetricRecords[other])&&Json(before.AdventurePlayers[other])==Json(after.AdventurePlayers[other])&&
+  Json(before.MobileTumoCasts[other])==Json(after.MobileTumoCasts[other]),"sameGate observer private resources and inventory unchanged");
+ Check(b.Revision==a.Revision+1&&after.AdventurePlayers[id].Revision==before.AdventurePlayers[id].Revision+1&&
+  after.Gameplay.Actors[id].Revision==before.Gameplay.Actors[id].Revision+1,"one atomic player/actor/metric increment per supply or use");
+ audits+=4;
+}
+StoredMobileTumoCast Trigger()
+{
+ Refresh();var definition=BladeRootEnduranceDefinitions.Fuhu;
+ var previous=Ledger().Casts.LastOrDefault();
+ while(previous?.CooldownReadyAtMs is{} due&&Current().ServerTimeMs<due)
+ {long wait=due-Current().ServerTimeMs,wake=Stopwatch.GetTimestamp();Until(()=>Stopwatch.GetElapsedTime(wake).TotalMilliseconds>=wait,"actual skill cooldown wake",6);Refresh();}
+ Until(()=>Client().CanCastBladeRootEndurance(Target(),definition.DisplaySkillId),"real1010 source46 ready");
+ int count=Ledger().Casts.Count;Check(Client().TryCastBladeRootEndurance(Target(),definition.DisplaySkillId),"one actual46 obtains ordinary MP deficit");
+ Until(()=>Ledger().Casts.Count==count+1&&Ledger().Casts[^1].Status=="resolved"&&!Client().BladeRootEndurancePending,"actual46 completed");
+ var cast=Ledger().Casts[^1];Check(cast.RootImpact is not null&&cast.ManaCost==8&&cast.GasCost==0,"source46 exact8MP noGas natural hit or miss");
+ Console.WriteLine("TRIGGER "+Json(cast));return cast;
+}
+MobileRootMedicineUseReceipt Consume(long instance)
+{
+ RefreshMedicine();var item=Client().RootMedicine.Value!.Items.Single(i=>i.SourceInstanceId==instance);int start=Wire().Observations.Count;
+ int count=Medicines()!.Uses.Count;
+ Check(Client().CanUseRootMedicine(item)&&Client().TryUseRootMedicine(item),"explicit one item use intent instance"+instance);
+ Until(()=>!Client().RootMedicine.Pending&&Medicines()!.Uses.Count==count+1,"authorization original88 and committed final2969");
+ var use=Medicines()!.Uses[^1];var packets=Wire().Observations.Skip(start).ToArray();
+ Check(MobileRootMedicineContract.IsUseValid(use)&&use.ItemBefore==item&&use.ItemAfter==(item with{Count=item.Count-1}),"real medicine receipt subtracts one exact99-stack item");
+ Check(packets.Count(p=>p.Upload&&p.Packet.Opcode==88)==1&&packets.Count(p=>p.Upload&&p.Packet.Opcode==2967)==1,"one request authorizes exactly one original88");
+ var own=packets.Where(p=>!p.Upload&&(p.Packet.Opcode is 109 or 103 or 89 or 2969||p.Packet.Opcode==85&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(Character(),11))).ToArray();
+ int change=Array.FindIndex(own,p=>p.Packet.Opcode==109);Check(change>=1&&own[change-1].Packet.Opcode==2969&&own[change-1].Packet.Json<MobileRootMedicineReply>().Stage=="authorized"&&
+  change+3<own.Length&&own[change+1].Packet.Opcode==85&&own[change+2].Packet.Opcode==89&&own[change+3].Packet.Opcode==2969,"actual authorized then109/85/89/final FIFO");
+ var health=AttributeCodec.Decode(new(85,own[change+1].Packet.Payload),ObjectPropertyType.Hero);ushort slot=MobileRootMedicineContract.IsHp(instance)?(ushort)3:(ushort)5;
+ Check(health.Values.Count==2&&health.Values.Single(v=>v.Index==slot).RawBits==(ulong)(slot==3?use.HpAfter:use.MpAfter)&&
+  health.Values.Single(v=>v.Index==slot+1).RawBits==(ulong)(slot==3?105:110),"exact actual85 preserved independently of later idle regeneration");
+ Check(Client().RootMedicine.Value!.Revision==use.RevisionAfter&&Client().RootMedicine.Value!.Items.Contains(use.ItemAfter!),"client only completes after matching quantity/resource/receipt");
+ var request=packets.Single(p=>p.Upload&&p.Packet.Opcode==2967).Packet.Json<MobileRootMedicineRequest>();
+ string durable=Json(Medicines());int replayBegin=Wire().Observations.Count;var replay=RawControl(request);
+ Check(replay.Accepted&&replay.WasReplay&&replay.Stage=="completed"&&replay.Use==use&&Json(Medicines())==durable&&
+  !Wire().Observations.Skip(replayBegin).Any(p=>!p.Upload&&p.Packet.Opcode is 109 or 103 or 89),"same RequestId persistent receipt replay never reauthorizes88 or consumes again");
+ var raw=MobileWorldCodec.EncodeItemUse(new(1,item.Slot,1));Client().Connection.SendPacketAsync(new(raw.Opcode,raw.Payload)).GetAwaiter().GetResult();
+ RefreshMedicine();Check(Json(Medicines())==durable,"duplicate original88 without current authorization does not consume");
+ Console.WriteLine("MEDICINE_USE "+Json(use));return use;
 }
 try
 {
@@ -158,60 +197,62 @@ try
  {
   wires[active]=new(host.Port);Check(Client().ConnectAsync("127.0.0.1",Wire().Port).GetAwaiter().GetResult(),"real TCP "+active);
   var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=usernames[active],Password=password});
-  Check(auth.Success&&auth.BladeRootBasicAttackAccepted&&auth.BladeRootStaffBasicAttackAccepted&&auth.BladeRootObserverAccepted&&auth.BladeRootEnduranceAccepted,"independent innate capability negotiated "+active);
-  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name=active==0?"普攻施法者":"普攻观察者",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
-  Check(created.Accepted&&created.Saved,"actual new character "+active);characters[active]=created.CharacterId;Enter(true);
-  Check(Current().ActionCatalogVersion==18&&Current().Definitions.Length==13&&Current().BasicAttack?.Definition==OrdinaryRootDefinitions.Endurance&&Current().BladeBasicAttack?.Definition==OrdinaryRootDefinitions.BladeEndurance&&Current().GloveBasicAttack?.Definition==OrdinaryRootDefinitions.GloveEndurance&&Current().StaffBasicAttack?.Definition==OrdinaryRootDefinitions.StaffEndurance&&Ledger().Version==50,"catalog18/thirteen skills, unchanged GS1/GS2/GS3 and independent GS6 descriptor");
-  if(active==0)Equip(1001,true);
+  Check(auth.Success&&auth.BladeRootMedicineAccepted&&auth.BladeRootEnemyCombatAccepted,"independent Root medicine capability "+active);
+  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name=active==0?"两药使用者":"药品旁观者",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
+  Check(created.Accepted&&created.Saved,"actual character created "+active);characters[active]=created.CharacterId;Enter(true);
+  if(active==0)Equip(1010,true);
   var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,true);Enter(false);MoveToTarget();
  }
- active=0;BothKnown();CheckHealthPolicy();RejectUnsupportedWeapon();Equip(1010,true);Refresh();
- Check(Current().StaffBasicAttack is{WeaponEquipped:true}&&Current().BladeBasicAttack is{WeaponEquipped:false}&&Current().GloveBasicAttack is{WeaponEquipped:false}&&Current().BasicAttack is{EmptyWeapon:false}&&Client().EquipmentState!.Items.Single(i=>i.Storage==0).TypeId==1010,"actual98/106/99/417 confirmed real1010 and independent GS1/GS2/GS3 qualification");
- var remote=clients[1].RemotePlayerScope!.Registry.FindController(ObjGuid.Create(characters[0],11))!;
- Until(()=>remote.Snapshot().Body is PlayerCreateBody b&&b.Player.VisibleEquipment.Any(i=>i.Slot==10&&i.Item.TypeId==1010),"observer real417 also confirms1010");
- string observerLedger=Json(host.Store.State.MobileTumoCasts![characters[1]]),observerRng=Json(host.Store.State.MobileBladeRootCombats![characters[1]]);
- host.Store.AfterWholeTransitionReplace=AuditCommit;WaitReady();int ownBegin=Wire().Observations.Count,otherBegin=wires[1]!.Observations.Count;
- Check(Client().TryCastBladeRootBasicAttack(Target()),"one dedicated innate187");
- Until(()=>Ledger().Casts.Count==1&&Ledger().Casts[0].Status=="resolved"&&!Client().BladeRootEndurancePending,"source missile retired and normal197");
- var normal=Ledger().Casts[0];var missile=normal.OrdinaryMissile!;var impact=normal.RootImpact??throw new Exception("stationary selected-target source1 rectangle collision absent");
- Check(missile.ActivatedFrame>=missile.DispatchFrame+5&&impact.OrdinaryCollision!.CoreFrame>missile.ActivatedFrame&&impact.OrdinaryCollision.CoreFrame<missile.DispatchFrame+11&&missile.RetiredFrame>impact.OrdinaryCollision.CoreFrame,"actual Core delay5/no same activation collision/next-frame retirement/life11");
- Check(StaffBasicAttackMissileSource.ContainsSelectedCollision(missile.Origin,impact.OrdinaryCollision!.TargetPoint),"actual current selected target inside original source1 five-by-five geometry");
- Check(normal.EndedMs>=normal.AcceptedMs+1000&&normal.MpBefore==normal.MpAfter&&normal.GasBefore==normal.GasAfter&&normal.PhysicalAttack is{Detail:8,SourceInstanceId:3}&&normal.SourceSkillId==6,"normal exact action occupancy1000 and zero resource cost");
- Until(()=>clients[1].BladeObserverEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Stop&&e.Start.CastSerial==normal.Serial),"observer consumes source-retired normal197");
- var own=Wire().Observations.Skip(ownBegin).Where(p=>!p.Upload).ToArray();var other=wires[1]!.Observations.Skip(otherBegin).Where(p=>!p.Upload).ToArray();
- Check(own.Where(p=>p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(new ushort[]{188,193,194,176,195,197}),"actual native176 precedes195 under original source1 clock");
- Check(other.Where(p=>p.Packet.Opcode is 2964 or 193 or 194 or 195 or 2965 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(new ushort[]{2964,193,194,2965,176,195,197}),"observer source1 early witness then identical native176");
- var start=other.Single(p=>p.Packet.Opcode==2964).Packet.Json<MobileBladeObserverStart>();var proof=other.Single(p=>p.Packet.Opcode==2965).Packet.Json<MobileBladeObserverImpact>();
- Check(MobileBladeObserverContract.IsStartValid(start)&&MobileBladeObserverContract.IsImpactValid(proof,start)&&start.PolicyId==MobileBladeObserverContract.StaffBasicAttackPolicyId&&start.Definition==OrdinaryRootDefinitions.StaffEndurance,"exact public v7 both-creation/source6 definition");
- Check(own.Single(p=>p.Packet.Opcode==176).Packet.Payload.SequenceEqual(other.Single(p=>p.Packet.Opcode==176).Packet.Payload),"both live native176 bytes identical");
- Check(!other.Any(p=>p.Packet.Opcode==188)&&other.Where(p=>p.Packet.Opcode==2961).All(p=>p.Packet.Json<MobileTumoDemoState>() is{RootImpact:null,NextCastSequence:1,PendingCastSerial:0}),"observer no private188 or owner state witness");
- var original=MobileWorldCodec.DecodeSpellCastRequest(new(187,Wire().Observations.Skip(ownBegin).Single(p=>p.Upload&&p.Packet.Opcode==187).Packet.Payload));
- string accepted=Json(Ledger()),rngBefore=Json(host.Store.State.MobileBladeRootCombats![Character()]);int replayBegin=Wire().Observations.Count;long stateBefore=Current().StateSequence;
- SendRaw(original);Until(()=>Current().StateSequence>stateBefore,"same-scope duplicate request response");
- Check(Json(Ledger())==accepted&&Json(host.Store.State.MobileBladeRootCombats![Character()])==rngBefore&&!Wire().Observations.Skip(replayBegin).Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197),"duplicate committed request no charge/random/stage replay");
- WaitReady();int cancelBegin=Wire().Observations.Count;Check(Client().TryCastBladeRootBasicAttack(Target()),"second bounded innate accepted intent");
- Until(()=>Ledger().Casts.Count==2&&Current().PendingCastSerial>0,"second actual accepted before source activation");
- Check(Ledger().Casts[1].OrdinaryMissile!.ActivatedFrame is null,"departure initiated before source delay5");
- Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"owner explicit Leave cancels held ordinary missile");
- Check(Ledger().Casts[1] is{Status:"cancelled",RootImpact:null}&&Ledger().Casts[1].OrdinaryMissile!.ActivatedFrame is null,"cancelled before activate no collision or random draws");
- Until(()=>clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is null,"actual observer departure83 retires caster");
- Check(!Wire().Observations.Skip(cancelBegin).Any(p=>!p.Upload&&p.Packet.Opcode is 195 or 176 or 197)&&Ledger().Casts[1].Reason=="accepted_departure","actual Leave uses durable cancellation and scope departure without replayed cast/hurt/stop");
+ active=0;BothKnown();CheckHealthPolicy();RefreshMedicine();
+ Check(Client().RootMedicine.Value is{Granted:false,Revision:0,Items.Length:0}&&Medicines() is null,"old nullable save has no automatic grant");
+ int observerBegin=wires[1]!.Observations.Count;
+ host.Store.AfterWholeTransitionReplace=AuditCommit;
+ // One injected pre-replace failure proves the four-stack grant is atomic.
+ host.Store.BeforeReplace=()=>{if(typeof(BusinessServer).GetField("_mobilePracticeTargetValidator",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host) is null)return;host.Store.BeforeReplace=null;throw new IOException("injected_before_replace");};
+ Check(Client().TrySupplyRootMedicine(),"explicit first supply request with pre-replace failure");
+ Until(()=>!Client().RootMedicine.Pending,"failed supply completion");host.Store.BeforeReplace=null;
+ Check(Client().RootMedicine.Error=="root_medicine_save_failed"&&Medicines() is null&&Client().RootMedicine.Value!.Items.Length==0,"save failure leaves no grant/inventory half publication");
+ RefreshMedicine();int grantBegin=Wire().Observations.Count;Check(Client().TrySupplyRootMedicine(),"explicit K once each100 supply");
+ Until(()=>!Client().RootMedicine.Pending&&Client().RootMedicine.Value is{Granted:true},"four actual102 followed by durable grant");
+ var grant=Medicines()!.Grant;Check(MobileRootMedicineContract.IsGrantValid(grant)&&grant.Items.Select(i=>i.Count).SequenceEqual(new uint[]{99,1,99,1})&&
+  host.Store.State.AdventurePlayers[Character()].Inventory.NextInstanceId==8,"real four bounded stacks and permanent instance8 allocator");
+ var grants=Wire().Observations.Skip(grantBegin).Where(p=>!p.Upload&&p.Packet.Opcode is 102 or 2969).ToArray();
+ Check(grants.Select(p=>p.Packet.Opcode).SequenceEqual(new ushort[]{102,102,102,102,2969}),"four source inventory creates before committed reply");
+ string grantJson=Json(Medicines());var again=RawControl(RawRequest("supply"));
+ Check(!again.Accepted&&again.Code==MobileRootMedicineContract.SupplyError&&Json(Medicines())==grantJson,"a different operation cannot claim a second hundred");
+ var cause=Trigger();if(cause.RootImpact!.Trace.Damage==0)cause=Trigger();
+ Check(cause.RootImpact!.Trace.Damage>0&&Ledger().Casts.Count<=2,"at most two natural46 attempts produce one engagement cause");
+ Until(()=>{lock(Gate())return host.Store.State.MobileMetricRecords[Character()].RootEnemyCombat?.Counters.Any(c=>c.AppliedDamage>0)==true;},"bounded real NPC701 positive counter obtains HP deficit",42);
+ Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"explicit Leave retires actual engagement before medicine");
+ Until(()=>clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is null,"observer83 retires old owner");
+ Enter(true);BothKnown();RefreshMedicine();
+ Check(Client().Presentation.CurrentHp is>0 and<105&&Client().Presentation.CurrentMp is>=0 and<110,"only real skill and counter created living resource deficits");
+ string castsBefore=Json(Ledger()),rngBefore=Json(host.Store.State.MobileBladeRootCombats![Character()]);
+ int healedObserverBegin=wires[1]!.Observations.Count;var hpUse=Consume(4);
+ string afterHp=Json(Medicines());var hpItem=Client().RootMedicine.Value!.Items.Single(i=>i.SourceInstanceId==4);var full=RawControl(RawRequest("use",hpItem));
+ Check(hpUse.HpAfter==105&&!full.Accepted&&full.Code==MobileRootMedicineContract.FullError&&Json(Medicines())==afterHp,"actual restored fullHP105 refusal consumes nothing");
+ var mpUse=Consume(6);
+ Check(hpUse.HpAfter==Math.Min(105,hpUse.HpBefore+63)&&hpUse.MpAfter==hpUse.MpBefore&&mpUse.MpAfter==Math.Min(110,mpUse.MpBefore+66)&&mpUse.HpAfter==mpUse.HpBefore,"source60percent actual105/110 clamp and other resource unchanged");
+ Check(Json(Ledger())==castsBefore&&Json(host.Store.State.MobileBladeRootCombats![Character()])==rngBefore&&Current().Gas is{Current:10,Revision:1},"medicine preserves true costs/cooldowns/RNG and Gas10");
+ Check(Client().RootMedicine.Value!.Items.Select(i=>i.Count).SequenceEqual(new uint[]{98,1,98,1})&&Medicines()!.Uses.Count==2,"real total99 HP and99 MP remain after one each");
+ Until(()=>wires[1]!.Observations.Skip(healedObserverBegin).Any(p=>!p.Upload&&p.Packet.Opcode==85&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(characters[0],11)&&
+  AttributeCodec.Decode(new(85,p.Packet.Payload),ObjectPropertyType.Player).Values.Any(v=>v.Index==3&&v.RawBits==100)),"existing sampler publishes restored remote HP ratio");
+ Check(!wires[1]!.Observations.Skip(observerBegin).Any(p=>!p.Upload&&p.Packet.Opcode is 102 or 103 or 109 or 2968 or 2969),"medicine inventory and control remain owner-only");
  host.Store.AfterWholeTransitionReplace=null;
- Check(Json(host.Store.State.MobileTumoCasts![characters[1]])==observerLedger&&Json(host.Store.State.MobileBladeRootCombats![characters[1]])==observerRng,"observer ledger/Gas/RNG unchanged across live two-owner chain");
  OnlineState snapshot;lock(Gate())snapshot=JsonSerializer.Deserialize<OnlineState>(Json(host.Store.State),BusinessStore.Json)!;
- checks+=StaffOrdinaryRootReceiptChecks.Run(snapshot,characters[0]);
- string retained=Json(snapshot.MobileTumoCasts![characters[0]]),retainedRng=Json(snapshot.MobileBladeRootCombats![characters[0]]);
- Console.WriteLine("ORDINARY_LIVE "+Json(new{normal, cancelled=Ledger().Casts[1],audits,owner=characters[0],observer=characters[1]}));
+ checks+=RootMedicineReceiptChecks.Run(snapshot,characters[0]);
+ string retained=Json(snapshot.MobileMetricRecords[characters[0]].RootMedicine),inventory=Json(snapshot.AdventurePlayers[characters[0]].Inventory);
+ Console.WriteLine("MEDICINE_LIVE "+Json(new{grant,hpUse,mpUse,audits,owner=characters[0],observer=characters[1],casts=Ledger().Casts.Count}));
  foreach(var client in clients)client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();for(int i=0;i<wires.Length;i++){wires[i]?.Dispose();wires[i]=null;}
  host=NewHost();host.StartAsync().GetAwaiter().GetResult();active=0;wires[0]=new(host.Port);
  Check(Client().ConnectAsync("127.0.0.1",Wire().Port).GetAwaiter().GetResult(),"actual same-save cold TCP");
- var login=Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=usernames[0],Password=password});Check(login.Success&&login.BladeRootBasicAttackAccepted&&login.BladeRootStaffBasicAttackAccepted,"cold capability explicitly renegotiated");Enter(true);Refresh();
- Check(Json(Ledger())==retained&&Json(host.Store.State.MobileBladeRootCombats![Character()])==retainedRng,"actual cold retains both receipts/frequency/two RNG without replay");
- Check(Current().StaffBasicAttack is{WeaponEquipped:true}&&Current().BladeBasicAttack is{WeaponEquipped:false}&&Current().GloveBasicAttack is{WeaponEquipped:false}&&Current().BasicAttack is{EmptyWeapon:false}&&Current().Gas is{Current:10,Revision:1}&&Current().Definitions.Length==13&&!Client().BladeRootEndurancePending,"cold confirmed real1010 innate with original thirteen catalog and Gas10");
- Check(!Wire().Observations.Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197),"cold does not replay old missile/stages/damage");
- Console.WriteLine($"FINALPASS {checks} includes {audits} same-gate checks and eight immutable private groups; two accepted innate GS6 roots/zero MP/Gas, original missile1 Core clock, real1010 equipment, two-client public early176, replay/cancel and actual cold");
+ Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=usernames[0],Password=password}).BladeRootMedicineAccepted,"cold medicine capability renegotiated");
+ Enter(true);RefreshMedicine();
+ Check(Json(Medicines())==retained&&Json(host.Store.State.AdventurePlayers[Character()].Inventory)==inventory&&Client().RootMedicine.Value is{Granted:true,HpUsed:1,MpUsed:1},"actual cold preserves once-grant/two uses/four true counts without refill");
+ Check(!Wire().Observations.Any(p=>!p.Upload&&p.Packet.Opcode is 102 or 103 or 109 or 89 or 2969),"cold82/state never replay a supply or use");
+ Console.WriteLine($"FINALPASS {checks} includes {audits} sameGate and eight private groups; explicit once each100, actual two source60 medicines, bounded real resource deficits, authorization/original88, replay/failure and actual cold");
 }
 catch
-{Console.WriteLine("PUBLIC_DIAGNOSTIC "+Json(new{active,phases=clients.Select(c=>new{c.Phase,c.Failure,c.ScopeEpoch,map=c.EnteredMap?.InstanceGuid.MapId,state=c.BladeRootEnduranceState}).ToArray()}));throw;}
+{Console.WriteLine("PUBLIC_DIAGNOSTIC "+Json(new{active,phases=clients.Select(c=>new{c.Phase,c.Failure,c.ScopeEpoch,map=c.EnteredMap?.InstanceGuid.MapId,state=c.BladeRootEnduranceState,medicine=c.RootMedicine}).ToArray(),medicineWireTail=wires.Select(w=>w?.Observations.Where(p=>p.Packet.Opcode is 85 or 89 or 103 or 109 or 2969).TakeLast(64).Select(p=>new{p.Upload,p.Packet.Opcode,p.Timestamp,PayloadHex=Convert.ToHexString(p.Packet.Payload)}).ToArray()).ToArray()}));throw;}
 finally
-{host.Store.AfterWholeTransitionReplace=null;foreach(var c in clients)c.Disconnect();try{host.DisposeAsync().AsTask().GetAwaiter().GetResult();}finally{foreach(var w in wires)w?.Dispose();foreach(var c in clients)c.Dispose();}}
+{host.Store.BeforeReplace=null;host.Store.AfterWholeTransitionReplace=null;foreach(var c in clients)c.Disconnect();try{host.DisposeAsync().AsTask().GetAwaiter().GetResult();}finally{foreach(var w in wires)w?.Dispose();foreach(var c in clients)c.Dispose();}}

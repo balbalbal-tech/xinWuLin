@@ -814,6 +814,80 @@ var ordinary6_staff6StaffAuth=(AuthRequest)ordinary6_staff6StaffObserver.Call("P
 Reject(()=>ordinary6_staff6StaffObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootStaffBasicAttackAccepted=true}),"blade_staff_basic_unrequested_capability","GS6_cap_requires_existing_Basic_parent");
 ordinary6_staff6StaffObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootBasicAttackAccepted=true,BladeRootStaffBasicAttackAccepted=true});Check(ordinary6_staff6StaffObserver.Client.CanUseBladeRootStaffBasicAttack&&!ordinary6_staff6StaffObserver.Client.CanUseBladeRootBladeBasicAttack&&!ordinary6_staff6StaffObserver.Client.CanUseBladeRootGloveBasicAttack,"GS6_cap_does_not_require_or_grant_blade_GS3_or_glove_GS2");
 ordinary6_staff6StaffObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootBasicAttackAccepted=true});Check(!ordinary6_staff6StaffObserver.Client.CanUseBladeRootStaffBasicAttack,"old_server_missing_GS6_cap_retains_old_cap_scope");
+// Root medicine: original inventory/resource packets with one correlated88 authorization.
+await using var rootmed_h=await Harness.Create();
+rootmed_h.PublishState(rootmed_h.StateValue with{StateSequence=1,MovementSession=new string('e',32)});rootmed_h.Field("_selectingCharacter",42u);rootmed_h.ReceiveMp(10);rootmed_h.HeroHealth(40);
+Check(!rootmed_h.Client.CanUseBladeRootMedicine&&!rootmed_h.Client.TryRequestRootMedicineState()&&!rootmed_h.PacketWaiting,"root_medicine_old_server_missing_cap_is_closed");
+var rootmed_auth=(AuthRequest)rootmed_h.Call("PrepareRootMedicineAuthentication",Op.AuthLogin,new AuthRequest())!;
+var rootmed_resume=(ResumeRequest)rootmed_h.Call("PrepareRootMedicineAuthentication",Op.AuthResume,new ResumeRequest())!;
+Check(rootmed_auth.BladeRootMedicine&&rootmed_resume.BladeRootMedicine,"root_medicine_auth_resume_request_independent_cap");
+rootmed_h.Call("AcceptRootMedicineAuthentication",new AuthResult{BladeRootMedicineAccepted=true});
+Check(rootmed_h.Client.CanUseBladeRootMedicine&&!rootmed_h.Client.CanUseCombatMedicine&&!rootmed_h.Client.CanSupplyRootMedicine,"root_medicine_does_not_enable_old_Practice_learning_or_guess_inventory");
+void rootmed_control(Versioned value)=>rootmed_h.Call("ReceiveRootMedicineControl",new Wire(value is MobileRootMedicineState?MobileRootMedicineContract.State:MobileRootMedicineContract.Reply,WireJson.Encode((object)value)));
+async Task<MobileRootMedicineRequest> rootmed_read(){var wire=await rootmed_h.ReadWire();Check(wire.Opcode==MobileRootMedicineContract.Request,"root_medicine_actual2967_request");return WireJson.Decode<MobileRootMedicineRequest>(wire.Payload);}
+MobileRootMedicineState rootmed_state(long seq,long rev,bool granted,MobileRootMedicineItem[] items,int hpUsed=0,int mpUsed=0)=>new(){CharacterId=42,Generation=1,MovementSession=new string('e',32),MapId=8,StateSequence=seq,Revision=rev,PlayerRevision=rev+1,PositionRevision=1,Granted=granted,Saved=true,CanSupply=!granted,Hp=40,MaxHp=105,Mp=10,MaxMp=110,HpUsed=hpUsed,MpUsed=mpUsed,Items=items};
+MobileRootMedicineReply rootmed_reply(MobileRootMedicineRequest request,string stage)=>new(){RequestId=request.RequestId,CharacterId=42,Generation=1,MovementSession=request.MovementSession,MapId=8,Action=request.Action,Stage=stage,Accepted=true,Saved=true};
+MobileRootMedicineAuthorization rootmed_authorize(MobileRootMedicineRequest request)=>new(MobileRootMedicineContract.OperationIdFor(request),MobileRootMedicineContract.RequestHashFor(request),request.ExpectedMedicineRevision,request.Item!,5000);
+ItemInSlot rootmed_wire(MobileRootMedicineItem item)=>new(){Slot=item.Slot,Item=new(){Guid=item.WireGuid,SerialNumber=item.SerialNumber,TypeId=item.DisplayTypeId,Count=item.Count,Owner=42,Creator=42}};
+Check(rootmed_h.Client.TryRequestRootMedicineState()&&!rootmed_h.Client.TryRequestRootMedicineState(),"root_medicine_one_state_request_pending");var rootmed_query=await rootmed_read();
+var rootmed_empty=rootmed_state(1,0,false,[]) with{RequestId=rootmed_query.RequestId};rootmed_control(rootmed_empty);
+Check(rootmed_h.Client.CanSupplyRootMedicine&&rootmed_h.Client.RootMedicine.Value!.Items.Length==0,"root_medicine_confirmed_null_legacy_owner_may_claim_once");
+Check(rootmed_h.Client.TrySupplyRootMedicine()&&!rootmed_h.Client.TrySupplyRootMedicine(),"root_medicine_supply_explicit_single_pending");var rootmed_supply=await rootmed_read();
+var rootmed_private=rootmed_h.Client.BladeRootEnduranceState;var rootmed_cd=rootmed_h.Client.BladeCooldownFor(1038);
+Check(!rootmed_h.Client.TryCastBladeRootEndurance(rootmed_h.Target,1038)&&!rootmed_h.Client.RequestEquipment(rootmed_h.Client.EquipmentState!,rootmed_h.Client.EquipmentState!.Items[0])&&!rootmed_h.PacketWaiting,"medicine_pending_blocks_cast_and_equipment_without_new_packets");
+var rootmed_items=new[]{4L,5L,6L,7L}.Select((instance,index)=>new MobileRootMedicineItem(instance,1,MobileRootMedicineContract.WireGuid(42,instance),MobileRootMedicineContract.WireGuid(42,instance),1,new uint[]{1,3,4,5}[index],MobileRootMedicineContract.InitialQuantity(instance),MobileRootMedicineContract.IsHp(instance)?34501u:34511u)).ToArray();
+Check(rootmed_items.Select(i=>i.Count).SequenceEqual(new uint[]{99,1,99,1})&&rootmed_items.Select(i=>i.WireGuid>>24).SequenceEqual(new uint[]{0x67,0x68,0x69,0x6a}),"root_medicine_four_source_stacks_respect_original_max99");
+foreach(var rootmed_item in rootmed_items)rootmed_h.World(MobileWorldCodec.EncodeInventoryCreate(new(1,rootmed_wire(rootmed_item))));
+Check(rootmed_h.Client.RootMedicine.Value!.Items.Length==0&&rootmed_h.Client.RootMedicine.Pending,"four102_do_not_publish_unreceipted_supply");
+var rootmed_grant=new MobileRootMedicineGrantReceipt(MobileRootMedicineContract.PolicyId,1,MobileRootMedicineContract.OperationIdFor(rootmed_supply),MobileRootMedicineContract.RequestHashFor(rootmed_supply),42,1,rootmed_supply.MovementSession,8,100,2,2,2,rootmed_items);
+var rootmed_granted=rootmed_state(2,1,true,rootmed_items);var rootmed_supplyReply=rootmed_reply(rootmed_supply,"completed") with{Grant=rootmed_grant,State=rootmed_granted};
+Reject(()=>rootmed_control(rootmed_supplyReply with{Grant=rootmed_grant with{RequestHash=new string('f',64)}}),"root_medicine_grant_receipt","root_medicine_grant_exact_typed_request_hash");
+rootmed_control(rootmed_supplyReply);rootmed_control(rootmed_supplyReply);
+Check(rootmed_h.Client.RootMedicine.Value!.Items.Length==4&&!rootmed_h.Client.CanSupplyRootMedicine&&!rootmed_h.Client.RootMedicine.Pending&&rootmed_h.Client.Presentation.CurrentHp==40&&rootmed_h.Client.Presentation.CurrentMp==10,"grant_receipt_confirms_four_stacks_without_resource_restore");
+Check(ReferenceEquals(rootmed_private,rootmed_h.Client.BladeRootEnduranceState)&&rootmed_h.Client.BladeCooldownFor(1038)==rootmed_cd&&rootmed_h.Client.BladeRootEnduranceState!.Gas!.Current==10,"medicine_supply_leaves_K13_Gas_and_cooldown_unchanged");
+await rootmed_h.Swap(1001,false);Check(rootmed_h.Client.EquipmentState!.Items.Single(i=>i.TypeId==1001).Slot==6,"actual_unequip_skips_all_four_dynamic_medicine_slots");await rootmed_h.Swap(1001);
+var rootmed_one=rootmed_items.Single(i=>i.SourceInstanceId==5);Check(rootmed_h.Client.CanUseRootMedicine(rootmed_one)&&rootmed_h.Client.TryUseRootMedicine(rootmed_one),"explicit_use_binds_real_one_count_stack");var rootmed_use=await rootmed_read();
+var rootmed_authReply=rootmed_reply(rootmed_use,"authorized") with{Authorization=rootmed_authorize(rootmed_use)};
+Reject(()=>rootmed_control(rootmed_authReply with{Authorization=rootmed_authReply.Authorization! with{Item=rootmed_items[0]}}),"root_medicine_authorization","authorization_cannot_switch_to_other_same_kind_stack");
+rootmed_control(rootmed_authReply);var rootmed_wire88=await rootmed_h.ReadWire();var rootmed_use88=MobileWorldCodec.DecodeItemUse(new(rootmed_wire88.Opcode,rootmed_wire88.Payload));
+Check(rootmed_wire88.Opcode==88&&rootmed_use88==new ItemUseRequest(1,3,1),"one_authorization_emits_exact_original88_slot_and_count");rootmed_control(rootmed_authReply);
+Check(!rootmed_h.PacketWaiting&&rootmed_h.Client.RootMedicine.Value!.Items.Length==4&&rootmed_h.Client.Presentation.CurrentHp==40,"duplicate_authorization_never_resends88_or_predicts_quantity_HP");
+Reject(()=>rootmed_h.World(new(89,[])),"root_medicine_ack_order:q=False;r=False;a=False;len=0;last85=none","original89_cannot_complete_before_quantity_and85");
+rootmed_h.World(MobileWorldCodec.EncodeInventoryDelete(new(1,3)));
+Reject(()=>rootmed_h.World(MobileWorldCodec.EncodeInventoryDelete(new(1,3))),"root_medicine_quantity_duplicate","duplicate103_cannot_consume_second_item");
+rootmed_h.HeroHealth(103);rootmed_h.World(new(89,[]));
+var rootmed_used=new MobileRootMedicineUseReceipt(MobileRootMedicineContract.PolicyId,1,1,MobileRootMedicineContract.OperationIdFor(rootmed_use),MobileRootMedicineContract.RequestHashFor(rootmed_use),42,1,rootmed_use.MovementSession,8,200,1,2,rootmed_one,null,40,103,105,10,10,110,3,3,3);
+var rootmed_afterItems=rootmed_items.Where(i=>i.SourceInstanceId!=5).ToArray();var rootmed_after=rootmed_state(3,2,true,rootmed_afterItems,1) with{Hp=103};
+var rootmed_final=rootmed_reply(rootmed_use,"completed") with{Use=rootmed_used,State=rootmed_after};
+Reject(()=>rootmed_control(rootmed_final with{Use=rootmed_used with{HpAfter=104}}),"root_medicine_use_receipt_or_wire","final_receipt_requires_source63_and_actual85");
+rootmed_h.HeroHealth(104);rootmed_control(rootmed_final);
+Check(!rootmed_h.Client.RootMedicine.Pending&&rootmed_h.Client.RootMedicine.Value!.HpUsed==1&&rootmed_h.Client.RootMedicine.Value.Items.Length==3&&rootmed_h.Client.Presentation.CurrentHp==104,"final_receipt_uses_frozen85_not_later_regeneration_and_does_not_rewrite_HP");
+rootmed_control(rootmed_final);Check(!rootmed_h.PacketWaiting&&rootmed_h.Client.RootMedicine.Value!.Revision==2,"duplicate_final_receipt_cannot_reconsume_or_rearm");
+await rootmed_h.Swap(1001,false);Check(rootmed_h.Client.EquipmentState!.Items.Single(i=>i.TypeId==1001).Slot==3,"exhausted103_releases_actual_bag_slot_for_equipment");await rootmed_h.Swap(1001);
+var rootmed_mp=rootmed_afterItems.Single(i=>i.SourceInstanceId==6);Check(rootmed_h.Client.TryUseRootMedicine(rootmed_mp),"MP_use_chooses_real_remaining99_stack");var rootmed_mpReq=await rootmed_read();rootmed_control(rootmed_reply(rootmed_mpReq,"authorized") with{Authorization=rootmed_authorize(rootmed_mpReq)});await rootmed_h.ReadWire();
+Reject(()=>rootmed_h.World(MobileWorldCodec.EncodeInventoryCount(new(1,rootmed_mp.Slot,97,1))),"root_medicine_quantity_change","109_exact_one_decrement_only");rootmed_h.World(MobileWorldCodec.EncodeInventoryCount(new(1,rootmed_mp.Slot,98,1)));rootmed_h.ReceiveMp(76);rootmed_h.World(new(89,[]));
+var rootmed_mpReceipt=new MobileRootMedicineUseReceipt(MobileRootMedicineContract.PolicyId,1,2,MobileRootMedicineContract.OperationIdFor(rootmed_mpReq),MobileRootMedicineContract.RequestHashFor(rootmed_mpReq),42,1,rootmed_mpReq.MovementSession,8,300,2,3,rootmed_mp,rootmed_mp with{Count=98},104,104,105,10,76,110,4,4,4);
+var rootmed_mpAfter=rootmed_state(4,3,true,rootmed_afterItems.Select(i=>i.SourceInstanceId==6?i with{Count=98}:i).ToArray(),1,1) with{Hp=104,Mp=76};rootmed_control(rootmed_reply(rootmed_mpReq,"completed") with{Use=rootmed_mpReceipt,State=rootmed_mpAfter});
+Check(rootmed_h.Client.RootMedicine.Value!.MpUsed==1&&rootmed_h.Client.Presentation.CurrentMp==76&&rootmed_h.Client.Presentation.CurrentHp==104,"MP66_bounded_recovery_uses_real85_preserves_HP");
+rootmed_h.HeroHealth(105);rootmed_h.ReceiveMp(110);Check(!rootmed_h.Client.TryUseRootMedicine(rootmed_items[0])&&!rootmed_h.Client.TryUseRootMedicine(rootmed_mp with{Count=98})&&!rootmed_h.PacketWaiting,"full105_110_reject_without_authorization_or88");
+Check(!MobileRootMedicineContract.IsStateValid(rootmed_mpAfter with{Items=[rootmed_mp with{Count=100}]})&&!MobileRootMedicineContract.IsStateValid(rootmed_mpAfter with{MaxHp=100}),"shape_rejects_stack100_and_legacy_max100");
+var rootmed_coldBody=rootmed_h.EquipmentBody(true);foreach(var rootmed_coldItem in rootmed_mpAfter.Items)rootmed_coldBody.Hero.Inventory.Bag.Add(rootmed_wire(rootmed_coldItem));
+var rootmed_remaining=(IReadOnlyList<ItemInSlot>)rootmed_h.Call("ExtractRootMedicineInventory",rootmed_h.Hero,rootmed_coldBody)!;
+var rootmed_coldEquipment=new MobileEquipmentState(rootmed_h.Hero,rootmed_coldBody,rootmed_remaining,tumoDemo:true,luohanRoot:true);
+Check(rootmed_coldEquipment.Items.Count==3&&rootmed_coldBody.Hero.Inventory.Bag.Where(i=>i.Item.TypeId is 34501 or 34511).Sum(i=>(long)i.Item.Count)==198,"cold82_inventory_split_preserves_three_real_weapons_and198_medicines");
+rootmed_h.ReceiveMp(20);Check(rootmed_h.Client.TryUseRootMedicine(rootmed_mp with{Count=98}),"next_use_can_start_after_completed_receipt");var rootmed_deathRequest=await rootmed_read();
+rootmed_h.EnableObserver();rootmed_h.Field("_bladeRootEnemyCombatAccepted",true);rootmed_h.Call("InstallHeroLife",false);rootmed_h.HeroHealth(0);rootmed_h.PlayerLife(rootmed_h.Hero,true);
+rootmed_control(rootmed_reply(rootmed_deathRequest,"authorized") with{Authorization=rootmed_authorize(rootmed_deathRequest)});
+Check(!rootmed_h.Client.RootMedicine.Pending&&!rootmed_h.Client.TryUseRootMedicine(rootmed_mp with{Count=98})&&!rootmed_h.PacketWaiting&&rootmed_h.Client.Presentation.CurrentHp==0,"real171_retires_unconsumed_authorization_and_medicine_cannot_revive");
+rootmed_h.Call("RetireScope");rootmed_h.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);rootmed_control(rootmed_final);
+Check(rootmed_h.Client.RootMedicine.Value is null&&!rootmed_h.Client.RootMedicine.Pending,"scope_exit_cannot_replay_completed_medicine_receipt");
+
+await using var rootmed_leaving=await Harness.Create();rootmed_leaving.PublishState(rootmed_leaving.StateValue with{StateSequence=1,MovementSession=new string('c',32)});rootmed_leaving.Field("_rootMedicineAccepted",true);
+Check(rootmed_leaving.Client.TryRequestRootMedicineState(),"medicine_current_scope_state_request_before_logout");var rootmed_leavingWire=await rootmed_leaving.ReadWire();var rootmed_leavingRequest=WireJson.Decode<MobileRootMedicineRequest>(rootmed_leavingWire.Payload);
+rootmed_leaving.Client.SendControl(Op.Logout,new EmptyRequest());await rootmed_leaving.ReadWire();
+var rootmed_retiredState=rootmed_state(1,0,false,[]) with{RequestId=rootmed_leavingRequest.RequestId,MovementSession=rootmed_leavingRequest.MovementSession};
+Check((bool)rootmed_leaving.Call("TryDrainRootMedicinePacket",new Wire(MobileRootMedicineContract.State,WireJson.Encode(rootmed_retiredState)))!&&rootmed_leaving.Client.RootMedicine.Value is null&&!rootmed_leaving.Client.CanUseBladeRootMedicine,"logout_clears_cap_and_drains_only_exact_retired_request_without_restoring_state");
+Check(!(bool)rootmed_leaving.Call("TryDrainRootMedicinePacket",new Wire(MobileRootMedicineContract.State,WireJson.Encode(rootmed_retiredState with{Generation=2})))!,"retired_medicine_reply_cannot_change_owner_generation");
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
@@ -927,7 +1001,7 @@ sealed class Harness : IAsyncDisposable
     public static async Task<Harness> Create(bool endurance = true,bool chase = false)
     {
         var h = new Harness(endurance,chase); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
-        if (!await h.Client.Connection.ConnectAsync("127.0.0.1", ((IPEndPoint)h._listener.LocalEndpoint).Port)) throw new IOException("loopback_connect");
+        if (!await Task.Run(() => h.Client.Connection.ConnectAsync("127.0.0.1", ((IPEndPoint)h._listener.LocalEndpoint).Port))) throw new IOException("loopback_connect");
         h._peer = await incoming;
         h.Scope = new(h.Hero, h.Map, 2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true, allowBladeEnemyChase:chase); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
         h.Field("<Phase>k__BackingField", MobileBootstrapPhase.InMap); h.Field("<EnteredMap>k__BackingField", new PlayerEnterMap(h.Hero, h.Map, default, new(0, 0, 1)));

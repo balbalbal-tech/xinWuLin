@@ -24,6 +24,7 @@ public partial class BusinessMain
 
     private void ResetMobileMedicine()
     {
+        ResetMobileRootMedicine();
         CloseMobileMedicineClaim(); _ui?.ResetMobileMedicineBag();
         _mobileMedicineShortcutOwner = _mobileMedicineShortcutHero = null;
         _mobileMedicineShortcutScope = -1; _mobileMedicineShortcutInitialQuery = false;
@@ -50,6 +51,8 @@ public partial class BusinessMain
     }
     private void ProcessMobileMedicine()
     {
+        if (_mobile is { } root && MobileRootMedicineOwnerCurrent(root)) { ProcessMobileRootMedicine(root); return; }
+        ResetMobileRootMedicine();
         if (_mobile is not { } owner || !MobileMedicineOwnerCurrent(owner)) { ResetMobileMedicine(); return; }
         ObserveMobileMedicineBag(owner);
         if (_mobileMedicineContact is not { } selected) return;
@@ -66,6 +69,7 @@ public partial class BusinessMain
     }
     private void ObserveMobileMedicineBag(MobileBootstrapClient owner)
     {
+        if (MobileRootMedicineOwnerCurrent(owner)) { owner.TryRequestRootMedicineState(); ObserveMobileRootMedicine(owner); return; }
         if (!MobileMedicineOwnerCurrent(owner) || owner.Presentation.Hero is not { } hero) { _ui.ResetMobileMedicineBag(); return; }
         _ui.ObserveMobileMedicineBag(owner, hero, owner.Medicine, owner.CanUseMedicine, owner.Presentation.CurrentMp, owner.Presentation.CurrentMaxMp,
             () =>

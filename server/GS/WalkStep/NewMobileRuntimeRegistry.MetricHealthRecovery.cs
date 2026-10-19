@@ -27,6 +27,16 @@ public sealed partial class NewMobileRuntimeRegistry
             return new(this,handle,e,connection,e.Authority.PrepareMetricHealthRecovery(expectedRootRevision,expectedHp,expectedMaxHp,hpAfter));
         }
     }
+    public MetricHealthRecoveryPreparation PrepareRootMedicineHealthRecovery(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedHp,int expectedMaxHp,int hpAfter)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_health_recovery_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareRootMedicineHealthRecovery(expectedRootRevision,expectedHp,expectedMaxHp,hpAfter));
+        }
+    }
     private Entry RequireMetricHealthRecoveryPreparation(MetricHealthRecoveryPreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);

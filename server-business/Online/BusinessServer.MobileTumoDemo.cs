@@ -51,7 +51,7 @@ public sealed partial class BusinessServer
     private void InitializeMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled)return;
-        if(MobileBladeRootCombatEnabled){OrdinaryRootCombatArithmetic.ValidateSource();OrdinaryBladeRootCombatArithmetic.ValidateSource();OrdinaryGloveRootCombatArithmetic.ValidateSource();OrdinaryStaffRootCombatArithmetic.ValidateSource();}
+        if(MobileBladeRootCombatEnabled){OrdinaryRootCombatArithmetic.ValidateSource();OrdinaryBladeRootCombatArithmetic.ValidateSource();OrdinaryGloveRootCombatArithmetic.ValidateSource();OrdinaryStaffRootCombatArithmetic.ValidateSource();MobileRootMedicinePolicy.ValidateSource();}
         var root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
         if(MobileBladeRootEnduranceEnabled)BladeRootEnduranceDefinitions.ValidateOriginalSources(root);
         else if(MobileBladeRootCombatEnabled)BladeRootCombatDefinitions.ValidateOriginalSources(root);
@@ -91,6 +91,7 @@ public sealed partial class BusinessServer
     }
     private string TumoStatus(Peer peer,MobileSelection scope,MobileTumoWeaponState weapon,MobileOrdinaryMapEntry? target,long now)
     {
+        if(RootMedicinePending(peer))return "busy";
         if(!AllBusinessSaved)return "save_pending";
         if(!scope.SpeedReady)return "loading";
         if(_store.State.MobileTumoCasts![scope.Character] is{} ledger&&(ledger.Casts.Count>=MobileTumoDemoPolicy.MaximumCasts||ledger.Casts.LastOrDefault() is{Status:"pending"}))return "busy";
@@ -180,6 +181,7 @@ public sealed partial class BusinessServer
                 if(prior.RequestHash!=requestHash)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");
                 PublishMobileTumoState(peer);return true; // Never replay a committed stage or charge.
             }
+            if(RootMedicinePending(peer))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);
             var definition=peer.BladeRootStaffBasicAttackAccepted&&request.SpellId==11277?OrdinaryRootDefinitions.ForStaff(_store.State):peer.BladeRootBladeBasicAttackAccepted&&request.SpellId==11017?OrdinaryRootDefinitions.ForBlade(_store.State):peer.BladeRootGloveBasicAttackAccepted&&request.SpellId==11001&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id)?OrdinaryRootDefinitions.ForGlove(_store.State):peer.BladeRootBasicAttackAccepted&&request.SpellId==11001?OrdinaryRootDefinitions.For(_store.State):MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.Find(request.SpellId):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId):BladeActionDefinitions.Find(request.SpellId);
             if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!TumoTargetAllowed(request.Target.Uid))
                 throw new InvalidOperationException("mobile_tumo_skill_or_target");
@@ -377,7 +379,7 @@ public sealed partial class BusinessServer
         try
         {
             var reader=new PacketReader(packet.Payload);uint source=reader.U32(),target=reader.U32();reader.EnsureEnd();
-            if(!TumoOwner(peer,out var scope,true)||!TumoIdle(scope)||!AllBusinessSaved||
+            if(RootMedicinePending(peer)||!TumoOwner(peer,out var scope,true)||!TumoIdle(scope)||!AllBusinessSaved||
                 _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is{Status:"pending"})
                 throw new InvalidOperationException("mobile_tumo_equipment_busy");
             var lease=scope.PlayerConnection;var runtime=scope.Runtime;bool equip=packet.Opcode==98;

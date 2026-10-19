@@ -21,10 +21,10 @@ internal sealed partial class StarterStoryService
                 if (CombatTest.CombatTestService.FreshProfileCode(state, id).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");
                 CombatTestItems.CombatTestItemPolicy.ValidatePlayer(player, test, actor.Level);
             }
-            else ValidatePlayer(player, actor, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric));
+            else ValidatePlayer(player, actor, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric), MobileRootMedicinePolicy.HasMedicine(state,id));
         }
     }
-    private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor, bool allowMobileMedicine=false)
+    private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor, bool allowMobileMedicine=false, bool allowRootMedicine=false)
     {
         if (p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p))
             throw new InvalidDataException("starter_tasks_incomplete");
@@ -59,7 +59,7 @@ internal sealed partial class StarterStoryService
             throw new InvalidDataException("starter_task3378_partial");
         if (p.Experience is < 0 or > StarterStoryPolicy.ExperienceCap || actor.Economy?.Cash is null || actor.Economy.Cash < 0)
             throw new InvalidDataException("starter_reward_domain");
-        AdventureCreationService.ValidateInventory(p.Inventory, actor.Level, allowMobileMedicine);
+        AdventureCreationService.ValidateInventory(p.Inventory, actor.Level, allowMobileMedicine, allowRootMedicine);
         CityTourPolicy.ValidateCompletions(p, id => Complete(p, id));
         var rewards = p.Inventory.Items.Values.Where(item =>
             item.SourceCatalogSha256 == StarterStoryCatalog.SourceSha256 ||

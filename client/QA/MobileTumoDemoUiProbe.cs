@@ -76,6 +76,115 @@ public partial class MobileTumoDemoUiProbe : Node
     }
     private static MobileTumoDemoView WithReadyCooldown(MobileTumoDemoView view) => view with {
         Cooldown = view.RootCombat && view.Selected?.Cooldown is { } policy ? new(true,true,0,policy.DurationMs) : default };
+    private async Task ProbeRootMedicine(GameUi ui, MobileTumoDemoView resources)
+    {
+        // Actual original K/bag/tip and pointer input. The supplied snapshots and
+        // callbacks are synthetic; Networking/Host verify the real packet chain.
+        ui.ResetMobileTumoDemo(); ui.ResetMobileEquipment(); ui.ResetMobileRootMedicine(); await Frames();
+        var owner = new object(); var hero = new object(); int claims = 0, uses = 0, castsBefore = _requests; long lastUsed = 0;
+        long hp = 40, mp = 30; bool livingIdle = true;
+        var view = resources with { CurrentHp = hp, CurrentMp = mp, SelectedDisplaySkillId = 11038 };
+        MobileRootMedicineState state = new() { CharacterId = 42, Generation = 1, MovementSession = new string('a',32), MapId = 8,
+            StateSequence = 1, Revision = 0, PlayerRevision = 1, PositionRevision = 1, Saved = true, CanSupply = true,
+            Hp = 40, MaxHp = 105, Mp = 30, MaxMp = 110 };
+        RootMedicineSnapshot snapshot = new(MobileMedicineLoadState.Unknown, null, false, "");
+        bool CanUse(MobileRootMedicineItem item) => livingIdle && !snapshot.Pending && hp > 0 &&
+            (MobileRootMedicineContract.IsHp(item.SourceInstanceId) ? hp < 105 : mp < 110);
+        void Observe() => ui.ObserveMobileRootMedicine(owner, hero, owner, snapshot, livingIdle && hp > 0 && !state.Granted && !snapshot.Pending,
+            hp, 105, mp, 110, CanUse,
+            () => { ++claims; snapshot = snapshot with { Pending = true, State = MobileMedicineLoadState.Loading }; Observe(); return true; },
+            (item, revision) => { Check(revision == state.Revision, "root_medicine_use_captures_exact_current_revision"); ++uses; lastUsed = item.SourceInstanceId;
+                snapshot = snapshot with { Pending = true, State = MobileMedicineLoadState.Loading }; Observe(); return true; });
+        Rect2 Canvas(Control c) => c.GetGlobalTransformWithCanvas() * new Rect2(Vector2.Zero,c.Size);
+        Rect2 Clip(Control c) { var r = GetViewport().GetVisibleRect(); for (Node? n=c.GetParent();n is not null;n=n.GetParent())
+                if(n is Control {ClipContents:true} a) r=r.Intersection(Canvas(a)); return r; }
+        ui.ObserveMobileTumoDemo(owner, view); Observe(); Check(ui.ToggleMobileTumoDemo(), "root_medicine_existing_K_opens_without_supply"); await Frames();
+        var panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+        Button Claim()=>Walk(panel).OfType<Button>().Single(b=>b.Name=="MobileRootMedicineSupply");
+        Check(Claim().IsVisibleInTree() && Claim().Disabled && claims==0, "root_medicine_unknown_state_disables_explicit_supply");
+        snapshot=new(MobileMedicineLoadState.Ready,state,false,"");Observe();await Frames();
+        var claim=Claim();var gas=Walk(panel).OfType<Button>().Single(b=>b.Name=="MobileBladeTestGasRefill");
+        GD.Print($"ROOT_MEDICINE_SUPPLY_UI rect={Canvas(claim)} clip={Clip(claim)} gas={Canvas(gas)} viewport={GetViewport().GetVisibleRect()}");
+        Check(!claim.Disabled && claim.Text.Contains("各100") && Clip(claim).Encloses(Canvas(claim)) &&
+            Canvas(claim).Position.Y>=Canvas(gas).End.Y && !Canvas(claim).Intersects(Canvas(gas)), "root_medicine_claim_fits_original_K_below_gas_with_long_damo_details");
+        Check(Walk(panel).OfType<Button>().Count(b=>b.Name.ToString().StartsWith("MobileBladeActionSelect"))==13, "root_medicine_claim_does_not_add_skill_or_change_catalog");
+        livingIdle=false;Observe();await Frames();Check(claim.Disabled, "root_medicine_moving_or_busy_producer_blocks_supply");
+        livingIdle=true;hp=0;Observe();await Frames();Check(claim.Disabled, "root_medicine_dead_producer_blocks_supply");
+        hp=40;Observe();await Frames();await Click(claim);
+        Check(claims==1 && snapshot.Pending && state.Items.Length==0 && hp==40 && mp==30 && claim.Disabled, "root_medicine_real_claim_pointer_once_without_optimistic_inventory_or_resources");
+        await Click(claim);Check(claims==1, "root_medicine_pending_supply_cannot_duplicate");
+        snapshot=snapshot with {Error="root_medicine_waiting_for_completion"};Observe();await Frames();
+        Check(claim.Disabled && claim.TooltipText.Contains("不会自动") && claims==1, "root_medicine_unknown_reply_keeps_supply_pending");
+        uint[] slots=[3,8,12,18];
+        MobileRootMedicineItem Item(long id,int index)=>new(id,1,MobileRootMedicineContract.WireGuid(42,id),MobileRootMedicineContract.WireGuid(42,id),
+            1,slots[index],MobileRootMedicineContract.InitialQuantity(id),MobileRootMedicineContract.IsHp(id)?34501u:34511u);
+        state=state with {Granted=true,CanSupply=false,Revision=1,StateSequence=2,PlayerRevision=2,Items=[Item(4,0),Item(5,1),Item(6,2),Item(7,3)]};
+        Check(MobileRootMedicineContract.IsStateValid(state), "root_medicine_fixture_is_exact_four_real_99plus1_stacks");
+        snapshot=new(MobileMedicineLoadState.Ready,state,false,"");Observe();await Frames();
+        Check(claim.Disabled && claim.Text.Contains("已领取") && state.Items.Sum(i=>(long)i.Count)==200, "root_medicine_only_confirmed_collection_marks_one_time_supply_complete");
+        ui.CloseMobileTumoDemo();await Frames();
+        var character=Jianxia2.MobileWorldProtocol.ObjGuid.Create(42,11);var body=new Jianxia2.MobileWorldProtocol.HeroCreateBody();body.Hero.Inventory.BagCapacity=64;
+        Jianxia2.MobileWorldProtocol.ItemInSlot Weapon(uint type,uint id,uint slot)=>new(){Slot=slot,Item=new(){Guid=id,SerialNumber=id,TypeId=type,Count=1,Owner=42,Creator=42}};
+        var blade=Weapon(1001,MobileTumoWeaponCatalog.WireGuid(42),10);body.Hero.Inventory.Equipment.Add(blade);body.Player.VisibleEquipment.Add(blade);
+        body.Hero.Inventory.Bag.Add(Weapon(1005,MobileLuohanWeaponCatalog.WireGuid(42),0));body.Hero.Inventory.Bag.Add(Weapon(1010,MobileFuhuWeaponCatalog.WireGuid(42),2));
+        var equipment=new MobileEquipmentState(character,body,tumoDemo:true,luohanRoot:true);
+        ui.ShowMobileEquipment(equipment);Observe();await Frames();
+        SourcePrefabView Bag()=>Field<SourcePrefabView>(ui,"_mobileEquipmentPanel");
+        // The original cell and its hidden $lock each contain a Button; the
+        // production binder names both for the slot. Click the cell's own
+        // 90x90 button, not the hidden lock component.
+        Button Stack(uint slot)=>Walk(Bag()).OfType<Button>().Single(b=>b.Name=="MobileRootMedicineBagSlot"+slot &&
+            b.GetParent() is Control cell && cell.HasMeta("unity_name") && cell.GetMeta("unity_name").AsString()=="item");
+        Check(ui.MobileEquipmentOpen && equipment.Items.Count==3 && slots.All(s=>Stack(s).IsVisibleInTree()), "root_medicine_four_dynamic_slots_share_original_bag_with_three_weapons");
+        foreach(var item in state.Items)
+            Check(Stack(item.Slot).TooltipText.Contains("×"+item.Count) && Clip(Stack(item.Slot)).Encloses(Canvas(Stack(item.Slot))), "root_medicine_actual_stack_quantity_and_visible_pointer_slot_"+item.SourceInstanceId);
+        var previousStack=Stack(3);var previousItem=state.Items[0];
+        state=state with {StateSequence=state.StateSequence+1,Items=state.Items.Select(i=>i with {}).ToArray()};
+        snapshot=snapshot with {Value=state};Observe();await Frames();
+        Check(state.Items[0]==previousItem && !ReferenceEquals(state.Items[0],previousItem) &&
+            !ReferenceEquals(previousStack,Stack(3)) && claims==1 && uses==0,
+            "root_medicine_equal_value_authoritative_snapshot_rebinds_exact_item_callbacks");
+        await Click(Stack(3));await Frames();
+        Check(Field<SourcePrefabView?>(ui,"_rootMedicineTip") is { } refreshedTip && refreshedTip.IsVisibleInTree() && uses==0,
+            "root_medicine_equal_value_new_snapshot_real_pointer_opens_tip_without_use");
+        SourcePrefabView Tip()=>Field<SourcePrefabView>(ui,"_rootMedicineTip");
+        Button Use()=>Walk(Tip()).OfType<Button>().Single(b=>b.Name=="MobileRootMedicineUseOne");
+        string TipText()=>string.Join("|",Walk(Tip()).OfType<Label>().Select(l=>l.Text));
+        Check(TipText().Contains("续命丹") && TipText().Contains("99/99") && TipText().Contains("40/105") && !Use().Disabled, "root_medicine_original_tip_shows_source_hp_drug_actual_count_and_resources");
+        GD.Print($"ROOT_MEDICINE_USE_UI rect={Canvas(Use())} clip={Clip(Use())} viewport={GetViewport().GetVisibleRect()}");
+        Check(Use().IsVisibleInTree() && Clip(Use()).Encloses(Canvas(Use())), "root_medicine_original_use_button_is_in_viewport_and_clip");
+        await Click(Use());await Frames();
+        Check(uses==1 && lastUsed==4 && state.Items[0].Count==99 && hp==40 && mp==30 && Use().Disabled, "root_medicine_actual_use_one_submits_selected_stack_without_optimistic_change");
+        await Click(Use());Check(uses==1, "root_medicine_pending_use_repeated_pointer_is_blocked");
+        hp=103;state=state with {Revision=2,StateSequence=state.StateSequence+1,PlayerRevision=3,HpUsed=1,Hp=103,Items=[state.Items[0] with {Count=98},state.Items[1],state.Items[2],state.Items[3]]};
+        snapshot=new(MobileMedicineLoadState.Ready,state,false,"");Observe();await Frames();
+        Check(TipText().Contains("98/99") && TipText().Contains("103/105") && Stack(3).TooltipText.Contains("×98"), "root_medicine_confirmed_hp_and_count_refresh_original_tip_and_bag");
+        var oldUse=Use();ui.ResetMobileEquipment();oldUse.EmitSignal(Button.SignalName.Pressed);Check(uses==1, "root_medicine_closed_bag_revokes_captured_use");await Frames();
+        ui.ShowMobileEquipment(equipment);Observe();await Frames();await Click(Stack(8));await Frames();
+        Check(TipText().Contains("1/99") && TipText().Contains("续命丹"), "root_medicine_second_hp_stack_is_one_actual_item");
+        await Click(Use());await Frames();Check(uses==2 && lastUsed==5, "root_medicine_one_stack_uses_its_own_source_identity");
+        hp=105;state=state with {Revision=3,StateSequence=state.StateSequence+1,PlayerRevision=4,HpUsed=2,Hp=105,Items=[state.Items[0],state.Items[2],state.Items[3]]};
+        snapshot=new(MobileMedicineLoadState.Ready,state,false,"");Observe();await Frames();
+        Check(!Walk(Bag()).OfType<Button>().Any(b=>b.Name=="MobileRootMedicineBagSlot8") && Field<SourcePrefabView?>(ui,"_rootMedicineTip") is null,
+            "root_medicine_confirmed_depleted_stack_disappears_and_closes_its_tip");
+        await Click(Stack(3));await Frames();Check(Use().Disabled && TipText().Contains("HP已满"), "root_medicine_full_hp_does_not_enable_use_or_consume");
+        ui.ResetMobileEquipment();await Frames();ui.ShowMobileEquipment(equipment);Observe();await Frames();await Click(Stack(12));await Frames();
+        Check(TipText().Contains("无常散") && TipText().Contains("30/110") && !Use().Disabled, "root_medicine_mp_drug_uses_exact34511_and_actual_mp");
+        await Click(Use());await Frames();Check(uses==3 && lastUsed==6 && mp==30, "root_medicine_mp_use_is_one_pending_request_without_local_restore");
+        mp=96;state=state with {Revision=4,StateSequence=state.StateSequence+1,PlayerRevision=5,MpUsed=1,Mp=96,Items=[state.Items[0],state.Items[1] with {Count=98},state.Items[2]]};
+        snapshot=new(MobileMedicineLoadState.Ready,state,false,"");Observe();await Frames();
+        Check(TipText().Contains("96/110") && TipText().Contains("98/99") && hp==105, "root_medicine_confirmed_mp_update_keeps_other_resource");
+        hp=0;livingIdle=false;Observe();await Frames();Check(Use().Disabled && TipText().Contains("已死亡"), "root_medicine_dead_resource_projection_disables_existing_tip");
+        hp=105;livingIdle=true;snapshot=snapshot with {Error=MobileRootMedicineContract.StaleError};Observe();await Frames();
+        Check(TipText().Contains("状态已变化") && uses==3, "root_medicine_stale_reply_shows_retry_reason_without_replaying_use");
+        Check(!GameUi.RootMedicineReason("/private/path").Contains("/private"), "root_medicine_unknown_errors_are_sanitized");
+        oldUse=Use();ui.ResetMobileRootMedicine();oldUse.EmitSignal(Button.SignalName.Pressed);await Frames();
+        Check(uses==3 && !Walk(Bag()).OfType<Button>().Any(b=>b.Name.ToString().StartsWith("MobileRootMedicineBagSlot")), "root_medicine_scope_reset_clears_stacks_and_stale_callbacks");
+        Check(_requests==castsBefore && equipment.Items.Count==3 && view.Gas==resources.Gas && view.Cooldown==resources.Cooldown && view.Definitions==resources.Definitions,
+            "root_medicine_ui_preserves_equipment_gas_cd_and_skill_catalog");
+        ui.ResetMobileEquipment();ui.ResetMobileTumoDemo();await Frames();
+    }
+
     private async Task ProbeRootHeroLife(GameUi ui, MobileTumoDemoView resources)
     {
         // This is an actual original form/pointer test with projected policy and
@@ -1069,6 +1178,7 @@ public partial class MobileTumoDemoUiProbe : Node
             ui.ResetMobileTumoDemo();await Frames();Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "reset_does_not_retry_or_preserve_refill_action");
             await ProbeRootHeroLife(ui,refill);
             await ProbeRootBasicClick(ui);
+            await ProbeRootMedicine(ui,refill);
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

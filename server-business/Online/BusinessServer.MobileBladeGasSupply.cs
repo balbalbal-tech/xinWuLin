@@ -31,6 +31,7 @@ public sealed partial class BusinessServer
             }
             else
             {
+                if(RootMedicinePending(peer))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);
                 if(!AllBusinessSaved)throw new InvalidOperationException("blade_root_gas_supply_save_pending");
                 if(session.Cast is not null||ledger.Casts.LastOrDefault() is{Status:"pending"})
                     throw new InvalidOperationException(MobileBladeGasSupplyContract.PendingError);

@@ -15,7 +15,7 @@ public partial class GameUi
     private long _mobileEquipmentRevision=-1,_mobileEquipmentEpoch;
     private SourcePrefabView? _mobileEquipmentPanel;
     public bool MobileEquipmentOpen=>Page=="adventure"&&_section=="mobile-equipment"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);
-    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentFeedback.Reset();_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();ResetMobileBagInspection();CloseMobileMedicineTip();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
+    public void ResetMobileEquipment(){bool close=MobileEquipmentOpen;_mobileEquipmentFeedback.Reset();_mobileEquipmentEpoch++;_mobileEquipment=null;_mobileEquipmentCash=null;ResetMobileGrowth();ResetMobileRoleModel();ResetMobileBagInspection();CloseMobileMedicineTip();CloseMobileRootMedicineTip();_mobileEquipmentPanel=null;_mobileEquipmentRevision=-1;if(close)CloseModal();}
     public void ShowMobileEquipment(MobileEquipmentState state,long? cash=null,MobileBootstrapSnapshot? growth=null,
         bool manualLevelUpEnabled=false,bool canRequestManualLevelUp=false,long? nextLevelExperienceCost=null,bool equipmentInspectionEnabled=false)
     {
@@ -42,6 +42,7 @@ public partial class GameUi
     private void RenderMobileEquipment()
     {
         if(_mobileEquipment is not {Active:true} state)return;
+        CloseMobileRootMedicineTip();
         CloseMobileBagInspection(); // A rebuilt bag cannot retain numbers from the prior equipment revision.
         long epoch=++_mobileEquipmentEpoch;_mobileEquipmentRevision=state.Revision;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","mobile-equipment",exclusiveTextureLifetime:true);_mobileEquipmentPanel=panel;
@@ -83,6 +84,7 @@ public partial class GameUi
                 foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon","$itemObj","$num"})VisibleIn(slot,name,false);
                 foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
                 if(state.Items.SingleOrDefault(x=>x.Storage==1&&x.Slot==offset+i) is {} item)Bind(slot,item);
+                else if(BindMobileRootMedicineSlot(panel,slot,epoch,(uint)(offset+i))) { }
                 else if(offset+i is 6 or 7)BindMobileMedicineSlot(panel,slot,epoch,offset+i==7);
             }
         }

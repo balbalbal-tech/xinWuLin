@@ -24,13 +24,18 @@ public sealed partial class FiniteWalkAuthority
           QueueVersion=queueVersion;WorldRevision=worldRevision;HpBefore=before;MaxHp=max;HpAfter=after;After=replacement; }
     }
     internal MetricHealthRecoveryPreparation PrepareMetricHealthRecovery(long expectedRevision,int hp,int maxHp,int hpAfter)
+        =>PrepareMetricHealthRecoveryCore(expectedRevision,hp,maxHp,hpAfter,false);
+    // Named Root105 medicine boundary. The old Practice100 entry is unchanged.
+    internal MetricHealthRecoveryPreparation PrepareRootMedicineHealthRecovery(long expectedRevision,int hp,int maxHp,int hpAfter)
+        =>PrepareMetricHealthRecoveryCore(expectedRevision,hp,maxHp,hpAfter,true);
+    private MetricHealthRecoveryPreparation PrepareMetricHealthRecoveryCore(long expectedRevision,int hp,int maxHp,int hpAfter,bool rootMedicine)
     {
         lock(state.Gate)
         {
             RequireMetricManaBoundary();
             if(!state.Data.Attributes.TryGetValue(0x9b,out int inversion)||inversion!=0)
                 throw new InvalidOperationException("metric_health_recovery_unsupported_attr9b");
-            if(revision!=expectedRevision || maxHp!=100 || hp<1 || hp>=maxHp || hpAfter<=hp || hpAfter>maxHp ||
+            if(revision!=expectedRevision || maxHp!=(rootMedicine?105:100) || hp<1 || hp>=maxHp || hpAfter<=hp || hpAfter>maxHp ||
                 !state.Data.Attributes.TryGetValue(1,out int actualMax) || actualMax!=maxHp ||
                 !state.Data.Attributes.TryGetValue(2,out int actualHp) || actualHp!=hp)
                 throw new InvalidOperationException("metric_health_recovery_expected_owner");

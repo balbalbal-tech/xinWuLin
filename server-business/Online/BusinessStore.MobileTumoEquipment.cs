@@ -95,13 +95,16 @@ internal static class MobileTumoEquipmentPolicy
            id is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive||owner.Revision is <1 or >1_000_000_000||owner.Item is null||
            dual!=(owner.Glove is not null)||dual!=(owner.Staff is not null))throw new InvalidDataException("mobile_tumo_weapon_owner_or_version");
         var inventory=player.Inventory;int count=dual?3:1;
-        if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=count+1||inventory.Items is null||inventory.Items.Count!=count||
+        bool rootMedicine=dual&&MobileRootMedicinePolicy.HasMedicine(state,id);
+        int medicineCount=rootMedicine?MobileRootMedicinePolicy.HeldStackCount(state,id):0;
+        if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=(rootMedicine?8:count+1)||inventory.Items is null||inventory.Items.Count!=count+medicineCount||
            inventory.StorageSlots is not null||inventory.Equipment is null||inventory.Equipment.Count>1||inventory.Equipment.Keys.Any(x=>x!=2)||
            inventory.Equipment.Values.Any(x=>x<1||x>count))throw new InvalidDataException("mobile_tumo_weapon_inventory_membership");
         ValidateItem(owner.Item,1);
         if(owner.Glove is{} glove)ValidateItem(glove,2);
         if(owner.Staff is{} staff)ValidateItem(staff,3);
-        AdventureCreationService.ValidateInventory(inventory,actor.Level);
+        MobileRootMedicinePolicy.ValidateInventory(state,id);
+        AdventureCreationService.ValidateInventory(inventory,actor.Level,allowRootMedicine:rootMedicine);
         void ValidateItem(StoredTumoWeaponInstance item,int index)
         {
             var d=Definition(id,index);

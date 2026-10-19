@@ -29,7 +29,7 @@ public partial class GameUi
         _mobileTumoHud = null;
     }
     internal void CloseMobileTumoDemo()
-    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; _mobileBladeGasRefill = null; _mobileBladeScroll = null; _mobileBladeRows.Clear(); }
+    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; _mobileBladeGasRefill = null; _mobileRootMedicineSupply = null; _mobileBladeScroll = null; _mobileBladeRows.Clear(); }
     private bool TumoOwnerCurrent(object owner, long epoch) => ReferenceEquals(owner, _mobileTumoOwner) && epoch == _mobileTumoEpoch &&
         Page == "adventure" && _mobileTumoView is not null;
 
@@ -123,6 +123,7 @@ public partial class GameUi
         MobileCombatSkillSlider.Bind(panel, basic, list, scroll,
             () => TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel), () => _mobileTumoEpoch);
         CreateMobileBladeGasRefill(panel, basic, owner, epoch);
+        CreateMobileRootMedicineSupply(panel, basic, owner, epoch);
         RenderMobileBladeActionRows();
         VisibleIn(basic, "$SpellChoseForm?", false); scroll.RefreshBounds(); RenderMobileTumoDemoDetails(); return true;
     }
@@ -200,6 +201,7 @@ public partial class GameUi
         VisibleIn(basic, "$SpellSkillTable", false); VisibleIn(basic, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(basic, "$infoTable") is { } details) ReflowMobileCombatSkillDetails(panel, details);
         RenderMobileBladeGasRefill(panel, basic, state);
+        RenderMobileRootMedicineSupply();
     }
     private void FitMobileTumoDemoHud()
     {

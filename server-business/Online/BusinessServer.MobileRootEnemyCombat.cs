@@ -118,6 +118,7 @@ public sealed partial class BusinessServer
                 if(receipt.HpAfter==0)
                 {
                     RetireRootEnemyEngagement(held);
+                    RetireRootMedicine(peer);
                     PublishRootEnemyCancelledCast(peer,scope);
                 }
                 PublishRootEnemyCounter(peer,scope,held.Npc,receipt);

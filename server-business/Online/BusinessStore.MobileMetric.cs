@@ -47,6 +47,8 @@ internal sealed record StoredMobileMetric
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileRootEnemyCombat? RootEnemyCombat { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileRootMedicine? RootMedicine { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicine? Medicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileHpMedicine? HpMedicine { get; init; }
@@ -110,6 +112,7 @@ internal static class MobileMetricStorePolicy
         MobileRetaliationPolicy.Validate(s);
         MobilePlayerDeathPolicy.Validate(s);
         MobileRootEnemyCombatPolicy.Validate(s);
+        MobileRootMedicinePolicy.Validate(s);
         MobileMedicinePolicy.Validate(s);
         MobileMedicineShortcutPolicy.Validate(s);
         MobileHpMedicineShortcutPolicy.Validate(s);
