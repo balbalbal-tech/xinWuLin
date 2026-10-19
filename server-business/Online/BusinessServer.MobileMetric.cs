@@ -125,7 +125,7 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
-            if((peer.CombatRetaliationAccepted||peer.CombatHpMedicineAccepted)&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
+            if((peer.CombatRetaliationAccepted||peer.CombatHpMedicineAccepted||MobileBladeRootCombatEnabled&&TumoOwner(peer,out var passiveScope)&&ReferenceEquals(passiveScope,scope))&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
                 PublishMobileRetaliationHealth(peer,scope,result.Snapshot.Resources.Hp,result.Snapshot.Resources.MaxHp);
             if((peer.CombatFuhuAccepted||peer.CombatMedicineAccepted||peer.TumoDemoAccepted)&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))
                 PublishMobilePracticeMana(peer,scope,result.Snapshot.Resources.Mp,result.Snapshot.Resources.MaxMp);

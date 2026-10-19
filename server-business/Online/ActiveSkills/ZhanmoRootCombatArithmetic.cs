@@ -111,12 +111,12 @@ internal static class ZhanmoRootCombatArithmetic
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
         ResolveSource(24, s, currentHp, probabilitySeed, externalSeed, health);
     internal static BladeRootCombatTrace ResolveSource(int source, BladePhysicalAttackSnapshot s, int currentHp,
-        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
+        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? dachengPassive = null) =>
         ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec, 25 => FengmoSpec, 28 => WuchangSpec, 31 => DamoSpec, 172 => DamoNextSpec,
             _ => throw new NotSupportedException("blade_physical_root_source") },
-            s, currentHp, probabilitySeed, externalSeed, health);
+            s, currentHp, probabilitySeed, externalSeed, health, dachengPassive);
     private static BladeRootCombatTrace ResolveCore(PhysicalRootSpec spec, BladePhysicalAttackSnapshot s, int currentHp,
-        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health)
+        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? dachengPassive)
     {
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || currentHp < 1 || currentHp > health.MaxHp ||
             s.Version != 1 || s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != 3 || s.Durability == 0 ||
@@ -126,7 +126,8 @@ internal static class ZhanmoRootCombatArithmetic
         var projected = Project(s);
         if (projected.Physical != s.Physical || projected.Magic != s.Magic)
             throw new InvalidDataException("zhanmo_projected_attack_mismatch");
-        int rate = TrainingArithmetic.HitRate(new(100, 0, 0, 0, 10, 10, 5, 95));
+        int accuracy = BladeRootCombatArithmetic.DachengAccuracy(dachengPassive);
+        int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);
         uint external = externalSeed, probability = hit.NextSeed;
         int externalDraws = 0, probabilityDraws = 1;
@@ -201,6 +202,6 @@ internal static class ZhanmoRootCombatArithmetic
         BladeRootCombatTrace Trace(string outcome) => new(spec.Contract, spec.Source, spec.Display, 1, s.PlayerLevel, s.PlayerRoute,
             s.Attributes, raw, 100, rate, probabilitySeed, probability, probabilityDraws, hit, factorDraw, settled,
             currentHp, settled?.HpAfter ?? currentHp, settled?.Damage ?? 0, outcome)
-        { PhysicalAttack = new(s, externalSeed, external, externalDraws, actorDraw, weaponDraw, maximum, midpoint, attack, weapon, raw) };
+        { DachengPassive = dachengPassive, PhysicalAttack = new(s, externalSeed, external, externalDraws, actorDraw, weaponDraw, maximum, midpoint, attack, weapon, raw) };
     }
 }

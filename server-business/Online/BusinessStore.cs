@@ -24,6 +24,7 @@ internal sealed class OnlineState
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredTumoWeaponOwner>? MobileTumoWeapons {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileTumoCasts>? MobileTumoCasts {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileBladeRootCombat>? MobileBladeRootCombats {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredMobileDachengPassiveOwner>? MobileDachengPassives {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileFemaleProfile? MobileFemaleProfile {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredFemaleEquipmentOwner>? MobileFemaleEquipments {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileEquipmentCombatWorld? MobileEquipmentCombatWorld {get;set;}

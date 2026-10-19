@@ -10,19 +10,28 @@ internal static class BladeRootCombatDefinitions
     private const string HelperSha="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
     private const string TumoSha="9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66";
     private const string WubuSha="d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479";
-    internal static readonly MobileBladeActionDefinition Tumo=Create(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,666,266,TumoSha);
-    internal static readonly MobileBladeActionDefinition Wubu=Create(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,500,500,WubuSha);
+    private static readonly MobileBladeActionDefinition Catalog9Tumo=Create(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,666,266,TumoSha);
+    private static readonly MobileBladeActionDefinition Catalog9Wubu=Create(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,500,500,WubuSha);
     private const string ZhanmoSha="3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635";
-    internal static readonly MobileBladeActionDefinition Zhanmo=CreateZhanmo();
+    private static readonly MobileBladeActionDefinition Catalog9Zhanmo=CreateZhanmo();
     private const string RanmuSha="49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0";
-    internal static readonly MobileBladeActionDefinition Ranmu=CreateRanmu();
+    private static readonly MobileBladeActionDefinition Catalog9Ranmu=CreateRanmu();
     private const string FengmoSha="20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e";
-    internal static readonly MobileBladeActionDefinition Fengmo=CreateFengmo();
+    private static readonly MobileBladeActionDefinition Catalog9Fengmo=CreateFengmo();
     private const string WuchangSha="c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d";
-    internal static readonly MobileBladeActionDefinition Wuchang=CreateWuchang();
+    private static readonly MobileBladeActionDefinition Catalog9Wuchang=CreateWuchang();
     private const string DamoSha="7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150";
     internal static readonly MobileBladeActionDefinition LegacyDamo=CreateDamo();
-    internal static readonly MobileBladeActionDefinition Damo=CreateDamoFollowup(LegacyDamo);
+    private static readonly MobileBladeActionDefinition Catalog9Damo=CreateDamoFollowup(LegacyDamo);
+    // Frozen pre-passive records are used only to recognize exact legacy saves.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog9All{get;}=Array.AsReadOnly(new[]{Catalog9Tumo,Catalog9Wubu,Catalog9Zhanmo,Catalog9Ranmu,Catalog9Fengmo,Catalog9Wuchang,Catalog9Damo});
+    internal static readonly MobileBladeActionDefinition Tumo=WithDachengPassive(Catalog9Tumo);
+    internal static readonly MobileBladeActionDefinition Wubu=WithDachengPassive(Catalog9Wubu);
+    internal static readonly MobileBladeActionDefinition Zhanmo=WithDachengPassive(Catalog9Zhanmo);
+    internal static readonly MobileBladeActionDefinition Ranmu=WithDachengPassive(Catalog9Ranmu);
+    internal static readonly MobileBladeActionDefinition Fengmo=WithDachengPassive(Catalog9Fengmo);
+    internal static readonly MobileBladeActionDefinition Wuchang=WithDachengPassive(Catalog9Wuchang);
+    internal static readonly MobileBladeActionDefinition Damo=WithDachengPassive(Catalog9Damo);
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
@@ -98,9 +107,17 @@ internal static class BladeRootCombatDefinitions
         string recipe=FormattableString.Invariant($"blade-root-damo-next-config-v1|base-definition={original.ConfigurationDigest}|source={followup.SourceSkillId}|level={followup.Level}|delay-accepted-core={followup.DelayAcceptedCoreFrames}|policy={followup.PolicyId}|lua=15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6|rules={DamoNextCombatArithmetic.CanonicalRules}|one-parent-MP14|same-creation|first-lethal-skip|no-vertigo-child173-child174-missile59");
         return original with{Followup=followup,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
     }
+    internal static MobileBladeActionDefinition WithDachengPassive(MobileBladeActionDefinition original)
+    {
+        string recipe=FormattableString.Invariant($"blade-root-dacheng-config-v1|base-definition={original.ConfigurationDigest}|policy={MobileDachengPassiveContract.PolicyId}|lua={MobileDachengPassiveContract.SourceSha256}|rules={MobileDachengPassiveContract.CanonicalRules}");
+        return original with{ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+    }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
+        _=DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"dacheng","30.lua"))));
         var zhanmo=TumoSourceConfig.ReadZhanmo(24,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"zhanmo","24.lua")));

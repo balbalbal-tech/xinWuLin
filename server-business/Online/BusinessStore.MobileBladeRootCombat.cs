@@ -43,7 +43,7 @@ internal sealed record StoredMobileBladeRootImpact
 
 internal static class MobileBladeRootCombatPolicy
 {
-    internal const int Version=21,FieldVersion=22,EnduranceVersion=23;
+    internal const int Version=24,FieldVersion=25,EnduranceVersion=26;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -53,57 +53,63 @@ internal static class MobileBladeRootCombatPolicy
     internal static readonly string LegacyHash=AdventureInitialPolicy.Digest(MobileBladeRootCombatContract.RuntimeMode+
         "|male1011-fresh-only|cast-owner-v3|real-one-blade0-3-53|portal25-8-existing|known28732|"+
         BladeRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyFieldHash=AdventureInitialPolicy.Digest(MobileBladeRootFieldContract.RuntimeMode+
         "|cast-owner-v4|exact-target-uid-epoch-creation|hp144|"+MobileBladeRootFieldContract.DirectoryDigest+"|"+LegacyHash);
     internal static readonly string LegacyEnduranceHash=AdventureInitialPolicy.Digest(MobileBladeRootEnduranceContract.RuntimeMode+
         "|cast-owner-v5|exact-target-uid-epoch-creation-health-policy|NEW-single28732-test144x10-v1|base-world="+LegacyHash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     // Exact catalog4 legacy hashes still use only the sealed three records.
     internal static readonly string LegacyCatalog4Hash=AdventureInitialPolicy.Digest(LegacyHash+
         "|catalog4|cast-owner-v6|independent-external-seed-and-accepted-attack-snapshot|"+
         ZhanmoRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog4FieldHash=AdventureInitialPolicy.Digest(LegacyFieldHash+"|catalog4|cast-owner-v7|"+LegacyCatalog4Hash);
     internal static readonly string LegacyCatalog4EnduranceHash=AdventureInitialPolicy.Digest(LegacyEnduranceHash+"|catalog4|cast-owner-v8|"+LegacyCatalog4Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     // Catalog5 remains an exact recognized legacy world, not a migration.
     internal static readonly string LegacyCatalog5Hash=AdventureInitialPolicy.Digest(LegacyCatalog4Hash+
         "|catalog5|cast-owner-v9|closed-physical-source24-or27-same-dual-RNG|"+
         RanmuRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog5FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog4FieldHash+"|catalog5|cast-owner-v10|"+LegacyCatalog5Hash);
     internal static readonly string LegacyCatalog5EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog4EnduranceHash+"|catalog5|cast-owner-v11|"+LegacyCatalog5Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     // Catalog6 remains an exact recognized legacy world, not a migration.
     internal static readonly string LegacyCatalog6Hash=AdventureInitialPolicy.Digest(LegacyCatalog5Hash+
         "|catalog6|cast-owner-v12|closed-physical-source24-or25-or27-same-dual-RNG|"+
         FengmoRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog6FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog5FieldHash+"|catalog6|cast-owner-v13|"+LegacyCatalog6Hash);
     internal static readonly string LegacyCatalog6EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog5EnduranceHash+"|catalog6|cast-owner-v14|"+LegacyCatalog6Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     // Catalog7 remains an exact recognized legacy world, not a migration.
     internal static readonly string LegacyCatalog7Hash=AdventureInitialPolicy.Digest(LegacyCatalog6Hash+
         "|catalog7|cast-owner-v15|closed-physical-source24-or25-or27-or28-same-dual-RNG|"+
         WuchangRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog7FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog6FieldHash+"|catalog7|cast-owner-v16|"+LegacyCatalog7Hash);
     internal static readonly string LegacyCatalog7EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog6EnduranceHash+"|catalog7|cast-owner-v17|"+LegacyCatalog7Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog8Hash=AdventureInitialPolicy.Digest(LegacyCatalog7Hash+
         "|catalog8|cast-owner-v18|closed-physical-source24-or25-or27-or28-or31-same-dual-RNG|"+
         DamoRootCombatArithmetic.CanonicalRules+"|"+
-        string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.SourceSkillId==31?BladeRootCombatDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Select(d=>d.SourceSkillId==31?BladeRootCombatDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string LegacyCatalog8FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog7FieldHash+"|catalog8|cast-owner-v19|"+LegacyCatalog8Hash);
     internal static readonly string LegacyCatalog8EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog7EnduranceHash+"|catalog8|cast-owner-v20|"+LegacyCatalog8Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.SourceSkillId==31?BladeRootEnduranceDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog8Hash+
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Select(d=>d.SourceSkillId==31?BladeRootEnduranceDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string LegacyCatalog9Hash=AdventureInitialPolicy.Digest(LegacyCatalog8Hash+
         "|catalog9|cast-owner-v21|Damo31-next172-once-ordinal2-core18-after-first-impact|"+
         DamoNextCombatArithmetic.CanonicalRules+"|"+
+        string.Join("|",BladeRootCombatDefinitions.Catalog9All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string LegacyCatalog9FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog8FieldHash+"|catalog9|cast-owner-v22|"+LegacyCatalog9Hash);
+    internal static readonly string LegacyCatalog9EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog8EnduranceHash+"|catalog9|cast-owner-v23|"+LegacyCatalog9Hash+"|"+
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog9All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog9Hash+
+        "|catalog10|cast-owner-v24|fresh-source30-grant-owner-rev2-accepted-frozen|"+MobileDachengPassiveContract.CanonicalRules+"|"+
         string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog8FieldHash+"|catalog9|cast-owner-v22|"+Hash);
-    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog8EnduranceHash+"|catalog9|cast-owner-v23|"+Hash+"|"+
+    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog9FieldHash+"|catalog10|cast-owner-v25|"+Hash);
+    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog9EnduranceHash+"|catalog10|cast-owner-v26|"+Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
@@ -123,7 +129,10 @@ internal static class MobileBladeRootCombatPolicy
         marker.Version==17&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog7EnduranceHash||
         marker.Version==18&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog8Hash||
         marker.Version==19&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog8FieldHash||
-        marker.Version==20&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog8EnduranceHash);
+        marker.Version==20&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog8EnduranceHash||
+        marker.Version==21&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog9Hash||
+        marker.Version==22&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog9FieldHash||
+        marker.Version==23&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog9EnduranceHash);
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
@@ -171,12 +180,12 @@ internal static class MobileBladeRootCombatPolicy
         }
         if(state.Accounts.Count!=0||state.Characters.Count!=0||state.AdventurePlayers.Count!=0||state.Gameplay.Actors.Count!=0||
            state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||
-           state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null)
+           state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null||state.MobileDachengPassives is not null)
             throw new InvalidDataException(error);
         state.MobileTumoWorld=new(){Version=endurance?EnduranceVersion:field?FieldVersion:Version,
             Policy=endurance?MobileBladeRootEnduranceContract.RuntimeMode:field?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,
             Sha256=endurance?EnduranceHash:field?FieldHash:Hash};
-        state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];
+        state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];state.MobileDachengPassives=[];
     }
 
     internal static void InitializeFresh(OnlineState next,uint id)
@@ -239,11 +248,12 @@ internal static class MobileBladeRootCombatPolicy
         if(IsLegacyCatalogWorld(state))throw new InvalidDataException(MobileBladeRootCombatContract.CatalogFreshError);
         if(!WorldEnabled(state))
         {
-            if(state.MobileBladeRootCombats is not null)throw new InvalidDataException("blade_root_marker_required");
+            if(state.MobileBladeRootCombats is not null||state.MobileDachengPassives is not null)throw new InvalidDataException("blade_root_marker_required");
             return;
         }
         if(state.MobileBladeRootCombats is null||state.MobileBladeRootCombats.Count!=state.Characters.Count||state.MobileTumoCasts is null)
             throw new InvalidDataException("blade_root_ledger_membership");
+        MobileDachengPassivePolicy.Validate(state);
         int version=LedgerVersion(state);
         foreach(var id in state.Characters.Keys)
         {
@@ -257,6 +267,7 @@ internal static class MobileBladeRootCombatPolicy
             foreach(var cast in casts.Casts)
             {
                 if(!IsEpoch(cast.TargetSessionEpoch))throw new InvalidDataException("blade_root_accepted_epoch");
+                MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
                 var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
                 uint targetUid=TargetUidFor(state,cast);var health=TargetHealthFor(state,cast);
                 if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
@@ -354,20 +365,21 @@ internal static class MobileBladeRootCombatPolicy
         int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,bool followup=false)
     {
         var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
+        MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
         if(followup)
         {
             if(definition.Followup!=MobileBladeRootCombatContract.DamoFollowup||definition.SourceSkillId!=31)
                 throw new InvalidDataException("damo_followup_definition_required");
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
-            return DamoNextCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health);
+            return ZhanmoRootCombatArithmetic.ResolveSource(172,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
         {
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
-            return ZhanmoRootCombatArithmetic.ResolveSource(definition.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health);
+            return ZhanmoRootCombatArithmetic.ResolveSource(definition.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(cast.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
         return BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
-            state.Gameplay.Actors[id].Level,state.AdventurePlayers[id].Route,hp,probabilitySeed,health);
+            state.Gameplay.Actors[id].Level,state.AdventurePlayers[id].Route,hp,probabilitySeed,health,cast.DachengPassive);
     }
 }

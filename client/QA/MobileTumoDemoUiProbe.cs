@@ -248,7 +248,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog9_requires_new_fresh_save",null,null,true).Contains("目录9独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog10_requires_new_fresh_save",null,null,true).Contains("目录10独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
@@ -425,6 +425,47 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "seventh_root_never_enables_normal_six_skill_book");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "seventh_owner_reset_revokes_shortcut");
+            // NEW fresh-granted passive stays outside the seven active rows.
+            // Current values deliberately differ from maxima and survive K reads.
+            var passive=damo with {SelectedDisplaySkillId=0,DachengPassive=MobileDachengPassiveContract.Grant,
+                CurrentHp=100,CurrentMaxHp=105,CurrentMp=100,CurrentMaxMp=110,Pending=false,PendingDefinitionId=""};
+            Check(passive.DachengPassiveKnown && passive.DachengPassiveText.Contains("大乘如来心法1级：NEW授予已启用") && passive.HeroResourceText=="生命100/105；内力100/110", "dacheng_exact_grant_and_actual_current_resources");
+            Check(!(passive with {SourceKnown=false}).DachengPassiveKnown && (passive with {SourceKnown=false}).DachengPassiveText.Contains("等待服务器授予确认"), "unknown_catalog_cannot_keep_passive_grant");
+            Check(!(passive with {DachengPassive=null}).DachengPassiveKnown && (passive with {DachengPassive=null}).DachengPassiveText.Contains("等待服务器授予确认"), "missing_passive_never_inferred_from_105_110");
+            Check(!(passive with {DachengPassive=MobileDachengPassiveContract.Grant with {Revision=1}}).DachengPassiveKnown &&
+                !(passive with {DachengPassive=MobileDachengPassiveContract.Grant with {Active=false}}).DachengPassiveKnown, "passive_revision_and_active_are_exact");
+            Check(!(passive with {DachengPassive=MobileDachengPassiveContract.Grant with {MaxHp=106}}).DachengPassiveKnown &&
+                !(passive with {DachengPassive=MobileDachengPassiveContract.Grant with {DisplaySkillId=11038}}).DachengPassiveKnown, "passive_policy_totals_and_source_identity_are_exact");
+            var coldPassive=passive with {CurrentHp=73,CurrentMp=86};
+            Check(coldPassive.HeroResourceText=="生命73/105；内力86/110" && coldPassive.DachengPassiveKnown, "cold_projection_preserves_actual_spent_resources");
+            Check((passive with {CurrentHp=null,CurrentMaxMp=null}).HeroResourceText=="生命未知；内力未知", "unknown_resources_are_not_zero_or_grant_totals");
+            Check((passive with {CurrentMaxHp=100,CurrentMaxMp=100}).DachengPassiveText.Contains("生命100/100；内力100/100（上限待同步）"), "grant_does_not_replace_unsynchronized_actual_maxima");
+            Check((passive with {CurrentHp=106,CurrentMp=-1}).HeroResourceText=="生命状态异常：106/105；内力状态异常：-1/110", "invalid_resource_range_not_silently_clamped");
+            Check((known with {DachengPassive=MobileDachengPassiveContract.Grant,CurrentHp=100,CurrentMaxHp=105,CurrentMaxMp=110}).DachengPassiveText.Length==0 && !known.DachengPassiveKnown, "demo22_has_no_passive_authority_or_hint");
+            Check(!passive.Ready && (passive with {SelectedDisplaySkillId=11038}).Ready &&
+                !(passive with {SelectedDisplaySkillId=11038,WeaponEligible=false}).Ready, "passive_does_not_select_or_bypass_weapon_gate");
+            owner=new object();current=coldPassive;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "passive_uses_original_K_without_extra_panel");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");basic=panel.Object("$jiBenPage?")!;
+            var passiveLabel=SourcePrefabView.ChildComponent<Label>(basic,"$UpdataNeed")!;
+            GD.Print($"DACHENG_UI_STATUS rect={passiveLabel.GetGlobalTransformWithCanvas()*new Rect2(Vector2.Zero,passiveLabel.Size)} viewport={GetViewport().GetVisibleRect()} visible={passiveLabel.IsVisibleInTree()} lines={passiveLabel.GetLineCount()} text={passiveLabel.Text.Replace("\n"," | ")}");
+            Check(passiveLabel.Text==coldPassive.DachengPassiveText && passiveLabel.IsVisibleInTree() &&
+                panel.SourceNodeCount==3903, "original_status_label_shows_confirmed_grant_and_actual_73_86");
+            Check(!Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11045") &&
+                Walk(panel).OfType<Button>().Count(b=>b.Name.ToString().StartsWith("MobileBladeActionSelect"))==7 &&
+                _requests==beforeRequests+1, "passive_creates_no_eighth_action_or_automatic_cast");
+            current=current with {CurrentHp=72,CurrentMp=85};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(passiveLabel.Text.Contains("生命72/105；内力85/110") && current.CurrentHp==72 && current.CurrentMp==85,
+                "open_K_tracks_actual_updates_without_refill");
+            current=current with {DachengPassive=null};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(passiveLabel.Text.Contains("等待服务器授予确认") && !passiveLabel.Text.Contains("授予已启用"), "unknown_new_state_withdraws_old_passive_label");
+            owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "demo22_reopens_after_passive_owner_retires");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");basic=panel.Object("$jiBenPage?")!;
+            Check(SourcePrefabView.ChildComponent<Label>(basic,"$UpdataNeed")!.Text=="不学习、不升级、不写正常六技快捷排列。" &&
+                !Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11045"), "demo22_original_status_and_two_action_boundary_remain");
+            ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "passive_owner_reset_cannot_submit_old_action");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

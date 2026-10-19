@@ -178,6 +178,7 @@ public sealed partial class MobileBootstrapClient
             !(BladeRootMode ? MobileBladeRootCombatContract.IsCatalogShapeValid(s.Definitions) : MobileBladeActionContract.IsCatalogShapeValid(s.Definitions)) ||
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
+            !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "ready") ||

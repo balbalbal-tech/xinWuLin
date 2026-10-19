@@ -43,6 +43,7 @@ internal sealed record BladeRootCombatTrace(
     [property:JsonRequired] string Outcome)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackTrace? PhysicalAttack { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileDachengPassiveGrant? DachengPassive { get; init; }
 }
 
 // Explicit NEW finite test combat. This adapts the proven generic factor and
@@ -92,14 +93,16 @@ internal static class BladeRootCombatArithmetic
     // Only the two named test policies are admitted. This changes the finite
     // HP domain/clamp, not raw factor, defense, RNG draws or original formulas.
     internal static BladeRootCombatTrace Resolve(int sourceSkillId,int displaySkillId,int level,
-        int actualPlayerLevel,int actualPlayerRoute,int currentHp,uint seed,MobileBladeTargetHealthPolicy health)
+        int actualPlayerLevel,int actualPlayerRoute,int currentHp,uint seed,MobileBladeTargetHealthPolicy health,
+        MobileDachengPassiveGrant? dachengPassive=null)
     {
         if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||level!=1||currentHp<1||currentHp>health.MaxHp||!Factors.Value.TryGetValue(sourceSkillId,out var factor)||factor.DisplaySkillId!=displaySkillId)
             throw new NotSupportedException("blade_root_known_finite_domain");
         var stats=ProjectTestAttributes(actualPlayerLevel,actualPlayerRoute);
         KnownBladeFactorInt K(int value)=>KnownBladeFactorInt.FromKnown(value);
         var raw=factor.Evaluate(new(K(stats.Strength18),K(stats.Vitalty21),K(stats.Dexterity19),K(stats.Energy20),K(stats.Observe22),K(0)));
-        int rate=TrainingArithmetic.HitRate(new(100,0,0,0,10,10,5,95));
+        int accuracy=DachengAccuracy(dachengPassive);
+        int rate=TrainingArithmetic.HitRate(new(accuracy,0,0,0,10,10,5,95));
         var hit=TrainingArithmetic.DrawProbability(seed,rate);
         if(!hit.Passed)return Trace(hit.NextSeed,1,null,null,"miss");
         var probability=TrainingArithmetic.DrawProbability(hit.NextSeed,raw.FactorProbability);
@@ -112,7 +115,16 @@ internal static class BladeRootCombatArithmetic
         return Trace(settled.CriticalDraw.NextSeed,3,probability,settled,"hit");
         BladeRootCombatTrace Trace(uint after,int count,ProbabilityDraw? probability,BladeRootCombatSettlement? settled,string outcome)=>
             new(Contract,sourceSkillId,displaySkillId,level,actualPlayerLevel,actualPlayerRoute,stats,raw.RawFactor,raw.FactorProbability,
-                rate,seed,after,count,hit,probability,settled,currentHp,settled?.HpAfter??currentHp,settled?.Damage??0,outcome);
+                rate,seed,after,count,hit,probability,settled,currentHp,settled?.HpAfter??currentHp,settled?.Damage??0,outcome)
+            {DachengPassive=dachengPassive};
+    }
+    // Null is only the unchanged old explicit arithmetic API. New Root Store
+    // callers require and freeze the source30 grant before reaching this method.
+    internal static int DachengAccuracy(MobileDachengPassiveGrant? grant)
+    {
+        if(grant is null)return 100;
+        if(!MobileDachengPassiveContract.IsGrantValid(grant))throw new InvalidDataException("dacheng_accepted_grant");
+        return grant.Accuracy;
     }
     // Shared exact old Type0 settlement. The new source24 adapter supplies its
     // actually sampled X180 factor; old two-root formulas/draw order are intact.

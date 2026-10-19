@@ -1,0 +1,79 @@
+{
+  "baseAccepted": 134,
+  "baseManifest": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/accepted/134-mobile-damo-next/MANIFEST.json",
+    "sha256": "1ac1fc762c7e162150ee9d38c4fe2eadf651ec4d08b6aafbe7270098770ec945",
+    "bytes": 26289
+  },
+  "originalGS30": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "script/skill/少林俗家/大乘如来心法.lua",
+    "gitBlobOid": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc",
+    "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+    "bytes": 1127
+  },
+  "sourceAndBaseInputs": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "sha256": "13bc7729a1e64798c865d3562e4b2715638d4fe59a85ce37bc91d66bcc09427c",
+      "bytes": 1505
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+      "sha256": "95028338f1e1ee4770c0b895235b389b68ee806a8d52f0cf433377d17ec8ed71",
+      "bytes": 6268
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+      "bytes": 1127
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "20918d39ac38ef35a6bdcd998566e581e6191a6ecc9567fdc89601dc20348818",
+      "bytes": 14643
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.Adventure.cs",
+      "sha256": "00c411e5bbffe0ae5a0ab695a79cc9b0bb0569d5d59ded78f6be341ef6b36738",
+      "bytes": 8063
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileMetric.cs",
+      "sha256": "ef2e63b4e494b6492c69cd03bda643e16982af6f255a963a123087de1ec5506d",
+      "bytes": 15298
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "bytes": 5784
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+      "sha256": "c02b6c4a290c9e2948b2157ab9a2ce91276260c09976f11dfb4483c4ce08174f",
+      "bytes": 2612
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileTumoEquipment.cs",
+      "sha256": "04779686b535b321dc8dd2ac25497a92f3405f2f9542c84270670e0fdcd659e0",
+      "bytes": 13506
+    }
+  ],
+  "sharedContract": {
+    "path": "/workspace/shared/mobile-dacheng-root-host/overlay/shared/MobileDachengPassiveProtocol.cs",
+    "sha256": "85c2d0c589804ee3cc11ca6347e5f96224bd352732984d5dcefe9677dc73dd66",
+    "bytes": 1282
+  },
+  "policy": "Source three values retained. NEW once-only test grant, passive-free known baseline, no current refill. No native learned/state-slot claim. No SDK result yet.",
+  "legacyHashProof": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-dacheng-root-ledger/CATALOG9_HASH_PROOF.json",
+    "sha256": "4eebb2fc4aebea86b89cbeb06c0b1f3938ec78b39816bc238e134472217f61ca",
+    "bytes": 2447
+  },
+  "legacySourceCheck": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-dacheng-root-ledger/LEGACY_SOURCE_CHECK.json",
+    "sha256": "0f44d7d6405ffaffa45b79b3e2f90819aacf6e3643db9483e5371b27228972af",
+    "bytes": 887
+  }
+}

@@ -43,7 +43,8 @@ public sealed partial class MobileBootstrapClient
                 state.ActionCatalogVersion == (held.RootCombat ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) &&
                 (state.RequestId.Length == 0 || state.RequestId == held.Request) &&
                 (held.Generation == 0 || state.Generation == held.Generation && state.MovementSession == held.Session);
-            if (!owner || !TumoTargetStateShapeValid(state, held.RootField) || !TumoTargetHealthShapeValid(state, held.RootEndurance)) return false;
+            if (!owner || !TumoTargetStateShapeValid(state, held.RootField) || !TumoTargetHealthShapeValid(state, held.RootEndurance) ||
+                !(held.RootCombat ? MobileDachengPassiveContract.IsGrantValid(state.DachengPassive) : state.DachengPassive is null)) return false;
             if (!held.RootCombat) return state.RootImpact is null;
             if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
             if (state.RootImpact is not { } witness) return true;

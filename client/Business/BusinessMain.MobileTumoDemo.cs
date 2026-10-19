@@ -76,7 +76,11 @@ public partial class BusinessMain
             _mobileBladeRootEnduranceEnabled ? owner.BladeRootEndurancePending : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldPending : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled),
             MobileBladeDamageUiEnabled, current && MobileBladeDamageUiEnabled ? target?.Health64 : null, current && MobileBladeDamageUiEnabled ? target?.MaximumHealth64 : null, _mobileBladeRootFieldEnabled,
-            _mobileBladeRootEnduranceEnabled, source && _mobileBladeRootEnduranceEnabled ? state!.TargetHealth : null);
+            _mobileBladeRootEnduranceEnabled, source && _mobileBladeRootEnduranceEnabled ? state!.TargetHealth : null,
+            source && MobileBladeDamageUiEnabled ? state!.DachengPassive : null,
+            MobileBladeDamageUiEnabled ? owner.Presentation.CurrentHp : null,
+            MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxHp : null,
+            MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxMp : null);
     }
     private void ProcessMobileTumoDemoUi()
     {

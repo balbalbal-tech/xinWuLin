@@ -10,7 +10,9 @@ internal sealed record MobileTumoDemoView(
     bool TargetKnown, bool TargetSelected, string TargetName,
     bool Pending, bool CanSubmit, string Status,
     bool RootCombat = false, long? TargetHealth = null, long? TargetMaximumHealth = null, bool RootField = false,
-    bool RootEndurance = false, Jianxia2.Shared.MobileBladeTargetHealthPolicy? TargetHealthPolicy = null)
+    bool RootEndurance = false, Jianxia2.Shared.MobileBladeTargetHealthPolicy? TargetHealthPolicy = null,
+    Jianxia2.Shared.MobileDachengPassiveGrant? DachengPassive = null,
+    long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -29,6 +31,21 @@ internal sealed record MobileTumoDemoView(
     internal string EndurancePolicyText => EndurancePolicyKnown && TargetHealthPolicy is { } policy ?
         "服务器确认NEW测试基准" + policy.BaseHp + "×" + policy.Multiplier + "，最大生命" + policy.MaxHp + "；仅单个无赖目标，不改变野外29目标血量。" :
         "等待服务器确认耐打测试血量策略；不从当前生命推算倍率。";
+    // Read-only fresh-grant confirmation. Resource values below are the actual
+    // current hero82/85 projection, never the grant's predicted resource totals.
+    internal bool DachengPassiveKnown => RootCombat && SourceKnown &&
+        Jianxia2.Shared.MobileDachengPassiveContract.IsGrantValid(DachengPassive);
+    private static string CurrentResourceText(string name, long? current, long? maximum) =>
+        current is null || maximum is null ? name + "未知" :
+        current < 0 || maximum <= 0 || current > maximum ? name + "状态异常：" + current + "/" + maximum :
+        name + current + "/" + maximum;
+    internal string HeroResourceText => RootCombat ? CurrentResourceText("生命", CurrentHp, CurrentMaxHp) +
+        "；" + CurrentResourceText("内力", CurrentMp, CurrentMaxMp) : "";
+    internal string DachengPassiveText => !RootCombat ? "" :
+        (DachengPassiveKnown ? "大乘如来心法" + DachengPassive!.Level + "级：NEW授予已启用。" :
+            "大乘如来心法：等待服务器授予确认。") + "\n" + HeroResourceText +
+        (DachengPassiveKnown && (CurrentMaxHp != DachengPassive!.MaxHp || CurrentMaxMp != DachengPassive.MaxMp) ?
+            "（上限待同步）" : "");
     internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } d && CurrentMp is >= 0 && CurrentMp.Value >= d.ManaCost &&
         WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && CanSubmit;
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
@@ -50,7 +67,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog9_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录9独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog10_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录10独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",

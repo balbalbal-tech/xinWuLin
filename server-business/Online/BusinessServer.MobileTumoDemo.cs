@@ -112,6 +112,7 @@ public sealed partial class BusinessServer
             Revision=ledger.Revision,StateSequence=checked(++session.StateSequence),ServerTimeMs=Now,MapId=checked((int)scope.Map.MobileMapId),
             ActionCatalogVersion=MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.ActionCatalogVersion:MobileBladeActionContract.ActionCatalogVersion,Definitions=(MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.All:MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.All:BladeActionDefinitions.All).ToArray(),RootImpact=impactWitness,
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
+            DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),
             PendingDefinitionId=pending?.DefinitionId??"",Weapon=weapon,
             Targets=MobileBladeRootFieldEnabled?known.Select(t=>new MobileBladeRootFieldTarget(t.Subject.SourceNpcId,PracticeCreation(t.CreationIdentity))).ToArray():null,
             TargetUid=MobileBladeRootFieldEnabled?0u:28732u,TargetKnown=!MobileBladeRootFieldEnabled&&target is not null,TargetCreationGeneration=MobileBladeRootFieldEnabled||target is null?0:PracticeCreation(target.CreationIdentity),
@@ -138,6 +139,7 @@ public sealed partial class BusinessServer
                 _store.State.MobileMetricRecords[id]=next.MobileMetricRecords[id];
                 _store.State.MobileTumoCasts=next.MobileTumoCasts;
                 _store.State.MobileBladeRootCombats=next.MobileBladeRootCombats;
+                _store.State.MobileDachengPassives=next.MobileDachengPassives;
             });
         }
         finally{_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}

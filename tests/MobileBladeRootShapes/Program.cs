@@ -23,7 +23,7 @@ void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExp
     OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:rootExpected)&&
     OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:enduranceExpected)&&
     MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==9&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog9_demo22_still2");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==10&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog10_demo22_still2");
 foreach(var d in exact)
 {
     Definition(d,true,$"legal_{d.DisplaySkillId}");
@@ -108,7 +108,7 @@ Witness(fatal with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactL
 Witness(fatal with{FollowupSkipReason="different"},false,false,"unknown_skip_reason");
 Witness(n with{Ordinal=1,FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,false,"nonfatal_cannot_skip_next");
 Check(!MobileBladeRootCombatContract.IsWitnessShapeValid(w with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip}),"other_six_no_skip_field");
-Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog9 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog10 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
 
 // Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
 internal static class OriginalRootContract

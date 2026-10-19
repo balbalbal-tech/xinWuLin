@@ -37,6 +37,13 @@ internal sealed partial class BusinessStore
             if(MobileBladeRootCombatPolicy.WorldEnabled(next))
             {MobileBladeRootCombatPolicy.InitializeFresh(next,id);State.MobileBladeRootCombats!.EnsureCapacity(State.MobileBladeRootCombats.Count+1);}
             MobileTumoEquipmentPolicy.InitializeFresh(next,id,player.CharacterGeneration,now.ToUnixTimeMilliseconds(),MobileWeaponInstancePolicy.NewInputs(now.ToUnixTimeMilliseconds()));
+            if(MobileBladeRootCombatPolicy.WorldEnabled(next))
+            {
+                // The private creation proposal is still unpublished. Apply the
+                // known source30 contribution once without filling current HP/MP.
+                MobileDachengPassivePolicy.InitializeFresh(next,id);
+                State.MobileDachengPassives!.EnsureCapacity(State.MobileDachengPassives.Count+1);
+            }
             State.MobileTumoCasts!.EnsureCapacity(State.MobileTumoCasts.Count+1);
             State.MobileTumoWeapons!.EnsureCapacity(State.MobileTumoWeapons.Count+1);
         }
@@ -80,6 +87,7 @@ internal sealed partial class BusinessStore
         if(next.MobileTumoWeapons?.TryGetValue(id,out var tumoWeapon)==true)State.MobileTumoWeapons!.Add(id,tumoWeapon);
         if(next.MobileTumoCasts?.TryGetValue(id,out var tumoCasts)==true)State.MobileTumoCasts!.Add(id,tumoCasts);
         if(next.MobileBladeRootCombats?.TryGetValue(id,out var bladeRoot)==true)State.MobileBladeRootCombats!.Add(id,bladeRoot);
+        if(next.MobileDachengPassives?.TryGetValue(id,out var passive)==true)State.MobileDachengPassives!.Add(id,passive);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

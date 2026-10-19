@@ -47,6 +47,9 @@ public sealed record MobileTumoDemoState:Versioned
     // Exact negotiated endurance policy; null in every previously sealed mode.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
+    // Only catalog10 root worlds confirm this exact NEW fresh grant. Demo22 omits it.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileDachengPassiveGrant? DachengPassive{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

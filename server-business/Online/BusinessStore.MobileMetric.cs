@@ -131,10 +131,14 @@ internal static class MobileMetricStorePolicy
         if(repeated && s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("repeated_fresh_save_required");
         if(!Eligible(s,id))throw new InvalidDataException("metric_enrollment_ineligible");
         var p=s.AdventurePlayers[id];MetricPoint point;NewMobileResourceState resources;string migration;
+        var passive=MobileDachengPassivePolicy.Snapshot(s,id);
+        int freshMaxHp=passive?.MaxHp??100,freshMaxMp=passive?.MaxMp??100;
+        if(passive is not null&&(!repeated||!map.AllowsPortalTravel||s.MobileRuntimeRecords.ContainsKey(id)||s.MobileMetricRecords.ContainsKey(id)))
+            throw new InvalidDataException("dacheng_fresh_metric_scope");
         if(map.MobileMapId==8)
         {
-            if(!repeated||s.MobileRuntimeRecords.ContainsKey(id)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("metric_map8_fresh_required");
-            point=new(map.SpawnX,map.SpawnZ);resources=new(100,100,100,100,100,100);migration="fresh-map8-binary64-v1";
+            if(!repeated||s.MobileRuntimeRecords.ContainsKey(id)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=freshMaxHp)throw new InvalidDataException("metric_map8_fresh_required");
+            point=new(map.SpawnX,map.SpawnZ);resources=new(100,freshMaxHp,100,freshMaxMp,100,100);migration="fresh-map8-binary64-v1";
         }
         else if(s.MobileRuntimeRecords.TryGetValue(id,out var idle))
         {
@@ -143,9 +147,9 @@ internal static class MobileMetricStorePolicy
         }
         else
         {
-            if(p.Position!=AdventureInitialPolicy.Spawn||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("metric_fresh_enrollment_required");
+            if(p.Position!=AdventureInitialPolicy.Spawn||p.Hp!=100||p.MaxHp!=freshMaxHp)throw new InvalidDataException("metric_fresh_enrollment_required");
             var old=MobileRuntimePolicy.Metric(p.Position);point=MetricProjection.ImportInitialFixedMillion(old.X,old.Z);
-            resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,100,100,100);migration="fresh-fixed1e6-v1";
+            resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,freshMaxMp,100,100);migration="fresh-fixed1e6-v1";
         }
         if(map.AllowsPortalTravel)migration="fresh-portal25-8-v1";
         return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.HashFor(map,repeated),GlobalR=18,WorldPolicy=map.WorldPolicy,

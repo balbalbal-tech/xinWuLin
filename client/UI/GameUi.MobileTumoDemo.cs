@@ -153,7 +153,7 @@ public partial class GameUi
             if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW" + state.ModeName);
         TextIn(basic, "$SpellName", state.Name);
         TextIn(basic, "$SpellUseLevel", state.RootCombat ? "须装备本档服务器确认的真实戒刀。" : "NEW" + state.ModeName + "资格");
-        TextIn(basic, "$UpdataNeed", "不学习、不升级、不写正常六技快捷排列。");
+        TextIn(basic, "$UpdataNeed", state.RootCombat ? state.DachengPassiveText : "不学习、不升级、不写正常六技快捷排列。");
         panel.SetRichTextWithin(basic, "$SpellDesc", state.RootCombat ? state.SupportText : "本独立测试只演示原动作与声音，不造成伤害。");
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);
         VisibleIn(basic, "$SpellSkillTable", false); VisibleIn(basic, "$NextDetail", false);
