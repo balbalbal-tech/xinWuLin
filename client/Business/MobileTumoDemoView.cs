@@ -12,7 +12,8 @@ internal sealed record MobileTumoDemoView(
     bool RootCombat = false, long? TargetHealth = null, long? TargetMaximumHealth = null, bool RootField = false,
     bool RootEndurance = false, Jianxia2.Shared.MobileBladeTargetHealthPolicy? TargetHealthPolicy = null,
     Jianxia2.Shared.MobileDachengPassiveGrant? DachengPassive = null,
-    long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null)
+    long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null,
+    bool? TargetLocallyInRange = null)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -47,7 +48,7 @@ internal sealed record MobileTumoDemoView(
         (DachengPassiveKnown && (CurrentMaxHp != DachengPassive!.MaxHp || CurrentMaxMp != DachengPassive.MaxMp) ?
             "（上限待同步）" : "");
     internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } d && CurrentMp is >= 0 && CurrentMp.Value >= d.ManaCost &&
-        WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && CanSubmit;
+        WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && TargetLocallyInRange == true && CanSubmit;
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
     internal string Reason => Pending ? PendingText :
@@ -62,7 +63,9 @@ internal sealed record MobileTumoDemoView(
         RootEndurance && !EnduranceHealthCurrent ? "当前目标生命尚未与服务器耐打策略同步，请等待当前状态。" :
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
+        TargetLocallyInRange == false ? "目标超出当前可施放范围，请手动走近并停止后再操作。" :
         !CanSubmit ? (string.IsNullOrWhiteSpace(Status) ? "当前操作尚不可提交，请等待服务器状态。" : Status) :
+        TargetLocallyInRange is null ? "当前位置与目标距离待同步，请停止移动后再操作。" :
         "已选中" + TargetName + "，快捷1将提交一次" + Name + ModeName + "。";
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
@@ -74,6 +77,8 @@ internal sealed record MobileTumoDemoView(
         "mp_insufficient" or "mana_insufficient" or "tumo_demo_mp_insufficient" => "当前内力不足。",
         "target_unknown" or "target_invalid" or "tumo_demo_target_unknown" => rootField ? "当前目标未知或已失效，请重新选择场景中已确认的活目标。" : "当前目标未知或已失效，请重新选择场景中的无赖。",
         "out_of_range" or "tumo_demo_out_of_range" => "目标超出服务器允许范围，请手动走近并停止后再操作。",
+        "mobile_tumo_position_or_range" => "当前位置或目标距离尚未符合施放要求，请手动走近目标、停止后等待位置同步。",
+        "moving" => "请先停止移动并等待位置同步，再施放技能。",
         "scope_changed" or "tumo_demo_scope_changed" => "地图或角色作用域已变化，等待当前服务器状态。",
         "tumo_demo_waiting_for_completion" or "response_timeout" or "tumo_demo_response_timeout" => "操作结果未知，等待迟到响应；长时间未恢复请重新连接核对，勿重复提交。",
         null or "" => "当前操作尚不可提交，请读取服务器状态。",

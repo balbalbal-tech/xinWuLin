@@ -14,7 +14,28 @@ using Mobile = Jianxia2.MobileWorldProtocol.Packet;
 int checks=0;
 void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);checks++;Console.WriteLine("PASS "+label);}
 void Reject(Action action,string code,string label){bool caught=false;try{action();}catch(Exception e)when(e is InvalidDataException or ArgumentException){caught=e.Message==code;}Check(caught,label);}
-await using var h=await Harness.Create();h.Ready();
+await using var h=await Harness.Create();
+Check(h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041)&&h.IssuedSerial==0&&!h.PacketWaiting,"range_unknown_before_current_state_never_submits");
+h.Ready();h.PlaceHero(default);
+Check(h.Client.IsBladeRootEnduranceTarget(h.Target)&&h.Client.BladeTargetLocallyInRange(h.Target)==false,"far_current_target_stays_selectable_but_out_of_local_range");
+Check(h.StateValue.Definitions.All(d=>!h.Client.CanCastBladeRootEndurance(h.Target,d.DisplaySkillId)&&!h.Client.TryCastBladeRootEndurance(h.Target,d.DisplaySkillId))&&h.IssuedSerial==0&&!h.Client.BladeRootEndurancePending&&!h.PacketWaiting,"all_seven_far_requests_send_no187_or_pending_root");
+Check(h.Client.Presentation.CurrentMp==100&&h.Client.BladeRootEnduranceEvents.Count==0,"local_range_denial_does_not_spend_or_render");
+var nearMethod=typeof(MobileBootstrapClient).GetMethod("BladeTargetWithinLocalRange",BindingFlags.Static|BindingFlags.NonPublic)!;
+bool LocalNear(Vector3f a,Vector3f b)=>(bool)nearMethod.Invoke(null,new object[]{a,b})!;
+bool HostNearOracle(Vector3f a,Vector3f b){double x=a.X-b.X,z=a.Z-b.Z;return double.IsFinite(x)&&double.IsFinite(z)&&Math.Abs(a.Y-b.Y)<1&&x*x+z*z<=1.2*1.2;}
+var ranges=new (Vector3f A,Vector3f B)[]{(default,default),(default,new(MathF.BitDecrement(1.2f),0,0)),(default,new(1.2f,0,0)),(default,new(0.9f,0,0.9f)),(default,new(0.5f,MathF.BitDecrement(1f),0)),(default,new(0.5f,1,0)),(default,new(0.5f,-1,0)),(default,new(float.NaN,0,0)),(default,new(0,float.PositiveInfinity,0)),(new(float.MaxValue,0,0),new(-float.MaxValue,0,0))};
+Check(ranges.All(v=>LocalNear(v.A,v.B)==HostNearOracle(v.A,v.B)),"local_geometry_matches_pinned_Host_float32_XZ_strictY_expression");
+Check(LocalNear(default,new(MathF.BitDecrement(1.2f),0,0))&&!LocalNear(default,new(1.2f,0,0)),"float32_values_bracketing_double1_2_boundary");
+Check(LocalNear(default,new(0.5f,MathF.BitDecrement(1f),0))&&!LocalNear(default,new(0.5f,1,0))&&!LocalNear(default,new(0.5f,-1,0)),"height_strict_one_not_3d_sphere");
+h.PlaceNearTarget();
+Check(h.Client.BladeTargetLocallyInRange(h.Target)==true&&h.StateValue.Definitions.All(d=>h.Client.CanCastBladeRootEndurance(h.Target,d.DisplaySkillId)),"near_current_idle_target_opens_existing_seven_gates");
+var waitingWrite=new TaskCompletionSource();h.Field("_movementTail",waitingWrite.Task);
+Check(h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041)&&h.IssuedSerial==0&&!h.PacketWaiting,"unfinished_movement_writer_is_unknown_and_sends_nothing");
+h.Field("_movementTail",Task.CompletedTask);
+var retiredTarget=h.Target;h.Recreate();
+Check(h.Client.BladeTargetLocallyInRange(retiredTarget) is null&&h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041),"83_new82_requires_fresh_exact_target_binding");
+h.Ready();
+Check(h.Client.BladeTargetLocallyInRange(h.Target)==true&&h.IssuedSerial==0&&!h.PacketWaiting,"fresh_new_creation_restores_preflight_without_autocast");
 Check(MobileBladeRootCombatContract.ActionCatalogVersion==11&&MobileBladeRootCombatContract.IsCatalogShapeValid(h.StateValue.Definitions),"catalog11_seven_rows_two_closed_followups");
 Check(h.Wuchang.Followup==new MobileBladeFollowupDefinition(1910,1,11,"NEW-wuchang1910-after-first-impact-core11-v1")&&MobileBladeRootCombatContract.ExpectedImpactCount(h.Wuchang)==2,"only_exact_1910_L1_core11_policy_grants_second_impact");
 Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=null})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=h.Wuchang.Followup! with{DelayAcceptedCoreFrames=10}})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=h.Wuchang.Followup! with{SourceSkillId=172}}),"no_missing_shortened_or_other_child_plan");
@@ -74,7 +95,7 @@ var fp=fatalLeaving.Call("CaptureTumoLeavingPrefix");fatalLeaving.Call("RetireSc
 Check(!fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"leaving_fatal_witness_not_consumed_cannot_stop");
 Check(fatalLeaving.Drain(fatalLeaving.HurtPacket(fw,fl))&&fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"leaving_actual_fatal176_then_explicit_skip_completes");
 fatalLeaving.Call("RetireScope");Check(!fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"another_scope_epoch_cannot_reuse_ended_prefix");
-Console.WriteLine($"FINALPASS {checks} Wuchang1910 plus Damo172 followup client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
+Console.WriteLine($"FINALPASS {checks} range preflight plus Wuchang1910/Damo172 client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
 
 sealed class Harness : IAsyncDisposable
 {
@@ -109,6 +130,11 @@ sealed class Harness : IAsyncDisposable
         Wuchang = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new string('9',64),SourceSkillId=28,DisplaySkillId=11041,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000,Followup=MobileBladeRootCombatContract.WuchangFollowup};
         Damo = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new string('8',64),SourceSkillId=31,DisplaySkillId=11038,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup};
     }
+    public uint IssuedSerial => (uint)typeof(MobileBootstrapClient).GetField("_tumoSerial",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Client)!;
+    public bool PacketWaiting => _peer.Available != 0;
+    public void PlaceHero(Vector3f position) => Field("<RepeatedPath>k__BackingField",new MobileRepeatedPathState(Hero,position,new(0,0,1)));
+    public void PlaceNearTarget()
+    { var position=Target.Snapshot().Body.Locatable.Position;PlaceHero(new(position.X-0.5f,0,position.Z)); }
     public void SetMp(int mp) => Field("<Presentation>k__BackingField", new MobileBootstrapSnapshot(Client.Presentation.Map, Client.Presentation.Entered, Client.Presentation.Hero! with {Mp=mp}, Client.Presentation.Npcs));
     public static async Task<Harness> Create(bool endurance = true)
     {
@@ -127,6 +153,7 @@ sealed class Harness : IAsyncDisposable
         h.Field("<EquipmentState>k__BackingField", new MobileEquipmentState(h.Hero, body, tumoDemo: true));
         ((Dictionary<ObjGuid, CreateObjectMessage>)typeof(MobileBootstrapClient).GetField("_objects", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(h.Client)!).Add(h.Hero, new(h.Hero, body));
         h._state = new() { PolicyId = endurance ? MobileBladeRootEnduranceContract.PolicyId : MobileBladeRootCombatContract.PolicyId, ActionCatalogVersion = MobileBladeRootCombatContract.ActionCatalogVersion, DachengPassive = MobileDachengPassiveContract.Grant, Definitions = [h.Tumo, h.Wubu, h.Zhanmo, h.Ranmu, h.Fengmo, h.Wuchang, h.Damo], Enabled = true, Saved = true, CharacterId = 42, Generation = 1, MovementSession = "root-fixture", MapId = 8, StateSequence = 0, PlayerRevision = 1, Revision = 0, ServerTimeMs = 100, NextCastSequence = 1, TargetUid = 28732, TargetKnown = true, TargetCreationGeneration = 1, TargetHealth = endurance ? MobileBladeRootEnduranceContract.TargetHealth : null, Status = "ready", Available = true, Weapon = new() { Known = true, Approved = true, WireGuid = id, Serial = id, Type = 1001, SourceInstanceId = 1, SourceGeneration = 1, BagSlot = -1, InventoryRevision = 1 } };
+        h.PlaceNearTarget(); // Existing casts now satisfy the actual Host range precondition.
         return h;
     }
     public void Field(string name, object? value) => typeof(MobileBootstrapClient).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(Client, value);

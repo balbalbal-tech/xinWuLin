@@ -81,7 +81,7 @@ public partial class MobileTumoDemoUiProbe : Node
                 new() { SourceSkillId=2359,DisplaySkillId=1038,DefinitionId=MobileBladeActionContract.TumoDefinitionId,ConfigurationDigest=new('0',64),Level=1,ManaCost=1,ChannelMilliseconds=666,CastMilliseconds=266,NormalStopMilliseconds=1000 },
                 new() { SourceSkillId=2360,DisplaySkillId=11027,DefinitionId=MobileBladeActionContract.WubuDefinitionId,ConfigurationDigest=new('1',64),Level=1,ManaCost=1,ChannelMilliseconds=500,CastMilliseconds=500,NormalStopMilliseconds=1000 }
             ];
-            var unselected = new MobileTumoDemoView(true, definitions, 0, "", 6, true, true, true, true, "无赖", false, true, "");
+            var unselected = new MobileTumoDemoView(true, definitions, 0, "", 6, true, true, true, true, "无赖", false, true, "", TargetLocallyInRange: true);
             var known = unselected with { SelectedDisplaySkillId = 1038 };
             Check(MobileBladeActionContract.IsCatalogShapeValid(definitions) && !unselected.Ready && unselected.Selected is null, "explicit_selection_required_no_default");
             Check(known.Ready && known.CostText.Contains("1") && known.MpText.Contains("6"), "known_server_descriptor_values");
@@ -92,6 +92,16 @@ public partial class MobileTumoDemoUiProbe : Node
             Check((known with { Definitions = [definitions[0] with { ManaCost = 2 },definitions[1]] }).CostText.Contains("2"), "display_cost_reads_descriptor_not_constant");
             Check(MobileTumoDemoView.IconOf(1038)=="UI_Skill:tu_mo_dao_fa" && MobileTumoDemoView.IconOf(11027)=="UI_Skill:wu_bu_dao_fa" && (known with { SelectedDisplaySkillId=11036 }).Selected is null, "demo_catalog_has_only_two_original_actions");
             Check(!MobileTumoDemoView.ServerReason("/internal/private/path", null, null).Contains("/internal"), "unknown_reason_no_internal_detail");
+            Check(!(known with {TargetLocallyInRange=false}).Ready && (known with {TargetLocallyInRange=false}).Reason.Contains("手动走近"), "local_range_false_blocks_even_if_other_gate_ready");
+            Check(!(known with {TargetLocallyInRange=null}).Ready && (known with {TargetLocallyInRange=null}).Reason.Contains("待同步"), "unknown_local_range_is_not_zero_or_ready");
+            Check((known with {TargetLocallyInRange=false,Pending=true}).Reason==known.PendingText &&
+                (known with {TargetLocallyInRange=false,WeaponEligible=false}).Reason.Contains("真实戒刀") &&
+                (known with {TargetLocallyInRange=false,CurrentMp=0}).Reason.Contains("内力不足") &&
+                (known with {TargetLocallyInRange=false,TargetSelected=false}).Reason.Contains("选中目标"), "range_does_not_replace_pending_weapon_mp_or_target_gate");
+            string movingReason=MobileTumoDemoView.ServerReason(null,"moving",null,true);
+            Check((known with {TargetLocallyInRange=null,CanSubmit=false,Status=movingReason}).Reason==movingReason && movingReason.Contains("停止移动"), "moving_unknown_range_keeps_stop_and_sync_priority");
+            string combinedReason=MobileTumoDemoView.ServerReason("mobile_tumo_position_or_range",null,null,true);
+            Check(combinedReason.Contains("当前位置或目标距离") && combinedReason.Contains("等待位置同步") && !combinedReason.Contains("mobile_tumo"), "real_combined_host_rejection_has_position_and_range_guidance");
             Check(DisplayServer.GetName() == "headless", "actual_nodes_only");
             GetWindow().Size = new Vector2I(960, 600); GetWindow().ContentScaleSize = Vector2I.Zero;
             var ui = new GameUi { WantedEnvelopeProbeOnly = true }; AddChild(ui); ui.SetProcess(false);
@@ -177,6 +187,19 @@ public partial class MobileTumoDemoUiProbe : Node
             ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
             var rootSlot=Field<Control>(ui,"_mobileTumoSlot");
             Check(rootSlot.TooltipText.Contains(current.SupportText) && rootSlot.TooltipText.Contains(current.CostText) && rootSlot.TooltipText.Contains(current.MpText), "shortcut_tooltip_keeps_real_mp_cost_and_scope");
+            var readyBeforeRange=current;
+            current=current with {TargetLocallyInRange=false,CanSubmit=false};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(!current.Ready && rootSlot.TooltipText.Contains("手动走近") &&
+                SourcePrefabView.ChildComponent<SourcePrefabImage>(rootSlot,"$Icon")!.Modulate.R<0.5f, "real_shortcut_range_hint_and_dimmed_icon");
+            await Click(Walk(rootSlot).OfType<Button>().First(b=>!b.Disabled));
+            Check(_requests==beforeRequests && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests, "far_real_pointer_and_key_handler_do_not_submit");
+            Check(ui.ToggleMobileTumoDemo(), "far_target_keeps_original_K_available");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("手动走近")) && _requests==beforeRequests, "original_K_explains_range_without_auto_cast");
+            ui.CloseMobileTumoDemo();current=current with {TargetLocallyInRange=null,Status=movingReason};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests && rootSlot.TooltipText.Contains("停止移动"), "unknown_moving_shortcut_stays_blocked");
+            current=readyBeforeRange;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(current.Ready && _requests==beforeRequests, "returning_in_range_never_auto_submits");
             Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11027, "root_shortcut_emits_explicit_wubu_id_once");
             current=current with { Pending=true, PendingDefinitionId=MobileBladeRootCombatContract.TumoDefinitionId, TargetHealth=97 };
             ui.ObserveMobileTumoDemo(owner,current);

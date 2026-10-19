@@ -62,6 +62,27 @@ public sealed partial class MobileBootstrapClient
         ReferenceEquals(target, _tumoKnownTarget) && ReferenceEquals(target.CreationIdentity, _tumoKnownCreation) &&
         _tumoState is { TargetKnown: true, TargetCreationGeneration: > 0 } && !target.Snapshot().Body.Unit.IsDead &&
         scope.Project(target).Asset == OrdinaryAssetContract.Creature1183;
+    // NEW local preflight for the existing Host1.2 XZ / strict1 Y policy.
+    // Uses wire-space predictor/snapshot positions, never the rendered transform.
+    // Null means current idle input/identity/position is unavailable; true is not
+    // a server acceptance or a movement acknowledgment. Selection is unchanged.
+    public bool? BladeTargetLocallyInRange(New_OrdinaryObject target)
+    {
+        if (!CanUseBladePresentation || !TumoIdle || !IsTumoTarget(target) ||
+            RepeatedPath is not { IsRetired: false } path) return null;
+        var self = path.Motion.Position; var other = target.Snapshot().Body.Locatable.Position;
+        if (!float.IsFinite(self.X) || !float.IsFinite(self.Y) || !float.IsFinite(self.Z) ||
+            !float.IsFinite(other.X) || !float.IsFinite(other.Y) || !float.IsFinite(other.Z)) return null;
+        return BladeTargetWithinLocalRange(self, other);
+    }
+    // Mirror BusinessServer.PracticeNear(a,b,1.2) exactly, including float32
+    // subtraction before conversion to double. The Host still rechecks both
+    // request position tolerances and range at acceptance/each actual impact.
+    private static bool BladeTargetWithinLocalRange(Vector3f a, Vector3f b)
+    {
+        double x = a.X - b.X, z = a.Z - b.Z;
+        return double.IsFinite(x) && double.IsFinite(z) && Math.Abs(a.Y - b.Y) < 1 && x * x + z * z <= 1.2 * 1.2;
+    }
     private bool TumoWeaponEquipped => _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
         equipment.Items.Count == 1 && equipment.Items[0] is { Storage: 0, Slot: 10, TypeId: 1001 } item &&
@@ -71,7 +92,7 @@ public sealed partial class MobileBootstrapClient
     public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && CanCastTumo(target, displaySkillId);
     private bool CanCastTumo(New_OrdinaryObject target, int displaySkillId) =>
         BladeDefinition(displaySkillId) is { } definition && IsTumoTarget(target) && !TumoPending &&
-        TumoIdle && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
+        TumoIdle && BladeTargetLocallyInRange(target) == true && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
         _tumoState is { Enabled: true, Saved: true, Available: true, Status: "ready", PendingCastSerial: 0, Code: "" };
     public bool TryCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && TryCastTumo(target, displaySkillId);
     private bool TryCastTumo(New_OrdinaryObject target, int displaySkillId)
