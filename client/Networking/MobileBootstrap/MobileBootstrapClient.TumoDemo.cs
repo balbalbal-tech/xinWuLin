@@ -48,7 +48,7 @@ public sealed partial class MobileBootstrapClient
         (_tumoRoot is not null || _tumoAwaitFresh) && _milliseconds() >= _tumoRequestedAt &&
         _milliseconds() - _tumoRequestedAt >= 5000 ? "tumo_demo_waiting_for_completion" : "";
     // NEW feedback deadline only; it never clears a pending root or grants a cast.
-    private bool TumoPending => _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh;
+    private bool TumoPending => _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh || _bladeGasSupply is not null;
     public bool BladeActionDemoPending => EnableBladeActionDemo && TumoPending;
     public string BladeActionDemoError => EnableBladeActionDemo ? TumoError : "";
     public IReadOnlyList<MobileTumoDemoEvent> TumoDemoEvents => _tumoEvents.AsReadOnly();
@@ -94,8 +94,8 @@ public sealed partial class MobileBootstrapClient
         ? Presentation.CurrentMp is long mp && mp is >= 0 and <= int.MaxValue && MobileLuohanRootContract.HasResources(definition, (int)mp, _tumoState?.Gas)
         : Presentation.CurrentMp >= definition.ManaCost;
     private static bool TumoGasStateShapeValid(MobileTumoDemoState state, bool root) => root
-        ? MobileLuohanRootContract.IsGasStateValid(state.Gas)
-        : state.Gas is null && state.Definitions is not null && state.Definitions.All(d => d is not null && d.Requirement is null);
+        ? MobileBladeGasSupplyContract.IsStateValid(state.Gas, state.GasSupplyPolicy)
+        : state.Gas is null && state.GasSupplyPolicy is null && state.Definitions is not null && state.Definitions.All(d => d is not null && d.Requirement is null);
     private MobileBladeActionDefinition? BladeDefinition(int displaySkillId) =>
         _tumoCatalog?.SingleOrDefault(d => d.DisplaySkillId == displaySkillId);
     public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && CanCastTumo(target, displaySkillId);
@@ -122,7 +122,7 @@ public sealed partial class MobileBootstrapClient
     public bool RequestBladeActionDemoState() => CanUseBladeActionDemo && RequestTumoState();
     private bool RequestTumoState()
     {
-        if (!CanUseBladePresentation || _tumoStateRequest is not null) return false;
+        if (!CanUseBladePresentation || _tumoStateRequest is not null || _bladeGasSupply is not null) return false;
         _tumoSending = true;
         try { _tumoStateRequest = SendControl(MobileTumoDemoOp.StateRequest, new EmptyRequest()); return true; }
         finally { _tumoSending = false; }
@@ -183,9 +183,7 @@ public sealed partial class MobileBootstrapClient
         if (_tumoRoot is { } pending && state.PendingCastSerial == pending.Serial &&
             (state.PendingDefinitionId != pending.Definition.DefinitionId || pending.Instance != 0 && state.PendingCastInstance != pending.Instance))
             throw new InvalidDataException("mobile_blade_action_pending_definition");
-        if (BladeRootMode && _tumoState?.Gas is { } oldGas && state.Gas is { } gas &&
-            (gas.Revision < oldGas.Revision || gas.Current > oldGas.Current || gas.Revision == oldGas.Revision && gas.Current != oldGas.Current))
-            throw new InvalidDataException("mobile_blade_gas_regression");
+        bool suppliedGas = ValidateBladeGasStateTransition(state);
         var fieldTargets = EnableBladeRootField ? BindBladeRootFieldTargets(state) : null;
         ObserveBladeCooldownState(state);
         ObserveBladeRootImpactState(state);
@@ -199,6 +197,7 @@ public sealed partial class MobileBootstrapClient
         }
         if (fieldTargets is not null) CommitBladeRootFieldTargets(fieldTargets);
         _tumoState = state; _tumoError = state.Code;
+        if (suppliedGas) { _bladeGasSupply = null; _bladeGasSupplyError = ""; }
         if (_tumoRoot is null && _tumoAwaitFresh && state.StateSequence > _tumoFreshFloor) _tumoAwaitFresh = false;
         // An empty snapshot cannot reject an unanswered187 or terminate an accepted root.
     }
@@ -316,6 +315,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void RetireTumoDemo()
     {
+        RetireBladeGasSupply();
         if (_tumoStateRequest is { } id) { _pending.Remove(id); _controlDeadline.Complete(id); }
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();
         _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0;

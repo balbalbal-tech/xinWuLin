@@ -397,7 +397,7 @@ internal static class MobileBladeRootCombatPolicy
                 }
             }
             if(owner.ProbabilitySeed!=seed||owner.DrawCount!=draws||owner.ExternalSeed!=external||owner.ExternalDrawCount!=externalDraws||owner.Revision!=checked(impacts+1)||
-               casts.Revision!=checked(1+casts.Casts.Count+impacts+ended))
+               casts.Revision!=checked(1+casts.Casts.Count+impacts+ended+(casts.GasSupplies?.Count??0)))
                 throw new InvalidDataException("blade_root_rng_chain");
         }
     }

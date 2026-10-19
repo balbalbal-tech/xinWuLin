@@ -363,6 +363,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(PathClientOpcode(packet.Opcode)&&PathAuthorityFaulted)
             {if(p.Character is uint faulted&&TryResetAdventurePath(p,faulted,"path_authority_unpublished",id))return;
                 Result(p,packet.Opcode,id,false,"path_authority_unpublished");return;}
+            if(packet.Opcode==MobileBladeGasSupplyContract.Request)
+            {if(p.Replies.TryGetValue(id,out var previousSupplyId)&&(previousSupplyId.Op!=packet.Opcode||previousSupplyId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
+                HandleMobileBladeGasSupply(p,packet,id);return;}
             if(packet.Opcode==MobileTumoDemoOp.StateRequest)
             {if(p.Replies.TryGetValue(id,out var previousStateId)&&(previousStateId.Op!=packet.Opcode||previousStateId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
                 Read<EmptyRequest>(packet);PublishMobileTumoState(p,id);return;}

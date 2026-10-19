@@ -17,7 +17,7 @@ public partial class BusinessMain
     private New_OrdinaryRenderScope? _mobileTumoUiScope;
     private MobileHeroPresentation? _mobileTumoUiHero;
     private object _mobileTumoUiIdentity = new();
-    private string _mobileTumoLastError = "";
+    private string _mobileTumoLastError = "", _mobileGasRefillLastError = "";
     private int _mobileBladeSelectedDisplayId; //0 is no selection, never a cast fallback.
 
     private void InitializeMobileTumoDemoUi()
@@ -25,6 +25,7 @@ public partial class BusinessMain
         _ui.MobileTumoDemoRequested += CastMobileTumoDemo;
         _ui.MobileTumoDemoSelectionRequested += SelectMobileBladeAction;
         _ui.MobileTumoDemoRefreshRequested += RefreshMobileTumoDemo;
+        _ui.MobileBladeGasRefillRequested += RefillMobileBladeTestGas;
     }
     private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
     private bool MobileBladeDamageUiEnabled => _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
@@ -48,7 +49,7 @@ public partial class BusinessMain
     {
         CancelMobileTumoGesture(); _mobileTumoSelected = null;
         _mobileTumoUiOwner = null; _mobileTumoUiScope = null; _mobileTumoUiHero = null;
-        _mobileTumoUiIdentity = new(); _mobileTumoLastError = ""; _mobileBladeSelectedDisplayId = 0;
+        _mobileTumoUiIdentity = new(); _mobileTumoLastError = _mobileGasRefillLastError = ""; _mobileBladeSelectedDisplayId = 0;
         _ui?.ResetMobileTumoDemo(); _adventure?.ClearMobileTumoDemoVisual(); _adventure?.ClearMobileTumoDemoTarget();
     }
     private bool MobileTumoSelectionCurrent(MobileTumoSelection value) => MobileTumoOwnerCurrent(value.Owner) &&
@@ -85,7 +86,11 @@ public partial class BusinessMain
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxMp : null,
             current ? owner.BladeTargetLocallyInRange(selected!.Entry) : null,
             MobileBladeDamageUiEnabled ? owner.BladeCooldownFor(_mobileBladeSelectedDisplayId) : default,
-            source && MobileBladeDamageUiEnabled ? state!.Gas : null);
+            source && MobileBladeDamageUiEnabled ? state!.Gas : null,
+            source && MobileBladeDamageUiEnabled && owner.HasBladeTestGasSupply,
+            source && MobileBladeDamageUiEnabled && owner.CanRefillBladeTestGas,
+            MobileBladeDamageUiEnabled && owner.BladeTestGasRefillPending,
+            MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "");
     }
     private void ProcessMobileTumoDemoUi()
     {
@@ -104,12 +109,33 @@ public partial class BusinessMain
         if (_mobileTumoSelected is { } selected && !MobileTumoSelectionCurrent(selected))
         { CancelMobileTumoGesture(); _mobileTumoSelected = null; _adventure.ClearMobileTumoDemoTarget(); }
         _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, BuildMobileTumoView(owner));
+        ObserveMobileBladeGasRefillError(owner);
         string error = MobileBladeError(owner) ?? "";
         if (error != _mobileTumoLastError)
         {
             _mobileTumoLastError = error;
             if (error.Length != 0) _ui.SetAdventureNotice(MobileTumoDemoView.ServerReason(error, null, null, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled), prominent: true);
         }
+    }
+    private void ObserveMobileBladeGasRefillError(MobileBootstrapClient owner)
+    {
+        string error = MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "";
+        if (error == _mobileGasRefillLastError) return;
+        _mobileGasRefillLastError = error;
+        if (error.Length != 0) _ui.SetAdventureNotice(MobileTumoDemoView.GasRefillServerReason(error), prominent: true);
+    }
+    private void RefillMobileBladeTestGas()
+    {
+        if (!MobileBladeDamageUiEnabled || !MobileTumoOwnerCurrent(_mobile) ||
+            !_ui.MobileTumoDemoOpen || _mobile is not { } owner) return;
+        var view = BuildMobileTumoView(owner);
+        if (!view.GasRefillReady)
+        { _ui.SetAdventureNotice(view.GasRefillReason, prominent: true); return; }
+        bool sent = owner.TryRefillBladeTestGas();
+        // The call only submits an explicit operation. Values remain the last
+        // authoritative projection until the Networking reply/state pair matches.
+        _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, BuildMobileTumoView(owner));
+        if (!sent) _ui.SetAdventureNotice(BuildMobileTumoView(owner).GasRefillReason, prominent: true);
     }
     private void RefreshMobileTumoDemo()
     {

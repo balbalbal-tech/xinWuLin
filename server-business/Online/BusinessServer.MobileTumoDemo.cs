@@ -126,6 +126,7 @@ public sealed partial class BusinessServer
             CooldownClockValid=MobileBladeRootCombatEnabled?now>=MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,id):null,
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
             DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),Gas=MobileTumoDemoPolicy.Gas(_store.State,id),
+            GasSupplyPolicy=MobileBladeRootCombatEnabled?MobileBladeGasSupplyContract.Policy:null,
             PendingDefinitionId=pending?.DefinitionId??"",Weapon=weapon,
             Targets=MobileBladeRootFieldEnabled?known.Select(t=>new MobileBladeRootFieldTarget(t.Subject.SourceNpcId,PracticeCreation(t.CreationIdentity))).ToArray():null,
             TargetUid=MobileBladeRootFieldEnabled?0u:28732u,TargetKnown=!MobileBladeRootFieldEnabled&&target is not null,TargetCreationGeneration=MobileBladeRootFieldEnabled||target is null?0:PracticeCreation(target.CreationIdentity),

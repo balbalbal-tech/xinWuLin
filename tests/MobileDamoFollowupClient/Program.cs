@@ -297,7 +297,60 @@ fleaveCancel.World(MobileWorldCodec.EncodeSpellCastResponse(new(flcc.SpellSerial
 var flcp=fleaveCancel.Call("CaptureTumoLeavingPrefix");fleaveCancel.Call("RetireScope");fleaveCancel.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);fleaveCancel.Field("_tumoRetiredPrefix",flcp);fleaveCancel.Field("_bladeRootEnduranceAccepted",false);
 Check(fleaveCancel.Drain(MobileWorldCodec.EncodeSpellStop(fleaveCancel.StopValue(flcc,true)))&&!fleaveCancel.Drain(fleaveCancel.StagePacket(194,flcc,0)),"Leaving_matching_cancel_after193_retires_Chant_without_following_stages");
 
-Console.WriteLine($"FINALPASS {checks} Root thirteen-skill range/cooldown/Gas/equipment and exact-impact client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
+
+// Explicit NEW Gas supply: real2962 loopback request, synthetic correlated reply/state.
+await using var supply=await Harness.Create();
+Check(!supply.Client.HasBladeTestGasSupply&&!supply.Client.TryRefillBladeTestGas()&&!supply.PacketWaiting,"supply_unknown_capability_does_not_request");
+supply.Ready();
+Check(!supply.Client.HasBladeTestGasSupply&&!supply.Client.CanRefillBladeTestGas,"legacy_catalog18_remains_castable_without_supply_capability");
+await using var supplyFull=await Harness.Create();
+supplyFull.PublishState(supplyFull.StateValue with{StateSequence=1,MovementSession=new string('a',32),GasSupplyPolicy=MobileBladeGasSupplyContract.Policy});
+Check(supplyFull.Client.HasBladeTestGasSupply&&!supplyFull.Client.TryRefillBladeTestGas()&&!supplyFull.PacketWaiting,"confirmed_full_gas_does_not_send_or_change_balance");
+supplyFull.PublishState(supplyFull.StateValue with{StateSequence=2,NextCastSequence=2,PlayerRevision=21,Revision=5,Gas=supplyFull.StateValue.Gas! with{Current=8,Revision=2},Cooldowns=supplyFull.Deadlines(11046,4600)});
+Check(supplyFull.Client.CanRefillBladeTestGas,"supply_idle_admission_independent_of_target_skill_and_deadline");
+var supplyHp=supplyFull.Client.Presentation.CurrentHp;var supplyMp=supplyFull.Client.Presentation.CurrentMp;var supplyHero=supplyFull.Client.Presentation.Hero;
+var supplyRequest=await supplyFull.SupplyRequest();
+Check(supplyRequest.CharacterId==42&&supplyRequest.Generation==1&&supplyRequest.MovementSession==new string('a',32)&&supplyRequest.ExpectedOwnerRevision==5&&supplyRequest.ExpectedGasRevision==2&&supplyRequest.ExpectedGasCurrent==8,"actual2962_freezes_exact_owner_and_gas_revisions");
+Check(supplyFull.Client.BladeTestGasRefillPending&&!supplyFull.Client.TryRefillBladeTestGas()&&!supplyFull.Client.RequestBladeRootEnduranceState()&&!supplyFull.Client.TryCastBladeRootEndurance(supplyFull.Target,1038)&&!supplyFull.PacketWaiting,"supply_pending_blocks_repeat_query_and_cast_without_187");
+Check(!supplyFull.Client.RequestEquipment(supplyFull.Client.EquipmentState!,supplyFull.Client.EquipmentState!.Items.Single(i=>i.TypeId==1001)),"supply_pending_blocks_equipment_mutation");
+Check(supplyFull.Client.BladeRootEnduranceState!.Gas!.Current==8&&supplyFull.Client.Presentation.CurrentHp==supplyHp&&supplyFull.Client.Presentation.CurrentMp==supplyMp&&ReferenceEquals(supplyHero,supplyFull.Client.Presentation.Hero),"request_has_no_predicted_resource_or_creation_change");
+var supplyReply=supplyFull.SupplyReplyFor(supplyRequest,1);var supplyReceipt=supplyReply.Receipt!;
+Reject(()=>supplyFull.SupplyReply(supplyReply with{Receipt=supplyReceipt with{RequestHash=new string('f',64)}}),"blade_root_gas_supply_reply","reply_hash_must_match_the_actual_typed_request");
+Reject(()=>supplyFull.SupplyReply(supplyReply with{Generation=2}),"blade_root_gas_supply_reply","reply_cannot_change_current_owner_generation");
+var supplyConfirmed=supplyFull.StateValue with{StateSequence=3,Revision=6,Gas=supplyReceipt.GasAfter};
+Reject(()=>supplyFull.PublishState(supplyConfirmed),"mobile_blade_gas_regression","new_policy_or_gas_increase_without_reply_is_rejected");
+supplyFull.SupplyReply(supplyReply);
+Check(supplyFull.Client.BladeTestGasRefillPending&&supplyFull.Client.BladeRootEnduranceState!.Gas!.Current==8,"accepted_reply_only_arms_once_and_does_not_publish_balance");
+supplyFull.SupplyReply(supplyReply);
+Reject(()=>supplyFull.PublishState(supplyConfirmed with{Gas=supplyReceipt.GasAfter with{Revision=4}}),"mobile_blade_gas_regression","confirmation_must_match_exact_after_gas_revision");
+Reject(()=>supplyFull.PublishState(supplyConfirmed with{Cooldowns=supplyFull.Deadlines(11046,4599)}),"mobile_blade_gas_regression","supply_authorization_cannot_change_a_cooldown_deadline");
+supplyFull.PublishState(supplyConfirmed);
+Check(!supplyFull.Client.BladeTestGasRefillPending&&supplyFull.Client.BladeRootEnduranceState!.Gas==supplyReceipt.GasAfter&&supplyFull.Client.BladeTestGasRefillError=="","exact_new2961_consumes_authorization_and_confirms_ten");
+Check(supplyFull.Client.BladeCooldownFor(11046).RemainingMs==4500&&supplyFull.Client.Presentation.CurrentHp==supplyHp&&supplyFull.Client.Presentation.CurrentMp==supplyMp&&supplyFull.Client.BladeRootEnduranceEvents.Count==0,"gas_confirmation_preserves_deadline_hp_mp_and_render_events");
+supplyFull.ReplayState(supplyConfirmed);supplyFull.SupplyReply(supplyReply);
+supplyFull.PublishState(supplyFull.StateValue with{StateSequence=4,NextCastSequence=3,Revision=7,Gas=supplyReceipt.GasAfter with{Current=7,Revision=4}});
+Reject(()=>supplyFull.PublishState(supplyFull.StateValue with{StateSequence=5,Gas=supplyReceipt.GasAfter with{Revision=5}}),"mobile_blade_gas_regression","replayed_reply_or_state_does_not_rearm_after_later_spend");
+var supplySecondRequest=await supplyFull.SupplyRequest();var supplySecondReply=supplyFull.SupplyReplyFor(supplySecondRequest,2);
+supplyFull.SupplyReply(supplySecondReply with{Accepted=false,Saved=false,Code=MobileBladeGasSupplyContract.StaleError,Receipt=null});
+Check(!supplyFull.Client.BladeTestGasRefillPending&&supplyFull.Client.BladeTestGasRefillError==MobileBladeGasSupplyContract.StaleError&&supplyFull.Client.BladeRootEnduranceState!.Gas!.Current==7,"rejection_clears_pending_without_half_supply");
+var supplyThirdRequest=await supplyFull.SupplyRequest();var supplyThirdReply=supplyFull.SupplyReplyFor(supplyThirdRequest,2);supplyFull.SupplyReply(supplyThirdReply);
+supplyFull.PublishState(supplyFull.StateValue with{StateSequence=5,Revision=8,Gas=supplyThirdReply.Receipt!.GasAfter});
+Check(supplyFull.Client.BladeRootEnduranceState!.Gas is{PolicyId:MobileBladeGasSupplyContract.GasPolicyId,Current:10,Revision:5}&&!supplyFull.Client.BladeTestGasRefillPending,"later_new_policy_supply_uses_a_fresh_exact_request");
+await using var supplyLeave=await Harness.Create();
+supplyLeave.PublishState(supplyLeave.StateValue with{StateSequence=1,MovementSession=new string('b',32),NextCastSequence=2,PlayerRevision=23,Revision=5,Gas=new(MobileLuohanRootContract.GasPolicyId,1,0,10,2),GasSupplyPolicy=MobileBladeGasSupplyContract.Policy});
+var supplyLeavingRequest=await supplyLeave.SupplyRequest();var supplyLeavingReply=supplyLeave.SupplyReplyFor(supplyLeavingRequest,1);
+var supplyLeavingPrefix=supplyLeave.Call("CaptureTumoLeavingPrefix");supplyLeave.Call("RetireScope");supplyLeave.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);supplyLeave.Field("_tumoRetiredPrefix",supplyLeavingPrefix);supplyLeave.Field("_bladeRootEnduranceAccepted",false);
+Check(supplyLeave.DrainSupplyReply(supplyLeavingReply)&&!supplyLeave.Client.HasBladeTestGasSupply&&!supplyLeave.Client.BladeTestGasRefillPending&&supplyLeave.Client.BladeRootEnduranceState is null,"leaving_reply_is_decoded_and_dropped_without_live_authorization");
+Check(!supplyLeave.DrainSupplyReply(supplyLeavingReply with{MovementSession=new string('c',32)}),"leaving_prefix_rejects_other_session_reply");
+Check(supplyLeave.DrainState(supplyLeave.StateValue with{StateSequence=2,Revision=6,Gas=supplyLeavingReply.Receipt!.GasAfter}),"leaving_matching_current_owner_state_does_not_rebind_new_scope");
+supplyLeave.Call("RetireScope");
+Check(!supplyLeave.DrainSupplyReply(supplyLeavingReply)&&!supplyLeave.Client.CanRefillBladeTestGas,"later_scope_cannot_consume_old_reply_prefix");
+await using var supplyCold=await Harness.Create();
+supplyCold.PublishState(supplyCold.StateValue with{StateSequence=1,MovementSession=new string('d',32),NextCastSequence=3,PlayerRevision=21,Revision=8,Gas=supplyThirdReply.Receipt!.GasAfter,GasSupplyPolicy=MobileBladeGasSupplyContract.Policy});
+Check(supplyCold.Client.HasBladeTestGasSupply&&supplyCold.Client.BladeRootEnduranceState!.Gas!.Current==10&&!supplyCold.Client.BladeTestGasRefillPending,"new_scope_admits_confirmed_new_policy_without_old_authorization");
+Reject(()=>supplyCold.PublishState(supplyCold.StateValue with{StateSequence=2,GasSupplyPolicy=null}),"mobile_tumo_demo_state_domain","new_gas_policy_requires_exact_supply_capability");
+Console.WriteLine($"FINALPASS {checks} Root client checks including explicit2962 supply and synthetic correlated2963/2961; no Store commit or cold persistence claim");
+
 
 });
 
@@ -486,5 +539,27 @@ sealed class Harness : IAsyncDisposable
     public void Recreate(uint uid = 28732) { World(MobileWorldCodec.EncodeRemoveObject(ObjGuid.Create(uid, 10))); World(CreateNpc(uid)); Target = Scope.Registry.FindController(Npc)!; _generation++; }
     public bool Drain(Mobile p) => (bool)Call("TryDrainRetiredTumoPacket", new Wire(p.Opcode, p.Payload))!;
     public bool DrainState(MobileTumoDemoState state) => (bool)Call("TryDrainRetiredTumoPacket", new Wire(MobileTumoDemoOp.State, WireJson.Encode(state)))!;
+
+    public async Task<MobileBladeGasSupplyRequest> SupplyRequest()
+    {
+        if(!Client.TryRefillBladeTestGas())throw new InvalidDataException("fixture_supply_not_admitted");
+        using var timeout=new CancellationTokenSource(3000);
+        var wire=await FrameCodec.ReadAsync(_peer.GetStream(),timeout.Token)??throw new IOException("closed");
+        if(wire.Opcode!=MobileBladeGasSupplyContract.Request)throw new InvalidDataException("fixture_supply_opcode");
+        return WireJson.Decode<MobileBladeGasSupplyRequest>(wire.Payload);
+    }
+    public MobileBladeGasSupplyReply SupplyReplyFor(MobileBladeGasSupplyRequest request,long sequence)
+    {
+        var before=_state.Gas??throw new InvalidDataException("fixture_supply_gas");
+        var receipt=new MobileBladeGasSupplyReceipt(MobileBladeGasSupplyContract.PolicyId,1,sequence,
+            MobileBladeGasSupplyContract.OperationIdFor(request.RequestId,request.MovementSession),MobileBladeGasSupplyContract.RequestHashFor(request),
+            request.CharacterId,request.Generation,request.MovementSession,request.MapId,100,_state.NextCastSequence-1,
+            request.ExpectedOwnerRevision,request.ExpectedOwnerRevision+1,before,10-before.Current,
+            new(MobileBladeGasSupplyContract.GasPolicyId,1,10,10,before.Revision+1));
+        return new(){RequestId=request.RequestId,PolicyId=MobileBladeGasSupplyContract.PolicyId,CharacterId=request.CharacterId,
+            Generation=request.Generation,MovementSession=request.MovementSession,MapId=request.MapId,Accepted=true,Saved=true,Receipt=receipt};
+    }
+    public void SupplyReply(MobileBladeGasSupplyReply reply)=>Call("ReceiveBladeGasSupplyReply",new Wire(MobileBladeGasSupplyContract.Reply,WireJson.Encode(reply)));
+    public bool DrainSupplyReply(MobileBladeGasSupplyReply reply)=>(bool)Call("TryDrainRetiredTumoPacket",new Wire(MobileBladeGasSupplyContract.Reply,WireJson.Encode(reply)))!;
     public ValueTask DisposeAsync() { Client.Dispose(); _peer.Dispose(); _listener.Stop(); return ValueTask.CompletedTask; }
 }

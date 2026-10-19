@@ -1,0 +1,203 @@
+{
+  "baseAccepted": 145,
+  "accepted": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/accepted/145-mobile-fuhu-root/MANIFEST.json",
+    "sha256": "e982fcf3c4a2cf22976f9613ec9bce9c54a793a9fb24f06d5b446ce3d1cbe090"
+  },
+  "table": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/MobileMedicine/Resources/usable.txt",
+    "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+    "bytes": 115583,
+    "totalRowsIncludingHeader": 481,
+    "attributeColumns": [
+      7,
+      9,
+      11,
+      13
+    ],
+    "gasOrJuqiAttributeMatches": [],
+    "selectedRows": [
+      {
+        "line": 120,
+        "cells": [
+          "续命丹",
+          "1",
+          "0",
+          "42",
+          "0",
+          "1",
+          "99",
+          "imme_life_percent_add",
+          "60",
+          "",
+          "",
+          "imme_life_percent_add",
+          "60",
+          "",
+          "",
+          "",
+          "1",
+          "-1",
+          "\\image\\item\\usable\\续命丹a1.spr",
+          "\\image\\item\\usable\\续命丹a0.spr",
+          "名药，源处已无可稽考，高手喜用<enter><color=Gold>(使用后瞬间回复60％的生命)<color>",
+          "",
+          "PK类药品",
+          "",
+          "7",
+          "",
+          "",
+          "3240",
+          "199",
+          ""
+        ]
+      },
+      {
+        "line": 123,
+        "cells": [
+          "无常散",
+          "1",
+          "0",
+          "45",
+          "0",
+          "1",
+          "99",
+          "imme_mana_percent_add",
+          "60",
+          "",
+          "",
+          "imme_mana_percent_add",
+          "60",
+          "",
+          "",
+          "",
+          "1",
+          "-1",
+          "\\image\\item\\usable\\无常散a1.spr",
+          "\\image\\item\\usable\\无常散a0.spr",
+          "名药，在江湖上广为流传<enter><color=Gold>(使用后瞬间回复60％的内力)<color>",
+          "",
+          "PK类药品",
+          "",
+          "7",
+          "",
+          "",
+          "1080",
+          "198",
+          ""
+        ]
+      },
+      {
+        "line": 300,
+        "cells": [
+          "正元紫英丹",
+          "1",
+          "0",
+          "252",
+          "0",
+          "1",
+          "99",
+          "",
+          "",
+          "",
+          "",
+          "state_magic_parmor_poi_add",
+          "100",
+          "",
+          "",
+          "5",
+          "1",
+          "-1",
+          "\\image\\item\\usable\\正元回心丹a1.spr",
+          "\\image\\item\\usable\\正元回心丹a0.spr",
+          "峨嵋秘制丹药，灭万念俱一，凝神聚气，提高内功防御至极致，俗家弟子专用。",
+          "",
+          "PK类药品",
+          "\\script\\item\\faction_medicine.lua",
+          "5",
+          "0",
+          "0",
+          "3240",
+          "170",
+          ""
+        ]
+      },
+      {
+        "line": 358,
+        "cells": [
+          "菊花茶",
+          "1",
+          "1",
+          "23",
+          "0",
+          "100",
+          "999",
+          "state_damage_point",
+          "30",
+          "",
+          "",
+          "state_damage_point",
+          "30",
+          "",
+          "",
+          "300",
+          "1",
+          "-1",
+          "\\image\\item\\other\\coll_055a1.spr",
+          "\\image\\item\\other\\coll_055a0.spr",
+          "淡淡菊花香，聚气提神<enter><color=Gold>(使用后提高伤害值30点)<color>",
+          "",
+          "清茶",
+          "\\script\\item\\feast.lua",
+          "7",
+          "",
+          "1",
+          "5400",
+          "108",
+          ""
+        ]
+      }
+    ]
+  },
+  "existingImplementation": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobilePracticeSupply.cs",
+      "sha256": "2c4968d3e58944ae29afdac8cae611e3e0e638ae0cf3de9a6506ac89adcc88cd",
+      "bytes": 3890
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "sha256": "d128d10ac2665e4e4177b542e565c33e10ca44145fac917751ff8ca3f3e404f8",
+      "bytes": 29079
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileMedicineSource.cs",
+      "sha256": "3a7983470a8fe195e87a8782abc7aea17276c71356cbbed11d7495eef43b9bba",
+      "bytes": 2537
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
+      "sha256": "4e71f844fe424cec85608565932680b514d0761187f6a6fbdacdd0d9eabbbf75",
+      "bytes": 2317
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessServer.MobileCombatPractice.cs",
+      "sha256": "7e1e220dfc2812f7aae1d990dc289f3326179657ccb2cfa6711966b2733d84a3",
+      "bytes": 24445
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "sha256": "6dfafdba259c234f2ee2a14ec4d032409f8772ad00762d056c9e4de275302f8b",
+      "bytes": 32029
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/BusinessServer.MobileManualGrowth.cs",
+      "sha256": "9c3a285658aff494684001fafab851ff6d27c4983811a2d6faa8148745eb5aef",
+      "bytes": 11070
+    }
+  ],
+  "policy": "NEW explicit K button replenishes only test Gas. The old practice NPC supply is an accounting reference, not enabled or represented as an original restoration API.",
+  "searchBoundary": "Only the recovered usable table and already implemented medicine/practice supply modules were inspected. Two descriptions contain Chinese 聚气, but their actual attributes are defense/damage states, not Gas restoration. No exhaustive claim about every original game source.",
+  "noOriginalRuntimeAdditions": true,
+  "noLuaOrGsExecution": true
+}

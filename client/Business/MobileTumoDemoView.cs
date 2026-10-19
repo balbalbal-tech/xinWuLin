@@ -15,7 +15,8 @@ internal sealed record MobileTumoDemoView(
     long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null,
     bool? TargetLocallyInRange = null,
     Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot Cooldown = default,
-    Jianxia2.Shared.MobileBladeGasState? Gas = null)
+    Jianxia2.Shared.MobileBladeGasState? Gas = null,
+    bool GasSupplyKnown = false, bool CanRefillGas = false, bool GasRefillPending = false, string GasRefillError = "")
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -28,6 +29,25 @@ internal sealed record MobileTumoDemoView(
     internal bool RequirementKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsRequirementValid(Selected);
     internal bool GasKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsGasStateValid(Gas);
     internal string GasText => !RootCombat ? "" : GasKnown ? "当前Gas：" + Gas!.Current + "/" + Gas.Maximum + "（服务器记录，不自动补充）" : "当前Gas未知，等待服务器同步。";
+    internal bool ShowGasRefill => RootCombat && SourceKnown && GasSupplyKnown;
+    internal bool GasRefillReady => ShowGasRefill && GasKnown && CurrentHp is > 0 &&
+        Gas!.Current < Gas.Maximum && !Pending && !GasRefillPending && CanRefillGas;
+    internal static string GasRefillServerReason(string? error) => error switch
+    {
+        null or "" => "",
+        "blade_root_gas_supply_pending" => "补气仍在等待服务器确认，请勿重复提交。",
+        "blade_root_gas_supply_full" => "服务器确认当前测试气已满。",
+        "blade_root_gas_supply_stale" => "补气依据的状态已变化，请等当前资源同步后再操作。",
+        _ => "补气尚未得到服务器确认，请核对当前状态；不会自动重试。"
+    };
+    internal string GasRefillReason => GasRefillPending ? "正在等待服务器确认补气；不会自动重试。" :
+        !ShowGasRefill || !GasKnown ? "补气资格与测试气状态待服务器同步。" :
+        CurrentHp is null or <= 0 ? "当前角色状态未就绪，暂不能补气。" :
+        Pending ? "请等待当前操作结束后再补气。" :
+        Gas!.Current >= Gas.Maximum ? "当前测试气已满。" :
+        GasRefillError.Length > 0 ? GasRefillServerReason(GasRefillError) :
+        !CanRefillGas ? "请停止移动，并等待施法、换装及状态同步结束。" :
+        "只将测试气补至服务器上限；不恢复生命或内力，不重置冷却、怪物或随机状态。";
     internal string CostText => RootCombat ? !RequirementKnown ? "技能消耗待服务器确认" :
         Selected!.Requirement!.CostKind == "gas" ? "消耗Gas" + Selected.Requirement.Amount : "消耗内力" + Selected.Requirement.Amount :
         Selected is { ManaCost: >= 0 } d ? "消耗内力" + d.ManaCost : "内力消耗待选择已确认刀法";
@@ -76,11 +96,11 @@ internal sealed record MobileTumoDemoView(
         !CooldownKnown ? "冷却状态待服务器同步。" : !Cooldown.ClockValid ? "服务器冷却时钟待同步，暂不能施放。" :
         (Cooldown.RemainingMs > 0 ? "独立冷却：约剩" + CooldownSeconds(Cooldown.RemainingMs) + "秒" : "独立冷却已就绪") +
         "（NEW " + CooldownSeconds(Cooldown.DurationMs) + "秒）；施放仍由服务器确认。";
-    internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } && ResourcesEnough &&
+    internal bool Ready => !GasRefillPending && (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } && ResourcesEnough &&
         WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && TargetLocallyInRange == true && CooldownReady && CanSubmit;
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
-    internal string Reason => Pending ? PendingText :
+    internal string Reason => GasRefillPending ? GasRefillReason : Pending ? PendingText :
         RootEndurance && !EndurancePolicyKnown ? EndurancePolicyText :
         !SourceKnown ? (RootCombat ? "等待服务器确认当前单主根试验战斗目录。" : "等待服务器确认两项刀法演示配置。") :
         Selected is null ? (RootCombat ? "先按K选择本档服务器已确认的技能，再使用快捷1。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :

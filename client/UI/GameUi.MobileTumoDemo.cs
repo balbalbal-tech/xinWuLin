@@ -8,12 +8,13 @@ public partial class GameUi
     internal event Action<int>? MobileTumoDemoRequested;
     internal event Action<int>? MobileTumoDemoSelectionRequested;
     internal event Action? MobileTumoDemoRefreshRequested;
+    internal event Action? MobileBladeGasRefillRequested;
     private object? _mobileTumoOwner;
     private long _mobileTumoEpoch;
     private MobileTumoDemoView? _mobileTumoView;
     private SourcePrefabView? _mobileTumoHud, _mobileTumoPanel;
     private Control? _mobileTumoSlot;
-    private Button? _mobileTumoOpen;
+    private Button? _mobileTumoOpen, _mobileBladeGasRefill;
     private SourceScrollRegion? _mobileBladeScroll;
     private readonly List<(int Id, Control Row)> _mobileBladeRows = [];
     internal bool MobileTumoDemoOpen => Page == "adventure" && ModalOpen && _section == "mobile-tumo-demo" &&
@@ -28,7 +29,7 @@ public partial class GameUi
         _mobileTumoHud = null;
     }
     internal void CloseMobileTumoDemo()
-    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; _mobileBladeScroll = null; _mobileBladeRows.Clear(); }
+    { if (MobileTumoDemoOpen) CloseModal(); _mobileTumoPanel = null; _mobileBladeGasRefill = null; _mobileBladeScroll = null; _mobileBladeRows.Clear(); }
     private bool TumoOwnerCurrent(object owner, long epoch) => ReferenceEquals(owner, _mobileTumoOwner) && epoch == _mobileTumoEpoch &&
         Page == "adventure" && _mobileTumoView is not null;
 
@@ -121,8 +122,37 @@ public partial class GameUi
         long epoch = _mobileTumoEpoch;
         MobileCombatSkillSlider.Bind(panel, basic, list, scroll,
             () => TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel), () => _mobileTumoEpoch);
+        CreateMobileBladeGasRefill(panel, basic, owner, epoch);
         RenderMobileBladeActionRows();
         VisibleIn(basic, "$SpellChoseForm?", false); scroll.RefreshBounds(); RenderMobileTumoDemoDetails(); return true;
+    }
+    private void CreateMobileBladeGasRefill(SourcePrefabView panel, Control basic, object owner, long epoch)
+    {
+        var table = SourcePrefabView.ChildNamed(basic, "$infoTable") ?? throw new InvalidDataException("blade_gas_source_status_missing");
+        var button = Ui.Button("补满测试气（NEW）", () =>
+        {
+            if (!TumoOwnerCurrent(owner, epoch) || !MobileTumoDemoOpen || !ReferenceEquals(panel, _mobileTumoPanel) ||
+                _mobileBladeGasRefill is not { } held || !GodotObject.IsInstanceValid(held) || !held.IsVisibleInTree() ||
+                held.Disabled || _mobileTumoView is not { GasRefillReady: true }) return;
+            held.Disabled = true;
+            MobileBladeGasRefillRequested?.Invoke();
+        }, new Vector2(435, 54));
+        button.Name = "MobileBladeTestGasRefill"; button.FocusMode = FocusModeEnum.None;
+        button.MouseFilter = MouseFilterEnum.Stop; button.Visible = false; button.Disabled = true;
+        table.AddChild(button); _mobileBladeGasRefill = button;
+    }
+    private void RenderMobileBladeGasRefill(SourcePrefabView panel, Control basic, MobileTumoDemoView state)
+    {
+        if (_mobileBladeGasRefill is not { } button || !GodotObject.IsInstanceValid(button)) return;
+        button.Visible = state.ShowGasRefill; button.Disabled = !state.GasRefillReady;
+        button.TooltipText = state.GasRefillReason;
+        if (!button.Visible || SourcePrefabView.ChildComponent<Label>(basic, "$UpdataNeed") is not { } status) return;
+        var table = (Control)button.GetParent(); var bounds = SourcePrefabView.BoundsIn(status, table);
+        button.ZAsRelative = false; button.ZIndex = Math.Clamp(status.ZIndex + 1, -4000, 4000);
+        button.AddThemeFontOverride("font", status.GetThemeFont("font"));
+        button.AddThemeFontSizeOverride("font_size", status.GetThemeFontSize("font_size"));
+        button.Position = new Vector2(bounds.Position.X, bounds.End.Y + 8);
+        button.CustomMinimumSize = new Vector2(bounds.Size.X, 54); button.Size = button.CustomMinimumSize;
     }
     private void RenderMobileBladeActionRows()
     {
@@ -169,6 +199,7 @@ public partial class GameUi
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);
         VisibleIn(basic, "$SpellSkillTable", false); VisibleIn(basic, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(basic, "$infoTable") is { } details) ReflowMobileCombatSkillDetails(panel, details);
+        RenderMobileBladeGasRefill(panel, basic, state);
     }
     private void FitMobileTumoDemoHud()
     {

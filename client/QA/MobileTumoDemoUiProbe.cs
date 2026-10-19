@@ -760,6 +760,64 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!current.Ready && current.Selected is null && !Field<Control>(ui,"_mobileTumoSlot").TooltipText.Contains("锡杖"), "fuhu_scope_loss_clears_old_staff_requirement");
             controlledWeapon=null;ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fuhu_owner_reset_revokes_old_input");
+            // Explicit NEW gas-only supply, using the current original K/status form.
+            int refillRequests=0;long oldHp=73,oldMp=86;
+            var refill= coldPassive with {SelectedDisplaySkillId=0,SourceKnown=true,GasSupplyKnown=true,CanRefillGas=true,
+                GasRefillPending=false,GasRefillError="",Pending=false,PendingDefinitionId="",CurrentHp=oldHp,CurrentMp=oldMp,
+                TargetKnown=false,TargetSelected=false,WeaponKnown=false,WeaponEligible=false,
+                Gas=new(MobileLuohanRootContract.GasPolicyId,1,2,10,20)};
+            Check(refill.ShowGasRefill && refill.GasRefillReady && refill.Selected is null && !refill.Ready, "gas_supply_independent_of_skill_target_weapon_and_cast_permission");
+            Check(!(known with {GasSupplyKnown=true,CanRefillGas=true,CurrentHp=73,Gas=refill.Gas}).ShowGasRefill && !(refill with {GasSupplyKnown=false}).ShowGasRefill, "demo_and_legacy_server_do_not_expose_refill");
+            Check(!(refill with {SourceKnown=false}).GasRefillReady && !(refill with {Gas=null}).GasRefillReady && !(refill with {CurrentHp=null}).GasRefillReady && !(refill with {CurrentHp=0}).GasRefillReady, "unknown_and_nonliving_refill_closed");
+            Check(!(refill with {Pending=true}).GasRefillReady && !(refill with {GasRefillPending=true}).GasRefillReady && !(refill with {CanRefillGas=false}).GasRefillReady, "cast_query_equipment_move_and_refill_pending_remain_producer_gated");
+            Check(!(refill with {Gas=refill.Gas! with {Current=10}}).GasRefillReady && (refill with {Gas=refill.Gas! with {Current=10}}).GasRefillReason.Contains("已满"), "full_gas_needs_no_supply");
+            Check((refill with {GasRefillPending=true}).Reason.Contains("等待服务器确认补气") && !(combat with {GasRefillPending=true}).Ready, "refill_pending_blocks_shortcut_and_has_specific_feedback");
+            Check(MobileTumoDemoView.GasRefillServerReason(MobileBladeGasSupplyContract.StaleError).Contains("状态已变化") && !MobileTumoDemoView.GasRefillServerReason("/private/path").Contains("/private"), "refill_rejections_are_sanitized_without_fake_success");
+            owner=new object();current=refill;
+            ui.MobileBladeGasRefillRequested+=()=>{++refillRequests;current=current with {GasRefillPending=true,Pending=true,CanRefillGas=false};ui.ObserveMobileTumoDemo(owner,current);};
+            ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(refillRequests==0 && current.Gas!.Current==2 && ui.ToggleMobileTumoDemo(), "refill_never_runs_on_observe_or_K_open");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");var refillButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeTestGasRefill");
+            Check(refillButton.IsVisibleInTree() && !refillButton.Disabled && refillButton.Text=="补满测试气（NEW）" && Walk(panel).OfType<Button>().Count(button=>button.Name.ToString().StartsWith("MobileBladeActionSelect"))==13, "one_explicit_refill_button_keeps_original_thirteen_actions");
+            Rect2 RefillCanvas(Control control)=>control.GetGlobalTransformWithCanvas()*new Rect2(Vector2.Zero,control.Size);
+            var refillRect=RefillCanvas(refillButton);var refillClip=GetViewport().GetVisibleRect();
+            for(Node? ancestor=refillButton.GetParent();ancestor is not null;ancestor=ancestor.GetParent())
+                if(ancestor is Control {ClipContents:true} clipped)refillClip=refillClip.Intersection(RefillCanvas(clipped));
+            var refillStatus=SourcePrefabView.ChildComponent<Label>(panel.Object("$jiBenPage?")!,"$UpdataNeed")!;var refillStatusRect=RefillCanvas(refillStatus);
+            GD.Print($"BLADE_GAS_REFILL_UI rect={refillRect} clip={refillClip} status={refillStatusRect} viewport={GetViewport().GetVisibleRect()} visible={refillButton.IsVisibleInTree()}");
+            Check(refillRect.Size.X>100 && refillRect.Size.Y>20 && refillClip.Encloses(refillRect) && refillRect.Position.Y>=refillStatusRect.End.Y && !refillRect.Intersects(refillStatusRect), "refill_actual_button_fits_viewport_and_parent_clips_below_resource_status");
+            current=refill with {SelectedDisplaySkillId=11038};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            var selectedRefillRect=RefillCanvas(refillButton);var selectedStatusRect=RefillCanvas(refillStatus);
+            GD.Print($"BLADE_GAS_REFILL_SELECTED_UI rect={selectedRefillRect} status={selectedStatusRect} viewport={GetViewport().GetVisibleRect()}");
+            Check(refillClip.Encloses(selectedRefillRect) && selectedRefillRect.Position.Y>=selectedStatusRect.End.Y && !refillButton.Disabled && refillRequests==0, "selected_damo_followup_detail_keeps_refill_button_in_existing_visible_region");
+            current=refill;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            int beforeRefillCasts=_requests;await Click(refillButton);
+            Check(refillRequests==1 && current.GasRefillPending && refillButton.Disabled && current.Gas!.Current==2 && current.CurrentHp==oldHp && current.CurrentMp==oldMp && _requests==beforeRefillCasts, "real_refill_pointer_submits_once_without_optimistic_resource_mutation");
+            await Click(refillButton);
+            Check(refillRequests==1 && current.Gas!.Current==2, "pending_real_second_click_cannot_resubmit");
+            current=current with {GasRefillError="waiting_for_reply"};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(refillButton.Disabled && current.Gas!.Current==2 && refillButton.TooltipText.Contains("不会自动重试"), "unknown_reply_retains_pending_and_original_gas");
+            current=refill with {CanRefillGas=false,GasRefillError=MobileBladeGasSupplyContract.StaleError};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(refillButton.Disabled && current.Gas!.Current==2 && refillButton.TooltipText.Contains("状态已变化") && refillRequests==1, "explicit_refill_rejection_does_not_increase_gas");
+            current=refill with {CanRefillGas=false,Gas=new(MobileBladeGasSupplyContract.GasPolicyId,1,10,10,21)};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(current.GasKnown && current.Gas!.Current==10 && current.Gas!.Revision==21 && refillStatus.Text.Contains("当前Gas：10/10") && refillButton.Disabled, "only_confirmed_new_policy_state_updates_visible_gas_to_ten");
+            Check(current.CurrentHp==oldHp && current.CurrentMp==oldMp && current.Cooldown==refill.Cooldown && current.Definitions==refill.Definitions && current.TargetHealth==refill.TargetHealth && _requests==beforeRefillCasts, "refill_ui_does_not_change_hp_mp_cd_catalog_target_or_casts");
+            await Click(refillButton);Check(refillRequests==1, "confirmed_full_gas_does_not_allow_repeated_supply");
+            current=current with {Gas=current.Gas! with {Current=9,Revision=22},CanRefillGas=true};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(!refillButton.Disabled && current.Gas!.Current==9 && refillRequests==1, "later_authoritative_gas_spend_enables_only_explicit_next_refill");
+            current=current with {SourceKnown=false};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(!refillButton.IsVisibleInTree() && refillButton.Disabled && refillRequests==1, "scope_unknown_hides_and_disables_old_refill_authority");
+            current=refill;ui.ObserveMobileTumoDemo(owner,current);await Frames();var staleRefillButton=refillButton;
+            ui.CloseMobileTumoDemo();staleRefillButton.EmitSignal(Button.SignalName.Pressed);
+            Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "closed_K_stale_refill_callback_cannot_submit");await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "refill_K_can_reopen_without_automatic_request");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");staleRefillButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeTestGasRefill");
+            ui.ObserveMobileTumoDemo(new object(),refill);staleRefillButton.EmitSignal(Button.SignalName.Pressed);
+            Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "new_owner_revokes_old_refill_epoch");await Frames();
+            owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);Check(ui.ToggleMobileTumoDemo(), "demo_K_still_opens_after_root_refill_scope");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");refillButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeTestGasRefill");
+            Check(!refillButton.IsVisibleInTree() && refillButton.Disabled && refillRequests==1, "demo22_keeps_refill_hidden_after_mode_change");
+            ui.ResetMobileTumoDemo();await Frames();Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "reset_does_not_retry_or_preserve_refill_action");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

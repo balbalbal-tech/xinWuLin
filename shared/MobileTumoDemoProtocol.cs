@@ -59,6 +59,9 @@ public sealed record MobileTumoDemoState:Versioned
     // Root catalog13: committed independent test Gas, never inferred from MP.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileBladeGasState? Gas{get;init;}
+    // Exact optional capability; legacy catalog18 servers omit it.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeGasSupplyPolicy? GasSupplyPolicy{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

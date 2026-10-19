@@ -273,7 +273,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
-        if(opcode==MobileTumoDemoOp.StateRequest)
+        if(opcode==MobileTumoDemoOp.StateRequest || opcode==MobileBladeGasSupplyContract.Request)
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_tumoCancellation.Token);
         else if(IsFemaleEquipmentRequest(opcode))
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_femaleEquipmentCancellation.Token);
@@ -330,6 +330,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
                 if(TryDrainRetiredTumoPacket(packet))continue;
                 if(packet.Opcode==MobileTumoDemoOp.State){ReceiveTumoDemoState(packet);continue;}
+                if(packet.Opcode==MobileBladeGasSupplyContract.Reply){ReceiveBladeGasSupplyReply(packet);continue;}
                 if(TryDrainRetiredFemaleEquipmentPacket(packet))continue;
                 if(packet.Opcode is MobileFemaleEquipmentOp.State or MobileFemaleEquipmentOp.Reply){ReceiveFemaleEquipmentControl(packet);continue;}
                 if(packet.Opcode is MobileIronSpearOp.State or MobileIronSpearOp.Reply){ReceiveIronSpearControl(packet);continue;}
@@ -503,6 +504,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (packet.Opcode == Op.Pong && requestOpcode != Op.Ping) return;
                 if (!Correlate(result.RequestId, requestOpcode)) return;
                 if (ReceiveTumoDemoFailure(result)) return;
+                if (ReceiveBladeGasSupplyFailure(result)) return;
                 if (ReceiveFemaleEquipmentFailure(result)) return;
                 if (requestOpcode == Op.CharacterSelect)
                 {
@@ -1107,10 +1109,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
             MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
-        _ => AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
+        _ => AdmitBladeGasSupplyControl(opcode,value)||AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
     };
     private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
-        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest;
+        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest||op==MobileBladeGasSupplyContract.Request;
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult or StarterStoryOp.Reply;
     public void Dispose() { Disconnect(); Connection.Dispose(); }

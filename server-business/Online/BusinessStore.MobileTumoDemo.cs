@@ -71,6 +71,10 @@ internal sealed record StoredMobileTumoCasts
     [JsonRequired] public long NextSequence{get;init;}=1;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? Gas{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? GasRevision{get;init;}
+    // Existing catalog18 saves omit both fields. Only an explicit committed
+    // refill changes the owner policy; old accepted Gas snapshots stay intact.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? GasPolicyId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<MobileBladeGasSupplyReceipt>? GasSupplies{get;init;}
     [JsonRequired] public List<StoredMobileTumoCast> Casts{get;init;}=[];
 }
 internal static class MobileTumoDemoPolicy
@@ -166,7 +170,8 @@ internal static class MobileTumoDemoPolicy
     {
         if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return 0;
         var ledger=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("blade_root_cooldown_owner");
-        return ledger.Casts.Select(c=>c.AcceptedMs).DefaultIfEmpty(0).Max();
+        return Math.Max(ledger.Casts.Select(c=>c.AcceptedMs).DefaultIfEmpty(0).Max(),
+            ledger.GasSupplies?.Select(r=>r.AcceptedMs).DefaultIfEmpty(0).Max()??0);
     }
     internal static MobileBladeGasState? Gas(OnlineState state,uint id)
     {
@@ -174,7 +179,7 @@ internal static class MobileTumoDemoPolicy
         var owner=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidDataException("luohan_gas_owner");
         if(owner.Gas is not int value||owner.GasRevision is not long revision)
             throw new InvalidDataException("luohan_gas_owner");
-        var gas=new MobileBladeGasState(MobileLuohanRootContract.GasPolicyId,1,value,10,revision);
+        var gas=new MobileBladeGasState(owner.GasPolicyId??MobileLuohanRootContract.GasPolicyId,1,value,10,revision);
         if(!MobileLuohanRootContract.IsGasStateValid(gas))throw new InvalidDataException("luohan_gas_state");
         return gas;
     }
@@ -201,18 +206,20 @@ internal static class MobileTumoDemoPolicy
                c.Casts.Count>MaximumCasts||c.NextSequence!=c.Casts.Count+1||c.Casts.Any(x=>x is null)||c.Casts.Select(x=>x.OperationId).Distinct().Count()!=c.Casts.Count)
                 throw new InvalidDataException("mobile_tumo_cast_ledger");
             bool rootWorld=MobileBladeRootCombatPolicy.WorldEnabled(s);int gasValue=10;long gasRevision=1;
-            if(rootWorld)_=Gas(s,id);
-            else if(c.Gas is not null||c.GasRevision is not null)throw new InvalidDataException("blade_demo_forbids_gas");
+            string gasPolicy=MobileLuohanRootContract.GasPolicyId;int supplyIndex=0;
+            if(rootWorld){_=Gas(s,id);MobileBladeGasSupplyStorePolicy.ValidateShape(c,id,p.CharacterGeneration);}
+            else if(c.Gas is not null||c.GasRevision is not null||c.GasPolicyId is not null||c.GasSupplies is not null)throw new InvalidDataException("blade_demo_forbids_gas");
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
                 uint expectedWeapon=MobileTumoWeaponCatalog.WireGuid(id);
                 if(rootWorld)
                 {
+                    MobileBladeGasSupplyStorePolicy.ConsumeAfter(c,id,p.CharacterGeneration,i,ref supplyIndex,ref gasValue,ref gasRevision,ref gasPolicy);
                     if(!MobileLuohanRootContract.IsRequirementValid(definition)||v.Requirement!=definition.Requirement)
                         throw new InvalidDataException("luohan_cast_requirement");
                     int cost=definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0;
-                    var before=new MobileBladeGasState(MobileLuohanRootContract.GasPolicyId,1,gasValue,10,gasRevision);
+                    var before=new MobileBladeGasState(gasPolicy,1,gasValue,10,gasRevision);
                     if(cost>gasValue)throw new InvalidDataException("luohan_gas_history_underflow");
                     if(cost!=0){gasValue-=cost;gasRevision=checked(gasRevision+1);}
                     var after=before with{Current=gasValue,Revision=gasRevision};
@@ -266,7 +273,14 @@ internal static class MobileTumoDemoPolicy
                 if(!MobileBladeRootCombatPolicy.WorldEnabled(s)&&(v.RootImpact is not null||v.FollowupImpact is not null||v.FirstImpactAcceptedCoreFrame is not null||v.FollowupDueAcceptedCoreFrame is not null||v.FollowupSkipReason is not null||v.TargetSessionEpoch is not null))
                     throw new InvalidDataException("blade_demo_forbids_root_impact");
             }
-            if(rootWorld&&(c.Gas!=gasValue||c.GasRevision!=gasRevision))throw new InvalidDataException("luohan_gas_owner_chain");
+            if(rootWorld)
+            {
+                MobileBladeGasSupplyStorePolicy.ConsumeAfter(c,id,p.CharacterGeneration,c.Casts.Count,ref supplyIndex,ref gasValue,ref gasRevision,ref gasPolicy);
+                if(supplyIndex!=(c.GasSupplies?.Count??0)||c.Gas!=gasValue||c.GasRevision!=gasRevision||
+                   (c.GasPolicyId??MobileLuohanRootContract.GasPolicyId)!=gasPolicy||
+                   (supplyIndex==0?c.GasPolicyId is not null:c.GasPolicyId!=MobileBladeGasSupplyContract.GasPolicyId))
+                    throw new InvalidDataException("luohan_gas_owner_chain");
+            }
         }
         MobileBladeRootCombatPolicy.Validate(s);
     }
@@ -286,6 +300,8 @@ internal static class MobileTumoDemoPolicy
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.DachengPassive!=dachengPassive||
             ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+        if(casts.GasSupplies?.Any(r=>r.OperationId==operation)==true)
+            throw new InvalidOperationException("blade_gas_supply_operation_conflict");
         if(definition.SourceSkillId==41)
             DaxumiRootCombatArithmetic.RequireDefenseIdentity(targetDefense,targetUid??MobileBladeRootCombatContract.TargetUid,targetSessionEpoch,targetCreation);
         else if(targetDefense is not null)throw new InvalidDataException("daxumi_defense_forbidden_for_other_root");

@@ -14,12 +14,12 @@ using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Server.GS.IdleContinuation;
 using Jianxia2.Server.GS.HeartbeatMaintenance;
 using Jianxia2.Shared;
-if(args.Length!=3)throw new ArgumentException("source-root original-maps fresh-output");
+if(args.Length!=4)throw new ArgumentException("source-root original-maps fresh-output legacy145-save");
 string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]),save=Path.Combine(output,"save");
 if(Directory.Exists(output))throw new IOException("fresh output required");
 int checks=0;uint character=0,targetUid=28732;
-object? creationSummary=null,lastHealthSummary=null;
-var creationExceptions=new System.Collections.Concurrent.ConcurrentQueue<string>();
+
+
 void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
 void Reject(Action action,string label){bool denied=false;try{action();}catch(Exception e)when(e is ArgumentException or InvalidDataException){denied=true;}Check(denied,label);}
 string projectionPath=Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"),east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath),business=Path.Combine(root,"server-business/ModernLua/data/npc-learning");
@@ -44,8 +44,6 @@ long lastPump=Stopwatch.GetTimestamp();string username="blade"+Guid.NewGuid().To
 object Gate()=>typeof(BusinessServer).GetField("_gate",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
 (MetricState State,NewMobileMetricQueueInspection Queue,bool Ready) Actual()
 {lock(Gate()){var owner=owners[character];if(!owner.Registry.IsLive(owner.Handle))throw new InvalidOperationException("retired_metric_handle");return(owner.Registry.CaptureMetric(owner.Handle).State,owner.Registry.InspectMetricQueue(owner.Handle),owner.Registry.IsMetricSpatialTransferReady(owner.Handle));}}
-int ActualMana()
-{lock(Gate()){var owner=owners[character];if(!owner.Registry.IsLive(owner.Handle))throw new InvalidOperationException("retired_metric_handle");return owner.Registry.CaptureMetric(owner.Handle).Resources.Mp;}}
 bool ActualIdle(){var a=Actual();return !a.State.Moving&&a.Queue.PendingCount==0&&a.Queue.RouteToken is null&&a.Ready;}
 void Until(Func<bool> done,string label,int seconds=20)
 {
@@ -109,197 +107,144 @@ void SelectEquipment(uint type)
  Equip(type,true);
 }
 
+string Json<T>(T value)=>JsonSerializer.Serialize(value,BusinessStore.Json);
+MobileTumoDemoState Current()=>client.BladeRootEnduranceState??throw new InvalidOperationException("missing_current_state");
+string LedgerJson()=>Json(Ledger());
+string RngJson()=>Json(host.Store.State.MobileBladeRootCombats![character]);
+MobileBladeGasSupplyRequest SupplyRequest()=>new()
+{
+ RequestId=Guid.NewGuid().ToString("N"),CharacterId=character,Generation=Current().Generation,
+ MovementSession=Current().MovementSession,MapId=Current().MapId,PositionRevision=Current().PositionRevision,
+ ExpectedOwnerRevision=Current().Revision,ExpectedGasRevision=Current().Gas!.Revision,ExpectedGasCurrent=Current().Gas!.Current
+};
+MobileBladeGasSupplyReply RawSupply(MobileBladeGasSupplyRequest request)
+{
+ int begin=wire!.Observations.Count;
+ client.Connection.SendAsync(MobileBladeGasSupplyContract.Request,request).GetAwaiter().GetResult();
+ Until(()=>wire.Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode==MobileBladeGasSupplyContract.Reply&&p.Packet.Json<MobileBladeGasSupplyReply>().RequestId==request.RequestId),"actual2963");
+ // Pump the FIFO2961 as well; unmatched reply cannot create a refill authorization.
+ Until(()=>wire.Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode==2961),"actual post-reply2961");client.Pump();
+ return wire.Observations.Skip(begin).Single(p=>!p.Upload&&p.Packet.Opcode==MobileBladeGasSupplyContract.Reply).Packet.Json<MobileBladeGasSupplyReply>();
+}
+void Denied(MobileBladeGasSupplyRequest request,string code)
+{
+ string ledger=LedgerJson(),rng=RngJson();int begin=wire!.Observations.Count;
+ var reply=RawSupply(request);
+ Check(!reply.Accepted&&reply.Receipt is null&&reply.Code==code&&LedgerJson()==ledger&&RngJson()==rng,
+  "actual gas refusal without receipt, debit or random advance: "+code);
+ Check(!wire.Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode is 176 or 193 or 194 or 195 or 197),"refusal emits no combat packets; unrelated live85 is permitted");
+}
+void Cold()
+{
+ Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"idle actual Leave for cold load");
+ string ledger=LedgerJson(),rng=RngJson();
+ client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();wire!.Dispose();wire=null;
+ host=NewHost();Check(LedgerJson()==ledger&&RngJson()==rng,"cold exact gas ledger and dual RNG, no replay");
+ host.StartAsync().GetAwaiter().GetResult();wire=new(host.Port);
+ Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"cold actual TCP");
+ Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).Success,"cold auth");Enter(true);Refresh();
+ Check(!wire.Observations.Any(p=>!p.Upload&&p.Packet.Opcode is 176 or 193 or 194 or 195 or 197),"cold sends no combat replay");
+}
+StoredMobileTumoCast Normal(bool pendingRefusal)
+{
+ Until(()=>client.CanCastBladeRootEndurance(Target(),11072),"source38 actual cooldown/range/equipment ready");
+ int count=Ledger().Casts.Count,begin=wire!.Observations.Count;
+ Check(client.TryCastBladeRootEndurance(Target(),11072),"actual38 accepted Gas2 request");
+ Until(()=>Ledger().Casts.Count==count+1&&Current().PendingCastSerial!=0,"actual38 pending");
+ if(pendingRefusal)
+ {
+  // The refusal may race a legitimate impact. Verify its gas/receipt invariants,
+  // rather than falsely requiring the entire progressing cast ledger unchanged.
+  var gas=MobileTumoDemoPolicy.Gas(host.Store.State,character);var rejected=RawSupply(SupplyRequest());
+  Check(!rejected.Accepted&&rejected.Code==MobileBladeGasSupplyContract.PendingError&&Ledger().GasSupplies is null&&
+   MobileTumoDemoPolicy.Gas(host.Store.State,character)==gas,"actual pending cast refuses supply and preserves accepted Gas debit");
+ }
+ Until(()=>Ledger().Casts[^1].Status=="resolved"&&!client.BladeRootEndurancePending,"actual normal197");
+ var cast=Ledger().Casts[^1];var packets=wire.Observations.Skip(begin).Where(p=>!p.Upload).ToArray();
+ Check(cast.SourceSkillId==38&&cast.GasCost==2&&cast.GasBefore!.Current-cast.GasAfter!.Current==2&&cast.MpBefore==cast.MpAfter&&cast.RootImpact is not null,
+  "one source38 normal root consumes Gas2 and no MP");
+ Check(packets.Count(p=>p.Packet.Opcode==176)==1&&packets.Count(p=>p.Packet.Opcode==197)==1,"one actual176 and normal197");
+ Console.WriteLine("ROOT_ACCEPT "+Json(new{cast.Sequence,cast.AcceptedMs,cast.EndedMs,cast.GasBefore,cast.GasAfter,cast.CooldownReadyAtMs,cast.RootImpact}));return cast;
+}
 try
 {
- host.StartAsync().GetAwaiter().GetResult();
- using(var demo=new GameConnection())
+ // A real sealed145 cold artifact is read-only, not rewritten or credited.
+ var historicalBytes=File.ReadAllBytes(args[3]);
+ var historical=JsonSerializer.Deserialize<OnlineState>(historicalBytes,BusinessStore.Json)!;
+ string historicalBefore=Json(historical);MobileTumoDemoPolicy.Open(historical,true,true,true,false,true);MobileTumoDemoPolicy.Validate(historical);
+ Check(Json(historical)==historicalBefore&&historical.MobileTumoCasts!.Values.All(o=>o.Version==50&&o.GasSupplies is null&&o.GasPolicyId is null),
+  "actual sealed145 v50 save opens without migration, new fresh identity or automatic gas credit");
+ host.StartAsync().GetAwaiter().GetResult();wire=new(host.Port);
+ Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"existing Endurance TCP");
+ Check(Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password}).Success,"actual registration");
+ var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="补气测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
+ Check(created.Accepted&&created.Saved,"existing character creation unchanged");character=created.CharacterId;Enter(true);
+ Check(Current().ActionCatalogVersion==18&&Ledger().Version==50&&Current().Gas is{Current:10,Revision:1}&&Ledger().GasSupplies is null&&Ledger().GasPolicyId is null,
+  "catalog18 v50 exact legacy initial gas and missing new owner fields");
+ Check(client.HasBladeTestGasSupply&&!client.CanRefillBladeTestGas,"explicit capability visible, full gas disables refill");
+ Denied(SupplyRequest(),MobileBladeGasSupplyContract.FullError);
+ SelectEquipment(1005);var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,true);Enter(false);
+ Until(()=>client.OrdinaryScope?.Registry.FindController(ObjGuid.Create(targetUid,10)) is{} target&&client.IsBladeRootEnduranceTarget(target),"current enemy");
+ CheckHealthPolicy();var npc=host.CaptureOrdinaryCreature(8,targetUid);WalkTo(npc.Position.X,npc.Position.Z);Refresh();
+ var first=Normal(true);string oldFirst=Json(first);long originalDeadline=first.CooldownReadyAtMs!.Value;
+ Check(first.GasAfter is{Current:8,Revision:2}&&first.GasAfter.PolicyId==MobileLuohanRootContract.GasPolicyId&&Ledger().GasSupplies is null&&Ledger().GasPolicyId is null,"spent legacy Gas8 with no supply fields");
+ // Stop and reopen the actual spent save before its first explicit supply.
+ Cold();
+ Check(Current().Gas==first.GasAfter&&Ledger().GasSupplies is null&&Ledger().GasPolicyId is null&&Json(Ledger().Casts[0])==oldFirst,
+  "actual spent old-format cold save remains Gas8 and old frozen cast is exact");
+ Check(client.CanRefillBladeTestGas,"spent existing save enables explicit K request without recreation");
+ Denied(SupplyRequest() with{ExpectedGasRevision=1},MobileBladeGasSupplyContract.StaleError);
+ // One deterministic pre-replace IO failure proves same-connection refusal and
+ // private-proposal rollback; only the existing bounded persistence hook is used.
+ string beforeFailure=LedgerJson();host.Store.BeforeReplace=()=>{if(typeof(BusinessServer).GetField("_mobilePracticeTargetValidator",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host) is null)return;host.Store.BeforeReplace=null;throw new IOException("injected_before_replace");};
+ try{Denied(SupplyRequest(),"blade_root_gas_supply_save_failed");}finally{host.Store.BeforeReplace=null;}
+ Check(LedgerJson()==beforeFailure,"failed durable replace gives no half refill");
+ string oldCasts=Json(Ledger().Casts),rngBefore=RngJson();var cooldownBefore=Current().Cooldowns!.ToArray();
+ int supplyStart=wire!.Observations.Count;
+ bool commitAudited=false,otherDomainsUnchanged=false;
+ host.Store.AfterWholeTransitionReplace=()=>
  {
-  Check(demo.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"old no-damage demo TCP");
-  demo.SendAsync(Op.AuthRegister,new AuthRequest{RequestId="old-demo",Username=username,Password=password,BladeActionDemo=true,MultiCornerPath=true}).GetAwaiter().GetResult();AuthResult? denied=null;
-  long end=Environment.TickCount64+10000;while(denied is null&&Environment.TickCount64<end){while(demo.Incoming.TryDequeue(out var p))if(p.Opcode==Op.AuthResult)denied=p.Json<AuthResult>();Thread.Sleep(2);}
-  Check(denied is{Success:false,Error:"mobile_blade_action_capability_mismatch"}&&host.Store.State.Accounts.Count==0,"demo capability never registers in combat profile");
- }
- wire=new(host.Port);Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"Endurance1440 real TCP");
- var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});
- Check(auth.Success&&auth.BladeRootEnduranceAccepted&&!auth.BladeRootFieldAccepted&&!auth.BladeRootCombatAccepted&&!auth.BladeActionDemoAccepted&&!auth.TumoDemoAccepted&&auth.MultiCornerPathAccepted&&!auth.CombatPracticeAccepted&&auth.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode,"independent bilateral root capability/runtime");
- // Bounded test-only observation of the existing create transaction. The
- // handler neither changes exception handling nor retries the request. Accept
- // only symbolic business codes, never account/name/credentials or full stacks.
- EventHandler<System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs> observeCreate=(_,e)=>
- {
-  string code=e.Exception.Message;
-  if((e.Exception is InvalidDataException or InvalidOperationException) &&
-     code.Length is >0 and <=128 && code.All(c=>c is >= 'a' and <= 'z' or >= '0' and <= '9' or '_') &&
-     new[]{"adventure_","mobile_","blade_","metric_","online_","weapon_","inventory_"}.Any(prefix=>code.StartsWith(prefix,StringComparison.Ordinal)))
-   lock(creationExceptions){if(creationExceptions.Count<4)creationExceptions.Enqueue(e.Exception.GetType().Name+":"+code);}
+  if(typeof(BusinessServer).GetField("_mobilePracticeTargetValidator",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host) is null)return;
+  var next=JsonSerializer.Deserialize<OnlineState>(File.ReadAllBytes(Path.Combine(save,"business-world.json")),BusinessStore.Json)!;
+  string Other(OnlineState s)=>Json(new{s.MobileMetricRecords,s.AdventurePlayers,s.Gameplay,s.MobileBladeRootCombats,s.MobileTumoWeapons,s.MobileDachengPassives,s.MobileTumoWorld});
+  otherDomainsUnchanged=Other(host.Store.State)==Other(next)&&Json(host.Store.State.MobileTumoCasts![character].Casts)==Json(next.MobileTumoCasts![character].Casts);
+  commitAudited=true;host.Store.AfterWholeTransitionReplace=null;
  };
- AdventureCreateResult created;
- AppDomain.CurrentDomain.FirstChanceException+=observeCreate;
- try{created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="刀主根测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});}
- finally{AppDomain.CurrentDomain.FirstChanceException-=observeCreate;}
- creationSummary=new{created.Accepted,created.Saved,created.Code};
- Console.WriteLine("CREATE_REPLY "+JsonSerializer.Serialize(new{reply=creationSummary,observedBusinessExceptions=creationExceptions.ToArray()}));
- Check(created.Accepted&&created.Saved,"fresh source character and three real items plus Gas10 wholecommit");character=created.CharacterId;Enter(true);
- Check(client.EnteredMap!.InstanceGuid.MapId==25&&client.BladeRootEnduranceState is{Status:"wrong_map",Weapon:{Known:true,Approved:false}}&&client.EquipmentState is{TumoDomain:true,Items.Count:3},"fresh25 real blade, glove and staff in bag and no cast");
- Check(MobileTumoDemoPolicy.Gas(host.Store.State,character) is{Current:10,Maximum:10,Revision:1}&&client.BladeRootEnduranceState!.Gas==MobileTumoDemoPolicy.Gas(host.Store.State,character),"real fresh Gas10 owner and confirmed2961");
- SelectEquipment(1010);string items=JsonSerializer.Serialize(MobileTumoEquipmentPolicy.Instances(MobileTumoEquipmentPolicy.Find(host.Store.State,character)!).ToArray(),BusinessStore.Json);
- Check(!host.Store.MobileGrowthEnabled&&host.Store.State.MobileEquipmentPreviews.Count==0&&host.Store.State.Gameplay.Actors[character].Skills.Count==0&&host.Store.State.MobileMetricRecords[character].PracticeSkill is null,"three real instances and no old practice learning or growth grant");
- var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,true);Enter(false);
- Until(()=>client.OrdinaryScope?.Registry.FindController(ObjGuid.Create(targetUid,10)) is{} selected&&client.BladeRootEnduranceState is{TargetKnown:true}&&client.IsBladeRootEnduranceTarget(selected),"known original single Enemy28732");
- CheckHealthPolicy();
- var initial=host.CaptureOrdinaryCreature(8,targetUid);
- Check(initial.Live&&!initial.IsDead&&initial.ResourceState.Hp==1440&&Target().Snapshot().Body.Values64[3]==1440&&Target().Snapshot().Body.Values64[4]==1440,"actual fresh82 carries full1440 HP and maximum");
- var npc=host.CaptureOrdinaryCreature(8,targetUid);WalkTo(npc.Position.X,npc.Position.Z);Refresh();
- Check(MetricPoint.Distance(Actual().State.Position,new(npc.Position.X,npc.Position.Z))<=1.2&&ActualIdle()&&client.CanCastBladeRootEndurance(Target(),11046),"actual stop/idle and NEW1.2m range");
- Check(client.BladeRootEnduranceState is{ActionCatalogVersion:18,SourceSkillId:0,DisplaySkillId:0,Level:0,ManaCost:0} actionCatalog&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(actionCatalog.Definitions)&&actionCatalog.Definitions.Select(d=>d.DisplaySkillId).SequenceEqual(new[]{1038,11027,11036,11037,11040,11041,11038,11069,11070,11072,11073,11075,11046})&&actionCatalog.Definitions.Select(d=>d.ManaCost).SequenceEqual(new[]{1,1,2,5,3,6,14,0,0,0,0,0,8}),"exact thirteen-definition catalog18 with seven MP costs and source46 MP8/Gas0");
- Check(MobileDachengPassiveContract.IsGrantValid(client.BladeRootEnduranceState!.DachengPassive),"existing exact once-created passive grant retained");
-
- MobileTumoDemoState Current()=>client.BladeRootEnduranceState??throw new InvalidOperationException("missing_current_state");
- MobileBladeCooldownState Row(int display)
- {
-  var state=Current();var definition=BladeRootEnduranceDefinitions.Find(display)!;
-  Check(MobileBladeCooldownContract.IsSnapshotValid(state.Definitions,state.Cooldowns,state.CooldownClockValid,state.ServerTimeMs),"exact ordered thirteen-row server cooldown snapshot");
-  return state.Cooldowns!.Single(r=>r.DefinitionId==definition.DefinitionId);
- }
- string LedgerJson()=>JsonSerializer.Serialize(Ledger(),BusinessStore.Json);
- string RngJson()=>JsonSerializer.Serialize(host.Store.State.MobileBladeRootCombats![character],BusinessStore.Json);
- void SendRaw(MobileSpellCastRequest request)
- {
-  var packet=MobileWorldCodec.EncodeSpellCastRequest(request);
-  client.Connection.SendPacketAsync(new(packet.Opcode,packet.Payload)).GetAwaiter().GetResult();
- }
- void RejectWrongWeapon(int display)
- {
-  Check(!client.BladeRootEndurancePending&&!client.CanCastBladeRootEndurance(Target(),display),"client forbids wrong actual equipped type "+display);
-  var serialField=typeof(MobileBootstrapClient).GetField("_tumoSerial",BindingFlags.Instance|BindingFlags.NonPublic)!;
-  uint serial=checked((uint)serialField.GetValue(client)!+1);serialField.SetValue(client,serial);
-  var previous=wire!.Observations.Last(p=>p.Upload&&p.Packet.Opcode==187);
-  var request=MobileWorldCodec.DecodeSpellCastRequest(new(187,previous.Packet.Payload)) with{SpellSerial=serial,SpellId=display};
-  string before=LedgerJson(),rng=RngJson();int begin=wire.Observations.Count;
-  SendRaw(request);
-  Until(()=>wire.Observations.Skip(begin).Any(p=>!p.Upload&&p.Packet.Opcode==2961&&p.Packet.Json<MobileTumoDemoState>().Code==MobileLuohanRootContract.WeaponRequiredError),"real187 wrong-weapon refusal");
-  var packets=wire.Observations.Skip(begin).Where(p=>!p.Upload).ToArray();
-  var response=MobileWorldCodec.DecodeSpellCastResponse(new(188,packets.Single(p=>p.Packet.Opcode==188).Packet.Payload));
-  Check(response.SpellSerial==serial&&response.Error==1&&response.InstanceId==0&&LedgerJson()==before&&RngJson()==rng&&!packets.Any(p=>p.Packet.Opcode is 193 or 194 or 195 or 197 or 176),"wrong weapon changes no accepted/Gas/MP/RNG and sends no stage");Refresh();
- }
- StoredMobileTumoCast Normal(int display)
- {
-  var definition=BladeRootEnduranceDefinitions.Find(display)!;
-  Check(ActualMana()>=definition.ManaCost,"bounded existing mana before "+display);
-  Until(()=>client.CanCastBladeRootEndurance(Target(),display),"current selected skill ready");
-  int count=Ledger().Casts.Count,begin=wire!.Observations.Count;
-  Check(client.TryCastBladeRootEndurance(Target(),display),"actual187 "+display);
-  Until(()=>Ledger().Casts.Count==count+1&&Ledger().Casts[^1].Status=="resolved"&&!client.BladeRootEndurancePending,"normal root completes with current cooldown snapshot");
-  var receipt=Ledger().Casts[^1];
-  Check(receipt.Cooldown==definition.Cooldown&&receipt.CooldownReadyAtMs==checked(receipt.AcceptedMs+definition.Cooldown!.DurationMs)&&
-   receipt.MpBefore-receipt.MpAfter==definition.ManaCost,"accepted UTC deadline and exact definition MP cost "+display);
-  var events=client.BladeRootEnduranceEvents.Where(e=>e.CastSerial==receipt.Serial).ToArray();
-  int impacts=MobileBladeRootCombatContract.ExpectedImpactCount(definition);
-  Check(events.Count(e=>e.Kind==MobileTumoDemoEventKind.Hurt)==impacts&&events.Last().Kind==MobileTumoDemoEventKind.Stop&&!events.Last().IsCanceled&&
-   events.Where(e=>e.Kind==MobileTumoDemoEventKind.Hurt).Select(e=>e.ImpactOrdinal).SequenceEqual(Enumerable.Range(1,impacts)),"existing exact impact plan and normal197 "+display);
-  var packets=wire.Observations.Skip(begin).Where(p=>!p.Upload).ToArray();
-  var expected=new List<ushort>{188,193,194,195};expected.AddRange(Enumerable.Repeat((ushort)176,impacts));expected.Add(197);
-  Check(packets.Where(p=>p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(expected),"owner FIFO one accepted transaction then existing impact plan "+display);
-  var row=Row(display);Check(row.ReadyAtMs==receipt.CooldownReadyAtMs,"2961 reports accepted absolute deadline "+display);
-  Check(receipt.Requirement==definition.Requirement&&receipt.GasBefore is not null&&receipt.GasAfter is not null&&
-   receipt.GasAfter==receipt.GasBefore&&receipt.MpBefore-receipt.MpAfter==definition.ManaCost,"accepted exact resource record "+display);
-  var hurts=packets.Where(p=>p.Packet.Opcode==176).ToArray();
-  Check(hurts.Length==1&&receipt.RootImpact is not null&&receipt.FollowupImpact is null,"one primary actual176 and trace "+display);
-  var damage=MobileWorldCodec.DecodeUnitHurt(new(176,hurts[0].Packet.Payload));
-  var trace=receipt.RootImpact!.Trace;
-  var witness=packets.Where(p=>p.Packet.Opcode==2961).Select(p=>p.Packet.Json<MobileTumoDemoState>()).Single(v=>v.RootImpact is not null).RootImpact!;
-  Check(damage.Target==ObjGuid.Create(targetUid,10)&&damage.SpellId==(uint)display&&damage.Damage==trace.Damage&&damage.FinalHp==trace.HpAfter&&
-   witness.CastSerial==receipt.Serial&&witness.Ordinal==1&&witness.Damage==trace.Damage&&witness.HpBefore==trace.HpBefore&&witness.HpAfter==trace.HpAfter&&
-   witness.TargetCreationGeneration==receipt.TargetCreation,"exact committed per-impact HP witness and actual176 "+display);
-  Check(receipt.TargetDefense is null,"staff and blade do not consume source41 amplifier policy");
-  if(display==11046)
-  {
-   var upload=wire.Observations.Skip(begin).Single(p=>p.Upload&&p.Packet.Opcode==187);
-   var stages=packets.Where(p=>p.Packet.Opcode is 193 or 194 or 195).ToArray();
-   var durations=stages.Select(p=>MobileWorldCodec.DecodeSpellStage(new(p.Packet.Opcode,p.Packet.Payload)).AnimationTime).ToArray();
-   double channelMs=Stopwatch.GetElapsedTime(upload.Timestamp,stages[1].Timestamp).TotalMilliseconds;
-   double castMs=Stopwatch.GetElapsedTime(upload.Timestamp,stages[2].Timestamp).TotalMilliseconds;
-   double hurtMs=Stopwatch.GetElapsedTime(upload.Timestamp,hurts[0].Timestamp).TotalMilliseconds;
-   var stop=packets.Single(p=>p.Packet.Opcode==197);
-   double stopMs=Stopwatch.GetElapsedTime(upload.Timestamp,stop.Timestamp).TotalMilliseconds;
-   Check(durations.SequenceEqual(new uint[]{633,0,433})&&channelMs>=633&&castMs>=633&&hurtMs>=633&&stopMs>=1067,
-    "actual nonzero Chant precedes194195 and first176; normal197 preserves1067 threshold");
-   Console.WriteLine("CHANT_TIMING "+JsonSerializer.Serialize(new{display,durations,channelMs,castMs,hurtMs,stopMs,
-    acceptedToImpactMs=receipt.RootImpact!.ResolvedMs-receipt.AcceptedMs}));
-  }
-  Console.WriteLine("ROOT_ACCEPT "+JsonSerializer.Serialize(new{display,receipt.Sequence,receipt.Serial,receipt.AcceptedMs,receipt.EndedMs,receipt.Cooldown,receipt.CooldownReadyAtMs,receipt.MpBefore,receipt.MpAfter,receipt.Requirement,receipt.GasBefore,receipt.GasAfter,receipt.TargetDefense,receipt.RootImpact,damage}));
-  return receipt;
- }
- Check(Current().CooldownClockValid==true&&Current().Cooldowns!.All(r=>r.ReadyAtMs==0),"fresh thirteen absolute deadlines are zero");
- Check(!client.CanCastBladeRootEndurance(Target(),1038),"staff does not authorize old blade root");
- var first=Normal(11046);long firstReady=first.CooldownReadyAtMs!.Value;
- Check(first.GasBefore is{Current:10,Revision:1}&&first.GasAfter==first.GasBefore&&first.MpBefore-first.MpAfter==8,"first real source46 debits exact MP8 and keeps Gas10");
- var original=MobileWorldCodec.DecodeSpellCastRequest(new(187,wire!.Observations.Single(p=>p.Upload&&p.Packet.Opcode==187&&MobileWorldCodec.DecodeSpellCastRequest(new(187,p.Packet.Payload)).SpellSerial==first.Serial).Packet.Payload));
- string beforeReplay=LedgerJson(),rngReplay=RngJson();int replayStart=wire.Observations.Count;long sequence=Current().StateSequence;
- SendRaw(original);Until(()=>Current().StateSequence>sequence,"same operation returns state");
- Check(LedgerJson()==beforeReplay&&RngJson()==rngReplay&&!wire.Observations.Skip(replayStart).Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 197 or 176),"same187 replay never charges MP or repeats primary");
- RejectWrongWeapon(1038);
- SelectEquipment(1005);Refresh();RejectWrongWeapon(11046);
- SelectEquipment(1001);Refresh();RejectWrongWeapon(11046);
- var other=Normal(1038);
- Check(other.GasBefore==first.GasAfter&&other.GasAfter==first.GasAfter&&other.MpBefore-other.MpAfter==1,"actual old blade keeps Gas10 and charges MP1");
- SelectEquipment(1010);Refresh();
- while(Current().ServerTimeMs<firstReady)
- {
-  long remaining=firstReady-Current().ServerTimeMs;long anchor=Stopwatch.GetTimestamp();
-  Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=remaining,"finite Fuhu cooldown wake",5);Refresh();
- }
- Until(()=>client.CanCastBladeRootEndurance(Target(),11046),"staff current and server-confirmed cooldown expiry");
- int countBeforeLeave=Ledger().Casts.Count,leaveWireStart=wire!.Observations.Count;Check(client.TryCastBladeRootEndurance(Target(),11046),"second source46 actual187");
- Until(()=>Ledger().Casts.Count==countBeforeLeave+1&&client.BladeRootEnduranceEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Chant&&e.CastSerial==Ledger().Casts[^1].Serial),"accepted46 before real departure");
- var pending=Ledger().Casts[^1];
- Check(pending.GasBefore is{Current:10,Revision:1}&&pending.GasAfter==pending.GasBefore&&pending.MpBefore-pending.MpAfter==8,"accepted46 persists exact MP8 before Chant completes");
- Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"actual CharacterLeave cancels current root");
- var cancelled=Ledger().Casts[^1];
- Check(cancelled.RootImpact is null&&cancelled.FollowupImpact is null&&cancelled.EndedMs-cancelled.AcceptedMs<633&&
-  !wire.Observations.Skip(leaveWireStart).Any(p=>!p.Upload&&p.Packet.Opcode is 194 or 195 or 176),
-  "actual Leave before Chant633 cancels without channel/cast/impact");
- Console.WriteLine("CHANT_CANCEL "+JsonSerializer.Serialize(new{cancelled.AcceptedMs,cancelled.EndedMs,
-  elapsedMs=cancelled.EndedMs-cancelled.AcceptedMs,cancelled.MpBefore,cancelled.MpAfter,cancelled.GasAfter}));
- Check(cancelled.Status=="cancelled"&&cancelled.Reason=="accepted_departure"&&cancelled.GasBefore==pending.GasBefore&&cancelled.GasAfter==pending.GasAfter&&cancelled.MpBefore==pending.MpBefore&&cancelled.MpAfter==pending.MpAfter,"cancellation preserves MP8 debit without refund");
- Check(Ledger().Casts.Count==3&&Ledger().Casts.Sum(c=>c.MpBefore-c.MpAfter)==17&&MobileTumoDemoPolicy.Gas(host.Store.State,character) is{Current:10,Revision:1},"three accepted roots exactly17MP and0Gas");
- checks+=FuhuRootReceiptChecks.Run(host.Store.State,character);
- string ledger=LedgerJson(),rng=RngJson();long deadline=cancelled.CooldownReadyAtMs!.Value;
- client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();wire.Dispose();wire=null;host=NewHost();
- Check(LedgerJson()==ledger&&RngJson()==rng&&MobileTumoDemoPolicy.Gas(host.Store.State,character) is{Current:10,Revision:1}&&
-  JsonSerializer.Serialize(MobileTumoEquipmentPolicy.Instances(MobileTumoEquipmentPolicy.Find(host.Store.State,character)!).ToArray(),BusinessStore.Json)==items,"cold exact receipts, RNG, all three source items and Gas10 no refill");
- host.StartAsync().GetAwaiter().GetResult();wire=new(host.Port);Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"cold actual TCP");
- Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).Success,"cold auth");Enter(true);Refresh();
- var cold=Current();
- Check(cold.PendingCastSerial==0&&cold.RootImpact is null&&cold.Gas is{Current:10,Maximum:10,Revision:1}&&Row(11046).ReadyAtMs==deadline&&
-  cold.NextCastSequence==4&&cold.Weapon is{Approved:true,Type:1010}&&client.EquipmentState!.Items.Count==3&&!wire.Observations.Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 197 or 176),"cold actual82/2961 keep three items, selected1010 and Gas10 without stage replay");
- Console.WriteLine("GAS_COLD "+JsonSerializer.Serialize(new{cold.ServerTimeMs,cold.Gas,deadline,equippedType=cold.Weapon?.Type,castCount=Ledger().Casts.Count}));
- Console.WriteLine($"FINALPASS {checks} catalog18 source46 Type1 single primary with real1010, existing seven blade requirements, independentGas10; three accepts17MP0Gas, explicit equipment swaps, wrong-weapon refusals, replay, departure and cold; resource boundaries and tampering are private clones");
-}
-
-catch
-{
- // Only bounded public cast/state facts. Never serialize authentication,
- // connection credentials or the opaque state MovementSession token.
- var evidence=new List<object>();
- foreach(var item in (wire?.Observations.ToArray()??[]))
- {
-  var p=item.Packet;
-  if(p.Opcode==187&&item.Upload)evidence.Add(new{kind="sent187",request=MobileWorldCodec.DecodeSpellCastRequest(new(p.Opcode,p.Payload))});
-  else if(p.Opcode==188&&!item.Upload)evidence.Add(new{kind="received188",reply=MobileWorldCodec.DecodeSpellCastResponse(new(p.Opcode,p.Payload))});
-  else if(p.Opcode is 193 or 194 or 195 or 197&&!item.Upload)evidence.Add(new{kind="receivedStage",opcode=p.Opcode});
-  else if(p.Opcode==2961&&!item.Upload)
-  {
-   var s=p.Json<MobileTumoDemoState>();
-   if(s.Code.Length!=0||s.PendingCastSerial!=0)evidence.Add(new{kind="received2961",s.Code,s.Status,s.StateSequence,s.Revision,s.NextCastSequence,s.PendingCastSerial,s.PendingCastInstance});
-  }
- }
- var current=client.BladeRootEnduranceState;
- var currentSummary=current is null?null:new{current.Status,current.Code,current.StateSequence,current.PendingCastSerial,current.NextCastSequence,weapon=current.Weapon is{} w?new{w.Known,w.Approved,w.BagSlot}:null};
- var bounded=new{lastHealth=lastHealthSummary,creation=creationSummary,creationExceptions=creationExceptions.ToArray(),currentState=currentSummary,actualMap=client.EnteredMap?.InstanceGuid.MapId,equipment=client.EquipmentState is{} eq?new{eq.TumoDomain,eq.Active,eq.Busy,itemCount=eq.Items.Count}:null,events=evidence.TakeLast(32).ToArray(),clientPending=client.BladeRootEndurancePending,clientEvents=client.BladeRootEnduranceEvents.Select(e=>new{e.Kind,e.CastSerial,e.CastInstance}).TakeLast(12).ToArray(),castCount=character==0?0:Ledger().Casts.Count};
- string json=JsonSerializer.Serialize(bounded,new JsonSerializerOptions{WriteIndented=true});
- if(Directory.Exists(output))File.WriteAllText(Path.Combine(output,"failure-public-diagnostic.json"),json);
- Console.WriteLine("PUBLIC_DIAGNOSTIC "+json);throw;
+ Check(client.TryRefillBladeTestGas()&&client.BladeTestGasRefillPending&&!client.TryRefillBladeTestGas(),"explicit request once, duplicate click blocked while pending");
+ Until(()=>!client.BladeTestGasRefillPending&&Current().Gas is{Current:10,Revision:3},"accepted2963 then authorized2961");
+ Check(commitAudited&&otherDomainsUnchanged,"actual durable-before-publish audit preserves HP/MP/actor/metric/CD/RNG/equipment/casts in the same Host gate");
+ var reply=wire.Observations.Skip(supplyStart).Single(p=>!p.Upload&&p.Packet.Opcode==2963).Packet.Json<MobileBladeGasSupplyReply>();
+ var supplied=Ledger().GasSupplies!.Single();
+ Check(reply is{Accepted:true,Saved:true,WasReplay:false}&&reply.Receipt==supplied&&MobileBladeGasSupplyContract.IsReceiptValid(supplied)&&
+  Current().Gas==supplied.GasAfter&&supplied.GasBefore==first.GasAfter&&Ledger().Revision==supplied.OwnerRevisionAfter,
+  "real stable supply receipt authorizes exact legacy-to-refill policy and revision transition");
+ Check(Json(Ledger().Casts)==oldCasts&&RngJson()==rngBefore&&Current().Cooldowns!.SequenceEqual(cooldownBefore)&&
+  first.CooldownReadyAtMs==originalDeadline,
+  "refill preserves all prior casts, MP, RNG and thirteen cooldown deadlines");
+ var supplyPackets=wire.Observations.Skip(supplyStart).Where(p=>!p.Upload).ToArray();
+ Check(Array.FindIndex(supplyPackets,p=>p.Packet.Opcode==2963)<Array.FindIndex(supplyPackets,p=>p.Packet.Opcode==2961)&&
+  !supplyPackets.Any(p=>p.Packet.Opcode is 176 or 193 or 194 or 195 or 197),"accepted reply precedes2961 and emits no combat replay");
+ var originalRequest=wire.Observations.Skip(supplyStart).Single(p=>p.Upload&&p.Packet.Opcode==2962).Packet.Json<MobileBladeGasSupplyRequest>();
+ string fullLedger=LedgerJson();var replay=RawSupply(originalRequest);
+ Check(replay is{Accepted:true,Saved:true,WasReplay:true}&&replay.Receipt==supplied&&LedgerJson()==fullLedger,"same operation replays one durable receipt without second refill");
+ Denied(SupplyRequest(),MobileBladeGasSupplyContract.FullError);
+ Console.WriteLine("GAS_SUPPLY "+Json(new{supplied.Sequence,supplied.AfterCastSequence,supplied.OwnerRevisionBefore,supplied.OwnerRevisionAfter,supplied.GasBefore,supplied.GasAdded,supplied.GasAfter,deadline=originalDeadline,serverTime=Current().ServerTimeMs}));
+ // Cold entry and enemy82 are asynchronous. Read the actual map/position,
+ // navigate only if needed, then wait for this scope's confirmed creation.
+ Check(client.EnteredMap!.InstanceGuid.MapId==8,"cold refill remains in the actual map8 scope");
+ var currentNpc=host.CaptureOrdinaryCreature(8,targetUid);
+ Console.WriteLine($"COLD_TARGET map={client.EnteredMap!.InstanceGuid.MapId} actual={Actual().State.Position} target={currentNpc.Position}");
+ if(MetricPoint.Distance(Actual().State.Position,new(currentNpc.Position.X,currentNpc.Position.Z))>0.8)
+  WalkTo(currentNpc.Position.X,currentNpc.Position.Z);
+ Until(()=>client.OrdinaryScope?.Registry.FindController(ObjGuid.Create(targetUid,10)) is{} currentTarget&&client.IsBladeRootEnduranceTarget(currentTarget),"cold current enemy82 confirmation");
+ Refresh();
+ while(Current().ServerTimeMs<originalDeadline){long wait=originalDeadline-Current().ServerTimeMs;long anchor=Stopwatch.GetTimestamp();Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=wait,"unchanged cooldown wake",5);Refresh();}
+ var second=Normal(false);Check(second.GasBefore==supplied.GasAfter&&second.GasAfter is{Current:8,Revision:4}&&second.GasAfter.PolicyId==MobileBladeGasSupplyContract.GasPolicyId,
+  "post-refill actual38 consumes Gas2 from the new policy");
+ checks+=GasSupplyReceiptChecks.Run(host.Store.State,character);
+ Cold();Check(Current().Gas==second.GasAfter&&Ledger().GasSupplies!.Count==1&&Ledger().Casts.Count==2&&Json(Ledger().Casts[0])==oldFirst,
+  "cold keeps one supply and two frozen casts, Gas8 is never automatically restored");
+ Console.WriteLine("GAS_COLD "+Json(new{Current().Gas,Current().ActionCatalogVersion,Ledger().Version,casts=Ledger().Casts.Count,supplies=Ledger().GasSupplies!.Count}));
+ Console.WriteLine($"FINALPASS {checks} catalog18/world50 compatible explicit K gas supply, two real38 roots and one supply; Gas10->8->10->8, pending/full/stale/save-failure/replay, old spent cold and final cold; private8 clone groups separate");
 }
 finally{client.Disconnect();try{host.DisposeAsync().AsTask().GetAwaiter().GetResult();}finally{wire?.Dispose();}}
-

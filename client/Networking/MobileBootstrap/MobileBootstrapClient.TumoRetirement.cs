@@ -8,6 +8,7 @@ public sealed partial class MobileBootstrapClient
     private sealed record TumoRetiredPrefix(long Connection, long Epoch, ObjGuid Hero, int Map,
         string? Request, int Generation, string Session, uint Serial, ulong Instance, ObjGuid Target, MobileBladeActionDefinition? Definition)
     {
+        public BladeGasSupplyPending? GasSupply { get; init; }
         public bool RootCombat { get; init; }
         public bool RootField { get; init; }
         public bool RootEndurance { get; init; }
@@ -29,12 +30,15 @@ public sealed partial class MobileBootstrapClient
         return new(ConnectionGeneration, ScopeEpoch, hero.Guid, (int)EnteredMap!.InstanceGuid.MapId, _tumoStateRequest,
             _tumoState?.Generation ?? 0, _tumoState?.MovementSession ?? "", _tumoRoot?.Serial ?? 0,
             _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition)
-        { RootCombat = BladeRootMode, RootField = EnableBladeRootField, RootEndurance = EnableBladeRootEndurance, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
+        { GasSupply = _bladeGasSupply, RootCombat = BladeRootMode, RootField = EnableBladeRootField, RootEndurance = EnableBladeRootEndurance, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
             Witness = _bladeRootWitness, ImpactsConsumed = _bladeRootImpactsConsumed, FirstImpactLethalSkip = _bladeRootFirstImpactLethalSkip, ImpactInvalidated = _bladeRootImpactInvalidated };
     }
     private bool TryDrainRetiredTumoPacket(Jianxia2.Shared.Packet packet)
     {
         if (!TumoRetiredPrefixCurrent || _tumoRetiredPrefix is not { } held) return false;
+        if (packet.Opcode == MobileBladeGasSupplyContract.Reply)
+            return held.RootCombat && held.GasSupply is { } supply &&
+                BladeGasSupplyReplyMatches(ReadControl<MobileBladeGasSupplyReply>(packet), supply);
         if (packet.Opcode == MobileTumoDemoOp.State)
         {
             var state = ReadControl<MobileTumoDemoState>(packet);
