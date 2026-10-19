@@ -30,8 +30,10 @@ internal static class BladeRootCombatDefinitions
     internal static readonly MobileBladeActionDefinition Zhanmo=WithDachengPassive(Catalog9Zhanmo);
     internal static readonly MobileBladeActionDefinition Ranmu=WithDachengPassive(Catalog9Ranmu);
     internal static readonly MobileBladeActionDefinition Fengmo=WithDachengPassive(Catalog9Fengmo);
-    internal static readonly MobileBladeActionDefinition Wuchang=WithDachengPassive(Catalog9Wuchang);
+    private static readonly MobileBladeActionDefinition Catalog10Wuchang=WithDachengPassive(Catalog9Wuchang);
+    internal static readonly MobileBladeActionDefinition Wuchang=WithWuchangFollowup(Catalog10Wuchang);
     internal static readonly MobileBladeActionDefinition Damo=WithDachengPassive(Catalog9Damo);
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog10All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Catalog10Wuchang,Damo});
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
@@ -107,6 +109,14 @@ internal static class BladeRootCombatDefinitions
         string recipe=FormattableString.Invariant($"blade-root-damo-next-config-v1|base-definition={original.ConfigurationDigest}|source={followup.SourceSkillId}|level={followup.Level}|delay-accepted-core={followup.DelayAcceptedCoreFrames}|policy={followup.PolicyId}|lua=15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6|rules={DamoNextCombatArithmetic.CanonicalRules}|one-parent-MP14|same-creation|first-lethal-skip|no-vertigo-child173-child174-missile59");
         return original with{Followup=followup,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
     }
+    internal static MobileBladeActionDefinition WithWuchangFollowup(MobileBladeActionDefinition original)
+    {
+        // Wait11 is on parent GS28; its original unit/start event is unproved.
+        // This NEW same-creation once-only plan uses actual accepted Core frames.
+        var followup=MobileBladeRootCombatContract.WuchangFollowup;
+        string recipe=FormattableString.Invariant($"blade-root-wuchang-next-config-v1|base-definition={original.ConfigurationDigest}|source={followup.SourceSkillId}|level={followup.Level}|delay-accepted-core={followup.DelayAcceptedCoreFrames}|policy={followup.PolicyId}|lua=749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5|rules={WuchangNextCombatArithmetic.CanonicalRules}|one-parent-MP6|same-creation|first-lethal-skip|no-knockback-child168-missile58");
+        return original with{Followup=followup,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+    }
     internal static MobileBladeActionDefinition WithDachengPassive(MobileBladeActionDefinition original)
     {
         string recipe=FormattableString.Invariant($"blade-root-dacheng-config-v1|base-definition={original.ConfigurationDigest}|policy={MobileDachengPassiveContract.PolicyId}|lua={MobileDachengPassiveContract.SourceSha256}|rules={MobileDachengPassiveContract.CanonicalRules}");
@@ -142,7 +152,8 @@ internal static class BladeRootCombatDefinitions
         _=WuchangRootFactor.Parse(wuchang);
         if(wuchang.SkillId!=Wuchang.SourceSkillId||wuchang.Level!=Wuchang.Level||wuchang.ManaPointCost!=Wuchang.ManaCost)
             throw new InvalidDataException("blade_root_wuchang_source_configuration_domain");
-        // Independent source proof only: this grants no child executor.
+        //1910 damage is admitted only by the closed NEW followup contract.
+        // Its original knockback and other child/missile effects stay unexecuted.
         WuchangRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadWuchang(1910,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","1910.lua"))));

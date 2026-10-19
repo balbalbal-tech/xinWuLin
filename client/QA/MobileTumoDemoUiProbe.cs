@@ -144,7 +144,7 @@ public partial class MobileTumoDemoUiProbe : Node
                 // Original mobile stages0/600/433; final1034ms server stop is explicitly NEW.
                 new() { SourceSkillId=25,DisplaySkillId=11040,DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,ConfigurationDigest=new('4',64),Level=1,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034 },
                 // Original mobile0/600/266; normal1000ms is explicitly NEW.
-                new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000 },
+                new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000,Followup=MobileBladeRootCombatContract.WuchangFollowup },
                 // Original four source stages0/466/400/433 remain separate; server normal1301ms is NEW.
                 new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup }
             ];
@@ -248,7 +248,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog10_requires_new_fresh_save",null,null,true).Contains("目录10独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog11_requires_new_fresh_save",null,null,true).Contains("目录11独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
@@ -357,7 +357,16 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!(wuchang with {SourceKnown=false}).Ready && (wuchang with {SourceKnown=false}).Selected is null, "unconfirmed_sixth_definition_is_unknown");
             Check((known with {SelectedDisplaySkillId=11041}).Selected is null && !(known with {SelectedDisplaySkillId=11041}).Ready, "old_demo_cannot_admit_wuchang_by_icon");
             Check((field with {SelectedDisplaySkillId=11041}).ManaCost==6 && (endurance with {SelectedDisplaySkillId=11041}).ManaCost==6, "field_endurance_read_sixth_cost_not_local_constant");
-            Check(wuchang.Details.Contains("NEW单主根试验战斗") && wuchang.SupportText.Contains("施放、命中特效未齐") && wuchang.SupportText.Contains("击退与后续招式未接") && !known.Details.Contains("无常"), "wuchang_source_differences_and_missing_effects_are_explicit");
+            Check(wuchang.Details.Contains("NEW单主根试验战斗") && wuchang.SupportText.Contains("施放、命中特效未齐") && wuchang.SupportText.Contains("击退与其他后续招式未接") && !known.Details.Contains("无常"), "wuchang_source_differences_and_missing_effects_are_explicit");
+            Check(wuchang.WuchangFollowupKnown && wuchang.FollowupText.Contains("无常追加一次追击，耗蓝一次6") && wuchang.FollowupText.Contains("首击致死跳过") && !wuchang.Details.Contains("不执行子技能链"), "confirmed_next1910_is_one_continuation_with_single_parent_mp6");
+            Check(!(wuchang with {SourceKnown=false}).WuchangFollowupKnown && (wuchang with {SourceKnown=false}).FollowupText.Length==0, "unknown_scope_withdraws_next1910_hint");
+            var missingWuchangNext=combatDefinitions.Select(d=>d.SourceSkillId==28?d with {Followup=null}:d).ToArray();
+            Check(!MobileBladeRootCombatContract.IsCatalogShapeValid(missingWuchangNext) && !(wuchang with {Definitions=missingWuchangNext}).WuchangFollowupKnown && (wuchang with {Definitions=missingWuchangNext}).FollowupText.Contains("尚待服务器确认"), "same_wuchang_icon_without_followup_is_not_confirmation");
+            var wrongWuchangNext=combatDefinitions.Select(d=>d.SourceSkillId==28?d with {Followup=MobileBladeRootCombatContract.WuchangFollowup with {DelayAcceptedCoreFrames=10}}:d).ToArray();
+            Check(!MobileBladeRootCombatContract.IsCatalogShapeValid(wrongWuchangNext) && !(wuchang with {Definitions=wrongWuchangNext}).WuchangFollowupKnown, "next1910_requires_exact_eleven_frame_confirmed_plan");
+            var otherWuchangNext=combatDefinitions.Select(d=>d.SourceSkillId==28?d with {Followup=MobileBladeRootCombatContract.DamoFollowup}:d).ToArray();
+            Check(!(wuchang with {Definitions=otherWuchangNext}).WuchangFollowupKnown && !wuchang.DamoFollowupKnown, "wuchang_never_borrows_damo_next172_confirmation");
+            Check(!(known with {SelectedDisplaySkillId=11041}).WuchangFollowupKnown && (known with {SelectedDisplaySkillId=11041}).FollowupText.Length==0, "demo22_has_no_next1910_authority_or_hint");
             owner=new object();current=wuchang with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "wuchang_uses_same_original_K");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
@@ -366,10 +375,11 @@ public partial class MobileTumoDemoUiProbe : Node
             var sixthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),wuchangButton);
             await Click(wuchangButton,sixthPoint);
             Check(_selected==11041 && current.SelectedDisplaySkillId==11041 && _requests==beforeRequests, "sixth_real_scroll_and_clipped_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力6") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("击退与后续招式未接")), "original_wuchang_detail_reads_cost_and_source_boundary");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力6") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("击退与其他后续招式未接")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("无常追加一次追击，耗蓝一次6")), "original_wuchang_detail_reads_cost_and_source_boundary");
             ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region:var wuchangRect,Atlas:{} wuchangAtlas} && wuchangRect==new Rect2(460,1426,48,48) && wuchangAtlas.GetWidth()==2048, "original_wuchang30047_atlas_rect");
+            Check(slot.TooltipText.Contains("无常追加一次追击，耗蓝一次6") && slot.TooltipText.Contains("首击致死跳过") && slot.TooltipText.Contains("消耗内力6"), "real_wuchang_shortcut_shows_confirmed_next1910_and_mp6_once");
             Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11041, "sixth_shortcut_explicit_id_once");
             current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,SelectedDisplaySkillId=11041};ui.ObserveMobileTumoDemo(owner,current);
             Check(current.Reason.Contains("封魔") && current.SelectedDisplaySkillId==11041 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "old_pending_fengmo_not_rebound_to_selected_wuchang");
@@ -392,7 +402,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check((field with {SelectedDisplaySkillId=11038}).ManaCost==14 && (endurance with {SelectedDisplaySkillId=11038}).ManaCost==14, "field_endurance_read_seventh_cost_not_mobile_static_zero");
             Check(damo.Details.Contains("NEW单主根试验战斗") && damo.SupportText.Contains("施放特效未齐，原命中特效为空") && damo.FollowupText.Contains("眩晕和其他后续招式未接") && !known.Details.Contains("达摩"), "damo_confirmed_followup_keeps_remaining_scope_limits");
             Check(damo.DamoFollowupKnown && damo.FollowupText.Contains("达摩追加一次追击") && damo.FollowupText.Contains("首击致死则跳过") && damo.ManaCost==14, "confirmed_next172_is_one_continuation_and_no_extra_mana");
-            Check(combatDefinitions.Length==7 && combatDefinitions.Count(d=>d.Followup is not null)==1 && !combatDefinitions.Any(d=>d.SourceSkillId==172), "next172_is_not_an_eighth_selectable_skill");
+            Check(combatDefinitions.Length==7 && combatDefinitions.Count(d=>d.Followup is not null)==2 && !combatDefinitions.Any(d=>d.SourceSkillId is 172 or 1910), "next172_is_not_an_eighth_selectable_skill");
             Check(!(damo with {SourceKnown=false}).DamoFollowupKnown && (damo with {SourceKnown=false}).FollowupText.Length==0, "old_scope_cannot_keep_followup_claim");
             var missingFollowup=combatDefinitions.Select(d=>d.SourceSkillId==31?d with {Followup=null}:d).ToArray();
             var unconfirmedFollowup=damo with {Definitions=missingFollowup};

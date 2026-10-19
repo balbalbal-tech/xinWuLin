@@ -1,0 +1,15 @@
+# Wuchang28 to1910 bounded damage continuation
+
+Validated first chain, based on sealed136 / official042e52538edd20e60480bd3b7acc8e45201db55a. Existing23/24/25 opt-in roots move to catalog11 and fresh worlds27/28/29; exact old3–26 worlds receive the named new-fresh error. Same runtime/capability names, seven parent entries and no new menu/profile. Demo22 remains the original two no-damage actions.
+
+The existing one executor now admits exactly two continuation plans: Damo31→172/18 accepted Core frames unchanged, and Wuchang28→1910/11. A private closed shape row freezes each plan. Wuchang's original MP6 is paid once;1910 is never an independently castable entry. The new digest wraps the old health/passive-bound Wuchang record. Other six current records and their recipe bodies remain unchanged; Catalog10All freezes the previous complete seven records for exact old-save recognition.
+
+NEW scheduling begins at the first committed impact, not request arrival:11 actual accepted Core frames must pass. Each ordinal has its own current same-creation health lease, Store/RNG commit,2961 witness and original176. Normal197 requires both consumed impacts or the explicit first-impact-lethal skip. No equality is assumed between first final HP and second starting HP; source regeneration may intervene. Departure, invalid-input refusal, cold open and cancelled due never replay damage or refund mana. Existing136 RefuseMetricInput correction is inherited unchanged.
+
+## Actual first validation
+
+The existing shape project compiled0 warnings/errors in2.25s and passed205 checks. The necessary Host/test build completed0 warnings/errors in27.12s. A single fresh TCP chain passed69 checks, including8 private clone groups. One normal root sufficed: source28 hit39 at accepted Core652; due663, exact source1910 hit52 at Core663. Each committed witness preceded its176, ordinals1/2 shared the held creation, and197 followed the complete plan. Observed request-to197 was1264.2429ms against the NEW1000ms minimum, not a client render-completion claim.
+
+A second real root hit42 at Core676, then actual CharacterLeave cancelled before due687. Paid MP100→94→88 was preserved, with no second departure impact/RNG transaction. Cold reopening retained exact blade/receipt/RNG history and did not replay NPC damage. The persisted v29 owner recorded15 probability draws and6 external draws. All3 live impacts hit and were nonlethal; no live miss/fatal/death540 test is claimed. Fatal skip, miss and stale/duplicate/early continuation edges were private clone checks. The exact source-health replay had no intervening HP writes in this run and matched live/current85 HP1349.
+
+Actual input locks:69 evaluated projects/1276 source and project inputs;28 candidate leaves,13 runtime inputs,3 external build inputs,26 prior UI resources and25 configuration probes. Shape used1 project/6 inputs. Both postchecks matched; production and fixtures needed zero runtime repairs. Original logs and all4 actual exit files are retained. Consumer/Godot/UI results are documented separately by their authors; no actor scene or old seven-skill/540 matrix was rerun.

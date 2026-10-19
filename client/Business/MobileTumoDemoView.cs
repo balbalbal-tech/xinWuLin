@@ -67,7 +67,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog10_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录10独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog11_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录11独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
@@ -97,7 +97,7 @@ internal sealed record MobileTumoDemoView(
         11036 => "已接原动作、刀光与声音；施放及命中特效尚未接入。",
         11037 => "已接原动作与刀光；原施放声、施放和命中特效为空。",
         11040 => "已接原动作、刀光与声音；施放、命中特效的依赖未齐。",
-        11041 => "已接原动作、刀光与声音；施放、命中特效未齐，击退与后续招式未接。",
+        11041 => "已接原动作、刀光与声音；施放、命中特效未齐，击退与其他后续招式未接。",
         11038 => "已接原动作、刀光与声音；施放特效未齐，原命中特效为空。",
         _ => "先选择服务器已确认的技能，查看当前可用内容。"
     };
@@ -106,13 +106,19 @@ internal sealed record MobileTumoDemoView(
     internal bool DamoFollowupKnown => RootCombat && SourceKnown && Selected is { SourceSkillId:31, DisplaySkillId:11038 } d &&
         Jianxia2.Shared.MobileBladeRootCombatContract.IsDefinitionShapeValid(d) &&
         d.Followup == Jianxia2.Shared.MobileBladeRootCombatContract.DamoFollowup;
-    internal string FollowupText => Selected is { DisplaySkillId:11038 } ? DamoFollowupKnown ?
+    internal bool WuchangFollowupKnown => RootCombat && SourceKnown && Selected is { SourceSkillId:28, DisplaySkillId:11041 } d &&
+        Jianxia2.Shared.MobileBladeRootCombatContract.IsDefinitionShapeValid(d) &&
+        d.Followup == Jianxia2.Shared.MobileBladeRootCombatContract.WuchangFollowup;
+    internal string FollowupText => Selected is { DisplaySkillId:11041 } ? WuchangFollowupKnown ?
+        "无常追加一次追击，耗蓝一次" + ManaCost + "；首击致死跳过。击退和其他后续招式未接。" :
+        "无常追击尚待服务器确认；击退尚未接入。" :
+        Selected is { DisplaySkillId:11038 } ? DamoFollowupKnown ?
         "达摩追加一次追击；首击致死则跳过，眩晕和其他后续招式未接。" :
         "达摩追击尚待服务器确认；尚无眩晕。" : "";
     internal string Details => RootCombat ?
         (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText :
             RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。" :
-            "NEW单主根试验战斗；可能未命中，非完整原版平衡。" + (DamoFollowupKnown ? "" : "不执行子技能链。")) + "\n" +
+            "NEW单主根试验战斗；可能未命中，非完整原版平衡。" + (DamoFollowupKnown || WuchangFollowupKnown ? "" : "不执行子技能链。")) + "\n" +
         CostText + "；" + MpText + "。\n" + TargetHealthText + "\n" +
         (FollowupText.Length == 0 ? "" : FollowupText + "\n") + Reason :
         // Keep menu22's two-action, no-damage presentation separate.

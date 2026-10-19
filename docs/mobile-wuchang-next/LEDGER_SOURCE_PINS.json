@@ -1,0 +1,142 @@
+{
+  "source127": "reader and both Lua already sealed; no new source execution in preparation",
+  "originalChild": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "script/skill/少林俗家/无常刀法(子).lua",
+    "size": 1004,
+    "oid": "e61416791323a01fc23b06e0735e5ac4ee07e87f",
+    "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+  },
+  "selectedRows": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-wuchang-source-review/source/SKILL_ROWS_28_168_1910.json",
+    "sha256": "46db0f1e4e0d960cd437f29c01076ab67aad69fe9db2b8aec8b83c9d66dbf8eb",
+    "parentNext": "28→1910",
+    "parentWait": "11",
+    "childSeries": "blank/0",
+    "childUseAR": "0",
+    "childTargetType": "0",
+    "childValidObject": "2"
+  },
+  "unchangedDependencies": [
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+      "sha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4",
+      "bytes": 5156
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+      "sha256": "c1a5b416f1a2d770ebd1389ca551db8ccfd70027b20bf66b5d7641b9dc6aa505",
+      "bytes": 2421
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "20918d39ac38ef35a6bdcd998566e581e6191a6ecc9567fdc89601dc20348818",
+      "bytes": 14643
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "bytes": 1375
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+      "bytes": 1004
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+      "sha256": "c02b6c4a290c9e2948b2157ab9a2ce91276260c09976f11dfb4483c4ce08174f",
+      "bytes": 2612
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "8bc46cb3835ba27b950c6c23aed86087b02f6dc9dcd72932dd5baeb317687034",
+      "bytes": 22124
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "sha256": "c337de570338d9f5c464154d856e52254cf3c707f5f20aaa5318632c92cf53e0",
+      "bytes": 9456
+    },
+    {
+      "path": "shared/MobileDachengPassiveProtocol.cs",
+      "sha256": "85c2d0c589804ee3cc11ca6347e5f96224bd352732984d5dcefe9677dc73dd66",
+      "bytes": 1282
+    }
+  ],
+  "legacy": {
+    "catalog10Hashes": {
+      "single24": "ddd29dc0cbff45f8ad442fbc415abed3d7abd174795993360d4ffd4cc8d0ebb7",
+      "field25": "bed5766ed73a4578f24f1182bbbe17961e04f551a34a367f8bc2dcc9de188dae",
+      "endurance26": "6a5916eb19e258df90c630c4224315ca3ae11f2928e2b6bad429a926e94189fe"
+    },
+    "sourceRecipes": [
+      [
+        "gs2359-mobile1038-l1-root-combat-v1",
+        "F6A18B01CC1F2F9D4B9682A58BEB86A517D5A9BA580F257F881C61F97ED706B6"
+      ],
+      [
+        "gs2360-mobile11027-l1-root-combat-v1",
+        "752D57506262E4D55A05C901EC623CF9A2F3591B9FECBF2F81FA3E46E7AB9A05"
+      ],
+      [
+        "gs24-mobile11036-l1-root-combat-v1",
+        "E570B82D4414DF9CB2F8EC06932EFC7D107BFBB9D1BFE5049D0E4B467F6D062E"
+      ],
+      [
+        "gs27-mobile11037-l1-root-combat-v1",
+        "4582624E94E7D2F0DCACC885ED249C5F3219A591936997AC28DEA6FAA2A9B2DA"
+      ],
+      [
+        "gs25-mobile11040-l1-root-combat-v1",
+        "3FC0D8EF84904A4D42089769624DB09154F1FF09B3BA3D08994AED19209048F7"
+      ],
+      [
+        "gs28-mobile11041-l1-root-combat-v1",
+        "A6E2A4229579D8FED7489A53E396022151BDF6F89EA18758F263DDB7B9DD85C8"
+      ],
+      [
+        "gs31-mobile11038-l1-root-combat-v1",
+        "68827759FD98FE45D39E4FB4BE06B2BC2E8475607331727EACF949A8F27DB6BA"
+      ]
+    ],
+    "enduranceRecipes": [
+      [
+        "gs2359-mobile1038-l1-root-combat-v1",
+        "502D7167DFFCF98B02D17570AEC19283BD6CCD118DE728400789B1F4C1B1FC2F"
+      ],
+      [
+        "gs2360-mobile11027-l1-root-combat-v1",
+        "15B1E89C279A813239A64AD10002E2AC26F53EAA9DA2EFD4921A5790C10E00C3"
+      ],
+      [
+        "gs24-mobile11036-l1-root-combat-v1",
+        "8B29CC22D8C00EC2819BA4DA238CDA937E872F73557297FE450FEF2640316406"
+      ],
+      [
+        "gs27-mobile11037-l1-root-combat-v1",
+        "E0F3E1EEBFB29530646024AB568F828E453085DF44D6BC404B49795A0176B7B5"
+      ],
+      [
+        "gs25-mobile11040-l1-root-combat-v1",
+        "BBA8E00A8F8EB786FC6F73B1119BCE9F05E442C7913DDFB1E5EB84414846D6E5"
+      ],
+      [
+        "gs28-mobile11041-l1-root-combat-v1",
+        "C6C57A8BA48B682C5916E3965FB0C42BDB8B3F2E65EA77CCB173E05032363538"
+      ],
+      [
+        "gs31-mobile11038-l1-root-combat-v1",
+        "4A9CE746719465016D77A8BD2559EE674AE3341A41122F1553A86F0633375AD5"
+      ]
+    ],
+    "coldMarker": {
+      "Policy": "new-mobile-blade-root-endurance-25-8-v1",
+      "Version": 26,
+      "Sha256": "6a5916eb19e258df90c630c4224315ca3ae11f2928e2b6bad429a926e94189fe"
+    },
+    "note": "Offline exact catalog10 recipes matched actual135 cold26. No private account content emitted."
+  },
+  "requiredPredecessor": 136
+}

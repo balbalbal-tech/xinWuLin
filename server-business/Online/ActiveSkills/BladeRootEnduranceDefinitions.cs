@@ -14,9 +14,11 @@ internal static class BladeRootEnduranceDefinitions
     internal static readonly MobileBladeActionDefinition Zhanmo=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[2]);
     internal static readonly MobileBladeActionDefinition Ranmu=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[3]);
     internal static readonly MobileBladeActionDefinition Fengmo=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[4]);
-    internal static readonly MobileBladeActionDefinition Wuchang=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[5]);
+    private static readonly MobileBladeActionDefinition Catalog10Wuchang=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[5]);
+    internal static readonly MobileBladeActionDefinition Wuchang=BladeRootCombatDefinitions.WithWuchangFollowup(Catalog10Wuchang);
     internal static readonly MobileBladeActionDefinition LegacyDamo=Create(BladeRootCombatDefinitions.LegacyDamo);
     internal static readonly MobileBladeActionDefinition Damo=BladeRootCombatDefinitions.WithDachengPassive(Catalog9All[6]);
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog10All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Catalog10Wuchang,Damo});
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
