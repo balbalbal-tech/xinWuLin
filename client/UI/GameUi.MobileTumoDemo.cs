@@ -68,8 +68,19 @@ public partial class GameUi
         VisibleIn(current, "$Icon", state.Selected is not null);
         if (state.Selected is { } definition) SpriteIn(current, "$Icon", SourceIcons.Get(MobileTumoDemoView.IconOf(definition.DisplaySkillId)));
         TextIn(current, "$level", state.Selected?.Level.ToString() ?? "");
+        bool cooldownKnown = state.RootCombat && state.CooldownKnown && state.Cooldown.ClockValid;
+        long cooldownRemaining = cooldownKnown ? state.Cooldown.RemainingMs : 0;
+        TextIn(current, "$CDTime", cooldownRemaining > 0 ? MobileTumoDemoView.CooldownSeconds(cooldownRemaining) :
+            state.RootCombat && state.Selected is not null && !cooldownKnown ? "?" : "");
+        VisibleIn(current, "$SpellCD", cooldownRemaining > 0);
+        if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$SpellCD") is { } cd)
+        {
+            cd.Fill = cooldownKnown && state.Cooldown.DurationMs > 0 ? (float)Math.Clamp(cooldownRemaining / (double)state.Cooldown.DurationMs, 0, 1) : 0;
+            cd.QueueRedraw();
+        }
         string tooltip = "快捷1 · " + state.Name + " · NEW" + state.ModeName + "\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
         if (state.RootCombat && state.Selected is not null) tooltip += "\n" + state.SupportText + (state.FollowupText.Length == 0 ? "" : "\n" + state.FollowupText);
+        if (state.RootCombat) tooltip += "\n" + state.CooldownText;
         current.TooltipText = tooltip;
         foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)

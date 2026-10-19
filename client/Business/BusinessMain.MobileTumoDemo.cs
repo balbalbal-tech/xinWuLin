@@ -81,7 +81,8 @@ public partial class BusinessMain
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentHp : null,
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxHp : null,
             MobileBladeDamageUiEnabled ? owner.Presentation.CurrentMaxMp : null,
-            current ? owner.BladeTargetLocallyInRange(selected!.Entry) : null);
+            current ? owner.BladeTargetLocallyInRange(selected!.Entry) : null,
+            MobileBladeDamageUiEnabled ? owner.BladeCooldownFor(_mobileBladeSelectedDisplayId) : default);
     }
     private void ProcessMobileTumoDemoUi()
     {

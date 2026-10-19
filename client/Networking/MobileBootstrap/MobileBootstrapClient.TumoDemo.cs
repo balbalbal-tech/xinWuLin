@@ -92,7 +92,7 @@ public sealed partial class MobileBootstrapClient
     public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && CanCastTumo(target, displaySkillId);
     private bool CanCastTumo(New_OrdinaryObject target, int displaySkillId) =>
         BladeDefinition(displaySkillId) is { } definition && IsTumoTarget(target) && !TumoPending &&
-        TumoIdle && BladeTargetLocallyInRange(target) == true && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
+        TumoIdle && BladeTargetLocallyInRange(target) == true && BladeCooldownReady(displaySkillId) && _combatHasSpeed && Presentation.CurrentMp >= definition.ManaCost && TumoWeaponEquipped &&
         _tumoState is { Enabled: true, Saved: true, Available: true, Status: "ready", PendingCastSerial: 0, Code: "" };
     public bool TryCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && TryCastTumo(target, displaySkillId);
     private bool TryCastTumo(New_OrdinaryObject target, int displaySkillId)
@@ -166,7 +166,7 @@ public sealed partial class MobileBootstrapClient
                 throw new InvalidDataException("mobile_tumo_demo_state_owner");
             if (state.StateSequence <= previous.StateSequence) return;
             if (state.PlayerRevision < previous.PlayerRevision || state.Revision < previous.Revision ||
-                state.ServerTimeMs < previous.ServerTimeMs || state.NextCastSequence < previous.NextCastSequence)
+                (!BladeRootMode && state.ServerTimeMs < previous.ServerTimeMs) || state.NextCastSequence < previous.NextCastSequence)
                 throw new InvalidDataException("mobile_tumo_demo_state_regression");
         }
         if (_tumoCatalog is not null && !_tumoCatalog.SequenceEqual(state.Definitions))
@@ -175,6 +175,7 @@ public sealed partial class MobileBootstrapClient
             (state.PendingDefinitionId != pending.Definition.DefinitionId || pending.Instance != 0 && state.PendingCastInstance != pending.Instance))
             throw new InvalidDataException("mobile_blade_action_pending_definition");
         var fieldTargets = EnableBladeRootField ? BindBladeRootFieldTargets(state) : null;
+        ObserveBladeCooldownState(state);
         ObserveBladeRootImpactState(state);
         _tumoCatalog ??= state.Definitions.ToArray();
         _tumoKnownTarget = null; _tumoKnownCreation = null;
@@ -200,9 +201,10 @@ public sealed partial class MobileBootstrapClient
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
+            !TumoCooldownStateShapeValid(s, BladeRootMode) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId)) ||
-            s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "ready") ||
+            s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "clock_unavailable" or "ready") ||
             s.Available != (s.Status == "ready") || s.Available && (!s.Saved || s.PendingCastSerial != 0) ||
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
             throw new InvalidDataException("mobile_tumo_demo_state_domain");
@@ -303,7 +305,7 @@ public sealed partial class MobileBootstrapClient
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();
         _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0;
         _tumoKnownTarget = null; _tumoKnownCreation = null; _tumoEvents.Clear(); _tumoError = ""; _tumoAwaitFresh = false;
-        _tumoRetiredPrefix = null; ResetBladeRootImpact(); ResetBladeRootFieldTargets();
+        _tumoRetiredPrefix = null; ResetBladeRootImpact(); ResetBladeRootFieldTargets(); ClearBladeCooldownState();
         // Local issued SN/event high-water never resets or replays on a new scope.
     }
 }

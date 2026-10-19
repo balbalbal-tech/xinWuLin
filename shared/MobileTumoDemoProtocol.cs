@@ -50,6 +50,12 @@ public sealed record MobileTumoDemoState:Versioned
     // Only catalog10 root worlds confirm this exact NEW fresh grant. Demo22 omits it.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileDachengPassiveGrant? DachengPassive{get;init;}
+    // Root catalog12: fixed definition order, derived from accepted receipts.
+    // The same ServerTimeMs is used for every row; Demo22 omits both fields.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeCooldownState[]? Cooldowns{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public bool? CooldownClockValid{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

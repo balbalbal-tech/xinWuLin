@@ -1,0 +1,144 @@
+{
+  "gsTable": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/CombatSkills/Resources/native/skills.txt",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "gsGitBlobOid": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+  "selected": [
+    {
+      "sourceSkillId": 2359,
+      "displaySkillId": 1038,
+      "sourceLine": 2054,
+      "name": "屠魔刀法",
+      "sourceCooldownRaw": 1,
+      "sourceUseRangeRaw": 144,
+      "newCooldownMilliseconds": 1500,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 2360,
+      "displaySkillId": 11027,
+      "sourceLine": 2055,
+      "name": "无怖刀法",
+      "sourceCooldownRaw": 72,
+      "sourceUseRangeRaw": 144,
+      "newCooldownMilliseconds": 5000,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 24,
+      "displaySkillId": 11036,
+      "sourceLine": 25,
+      "name": "斩魔刀法",
+      "sourceCooldownRaw": 18,
+      "sourceUseRangeRaw": 144,
+      "newCooldownMilliseconds": 2000,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 27,
+      "displaySkillId": 11037,
+      "sourceLine": 28,
+      "name": "燃木刀法",
+      "sourceCooldownRaw": 54,
+      "sourceUseRangeRaw": 300,
+      "newCooldownMilliseconds": 4000,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 25,
+      "displaySkillId": 11040,
+      "sourceLine": 26,
+      "name": "封魔刀法",
+      "sourceCooldownRaw": 36,
+      "sourceUseRangeRaw": 144,
+      "newCooldownMilliseconds": 3000,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 28,
+      "displaySkillId": 11041,
+      "sourceLine": 29,
+      "name": "无常刀法",
+      "sourceCooldownRaw": 144,
+      "sourceUseRangeRaw": 96,
+      "newCooldownMilliseconds": 8000,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    },
+    {
+      "sourceSkillId": 31,
+      "displaySkillId": 11038,
+      "sourceLine": 32,
+      "name": "达摩武经",
+      "sourceCooldownRaw": 108,
+      "sourceUseRangeRaw": 200,
+      "newCooldownMilliseconds": 6500,
+      "unitEvidence": "GS time and distance units unproved; NEW tier chosen by relative ordering, no conversion."
+    }
+  ],
+  "mobileTable": {
+    "path": "/workspace/shared/mobile-wuchang-presentation-review/source/unity_skills.json",
+    "sha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e",
+    "bytes": 4165000
+  },
+  "mobileDistances": [
+    {
+      "display": 1038,
+      "castDistMin": 0.0,
+      "castDistMax": 1.2000000476837158,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11027,
+      "castDistMin": 0.0,
+      "castDistMax": 1.2000000476837158,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11036,
+      "castDistMin": 0.0,
+      "castDistMax": 1.0,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11037,
+      "castDistMin": 0.0,
+      "castDistMax": 5.0,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11040,
+      "castDistMin": 0.0,
+      "castDistMax": 1.0,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11041,
+      "castDistMin": 0.0,
+      "castDistMax": 1.2999999523162842,
+      "isCheckCastDist": false
+    },
+    {
+      "display": 11038,
+      "castDistMin": 0.0,
+      "castDistMax": 1.100000023841858,
+      "isCheckCastDist": false
+    }
+  ],
+  "sourceReader": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+    "sha256": "20918d39ac38ef35a6bdcd998566e581e6191a6ecc9567fdc89601dc20348818",
+    "bytes": 14643
+  },
+  "bindings": {
+    "path": "/workspace/shared/jianxia-recovery-20261018/checkout/server/GS/NativeSkill701/Recovered_Skill701Bindings.cs",
+    "sha256": "55c9ec885e5f334ae60d6071adc3a4fbecfd140ff85f9c216da0160c2518d5c4",
+    "bytes": 2717
+  },
+  "note": "Read only already recovered table/reader/bindings; bindings prove loading, not runtime GS units. No old GS execution or new binary analysis.",
+  "sourceUnitCounterexamples": [
+    "ActiveSkills/README.md explicitly calls x32 nominal-source range a NEW compatibility policy.",
+    "CombatTest/CombatTestCombatRules.cs uses a separate NEW SourceRangeScale=.01; neither proves the original mobile/GS unit relation."
+  ]
+}

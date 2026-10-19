@@ -17,6 +17,10 @@ internal sealed record StoredMobileTumoCast
     [JsonRequired] public string RequestHash{get;init;}="";
     [JsonRequired] public uint Serial{get;init;}
     [JsonRequired] public long AcceptedMs{get;init;}
+    // NEW Root-only independent skill cooldown. Nullable lets legacy worlds
+    // reach their exact fresh-save error; the old no-damage demo rejects both.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeCooldownPolicy? Cooldown{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? CooldownReadyAtMs{get;init;}
     [JsonRequired] public long EndedMs{get;init;}
     [JsonRequired] public string Status{get;init;}="";
     [JsonRequired] public string Reason{get;init;}="";
@@ -137,6 +141,25 @@ internal static class MobileTumoDemoPolicy
         return matches[0];
     }
     internal static MobileBladeActionDefinition DefinitionFor(OnlineState state,StoredMobileTumoCast receipt)=>RequireDefinition(state,DefinitionFor(receipt));
+    // Absolute UTC deadline from the accepted ledger, never from login time,
+    // EndedMs, a client countdown or process-local monotonic ticks.
+    internal static long ReadyAt(OnlineState state,uint id,MobileBladeActionDefinition definition)
+    {
+        definition=RequireDefinition(state,definition);
+        if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return 0;
+        var ledger=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("blade_root_cooldown_owner");
+        var prior=ledger.Casts.LastOrDefault(c=>c.DefinitionId==definition.DefinitionId);
+        if(prior is null)return 0;
+        if(DefinitionFor(state,prior)!=definition||prior.Cooldown!=definition.Cooldown||prior.CooldownReadyAtMs is not long ready)
+            throw new InvalidDataException("blade_root_cooldown_receipt");
+        return ready;
+    }
+    internal static long MaximumAcceptedMs(OnlineState state,uint id)
+    {
+        if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return 0;
+        var ledger=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("blade_root_cooldown_owner");
+        return ledger.Casts.Select(c=>c.AcceptedMs).DefaultIfEmpty(0).Max();
+    }
     internal static void Validate(OnlineState s)
     {
         if(IsLegacyWorld(s))throw new InvalidDataException(MobileBladeActionContract.LegacySaveError);
@@ -162,6 +185,19 @@ internal static class MobileTumoDemoPolicy
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
+                if(MobileBladeRootCombatPolicy.WorldEnabled(s))
+                {
+                    var policy=definition.Cooldown;
+                    if(policy is null||policy.DurationMs<=0||v.Cooldown!=policy||v.CooldownReadyAtMs is not long ready||
+                       v.AcceptedMs<0||v.AcceptedMs>long.MaxValue-policy.DurationMs||ready!=v.AcceptedMs+policy.DurationMs||
+                       i>0&&v.AcceptedMs<c.Casts[i-1].AcceptedMs)
+                        throw new InvalidDataException("blade_root_cooldown_receipt");
+                    var previous=c.Casts.Take(i).LastOrDefault(p=>p.DefinitionId==definition.DefinitionId);
+                    if(previous is not null&&(previous.CooldownReadyAtMs is not long previousReady||v.AcceptedMs<previousReady))
+                        throw new InvalidDataException("blade_root_cooldown_history");
+                }
+                else if(v.Cooldown is not null||v.CooldownReadyAtMs is not null)
+                    throw new InvalidDataException("blade_demo_forbids_cooldown");
                 if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
                 {
                     if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
@@ -202,11 +238,22 @@ internal static class MobileTumoDemoPolicy
         {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.DachengPassive!=dachengPassive||
             ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
         if(casts.Casts.Count>=MaximumCasts||casts.Casts.LastOrDefault() is{Status:"pending"})throw new InvalidOperationException("mobile_tumo_cast_busy_or_capacity");
+        MobileBladeCooldownPolicy? cooldown=null;long? cooldownReadyAt=null;
+        if(MobileBladeRootCombatPolicy.WorldEnabled(next))
+        {
+            // Same-operation replay above is deliberately before time gates.
+            // Rollback delays new acceptance; forward UTC jumps/offline time
+            // count toward expiry under this explicitly NEW test policy.
+            if(now<MaximumAcceptedMs(next,id))throw new InvalidOperationException("blade_root_clock_rollback");
+            if(now<ReadyAt(next,id,definition))throw new InvalidOperationException("blade_root_cooldown");
+            cooldown=definition.Cooldown??throw new InvalidDataException("blade_root_cooldown_definition");
+            cooldownReadyAt=checked(now+cooldown.DurationMs);
+        }
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
         if(!weapon.Known||!weapon.Approved||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
         var physical=definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
-        var value=new StoredMobileTumoCast{DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Status="pending",
+        var value=new StoredMobileTumoCast{DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};

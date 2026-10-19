@@ -73,6 +73,8 @@ public partial class MobileTumoDemoUiProbe : Node
             throw new InvalidDataException("blade_original_slider_must_reveal_without_select_or_cast");
         return hit.GetCenter();
     }
+    private static MobileTumoDemoView WithReadyCooldown(MobileTumoDemoView view) => view with {
+        Cooldown = view.RootCombat && view.Selected?.Cooldown is { } policy ? new(true,true,0,policy.DurationMs) : default };
     public override async void _Ready()
     {
         try
@@ -111,9 +113,10 @@ public partial class MobileTumoDemoUiProbe : Node
             var modal = new Control { Visible = false, MouseFilter = Control.MouseFilterEnum.Stop };
             ui.AddChild(page); Ui.Fill(page); ui.AddChild(modal); Ui.Fill(modal); Set(ui, "_page", page); Set(ui, "_modal", modal);
             object owner = new(); var current = unselected;
+            Dictionary<int,Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot>? controlledCooldowns = null;
             ui.MobileTumoDemoRequested += id => { ++_requests; _sent = id; };
             ui.MobileTumoDemoRefreshRequested += () => ++_reads;
-            ui.MobileTumoDemoSelectionRequested += id => { _selected = id; current = current with { SelectedDisplaySkillId=id }; ui.ObserveMobileTumoDemo(owner,current); };
+            ui.MobileTumoDemoSelectionRequested += id => { _selected = id; current = WithReadyCooldown(current with { SelectedDisplaySkillId=id }); if (current.RootCombat && controlledCooldowns is not null) current=current with {Cooldown=controlledCooldowns.GetValueOrDefault(id)}; ui.ObserveMobileTumoDemo(owner,current); };
             ui.ObserveMobileTumoDemo(owner,current); await Frames();
             var slot = Field<Control>(ui, "_mobileTumoSlot");
             Check(!SourcePrefabView.ChildNamed(slot,"$Icon")!.Visible && ui.HandleMobileTumoDemoShortcut() && _requests==0, "unselected_shortcut_cannot_send");
@@ -158,7 +161,8 @@ public partial class MobileTumoDemoUiProbe : Node
                 // Original four source stages0/466/400/433 remain separate; server normal1301ms is NEW.
                 new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup }
             ];
-            var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
+            combatDefinitions=combatDefinitions.Select(d=>d with {Cooldown=MobileBladeCooldownContract.ForDefinitionId(d.DefinitionId)}).ToArray();
+            var combat = WithReadyCooldown(known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 });
             Check(combat.SupportText.Contains("原配置没有起手、施放和命中特效"), "tumo_empty_original_effects_are_not_a_missing_resource");
             Check((combat with {SelectedDisplaySkillId=11027}).SupportText.Contains("命中特效尚未接入"), "wubu_missing_hit_is_visible");
             Check((combat with {SelectedDisplaySkillId=11036}).SupportText.Contains("施放及命中特效尚未接入"), "zhanmo_missing_go_hit_is_visible");
@@ -271,10 +275,10 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog11_requires_new_fresh_save",null,null,true).Contains("目录11独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog12_requires_new_fresh_save",null,null,true).Contains("目录12独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
-            var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
+            var zhanmo =WithReadyCooldown(combat with { SelectedDisplaySkillId=11036,CurrentMp=2 });
             Check(MobileTumoDemoView.NameOf(11036)=="斩魔刀法" && MobileTumoDemoView.IconOf(11036)=="UI_Skill:zhan_mo_dao_fa", "zhanmo_original_name_icon30045_not_tumo1038");
             Check(zhanmo.Ready && zhanmo.ManaCost==2 && zhanmo.CostText=="消耗内力2" && zhanmo.Selected is { SourceSkillId:24, DisplaySkillId:11036 }, "zhanmo_reads_confirmed_third_descriptor_mp2");
             Check(!(zhanmo with {CurrentMp=1}).Ready && (zhanmo with {CurrentMp=1}).Reason.Contains("需要2"), "zhanmo_actual_mp1_cannot_pay_mp2");
@@ -306,7 +310,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "third_owner_reset_revokes_shortcut");
             // Fourth root remains a server-confirmed descriptor; MP5 below is
             // synthetic input, not a client grant, formula, or Lua execution.
-            var ranmu=combat with {SelectedDisplaySkillId=11037,CurrentMp=5};
+            var ranmu=WithReadyCooldown(combat with {SelectedDisplaySkillId=11037,CurrentMp=5});
             Check(MobileTumoDemoView.NameOf(11037)=="燃木刀法" && MobileTumoDemoView.IconOf(11037)=="UI_Skill:ran_mu_dao_fa", "ranmu_original_name_icon30083");
             Check(ranmu.Ready && ranmu.ManaCost==5 && ranmu.CostText=="消耗内力5" && ranmu.Selected is { SourceSkillId:27, DisplaySkillId:11037 }, "ranmu_confirmed_fourth_descriptor_mp5");
             Check(!(ranmu with {CurrentMp=4}).Ready && (ranmu with {CurrentMp=4}).Reason.Contains("需要5"), "ranmu_actual_mp4_cannot_pay_mp5");
@@ -340,7 +344,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fourth_owner_reset_revokes_shortcut");
             // Fifth root: only a supplied confirmed server descriptor enables
             // the original row. This UI input does not execute GS Lua or grant MP.
-            var fengmo=combat with {SelectedDisplaySkillId=11040,CurrentMp=3};
+            var fengmo=WithReadyCooldown(combat with {SelectedDisplaySkillId=11040,CurrentMp=3});
             Check(MobileTumoDemoView.NameOf(11040)=="封魔刀法" && MobileTumoDemoView.IconOf(11040)=="UI_Skill:feng_mo_gun_fa", "fengmo_original_name_icon30033_key_is_not_a_rename");
             Check(fengmo.Ready && fengmo.ManaCost==3 && fengmo.CostText=="消耗内力3" && fengmo.Selected is { SourceSkillId:25, DisplaySkillId:11040 }, "fengmo_confirmed_fifth_descriptor_mp3");
             Check(!(fengmo with {CurrentMp=2}).Ready && (fengmo with {CurrentMp=2}).Reason.Contains("需要3"), "fengmo_actual_mp2_cannot_pay_mp3");
@@ -373,7 +377,7 @@ public partial class MobileTumoDemoUiProbe : Node
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "fifth_owner_reset_revokes_shortcut");
             // Sixth root: supplied confirmed state, not local skill/MP admission.
-            var wuchang=combat with {SelectedDisplaySkillId=11041,CurrentMp=6};
+            var wuchang=WithReadyCooldown(combat with {SelectedDisplaySkillId=11041,CurrentMp=6});
             Check(MobileTumoDemoView.NameOf(11041)=="无常刀法" && MobileTumoDemoView.IconOf(11041)=="UI_Skill:wu_chang_gun_fa", "wuchang_original_name_icon30047_key_not_renamed");
             Check(wuchang.Ready && wuchang.ManaCost==6 && wuchang.CostText=="消耗内力6" && wuchang.Selected is { SourceSkillId:28, DisplaySkillId:11041 }, "wuchang_confirmed_sixth_descriptor_mp6");
             Check(!(wuchang with {CurrentMp=5}).Ready && (wuchang with {CurrentMp=5}).Reason.Contains("需要6"), "wuchang_actual_mp5_cannot_pay_mp6");
@@ -416,7 +420,7 @@ public partial class MobileTumoDemoUiProbe : Node
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "sixth_owner_reset_revokes_shortcut");
             // Seventh root: authoritative descriptor, never the mobile UI table's zero cost.
-            var damo=combat with {SelectedDisplaySkillId=11038,CurrentMp=14};
+            var damo=WithReadyCooldown(combat with {SelectedDisplaySkillId=11038,CurrentMp=14});
             Check(MobileTumoDemoView.NameOf(11038)=="达摩武经" && MobileTumoDemoView.IconOf(11038)=="UI_Skill:da_mo_wu_jing", "damo_original_name_icon30096_not_renamed_as_dao_fa");
             Check(damo.Ready && damo.ManaCost==14 && damo.CostText=="消耗内力14" && damo.Selected is { SourceSkillId:31, DisplaySkillId:11038 }, "damo_confirmed_seventh_descriptor_mp14");
             Check(!(damo with {CurrentMp=13}).Ready && (damo with {CurrentMp=13}).Reason.Contains("需要14"), "damo_actual_mp13_cannot_pay_mp14");
@@ -499,6 +503,46 @@ public partial class MobileTumoDemoUiProbe : Node
                 !Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11045"), "demo22_original_status_and_two_action_boundary_remain");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "passive_owner_reset_cannot_submit_old_action");
+            Check(combatDefinitions.Select(d=>d.Cooldown!.DurationMs).SequenceEqual(new[]{1500,5000,2000,4000,3000,8000,6500}) &&
+                definitions.All(d=>d.Cooldown is null), "seven_new_server_cooldowns_and_unchanged_demo_catalog");
+            var cooling=combat with {Cooldown=new(true,true,750,1500),CanSubmit=false};
+            Check(!cooling.Ready && cooling.CooldownText.Contains("0.8秒") && cooling.CooldownText.Contains("NEW 1.5秒"), "selected_cooldown_reads_snapshot_and_server_policy");
+            Check(!(cooling with {Cooldown=default}).Ready && (cooling with {Cooldown=default}).CooldownText.Contains("待服务器同步"), "missing_cooldown_is_not_ready_or_zero");
+            Check(!(cooling with {Cooldown=new(true,false,0,1500),CanSubmit=true}).Ready &&
+                (cooling with {Cooldown=new(true,false,0,1500)}).CooldownText.Contains("时钟待同步"), "clock_invalid_never_grants_even_at_zero");
+            Check(!(cooling with {Cooldown=new(true,true,0,5000),CanSubmit=true}).CooldownKnown &&
+                !(cooling with {Cooldown=new(true,true,0,5000),CanSubmit=true}).Ready, "other_definition_duration_cannot_grant_selected_skill");
+            Check((cooling with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId}).Reason.Contains("无常"), "pending_definition_precedes_cooldown_countdown");
+            Check(!(cooling with {Cooldown=new(true,true,0,1500)}).Ready &&
+                (cooling with {Cooldown=new(true,true,0,1500)}).CooldownText.Contains("仍由服务器确认"), "local_countdown_zero_does_not_bypass_can_submit");
+            Check(known.Ready && (known with {Cooldown=new(true,false,5000,5000)}).Ready && known.CooldownText.Length==0, "demo22_has_no_new_cooldown_gate_or_label");
+            int beforeCooldownRequests=_requests;
+            owner=new object();current=cooling;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            var cdSlot=Field<Control>(ui,"_mobileTumoSlot");
+            var cdImage=SourcePrefabView.ChildComponent<SourcePrefabImage>(cdSlot,"$SpellCD")!;
+            var cdText=SourcePrefabView.ChildComponent<Label>(cdSlot,"$CDTime")!;
+            Check(cdImage.IsVisibleInTree() && Math.Abs(cdImage.Fill-.5f)<.001f && cdText.Text=="0.8" && cdSlot.TooltipText.Contains("独立冷却"), "original_hud_mask_and_time_show_current_snapshot");
+            await Click(Walk(cdSlot).OfType<Button>().First(button=>!button.Disabled));
+            Check(_requests==beforeCooldownRequests && ui.HandleMobileTumoDemoShortcut() && _requests==beforeCooldownRequests, "cooling_pointer_and_key_do_not_send_or_queue");
+            controlledCooldowns=new() {{1038,new(true,true,750,1500)},{11027,new(true,true,0,5000)}};
+            Check(ui.ToggleMobileTumoDemo(), "cooldown_keeps_existing_K_selection_available");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            wubu=Walk(panel).OfType<Button>().First(button=>button.Name=="MobileBladeActionSelect11027");
+            tumo=Walk(panel).OfType<Button>().First(button=>button.Name=="MobileBladeActionSelect1038");
+            await Click(wubu);
+            Check(current.SelectedDisplaySkillId==11027 && current.CooldownText.Contains("NEW 5.0秒") && current.Cooldown.RemainingMs==0 && _requests==beforeCooldownRequests, "K_switch_reads_other_independent_deadline_without_cast");
+            await Click(tumo);
+            Check(current.SelectedDisplaySkillId==1038 && current.Cooldown.RemainingMs==750 &&
+                Walk(panel).OfType<RichTextLabel>().Any(label=>label.Text.Contains("约剩0.8秒")), "K_switch_back_preserves_selected_cooldown_projection");
+            ui.CloseMobileTumoDemo();current=current with {Cooldown=new(true,true,0,1500),CanSubmit=false};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            GD.Print($"BLADE_UI_CD_EXPIRED slotVisible={cdSlot.IsVisibleInTree()} wrapperVisible={SourcePrefabView.ChildNamed(cdSlot,"$SpellCD")!.Visible} graphicVisible={cdImage.Visible} graphicInTree={cdImage.IsVisibleInTree()} text={cdText.Text} requests={_requests} before={beforeCooldownRequests}");
+            Check(!SourcePrefabView.ChildNamed(cdSlot,"$SpellCD")!.Visible && !cdImage.IsVisibleInTree() && cdText.Text=="" && _requests==beforeCooldownRequests && ui.HandleMobileTumoDemoShortcut() && _requests==beforeCooldownRequests, "expired_display_neither_auto_casts_nor_overrides_server_gate");
+            current=current with {CanSubmit=true};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(_requests==beforeCooldownRequests && ui.HandleMobileTumoDemoShortcut() && _requests==beforeCooldownRequests+1 && _sent==1038, "confirmed_ready_still_requires_one_explicit_input");
+            current=current with {Cooldown=new(true,false,0,1500),CanSubmit=false};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(cdText.Text=="?" && !SourcePrefabView.ChildNamed(cdSlot,"$SpellCD")!.Visible && !cdImage.IsVisibleInTree() && cdSlot.TooltipText.Contains("时钟待同步") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeCooldownRequests+1, "clock_invalid_hud_shows_unknown_and_blocks_input");
+            controlledCooldowns=null;ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeCooldownRequests+1, "retirement_clears_cooldown_hud_and_old_input");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

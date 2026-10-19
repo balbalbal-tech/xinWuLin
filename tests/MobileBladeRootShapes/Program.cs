@@ -3,7 +3,7 @@ using Jianxia2.Shared;
 int checks=0;
 void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
 MobileBladeActionDefinition Make(int source,int display,string id,int mana,uint channel,uint cast,int stop)=>new()
-{SourceSkillId=source,DisplaySkillId=display,DefinitionId=id,Level=1,ManaCost=mana,ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=stop,ConfigurationDigest=new string('a',64)};
+{SourceSkillId=source,DisplaySkillId=display,DefinitionId=id,Level=1,ManaCost=mana,ChantMilliseconds=0,ChannelMilliseconds=channel,CastMilliseconds=cast,NormalStopMilliseconds=stop,ConfigurationDigest=new string('a',64),Cooldown=MobileBladeCooldownContract.ForDefinitionId(id)};
 MobileBladeActionDefinition[] exact=
 [
     Make(2359,1038,"gs2359-mobile1038-l1-root-combat-v1",1,666,266,1000),
@@ -23,7 +23,7 @@ void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExp
     OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:rootExpected)&&
     OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:enduranceExpected)&&
     MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==11&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog11_demo22_still2");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==12&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog12_demo22_still2");
 foreach(var d in exact)
 {
     Definition(d,true,$"legal_{d.DisplaySkillId}");
@@ -84,8 +84,8 @@ Witness(e with{HpAfter=1441},false,false,"health_after_above_before");
 Witness(e with{AttackResult=2,Damage=1440,HpAfter=0},false,true,"endurance_lethal_boundary");
 MobileBladeActionDefinition[] demo=
 [
- exact[0] with{DefinitionId=MobileBladeActionContract.TumoDefinitionId},
- exact[1] with{DefinitionId=MobileBladeActionContract.WubuDefinitionId}
+ exact[0] with{DefinitionId=MobileBladeActionContract.TumoDefinitionId,Cooldown=null},
+ exact[1] with{DefinitionId=MobileBladeActionContract.WubuDefinitionId,Cooldown=null}
 ];
 Check(MobileBladeActionContract.IsCatalogShapeValid(demo),"demo22_old_two_preserved");
 Check(!MobileBladeActionContract.IsCatalogShapeValid(exact)&&!MobileBladeRootCombatContract.IsCatalogShapeValid(demo),"demo_and_root_not_interchangeable");
@@ -123,7 +123,31 @@ var wf=wn with{Ordinal=1,AttackResult=2,Damage=1440,HpAfter=0};
 Witness(wf,false,false,"wuchang_first_fatal_requires_skip");
 Witness(wf with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,true,"wuchang_first_fatal_exact_skip");
 Witness(wn with{Ordinal=1,FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,false,"wuchang_nonfatal_cannot_skip");
-Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog11 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
+// NEW cooldown table and snapshot validation; historical four-row oracle below remains byte exact.
+int[] cooldowns=[1500,5000,2000,4000,3000,8000,6500];
+for(int i=0;i<exact.Length;i++)
+{
+    var d=exact[i];var policy=d.Cooldown!;
+    Check(policy.PolicyId==MobileBladeCooldownContract.PolicyId&&policy.Version==1&&policy.DurationMs==cooldowns[i],"closed_seven_cooldown_values_"+d.DisplaySkillId);
+    foreach(var wrong in new MobileBladeCooldownPolicy?[]{null,policy with{PolicyId="unknown"},policy with{Version=2},policy with{DurationMs=policy.DurationMs+1}})
+        Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{Cooldown=wrong}),"wrong_cooldown_policy_rejected_"+d.DisplaySkillId);
+}
+Check(!MobileBladeActionContract.IsDefinitionShapeValid(demo[0] with{Cooldown=exact[0].Cooldown}),"demo22_cannot_gain_cooldown");
+MobileBladeCooldownState[] ready=exact.Select(d=>new MobileBladeCooldownState(d.DefinitionId,0)).ToArray();
+Check(MobileBladeCooldownContract.IsSnapshotValid(exact,ready,true,10000),"ordered_seven_fresh_cooldowns");
+var held=ready.ToArray();held[0]=held[0] with{ReadyAtMs=11500};
+Check(MobileBladeCooldownContract.IsSnapshotValid(exact,held,true,10000)&&MobileBladeCooldownContract.RemainingMilliseconds(held[0],10000)==1500,"same_time_exact_remaining");
+Check(MobileBladeCooldownContract.RemainingMilliseconds(held[0],11500)==0&&MobileBladeCooldownContract.RemainingMilliseconds(held[0],12000)==0,"deadline_boundary_and_elapsed");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,[held[0] with{ReadyAtMs=11501},..held.Skip(1)],true,10000),"valid_clock_cannot_claim_more_than_duration");
+Check(MobileBladeCooldownContract.IsSnapshotValid(exact,held,false,9000),"explicit_clock_rollback_keeps_absolute_deadline");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held,null,10000),"missing_clock_state_rejected");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,null,true,10000),"missing_cooldown_rows_rejected");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held.Take(6).ToArray(),true,10000),"missing_row_rejected");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held.Reverse().ToArray(),true,10000),"cooldown_rows_cannot_reorder");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,[held[0],held[0],..held.Skip(2)],true,10000),"cooldown_rows_cannot_duplicate");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,[held[0] with{ReadyAtMs=-1},..held.Skip(1)],true,10000),"negative_deadline_rejected");
+Check(!MobileBladeCooldownContract.IsSnapshotValid(exact,held,true,-1),"negative_snapshot_time_rejected");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog12 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
 
 // Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
 internal static class OriginalRootContract

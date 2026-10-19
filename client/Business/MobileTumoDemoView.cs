@@ -13,7 +13,8 @@ internal sealed record MobileTumoDemoView(
     bool RootEndurance = false, Jianxia2.Shared.MobileBladeTargetHealthPolicy? TargetHealthPolicy = null,
     Jianxia2.Shared.MobileDachengPassiveGrant? DachengPassive = null,
     long? CurrentHp = null, long? CurrentMaxHp = null, long? CurrentMaxMp = null,
-    bool? TargetLocallyInRange = null)
+    bool? TargetLocallyInRange = null,
+    Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot Cooldown = default)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -47,8 +48,19 @@ internal sealed record MobileTumoDemoView(
             "大乘如来心法：等待服务器授予确认。") + "\n" + HeroResourceText +
         (DachengPassiveKnown && (CurrentMaxHp != DachengPassive!.MaxHp || CurrentMaxMp != DachengPassive.MaxMp) ?
             "（上限待同步）" : "");
+    // Snapshot is the Networking projection for the current selection. A local
+    // countdown never authorizes a cast or substitutes for the accepted server state.
+    internal bool CooldownKnown => RootCombat && SourceKnown && Selected is { Cooldown: { } policy } d &&
+        Jianxia2.Shared.MobileBladeCooldownContract.IsPolicyValid(d.DefinitionId, policy) &&
+        Cooldown.Known && Cooldown.DurationMs == policy.DurationMs && Cooldown.RemainingMs >= 0;
+    internal bool CooldownReady => !RootCombat || CooldownKnown && Cooldown.ClockValid && Cooldown.RemainingMs == 0;
+    internal static string CooldownSeconds(long milliseconds) => (Math.Ceiling(milliseconds / 100d) / 10d).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    internal string CooldownText => !RootCombat ? "" : Selected is null ? "冷却待选择已确认技能。" :
+        !CooldownKnown ? "冷却状态待服务器同步。" : !Cooldown.ClockValid ? "服务器冷却时钟待同步，暂不能施放。" :
+        (Cooldown.RemainingMs > 0 ? "独立冷却：约剩" + CooldownSeconds(Cooldown.RemainingMs) + "秒" : "独立冷却已就绪") +
+        "（NEW " + CooldownSeconds(Cooldown.DurationMs) + "秒）；施放仍由服务器确认。";
     internal bool Ready => (!RootEndurance || EnduranceHealthCurrent) && SourceKnown && Selected is { ManaCost: >= 0 } d && CurrentMp is >= 0 && CurrentMp.Value >= d.ManaCost &&
-        WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && TargetLocallyInRange == true && CanSubmit;
+        WeaponKnown && WeaponEligible && TargetKnown && TargetSelected && !Pending && TargetLocallyInRange == true && CooldownReady && CanSubmit;
     internal string PendingText => Pending && SourceKnown && Definitions.SingleOrDefault(d => d.DefinitionId == PendingDefinitionId) is { } held ?
         "服务器在途：" + NameOf(held.DisplaySkillId) + "；改选仅影响下一次提交。" : "已提交，等待服务器确认；不会自动重发。";
     internal string Reason => Pending ? PendingText :
@@ -64,13 +76,14 @@ internal sealed record MobileTumoDemoView(
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
         TargetLocallyInRange == false ? "目标超出当前可施放范围，请手动走近并停止后再操作。" :
+        RootCombat && (!CooldownKnown || !Cooldown.ClockValid || Cooldown.RemainingMs > 0) ? CooldownText :
         !CanSubmit ? (string.IsNullOrWhiteSpace(Status) ? "当前操作尚不可提交，请等待服务器状态。" : Status) :
         TargetLocallyInRange is null ? "当前位置与目标距离待同步，请停止移动后再操作。" :
         "已选中" + TargetName + "，快捷1将提交一次" + Name + ModeName + "。";
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog11_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录11独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog12_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录12独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
@@ -79,6 +92,8 @@ internal sealed record MobileTumoDemoView(
         "out_of_range" or "tumo_demo_out_of_range" => "目标超出服务器允许范围，请手动走近并停止后再操作。",
         "mobile_tumo_position_or_range" => "当前位置或目标距离尚未符合施放要求，请手动走近目标、停止后等待位置同步。",
         "moving" => "请先停止移动并等待位置同步，再施放技能。",
+        "blade_root_cooldown" => "当前技能仍在冷却，请等待服务器确认后再施放。",
+        "blade_root_clock_rollback" => "服务器冷却时钟待同步，暂不能施放。",
         "scope_changed" or "tumo_demo_scope_changed" => "地图或角色作用域已变化，等待当前服务器状态。",
         "tumo_demo_waiting_for_completion" or "response_timeout" or "tumo_demo_response_timeout" => "操作结果未知，等待迟到响应；长时间未恢复请重新连接核对，勿重复提交。",
         null or "" => "当前操作尚不可提交，请读取服务器状态。",
@@ -124,7 +139,7 @@ internal sealed record MobileTumoDemoView(
         (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText :
             RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。" :
             "NEW单主根试验战斗；可能未命中，非完整原版平衡。" + (DamoFollowupKnown || WuchangFollowupKnown ? "" : "不执行子技能链。")) + "\n" +
-        CostText + "；" + MpText + "。\n" + TargetHealthText + "\n" +
+        CostText + "；" + MpText + "。\n" + CooldownText + "\n" + TargetHealthText + "\n" +
         (FollowupText.Length == 0 ? "" : FollowupText + "\n") + Reason :
         // Keep menu22's two-action, no-damage presentation separate.
         "NEW动作演示，不造成伤害。\n" + CostText + "；" + MpText + "。\n" +

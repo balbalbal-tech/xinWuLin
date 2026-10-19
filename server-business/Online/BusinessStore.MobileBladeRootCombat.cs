@@ -43,7 +43,7 @@ internal sealed record StoredMobileBladeRootImpact
 
 internal static class MobileBladeRootCombatPolicy
 {
-    internal const int Version=27,FieldVersion=28,EnduranceVersion=29;
+    internal const int Version=30,FieldVersion=31,EnduranceVersion=32;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -111,12 +111,18 @@ internal static class MobileBladeRootCombatPolicy
     internal static readonly string LegacyCatalog10FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog9FieldHash+"|catalog10|cast-owner-v25|"+LegacyCatalog10Hash);
     internal static readonly string LegacyCatalog10EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog9EnduranceHash+"|catalog10|cast-owner-v26|"+LegacyCatalog10Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.Catalog10All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog10Hash+
+    internal static readonly string LegacyCatalog11Hash=AdventureInitialPolicy.Digest(LegacyCatalog10Hash+
         "|catalog11|cast-owner-v27|Wuchang28-next1910-once-ordinal2-core11-after-first-impact|"+
         WuchangNextCombatArithmetic.CanonicalRules+"|"+
+        string.Join("|",BladeRootCombatDefinitions.Catalog11All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string LegacyCatalog11FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog10FieldHash+"|catalog11|cast-owner-v28|"+LegacyCatalog11Hash);
+    internal static readonly string LegacyCatalog11EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog10EnduranceHash+"|catalog11|cast-owner-v29|"+LegacyCatalog11Hash+"|"+
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog11All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog11Hash+
+        "|catalog12|cast-owner-v30|accepted-per-definition-UTC-cooldown-frozen|"+MobileBladeCooldownContract.CanonicalRules+"|"+
         string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog10FieldHash+"|catalog11|cast-owner-v28|"+Hash);
-    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog10EnduranceHash+"|catalog11|cast-owner-v29|"+Hash+"|"+
+    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog11FieldHash+"|catalog12|cast-owner-v31|"+Hash);
+    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog11EnduranceHash+"|catalog12|cast-owner-v32|"+Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
@@ -142,7 +148,10 @@ internal static class MobileBladeRootCombatPolicy
         marker.Version==23&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog9EnduranceHash||
         marker.Version==24&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog10Hash||
         marker.Version==25&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog10FieldHash||
-        marker.Version==26&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog10EnduranceHash);
+        marker.Version==26&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog10EnduranceHash||
+        marker.Version==27&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog11Hash||
+        marker.Version==28&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog11FieldHash||
+        marker.Version==29&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog11EnduranceHash);
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is

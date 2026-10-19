@@ -7,18 +7,18 @@ namespace Jianxia2.Shared;
 internal static class MobileBladeRootAdmissionShapes
 {
     private readonly record struct Shape(int Source, int Display, string Id, int Level,
-        int Mana, uint Chant, uint Channel, uint Cast, int NormalStop, MobileBladeFollowupDefinition? Followup=null);
+        int Mana, int CooldownMs, uint Chant, uint Channel, uint Cast, int NormalStop, MobileBladeFollowupDefinition? Followup=null);
 
     // Order is part of the current catalog. No mutable collection or row escapes this class.
     private static readonly IReadOnlyList<Shape> Rows=Array.AsReadOnly(new[]
     {
-        new Shape(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,1,1,0,666,266,1000),
-        new Shape(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,1,1,0,500,500,1000),
-        new Shape(24,11036,MobileBladeRootCombatContract.ZhanmoDefinitionId,1,2,0,666,333,1000),
-        new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,0,666,333,1034),
-        new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,0,600,433,1034),
-        new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,0,600,266,1000,MobileBladeRootCombatContract.WuchangFollowup),
-        new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup)
+        new Shape(2359,1038,MobileBladeRootCombatContract.TumoDefinitionId,1,1,1500,0,666,266,1000),
+        new Shape(2360,11027,MobileBladeRootCombatContract.WubuDefinitionId,1,1,5000,0,500,500,1000),
+        new Shape(24,11036,MobileBladeRootCombatContract.ZhanmoDefinitionId,1,2,2000,0,666,333,1000),
+        new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,4000,0,666,333,1034),
+        new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,3000,0,600,433,1034),
+        new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,8000,0,600,266,1000,MobileBladeRootCombatContract.WuchangFollowup),
+        new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,6500,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
@@ -36,11 +36,19 @@ internal static class MobileBladeRootAdmissionShapes
 
     internal static bool HasFollowup(string? id)=>Rows.Any(row=>row.Id==id&&row.Followup is not null);
 
+    internal static MobileBladeCooldownPolicy? CooldownFor(string? id)
+    {
+        foreach(var row in Rows)
+            if(row.Id==id)return new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
+        return null;
+    }
+    internal static string CooldownCanonicalRows=>string.Join("|",Rows.Select(row=>FormattableString.Invariant($"{row.Source}:{row.Display}:{row.Id}:{row.CooldownMs}")));
+
     private static bool HasDigestShape(MobileBladeActionDefinition? value)=>
         value is not null&&value.ConfigurationDigest is{Length:64}&&value.ConfigurationDigest.All(char.IsAsciiHexDigit);
     private static bool Matches(Shape row,MobileBladeActionDefinition value)=>
         value.SourceSkillId==row.Source&&value.DisplaySkillId==row.Display&&value.DefinitionId==row.Id&&
         value.Level==row.Level&&value.ManaCost==row.Mana&&value.ChantMilliseconds==row.Chant&&
         value.ChannelMilliseconds==row.Channel&&value.CastMilliseconds==row.Cast&&value.NormalStopMilliseconds==row.NormalStop&&
-        value.Followup==row.Followup;
+        value.Followup==row.Followup&&value.Cooldown==new MobileBladeCooldownPolicy(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
 }

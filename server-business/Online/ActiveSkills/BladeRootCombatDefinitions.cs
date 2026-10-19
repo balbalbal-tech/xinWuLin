@@ -25,19 +25,33 @@ internal static class BladeRootCombatDefinitions
     private static readonly MobileBladeActionDefinition Catalog9Damo=CreateDamoFollowup(LegacyDamo);
     // Frozen pre-passive records are used only to recognize exact legacy saves.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog9All{get;}=Array.AsReadOnly(new[]{Catalog9Tumo,Catalog9Wubu,Catalog9Zhanmo,Catalog9Ranmu,Catalog9Fengmo,Catalog9Wuchang,Catalog9Damo});
-    internal static readonly MobileBladeActionDefinition Tumo=WithDachengPassive(Catalog9Tumo);
-    internal static readonly MobileBladeActionDefinition Wubu=WithDachengPassive(Catalog9Wubu);
-    internal static readonly MobileBladeActionDefinition Zhanmo=WithDachengPassive(Catalog9Zhanmo);
-    internal static readonly MobileBladeActionDefinition Ranmu=WithDachengPassive(Catalog9Ranmu);
-    internal static readonly MobileBladeActionDefinition Fengmo=WithDachengPassive(Catalog9Fengmo);
+    private static readonly MobileBladeActionDefinition Catalog11Tumo=WithDachengPassive(Catalog9Tumo);
+    private static readonly MobileBladeActionDefinition Catalog11Wubu=WithDachengPassive(Catalog9Wubu);
+    private static readonly MobileBladeActionDefinition Catalog11Zhanmo=WithDachengPassive(Catalog9Zhanmo);
+    private static readonly MobileBladeActionDefinition Catalog11Ranmu=WithDachengPassive(Catalog9Ranmu);
+    private static readonly MobileBladeActionDefinition Catalog11Fengmo=WithDachengPassive(Catalog9Fengmo);
     private static readonly MobileBladeActionDefinition Catalog10Wuchang=WithDachengPassive(Catalog9Wuchang);
-    internal static readonly MobileBladeActionDefinition Wuchang=WithWuchangFollowup(Catalog10Wuchang);
-    internal static readonly MobileBladeActionDefinition Damo=WithDachengPassive(Catalog9Damo);
-    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog10All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Catalog10Wuchang,Damo});
+    private static readonly MobileBladeActionDefinition Catalog11Wuchang=WithWuchangFollowup(Catalog10Wuchang);
+    private static readonly MobileBladeActionDefinition Catalog11Damo=WithDachengPassive(Catalog9Damo);
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog10All{get;}=Array.AsReadOnly(new[]{Catalog11Tumo,Catalog11Wubu,Catalog11Zhanmo,Catalog11Ranmu,Catalog11Fengmo,Catalog10Wuchang,Catalog11Damo});
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog11All{get;}=Array.AsReadOnly(new[]{Catalog11Tumo,Catalog11Wubu,Catalog11Zhanmo,Catalog11Ranmu,Catalog11Fengmo,Catalog11Wuchang,Catalog11Damo});
+    internal static readonly MobileBladeActionDefinition Tumo=WithCooldown(Catalog11Tumo);
+    internal static readonly MobileBladeActionDefinition Wubu=WithCooldown(Catalog11Wubu);
+    internal static readonly MobileBladeActionDefinition Zhanmo=WithCooldown(Catalog11Zhanmo);
+    internal static readonly MobileBladeActionDefinition Ranmu=WithCooldown(Catalog11Ranmu);
+    internal static readonly MobileBladeActionDefinition Fengmo=WithCooldown(Catalog11Fengmo);
+    internal static readonly MobileBladeActionDefinition Wuchang=WithCooldown(Catalog11Wuchang);
+    internal static readonly MobileBladeActionDefinition Damo=WithCooldown(Catalog11Damo);
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
     {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,MobileBladeRootCombatContract.WuchangDefinitionId=>Wuchang,MobileBladeRootCombatContract.DamoDefinitionId=>Damo,_=>null};
+    internal static MobileBladeActionDefinition WithCooldown(MobileBladeActionDefinition original)
+    {
+        var policy=MobileBladeCooldownContract.ForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_cooldown_definition");
+        string recipe=FormattableString.Invariant($"blade-root-cooldown-config-v1|base-definition={original.ConfigurationDigest}|policy={policy.PolicyId}|version={policy.Version}|duration-ms={policy.DurationMs}|rules={MobileBladeCooldownContract.CanonicalRules}");
+        return original with{Cooldown=policy,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+    }
     private static MobileBladeActionDefinition Create(int source,int display,string id,uint channel,uint cast,string luaSha)
     {
         string recipe=FormattableString.Invariant($"blade-root-combat-config-v1|{id}|gs={source}|mobile={display}|level=1|mp=1|stages=0,{channel},{cast},0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={luaSha}|rules={BladeRootCombatArithmetic.CanonicalRules}");

@@ -29,21 +29,21 @@ try {
   Check (($v.Args -join '|') -ceq '--mobile-multicorner-path|true|--mobile-blade-root-combat|true' -and $v.SourceOnly.Count -eq 0) "$target exact root-combat optional flags"
   Check ($v.Equipment -and $v.Ordinary -and $v.Bounded -eq ($target -ceq 'Server')) "$target root-combat transport parents"
   Check ($v.Profile -ceq 'new-mobile-two-player-equipment-crossmap-v1' -and $v.Marker -ceq 'new-mobile-blade-root-combat-25-8-v1') "$target root-combat distinct marker"
-  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog11' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target root-combat fresh save resources-only"
+  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-combat-20261018-v1-catalog12' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target root-combat fresh save resources-only"
  }
  foreach($target in @('Server','Client')) {
   $v=& $h -Target $target -BladeRootField
   Check (($v.Args -join '|') -ceq '--mobile-multicorner-path|true|--mobile-blade-root-field|true' -and $v.SourceOnly.Count -eq 0) "$target exact field optional flags"
   Check ($v.Equipment -and $v.Ordinary -and $v.Bounded -eq ($target -ceq 'Server')) "$target field transport parents"
   Check ($v.Profile -ceq 'new-mobile-two-player-equipment-crossmap-v1' -and $v.Marker -ceq 'new-mobile-blade-root-field-25-8-v1') "$target field distinct marker"
-  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-field-20261018-v1-catalog11' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target field fresh save resource-only"
+  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-field-20261018-v1-catalog12' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target field fresh save resource-only"
  }
  foreach($target in @('Server','Client')) {
   $v=& $h -Target $target -BladeRootEndurance
   Check (($v.Args -join '|') -ceq '--mobile-multicorner-path|true|--mobile-blade-root-endurance|true' -and $v.SourceOnly.Count -eq 0) "$target exact endurance optional flags"
   Check ($v.Equipment -and $v.Ordinary -and $v.Bounded -eq ($target -ceq 'Server')) "$target endurance transport parents"
   Check ($v.Profile -ceq 'new-mobile-two-player-equipment-crossmap-v1' -and $v.Marker -ceq 'new-mobile-blade-root-endurance-25-8-v1') "$target endurance distinct marker"
-  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog11' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target endurance fresh save paths-only"
+  Check ($v.Save -ceq 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog12' -and $v.Paths.Count -eq 3 -and $v.Paths.Maps -ceq 'saved-map.pak') "$target endurance fresh save paths-only"
  }
  foreach($key in @('BladeActionDemo','BladeRootCombat','BladeRootField','MobileCombatPractice','FemaleMap25','MobileMultiCornerPath','EquipmentCrossMap','SkipClientBuild','MobileMap')) {
   $params=@{Target='Client';BladeRootEndurance=$true};$params[$key]=if($key -eq 'MobileMap'){25}else{$false}
@@ -126,5 +126,5 @@ try {
   $baseFunction=$baseAst.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true)
   Check ($null -ne $currentFunction -and $currentFunction.Extent.Text -ceq $baseFunction.Extent.Text) "actual unchanged transport build and receipt function $name"
  }
- Write-Output "FINALPASS $checks catalog11 seven-root launch paths plus unchanged two-action Demo actual preparation checks; no SDK native game or save"
+ Write-Output "FINALPASS $checks catalog12 seven-root launch paths plus unchanged two-action Demo actual preparation checks; no SDK native game or save"
 } finally { if(Test-Path $temp){Remove-Item $temp -Recurse -Force} }
