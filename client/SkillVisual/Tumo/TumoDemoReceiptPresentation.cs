@@ -5,6 +5,7 @@ using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.SkillVisual.Ranmu;
 using Jianxia2.Client.SkillVisual.Fengmo;
 using Jianxia2.Client.SkillVisual.Wuchang;
+using Jianxia2.Client.SkillVisual.Damo;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -73,7 +74,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
-                            11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(), 11041 => WuchangPresentationProfile.Load(),
+                            11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(), 11041 => WuchangPresentationProfile.Load(), 11038 => DamoPresentationProfile.Load(),
                             _ => throw new InvalidDataException("blade_demo_source_definition") };
                         _sources.Add(definition.DisplaySkillId, source);
                     }
@@ -85,12 +86,13 @@ internal partial class TumoDemoReceiptPresentation : Node
                     else if (definition.DisplaySkillId == 11037) StartOriginalReady(RanmuPresentationProfile.ReadyDurationMilliseconds);
                     else if (definition.DisplaySkillId == 11040) StartOriginalReady(FengmoPresentationProfile.ReadyDurationMilliseconds, FengmoPresentationProfile.ReadyScale);
                     else if (definition.DisplaySkillId == 11041) StartOriginalReady(WuchangPresentationProfile.ReadyDurationMilliseconds, WuchangPresentationProfile.ReadyScale);
+                    else if (definition.DisplaySkillId == 11038) StartOriginalReady(DamoPresentationProfile.ReadyDurationMilliseconds, DamoPresentationProfile.ReadyScale);
                     break;
                 case TumoDemoVisualAction.ChannelSound:
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
                     if (definition.DisplaySkillId != 11037)
                     {
-                        PlaySound(definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
+                        PlaySound(definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
                     }
                     break;
@@ -118,7 +120,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!CurrentCaster || !_sequence.Active || _damageConsumed || _castReceipt == 0 || receipt <= _castReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
-            held.Definition?.DisplaySkillId != 11041 || !Equals(held.Definition, current.Definition) ||
+            held.Definition?.DisplaySkillId is not (11041 or 11038) || !Equals(held.Definition, current.Definition) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
             !Valid(target) || !targetCurrent() || attackResult is not (1 or 2) || damage < 0 || attackResult == 1 && damage != 0)
@@ -129,12 +131,12 @@ internal partial class TumoDemoReceiptPresentation : Node
         {
             ClearDamageSound(); _damageTarget = target; _damageTargetCurrent = targetCurrent;
             _damageTargetExit = ClearDamageSound; target.TreeExiting += _damageTargetExit;
-            _damageSound = PlaySound(WuchangPresentationProfile.DamageSoundPath); DamageSoundCount++;
+            _damageSound = PlaySound(held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath); DamageSoundCount++;
             return true;
         }
         catch (Exception error)
         {
-            ClearDamageSound(); GD.PushWarning("wuchang_actual176_sound_unavailable_once:" + error.GetType().Name);
+            ClearDamageSound(); GD.PushWarning("blade_actual176_sound_unavailable_once:" + error.GetType().Name);
             return false; // A missing OGG never blocks numbers, hurt, or Death.
         }
     }

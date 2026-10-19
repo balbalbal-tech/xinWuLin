@@ -14,9 +14,9 @@ internal sealed record MobileTumoDemoView(
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
     internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
@@ -50,7 +50,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog7_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录7独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog8_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录8独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
@@ -77,6 +77,7 @@ internal sealed record MobileTumoDemoView(
         (Selected is { DisplaySkillId: 11037 } ? "燃木原Channel声音、Go/Hit为空；未接missile与子技能链。\n" : "") +
         (Selected is { DisplaySkillId: 11040 } ? "封魔原Go地址与Hit依赖未闭；不补造命中特效，未接missile与子技能链。\n" : "") +
         (Selected is { DisplaySkillId: 11041 } ? "无常原UseAR0/TargetType1；本档采用NEW单个已确认敌人命中试验。未执行击退、Next1910、子168或missile58；Go/Hit网格身份未闭。\n" : "") +
+        (Selected is { DisplaySkillId: 11038 } ? "达摩武经仅第一主根试验；原Go未闭、Hit为空。未执行Next172多段伤害与眩晕、子173/174或missile59；当前真刀资格为服务器确认的NEW唯一实例准入，非原学技。\n" : "") +
         (RootCombat ? "采用本模式NEW测试规则；可能未命中，不执行子技能链，非完整原版平衡。\n" + TargetHealthText + "\n" :
         "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n") + Reason;
 }

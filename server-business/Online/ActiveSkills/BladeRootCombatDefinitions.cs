@@ -20,10 +20,12 @@ internal static class BladeRootCombatDefinitions
     internal static readonly MobileBladeActionDefinition Fengmo=CreateFengmo();
     private const string WuchangSha="c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d";
     internal static readonly MobileBladeActionDefinition Wuchang=CreateWuchang();
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang});
-    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,_=>null};
+    private const string DamoSha="7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150";
+    internal static readonly MobileBladeActionDefinition Damo=CreateDamo();
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
+    internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
-    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,MobileBladeRootCombatContract.WuchangDefinitionId=>Wuchang,_=>null};
+    {MobileBladeRootCombatContract.TumoDefinitionId=>Tumo,MobileBladeRootCombatContract.WubuDefinitionId=>Wubu,MobileBladeRootCombatContract.ZhanmoDefinitionId=>Zhanmo,MobileBladeRootCombatContract.RanmuDefinitionId=>Ranmu,MobileBladeRootCombatContract.FengmoDefinitionId=>Fengmo,MobileBladeRootCombatContract.WuchangDefinitionId=>Wuchang,MobileBladeRootCombatContract.DamoDefinitionId=>Damo,_=>null};
     private static MobileBladeActionDefinition Create(int source,int display,string id,uint channel,uint cast,string luaSha)
     {
         string recipe=FormattableString.Invariant($"blade-root-combat-config-v1|{id}|gs={source}|mobile={display}|level=1|mp=1|stages=0,{channel},{cast},0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={luaSha}|rules={BladeRootCombatArithmetic.CanonicalRules}");
@@ -74,6 +76,18 @@ internal static class BladeRootCombatDefinitions
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
             ChantMilliseconds=0,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000};
     }
+    private static MobileBladeActionDefinition CreateDamo()
+    {
+        // Original31 supplies MP14/X120/Series7/WeaponLimit40. Existing
+        // Detail3 true-blade selection is NEW bounded admission, not complete
+        // native equipment/learning restoration. IndependentNext172 is not run.
+        // Original display stages0/466/400/433 and Ready1300 are source facts;
+        // NEW stop1301 preserves the1.3000001 key tail, not render progress.
+        string recipe=FormattableString.Invariant($"blade-root-damo-config-v1|{MobileBladeRootCombatContract.DamoDefinitionId}|gs=31|mobile=11038|level=1|mp=14|original-stages=0,466,400,433|new-stages=0,466,400|new-stop=1301|original-ready=1300|original-ready-scale=0.8|original-clip-stop=1000|original-key-extent=1300.0001|original-weapon-limit=40|new-weapon-admission=only-real-source-detail3|excluded=Next172-damage-and-vertigo,Sub173,Sub174,Missile59|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={DamoSha}|rules={DamoRootCombatArithmetic.CanonicalRules}");
+        return new(){SourceSkillId=31,DisplaySkillId=11038,Level=1,ManaCost=14,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
+            ChantMilliseconds=0,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301};
+    }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
@@ -105,6 +119,16 @@ internal static class BladeRootCombatDefinitions
         WuchangRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadWuchang(1910,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","1910.lua"))));
+        var damo=TumoSourceConfig.ReadDamo(31,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"damo","31.lua")));
+        _=DamoRootFactor.Parse(damo);
+        if(damo.SkillId!=Damo.SourceSkillId||damo.Level!=Damo.Level||damo.ManaPointCost!=Damo.ManaCost)
+            throw new InvalidDataException("blade_root_damo_source_configuration_domain");
+        // Independent172 contains damage and vertigo. This is source proof only.
+        DamoRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadDamo(172,1,
+            File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(resourceRoot,"damo","172.lua"))));
         if(BladeRootCombatArithmetic.Contract!=MobileBladeRootCombatContract.RulesId||!MobileBladeRootCombatContract.IsCatalogShapeValid(All))
             throw new InvalidDataException("blade_root_combat_configuration_domain");
     }

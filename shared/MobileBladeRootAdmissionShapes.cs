@@ -17,7 +17,8 @@ internal static class MobileBladeRootAdmissionShapes
         new Shape(24,11036,MobileBladeRootCombatContract.ZhanmoDefinitionId,1,2,0,666,333,1000),
         new Shape(27,11037,MobileBladeRootCombatContract.RanmuDefinitionId,1,5,0,666,333,1034),
         new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,0,600,433,1034),
-        new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,0,600,266,1000)
+        new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,0,600,266,1000),
+        new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,0,466,400,1301)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>

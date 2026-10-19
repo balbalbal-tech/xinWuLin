@@ -1,0 +1,126 @@
+{
+  "scope": "Static deterministic source extraction and exact original skeleton reachability; no SDK/node result.",
+  "source": {
+    "path": "/workspace/shared/mobile-after-wuchang-visual-review/source/skill_sl_1006_m1.anim",
+    "bytes": 618555,
+    "gitBlob": "09af7a36e8f6dd31cb5b520025872c2bc807bf0a",
+    "sha256": "7c6580e112336b7c98ca700dead1c80f78ce0a540c84a77b9eac4c3991b7276a"
+  },
+  "derived": {
+    "path": "/workspace/shared/mobile-blade-damo-client/overlay/client/SkillVisual/Damo/Source/damo-m1.json",
+    "bytes": 304802,
+    "sha256": "d09baf2f81aaeb248f40cfd963b2cf8766e4b3c19cb9513aaccc14fff09c1487",
+    "gitBlob": "4096a1097c619dc777a9cd008420f59f62b156b6",
+    "classification": "NEW derived payload from exact original anim; not an existing original JSON"
+  },
+  "exporter": {
+    "path": "/workspace/shared/mobile-blade-damo-client/overlay/tools/export_damo_visual.py",
+    "bytes": 3080,
+    "sha256": "e81d830102b2452ff14ac6a48d65f8e70d51755643ca772a4b9de5f308458c6b",
+    "gitBlob": "5ebc24f7645683c9501634039a6c2d8ced611688"
+  },
+  "tracks": 123,
+  "keys": 1308,
+  "uniqueBoundPaths": [
+    "Bip001",
+    "Bip001/$wing",
+    "Bip001/$youshou",
+    "Bip001/$zuoshou",
+    "Bip001/Bip001 Footsteps",
+    "Bip001/Bip001 Pelvis",
+    "Bip001/Bip001 Pelvis/Bip001 Spine",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11",
+    "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub"
+  ],
+  "reachableUnique": true,
+  "keyExtent": 1.3000001,
+  "serializedStop": 1,
+  "playbackDuration": 1.3000001,
+  "sourceStage": [
+    0,
+    466,
+    400,
+    433
+  ],
+  "newContractStage": [
+    0,
+    466,
+    400
+  ],
+  "newNormalStopMilliseconds": 1301,
+  "ready": {
+    "binding": "sfx_sl_ty_dg|true|self|$youshou|1300|0.8|CasterRotation",
+    "durationMs": 1300,
+    "scale": 0.8
+  },
+  "audio": [
+    {
+      "path": "/workspace/shared/mobile-after-wuchang-visual-review/source/dmwjA.ogg",
+      "gitBlob": "47d1a1b9514466eb1d230ae987cb00e97fb1f87a",
+      "bytes": 15100,
+      "sha256": "6ecb39e13810c05a0b339d2b403097e19aa83419b3ba37cdb6136fd9d5d93413",
+      "officialRef": "df7146e7",
+      "officialPath": "client/assets/audio/dmwjA.ogg"
+    },
+    {
+      "path": "/workspace/shared/mobile-after-wuchang-visual-review/source/dmwjB.ogg",
+      "gitBlob": "477382cba4b626995afbb6822cc50bbf00f92308",
+      "bytes": 13602,
+      "sha256": "66e7e65c2f2e417241005e2fa4cb0c49c174a265b8f235b0eccdd0560c9edad4",
+      "officialRef": "df7146e7",
+      "officialPath": "client/assets/audio/dmwjB.ogg"
+    }
+  ],
+  "sourceReview": {
+    "plan": {
+      "path": "/workspace/shared/mobile-after-wuchang-visual-review/PLAN.md",
+      "bytes": 6425,
+      "sha256": "8535386c20ce8afeb7c7a1027d5b4906f079954fe9820d34b7272a75f3861082",
+      "gitBlob": "a07298e9295d7c14dfa398722054cb8b826900c0"
+    },
+    "proof": {
+      "path": "/workspace/shared/mobile-after-wuchang-visual-review/PROOF.json",
+      "bytes": 48292,
+      "sha256": "89fbe5c98487f86edda3a642067241b7040a18793a7d6fbb87af70bfb39d32eb",
+      "gitBlob": "7225478929027443e0f79fdd0ab7bf594b0807c5"
+    }
+  },
+  "unrestored": [
+    "OriginalGo six visible layers are not closed: three non-deadbeef mesh GUIDs lack exact asset mapping, two layers lost native mesh identity; no partial fake whole effect.",
+    "OriginalHit effect fields are empty.",
+    "Next172 extra damage and15%stun are not executed by this NEW single-main-root trial."
+  ],
+  "damageSound": "dmwjB is only current held root positive actual176, once, same target creation. Zero/miss silent; no local clock authority."
+}

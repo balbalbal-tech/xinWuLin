@@ -1,0 +1,35 @@
+# Damo31 / mobile11038: bounded first-root integration
+
+Existing Root23, Field24 and Endurance25 use catalog8 and new fresh ledger versions18/19/20. Runtime/capability names stay unchanged. Precisely identified previous worlds receive blade_root_catalog8_requires_new_fresh_save. Demo22 retains its two-item no-damage catalog2 and existing saves.
+
+The closed admission table adds exactly source31/display11038/level1/MP14 and definition gs31-mobile11038-l1-root-combat-v1. Its descriptor has Chant0, Channel466, Cast400 and NEW NormalStop1301ms. Original stage array0/466/400/433 is retained as source evidence; its last433 does not become a new protocol field. Original Ready1300ms/.8, action key tail1.3000001s and serializedStop1s are separate facts. The server stop threshold does not guarantee client render progress.
+
+Host execution adds only the exact31/11038/L1/cost14 dispatch to named PrepareDamoMana. The same executor retains owner/selection/source-life/metric CAS, durable whole-proposal commit, both cast and RNG dictionary publication, single impact lease, one-shot witness and retirement fences. Old six definition recipes and the Endurance wrapper retain their bytes. The shape table is not a source-proof mechanism or arbitrary skill/mana authority.
+
+Original GS31 WeaponLimit40 and current source blade(0,3,53) agree under the existing mask rule: bit3=8 lies in40. Only the already-validated true blade remains admitted; bit5 is not newly opened. This is NEW exact-instance admission, not restoration of the complete original native equipment/learning gate. Source damage_life X120/Series7 uses actual blade Project/Sample and both persisted RNG streams, not fixed120 damage.
+
+Independent Next172 contains X140 damage and15-percent vertigo; its children173/174 probability0 does not remove that independent stage. This feature executes only31's first damage_life root. It executes no Next172 damage or vertigo, child173/174, missile59, area, extra state or unresolved Go/Hit geometry. Client presentation uses original action/Ready, dmwjA at194 and dmwjB only from a matching held-root/current-creation nonzero actual176 once.
+
+## Finite verification scope
+
+The admission pure expands to seven ordered rows and exactMP14/466/400/1301 bounds while preserving the historical four-row predicate oracle. A single fresh Endurance1440 TCP chain uses real25-to8 movement and equipped source blade. It asks for31 until two real nonlethal hits, accepts each old six roots once, then uses MP1 Tumo for natural death, capped at40 accepted roots. The fixture checks actual authoritative MP before waiting for cast readiness and fails on insufficient cost; no seed override, MP grant or waiting for an assumed refill. Normal two31 and sixold roots cost46MP; extra31 misses consume real14 and can cause bounded failure.
+
+The chain preserves exact187/188/stages/witness/176/197, realMP85, exact source HP-write observations, source540 replacement and cold-ledger checks. The eight private receipt-helper groups are included, not another project. Client consumer, original actor and UI remain separate evidence.
+
+Status: first admission build0/0 and pure173, then first Host build0/0 and real TCP182, all natural exit0. No production or fixture revision occurred during these runs. Two pre-build fixture snapshots were corrected before the unique integration; their original files and static receipts remain. Source130, namedMP14-131 and client results retain separate evidence.
+
+## Actual first-chain evidence
+
+The integrated predecessor is accepted131, official commit `c428124b3924512352028e3e562a5a3ca9cddbf4`, tree `0aa695ca5a1c62188c231550cf422556ae3c07f6`. It includes source130 (reader32) and namedMP14-131 (pure35). The immutable initial joint records source130 plus the then-pending namedMP14 seal; separate actual-base and later official195 receipts establish the final parent without rewriting the tested joint. All41 payload paths and42 original resource prerequisites were verified. The new Damo curve JSON/exporter are derived payload, not original prerequisites.
+
+The admission phase evaluated one project/six authored inputs, with the table in Compile and no ProjectReference, and passed173 checks. Host independently evaluated69 projects/1269 authored inputs and locked13 runtime inputs,3 external configurations and25 configuration probes. Host build completed0 warnings/0 errors and TCP182 includes8 private receipt groups. These are evaluated input counts, not Csc invocation counts. Both actual closures and all41 payload paths read back without drift.
+
+Thirteen roots were accepted under the40 cap:12 hits, one old Ranmu miss,11 nonlethal hits and one natural death. New Damo hit twice: MP100→86→72, HP1440→1413 for27, then1413→1367 for46. Actual attack samples25/42 and weapon samples30/31 produced raw factors30/50 from current blade bounds24..44. Each Damo hit used2 external draws and5 probability draws. Its request-to197 observations were1331.7487ms and1318.7191ms; durable accepted-to-ended values were1322ms and1307ms. Both exceed the explicit NEW1301 minimum without claiming local rendered progress.
+
+Every previous root was also accepted. Ranmu's actual miss consumedMP5, used one probability draw and zero external draws, kept physical sample/factor fields null and caused no damage. Other previous roots retained their source costs and definitions. Tumo supplied the final106→0 death. This run does not establish a live Damo miss; that case is only a private deterministic helper check.
+
+All transaction-bound witness/176 values stayed exact. The Wuchang root committed905→869, followed by a captured accepted idle write at frame801,869→870; later same-creation HP85 matched that exact replay. Dead continuation HP1 was separately accepted only with the same creation's real dead flag. One ownerMP85 observation contained53 then54. The finite chain's total51 committed MP fits initial100; it did not need that gain and never waited for refill or altered a seed.
+
+The configured540-frame source gate produced83→new82/full1440. Observed dead frame896 and fresh frame1491 are sampling endpoints, not a claim their difference equals540. Cold reopen preserved true blade, all seven definitions, accepted costs and both RNG histories without applying historical damage to the new creature. The8 included clone groups check catalog8/version20, frozen physical snapshots, X120/draw replay, seeds/counters, exact MP14 and prior costs/digests, fifteen prior-world hashes with named new-fresh rejection, a pure Damo miss/closed sources, and history after legal unequip.
+
+Four actual log/exit pairs cover shape build/run and Host build/TCP. Static revisions1 and2 never ran: the budget read was first incorrectly attached to the fixture tuple, then to MetricState. Final revision3 reads NewMobileMetricSnapshot.Resources under the existing Gate and live-owner check. The original drafts, two static correction receipts and final input lock are preserved. No runtime production or test repair was needed. Client consumer, actor and UI results are separately scoped.

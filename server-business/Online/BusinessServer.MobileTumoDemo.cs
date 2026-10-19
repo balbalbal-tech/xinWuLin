@@ -174,6 +174,8 @@ public sealed partial class BusinessServer
             // immutable definition. No arbitrary caller-supplied mana amount.
             var mana=definition switch
             {
+                {SourceSkillId:31,DisplaySkillId:11038,Level:1,ManaCost:14} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareDamoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:28,DisplaySkillId:11041,Level:1,ManaCost:6} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareWuchangMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:25,DisplaySkillId:11040,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>

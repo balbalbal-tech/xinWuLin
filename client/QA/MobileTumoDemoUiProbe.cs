@@ -31,7 +31,7 @@ public partial class MobileTumoDemoUiProbe : Node
     }
     private async Task<Vector2> RevealBladeRow(SourcePrefabView panel, SourceScrollRegion scroll, Button row)
     {
-        // Aim the chosen row at the visible clip centre. With six rows,
+        // Aim each chosen row at the visible clip centre as the catalog grows,
         // always dragging to the bottom can hide an earlier row (e.g. third).
         // Read the same original foreground endpoints as the production binder;
         // use only real pointer input, never SetOffset or a selection callback.
@@ -144,7 +144,9 @@ public partial class MobileTumoDemoUiProbe : Node
                 // Original mobile stages0/600/433; final1034ms server stop is explicitly NEW.
                 new() { SourceSkillId=25,DisplaySkillId=11040,DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId,ConfigurationDigest=new('4',64),Level=1,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034 },
                 // Original mobile0/600/266; normal1000ms is explicitly NEW.
-                new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000 }
+                new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000 },
+                // Original four source stages0/466/400/433 remain separate; server normal1301ms is NEW.
+                new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301 }
             ];
             var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
             Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
@@ -236,7 +238,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog7_requires_new_fresh_save",null,null,true).Contains("目录7独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog8_requires_new_fresh_save",null,null,true).Contains("目录8独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
@@ -370,6 +372,39 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "sixth_root_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "sixth_owner_reset_revokes_shortcut");
+            // Seventh root: authoritative descriptor, never the mobile UI table's zero cost.
+            var damo=combat with {SelectedDisplaySkillId=11038,CurrentMp=14};
+            Check(MobileTumoDemoView.NameOf(11038)=="达摩武经" && MobileTumoDemoView.IconOf(11038)=="UI_Skill:da_mo_wu_jing", "damo_original_name_icon30096_not_renamed_as_dao_fa");
+            Check(damo.Ready && damo.ManaCost==14 && damo.CostText=="消耗内力14" && damo.Details.Contains("原技能31 / 显示11038"), "damo_confirmed_seventh_descriptor_mp14");
+            Check(!(damo with {CurrentMp=13}).Ready && (damo with {CurrentMp=13}).Reason.Contains("需要14"), "damo_actual_mp13_cannot_pay_mp14");
+            Check(!(damo with {SourceKnown=false}).Ready && (damo with {SourceKnown=false}).Selected is null, "unconfirmed_seventh_definition_is_unknown");
+            Check((known with {SelectedDisplaySkillId=11038}).Selected is null && !(known with {SelectedDisplaySkillId=11038}).Ready, "old_demo_cannot_admit_damo_by_icon");
+            Check((field with {SelectedDisplaySkillId=11038}).ManaCost==14 && (endurance with {SelectedDisplaySkillId=11038}).ManaCost==14, "field_endurance_read_seventh_cost_not_mobile_static_zero");
+            Check(damo.Details.Contains("达摩武经仅第一主根试验") && damo.Details.Contains("原Go未闭、Hit为空") && damo.Details.Contains("未执行Next172多段伤害与眩晕、子173/174或missile59") && damo.Details.Contains("NEW唯一实例准入，非原学技") && !known.Details.Contains("达摩"), "damo_first_root_limits_and_NEW_weapon_rule_are_explicit");
+            owner=new object();current=damo with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "damo_uses_same_original_K");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
+            var damoButton=Walk(panel).OfType<Button>().Single(b=>b.Name=="MobileBladeActionSelect11038");
+            Check(panel.SourceNodeCount==3903 && new[]{1038,11027,11036,11037,11040,11041,11038}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)), "original_K_seven_confirmed_rows");
+            var seventhPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),damoButton);
+            await Click(damoButton,seventhPoint);
+            Check(_selected==11038 && current.SelectedDisplaySkillId==11038 && _requests==beforeRequests, "seventh_real_scroll_and_clipped_pointer_selection_is_not_attack");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力14") && l.Text.Contains("原技能31 / 显示11038") && l.Text.Contains("Next172")), "original_damo_detail_reads_cost_and_source_boundary");
+            ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
+            Check(icon?.Texture is AtlasTexture {Region:var damoRect,Atlas:{} damoAtlas} && damoRect==new Rect2(768,802,48,48) && damoAtlas.GetWidth()==2048, "original_damo30096_atlas_rect");
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11038, "seventh_shortcut_explicit_id_once");
+            current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,SelectedDisplaySkillId=11038};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("无常") && current.SelectedDisplaySkillId==11038 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "old_pending_wuchang_not_rebound_to_selected_damo");
+            current=current with {PendingDefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,SelectedDisplaySkillId=1038};ui.ObserveMobileTumoDemo(owner,current);
+            Check(current.Reason.Contains("达摩武经") && current.SelectedDisplaySkillId==1038 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "pending_damo_not_rebound_to_next_tumo");
+            owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "return_demo_after_seventh_reopens_original_catalog");await Frames();
+            panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            Check(!Walk(panel).OfType<Button>().Any(b=>new[]{11036,11037,11040,11041,11038}.Any(id=>b.Name=="MobileBladeActionSelect"+id)) && new[]{1038,11027}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)) && current.Details.Contains("不造成伤害"), "old_demo_retires_five_new_root_rows");
+            Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "seventh_root_never_enables_normal_six_skill_book");
+            ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "seventh_owner_reset_revokes_shortcut");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

@@ -1,0 +1,120 @@
+{
+  "status": "static source pins; joint test pending",
+  "base_accepted": 129,
+  "originalGS": {
+    "name": "damo",
+    "path": "damo.lua",
+    "bytes": 1052,
+    "gitOid": "09fd809f9c7303105770637c30c6b5a0907709c5",
+    "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+    "source": "script/skill/少林俗家/达摩武经.lua",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "recovery": "base64 UTF-8 display text re-encoded GB18030; exact Git blob OID verified",
+    "executed": false,
+    "repository": "balbalbal-tech/gs"
+  },
+  "baseline": [
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "bytes": 12299,
+      "sha256": "a345748f3d2d62e46ebd9149a011d4b4f1daa1cdee1fd89b556e61ff621ab885"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+      "bytes": 2421,
+      "sha256": "c1a5b416f1a2d770ebd1389ca551db8ccfd70027b20bf66b5d7641b9dc6aa505"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 22458,
+      "sha256": "4b77f6a1ae0f5ffe5679f2b61462686d2ae0e3d15ff71e379ea40ff4599d2c03"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 20864,
+      "sha256": "ff73ef7f872cd99fb8facbb09e0a237809958c6aab4c920edce2ab162d50d61b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "bytes": 10403,
+      "sha256": "13f316f92541ea5b106709037b798e640334985bbfc37c5031aa0197a01a9d52"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "bytes": 3163,
+      "sha256": "31562606cbea4ed507718249b6fb4309b1e7f749d9548a3922fba26a3685c6da"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "bytes": 3025,
+      "sha256": "3ca8666963641500c4f1ceda918934d642ecee282aa38412d98bfdf02729a9cd"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "bytes": 1801,
+      "sha256": "537d4ed3b87d5b88d37ce83121eb0fd0961ae38824cf006b665f946da63efc3d"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "bytes": 2157,
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b"
+    },
+    {
+      "path": "shared/MobileTumoWeaponProtocol.cs",
+      "bytes": 1646,
+      "sha256": "3fff8df75afe711dfd8b5230478b72ea16ce43fec8c4c1c9cdf8abc356649af4"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "bytes": 17855,
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-damo-source-config/FINAL_VALIDATION_RECEIPT.json",
+      "bytes": 13126,
+      "sha256": "05ffa0f541b0a5a120bea48b48755242306f9d76f33855df06c740d784010fed"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-damo-root-ledger/STATIC_REUSE_CHECK.json",
+      "bytes": 519,
+      "sha256": "9a85202c3550fee145a3c1803354771d2c4e2bcdc4b9900579617d735bf8cdb3"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-damo-root-ledger/CATALOG7_HASH_PROOF.json",
+      "bytes": 2183,
+      "sha256": "599f56f7db9db75498d88bcde9a49cbcb866fbfdb24496b7484a3ec36df8eacb"
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-after-wuchang-source-review/READONLY_RECEIPT.json",
+      "bytes": 1819,
+      "sha256": "1444faeb7712b5728d7a4b4a75c1560a3d1f3ef8cab0a6c373d9cc04ae251542"
+    },
+    {
+      "path": "/workspace/shared/mobile-after-wuchang-visual-review/PLAN.md",
+      "bytes": 6425,
+      "sha256": "8535386c20ce8afeb7c7a1027d5b4906f079954fe9820d34b7272a75f3861082"
+    }
+  ],
+  "versions": {
+    "catalog": 8,
+    "single": 18,
+    "field": 19,
+    "endurance": 20
+  },
+  "sourceOnlyResult": {
+    "actualInputs": 19,
+    "checks": 32,
+    "buildExit": 0,
+    "pureExit": 0
+  },
+  "productionWrites": 4,
+  "rngBodyReusedByteExact": true,
+  "jointSDKRuns": 0
+}
