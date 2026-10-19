@@ -116,7 +116,7 @@ function Get-MobileClientBuildOutputs([string]$Root) {
     $dir=Join-Path $Root 'client/.godot/mono/temp/bin/Debug'
     $deps=Join-Path $dir 'Jianxia2.Client.deps.json'
     if(-not (Test-Path -LiteralPath $deps -PathType Leaf)){Stop-MobileClientReuse '构建依赖清单缺失'}
-    try {$data=Get-Content -LiteralPath $deps -Raw | ConvertFrom-Json}catch{Stop-MobileClientReuse '构建依赖清单无效'}
+    try {$data=Get-Content -LiteralPath $deps -Encoding UTF8 -Raw | ConvertFrom-Json}catch{Stop-MobileClientReuse '构建依赖清单无效'}
     if($null -eq $data.PSObject.Properties['libraries'] -or $null -eq $data.PSObject.Properties['targets']){Stop-MobileClientReuse '构建依赖清单缺少项目表'}
     $names=New-Object 'System.Collections.Generic.List[string]'
     foreach($library in @($data.libraries.PSObject.Properties | Where-Object {$null -ne $_.Value.PSObject.Properties['type'] -and $_.Value.type -ceq 'project'})) {
@@ -206,7 +206,7 @@ function Assert-MobileClientBuildReceipt([string]$Root,[IO.FileStream]$Lease,[st
     $path=Get-MobileClientBuildReceiptPath $Root
     if(-not (Test-Path -LiteralPath $path -PathType Leaf)){Stop-MobileClientReuse '没有本次成功构建与导入记录'}
     if((Get-Item -LiteralPath $path).Length -gt 16MB){Stop-MobileClientReuse '构建记录超出有限范围'}
-    try {$saved=Get-Content -LiteralPath $path -Raw|ConvertFrom-Json}catch{Stop-MobileClientReuse '构建记录无法读取'}
+    try {$saved=Get-Content -LiteralPath $path -Encoding UTF8 -Raw|ConvertFrom-Json}catch{Stop-MobileClientReuse '构建记录无法读取'}
     $fields=@('Version','Generation','Root','CompletedUtc','GitHead','Sources','Outputs','Imports')
     if(@($saved.PSObject.Properties).Count -ne $fields.Count -or @($fields | Where-Object {$null -eq $saved.PSObject.Properties[$_]}).Count -ne 0){Stop-MobileClientReuse '构建记录格式不匹配'}
     if($saved.Version -isnot [int] -and $saved.Version -isnot [long]){Stop-MobileClientReuse '构建记录版本无效'}
