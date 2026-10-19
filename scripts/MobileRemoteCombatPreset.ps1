@@ -17,10 +17,10 @@ function Assert-MobileRemoteClientReuse([string]$Root) {
     if (-not (Test-Path -LiteralPath $dll -PathType Leaf) -or
         -not (Test-Path -LiteralPath $imports -PathType Container) -or
         -not (Test-Path -LiteralPath $lease -PathType Leaf)) {
-        throw '缺少首客户端的构建或资源导入产物。请先选「1 首客户端构建」，成功进入游戏后再选「2 第二客户端复用」。'
+        throw 'First-client build or imported resources are missing. Select option 1 to build the first client and enter the game, then select option 2 to reuse it for the second client.'
     }
     if (@(Get-ChildItem -LiteralPath $imports -File | Select-Object -First 1).Count -eq 0) {
-        throw '首客户端的资源导入目录仍为空。请先完成「1 首客户端构建」并进入游戏，再启动第二客户端。'
+        throw 'The first-client import directory is empty. Complete option 1 and enter the game before starting the second client.'
     }
     # The existing launcher then takes its shared read lease; an active build still rejects reuse.
     # Presence is a preflight, not a source freshness claim. Close both clients before rebuilding.

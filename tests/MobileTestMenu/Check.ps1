@@ -126,21 +126,21 @@ $PSBoundParameters | ConvertTo-Json -Compress | Set-Content (Join-Path (Split-Pa
   Check (@($call.PSObject.Properties).Count -eq 2 -and $call.Target -ceq 'Client' -and $call.($entry.Switch).IsPresent -eq $true -and (Get-FileHash $selection).Hash -ceq $selectionHash) "actual dispatch Client $($entry.Key) preserves server selection"
  }
  $beforeCall=(Get-FileHash (Join-Path $work 'call.json')).Hash;$selectionHash=(Get-FileHash $selection).Hash
- $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'RemoteCombat' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*首客户端*'}
+ $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'RemoteCombat' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*First-client build or imported resources are missing.*'}
  Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'missing first build stops reuse before launch or selection write'
- $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'MultiCornerCrossMap' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*首客户端*'}
+ $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'MultiCornerCrossMap' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*First-client build or imported resources are missing.*'}
  Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'missing first build also stops new path client before launch'
- $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'FemaleEquipmentTwoPlayer' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*首客户端*'}
+ $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'FemaleEquipmentTwoPlayer' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*First-client build or imported resources are missing.*'}
  Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) 'missing first build stops female second client before launch'
  foreach($key in @('BladeRootCombat','BladeRootField','BladeRootEndurance')) {
-  $caught=$false;try{Invoke-MobileTestPreset $work 'Client' $key -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*首客户端*'}
+  $caught=$false;try{Invoke-MobileTestPreset $work 'Client' $key -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*First-client build or imported resources are missing.*'}
   Check ($caught -and (Get-FileHash (Join-Path $work 'call.json')).Hash -ceq $beforeCall -and (Get-FileHash $selection).Hash -ceq $selectionHash) "missing first build stops $key reuse before any launch or write"
  }
  $null=New-Item -ItemType Directory (Join-Path $work 'client/.godot/mono/temp/bin/Debug') -Force
  Set-Content (Join-Path $work 'client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') 'fixture presence only'
  $null=New-Item -ItemType Directory (Join-Path $work 'client/.godot/imported') -Force
  Set-Content (Join-Path $work 'runtime/mobile-two-player-crossmap-client-build.lock') ''
- $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'RemoteCombat' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*导入目录仍为空*'};Check $caught 'empty first import stops reuse'
+ $caught=$false;try{Invoke-MobileTestPreset $work 'Client' 'RemoteCombat' -ReuseClientBuild}catch{$caught=$_.Exception.Message -like '*first-client import directory is empty.*'};Check $caught 'empty first import stops reuse'
  Set-Content (Join-Path $work 'client/.godot/imported/fixture.ctex') 'fixture presence only'
  Invoke-MobileTestPreset $work 'Client' 'RemoteCombat' -ReuseClientBuild
  $call=Get-Content (Join-Path $work 'call.json') -Raw|ConvertFrom-Json
