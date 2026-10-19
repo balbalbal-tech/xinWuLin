@@ -30,6 +30,7 @@ public sealed partial class BusinessServer
         internal readonly MobileSpellStage Stage=stage;
         internal readonly long Timestamp=timestamp,MovementSerial=movementSerial;
         internal bool CastSent;
+        internal bool ChannelSent;
     }
     private readonly Dictionary<long,TumoSession> _mobileTumoSessions=[];
     private static void ValidateMobileTumoOptions(MobileBootstrapOptions o)
@@ -207,6 +208,9 @@ public sealed partial class BusinessServer
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost?null:definition switch
             {
+                // Existing core MP8 capability is exact GS46, not an arbitrary debit.
+                {SourceSkillId:46,DisplaySkillId:11046,Level:1,ManaCost:8} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareMetricMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:31,DisplaySkillId:11038,Level:1,ManaCost:14} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareDamoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:28,DisplaySkillId:11041,Level:1,ManaCost:6} when MobileBladeRootCombatEnabled=>
@@ -254,8 +258,14 @@ public sealed partial class BusinessServer
             var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);
             session.Cast=new(scope.PlayerConnection!,target,receipt,definition,stage,_time.GetTimestamp(),session.MovementSerial);
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
-            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage));
-            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=definition.ChannelMilliseconds}));
+            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=definition.ChantMilliseconds}));
+            // Existing zero-Chant definitions keep immediate194. Source46 has
+            // actual nonzero Chant; its194 and195 await the same monotonic clock.
+            if(definition.ChantMilliseconds==0)
+            {
+                session.Cast.ChannelSent=true;
+                SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=definition.ChannelMilliseconds}));
+            }
             PublishMobileTumoState(peer);
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
@@ -297,7 +307,12 @@ public sealed partial class BusinessServer
                             !TumoHeldTargetCurrent(scope,cast,MobileBladeRootCombatEnabled&&root.RootImpact is not null);
                         double elapsed=_time.GetElapsedTime(cast.Timestamp,_time.GetTimestamp()).TotalMilliseconds;
                         if(!double.IsFinite(elapsed)||elapsed<0)throw new InvalidOperationException("mobile_tumo_monotonic_time");
-                        if(!cancelled&&!cast.CastSent&&elapsed>=cast.Definition.ChannelMilliseconds)
+                        if(!cancelled&&!cast.ChannelSent&&elapsed>=cast.Definition.ChantMilliseconds)
+                        {
+                            cast.ChannelSent=true;
+                            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds}));
+                        }
+                        if(!cancelled&&cast.ChannelSent&&!cast.CastSent&&elapsed>=(double)cast.Definition.ChantMilliseconds+cast.Definition.ChannelMilliseconds)
                         {
                             cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
                             if(MobileBladeRootCombatEnabled)CommitAndPublishBladeRootImpact(peer,scope,cast,root);

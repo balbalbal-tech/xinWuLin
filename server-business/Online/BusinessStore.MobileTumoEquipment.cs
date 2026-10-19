@@ -42,15 +42,26 @@ internal sealed record StoredTumoWeaponOwner
     [JsonRequired] public long Revision{get;init;}
     [JsonRequired] public StoredTumoWeaponInstance Item{get;init;}=null!;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredTumoWeaponInstance? Glove{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredTumoWeaponInstance? Staff{get;init;}
 }
 internal static class MobileTumoEquipmentPolicy
 {
     internal static WeaponTemplate Template=>new(0,3,0,70,SourceAttack.PackPair(new(20,40)),0);
     internal static WeaponTemplate GloveTemplate=>MobileWeaponInstancePolicy.Resolve(MobileLuohanWeaponCatalog.Type).Fields;
+    // Exact original weapon.txt line140: GS(0,8,86), durability70, physical13..27, magic22..44.
+    internal static WeaponTemplate StaffTemplate=>new(0,8,0,70,SourceAttack.PackPair(new(13,27)),SourceAttack.PackPair(new(22,44)));
+    private readonly record struct ItemDefinition(uint Type,uint Wire,int Index,int Detail,int Particular,int Weight,string Name,string Grant,WeaponTemplate Template);
+    private static ItemDefinition Definition(uint id,int index)=>index switch
+    {
+        1=>new(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,3,53,30,MobileTumoWeaponCatalog.Name,MobileTumoWeaponCatalog.InitialGrant,Template),
+        2=>new(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,0,3,35,MobileLuohanWeaponCatalog.Name,MobileLuohanWeaponCatalog.InitialGrant,GloveTemplate),
+        3=>new(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,8,86,30,MobileFuhuWeaponCatalog.Name,MobileFuhuWeaponCatalog.InitialGrant,StaffTemplate),
+        _=>throw new InvalidDataException("mobile_tumo_weapon_unproven_instance")
+    };
     internal static StoredTumoWeaponOwner? Find(OnlineState state,uint id)=>state.MobileTumoWeapons?.GetValueOrDefault(id);
     private static bool Dual(OnlineState state)=>MobileBladeRootCombatPolicy.WorldEnabled(state);
     internal static IEnumerable<StoredTumoWeaponInstance> Instances(StoredTumoWeaponOwner owner)
-    {yield return owner.Item;if(owner.Glove is{} glove)yield return glove;}
+    {yield return owner.Item;if(owner.Glove is{} glove)yield return glove;if(owner.Staff is{} staff)yield return staff;}
     internal static StoredTumoWeaponInstance Instance(OnlineState state,uint id,uint type)=>
         Instances(Find(state,id)??throw new InvalidDataException("mobile_tumo_weapon_owner")).SingleOrDefault(x=>x.Type==type)
         ??throw new InvalidDataException("mobile_tumo_weapon_type");
@@ -78,33 +89,33 @@ internal static class MobileTumoEquipmentPolicy
         bool dual=Dual(state);
         if(!MobileTumoDemoPolicy.WorldEnabled(state)||!state.AdventurePlayers.TryGetValue(id,out var player)||
            !state.Gameplay.Actors.TryGetValue(id,out var actor)||Find(state,id) is not{} owner||
-           owner.Version!=(dual?MobileLuohanWeaponCatalog.StorageVersion:MobileTumoWeaponCatalog.StorageVersion)||
-           owner.Policy!=(dual?MobileLuohanWeaponCatalog.Policy:MobileTumoWeaponCatalog.Policy)||
+           owner.Version!=(dual?MobileFuhuWeaponCatalog.StorageVersion:MobileTumoWeaponCatalog.StorageVersion)||
+           owner.Policy!=(dual?MobileFuhuWeaponCatalog.Policy:MobileTumoWeaponCatalog.Policy)||
            owner.Character!=id||owner.Generation!=player.CharacterGeneration||
            id is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive||owner.Revision is <1 or >1_000_000_000||owner.Item is null||
-           dual!=(owner.Glove is not null))throw new InvalidDataException("mobile_tumo_weapon_owner_or_version");
-        var inventory=player.Inventory;int count=dual?2:1;
+           dual!=(owner.Glove is not null)||dual!=(owner.Staff is not null))throw new InvalidDataException("mobile_tumo_weapon_owner_or_version");
+        var inventory=player.Inventory;int count=dual?3:1;
         if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=count+1||inventory.Items is null||inventory.Items.Count!=count||
            inventory.StorageSlots is not null||inventory.Equipment is null||inventory.Equipment.Count>1||inventory.Equipment.Keys.Any(x=>x!=2)||
            inventory.Equipment.Values.Any(x=>x<1||x>count))throw new InvalidDataException("mobile_tumo_weapon_inventory_membership");
-        ValidateItem(owner.Item,false);
-        if(owner.Glove is{} glove)ValidateItem(glove,true);
+        ValidateItem(owner.Item,1);
+        if(owner.Glove is{} glove)ValidateItem(glove,2);
+        if(owner.Staff is{} staff)ValidateItem(staff,3);
         AdventureCreationService.ValidateInventory(inventory,actor.Level);
-        void ValidateItem(StoredTumoWeaponInstance item,bool glove)
+        void ValidateItem(StoredTumoWeaponInstance item,int index)
         {
-            uint type=glove?MobileLuohanWeaponCatalog.Type:MobileTumoWeaponCatalog.Type;
-            uint wire=glove?MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
-            int instance=glove?2:1,detail=glove?0:3,particular=glove?3:53,weight=glove?35:30;
-            string name=glove?MobileLuohanWeaponCatalog.Name:MobileTumoWeaponCatalog.Name;
+            var d=Definition(id,index);
+            uint type=d.Type,wire=d.Wire;int instance=d.Index,detail=d.Detail,particular=d.Particular,weight=d.Weight;
+            string name=d.Name;
             var grant=item.Grant;
             if(item.Type!=type||item.Guid!=wire||item.Serial!=wire||item.SourceInstanceId!=instance||item.SourceGeneration!=1||
                item.SourceSha256!=MobileTumoWeaponCatalog.SourceSha256||item.RebuildSha256!=MobileWeaponInstancePolicy.RebuildSha256||
-               grant is null||grant.Kind!=(glove?MobileLuohanWeaponCatalog.InitialGrant:MobileTumoWeaponCatalog.InitialGrant)||
+               grant is null||grant.Kind!=d.Grant||
                grant.AcceptedMs<player.CreatedUtc.ToUnixTimeMilliseconds()||grant.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()||
                grant.PlayerRevision<1||grant.PlayerRevision>=player.Revision||grant.ActorRevision<1||grant.ActorRevision>actor.Revision||
                item.CreationTime!=MobileWeaponInstancePolicy.TimeSeconds(grant.AcceptedMs))
                 throw new InvalidDataException("mobile_tumo_weapon_identity_or_receipt");
-            var rebuilt=SourceAttack.RebuildOrdinaryWeapon(glove?GloveTemplate:Template,item.ItemSeed,item.CreationTime);
+            var rebuilt=SourceAttack.RebuildOrdinaryWeapon(d.Template,item.ItemSeed,item.CreationTime);
             if(item.MaximumDurability!=rebuilt.MaximumDurability||item.CurrentDurability!=item.MaximumDurability||
                item.PhysicalPacked!=rebuilt.PhysicalPacked||item.MagicPacked!=rebuilt.MagicPacked||item.Series!=rebuilt.Series||
                !inventory.Items.TryGetValue(instance,out var source)||source.InstanceId!=instance||source.Generation!=1||
@@ -124,28 +135,29 @@ internal static class MobileTumoEquipmentPolicy
         if(inventory.Version!=1||inventory.NextInstanceId!=1||inventory.Items.Count!=0||inventory.Equipment.Count!=0||
            inventory.StorageSlots is not null||inventory.BagSlots.Any(x=>x!=0))throw new InvalidOperationException("mobile_tumo_weapon_empty_inventory_required");
         bool dual=Dual(next);
-        uint[] wires=dual?[MobileTumoWeaponCatalog.WireGuid(id),MobileLuohanWeaponCatalog.WireGuid(id)]:[MobileTumoWeaponCatalog.WireGuid(id)];
+        uint[] wires=dual?[MobileTumoWeaponCatalog.WireGuid(id),MobileLuohanWeaponCatalog.WireGuid(id),MobileFuhuWeaponCatalog.WireGuid(id)]:[MobileTumoWeaponCatalog.WireGuid(id)];
         if(MobileWeaponSupplyPolicy.AllIdentifiers(next).Any(x=>wires.Contains(x.Guid)||wires.Contains(x.Serial)))
             throw new InvalidOperationException("mobile_tumo_weapon_wire_collision");
-        var blade=Create(false,inputs);
+        var blade=Create(1,inputs);
         // Separate persisted source construction input. Never copy a preview,
         // reuse the blade identity or derive a live combat sampling seed.
-        var glove=dual?Create(true,MobileWeaponInstancePolicy.NewInputs(acceptedMs)):null;
+        var glove=dual?Create(2,MobileWeaponInstancePolicy.NewInputs(acceptedMs)):null;
+        var staff=dual?Create(3,MobileWeaponInstancePolicy.NewInputs(acceptedMs)):null;
         next.MobileTumoWeapons??=[];
-        next.MobileTumoWeapons.Add(id,new(){Version=dual?MobileLuohanWeaponCatalog.StorageVersion:MobileTumoWeaponCatalog.StorageVersion,
-            Policy=dual?MobileLuohanWeaponCatalog.Policy:MobileTumoWeaponCatalog.Policy,Character=id,Generation=generation,Revision=1,Item=blade,Glove=glove});
-        inventory.NextInstanceId=dual?3:2;player.Revision=checked(player.Revision+1);ValidatePlayer(next,id);
-        StoredTumoWeaponInstance Create(bool glove,MobileWeaponInstanceInputs sourceInputs)
+        next.MobileTumoWeapons.Add(id,new(){Version=dual?MobileFuhuWeaponCatalog.StorageVersion:MobileTumoWeaponCatalog.StorageVersion,
+            Policy=dual?MobileFuhuWeaponCatalog.Policy:MobileTumoWeaponCatalog.Policy,Character=id,Generation=generation,Revision=1,Item=blade,Glove=glove,Staff=staff});
+        inventory.NextInstanceId=dual?4:2;player.Revision=checked(player.Revision+1);ValidatePlayer(next,id);
+        StoredTumoWeaponInstance Create(int index,MobileWeaponInstanceInputs sourceInputs)
         {
-            int index=glove?2:1;uint wire=wires[index-1];
-            var built=SourceAttack.RebuildOrdinaryWeapon(glove?GloveTemplate:Template,sourceInputs.Seed,sourceInputs.CreationTime);
-            var item=new StoredTumoWeaponInstance{Type=glove?MobileLuohanWeaponCatalog.Type:MobileTumoWeaponCatalog.Type,
+            var d=Definition(id,index);uint wire=wires[index-1];
+            var built=SourceAttack.RebuildOrdinaryWeapon(d.Template,sourceInputs.Seed,sourceInputs.CreationTime);
+            var item=new StoredTumoWeaponInstance{Type=d.Type,
                 Guid=wire,Serial=wire,SourceInstanceId=index,SourceGeneration=1,ItemSeed=sourceInputs.Seed,CreationTime=sourceInputs.CreationTime,
                 MaximumDurability=built.MaximumDurability,CurrentDurability=built.MaximumDurability,PhysicalPacked=built.PhysicalPacked,
                 MagicPacked=built.MagicPacked,Series=built.Series,SourceSha256=MobileTumoWeaponCatalog.SourceSha256,RebuildSha256=MobileWeaponInstancePolicy.RebuildSha256,
-                Grant=new(){Kind=glove?MobileLuohanWeaponCatalog.InitialGrant:MobileTumoWeaponCatalog.InitialGrant,AcceptedMs=acceptedMs,PlayerRevision=player.Revision,ActorRevision=actor.Revision}};
-            inventory.Items.Add(index,new(){InstanceId=index,Generation=1,Genre=0,Detail=glove?0:3,Particular=glove?3:53,
-                Name=glove?MobileLuohanWeaponCatalog.Name:MobileTumoWeaponCatalog.Name,Quantity=1,Weight=glove?35:30,RequiredLevel=1,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
+                Grant=new(){Kind=d.Grant,AcceptedMs=acceptedMs,PlayerRevision=player.Revision,ActorRevision=actor.Revision}};
+            inventory.Items.Add(index,new(){InstanceId=index,Generation=1,Genre=0,Detail=d.Detail,Particular=d.Particular,
+                Name=d.Name,Quantity=1,Weight=d.Weight,RequiredLevel=1,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
             inventory.BagSlots[index-1]=index;return item;
         }
     }

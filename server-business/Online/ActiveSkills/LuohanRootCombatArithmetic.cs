@@ -61,15 +61,29 @@ internal static class LuohanRootCombatArithmetic
             throw new InvalidOperationException("luohan_source_glove_equipped_required");
         return CaptureSource(state,id);
     }
-    private static LuohanMagicAttackSnapshot CaptureSource(OnlineState state,uint id)
+    internal static LuohanMagicAttackSnapshot CaptureFuhu(OnlineState state,uint id)
+    {
+        if(!MobileBladeRootCombatPolicy.WorldEnabled(state)||MobileTumoEquipmentPolicy.View(state,id) is not{Approved:true,Type:MobileFuhuWeaponCatalog.Type})
+            throw new InvalidOperationException("fuhu_source_staff_equipped_required");
+        return CaptureSource(state,id,true);
+    }
+    internal static void ValidateFuhuSnapshot(OnlineState state,uint id,LuohanMagicAttackSnapshot? s)
+    {
+        if(s is null)throw new InvalidDataException("fuhu_magic_snapshot_required");
+        var current=CaptureSource(state,id,true);
+        if(s.InventoryRevision<1||s.InventoryRevision>current.InventoryRevision||
+           (s with{InventoryRevision=current.InventoryRevision})!=current)
+            throw new InvalidDataException("fuhu_magic_snapshot_identity");
+    }
+    private static LuohanMagicAttackSnapshot CaptureSource(OnlineState state,uint id,bool staff=false)
     {
         MobileTumoEquipmentPolicy.ValidatePlayer(state,id);
         var owner=MobileTumoEquipmentPolicy.Find(state,id)!;
-        var item=MobileTumoEquipmentPolicy.Instance(state,id,MobileLuohanWeaponCatalog.Type);
+        var item=MobileTumoEquipmentPolicy.Instance(state,id,staff?MobileFuhuWeaponCatalog.Type:MobileLuohanWeaponCatalog.Type);
         int level=state.Gameplay.Actors[id].Level,route=state.AdventurePlayers[id].Route;
         var attrs=BladeRootCombatArithmetic.ProjectTestAttributes(level,route);
         var s=new LuohanMagicAttackSnapshot(1,owner.Revision,item.Guid,item.Serial,item.SourceInstanceId,item.SourceGeneration,
-            item.ItemSeed,item.CreationTime,0,item.CurrentDurability,item.PhysicalPacked,item.MagicPacked,item.Series,level,route,attrs,default,default);
+            item.ItemSeed,item.CreationTime,staff?8:0,item.CurrentDurability,item.PhysicalPacked,item.MagicPacked,item.Series,level,route,attrs,default,default);
         var projection=Project(s);return s with{Physical=projection.Physical,Magic=projection.Magic};
     }
     internal static void ValidateSnapshot(OnlineState state,uint id,LuohanMagicAttackSnapshot? s)
@@ -96,19 +110,23 @@ internal static class LuohanRootCombatArithmetic
     internal static BladeRootCombatTrace ResolveDaxumi(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,DaxumiTargetDefenseSnapshot targetDefense)
         =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Daxumi,targetDefense);
-    private enum Primary { Luohan, Jiaye, Weituo, Wenshu, Daxumi }
+    internal static BladeRootCombatTrace ResolveFuhu(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
+        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Fuhu);
+    private enum Primary { Luohan, Jiaye, Weituo, Wenshu, Daxumi, Fuhu }
     private static BladeRootCombatTrace ResolveClosed(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,Primary source,DaxumiTargetDefenseSnapshot? targetDefense=null)
     {
-        bool jiaye=source==Primary.Jiaye,weituo=source==Primary.Weituo,wenshu=source==Primary.Wenshu,daxumi=source==Primary.Daxumi;
-        if(daxumi){DaxumiRootCombatArithmetic.ValidateSource();DaxumiRootCombatArithmetic.ValidateDefense(targetDefense);}
+        bool jiaye=source==Primary.Jiaye,weituo=source==Primary.Weituo,wenshu=source==Primary.Wenshu,daxumi=source==Primary.Daxumi,fuhu=source==Primary.Fuhu;
+        if(fuhu)FuhuRootCombatArithmetic.ValidateSource();
+        else if(daxumi){DaxumiRootCombatArithmetic.ValidateSource();DaxumiRootCombatArithmetic.ValidateDefense(targetDefense);}
         else if(wenshu)WenshuRootCombatArithmetic.ValidateSource();else if(weituo)WeituoRootCombatArithmetic.ValidateSource();else if(jiaye)JiayeRootCombatArithmetic.ValidateSource();else ValidateSource();
         if(!daxumi&&targetDefense is not null)throw new InvalidDataException("daxumi_defense_forbidden_for_other_root");
         if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||hp<1||hp>health.MaxHp||s.Version!=1||
-           s.PlayerLevel!=1||s.PlayerRoute!=0||s.Detail!=0||s.Durability!=70||s.WeaponGuid==0||s.WeaponSerial!=s.WeaponGuid||
-           s.SourceInstanceId!=2||s.SourceGeneration!=1||s.Attributes!=BladeRootCombatArithmetic.ProjectTestAttributes(1,0))
+           s.PlayerLevel!=1||s.PlayerRoute!=0||s.Detail!=(fuhu?8:0)||s.Durability!=70||s.WeaponGuid==0||s.WeaponSerial!=s.WeaponGuid||
+           s.SourceInstanceId!=(fuhu?3:2)||s.SourceGeneration!=1||s.Attributes!=BladeRootCombatArithmetic.ProjectTestAttributes(1,0))
             throw new NotSupportedException("luohan_magic_finite_domain");
-        var rebuilt=GsFoundation.EquipmentAttackSource.EquipmentAttackSource.RebuildOrdinaryWeapon(MobileTumoEquipmentPolicy.GloveTemplate,s.ItemSeed,s.CreationTime);
+        var rebuilt=GsFoundation.EquipmentAttackSource.EquipmentAttackSource.RebuildOrdinaryWeapon(fuhu?MobileTumoEquipmentPolicy.StaffTemplate:MobileTumoEquipmentPolicy.GloveTemplate,s.ItemSeed,s.CreationTime);
         if(s.PhysicalPacked!=rebuilt.PhysicalPacked||s.MagicPacked!=rebuilt.MagicPacked||s.WeaponSeries!=rebuilt.Series)
             throw new InvalidDataException("luohan_magic_source_item");
         var projected=Project(s);
@@ -146,7 +164,7 @@ internal static class LuohanRootCombatArithmetic
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;
         uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,daxumi?200:wenshu?70:weituo?80:jiaye?75:95,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sampledWeapon:weapon);
+        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,fuhu?70:daxumi?200:wenshu?70:weituo?80:jiaye?75:95,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sourceZ:fuhu?90:0,sampledWeapon:weapon);
         var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
         if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
             throw new InvalidDataException("luohan_type1_critical_series");
@@ -154,7 +172,7 @@ internal static class LuohanRootCombatArithmetic
         settlement=new(type1.PreDefense,type1.Defense.Fixed,type1.Defense.Percent,type1.Defense.Applied,checked((int)type1.Defense.Residual),
             type1.SeriesFactor,type1.CriticalChance,critical,type1.CriticalBonus,type1.Destiny,type1.Damage,type1.HpBefore,type1.HpAfter);
         return Trace("hit");
-        BladeRootCombatTrace Trace(string outcome)=>new(daxumi?DaxumiRootCombatArithmetic.Contract:wenshu?WenshuRootCombatArithmetic.Contract:weituo?WeituoRootCombatArithmetic.Contract:jiaye?JiayeRootCombatArithmetic.Contract:Contract,daxumi?41:wenshu?39:weituo?38:jiaye?36:35,daxumi?11075:wenshu?11073:weituo?11072:jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
+        BladeRootCombatTrace Trace(string outcome)=>new(fuhu?FuhuRootCombatArithmetic.Contract:daxumi?DaxumiRootCombatArithmetic.Contract:wenshu?WenshuRootCombatArithmetic.Contract:weituo?WeituoRootCombatArithmetic.Contract:jiaye?JiayeRootCombatArithmetic.Contract:Contract,fuhu?46:daxumi?41:wenshu?39:weituo?38:jiaye?36:35,fuhu?11046:daxumi?11075:wenshu?11073:weituo?11072:jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
             probabilitySeed,probability,draws,hit,factor,settlement,hp,settlement?.HpAfter??hp,settlement?.Damage??0,outcome)
             {DachengPassive=grant,MagicAttack=new(s,externalSeed,external,externalDraws,actorDraw,weaponDraw,maximum,midpoint,attack,weapon,type1){DaxumiAmplifier=daxumi?new(targetDefense!,4,2,amplifier,groupPercent):null}};
     }

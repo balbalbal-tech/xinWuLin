@@ -86,7 +86,7 @@ public sealed partial class MobileBootstrapClient
     private bool TumoWeaponEquipped(MobileBladeActionDefinition definition) =>
         _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
-        equipment.LuohanRootDomain == BladeRootMode && equipment.Items.Count == (BladeRootMode ? 2 : 1) &&
+        equipment.LuohanRootDomain == BladeRootMode && equipment.Items.Count == (BladeRootMode ? 3 : 1) &&
         equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10) is { } item &&
         item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&
         (BladeRootMode ? MobileLuohanRootContract.MatchesEquipment(definition, weapon) : item.TypeId == 1001);
@@ -221,9 +221,10 @@ public sealed partial class MobileBootstrapClient
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
             throw new InvalidDataException("mobile_tumo_demo_state_domain");
         bool glove = BladeRootMode && w.Type == MobileLuohanWeaponCatalog.Type;
-        if (w.Known && (w.WireGuid != (glove ? MobileLuohanWeaponCatalog.WireGuid(HeroGuid.Uid) : MobileTumoWeaponCatalog.WireGuid(HeroGuid.Uid)) ||
-            w.Serial != w.WireGuid || w.Type != (glove ? MobileLuohanWeaponCatalog.Type : MobileTumoWeaponCatalog.Type) ||
-            w.SourceInstanceId != (glove ? MobileLuohanWeaponCatalog.SourceInstanceId : 1) || w.SourceGeneration != 1 || w.BagSlot is < -1 or > 63) ||
+        bool staff = BladeRootMode && w.Type == MobileFuhuWeaponCatalog.Type;
+        if (w.Known && (w.WireGuid != (staff ? MobileFuhuWeaponCatalog.WireGuid(HeroGuid.Uid) : glove ? MobileLuohanWeaponCatalog.WireGuid(HeroGuid.Uid) : MobileTumoWeaponCatalog.WireGuid(HeroGuid.Uid)) ||
+            w.Serial != w.WireGuid || w.Type != (staff ? MobileFuhuWeaponCatalog.Type : glove ? MobileLuohanWeaponCatalog.Type : MobileTumoWeaponCatalog.Type) ||
+            w.SourceInstanceId != (staff ? MobileFuhuWeaponCatalog.SourceInstanceId : glove ? MobileLuohanWeaponCatalog.SourceInstanceId : 1) || w.SourceGeneration != 1 || w.BagSlot is < -1 or > 63) ||
             w.Approved && !w.Known || !w.Known && w.BagSlot != -2)
             throw new InvalidDataException("mobile_tumo_demo_weapon_qualification");
     }

@@ -49,7 +49,10 @@ internal static class BladeRootEnduranceDefinitions
     // Exact catalog16 records remain only for named legacy-save recognition.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog16All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu});
     internal static readonly MobileBladeActionDefinition Daxumi=BladeRootCombatDefinitions.WithCooldown(BladeRootCombatDefinitions.WithDachengPassive(Create(BladeRootCombatDefinitions.CreateDaxumi())));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
+    // Exact catalog17 records remain for named legacy-save recognition.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog17All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
+    internal static readonly MobileBladeActionDefinition Fuhu=BladeRootCombatDefinitions.WithCooldown(BladeRootCombatDefinitions.WithDachengPassive(Create(BladeRootCombatDefinitions.CreateFuhu())));
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
@@ -61,7 +64,7 @@ internal static class BladeRootEnduranceDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeRootCombatDefinitions.ValidateOriginalSources(resourceRoot);
-        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest||Zhanmo.ConfigurationDigest==BladeRootCombatDefinitions.Zhanmo.ConfigurationDigest||Ranmu.ConfigurationDigest==BladeRootCombatDefinitions.Ranmu.ConfigurationDigest||Fengmo.ConfigurationDigest==BladeRootCombatDefinitions.Fengmo.ConfigurationDigest||Wuchang.ConfigurationDigest==BladeRootCombatDefinitions.Wuchang.ConfigurationDigest||Damo.ConfigurationDigest==BladeRootCombatDefinitions.Damo.ConfigurationDigest||Luohan.ConfigurationDigest==BladeRootCombatDefinitions.Luohan.ConfigurationDigest||Jiaye.ConfigurationDigest==BladeRootCombatDefinitions.Jiaye.ConfigurationDigest||Weituo.ConfigurationDigest==BladeRootCombatDefinitions.Weituo.ConfigurationDigest||Wenshu.ConfigurationDigest==BladeRootCombatDefinitions.Wenshu.ConfigurationDigest||Daxumi.ConfigurationDigest==BladeRootCombatDefinitions.Daxumi.ConfigurationDigest)
+        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest||Zhanmo.ConfigurationDigest==BladeRootCombatDefinitions.Zhanmo.ConfigurationDigest||Ranmu.ConfigurationDigest==BladeRootCombatDefinitions.Ranmu.ConfigurationDigest||Fengmo.ConfigurationDigest==BladeRootCombatDefinitions.Fengmo.ConfigurationDigest||Wuchang.ConfigurationDigest==BladeRootCombatDefinitions.Wuchang.ConfigurationDigest||Damo.ConfigurationDigest==BladeRootCombatDefinitions.Damo.ConfigurationDigest||Luohan.ConfigurationDigest==BladeRootCombatDefinitions.Luohan.ConfigurationDigest||Jiaye.ConfigurationDigest==BladeRootCombatDefinitions.Jiaye.ConfigurationDigest||Weituo.ConfigurationDigest==BladeRootCombatDefinitions.Weituo.ConfigurationDigest||Wenshu.ConfigurationDigest==BladeRootCombatDefinitions.Wenshu.ConfigurationDigest||Daxumi.ConfigurationDigest==BladeRootCombatDefinitions.Daxumi.ConfigurationDigest||Fuhu.ConfigurationDigest==BladeRootCombatDefinitions.Fuhu.ConfigurationDigest)
             throw new InvalidDataException("blade_root_endurance_configuration_domain");
     }
 }

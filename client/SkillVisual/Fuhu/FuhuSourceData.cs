@@ -36,7 +36,7 @@ public sealed class FuhuSourceData
                 keys.Any(k => k.GetArrayLength() != 4 || Enumerable.Range(1, 3).Any(i => k[i].GetArrayLength() != dims)))
                 throw new InvalidDataException("fuhu_original_track_shape");
             return new Track(path, kind, Enumerable.Range(0, dims).Select(i => new UnitySourceCurve(keys.Select(k =>
-                new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble())))).ToArray());
+                new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble())), maximumKeyTime: KeyExtent)).ToArray());
         }).ToArray();
         if (Tracks.Count != 123 || Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != 123 ||
             Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != 123 || Tracks.Select(t => t.Path).Distinct().Count() != 41)

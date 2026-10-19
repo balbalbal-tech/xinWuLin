@@ -43,7 +43,7 @@ internal sealed record StoredMobileBladeRootImpact
 
 internal static class MobileBladeRootCombatPolicy
 {
-    internal const int Version=45,FieldVersion=46,EnduranceVersion=47;
+    internal const int Version=48,FieldVersion=49,EnduranceVersion=50;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -148,11 +148,17 @@ internal static class MobileBladeRootCombatPolicy
     internal static readonly string LegacyCatalog16FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog15FieldHash+"|catalog16|cast-owner-v43|"+LegacyCatalog16Hash);
     internal static readonly string LegacyCatalog16EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog15EnduranceHash+"|catalog16|cast-owner-v44|"+LegacyCatalog16Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.Catalog16All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog16Hash+
+    internal static readonly string LegacyCatalog17Hash=AdventureInitialPolicy.Digest(LegacyCatalog16Hash+
         "|catalog17|cast-owner-v45|Daxumi41-primary-ID4-target-defense-snapshot-Type1-real-glove-Gas2|"+MobileDaxumiRootContract.CanonicalRules+"|"+
-        DaxumiRootCombatArithmetic.CanonicalRules+"|"+string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog16FieldHash+"|catalog17|cast-owner-v46|"+Hash);
-    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog16EnduranceHash+"|catalog17|cast-owner-v47|"+Hash+"|"+
+        DaxumiRootCombatArithmetic.CanonicalRules+"|"+string.Join("|",BladeRootCombatDefinitions.Catalog17All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string LegacyCatalog17FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog16FieldHash+"|catalog17|cast-owner-v46|"+LegacyCatalog17Hash);
+    internal static readonly string LegacyCatalog17EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog16EnduranceHash+"|catalog17|cast-owner-v47|"+LegacyCatalog17Hash+"|"+
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog17All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog17Hash+
+        "|catalog18|cast-owner-v48|Fuhu46-primary-X70Z90-Type1-real-staff-MP8|"+MobileFuhuRootContract.CanonicalRules+"|"+
+        FuhuRootCombatArithmetic.CanonicalRules+"|"+MobileFuhuWeaponCatalog.Policy+"|"+string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog17FieldHash+"|catalog18|cast-owner-v49|"+Hash);
+    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog17EnduranceHash+"|catalog18|cast-owner-v50|"+Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
@@ -196,7 +202,10 @@ internal static class MobileBladeRootCombatPolicy
         marker.Version==41&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog15EnduranceHash||
         marker.Version==42&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog16Hash||
         marker.Version==43&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog16FieldHash||
-        marker.Version==44&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog16EnduranceHash);
+        marker.Version==44&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog16EnduranceHash||
+        marker.Version==45&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog17Hash||
+        marker.Version==46&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog17FieldHash||
+        marker.Version==47&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog17EnduranceHash);
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
@@ -345,9 +354,10 @@ internal static class MobileBladeRootCombatPolicy
                 MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
                 var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
                 uint targetUid=TargetUidFor(state,cast);var health=TargetHealthFor(state,cast);
-                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41)
+                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
                 {
-                    LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
+                    if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
+                    else LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
                     if(cast.PhysicalAttack is not null||cast.MagicAttack!.WeaponGuid!=cast.WeaponGuid||cast.MagicAttack.WeaponSerial!=cast.WeaponSerial)
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
@@ -459,11 +469,14 @@ internal static class MobileBladeRootCombatPolicy
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
             return ZhanmoRootCombatArithmetic.ResolveSource(plan.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
-        if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41)
+        if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
         {
             if(followup||cast.PhysicalAttack is not null)throw new InvalidDataException("luohan_primary_only");
-            LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
-            return definition.SourceSkillId==41?
+            if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
+            else LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
+            return definition.SourceSkillId==46?
+                FuhuRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
+                definition.SourceSkillId==41?
                 DaxumiRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive,cast.TargetDefense!):
                 definition.SourceSkillId==39?
                 WenshuRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):

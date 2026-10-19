@@ -10,14 +10,14 @@ public sealed partial class MobileEquipmentState
     private MobileEquipmentItem ReadTumo(int storage, ItemInSlot value)
     {
         var p = value.Item;
-        if (p.Status != 0 || p.Count != 1 || (p.TypeId != MobileTumoWeaponCatalog.Type && !(luohanRoot && p.TypeId == MobileLuohanWeaponCatalog.Type)) ||
-            p.Owner != Hero.Uid || p.Creator != Hero.Uid || p.Guid != (p.TypeId == MobileLuohanWeaponCatalog.Type ? MobileLuohanWeaponCatalog.WireGuid(Hero.Uid) : MobileTumoWeaponCatalog.WireGuid(Hero.Uid)) || p.SerialNumber != p.Guid)
+        if (p.Status != 0 || p.Count != 1 || (p.TypeId != MobileTumoWeaponCatalog.Type && !(luohanRoot && p.TypeId is MobileLuohanWeaponCatalog.Type or MobileFuhuWeaponCatalog.Type)) ||
+            p.Owner != Hero.Uid || p.Creator != Hero.Uid || p.Guid != (p.TypeId == MobileFuhuWeaponCatalog.Type ? MobileFuhuWeaponCatalog.WireGuid(Hero.Uid) : p.TypeId == MobileLuohanWeaponCatalog.Type ? MobileLuohanWeaponCatalog.WireGuid(Hero.Uid) : MobileTumoWeaponCatalog.WireGuid(Hero.Uid)) || p.SerialNumber != p.Guid)
             throw new InvalidDataException("tumo_equipment_item_domain");
         return new(storage,value.Slot,p.SerialNumber,p.Guid,p.TypeId,p.Owner,p.Creator);
     }
     private void ValidateTumo(List<MobileEquipmentItem> values)
     {
-        if (values.Count > (luohanRoot ? 2 : 1) ||
+        if (values.Count > (luohanRoot ? 3 : 1) ||
             values.Select(x => (x.Storage,x.Slot)).Distinct().Count() != values.Count ||
             values.Select(x => x.Guid).Distinct().Count() != values.Count ||
             values.Select(x => x.SerialNumber).Distinct().Count() != values.Count ||

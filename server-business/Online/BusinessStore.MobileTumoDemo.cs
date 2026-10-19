@@ -218,14 +218,16 @@ internal static class MobileTumoDemoPolicy
                     var after=before with{Current=gasValue,Revision=gasRevision};
                     if(v.GasCost!=cost||v.GasBefore!=before||v.GasAfter!=after)
                         throw new InvalidDataException("luohan_gas_receipt");
-                    expectedWeapon=definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
+                    expectedWeapon=definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
+                        definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
                         MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
                 }
                 else if(v.Requirement is not null||v.GasBefore is not null||v.GasAfter is not null||v.GasCost is not null||v.MagicAttack is not null)
                     throw new InvalidDataException("blade_demo_forbids_luohan_fields");
-                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41)
+                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
                 {
-                    LuohanRootCombatArithmetic.ValidateSnapshot(s,id,v.MagicAttack);
+                    if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(s,id,v.MagicAttack);
+                    else LuohanRootCombatArithmetic.ValidateSnapshot(s,id,v.MagicAttack);
                     if(v.PhysicalAttack is not null||v.MagicAttack!.WeaponGuid!=v.WeaponGuid||v.MagicAttack.WeaponSerial!=v.WeaponSerial)
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
@@ -313,7 +315,7 @@ internal static class MobileTumoDemoPolicy
         if(!weapon.Known||!weapon.Approved||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
         var physical=definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
-        var magic=definition.SourceSkillId is 35 or 36 or 38 or 39 or 41?LuohanRootCombatArithmetic.Capture(next,id):null;
+        var magic=definition.SourceSkillId==46?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41?LuohanRootCombatArithmetic.Capture(next,id):null;
         var value=new StoredMobileTumoCast{Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,

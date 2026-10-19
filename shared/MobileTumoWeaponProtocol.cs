@@ -52,3 +52,22 @@ public static class MobileLuohanWeaponCatalog
         return 0x65000000u|character;
     }
 }
+
+// NEW catalog18 Root inventory adds a separately source-built Detail8 staff.
+// Original faction/learning qualification is not granted by this test receipt.
+public static class MobileFuhuWeaponCatalog
+{
+    public const int StorageVersion=3;
+    public const string Policy="NEW-root-blade-glove-staff-inventory-v1";
+    public const string InitialGrant="NEW-fresh-root-initial-tin-staff";
+    public const uint Type=1010;
+    public const int SourceInstanceId=3,Genre=0,Detail=8,Particular=86,Weight=30;
+    public const string Name="锡杖";
+    public const string SourceSha256=MobileTumoWeaponCatalog.SourceSha256;
+    public static uint WireGuid(uint character)
+    {
+        if(character is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive)
+            throw new InvalidDataException("mobile_fuhu_weapon_character_domain");
+        return 0x66000000u|character;
+    }
+}
