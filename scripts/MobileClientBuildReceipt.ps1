@@ -153,6 +153,33 @@ function Get-MobileClientImportOutputs([string]$Root) {
     if($items.Count -eq 0){Stop-MobileClientReuse '成功导入目录为空'}
     return $items
 }
+function Assert-MobileClientImportOutputs([string]$Root,$Recorded) {
+    # Version1 receipts remain readable. Import caches are mutable after a
+    # successful import: mtime changes and additional files do not identify a
+    # different C# build. Keep every recorded filename/length as a conservative
+    # availability check; missing or truncated outputs still reject reuse.
+    $current=@(Get-MobileClientImportOutputs $Root)
+    $byName=@{};foreach($entry in $current){$byName[[string]$entry.Name]=$entry}
+    $recordedItems=@($Recorded);$seen=@{}
+    if($recordedItems.Count -eq 0){Stop-MobileClientReuse '成功导入记录为空'}
+    foreach($entry in $recordedItems) {
+        if($null -eq $entry -or $null -eq $entry.PSObject.Properties['Name'] -or
+           $null -eq $entry.PSObject.Properties['Length'] -or $null -eq $entry.PSObject.Properties['UtcTicks'] -or
+           @($entry.PSObject.Properties).Count -ne 3 -or $entry.Name -isnot [string] -or
+           [string]::IsNullOrWhiteSpace($entry.Name) -or $entry.Name.IndexOfAny([char[]]'/\') -ge 0 -or
+           $entry.Name -in @('.','..') -or ($entry.Length -isnot [int] -and $entry.Length -isnot [long]) -or
+           $entry.Length -lt 0 -or $entry.UtcTicks -isnot [string] -or $entry.UtcTicks -cnotmatch '^[0-9]+$') {
+            Stop-MobileClientReuse '成功导入记录格式无效'
+        }
+        $name=[string]$entry.Name
+        if($seen.ContainsKey($name)){Stop-MobileClientReuse '成功导入记录包含重复文件'}
+        $seen[$name]=$true
+        if(-not $byName.ContainsKey($name)){Stop-MobileClientReuse ("已记录的导入产物缺失：{0}" -f $name)}
+        if([long]$entry.Length -ne [long]$byName[$name].Length) {
+            Stop-MobileClientReuse ("导入产物长度已变化：{0}（记录 {1} 字节，当前 {2} 字节）；未按普通缓存时间变化放行" -f $name,$entry.Length,$byName[$name].Length)
+        }
+    }
+}
 function Start-MobileClientBuildGeneration([string]$Root,[IO.FileStream]$Lease) {
     Assert-MobileClientBuildLease $Root $Lease $true
     $path=Get-MobileClientBuildReceiptPath $Root
@@ -189,5 +216,5 @@ function Assert-MobileClientBuildReceipt([string]$Root,[IO.FileStream]$Lease,[st
     if(-not (Test-MobileClientBuildListEqual $saved.Sources @(Get-MobileClientBuildSources $Root))){Stop-MobileClientReuse '代码文件已新增、删除或修改'}
     Assert-MobileClientGitCodeUnchanged $Root $saved.GitHead (Get-MobileClientGitHead $Root)
     if(-not (Test-MobileClientBuildListEqual $saved.Outputs @(Get-MobileClientBuildOutputs $Root))){Stop-MobileClientReuse '程序集已变化或不属于该成功构建'}
-    if(-not (Test-MobileClientBuildListEqual $saved.Imports @(Get-MobileClientImportOutputs $Root))){Stop-MobileClientReuse '导入产物已变化或不属于该成功构建'}
+    Assert-MobileClientImportOutputs $Root $saved.Imports
 }
