@@ -28,7 +28,7 @@ internal sealed class BladeRootWireProbe:IDisposable
     while(true)
     {
      var packet=await FrameCodec.ReadAsync(from,stop.Token);if(packet is null)return;
-     if((upload?packet.Opcode is 88 or 159 or 187 or 2962 or 2967:packet.Opcode is 89 or 102 or 103 or 109 or 2968 or 2969 or 82 or 83 or 85 or 171 or 172 or 176 or 188 or 193 or 194 or 195 or 197 or 99 or 101 or 106 or 417 or 2961 or 2963 or 2964 or 2965 or 2966 or 215 or 217) && (packet.Opcode!=85||new PacketReader(packet.Payload).Guid() is var guid&&(guid.TypeId==11||guid.Uid==28732)))
+     if((upload?packet.Opcode is 88 or 159 or 187 or 2962 or 2967:packet.Opcode is 63 or 89 or 102 or 103 or 109 or 2968 or 2969 or 82 or 83 or 85 or 171 or 172 or 176 or 188 or 193 or 194 or 195 or 197 or 99 or 101 or 106 or 417 or 2961 or 2963 or 2964 or 2965 or 2966 or 215 or 217) && (packet.Opcode!=85||new PacketReader(packet.Payload).Guid() is var guid&&(guid.TypeId==11||guid.Uid==28732)))
      {if(Observations.Count>=32768||Interlocked.Add(ref capturedBytes,packet.Payload.Length)>8*1024*1024)throw new InvalidDataException("bounded_blade_root_probe_capacity");Observations.Enqueue(new(upload,packet,Stopwatch.GetTimestamp()));}
      await FrameCodec.WriteAsync(to,packet.Opcode,packet.Payload,stop.Token);
     }

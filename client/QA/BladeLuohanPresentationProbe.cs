@@ -34,6 +34,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GLOVE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(glove:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_BLADE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe();return;}
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_FACING_PROBE")=="1"){await EnemyChaseProbe(facing:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_CHASE_PROBE")=="1"){await EnemyChaseProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_LIFE_PROBE")=="1"){await EnemyLifeProbe();return;}
             var actor=new ActorView();AddChild(actor);actor.Initialize(42,"",TrainingAssets.Model,Colors.White,true);actor.SetProcess(false);
@@ -339,7 +340,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
         GD.Print($"FINALPASS BLADE_LUOHAN {_checks} enemy-life-only");GetTree().Quit(0);
     }
 
-    private async Task EnemyChaseProbe()
+    private async Task EnemyChaseProbe(bool facing=false)
     {
         var hero=ObjGuid.Create(42,11);var guid=ObjGuid.Create(28732,10);var map=InstGuid.Create(1,8,1);
         var definition=MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d=>d.SpawnId==28732);
@@ -369,6 +370,27 @@ public partial class BladeLuohanPresentationProbe : Node3D
         adapter.Receive(Create());await Loaded();var actor=adapter.Actor(guid)!;actor._Process(0);var entry=scope.Registry.FindController(guid)!;var creation=entry.CreationIdentity;
         Check(actor.SourceMeshCount>0&&actor.CurrentClip=="idle"&&actor.DesiredPosition==new Vector3(start.X,0,start.Z),"chase_adapter_loads_original1183_at_received_idle_position");
         Check(actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},"chase_actor_preserves_actual_current_hp_bar");
+        if(facing)
+        {
+            ActorView Victim(uint id){var v=new ActorView();AddChild(v);v.Initialize(id,"",TrainingAssets.Model,Colors.White,true);v.SetProcess(false);v.UpdateState(Vector3.Zero,false,false,true);v._Process(.01);return v;}
+            var victim=Victim(42);var observerVictim=Victim(43);
+            scope.Registry.ReceiveObjectFace(MobileWorldCodec.EncodeObjectFace(new(guid,new(1,0,0))));adapter.Reconcile();
+            Check(actor.SourceHeadingDegrees==90&&actor.CurrentClip=="idle"&&victim.CurrentClip=="idle","counter63_projects_original_actor_heading_without_attack_or_hurt");
+            adapter._Process(.1);actor._Process(0);
+            Check(actor.SourceHeadingDegrees==90&&actor.Position==new Vector3(start.X,0,start.Z),"counter_heading_survives_next_adapter_frame_without_movement");
+            Check(AdventureView.PresentBladeEnemyReceipt(actor,victim,8,92,()=>true)&&actor.CurrentClip=="attack"&&victim.CurrentClip=="hurt"&&observerVictim.CurrentClip=="idle"&&actor.SourceHeadingDegrees==90,"actual176_uses_faced_original_attack_and_only_current_owner_hurt");
+            adapter.Reconcile();Check(actor.SourceHeadingDegrees==90&&actor.CurrentClip=="attack","adapter_does_not_undo_counter_heading_during_original_attack");
+            actor._Process(actor.TrainingClipLength("attack")+.01);actor._Process(0);victim._Process(victim.TrainingClipLength("hurt")+.01);victim._Process(0);
+            scope.Registry.ReceiveObjectFace(MobileWorldCodec.EncodeObjectFace(new(guid,new(0,0,-1))));adapter.Reconcile();
+            Check(AdventureView.PresentBladeEnemyReceipt(actor,observerVictim,8,92,()=>true)&&actor.SourceHeadingDegrees==180&&observerVictim.CurrentClip=="hurt"&&victim.CurrentClip=="idle","public176_faces_same_npc_and_hurts_remote_without_local_feedback");
+            actor._Process(actor.TrainingClipLength("attack")+.01);actor._Process(0);observerVictim._Process(observerVictim.TrainingClipLength("hurt")+.01);observerVictim._Process(0);
+            Check(AdventureView.PresentBladeEnemyReceipt(actor,victim,0,92,()=>true)&&victim.CurrentClip=="idle","faced_miss_or_zero_still_has_no_player_hurt");
+            actor._Process(actor.TrainingClipLength("attack")+.01);actor._Process(0);
+            victim.ApplyMobileHeroLifePose(true);var death=victim.CurrentClip;
+            Check(AdventureView.PresentBladeEnemyReceipt(actor,victim,92,0,()=>true)&&victim.Dead&&victim.CurrentClip==death,"faced_fatal_feedback_does_not_replace_same_creation_Death");
+            actor._Process(actor.TrainingClipLength("attack")+.01);actor._Process(0);
+            victim.QueueFree();observerVictim.QueueFree();
+        }
         scope.ApplyPath(Path(start,end),true);adapter._Process(.5);actor._Process(0);
         Check(adapter.Failure is null&&scope.Project(entry).Moving&&Math.Abs(actor.Position.X-(start.X-2))<.0001f&&actor.Position==actor.DesiredPosition&&actor.CurrentClip=="run","received215_advances_real_actor_transform_and_original_run");
         Check(ReferenceEquals(creation,entry.CreationIdentity)&&ReferenceEquals(actor,adapter.Actor(guid))&&actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},"path_keeps_actor_creation_and_health_without_damage");
@@ -385,7 +407,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
         scope.ApplyPath(Path(start,end),true);adapter._Process(.1);replacement._Process(0);current=false;adapter.Reconcile();
         Check(!scope.Registry.Active&&adapter.ActorCount==0&&!replacement.IsInsideTree(),"scope_exit_retires_active_route_and_actual_actor");
         adapter.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
-        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} enemy-chase-only");GetTree().Quit(0);
+        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} {(facing?"enemy-facing-only":"enemy-chase-only")}");GetTree().Quit(0);
     }
 
 }

@@ -121,7 +121,7 @@ public sealed partial class BusinessServer
                     RetireRootMedicine(peer);
                     PublishRootEnemyCancelledCast(peer,scope);
                 }
-                PublishRootEnemyCounter(peer,scope,held.Npc,receipt);
+                PublishRootEnemyCounter(peer,scope,held.Npc,receipt,RootEnemyFeedbackDirection(npc.Position,metric.State.Position));
                 if(receipt.HpAfter==0)PublishRootEnemyLife(peer,scope,true,npc.Guid);
             }
             catch{EnterMobileGlobalRecovery();throw;}
@@ -144,7 +144,17 @@ public sealed partial class BusinessServer
             cast.Stage.InstanceId,cast.Stage.SpellId,cast.Stage.Level,cast.Stage.Target,cast.Stage.TargetPosition,cast.Stage.SpellSerial,0,true,0)));
         EndMobileBladeObserver(peer,cast,true);
     }
-    private void PublishRootEnemyCounter(Peer owner,MobileSelection target,MobileOrdinaryMapEntry npc,MobileRootEnemyCounterReceipt receipt)
+    // NEW committed counter feedback only. Original63 changes the client's persistent
+    // facing projection; it does not execute native701 turning or mutate Core motion.
+    private static Vector3f? RootEnemyFeedbackDirection(Vector3f source,Jianxia2.MobileMetric.MetricPoint target)
+    {
+        double dx=target.X-source.X,dz=target.Z-source.Z;
+        double length=Math.Sqrt(dx*dx+dz*dz);
+        if(!double.IsFinite(length))throw new InvalidOperationException("root_enemy_feedback_direction_finite");
+        if(length<0.00001)return null; // NEW degenerate-vector policy: retain the projected heading.
+        return new(checked((float)(dx/length)),0,checked((float)(dz/length)));
+    }
+    private void PublishRootEnemyCounter(Peer owner,MobileSelection target,MobileOrdinaryMapEntry npc,MobileRootEnemyCounterReceipt receipt,Vector3f? feedbackDirection)
     {
         string publication=Guid.NewGuid().ToString("N");long creation=BladeObserverCreation(target);
         foreach(var peer in _peers.Values)
@@ -163,7 +173,15 @@ public sealed partial class BusinessServer
             var hurt=MobileWorldCodec.EncodeUnitHurt(new(target.Hero,npc.Creature.Capture().Guid,witness.AttackResult,witness.Damage,witness.FinalHp,0));
             var health=AttributeCodec.Encode(AttributeCodec.CreateMasked(85,target.Hero,own?ObjectPropertyType.Hero:ObjectPropertyType.Player,
                 [new(3,checked((ulong)hp)),new(4,own?105UL:100UL)]));
-            peer.EnqueueOrderedVisibleBatch([FrameCodec.Encode(MobileBladeEnemyCombatContract.Impact,WireJson.Encode(witness)),FrameCodec.Encode(hurt.Opcode,hurt.Payload),FrameCodec.Encode(health.Opcode,health.Payload)]);
+            var batch=new List<byte[]>(4);
+            if(feedbackDirection is{} direction)
+            {
+                var face=MobileWorldCodec.EncodeObjectFace(new(npc.Creature.Capture().Guid,direction));
+                batch.Add(FrameCodec.Encode(face.Opcode,face.Payload));
+            }
+            batch.Add(FrameCodec.Encode(MobileBladeEnemyCombatContract.Impact,WireJson.Encode(witness)));
+            batch.Add(FrameCodec.Encode(hurt.Opcode,hurt.Payload));batch.Add(FrameCodec.Encode(health.Opcode,health.Payload));
+            peer.EnqueueOrderedVisibleBatch(batch);
         }
     }
     private void PublishRootEnemyLife(Peer owner,MobileSelection source,bool dead,ObjGuid killer=default)

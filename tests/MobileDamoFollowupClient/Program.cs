@@ -888,6 +888,44 @@ rootmed_leaving.Client.SendControl(Op.Logout,new EmptyRequest());await rootmed_l
 var rootmed_retiredState=rootmed_state(1,0,false,[]) with{RequestId=rootmed_leavingRequest.RequestId,MovementSession=rootmed_leavingRequest.MovementSession};
 Check((bool)rootmed_leaving.Call("TryDrainRootMedicinePacket",new Wire(MobileRootMedicineContract.State,WireJson.Encode(rootmed_retiredState)))!&&rootmed_leaving.Client.RootMedicine.Value is null&&!rootmed_leaving.Client.CanUseBladeRootMedicine,"logout_clears_cap_and_drains_only_exact_retired_request_without_restoring_state");
 Check(!(bool)rootmed_leaving.Call("TryDrainRootMedicinePacket",new Wire(MobileRootMedicineContract.State,WireJson.Encode(rootmed_retiredState with{Generation=2})))!,"retired_medicine_reply_cannot_change_owner_generation");
+//164 Committed counter facing reuses original63; no animation/HP from heading alone.
+await using var enemyface_h=await Harness.Create(chase:true);enemyface_h.PublishState(enemyface_h.StateValue with{StateSequence=1,MovementSession=new string('a',32)});enemyface_h.EnableObserver();enemyface_h.ReceiveMp(100);
+var enemyface_start=enemyface_h.Target.Snapshot().Body.Locatable.Position;
+var enemyface_initialHeading=enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees;
+var enemyface_packet=MobileWorldCodec.EncodeObjectFace(new(enemyface_h.Npc,new(1,0,0)));
+Reject(()=>enemyface_h.World(enemyface_packet),"blade_enemy_face_target","Root63_requires_confirmed_enemy_capability");
+enemyface_h.Field("_bladeRootEnemyCombatAccepted",true);enemyface_h.Field("_bladeRootEnemyChaseAccepted",true);enemyface_h.Call("InstallHeroLife",false);
+var enemyface_state=enemyface_h.Client.BladeRootEnduranceState;var enemyface_cd=enemyface_h.Client.BladeCooldownFor(1038);var enemyface_gas=enemyface_state!.Gas;
+var enemyface_creation=enemyface_h.Target.CreationIdentity;var enemyface_events=enemyface_h.Client.BladeEnemyCombatEvents.Count;
+enemyface_h.World(enemyface_packet);
+Check(enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==90&&enemyface_h.Scope.Project(enemyface_h.Target).Position==enemyface_start&&!enemyface_h.Scope.Project(enemyface_h.Target).Moving,"Root63_changes_only_current28732_presentation_heading");
+enemyface_h.Scope.AdvanceStopCorrections(.5f);enemyface_h.World(enemyface_packet);
+Check(enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==90&&ReferenceEquals(enemyface_creation,enemyface_h.Target.CreationIdentity),"idle_and_duplicate63_preserve_heading_without_new_creation");
+enemyface_h.World(MobileWorldCodec.EncodeObjectFace(new(enemyface_h.Npc,new(0,0,0))));
+Check(enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==0,"original63_zero_direction_still_means_heading0_Host_zero_omission_is_separate_NEW_policy");enemyface_h.World(enemyface_packet);
+Reject(()=>enemyface_h.World(MobileWorldCodec.EncodeObjectFace(new(enemyface_h.Npc,new(1,1,0)))),"blade_enemy_face_direction","Root_counter_direction_must_be_horizontal");
+Reject(()=>enemyface_h.World(MobileWorldCodec.EncodeObjectFace(new(ObjGuid.Create(28782,10),new(1,0,0)))),"blade_enemy_face_target","Root63_does_not_authorize_other_creatures");
+Check(ReferenceEquals(enemyface_state,enemyface_h.Client.BladeRootEnduranceState)&&enemyface_h.Client.BladeRootEnduranceState!.Gas==enemyface_gas&&enemyface_h.Client.BladeCooldownFor(1038)==enemyface_cd&&enemyface_h.Client.Presentation.CurrentHp==100&&enemyface_h.Client.Presentation.CurrentMp==100&&!enemyface_h.Client.BladeRootEndurancePending&&enemyface_h.Client.BladeEnemyCombatEvents.Count==enemyface_events,"63_alone_preserves_HP_MP_Gas_CD_pending_and_combat_events");
+var enemyface_witness=enemyface_h.EnemyWitness(1,8,92);enemyface_h.EnemyControl(enemyface_witness);enemyface_h.EnemyHurt(enemyface_witness);enemyface_h.HeroHealth(92);
+Check(enemyface_h.Client.BladeEnemyCombatEvents.Count==enemyface_events+1&&enemyface_h.Client.Presentation.CurrentHp==92&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==90,"63_then2966_176_85_retains_original_once_committed_feedback");
+var enemyface_end=new Vector3f(enemyface_start.X-4,0,enemyface_start.Z);
+enemyface_h.World(Harness.ChasePath(enemyface_h.Npc,enemyface_start,enemyface_end));enemyface_h.Scope.AdvanceStopCorrections(.25f);
+Check(enemyface_h.Scope.Project(enemyface_h.Target).Moving&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==-90,"next215_real_path_overwrites_counter_facing");
+var enemyface_moved=enemyface_h.Scope.Project(enemyface_h.Target).Position;enemyface_h.World(Harness.ChaseStop(enemyface_h.Npc,enemyface_moved));enemyface_h.Scope.AdvanceStopCorrections(.31f);
+enemyface_h.World(enemyface_packet);enemyface_h.World(Harness.ChaseStop(enemyface_h.Npc,enemyface_moved));enemyface_h.Scope.AdvanceStopCorrections(.31f);
+Check(!enemyface_h.Scope.Project(enemyface_h.Target).Moving&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==-90,"next217_actual_stop_direction_overwrites_counter_facing");
+enemyface_h.World(enemyface_packet);enemyface_h.World(enemyface_h.CreateNpc());
+Check(ReferenceEquals(enemyface_creation,enemyface_h.Target.CreationIdentity)&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==enemyface_initialHeading,"same_creation82_refresh_clears_old63_overlay");
+enemyface_h.Die();var enemyface_dead=enemyface_h.Scope.Project(enemyface_h.Target);enemyface_h.World(enemyface_packet);
+Check(enemyface_h.Target.Snapshot().Body.Unit.IsDead&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==enemyface_dead.HeadingDegrees&&enemyface_h.Scope.Project(enemyface_h.Target).Position==enemyface_dead.Position,"late63_never_turns_or_moves_same_creation_corpse");
+var enemyface_old=enemyface_h.Target;enemyface_h.World(MobileWorldCodec.EncodeRemoveObject(enemyface_h.Npc));enemyface_h.World(enemyface_packet);
+Check(!enemyface_h.Scope.Current(enemyface_old)&&enemyface_h.Scope.Registry.Count==0,"63_after83_does_not_create_or_restore_retired_actor");enemyface_h.Recreate();
+Check(!ReferenceEquals(enemyface_creation,enemyface_h.Target.CreationIdentity)&&enemyface_h.Scope.Project(enemyface_h.Target).HeadingDegrees==enemyface_initialHeading&&!enemyface_h.Target.Snapshot().Body.Unit.IsDead,"new82_same_uid_starts_without_old_counter_facing_or_death");
+// Raw63 has no generation field. Do not claim it can recognize arbitrary reordered
+// old63 after new82; the Host current-lease FIFO and publication fence own that case.
+enemyface_h.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);
+Reject(()=>enemyface_h.World(enemyface_packet),"ordinary_face_phase","retired_phase_cannot_apply63_to_old_scope");
+
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 

@@ -749,6 +749,19 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if(!WorldOwnerCurrent||Phase!=MobileBootstrapPhase.InMap)throw new InvalidDataException("ordinary_face_phase");
                 var faceScope = face.Guid.TypeId==11&&EnableTwoPlayer ? RemotePlayerScope : face.Guid.TypeId==10 ? OrdinaryScope : null;
                 if(faceScope is null||!faceScope.Registry.Active)throw new InvalidDataException("ordinary_face_scope");
+                if(BladeRootMode&&face.Guid.TypeId==10)
+                {
+                    // NEW committed-counter feedback. Original63 has no creation field:
+                    // Host current-lease FIFO owns ordering; unknown/dead entries never turn.
+                    if(!_bladeRootEnemyCombatAccepted||EnteredMap?.InstanceGuid.MapId!=8||
+                        face.Guid!=ObjGuid.Create(MobileBladeEnemyCombatContract.NpcUid,10))
+                        throw new InvalidDataException("blade_enemy_face_target");
+                    if(faceScope.Registry.FindController(face.Guid) is not {} enemyFaceTarget||!faceScope.Current(enemyFaceTarget)||
+                        enemyFaceTarget.Snapshot().Body.Unit.IsDead)return;
+                    if(faceScope.Project(enemyFaceTarget).Asset!=OrdinaryAssetContract.Creature1183)
+                        throw new InvalidDataException("blade_enemy_face_asset");
+                    if(face.Direction.Y!=0)throw new InvalidDataException("blade_enemy_face_direction");
+                }
                 faceScope.Registry.ReceiveObjectFace(packet);return;
             case 64 when EnableOrdinaryCreature:
                 var relocateReader = new PacketReader(packet.Payload);
