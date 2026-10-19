@@ -59,13 +59,22 @@ internal static class LuohanObserverReceiptChecks
             WithoutRevision(before.Gameplay.Actors[owner])==WithoutRevision(after.Gameplay.Actors[owner]),
             "one-owner-transaction-revisions-with-no-HP-or-MP-change");
         var root=a.Casts.LastOrDefault()??throw new InvalidDataException("luohan-observer-after-cast");
+        (int sourceSkillId,int displaySkillId,int gasCost)=(root.SourceSkillId,root.DisplaySkillId) switch
+        {
+            (35,11069)=>(35,11069,1),
+            (36,11070)=>(36,11070,1),
+            (38,11072)=>(38,11072,2),
+            (39,11073)=>(39,11073,2),
+            _=>throw new InvalidDataException("glove-observer-audit-source-display")
+        };
         if(stage=="accepted")
         {
             Check(a.Casts.Count==b.Casts.Count+1&&a.NextSequence==b.NextSequence+1&&root.Sequence==b.NextSequence&&
-                Json(a.Casts.Take(b.Casts.Count))==Json(b.Casts)&&root.SourceSkillId==35&&root.DisplaySkillId==11069&&root.SkillLevel==1&&
-                root.Requirement is{WeaponType:1005,CostKind:"gas",Amount:1}&&root.ManaCost==0&&root.GasCost==1,
-                "one-appended-source35-Gas1-root-with-history-preserved");
-            Check(gasBefore is not null&&gasAfter==(gasBefore with{Current=gasBefore.Current-1,Revision=gasBefore.Revision+1})&&
+                Json(a.Casts.Take(b.Casts.Count))==Json(b.Casts)&&root.SkillLevel==1&&
+                root.Requirement is{WeaponType:1005,CostKind:"gas"} requirement&&requirement.Amount==gasCost&&
+                root.ManaCost==0&&root.GasCost==gasCost,
+                "one-appended-source"+sourceSkillId+"-Gas"+gasCost+"-root-with-history-preserved");
+            Check(gasBefore is not null&&gasAfter==(gasBefore with{Current=gasBefore.Current-gasCost,Revision=gasBefore.Revision+1})&&
                 root.GasBefore==gasBefore&&root.GasAfter==gasAfter&&root.MpBefore==root.MpAfter&&root.MpBefore==metricBefore.Resources.Mp,
                 "only-owner-Gas-debited-once-without-MP-debit");
             Check(root.Status=="pending"&&root.EndedMs==0&&root.RootImpact is null&&root.FollowupImpact is null&&root.PhysicalAttack is null&&
@@ -85,7 +94,7 @@ internal static class LuohanObserverReceiptChecks
                 var trace=impact.Trace;var magic=trace.MagicAttack??throw new InvalidDataException("luohan-observer-missing-magic-trace");
                 Check(sameHistory&&prior.Status=="pending"&&prior.RootImpact is null&&root.FollowupImpact is null&&
                     Json(root with{RootImpact=null})==Json(prior),"one-primary-ordinal-and-no-second-receipt");
-                Check(trace.SourceSkillId==35&&trace.DisplaySkillId==11069&&trace.SkillLevel==1&&
+                Check(trace.SourceSkillId==sourceSkillId&&trace.DisplaySkillId==displaySkillId&&trace.SkillLevel==1&&
                     impact.TargetUid==MobileBladeRootCombatPolicy.TargetUidFor(after,root)&&impact.TargetSessionEpoch==root.TargetSessionEpoch&&
                     impact.TargetCreation==root.TargetCreation&&impact.TargetRevision>0&&
                     Json(magic.Snapshot)==Json(root.MagicAttack)&&trace.HpAfter==trace.HpBefore-trace.Damage,
@@ -103,7 +112,7 @@ internal static class LuohanObserverReceiptChecks
                 Check(sameHistory&&prior.Status=="pending"&&root.EndedMs>=root.AcceptedMs&&
                     Json(root with{Status=prior.Status,EndedMs=prior.EndedMs,Reason=prior.Reason})==Json(prior),
                     "one-end-preserves-accepted-and-impact-records");
-                Check(root.SourceSkillId==35&&root.FollowupImpact is null&&
+                Check(root.SkillLevel==1&&root.FollowupImpact is null&&
                     (root.Status=="resolved"&&root.RootImpact is not null||root.Status=="cancelled"),
                     "normal-requires-primary-impact-cancel-never-invents-one");
                 Check(gasBefore==gasAfter&&root.Cooldown==prior.Cooldown&&root.CooldownReadyAtMs==prior.CooldownReadyAtMs,

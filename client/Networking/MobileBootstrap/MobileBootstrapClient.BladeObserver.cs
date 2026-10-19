@@ -13,7 +13,7 @@ public sealed record MobileBladeObserverEvent(long Sequence, MobileTumoDemoEvent
 
 public sealed partial class MobileBootstrapClient
 {
-    private bool _bladeObserverAccepted;
+    private bool _bladeObserverAccepted, _bladeObserverGloveGroupAccepted;
     private sealed class BladeObserverRoot(MobileBladeObserverEvent seed)
     {
         internal readonly MobileBladeObserverEvent Seed = seed;
@@ -29,6 +29,7 @@ public sealed partial class MobileBootstrapClient
     private long _bladeObserverSequence;
     public bool CanUseBladeObserver => _bladeObserverAccepted && CanUseBladeRootPresentation &&
         EnteredMap?.InstanceGuid.MapId == 8 && RemotePlayerScope is { Registry.Active: true } && OrdinaryScope is { Registry.Active: true };
+    public bool CanUseBladeObserverGloveGroup => _bladeObserverGloveGroupAccepted && CanUseBladeObserver;
     public IReadOnlyList<MobileBladeObserverEvent> BladeObserverEvents => _bladeObserverEvents.AsReadOnly();
     private string BladeObserverRuntime => EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.RuntimeMode :
         EnableBladeRootField ? MobileBladeRootFieldContract.RuntimeMode : MobileBladeRootCombatContract.RuntimeMode;
@@ -51,12 +52,14 @@ public sealed partial class MobileBootstrapClient
             var start = ReadControl<MobileBladeObserverStart>(packet);
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
+            if (MobileBladeObserverContract.RequiresGloveGroupCapability(start.Definition) && !_bladeObserverGloveGroupAccepted)
+                throw new InvalidDataException("blade_observer_glove_group_capability");
             if (!BladeObserverOwner(start.ObserverCharacterId, start.ObserverGeneration, start.ObserverMovementSession, start.MapId) ||
                 start.RuntimeMode != BladeObserverRuntime || _bladeObserverSeen.Contains(start.PublicationId)) return;
             if (_bladeObserverRoot is { } previous && !CurrentBladeObserverIdentity(previous.Seed)) _bladeObserverRoot = null;
             if (_bladeObserverSeen.Count >= 4096) return;
             _bladeObserverSeen.Add(start.PublicationId); // A rejected/unknown sighting can never become a late replay.
-            if (_bladeObserverRoot is not null || start.Definition != _tumoState!.Definitions.SingleOrDefault(d => d.SourceSkillId == 35)) return;
+            if (_bladeObserverRoot is not null || start.Definition != _tumoState!.Definitions.SingleOrDefault(d => d.DefinitionId == start.Definition!.DefinitionId)) return;
             var casterGuid = ObjGuid.Create(start.CasterUid, 11); var targetGuid = ObjGuid.Create(start.TargetUid, 10);
             if (RemotePlayerScope!.Registry.FindController(casterGuid) is not { } caster || !RemotePlayerScope.Current(caster) ||
                 caster.Snapshot().Body.Unit.IsDead || RemotePlayerScope.Project(caster).Asset != OrdinaryAssetContract.Male1011 ||

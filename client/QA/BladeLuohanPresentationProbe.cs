@@ -4,6 +4,8 @@ using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual;
 using Jianxia2.Client.SkillVisual.Tumo;
+using Jianxia2.Client.SkillVisual.Weituo;
+using Jianxia2.Client.SkillVisual.Wenshu;
 namespace Jianxia2.Client.QA;
 
 // Original actor/glove-with-no-hand-model and mesh/texture/audio; synthetic
@@ -105,6 +107,55 @@ public partial class BladeLuohanPresentationProbe : Node3D
             Check(observed.ObserveConfirmedDamage(120,fatalPublicRoot,124,2,25,remoteTarget,()=>true)&&remoteTarget.Dead&&remoteTarget.CurrentClip==remoteDeath,"public_fatal_same_creation_feedback_does_not_cover_Death");
             RemoveChild(remote);Check(!observed.Active&&observed.LuohanActiveCount==0,"remote_caster_tree_exit_retires_action_and_confirmed_tail");
             remote.QueueFree();remoteTarget.QueueFree();observed.QueueFree();
+            // The same public binding drives three already-existing source presenters.
+            foreach(int groupDisplay in new[]{11070,11072,11073})
+            {
+                int groupSource=groupDisplay switch{11070=>36,11072=>38,_=>39};
+                string groupDefinitionId=groupDisplay switch{11070=>MobileBladeRootCombatContract.JiayeDefinitionId,11072=>MobileBladeRootCombatContract.WeituoDefinitionId,_=>MobileBladeRootCombatContract.WenshuDefinitionId};
+                string groupClip=groupDisplay switch{11070=>JiayeSourceData.ClipName,11072=>WeituoSourceData.ClipName,_=>WenshuSourceData.ClipName};
+                var groupDefinition=definition with{DefinitionId=groupDefinitionId,SourceSkillId=groupSource,DisplaySkillId=groupDisplay,Cooldown=MobileBladeCooldownContract.ForDefinitionId(groupDefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(groupDefinitionId)};
+                Check(MobileBladeObserverContract.IsDefinitionValid(groupDefinition)&&MobileBladeObserverContract.RequiresGloveGroupCapability(groupDefinition),$"public_{groupSource}_exact_v2_original_definition");
+                var groupActor=new ActorView();AddChild(groupActor);groupActor.Initialize(43,"",TrainingAssets.Model,Colors.White,true);groupActor.SetProcess(false);
+                groupActor.ConfigureDirectSourceLocomotion();groupActor.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.FlyingFishHand);groupActor.UpdateState(Vector3.Zero,false,false,true);groupActor._Process(.01);
+                var groupTarget=new ActorView();AddChild(groupTarget);groupTarget.Initialize(28732,"",HumanoidImpactTargets.Model,Colors.White,true);groupTarget.SetProcess(false);groupTarget.UpdateState(Vector3.Zero,false,false,true);
+                var groupVisual=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(groupVisual);
+                var groupRoot=new TumoDemoVisualIdentity(new object(),new object(),new object(),1,(43UL<<32)|1,groupDefinition,true);bool groupCurrent=true;
+                int GroupImpacts()=>groupDisplay switch{11070=>groupVisual.JiayeImpactCount,11072=>groupVisual.WeituoImpactCount,_=>groupVisual.WenshuImpactCount};
+                int GroupSounds()=>groupDisplay switch{11070=>groupVisual.JiayeHitSoundCount,11072=>groupVisual.WeituoHitSoundCount,_=>groupVisual.WenshuHitSoundCount};
+                Func<bool> GroupTailFinished()=>groupDisplay switch
+                {
+                    11070=>CaptureJiaye(),11072=>CaptureWeituo(),_=>CaptureWenshu()
+                };
+                Func<bool> CaptureJiaye(){var item=Nodes(groupTarget).OfType<JiayeMeshImpact>().Single(n=>!n.Finished);return ()=>item.Finished;}
+                Func<bool> CaptureWeituo(){var item=Nodes(groupTarget).OfType<WeituoMeshImpact>().Single(n=>!n.Finished);return ()=>item.Finished;}
+                Func<bool> CaptureWenshu(){var item=Nodes(groupTarget).OfType<WenshuMeshImpact>().Single(n=>!n.Finished);return ()=>item.Finished;}
+                Check(groupVisual.BindObservedRoot(200,groupRoot,groupActor)&&groupVisual.Observe(200,groupRoot,201,193)&&groupActor.CurrentClip==groupClip&&actor.CurrentClip==heroClip,$"public_{groupSource}_193_exact_remote_action_only");
+                WeituoReadyEffect? groupReady=groupDisplay==11072?Nodes(groupVisual).OfType<WeituoReadyEffect>().Single(n=>!n.Finished):null;
+                Check(groupVisual.WeituoReadyCount==(groupDisplay==11072?1:0)&&GroupImpacts()==0&&GroupSounds()==0,$"public_{groupSource}_only_source38_has_ready_no_inferred_hit");
+                groupVisual.Advance(.166);
+                Check(groupVisual.Observe(200,groupRoot,202,194,166)&&groupVisual.Observe(200,groupRoot,203,195,300)&&groupVisual.ChannelSoundCount==0&&GroupImpacts()==0&&GroupSounds()==0,$"public_{groupSource}_194_silent_195_no_inferred_feedback");
+                Check(!groupVisual.ObserveConfirmedDamage(200,groupRoot with{TargetCreation=new object()},204,2,25,groupTarget,()=>true),$"public_{groupSource}_wrong_creation_cannot_play_hit");
+                Check(groupVisual.ObserveConfirmedDamage(200,groupRoot,204,2,25,groupTarget,()=>groupCurrent)&&GroupImpacts()==1&&GroupSounds()==1,$"public_{groupSource}_confirmed176_original_hit_sound_once");
+                Func<bool> groupFinished=GroupTailFinished();
+                Check(!groupVisual.ObserveConfirmedDamage(200,groupRoot,205,2,25,groupTarget,()=>true)&&GroupImpacts()==1,$"public_{groupSource}_duplicate176_suppressed");
+                groupVisual.Advance(.834);
+                Check(groupVisual.Observe(200,groupRoot,206,197)&&!groupVisual.Active&&!groupFinished()&&(groupReady is null||!groupReady.Finished),$"public_{groupSource}_normal197_preserves_original_independent_tails");
+                groupVisual.Advance(.500001);
+                Check(!groupFinished()&&(groupReady is null||groupReady.Finished),$"public_{groupSource}_ready_root_expiry_does_not_shorten_later_hit");
+                groupVisual.Advance(.1660001);Check(groupFinished(),$"public_{groupSource}_hit_finishes_1_5s_after_real176");
+                var groupMiss=groupRoot with{Serial=2,Instance=(43UL<<32)|2};
+                groupVisual.BindObservedRoot(210,groupMiss,groupActor);groupVisual.Observe(210,groupMiss,211,193);groupVisual.Observe(210,groupMiss,212,194,166);groupVisual.Observe(210,groupMiss,213,195,300);
+                int groupBeforeMiss=GroupImpacts();int groupSoundBeforeMiss=GroupSounds();
+                Check(!groupVisual.ObserveConfirmedDamage(210,groupMiss,214,1,0,groupTarget,()=>true)&&GroupImpacts()==groupBeforeMiss&&GroupSounds()==groupSoundBeforeMiss,$"public_{groupSource}_zero_miss_has_no_hit_sound");
+                Check(groupVisual.Observe(210,groupMiss,215,197,isCanceled:true)&&!groupVisual.Active&&!Nodes(groupVisual).OfType<WeituoReadyEffect>().Any(n=>!n.Finished),$"public_{groupSource}_cancel_clears_owned_ready_and_action");
+                var groupFatal=groupRoot with{Serial=3,Instance=(43UL<<32)|3};groupVisual.BindObservedRoot(220,groupFatal,groupActor);groupVisual.Observe(220,groupFatal,221,193);groupVisual.Observe(220,groupFatal,222,194,166);groupVisual.Observe(220,groupFatal,223,195,300);
+                groupTarget.UpdateState(Vector3.Zero,false,true,true);string groupDeath=groupTarget.CurrentClip;
+                Check(groupVisual.ObserveConfirmedDamage(220,groupFatal,224,2,25,groupTarget,()=>groupCurrent)&&groupTarget.Dead&&groupTarget.CurrentClip==groupDeath,$"public_{groupSource}_fatal_same_creation_keeps_death");
+                Func<bool> groupFatalFinished=GroupTailFinished();groupCurrent=false;groupVisual.Advance(0);
+                Check(groupFatalFinished()&&!Nodes(groupVisual).OfType<WeituoReadyEffect>().Any(n=>!n.Finished),$"public_{groupSource}_83_newcreation_closure_clears_effects");
+                RemoveChild(groupActor);Check(!groupVisual.Active,$"public_{groupSource}_remote_actor_exit_retires_root");
+                groupActor.QueueFree();groupTarget.QueueFree();groupVisual.QueueFree();
+            }
             visual.QueueFree();actor.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
             GD.Print($"FINALPASS BLADE_LUOHAN {_checks}");GetTree().Quit(0);
         }

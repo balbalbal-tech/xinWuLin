@@ -6,7 +6,8 @@ namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
-    // NEW source35-only public bridge. Admission is negotiated by both peers;
+    // NEW closed35/36/38/39 public bridge. The three added skills require
+    // explicit GloveGroup acceptance at both peers; source35 retains version1.
     // the private owner state, receipt, inventory and random seeds never fan out.
     private bool MobileBladeObserverAdmission(Peer incoming)=>MobileBladeRootCombatEnabled&&incoming.BladeRootObserverAccepted&&
         _peers.Values.Where(p=>!ReferenceEquals(p,incoming)&&p.MobileWorld?.Runtime is not null).All(p=>p.BladeRootObserverAccepted&&BladeRootPeerAccepted(p));
@@ -31,11 +32,13 @@ public sealed partial class BusinessServer
         return value;
     }
     private bool CurrentBladeObserverSource(BladeObserverPublication held)=>MobileBladeRootCombatEnabled&&held.Source.BladeRootObserverAccepted&&
+        (!MobileBladeObserverContract.RequiresGloveGroupCapability(held.Cast.Definition)||held.Source.BladeRootObserverGloveGroupAccepted)&&
         TumoOwner(held.Source,out var source)&&ReferenceEquals(source,held.Scope)&&ReferenceEquals(source.Runtime,held.Runtime)&&
         ReferenceEquals(source.PlayerConnection,held.Cast.Lease)&&ReferenceEquals(source.Registry.Inspect(held.Runtime).RootLifetime,held.Root)&&
         TumoHeldTargetCurrent(source,held.Cast,true);
     private bool CurrentBladeObserverRecipient(BladeObserverPublication held,BladeObserverRecipient item)=>
         !ReferenceEquals(held.Source,item.Peer)&&item.Peer.BladeRootObserverAccepted&&BladeRootPeerAccepted(item.Peer)&&
+        (!MobileBladeObserverContract.RequiresGloveGroupCapability(held.Cast.Definition)||item.Peer.BladeRootObserverGloveGroupAccepted)&&
         ReadyRemoteRecipient(item.Peer,out var scope)&&ReferenceEquals(scope,item.Scope)&&ReferenceEquals(scope.PlayerConnection,item.Lease)&&
         scope.Instance==held.Scope.Instance&&scope.Map.MobileMapId==8&&
         scope.KnownPlayers.TryGetValue(held.Scope.Character,out var known)&&ReferenceEquals(known,held.Scope)&&
@@ -57,7 +60,7 @@ public sealed partial class BusinessServer
     }
     private void BeginMobileBladeObserver(Peer peer,MobileSelection scope,TumoCast cast)
     {
-        if(!MobileBladeRootCombatEnabled||!peer.BladeRootObserverAccepted||cast.Definition.SourceSkillId!=35)return;
+        if(!MobileBladeRootCombatEnabled||!peer.BladeRootObserverAccepted||!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||MobileBladeObserverContract.RequiresGloveGroupCapability(cast.Definition)&&!peer.BladeRootObserverGloveGroupAccepted)return;
         if(_mobileBladeObservers.ContainsKey(peer.Id))throw new InvalidOperationException("blade_observer_unretired_root");
         if(!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||scope.Runtime is not{} runtime)return;
         var held=new BladeObserverPublication(peer,scope,runtime,scope.Registry.Inspect(runtime).RootLifetime,cast);
@@ -67,7 +70,7 @@ public sealed partial class BusinessServer
         foreach(var destination in _peers.Values)
         {
             if(ReferenceEquals(destination,peer)||!destination.BladeRootObserverAccepted||!TumoOwner(destination,out var observer)||observer.PlayerConnection is not{} lease)continue;
-            var start=new MobileBladeObserverStart{PolicyId=MobileBladeObserverContract.PolicyId,PolicyVersion=MobileBladeObserverContract.Version,
+            var start=new MobileBladeObserverStart{PolicyId=MobileBladeObserverContract.PolicyIdFor(cast.Definition),PolicyVersion=MobileBladeObserverContract.VersionFor(cast.Definition),
                 PublicationId=publication,ObserverCharacterId=observer.Character,ObserverGeneration=checked((int)lease.CharacterGeneration),
                 ObserverMovementSession=TumoSessionFor(destination).Token,MapId=checked((int)observer.Map.MobileMapId),RuntimeMode=AuthenticationRuntimeMode,
                 CasterUid=scope.Character,CasterCharacterGeneration=checked((int)cast.Lease.CharacterGeneration),CasterCreationGeneration=creation,
@@ -97,7 +100,7 @@ public sealed partial class BusinessServer
         held.ImpactPublished=true;
         SendBladeObserverBatch(held,item=>
         {
-            var proof=new MobileBladeObserverImpact{PolicyId=MobileBladeObserverContract.PolicyId,PolicyVersion=MobileBladeObserverContract.Version,
+            var proof=new MobileBladeObserverImpact{PolicyId=item.Start.PolicyId,PolicyVersion=item.Start.PolicyVersion,
                 PublicationId=item.Start.PublicationId,ObserverCharacterId=item.Start.ObserverCharacterId,ObserverGeneration=item.Start.ObserverGeneration,
                 ObserverMovementSession=item.Start.ObserverMovementSession,MapId=item.Start.MapId,CasterUid=item.Start.CasterUid,
                 CasterCreationGeneration=item.Start.CasterCreationGeneration,TargetSessionEpoch=item.Start.TargetSessionEpoch,Witness=witness};
