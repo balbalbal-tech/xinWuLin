@@ -125,8 +125,26 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal static Template ReadTemplate(string path,uint mapId=25,uint spawnId=0)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?(spawnId==28732?CombatTemplateSha256:Map8TemplateSha256):throw new ArgumentOutOfRangeException(nameof(mapId))))
-            throw new InvalidDataException("ordinary_creature_template_identity");
+        var expected = mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256)
+            :mapId==8?(spawnId==28732?CombatTemplateSha256:Map8TemplateSha256):throw new ArgumentOutOfRangeException(nameof(mapId));
+        var actual = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        if (actual != expected)
+        {
+            // Only Git-style CRLF expansion is portable. The exact original LF hash remains authoritative.
+            // Keep BOM, lone CR and every non-newline byte: none is silently accepted or rewritten on disk.
+            var normalized = new byte[bytes.Length];
+            var count = 0;
+            for (var i = 0; i < bytes.Length; i++)
+            {
+                if (bytes[i] == 13 && i + 1 < bytes.Length && bytes[i + 1] == 10) continue;
+                normalized[count++] = bytes[i];
+            }
+            Array.Resize(ref normalized, count);
+            var normalizedHash = Convert.ToHexString(SHA256.HashData(normalized)).ToLowerInvariant();
+            if (normalizedHash != expected)
+                throw new InvalidDataException($"ordinary_creature_template_identity path={Path.GetFullPath(path)} map={mapId} spawn={spawnId} expected={expected} actual={actual} normalized={normalizedHash} bytes={bytes.Length} normalizedBytes={normalized.Length} utf8Bom={bytes.AsSpan().StartsWith(new byte[]{239,187,191})}");
+            bytes = normalized;
+        }
         var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
           NumberHandling = JsonNumberHandling.Strict, MaxDepth = 4 })
