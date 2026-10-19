@@ -600,7 +600,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
                 if(FemaleEquipmentAccepted)OrdinaryScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.CanonicalCreatureV1);
-                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,includeCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,includeCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,allowCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,allowCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted,allowCombatWander:EnableCombatWander&&_combatWanderAccepted,allowCombatDensityWander:EnableCombatDensityWander&&_combatDensityWanderAccepted,allowCombatFieldWander:EnableCombatFieldWander&&_combatFieldWanderAccepted);
+                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap,includeLearningNpc:EnableCrossMap,includeCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,includeCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,includeCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap,allowCombatNpc:EnableCombatPractice&&_combatPracticeAccepted||TumoDemoAdmitted,allowCombatDensity:EnableCombatDensity&&_combatDensityAccepted||BladeRootFieldAdmitted,allowCombatField:EnableCombatField&&_combatFieldAccepted||BladeRootFieldAdmitted,allowCombatWander:EnableCombatWander&&_combatWanderAccepted,allowCombatDensityWander:EnableCombatDensityWander&&_combatDensityWanderAccepted,allowCombatFieldWander:EnableCombatFieldWander&&_combatFieldWanderAccepted,allowBladeEnemyChase:BladeRootMode&&_bladeRootEnemyChaseAccepted);
                 if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap,allowEquipment:EnableEquipmentPreview||FemaleTwoPlayer||BladeRootMode&&_bladeObserverAccepted,allowFemalePlayer:FemaleTwoPlayer);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
@@ -702,6 +702,15 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var turnScope=turnGuid.TypeId==11&&EnableTwoPlayer?RemotePlayerScope:turnGuid.TypeId==10&&EnableNpcWalk?OrdinaryScope:null;
                 if(turnScope is null||!turnScope.Registry.Active)throw new InvalidDataException("mobile_unit_turn_scope");
                 turnScope.ReceiveTurn(packet);return;
+            // NEW exact current28732 only. Do not enable unrelated NPC walk/turn opcodes.
+            case 215 when BladeRootMode && _bladeRootEnemyChaseAccepted:
+                if(!WorldOwnerCurrent || OrdinaryScope is not { } chaseScope || !chaseScope.Registry.Active ||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("blade_enemy_chase_scope");
+                var chasePacket=OrdinaryPathPacket.Decode(packet);
+                if(!chaseScope.AllowsBladeEnemyChase(chasePacket.Guid))throw new InvalidDataException("blade_enemy_chase_target");
+                if(chaseScope.Registry.FindController(chasePacket.Guid) is not { } chaseTarget || !chaseScope.Current(chaseTarget) || chaseTarget.Snapshot().Body.Unit.IsDead)return;
+                chaseScope.ApplyPath(chasePacket,true);return;
             case 215 or 216 when EnableNpcWalk:
                 if(!WorldOwnerCurrent || OrdinaryScope is not { } pathScope || !pathScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
@@ -716,6 +725,11 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 var stopPosition = stopReader.Vec3();
                 var stopDirection = stopReader.Vec3();
                 stopReader.EnsureEnd();
+                if(BladeRootMode)
+                {
+                    if(!_bladeRootEnemyChaseAccepted||!stopScope.AllowsBladeEnemyChase(stopGuid))throw new InvalidDataException("blade_enemy_chase_stop_target");
+                    if(stopScope.Registry.FindController(stopGuid) is not {} chaseStopTarget||!stopScope.Current(chaseStopTarget)||chaseStopTarget.Snapshot().Body.Unit.IsDead)return;
+                }
                 stopScope.ApplyStopCorrection(stopGuid, stopPosition, stopDirection);
                 return;
             case 63 when EnableOrdinaryCreature:

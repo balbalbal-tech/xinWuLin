@@ -572,6 +572,52 @@ await using var enemyCold=await Harness.Create();enemyCold.Ready();enemyCold.Ena
 Check(enemyCold.Client.HeroLife.State==MobileHeroLifeState.Dead&&enemyCold.Client.CanRequestDefaultRevive&&enemyCold.Client.BladeEnemyCombatEvents.Count==0,"cold_dead82_installs_death_without_replaying_counter");
 var enemyLast=enemy.Client.BladeEnemyCombatEvents[^1];enemy.Call("RetireTumoDemo");enemy.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);enemy.EnemyControl(enemyFresh with{PublicationId=Guid.NewGuid().ToString("N"),CounterSequence=7});
 Check(!enemy.Client.CurrentBladeEnemyCombatEvent(enemyLast)&&enemy.Client.BladeEnemyCombatEvents.Count==0,"scope_retirement_discards_enemy_witness_and_feedback");
+//153: actual original215/217 data path; no predicted attack, cost or new NPC creation.
+await using var chase=await Harness.Create(chase:true);chase.Ready();chase.ReceiveMp(100);
+var chaseInitial=chase.Target.Snapshot().Body.Locatable.Position;
+var chaseEndpoint=new Vector3f(chaseInitial.X-8,0,chaseInitial.Z);
+var chasePath=Harness.ChasePath(chase.Npc,chaseInitial,chaseEndpoint);
+Check(!chase.Client.CanUseBladeRootEnemyChase&&chase.Scope.Project(chase.Target).Health64==1440,"chase_is_not_enabled_by_mode_or_speed_alone");
+Reject(()=>chase.World(chasePath),"mobile_profile_forbids_world_opcode","unaccepted_chase215_fails_closed");
+Reject(()=>chase.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootEnemyChaseAccepted=true}),"blade_enemy_chase_unrequested_capability","chase_requires_confirmed_enemy_life_parent");
+chase.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootEnemyCombatAccepted=true,BladeRootEnemyChaseAccepted=true});chase.Call("InstallHeroLife",false);
+Check(chase.Client.CanUseBladeRootEnemyChase&&chase.Scope.AllowsBladeEnemyChase(chase.Npc)&&!chase.Scope.AllowPathMotion&&!chase.Scope.AllowCombatWander&&!chase.Scope.AllowsBladeEnemyChase(ObjGuid.Create(28782,10)),"single28732_chase_does_not_enable_wander_or_Field29");
+var chaseOwnState=chase.Client.BladeRootEnduranceState;var chaseOwnCd=chase.Client.BladeCooldownFor(1038);var chaseOwnHp=chase.Client.Presentation.CurrentHp;var chaseOwnMp=chase.Client.Presentation.CurrentMp;
+chase.World(chasePath);
+Check(chase.Scope.Project(chase.Target).Moving&&chase.Target.Snapshot().Body.Locatable.Position==chaseInitial,"215_installs_real_path_without_teleport_or_attack");
+chase.Scope.AdvanceStopCorrections(.5f);var chaseMoved=chase.Scope.Project(chase.Target);
+Check(chaseMoved.Moving&&Math.Abs(chaseMoved.Position.X-(chaseInitial.X-2))<.0001f&&chaseMoved.Position.Z==chaseInitial.Z&&chase.Client.BladeTargetLocallyInRange(chase.Target)==false,"received_speed4_path_advances_real_projection_and_local_range");
+Check(ReferenceEquals(chaseOwnState,chase.Client.BladeRootEnduranceState)&&chase.Client.BladeCooldownFor(1038)==chaseOwnCd&&chase.Client.Presentation.CurrentHp==chaseOwnHp&&chase.Client.Presentation.CurrentMp==chaseOwnMp&&chase.Client.BladeEnemyCombatEvents.Count==0&&chase.Client.BladeRootEnduranceEvents.Count==0&&!chase.Client.BladeRootEndurancePending,"movement_changes_no_private_resource_cd_pending_or_feedback");
+Reject(()=>chase.World(Harness.ChasePath(ObjGuid.Create(28782,10),chaseMoved.Position,chaseEndpoint)),"blade_enemy_chase_target","another_known_source1183_uid_is_not_authorized");
+Reject(()=>chase.World(Harness.ChasePath(chase.Npc,chaseMoved.Position,chaseEndpoint,216)),"mobile_profile_forbids_world_opcode","chase_does_not_open_original216_sync");
+Reject(()=>chase.World(Harness.ChasePath(chase.Npc,chaseMoved.Position,new(chaseEndpoint.X,1,chaseEndpoint.Z))),"ordinary_path_vector","nonhorizontal_path_rejected_before_mutation");
+var chaseTurn=new PacketWriter();chaseTurn.Guid(chase.Npc);chaseTurn.Vec3(chaseMoved.Position);chaseTurn.Vec3(new(-1,0,0));
+Reject(()=>chase.World(new(220,chaseTurn.ToArray())),"mobile_unit_turn_scope","chase_does_not_open_NPC219_220_221");
+var chaseStop=new Vector3f(chaseInitial.X-2.5f,0,chaseInitial.Z);chase.World(Harness.ChaseStop(chase.Npc,chaseStop));
+Check(!chase.Scope.Project(chase.Target).Moving&&chase.Target.StopCorrectionActive,"actual217_stops_path_and_keeps_original_smooth_correction");chase.Scope.AdvanceStopCorrections(.31f);
+Check(chase.Scope.Project(chase.Target).Position==chaseStop&&!chase.Target.StopCorrectionActive,"217_reaches_exact_received_stop_without_extra_movement_request");
+chase.World(Harness.ChasePath(chase.Npc,chaseStop,chaseEndpoint));chase.Die();var chaseDeadPosition=chase.Scope.Project(chase.Target).Position;chase.Scope.AdvanceStopCorrections(.5f);chase.World(chasePath);
+Check(chase.Target.Snapshot().Body.Unit.IsDead&&!chase.Scope.Project(chase.Target).Moving&&chase.Scope.Project(chase.Target).Position==chaseDeadPosition,"171_stops_path_and_late215_cannot_restart_dead_creation");
+chase.World(Harness.ChaseStop(chase.Npc,new(chaseDeadPosition.X-4,0,chaseDeadPosition.Z)));chase.Scope.AdvanceStopCorrections(.5f);
+Check(!chase.Target.StopCorrectionActive&&chase.Scope.Project(chase.Target).Position==chaseDeadPosition,"late217_cannot_start_correction_or_drag_same_creation_corpse");
+var chaseOldTarget=chase.Target;chase.World(MobileWorldCodec.EncodeRemoveObject(chase.Npc));chase.World(chasePath);
+Check(!chase.Scope.Current(chaseOldTarget)&&chase.Scope.Registry.Count==0,"83_discards_path_and_late215_never_creates_target");chase.Recreate();
+Check(!ReferenceEquals(chaseOldTarget.CreationIdentity,chase.Target.CreationIdentity)&&!chase.Scope.Project(chase.Target).Moving&&chase.Scope.Project(chase.Target).Position==chaseInitial,"same_uid_new82_has_no_retired_route_or_death");
+var chaseMoving82=MobileWorldCodec.DecodeCreateObject(chase.CreateNpc(),chase.Hero);chaseMoving82.Body.Unit.Move=new(){IsMoving=true,FacePosition=new(0,float.MaxValue,0),TargetPosition=chaseEndpoint,Points=[chaseEndpoint]};
+chase.World(MobileWorldCodec.EncodeCreateObject(chaseMoving82,chase.Hero));Check(chase.Scope.Project(chase.Target).Moving,"current_cap_moving82_restores_received_route_not_a_synthetic_replay");
+await using var chaseOld=await Harness.Create();var chaseIdle82=MobileWorldCodec.DecodeCreateObject(chaseOld.CreateNpc(),chaseOld.Hero);chaseIdle82.Body.Values32[9]=BitConverter.SingleToInt32Bits(4);chaseOld.World(MobileWorldCodec.EncodeCreateObject(chaseIdle82,chaseOld.Hero));
+Check(!chaseOld.Scope.Project(chaseOld.Target).Moving&&BitConverter.Int32BitsToSingle(chaseOld.Target.Snapshot().Body.Values32[9])==4,"old_cap_idle82_accepts_speed4_with_original_static_fields");
+Reject(()=>chaseOld.World(MobileWorldCodec.EncodeCreateObject(chaseMoving82,chaseOld.Hero)),"ordinary_render_unsupported_state","old_cap_still_rejects_moving82");
+chaseIdle82.Body.Locatable.Direction=new(0,0,1);
+Reject(()=>chaseOld.World(MobileWorldCodec.EncodeCreateObject(chaseIdle82,chaseOld.Hero)),"ordinary_render_canonical_direction","old_cap_retains_static_heading_gate_Host_must_fence_post_chase_world");
+chase.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);
+Reject(()=>chase.World(chasePath),"blade_enemy_chase_scope","retired_phase_cannot_apply215_to_old_scope");
+chase.Scope.Retire();Check(!chase.Scope.Current(chase.Target)&&!chase.Client.CanUseBladeRootEnemyChase,"retired_scope_and_phase_revoke_chase");
+var chaseRequest=(AuthRequest)chase.Call("PrepareTumoDemoAuthentication",Op.AuthLogin,new AuthRequest())!;
+var chaseResume=(ResumeRequest)chase.Call("PrepareTumoDemoAuthentication",Op.AuthResume,new ResumeRequest())!;
+Check(chaseRequest.BladeRootEnemyChase&&chaseRequest.BladeRootEnemyCombat&&chaseResume.BladeRootEnemyChase&&chaseResume.BladeRootEnemyCombat,"Root_login_resume_implicitly_request_chase_with_parent_no_extra_CLI");
+chase.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootEnemyCombatAccepted=true});
+Check(!chase.Client.CanUseBladeRootEnemyChase,"old_server_missing_chase_acceptance_keeps_stationary_mode");
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
@@ -625,9 +671,10 @@ sealed class Harness : IAsyncDisposable
     public int MaximumHp { get; }
     public long ClockMs { get; set; }
     public MobileTumoDemoState StateValue => _state;
-    private Harness(bool endurance)
+    private readonly bool _chase;
+    private Harness(bool endurance,bool chase)
     {
-        MaximumHp = endurance ? 1440 : 144;
+        _chase=chase; MaximumHp = endurance ? 1440 : 144;
         Client = new(requireGodotPresentation: true, monotonicMilliseconds: () => ClockMs, enableRepeatedPath: true, enableNativeClock: true, enableOrdinaryCreature: true, enableEquipmentCrossMap: true, enableMultiCornerPath: true, enableBladeRootCombat: !endurance, enableBladeRootEndurance: endurance);
         Tumo = new() { DefinitionId = MobileBladeRootCombatContract.TumoDefinitionId, ConfigurationDigest = new string(endurance ? 'c' : 'a', 64), SourceSkillId = 2359, DisplaySkillId = 1038, Level = 1, ManaCost = 1, ChantMilliseconds = 0, ChannelMilliseconds = 666, CastMilliseconds = 266, NormalStopMilliseconds = 1000 };
         Tumo = Tumo with { Cooldown = MobileBladeCooldownContract.ForDefinitionId(Tumo.DefinitionId), Requirement = MobileLuohanRootContract.RequirementForDefinitionId(Tumo.DefinitionId) };
@@ -677,12 +724,12 @@ sealed class Harness : IAsyncDisposable
         World(AttributeCodec.Encode(AttributeCodec.CreateMasked(85,Hero,ObjectPropertyType.Hero,new AttributeValue[]{new(5,checked((ulong)mp)),new(6,110)})));
         if(!ReferenceEquals(hero,Client.Presentation.Hero))throw new InvalidDataException("fixture85_replaced_creation");
     }
-    public static async Task<Harness> Create(bool endurance = true)
+    public static async Task<Harness> Create(bool endurance = true,bool chase = false)
     {
-        var h = new Harness(endurance); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
+        var h = new Harness(endurance,chase); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
         if (!await h.Client.Connection.ConnectAsync("127.0.0.1", ((IPEndPoint)h._listener.LocalEndpoint).Port)) throw new IOException("loopback_connect");
         h._peer = await incoming;
-        h.Scope = new(h.Hero, h.Map, 2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
+        h.Scope = new(h.Hero, h.Map, 2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true, allowBladeEnemyChase:chase); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
         h.Field("<Phase>k__BackingField", MobileBootstrapPhase.InMap); h.Field("<EnteredMap>k__BackingField", new PlayerEnterMap(h.Hero, h.Map, default, new(0, 0, 1)));
         h.Field("<RepeatedPath>k__BackingField", new MobileRepeatedPathState(h.Hero, default, new(0, 0, 1))); h.Field("<OrdinaryScope>k__BackingField", h.Scope);
         h.Field("<Presentation>k__BackingField", new MobileBootstrapSnapshot(new MobileMapPresentation(h.Client.InstanceId, h.Client.ConnectionGeneration, h.Client.ScopeEpoch, h.Hero, h.Map, default) { PortalTravel = true }, true, new MobileHeroPresentation(h.Hero, h.Map, default, 1011, "fixture", 1, 100, 105, 0, false) { Mp = 100, MaxMp = 110 }, new Dictionary<ObjGuid, MobileNpcPresentation>()));
@@ -710,8 +757,17 @@ sealed class Harness : IAsyncDisposable
     {
         var d = MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d => d.SpawnId == uid);
         var body = new CreatureCreateBody { Locatable = new() { InstanceGuidConsumedDiscarded = Map, Position = new(d.X, d.Y, d.Z), Direction = d.HeadingDegrees switch { 0 => new(0,0,1), 90 => new(1,0,0), 180 => new(0,0,-1), 270 => new(-1,0,0), _ => throw new InvalidDataException("fixture_heading") }, ModelId = d.ModelId, LifeTimeMilliseconds = -1 }, Unit = new() { CharPrototypeId = d.PrototypeId }, Creature = new() { SpawnId = uid, NameOverride = d.Name } };
+        if(_chase){body.Values32[9]=BitConverter.SingleToInt32Bits(4);body.Values32[10]=BitConverter.SingleToInt32Bits(360);}
         body.Values32[4] = 1; body.Values64[3] = body.Values64[4] = MaximumHp; return MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(uid, 10), body), Hero);
     }
+    public static Mobile ChasePath(ObjGuid guid,Vector3f start,Vector3f end,ushort opcode=215)
+    {
+        var w=new PacketWriter();w.Guid(guid);w.Vec3(start);w.Vec3(new(-1,0,0));
+        if(opcode==215){w.Vec3(new(0,float.MaxValue,0));w.Vec3(end);w.F32(0);w.U32(0);w.U32(1);w.Vec3(end);}else w.U32(0);
+        return new(opcode,w.ToArray());
+    }
+    public static Mobile ChaseStop(ObjGuid guid,Vector3f position)
+    {var w=new PacketWriter();w.Guid(guid);w.Vec3(position);w.Vec3(new(-1,0,0));return new(217,w.ToArray());}
     private void State(MobileTumoDemoState state) => Call("ReceiveTumoDemoState", new Wire(MobileTumoDemoOp.State, WireJson.Encode(state)));
     public void PublishState(MobileTumoDemoState value) { State(value); _state = value; }
     public void ReplayState(MobileTumoDemoState value) => State(value);

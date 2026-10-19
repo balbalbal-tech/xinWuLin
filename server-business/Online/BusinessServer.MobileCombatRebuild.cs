@@ -77,7 +77,7 @@ public sealed partial class BusinessServer
             // Exact release before allocation: the selected seven-slot pool can
             // be full, and two live roots may not share the source UID.
             old.Dispose();
-            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth);
+            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth,old.Creature.RootEnemyChaseEnabled);
             fresh.BindMapSampler(sampler);
             maps.ReplaceRetiredCombatEntry(old,fresh);
             foreach(var r in replacements)

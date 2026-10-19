@@ -12,6 +12,8 @@ internal static class MobileNpc701RootSource
         "fixed-defense0-percent0-penetration0-series-neutral100-critical0-destiny0;independent-enemy-LCG-hit-factor-critical;lethal-clamp-to-actual-HP;no-reward-no-state-no-child";
     internal static string SourceSha256=>MobileNpc701PracticeSource.SourceSha256;
     internal static string ProfileSha256=>AdventureInitialPolicy.Digest(CanonicalRules+"|"+MobileBladeEnemyCombatContract.CanonicalRules);
+    // Only movement provenance differs; the recovered coefficient and Resolve body stay unchanged.
+    internal static string ChaseProfileSha256=>AdventureInitialPolicy.Digest(CanonicalRules+"|"+MobileBladeEnemyChaseContract.CanonicalRules);
     internal static MobileNpc701PracticeTrace Resolve(int actualPlayerHp,uint seed)
     {
         if(actualPlayerHp is <1 or >MobileBladeEnemyCombatContract.MaximumHp)

@@ -1,0 +1,34 @@
+# Single28732 chase counter provenance
+
+Final ledger slice for batch153 on accepted152. The original candidate was authored against accepted150; intervening151/152 changed only scripts/docs and all four prior images were rechecked. The two production files and helper kept their original candidate bytes through all three Host runs.
+
+## Bounded movement policy
+
+The existing first-positive root cause, owner, NPC epoch/creation, player lease, original engagement timer, 32-attempt/40-second limits and 1000ms spacing remain authoritative. Following the actual owner's current position is an independent NEW movement policy. It does not reconstruct original target search, native AI, target switching or a field-wide chase. Movement must not charge player resources, draw the enemy seed or create damage receipts. Arrival does not restart the engagement clock or cause.
+
+Host owns the source-region planner, actual FIFO, current roots, stop and retirement. This ledger does not authorize a path merely because coordinates were recorded. A first accepted chase route requires an actual MetricAction stop before a counter. Every current counter still uses an exact live health lease and current distance at most3m. Leave, death, retirement, expiry, lost authority and creation replacement must stop the captured route before releasing it. Cold load never reconstructs the chase or backfills a missed counter.
+
+## Compatible persistent proof
+
+MobileRootEnemyCounterReceipt gains optional Chase. Old receipts omit it and use the exact original stationary ProfileSha256. A chased counter uses the distinct ChaseProfileSha256, derived from the unchanged source arithmetic rules and the closed MobileBladeEnemyChaseContract. No old policy constant, old source coefficient, Resolve implementation, catalog18/world48–50 identity or thirteen-skill cast record is rewritten.
+
+The optional proof freezes the exact policy/version, accepted route count, last-plan/stop accepted Core frames, actual ulong stop command sequence, current NPC/player coordinate bits and player creation/movement session. Existing source fields already bind NPC map8/UID28732/prototype1183/model4058/epoch/creation/revision to the original positive cast cause. Coordinate values must be canonical finite doubles with a distance at most3m. A positive plan count and real stop command are required; stop frame cannot precede the last plan.
+
+Within one cause, plan count, plan frame, stop frame and stop sequence cannot regress. A new accepted route must have a later stop command and at least six accepted Core frames after the previous recorded plan. Player creation and movement session cannot change, and a chased cause cannot revert to a null stationary proof. Host revalidation remains responsible for matching those recorded values to the actual current roots and queue. Stored duration values remain elapsed evidence; restart-local timestamps are not persisted.
+
+Counter staging validates this proof before any RNG resolution or mutation. The enemy seed continues through actual committed counters only. Source701 arithmetic, player105 health/life leases, same-proposal pending cancellation, cold dead admission, explicit159/method2 revival53, player costs/cooldowns and both player RNG streams are reused unchanged.
+
+## Limited validation
+
+The existing MobileBladeCooldown project and RootEnemyReceiptChecks leaf are reused. Its old death/revive Run method is retained verbatim. New RunChase supplements the finite real chase/stop/counter/leave/reentry chain with eight private-clone groups: real proof/profile identity; exact enemy RNG replay; unknown policy/digest rejection; range/nonfinite rejection; missing stop/plan-bound rejection; player/NPC identity boundaries; rejection before mutation; and private replay preserving player ledgers with same-cause downgrade/retarget refusal. The helper must receive an immutable state captured under the Host gate. It has no required live death or revive event, does not force a live hit and does not replace public movement evidence.
+
+
+## Actual finite result and preserved failures
+
+Host third build completed with zero warnings/errors and natural exit0; TCP completed with natural exit0. Its own counter reports93 checks, including eight same-Gate checks; RunChase adds eight private-clone groups (101 PASS lines total). The actual recursively evaluated closure is69 projects/1316 inputs, with28 joint candidate files,13 runtime inputs,3 external build inputs,7 resource prerequisites and25 external configuration probes. Independent post-readback found no drift. All three ledger C# leaves are actual Compile inputs.
+
+One real source35 hit caused28 damage and spent one Gas, zeroMP. The first enemy701 hit was stationary, elapsed1007ms, HP103→95, with Chase omitted and the unchanged stationary profile. After real player47 movement, the second701 hit was elapsed2064ms, HP95→87, under the same cause and continuous enemy seed. Its Chase proof records one plan, accepted Core frame1304, real Stop frame1306, ulong command2 and the actual player creation/session. Both peers received two original215 paths and two217 stops. A second real route was stopped on CharacterLeave, with empty FIFO; reentry did not replay the old path or cause. Player cast/RNG/resource/cooldown history and observer private domains remained unchanged by movement/counter retirement. No live miss, death, revival,540 replacement, Field29 chase or Host-process cold restart was exercised in this slice. Cold validity/replay checks here are immutable JSON reconstruction and private ledger checks.
+
+First Host build was also0/0 but TCP naturally exited134 before any chase receipt: a six-metre escape candidate used a double target versus float wire endpoint. The fixture endpoint was quantized, then the second build0/0/TCP134 still found no candidate. Independent source-region review showed the current same-region cell is5.12m square; a fixed six-metre, sixteen-direction ring can miss every usable endpoint. The final fixture uses bounded NPC-centred3.5m/4m rings, real navigation/classification and per-candidate diagnostics. The first and second source35 hits were32 and26 respectively; each spent one Gas. Both failure logs/exit files are preserved. These were fixture-only revisions; no ledger production or helper runtime change was made.
+
+Evidence: Host validation/third/BUILD_INPUTS.json SHA c54646279c5a4ec4b3f4f6f65876da569a15b209e8c2a834cd099026a74a420e; third POST_READBACK.json SHA 7fc8704f5ace9f91b22c2ec630181e6f7ce91cb5be0a14426692fae67cd2f0ec; third tcp.log SHA 227c9fdb42943567cd32e81c22f1e8955269c6bdbe75f6db6902b13c41d66c7e. The first exact shape538 result was reused for fixture-only reruns. Client validation is separate: first consumer357, Godot build0/0 and real actor-node10 passed; this ledger report does not claim a screenshot or pixel-level visual acceptance.

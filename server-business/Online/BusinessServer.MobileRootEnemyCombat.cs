@@ -21,6 +21,10 @@ public sealed partial class BusinessServer
         internal readonly int Ordinal=ordinal;
         internal long LastElapsed;
         internal int Attempts;
+        internal int ChasePlans,StoppedPlan;
+        internal long LastPlanCoreFrame,NextPlanCoreFrame,StopCoreFrame;
+        internal ulong StopCommandSequence;
+        internal Jianxia2.MobileMetric.MetricPoint? PlannedTarget;
     }
     private RootEnemyEngagement? _mobileRootEnemyEngagement;
     private readonly Dictionary<uint,long> _mobileRootEnemyObservedThrough=[];
@@ -36,7 +40,7 @@ public sealed partial class BusinessServer
         _mobileRootEnemyEngagement=new(peer,scope,lease,actual,root.Sequence,ordinal,_time.GetTimestamp());
     }
     private void RetireMobileRootEnemyCombat(Peer peer)
-    {if(_mobileRootEnemyEngagement is{} held&&ReferenceEquals(held.Peer,peer))_mobileRootEnemyEngagement=null;}
+    {if(_mobileRootEnemyEngagement is{} held&&ReferenceEquals(held.Peer,peer))RetireRootEnemyEngagement(held);}
     private T CommitRootEnemy<T>(Peer peer,Func<OnlineState,T> stage,Action validate)
     {
         if(!AllBusinessSaved||_mobileGrowthLease is not null||!RootEnemyOwner(peer,out var scope))throw new InvalidOperationException("root_enemy_commit_owner");
@@ -67,10 +71,17 @@ public sealed partial class BusinessServer
             peer.IsClosing||!RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||!ReferenceEquals(scope.PlayerConnection,held.Lease)||
             scope.Runtime is not{} runtime||MobilePlayerIsDead(peer)||!ReferenceEquals(KnownTumoTarget(scope,28732),held.Npc)||
             !ReferenceEquals(held.Npc.CreationIdentity,held.NpcCreation))
-        {_mobileRootEnemyEngagement=null;return;}
+        {RetireRootEnemyEngagement(held);return;}
         var npc=held.Npc.Creature.Capture();var metric=scope.Registry.CaptureMetric(runtime);
-        if(metric.Resources.Hp<=0||!PracticeNear(MetricWire(metric.State.Position),npc.Position,MobileBladeEnemyCombatContract.RangeMetres))
-        {_mobileRootEnemyEngagement=null;return;}
+        if(metric.Resources.Hp<=0||npc.IsDead){RetireRootEnemyEngagement(held);return;}
+        if(!PracticeNear(MetricWire(metric.State.Position),npc.Position,MobileBladeEnemyCombatContract.RangeMetres)||
+            peer.BladeRootEnemyChaseAccepted&&Jianxia2.MobileMetric.MetricPoint.Distance(held.Npc.Creature.InspectProjectedState().SourcePoint.Metric,metric.State.Position)>MobileBladeEnemyChaseContract.RangeMetres)
+        {
+            if(!peer.BladeRootEnemyChaseAccepted){RetireRootEnemyEngagement(held);return;}
+            AdvanceRootEnemyChase(held,metric.State.Position);return;
+        }
+        StopRootEnemyChase(held,held.ChasePlans>held.StoppedPlan);
+        npc=held.Npc.Creature.Capture();
         long elapsed=checked((long)elapsedDouble);
         if(elapsed-held.LastElapsed<MobileBladeEnemyCombatContract.IntervalMilliseconds)return;
         try
@@ -100,13 +111,13 @@ public sealed partial class BusinessServer
             }
             var source=new MobileRootEnemySnapshot(8,28732,1183,4058,_mobilePracticeWorldEpoch,PracticeCreation(held.NpcCreation),npc.Revision,checked((int)npc.ResourceState.Hp),checked((int)npc.ResourceState.MaxHp));
             var receipt=CommitRootEnemy(peer,next=>MobileRootEnemyCombatPolicy.StageCounter(next,scope.Character,checked((int)held.Lease.CharacterGeneration),Now,
-                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed),Validate);
+                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed,CaptureRootEnemyChase(held,metric.State.Position)),Validate);
             try
             {
                 applyHealth();held.LastElapsed=elapsed;held.Attempts++;
                 if(receipt.HpAfter==0)
                 {
-                    _mobileRootEnemyEngagement=null;
+                    RetireRootEnemyEngagement(held);
                     PublishRootEnemyCancelledCast(peer,scope);
                 }
                 PublishRootEnemyCounter(peer,scope,held.Npc,receipt);
@@ -116,7 +127,7 @@ public sealed partial class BusinessServer
         }
         catch(Exception error)when(error is InvalidOperationException or InvalidDataException or OverflowException or IOException)
         {
-            _mobileRootEnemyEngagement=null;
+            RetireRootEnemyEngagement(held);
             if(_store.WholeTransitionUnpublished||_unpublishedRecoveryRequired){EnterMobileGlobalRecovery();return;}
             if(!peer.IsClosing)SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("测试反击已取消："+error.Message));
         }

@@ -24,6 +24,8 @@ public sealed record MobileTumoDemoEvent(long Sequence, MobileTumoDemoEventKind 
 public sealed partial class MobileBootstrapClient
 {
     public bool EnableBladeActionDemo { get; }
+    private bool _bladeRootEnemyChaseAccepted;
+    public bool CanUseBladeRootEnemyChase => _bladeRootEnemyChaseAccepted && CanUseBladeRootEnemyCombat;
     private bool _tumoDemoAccepted, _tumoSending, _tumoAwaitFresh;
     private string? _tumoStateRequest;
     private MobileTumoDemoState? _tumoState;
@@ -138,8 +140,8 @@ public sealed partial class MobileBootstrapClient
             if (a.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (a.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (a.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
@@ -148,14 +150,16 @@ public sealed partial class MobileBootstrapClient
             if (r.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (r.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (r.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
-        if (opcode == Op.Logout) { _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
+        if (opcode == Op.Logout) { _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
         return value;
     }
     private void AcceptTumoDemoAuthentication(AuthResult auth)
     {
+        if(auth.BladeRootEnemyChaseAccepted&&(!BladeRootMode||!auth.BladeRootEnemyCombatAccepted||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_enemy_chase_unrequested_capability");
+        _bladeRootEnemyChaseAccepted=BladeRootMode&&auth.BladeRootEnemyChaseAccepted;
         if(auth.BladeRootEnemyCombatAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_enemy_unrequested_capability");
         _bladeRootEnemyCombatAccepted=BladeRootMode&&auth.BladeRootEnemyCombatAccepted;
         if(auth.BladeRootObserverCompleteAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_observer_complete_unrequested_capability");

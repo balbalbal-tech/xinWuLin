@@ -43,28 +43,29 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
     // Explicit NEW actual-source-point constructor; legacy numeric constructor retains its fixture domain.
     public static NewOrdinaryNpcRuntime CreateProjected(uint sourceId,int template,object regionOwner,
-        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false,bool enduranceTarget=false)
+        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false,bool enduranceTarget=false,bool rootEnemyChase=false)
     {
         ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(playerRegistry);
         playerRegistry.ValidateOrdinarySourceWorld(projection.World);
         var point=projection.Classify(projection.World.Navigation,actualTemplateMetric)
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander,enduranceTarget:enduranceTarget);
+        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander,enduranceTarget:enduranceTarget,rootEnemyChase:rootEnemyChase);
     }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
         :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}
-    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false,bool enduranceTarget=false)
+    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false,bool enduranceTarget=false,bool rootEnemyChase=false)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
         if((originalTable5 is null)!=(table5Registry is null) || originalTable5 is not null &&
-            (playerRegistry is not null&&!nativeSourcePair || walkNavigation is not null || sourcePoint is not null || practiceWander || stopAfterSteps is not null ||
+            (playerRegistry is not null&&!nativeSourcePair || walkNavigation is not null || sourcePoint is not null || practiceWander || rootEnemyChase || stopAfterSteps is not null ||
              !NewSourceTable5TemplateCapability.IsCanonical(originalTable5) || template!=originalTable5.HpRecoveryFlag14D0))
             throw new ArgumentException("table5_capability_requires_explicit_isolated_native_profile");
         if(nativeSourcePair&&(originalTable5 is null||playerRegistry is null||regionOwner is not NewMobileRuntimeRegistry.NativeTable5PairWorld))throw new ArgumentException("exact_private_native_pair_required");
         if(enduranceTarget&&(sourcePoint is null||sourceId!=28732||template!=1183||practiceWander||walkNavigation is not null||hp!=1440||maxHp!=1440||originalTable5 is not null||nativeSourcePair))
             throw new ArgumentException("ordinary_endurance_requires_exact_projected_stationary28732");
-        this.practiceWander=practiceWander;
+        this.practiceWander=practiceWander;this.rootEnemyChase=rootEnemyChase;
+        if(rootEnemyChase&&(practiceWander||sourcePoint is null||sourcePoint.Projection.World.Map.MobileMapId!=8||sourceId!=28732||template!=1183||hp!=maxHp||maxHp is not(144 or 1440)||walkNavigation is not null||originalTable5 is not null||nativeSourcePair))throw new ArgumentException("ordinary_root_enemy_chase_profile");
         if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
         practiceRespawn540=sourcePoint is not null&&sourceId is (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)&&template==1183;
@@ -115,6 +116,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             {
                 authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry,poolMembership is null?null:PoolResolves);
                 if(practiceWander)authority.NewBindPracticeWander(root,sourcePoint!,new(sourceId,checked((ulong)id),1),NativeFacing(direction));
+                else if(rootEnemyChase)authority.NewBindRootEnemyChase(root,sourcePoint!,new(sourceId,checked((ulong)id),1),NativeFacing(direction));
             }
         }
         catch {slots[1]=null;poolMembership?.Release();if(claimed is not null)claimed.DisposeHeldRoot();else root?.Dispose();throw;}
@@ -163,9 +165,9 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         lock(gate)
         {
             RequireLive();if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
-            if(practiceWander&&authority.NewPracticeWanderHasMotion)
+            if((practiceWander||rootEnemyChase)&&authority.NewPracticeWanderHasMotion)
             {
-                retiredWanderMotion=authority.NewSetPracticeWanderHealth(root,hp,maxHp,controlledLastHitDirection);
+                retiredWanderMotion=rootEnemyChase?authority.NewSetRootEnemyChaseHealth(root,hp,maxHp,controlledLastHitDirection):authority.NewSetPracticeWanderHealth(root,hp,maxHp,controlledLastHitDirection);
                 projectedSource=authority.NewReadPracticeWanderPoint();
             }
             else authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp,controlledLastHitDirection);
@@ -186,9 +188,9 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             var observations=new FiniteHeartbeatObservations{RootLifetime=root,ExpectedRevision=before.RootRevision,
                 Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)};
             var previousMetric=walkDemo?authority.CaptureMetricOwned().State:null;
-            if(walkDemo||practiceWander&&authority.NewPracticeWanderHasMotion)
+            if(walkDemo||(practiceWander||rootEnemyChase)&&authority.NewPracticeWanderHasMotion)
             {
-                if(practiceWander)
+                if(practiceWander||rootEnemyChase)
                 {
                     var wasMoving=authority.CaptureMetricOwned().State.Moving;
                     New_OrdinarySuccessfulCommand? established=null;
@@ -261,7 +263,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         }
     }
     public NewMobileMetricSnapshot? CaptureMotion()
-    {lock(gate){RequireLive();return walkDemo||practiceWander&&authority.NewPracticeWanderHasMotion?authority.CaptureMetricOwned():retiredWanderMotion;}}
+    {lock(gate){RequireLive();return walkDemo||(practiceWander||rootEnemyChase)&&authority.NewPracticeWanderHasMotion?authority.CaptureMetricOwned():retiredWanderMotion;}}
     public bool QueueWalkDemoOnce()
     {
         lock(gate)

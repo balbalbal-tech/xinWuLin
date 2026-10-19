@@ -112,7 +112,11 @@ public sealed class New_OrdinaryRenderScope
     public bool AllowCombatDensityWander { get; }
     public bool AllowCombatFieldWander { get; }
     public bool AllowsCombatWander(ObjGuid guid)=>AllowCombatWander&&Instance.MapId==8&&guid==ObjGuid.Create(guid.Uid,10)&&definitions.ContainsKey(guid)&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,guid.Uid,AllowCombatDensityWander,AllowCombatFieldWander);
-    private bool AllowsPath(ObjGuid guid)=>AllowPathMotion||AllowsCombatWander(guid);
+    public bool AllowBladeEnemyChase { get; }
+    public bool AllowsBladeEnemyChase(ObjGuid guid)=>AllowBladeEnemyChase&&Instance.MapId==MobileBladeEnemyCombatContract.MapId&&
+        guid==ObjGuid.Create(MobileBladeEnemyCombatContract.NpcUid,10)&&definitions.TryGetValue(guid,out var d)&&
+        d.PrototypeId==MobileBladeEnemyCombatContract.PrototypeId&&d.ModelId==MobileBladeEnemyCombatContract.ModelId;
+    private bool AllowsPath(ObjGuid guid)=>AllowPathMotion||AllowsCombatWander(guid)||AllowsBladeEnemyChase(guid);
     public bool AllowCrossMapRemote { get; }
     public bool AllowEquipment { get; }
     public bool AllowFemalePlayer { get; }
@@ -120,8 +124,10 @@ public sealed class New_OrdinaryRenderScope
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false)
     {
+        if(allowBladeEnemyChase&&(!allowCombatNpc||!crossMapEntries||allowPathMotion||allowCombatWander||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("blade_enemy_chase_scope");
+        AllowBladeEnemyChase=allowBladeEnemyChase;
         if(allowCombatWander&&(!allowCombatNpc||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("combat_wander_scope");
         AllowCombatWander=allowCombatWander;
         if(allowCombatDensityWander&&(!allowCombatWander||!allowCombatDensity))throw new ArgumentException("combat_density_wander_scope");
@@ -147,7 +153,7 @@ public sealed class New_OrdinaryRenderScope
         AllowEquipment=allowEquipment;
         AllowCrossMapRemote=allowCrossMapRemote;
         AllowWestCreature = allowWestCreature;
-        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion, admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1,additionalPathGuids:definitions.Keys.Where(AllowsCombatWander).ToArray());
+        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion, admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1,additionalPathGuids:definitions.Keys.Where(guid=>AllowsCombatWander(guid)||AllowsBladeEnemyChase(guid)).ToArray());
     }
     public IEnumerable<New_OrdinaryObject> Entries => Registry.Active
         ? keys.Select(key => Registry.FindController(key)).OfType<New_OrdinaryObject>().ToArray() : [];

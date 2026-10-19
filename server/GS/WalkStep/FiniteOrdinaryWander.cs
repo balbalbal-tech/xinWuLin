@@ -32,6 +32,11 @@ public sealed partial class FiniteWalkAuthority
     private Known<MovementContext> ordinaryWanderContext;
     internal bool NewPracticeWanderHasMotion=>ordinaryWanderPoint is not null&&metric is not null;
     internal void NewBindPracticeWander(Recovered_NpcFreshConstruction expected,New_MobileSourcePointSample point,MetricLifetime lifetime,MetricFacing facing)
+        =>BindOrdinaryMotion(expected,point,lifetime,facing,false);
+    private bool ordinaryRootEnemyChase;
+    internal void NewBindRootEnemyChase(Recovered_NpcFreshConstruction expected,New_MobileSourcePointSample point,MetricLifetime lifetime,MetricFacing facing)
+        =>BindOrdinaryMotion(expected,point,lifetime,facing,true);
+    private void BindOrdinaryMotion(Recovered_NpcFreshConstruction expected,New_MobileSourcePointSample point,MetricLifetime lifetime,MetricFacing facing,bool rootChase)
     {
         lock(state.Gate)
         {
@@ -39,6 +44,8 @@ public sealed partial class FiniteWalkAuthority
             if(!ordinaryDeathEnabled||metric is not null||ordinaryWanderPoint is not null||!ReferenceEquals(expected,heldRoot)||
                 expected.CurrentIdentityAt08 is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||point.Projection.World.Map.MobileMapId!=8||!state.Data.Location.IsKnown||!state.Data.Context.IsKnown)
                 throw new InvalidOperationException("ordinary_wander_binding");
+            if(rootChase&&(expected.CurrentIdentityAt08!=28732||state.Data.Attributes[1] is not(144 or 1440)))throw new InvalidOperationException("root_enemy_motion_health_domain");
+            ordinaryRootEnemyChase=rootChase;
             var initial=state.Data.Location;
             ordinaryWanderContext=state.Data.Context;
             NewInitializeOrdinaryMetricSpeed(expected);
@@ -103,13 +110,18 @@ public sealed partial class FiniteWalkAuthority
         }
     }
     internal NewMobileMetricSnapshot? NewSetPracticeWanderHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp,sbyte? lastHit)
+        =>SetOrdinaryMotionHealth(expected,hp,maxHp,lastHit,false);
+    internal NewMobileMetricSnapshot? NewSetRootEnemyChaseHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp,sbyte? lastHit)
+        =>SetOrdinaryMotionHealth(expected,hp,maxHp,lastHit,true);
+    private NewMobileMetricSnapshot? SetOrdinaryMotionHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp,sbyte? lastHit,bool rootChase)
     {
         lock(state.Gate)
         {
             RefuseReentry();RequireLiveHeldBinding();ReadCurrentMetricWorld();ValidateMetricLedger();
             if(ordinaryWanderPoint is null||!ReferenceEquals(expected,heldRoot)||!ordinaryDeathEnabled||state.Visiting||pending is not null||metricFrame is not null||
                 state.Data.Flags138!=Known<int>.Of(0)||state.Data.Kind15C!=Known<int>.Of(0)||!state.Data.Action140.IsKnown||state.Data.Action140.Value is not(0 or 1)||
-                hp<0||hp>144||maxHp!=144||state.Data.Attributes[1]!=144||state.Data.Attributes[2]<=0)
+                rootChase!=ordinaryRootEnemyChase||hp<0||hp>maxHp||state.Data.Attributes[1]!=maxHp||state.Data.Attributes[2]<=0||
+                (rootChase?(expected.CurrentIdentityAt08!=28732||maxHp is not(144 or 1440)):maxHp!=144))
                 throw new InvalidOperationException("ordinary_wander_health_boundary");
             if(hp==0&&lastHit is not(>=0 and <64))throw new InvalidOperationException("ordinary_wander_last_hit");
             _=checked(revision+2);

@@ -9,6 +9,12 @@ internal sealed record MobileRootEnemySnapshot(
     [property:JsonRequired] uint PrototypeId,[property:JsonRequired] uint ModelId,
     [property:JsonRequired] string SessionEpoch,[property:JsonRequired] long CreationGeneration,
     [property:JsonRequired] long Revision,[property:JsonRequired] int Hp,[property:JsonRequired] int MaxHp);
+// Optional provenance of the independent NEW chase movement policy. Old null receipts retain stationary identity.
+internal sealed record MobileRootEnemyChaseEvidence(
+    [property:JsonRequired] string PolicyId,[property:JsonRequired] int Version,[property:JsonRequired] int PlanCount,
+    [property:JsonRequired] long LastPlanCoreFrame,[property:JsonRequired] long StopCoreFrame,[property:JsonRequired] ulong StopCommandSequence,
+    [property:JsonRequired] string NpcXBits,[property:JsonRequired] string NpcZBits,[property:JsonRequired] string TargetXBits,[property:JsonRequired] string TargetZBits,
+    [property:JsonRequired] long TargetCreationGeneration,[property:JsonRequired] string TargetMovementSession);
 internal sealed record MobileRootEnemyCounterReceipt(
     [property:JsonRequired] long Sequence,[property:JsonRequired] long CauseSequence,
     [property:JsonRequired] int FirstPositiveOrdinal,[property:JsonRequired] long AcceptedMs,
@@ -17,7 +23,8 @@ internal sealed record MobileRootEnemyCounterReceipt(
     [property:JsonRequired] string SourceSha256,[property:JsonRequired] string ProfileSha256,
     [property:JsonRequired] int HpBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int AppliedDamage,
     [property:JsonRequired] uint SeedBefore,[property:JsonRequired] MobileNpc701PracticeTrace Trace,
-    [property:JsonRequired] long? DeathSequence);
+    [property:JsonRequired] long? DeathSequence,
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileRootEnemyChaseEvidence? Chase=null);
 internal sealed record MobileRootEnemyDeathReceipt(
     [property:JsonRequired] long Sequence,[property:JsonRequired] long CounterSequence,
     [property:JsonRequired] long AcceptedMs,[property:JsonRequired] long AfterCastSequence,[property:JsonRequired] long? CancelledCastSequence,
@@ -69,6 +76,30 @@ internal static class MobileRootEnemyCombatPolicy
             throw new InvalidDataException("root_enemy_actual_positive_cause");
         return impact;
     }
+    private static void ValidateChase(MobileRootEnemyChaseEvidence? chase,MobileRootEnemyCounterReceipt? previous,bool sameCause)
+    {
+        if(chase is null)
+        {
+            if(sameCause&&previous?.Chase is not null)throw new InvalidDataException("root_enemy_chase_downgrade");
+            return;
+        }
+        if(chase.PolicyId!=MobileBladeEnemyChaseContract.PolicyId||chase.Version!=MobileBladeEnemyChaseContract.PolicyVersion||
+           chase.PlanCount<1||chase.PlanCount>MobileBladeEnemyChaseContract.MaximumPlans||chase.LastPlanCoreFrame<1||
+           chase.StopCoreFrame<chase.LastPlanCoreFrame||chase.StopCommandSequence==0||chase.TargetCreationGeneration<1||
+           !MobileBladeObserverContract.IsEpoch(chase.TargetMovementSession))
+            throw new InvalidDataException("root_enemy_chase_evidence");
+        double dx=MobileMetricStorePolicy.Number(chase.NpcXBits)-MobileMetricStorePolicy.Number(chase.TargetXBits);
+        double dz=MobileMetricStorePolicy.Number(chase.NpcZBits)-MobileMetricStorePolicy.Number(chase.TargetZBits);
+        double distanceSquared=dx*dx+dz*dz;
+        if(!double.IsFinite(distanceSquared)||distanceSquared>MobileBladeEnemyChaseContract.RangeMetres*MobileBladeEnemyChaseContract.RangeMetres)
+            throw new InvalidDataException("root_enemy_chase_counter_range");
+        if(sameCause&&previous?.Chase is{} prior&&
+           (chase.TargetCreationGeneration!=prior.TargetCreationGeneration||chase.TargetMovementSession!=prior.TargetMovementSession||
+            chase.PlanCount<prior.PlanCount||chase.StopCoreFrame<prior.StopCoreFrame||chase.StopCommandSequence<prior.StopCommandSequence||
+            (chase.PlanCount==prior.PlanCount?chase.LastPlanCoreFrame!=prior.LastPlanCoreFrame:
+             chase.LastPlanCoreFrame-prior.LastPlanCoreFrame<MobileBladeEnemyChaseContract.ReplanCoreFrames||chase.StopCommandSequence<=prior.StopCommandSequence)))
+            throw new InvalidDataException("root_enemy_chase_identity_or_progress");
+    }
     internal static void Validate(OnlineState state)
     {
         foreach(var (id,m) in state.MobileMetricRecords)
@@ -80,24 +111,25 @@ internal static class MobileRootEnemyCombatPolicy
                d.Deaths.Count-d.Revives.Count>1||d.Revision!=1L+d.Counters.Count+d.Revives.Count||!ValidHealth(m,p.Hp,p.MaxHp)||
                m.Resources.Hp!=p.Hp||m.Resources.MaxHp!=p.MaxHp||m.PracticeSkill is not null||m.PlayerDeath is not null||m.Retaliations is not null)
                 throw new InvalidDataException("root_enemy_ledger_owner");
-            uint seed=d.InitialSeed;long priorTime=0,priorCause=0;int attempt=0;long elapsed=0;
+            uint seed=d.InitialSeed;long priorTime=0,priorCause=0;int attempt=0;long elapsed=0;MobileRootEnemyCounterReceipt? previous=null;
             foreach(var r in d.Counters)
             {
                 if(r is null)throw new InvalidDataException("root_enemy_counter_null");
                 var impact=Cause(state,id,r.CauseSequence,r.FirstPositiveOrdinal,r.Source);
+                ValidateChase(r.Chase,previous,r.CauseSequence==priorCause);
                 if(r.CauseSequence!=priorCause){attempt=0;elapsed=0;}
                 if(r.Sequence<1||r.Sequence>d.Counters.Count||!ReferenceEquals(r,d.Counters[checked((int)r.Sequence-1)])||
                    r.CauseSequence<priorCause||r.AcceptedMs<priorTime||r.AcceptedMs<impact.ResolvedMs||
                    r.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-40000||
                    r.Attempt!=attempt+1||r.Attempt>32||r.ElapsedMilliseconds<elapsed+1000||r.ElapsedMilliseconds>40000||
-                   r.SourceSha256!=MobileNpc701RootSource.SourceSha256||r.ProfileSha256!=MobileNpc701RootSource.ProfileSha256||
+                   r.SourceSha256!=MobileNpc701RootSource.SourceSha256||r.ProfileSha256!=(r.Chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256)||
                    r.HpBefore is <1 or >105||r.HpAfter<0||r.HpAfter>r.HpBefore||r.SeedBefore!=seed)
                     throw new InvalidDataException("root_enemy_counter_identity");
                 var trace=MobileNpc701RootSource.Resolve(r.HpBefore,seed);
                 if(!Same(trace,r.Trace)||r.AppliedDamage!=trace.RawDamage||r.HpAfter!=r.HpBefore-trace.RawDamage||
                    (r.HpAfter==0?r.DeathSequence is null||d.Deaths.Count(x=>x.Sequence==r.DeathSequence&&x.CounterSequence==r.Sequence)!=1:r.DeathSequence is not null))
                     throw new InvalidDataException("root_enemy_counter_replay");
-                seed=trace.NextSeed;priorTime=r.AcceptedMs;priorCause=r.CauseSequence;attempt=r.Attempt;elapsed=r.ElapsedMilliseconds;
+                seed=trace.NextSeed;priorTime=r.AcceptedMs;priorCause=r.CauseSequence;attempt=r.Attempt;elapsed=r.ElapsedMilliseconds;previous=r;
             }
             if(seed!=d.Seed)throw new InvalidDataException("root_enemy_rng_tail");
             long priorCounter=0,lifeTime=0;
@@ -145,7 +177,7 @@ internal static class MobileRootEnemyCombatPolicy
         Validate(next);return m;
     }
     internal static MobileRootEnemyCounterReceipt StageCounter(OnlineState next,uint id,int generation,long now,long causeSequence,int firstPositiveOrdinal,
-        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs)
+        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs,MobileRootEnemyChaseEvidence? chase=null)
     {
         var m=Require(next,id,generation,now);
         if(IsDead(m)||actualHp is <1 or >105||maxHp!=105||m.Resources.Hp!=actualHp)
@@ -153,6 +185,7 @@ internal static class MobileRootEnemyCombatPolicy
         var impact=Cause(next,id,causeSequence,firstPositiveOrdinal,source);
         var d=m.RootEnemyCombat??new(MobileBladeEnemyCombatContract.PolicyId,1,id,generation,1,seed,seed,[],[],[]);
         var prior=d.Counters.LastOrDefault();bool same=prior?.CauseSequence==causeSequence;
+        ValidateChase(chase,prior,same);
         int attempt=same?checked(prior!.Attempt+1):1;long elapsed=same?prior!.ElapsedMilliseconds:0;
         if(d.Counters.Count>=MaximumCounters||seed!=d.Seed||causeSequence<(prior?.CauseSequence??0)||now<(prior?.AcceptedMs??0)||now<impact.ResolvedMs||
            attempt>32||engagementElapsedMs<elapsed+1000||engagementElapsedMs>40000||
@@ -164,7 +197,7 @@ internal static class MobileRootEnemyCombatPolicy
         if(m.Revision>AdventureInitialPolicy.MaximumRevision-increments||next.AdventurePlayers[id].Revision>AdventureInitialPolicy.MaximumRevision-increments||next.Gameplay.Actors[id].Revision==long.MaxValue)
             throw new InvalidOperationException("root_enemy_revision_capacity");
         var receipt=new MobileRootEnemyCounterReceipt(d.Counters.Count+1L,causeSequence,firstPositiveOrdinal,now,attempt,engagementElapsedMs,source,
-            MobileNpc701RootSource.SourceSha256,MobileNpc701RootSource.ProfileSha256,actualHp,after,trace.RawDamage,seed,trace,deathSequence);
+            MobileNpc701RootSource.SourceSha256,chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256,actualHp,after,trace.RawDamage,seed,trace,deathSequence,chase);
         var deaths=d.Deaths;
         if(after==0)
         {

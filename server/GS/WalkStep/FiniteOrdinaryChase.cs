@@ -32,17 +32,21 @@ public sealed partial class FiniteWalkAuthority
     // NEW live stop for the actual finite practice owner, not native command3
     // execution or retirement. Preserve resources, position, facing and occupancy.
     internal NewMobileMetricSnapshot? NewStopPracticeChase(Recovered_NpcFreshConstruction expected)
+        =>StopOrdinaryChase(expected,false,false);
+    internal NewMobileMetricSnapshot? NewStopRootEnemyChase(Recovered_NpcFreshConstruction expected,bool requireCommand)
+        =>StopOrdinaryChase(expected,true,requireCommand);
+    private NewMobileMetricSnapshot? StopOrdinaryChase(Recovered_NpcFreshConstruction expected,bool rootChase,bool requireCommand)
     {
         lock(state.Gate)
         {
             RefuseReentry();RequireLiveHeldBinding();ReadCurrentMetricWorld();ValidateMetricLedger();
-            if(ordinaryWanderPoint is null||metric is null||!ReferenceEquals(expected,heldRoot)||
+            if(rootChase!=ordinaryRootEnemyChase||ordinaryWanderPoint is null||metric is null||!ReferenceEquals(expected,heldRoot)||
                 !ordinaryDeathEnabled||ordinaryOccupancyRemoved||state.Visiting||pending is not null||metricFrame is not null||
                 state.Data.Kind15C!=Known<int>.Of(0)||state.Data.Flags138!=Known<int>.Of(0)||
                 !state.Data.Action140.IsKnown||state.Data.Action140.Value is not (0 or 1)||
                 state.Data.Attributes[2]<=0||!state.Data.Flags1448.IsKnown)
                 throw new InvalidOperationException("ordinary_chase_live_stop_boundary");
-            if(!metric.Moving&&state.Queue.Count==0&&metricCurrent is null&&metricRouteToken is null)return null;
+            if(!requireCommand&&!metric.Moving&&state.Queue.Count==0&&metricCurrent is null&&metricRouteToken is null)return null;
             _=checked(revision+1);_=checked(metricWorldRevision+1);
             ulong sequence=checked(Math.Max(metricExecutionSequence,metric.LastCommandSequence)+1);
             if(!MetricAction.TryStop(metric,new(metric.Lifetime,sequence,1),out var stopped,out var code))

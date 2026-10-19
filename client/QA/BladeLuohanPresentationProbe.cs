@@ -1,4 +1,6 @@
 using Godot;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
@@ -24,6 +26,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_CHASE_PROBE")=="1"){await EnemyChaseProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_LIFE_PROBE")=="1"){await EnemyLifeProbe();return;}
             var actor=new ActorView();AddChild(actor);actor.Initialize(42,"",TrainingAssets.Model,Colors.White,true);actor.SetProcess(false);
             actor.ConfigureDirectSourceLocomotion();actor.UpdateState(Vector3.Zero,false,false,true);actor._Process(.01);
@@ -246,6 +249,55 @@ public partial class BladeLuohanPresentationProbe : Node3D
         source.Retire();source.QueueFree();npc.QueueFree();hero.QueueFree();replacement.QueueFree();
         await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
         GD.Print($"FINALPASS BLADE_LUOHAN {_checks} enemy-life-only");GetTree().Quit(0);
+    }
+
+    private async Task EnemyChaseProbe()
+    {
+        var hero=ObjGuid.Create(42,11);var guid=ObjGuid.Create(28732,10);var map=InstGuid.Create(1,8,1);
+        var definition=MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d=>d.SpawnId==28732);
+        var start=new Vector3f(definition.X,0,definition.Z);var end=new Vector3f(start.X-8,0,start.Z);
+        var scope=new New_OrdinaryRenderScope(hero,map,2,OrdinaryAdmissionPolicy.CanonicalCreatureV1,crossMapEntries:true,allowCombatNpc:true,allowBladeEnemyChase:true);
+        bool current=true;var adapter=new OrdinaryObjectActorAdapter();AddChild(adapter);adapter.SetProcess(false);
+        adapter.Initialize(scope,()=>current,p=>new Vector3(p.X,p.Y,p.Z),ProjectSettings.GlobalizePath("res://"));
+        Jianxia2.MobileWorldProtocol.Packet Create()
+        {
+            var body=new CreatureCreateBody{Locatable=new(){InstanceGuidConsumedDiscarded=map,Position=start,Direction=new(-1,0,0),ModelId=4058,LifeTimeMilliseconds=-1},Unit=new(){CharPrototypeId=1183},Creature=new(){SpawnId=28732,NameOverride=definition.Name}};
+            body.Values32[4]=1;body.Values32[9]=BitConverter.SingleToInt32Bits(4);body.Values32[10]=BitConverter.SingleToInt32Bits(360);body.Values64[3]=body.Values64[4]=1440;
+            return MobileWorldCodec.EncodeCreateObject(new(guid,body),hero);
+        }
+        OrdinaryPathPacket Path(Vector3f from,Vector3f to)
+        {
+            var w=new PacketWriter();w.Guid(guid);w.Vec3(from);w.Vec3(new(-1,0,0));w.Vec3(new(0,float.MaxValue,0));w.Vec3(to);w.F32(0);w.U32(0);w.U32(1);w.Vec3(to);
+            return OrdinaryPathPacket.Decode(new(215,w.ToArray()));
+        }
+        async Task Loaded()
+        {
+            long until=System.Environment.TickCount64+120000;
+            while(adapter.Actor(guid) is null&&adapter.Failure is null)
+            {if(System.Environment.TickCount64>until)throw new TimeoutException("chase_actor_load");await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+            if(adapter.Failure is not null)throw new InvalidDataException("chase_actor_"+adapter.Failure);
+            adapter.Actor(guid)!.SetProcess(false);
+        }
+        adapter.Receive(Create());await Loaded();var actor=adapter.Actor(guid)!;actor._Process(0);var entry=scope.Registry.FindController(guid)!;var creation=entry.CreationIdentity;
+        Check(actor.SourceMeshCount>0&&actor.CurrentClip=="idle"&&actor.DesiredPosition==new Vector3(start.X,0,start.Z),"chase_adapter_loads_original1183_at_received_idle_position");
+        Check(actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},"chase_actor_preserves_actual_current_hp_bar");
+        scope.ApplyPath(Path(start,end),true);adapter._Process(.5);actor._Process(0);
+        Check(adapter.Failure is null&&scope.Project(entry).Moving&&Math.Abs(actor.Position.X-(start.X-2))<.0001f&&actor.Position==actor.DesiredPosition&&actor.CurrentClip=="run","received215_advances_real_actor_transform_and_original_run");
+        Check(ReferenceEquals(creation,entry.CreationIdentity)&&ReferenceEquals(actor,adapter.Actor(guid))&&actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},"path_keeps_actor_creation_and_health_without_damage");
+        var moved=scope.Project(entry).Position;var replanned=new Vector3f(start.X-10,0,start.Z);scope.ApplyPath(Path(moved,replanned),true);adapter._Process(.25);actor._Process(0);
+        Check(Math.Abs(actor.Position.X-(start.X-3))<.0001f&&actor.CurrentClip=="run","new_received215_replans_same_actor_without_spawn_or_teleport");
+        var stop=new Vector3f(start.X-3.5f,0,start.Z);scope.ApplyStopCorrection(guid,stop,new(-1,0,0));adapter._Process(.31);actor._Process(0);
+        Check(!scope.Project(entry).Moving&&actor.Position==new Vector3(stop.X,0,stop.Z)&&actor.CurrentClip=="idle","actual217_finishes_original_stop_correction_then_idle");
+        scope.ApplyPath(Path(stop,replanned),true);scope.ApplyDead(guid,true);adapter._Process(.5);actor._Process(0);
+        Check(actor.Dead&&actor.CurrentClip=="death"&&actor.Position==new Vector3(stop.X,0,stop.Z),"same_creation171_stops_movement_and_uses_source_death");
+        adapter.Receive(MobileWorldCodec.EncodeRemoveObject(guid));
+        Check(!scope.Current(entry)&&adapter.Actor(guid) is null&&!actor.IsInsideTree(),"83_removes_old_moving_actor_and_creation");
+        adapter.Receive(Create());await Loaded();var replacement=adapter.Actor(guid)!;replacement._Process(0);var next=scope.Registry.FindController(guid)!;
+        Check(!ReferenceEquals(creation,next.CreationIdentity)&&!ReferenceEquals(actor,replacement)&&!replacement.Dead&&replacement.CurrentClip=="idle"&&replacement.Position==new Vector3(start.X,0,start.Z),"fresh82_same_uid_never_inherits_old_route_or_death");
+        scope.ApplyPath(Path(start,end),true);adapter._Process(.1);replacement._Process(0);current=false;adapter.Reconcile();
+        Check(!scope.Registry.Active&&adapter.ActorCount==0&&!replacement.IsInsideTree(),"scope_exit_retires_active_route_and_actual_actor");
+        adapter.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
+        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} enemy-chase-only");GetTree().Quit(0);
     }
 
 }

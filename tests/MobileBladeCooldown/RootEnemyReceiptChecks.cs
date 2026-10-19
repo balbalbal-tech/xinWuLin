@@ -88,4 +88,73 @@ internal static class RootEnemyReceiptChecks
             "monotonic-minimum-and-duration-bound-rejected-no-live-mutation");
         return checks;
     }
+    // This entry has no death/revive prerequisite. The Host passes a Gate-captured immutable state.
+    internal static int RunChase(OnlineState state,uint id)
+    {
+        string original=JsonSerializer.Serialize(state,BusinessStore.Json);int checks=0;
+        string Json<T>(T value)=>JsonSerializer.Serialize(value,BusinessStore.Json);
+        OnlineState Clone()=>JsonSerializer.Deserialize<OnlineState>(original,BusinessStore.Json)??throw new InvalidDataException("chase_clone_null");
+        void Check(bool ok,string label){if(!ok)throw new InvalidOperationException("root-chase-clone:"+label);checks++;Console.WriteLine("PASS root-chase-clone "+label);}
+        bool Reject(OnlineState value,Action action)
+        {
+            string before=Json(value);bool denied=false;
+            try{action();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException){denied=true;}
+            return denied&&before==Json(value);
+        }
+        var metric=state.MobileMetricRecords[id];var ledger=metric.RootEnemyCombat??throw new InvalidOperationException("actual_chase_ledger_missing");
+        var first=ledger.Counters.First(c=>c.Chase is not null);var evidence=first.Chase!;
+        int generation=state.AdventurePlayers[id].CharacterGeneration;
+        bool Invalid(Func<MobileRootEnemyCounterReceipt,MobileRootEnemyCounterReceipt> change)
+        {
+            var value=Clone();value.MobileMetricRecords[id]=metric with{RootEnemyCombat=ledger with{Counters=ledger.Counters.Select(c=>c.Sequence==first.Sequence?change(c):c).ToArray()}};
+            try{BusinessStore.Validate(value);return false;}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException){return true;}
+        }
+        BusinessStore.Validate(state);
+        Check(ledger.CharacterId==id&&ledger.Generation==generation&&ledger.Counters.Count is >=1 and <=32&&
+            evidence.PolicyId==MobileBladeEnemyChaseContract.PolicyId&&evidence.Version==1&&first.Source.Uid==28732&&first.Source.MapId==8&&
+            first.ProfileSha256==MobileNpc701RootSource.ChaseProfileSha256&&first.ProfileSha256!=MobileNpc701RootSource.ProfileSha256,
+            "actual-current-owner-chase-counter-and-distinct-profile");
+        uint seed=ledger.InitialSeed;bool exact=true;
+        foreach(var counter in ledger.Counters)
+        {
+            var replay=MobileNpc701RootSource.Resolve(counter.HpBefore,seed);
+            exact&=Json(replay)==Json(counter.Trace)&&counter.SeedBefore==seed&&counter.HpAfter==counter.HpBefore-replay.RawDamage;
+            seed=replay.NextSeed;
+        }
+        Check(exact&&seed==ledger.Seed,"actual-independent-enemy-RNG-replay-unchanged-arithmetic");
+        Check(Invalid(c=>c with{Chase=evidence with{PolicyId="unknown"}})&&Invalid(c=>c with{Chase=evidence with{Version=2}})&&
+            Invalid(c=>c with{ProfileSha256=MobileNpc701RootSource.ProfileSha256}),"unknown-chase-policy-or-stationary-digest-rejected");
+        Check(Invalid(c=>c with{Chase=evidence with{NpcXBits=MobileMetricStorePolicy.Bits(0),NpcZBits=MobileMetricStorePolicy.Bits(0),TargetXBits=MobileMetricStorePolicy.Bits(4),TargetZBits=MobileMetricStorePolicy.Bits(0)}})&&
+            Invalid(c=>c with{Chase=evidence with{NpcXBits=MobileMetricStorePolicy.Bits(double.NaN)}}),"out-of-three-metre-or-nonfinite-counter-proof-rejected");
+        Check(Invalid(c=>c with{Chase=evidence with{StopCommandSequence=0}})&&Invalid(c=>c with{Chase=evidence with{LastPlanCoreFrame=0}})&&
+            Invalid(c=>c with{Chase=evidence with{StopCoreFrame=evidence.LastPlanCoreFrame-1}})&&
+            Invalid(c=>c with{Chase=evidence with{PlanCount=MobileBladeEnemyChaseContract.MaximumPlans+1}}),"missing-real-stop-and-plan-bounds-rejected");
+        Check(Invalid(c=>c with{Chase=evidence with{TargetCreationGeneration=0}})&&Invalid(c=>c with{Chase=evidence with{TargetMovementSession=""}})&&
+            Invalid(c=>c with{Source=c.Source with{Uid=28733}})&&Invalid(c=>c with{Source=c.Source with{CreationGeneration=c.Source.CreationGeneration+1}}),
+            "player-identity-and-NPC-creation-boundaries-rejected");
+        // A private reconstruction checks the actual first chase receipt with the same source/RNG.
+        var prefix=Clone();var kept=ledger.Counters.Take(checked((int)first.Sequence-1)).ToArray();
+        var priorDeaths=ledger.Deaths.Where(d=>d.CounterSequence<first.Sequence).ToArray();
+        var priorRevives=ledger.Revives.Where(r=>priorDeaths.Any(d=>d.Sequence==r.DeathSequence)).ToArray();
+        prefix.MobileMetricRecords[id]=metric with{Resources=metric.Resources with{Hp=first.HpBefore},RootEnemyCombat=kept.Length==0?null:
+            ledger with{Revision=1L+kept.Length+priorRevives.Length,Seed=first.SeedBefore,Counters=kept,Deaths=priorDeaths,Revives=priorRevives}};
+        prefix.AdventurePlayers[id].Hp=first.HpBefore;BusinessStore.Validate(prefix);
+        string castBefore=Json(prefix.MobileTumoCasts![id]),playerSeedsBefore=Json(prefix.MobileBladeRootCombats![id]),equipmentBefore=Json(prefix.MobileTumoWeapons![id]);
+        Check(Reject(prefix,()=>MobileRootEnemyCombatPolicy.StageCounter(prefix,id,generation,first.AcceptedMs,first.CauseSequence,first.FirstPositiveOrdinal,
+            first.Source,first.SeedBefore,first.HpBefore,105,first.ElapsedMilliseconds,evidence with{StopCommandSequence=0}))&&
+            Reject(prefix,()=>MobileRootEnemyCombatPolicy.StageCounter(prefix,id,generation,first.AcceptedMs,first.CauseSequence,first.FirstPositiveOrdinal,
+            first.Source,first.SeedBefore,first.HpBefore,105,999,evidence)),"invalid-stop-or-early-time-rejected-before-mutation");
+        var replayed=MobileRootEnemyCombatPolicy.StageCounter(prefix,id,generation,first.AcceptedMs,first.CauseSequence,first.FirstPositiveOrdinal,
+            first.Source,first.SeedBefore,first.HpBefore,105,first.ElapsedMilliseconds,evidence);
+        BusinessStore.Validate(prefix);
+        var after=prefix.MobileMetricRecords[id];
+        bool noDowngrade=Reject(prefix,()=>MobileRootEnemyCombatPolicy.StageCounter(prefix,id,generation,first.AcceptedMs+1000,first.CauseSequence,first.FirstPositiveOrdinal,
+            first.Source,first.Trace.NextSeed,after.Resources.Hp,105,first.ElapsedMilliseconds+1000,null));
+        bool noRetarget=Reject(prefix,()=>MobileRootEnemyCombatPolicy.StageCounter(prefix,id,generation,first.AcceptedMs+1000,first.CauseSequence,first.FirstPositiveOrdinal,
+            first.Source,first.Trace.NextSeed,after.Resources.Hp,105,first.ElapsedMilliseconds+1000,evidence with{TargetCreationGeneration=evidence.TargetCreationGeneration+1}));
+        Check(Json(replayed)==Json(first)&&noDowngrade&&noRetarget&&castBefore==Json(prefix.MobileTumoCasts[id])&&
+            playerSeedsBefore==Json(prefix.MobileBladeRootCombats[id])&&equipmentBefore==Json(prefix.MobileTumoWeapons[id])&&original==Json(state),
+            "actual-receipt-private-replay-no-downgrade-retarget-or-player-ledger-mutation");
+        return checks;
+    }
 }

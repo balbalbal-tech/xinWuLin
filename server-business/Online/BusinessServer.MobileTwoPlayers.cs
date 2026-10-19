@@ -20,6 +20,10 @@ public sealed partial class BusinessServer
             BlocksMobileSelectionTakeover(incoming,peer,character)&&
             peer.BladeRootEnemyCombatAccepted!=incoming.BladeRootEnemyCombatAccepted))
             return "mobile_root_enemy_capability_mismatch";
+        if(MobileBladeRootCombatEnabled&&(!incoming.BladeRootEnemyChaseAccepted&&_mobileRootEnemyChaseRequired||_peers.Values.Any(peer=>
+            !ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null&&BlocksMobileSelectionTakeover(incoming,peer,character)&&
+            peer.BladeRootEnemyChaseAccepted!=incoming.BladeRootEnemyChaseAccepted)))
+            return "mobile_root_enemy_chase_capability_mismatch";
         return MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&(!MobileTumoDemoEnabled||MobileBladeObserverAdmission(incoming)),
             _peers.Values.Where(peer=>!ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null)
                 .Select(peer=>new MobileSelectionOccupant(peer.Character==character,peer.Account==incoming.Account,
