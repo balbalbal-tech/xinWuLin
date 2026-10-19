@@ -9,11 +9,22 @@ public sealed partial class BusinessServer
 {
     // Read existing held peer state only. Filtering is identical to the old
     // two-player loop and the single-player BlocksMobileSelectionTakeover gate.
-    private string? MobilePlayerAdmissionRejection(Peer incoming,uint character) =>
-        MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&(!MobileTumoDemoEnabled||MobileBladeObserverAdmission(incoming)),
+    private string? MobilePlayerAdmissionRejection(Peer incoming,uint character)
+    {
+        // NEW Root-domain compatibility fence, before selection/runtime/publication.
+        // Exact same-owner takeover still follows the original retire/rebind path.
+        // Separate characters must agree on life capability; an83/82 rewrite cannot
+        // substitute for the observer's stable server/local creation identity pair.
+        if(MobileBladeRootCombatEnabled&&_peers.Values.Any(peer=>
+            !ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null&&
+            BlocksMobileSelectionTakeover(incoming,peer,character)&&
+            peer.BladeRootEnemyCombatAccepted!=incoming.BladeRootEnemyCombatAccepted))
+            return "mobile_root_enemy_capability_mismatch";
+        return MobileSelectionAdmission.Rejection(MobileTwoPlayersEnabled&&(!MobileTumoDemoEnabled||MobileBladeObserverAdmission(incoming)),
             _peers.Values.Where(peer=>!ReferenceEquals(peer,incoming)&&peer.MobileWorld?.Runtime is not null)
                 .Select(peer=>new MobileSelectionOccupant(peer.Character==character,peer.Account==incoming.Account,
                     BlocksMobileSelectionTakeover(incoming,peer,character))));
+    }
     private bool ReadyRemoteRecipient(Peer peer,out MobileSelection scope)
     {
         scope=peer.MobileWorld!;

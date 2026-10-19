@@ -4,7 +4,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private bool MobilePlayerIsDead(Peer peer)=>peer.Character is uint id&&
-        _store.State.MobileMetricRecords.TryGetValue(id,out var record)&&MobilePlayerDeathPolicy.IsDead(record);
+        _store.State.MobileMetricRecords.TryGetValue(id,out var record)&&(MobilePlayerDeathPolicy.IsDead(record)||MobileRootEnemyCombatPolicy.IsDead(record));
     private void PublishMobilePlayerDeath(Peer peer,ObjGuid killer)
     {
         var scope=peer.MobileWorld??throw new InvalidOperationException("mobile_player_death_scope");

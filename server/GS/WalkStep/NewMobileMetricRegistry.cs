@@ -13,6 +13,16 @@ public sealed partial class NewMobileRuntimeRegistry
    throw new ArgumentException("Metric admission mode/epoch/canonical mirror/resources mismatch.");
   return PrepareCore(input,position,facing,resources,speedEpoch,practiceDead);
  }
+ public NewMobileRuntimeHandle PrepareRootEnemyDeadMetric(NewMobileAdmissionInput input,MetricPoint position,MetricFacing facing,uint speedEpoch,NewMobileResourceState resources)
+ {
+  ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(resources);
+  if(!uint.TryParse(input.CharacterId,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out var character)||character==0||character.ToString(System.Globalization.CultureInfo.InvariantCulture)!=input.CharacterId||
+     !IsMetric||speedEpoch==0||!MetricProjection.TryBusinessMirror(position,navigation!.Map,out var mirror)||
+     mirror.XQ16<65536||mirror.YQ16<65536||mirror.XQ16>100000L*65536||mirror.YQ16>100000L*65536||mirror.XQ16!=input.XQ16||mirror.YQ16!=input.YQ16||
+     resources.Hp!=0||input.Hp!=0||resources.MaxHp!=105||input.MaxHp!=105)
+      throw new ArgumentException("Root105 dead metric identity/resources mismatch.");
+  return PrepareCore(input,position,facing,resources,speedEpoch,rootEnemyDead:true);
+ }
  public NewMobileMetricSnapshot CaptureMetric(NewMobileRuntimeHandle handle)
  {lock(gate){return Resolve(handle).Authority.CaptureMetricOwned();}}
  public bool IsMetricSpatialTransferReady(NewMobileRuntimeHandle handle)

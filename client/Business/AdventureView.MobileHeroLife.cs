@@ -10,7 +10,7 @@ internal partial class AdventureView
 
     private bool MobileHeroRenderedDead(MobileHeroPresentation hero)
     {
-        if (_mobileHeroLifeOwner is not { EnableCombatRevive: true } owner ||
+        if (_mobileHeroLifeOwner is not { HeroLifeEnabled: true } owner ||
             !ReferenceEquals(owner.Presentation.Hero, hero) || !ReferenceEquals(owner.Presentation.Map, _mobileMap)) return hero.IsDead;
         var life = owner.HeroLife;
         if (!ReferenceEquals(life.HeroCreation, hero)) return hero.IsDead;
@@ -24,7 +24,7 @@ internal partial class AdventureView
 
     internal void ApplyMobileHeroLife(MobileBootstrapClient owner)
     {
-        if (!owner.EnableCombatRevive || !ReferenceEquals(owner.Presentation.Map, _mobileMap) ||
+        if (!owner.HeroLifeEnabled || !ReferenceEquals(owner.Presentation.Map, _mobileMap) ||
             _mobileBinding is not { } binding || !MobileCurrent(binding))
         { ClearMobileHeroLife(); return; }
         _mobileHeroLifeOwner = owner;
@@ -32,7 +32,7 @@ internal partial class AdventureView
             !ReferenceEquals(owner.Presentation.Hero, hero) || !ReferenceEquals(owner.HeroLife.HeroCreation, hero) ||
             !_mobileActorCreations.TryGetValue(hero.Guid, out var creation) || !ReferenceEquals(creation, hero)) return;
         bool dead = MobileHeroRenderedDead(hero);
-        if (dead) ClearMobileCombatVisual();
+        if (dead) { ClearMobileCombatVisual(); ClearMobileTumoOwnerVisual(); }
         // The only revive pose is the original standing/idle track.172 alone is
         // insufficient: the facade remains dead until current-request positive85.
         _player.ApplyMobileHeroLifePose(dead);

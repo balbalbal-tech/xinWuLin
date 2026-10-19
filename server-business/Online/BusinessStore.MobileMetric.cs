@@ -45,6 +45,8 @@ internal sealed record StoredMobileMetric
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobilePlayerDeath? PlayerDeath { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileRootEnemyCombat? RootEnemyCombat { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicine? Medicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileHpMedicine? HpMedicine { get; init; }
@@ -107,6 +109,7 @@ internal static class MobileMetricStorePolicy
         MobileBasicAttackPolicy.Validate(s);
         MobileRetaliationPolicy.Validate(s);
         MobilePlayerDeathPolicy.Validate(s);
+        MobileRootEnemyCombatPolicy.Validate(s);
         MobileMedicinePolicy.Validate(s);
         MobileMedicineShortcutPolicy.Validate(s);
         MobileHpMedicineShortcutPolicy.Validate(s);
@@ -117,7 +120,7 @@ internal static class MobileMetricStorePolicy
             if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=map.WorldPolicy||
                 r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.AllowsPortalTravel ? !PortalBinding(s,id) : map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
                 r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r),map)!=p.Position||v is null||
-                v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||!MobilePlayerDeathPolicy.ValidHealth(r,v.Hp,v.MaxHp)||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
+                v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||!(r.RootEnemyCombat is not null?MobileRootEnemyCombatPolicy.ValidHealth(r,v.Hp,v.MaxHp):MobilePlayerDeathPolicy.ValidHealth(r,v.Hp,v.MaxHp))||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
         }
     }

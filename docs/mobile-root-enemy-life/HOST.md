@@ -1,0 +1,21 @@
+# NEW stationary Root enemy combat and life105
+
+Independent base149 candidate. Initial static/test-time documents are preserved; actual phase evidence follows.
+
+Only negotiated Root enemy-combat clients trigger stationary map8 NPC28732/1183/4058 after one committed positive owner skill impact. One current engagement, no automatic search, pursuit, retarget or population-wide enablement. Endurance keeps HP1440 and existing540 replacement. First counter waits at least1000 actual monotonic milliseconds; later counters require another1000ms, no catchup; range3m, maximum32 attempts or40000ms. Leaving, dead or replaced identity cancels. Cold restart never resumes an engagement.
+
+NPC701/L2 recovered coefficient X100 is reused with named NEW Attack8/hit95/defense0/independent enemy seed. Exact Root HP0..105 uses named core health/life105 APIs; old Practice100/50 entry points stay closed. Counter/death and pending cancellation share a private wholecommit. Paid costs, cooldown deadlines, already committed impacts, equipment and player skill RNG are retained. Counter receipts preserve actual source snapshot and elapsed evidence.
+
+Publication: pending canceled197 first, then public2966/original176/owner exact85, then171 for a lethal result. Observer HP is original percentage. Private2961 and ledgers are never fanned out. Current-known/current instance, NPC and target creation fences remain mandatory. Root same-domain mismatched enemy-life capabilities are rejected before runtime/82. Old-cap82 decoding alone does not establish later observer cast compatibility; no synthetic83/82 workaround is used.
+
+Original159 method2 is explicit. A saved death revives to NEW53/105 through wholecommit, core apply,85 then172. HP0 survives true cold admission. No automatic refill; other resources and monster state are untouched by revival.
+
+Finite test plan: two real clients; at most two normal35 casts, at most2Gas/0MP, stop on first positive impact. Up to32 counter attempts within40s,50s test wait; actual lethal death, real server restart with HP0, one159 revival, eight private-clone receipt boundaries. Pending-cast death is a private-clone boundary rather than an asserted live event. Same-gate audits avoid confusing normal idle regeneration with counter/refill behavior. No forced hit, HP or RNG.
+
+## Actual validation and phase boundaries
+
+First: shape79 inputs/build0/pure538; Host import compilation1, no TCP. Second: real lethal/cold/revive passed then private prefix fixture revision mismatch, TCP134. Third: full original TCP177 including42 same-gate checks plus8 private groups, natural0. Fourth: the new actual mixed-cap refusal and complete live life path passed (181 main checks including42 same-gate checks); the eighth helper group compared an unlocked live state and failed after7 private groups, natural134. No specific concurrent changed field was logged. Fifth: original project necessary build and read-only private mode passed8 groups on the frozen fourth actual revived save, with identical SHA before/after. Fifth starts no Host/TCP and applies no damage or file rewrite. No claim that the fourth TCP process exited0.
+
+Fourth facts: 1 real35 triggers, 1Gas/0MP; 13 actual701 attempts (13hit/0miss), one true HP0 death, last elapsed13379ms. Both new-cap clients consumed ordered2966/176/85/171. Real restart retained HP0, no engagement replay; original159 method2 committed53/105 and delivered85/172. Pending-cast death is private-clone evidence only. Resource/CD/skill-RNG and observer-ledger invariants use actual commit-gate checks.
+
+A real old-cap second account retained Root/Complete negotiation, created its role, then got mobile_root_enemy_capability_mismatch before runtime/map/82; first-owner runtime and ledgers stayed intact. The same account logged out and logged in with the new capability, then selected normally. Mixed enemy capabilities are refused in either direction; exact same-owner takeover retains its original retire/rebind exception. Both-new/both-old capability domains remain separate. The old-cap consumer82 probes establish local decoding only and cannot prove subsequent observer cast continuity. No fabricated83/82 refresh or weakened creation high-water marks.

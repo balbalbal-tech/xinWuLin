@@ -1,4 +1,5 @@
 using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.Shared;
 using Jianxia2.MobileWorldProtocol;
 using MobilePacket=Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.MobileBootstrap;
@@ -16,8 +17,10 @@ public sealed partial class MobileBootstrapClient
     private ulong _deadCombatInstance;
     private string _heroKillerName="";
     public MobileHeroLifeSnapshot HeroLife=>new(_heroLife,_heroLifeCreation,_heroDeathIdentity,_heroKiller,_heroKillerName);
-    public bool CanMutateLivingHero=>!EnableCombatRevive||_combatReviveAccepted&&_heroLife==MobileHeroLifeState.Alive&&ReferenceEquals(_heroLifeCreation,Presentation.Hero);
-    public bool CanRequestDefaultRevive=>EnableCombatRevive&&_combatReviveAccepted&&WorldOwnerCurrent&&Connection.Connected&&Phase==MobileBootstrapPhase.InMap&&_heroLife==MobileHeroLifeState.Dead&&ReferenceEquals(_heroLifeCreation,Presentation.Hero);
+    public bool HeroLifeEnabled=>EnableCombatRevive||BladeRootMode&&_bladeRootEnemyCombatAccepted;
+    private bool HeroLifeAccepted=>EnableCombatRevive&&_combatReviveAccepted||BladeRootMode&&_bladeRootEnemyCombatAccepted;
+    public bool CanMutateLivingHero=>!HeroLifeEnabled||HeroLifeAccepted&&_heroLife==MobileHeroLifeState.Alive&&ReferenceEquals(_heroLifeCreation,Presentation.Hero);
+    public bool CanRequestDefaultRevive=>HeroLifeEnabled&&HeroLifeAccepted&&WorldOwnerCurrent&&Connection.Connected&&Phase==MobileBootstrapPhase.InMap&&_heroLife==MobileHeroLifeState.Dead&&ReferenceEquals(_heroLifeCreation,Presentation.Hero);
     public bool TryRequestDefaultRevive()
     {
         if(!CanRequestDefaultRevive)return false;
@@ -28,9 +31,9 @@ public sealed partial class MobileBootstrapClient
     }
     private void InstallHeroLife(bool dead)
     {
-        if(!EnableCombatRevive)return;
+        if(!HeroLifeEnabled)return;
         RetireLethalRetaliation();
-        if(!_combatReviveAccepted||Presentation.Hero is null)throw new InvalidDataException("hero_life_creation");
+        if(!HeroLifeAccepted||Presentation.Hero is null)throw new InvalidDataException("hero_life_creation");
         _heroLifeCreation=Presentation.Hero;_heroLife=MobileHeroLifeState.Alive;
         _heroDeathIdentity=null;_heroReviveNotified=false;_heroRecoveryHealth=false;
         if(dead)MarkHeroDead(default,"");
@@ -46,6 +49,7 @@ public sealed partial class MobileBootstrapClient
         bool hadSpeed=_combatHasSpeed;
         RetireCombatPractice();_combatHasSpeed=hadSpeed;
         PublishLethalRetaliation(lethalRetaliation);
+        if(BladeRootMode&&_bladeRootEnemyCombatAccepted)RetireBladeOwnerForDeath();
         RepeatedPath?.StopForDeath();
         _movementScope.Cancel();_movementScope.Dispose();_movementScope=new();
         // Keep the existing tail as an ordering barrier; cancelled writes cannot be revived.
@@ -61,7 +65,7 @@ public sealed partial class MobileBootstrapClient
         ObjGuid killer=default;string name="";
         if(packet.Opcode==171){_=r.String16();if(r.Remaining!=0){killer=r.Guid();name=r.String16()??"";}}
         r.EnsureEnd();
-        if(!EnableCombatRevive||!_combatReviveAccepted||!WorldOwnerCurrent||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingEnter)||!ReferenceEquals(_heroLifeCreation,Presentation.Hero)||_heroLifeCreation is null)throw new InvalidDataException("hero_life_scope");
+        if(!HeroLifeEnabled||!HeroLifeAccepted||!WorldOwnerCurrent||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingEnter)||!ReferenceEquals(_heroLifeCreation,Presentation.Hero)||_heroLifeCreation is null)throw new InvalidDataException("hero_life_scope");
         if(packet.Opcode==171)MarkHeroDead(killer,name);
         else
         {
@@ -74,13 +78,13 @@ public sealed partial class MobileBootstrapClient
     }
     private void ObserveHeroLifeHealth(AttributeUpdate update)
     {
-        if(!EnableCombatRevive||_heroLife is not (MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth))return;
+        if(!HeroLifeEnabled||_heroLife is not (MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth))return;
         if(update.Opcode!=85||update.Guid!=HeroGuid||!ReferenceEquals(_heroLifeCreation,Presentation.Hero))return;
-        foreach(var value in update.Values)if(value.Index==3)_heroRecoveryHealth=value.RawBits>0&&value.RawBits<=int.MaxValue;
+        foreach(var value in update.Values)if(value.Index==3)_heroRecoveryHealth=BladeRootMode&&_bladeRootEnemyCombatAccepted ? value.RawBits==MobileBladeEnemyCombatContract.ReviveHp&&Presentation.CurrentMaxHp==MobileBladeEnemyCombatContract.MaximumHp : value.RawBits>0&&value.RawBits<=int.MaxValue;
         CompleteHeroRevive();
     }
     private void CompleteHeroRevive()
-    {if(_heroLife!=MobileHeroLifeState.Alive&&_heroReviveNotified&&_heroRecoveryHealth&&Presentation.CurrentHp is >0){_heroLife=MobileHeroLifeState.Alive;TryRequestCombatPracticeState();}}
+    {if(_heroLife!=MobileHeroLifeState.Alive&&_heroReviveNotified&&_heroRecoveryHealth&&Presentation.CurrentHp is >0){_heroLife=MobileHeroLifeState.Alive;if(BladeRootMode&&_bladeRootEnemyCombatAccepted)RequestTumoState();else TryRequestCombatPracticeState();}}
     private bool ConsumeDeadCombatFrame(MobilePacket packet)
     {
         if(!EnableCombatRevive||CanMutateLivingHero)return false;

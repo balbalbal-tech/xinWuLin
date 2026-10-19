@@ -330,6 +330,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
                 if(TryDrainRetiredTumoPacket(packet))continue;
                 if(packet.Opcode==MobileTumoDemoOp.State){ReceiveTumoDemoState(packet);continue;}
+                if(packet.Opcode==MobileBladeEnemyCombatContract.Impact){ReceiveBladeEnemyImpact(packet);continue;}
                 if(packet.Opcode==MobileBladeGasSupplyContract.Reply){ReceiveBladeGasSupplyReply(packet);continue;}
                 if(packet.Opcode is MobileBladeObserverContract.Start or MobileBladeObserverContract.Impact){ReceiveBladeObserverControl(packet);continue;}
                 if(TryDrainRetiredFemaleEquipmentPacket(packet))continue;
@@ -546,6 +547,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
 
     private void HandleWorld(MobilePacket packet)
     {
+        ObserveBladeEnemyLifecycle(packet);
+        if(TryReceiveBladeEnemyWorld(packet))return;
         ObserveBladeRootCombatLifecycle(packet);
         ObserveBladeObserverLifecycle(packet);
         if(TryReceiveBladeObserverWorld(packet))return;

@@ -524,6 +524,54 @@ completeObserver.ObserverEquip(1001);var completeLeave=completeObserver.Observer
 var completeLeaveHit=completeObserver.ObserverImpact(completeLeave,1,0,1440,1440);completeObserver.ObserverControl(completeLeaveHit);completeObserver.ObserverHurt(completeLeaveHit);
 completeObserver.Call("RetireTumoDemo");completeObserver.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);completeObserver.ObserverControl(completeObserver.ObserverImpact(completeLeave,2,15,1440,1425,2));
 Check(!completeObserver.Client.CanUseBladeObserverComplete&&completeObserver.Client.BladeObserverEvents.Count==0,"complete_leave_after_first_zero_cannot_consume_late_second_witness");
+//150: actual wire-shaped enemy receipts and original life packets, on this same fixture thread.
+await using var enemy=await Harness.Create();enemy.PublishState(enemy.StateValue with{StateSequence=1,MovementSession=new string('a',32)});enemy.EnableObserver();enemy.CreateObserverCaster();enemy.ReceiveMp(100);
+Check(!enemy.Client.HeroLifeEnabled&&!enemy.Client.CanUseBladeRootEnemyCombat,"old_root_server_keeps_previous_life_behavior");
+Reject(()=>enemy.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootEnemyCombatAccepted=true}),"blade_enemy_unrequested_capability","enemy_capability_requires_root_and_base_observer");
+enemy.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootEnemyCombatAccepted=true});enemy.Call("InstallHeroLife",false);
+Check(enemy.Client.HeroLifeEnabled&&enemy.Client.CanUseBladeRootEnemyCombat&&enemy.Client.BladeEnemyReviveHp==53&&enemy.Client.CanMutateLivingHero,"current_root_accepted_enables_original_life_with_exact_NEW53");
+var enemyOwnState=enemy.Client.BladeRootEnduranceState;var enemyOwnGas=enemyOwnState!.Gas;var enemyOwnCooldown=enemy.Client.BladeCooldownFor(1038);
+var enemyHit=enemy.EnemyWitness(1,8,92);enemy.EnemyControl(enemyHit);
+Check(enemy.Client.Presentation.CurrentHp==100&&enemy.Client.BladeEnemyCombatEvents.Count==0,"2966_authorizes_no_predicted_hp_or_animation");
+Reject(()=>enemy.EnemyHurt(enemyHit with{Damage=9}),"blade_enemy_hurt_witness_mismatch","176_must_match_exact_committed_damage");enemy.EnemyHurt(enemyHit);
+Check(enemy.Client.BladeEnemyCombatEvents.Count==1&&enemy.Client.Presentation.CurrentHp==100,"actual176_emits_one_receipt_without_writing_hp");
+Reject(()=>enemy.EnemyHurt(enemyHit),"blade_enemy_hurt_without_witness","duplicate176_cannot_reuse_authority");enemy.HeroHealth(92);
+Check(enemy.Client.Presentation.CurrentHp==92&&enemy.Client.CanMutateLivingHero,"actual85_independently_updates_same_hero_creation");
+enemy.EnemyControl(enemyHit);Reject(()=>enemy.EnemyHurt(enemyHit),"blade_enemy_hurt_without_witness","duplicate_publication_never_rearms");
+var enemyZero=enemy.EnemyWitness(2,0,92) with{AttackResult=1};enemy.EnemyControl(enemyZero);enemy.EnemyHurt(enemyZero);
+Check(enemy.Client.BladeEnemyCombatEvents.Count==2&&enemy.Client.BladeEnemyCombatEvents[^1].Witness.Damage==0,"miss_zero_consumes_exact_witness_once");
+var enemyWrong=enemy.EnemyWitness(3,1,91) with{NpcCreationGeneration=2};enemy.EnemyControl(enemyWrong);
+Reject(()=>enemy.EnemyHurt(enemyWrong),"blade_enemy_hurt_without_witness","same_npc_entry_cannot_change_server_generation");
+// A real accepted owner root ends before the fatal NPC transaction; no cost refund or private-state reset.
+var enemyCast=await enemy.Cast(1038);enemy.Accept(enemyCast);enemy.Stop(enemyCast,true);
+var enemyFatal=enemy.EnemyWitness(4,92,0);enemy.EnemyControl(enemyFatal);enemy.EnemyHurt(enemyFatal);var enemyFatalEvent=enemy.Client.BladeEnemyCombatEvents[^1];enemy.HeroHealth(0);enemy.PlayerLife(enemy.Hero,true);
+Check(enemy.Client.HeroLife.State==MobileHeroLifeState.Dead&&!enemy.Client.CanMutateLivingHero&&enemy.Client.CanRequestDefaultRevive&&!enemy.HasHeldRoot,"cancel197_then_fatal176_85_171_stops_root_and_arms_explicit_revive");
+Check(enemy.Client.CurrentBladeEnemyCombatEvent(enemyFatalEvent)&&ReferenceEquals(enemy.Client.BladeRootEnduranceState,enemyOwnState)&&enemy.Client.BladeRootEnduranceState!.Gas==enemyOwnGas&&enemy.Client.BladeCooldownFor(1038)==enemyOwnCooldown&&enemy.Client.Presentation.CurrentMp==100,"same_creation_death_preserves_confirmed_tail_private_Gas_CD_and_MP");
+Check(!enemy.Client.TryCastBladeRootEndurance(enemy.Target,1038)&&!enemy.Client.CanRefillBladeTestGas&&!enemy.Client.RequestRepeatedStop(),"dead_hero_cannot_cast_supply_or_move");
+Check(enemy.Client.TryRequestDefaultRevive()&&!enemy.Client.TryRequestDefaultRevive(),"explicit159_one_current_death_request_only");var enemyReviveWire=await enemy.ReadWire();var enemyReviveReader=new PacketReader(enemyReviveWire.Payload);
+Check(enemyReviveWire.Opcode==159&&enemyReviveReader.I8()==2&&enemyReviveReader.Remaining==0,"revive_sends_original159_method2");
+enemy.HeroHealth(50);Check(!enemy.Client.CanMutateLivingHero,"root_revive_cannot_use_legacy50_health");enemy.HeroHealth(53);Check(enemy.Client.HeroLife.State==MobileHeroLifeState.Reviving&&!enemy.Client.CanMutateLivingHero,"positive85_alone_cannot_complete_revive");enemy.PlayerLife(enemy.Hero,false);
+Check(enemy.Client.HeroLife.State==MobileHeroLifeState.Alive&&enemy.Client.CanMutateLivingHero&&enemy.Client.Presentation.CurrentHp==53&&enemy.Client.Presentation.CurrentMaxHp==105&&!enemy.Client.CurrentBladeEnemyCombatEvent(enemyFatalEvent),"current172_plus_exact53_85_complete_original_idle_life");
+var enemyRefresh=await enemy.ReadWire();Check(enemyRefresh.Opcode==MobileTumoDemoOp.StateRequest,"revive_requests_current_root_state_without_recasting");
+// Remote recipients receive public percentage HP, never the target owner's resource state.
+enemy.RemoteHealth(100);var enemyRemote=enemy.EnemyWitness(5,8,92,remote:true);enemy.EnemyControl(enemyRemote);enemy.EnemyHurt(enemyRemote);
+Check(enemy.Client.BladeEnemyCombatEvents[^1].RemoteTarget==enemy.ObserverCaster&&enemy.Client.Presentation.CurrentHp==53&&ReferenceEquals(enemy.Client.BladeRootEnduranceState,enemyOwnState),"remote176_targets_current_other_player_without_mutating_local_hp_or_state");
+enemy.RemoteHealth(0);enemy.PlayerLife(enemy.ObserverGuid,true);var enemyRemoteEvent=enemy.Client.BladeEnemyCombatEvents[^1];
+Check(enemy.ObserverCaster.Snapshot().Body.Unit.IsDead&&enemy.Client.CurrentBladeEnemyCombatEvent(enemyRemoteEvent),"remote171_preserves_same_creation_confirmed_receipt");
+enemy.World(MobileWorldCodec.EncodeRemoveObject(enemy.ObserverGuid));enemy.CreateObserverCaster(dead:true,percent:true);
+Check(!enemy.Client.CurrentBladeEnemyCombatEvent(enemyRemoteEvent)&&enemy.ObserverCaster.Snapshot().Body.Unit.IsDead,"remote83_new_dead82_replaces_creation_and_clears_old_receipt");
+enemy.World(MobileWorldCodec.EncodeRemoveObject(enemy.ObserverGuid));enemy.CreateObserverCaster(percent:true);
+var enemyLate=enemy.EnemyWitness(6,8,92,remote:true);enemy.EnemyControl(enemyLate);Reject(()=>enemy.EnemyHurt(enemyLate),"blade_enemy_hurt_without_witness","new_player82_cannot_reuse_old_server_creation");
+var enemyFresh=enemyLate with{PublicationId=Guid.NewGuid().ToString("N"),TargetCreationGeneration=2};enemy.EnemyControl(enemyFresh);enemy.EnemyHurt(enemyFresh);
+Check(enemy.Client.CurrentBladeEnemyCombatEvent(enemy.Client.BladeEnemyCombatEvents[^1]),"fresh_player_creation_accepts_only_new_bound_generation");
+await using var enemyOld=await Harness.Create();enemyOld.Ready();enemyOld.EnableObserver();enemyOld.CreateObserverCaster(dead:true,percent:true);
+Check(enemyOld.ObserverCaster.Snapshot().Body.Unit.IsDead&&!enemyOld.Client.HeroLifeEnabled,"old_observer_cap_can_receive_dead_fresh82_without_new171_or2966");
+enemyOld.World(MobileWorldCodec.EncodeRemoveObject(enemyOld.ObserverGuid));enemyOld.CreateObserverCaster(percent:true);
+Check(!enemyOld.ObserverCaster.Snapshot().Body.Unit.IsDead,"old_observer_revive83_alive82_uses_new_creation");
+await using var enemyCold=await Harness.Create();enemyCold.Ready();enemyCold.EnableObserver();enemyCold.Field("_bladeRootEnemyCombatAccepted",true);enemyCold.ReceiveMp(100);enemyCold.HeroHealth(0);enemyCold.Call("InstallHeroLife",true);
+Check(enemyCold.Client.HeroLife.State==MobileHeroLifeState.Dead&&enemyCold.Client.CanRequestDefaultRevive&&enemyCold.Client.BladeEnemyCombatEvents.Count==0,"cold_dead82_installs_death_without_replaying_counter");
+var enemyLast=enemy.Client.BladeEnemyCombatEvents[^1];enemy.Call("RetireTumoDemo");enemy.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);enemy.EnemyControl(enemyFresh with{PublicationId=Guid.NewGuid().ToString("N"),CounterSequence=7});
+Check(!enemy.Client.CurrentBladeEnemyCombatEvent(enemyLast)&&enemy.Client.BladeEnemyCombatEvents.Count==0,"scope_retirement_discards_enemy_witness_and_feedback");
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
@@ -608,6 +656,7 @@ sealed class Harness : IAsyncDisposable
         Fuhu = Tumo with {DefinitionId=MobileBladeRootCombatContract.FuhuDefinitionId,ConfigurationDigest=new string('c',64),SourceSkillId=46,DisplaySkillId=11046,ManaCost=8,ChantMilliseconds=633,ChannelMilliseconds=0,CastMilliseconds=433,NormalStopMilliseconds=1067};
         Fuhu = Fuhu with {Cooldown=MobileBladeCooldownContract.ForDefinitionId(Fuhu.DefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(Fuhu.DefinitionId)};
     }
+    public bool HasHeldRoot=>typeof(MobileBootstrapClient).GetField("_tumoRoot",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Client) is not null;
     public uint IssuedSerial => (uint)typeof(MobileBootstrapClient).GetField("_tumoSerial",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Client)!;
     public bool PacketWaiting => _peer.Available != 0;
     public void PlaceHero(Vector3f position) => Field("<RepeatedPath>k__BackingField",new MobileRepeatedPathState(Hero,position,new(0,0,1)));
@@ -748,11 +797,11 @@ sealed class Harness : IAsyncDisposable
         uint id=type switch{1001=>MobileTumoWeaponCatalog.WireGuid(43),1005=>MobileLuohanWeaponCatalog.WireGuid(43),1010=>MobileFuhuWeaponCatalog.WireGuid(43),_=>0};
         return new(){Slot=10,Item=new(){Guid=wrongIdentity?id-1:id,SerialNumber=id,TypeId=type,Count=1,Creator=43,Owner=43}};
     }
-    public void CreateObserverCaster()
+    public void CreateObserverCaster(bool dead=false,bool percent=false)
     {
-        var body=new PlayerCreateBody{Locatable=new(){InstanceGuidConsumedDiscarded=Map,Position=Target.Snapshot().Body.Locatable.Position,Direction=new(0,0,1)},Unit=new(){CharPrototypeId=900}};
+        var body=new PlayerCreateBody{Locatable=new(){InstanceGuidConsumedDiscarded=Map,Position=Target.Snapshot().Body.Locatable.Position,Direction=new(0,0,1)},Unit=new(){CharPrototypeId=900,IsDead=dead}};
         body.Player.CreateConfigId=1011;body.Player.Name="observer-caster";body.Player.VisibleEquipment.Add(ObserverItem(1005));
-        body.Values32[4]=1;body.Values32[9]=BitConverter.SingleToInt32Bits(2);body.Values64[3]=100;body.Values64[4]=105;
+        body.Values32[4]=1;body.Values32[9]=BitConverter.SingleToInt32Bits(2);body.Values64[3]=dead?0:100;body.Values64[4]=percent?100:105;
         World(MobileWorldCodec.EncodeCreateObject(new(ObserverGuid,body),Hero));
     }
     public void ObserverEquip(uint type)=>World(MobileWorldCodec.EncodeEquipmentReload(new(ObserverGuid,[ObserverItem(type)])));
@@ -779,5 +828,12 @@ sealed class Harness : IAsyncDisposable
     public void ObserverStop(MobileBladeObserverStart start,bool canceled=false)
     {var position=Target.Snapshot().Body.Locatable.Position;World(MobileWorldCodec.EncodeSpellStop(new(ObserverGuid,position,new(1,0,0),start.CastInstance,checked((uint)start.Definition!.DisplaySkillId),1,Npc,position,start.CastSerial,0,canceled,0)));}
 
+    public MobileBladeEnemyImpactWitness EnemyWitness(long sequence,long damage,long finalHp,bool remote=false)=>new(){PolicyId=MobileBladeEnemyCombatContract.PolicyId,PolicyVersion=1,PublicationId=Guid.NewGuid().ToString("N"),RecipientCharacterId=42,RecipientGeneration=1,RecipientMovementSession=_state.MovementSession,MapId=8,NpcUid=28732,PrototypeId=1183,ModelId=4058,WorldEpoch=new string('f',32),NpcCreationGeneration=1,TargetCharacterId=remote?43u:42u,TargetCharacterGeneration=1,TargetCreationGeneration=1,CounterSequence=sequence,OwnerExactHealth=!remote,AttackResult=2,Damage=damage,FinalHp=finalHp,MaximumHp=remote?100:105,SkillId=0};
+    public void EnemyControl(MobileBladeEnemyImpactWitness w)=>Call("ReceiveBladeEnemyImpact",new Wire(MobileBladeEnemyCombatContract.Impact,WireJson.Encode(w)));
+    public void EnemyHurt(MobileBladeEnemyImpactWitness w)=>World(MobileWorldCodec.EncodeUnitHurt(new(ObjGuid.Create(w.TargetCharacterId,11),Npc,w.AttackResult,w.Damage,w.FinalHp,0)));
+    public void HeroHealth(ulong hp)=>World(AttributeCodec.Encode(AttributeCodec.CreateMasked(85,Hero,ObjectPropertyType.Hero,new AttributeValue[]{new(3,hp),new(4,105)})));
+    public void RemoteHealth(ulong hp)=>World(AttributeCodec.Encode(AttributeCodec.CreateMasked(85,ObserverGuid,ObjectPropertyType.Player,new AttributeValue[]{new(3,hp),new(4,100)})));
+    public void PlayerLife(ObjGuid who,bool dead){var writer=new PacketWriter();writer.Guid(who);if(dead)writer.String16("");World(new((ushort)(dead?171:172),writer.ToArray()));}
+    public async Task<Wire> ReadWire(){using var timeout=new CancellationTokenSource(3000);return await FrameCodec.ReadAsync(_peer.GetStream(),timeout.Token)??throw new IOException("fixture_closed");}
     public ValueTask DisposeAsync() { Client.Dispose(); _peer.Dispose(); _listener.Stop(); return ValueTask.CompletedTask; }
 }

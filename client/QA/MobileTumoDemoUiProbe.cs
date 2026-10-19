@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.UI;
 using Jianxia2.Shared;
@@ -75,6 +76,115 @@ public partial class MobileTumoDemoUiProbe : Node
     }
     private static MobileTumoDemoView WithReadyCooldown(MobileTumoDemoView view) => view with {
         Cooldown = view.RootCombat && view.Selected?.Cooldown is { } policy ? new(true,true,0,policy.DurationMs) : default };
+    private async Task ProbeRootHeroLife(GameUi ui, MobileTumoDemoView resources)
+    {
+        // This is an actual original form/pointer test with projected policy and
+        // synthetic life identities. Wire159/85/172 ordering is the consumer's
+        // responsibility; no network or resource mutation is simulated here.
+        using var rootOwner = new MobileBootstrapClient(requireGodotPresentation:true,
+            enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,
+            enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootCombat:true);
+        using var otherOwner = new MobileBootstrapClient(requireGodotPresentation:true,
+            enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,
+            enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootCombat:true);
+        using var legacyOwner = new MobileBootstrapClient();
+        var hero = new MobileHeroPresentation(default,default,default,1011,"fixture",1,0,105,0,true) {Mp=73,MaxMp=110};
+        var death = new object();
+        var life = new MobileHeroLifeSnapshot(MobileHeroLifeState.Dead,hero,death,default,"无赖");
+        int requests=0;
+        bool Request() { ++requests; return true; }
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request);
+        await Frames();
+        var view=Field<SourcePrefabView>(ui,"_mobileHeroLifePanel");
+        var button=Walk(view).OfType<Button>().Single(b=>b.Name=="MobileHeroDefaultRevive");
+        RichTextLabel Hint(SourcePrefabView v)=>Walk(v.Object("$hint")!).OfType<RichTextLabel>().Single();
+        Check(ui.ModalOpen && view.IsVisibleInTree() && button.Disabled && requests==0,
+            "root_death_original_form_requires_confirmed_revive_policy");
+        Check(Hint(view).Text.Contains("等待服务器复活规则") && !Hint(view).Text.Contains("50/100") && !Hint(view).Text.Contains("53/105"),
+            "root_unknown_policy_never_borrows_old_practice_recovery");
+        await Click(button);Check(requests==0,"root_unknown_policy_real_pointer_cannot_request");
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request,MobileBladeEnemyCombatContract.ReviveHp);
+        await Frames();
+        Check(!button.Disabled && Hint(view).Text.Contains("53/105") && Hint(view).Text.Contains("内力、Gas及冷却不变") &&
+            button.TooltipText.Contains("死亡前消耗不返还") && button.TooltipText.Contains("怪物状态保持") && requests==0,
+            "root_exact_server_policy_displays_53_of_105_without_automatic_revive");
+        Check(!view.Object("$costReviveObj")!.IsVisibleInTree() && view.Object("$defaultObj")!.IsVisibleInTree() &&
+            Walk(view).OfType<Button>().Count(b=>!b.Disabled)==1,
+            "root_reuses_only_original_default_revive_control");
+        Rect2 Canvas(Control c)=>c.GetGlobalTransformWithCanvas()*new Rect2(Vector2.Zero,c.Size);
+        Rect2 Clip(Control c)
+        {
+            var clip=GetViewport().GetVisibleRect();
+            for(Node? n=c.GetParent();n is not null;n=n.GetParent())
+                if(n is Control {ClipContents:true} parent)clip=clip.Intersection(Canvas(parent));
+            return clip;
+        }
+        var hint=Hint(view);var hintRect=Canvas(hint);var buttonRect=Canvas(button);
+        GD.Print($"ROOT_HERO_LIFE_UI hint={hintRect} button={buttonRect} hintClip={Clip(hint)} buttonClip={Clip(button)} viewport={GetViewport().GetVisibleRect()} visible={hint.IsVisibleInTree()}/{button.IsVisibleInTree()}");
+        Check(hint.IsVisibleInTree() && button.IsVisibleInTree() && Clip(hint).Encloses(hintRect) && Clip(button).Encloses(buttonRect) &&
+            !hintRect.Intersects(buttonRect),"root_original_death_hint_and_button_fit_visible_clip_without_overlap");
+        await Click(button);
+        Check(requests==1 && button.Disabled && hero.Hp==0 && hero.Mp==73,
+            "root_real_revive_pointer_requests_once_without_optimistic_hp_or_mp");
+        await Click(button);Check(requests==1,"root_revive_pending_blocks_second_real_pointer");
+        ui.ObserveMobileHeroLife(rootOwner,life with {State=MobileHeroLifeState.Reviving},false,Request,53);
+        await Frames();Check(button.Disabled && Hint(view).Text.Contains("等待服务器确认") && requests==1,
+            "root_reviving_keeps_original_modal_pending");
+        ui.ObserveMobileHeroLife(rootOwner,life with {State=MobileHeroLifeState.AwaitingHealth},false,Request,53);
+        await Frames();Check(button.Disabled && Hint(view).Text.Contains("等待真实生命状态"),
+            "root_172_without_confirmed_health_cannot_unlock_panel");
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request,null);await Frames();
+        Check(button.Disabled && !Hint(view).Text.Contains("53/105"),"root_lost_policy_revokes_previous_button_authority");
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request,50);await Frames();
+        Check(button.Disabled && !Hint(view).Text.Contains("50/100"),"root_rejects_legacy_50_recovery_projection");
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request,53);var stale=button;
+        ui.ObserveMobileHeroLife(rootOwner,life with {DeathIdentity=new object()},false,Request,53);
+        stale.EmitSignal(Button.SignalName.Pressed);
+        Check(requests==1,"new_death_identity_rejects_old_original_button_callback");await Frames();
+        view=Field<SourcePrefabView>(ui,"_mobileHeroLifePanel");stale=Walk(view).OfType<Button>().Single(b=>b.Name=="MobileHeroDefaultRevive");
+        ui.ObserveMobileHeroLife(otherOwner,life,false,Request,53);stale.EmitSignal(Button.SignalName.Pressed);
+        Check(requests==1,"new_owner_rejects_old_revive_callback");await Frames();
+        view=Field<SourcePrefabView>(ui,"_mobileHeroLifePanel");stale=Walk(view).OfType<Button>().Single(b=>b.Name=="MobileHeroDefaultRevive");
+        ui.CloseMobileHeroLife();stale.EmitSignal(Button.SignalName.Pressed);
+        Check(requests==1 && !ui.ModalOpen,"closed_death_form_does_not_retry_old_revive");await Frames();
+        ui.ObserveMobileHeroLife(rootOwner,life,true,Request,53);await Frames();
+        Check(requests==1 && ui.ModalOpen,"cold_dead_snapshot_reopens_only_explicit_revive");
+        ui.ObserveMobileHeroLife(rootOwner,life with {State=MobileHeroLifeState.Alive},false,Request,53);
+        Check(!ui.ModalOpen && requests==1,"confirmed_alive_closes_modal_without_resuming_old_actions");await Frames();
+        ui.ObserveMobileHeroLife(legacyOwner,life,true,Request);await Frames();
+        view=Field<SourcePrefabView>(ui,"_mobileHeroLifePanel");
+        Check(Hint(view).Text.Contains("50/100") && Hint(view).Text.Contains("内力/AP不变") && !Hint(view).Text.Contains("53/105"),
+            "legacy_practice_original_50_of_100_policy_stays_separate");
+        ui.CloseMobileHeroLife();await Frames();
+
+        // Exercise the actual Business life/input gate and owner-only UI cleanup
+        // without loading a map or replacing Networking's private lifecycle.
+        var business=new BusinessMain();var adventure=new AdventureView();
+        Set(business,"_ui",ui);Set(business,"_adventure",adventure);Set(business,"_mobile",rootOwner);
+        bool Blocked()=>(bool)typeof(BusinessMain).GetProperty("MobileHeroActionsBlocked",Private)!.GetValue(business)!;
+        Check(!rootOwner.HeroLifeEnabled && !Blocked(),"root_launch_flag_alone_does_not_install_life_capability");
+        Set(rootOwner,"_bladeRootEnemyCombatAccepted",true);Set(rootOwner,"_heroLifeCreation",hero);
+        Set(rootOwner,"<Presentation>k__BackingField",new MobileBootstrapSnapshot(null,true,hero,new Dictionary<Jianxia2.MobileWorldProtocol.ObjGuid,MobileNpcPresentation>()));
+        foreach(var state in new[]{MobileHeroLifeState.Unknown,MobileHeroLifeState.Dead,MobileHeroLifeState.Reviving,MobileHeroLifeState.AwaitingHealth})
+        { Set(rootOwner,"_heroLife",state);Check(Blocked(),"root_business_blocks_"+state); }
+        Set(rootOwner,"_heroLife",MobileHeroLifeState.Alive);
+        Check(!Blocked(),"root_business_unlocks_only_current_alive_creation");
+        Set(rootOwner,"_heroLifeCreation",new object());
+        Check(Blocked(),"root_business_does_not_unlock_stale_hero_creation");
+        Set(rootOwner,"_heroLifeCreation",hero);Set(rootOwner,"_heroLife",MobileHeroLifeState.Dead);
+        Set(business,"_mobileTumoUiOwner",rootOwner);Set(business,"_mobileTumoUiHero",hero);
+        Set(business,"_mobileBladeSelectedDisplayId",11069);var uiIdentity=Field<object>(business,"_mobileTumoUiIdentity");
+        ui.ObserveMobileTumoDemo(rootOwner,resources);Check(ui.ToggleMobileTumoDemo(),"predeath_K_fixture_uses_existing_panel");await Frames();
+        typeof(BusinessMain).GetMethod("RetireMobileBladeUiIntentForDeath",Private)!.Invoke(business,null);
+        Check(!ui.MobileTumoDemoOpen && !ui.HandleMobileTumoDemoShortcut() && Field<int>(business,"_mobileBladeSelectedDisplayId")==0,
+            "death_clears_K_selection_and_shortcut_intent_without_cast");
+        Check(ReferenceEquals(Field<MobileBootstrapClient>(business,"_mobileTumoUiOwner"),rootOwner) &&
+            ReferenceEquals(Field<MobileHeroPresentation>(business,"_mobileTumoUiHero"),hero) && ReferenceEquals(Field<object>(business,"_mobileTumoUiIdentity"),uiIdentity),
+            "death_keeps_cached_owner_identity_for_no_same_frame_state_requery");
+        Check(resources.Gas!.Current==2 && resources.CurrentHp==73 && resources.CurrentMp==86 && requests==1,
+            "death_ui_cleanup_never_changes_resource_projection_or_autorevives");
+        business.Free();adventure.Free();await Frames();
+    }
     public override async void _Ready()
     {
         try
@@ -818,6 +928,7 @@ public partial class MobileTumoDemoUiProbe : Node
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");refillButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeTestGasRefill");
             Check(!refillButton.IsVisibleInTree() && refillButton.Disabled && refillRequests==1, "demo22_keeps_refill_hidden_after_mode_change");
             ui.ResetMobileTumoDemo();await Frames();Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "reset_does_not_retry_or_preserve_refill_action");
+            await ProbeRootHeroLife(ui,refill);
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

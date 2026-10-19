@@ -23,7 +23,7 @@ internal partial class AdventureView
     }
     internal string MobileTumoDemoVisualDiagnostic { get; private set; } = "inactive";
     internal void ClearMobileTumoDemoVisual()
-    { ClearMobileTumoOwnerVisual(); ClearMobileBladeObserverVisual(); }
+    { ClearMobileTumoOwnerVisual(); ClearMobileBladeObserverVisual(); ClearMobileBladeEnemyCombat(); }
     private void ClearMobileTumoOwnerVisual()
     {
         ClearMobileTumoIdleHeading(); ClearMobileBladeRootNumbers();
@@ -35,6 +35,7 @@ internal partial class AdventureView
     internal void ProcessMobileTumoDemo(MobileBootstrapClient owner)
     {
         ProcessMobileBladeObserver(owner);
+        ProcessMobileBladeEnemyCombat(owner);
         if (!ReferenceEquals(_tumoVisualOwner, owner))
         { ClearMobileTumoOwnerVisual(); _tumoVisualOwner = owner; _tumoVisualLastEvent = 0; }
         if (!(owner.CanUseBladeActionDemo || owner.CanUseBladeRootCombat || owner.CanUseBladeRootField || owner.CanUseBladeRootEndurance) || !HeroReady || _player is null || _player.Dead || _held is null ||

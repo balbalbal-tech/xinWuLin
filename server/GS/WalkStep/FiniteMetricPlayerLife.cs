@@ -47,13 +47,17 @@ public sealed partial class FiniteWalkAuthority
             throw new InvalidOperationException("metric_practice_dead_owner_mismatch");
     }
     internal MetricLifePreparation PrepareMetricLife(long expectedRevision,int hp,int maxHp,bool revive)
+        =>PrepareMetricLifeCore(expectedRevision,hp,maxHp,revive,false);
+    internal MetricLifePreparation PrepareRootEnemyLife(long expectedRevision,int hp,int maxHp,bool revive)
+        =>PrepareMetricLifeCore(expectedRevision,hp,maxHp,revive,true);
+    private MetricLifePreparation PrepareMetricLifeCore(long expectedRevision,int hp,int maxHp,bool revive,bool rootEnemy)
     {
         lock(state.Gate)
         {
             RequireMetricLifeBoundary();
-            if(revision!=expectedRevision || metricPracticeDead!=revive || maxHp!=100 ||
+            if(revision!=expectedRevision || metricPracticeDead!=revive || maxHp!=(rootEnemy?105:100) ||
                 state.Data.Attributes[1]!=maxHp || state.Data.Attributes[2]!=hp ||
-                (revive?hp!=0:hp is <1 or >100))
+                (revive?hp!=0:hp<1||hp>maxHp))
                 throw new InvalidOperationException("metric_practice_life_expected_owner");
             _=checked(revision+1);_=checked(metricWorldRevision+1);
             ulong sequence=checked(Math.Max(metricExecutionSequence,metric!.LastCommandSequence)+1);
@@ -61,7 +65,7 @@ public sealed partial class FiniteWalkAuthority
                 throw new InvalidOperationException(code);
             // NEW transactional stop projection; not a claimed execution of
             // 5AAEC6 companion/business callbacks. Position/facing are retained.
-            var attrs=new Dictionary<int,int>(state.Data.Attributes){[2]=revive?50:0,
+            var attrs=new Dictionary<int,int>(state.Data.Attributes){[2]=revive?(rootEnemy?53:50):0,
                 [0xc2]=state.Data.Attributes[0xc2]&~1};
             var after=state.Data with { Attributes=new ReadOnlyDictionary<int,int>(attrs),
                 Flags138=Known<int>.Of(revive?0x200:0x202),
@@ -107,6 +111,17 @@ public sealed partial class FiniteWalkAuthority
             // The root has not been published. The existing fresh writer builds
             // its positive-HP base, then this typed transition installs persisted 0.
             ApplyMetricLife(PrepareMetricLife(revision,1,100,false));
+        }
+    }
+    // Named Root105 cold initialization. Old Practice100 admission stays exact.
+    internal void InitializeUnpublishedRootEnemyDead()
+    {
+        lock(state.Gate)
+        {
+            if(metric is null || metric.Moving || metric.LastCommandSequence!=0 || metricLedger.Count!=0 ||
+                metricCurrent is not null || metricPracticeDead || state.Data.Attributes[2]!=1 || state.Data.Attributes[1]!=105)
+                throw new InvalidOperationException("metric_root_enemy_dead_cold_not_fresh");
+            ApplyMetricLife(PrepareRootEnemyLife(revision,1,105,false));
         }
     }
     private NewMobileMetricHeartbeatResult ContinuePracticeDeadHold(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)

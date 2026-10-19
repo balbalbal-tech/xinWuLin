@@ -17,7 +17,7 @@ public sealed partial class MobileBootstrapClient
             if (reader.Remaining != 0) { _ = reader.Guid(); _ = reader.String16(); }
         }
         reader.EnsureEnd();
-        if (!EnableCombatRemoteLife || !_combatRemoteLifeAccepted || !EnableTwoPlayer ||
+        if (!(EnableCombatRemoteLife && _combatRemoteLifeAccepted || BladeRootMode && _bladeRootEnemyCombatAccepted) || !EnableTwoPlayer ||
             !WorldOwnerCurrent || guid.ServerId != 0 || guid.Uid == 0 ||
             Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter) ||
             RemotePlayerScope is not { } scope || !scope.Registry.Active ||

@@ -407,6 +407,7 @@ public sealed partial class BusinessServer
         CompletePendingMobilePortal();
         CompleteMobileCombatAutomaticRebuild();
         CompleteMobileRetaliations();
+        CompleteMobileRootEnemyCombat();
         CompleteMobileWenshu();
         TickMobileBasicAttack(true);
         TickMobileCombatWander();
@@ -452,15 +453,15 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false,bool basicAttack=false,bool remoteCombatPreview=false,bool luohanStop=false,bool femaleEquipment=false,bool tumoDemo=false,bool bladeRootCombat=false,bool bladeRootObserver=false)=>(bladeRootObserver&&op is(MobileBladeObserverContract.Start or MobileBladeObserverContract.Impact))||(bladeRootCombat&&op is(176 or MobileBladeGasSupplyContract.Reply))||(tumoDemo&&op is(188 or 193 or 194 or 195 or 197 or 2961))||(femaleEquipment&&op is(102 or 2943 or 2944))||(luohanStop&&op==197)||(remoteCombatPreview&&op is (193 or 194 or 195 or 176 or 197))||((fuhuTiming||luohanTiming||jiayeTiming||basicAttack)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false,bool manualGrowth=false,bool starter261=false,bool practice=false,bool revive=false,bool medicine=false,bool wander=false,bool medicineShortcut=false,bool ironSpear=false,bool fuhuTiming=false,bool luohanTiming=false,bool jiayeTiming=false,bool basicAttack=false,bool remoteCombatPreview=false,bool luohanStop=false,bool femaleEquipment=false,bool tumoDemo=false,bool bladeRootCombat=false,bool bladeRootObserver=false,bool rootEnemyCombat=false)=>(rootEnemyCombat&&op is(MobileBladeEnemyCombatContract.Impact or 171 or 172))||(bladeRootObserver&&op is(MobileBladeObserverContract.Start or MobileBladeObserverContract.Impact))||(bladeRootCombat&&op is(176 or MobileBladeGasSupplyContract.Reply))||(tumoDemo&&op is(188 or 193 or 194 or 195 or 197 or 2961))||(femaleEquipment&&op is(102 or 2943 or 2944))||(luohanStop&&op==197)||(remoteCombatPreview&&op is (193 or 194 or 195 or 176 or 197))||((fuhuTiming||luohanTiming||jiayeTiming||basicAttack)&&op is (193 or 194))||(ironSpear&&op is (102 or 2933 or 2934))||(medicineShortcut&&op==434)||(wander&&op is (215 or 217))||(medicine&&op is (89 or 102 or 103 or 109 or 2903 or 2904))||(revive&&op is (171 or 172))||(practice&&op is (188 or 195 or 176 or 2431 or 2434 or 2435))||(starter261&&op==StarterStoryOp.Reply)||(manualGrowth&&op is (84 or 85))||(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (41 or 49 or 56 or 75))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
-        if(packet.Opcode==159)return HandleMobilePlayerRevive(peer,packet);
+        if(packet.Opcode==159)return peer.BladeRootEnemyCombatAccepted?HandleMobileRootEnemyRevive(peer,packet):HandleMobilePlayerRevive(peer,packet);
         // NEW dead domain: keep handshake, read-only transport and leave alive;
         // all world mutations, including already-written movement, are refused.
-        if(MobilePlayerIsDead(peer)&&!MobileControlInbound(packet.Opcode)&&packet.Opcode is not (3 or 45 or 57))
+        if(MobilePlayerIsDead(peer)&&!MobileControlInbound(packet.Opcode)&&packet.Opcode is not (3 or 45 or 57 or MobileTumoDemoOp.StateRequest))
         {SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("mobile_player_dead"));return true;}
         if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
@@ -594,6 +595,7 @@ public sealed partial class BusinessServer
             if(MobileCombatDensityChaseEnabled&&!peer.CombatDensityChaseAccepted&&_store.State.MobileMetricRecords.TryGetValue(id,out var densityChaseSaved)&&MobileMetricStorePolicy.MapOf(densityChaseSaved).MobileMapId==8)return false;
             if(MobileCombatChaseEnabled&&!peer.CombatChaseAccepted&&_store.State.MobileMetricRecords.TryGetValue(id,out var chaseSaved)&&MobileMetricStorePolicy.MapOf(chaseSaved).MobileMapId==8)return false;
             if(MobileCombatWanderEnabled&&(!peer.CombatWanderAccepted||MobileCombatDensityWanderEnabled&&!peer.CombatDensityWanderAccepted||MobileCombatFieldWanderEnabled&&!peer.CombatFieldWanderAccepted)&&_store.State.MobileMetricRecords.TryGetValue(id,out var wanderSaved)&&MobileMetricStorePolicy.MapOf(wanderSaved).MobileMapId==8)return false;
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var rootLifeRecord)&&MobileRootEnemyCombatPolicy.IsDead(rootLifeRecord)&&!peer.BladeRootEnemyCombatAccepted)return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var lifeRecord)&&lifeRecord.PlayerDeath is not null&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var growthRecord)&&growthRecord.GrowthPolicy is not null&&(!MobileManualLevelUpEnabled||!peer.ManualLevelUpAccepted))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var skillRecord)&&skillRecord.PracticeSkill?.SecondLearning is not null&&(!MobileCombatSecondEnabled||!peer.CombatSecondAccepted))return false;
@@ -650,9 +652,11 @@ public sealed partial class BusinessServer
                 var record=_store.EnrollMobileMetric(id,MobileRepeatedEnabled);var point=MobileMetricStorePolicy.Point(record);var facing=MobileMetricStorePolicy.Facing(record);
                 var position=MobileMetricStorePolicy.Mirror(point,map);
                 scope.Position=MetricWire(point);scope.Direction=MetricWire(facing);
-                runtime=preparedRuntime??registry.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
-                    peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16),
-                    point,facing,scope.SpeedEpoch,record.Resources.ToRuntime(),practiceDead:MobilePlayerDeathPolicy.IsDead(record));
+                var input=new NewMobileAdmissionInput(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
+                    peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16);
+                runtime=preparedRuntime??(MobileRootEnemyCombatPolicy.IsDead(record)
+                    ?registry.PrepareRootEnemyDeadMetric(input,point,facing,scope.SpeedEpoch,record.Resources.ToRuntime())
+                    :registry.PrepareMetric(input,point,facing,scope.SpeedEpoch,record.Resources.ToRuntime(),practiceDead:MobilePlayerDeathPolicy.IsDead(record)));
             }
             else
             {
@@ -701,6 +705,7 @@ public sealed partial class BusinessServer
     }
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
+        RetireMobileRootEnemyCombat(peer);
         RetireMobileNpcDialogue(peer);
         RetireMobilePortalIntent(peer);
         RetireMobileTumoDemo(peer);

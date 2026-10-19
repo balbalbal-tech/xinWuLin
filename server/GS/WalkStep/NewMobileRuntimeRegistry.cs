@@ -73,14 +73,15 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
         return PrepareCore(input,null,null,null,0);
     }
-    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false,bool sourceKind5=false,bool sourceNativePair=false)
+    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch,bool practiceDead=false,bool sourceKind5=false,bool sourceNativePair=false,bool rootEnemyDead=false)
     {
         ArgumentNullException.ThrowIfNull(input);
         if(sourceNativePair&&!sourceKind5)throw new InvalidOperationException("native_pair_requires_source_kind5");
-        if(sourceKind5 && (!IsMetric || practiceDead))throw new InvalidOperationException("source_kind5_requires_unpublished_owned_player");
+        if(rootEnemyDead&&practiceDead)throw new InvalidOperationException("metric_dead_policy_conflict");
+        if(sourceKind5 && (!IsMetric || practiceDead || rootEnemyDead))throw new InvalidOperationException("source_kind5_requires_unpublished_owned_player");
         ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
-        if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || (practiceDead ? input.Hp!=0 || input.MaxHp!=100 || Mode!=NewMobileAdmissionMode.MetricRepeatedV1 : input.Hp<1) || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
+        if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || (practiceDead||rootEnemyDead ? input.Hp!=0 || input.MaxHp!=(rootEnemyDead?105:100) || Mode!=NewMobileAdmissionMode.MetricRepeatedV1 : input.Hp<1) || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
             input.Direction is <0 or >=64 || input.XQ16<0 || input.YQ16<0 || (Mode==NewMobileAdmissionMode.IdleV1 && (input.XQ16%64!=0 || input.YQ16%64!=0)) ||
             input.XQ16/64>int.MaxValue || input.YQ16/64>int.MaxValue)
             throw new ArgumentException("NEW mobile identity/resources/position outside exact idle profile.",nameof(input));
@@ -128,7 +129,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 int npcPoolIndex=npcReservation?.Index??slot;
                 root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(npcPoolIndex);
                 if(IsMetric)playerPoolState!.AvatarNpcs.Bind(npcReservation!,this,root,handle.Identity);
-                root.NewInitializeUnpublishedMobile(new(player.Index,practiceDead?1:input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
+                root.NewInitializeUnpublishedMobile(new(player.Index,practiceDead||rootEnemyDead?1:input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
                     resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 if(sourceKind5)
@@ -160,6 +161,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 if(IsMetric&&!sourceNativePair)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 if(IsMetric&&sourceWorldOwner is {} sourceWorld)authority.BindMetricSourceWorldSlot(sourceWorld);
                 if(practiceDead)authority.InitializeUnpublishedPracticeDead();
+                if(rootEnemyDead)authority.InitializeUnpublishedRootEnemyDead();
                 if(IsMetric&&!sourceKind5){player.BindPairedNpcIdentity(root);player.NewBindNpc(npcPoolIndex,topology);}
                 var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology,sourceKind5:sourceKind5);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;

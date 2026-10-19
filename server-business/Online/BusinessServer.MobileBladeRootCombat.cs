@@ -86,5 +86,6 @@ public sealed partial class BusinessServer
         var hurt=new MobileUnitHurt(snap.Guid,scope.Hero,witness.AttackResult,witness.Damage,witness.HpAfter,cast.Stage.SpellId);
         SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(hurt));
         PublishMobileBladeObserverImpact(peer,cast,witness,hurt);
+        QueueMobileRootEnemyCombat(peer,scope,cast,committed,ordinal,witness);
     }
 }

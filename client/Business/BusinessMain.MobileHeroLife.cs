@@ -7,7 +7,7 @@ public partial class BusinessMain
     private MobileBootstrapClient? _mobileHeroLifeGateOwner;
     private object? _mobileHeroLifeGateCreation, _mobileHeroLifeGateDeath;
     private bool _mobileHeroLifeWasBlocked;
-    private bool MobileHeroActionsBlocked => _mobile is { EnableCombatRevive: true } owner && !owner.CanMutateLivingHero;
+    private bool MobileHeroActionsBlocked => _mobile is { HeroLifeEnabled: true } owner && !owner.CanMutateLivingHero;
 
     private void ResetMobileHeroLife()
     {
@@ -17,7 +17,7 @@ public partial class BusinessMain
 
     private void ProcessMobileHeroLifeGate(MobileBootstrapClient owner)
     {
-        if (!owner.EnableCombatRevive || !ReferenceEquals(owner, _mobile))
+        if (!owner.HeroLifeEnabled || !ReferenceEquals(owner, _mobile))
         { ResetMobileHeroLife(); return; }
         var life = owner.HeroLife;
         if (!ReferenceEquals(owner, _mobileHeroLifeGateOwner) || !ReferenceEquals(life.HeroCreation, _mobileHeroLifeGateCreation))
@@ -33,11 +33,21 @@ public partial class BusinessMain
         {
             _mobileHeroLifeWasBlocked = true; _mobileHeroLifeGateDeath = life.DeathIdentity;
             ResetMobileCombat(); ClearMobileRemotePlayerSelection();
+            RetireMobileBladeUiIntentForDeath();
             _mobileNpcChosen = null; _mobileNpcChosenDeath = null; _adventure.ClearMobileNpcVisualSelection();
             CloseMobileStarter261(); ResetMobileNpcDialogueView();
             _ui.ResetMobileEquipment(); _ui.CloseMobileLifeSkillJournal();
         }
         DiscardMobileDeadCombatReceipts(owner);
+    }
+
+    private void RetireMobileBladeUiIntentForDeath()
+    {
+        // Keep cached owner/scope so this frame cannot request state again.
+        // Observer tails have independent identities; Networking retires only
+        // the accepted local root and preserves confirmed Gas/CD/catalog.
+        CancelMobileTumoGesture(); _mobileTumoSelected = null; _mobileBladeSelectedDisplayId = 0;
+        _ui.ResetMobileTumoDemo(); _adventure.ClearMobileTumoDemoTarget();
     }
 
     private void DiscardMobileDeadCombatReceipts(MobileBootstrapClient owner, bool presentCompletion = false)
@@ -63,7 +73,7 @@ public partial class BusinessMain
 
     private void ShowMobileHeroLife(MobileBootstrapClient owner)
     {
-        if (!owner.EnableCombatRevive || !ReferenceEquals(owner, _mobile) || _leaving || _logoutPending || _mobileExiting ||
+        if (!owner.HeroLifeEnabled || !ReferenceEquals(owner, _mobile) || _leaving || _logoutPending || _mobileExiting ||
             owner.Phase != MobileBootstrapPhase.InMap || _ui.Page != "adventure")
         { _ui.CloseMobileHeroLife(); return; }
         var life = owner.HeroLife;
@@ -80,7 +90,7 @@ public partial class BusinessMain
             bool queued = owner.TryRequestDefaultRevive();
             _ui.SetMobileBootstrapNotice(queued ? "原地复活请求已提交，等待服务器复活及生命消息。" : "复活请求未发出，请核对当前角色与服务器状态。");
             return queued;
-        });
+        }, owner.BladeEnemyReviveHp);
     }
 
     private bool MobileHeroLifeInput(InputEvent input)

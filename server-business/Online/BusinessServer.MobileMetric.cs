@@ -117,7 +117,7 @@ public sealed partial class BusinessServer
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
             if(result.Heartbeat.Disposition==FiniteHeartbeatDisposition.NewPracticeDeadHold)
             {
-                if(!MobilePlayerIsDead(peer)||!peer.CombatReviveAccepted||result.Snapshot.Resources.Hp!=0)
+                if(!MobilePlayerIsDead(peer)||!(peer.CombatReviveAccepted||peer.BladeRootEnemyCombatAccepted)||result.Snapshot.Resources.Hp!=0)
                     throw new InvalidOperationException("mobile_player_dead_hold_mismatch");
                 // NEW typed dead hold preserves the last durable position/resources.
                 return;

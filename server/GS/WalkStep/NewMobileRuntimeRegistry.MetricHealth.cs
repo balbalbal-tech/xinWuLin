@@ -26,6 +26,16 @@ public sealed partial class NewMobileRuntimeRegistry
             return new(this,handle,e,connection,e.Authority.PrepareMetricHealth(expectedRootRevision,expectedHp,expectedMaxHp,hpAfter));
         }
     }
+    public MetricHealthPreparation PrepareRootEnemyHealth(NewMobileRuntimeHandle handle,long expectedRootRevision,
+        int expectedHp,int expectedMaxHp,int hpAfter)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("root_enemy_health_connection_missing");
+            return new(this,handle,e,connection,e.Authority.PrepareRootEnemyHealth(expectedRootRevision,expectedHp,expectedMaxHp,hpAfter));
+        }
+    }
     private Entry RequireMetricHealthPreparation(MetricHealthPreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);

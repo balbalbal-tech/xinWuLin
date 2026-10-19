@@ -24,6 +24,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_ENEMY_LIFE_PROBE")=="1"){await EnemyLifeProbe();return;}
             var actor=new ActorView();AddChild(actor);actor.Initialize(42,"",TrainingAssets.Model,Colors.White,true);actor.SetProcess(false);
             actor.ConfigureDirectSourceLocomotion();actor.UpdateState(Vector3.Zero,false,false,true);actor._Process(.01);
             int bodyCount=actor.SourceMeshCount;actor.SetCombatTestEquipmentAppearance(CombatTestEquipmentAppearance.FlyingFishHand);actor._Process(.01);
@@ -210,4 +211,41 @@ public partial class BladeLuohanPresentationProbe : Node3D
         }
         catch(Exception error){GD.PushError("FAIL BLADE_LUOHAN "+error);GetTree().Quit(1);}
     }
+    private async Task EnemyLifeProbe()
+    {
+        ActorView Make(uint id,string model){var a=new ActorView();AddChild(a);a.Initialize(id,"",model,Colors.White,true);a.SetProcess(false);a.ConfigureDirectSourceLocomotion();a.UpdateState(Vector3.Zero,false,false,true);a._Process(.01);return a;}
+        void Finish(ActorView a,string clip){a._Process(a.TrainingClipLength(clip)+.01);a._Process(0);}
+        var npc=Make(28732,HumanoidImpactTargets.Model);var hero=Make(42,TrainingAssets.Model);var remote=Make(43,TrainingAssets.Model);
+        Check(npc.SourceMeshCount>0&&hero.SourceMeshCount==4&&remote.SourceMeshCount==4,"enemy_life_uses_original1183_and_two_current1011_actors");
+        Check(npc.TrainingClipLength("attack")>0&&hero.TrainingClipLength("hurt")>0&&hero.TrainingClipLength("death")>0,"enemy_life_attack_hurt_death_tracks_have_real_imported_lengths");
+        Check(AdventureView.PresentBladeEnemyReceipt(npc,hero,8,92,()=>true)&&npc.CurrentClip=="attack"&&hero.CurrentClip=="hurt"&&remote.CurrentClip=="idle","confirmed_owner176_plays_only_npc_attack_and_living_owner_hurt");
+        Finish(npc,"attack");Finish(hero,"hurt");
+        Check(npc.CurrentClip=="idle"&&hero.CurrentClip=="idle","source_completion_tracks_return_to_actual_idle");
+        Check(AdventureView.PresentBladeEnemyReceipt(npc,remote,8,92,()=>true)&&remote.CurrentClip=="hurt"&&hero.CurrentClip=="idle","public176_targets_other_player_without_hurting_local_actor");
+        Finish(remote,"hurt");Finish(npc,"attack");
+        Check(AdventureView.PresentBladeEnemyReceipt(npc,hero,0,92,()=>true)&&hero.CurrentClip=="idle","zero_or_dodge_has_no_player_hurt");
+        Finish(npc,"attack");
+        Check(!AdventureView.PresentBladeEnemyReceipt(npc,hero,8,92,()=>false)&&npc.CurrentClip=="idle"&&hero.CurrentClip=="idle","retired_creation_closure_does_not_replay_attack_or_hurt");
+        var def=new MobileBladeActionDefinition{DefinitionId=MobileBladeRootCombatContract.LuohanDefinitionId,ConfigurationDigest=new string('c',64),SourceSkillId=35,DisplaySkillId=11069,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};
+        def=def with{Cooldown=MobileBladeCooldownContract.ForDefinitionId(def.DefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(def.DefinitionId)};
+        var source=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(source);var identity=new TumoDemoVisualIdentity(new object(),new object(),new object(),1,1001,def,true);
+        Check(source.BindObservedRoot(1,identity,hero)&&source.Observe(1,identity,1,193)&&hero.CurrentClip==LuohanSourceData.ClipName,"current_skill193_still_owns_original_action");
+        AdventureView.PresentBladeEnemyReceipt(npc,hero,8,84,()=>true);
+        Check(hero.CurrentClip==LuohanSourceData.ClipName&&source.Active,"nonlethal_enemy_feedback_preserves_inflight_source_skill_pose");
+        Check(source.Observe(1,identity,2,197,isCanceled:true)&&!source.Active,"matching_death_cancel197_retires_owner_source_action");
+        hero.ApplyMobileHeroLifePose(true);var death=hero.CurrentClip;
+        Check(hero.Dead&&death=="death","actual171_life_facade_uses_original_death_track");
+        Check(AdventureView.PresentBladeEnemyReceipt(npc,hero,84,0,()=>true)&&hero.Dead&&hero.CurrentClip==death,"confirmed_fatal_same_creation_does_not_cover_death");
+        hero.ApplyMobileHeroLifePose(false);
+        Check(!hero.Dead&&hero.CurrentClip=="idle","completed159_85_172_facade_returns_original_idle");
+        remote.UpdateState(Vector3.Zero,false,true,true);string remoteDeath=remote.CurrentClip;
+        Check(AdventureView.PresentBladeEnemyReceipt(npc,remote,84,0,()=>true)&&remote.Dead&&remote.CurrentClip==remoteDeath,"remote171_fatal_feedback_preserves_original_death");
+        RemoveChild(remote);Check(!AdventureView.PresentBladeEnemyReceipt(npc,remote,8,92,()=>true),"removed_old_remote_actor_cannot_receive_tail");remote.QueueFree();
+        var replacement=Make(43,TrainingAssets.Model);
+        Check(replacement.CurrentClip=="idle"&&!AdventureView.PresentBladeEnemyReceipt(npc,replacement,8,92,()=>false),"same_uid_new_actor_never_inherits_old_receipt");
+        source.Retire();source.QueueFree();npc.QueueFree();hero.QueueFree();replacement.QueueFree();
+        await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
+        GD.Print($"FINALPASS BLADE_LUOHAN {_checks} enemy-life-only");GetTree().Quit(0);
+    }
+
 }

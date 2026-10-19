@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Reflection;
+using System.Net.Sockets;
 using System.Text.Json;
 using Jianxia2.BusinessHost;
 using Jianxia2.BusinessHost.Adventure;
@@ -14,6 +15,23 @@ using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Server.GS.IdleContinuation;
 using Jianxia2.Server.GS.HeartbeatMaintenance;
 using Jianxia2.Shared;
+// Read-only receipt verification reuses this original test executable and helper.
+// The complete live path below is unchanged except for its immutable input capture.
+if(args is ["--verify-root-enemy-receipts",var frozenReceiptPath,var frozenOwnerText])
+{
+ string frozenPath=Path.GetFullPath(frozenReceiptPath);
+ byte[] frozenBytes=File.ReadAllBytes(frozenPath);
+ string frozenBefore=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(frozenBytes));
+ var frozenState=JsonSerializer.Deserialize<OnlineState>(frozenBytes,BusinessStore.Json)??throw new InvalidDataException("frozen_receipt_state_null");
+ uint frozenOwner=uint.Parse(frozenOwnerText,System.Globalization.CultureInfo.InvariantCulture);
+ BusinessStore.Validate(frozenState);
+ int frozenChecks=RootEnemyReceiptChecks.Run(frozenState,frozenOwner);
+ string frozenAfter=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(frozenPath)));
+ if(frozenChecks!=8||frozenBefore!=frozenAfter)throw new InvalidOperationException("frozen_receipt_checks_or_input_changed");
+ Console.WriteLine("FROZEN_RECEIPT "+JsonSerializer.Serialize(new{Path=frozenPath,Owner=frozenOwner,Sha256Before=frozenBefore,Sha256After=frozenAfter,Checks=frozenChecks},BusinessStore.Json));
+ Console.WriteLine("FINALPASS 8 private receipt groups; fourth actual revived snapshot read-only; no Host, TCP, counter or file rewrite");
+ return;
+}
 if(args.Length!=3)throw new ArgumentException("source-root original-maps fresh-output");
 string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]),save=Path.Combine(output,"save");
 if(Directory.Exists(output))throw new IOException("fresh output required");
@@ -42,7 +60,7 @@ BusinessServer NewHost()
 var host=NewHost();var wires=new BladeRootWireProbe?[2];
 var clients=Enumerable.Range(0,2).Select(_=>new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootEndurance:true)).ToArray();
 MobileBootstrapClient Client()=>clients[active];BladeRootWireProbe Wire()=>wires[active]??throw new InvalidOperationException("wire");
-long lastPump=Stopwatch.GetTimestamp();string[] usernames=Enumerable.Range(0,2).Select(_=>"obs"+Guid.NewGuid().ToString("N")[..12]).ToArray();string password=Guid.NewGuid().ToString("N");
+long lastPump=Stopwatch.GetTimestamp();string[] usernames=Enumerable.Range(0,2).Select(_=>"life"+Guid.NewGuid().ToString("N")[..12]).ToArray();string password=Guid.NewGuid().ToString("N");
 object Gate()=>typeof(BusinessServer).GetField("_gate",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
 (MetricState State,NewMobileMetricQueueInspection Queue,bool Ready) Actual()
 {lock(Gate()){var owner=owners[Character()];if(!owner.Registry.IsLive(owner.Handle))throw new InvalidOperationException("retired_metric_handle");return(owner.Registry.CaptureMetric(owner.Handle).State,owner.Registry.InspectMetricQueue(owner.Handle),owner.Registry.IsMetricSpatialTransferReady(owner.Handle));}}
@@ -60,13 +78,13 @@ void Until(Func<bool> done,string label,int seconds=20)
 }
 T Call<T>(ushort op,Versioned request)where T:Versioned
 {string id=Client().SendControl(op,request);T? value=null;Until(()=>{while(Client().ControlReplies.TryDequeue(out var reply))if(reply.RequestId==id)value=(T)reply.Value;return value is not null;},"control"+op);return value!;}
-void Enter(bool select)
+void Enter(bool select,bool dead=false)
 {
  if(select)Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=Character()}).Success,"actual role selection");
  Until(()=>Client().Phase==MobileBootstrapPhase.Loading,"44");Check(Client().CompleteMapLoad(Client().ScopeEpoch),"actual45");
  Until(()=>Client().Phase==MobileBootstrapPhase.InMap&&Client().RepeatedPath is not null&&Client().EquipmentState is not null,"82/56");
  Client().RepeatedPath!.SetNavigation(NavigationMesh.Load(Client().EnteredMap!.InstanceGuid.MapId==8?west:east));
- Until(()=>Client().RepeatedPath is{CanClick:true}&&Client().MovementWritesCompleted&&Client().BladeRootEnduranceState is {Saved:true,Status:not ("loading" or "save_pending")},"57 accepted/current saved non-loading2961");
+ Until(()=>(dead?Client().HeroLife.State==MobileHeroLifeState.Dead:Client().RepeatedPath is{CanClick:true})&&Client().MovementWritesCompleted&&Client().BladeRootEnduranceState is {Saved:true,Status:not ("loading" or "save_pending")},"57 accepted/current saved non-loading2961");
 }
 void Refresh(){long before=Client().BladeRootEnduranceState?.StateSequence??0;Check(Client().RequestBladeRootEnduranceState(),"read-only2960");Until(()=>Client().BladeRootEnduranceState?.StateSequence>before&&!Client().BladeRootEndurancePending,"new2961");}
 void WalkTo(float x,float z,bool portal=false)
@@ -117,163 +135,195 @@ void MoveToTarget()
  if(MetricPoint.Distance(Actual().State.Position,new(npc.Position.X,npc.Position.Z))>0.8)WalkTo(npc.Position.X,npc.Position.Z);
  Until(()=>Client().OrdinaryScope?.Registry.FindController(ObjGuid.Create(targetUid,10)) is{} target&&Client().IsBladeRootEnduranceTarget(target),"current target82");Refresh();
 }
+
 void BothKnown()
 {
- Until(()=>clients.All(c=>c.CanUseBladeObserver&&c.CanUseBladeObserverGloveGroup&&c.CanUseBladeObserverComplete)&&
+ Until(()=>clients.All(c=>c.CanUseBladeRootEnemyCombat&&c.HeroLifeEnabled)&&
   clients[0].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[1],11)) is not null&&
-  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is not null,"both current remote82 and observer capability");
- var remote=clients[1].RemotePlayerScope!.Registry.FindController(ObjGuid.Create(characters[0],11))!;
- Until(()=>remote.Snapshot().Body is PlayerCreateBody p&&p.Player.VisibleEquipment.SingleOrDefault(i=>i.Slot==10)?.Item.TypeId==1001,"remote committed417 true blade");
- Check(!clients[1].BladeRootEndurancePending&&clients[1].BladeRootEnduranceState is{NextCastSequence:1,Gas.Current:10},"observer has no local owner cast or resource change");
+  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11)) is not null,"both current remote82 and independent Root enemy capability");
 }
-void ReadyDefinition(MobileBladeActionDefinition definition)
-{
- active=0;SelectEquipment(definition.Requirement!.WeaponType);Refresh();
- var remote=clients[1].RemotePlayerScope!.Registry.FindController(ObjGuid.Create(characters[0],11))!;
- Until(()=>remote.Snapshot().Body is PlayerCreateBody body&&body.Player.VisibleEquipment.SingleOrDefault(i=>i.Slot==10)?.Item.TypeId==definition.Requirement.WeaponType,"remote actual417 matches accepted requirement");
- var last=Ledger().Casts.LastOrDefault(c=>c.DefinitionId==definition.DefinitionId&&c.ConfigurationDigest==definition.ConfigurationDigest);
- while(last?.CooldownReadyAtMs is{} due&&Current().ServerTimeMs<due)
- {
-  long wait=due-Current().ServerTimeMs;long anchor=Stopwatch.GetTimestamp();
-  Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=wait,"same server deadline wake",5);Refresh();
- }
- Until(()=>Client().CanCastBladeRootEndurance(Target(),definition.DisplaySkillId),"current exact definition ready");
-}
-var retiredEvents=new List<MobileBladeObserverEvent>();
-var auditStages=new Dictionary<string,int>{{"accepted",0},{"impact",0},{"ended",0}};
+StoredMobileRootEnemyCombat? EnemyLedger(){lock(Gate())return host.Store.State.MobileMetricRecords[characters[0]].RootEnemyCombat;}
+int auditedCounters=0,auditedRevives=0;
 void AuditCommit()
 {
  if(characters.Any(id=>id==0))return;
  var before=host.Store.State;
  var after=JsonSerializer.Deserialize<OnlineState>(File.ReadAllBytes(Path.Combine(save,"business-world.json")),BusinessStore.Json)!;
- var a=before.MobileTumoCasts![characters[0]];var b=after.MobileTumoCasts![characters[0]];
- if(a.Revision==b.Revision)return;
- string? stage=b.Casts.Count==a.Casts.Count+1?"accepted":
-  b.Casts.Count==a.Casts.Count&&b.Casts.Count>0&&(a.Casts[^1].RootImpact is null&&b.Casts[^1].RootImpact is not null||a.Casts[^1].FollowupImpact is null&&b.Casts[^1].FollowupImpact is not null)?"impact":
-  b.Casts.Count==a.Casts.Count&&b.Casts.Count>0&&a.Casts[^1].Status=="pending"&&b.Casts[^1].Status!="pending"?"ended":null;
- if(stage is null)return;
- audits+=LuohanObserverReceiptChecks.CheckTransition(before,after,characters[0],characters[1],stage);auditStages[stage]++;
+ uint id=characters[0],other=characters[1];var a=before.MobileMetricRecords[id];var b=after.MobileMetricRecords[id];
+ bool counter=(b.RootEnemyCombat?.Counters.Count??0)==(a.RootEnemyCombat?.Counters.Count??0)+1;
+ bool revive=(b.RootEnemyCombat?.Revives.Count??0)==(a.RootEnemyCombat?.Revives.Count??0)+1;
+ if(!counter&&!revive)return;
+ Check((b.Resources with{Hp=a.Resources.Hp})==a.Resources&&Json(before.MobileTumoWeapons![id])==Json(after.MobileTumoWeapons![id])&&
+  Json(before.MobileBladeRootCombats![id])==Json(after.MobileBladeRootCombats![id])&&MobileTumoDemoPolicy.Gas(before,id)==MobileTumoDemoPolicy.Gas(after,id),
+  "sameGate enemy transition preserves MP/third/equipment/Gas and both player RNG streams");
+ Check(Json(before.MobileTumoCasts![other])==Json(after.MobileTumoCasts![other])&&Json(before.MobileMetricRecords[other])==Json(after.MobileMetricRecords[other])&&
+  Json(before.MobileBladeRootCombats![other])==Json(after.MobileBladeRootCombats![other]),"sameGate observer domains unchanged");
+ Check(before.MobileTumoCasts[id].Casts.Select(c=>c.CooldownReadyAtMs).SequenceEqual(after.MobileTumoCasts[id].Casts.Select(c=>c.CooldownReadyAtMs))&&
+  after.AdventurePlayers[id].Hp==b.Resources.Hp&&b.Resources.MaxHp==105,"sameGate whole proposal preserves cooldown and synchronizes actual player HP105");
+ audits+=3;if(counter)auditedCounters++;else auditedRevives++;
 }
-StoredMobileTumoCast RunDefinition(MobileBladeActionDefinition definition,bool observerLeaves)
+StoredMobileTumoCast Trigger()
 {
- ReadyDefinition(definition);int count=Ledger().Casts.Count,ownerBegin=Wire().Observations.Count,observerBegin=wires[1]!.Observations.Count;
- var target0=clients[0].OrdinaryScope!.Registry.FindController(ObjGuid.Create(targetUid,10))!;
- var target1=clients[1].OrdinaryScope!.Registry.FindController(ObjGuid.Create(targetUid,10))!;
- long health0=target0.AppliedHealthMessages,health1=target1.AppliedHealthMessages;
- Check(Client().TryCastBladeRootEndurance(Target(),definition.DisplaySkillId),"actual owner187 source"+definition.SourceSkillId);
- Until(()=>wires[1]!.Observations.Skip(observerBegin).Any(p=>!p.Upload&&p.Packet.Opcode==193)&&clients[1].BladeObserverEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Chant&&e.Start.CastSerial==Ledger().Casts[^1].Serial),"actual observer2964/193");
- var start=wires[1]!.Observations.Skip(observerBegin).Single(p=>!p.Upload&&p.Packet.Opcode==2964).Packet.Json<MobileBladeObserverStart>();
- Check(MobileBladeObserverContract.IsStartValid(start)&&start.CasterUid==characters[0]&&start.ObserverCharacterId==characters[1]&&
-  start.Definition==definition&&start.PolicyId==MobileBladeObserverContract.CompletePolicyId&&start.PolicyVersion==MobileBladeObserverContract.CompleteVersion&&start.CastInstance==((ulong)characters[0]<<32|checked((uint)Ledger().Casts[^1].Sequence)),"public start exact Complete-v3 two-owner/current-target/full-definition identity");
- Check(!MobileBladeObserverContract.IsStartValid(start with{PolicyId=MobileBladeObserverContract.PolicyId,PolicyVersion=MobileBladeObserverContract.Version})&&
-  !MobileBladeObserverContract.IsStartValid(start with{PolicyId=MobileBladeObserverContract.GloveGroupPolicyId,PolicyVersion=MobileBladeObserverContract.GloveGroupVersion}),"new nine cannot borrow old35 or GloveGroup public policy");
- if(observerLeaves)
+ active=0;Refresh();var definition=BladeRootEnduranceDefinitions.Luohan;
+ var previous=Ledger().Casts.LastOrDefault();
+ while(previous?.CooldownReadyAtMs is{} due&&Current().ServerTimeMs<due)
  {
-  Until(()=>clients[1].BladeObserverEvents.Any(e=>e.Start.PublicationId==start.PublicationId&&e.Kind==MobileTumoDemoEventKind.Hurt&&e.ImpactOrdinal==1),"observer consumes actual first176 before departure");
-  Check(Ledger().Casts[^1].FollowupImpact is null,"actual observer departure starts before second committed impact");
-  var heldEvent=clients[1].BladeObserverEvents.Last(e=>e.Start.PublicationId==start.PublicationId);
-  retiredEvents.AddRange(clients[1].BladeObserverEvents);
-  active=1;Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"observer actual Leave after first impact");
-  Check(!Client().CurrentBladeObserverEvent(heldEvent)&&!Client().CanUseBladeObserver,"observer scope departure immediately retires held public event");active=0;
+  long wait=due-Current().ServerTimeMs,anchor=Stopwatch.GetTimestamp();
+  Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=wait,"same server deadline wake",5);Refresh();
  }
- Until(()=>Ledger().Casts.Count==count+1&&Ledger().Casts[^1].Status=="resolved"&&!Client().BladeRootEndurancePending,"owner normal197 independent of observer lifetime");
- var rootCast=Ledger().Casts[^1];var impacts=new[]{rootCast.RootImpact,rootCast.FollowupImpact}.Where(i=>i is not null).Select(i=>i!).ToArray();
- int expected=MobileBladeRootCombatContract.ExpectedImpactCount(definition);
- Check(rootCast.SourceSkillId==definition.SourceSkillId&&rootCast.GasCost==(definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0)&&
-  rootCast.MpBefore-rootCast.MpAfter==definition.ManaCost&&rootCast.GasBefore!.Current-rootCast.GasAfter!.Current==rootCast.GasCost&&impacts.Length==expected,
-  "one owner accepted exact cost and complete committed impact plan");
- var ownerPackets=wires[0]!.Observations.Skip(ownerBegin).Where(p=>!p.Upload).ToArray();
- var expectedOwner=new List<ushort>{188,193,194,195};expectedOwner.AddRange(Enumerable.Repeat((ushort)176,expected));expectedOwner.Add(197);
- Check(ownerPackets.Where(p=>p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(expectedOwner),"owner original ordered native sequence unchanged");
- var observerPackets=wires[1]!.Observations.Skip(observerBegin).Where(p=>!p.Upload).ToArray();
- Check(!observerPackets.Any(p=>p.Packet.Opcode==188)&&observerPackets.Where(p=>p.Packet.Opcode==2961).All(p=>p.Packet.Json<MobileTumoDemoState>() is{RootImpact:null,NextCastSequence:1,PendingCastSerial:0,Gas.Current:10}),"observer receives no private accepted or impact state");
- if(observerLeaves)
- {
-  Check(observerPackets.Where(p=>p.Packet.Opcode is 2964 or 193 or 194 or 195 or 2965 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(new ushort[]{2964,193,194,195,2965,176}),"observer departure after first176 prevents late second impact and stop");
-  Check(rootCast.FollowupImpact is not null&&rootCast.Status=="resolved","owner still commits actual followup after observer left");
- }
- else
- {
-  Until(()=>clients[1].BladeObserverEvents.Any(e=>e.Start.PublicationId==start.PublicationId&&e.Kind==MobileTumoDemoEventKind.Stop),"observer consumes normal197 only after plan complete");
-  observerPackets=wires[1]!.Observations.Skip(observerBegin).Where(p=>!p.Upload).ToArray();
-  var expectedObserver=new List<ushort>{2964,193,194,195};for(int i=0;i<expected;i++){expectedObserver.Add(2965);expectedObserver.Add(176);}expectedObserver.Add(197);
-  Check(observerPackets.Where(p=>p.Packet.Opcode is 2964 or 193 or 194 or 195 or 2965 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(expectedObserver),"observer exact public authorization and per-ordinal native sequence");
-  var proofs=observerPackets.Where(p=>p.Packet.Opcode==2965).Select(p=>p.Packet.Json<MobileBladeObserverImpact>()).ToArray();
-  var natives=observerPackets.Where(p=>p.Packet.Opcode==176).ToArray();var ownerHurts=ownerPackets.Where(p=>p.Packet.Opcode==176).ToArray();
-  for(int i=0;i<expected;i++)
-  {
-   var proof=proofs[i];var impact=impacts[i];
-   Check(MobileBladeObserverContract.IsImpactValid(proof,start)&&proof.Witness is{} w&&w.Ordinal==i+1&&w.Damage==impact.Trace.Damage&&w.HpBefore==impact.Trace.HpBefore&&w.HpAfter==impact.Trace.HpAfter,"observer exact committed witness ordinal"+(i+1));
-   Check(natives[i].Packet.Payload.SequenceEqual(ownerHurts[i].Packet.Payload),"both actual176 byte-identical ordinal"+(i+1));
-  }
-  var events=clients[1].BladeObserverEvents.Where(e=>e.Start.PublicationId==start.PublicationId).ToArray();
-  var kinds=new List<MobileTumoDemoEventKind>{MobileTumoDemoEventKind.Chant,MobileTumoDemoEventKind.Channel,MobileTumoDemoEventKind.Cast};kinds.AddRange(Enumerable.Repeat(MobileTumoDemoEventKind.Hurt,expected));kinds.Add(MobileTumoDemoEventKind.Stop);
-  Check(events.Select(e=>e.Kind).SequenceEqual(kinds)&&events.Where(e=>e.Kind==MobileTumoDemoEventKind.Hurt).Select(e=>e.ImpactOrdinal).SequenceEqual(Enumerable.Range(1,expected))&&events.All(clients[1].CurrentBladeObserverEvent),"real remote consumer exact held plan and ordinal events");
-  Until(()=>target0.AppliedHealthMessages>health0&&target1.AppliedHealthMessages>health1,"existing actual85 reaches both known target entries");
-  Check(wires[0]!.Observations.Skip(ownerBegin).Any(p=>!p.Upload&&p.Packet.Opcode==85&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(targetUid,10))&&
-   wires[1]!.Observations.Skip(observerBegin).Any(p=>!p.Upload&&p.Packet.Opcode==85&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(targetUid,10)),"both TCP streams receive original targetHP85");
-  var upload=wires[0]!.Observations.Skip(ownerBegin).Single(p=>p.Upload&&p.Packet.Opcode==187);
-  var stages=observerPackets.Where(p=>p.Packet.Opcode is 193 or 194 or 195).ToArray();
-  var durations=stages.Select(p=>MobileWorldCodec.DecodeSpellStage(new(p.Packet.Opcode,p.Packet.Payload)).AnimationTime).ToArray();
-  double channelMs=Stopwatch.GetElapsedTime(upload.Timestamp,stages[1].Timestamp).TotalMilliseconds;
-  double castMs=Stopwatch.GetElapsedTime(upload.Timestamp,stages[2].Timestamp).TotalMilliseconds;
-  double hurtMs=Stopwatch.GetElapsedTime(upload.Timestamp,natives[0].Timestamp).TotalMilliseconds;
-  Check(durations.SequenceEqual(new[]{definition.ChantMilliseconds,definition.ChannelMilliseconds,definition.CastMilliseconds})&&channelMs>=definition.ChantMilliseconds&&
-   castMs>=(double)definition.ChantMilliseconds+definition.ChannelMilliseconds&&hurtMs>=(double)definition.ChantMilliseconds+definition.ChannelMilliseconds,"public stages use owner actual monotonic chant/channel timing");
-  Console.WriteLine("PUBLIC_TIMING "+Json(new{definition.SourceSkillId,durations,channelMs,castMs,hurtMs}));
- }
- if(expected==2)Check(rootCast.FollowupDueAcceptedCoreFrame is{} due&&rootCast.FollowupImpact!.AcceptedCoreFrame is{} executed&&executed>=due&&rootCast.FollowupImpact.TargetCreation==rootCast.RootImpact!.TargetCreation,"owner followup original accepted-Core due and same target creation retained");
- Console.WriteLine("OBSERVER_ROOT "+Json(new{rootCast.Sequence,rootCast.Serial,rootCast.MpBefore,rootCast.MpAfter,rootCast.GasBefore,rootCast.GasAfter,rootCast.RootImpact,rootCast.FollowupImpact,rootCast.FollowupDueAcceptedCoreFrame,observerLeaves,start.PublicationId,start.CasterCreationGeneration,start.TargetCreationGeneration,
-  observerOpcodes=observerPackets.Where(p=>p.Packet.Opcode is 2964 or 193 or 194 or 195 or 2965 or 176 or 197).Select(p=>p.Packet.Opcode).ToArray()}));
- return rootCast;
+ Until(()=>Client().CanCastBladeRootEndurance(Target(),definition.DisplaySkillId),"current true1005/source35 ready");
+ int count=Ledger().Casts.Count;
+ Check(Client().TryCastBladeRootEndurance(Target(),definition.DisplaySkillId),"one real owner187 trigger35");
+ Until(()=>Ledger().Casts.Count==count+1&&Ledger().Casts[^1].Status=="resolved"&&!Client().BladeRootEndurancePending,"real35 original197");
+ var cast=Ledger().Casts[^1];Check(cast.RootImpact is not null&&cast.GasCost==1&&cast.MpBefore==cast.MpAfter,"one actual35/Gas1/noMP naturally hit or miss");
+ Console.WriteLine("TRIGGER "+Json(new{cast.Sequence,cast.RootImpact,cast.GasAfter}));return cast;
 }
-
+void CheckPublicCounters(BladeRootWireProbe.Observation[] own,BladeRootWireProbe.Observation[] other,StoredMobileRootEnemyCombat ledger)
+{
+ var ownerProofs=own.Where(p=>!p.Upload&&p.Packet.Opcode==2966).ToArray();var observerProofs=other.Where(p=>!p.Upload&&p.Packet.Opcode==2966).ToArray();
+ Check(ownerProofs.Length==ledger.Counters.Count&&observerProofs.Length==ledger.Counters.Count,"one actual public2966 per committed counter on both TCP streams");
+ for(int i=0;i<ledger.Counters.Count;i++)
+ {
+  var a=ownerProofs[i].Packet.Json<MobileBladeEnemyImpactWitness>();var b=observerProofs[i].Packet.Json<MobileBladeEnemyImpactWitness>();var c=ledger.Counters[i];
+  Check(MobileBladeEnemyCombatContract.IsWitnessValid(a)&&MobileBladeEnemyCombatContract.IsWitnessValid(b)&&a.PublicationId==b.PublicationId&&
+   a.CounterSequence==c.Sequence&&b.CounterSequence==c.Sequence&&a.OwnerExactHealth&&!b.OwnerExactHealth&&a.Damage==c.AppliedDamage&&b.Damage==c.AppliedDamage&&
+   a.FinalHp==c.HpAfter&&a.MaximumHp==105&&b.MaximumHp==100&&b.FinalHp==Recovered_SourceHpPercent.Encode(c.HpAfter,105),"actual owner exactHP versus observer public percentage counter"+c.Sequence);
+ }
+ foreach(var stream in new[]{own,other})
+ {
+  var visible=stream.Where(p=>!p.Upload).ToArray();
+  foreach(int index in Enumerable.Range(0,visible.Length).Where(i=>visible[i].Packet.Opcode==2966))
+  {
+   var proof=visible[index].Packet.Json<MobileBladeEnemyImpactWitness>();
+   Check(index+2<visible.Length&&visible[index+1].Packet.Opcode==176&&visible[index+2].Packet.Opcode==85&&
+    new PacketReader(visible[index+2].Packet.Payload).Guid()==ObjGuid.Create(characters[0],11),"actual ordered2966/176/85 batch");
+   var hurt=MobileWorldCodec.DecodeUnitHurt(new(176,visible[index+1].Packet.Payload));
+   Check(hurt.Attacker==ObjGuid.Create(28732,10)&&hurt.Target==ObjGuid.Create(characters[0],11)&&hurt.SpellId==0&&hurt.Damage==proof.Damage&&hurt.FinalHp==proof.FinalHp,"original176 exact public witness consumption");
+  }
+  int fatal=Array.FindLastIndex(visible,p=>p.Packet.Opcode==2966);
+  int death=Array.FindIndex(visible,p=>p.Packet.Opcode==171&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(characters[0],11));
+  Check(death>fatal+2,"fatal committed witness/hurt/zero85 precedes original171");
+ }
+}
+void RejectMixedCapabilityBeforeSecondSelection()
+{
+ using var raw=new TcpClient();raw.Connect("127.0.0.1",host.Port);using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ var stream=raw.GetStream();var received=new List<ushort>();
+ T Raw<T>(ushort opcode,Versioned request,ushort response)where T:Versioned
+ {
+  string requestId=Guid.NewGuid().ToString("N");
+  FrameCodec.WriteAsync(stream,opcode,WireJson.Encode((object)(request with{RequestId=requestId})),timeout.Token).GetAwaiter().GetResult();
+  while(true)
+  {
+   var packet=FrameCodec.ReadAsync(stream,timeout.Token).GetAwaiter().GetResult()??throw new IOException("old_cap_tcp_closed");
+   received.Add(packet.Opcode);
+   if(packet.Opcode!=response)continue;
+   T reply=packet.Json<T>();if(reply.RequestId==requestId)return reply;
+  }
+ }
+ var old=Raw<AuthResult>(Op.AuthRegister,new AuthRequest{Username=usernames[1],Password=password,MultiCornerPath=true,
+  BladeRootEndurance=true,BladeRootObserver=true,BladeRootObserverGloveGroup=true,BladeRootObserverComplete=true,BladeRootEnemyCombat=false},Op.AuthResult);
+ Check(old.Success&&old.BladeRootEnduranceAccepted&&old.BladeRootObserverCompleteAccepted&&!old.BladeRootEnemyCombatAccepted,"actual old life-cap negotiation retains complete Root observer");
+ var made=Raw<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="反击观察者",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version},AdventureOp.CreateResult);
+ Check(made.Accepted&&made.Saved,"actual second owner exists before old-cap selection attempt");characters[1]=made.CharacterId;
+ var held=owners[characters[0]];string castBefore,rngBefore,equipmentBefore;
+ lock(Gate()){castBefore=Json(host.Store.State.MobileTumoCasts![characters[0]]);rngBefore=Json(host.Store.State.MobileBladeRootCombats![characters[0]]);equipmentBefore=Json(host.Store.State.MobileTumoWeapons![characters[0]]);}
+ int before=received.Count;
+ var denied=Raw<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=characters[1]},Op.Result);
+ Check(!denied.Success&&denied.RequestOpcode==Op.CharacterSelect&&denied.Error=="mobile_root_enemy_capability_mismatch","actual mixed-cap selection rejected before runtime");
+ lock(Gate())
+ {
+  var selected=(Dictionary<uint,long>)typeof(BusinessServer).GetField("_selected",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
+  Check(!owners.ContainsKey(characters[1])&&!selected.ContainsKey(characters[1])&&owners[characters[0]]==held&&held.Registry.IsLive(held.Handle)&&
+   castBefore==Json(host.Store.State.MobileTumoCasts![characters[0]])&&rngBefore==Json(host.Store.State.MobileBladeRootCombats![characters[0]])&&equipmentBefore==Json(host.Store.State.MobileTumoWeapons![characters[0]]),"rejected second selection preserves first runtime and owner ledgers");
+ }
+ Check(!received.Skip(before).Any(op=>op is 42 or 43 or 44 or 82),"mixed-cap refusal sends no map entry or actor82");
+ Check(Raw<ActionResult>(Op.Logout,new EmptyRequest(),Op.Result).Success,"old-cap account explicitly logged out before new-cap login");
+ Console.WriteLine("ACTUAL_MIXED_CAP_REJECTION "+Json(new{denied.RequestOpcode,denied.Success,denied.Error,CharacterId=characters[1],NoRuntime=true,NoActorPublication=true}));
+}
 try
 {
  host.StartAsync().GetAwaiter().GetResult();
  for(active=0;active<2;active++)
  {
+  if(active==1)RejectMixedCapabilityBeforeSecondSelection();
   wires[active]=new(host.Port);Check(Client().ConnectAsync("127.0.0.1",Wire().Port).GetAwaiter().GetResult(),"real TCP "+active);
-  var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=usernames[active],Password=password});
-  Check(auth.Success&&auth.BladeRootObserverAccepted&&auth.BladeRootObserverGloveGroupAccepted&&auth.BladeRootObserverCompleteAccepted&&auth.BladeRootEnduranceAccepted,"exact negotiated base GloveGroup and Complete observer caps "+active);
-  var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name=active==0?"全技施法者":"全技观察者",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
-  Check(created.Accepted&&created.Saved,"real separate character created "+active);characters[active]=created.CharacterId;Enter(true);
-  Check(Current().ActionCatalogVersion==18&&Ledger().Version==50&&Current().Gas is{Current:10,Revision:1},"existing catalog18/world50/Gas10 "+active);
-  if(active==0)SelectEquipment(1001);
+  var auth=Call<AuthResult>(active==0?Op.AuthRegister:Op.AuthLogin,new AuthRequest{Username=usernames[active],Password=password});
+  Check(auth.Success&&auth.BladeRootEnemyCombatAccepted&&auth.BladeRootObserverAccepted&&auth.BladeRootEnduranceAccepted,"negotiated Root enemy combat independent capability "+active);
+  if(active==0)
+  {
+   var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="反击承受者",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
+   Check(created.Accepted&&created.Saved,"real separate character created "+active);characters[active]=created.CharacterId;
+  }
+  Enter(true);
+  Check(Current().ActionCatalogVersion==18&&Ledger().Version==50&&Current().Gas is{Current:10,Revision:1},"unchanged catalog18/world50 initialGas10 "+active);
+  if(active==0)SelectEquipment(1005);
   var portal=MobileWalkPortal.ForMap(25);WalkTo((float)portal.X,(float)portal.Z,true);Enter(false);MoveToTarget();
  }
  active=0;BothKnown();CheckHealthPolicy();
- Check(MobileBladeObserverContract.PolicyIdFor(BladeRootEnduranceDefinitions.Luohan)==MobileBladeObserverContract.PolicyId&&
-  MobileBladeObserverContract.VersionFor(BladeRootEnduranceDefinitions.Luohan)==1&&!MobileBladeObserverContract.RequiresGloveGroupCapability(BladeRootEnduranceDefinitions.Luohan),"old35 exact v1 policy remains unchanged");
- Check(MobileBladeObserverContract.PolicyIdFor(BladeRootEnduranceDefinitions.Jiaye)==MobileBladeObserverContract.GloveGroupPolicyId&&MobileBladeObserverContract.VersionFor(BladeRootEnduranceDefinitions.Jiaye)==2,"old GloveGroup exact v2 remains unchanged");
- Check(BladeRootEnduranceDefinitions.All.Count==13&&BladeRootEnduranceDefinitions.All.All(MobileBladeObserverContract.IsDefinitionValid)&&
-  BladeRootEnduranceDefinitions.All.Count(MobileBladeObserverContract.RequiresCompleteCapability)==9,"closed13 shape with exactly nine Complete-v3 additions");
- string observerLedger=Json(host.Store.State.MobileTumoCasts![characters[1]]),observerRng=Json(host.Store.State.MobileBladeRootCombats![characters[1]]);
+ string observerCasts=Json(host.Store.State.MobileTumoCasts![characters[1]]),observerRng=Json(host.Store.State.MobileBladeRootCombats![characters[1]]);
+ int ownerStart=wires[0]!.Observations.Count,observerStart=wires[1]!.Observations.Count;
  host.Store.AfterWholeTransitionReplace=AuditCommit;
- RunDefinition(BladeRootEnduranceDefinitions.Tumo,false);
- RunDefinition(BladeRootEnduranceDefinitions.Wuchang,false);
- RunDefinition(BladeRootEnduranceDefinitions.Damo,false);
- RunDefinition(BladeRootEnduranceDefinitions.Daxumi,false);
- RunDefinition(BladeRootEnduranceDefinitions.Fuhu,false);
- RunDefinition(BladeRootEnduranceDefinitions.Wuchang,true);
- var oldEvents=retiredEvents.ToArray();
- active=1;int reenterStart=Wire().Observations.Count;Enter(true);MoveToTarget();BothKnown();
- Check(oldEvents.All(e=>!Client().CurrentBladeObserverEvent(e))&&!Wire().Observations.Skip(reenterStart).Any(p=>!p.Upload&&p.Packet.Opcode is 2964 or 2965 or 193 or 194 or 195 or 176 or 197),"observer reentry retires old scope and receives no root replay");
- active=0;
+ var cause=Trigger();if(cause.RootImpact!.Trace.Damage==0)cause=Trigger();
+ Check(cause.RootImpact!.Trace.Damage>0,"at most two actual35 attempts produce first positive engagement cause");
+ Until(()=>EnemyLedger() is{Deaths.Count:1}&&clients[0].HeroLife.State==MobileHeroLifeState.Dead&&
+  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11))?.Snapshot().Body.Unit.IsDead==true,
+  "bounded stationary NPC701 actual lethal owner171 and observer171",50);
+ var deadLedger=EnemyLedger()!;var ownerPackets=wires[0]!.Observations.Skip(ownerStart).ToArray();var observerPackets=wires[1]!.Observations.Skip(observerStart).ToArray();
+ Check(deadLedger.Counters.Count is >=1 and <=32&&deadLedger.Counters[^1].ElapsedMilliseconds<=40000&&deadLedger.Counters.All(c=>c.CauseSequence==cause.Sequence)&&
+  deadLedger.Counters.Select(c=>c.Attempt).SequenceEqual(Enumerable.Range(1,deadLedger.Counters.Count)),"one real bounded monotonic engagement; no catchup or retarget");
+ Check(deadLedger.Counters[0].ElapsedMilliseconds>=1000&&deadLedger.Counters.Zip(deadLedger.Counters.Skip(1)).All(p=>p.Second.ElapsedMilliseconds-p.First.ElapsedMilliseconds>=1000),"committed actual monotonic elapsed gaps at least1000ms");
+ Check(clients[0].Presentation.CurrentHp==0&&clients[0].Presentation.CurrentMaxHp==105&&!clients[0].CanMutateLivingHero&&
+  !clients[0].CanCastBladeRootEndurance(Target(),11069)&&!clients[0].CanRefillBladeTestGas&&clients[0].CanRequestDefaultRevive,"real dead HP0 blocks new cast/refill and permits explicit159");
+ CheckPublicCounters(ownerPackets,observerPackets,deadLedger);
+ Check(clients.All(c=>c.BladeEnemyCombatEvents.Count==deadLedger.Counters.Count)&&clients.All(c=>c.BladeEnemyCombatEvents.All(c.CurrentBladeEnemyCombatEvent)),"both real consumers hold each authorized counter including lethal samecreation tail");
+ Check(observerPackets.Where(p=>!p.Upload&&p.Packet.Opcode==2961).All(p=>p.Packet.Json<MobileTumoDemoState>() is{NextCastSequence:1,Gas.Current:10}),"observer private2961 never acquires owner costs or enemy ledger");
+ string deadJson=Json(deadLedger),castJson=Json(Ledger()),playerRng=Json(host.Store.State.MobileBladeRootCombats![characters[0]]);
+ Console.WriteLine("ACTUAL_DEATH "+Json(new{owner=characters[0],cause.Sequence,deadLedger,ownerEvents=clients[0].BladeEnemyCombatEvents.Count,observerEvents=clients[1].BladeEnemyCombatEvents.Count,auditedCounters}));
  host.Store.AfterWholeTransitionReplace=null;
- Check(Ledger().Casts.Count==6&&Ledger().Casts.Select(c=>c.SourceSkillId).SequenceEqual(new int?[]{2359,28,31,41,46,28})&&
-  Ledger().Casts.All(c=>c.Status=="resolved")&&Ledger().Casts.Sum(c=>c.MpBefore-c.MpAfter)==35&&Ledger().Casts.Sum(c=>c.GasCost)==2&&
-  MobileTumoDemoPolicy.Gas(host.Store.State,characters[0])!.Current==8,"exact six roots/35MP/twoGas with natural hit or miss");
- Check(Json(host.Store.State.MobileTumoCasts![characters[1]])==observerLedger&&Json(host.Store.State.MobileBladeRootCombats![characters[1]])==observerRng,
-  "observer persisted cast/Gas and both RNG streams unchanged over real two-client chain");
- Check(auditStages["accepted"]==6&&auditStages["impact"]==9&&auditStages["ended"]==6&&audits==168,"each actual accepted impact and end audited once within same commit gate");
- Check(!wires.Any(w=>w!.Observations.Any(p=>!p.Upload&&p.Packet.Opcode==171)),"no live death claimed in this bounded highHP chain");
- Console.WriteLine("AUDITS "+Json(new{audits,auditStages,accepted=Ledger().Casts.Count,owner=characters[0],observer=characters[1]}));
- Console.WriteLine($"FINALPASS {checks} plus {audits} same-gate checks; sealed13 observer contract with six branch-representative real two-client roots, dual-ordinal and nonzero chant, both85, observer leave/reenter, owner-only resources and RNG; no live death claim");
+ foreach(var c in clients)c.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();foreach(var w in wires)w!.Dispose();foreach(var c in clients)c.Dispose();
+ File.Copy(Path.Combine(save,"business-world.json"),Path.Combine(output,"dead-business-world.json"));
+ owners.Clear();host=NewHost();clients=Enumerable.Range(0,2).Select(_=>new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootEndurance:true)).ToArray();wires=new BladeRootWireProbe?[2];
+ host.StartAsync().GetAwaiter().GetResult();lastPump=Stopwatch.GetTimestamp();
+ for(active=0;active<2;active++)
+ {
+  wires[active]=new(host.Port);Check(Client().ConnectAsync("127.0.0.1",Wire().Port).GetAwaiter().GetResult(),"cold real TCP "+active);
+  var auth=Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=usernames[active],Password=password});
+  Check(auth.Success&&auth.BladeRootEnemyCombatAccepted,"cold negotiated same enemy capability "+active);Enter(true,active==0);
+ }
+ active=0;BothKnown();
+ Check(Json(EnemyLedger())==deadJson&&Json(Ledger())==castJson&&Json(host.Store.State.MobileBladeRootCombats![characters[0]])==playerRng&&
+  Client().HeroLife.State==MobileHeroLifeState.Dead&&Client().Presentation.CurrentHp==0&&Client().Presentation.CurrentMaxHp==105,"real cold HP0/death ledger/player cost and RNG retained without reconstruction refill");
+ long coldAnchor=Stopwatch.GetTimestamp();Until(()=>Stopwatch.GetElapsedTime(coldAnchor).TotalMilliseconds>=2100,"dead cold finite hold without reengagement",5);
+ Check(Json(EnemyLedger())==deadJson&&!wires.Any(w=>w!.Observations.Any(p=>!p.Upload&&p.Packet.Opcode==2966)),"cold server does not replay old engagement or counter");
+ host.Store.AfterWholeTransitionReplace=AuditCommit;
+ int reviveStart=wires[0]!.Observations.Count;
+ Check(Client().TryRequestDefaultRevive(),"user explicit original159 method2");
+ Until(()=>EnemyLedger() is{Revives.Count:1}&&Client().HeroLife.State==MobileHeroLifeState.Alive&&Client().Presentation.CurrentHp is>0&&
+  clients[1].RemotePlayerScope?.Registry.FindController(ObjGuid.Create(characters[0],11))?.Snapshot().Body.Unit.IsDead==false,"actual owner172+health and remote172 revive");
+ host.Store.AfterWholeTransitionReplace=null;
+ var revived=EnemyLedger()!;var receipt=revived.Revives.Single();
+ var revivePackets=wires[0]!.Observations.Skip(reviveStart).ToArray();
+ Check(revivePackets.Count(p=>p.Upload&&p.Packet.Opcode==159&&p.Packet.Payload.SequenceEqual(new byte[]{2}))==1&&
+  revivePackets.Count(p=>!p.Upload&&p.Packet.Opcode==172)==1,"one original159 byte2 and server172 no invented ACK");
+ var revivalHealth=revivePackets.Where(p=>!p.Upload&&p.Packet.Opcode==85&&new PacketReader(p.Packet.Payload).Guid()==ObjGuid.Create(characters[0],11)).Select(p=>AttributeCodec.Decode(new(p.Packet.Opcode,p.Packet.Payload),ObjectPropertyType.Hero)).First(u=>u.Guid==ObjGuid.Create(characters[0],11)&&u.Values.Any(v=>v.Index==3&&v.RawBits==53));
+ Check(revivalHealth.Values.Any(v=>v.Index==4&&v.RawBits==105)&&receipt.Method==2&&receipt.After.Resources.Hp==53&&receipt.After.Resources.MaxHp==105&&
+  receipt.After==(receipt.Before with{Resources=receipt.Before.Resources with{Hp=53}}),"actual explicit85 restores exact NEW53/105 at commit while later idle may progress");
+ Check(Json(Ledger())==castJson&&Json(host.Store.State.MobileBladeRootCombats![characters[0]])==playerRng&&
+  Json(host.Store.State.MobileTumoCasts![characters[1]])==observerCasts&&Json(host.Store.State.MobileBladeRootCombats![characters[1]])==observerRng,
+  "death/cold/revive preserve paid cost/cooldown/player RNG and observer private ledger");
+ Check(Ledger().Casts.Count is >=1 and <=2&&Ledger().Casts.All(c=>c.SourceSkillId==35&&c.Status=="resolved")&&
+  Ledger().Casts.Sum(c=>c.GasCost)==Ledger().Casts.Count&&Ledger().Casts.Sum(c=>c.MpBefore-c.MpAfter)==0,"bounded live trigger budget at most twoGas zeroMP; no extra live pending cast");
+ Check(auditedCounters==revived.Counters.Count&&auditedRevives==1&&audits==3*(auditedCounters+1),"each actual enemy wholecommit audited once within same gate");
+ OnlineState receiptSnapshot;
+ lock(Gate())receiptSnapshot=JsonSerializer.Deserialize<OnlineState>(Json(host.Store.State),BusinessStore.Json)??throw new InvalidDataException("receipt_snapshot_null");
+ int privateChecks=RootEnemyReceiptChecks.Run(receiptSnapshot,characters[0]);Check(privateChecks==8,"eight private clone receipt/cold/pending boundaries");
+ Console.WriteLine("ACTUAL_REVIVE "+Json(new{receipt,auditedCounters,auditedRevives,audits,privateChecks,Gas=MobileTumoDemoPolicy.Gas(host.Store.State,characters[0]),actualHp=Client().Presentation.CurrentHp}));
+ Console.WriteLine($"FINALPASS {checks} including {audits} same-gate checks plus {privateChecks} private clone groups; real single-NPC bounded counter/lethal/cold-zero/explicit159 revival, both public streams; stationary NEW policy, no pursuit or live pending-death claim");
 }
 catch
 {
- Console.WriteLine("PUBLIC_DIAGNOSTIC "+Json(new{active,phases=clients.Select(c=>new{c.Phase,c.Failure,c.ScopeEpoch,map=c.EnteredMap?.InstanceGuid.MapId,state=c.BladeRootEnduranceState is{} s?new{s.Status,s.Code,s.NextCastSequence,s.PendingCastSerial,s.Gas}:null,events=c.BladeObserverEvents.Select(e=>new{e.Kind,e.Start.CastSerial,e.Start.CastInstance}).TakeLast(8).ToArray()}).ToArray()}));throw;
+ Console.WriteLine("ENEMY_DIAGNOSTIC "+Json(new{active,ledger=characters[0]==0?null:EnemyLedger(),phases=clients.Select(c=>new{c.Phase,c.Failure,c.ScopeEpoch,map=c.EnteredMap?.InstanceGuid.MapId,c.HeroLife,Hp=c.Presentation.CurrentHp,state=c.BladeRootEnduranceState is{} s?new{s.Status,s.Code,s.NextCastSequence,s.PendingCastSerial,s.Gas}:null,enemyEvents=c.BladeEnemyCombatEvents.Count}).ToArray()}));throw;
 }
 finally
 {

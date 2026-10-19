@@ -23,16 +23,20 @@ public sealed partial class NewMobileRuntimeRegistry
     public MetricLifePreparation PrepareMetricRevive(NewMobileRuntimeHandle handle,long expectedRootRevision)
     { return PrepareMetricLifeCore(handle,expectedRootRevision,0,100,true); }
     private MetricLifePreparation PrepareMetricLifeCore(NewMobileRuntimeHandle handle,long expectedRootRevision,
-        int expectedHp,int expectedMaxHp,bool revive)
+        int expectedHp,int expectedMaxHp,bool revive,bool rootEnemy=false)
     {
         lock(gate)
         {
             var e=Resolve(handle);
             var connection=e.Player.ConnectionRegistration??throw new InvalidOperationException("metric_practice_life_connection_missing");
             if((e.Player.Flags8721C&2)!=0)throw new NotSupportedException("metric_practice_life_player_moving_flag");
-            return new(this,handle,e,connection,e.Authority.PrepareMetricLife(expectedRootRevision,expectedHp,expectedMaxHp,revive));
+            return new(this,handle,e,connection,rootEnemy?e.Authority.PrepareRootEnemyLife(expectedRootRevision,expectedHp,expectedMaxHp,revive):e.Authority.PrepareMetricLife(expectedRootRevision,expectedHp,expectedMaxHp,revive));
         }
     }
+    public MetricLifePreparation PrepareRootEnemyDeath(NewMobileRuntimeHandle handle,long expectedRootRevision,int hp,int maxHp)
+        =>PrepareMetricLifeCore(handle,expectedRootRevision,hp,maxHp,false,true);
+    public MetricLifePreparation PrepareRootEnemyRevive(NewMobileRuntimeHandle handle,long expectedRootRevision)
+        =>PrepareMetricLifeCore(handle,expectedRootRevision,0,105,true,true);
     private Entry RequireMetricLifePreparation(MetricLifePreparation p)
     {
         ArgumentNullException.ThrowIfNull(p);

@@ -300,6 +300,8 @@ internal static class MobileTumoDemoPolicy
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.DachengPassive!=dachengPassive||
             ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+        if(next.MobileMetricRecords[id].Resources.Hp<=0||MobileRootEnemyCombatPolicy.IsDead(next.MobileMetricRecords[id]))
+            throw new InvalidOperationException("root_enemy_player_dead");
         if(casts.GasSupplies?.Any(r=>r.OperationId==operation)==true)
             throw new InvalidOperationException("blade_gas_supply_operation_conflict");
         if(definition.SourceSkillId==41)

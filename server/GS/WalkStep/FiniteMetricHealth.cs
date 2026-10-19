@@ -31,11 +31,15 @@ public sealed partial class FiniteWalkAuthority
             throw new InvalidOperationException("metric_health_boundary");
     }
     internal MetricHealthPreparation PrepareMetricHealth(long expectedRevision,int hp,int maxHp,int hpAfter)
+        =>PrepareMetricHealthCore(expectedRevision,hp,maxHp,hpAfter,false);
+    internal MetricHealthPreparation PrepareRootEnemyHealth(long expectedRevision,int hp,int maxHp,int hpAfter)
+        =>PrepareMetricHealthCore(expectedRevision,hp,maxHp,hpAfter,true);
+    private MetricHealthPreparation PrepareMetricHealthCore(long expectedRevision,int hp,int maxHp,int hpAfter,bool rootEnemy)
     {
         lock(state.Gate)
         {
             RequireMetricHealthBoundary();
-            if(revision!=expectedRevision || maxHp!=100 || hp<1 || hp>maxHp || hpAfter<1 || hpAfter>hp ||
+            if(revision!=expectedRevision || maxHp!=(rootEnemy?105:100) || hp<1 || hp>maxHp || hpAfter<1 || hpAfter>hp ||
                 !state.Data.Attributes.TryGetValue(1,out int actualMax) || actualMax!=maxHp ||
                 !state.Data.Attributes.TryGetValue(2,out int actualHp) || actualHp!=hp)
                 throw new InvalidOperationException("metric_health_expected_owner");

@@ -70,7 +70,8 @@ internal static class MobileDachengPassivePolicy
     {
         if(!state.AdventurePlayers.TryGetValue(id,out var p))return false;
         if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return state.MobileDachengPassives is null&&p.Hp==100&&p.MaxHp==100;
-        try{return Snapshot(state,id) is{} grant&&p.MaxHp==grant.MaxHp&&p.Hp>=1&&p.Hp<=grant.MaxHp;}
+        try{return Snapshot(state,id) is{} grant&&p.MaxHp==grant.MaxHp&&(state.MobileMetricRecords.TryGetValue(id,out var metric)&&metric.RootEnemyCombat is not null?
+            MobileRootEnemyCombatPolicy.ValidHealth(metric,p.Hp,p.MaxHp):p.Hp>=1&&p.Hp<=grant.MaxHp);}
         catch(InvalidDataException){return false;}
     }
     internal static void ValidateAccepted(OnlineState state,uint id,MobileDachengPassiveGrant? accepted)
