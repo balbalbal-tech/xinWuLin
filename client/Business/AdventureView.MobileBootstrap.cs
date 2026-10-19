@@ -92,42 +92,61 @@ internal partial class AdventureView
         string project, CancellationTokenSource cancellation)
     {
         Node3D? candidate = null; bool entered = false;
+        var stage = MobileGeometryStage.Wait;
+        int entryThread = System.Environment.CurrentManagedThreadId;
         try
         {
             var stop = cancellation.Token;
             await _serial.WaitAsync(stop); entered = true;
+            stage = MobileGeometryStage.Verify;
             string path = await Task.Run(() => MobileBootstrapAssets.VerifyGeometry(project, stop, map.Definition), stop);
+            stage = MobileGeometryStage.BeforeBuild;
             if (BeforeBuild is { } before) await before(stop);
             stop.ThrowIfCancellationRequested(); if (!MobileCurrent(binding)) return;
+            stage = MobileGeometryStage.Build;
             candidate = new Node3D { Name = "MobileBootstrapCandidate", Visible = false };
             AddChild(candidate); CreatedScenes++;
             candidate.AddChild(new WorldEnvironment { Environment = new Godot.Environment {
                 BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("203c3c"),
                 AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 1 } });
-            var geometry = new MapLoader(); candidate.AddChild(geometry); geometry.LoadMap(path);
+            var geometry = new MapLoader(); candidate.AddChild(geometry);
+            stage = MobileGeometryStage.MapLoad; geometry.LoadMap(path);
+            stage = MobileGeometryStage.GeometryIdentity;
             if (geometry.MapId != map.ResourceMapId || geometry.BatchCount <= 0)
                 throw new InvalidDataException("mobile_geometry_identity");
+            stage = MobileGeometryStage.Camera;
             var camera = new Camera3D { Name = "MobileBootstrapCamera", Projection = Camera3D.ProjectionType.Orthogonal,
                 Size = 7, Near = .001f, Far = 20.001f, RotationDegrees = new(-90, 0, 0), Current = false };
             candidate.AddChild(camera);
             Vector3 focus = geometry.RenderActorPosition(MobilePosition(map.LoadPosition));
             camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
+            stage = MobileGeometryStage.BeforePublish;
             if (BeforePublish is { } pending) await pending(stop);
             stop.ThrowIfCancellationRequested(); if (!MobileCurrent(binding) || !IsInsideTree()) return;
+            stage = MobileGeometryStage.AwaitFrame;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!MobileCurrent(binding)) return;
+            stage = MobileGeometryStage.Publish;
             _held = candidate; candidate = null; _map = geometry; _camera = camera;
             _held.Name = "MobileBootstrapMap" + map.ResourceMapId; _held.Visible = true; camera.Current = true;
             _mobileGeometryReady = true; Phase = "ready";
             // The only geometry completion site. No Hero or NPC exists yet and
             // no legacy World, movement state or NPC receipt gates this event.
+            stage = MobileGeometryStage.GeometryEvent;
             MobileGeometryLoaded?.Invoke(binding);
             if (!MobileCurrent(binding)) return; // completion may synchronously retire this owner
+            stage = MobileGeometryStage.ChangedEvent;
             Changed?.Invoke(Phase, map.ResourceMapId == 10025 ? "泉州场景已载入，等待服务器进入确认" : $"场景{map.ResourceMapId}已载入，等待服务器进入确认");
+            stage = MobileGeometryStage.Reconcile;
             ReconcileMobileActors();
         }
         catch (OperationCanceledException) { }
-        catch (Exception error) { FailMobilePresentation(binding, "mobile_geometry_failed", error); }
+        catch (Exception error)
+        {
+            if (MobileCurrent(binding))
+                GD.Print(MobileGeometryDiagnostic(stage, error, binding.ViewEpoch, map.ResourceMapId, entryThread));
+            FailMobilePresentation(binding, "mobile_geometry_failed", error);
+        }
         finally
         {
             if (candidate is not null) { ReleaseScene(candidate); ReleasedScenes++; }
@@ -136,6 +155,38 @@ internal partial class AdventureView
             cancellation.Dispose(); _activeLoads--;
             if (_exiting && _activeLoads == 0) _serial.Dispose();
         }
+    }
+
+    // These diagnostics never include an exception's arbitrary message/body, full
+    // filesystem paths, protocol data or account fields. Unknown text is withheld.
+    internal enum MobileGeometryStage
+    { Wait, Verify, BeforeBuild, Build, MapLoad, GeometryIdentity, Camera, BeforePublish, AwaitFrame, Publish, GeometryEvent, ChangedEvent, Reconcile }
+    internal static string MobileGeometryDiagnostic(MobileGeometryStage stage, Exception error, long epoch, uint mapId, int entryThread)
+    {
+        string message = error.Message;
+        string reason = message switch
+        {
+            "Unsupported converted-map schema" => "unsupported_converted_map_schema",
+            "ordinary_geometry_not_ready" or "ordinary_scope_binding_invalid" or "ordinary_adapter_already_attached" or
+            "ordinary_scope_not_attached" or "mobile_presentation_not_enabled" or "mobile_geometry_identity" or
+            "mobile_map_identity" or "mobile_map_texture_path" or "mobile_map_resource_budget" or "mobile_map_resource_closure" or
+            "mobile_render_position_nonfinite" or "source_ground_owner_unavailable" => message,
+            _ when message.StartsWith("PNG decode failed: ", StringComparison.Ordinal) => "map_png_decode_failed",
+            _ when message.StartsWith("Map texture is missing from export: ", StringComparison.Ordinal) => "map_export_texture_missing",
+            _ when message.StartsWith("The requested operation requires an element of type ", StringComparison.Ordinal) => "json_element_kind_mismatch",
+            _ => "unclassified_message_withheld"
+        };
+        static string Token(string? value) => new((value ?? "unknown").Take(180)
+            .Select(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '.' or '+' or '<' or '>' or '`' ? c : '_').ToArray());
+        var frames = new System.Diagnostics.StackTrace(error, true).GetFrames() ?? [];
+        string locations = string.Join(";", frames.Take(8).Select(frame =>
+        {
+            var method = frame.GetMethod();
+            return Token(method?.DeclaringType?.FullName) + "." + Token(method?.Name) + ":" +
+                Token(Path.GetFileName(frame.GetFileName())) + ":" + frame.GetFileLineNumber();
+        }));
+        if (locations.Length == 0) locations = "unavailable";
+        return $"MOBILE_GEOMETRY_DIAGNOSTIC stage={stage} kind={Token(error.GetType().Name)} reason={reason} epoch={epoch} map={mapId} entry_thread={entryThread} current_thread={System.Environment.CurrentManagedThreadId} context={Token(SynchronizationContext.Current?.GetType().FullName)} locations={locations}";
     }
 
     private void ReconcileMobileActors()

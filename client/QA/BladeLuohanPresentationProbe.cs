@@ -26,10 +26,32 @@ public partial class BladeLuohanPresentationProbe : Node3D
     private void Check(bool ok,string label){if(!ok)throw new InvalidDataException(label);_checks++;GD.Print("PASS BLADE_LUOHAN "+label);}
     private static IEnumerable<Node> Nodes(Node n){yield return n;foreach(Node c in n.GetChildren())foreach(var x in Nodes(c))yield return x;}
     private static bool Live(Node n)=>GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
+    private void GeometryDiagnosticProbe()
+    {
+        string Diagnostic(AdventureView.MobileGeometryStage stage, Exception error) =>
+            AdventureView.MobileGeometryDiagnostic(stage, error, 2, 10025, System.Environment.CurrentManagedThreadId);
+        Check(Diagnostic(AdventureView.MobileGeometryStage.Verify, new InvalidDataException("mobile_map_identity")).Contains("stage=Verify kind=InvalidDataException reason=mobile_map_identity epoch=2 map=10025"), "geometry_verify_stage_keeps_safe_source_code");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.MapLoad, new InvalidOperationException("Unsupported converted-map schema")).Contains("reason=unsupported_converted_map_schema"), "geometry_map_schema_failure_is_distinct");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.MapLoad, new InvalidOperationException("PNG decode failed: C:/private/location.png")).Contains("reason=map_png_decode_failed"), "geometry_png_failure_has_fixed_reason");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.MapLoad, new InvalidOperationException("Map texture is missing from export: secret/path")).Contains("reason=map_export_texture_missing"), "geometry_export_texture_failure_has_fixed_reason");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.GeometryEvent, new InvalidOperationException("ordinary_scope_binding_invalid")).Contains("stage=GeometryEvent kind=InvalidOperationException reason=ordinary_scope_binding_invalid"), "geometry_callback_scope_failure_is_not_attributed_to_assets");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.ChangedEvent, new InvalidOperationException("ordinary_adapter_already_attached")).Contains("stage=ChangedEvent"), "geometry_changed_event_is_separate_stage");
+        string withheld = Diagnostic(AdventureView.MobileGeometryStage.Reconcile, new InvalidOperationException("password=secret\r\nrequest={payload} C:/private/location.png"));
+        Check(withheld.Contains("reason=unclassified_message_withheld") && !withheld.Contains("secret") && !withheld.Contains("payload") && !withheld.Contains("private") && !withheld.Contains('\r') && !withheld.Contains('\n'), "geometry_unknown_message_and_sensitive_payload_withheld");
+        Exception thrown;
+        try { throw new InvalidOperationException("ordinary_scope_binding_invalid"); } catch (Exception error) { thrown = error; }
+        string located = Diagnostic(AdventureView.MobileGeometryStage.GeometryEvent, thrown);
+        Check(located.Contains("GeometryDiagnosticProbe") && located.Contains("entry_thread=") && located.Contains("current_thread=") && !located.Contains("/workspace/") && !located.Contains("C:/"), "geometry_stack_has_method_without_full_filesystem_path_and_thread_context");
+        Check(Diagnostic(AdventureView.MobileGeometryStage.MapLoad, new InvalidOperationException("The requested operation requires an element of type 'Number', but the target element has type 'String'.")).Contains("reason=json_element_kind_mismatch"), "geometry_json_kind_mismatch_has_bounded_reason");
+        GD.Print(located);
+        GD.Print($"GEOMETRY_DIAGNOSTIC_PASS checks={_checks} scope=format_and_stage_contract_only real_map_load=false");
+        GetTree().Quit(0);
+    }
     public override async void _Ready()
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_GEOMETRY_DIAGNOSTIC_PROBE")=="1"){GeometryDiagnosticProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_STAFF_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(staff:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GLOVE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(glove:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_BLADE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(true);return;}
