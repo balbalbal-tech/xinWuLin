@@ -116,15 +116,29 @@ internal static class TumoSourceConfig
             source.Length, source.Hash, damo172BaseFive: skillId == 172);
     }
 
+    // Exact GS30/L1 passive configuration. Three STATE rows plus slot4
+    // termination only for this pinned file; this does not activate a passive.
+    internal static TumoSourceConfiguration ReadDacheng(int skillId, int level,
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript)
+    {
+        if (skillId != 30 || level != 1)
+            throw new NotSupportedException("dacheng_configuration_skill_or_level_domain");
+        return ReadPinnedConfiguration(skillId, level, originalFunctions, originalScript, 1127,
+            "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b", dacheng30StateThree: true);
+    }
+
     private static TumoSourceConfiguration ReadPinnedConfiguration(int skillId, int level,
-        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash, bool damo172BaseFive = false)
+        ReadOnlySpan<byte> originalFunctions, ReadOnlySpan<byte> originalScript, int length, string hash, bool damo172BaseFive = false, bool dacheng30StateThree = false)
     {
         if (damo172BaseFive && (skillId != 172 || level != 1 || length != 1418 ||
             hash != "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"))
             throw new NotSupportedException("damo_configuration_category_domain");
+        if (dacheng30StateThree && (damo172BaseFive || skillId != 30 || level != 1 || length != 1127 ||
+            hash != "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"))
+            throw new NotSupportedException("dacheng_configuration_category_domain");
         byte[] functions = RequireOriginal(originalFunctions, 7016, FunctionsHash);
         byte[] script = RequireOriginal(originalScript, length, hash);
-        using var reader = new PrivateReader(functions, script, damo172BaseFive);
+        using var reader = new PrivateReader(functions, script, damo172BaseFive, dacheng30StateThree);
         var records = new List<TumoSourceRecord>();
         for (int category = 0; category < Categories.Length; category++)
         {
@@ -166,13 +180,13 @@ internal static class TumoSourceConfig
     private sealed class PrivateReader : IDisposable
     {
         private readonly LuaVm vm;
-        private readonly bool damo172BaseFive;
+        private readonly bool damo172BaseFive, dacheng30StateThree;
         private int category, index, reads;
         private byte[]? reply;
         private bool running;
-        internal PrivateReader(byte[] functions, byte[] script, bool damo172BaseFive)
+        internal PrivateReader(byte[] functions, byte[] script, bool damo172BaseFive, bool dacheng30StateThree)
         {
-            this.damo172BaseFive = damo172BaseFive;
+            this.damo172BaseFive = damo172BaseFive; this.dacheng30StateThree = dacheng30StateThree;
             vm = new LuaVm(Transport, 2 * 1024 * 1024, 100000);
             try
             {
@@ -184,7 +198,7 @@ internal static class TumoSourceConfig
         internal int TerminatorIndex(int category)
         {
             if (category is < 0 or > 5) throw new InvalidOperationException("tumo_configuration_category_domain");
-            return damo172BaseFive && category == 0 ? 6 : 3;
+            return damo172BaseFive && category == 0 ? 6 : dacheng30StateThree && category == 4 ? 4 : 3;
         }
         internal byte[] Query(int category, int index)
         {
