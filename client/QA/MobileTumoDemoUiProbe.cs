@@ -162,7 +162,8 @@ public partial class MobileTumoDemoUiProbe : Node
                 // Original four source stages0/466/400/433 remain separate; server normal1301ms is NEW.
                 new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup },
                 new() { SourceSkillId=35,DisplaySkillId=11069,DefinitionId=MobileBladeRootCombatContract.LuohanDefinitionId,ConfigurationDigest=new('7',64),Level=1,ManaCost=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000 },
-                new() { SourceSkillId=36,DisplaySkillId=11070,DefinitionId=MobileBladeRootCombatContract.JiayeDefinitionId,ConfigurationDigest=new('8',64),Level=1,ManaCost=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000 }
+                new() { SourceSkillId=36,DisplaySkillId=11070,DefinitionId=MobileBladeRootCombatContract.JiayeDefinitionId,ConfigurationDigest=new('8',64),Level=1,ManaCost=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000 },
+                new() { SourceSkillId=38,DisplaySkillId=11072,DefinitionId=MobileBladeRootCombatContract.WeituoDefinitionId,ConfigurationDigest=new('9',64),Level=1,ManaCost=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000 }
             ];
             combatDefinitions=combatDefinitions.Select(d=>d with {Cooldown=MobileBladeCooldownContract.ForDefinitionId(d.DefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(d.DefinitionId)}).ToArray();
             var combat = WithReadyCooldown(known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144, Gas=new(MobileLuohanRootContract.GasPolicyId,1,10,10,1) });
@@ -170,7 +171,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check((combat with {SelectedDisplaySkillId=11027}).SupportText.Contains("命中特效尚未接入"), "wubu_missing_hit_is_visible");
             Check((combat with {SelectedDisplaySkillId=11036}).SupportText.Contains("施放及命中特效尚未接入"), "zhanmo_missing_go_hit_is_visible");
             Check((combat with {SourceKnown=false}).SupportText.Contains("先选择") && !(combat with {SourceKnown=false}).SupportText.Contains("已接"), "unknown_catalog_has_no_old_support_claim");
-            Check(combatDefinitions.All(d=>(combat with {SelectedDisplaySkillId=d.DisplaySkillId}).SupportText.Length<=60), "nine_skill_scope_is_one_short_sentence");
+            Check(combatDefinitions.All(d=>(combat with {SelectedDisplaySkillId=d.DisplaySkillId}).SupportText.Length<=60), "ten_skill_scope_is_one_short_sentence");
             Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
             Check(combat.Ready && combat.Details.Contains("单主根试验战斗") && combat.Details.Contains("可能未命中") && combat.Details.Contains("不执行子技能链") && !combat.Details.Contains("不造成伤害"), "root_mode_new_rules_not_demo_claim");
             Check(known.Details.Contains("不造成伤害") && !known.Details.Contains("100/144") && known.OpenLabel=="动作演示 K", "old_demo_text_and_no_health_math_unchanged");
@@ -278,7 +279,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog14_requires_new_fresh_save",null,null,true).Contains("目录14独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog15_requires_new_fresh_save",null,null,true).Contains("目录15独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo =WithReadyCooldown(combat with { SelectedDisplaySkillId=11036,CurrentMp=2 });
@@ -432,7 +433,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check((field with {SelectedDisplaySkillId=11038}).ManaCost==14 && (endurance with {SelectedDisplaySkillId=11038}).ManaCost==14, "field_endurance_read_seventh_cost_not_mobile_static_zero");
             Check(damo.Details.Contains("NEW单主根试验战斗") && damo.SupportText.Contains("施放特效未齐，原命中特效为空") && damo.FollowupText.Contains("眩晕和其他后续招式未接") && !known.Details.Contains("达摩"), "damo_confirmed_followup_keeps_remaining_scope_limits");
             Check(damo.DamoFollowupKnown && damo.FollowupText.Contains("达摩追加一次追击") && damo.FollowupText.Contains("首击致死则跳过") && damo.ManaCost==14, "confirmed_next172_is_one_continuation_and_no_extra_mana");
-            Check(combatDefinitions.Length==9 && combatDefinitions.Count(d=>d.Followup is not null)==2 && !combatDefinitions.Any(d=>d.SourceSkillId is 172 or 1910), "next172_is_not_a_selectable_skill");
+            Check(combatDefinitions.Length==10 && combatDefinitions.Count(d=>d.Followup is not null)==2 && !combatDefinitions.Any(d=>d.SourceSkillId is 172 or 1910), "next172_is_not_a_selectable_skill");
             Check(!(damo with {SourceKnown=false}).DamoFollowupKnown && (damo with {SourceKnown=false}).FollowupText.Length==0, "old_scope_cannot_keep_followup_claim");
             var missingFollowup=combatDefinitions.Select(d=>d.SourceSkillId==31?d with {Followup=null}:d).ToArray();
             var unconfirmedFollowup=damo with {Definitions=missingFollowup};
@@ -461,7 +462,7 @@ public partial class MobileTumoDemoUiProbe : Node
             owner=new object();current=known;ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "return_demo_after_seventh_reopens_original_catalog");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
-            Check(!Walk(panel).OfType<Button>().Any(b=>new[]{11036,11037,11040,11041,11038,11069,11070}.Any(id=>b.Name=="MobileBladeActionSelect"+id)) && new[]{1038,11027}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)) && current.Details.Contains("不造成伤害"), "old_demo_retires_five_new_root_rows");
+            Check(!Walk(panel).OfType<Button>().Any(b=>new[]{11036,11037,11040,11041,11038,11069,11070,11072}.Any(id=>b.Name=="MobileBladeActionSelect"+id)) && new[]{1038,11027}.All(id=>Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect"+id)) && current.Details.Contains("不造成伤害"), "old_demo_retires_five_new_root_rows");
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "seventh_root_never_enables_normal_six_skill_book");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "seventh_owner_reset_revokes_shortcut");
@@ -492,8 +493,8 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(passiveLabel.Text==coldPassive.DachengPassiveText && passiveLabel.IsVisibleInTree() &&
                 panel.SourceNodeCount==3903, "original_status_label_shows_confirmed_grant_and_actual_73_86");
             Check(!Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11045") &&
-                Walk(panel).OfType<Button>().Count(b=>b.Name.ToString().StartsWith("MobileBladeActionSelect"))==9 &&
-                _requests==beforeRequests+1, "passive_creates_no_tenth_action_or_automatic_cast");
+                Walk(panel).OfType<Button>().Count(b=>b.Name.ToString().StartsWith("MobileBladeActionSelect"))==10 &&
+                _requests==beforeRequests+1, "passive_creates_no_eleventh_action_or_automatic_cast");
             current=current with {CurrentHp=72,CurrentMp=85};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(passiveLabel.Text.Contains("生命72/105；内力85/110") && current.CurrentHp==72 && current.CurrentMp==85,
                 "open_K_tracks_actual_updates_without_refill");
@@ -506,8 +507,8 @@ public partial class MobileTumoDemoUiProbe : Node
                 !Walk(panel).OfType<Button>().Any(b=>b.Name=="MobileBladeActionSelect11045"), "demo22_original_status_and_two_action_boundary_remain");
             ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "passive_owner_reset_cannot_submit_old_action");
-            Check(combatDefinitions.Select(d=>d.Cooldown!.DurationMs).SequenceEqual(new[]{1500,5000,2000,4000,3000,8000,6500,2000,2500}) &&
-                definitions.All(d=>d.Cooldown is null), "nine_server_cooldowns_and_unchanged_demo_catalog");
+            Check(combatDefinitions.Select(d=>d.Cooldown!.DurationMs).SequenceEqual(new[]{1500,5000,2000,4000,3000,8000,6500,2000,2500,3000}) &&
+                definitions.All(d=>d.Cooldown is null), "ten_server_cooldowns_and_unchanged_demo_catalog");
             var cooling=combat with {Cooldown=new(true,true,750,1500),CanSubmit=false};
             Check(!cooling.Ready && cooling.CooldownText.Contains("0.8秒") && cooling.CooldownText.Contains("NEW 1.5秒"), "selected_cooldown_reads_snapshot_and_server_policy");
             Check(!(cooling with {Cooldown=default}).Ready && (cooling with {Cooldown=default}).CooldownText.Contains("待服务器同步"), "missing_cooldown_is_not_ready_or_zero");
@@ -550,7 +551,7 @@ public partial class MobileTumoDemoUiProbe : Node
             // independent Gas, and the same actual K/shortcut controls.
             var luohan=WithReadyCooldown(combat with {SelectedDisplaySkillId=11069,CurrentMp=0});
             Check(MobileTumoDemoView.NameOf(11069)=="罗汉拳" && MobileTumoDemoView.IconOf(11069)=="UI_Skill:luo_han_quan", "luohan_original_name_and_icon30089");
-            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && combatDefinitions.Length==9 && luohan.Selected is {SourceSkillId:35,ManaCost:0,Requirement.CostKind:"gas",Requirement.Amount:1,Requirement.WeaponType:1005}, "eighth_confirmed_requirement_is_real1005_gas1");
+            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && combatDefinitions.Length==10 && luohan.Selected is {SourceSkillId:35,ManaCost:0,Requirement.CostKind:"gas",Requirement.Amount:1,Requirement.WeaponType:1005}, "eighth_confirmed_requirement_is_real1005_gas1");
             Check(luohan.Ready && luohan.CostText=="消耗Gas1" && !luohan.CostText.Contains("内力0") && luohan.GasText.Contains("10/10"), "gas_cost_is_visible_and_zero_mp_is_not_free");
             Check(!(luohan with {Gas=null}).Ready && (luohan with {Gas=null}).Reason.Contains("Gas未知"), "unknown_gas_never_inferred_from_mp");
             Check(!(luohan with {Gas=luohan.Gas! with {Current=0}}).Ready && (luohan with {Gas=luohan.Gas! with {Current=0}}).Reason.Contains("Gas不足"), "gas_zero_blocks_even_with_other_qualification");
@@ -594,7 +595,7 @@ public partial class MobileTumoDemoUiProbe : Node
             // Catalog14 adds36 under the same real1005/Gas contract; no new control.
             var jiaye=WithReadyCooldown(combat with {SelectedDisplaySkillId=11070,CurrentMp=0});
             Check(MobileTumoDemoView.NameOf(11070)=="迦叶腿" && MobileTumoDemoView.IconOf(11070)=="UI_Skill:jia_ye_tui", "jiaye_original_name_icon30098");
-            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && combatDefinitions.Length==9 && jiaye.Selected is {SourceSkillId:36,ManaCost:0,Requirement.WeaponType:1005,Requirement.CostKind:"gas",Requirement.Amount:1}, "ninth_confirmed_requirement_keeps_real1005_gas1");
+            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && combatDefinitions.Length==10 && jiaye.Selected is {SourceSkillId:36,ManaCost:0,Requirement.WeaponType:1005,Requirement.CostKind:"gas",Requirement.Amount:1}, "ninth_confirmed_requirement_keeps_real1005_gas1");
             Check(jiaye.Ready && jiaye.CostText=="消耗Gas1" && jiaye.GasText.Contains("10/10") && !jiaye.CostText.Contains("内力0"), "jiaye_gas_cost_not_free_or_mp");
             Check(jiaye.Cooldown.DurationMs==2500 && luohan.Cooldown.DurationMs==2000 && jiaye.Selected!.NormalStopMilliseconds==1000, "jiaye_has_its_own_confirmed_cooldown_and_stop");
             Check(!(jiaye with {Gas=jiaye.Gas! with {Current=0}}).Ready && !(jiaye with {Gas=null}).Ready && jiaye.SupportText.Contains("179/180后续未接") && jiaye.SupportText.Contains("一次主击"), "jiaye_gas_unknown_or_empty_denies_and_followups_not_claimed");
@@ -623,6 +624,37 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!current.Ready && current.Selected is null && !Field<Control>(ui,"_mobileTumoSlot").TooltipText.Contains("当前Gas：9/10"), "jiaye_scope_loss_clears_previous_cost_authority");
             controlledWeapon=null;ui.ResetMobileTumoDemo();await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "jiaye_owner_reset_revokes_old_input");
+            // Catalog15:38 shares real1005, with a separately confirmed Gas2 cost.
+            var weituo=WithReadyCooldown(combat with {SelectedDisplaySkillId=11072,CurrentMp=0});
+            Check(MobileTumoDemoView.NameOf(11072)=="韦陀拳" && MobileTumoDemoView.IconOf(11072)=="UI_Skill:wei_tuo_quan", "weituo_original_name_icon30105");
+            Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && combatDefinitions.Length==10 && weituo.Selected is {SourceSkillId:38,ManaCost:0,Requirement.WeaponType:1005,Requirement.CostKind:"gas",Requirement.Amount:2}, "tenth_confirmed_requirement_is_real1005_gas2");
+            Check(weituo.Ready && weituo.CostText=="消耗Gas2" && weituo.GasText.Contains("10/10") && !weituo.CostText.Contains("内力0"), "weituo_actual_gas2_not_free_or_mp");
+            Check(!(weituo with {Gas=weituo.Gas! with {Current=1}}).Ready && (weituo with {Gas=weituo.Gas! with {Current=2}}).Ready && !(weituo with {Gas=null}).Ready, "weituo_requires_two_confirmed_gas_not_one");
+            Check(weituo.Cooldown.DurationMs==3000 && jiaye.Cooldown.DurationMs==2500 && weituo.Selected!.NormalStopMilliseconds==1000, "weituo_has_separate_confirmed_cd_and_stop");
+            Check(weituo.SupportText.Contains("起手") && weituo.SupportText.Contains("182/183后续未接") && !MobileLuohanRootContract.MatchesEquipment(weituo.Selected,dagger) && MobileLuohanRootContract.MatchesEquipment(weituo.Selected,glove), "weituo_keeps_glove_gate_and_missing_followup_boundary");
+            Check((known with {SelectedDisplaySkillId=11072}).Selected is null && !(known with {SelectedDisplaySkillId=11072}).Ready, "demo22_stays_two_without_weituo");
+            beforeRequests=_requests;controlledWeapon=glove;owner=new object();current=weituo with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(ui.ToggleMobileTumoDemo(), "weituo_reuses_existing_K_panel");await Frames();panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            var weituoButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeActionSelect11072");
+            var tenthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),weituoButton);await Click(weituoButton,tenthPoint);
+            Check(_selected==11072 && current.SelectedDisplaySkillId==11072 && current.Ready && _requests==beforeRequests, "tenth_actual_scroll_clip_selection_is_not_attack");
+            basic=panel.Object("$jiBenPage?")!;
+            Check(SourcePrefabView.ChildComponent<Label>(basic,"$SpellName")!.Text=="韦陀拳" && SourcePrefabView.ChildComponent<Label>(basic,"$SpellUseLevel")!.Text.Contains("飞鱼手") && Walk(panel).OfType<RichTextLabel>().Any(label=>label.Text.Contains("消耗Gas2")), "original_K_shows_weituo_glove_and_actual_two_gas");
+            ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();slot=Field<Control>(ui,"_mobileTumoSlot");
+            Check(slot.TooltipText.Contains("韦陀拳") && slot.TooltipText.Contains("消耗Gas2") && slot.TooltipText.Contains("NEW 3.0秒") && _requests==beforeRequests, "original_shortcut_shows_weituo_without_cast");
+            Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11072, "weituo_only_explicit_shortcut_submits_display11072");
+            current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.WeituoDefinitionId,Gas=current.Gas! with {Current=8,Revision=2}};ui.ObserveMobileTumoDemo(owner,current);
+            Check(ui.ToggleMobileTumoDemo(), "pending_weituo_permits_next_local_selection");await Frames();panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");
+            jiayeButton=Walk(panel).OfType<Button>().Single(button=>button.Name=="MobileBladeActionSelect11070");var previousGasPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),jiayeButton);await Click(jiayeButton,previousGasPoint);
+            Check(current.SelectedDisplaySkillId==11070 && current.Reason.Contains("韦陀拳") && current.PendingDefinitionId==MobileBladeRootCombatContract.WeituoDefinitionId && current.Gas!.Current==8 && _requests==beforeRequests+1, "weituo_pending_gas2_frozen_when_selecting_gas1_skill");
+            ui.CloseMobileTumoDemo();current=current with {Pending=false,PendingDefinitionId="",Cooldown=new(true,true,0,2500)};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(current.Ready && current.CostText=="消耗Gas1" && current.Gas!.Current==8 && _requests==beforeRequests+1, "same_glove_next_skill_uses_own_cost_without_refill");
+            current=current with {SelectedDisplaySkillId=11072,Cooldown=new(true,true,500,3000),CanSubmit=false};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(!current.Ready && current.CooldownText.Contains("约剩0.5秒") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "weituo_own_cd_denies_without_queue");
+            current=current with {SourceKnown=false,Gas=null};ui.ObserveMobileTumoDemo(owner,current);await Frames();
+            Check(!current.Ready && current.Selected is null && !Field<Control>(ui,"_mobileTumoSlot").TooltipText.Contains("当前Gas：8/10"), "weituo_scope_loss_clears_old_resource_authority");
+            controlledWeapon=null;ui.ResetMobileTumoDemo();await Frames();
+            Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "weituo_owner_reset_revokes_old_input");
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

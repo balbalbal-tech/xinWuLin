@@ -32,7 +32,7 @@ internal partial class AdventureView
 
         // Original wcgfB/dmwjB or Luohan mesh/lhq is authorized by this admitted actual176.
         // Current corpses remain valid; the closure retires the sound on83/new creation.
-        if (receipt.SkillId is (11041 or 11038 or 11069 or 11070) && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
+        if (receipt.SkillId is (11041 or 11038 or 11069 or 11070 or 11072) && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
         {
             var identity = new TumoDemoVisualIdentity(owner.OrdinaryScope!, receipt.CasterCreation, receipt.TargetCreation,
                 receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);

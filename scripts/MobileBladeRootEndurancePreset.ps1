@@ -1,8 +1,8 @@
 # NEW default-off single-target endurance, independent of menu22/23/24.
 function Get-MobileBladeRootEndurancePreset([ValidateSet('Server','Client')][string]$Target) {
     return @{
-        Name = 'blade-root-endurance-menu-20261018-v1-catalog14'
-        SaveFolder = 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog14'
+        Name = 'blade-root-endurance-menu-20261018-v1-catalog15'
+        SaveFolder = 'runtime/saves-mobile-blade-root-endurance-20261018-v1-catalog15'
         ClientLauncher = 'Start-MobileTest-Client.bat'
         RuntimeProfile = 'new-mobile-blade-root-endurance-25-8-v1'
         EquipmentCrossMap = $true

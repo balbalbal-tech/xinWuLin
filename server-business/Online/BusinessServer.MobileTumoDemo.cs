@@ -203,7 +203,7 @@ public sealed partial class BusinessServer
             // uses the same whole-commit and exact live metric compare, without
             // inventing a zero-mana lease or charging either MP/AP.
             bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
-                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070))&&
+                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072))&&
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost?null:definition switch
             {

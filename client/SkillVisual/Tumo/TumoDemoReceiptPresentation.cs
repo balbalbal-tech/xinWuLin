@@ -51,7 +51,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
-        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); }
+        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); }
         ClearDamageSound();
         _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _lastDamageReceipt = 0; _damageOrdinal = 0;
         UnbindCaster(); StopAnimation();
@@ -79,6 +79,10 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         StartJiayeChant(owner, receipt); ActionCount++; break;
                     }
+                    if (definition.DisplaySkillId == 11072)
+                    {
+                        StartWeituoChant(owner); ActionCount++; break;
+                    }
                     if (!_sources.TryGetValue(definition.DisplaySkillId, out var source))
                     {
                         source = definition.DisplaySkillId switch
@@ -99,7 +103,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     break;
                 case TumoDemoVisualAction.ChannelSound:
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
-                    if (definition.DisplaySkillId is not (11037 or 11069 or 11070))
+                    if (definition.DisplaySkillId is not (11037 or 11069 or 11070 or 11072))
                     {
                         PlaySound(definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
@@ -109,7 +113,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     _castReceipt = receipt;
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
-                    StopAnimation(); break; // Original Hero197 does not write pose or stop a one-shot audio tail.
+                    StopAnimation(); if(isCanceled)CancelWeituoCast(owner); break; // Original Hero197 does not write pose or stop a one-shot audio tail.
             }
             Diagnostic = "receipt_" + opcode + "_" + action;
         }
@@ -129,13 +133,14 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!CurrentCaster || !_sequence.Active || _castReceipt == 0 || receipt <= _castReceipt || receipt <= _lastDamageReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
-            held.Definition?.DisplaySkillId is not (11041 or 11038 or 11069 or 11070) || !Equals(held.Definition, current.Definition) ||
+            held.Definition?.DisplaySkillId is not (11041 or 11038 or 11069 or 11070 or 11072) || !Equals(held.Definition, current.Definition) ||
             impactOrdinal != _damageOrdinal + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(held.Definition, impactOrdinal) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
             !Valid(target) || !targetCurrent() || attackResult is not (1 or 2) || damage < 0 || attackResult == 1 && damage != 0)
             return false;
         _damageOrdinal = impactOrdinal; _lastDamageReceipt = receipt; // Zero/miss consumes its exact ordinal too.
+        if(held.Definition!.DisplaySkillId==11072)BindWeituoTarget(owner,target,targetCurrent);
         if (attackResult != 2 || damage == 0) return false;
         try
         {
@@ -143,6 +148,8 @@ internal partial class TumoDemoReceiptPresentation : Node
                 return PlayLuohanImpact(owner, receipt, target, targetCurrent);
             if (held.Definition!.DisplaySkillId == 11070)
                 return PlayJiayeImpact(owner, receipt, target, targetCurrent);
+            if (held.Definition!.DisplaySkillId == 11072)
+                return PlayWeituoImpact(owner, target, targetCurrent);
             if (_damageTarget is null || !ReferenceEquals(_damageTarget, target))
             {
                 ClearDamageSound(); _damageTarget = target;
@@ -178,7 +185,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }
         if (!double.IsFinite(delta) || delta < 0 || delta > 60) return;
-        AdvanceLuohan(delta); AdvanceJiaye(delta);
+        AdvanceLuohan(delta); AdvanceJiaye(delta); AdvanceWeituo(delta);
         if (_animation is { Finished: false } sampler)
         {
             if (!Valid(sampler) || !_caster!.OwnsZhanmoAnimation(sampler, _lease)) { StopAnimation(); return; }
@@ -231,7 +238,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     internal void Retire() => Clear();
     private void StopAnimation()
     {
-        RetireLuohanChant(); RetireJiayeChant(); StopReady();
+        RetireLuohanChant(); RetireJiayeChant(); RetireWeituoChant(); StopReady();
         var animation = _animation; _animation = null;
         if (animation is not null && GodotObject.IsInstanceValid(animation)) animation.Stop();
         _lease = 0;
@@ -250,7 +257,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private void Clear()
     {
         _sequence.Retire(_sequence.Owner); _damageIdentity = null; _castReceipt = 0;
-        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye();
+        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo();
         _caster = null; _casterParent = null;
     }
     public override void _ExitTree() => Clear();

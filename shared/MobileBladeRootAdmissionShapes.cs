@@ -20,7 +20,8 @@ internal static class MobileBladeRootAdmissionShapes
         new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,8000,0,600,266,1000,MobileBladeRootCombatContract.WuchangFollowup),
         new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,6500,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup),
         new Shape(35,11069,MobileBladeRootCombatContract.LuohanDefinitionId,1,0,2000,0,166,300,1000),
-        new Shape(36,11070,MobileBladeRootCombatContract.JiayeDefinitionId,1,0,2500,0,166,300,1000)
+        new Shape(36,11070,MobileBladeRootCombatContract.JiayeDefinitionId,1,0,2500,0,166,300,1000),
+        new Shape(38,11072,MobileBladeRootCombatContract.WeituoDefinitionId,1,0,3000,0,166,300,1000)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
@@ -45,6 +46,7 @@ internal static class MobileBladeRootAdmissionShapes
             {
                 35=>new(MobileLuohanRootContract.CooldownPolicyId,1,row.CooldownMs),
                 36=>new(MobileJiayeRootContract.CooldownPolicyId,1,row.CooldownMs),
+                38=>new(MobileWeituoRootContract.CooldownPolicyId,1,row.CooldownMs),
                 _=>new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs)
             };
         return null;
@@ -56,7 +58,7 @@ internal static class MobileBladeRootAdmissionShapes
     {
         foreach(var row in Rows)
             if(row.Id==id)return new(MobileLuohanRootContract.RequirementPolicyId,1,
-                row.Source is 35 or 36?1005u:1001u,row.Source is 35 or 36?"gas":"mp",row.Source is 35 or 36?1:row.Mana);
+                row.Source is 35 or 36 or 38?1005u:1001u,row.Source is 35 or 36 or 38?"gas":"mp",row.Source==38?2:row.Source is 35 or 36?1:row.Mana);
         return null;
     }
     private static bool HasDigestShape(MobileBladeActionDefinition? value)=>
