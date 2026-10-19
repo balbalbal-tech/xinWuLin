@@ -19,9 +19,9 @@ internal sealed record MobileTumoDemoView(
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", 11069 => "罗汉拳", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", 11069 => "罗汉拳", 11070 => "迦叶腿", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", 11069 => "UI_Skill:luo_han_quan", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", 11069 => "UI_Skill:luo_han_quan", 11070 => "UI_Skill:jia_ye_tui", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
     internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : RootCombat ? "尚未选择技能" : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
@@ -99,7 +99,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog13_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录13独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog14_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录14独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => rootCombat ? "请按所选技能要求装备本档服务器确认的戒刀或飞鱼手。" : "请装备本模式服务器确认的真实戒刀。",
@@ -138,6 +138,7 @@ internal sealed record MobileTumoDemoView(
         11041 => "已接原动作、刀光与声音；施放、命中特效未齐，击退与其他后续招式未接。",
         11038 => "已接原动作、刀光与声音；施放特效未齐，原命中特效为空。",
         11069 => "本模式仅一次主击；原动作、命中特效与声可用，定身及177/178后续未接。",
+        11070 => "本模式仅一次主击；原动作、命中特效与声可用，定身及179/180后续未接。",
         _ => "先选择服务器已确认的技能，查看当前可用内容。"
     };
     // Display only a current, exactly admitted continuation descriptor. Neither

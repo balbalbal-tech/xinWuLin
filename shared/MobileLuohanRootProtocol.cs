@@ -1,6 +1,6 @@
 namespace Jianxia2.Shared;
 
-// Closed catalog13 requirements. This is not a generic resource or equipment registration API.
+// Closed admitted-catalog requirements. This is not a generic resource or equipment registration API.
 public sealed record MobileBladeCastRequirement(string PolicyId,int Version,uint WeaponType,string CostKind,int Amount);
 public sealed record MobileBladeGasState(string PolicyId,int Version,int Current,int Maximum,long Revision);
 public static class MobileLuohanRootContract
@@ -19,7 +19,7 @@ public static class MobileLuohanRootContract
     public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>MobileBladeRootAdmissionShapes.RequirementFor(id);
     public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
         d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
-        (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId==35&&d.ManaCost==0);
+        (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36&&d.ManaCost==0);
     public static bool IsGasStateValid(MobileBladeGasState? gas)=>gas is not null&&
         gas.PolicyId==GasPolicyId&&gas.Version==1&&gas.Maximum==InitialGas&&gas.Current is >=0 and <=InitialGas&&gas.Revision>0;
     public static bool MatchesEquipment(MobileBladeActionDefinition? d,MobileTumoWeaponState? weapon)=>

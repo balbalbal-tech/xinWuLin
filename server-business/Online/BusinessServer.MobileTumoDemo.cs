@@ -202,8 +202,9 @@ public sealed partial class BusinessServer
             // Gas is a separate persisted test resource. Its accepted proposal
             // uses the same whole-commit and exact live metric compare, without
             // inventing a zero-mana lease or charging either MP/AP.
-            bool gasCost=MobileBladeRootCombatEnabled&&definition is{SourceSkillId:35,DisplaySkillId:11069,Level:1,ManaCost:0}&&
-                definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(MobileBladeRootCombatContract.LuohanDefinitionId);
+            bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
+                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070))&&
+                definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost?null:definition switch
             {
                 {SourceSkillId:31,DisplaySkillId:11038,Level:1,ManaCost:14} when MobileBladeRootCombatEnabled=>

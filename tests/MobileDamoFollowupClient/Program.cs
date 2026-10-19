@@ -18,7 +18,7 @@ await using var h=await Harness.Create();
 Check(h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041)&&h.IssuedSerial==0&&!h.PacketWaiting,"range_unknown_before_current_state_never_submits");
 h.Ready();h.PlaceHero(default);
 Check(h.Client.IsBladeRootEnduranceTarget(h.Target)&&h.Client.BladeTargetLocallyInRange(h.Target)==false,"far_current_target_stays_selectable_but_out_of_local_range");
-Check(h.StateValue.Definitions.All(d=>!h.Client.CanCastBladeRootEndurance(h.Target,d.DisplaySkillId)&&!h.Client.TryCastBladeRootEndurance(h.Target,d.DisplaySkillId))&&h.IssuedSerial==0&&!h.Client.BladeRootEndurancePending&&!h.PacketWaiting,"all_seven_far_requests_send_no187_or_pending_root");
+Check(h.StateValue.Definitions.All(d=>!h.Client.CanCastBladeRootEndurance(h.Target,d.DisplaySkillId)&&!h.Client.TryCastBladeRootEndurance(h.Target,d.DisplaySkillId))&&h.IssuedSerial==0&&!h.Client.BladeRootEndurancePending&&!h.PacketWaiting,"all_current_far_requests_send_no187_or_pending_root");
 Check(h.Client.Presentation.CurrentMp==100&&h.Client.BladeRootEnduranceEvents.Count==0,"local_range_denial_does_not_spend_or_render");
 var nearMethod=typeof(MobileBootstrapClient).GetMethod("BladeTargetWithinLocalRange",BindingFlags.Static|BindingFlags.NonPublic)!;
 bool LocalNear(Vector3f a,Vector3f b)=>(bool)nearMethod.Invoke(null,new object[]{a,b})!;
@@ -36,7 +36,7 @@ var retiredTarget=h.Target;h.Recreate();
 Check(h.Client.BladeTargetLocallyInRange(retiredTarget) is null&&h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041),"83_new82_requires_fresh_exact_target_binding");
 h.Ready();
 Check(h.Client.BladeTargetLocallyInRange(h.Target)==true&&h.IssuedSerial==0&&!h.PacketWaiting,"fresh_new_creation_restores_preflight_without_autocast");
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==13&&MobileBladeRootCombatContract.IsCatalogShapeValid(h.StateValue.Definitions),"catalog13_eight_definitions_two_closed_followups");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==14&&MobileBladeRootCombatContract.IsCatalogShapeValid(h.StateValue.Definitions),"catalog14_nine_definitions_two_closed_followups");
 Check(h.Wuchang.Followup==new MobileBladeFollowupDefinition(1910,1,11,"NEW-wuchang1910-after-first-impact-core11-v1")&&MobileBladeRootCombatContract.ExpectedImpactCount(h.Wuchang)==2,"only_exact_1910_L1_core11_policy_grants_second_impact");
 Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=null})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=h.Wuchang.Followup! with{DelayAcceptedCoreFrames=10}})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=h.Wuchang.Followup! with{SourceSkillId=172}}),"no_missing_shortened_or_other_child_plan");
 Check(h.StateValue.Definitions.Take(5).All(d=>d.Followup is null&&MobileBladeRootCombatContract.ExpectedImpactCount(d)==1)&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Zhanmo with{Followup=h.Wuchang.Followup}),"old_five_keep_single_impact");
@@ -44,8 +44,8 @@ var demo=h.Tumo with{DefinitionId=MobileBladeActionContract.TumoDefinitionId,Coo
 Check(h.Damo.Followup==new MobileBladeFollowupDefinition(172,1,18,"NEW-damo172-after-first-impact-core18-v1")&&MobileBladeRootCombatContract.ExpectedImpactCount(h.Damo)==2,"damo172_core18_plan_preserved");
 Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Wuchang with{Followup=h.Damo.Followup})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Damo with{Followup=h.Wuchang.Followup}),"two_closed_parent_child_plans_cannot_be_swapped");
 Check(MobileDachengPassiveContract.IsGrantValid(h.StateValue.DachengPassive),"current_fresh_catalog_retains_exact_dacheng_grant");
-Reject(()=>h.PublishState(h.StateValue with{StateSequence=2,ActionCatalogVersion=12}),"mobile_tumo_demo_state_domain","old_catalog12_rejected");
-Check(h.StateValue.Definitions.Select(d=>h.Client.BladeCooldownFor(d.DisplaySkillId)).All(c=>c is{Known:true,ClockValid:true,RemainingMs:0})&&h.Client.BladeCooldownFor(99999)==default,"seven_current_deadline_rows_not_guessed_from_stage_duration");
+Reject(()=>h.PublishState(h.StateValue with{StateSequence=2,ActionCatalogVersion=13}),"mobile_tumo_demo_state_domain","old_catalog13_rejected");
+Check(h.StateValue.Definitions.Select(d=>h.Client.BladeCooldownFor(d.DisplaySkillId)).All(c=>c is{Known:true,ClockValid:true,RemainingMs:0})&&h.Client.BladeCooldownFor(99999)==default,"all_current_deadline_rows_not_guessed_from_stage_duration");
 Check(!MobileBladeActionContract.IsDefinitionShapeValid(demo with{Cooldown=h.Tumo.Cooldown}),"demo22_cannot_acquire_root_cooldown_policy");
 var cooldownShape=typeof(MobileBootstrapClient).GetMethod("TumoCooldownStateShapeValid",BindingFlags.Static|BindingFlags.NonPublic)!;
 bool DemoCooldownShape(MobileTumoDemoState state)=>(bool)cooldownShape.Invoke(null,new object[]{state,false})!;
@@ -137,7 +137,7 @@ Check(limits.Client.BladeCooldownFor(11041).RemainingMs==1&&!limits.Client.CanCa
 limits.ClockMs=long.MaxValue;Check(limits.Client.BladeCooldownFor(11041).RemainingMs==0&&!limits.PacketWaiting,"int64_local_elapsed_saturates_without_auto_cast");
 
 await using var fist=await Harness.Create();fist.Ready();
-Check(fist.StateValue.Definitions.Length==8&&fist.Luohan is{ManaCost:0,ChannelMilliseconds:166,CastMilliseconds:300,NormalStopMilliseconds:1000,Followup:null}&&fist.Luohan.Requirement is{WeaponType:1005,CostKind:"gas",Amount:1},"luohan_original_mapping_and_NEW_single_main_Gas1_plan");
+Check(fist.StateValue.Definitions.Length==9&&fist.Luohan is{ManaCost:0,ChannelMilliseconds:166,CastMilliseconds:300,NormalStopMilliseconds:1000,Followup:null}&&fist.Luohan.Requirement is{WeaponType:1005,CostKind:"gas",Amount:1},"luohan_original_mapping_and_NEW_single_main_Gas1_plan");
 Check(fist.Client.EquipmentState!.Items.Count==2&&fist.Client.EquipmentState.Items.Single(i=>i.TypeId==1005).Name=="飞鱼手"&&!fist.Client.CanCastBladeRootEndurance(fist.Target,11069),"real_two_items_do_not_make_bag_glove_equipped");
 Reject(()=>new MobileEquipmentState(fist.Hero,fist.EquipmentBody(true),tumoDemo:true),"tumo_equipment_item_domain","old_demo22_does_not_admit_glove");
 Check(new MobileEquipmentState(fist.Hero,fist.EquipmentBody(false),tumoDemo:true).Items.Count==1,"old_demo_single_blade_remains_valid");
@@ -170,7 +170,28 @@ var flc=await fistLeave.Cast(11069);fistLeave.Accept(flc);fistLeave.CastStage(fl
 var flp=fistLeave.Call("CaptureTumoLeavingPrefix");fistLeave.Call("RetireScope");fistLeave.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);fistLeave.Field("_tumoRetiredPrefix",flp);fistLeave.Field("_bladeRootEnduranceAccepted",false);
 Check(!fistLeave.DrainState(fistLeave.PendingState(flw) with{Gas=null})&&fistLeave.DrainState(fistLeave.PendingState(flw))&&fistLeave.Drain(fistLeave.HurtPacket(flw,flc))&&fistLeave.Drain(MobileWorldCodec.EncodeSpellStop(fistLeave.StopValue(flc))),"Leaving_valid_Gas_exact_luohan_zero176_then197_drain");
 
-Console.WriteLine($"FINALPASS {checks} cooldown projection plus range/Wuchang1910/Damo172 client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
+await using var leg=await Harness.Create();leg.Ready();
+Check(leg.Jiaye is{SourceSkillId:36,DisplaySkillId:11070,ManaCost:0,ChannelMilliseconds:166,CastMilliseconds:300,NormalStopMilliseconds:1000,Followup:null}&&leg.Jiaye.Requirement is{WeaponType:1005,CostKind:"gas",Amount:1}&&leg.Jiaye.Cooldown is{DurationMs:2500}&&MobileBladeRootCombatContract.ExpectedImpactCount(leg.Jiaye)==1,"jiaye_independent_definition_Gas1_CD2500_and_single_main");
+Check(!leg.Client.CanCastBladeRootEndurance(leg.Target,11070),"real_blade_does_not_authorize_jiaye");
+await leg.Swap(1005);leg.SetMp(0);
+Check(leg.Client.CanCastBladeRootEndurance(leg.Target,11070)&&leg.Client.CanCastBladeRootEndurance(leg.Target,11069)&&leg.StateValue.Definitions.Take(7).All(d=>!leg.Client.CanCastBladeRootEndurance(leg.Target,d.DisplaySkillId)),"same_true_glove_qualifies_two_exact_Gas_skills_not_blades");
+var jc=await leg.Cast(11070);Check(jc.SpellId==11070&&leg.StateValue.Gas!.Current==10&&leg.Client.Presentation.CurrentMp==0,"explicit187_jiaye_does_not_predict_resource_spend");leg.Accept(jc);
+leg.PublishState(leg.StateValue with{StateSequence=leg.StateValue.StateSequence+1,Gas=leg.StateValue.Gas! with{Current=9,Revision=2},Cooldowns=leg.Deadlines(11070,2600)});
+Check(leg.Client.BladeRootEnduranceState!.Gas is{Current:9,Revision:2}&&leg.Client.Presentation.CurrentMp==0,"jiaye_confirmed_Gas_delta_independent_of_MP");
+leg.CastStage(jc);var jw=leg.Witness(jc,2,21,1440,1419);
+Reject(()=>leg.Publish(jw with{DefinitionId=leg.Luohan.DefinitionId}),"mobile_blade_action_pending_definition","same_weapon_and_Gas_do_not_allow_luohan_witness_for_jiaye");
+leg.Publish(jw);leg.Hurt(jw,jc);var je=leg.Client.BladeRootEnduranceEvents[^1];
+Check(je.SkillId==11070&&je.Definition.DefinitionId==leg.Jiaye.DefinitionId&&je.ImpactOrdinal==1&&leg.Client.CurrentBladeRootEnduranceEvent(je),"single_true176_jiaye_bound_to_explicit_accepted_root");
+Reject(()=>leg.Publish(jw with{Ordinal=2}),"mobile_tumo_demo_state_domain","jiaye179180_never_authorized");
+leg.Stop(jc);leg.Ready();
+Check(!leg.Client.BladeRootEndurancePending&&leg.Client.BladeCooldownFor(11070).RemainingMs==2500&&!leg.Client.CanCastBladeRootEndurance(leg.Target,11070)&&leg.Client.CanCastBladeRootEndurance(leg.Target,11069),"jiaye197_keeps_own_deadline_without_blocking_luohan");
+leg.Recreate();Check(!leg.Client.CurrentBladeRootEnduranceEvent(je),"jiaye_old_hit_cannot_rebind_new_target_creation");
+await using var legLeave=await Harness.Create();legLeave.Ready();await legLeave.Swap(1005);
+var jlc=await legLeave.Cast(11070);legLeave.Accept(jlc);legLeave.CastStage(jlc);var jlw=legLeave.Witness(jlc,1,0,1440,1440);
+var jlp=legLeave.Call("CaptureTumoLeavingPrefix");legLeave.Call("RetireScope");legLeave.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);legLeave.Field("_tumoRetiredPrefix",jlp);legLeave.Field("_bladeRootEnduranceAccepted",false);
+Check(!legLeave.DrainState(legLeave.PendingState(jlw with{Ordinal=2}))&&legLeave.DrainState(legLeave.PendingState(jlw))&&legLeave.Drain(legLeave.HurtPacket(jlw,jlc))&&legLeave.Drain(MobileWorldCodec.EncodeSpellStop(legLeave.StopValue(jlc))),"Leaving_exact_jiaye_zero176_then197_no_extra_ordinal");
+
+Console.WriteLine($"FINALPASS {checks} Root nine-skill range/cooldown/Gas/equipment and exact-impact client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
 
 sealed class Harness : IAsyncDisposable
 {
@@ -188,7 +209,8 @@ sealed class Harness : IAsyncDisposable
     public MobileBladeActionDefinition Wuchang { get; }
     public MobileBladeActionDefinition Damo { get; }
     public MobileBladeActionDefinition Luohan { get; }
-    public MobileBladeActionDefinition Definition(int display) => display switch {1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,11069=>Luohan,_=>throw new InvalidDataException("fixture_definition")};
+    public MobileBladeActionDefinition Jiaye { get; }
+    public MobileBladeActionDefinition Definition(int display) => display switch {1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,11069=>Luohan,11070=>Jiaye,_=>throw new InvalidDataException("fixture_definition")};
     private MobileTumoDemoState _state = new();
     private TcpListener _listener = null!; private TcpClient _peer = null!;
     private long _generation = 1;
@@ -215,6 +237,8 @@ sealed class Harness : IAsyncDisposable
         Damo = Damo with { Cooldown = MobileBladeCooldownContract.ForDefinitionId(Damo.DefinitionId), Requirement = MobileLuohanRootContract.RequirementForDefinitionId(Damo.DefinitionId) };
         Luohan = Tumo with {DefinitionId=MobileBladeRootCombatContract.LuohanDefinitionId,ConfigurationDigest=new string('7',64),SourceSkillId=35,DisplaySkillId=11069,ManaCost=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000,Followup=null};
         Luohan = Luohan with {Cooldown=MobileBladeCooldownContract.ForDefinitionId(Luohan.DefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(Luohan.DefinitionId)};
+        Jiaye = Luohan with {DefinitionId=MobileBladeRootCombatContract.JiayeDefinitionId,ConfigurationDigest=new string('8',64),SourceSkillId=36,DisplaySkillId=11070};
+        Jiaye = Jiaye with {Cooldown=MobileBladeCooldownContract.ForDefinitionId(Jiaye.DefinitionId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(Jiaye.DefinitionId)};
     }
     public uint IssuedSerial => (uint)typeof(MobileBootstrapClient).GetField("_tumoSerial",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Client)!;
     public bool PacketWaiting => _peer.Available != 0;
@@ -240,7 +264,7 @@ sealed class Harness : IAsyncDisposable
         body.Hero.Inventory.Bag.Add(new(){Slot=0,Item=new(){Guid=gloveId,SerialNumber=gloveId,TypeId=1005,Count=1,Creator=42,Owner=42}});
         h.Field("<EquipmentState>k__BackingField", new MobileEquipmentState(h.Hero, body, tumoDemo: true, luohanRoot: true));
         ((Dictionary<ObjGuid, CreateObjectMessage>)typeof(MobileBootstrapClient).GetField("_objects", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(h.Client)!).Add(h.Hero, new(h.Hero, body));
-        h._state = new() { PolicyId = endurance ? MobileBladeRootEnduranceContract.PolicyId : MobileBladeRootCombatContract.PolicyId, ActionCatalogVersion = MobileBladeRootCombatContract.ActionCatalogVersion, DachengPassive = MobileDachengPassiveContract.Grant, Definitions = [h.Tumo, h.Wubu, h.Zhanmo, h.Ranmu, h.Fengmo, h.Wuchang, h.Damo, h.Luohan], Enabled = true, Saved = true, CharacterId = 42, Generation = 1, MovementSession = "root-fixture", MapId = 8, StateSequence = 0, PlayerRevision = 1, Revision = 0, ServerTimeMs = 100, NextCastSequence = 1, TargetUid = 28732, TargetKnown = true, TargetCreationGeneration = 1, TargetHealth = endurance ? MobileBladeRootEnduranceContract.TargetHealth : null, Status = "ready", Available = true, Weapon = new() { Known = true, Approved = true, WireGuid = id, Serial = id, Type = 1001, SourceInstanceId = 1, SourceGeneration = 1, BagSlot = -1, InventoryRevision = 1 } };
+        h._state = new() { PolicyId = endurance ? MobileBladeRootEnduranceContract.PolicyId : MobileBladeRootCombatContract.PolicyId, ActionCatalogVersion = MobileBladeRootCombatContract.ActionCatalogVersion, DachengPassive = MobileDachengPassiveContract.Grant, Definitions = [h.Tumo, h.Wubu, h.Zhanmo, h.Ranmu, h.Fengmo, h.Wuchang, h.Damo, h.Luohan, h.Jiaye], Enabled = true, Saved = true, CharacterId = 42, Generation = 1, MovementSession = "root-fixture", MapId = 8, StateSequence = 0, PlayerRevision = 1, Revision = 0, ServerTimeMs = 100, NextCastSequence = 1, TargetUid = 28732, TargetKnown = true, TargetCreationGeneration = 1, TargetHealth = endurance ? MobileBladeRootEnduranceContract.TargetHealth : null, Status = "ready", Available = true, Weapon = new() { Known = true, Approved = true, WireGuid = id, Serial = id, Type = 1001, SourceInstanceId = 1, SourceGeneration = 1, BagSlot = -1, InventoryRevision = 1 } };
         h.PlaceNearTarget(); // Existing casts now satisfy the actual Host range precondition.
         h._state = h._state with { Cooldowns=h._state.Definitions.Select(d=>new MobileBladeCooldownState(d.DefinitionId,0)).ToArray(),CooldownClockValid=true,Gas=new(MobileLuohanRootContract.GasPolicyId,1,10,10,1) };
         return h;

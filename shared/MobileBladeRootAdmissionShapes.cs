@@ -19,7 +19,8 @@ internal static class MobileBladeRootAdmissionShapes
         new Shape(25,11040,MobileBladeRootCombatContract.FengmoDefinitionId,1,3,3000,0,600,433,1034),
         new Shape(28,11041,MobileBladeRootCombatContract.WuchangDefinitionId,1,6,8000,0,600,266,1000,MobileBladeRootCombatContract.WuchangFollowup),
         new Shape(31,11038,MobileBladeRootCombatContract.DamoDefinitionId,1,14,6500,0,466,400,1301,MobileBladeRootCombatContract.DamoFollowup),
-        new Shape(35,11069,MobileBladeRootCombatContract.LuohanDefinitionId,1,0,2000,0,166,300,1000)
+        new Shape(35,11069,MobileBladeRootCombatContract.LuohanDefinitionId,1,0,2000,0,166,300,1000),
+        new Shape(36,11070,MobileBladeRootCombatContract.JiayeDefinitionId,1,0,2500,0,166,300,1000)
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
@@ -40,7 +41,12 @@ internal static class MobileBladeRootAdmissionShapes
     internal static MobileBladeCooldownPolicy? CooldownFor(string? id)
     {
         foreach(var row in Rows)
-            if(row.Id==id)return row.Source==35?new(MobileLuohanRootContract.CooldownPolicyId,1,row.CooldownMs):new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs);
+            if(row.Id==id)return row.Source switch
+            {
+                35=>new(MobileLuohanRootContract.CooldownPolicyId,1,row.CooldownMs),
+                36=>new(MobileJiayeRootContract.CooldownPolicyId,1,row.CooldownMs),
+                _=>new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs)
+            };
         return null;
     }
     // Exact sealed catalog12 canonical prefix. Appending a row cannot reinterpret old hashes.
@@ -50,7 +56,7 @@ internal static class MobileBladeRootAdmissionShapes
     {
         foreach(var row in Rows)
             if(row.Id==id)return new(MobileLuohanRootContract.RequirementPolicyId,1,
-                row.Source==35?1005u:1001u,row.Source==35?"gas":"mp",row.Source==35?1:row.Mana);
+                row.Source is 35 or 36?1005u:1001u,row.Source is 35 or 36?"gas":"mp",row.Source is 35 or 36?1:row.Mana);
         return null;
     }
     private static bool HasDigestShape(MobileBladeActionDefinition? value)=>

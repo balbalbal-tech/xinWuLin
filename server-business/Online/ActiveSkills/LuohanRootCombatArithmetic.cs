@@ -79,8 +79,15 @@ internal static class LuohanRootCombatArithmetic
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
+        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,false);
+    // A second named entry, not an open source-X/skill registration path.
+    internal static BladeRootCombatTrace ResolveJiaye(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
+        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,true);
+    private static BladeRootCombatTrace ResolveClosed(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,bool jiaye)
     {
-        ValidateSource();
+        if(jiaye)JiayeRootCombatArithmetic.ValidateSource();else ValidateSource();
         if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||hp<1||hp>health.MaxHp||s.Version!=1||
            s.PlayerLevel!=1||s.PlayerRoute!=0||s.Detail!=0||s.Durability!=70||s.WeaponGuid==0||s.WeaponSerial!=s.WeaponGuid||
            s.SourceInstanceId!=2||s.SourceGeneration!=1||s.Attributes!=BladeRootCombatArithmetic.ProjectTestAttributes(1,0))
@@ -116,7 +123,7 @@ internal static class LuohanRootCombatArithmetic
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;
         uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,95,4,3,10,sampledWeapon:weapon);
+        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,jiaye?75:95,4,3,10,sampledWeapon:weapon);
         var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
         if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
             throw new InvalidDataException("luohan_type1_critical_series");
@@ -124,7 +131,7 @@ internal static class LuohanRootCombatArithmetic
         settlement=new(type1.PreDefense,type1.Defense.Fixed,type1.Defense.Percent,type1.Defense.Applied,checked((int)type1.Defense.Residual),
             type1.SeriesFactor,type1.CriticalChance,critical,type1.CriticalBonus,type1.Destiny,type1.Damage,type1.HpBefore,type1.HpAfter);
         return Trace("hit");
-        BladeRootCombatTrace Trace(string outcome)=>new(Contract,35,11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
+        BladeRootCombatTrace Trace(string outcome)=>new(jiaye?JiayeRootCombatArithmetic.Contract:Contract,jiaye?36:35,jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
             probabilitySeed,probability,draws,hit,factor,settlement,hp,settlement?.HpAfter??hp,settlement?.Damage??0,outcome)
             {DachengPassive=grant,MagicAttack=new(s,externalSeed,external,externalDraws,actorDraw,weaponDraw,maximum,midpoint,attack,weapon,type1)};
     }

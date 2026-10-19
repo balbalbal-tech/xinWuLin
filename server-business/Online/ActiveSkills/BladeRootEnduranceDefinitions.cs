@@ -37,7 +37,10 @@ internal static class BladeRootEnduranceDefinitions
     internal static readonly MobileBladeActionDefinition Wuchang=BladeRootCombatDefinitions.WithRequirement(Catalog12Wuchang);
     internal static readonly MobileBladeActionDefinition Damo=BladeRootCombatDefinitions.WithRequirement(Catalog12Damo);
     internal static readonly MobileBladeActionDefinition Luohan=BladeRootCombatDefinitions.WithRequirement(BladeRootCombatDefinitions.WithCooldown(BladeRootCombatDefinitions.WithDachengPassive(Create(BladeRootCombatDefinitions.CreateLuohan()))));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan});
+    // Exact catalog13 records are retained for named legacy-save recognition.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog13All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan});
+    internal static readonly MobileBladeActionDefinition Jiaye=BladeRootCombatDefinitions.WithCooldown(BladeRootCombatDefinitions.WithDachengPassive(Create(BladeRootCombatDefinitions.CreateJiaye())));
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye});
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
@@ -49,7 +52,7 @@ internal static class BladeRootEnduranceDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeRootCombatDefinitions.ValidateOriginalSources(resourceRoot);
-        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest||Zhanmo.ConfigurationDigest==BladeRootCombatDefinitions.Zhanmo.ConfigurationDigest||Ranmu.ConfigurationDigest==BladeRootCombatDefinitions.Ranmu.ConfigurationDigest||Fengmo.ConfigurationDigest==BladeRootCombatDefinitions.Fengmo.ConfigurationDigest||Wuchang.ConfigurationDigest==BladeRootCombatDefinitions.Wuchang.ConfigurationDigest||Damo.ConfigurationDigest==BladeRootCombatDefinitions.Damo.ConfigurationDigest||Luohan.ConfigurationDigest==BladeRootCombatDefinitions.Luohan.ConfigurationDigest)
+        if(!MobileBladeRootEnduranceContract.IsCatalogShapeValid(All)||Tumo.ConfigurationDigest==BladeRootCombatDefinitions.Tumo.ConfigurationDigest||Wubu.ConfigurationDigest==BladeRootCombatDefinitions.Wubu.ConfigurationDigest||Zhanmo.ConfigurationDigest==BladeRootCombatDefinitions.Zhanmo.ConfigurationDigest||Ranmu.ConfigurationDigest==BladeRootCombatDefinitions.Ranmu.ConfigurationDigest||Fengmo.ConfigurationDigest==BladeRootCombatDefinitions.Fengmo.ConfigurationDigest||Wuchang.ConfigurationDigest==BladeRootCombatDefinitions.Wuchang.ConfigurationDigest||Damo.ConfigurationDigest==BladeRootCombatDefinitions.Damo.ConfigurationDigest||Luohan.ConfigurationDigest==BladeRootCombatDefinitions.Luohan.ConfigurationDigest||Jiaye.ConfigurationDigest==BladeRootCombatDefinitions.Jiaye.ConfigurationDigest)
             throw new InvalidDataException("blade_root_endurance_configuration_domain");
     }
 }
