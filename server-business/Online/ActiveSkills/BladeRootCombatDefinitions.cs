@@ -58,7 +58,10 @@ internal static class BladeRootCombatDefinitions
     // Exact catalog14 records are retained for named legacy-save recognition.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog14All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye});
     internal static readonly MobileBladeActionDefinition Weituo=WithCooldown(WithDachengPassive(CreateWeituo()));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo});
+    // Exact catalog15 records are retained for named legacy-save recognition.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog15All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo});
+    internal static readonly MobileBladeActionDefinition Wenshu=WithCooldown(WithDachengPassive(CreateWenshu()));
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu});
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
@@ -96,6 +99,18 @@ internal static class BladeRootCombatDefinitions
         // primary timing; no original Next182/183 or two-missile dispatch runs.
         string recipe=FormattableString.Invariant($"weituo-root-config-v1|{MobileBladeRootCombatContract.WeituoDefinitionId}|gs=38|mobile=11072|level=1|mp=0|gas=2|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=600|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.WeituoSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={WeituoRootCombatArithmetic.CanonicalRules}|admission={MobileWeituoRootContract.CanonicalRules}|source-former35876-NEW-direct-selection|no-fetter182183-or-two-missiles");
         return new(){SourceSkillId=38,DisplaySkillId=11072,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.WeituoDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),Requirement=requirement,
+            ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};
+    }
+    internal static MobileBladeActionDefinition CreateWenshu()
+    {
+        var requirement=MobileLuohanRootContract.RequirementForDefinitionId(MobileBladeRootCombatContract.WenshuDefinitionId)
+            ??throw new InvalidDataException("wenshu_root_requirement");
+        // Source0.43333337s keys and serialized1s envelope are separate from
+        // NEW195 primary timing; source LuaBurst8/table27 and Former35876
+        // remain evidence only, not native combo or two-missile execution.
+        string recipe=FormattableString.Invariant($"wenshu-root-config-v1|{MobileBladeRootCombatContract.WenshuDefinitionId}|gs=39|mobile=11073|level=1|mp=0|gas=2|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=433.33337|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.WenshuSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={WenshuRootCombatArithmetic.CanonicalRules}|admission={MobileWenshuRootContract.CanonicalRules}|source-LuaBurst8-tableBurst27-former35876-NEW-direct-selection|no-fetter184185-or-two-missiles");
+        return new(){SourceSkillId=39,DisplaySkillId=11073,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.WenshuDefinitionId,
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),Requirement=requirement,
             ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};
     }
@@ -195,6 +210,7 @@ internal static class BladeRootCombatDefinitions
         LuohanRootCombatArithmetic.ValidateSource();
         JiayeRootCombatArithmetic.ValidateSource();
         WeituoRootCombatArithmetic.ValidateSource();
+        WenshuRootCombatArithmetic.ValidateSource();
         _=DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"dacheng","30.lua"))));

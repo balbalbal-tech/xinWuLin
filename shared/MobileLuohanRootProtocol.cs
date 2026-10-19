@@ -19,7 +19,7 @@ public static class MobileLuohanRootContract
     public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>MobileBladeRootAdmissionShapes.RequirementFor(id);
     public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
         d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
-        (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38&&d.ManaCost==0);
+        (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38 or 39&&d.ManaCost==0);
     public static bool IsGasStateValid(MobileBladeGasState? gas)=>gas is not null&&
         gas.PolicyId==GasPolicyId&&gas.Version==1&&gas.Maximum==InitialGas&&gas.Current is >=0 and <=InitialGas&&gas.Revision>0;
     public static bool MatchesEquipment(MobileBladeActionDefinition? d,MobileTumoWeaponState? weapon)=>

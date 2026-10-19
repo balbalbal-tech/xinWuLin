@@ -87,12 +87,15 @@ internal static class LuohanRootCombatArithmetic
     internal static BladeRootCombatTrace ResolveWeituo(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
         =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Weituo);
-    private enum Primary { Luohan, Jiaye, Weituo }
+    internal static BladeRootCombatTrace ResolveWenshu(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
+        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Wenshu);
+    private enum Primary { Luohan, Jiaye, Weituo, Wenshu }
     private static BladeRootCombatTrace ResolveClosed(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,Primary source)
     {
-        bool jiaye=source==Primary.Jiaye,weituo=source==Primary.Weituo;
-        if(weituo)WeituoRootCombatArithmetic.ValidateSource();else if(jiaye)JiayeRootCombatArithmetic.ValidateSource();else ValidateSource();
+        bool jiaye=source==Primary.Jiaye,weituo=source==Primary.Weituo,wenshu=source==Primary.Wenshu;
+        if(wenshu)WenshuRootCombatArithmetic.ValidateSource();else if(weituo)WeituoRootCombatArithmetic.ValidateSource();else if(jiaye)JiayeRootCombatArithmetic.ValidateSource();else ValidateSource();
         if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||hp<1||hp>health.MaxHp||s.Version!=1||
            s.PlayerLevel!=1||s.PlayerRoute!=0||s.Detail!=0||s.Durability!=70||s.WeaponGuid==0||s.WeaponSerial!=s.WeaponGuid||
            s.SourceInstanceId!=2||s.SourceGeneration!=1||s.Attributes!=BladeRootCombatArithmetic.ProjectTestAttributes(1,0))
@@ -128,7 +131,7 @@ internal static class LuohanRootCombatArithmetic
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;
         uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,weituo?80:jiaye?75:95,4,3,10,sampledWeapon:weapon);
+        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,wenshu?70:weituo?80:jiaye?75:95,4,3,10,sampledWeapon:weapon);
         var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
         if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
             throw new InvalidDataException("luohan_type1_critical_series");
@@ -136,7 +139,7 @@ internal static class LuohanRootCombatArithmetic
         settlement=new(type1.PreDefense,type1.Defense.Fixed,type1.Defense.Percent,type1.Defense.Applied,checked((int)type1.Defense.Residual),
             type1.SeriesFactor,type1.CriticalChance,critical,type1.CriticalBonus,type1.Destiny,type1.Damage,type1.HpBefore,type1.HpAfter);
         return Trace("hit");
-        BladeRootCombatTrace Trace(string outcome)=>new(weituo?WeituoRootCombatArithmetic.Contract:jiaye?JiayeRootCombatArithmetic.Contract:Contract,weituo?38:jiaye?36:35,weituo?11072:jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
+        BladeRootCombatTrace Trace(string outcome)=>new(wenshu?WenshuRootCombatArithmetic.Contract:weituo?WeituoRootCombatArithmetic.Contract:jiaye?JiayeRootCombatArithmetic.Contract:Contract,wenshu?39:weituo?38:jiaye?36:35,wenshu?11073:weituo?11072:jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
             probabilitySeed,probability,draws,hit,factor,settlement,hp,settlement?.HpAfter??hp,settlement?.Damage??0,outcome)
             {DachengPassive=grant,MagicAttack=new(s,externalSeed,external,externalDraws,actorDraw,weaponDraw,maximum,midpoint,attack,weapon,type1)};
     }

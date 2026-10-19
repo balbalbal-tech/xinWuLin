@@ -6,8 +6,8 @@ public static class MobileBladeRootCombatContract
 {
     public const string RuntimeMode="new-mobile-blade-root-combat-25-8-v1";
     public const string PolicyId="new-blade-gs2359-2360-root-combat-v1";
-    public const int ActionCatalogVersion=15;
-    public const string CatalogFreshError="blade_root_catalog15_requires_new_fresh_save";
+    public const int ActionCatalogVersion=16;
+    public const string CatalogFreshError="blade_root_catalog16_requires_new_fresh_save";
     public const string TumoDefinitionId="gs2359-mobile1038-l1-root-combat-v1";
     public const string WubuDefinitionId="gs2360-mobile11027-l1-root-combat-v1";
     public const string ZhanmoDefinitionId="gs24-mobile11036-l1-root-combat-v1";
@@ -18,6 +18,7 @@ public static class MobileBladeRootCombatContract
     public const string LuohanDefinitionId="gs35-mobile11069-l1-root-combat-v1";
     public const string JiayeDefinitionId="gs36-mobile11070-l1-root-combat-v1";
     public const string WeituoDefinitionId="gs38-mobile11072-l1-root-combat-v1";
+    public const string WenshuDefinitionId="gs39-mobile11073-l1-root-combat-v1";
     public const string FirstImpactLethalSkip="first-impact-lethal";
     public static readonly MobileBladeFollowupDefinition DamoFollowup=new(172,1,18,"NEW-damo172-after-first-impact-core18-v1");
     public static readonly MobileBladeFollowupDefinition WuchangFollowup=new(1910,1,11,"NEW-wuchang1910-after-first-impact-core11-v1");
