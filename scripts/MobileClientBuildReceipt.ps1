@@ -1,4 +1,4 @@
-# NEW local build-success receipt. No source/asset contents are hashed.
+﻿# NEW local build-success receipt. No source/asset contents are hashed.
 # Call Begin/Complete under the launcher's exclusive lease; Assert under its read lease.
 function Get-MobileClientBuildReceiptPath([string]$Root) {
     return Join-Path $Root 'runtime/mobile-client-build-success.json'

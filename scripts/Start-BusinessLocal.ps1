@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target)
+﻿param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent

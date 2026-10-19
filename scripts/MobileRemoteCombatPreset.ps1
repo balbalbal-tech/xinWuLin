@@ -1,4 +1,4 @@
-# Explicit NEW two-player GS35 preview. Reuse only strict resource paths, not Field15 flags.
+﻿# Explicit NEW two-player GS35 preview. Reuse only strict resource paths, not Field15 flags.
 . (Join-Path $PSScriptRoot 'MobileFieldCombatPreset.ps1')
 function Get-MobileRemoteCombatPreset([ValidateSet('Server','Client')][string]$Target) {
     return @{
