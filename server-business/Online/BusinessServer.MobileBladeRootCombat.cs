@@ -19,9 +19,9 @@ public sealed partial class BusinessServer
         TumoTargetAllowed(entry.Subject.SourceNpcId)&&_store.State.MobileTumoCasts!.Values.Any(ledger=>ledger.Casts.LastOrDefault() is{Status:"pending"} root&&
             RootAcceptedTargetUid(root)==entry.Subject.SourceNpcId&&root.TargetSessionEpoch==_mobilePracticeWorldEpoch&&root.TargetCreation==generation);
 
-    private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1)
+    private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)
     {
-        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||!cast.CastSent||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
+        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
             (ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
                 root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||
             RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||
@@ -49,9 +49,11 @@ public sealed partial class BusinessServer
             if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,cast.Lease)||
                 !_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope)||!ReferenceEquals(session.Cast,cast)||
                 session.MovementSerial!=cast.MovementSerial||!TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope)||
-                !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||!weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||
-                weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||
-                !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,1.2))
+                !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||
+                (MobileBladeBasicAttackContract.IsDefinitionShapeValid(cast.Definition)?
+                    !RootBasicEmpty(scope)||ordinaryPoint is null||RootBasicTargetPoint(scope,entry)!=ordinaryPoint||ordinaryCoreFrame!=_mobileCore!.Frame:
+                    !weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||
+                    !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,1.2)))
                 throw new InvalidOperationException("blade_root_impact_stale_owner");
         }
         // LastFrame is this exact NPC's most recently completed source frame,
@@ -64,7 +66,7 @@ public sealed partial class BusinessServer
         var result=CommitTumo(peer,next=>ordinal==1?
             MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,
                 checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
-                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame):
+                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame,ordinaryPoint,ordinaryCoreFrame):
             MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,
                 checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
                 PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame),Validate);

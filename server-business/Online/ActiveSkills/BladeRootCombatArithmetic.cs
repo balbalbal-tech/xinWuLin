@@ -45,6 +45,7 @@ internal sealed record BladeRootCombatTrace(
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackTrace? PhysicalAttack { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LuohanMagicAttackTrace? MagicAttack { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileDachengPassiveGrant? DachengPassive { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryRootAttackTrace? OrdinaryAttack { get; init; }
 }
 
 // Explicit NEW finite test combat. This adapts the proven generic factor and

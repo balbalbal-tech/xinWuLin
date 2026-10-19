@@ -410,6 +410,7 @@ public sealed partial class BusinessServer
         CompleteMobileRootEnemyCombat();
         CompleteMobileWenshu();
         TickMobileBasicAttack(true);
+        TickMobileRootBasicAttack();
         TickMobileCombatWander();
         PublishSourceMovementMainTail(result);
     }

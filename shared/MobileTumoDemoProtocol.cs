@@ -62,6 +62,9 @@ public sealed record MobileTumoDemoState:Versioned
     // Exact optional capability; legacy catalog18 servers omit it.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileBladeGasSupplyPolicy? GasSupplyPolicy{get;init;}
+    // Independently negotiated innate action; never part of the thirteen-item K catalog.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeBasicAttackState? BasicAttack{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

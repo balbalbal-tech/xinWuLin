@@ -44,7 +44,7 @@ internal static class MobileBladeGasSupplyStorePolicy
         var previous=owner.Casts[afterSequence-1];
         var next=afterSequence<owner.Casts.Count?owner.Casts[afterSequence]:null;
         long expectedOwnerRevision=checked(1L+afterSequence+supplyIndex+
-            owner.Casts.Take(afterSequence).Sum(c=>(c.RootImpact is null?0:1)+(c.FollowupImpact is null?0:1)+(c.Status=="pending"?0:1)));
+            owner.Casts.Take(afterSequence).Sum(c=>(c.RootImpact is null?0:1)+(c.FollowupImpact is null?0:1)+(c.Status=="pending"?0:1)+MobileOrdinaryRootCastPolicy.EventCount(c)));
         var before=new MobileBladeGasState(gasPolicy,1,gasValue,10,gasRevision);
         var after=new MobileBladeGasState(MobileBladeGasSupplyContract.GasPolicyId,1,10,10,checked(gasRevision+1));
         if(r.CharacterId!=id||r.Generation!=generation||previous.Status=="pending"||

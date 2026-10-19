@@ -36,7 +36,7 @@ public static class MobileBladeRootCombatContract
     internal static bool HasImpactOrdinalAndSkip(MobileBladeRootImpactWitness w)
     {
         bool followup=MobileBladeRootAdmissionShapes.HasFollowup(w.DefinitionId);
-        return MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)&&
+        return (MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)||w.DefinitionId==MobileBladeBasicAttackContract.DefinitionId)&&
             (followup?w.Ordinal is 1 or 2:w.Ordinal==1)&&
             (w.FollowupSkipReason is null||followup&&w.Ordinal==1&&
                 w.FollowupSkipReason==FirstImpactLethalSkip&&w.HpAfter==0)&&
@@ -45,7 +45,7 @@ public static class MobileBladeRootCombatContract
     }
     public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";
     public const uint TargetUid=28732;
-    public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)=>MobileBladeRootAdmissionShapes.MatchesDefinition(d);
+    public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)=>MobileBladeRootAdmissionShapes.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsDefinitionShapeValid(d);
     public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>MobileBladeRootAdmissionShapes.MatchesCatalog(values);
     public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&HasWitnessValues(w);
     internal static bool HasWitnessValues(MobileBladeRootImpactWitness? w)=>w is not null&&

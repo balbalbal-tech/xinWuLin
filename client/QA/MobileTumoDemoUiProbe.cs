@@ -185,6 +185,109 @@ public partial class MobileTumoDemoUiProbe : Node
             "death_ui_cleanup_never_changes_resource_projection_or_autorevives");
         business.Free();adventure.Free();await Frames();
     }
+    private Action<InputEvent>? _basicClickProbeInput;
+    public override void _Input(InputEvent input) => _basicClickProbeInput?.Invoke(input);
+    private async Task ProbeRootBasicClick(GameUi ui)
+    {
+        // Real viewport press/release + the original gesture and production
+        // dispatch adapter. Pick identities/admission are explicit fixtures:
+        // this does not load a world actor, raycast it or send a network packet.
+        var gesture=new Jianxia2.Client.World.SourceClickGesture();
+        var key=new BusinessMain.MobileBladeClickIdentity(new object(),new object(),new object(),new object(),new object());
+        BusinessMain.MobileBladeClickIdentity? previous=null,pressed=null;
+        bool inputCurrent=true,admitted=true,canSubmit=true;
+        int submitted=0,attempts=0,commits=0;
+        string reason="",notice="";
+        var business=new BusinessMain();Set(business,"_mobileBladeSelectedDisplayId",11038);
+        bool Submit(){++attempts;if(!canSubmit)return false;++submitted;canSubmit=false;reason="busy";return true;}
+        _basicClickProbeInput=input=>
+        {
+            gesture.Observe(input,GetViewport().GetScreenTransform());
+            if(input is not InputEventMouseButton {ButtonIndex:MouseButton.Left} mouse)return;
+            if(!inputCurrent || Jianxia2.Client.World.SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))
+            {gesture.Cancel();pressed=null;return;}
+            if(mouse.Pressed){pressed=key;gesture.Begin(mouse,GetViewport().GetScreenTransform());}
+            else if(pressed is { } captured)
+            {
+                pressed=null;
+                if(gesture.TryRelease(mouse)&&BusinessMain.SameMobileBladeClick(captured,key))
+                {
+                    ++commits;
+                    BusinessMain.DispatchMobileRootBasicClick(previous,key,inputCurrent,admitted,"目标",Submit,()=>reason,out notice);
+                    previous=key;
+                }
+            }
+        };
+        async Task Pointer(bool down,Vector2 point)
+        {
+            GetViewport().PushInput(new InputEventMouseButton {ButtonIndex=MouseButton.Left,Pressed=down,
+                Position=point,GlobalPosition=point,ButtonMask=down?MouseButtonMask.Left:0},true);
+            await Frames(1);
+        }
+        var point=new Vector2(100,200);
+        async Task Tap(){await Pointer(true,point);await Pointer(false,point);}
+        try
+        {
+            ui.ResetMobileTumoDemo();ui.CloseMobileHeroLife();await Frames();
+            GD.Print($"BASIC_CLICK_UI_DOMAIN root={ui.GetGlobalRect()} filter={ui.MouseFilter} viewport={GetViewport().GetVisibleRect()} point={point} gui={Jianxia2.Client.World.SourceClickGesture.IsPointerOverGui(GetViewport(),point)}");
+            Check(GetViewport().GetVisibleRect().HasPoint(point)&&
+                !Jianxia2.Client.World.SourceClickGesture.IsPointerOverGui(GetViewport(),point),"basic_fixture_pointer_is_outside_current_original_GUI");
+            await Tap();
+            Check(commits==1&&submitted==0&&attempts==0&&notice.Contains("再次点击同一目标"),"basic_first_real_press_release_only_selects");
+            await Pointer(true,point);
+            Check(submitted==0&&attempts==0,"basic_second_press_alone_cannot_submit");
+            await Pointer(false,point);
+            Check(commits==2&&submitted==1&&attempts==1&&notice.Contains("不会自动连击"),"basic_second_same_identity_release_submits_once");
+            Check(Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,"basic_dispatch_does_not_read_or_mutate_selected_K_skill");
+            await Frames(5);Check(submitted==1&&attempts==1,"basic_idle_frames_do_not_repeat_or_autoqueue");
+            await Tap();Check(submitted==1&&attempts==2&&notice.Contains("待确认"),"basic_pending_repeat_preserves_selection_without_second_submission");
+            canSubmit=true;key=key with {Entry=new object(),Creation=new object(),Death=new object()};await Tap();
+            Check(submitted==1&&attempts==2&&notice.Contains("已选中"),"basic_changed_target_real_click_only_selects");
+            await Tap();Check(submitted==2&&attempts==3,"basic_changed_target_requires_its_own_second_click");
+            var stable=key;
+            var changed=new[]{key with {Owner=new object()},key with {Scope=new object()},key with {Entry=new object()},
+                key with {Creation=new object()},key with {Death=new object()}};
+            foreach(var next in changed)
+            {
+                previous=stable;key=next;canSubmit=true;int oldAttempts=attempts;await Tap();
+                Check(attempts==oldAttempts&&submitted==2,"basic_identity_component_change_is_first_click_"+Array.IndexOf(changed,next));
+            }
+            previous=key;admitted=false;canSubmit=true;int before=attempts;await Tap();
+            Check(attempts==before&&submitted==2&&notice.Contains("未开放"),"basic_unaccepted_cap_never_calls_submission_adapter");
+            admitted=true;canSubmit=false;
+            // Actual three-item equipment qualification is in the Networking
+            // consumer; here the common denial code uses the production UI map.
+            reason=MobileBladeBasicAttackContract.WeaponRequiredError;await Tap();
+            Check(submitted==2&&notice.Contains("I/F4")&&notice.Contains("点击已装备的武器卸下")&&previous==key,
+                "basic_armed_reason_is_visible_and_selection_retained");
+            reason="moving";await Tap();
+            Check(submitted==2&&notice.Contains("不会自动停步或追击"),"basic_moving_denial_does_not_stop_or_queue_attack");
+            Check(BusinessMain.MobileRootBasicClickReason("mobile_tumo_position_or_range").Contains("当前位置或目标距离") &&
+                BusinessMain.MobileRootBasicClickReason("blade_root_basic_attack_cooldown").Contains("尚未恢复") &&
+                BusinessMain.MobileRootBasicClickReason("blade_root_basic_attack_waiting_for_state").Contains("时钟状态") &&
+                !BusinessMain.MobileRootBasicClickReason("/private/server").Contains("/private"),"basic_server_reasons_are_bounded_and_do_not_claim_acceptance");
+            int oldCommits=commits;before=attempts;inputCurrent=false;await Tap();
+            Check(commits==oldCommits&&attempts==before,"basic_unavailable_life_or_input_drops_real_gesture");
+            inputCurrent=true;canSubmit=true;await Pointer(true,point);inputCurrent=false;await Pointer(false,point);
+            Check(commits==oldCommits&&attempts==before,"basic_lost_input_between_press_release_cannot_submit");
+            inputCurrent=true;await Pointer(true,point);key=key with {Creation=new object()};await Pointer(false,point);
+            Check(commits==oldCommits&&attempts==before,"basic_creation_replaced_during_gesture_cannot_submit");
+            previous=key;await Pointer(true,point);
+            GetViewport().PushInput(new InputEventMouseMotion {Position=point+new Vector2(20,0),GlobalPosition=point+new Vector2(20,0),
+                Relative=new(20,0),ButtonMask=MouseButtonMask.Left},true);await Frames(1);
+            await Pointer(false,point);
+            Check(commits==oldCommits&&attempts==before,"basic_real_drag_returning_to_start_does_not_attack");
+            var blocker=new Button {Position=point-new Vector2(25,20),Size=new(50,40),Text="UI",MouseFilter=Control.MouseFilterEnum.Stop};
+            AddChild(blocker);await Frames();await Tap();
+            Check(commits==oldCommits&&attempts==before,"basic_real_GUI_hit_cancels_world_gesture");
+            blocker.QueueFree();await Frames();
+            previous=key;await Pointer(true,point);gesture.Cancel();pressed=null;await Pointer(false,point);
+            Check(commits==oldCommits&&attempts==before,"basic_explicit_retirement_cancels_old_release");
+            previous=null;await Tap();await Tap();
+            Check(submitted==3&&attempts==before+1,"basic_fresh_gesture_after_cancellation_requires_selection_then_repeat");
+        }
+        finally{_basicClickProbeInput=null;gesture.Cancel();business.Free();}
+    }
     public override async void _Ready()
     {
         try
@@ -216,7 +319,9 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(combinedReason.Contains("当前位置或目标距离") && combinedReason.Contains("等待位置同步") && !combinedReason.Contains("mobile_tumo"), "real_combined_host_rejection_has_position_and_range_guidance");
             Check(DisplayServer.GetName() == "headless", "actual_nodes_only");
             GetWindow().Size = new Vector2I(960, 600); GetWindow().ContentScaleSize = Vector2I.Zero;
-            var ui = new GameUi { WantedEnvelopeProbeOnly = true }; AddChild(ui); ui.SetProcess(false);
+            // The fixture skips _Ready; mirror its root Ignore setting as well as
+            // the page/modal below, so the synthetic root is not a full-screen GUI blocker.
+            var ui = new GameUi { WantedEnvelopeProbeOnly = true, MouseFilter = Control.MouseFilterEnum.Ignore }; AddChild(ui); ui.SetProcess(false);
             typeof(GameUi).GetProperty("WantedEnvelopeProbeOnly", Private)!.SetValue(ui, false);
             typeof(GameUi).GetProperty(nameof(GameUi.Page))!.SetValue(ui, "adventure"); ui.Theme = Ui.MakeTheme(); Ui.Fill(ui);
             var page = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -929,6 +1034,7 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!refillButton.IsVisibleInTree() && refillButton.Disabled && refillRequests==1, "demo22_keeps_refill_hidden_after_mode_change");
             ui.ResetMobileTumoDemo();await Frames();Check(refillRequests==1 && !ui.MobileTumoDemoOpen, "reset_does_not_retry_or_preserve_refill_action");
             await ProbeRootHeroLife(ui,refill);
+            await ProbeRootBasicClick(ui);
             GD.Print("BLADE_UI_COMPLETE checks="+_checks); GetTree().Quit(0);
         }
         catch(Exception error) { GD.PrintErr("BLADE_UI_FAILURE "+error); GetTree().Quit(1); }

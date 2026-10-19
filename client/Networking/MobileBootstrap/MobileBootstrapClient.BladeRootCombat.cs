@@ -27,7 +27,7 @@ public sealed partial class MobileBootstrapClient
     {
         if (state.RootImpact is not { } witness) return;
         if (!CanUseBladeRootPresentation || !BladeRootWitnessShapeValid(witness) ||
-            _tumoStage != 3 || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated || _bladeRootWitness is not null ||
+            !TumoImpactStageValid(_tumoRoot?.Definition, _tumoStage) || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated || _bladeRootWitness is not null ||
             _tumoRoot is not { Instance: > 0 } root || !state.Saved ||
             witness.Ordinal != _bladeRootImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(root.Definition, witness.Ordinal) ||
             state.PendingCastSerial != root.Serial || state.PendingCastInstance != root.Instance ||
@@ -48,7 +48,7 @@ public sealed partial class MobileBootstrapClient
 
     private void ReceiveBladeRootHurt(MobileUnitHurt hurt)
     {
-        if (!CanUseBladeRootPresentation || _tumoStage != 3 || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated ||
+        if (!CanUseBladeRootPresentation || !TumoImpactStageValid(_tumoRoot?.Definition, _tumoStage) || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated ||
             _tumoRoot is not { Instance: > 0 } root || _bladeRootWitness is not { } witness ||
             witness.Ordinal != _bladeRootImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(root.Definition, witness.Ordinal) ||
             !CurrentBladeRootTarget(root) || hurt.Attacker != HeroGuid || hurt.Target != root.Target.Guid ||

@@ -31,6 +31,7 @@ internal sealed record StoredMobileBladeRootImpact
     [JsonRequired] public long ResolvedMs{get;init;}
     [JsonRequired] public uint Frame{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? AcceptedCoreFrame{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryRootCollision? OrdinaryCollision{get;init;}
     [JsonRequired] public string TargetSessionEpoch{get;init;}="";
     [JsonRequired] public uint MapId{get;init;}
     [JsonRequired] public uint TargetUid{get;init;}
@@ -287,6 +288,7 @@ internal static class MobileBladeRootCombatPolicy
     internal static bool HasFollowup(OnlineState state,StoredMobileTumoCast cast)=>FollowupFor(state,cast) is not null;
     internal static bool ImpactPlanComplete(OnlineState state,StoredMobileTumoCast cast)
     {
+        if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))return MobileOrdinaryRootCastPolicy.Complete(cast);
         if(cast.RootImpact is null)return false;
         if(!HasFollowup(state,cast))return cast.FollowupImpact is null&&cast.FollowupSkipReason is null;
         return cast.RootImpact.Trace.HpAfter==0?
@@ -346,7 +348,7 @@ internal static class MobileBladeRootCombatPolicy
                 throw new InvalidDataException("blade_root_ledger_owner");
             if(owner.InitialExternalSeed is not uint external||owner.ExternalSeed is null||owner.ExternalDrawCount is null or <0)
                 throw new InvalidDataException("blade_root_external_rng_required");
-            uint seed=owner.InitialProbabilitySeed;long draws=0,externalDraws=0,impacts=0,ended=0;
+            uint seed=owner.InitialProbabilitySeed;long draws=0,externalDraws=0,impacts=0,ended=0,ordinaryEvents=0;
             foreach(var cast in casts.Casts)
             {
                 if(!IsEpoch(cast.TargetSessionEpoch))throw new InvalidDataException("blade_root_accepted_epoch");
@@ -369,6 +371,8 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("zhanmo_accepted_weapon_mismatch");
                 }
                 else if(cast.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
+                MobileOrdinaryRootCastPolicy.Validate(state,id,cast);
+                ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
                 ValidatePlan(state,cast);
                 Check(cast.RootImpact,false);Check(cast.FollowupImpact,true);
@@ -393,11 +397,13 @@ internal static class MobileBladeRootCombatPolicy
                     {external=sampled.ExternalSeedAfter;externalDraws=checked(externalDraws+sampled.ExternalDrawCount);}
                     if(exact.MagicAttack is{} magic)
                     {external=magic.ExternalSeedAfter;externalDraws=checked(externalDraws+magic.ExternalDrawCount);}
+                    if(exact.OrdinaryAttack is{} ordinary)
+                    {external=ordinary.ExternalSeedAfter;externalDraws=checked(externalDraws+ordinary.ExternalDrawCount);}
                     impacts++;
                 }
             }
             if(owner.ProbabilitySeed!=seed||owner.DrawCount!=draws||owner.ExternalSeed!=external||owner.ExternalDrawCount!=externalDraws||owner.Revision!=checked(impacts+1)||
-               casts.Revision!=checked(1+casts.Casts.Count+impacts+ended+(casts.GasSupplies?.Count??0)))
+               casts.Revision!=checked(1+casts.Casts.Count+impacts+ended+ordinaryEvents+(casts.GasSupplies?.Count??0)))
                 throw new InvalidDataException("blade_root_rng_chain");
         }
     }
@@ -405,13 +411,13 @@ internal static class MobileBladeRootCombatPolicy
     // Each call stages one ordinal in a private whole-save proposal. The Host
     // holds a new live-health lease through commit/publication for that ordinal.
     internal static StoredMobileBladeRootImpact StageImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
-        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid=null,long acceptedCoreFrame=0)=>
-        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,false);
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid=null,long acceptedCoreFrame=0,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null)=>
+        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,false,ordinaryTargetPoint,ordinaryCoreFrame);
     internal static StoredMobileBladeRootImpact StageFollowupImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
         string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame)=>
         StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,true);
     private static StoredMobileBladeRootImpact StageOrdinal(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
-        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup)
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null)
     {
         RequireAcceptedTargetUid(next,targetUid);int version=LedgerVersion(next);var health=HealthPolicy(next);
         if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
@@ -441,8 +447,17 @@ internal static class MobileBladeRootCombatPolicy
                now<first.ResolvedMs||frame<first.Frame||(targetRevision<first.TargetRevision||first.Trace.Damage>0&&targetRevision==first.TargetRevision))
                 throw new InvalidOperationException("blade_followup_early_stale_or_duplicate");
         }
+        OrdinaryRootCollision? ordinaryCollision=null;
+        if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))
+        {
+            if(followup||ordinaryCoreFrame is not long sourceFrame||now<(cast.OrdinaryMissile?.ActivatedMs??cast.AcceptedMs)||
+               !OrdinaryRootCombatArithmetic.IsEmpty(next,id))throw new InvalidOperationException("ordinary_root_impact_lifecycle_or_weapon");
+            MobileOrdinaryRootCastPolicy.RequireCollision(cast,sourceFrame,ordinaryTargetPoint);
+            ordinaryCollision=new(sourceFrame,ordinaryTargetPoint!);
+        }
+        else if(ordinaryTargetPoint is not null||ordinaryCoreFrame is not null)throw new InvalidOperationException("ordinary_root_collision_forbidden");
         var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health,followup);
-        var impact=new StoredMobileBladeRootImpact{ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
+        var impact=new StoredMobileBladeRootImpact{OrdinaryCollision=ordinaryCollision,ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
         var after=followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
@@ -451,8 +466,8 @@ internal static class MobileBladeRootCombatPolicy
         // Compute all checked increments before publishing any proposal field.
         var nextCasts=casts with{Revision=checked(casts.Revision+1),Casts=[..casts.Casts.Take(casts.Casts.Count-1),after]};
         var nextOwner=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,DrawCount=checked(owner.DrawCount+trace.DrawCount),
-            ExternalSeed=trace.PhysicalAttack?.ExternalSeedAfter??trace.MagicAttack?.ExternalSeedAfter??owner.ExternalSeed,
-            ExternalDrawCount=checked(owner.ExternalDrawCount.Value+(trace.PhysicalAttack?.ExternalDrawCount??trace.MagicAttack?.ExternalDrawCount??0))};
+            ExternalSeed=trace.PhysicalAttack?.ExternalSeedAfter??trace.MagicAttack?.ExternalSeedAfter??trace.OrdinaryAttack?.ExternalSeedAfter??owner.ExternalSeed,
+            ExternalDrawCount=checked(owner.ExternalDrawCount.Value+(trace.PhysicalAttack?.ExternalDrawCount??trace.MagicAttack?.ExternalDrawCount??trace.OrdinaryAttack?.ExternalDrawCount??0))};
         var metric=next.MobileMetricRecords[id];var nextMetric=metric with{Revision=checked(metric.Revision+1)};
         long playerRevision=checked(next.AdventurePlayers[id].Revision+1);
         next.MobileTumoCasts![id]=nextCasts;next.MobileBladeRootCombats![id]=nextOwner;next.MobileMetricRecords[id]=nextMetric;
@@ -463,6 +478,12 @@ internal static class MobileBladeRootCombatPolicy
     {
         var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
         MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
+        if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))
+        {
+            if(followup||cast.PhysicalAttack is not null||cast.MagicAttack is not null)throw new InvalidDataException("ordinary_root_primary_only");
+            OrdinaryRootCombatArithmetic.ValidateSnapshot(state,id,cast.OrdinaryAttack);
+            return OrdinaryRootCombatArithmetic.Resolve(cast.OrdinaryAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
         if(followup)
         {
             var plan=FollowupFor(state,cast)??throw new InvalidDataException("blade_followup_definition_required");

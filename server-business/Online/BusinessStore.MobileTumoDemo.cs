@@ -32,6 +32,8 @@ internal sealed record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeGasState? GasAfter{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? GasCost{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LuohanMagicAttackSnapshot? MagicAttack{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryRootAttackSnapshot? OrdinaryAttack{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredOrdinaryRootMissile? OrdinaryMissile{get;init;}
     [JsonRequired] public uint WeaponGuid{get;init;}
     [JsonRequired] public uint WeaponSerial{get;init;}
     [JsonRequired] public long TargetCreation{get;init;}
@@ -131,7 +133,8 @@ internal static class MobileTumoDemoPolicy
     private static bool HashText(string? s)=>s is{Length:64}&&s.All(char.IsAsciiHexDigit);
     private static MobileBladeActionDefinition RequireDefinition(OnlineState state,MobileBladeActionDefinition? definition)
     {
-        var exact=definition is null?null:MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
+        var exact=definition is null?null:MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeBasicAttackContract.DefinitionId?
+            OrdinaryRootDefinitions.For(state):MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
             BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId):MobileBladeRootCombatPolicy.WorldEnabled(state)?
             BladeRootCombatDefinitions.Find(definition.DisplaySkillId):BladeActionDefinitions.Find(definition.DisplaySkillId);
         if(definition is null||exact is null||definition!=exact)
@@ -145,7 +148,7 @@ internal static class MobileTumoDemoPolicy
         // Root and endurance deliberately share source/display IDs, but not the
         // complete configuration digest. Do not take the first ID-only match.
         var matches=new[]{BladeActionDefinitions.Find(receipt.DefinitionId),BladeRootCombatDefinitions.Find(receipt.DefinitionId),
-            BladeRootEnduranceDefinitions.Find(receipt.DefinitionId)}.OfType<MobileBladeActionDefinition>().Where(definition=>
+            BladeRootEnduranceDefinitions.Find(receipt.DefinitionId),OrdinaryRootDefinitions.Find(receipt.DefinitionId,receipt.ConfigurationDigest??"")}.OfType<MobileBladeActionDefinition>().Where(definition=>
             receipt.SourceSkillId==definition.SourceSkillId&&receipt.DisplaySkillId==definition.DisplaySkillId&&
             receipt.SkillLevel==definition.Level&&receipt.ManaCost==definition.ManaCost&&
             receipt.ConfigurationDigest==definition.ConfigurationDigest).ToArray();
@@ -216,7 +219,7 @@ internal static class MobileTumoDemoPolicy
                 if(rootWorld)
                 {
                     MobileBladeGasSupplyStorePolicy.ConsumeAfter(c,id,p.CharacterGeneration,i,ref supplyIndex,ref gasValue,ref gasRevision,ref gasPolicy);
-                    if(!MobileLuohanRootContract.IsRequirementValid(definition)||v.Requirement!=definition.Requirement)
+                    if(!(MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)||MobileLuohanRootContract.IsRequirementValid(definition))||v.Requirement!=definition.Requirement)
                         throw new InvalidDataException("luohan_cast_requirement");
                     int cost=definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0;
                     var before=new MobileBladeGasState(gasPolicy,1,gasValue,10,gasRevision);
@@ -225,11 +228,11 @@ internal static class MobileTumoDemoPolicy
                     var after=before with{Current=gasValue,Revision=gasRevision};
                     if(v.GasCost!=cost||v.GasBefore!=before||v.GasAfter!=after)
                         throw new InvalidDataException("luohan_gas_receipt");
-                    expectedWeapon=definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
+                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
                         definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
                         MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
                 }
-                else if(v.Requirement is not null||v.GasBefore is not null||v.GasAfter is not null||v.GasCost is not null||v.MagicAttack is not null)
+                else if(v.Requirement is not null||v.GasBefore is not null||v.GasAfter is not null||v.GasCost is not null||v.MagicAttack is not null||v.OrdinaryAttack is not null||v.OrdinaryMissile is not null)
                     throw new InvalidDataException("blade_demo_forbids_luohan_fields");
                 if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
                 {
@@ -260,6 +263,7 @@ internal static class MobileTumoDemoPolicy
                         throw new InvalidDataException("zhanmo_accepted_weapon_mismatch");
                 }
                 else if(v.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
+                MobileOrdinaryRootCastPolicy.Validate(s,id,v);
                 DaxumiRootCombatArithmetic.ValidateAccepted(s,v);
                 MobileDachengPassivePolicy.ValidateAccepted(s,id,v.DachengPassive);
                 _=MobileBladeRootCombatPolicy.TargetUidFor(s,v);
@@ -285,7 +289,8 @@ internal static class MobileTumoDemoPolicy
         MobileBladeRootCombatPolicy.Validate(s);
     }
     internal static StoredMobileTumoCast StageAccept(OnlineState next,uint id,int generation,string operation,string requestHash,uint serial,long now,
-        int expectedMp,int expectedMaxMp,long targetCreation,MobileBladeActionDefinition definition,string? targetSessionEpoch=null,uint? targetUid=null,DaxumiTargetDefenseSnapshot? targetDefense=null)
+        int expectedMp,int expectedMaxMp,long targetCreation,MobileBladeActionDefinition definition,string? targetSessionEpoch=null,uint? targetUid=null,DaxumiTargetDefenseSnapshot? targetDefense=null,
+        long? ordinaryDispatchFrame=null,MobileWenshuOrigin? ordinaryOrigin=null)
     {
         definition=RequireDefinition(next,definition);
         MobileBladeRootCombatPolicy.RequireAcceptedTargetUid(next,targetUid);
@@ -319,23 +324,33 @@ internal static class MobileTumoDemoPolicy
             cooldown=definition.Cooldown??throw new InvalidDataException("blade_root_cooldown_definition");
             cooldownReadyAt=checked(now+cooldown.DurationMs);
         }
+        bool ordinary=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition);
+        StoredOrdinaryRootMissile? ordinaryMissile=null;OrdinaryRootAttackSnapshot? ordinaryAttack=null;
+        if(ordinary)
+        {
+            if(ordinaryDispatchFrame is not long dispatch||dispatch<0)throw new InvalidOperationException("ordinary_root_dispatch_frame");
+            MobileOrdinaryRootCastPolicy.RequireOrigin(ordinaryOrigin);
+            ordinaryAttack=OrdinaryRootCombatArithmetic.Capture(next,id);
+            ordinaryMissile=new(dispatch,ordinaryOrigin!);
+        }
+        else if(ordinaryDispatchFrame is not null||ordinaryOrigin is not null)throw new InvalidOperationException("ordinary_root_dispatch_forbidden");
         var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];
         bool rootWorld=MobileBladeRootCombatPolicy.WorldEnabled(next);
         var gasBefore=Gas(next,id);MobileBladeGasState? gasAfter=gasBefore;int? gasCost=null;
         if(rootWorld)
         {
-            if(!MobileLuohanRootContract.MatchesEquipment(definition,weapon))
+            if(!ordinary&&!MobileLuohanRootContract.MatchesEquipment(definition,weapon))
                 throw new InvalidOperationException(MobileLuohanRootContract.WeaponRequiredError);
             gasCost=definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0;
             if(gasBefore is null||gasBefore.Current<gasCost.Value)throw new InvalidOperationException(MobileLuohanRootContract.GasInsufficientError);
             if(gasCost.Value!=0)gasAfter=gasBefore with{Current=gasBefore.Current-gasCost.Value,Revision=checked(gasBefore.Revision+1)};
         }
-        if(!weapon.Known||!weapon.Approved||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
+        if(!ordinary&&(!weapon.Known||!weapon.Approved)||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
         var physical=definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
         var magic=definition.SourceSkillId==46?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41?LuohanRootCombatArithmetic.Capture(next,id):null;
-        var value=new StoredMobileTumoCast{Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
-            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=weapon.WireGuid,WeaponSerial=weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
+        var value=new StoredMobileTumoCast{OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
+            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=ordinary?0:weapon.WireGuid,WeaponSerial=ordinary?0:weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
         next.MobileTumoCasts[id]=casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]};
@@ -343,6 +358,10 @@ internal static class MobileTumoDemoPolicy
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;
     }
+    internal static StoredMobileTumoCast StageOrdinaryActivate(OnlineState next,uint id,long sequence,long now,long frame)=>
+        MobileOrdinaryRootCastPolicy.Stage(next,id,sequence,now,frame,false);
+    internal static StoredMobileTumoCast StageOrdinaryRetire(OnlineState next,uint id,long sequence,long now,long frame)=>
+        MobileOrdinaryRootCastPolicy.Stage(next,id,sequence,now,frame,true);
     internal static StoredMobileTumoCast StageEnd(OnlineState next,uint id,long sequence,long now,bool cancelled,string reason)
     {
         var ledger=next.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("mobile_tumo_end_owner");
@@ -351,8 +370,13 @@ internal static class MobileTumoDemoPolicy
         _=DefinitionFor(next,root); // End/cancel cannot erase or reinterpret the accepted skill.
         if(root.Sequence!=sequence||now<root.AcceptedMs||reason.Length is <1 or >128)throw new InvalidOperationException("mobile_tumo_end_identity");
         if(root.Status!="pending")return root;
+        MobileOrdinaryRootCastPolicy.Validate(next,id,root);
         if(MobileBladeRootCombatPolicy.WorldEnabled(next)&&!cancelled&&!MobileBladeRootCombatPolicy.ImpactPlanComplete(next,root))
             throw new InvalidOperationException("blade_root_completion_requires_impact_plan");
+        if(!cancelled&&MobileOrdinaryRootCastPolicy.IsOrdinary(root)&&now-root.AcceptedMs<MobileBladeBasicAttackContract.NormalStopMilliseconds)
+            throw new InvalidOperationException("ordinary_root_normal_stop_too_early");
+        if(MobileOrdinaryRootCastPolicy.IsOrdinary(root)&&now<(root.OrdinaryMissile?.RetiredMs??root.RootImpact?.ResolvedMs??root.OrdinaryMissile?.ActivatedMs??root.AcceptedMs))
+            throw new InvalidOperationException("ordinary_root_end_before_lifecycle");
         var ended=root with{Status=cancelled?"cancelled":"resolved",EndedMs=now,Reason=reason};
         next.MobileTumoCasts![id]=ledger with{Revision=checked(ledger.Revision+1),Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),ended]};
         var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};

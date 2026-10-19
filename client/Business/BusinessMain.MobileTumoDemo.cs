@@ -9,7 +9,8 @@ namespace Jianxia2.Client.Business;
 public partial class BusinessMain
 {
     private sealed record MobileTumoSelection(MobileBootstrapClient Owner, New_OrdinaryRenderScope Scope,
-        New_OrdinaryObject Entry, object Creation, object Death);
+        New_OrdinaryObject Entry, object Creation, object Death)
+    { public MobileBladeClickIdentity ClickIdentity => new(Owner, Scope, Entry, Creation, Death); }
     private readonly SourceClickGesture _mobileTumoClick = new();
     private MobileTumoSelection? _mobileTumoPressed, _mobileTumoReleased, _mobileTumoSelected;
     private Vector2 _mobileTumoReleasePosition;
@@ -201,6 +202,65 @@ public partial class BusinessMain
         { _mobileTumoReleased = pressed; _mobileTumoReleasePosition = mouse.Position; }
         GetViewport().SetInputAsHandled(); return true;
     }
+    // A finite same-target input adapter. Identity references are deliberately
+    // separate from GUID values, and the selected K skill is not an input.
+    // The caller proves a real world release/current input; Networking still
+    // owns life, idle/write tail, equipment, range, pending and frequency gates.
+    internal readonly record struct MobileBladeClickIdentity(object Owner, object Scope,
+        object Entry, object Creation, object Death);
+    internal static bool SameMobileBladeClick(MobileBladeClickIdentity a, MobileBladeClickIdentity b) =>
+        ReferenceEquals(a.Owner,b.Owner) && ReferenceEquals(a.Scope,b.Scope) &&
+        ReferenceEquals(a.Entry,b.Entry) && ReferenceEquals(a.Creation,b.Creation) && ReferenceEquals(a.Death,b.Death);
+    internal static bool DispatchMobileRootBasicClick(MobileBladeClickIdentity? previous,
+        MobileBladeClickIdentity current, bool inputCurrent, bool basicAdmitted, string targetName,
+        Func<bool> trySubmit, Func<string> unavailableReason, out string notice)
+    {
+        notice = "";
+        if (!inputCurrent) return false;
+        if (previous is not { } old || !SameMobileBladeClick(old,current))
+        {
+            notice = "已选中" + targetName + (basicAdmitted ?
+                "。再次点击同一目标可提交一次空手普通攻击；技能仍用K选择后按1。" :
+                "。先K选择技能，再点击快捷1或按1提交一次技能。");
+            return false;
+        }
+        if (!basicAdmitted)
+        { notice = "本次连接未开放空手普通攻击；目标保持选中，可用K选择技能后按1。"; return false; }
+        bool sent = trySubmit();
+        notice = sent ? "已请求一次空手普通攻击，等待服务器确认；不会自动连击。" : MobileRootBasicClickReason(unavailableReason());
+        return sent;
+    }
+    internal static string MobileRootBasicClickReason(string? code) => code switch
+    {
+        "blade_root_basic_attack_requires_empty_slot" => "本次普通攻击需要空手。按 I/F4 打开装备，点击已装备的武器卸下；等待同步后再点目标。",
+        "busy" => "仍有施法、补气或状态请求待确认；本次点击不会排队，请完成后再点目标。",
+        "moving" => "请先停稳并等待位置同步，再次点击目标；不会自动停步或追击。",
+        "target_unavailable" => "目标已失效或死亡，请重新选择当前目标。",
+        "mobile_tumo_position_or_range" => "当前位置或目标距离未符合普通攻击要求，请手动靠近、停稳并等待位置同步后再点目标。",
+        "blade_root_basic_attack_cooldown" => "普通攻击尚未恢复，请稍后再次点击；不会自动连击。",
+        "blade_root_basic_attack_unavailable" => "本次连接尚未确认空手普通攻击，请等待同步；目标保持选中。",
+        "blade_root_basic_attack_waiting_for_state" => "普通攻击或时钟状态正在同步，请等待后再次点击。",
+        _ => "普通攻击尚不可用，请确认角色、装备和服务器状态后再次点击。"
+    };
+    private bool CommitMobileTumoSelection(MobileTumoSelection released)
+    {
+        if (!MobileTumoInputReady || !MobileTumoSelectionCurrent(released)) return false;
+        var previous = _mobileTumoSelected is { } old && MobileTumoSelectionCurrent(old) ?
+            (MobileBladeClickIdentity?)old.ClickIdentity : null;
+        _mobileTumoSelected = released;
+        string name = released.Scope.Project(released.Entry).Name;
+        if (!MobileBladeDamageUiEnabled)
+        {
+            _ui.SetAdventureNotice("已选中" + name + "。先K选择刀法，再点击快捷1或按1提交一次动作演示。", prominent:true);
+            return false;
+        }
+        bool sent = DispatchMobileRootBasicClick(previous,released.ClickIdentity,true,
+            released.Owner.CanUseBladeRootBasicAttack,name,
+            () => released.Owner.TryCastBladeRootBasicAttack(released.Entry),
+            () => released.Owner.BladeRootBasicAttackUnavailableReason(released.Entry),out string notice);
+        _ui.SetAdventureNotice(notice,prominent:true);
+        return sent;
+    }
     private void ProcessMobileTumoDemoTarget()
     {
         if (!MobileBladeUiEnabled) return;
@@ -209,8 +269,7 @@ public partial class BusinessMain
             !SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileTumoReleasePosition) &&
             ReferenceEquals(_adventure.PickMobileNpc(_mobileTumoReleasePosition, true), released.Entry))
         {
-            _mobileTumoSelected = released;
-            _ui.SetAdventureNotice("已选中" + released.Scope.Project(released.Entry).Name + (MobileBladeDamageUiEnabled ? "。先K选择技能，再点击快捷1或按1提交一次" : "。先K选择刀法，再点击快捷1或按1提交一次") + (_mobileBladeRootEnduranceEnabled ? "单个耐打目标试验；切换目标不会自动攻击。" : _mobileBladeRootFieldEnabled ? "野外单主根试验；切换目标不会自动攻击。" : _mobileBladeRootCombatEnabled ? "单主根试验战斗。" : "动作演示。"), prominent: true);
+            CommitMobileTumoSelection(released);
         }
         if (_mobileTumoSelected is { } current && MobileTumoSelectionCurrent(current))
             _adventure.SyncMobileTumoDemoTarget(current.Scope, current.Entry, current);
