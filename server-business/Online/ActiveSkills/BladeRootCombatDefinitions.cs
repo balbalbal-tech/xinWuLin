@@ -61,7 +61,10 @@ internal static class BladeRootCombatDefinitions
     // Exact catalog15 records are retained for named legacy-save recognition.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog15All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo});
     internal static readonly MobileBladeActionDefinition Wenshu=WithCooldown(WithDachengPassive(CreateWenshu()));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu});
+    // Exact catalog16 records remain only for named legacy-save recognition.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog16All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu});
+    internal static readonly MobileBladeActionDefinition Daxumi=WithCooldown(WithDachengPassive(CreateDaxumi()));
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
@@ -113,6 +116,15 @@ internal static class BladeRootCombatDefinitions
         return new(){SourceSkillId=39,DisplaySkillId=11073,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.WenshuDefinitionId,
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),Requirement=requirement,
             ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};
+    }
+    internal static MobileBladeActionDefinition CreateDaxumi()
+    {
+        var requirement=MobileLuohanRootContract.RequirementForDefinitionId(MobileBladeRootCombatContract.DaxumiDefinitionId)
+            ??throw new InvalidDataException("daxumi_root_requirement");
+        string recipe=FormattableString.Invariant($"daxumi-root-config-v1|{MobileBladeRootCombatContract.DaxumiDefinitionId}|gs=41|mobile=11075|level=1|mp=0|gas=2|source-stages=0,433,266,0|new-impact=195|new-stop=1000|original-key-extent=700.00005|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.DaxumiSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={DaxumiRootCombatArithmetic.CanonicalRules}|admission={MobileDaxumiRootContract.CanonicalRules}|current-target-owned-NEW-defense-policy-accepted-snapshot|source-Former38-NEW-direct-selection|no186187-missile-or-native-defense-restoration");
+        return new(){SourceSkillId=41,DisplaySkillId=11075,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.DaxumiDefinitionId,
+            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),Requirement=requirement,
+            ChantMilliseconds=0,ChannelMilliseconds=433,CastMilliseconds=266,NormalStopMilliseconds=1000};
     }
     internal static MobileBladeActionDefinition WithCooldown(MobileBladeActionDefinition original)
     {
@@ -211,6 +223,7 @@ internal static class BladeRootCombatDefinitions
         JiayeRootCombatArithmetic.ValidateSource();
         WeituoRootCombatArithmetic.ValidateSource();
         WenshuRootCombatArithmetic.ValidateSource();
+        DaxumiRootCombatArithmetic.ValidateSource();
         _=DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"dacheng","30.lua"))));

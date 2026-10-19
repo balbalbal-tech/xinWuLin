@@ -150,15 +150,15 @@ try
  var initial=host.CaptureOrdinaryCreature(8,targetUid);
  Check(initial.Live&&!initial.IsDead&&initial.ResourceState.Hp==1440&&Target().Snapshot().Body.Values64[3]==1440&&Target().Snapshot().Body.Values64[4]==1440,"actual fresh82 carries full1440 HP and maximum");
  var npc=host.CaptureOrdinaryCreature(8,targetUid);WalkTo(npc.Position.X,npc.Position.Z);Refresh();
- Check(MetricPoint.Distance(Actual().State.Position,new(npc.Position.X,npc.Position.Z))<=1.2&&ActualIdle()&&client.CanCastBladeRootEndurance(Target(),11073),"actual stop/idle and NEW1.2m range");
- Check(client.BladeRootEnduranceState is{ActionCatalogVersion:16,SourceSkillId:0,DisplaySkillId:0,Level:0,ManaCost:0} actionCatalog&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(actionCatalog.Definitions)&&actionCatalog.Definitions.Select(d=>d.DisplaySkillId).SequenceEqual(new[]{1038,11027,11036,11037,11040,11041,11038,11069,11070,11072,11073})&&actionCatalog.Definitions.Select(d=>d.ManaCost).SequenceEqual(new[]{1,1,2,5,3,6,14,0,0,0,0}),"exact eleven-definition catalog16 with seven MP costs and source39 MP0/Gas2");
+ Check(MetricPoint.Distance(Actual().State.Position,new(npc.Position.X,npc.Position.Z))<=1.2&&ActualIdle()&&client.CanCastBladeRootEndurance(Target(),11075),"actual stop/idle and NEW1.2m range");
+ Check(client.BladeRootEnduranceState is{ActionCatalogVersion:17,SourceSkillId:0,DisplaySkillId:0,Level:0,ManaCost:0} actionCatalog&&MobileBladeRootEnduranceContract.IsCatalogShapeValid(actionCatalog.Definitions)&&actionCatalog.Definitions.Select(d=>d.DisplaySkillId).SequenceEqual(new[]{1038,11027,11036,11037,11040,11041,11038,11069,11070,11072,11073,11075})&&actionCatalog.Definitions.Select(d=>d.ManaCost).SequenceEqual(new[]{1,1,2,5,3,6,14,0,0,0,0,0}),"exact twelve-definition catalog17 with seven MP costs and source41 MP0/Gas2");
  Check(MobileDachengPassiveContract.IsGrantValid(client.BladeRootEnduranceState!.DachengPassive),"existing exact once-created passive grant retained");
 
  MobileTumoDemoState Current()=>client.BladeRootEnduranceState??throw new InvalidOperationException("missing_current_state");
  MobileBladeCooldownState Row(int display)
  {
   var state=Current();var definition=BladeRootEnduranceDefinitions.Find(display)!;
-  Check(MobileBladeCooldownContract.IsSnapshotValid(state.Definitions,state.Cooldowns,state.CooldownClockValid,state.ServerTimeMs),"exact ordered eleven-row server cooldown snapshot");
+  Check(MobileBladeCooldownContract.IsSnapshotValid(state.Definitions,state.Cooldowns,state.CooldownClockValid,state.ServerTimeMs),"exact ordered twelve-row server cooldown snapshot");
   return state.Cooldowns!.Single(r=>r.DefinitionId==definition.DefinitionId);
  }
  string LedgerJson()=>JsonSerializer.Serialize(Ledger(),BusinessStore.Json);
@@ -202,7 +202,7 @@ try
   Check(packets.Where(p=>p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197).Select(p=>p.Packet.Opcode).SequenceEqual(expected),"owner FIFO one accepted transaction then existing impact plan "+display);
   var row=Row(display);Check(row.ReadyAtMs==receipt.CooldownReadyAtMs,"2961 reports accepted absolute deadline "+display);
   Check(receipt.Requirement==definition.Requirement&&receipt.GasBefore is not null&&receipt.GasAfter is not null&&
-   (display==11073?receipt.GasAfter.Current==receipt.GasBefore.Current-2&&receipt.GasAfter.Revision==receipt.GasBefore.Revision+1&&receipt.MpAfter==receipt.MpBefore:receipt.GasAfter==receipt.GasBefore),"accepted exact resource record "+display);
+   (display==11075?receipt.GasAfter.Current==receipt.GasBefore.Current-2&&receipt.GasAfter.Revision==receipt.GasBefore.Revision+1&&receipt.MpAfter==receipt.MpBefore:receipt.GasAfter==receipt.GasBefore),"accepted exact resource record "+display);
   var hurts=packets.Where(p=>p.Packet.Opcode==176).ToArray();
   Check(hurts.Length==1&&receipt.RootImpact is not null&&receipt.FollowupImpact is null,"one primary actual176 and trace "+display);
   var damage=MobileWorldCodec.DecodeUnitHurt(new(176,hurts[0].Packet.Payload));
@@ -211,37 +211,56 @@ try
   Check(damage.Target==ObjGuid.Create(targetUid,10)&&damage.SpellId==(uint)display&&damage.Damage==trace.Damage&&damage.FinalHp==trace.HpAfter&&
    witness.CastSerial==receipt.Serial&&witness.Ordinal==1&&witness.Damage==trace.Damage&&witness.HpBefore==trace.HpBefore&&witness.HpAfter==trace.HpAfter&&
    witness.TargetCreationGeneration==receipt.TargetCreation,"exact committed per-impact HP witness and actual176 "+display);
-  Console.WriteLine("ROOT_ACCEPT "+JsonSerializer.Serialize(new{display,receipt.Sequence,receipt.Serial,receipt.AcceptedMs,receipt.EndedMs,receipt.Cooldown,receipt.CooldownReadyAtMs,receipt.MpBefore,receipt.MpAfter,receipt.Requirement,receipt.GasBefore,receipt.GasAfter,receipt.RootImpact,damage}));
+  if(display==11075)
+  {
+   lock(Gate())
+   {
+    var maps=(MobileOrdinaryMapEntries)typeof(BusinessServer).GetField("_mobileOrdinaryMaps",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
+    var entry=maps.Find(8,targetUid)??throw new Exception("actual_target_missing");
+    var policy=entry.Creature.DaxumiTargetDefense??throw new Exception("actual_defense_policy_missing");
+    var accepted=receipt.TargetDefense??throw new Exception("accepted_defense_snapshot_missing");
+    var actual=entry.Creature.Capture();
+    string epoch=(string)typeof(BusinessServer).GetField("_mobilePracticeWorldEpoch",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(host)!;
+    Check(accepted.PolicyId==policy.PolicyId&&accepted.Version==policy.Version&&accepted.MapId==entry.MapId&&
+     accepted.Uid==entry.Subject.SourceNpcId&&accepted.PrototypeId==actual.Configuration.PrototypeId&&accepted.ModelId==actual.Configuration.ModelId&&
+     accepted.SessionEpoch==epoch&&accepted.CreationGeneration==receipt.TargetCreation&&accepted.TargetRevision<=receipt.RootImpact!.TargetRevision&&
+     accepted.FixedDefense1a==policy.FixedDefense1a&&accepted.ExternalPercent9e==policy.ExternalPercent9e&&accepted.InternalPercent9d==policy.InternalPercent9d,
+     "accepted41 freezes current confirmed target instance NEW defense policy");
+    Check(trace.MagicAttack?.DaxumiAmplifier?.Snapshot==accepted,"actual41 amplifier consumes frozen target defense snapshot");
+   }
+  }
+  else Check(receipt.TargetDefense is null,"old blade receives no new target defense snapshot");
+  Console.WriteLine("ROOT_ACCEPT "+JsonSerializer.Serialize(new{display,receipt.Sequence,receipt.Serial,receipt.AcceptedMs,receipt.EndedMs,receipt.Cooldown,receipt.CooldownReadyAtMs,receipt.MpBefore,receipt.MpAfter,receipt.Requirement,receipt.GasBefore,receipt.GasAfter,receipt.TargetDefense,receipt.RootImpact,damage}));
   return receipt;
  }
- Check(Current().CooldownClockValid==true&&Current().Cooldowns!.All(r=>r.ReadyAtMs==0),"fresh eleven absolute deadlines are zero");
+ Check(Current().CooldownClockValid==true&&Current().Cooldowns!.All(r=>r.ReadyAtMs==0),"fresh twelve absolute deadlines are zero");
  Check(!client.CanCastBladeRootEndurance(Target(),1038),"glove does not authorize old blade root");
- var first=Normal(11073);long firstReady=first.CooldownReadyAtMs!.Value;
- Check(first.GasBefore is{Current:10,Revision:1}&&first.GasAfter is{Current:8,Revision:2}&&first.MpBefore==first.MpAfter,"first real source39 debits only Gas2");
+ var first=Normal(11075);long firstReady=first.CooldownReadyAtMs!.Value;
+ Check(first.GasBefore is{Current:10,Revision:1}&&first.GasAfter is{Current:8,Revision:2}&&first.MpBefore==first.MpAfter,"first real source41 debits only Gas2");
  var original=MobileWorldCodec.DecodeSpellCastRequest(new(187,wire!.Observations.Single(p=>p.Upload&&p.Packet.Opcode==187&&MobileWorldCodec.DecodeSpellCastRequest(new(187,p.Packet.Payload)).SpellSerial==first.Serial).Packet.Payload));
  string beforeReplay=LedgerJson(),rngReplay=RngJson();int replayStart=wire.Observations.Count;long sequence=Current().StateSequence;
  SendRaw(original);Until(()=>Current().StateSequence>sequence,"same operation returns state");
  Check(LedgerJson()==beforeReplay&&RngJson()==rngReplay&&!wire.Observations.Skip(replayStart).Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 197 or 176),"same187 replay never charges Gas or repeats primary");
  RejectWrongWeapon(1038);
- SelectEquipment(1001);Refresh();RejectWrongWeapon(11073);
+ SelectEquipment(1001);Refresh();RejectWrongWeapon(11075);
  var other=Normal(1038);
  Check(other.GasBefore==first.GasAfter&&other.GasAfter==first.GasAfter&&other.MpBefore-other.MpAfter==1,"actual old blade keeps Gas8 and charges MP1");
  SelectEquipment(1005);Refresh();
  while(Current().ServerTimeMs<firstReady)
  {
   long remaining=firstReady-Current().ServerTimeMs;long anchor=Stopwatch.GetTimestamp();
-  Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=remaining,"finite Wenshu cooldown wake",5);Refresh();
+  Until(()=>Stopwatch.GetElapsedTime(anchor).TotalMilliseconds>=remaining,"finite Daxumi cooldown wake",5);Refresh();
  }
- Until(()=>client.CanCastBladeRootEndurance(Target(),11073),"glove current and server-confirmed cooldown expiry");
- int countBeforeLeave=Ledger().Casts.Count;Check(client.TryCastBladeRootEndurance(Target(),11073),"second source39 actual187");
- Until(()=>Ledger().Casts.Count==countBeforeLeave+1&&client.BladeRootEnduranceEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Chant&&e.CastSerial==Ledger().Casts[^1].Serial),"accepted39 before real departure");
+ Until(()=>client.CanCastBladeRootEndurance(Target(),11075),"glove current and server-confirmed cooldown expiry");
+ int countBeforeLeave=Ledger().Casts.Count;Check(client.TryCastBladeRootEndurance(Target(),11075),"second source41 actual187");
+ Until(()=>Ledger().Casts.Count==countBeforeLeave+1&&client.BladeRootEnduranceEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Chant&&e.CastSerial==Ledger().Casts[^1].Serial),"accepted41 before real departure");
  var pending=Ledger().Casts[^1];
- Check(pending.GasBefore is{Current:8,Revision:2}&&pending.GasAfter is{Current:6,Revision:3}&&pending.MpBefore==pending.MpAfter,"accepted39 persists independent Gas debit");
+ Check(pending.GasBefore is{Current:8,Revision:2}&&pending.GasAfter is{Current:6,Revision:3}&&pending.MpBefore==pending.MpAfter,"accepted41 persists independent Gas debit");
  Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"actual CharacterLeave cancels current root");
  var cancelled=Ledger().Casts[^1];
  Check(cancelled.Status=="cancelled"&&cancelled.Reason=="accepted_departure"&&cancelled.GasBefore==pending.GasBefore&&cancelled.GasAfter==pending.GasAfter&&cancelled.MpBefore==pending.MpBefore&&cancelled.MpAfter==pending.MpAfter,"cancellation preserves Gas debit without refund");
  Check(Ledger().Casts.Count==3&&Ledger().Casts.Sum(c=>c.MpBefore-c.MpAfter)==1&&MobileTumoDemoPolicy.Gas(host.Store.State,character) is{Current:6,Revision:3},"three accepted roots exactly1MP and4Gas");
- checks+=WenshuRootReceiptChecks.Run(host.Store.State,character);
+ checks+=DaxumiRootReceiptChecks.Run(host.Store.State,character);
  string ledger=LedgerJson(),rng=RngJson();long deadline=cancelled.CooldownReadyAtMs!.Value;
  client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();wire.Dispose();wire=null;host=NewHost();
  Check(LedgerJson()==ledger&&RngJson()==rng&&MobileTumoDemoPolicy.Gas(host.Store.State,character) is{Current:6,Revision:3}&&
@@ -249,10 +268,10 @@ try
  host.StartAsync().GetAwaiter().GetResult();wire=new(host.Port);Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"cold actual TCP");
  Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).Success,"cold auth");Enter(true);Refresh();
  var cold=Current();
- Check(cold.PendingCastSerial==0&&cold.RootImpact is null&&cold.Gas is{Current:6,Maximum:10,Revision:3}&&Row(11073).ReadyAtMs==deadline&&
+ Check(cold.PendingCastSerial==0&&cold.RootImpact is null&&cold.Gas is{Current:6,Maximum:10,Revision:3}&&Row(11075).ReadyAtMs==deadline&&
   cold.NextCastSequence==4&&cold.Weapon is{Approved:true,Type:1005}&&client.EquipmentState!.Items.Count==2&&!wire.Observations.Any(p=>!p.Upload&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 197 or 176),"cold actual82/2961 keep two items, selected1005 and Gas6 without stage replay");
  Console.WriteLine("GAS_COLD "+JsonSerializer.Serialize(new{cold.ServerTimeMs,cold.Gas,deadline,equippedType=cold.Weapon?.Type,castCount=Ledger().Casts.Count}));
- Console.WriteLine($"FINALPASS {checks} catalog16 source39 Type1 single primary with real1005, existing seven blade requirements, independentGas10; three accepts1MP4Gas, explicit equipment swaps, wrong-weapon refusals, replay, departure and cold; exhaustion and tampering are private clones");
+ Console.WriteLine($"FINALPASS {checks} catalog17 source41 Type1 single primary with real1005, existing seven blade requirements, independentGas10; three accepts1MP4Gas, explicit equipment swaps, wrong-weapon refusals, replay, departure and cold; exhaustion and tampering are private clones");
 }
 
 catch

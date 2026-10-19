@@ -98,6 +98,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
             targetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth&&(template.SpawnId!=28732||template.ModelId!=4058||practiceWander||walkNavigation is not null)))
             throw new InvalidDataException("ordinary_target_health_policy");
         CombatTargetHealth=template.PrototypeId==1183?targetHealth??Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth:null;
+        DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth);
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;

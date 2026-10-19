@@ -203,7 +203,7 @@ public sealed partial class BusinessServer
             // uses the same whole-commit and exact live metric compare, without
             // inventing a zero-mana lease or charging either MP/AP.
             bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
-                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073))&&
+                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073)||(definition.SourceSkillId==41&&definition.DisplaySkillId==11075))&&
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost?null:definition switch
             {
@@ -224,6 +224,10 @@ public sealed partial class BusinessServer
             if(mana is not null&&(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost))
                 throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
+            // Only41 consumes the current verified target's explicit NEW
+            // defense policy. Freeze target identity and values in accepted.
+            var targetDefense=MobileBladeRootCombatEnabled&&definition.SourceSkillId==41?
+                target.Creature.CaptureDaxumiTargetDefense(proof,_mobilePracticeWorldEpoch,PracticeCreation(target.CreationIdentity)):null;
             var weaponOwner=_store.State.MobileTumoWeapons![id];
             void Validate()
             {
@@ -235,12 +239,14 @@ public sealed partial class BusinessServer
                         throw new InvalidOperationException("mobile_luohan_metric_resources_changed");
                 }
                 target.Creature.ValidateCombatHealth(proof);
+                if(targetDefense is not null)target.Creature.ValidateDaxumiTargetDefense(proof,targetDefense,
+                    _mobilePracticeWorldEpoch,PracticeCreation(target.CreationIdentity),true);
                 if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(_store.State.MobileTumoWeapons![id],weaponOwner)||
                     !scope.Knows(target.Subject.SourceNpcId,target.CreationIdentity)||!ReferenceEquals(target.CreationIdentity,proof.CreationIdentity))
                     throw new InvalidOperationException("mobile_tumo_cast_authority_changed");
             }
             var receipt=CommitTumo(peer,next=>MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
-                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null),Validate);
+                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense),Validate);
             committed=true;
             try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}
             catch{EnterMobileGlobalRecovery();throw;}

@@ -32,10 +32,19 @@ public sealed partial class BusinessServer
         if(proof.TargetHealth!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||
             root.TargetHealth!=(MobileBladeRootEnduranceEnabled?proof.TargetHealth:null))
             throw new InvalidOperationException("blade_root_impact_health_policy");
+        void ValidateDaxumiDefense()
+        {
+            if(root.SourceSkillId!=41)return;
+            if(root.TargetDefense is not{} defense)throw new InvalidOperationException("daxumi_target_defense_missing");
+            entry.Creature.ValidateDaxumiTargetDefense(proof,defense,_mobilePracticeWorldEpoch,
+                PracticeCreation(cast.TargetCreation),false);
+        }
+        ValidateDaxumiDefense();
         var weaponOwner=_store.State.MobileTumoWeapons![scope.Character];
         void Validate()
         {
             entry.Creature.ValidateCombatHealth(proof);
+            ValidateDaxumiDefense();
             var weapon=MobileTumoEquipmentPolicy.View(_store.State,scope.Character);
             if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,cast.Lease)||
                 !_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope)||!ReferenceEquals(session.Cast,cast)||
