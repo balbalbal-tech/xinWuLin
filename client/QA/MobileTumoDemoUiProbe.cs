@@ -146,9 +146,14 @@ public partial class MobileTumoDemoUiProbe : Node
                 // Original mobile0/600/266; normal1000ms is explicitly NEW.
                 new() { SourceSkillId=28,DisplaySkillId=11041,DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new('5',64),Level=1,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000 },
                 // Original four source stages0/466/400/433 remain separate; server normal1301ms is NEW.
-                new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301 }
+                new() { SourceSkillId=31,DisplaySkillId=11038,DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new('6',64),Level=1,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup }
             ];
             var combat = known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144 };
+            Check(combat.SupportText.Contains("原配置没有起手、施放和命中特效"), "tumo_empty_original_effects_are_not_a_missing_resource");
+            Check((combat with {SelectedDisplaySkillId=11027}).SupportText.Contains("命中特效尚未接入"), "wubu_missing_hit_is_visible");
+            Check((combat with {SelectedDisplaySkillId=11036}).SupportText.Contains("施放及命中特效尚未接入"), "zhanmo_missing_go_hit_is_visible");
+            Check((combat with {SourceKnown=false}).SupportText.Contains("先选择") && !(combat with {SourceKnown=false}).SupportText.Contains("已接"), "unknown_catalog_has_no_old_support_claim");
+            Check(combatDefinitions.All(d=>(combat with {SelectedDisplaySkillId=d.DisplaySkillId}).SupportText.Length<=60), "seven_skill_scope_is_one_short_sentence");
             Check(MobileBladeRootCombatContract.IsCatalogShapeValid(combatDefinitions) && !MobileBladeActionContract.IsCatalogShapeValid(combatDefinitions), "root_catalog_separate_from_demo");
             Check(combat.Ready && combat.Details.Contains("单主根试验战斗") && combat.Details.Contains("可能未命中") && combat.Details.Contains("不执行子技能链") && !combat.Details.Contains("不造成伤害"), "root_mode_new_rules_not_demo_claim");
             Check(known.Details.Contains("不造成伤害") && !known.Details.Contains("100/144") && known.OpenLabel=="动作演示 K", "old_demo_text_and_no_health_math_unchanged");
@@ -165,8 +170,13 @@ public partial class MobileTumoDemoUiProbe : Node
             int beforeRequests=_requests;
             await Click(wubu);
             Check(_selected==11027 && _requests==beforeRequests && current.RootCombat, "root_select_is_local_and_does_not_cast");
+            var basic=panel.Object("$jiBenPage?")!;
+            Check(Walk(SourcePrefabView.ChildNamed(basic,"$SpellDesc")!).OfType<RichTextLabel>().Any(l=>l.Text==current.SupportText), "original_description_shows_selected_support_hint_once");
+            Check(Walk(SourcePrefabView.ChildNamed(basic,"$SpellUseLevel")!).OfType<Label>().Any(l=>l.Text.Contains("服务器确认的真实戒刀")), "original_requirement_label_keeps_true_weapon_gate_visible");
             Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("单主根试验") && l.Text.Contains("100/144")), "actual_root_detail_shows_rules_and_current_health");
             ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
+            var rootSlot=Field<Control>(ui,"_mobileTumoSlot");
+            Check(rootSlot.TooltipText.Contains(current.SupportText) && rootSlot.TooltipText.Contains(current.CostText) && rootSlot.TooltipText.Contains(current.MpText), "shortcut_tooltip_keeps_real_mp_cost_and_scope");
             Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11027, "root_shortcut_emits_explicit_wubu_id_once");
             current=current with { Pending=true, PendingDefinitionId=MobileBladeRootCombatContract.TumoDefinitionId, TargetHealth=97 };
             ui.ObserveMobileTumoDemo(owner,current);
@@ -238,12 +248,12 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(!Field<MobileCombatShortcutBook>(ui,"_mobileCombatShortcuts").Ready, "endurance_never_enables_six_skill_book");
             ui.ResetMobileTumoDemo(); await Frames();
             Check(!ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "endurance_reset_prevents_stale_submit");
-            Check(MobileTumoDemoView.ServerReason("blade_root_catalog8_requires_new_fresh_save",null,null,true).Contains("目录8独立新档"), "old_root_catalog_has_named_fresh_hint");
+            Check(MobileTumoDemoView.ServerReason("blade_root_catalog9_requires_new_fresh_save",null,null,true).Contains("目录9独立新档"), "old_root_catalog_has_named_fresh_hint");
             // Third root is admitted only through the supplied confirmed catalog.
             // MP2 is a synthetic server descriptor here, not a client formula or grant.
             var zhanmo = combat with { SelectedDisplaySkillId=11036,CurrentMp=2 };
             Check(MobileTumoDemoView.NameOf(11036)=="斩魔刀法" && MobileTumoDemoView.IconOf(11036)=="UI_Skill:zhan_mo_dao_fa", "zhanmo_original_name_icon30045_not_tumo1038");
-            Check(zhanmo.Ready && zhanmo.ManaCost==2 && zhanmo.CostText=="消耗内力2" && zhanmo.Details.Contains("原技能24 / 显示11036"), "zhanmo_reads_confirmed_third_descriptor_mp2");
+            Check(zhanmo.Ready && zhanmo.ManaCost==2 && zhanmo.CostText=="消耗内力2" && zhanmo.Selected is { SourceSkillId:24, DisplaySkillId:11036 }, "zhanmo_reads_confirmed_third_descriptor_mp2");
             Check(!(zhanmo with {CurrentMp=1}).Ready && (zhanmo with {CurrentMp=1}).Reason.Contains("需要2"), "zhanmo_actual_mp1_cannot_pay_mp2");
             Check(!(zhanmo with {SourceKnown=false}).Ready && (zhanmo with {SourceKnown=false}).Selected is null, "unconfirmed_third_definition_not_presented");
             Check((known with {SelectedDisplaySkillId=11036}).Selected is null && !(known with {SelectedDisplaySkillId=11036}).Ready, "old_demo_cannot_select_third_icon_by_id");
@@ -257,7 +267,7 @@ public partial class MobileTumoDemoUiProbe : Node
             var thirdPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),zhanmoButton);
             await Click(zhanmoButton,thirdPoint);
             Check(_selected==11036 && _requests==beforeRequests && current.SelectedDisplaySkillId==11036, "third_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力2") && l.Text.Contains("原技能24 / 显示11036")), "original_detail_displays_actual_third_cost_and_identity");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力2") && l.Text.Contains("当前内力")), "original_detail_displays_actual_third_cost_and_identity");
             ui.CloseMobileTumoDemo(); ui.ObserveMobileTumoDemo(owner,current); await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot"); icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region: var zhanmoRect, Atlas: {} zhanmoAtlas} && zhanmoRect==new Rect2(1846,152,48,48) && zhanmoAtlas.GetWidth()==2048, "original_zhanmo30045_atlas_rect");
@@ -275,12 +285,12 @@ public partial class MobileTumoDemoUiProbe : Node
             // synthetic input, not a client grant, formula, or Lua execution.
             var ranmu=combat with {SelectedDisplaySkillId=11037,CurrentMp=5};
             Check(MobileTumoDemoView.NameOf(11037)=="燃木刀法" && MobileTumoDemoView.IconOf(11037)=="UI_Skill:ran_mu_dao_fa", "ranmu_original_name_icon30083");
-            Check(ranmu.Ready && ranmu.ManaCost==5 && ranmu.CostText=="消耗内力5" && ranmu.Details.Contains("原技能27 / 显示11037"), "ranmu_confirmed_fourth_descriptor_mp5");
+            Check(ranmu.Ready && ranmu.ManaCost==5 && ranmu.CostText=="消耗内力5" && ranmu.Selected is { SourceSkillId:27, DisplaySkillId:11037 }, "ranmu_confirmed_fourth_descriptor_mp5");
             Check(!(ranmu with {CurrentMp=4}).Ready && (ranmu with {CurrentMp=4}).Reason.Contains("需要5"), "ranmu_actual_mp4_cannot_pay_mp5");
             Check(!(ranmu with {SourceKnown=false}).Ready && (ranmu with {SourceKnown=false}).Selected is null, "unconfirmed_fourth_definition_is_unknown");
             Check((known with {SelectedDisplaySkillId=11037}).Selected is null && !(known with {SelectedDisplaySkillId=11037}).Ready, "old_demo_cannot_admit_ranmu_by_id");
             Check((field with {SelectedDisplaySkillId=11037}).ManaCost==5 && (endurance with {SelectedDisplaySkillId=11037}).ManaCost==5, "field_endurance_read_fourth_cost_not_local_constant");
-            Check(ranmu.Details.Contains("原Channel声音、Go/Hit为空") && ranmu.Details.Contains("未接missile与子技能链") && !known.Details.Contains("燃木"), "ranmu_empty_source_effects_not_claimed_as_missing_or_replaced");
+            Check(ranmu.SupportText.Contains("原施放声、施放和命中特效为空") && ranmu.Details.Contains("不执行子技能链") && !known.Details.Contains("燃木"), "ranmu_empty_source_effects_not_claimed_as_missing_or_replaced");
             owner=new object();current=ranmu with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "ranmu_uses_same_original_K");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
@@ -289,7 +299,7 @@ public partial class MobileTumoDemoUiProbe : Node
             var fourthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),ranmuButton);
             await Click(ranmuButton,fourthPoint);
             Check(_selected==11037 && current.SelectedDisplaySkillId==11037 && _requests==beforeRequests, "fourth_real_scroll_and_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力5") && l.Text.Contains("原技能27 / 显示11037") && l.Text.Contains("Go/Hit为空")), "original_ranmu_detail_reads_cost_and_source_boundary");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力5") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("原施放声、施放和命中特效为空")), "original_ranmu_detail_reads_cost_and_source_boundary");
             ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region:var ranmuRect,Atlas:{} ranmuAtlas} && ranmuRect==new Rect2(568,352,48,48) && ranmuAtlas.GetWidth()==2048, "original_ranmu30083_atlas_rect");
@@ -309,12 +319,12 @@ public partial class MobileTumoDemoUiProbe : Node
             // the original row. This UI input does not execute GS Lua or grant MP.
             var fengmo=combat with {SelectedDisplaySkillId=11040,CurrentMp=3};
             Check(MobileTumoDemoView.NameOf(11040)=="封魔刀法" && MobileTumoDemoView.IconOf(11040)=="UI_Skill:feng_mo_gun_fa", "fengmo_original_name_icon30033_key_is_not_a_rename");
-            Check(fengmo.Ready && fengmo.ManaCost==3 && fengmo.CostText=="消耗内力3" && fengmo.Details.Contains("原技能25 / 显示11040"), "fengmo_confirmed_fifth_descriptor_mp3");
+            Check(fengmo.Ready && fengmo.ManaCost==3 && fengmo.CostText=="消耗内力3" && fengmo.Selected is { SourceSkillId:25, DisplaySkillId:11040 }, "fengmo_confirmed_fifth_descriptor_mp3");
             Check(!(fengmo with {CurrentMp=2}).Ready && (fengmo with {CurrentMp=2}).Reason.Contains("需要3"), "fengmo_actual_mp2_cannot_pay_mp3");
             Check(!(fengmo with {SourceKnown=false}).Ready && (fengmo with {SourceKnown=false}).Selected is null, "unconfirmed_fifth_definition_is_unknown");
             Check((known with {SelectedDisplaySkillId=11040}).Selected is null && !(known with {SelectedDisplaySkillId=11040}).Ready, "old_demo_cannot_admit_fengmo_by_icon");
             Check((field with {SelectedDisplaySkillId=11040}).ManaCost==3 && (endurance with {SelectedDisplaySkillId=11040}).ManaCost==3, "field_endurance_read_fifth_cost_not_local_constant");
-            Check(fengmo.Details.Contains("封魔原Go地址与Hit依赖未闭") && fengmo.Details.Contains("未接missile与子技能链") && !known.Details.Contains("封魔"), "fengmo_missing_mapping_not_a_replacement_or_full_original_claim");
+            Check(fengmo.SupportText.Contains("施放、命中特效的依赖未齐") && fengmo.Details.Contains("不执行子技能链") && !known.Details.Contains("封魔"), "fengmo_missing_mapping_not_a_replacement_or_full_original_claim");
             owner=new object();current=fengmo with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "fengmo_uses_same_original_K");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
@@ -323,7 +333,7 @@ public partial class MobileTumoDemoUiProbe : Node
             var fifthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),fengmoButton);
             await Click(fengmoButton,fifthPoint);
             Check(_selected==11040 && current.SelectedDisplaySkillId==11040 && _requests==beforeRequests, "fifth_real_scroll_and_clipped_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力3") && l.Text.Contains("原技能25 / 显示11040") && l.Text.Contains("Go地址与Hit依赖未闭")), "original_fengmo_detail_reads_cost_and_source_boundary");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力3") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("施放、命中特效的依赖未齐")), "original_fengmo_detail_reads_cost_and_source_boundary");
             ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region:var fengmoRect,Atlas:{} fengmoAtlas} && fengmoRect==new Rect2(760,1352,48,48) && fengmoAtlas.GetWidth()==2048, "original_fengmo30033_atlas_rect");
@@ -342,12 +352,12 @@ public partial class MobileTumoDemoUiProbe : Node
             // Sixth root: supplied confirmed state, not local skill/MP admission.
             var wuchang=combat with {SelectedDisplaySkillId=11041,CurrentMp=6};
             Check(MobileTumoDemoView.NameOf(11041)=="无常刀法" && MobileTumoDemoView.IconOf(11041)=="UI_Skill:wu_chang_gun_fa", "wuchang_original_name_icon30047_key_not_renamed");
-            Check(wuchang.Ready && wuchang.ManaCost==6 && wuchang.CostText=="消耗内力6" && wuchang.Details.Contains("原技能28 / 显示11041"), "wuchang_confirmed_sixth_descriptor_mp6");
+            Check(wuchang.Ready && wuchang.ManaCost==6 && wuchang.CostText=="消耗内力6" && wuchang.Selected is { SourceSkillId:28, DisplaySkillId:11041 }, "wuchang_confirmed_sixth_descriptor_mp6");
             Check(!(wuchang with {CurrentMp=5}).Ready && (wuchang with {CurrentMp=5}).Reason.Contains("需要6"), "wuchang_actual_mp5_cannot_pay_mp6");
             Check(!(wuchang with {SourceKnown=false}).Ready && (wuchang with {SourceKnown=false}).Selected is null, "unconfirmed_sixth_definition_is_unknown");
             Check((known with {SelectedDisplaySkillId=11041}).Selected is null && !(known with {SelectedDisplaySkillId=11041}).Ready, "old_demo_cannot_admit_wuchang_by_icon");
             Check((field with {SelectedDisplaySkillId=11041}).ManaCost==6 && (endurance with {SelectedDisplaySkillId=11041}).ManaCost==6, "field_endurance_read_sixth_cost_not_local_constant");
-            Check(wuchang.Details.Contains("原UseAR0/TargetType1") && wuchang.Details.Contains("NEW单个已确认敌人命中试验") && wuchang.Details.Contains("未执行击退、Next1910、子168或missile58") && wuchang.Details.Contains("Go/Hit网格身份未闭") && !known.Details.Contains("无常"), "wuchang_source_differences_and_missing_effects_are_explicit");
+            Check(wuchang.Details.Contains("NEW单主根试验战斗") && wuchang.SupportText.Contains("施放、命中特效未齐") && wuchang.SupportText.Contains("击退与后续招式未接") && !known.Details.Contains("无常"), "wuchang_source_differences_and_missing_effects_are_explicit");
             owner=new object();current=wuchang with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "wuchang_uses_same_original_K");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
@@ -356,7 +366,7 @@ public partial class MobileTumoDemoUiProbe : Node
             var sixthPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),wuchangButton);
             await Click(wuchangButton,sixthPoint);
             Check(_selected==11041 && current.SelectedDisplaySkillId==11041 && _requests==beforeRequests, "sixth_real_scroll_and_clipped_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力6") && l.Text.Contains("原技能28 / 显示11041") && l.Text.Contains("Next1910")), "original_wuchang_detail_reads_cost_and_source_boundary");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力6") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("击退与后续招式未接")), "original_wuchang_detail_reads_cost_and_source_boundary");
             ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region:var wuchangRect,Atlas:{} wuchangAtlas} && wuchangRect==new Rect2(460,1426,48,48) && wuchangAtlas.GetWidth()==2048, "original_wuchang30047_atlas_rect");
@@ -375,12 +385,21 @@ public partial class MobileTumoDemoUiProbe : Node
             // Seventh root: authoritative descriptor, never the mobile UI table's zero cost.
             var damo=combat with {SelectedDisplaySkillId=11038,CurrentMp=14};
             Check(MobileTumoDemoView.NameOf(11038)=="达摩武经" && MobileTumoDemoView.IconOf(11038)=="UI_Skill:da_mo_wu_jing", "damo_original_name_icon30096_not_renamed_as_dao_fa");
-            Check(damo.Ready && damo.ManaCost==14 && damo.CostText=="消耗内力14" && damo.Details.Contains("原技能31 / 显示11038"), "damo_confirmed_seventh_descriptor_mp14");
+            Check(damo.Ready && damo.ManaCost==14 && damo.CostText=="消耗内力14" && damo.Selected is { SourceSkillId:31, DisplaySkillId:11038 }, "damo_confirmed_seventh_descriptor_mp14");
             Check(!(damo with {CurrentMp=13}).Ready && (damo with {CurrentMp=13}).Reason.Contains("需要14"), "damo_actual_mp13_cannot_pay_mp14");
             Check(!(damo with {SourceKnown=false}).Ready && (damo with {SourceKnown=false}).Selected is null, "unconfirmed_seventh_definition_is_unknown");
             Check((known with {SelectedDisplaySkillId=11038}).Selected is null && !(known with {SelectedDisplaySkillId=11038}).Ready, "old_demo_cannot_admit_damo_by_icon");
             Check((field with {SelectedDisplaySkillId=11038}).ManaCost==14 && (endurance with {SelectedDisplaySkillId=11038}).ManaCost==14, "field_endurance_read_seventh_cost_not_mobile_static_zero");
-            Check(damo.Details.Contains("达摩武经仅第一主根试验") && damo.Details.Contains("原Go未闭、Hit为空") && damo.Details.Contains("未执行Next172多段伤害与眩晕、子173/174或missile59") && damo.Details.Contains("NEW唯一实例准入，非原学技") && !known.Details.Contains("达摩"), "damo_first_root_limits_and_NEW_weapon_rule_are_explicit");
+            Check(damo.Details.Contains("NEW单主根试验战斗") && damo.SupportText.Contains("施放特效未齐，原命中特效为空") && damo.FollowupText.Contains("眩晕和其他后续招式未接") && !known.Details.Contains("达摩"), "damo_confirmed_followup_keeps_remaining_scope_limits");
+            Check(damo.DamoFollowupKnown && damo.FollowupText.Contains("达摩追加一次追击") && damo.FollowupText.Contains("首击致死则跳过") && damo.ManaCost==14, "confirmed_next172_is_one_continuation_and_no_extra_mana");
+            Check(combatDefinitions.Length==7 && combatDefinitions.Count(d=>d.Followup is not null)==1 && !combatDefinitions.Any(d=>d.SourceSkillId==172), "next172_is_not_an_eighth_selectable_skill");
+            Check(!(damo with {SourceKnown=false}).DamoFollowupKnown && (damo with {SourceKnown=false}).FollowupText.Length==0, "old_scope_cannot_keep_followup_claim");
+            var missingFollowup=combatDefinitions.Select(d=>d.SourceSkillId==31?d with {Followup=null}:d).ToArray();
+            var unconfirmedFollowup=damo with {Definitions=missingFollowup};
+            Check(!MobileBladeRootCombatContract.IsCatalogShapeValid(missingFollowup) && !unconfirmedFollowup.DamoFollowupKnown && unconfirmedFollowup.FollowupText.Contains("尚待服务器确认"), "same_icon_without_followup_is_not_confirmation");
+            var wrongFollowup=combatDefinitions.Select(d=>d.SourceSkillId==31?d with {Followup=MobileBladeRootCombatContract.DamoFollowup with {DelayAcceptedCoreFrames=17}}:d).ToArray();
+            Check(!(damo with {Definitions=wrongFollowup}).DamoFollowupKnown && !MobileBladeRootCombatContract.IsCatalogShapeValid(wrongFollowup), "wrong_followup_policy_never_claims_ready_continuation");
+            Check((known with {SelectedDisplaySkillId=11038}).FollowupText.Length==0 && !known.DamoFollowupKnown, "demo22_has_no_next172_authority_or_hint");
             owner=new object();current=damo with {SelectedDisplaySkillId=0};ui.ObserveMobileTumoDemo(owner,current);await Frames();
             Check(ui.ToggleMobileTumoDemo(), "damo_uses_same_original_K");await Frames();
             panel=Field<SourcePrefabView>(ui,"_mobileTumoPanel");beforeRequests=_requests;
@@ -389,10 +408,11 @@ public partial class MobileTumoDemoUiProbe : Node
             var seventhPoint=await RevealBladeRow(panel,Field<SourceScrollRegion>(ui,"_mobileBladeScroll"),damoButton);
             await Click(damoButton,seventhPoint);
             Check(_selected==11038 && current.SelectedDisplaySkillId==11038 && _requests==beforeRequests, "seventh_real_scroll_and_clipped_pointer_selection_is_not_attack");
-            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力14") && l.Text.Contains("原技能31 / 显示11038") && l.Text.Contains("Next172")), "original_damo_detail_reads_cost_and_source_boundary");
+            Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("消耗内力14") && l.Text.Contains("当前内力")) && Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains("达摩追加一次追击") && l.Text.Contains("首击致死则跳过")), "original_damo_detail_reads_cost_and_source_boundary");
             ui.CloseMobileTumoDemo();ui.ObserveMobileTumoDemo(owner,current);await Frames();
             slot=Field<Control>(ui,"_mobileTumoSlot");icon=SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon");
             Check(icon?.Texture is AtlasTexture {Region:var damoRect,Atlas:{} damoAtlas} && damoRect==new Rect2(768,802,48,48) && damoAtlas.GetWidth()==2048, "original_damo30096_atlas_rect");
+            Check(slot.TooltipText.Contains("达摩追加一次追击") && slot.TooltipText.Contains("消耗内力14") && slot.TooltipText.Contains("眩晕和其他后续招式未接"), "real_damo_shortcut_hint_uses_confirmed_followup_and_mp14");
             Check(ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1 && _sent==11038, "seventh_shortcut_explicit_id_once");
             current=current with {Pending=true,PendingDefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,SelectedDisplaySkillId=11038};ui.ObserveMobileTumoDemo(owner,current);
             Check(current.Reason.Contains("无常") && current.SelectedDisplaySkillId==11038 && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, "old_pending_wuchang_not_rebound_to_selected_damo");

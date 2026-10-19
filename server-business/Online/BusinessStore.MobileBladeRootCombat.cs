@@ -30,6 +30,7 @@ internal sealed record StoredMobileBladeRootImpact
 {
     [JsonRequired] public long ResolvedMs{get;init;}
     [JsonRequired] public uint Frame{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? AcceptedCoreFrame{get;init;}
     [JsonRequired] public string TargetSessionEpoch{get;init;}="";
     [JsonRequired] public uint MapId{get;init;}
     [JsonRequired] public uint TargetUid{get;init;}
@@ -42,7 +43,7 @@ internal sealed record StoredMobileBladeRootImpact
 
 internal static class MobileBladeRootCombatPolicy
 {
-    internal const int Version=18,FieldVersion=19,EnduranceVersion=20;
+    internal const int Version=21,FieldVersion=22,EnduranceVersion=23;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -90,12 +91,19 @@ internal static class MobileBladeRootCombatPolicy
     internal static readonly string LegacyCatalog7FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog6FieldHash+"|catalog7|cast-owner-v16|"+LegacyCatalog7Hash);
     internal static readonly string LegacyCatalog7EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog6EnduranceHash+"|catalog7|cast-owner-v17|"+LegacyCatalog7Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.All.Where(d=>d.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog7Hash+
+    internal static readonly string LegacyCatalog8Hash=AdventureInitialPolicy.Digest(LegacyCatalog7Hash+
         "|catalog8|cast-owner-v18|closed-physical-source24-or25-or27-or28-or31-same-dual-RNG|"+
         DamoRootCombatArithmetic.CanonicalRules+"|"+
+        string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.SourceSkillId==31?BladeRootCombatDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string LegacyCatalog8FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog7FieldHash+"|catalog8|cast-owner-v19|"+LegacyCatalog8Hash);
+    internal static readonly string LegacyCatalog8EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog7EnduranceHash+"|catalog8|cast-owner-v20|"+LegacyCatalog8Hash+"|"+
+        string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.SourceSkillId==31?BladeRootEnduranceDefinitions.LegacyDamo:d).Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+    internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog8Hash+
+        "|catalog9|cast-owner-v21|Damo31-next172-once-ordinal2-core18-after-first-impact|"+
+        DamoNextCombatArithmetic.CanonicalRules+"|"+
         string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
-    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog7FieldHash+"|catalog8|cast-owner-v19|"+Hash);
-    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog7EnduranceHash+"|catalog8|cast-owner-v20|"+Hash+"|"+
+    internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog8FieldHash+"|catalog9|cast-owner-v22|"+Hash);
+    internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog8EnduranceHash+"|catalog9|cast-owner-v23|"+Hash+"|"+
         string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
@@ -112,7 +120,10 @@ internal static class MobileBladeRootCombatPolicy
         marker.Version==14&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog6EnduranceHash||
         marker.Version==15&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog7Hash||
         marker.Version==16&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog7FieldHash||
-        marker.Version==17&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog7EnduranceHash);
+        marker.Version==17&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog7EnduranceHash||
+        marker.Version==18&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyCatalog8Hash||
+        marker.Version==19&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog8FieldHash||
+        marker.Version==20&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog8EnduranceHash);
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
@@ -180,6 +191,49 @@ internal static class MobileBladeRootCombatPolicy
             InitialExternalSeed=external,ExternalSeed=external,ExternalDrawCount=0});
     }
 
+    internal static bool HasFollowup(OnlineState state,StoredMobileTumoCast cast)=>
+        MobileTumoDemoPolicy.DefinitionFor(state,cast).Followup==MobileBladeRootCombatContract.DamoFollowup;
+    internal static bool ImpactPlanComplete(OnlineState state,StoredMobileTumoCast cast)
+    {
+        if(cast.RootImpact is null)return false;
+        if(!HasFollowup(state,cast))return cast.FollowupImpact is null&&cast.FollowupSkipReason is null;
+        return cast.RootImpact.Trace.HpAfter==0?
+            cast.FollowupImpact is null&&cast.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip:
+            cast.FollowupImpact is not null&&cast.FollowupSkipReason is null;
+    }
+    private static void ValidatePlan(OnlineState state,StoredMobileTumoCast cast)
+    {
+        bool follow=HasFollowup(state,cast);
+        if(!follow)
+        {
+            if(cast.FollowupImpact is not null||cast.FirstImpactAcceptedCoreFrame is not null||cast.FollowupDueAcceptedCoreFrame is not null||
+               cast.FollowupSkipReason is not null||cast.RootImpact?.AcceptedCoreFrame is not null)
+                throw new InvalidDataException("blade_single_impact_plan");
+        }
+        else if(cast.RootImpact is not{} first)
+        {
+            if(cast.FollowupImpact is not null||cast.FirstImpactAcceptedCoreFrame is not null||cast.FollowupDueAcceptedCoreFrame is not null||cast.FollowupSkipReason is not null)
+                throw new InvalidDataException("damo_followup_requires_first");
+        }
+        else
+        {
+            if(cast.FirstImpactAcceptedCoreFrame is not long initial||initial<1||first.AcceptedCoreFrame!=initial||
+               cast.FollowupDueAcceptedCoreFrame is not long due||initial>long.MaxValue-18||due!=initial+18)
+                throw new InvalidDataException("damo_followup_core_frame_anchor");
+            if(first.Trace is null)throw new InvalidDataException("damo_first_trace_required");
+            if(first.Trace.HpAfter==0)
+            {
+                if(cast.FollowupImpact is not null||cast.FollowupSkipReason!=MobileBladeRootCombatContract.FirstImpactLethalSkip)
+                    throw new InvalidDataException("damo_first_lethal_requires_skip");
+            }
+            else if(cast.FollowupSkipReason is not null)throw new InvalidDataException("damo_nonlethal_skip_forbidden");
+            if(cast.FollowupImpact is{} second&&
+               (second.AcceptedCoreFrame is not long executed||executed<due||second.ResolvedMs<first.ResolvedMs||
+                second.Frame<first.Frame||(second.TargetRevision<first.TargetRevision||first.Trace.Damage>0&&second.TargetRevision==first.TargetRevision)))
+                throw new InvalidDataException("damo_followup_timing_or_revision");
+        }
+        if(cast.Status=="resolved"&&!ImpactPlanComplete(state,cast))throw new InvalidDataException("blade_root_resolved_without_complete_plan");
+    }
     internal static void Validate(OnlineState state)
     {
         if(IsLegacyCatalogWorld(state))throw new InvalidDataException(MobileBladeRootCombatContract.CatalogFreshError);
@@ -204,8 +258,7 @@ internal static class MobileBladeRootCombatPolicy
             {
                 if(!IsEpoch(cast.TargetSessionEpoch))throw new InvalidDataException("blade_root_accepted_epoch");
                 var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
-                uint targetUid=TargetUidFor(state,cast);
-                var health=TargetHealthFor(state,cast);
+                uint targetUid=TargetUidFor(state,cast);var health=TargetHealthFor(state,cast);
                 if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
                 {
                     ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
@@ -214,27 +267,29 @@ internal static class MobileBladeRootCombatPolicy
                 }
                 else if(cast.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
                 if(cast.Status!="pending")ended++;
-                if(cast.RootImpact is not{} impact)
+                ValidatePlan(state,cast);
+                Check(cast.RootImpact,false);Check(cast.FollowupImpact,true);
+                void Check(StoredMobileBladeRootImpact? impact,bool followup)
                 {
-                    if(cast.Status=="resolved")throw new InvalidDataException("blade_root_resolved_without_impact");
-                    continue;
+                    if(impact is null)return;
+                    int source=followup?172:definition.SourceSkillId;
+                    if(impact.Trace is not{} trace||impact.ResolvedMs<cast.AcceptedMs||
+                       (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
+                       impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
+                       impact.MapId!=8||impact.TargetUid!=targetUid||
+                       impact.TargetCreation!=cast.TargetCreation||impact.TargetCreation<1||impact.TargetRevision<1||impact.MaximumHp!=health.MaxHp||impact.TargetHealth!=cast.TargetHealth||
+                       trace.SourceSkillId!=source||trace.DisplaySkillId!=definition.DisplaySkillId||trace.SkillLevel!=definition.Level||
+                       trace.ActualPlayerLevel!=1||trace.ActualPlayerRoute!=0||trace.SeedBefore!=seed||trace.HpBefore<1||trace.HpBefore>health.MaxHp)
+                        throw new InvalidDataException("blade_root_impact_identity");
+                    // Replay checks each ordinal and both streams. It is never a
+                    // command to reapply either HP mutation after a cold load.
+                    var exact=ResolveCast(state,id,cast,trace.HpBefore,seed,external,health,followup);
+                    if(trace!=exact)throw new InvalidDataException("blade_root_impact_arithmetic");
+                    seed=exact.SeedAfter;draws=checked(draws+exact.DrawCount);
+                    if(exact.PhysicalAttack is{} sampled)
+                    {external=sampled.ExternalSeedAfter;externalDraws=checked(externalDraws+sampled.ExternalDrawCount);}
+                    impacts++;
                 }
-                if(impact.Trace is not{} trace||impact.ResolvedMs<cast.AcceptedMs||
-                   (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
-                   impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
-                   impact.MapId!=8||impact.TargetUid!=targetUid||
-                   impact.TargetCreation!=cast.TargetCreation||impact.TargetCreation<1||impact.TargetRevision<1||impact.MaximumHp!=health.MaxHp||impact.TargetHealth!=cast.TargetHealth||
-                   trace.SourceSkillId!=definition.SourceSkillId||trace.DisplaySkillId!=definition.DisplaySkillId||trace.SkillLevel!=definition.Level||
-                   trace.ActualPlayerLevel!=1||trace.ActualPlayerRoute!=0||trace.SeedBefore!=seed||trace.HpBefore<1||trace.HpBefore>health.MaxHp)
-                    throw new InvalidDataException("blade_root_impact_identity");
-                // Complete deterministic replay verifies every derived scalar,
-                // draw and HP result; it never mutates a runtime NPC.
-                var exact=ResolveCast(state,id,cast,trace.HpBefore,seed,external,health);
-                if(trace!=exact)throw new InvalidDataException("blade_root_impact_arithmetic");
-                seed=exact.SeedAfter;draws=checked(draws+exact.DrawCount);
-                if(exact.PhysicalAttack is{} sampled)
-                {external=sampled.ExternalSeedAfter;externalDraws=checked(externalDraws+sampled.ExternalDrawCount);}
-                impacts++;
             }
             if(owner.ProbabilitySeed!=seed||owner.DrawCount!=draws||owner.ExternalSeed!=external||owner.ExternalDrawCount!=externalDraws||owner.Revision!=checked(impacts+1)||
                casts.Revision!=checked(1+casts.Casts.Count+impacts+ended))
@@ -242,14 +297,18 @@ internal static class MobileBladeRootCombatPolicy
         }
     }
 
-    // Only a private whole-save proposal may be passed here. The Host verifies
-    // exact current scope/known target and holds its health lease through commit.
+    // Each call stages one ordinal in a private whole-save proposal. The Host
+    // holds a new live-health lease through commit/publication for that ordinal.
     internal static StoredMobileBladeRootImpact StageImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
-        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid=null)
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid=null,long acceptedCoreFrame=0)=>
+        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,false);
+    internal static StoredMobileBladeRootImpact StageFollowupImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame)=>
+        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,true);
+    private static StoredMobileBladeRootImpact StageOrdinal(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup)
     {
-        RequireAcceptedTargetUid(next,targetUid);
-        int version=LedgerVersion(next);
-        var health=HealthPolicy(next);
+        RequireAcceptedTargetUid(next,targetUid);int version=LedgerVersion(next);var health=HealthPolicy(next);
         if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
            next.AdventurePlayers[id].CharacterGeneration!=generation||!IsEpoch(sessionEpoch)||targetCreation<1||targetRevision<1||
            hpBefore<1||hpBefore>health.MaxHp||next.MobileBladeRootCombats?.GetValueOrDefault(id) is not{} owner||
@@ -257,28 +316,51 @@ internal static class MobileBladeRootCombatPolicy
            next.MobileTumoCasts?.GetValueOrDefault(id) is not{} casts||casts.Version!=version)
             throw new InvalidOperationException("blade_root_impact_owner");
         var cast=casts.Casts.LastOrDefault()??throw new InvalidOperationException("blade_root_impact_cast");
-        if(cast.Sequence!=sequence||cast.Status!="pending"||cast.RootImpact is not null||now<cast.AcceptedMs||
+        if(cast.Sequence!=sequence||cast.Status!="pending"||now<cast.AcceptedMs||
            cast.TargetCreation!=targetCreation||cast.TargetSessionEpoch!=sessionEpoch||cast.TargetUid!=targetUid)
             throw new InvalidOperationException("blade_root_impact_stale_or_duplicate");
-        _=TargetHealthFor(next,cast);
-        var definition=MobileTumoDemoPolicy.DefinitionFor(next,cast);
-        var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health);
-        var impact=new StoredMobileBladeRootImpact{ResolvedMs=now,Frame=frame,TargetSessionEpoch=sessionEpoch,MapId=8,
-            TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
-        next.MobileTumoCasts![id]=casts with{Revision=checked(casts.Revision+1),
-            Casts=[..casts.Casts.Take(casts.Casts.Count-1),cast with{RootImpact=impact}]};
-        next.MobileBladeRootCombats![id]=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,
-            DrawCount=checked(owner.DrawCount+trace.DrawCount),
+        _=TargetHealthFor(next,cast);ValidatePlan(next,cast);
+        bool planned=HasFollowup(next,cast);
+        if(!followup)
+        {
+            if(cast.RootImpact is not null||cast.FollowupImpact is not null||planned&&(acceptedCoreFrame<1||acceptedCoreFrame>long.MaxValue-18))
+                throw new InvalidOperationException("blade_root_first_impact_plan");
+        }
+        else
+        {
+            if(!planned||cast.RootImpact is not{} first||first.Trace.HpAfter==0||cast.FollowupImpact is not null||cast.FollowupSkipReason is not null||
+               cast.FollowupDueAcceptedCoreFrame is not long due||acceptedCoreFrame<due||
+               now<first.ResolvedMs||frame<first.Frame||(targetRevision<first.TargetRevision||first.Trace.Damage>0&&targetRevision==first.TargetRevision))
+                throw new InvalidOperationException("damo_followup_early_stale_or_duplicate");
+        }
+        var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health,followup);
+        var impact=new StoredMobileBladeRootImpact{ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
+            TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
+            TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
+        var after=followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
+            FirstImpactAcceptedCoreFrame=planned?acceptedCoreFrame:null,FollowupDueAcceptedCoreFrame=planned?checked(acceptedCoreFrame+18):null,
+            FollowupSkipReason=planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
+        // Compute all checked increments before publishing any proposal field.
+        var nextCasts=casts with{Revision=checked(casts.Revision+1),Casts=[..casts.Casts.Take(casts.Casts.Count-1),after]};
+        var nextOwner=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,DrawCount=checked(owner.DrawCount+trace.DrawCount),
             ExternalSeed=trace.PhysicalAttack?.ExternalSeedAfter??owner.ExternalSeed,
             ExternalDrawCount=checked(owner.ExternalDrawCount.Value+(trace.PhysicalAttack?.ExternalDrawCount??0))};
-        var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};
-        next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);
-        return impact;
+        var metric=next.MobileMetricRecords[id];var nextMetric=metric with{Revision=checked(metric.Revision+1)};
+        long playerRevision=checked(next.AdventurePlayers[id].Revision+1);
+        next.MobileTumoCasts![id]=nextCasts;next.MobileBladeRootCombats![id]=nextOwner;next.MobileMetricRecords[id]=nextMetric;
+        next.AdventurePlayers[id].Revision=playerRevision;return impact;
     }
     private static BladeRootCombatTrace ResolveCast(OnlineState state,uint id,StoredMobileTumoCast cast,
-        int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health)
+        int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,bool followup=false)
     {
         var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
+        if(followup)
+        {
+            if(definition.Followup!=MobileBladeRootCombatContract.DamoFollowup||definition.SourceSkillId!=31)
+                throw new InvalidDataException("damo_followup_definition_required");
+            ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
+            return DamoNextCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health);
+        }
         if(definition.SourceSkillId is 24 or 27 or 25 or 28 or 31)
         {
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
@@ -288,5 +370,4 @@ internal static class MobileBladeRootCombatPolicy
         return BladeRootCombatArithmetic.Resolve(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,
             state.Gameplay.Actors[id].Level,state.AdventurePlayers[id].Route,hp,probabilitySeed,health);
     }
-
 }

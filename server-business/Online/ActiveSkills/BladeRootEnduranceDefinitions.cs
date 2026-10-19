@@ -14,6 +14,7 @@ internal static class BladeRootEnduranceDefinitions
     internal static readonly MobileBladeActionDefinition Ranmu=Create(BladeRootCombatDefinitions.Ranmu);
     internal static readonly MobileBladeActionDefinition Fengmo=Create(BladeRootCombatDefinitions.Fengmo);
     internal static readonly MobileBladeActionDefinition Wuchang=Create(BladeRootCombatDefinitions.Wuchang);
+    internal static readonly MobileBladeActionDefinition LegacyDamo=Create(BladeRootCombatDefinitions.LegacyDamo);
     internal static readonly MobileBladeActionDefinition Damo=Create(BladeRootCombatDefinitions.Damo);
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};

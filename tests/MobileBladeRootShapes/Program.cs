@@ -12,7 +12,7 @@ MobileBladeActionDefinition[] exact=
     Make(27,11037,"gs27-mobile11037-l1-root-combat-v1",5,666,333,1034),
     Make(25,11040,"gs25-mobile11040-l1-root-combat-v1",3,600,433,1034),
     Make(28,11041,"gs28-mobile11041-l1-root-combat-v1",6,600,266,1000),
-    Make(31,11038,"gs31-mobile11038-l1-root-combat-v1",14,466,400,1301)
+    Make(31,11038,"gs31-mobile11038-l1-root-combat-v1",14,466,400,1301) with{Followup=MobileBladeRootCombatContract.DamoFollowup}
 ];
 void Definition(MobileBladeActionDefinition? d,bool expected,string name)=>Check(
     OriginalRootContract.IsDefinitionShapeValid(d)==(d?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:expected)&&
@@ -23,7 +23,7 @@ void Witness(MobileBladeRootImpactWitness? w,bool rootExpected,bool enduranceExp
     OriginalRootContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:rootExpected)&&
     OriginalEnduranceContract.IsWitnessShapeValid(w)==(w?.DefinitionId is MobileBladeRootCombatContract.FengmoDefinitionId or MobileBladeRootCombatContract.WuchangDefinitionId or MobileBladeRootCombatContract.DamoDefinitionId?false:enduranceExpected)&&
     MobileBladeRootCombatContract.IsWitnessShapeValid(w)==rootExpected&&MobileBladeRootEnduranceContract.IsWitnessShapeValid(w)==enduranceExpected,name);
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==8&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog8_demo22_still2");
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==9&&MobileBladeActionContract.ActionCatalogVersion==2,"root_catalog9_demo22_still2");
 foreach(var d in exact)
 {
     Definition(d,true,$"legal_{d.DisplaySkillId}");
@@ -89,7 +89,26 @@ MobileBladeActionDefinition[] demo=
 ];
 Check(MobileBladeActionContract.IsCatalogShapeValid(demo),"demo22_old_two_preserved");
 Check(!MobileBladeActionContract.IsCatalogShapeValid(exact)&&!MobileBladeRootCombatContract.IsCatalogShapeValid(demo),"demo_and_root_not_interchangeable");
-Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog8 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
+var next=exact[6];
+Check(MobileBladeRootCombatContract.ExpectedImpactCount(next)==2&&MobileBladeRootCombatContract.ExpectedImpactCount(exact[0])==1,"closed_expected_impact_counts");
+Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(next with{Followup=null}),"old_damo_without_plan_rejected");
+foreach(var plan in new[]{next.Followup! with{SourceSkillId=1910},next.Followup! with{Level=2},next.Followup! with{DelayAcceptedCoreFrames=17},next.Followup! with{PolicyId="other"}})
+ Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(next with{Followup=plan}),"wrong_followup_field_rejected");
+Check(exact.Take(6).All(d=>!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{Followup=next.Followup})),"other_six_cannot_gain_next");
+Check(!MobileBladeActionContract.IsDefinitionShapeValid(demo[0] with{Followup=next.Followup}),"demo22_cannot_gain_next");
+Check(MobileBladeRootCombatContract.MatchesImpactOrdinal(next,1)&&MobileBladeRootCombatContract.MatchesImpactOrdinal(next,2)&&!MobileBladeRootCombatContract.MatchesImpactOrdinal(next,0)&&!MobileBladeRootCombatContract.MatchesImpactOrdinal(next,3),"ordinal_bound_one_two");
+Check(MobileBladeRootCombatContract.IsImpactPlanComplete(next,2,false)&&!MobileBladeRootCombatContract.IsImpactPlanComplete(next,1,false)&&MobileBladeRootCombatContract.IsImpactPlanComplete(next,1,true)&&!MobileBladeRootCombatContract.IsImpactPlanComplete(next,2,true),"normal_completion_exact_plan_or_consumed_fatal_skip");
+var n=e with{DefinitionId=next.DefinitionId,Ordinal=2};
+Witness(n,false,true,"second_zero_still_admitted");
+Witness(n with{Ordinal=3},false,false,"third_impact_never_admitted");
+Witness(n with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,false,"second_cannot_skip_itself");
+var fatal=n with{Ordinal=1,AttackResult=2,Damage=1440,HpAfter=0};
+Witness(fatal,false,false,"fatal_first_requires_named_skip");
+Witness(fatal with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,true,"fatal_first_exact_skip");
+Witness(fatal with{FollowupSkipReason="different"},false,false,"unknown_skip_reason");
+Witness(n with{Ordinal=1,FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip},false,false,"nonfatal_cannot_skip_next");
+Check(!MobileBladeRootCombatContract.IsWitnessShapeValid(w with{FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip}),"other_six_no_skip_field");
+Console.WriteLine($"FINALPASS {checks} closed root shape checks; catalog9 finite admission, prior four definition/witness oracle preserved, no authority or source arithmetic claim");
 
 // Exact pre-refactor predicates, copied from accepted121 as a bounded test oracle.
 internal static class OriginalRootContract

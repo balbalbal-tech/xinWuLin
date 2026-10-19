@@ -260,18 +260,20 @@ public sealed partial class MobileBootstrapClient
         if (stop.SpellId != root.Definition.DisplaySkillId || stop.Level != root.Definition.Level)
             throw new InvalidDataException("mobile_blade_action_stop_definition");
         if (_tumoStage < 1 || !stop.IsCanceled && _tumoStage != 3) throw new InvalidDataException("mobile_tumo_demo_stop_order");
-        if (BladeRootMode && (_bladeRootWitness is not null || !stop.IsCanceled && !_bladeRootImpactConsumed)) throw new InvalidDataException("mobile_blade_root_stop_before_hurt");
+        if (BladeRootMode && (_bladeRootWitness is not null || !stop.IsCanceled &&
+            !MobileBladeRootCombatContract.IsImpactPlanComplete(root.Definition, _bladeRootImpactsConsumed, _bladeRootFirstImpactLethalSkip)))
+            throw new InvalidDataException("mobile_blade_root_stop_before_hurt");
         AddTumoEvent(MobileTumoDemoEventKind.Stop, root, stop.Position, stop.Direction, 0, stop.IsCanceled, stop.InterruptBy);
         _tumoRoot = null; _tumoStage = 0; _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
         _tumoError = ""; ResetBladeRootImpact();
     }
     private void AddTumoEvent(MobileTumoDemoEventKind kind, TumoRoot root, Vector3f position, Vector3f direction,
-        uint duration, bool canceled = false, int interruptBy = 0, MobileUnitHurt? hurt = null)
+        uint duration, bool canceled = false, int interruptBy = 0, MobileUnitHurt? hurt = null, int impactOrdinal = 0)
     {
         if (_tumoEvents.Count == 128) _tumoEvents.RemoveAt(0);
         _tumoEvents.Add(new(checked(++_tumoEventSequence), kind, root.Epoch, HeroGuid, root.Hero, root.Target,
             root.TargetCreation, root.Serial, root.Instance, position, direction, duration, canceled, interruptBy) { Definition = root.Definition, RootCombat = BladeRootMode, TargetRefreshCount = root.TargetRefresh,
-                AttackResult = hurt?.AttackResult ?? 0, Damage = hurt?.Damage ?? 0, FinalHp = hurt?.FinalHp ?? 0, ImpactOrdinal = hurt is null ? 0 : 1 });
+                AttackResult = hurt?.AttackResult ?? 0, Damage = hurt?.Damage ?? 0, FinalHp = hurt?.FinalHp ?? 0, ImpactOrdinal = hurt is null ? 0 : impactOrdinal });
     }
     private void RetireTumoDemo()
     {

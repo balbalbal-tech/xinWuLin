@@ -38,7 +38,7 @@ internal partial class AdventureView
                 receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);
             visual.ObserveConfirmedDamage(_tumoVisualRoot, identity, receipt.Sequence, receipt.AttackResult, receipt.Damage, target, () =>
                 MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
-                ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
+                ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target), receipt.ImpactOrdinal);
         }
 
         if (receipt.Damage <= 0) return;

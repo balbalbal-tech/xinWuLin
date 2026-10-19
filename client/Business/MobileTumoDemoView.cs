@@ -50,7 +50,7 @@ internal sealed record MobileTumoDemoView(
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {
-        "blade_root_catalog8_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录8独立新档；旧档保留，须用原版本读取，不会迁移。",
+        "blade_root_catalog9_requires_new_fresh_save" => "当前为旧目录存档，请使用菜单23–25对应的目录9独立新档；旧档保留，须用原版本读取，不会迁移。",
         "ready" => "当前尚不可提交，请确认已停止移动并等待服务器状态。",
         "pending" or "tumo_demo_pending" => "正在等待本次服务器确认；不会自动重发。",
         "weapon_required" or "tumo_weapon_required" or "tumo_demo_weapon_required" => "请装备本模式服务器确认的真实戒刀。",
@@ -71,13 +71,36 @@ internal sealed record MobileTumoDemoView(
         TargetHealth is >= 0 && TargetMaximumHealth is > 0 && TargetHealth <= TargetMaximumHealth ?
         "当前目标：" + TargetName + "；已确认生命：" + TargetHealth.Value + "/" + TargetMaximumHealth.Value + "。" :
         "当前目标：" + TargetName + "；生命未知，等待当前服务器状态。";
-    internal string Details => (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText + "\n" : RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。\n" : RootCombat ? "NEW单主根试验战斗；原机制未完整。\n" : "NEW动作演示，不造成伤害。\n") + CostText + "；" + MpText + "。\n" +
+    // One short, selected-skill scope hint. Technical source differences belong
+    // in the coverage document; this text does not grant any capability.
+    internal string SupportText => Selected?.DisplaySkillId switch
+    {
+        1038 => "已接原动作与声音；原配置没有起手、施放和命中特效。",
+        11027 => "已接原动作与声音；命中特效尚未接入。",
+        11036 => "已接原动作、刀光与声音；施放及命中特效尚未接入。",
+        11037 => "已接原动作与刀光；原施放声、施放和命中特效为空。",
+        11040 => "已接原动作、刀光与声音；施放、命中特效的依赖未齐。",
+        11041 => "已接原动作、刀光与声音；施放、命中特效未齐，击退与后续招式未接。",
+        11038 => "已接原动作、刀光与声音；施放特效未齐，原命中特效为空。",
+        _ => "先选择服务器已确认的技能，查看当前可用内容。"
+    };
+    // Display only a current, exactly admitted continuation descriptor. Neither
+    // the selected icon nor a remembered prior catalog authorizes a follow-up.
+    internal bool DamoFollowupKnown => RootCombat && SourceKnown && Selected is { SourceSkillId:31, DisplaySkillId:11038 } d &&
+        Jianxia2.Shared.MobileBladeRootCombatContract.IsDefinitionShapeValid(d) &&
+        d.Followup == Jianxia2.Shared.MobileBladeRootCombatContract.DamoFollowup;
+    internal string FollowupText => Selected is { DisplaySkillId:11038 } ? DamoFollowupKnown ?
+        "达摩追加一次追击；首击致死则跳过，眩晕和其他后续招式未接。" :
+        "达摩追击尚待服务器确认；尚无眩晕。" : "";
+    internal string Details => RootCombat ?
+        (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText :
+            RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。" :
+            "NEW单主根试验战斗；可能未命中，非完整原版平衡。" + (DamoFollowupKnown ? "" : "不执行子技能链。")) + "\n" +
+        CostText + "；" + MpText + "。\n" + TargetHealthText + "\n" +
+        (FollowupText.Length == 0 ? "" : FollowupText + "\n") + Reason :
+        // Keep menu22's two-action, no-damage presentation separate.
+        "NEW动作演示，不造成伤害。\n" + CostText + "；" + MpText + "。\n" +
         "须装备本模式确认的真实戒刀。原新手限制在本独立测试档中采用明确例外。\n" +
         (Selected is { } d ? "服务器配置：原技能" + d.SourceSkillId + " / 显示" + d.DisplaySkillId + "，" + d.Level + "级。\n" : "尚未选择已确认刀法。\n") +
-        (Selected is { DisplaySkillId: 11037 } ? "燃木原Channel声音、Go/Hit为空；未接missile与子技能链。\n" : "") +
-        (Selected is { DisplaySkillId: 11040 } ? "封魔原Go地址与Hit依赖未闭；不补造命中特效，未接missile与子技能链。\n" : "") +
-        (Selected is { DisplaySkillId: 11041 } ? "无常原UseAR0/TargetType1；本档采用NEW单个已确认敌人命中试验。未执行击退、Next1910、子168或missile58；Go/Hit网格身份未闭。\n" : "") +
-        (Selected is { DisplaySkillId: 11038 } ? "达摩武经仅第一主根试验；原Go未闭、Hit为空。未执行Next172多段伤害与眩晕、子173/174或missile59；当前真刀资格为服务器确认的NEW唯一实例准入，非原学技。\n" : "") +
-        (RootCombat ? "采用本模式NEW测试规则；可能未命中，不执行子技能链，非完整原版平衡。\n" + TargetHealthText + "\n" :
-        "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n") + Reason;
+        "只演示原动作与声音，不播放伤害、飞行或命中特效，不执行无怖子技能。\n" + Reason;
 }

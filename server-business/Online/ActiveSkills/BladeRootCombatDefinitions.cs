@@ -21,7 +21,8 @@ internal static class BladeRootCombatDefinitions
     private const string WuchangSha="c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d";
     internal static readonly MobileBladeActionDefinition Wuchang=CreateWuchang();
     private const string DamoSha="7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150";
-    internal static readonly MobileBladeActionDefinition Damo=CreateDamo();
+    internal static readonly MobileBladeActionDefinition LegacyDamo=CreateDamo();
+    internal static readonly MobileBladeActionDefinition Damo=CreateDamoFollowup(LegacyDamo);
     internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo});
     internal static MobileBladeActionDefinition? Find(int display)=>display switch{1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>null};
     internal static MobileBladeActionDefinition? Find(string id)=>id switch
@@ -88,6 +89,15 @@ internal static class BladeRootCombatDefinitions
             ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),
             ChantMilliseconds=0,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301};
     }
+    private static MobileBladeActionDefinition CreateDamoFollowup(MobileBladeActionDefinition original)
+    {
+        // wait18 belongs to GS31, but its original clock/start event is unproved.
+        // NEW: after the first committed impact, wait18 actually accepted Core
+        // frames, then exactly one172 damage transaction on the held creation.
+        var followup=MobileBladeRootCombatContract.DamoFollowup;
+        string recipe=FormattableString.Invariant($"blade-root-damo-next-config-v1|base-definition={original.ConfigurationDigest}|source={followup.SourceSkillId}|level={followup.Level}|delay-accepted-core={followup.DelayAcceptedCoreFrames}|policy={followup.PolicyId}|lua=15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6|rules={DamoNextCombatArithmetic.CanonicalRules}|one-parent-MP14|same-creation|first-lethal-skip|no-vertigo-child173-child174-missile59");
+        return original with{Followup=followup,ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+    }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
@@ -125,7 +135,8 @@ internal static class BladeRootCombatDefinitions
         _=DamoRootFactor.Parse(damo);
         if(damo.SkillId!=Damo.SourceSkillId||damo.Level!=Damo.Level||damo.ManaPointCost!=Damo.ManaCost)
             throw new InvalidDataException("blade_root_damo_source_configuration_domain");
-        // Independent172 contains damage and vertigo. This is source proof only.
+        //172 damage is admitted only by the closed NEW followup contract.
+        // Original vertigo/children/missile remain source proof only.
         DamoRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadDamo(172,1,
             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resourceRoot,"damo","172.lua"))));

@@ -16,7 +16,7 @@ public static class MobileBladeActionContract
     // prove a server startup, or gate client appearance resources by their hash.
     public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)
     {
-        if(d is null||d.Level!=1||d.ManaCost!=1||d.ChantMilliseconds!=0||d.NormalStopMilliseconds!=1000||
+        if(d is null||d.Level!=1||d.ManaCost!=1||d.ChantMilliseconds!=0||d.NormalStopMilliseconds!=1000||d.Followup is not null||
            d.ConfigurationDigest is not{Length:64}||!d.ConfigurationDigest.All(char.IsAsciiHexDigit))return false;
         return d.SourceSkillId==2359&&d.DisplaySkillId==1038&&d.DefinitionId==TumoDefinitionId&&d.ChannelMilliseconds==666&&d.CastMilliseconds==266||
             d.SourceSkillId==2360&&d.DisplaySkillId==11027&&d.DefinitionId==WubuDefinitionId&&d.ChannelMilliseconds==500&&d.CastMilliseconds==500;
@@ -37,4 +37,9 @@ public sealed record MobileBladeActionDefinition
     public uint ChannelMilliseconds{get;init;}
     public uint CastMilliseconds{get;init;}
     public int NormalStopMilliseconds{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeFollowupDefinition? Followup{get;init;}
 }
+
+// One closed NEW continuation. It is not a separately selectable or free skill.
+public sealed record MobileBladeFollowupDefinition(int SourceSkillId,int Level,int DelayAcceptedCoreFrames,string PolicyId);

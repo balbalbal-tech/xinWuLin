@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Shared;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.SkillVisual.Wubu;
@@ -25,9 +26,9 @@ internal partial class TumoDemoReceiptPresentation : Node
     private Action? _ownerExit;
     private long _lease;
     private TumoDemoVisualIdentity? _damageIdentity;
-    private long _damageOwner, _castReceipt;
-    private bool _damageConsumed;
-    private AudioStreamPlayer? _damageSound;
+    private long _damageOwner, _castReceipt, _lastDamageReceipt;
+    private int _damageOrdinal;
+    private readonly List<AudioStreamPlayer> _damageSounds = new(2);
     private ActorView? _damageTarget;
     private Func<bool>? _damageTargetCurrent;
     private Action? _damageTargetExit;
@@ -52,7 +53,7 @@ internal partial class TumoDemoReceiptPresentation : Node
             !_sequence.BindAccepted188(owner, identity)) return false;
         if (_caster is not null && !ReferenceEquals(_caster, caster)) ClearSounds();
         ClearDamageSound();
-        _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _damageConsumed = false;
+        _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _lastDamageReceipt = 0; _damageOrdinal = 0;
         UnbindCaster(); StopAnimation();
         _caster = caster; _casterParent = caster.GetParent(); _casterId = caster.EntityId;
         _ownerExit = Clear; caster.TreeExiting += _ownerExit;
@@ -116,22 +117,29 @@ internal partial class TumoDemoReceiptPresentation : Node
     // Called only after the Networking actual176 witness and current actor gate.
     // This is independent of Ready/animation resource success and never issues damage.
     internal bool ObserveConfirmedDamage(long owner, TumoDemoVisualIdentity current, long receipt,
-        int attackResult, long damage, ActorView target, Func<bool> targetCurrent)
+        int attackResult, long damage, ActorView target, Func<bool> targetCurrent, int impactOrdinal = 1)
     {
-        if (!CurrentCaster || !_sequence.Active || _damageConsumed || _castReceipt == 0 || receipt <= _castReceipt ||
+        if (!CurrentCaster || !_sequence.Active || _castReceipt == 0 || receipt <= _castReceipt || receipt <= _lastDamageReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
             held.Definition?.DisplaySkillId is not (11041 or 11038) || !Equals(held.Definition, current.Definition) ||
+            impactOrdinal != _damageOrdinal + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(held.Definition, impactOrdinal) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
             !Valid(target) || !targetCurrent() || attackResult is not (1 or 2) || damage < 0 || attackResult == 1 && damage != 0)
             return false;
-        _damageConsumed = true; // Zero/miss consumes this root's single confirmed impact too.
+        _damageOrdinal = impactOrdinal; _lastDamageReceipt = receipt; // Zero/miss consumes its exact ordinal too.
         if (attackResult != 2 || damage == 0) return false;
         try
         {
-            ClearDamageSound(); _damageTarget = target; _damageTargetCurrent = targetCurrent;
-            _damageTargetExit = ClearDamageSound; target.TreeExiting += _damageTargetExit;
-            _damageSound = PlaySound(held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath); DamageSoundCount++;
+            if (_damageTarget is null || !ReferenceEquals(_damageTarget, target))
+            {
+                ClearDamageSound(); _damageTarget = target;
+                _damageTargetExit = ClearDamageSound; target.TreeExiting += _damageTargetExit;
+            }
+            _damageTargetCurrent = targetCurrent;
+            // Original HealthComponent invokes the damage sound for each nonzero176.
+            // Keep the at-most-two confirmed tails; a second impact does not cut the first.
+            _damageSounds.Add(PlaySound(held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath)); DamageSoundCount++;
             return true;
         }
         catch (Exception error)
@@ -145,9 +153,10 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_damageTargetExit is { } exit && _damageTarget is not null && GodotObject.IsInstanceValid(_damageTarget))
             _damageTarget.TreeExiting -= exit;
         _damageTargetExit = null; _damageTarget = null; _damageTargetCurrent = null;
-        if (_damageSound is { } sound && GodotObject.IsInstanceValid(sound))
-        { sound.Stop(); _sounds.Remove(sound); if (!sound.IsQueuedForDeletion()) sound.QueueFree(); }
-        _damageSound = null;
+        foreach (var sound in _damageSounds)
+            if (GodotObject.IsInstanceValid(sound))
+            { sound.Stop(); _sounds.Remove(sound); if (!sound.IsQueuedForDeletion()) sound.QueueFree(); }
+        _damageSounds.Clear();
     }
     public override void _Process(double delta) { if (AutomaticAdvance) Advance(delta); }
     internal void Advance(double delta)

@@ -256,7 +256,25 @@ public sealed partial class BusinessServer
                             cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
                             if(MobileBladeRootCombatEnabled)CommitAndPublishBladeRootImpact(peer,scope,cast,root);
                         }
-                        if(cancelled||elapsed>=cast.Definition.NormalStopMilliseconds)
+                        // Reload the committed record: the first transaction may
+                        // have frozen a followup clock or a first-lethal skip.
+                        root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
+                        if(!cancelled&&MobileBladeRootCombatEnabled&&cast.Definition.Followup is not null&&
+                            root.RootImpact is not null&&root.FollowupImpact is null&&root.FollowupSkipReason is null)
+                        {
+                            // An outside death/removal is cancellation, never a
+                            // permit to damage a corpse or a new same-UID life.
+                            if(!TumoHeldTargetCurrent(scope,cast,false))cancelled=true;
+                            else if(root.FollowupDueAcceptedCoreFrame is{} due&&_mobileAcceptedFrames>=due)
+                            {
+                                CommitAndPublishBladeRootImpact(peer,scope,cast,root,2);
+                                root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
+                            }
+                        }
+                        bool planComplete=!MobileBladeRootCombatEnabled||MobileBladeRootCombatContract.IsImpactPlanComplete(
+                            cast.Definition,root.RootImpact is null?0:root.FollowupImpact is null?1:2,
+                            root.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip);
+                        if(cancelled||elapsed>=cast.Definition.NormalStopMilliseconds&&planComplete)
                         {
                             CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),cancelled,cancelled?"accepted_movement_or_target_retired":MobileBladeRootCombatEnabled?"root_combat_complete":"demo_action_complete"));
                             session.Cast=null; // Consume before enqueue; writer failure never retries a terminal.

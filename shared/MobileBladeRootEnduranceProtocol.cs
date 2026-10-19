@@ -15,8 +15,8 @@ public static class MobileBladeRootEnduranceContract
     public static bool IsKnownHealthPolicy(MobileBladeTargetHealthPolicy? value)=>value==StandardHealth||value==TargetHealth;
     public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>MobileBladeRootCombatContract.IsCatalogShapeValid(values);
     public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&
-        w.CastSerial>0&&w.CastInstance>0&&MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)&&
-        w.TargetCreationGeneration>0&&w.Ordinal==1&&IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==TargetHealth.MaxHp&&
+        w.CastSerial>0&&w.CastInstance>0&&MobileBladeRootCombatContract.HasImpactOrdinalAndSkip(w)&&
+        w.TargetCreationGeneration>0&&IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==TargetHealth.MaxHp&&
         w.HpBefore>0&&w.HpBefore<=TargetHealth.MaxHp&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
         w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&(w.AttackResult!=1||w.Damage==0);
 }

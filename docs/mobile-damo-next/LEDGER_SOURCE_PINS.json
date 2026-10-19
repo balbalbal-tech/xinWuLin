@@ -1,0 +1,92 @@
+{
+  "status": "static candidate; joint SDK pending",
+  "baseAccepted": 132,
+  "versions": {
+    "catalog": 9,
+    "single": 21,
+    "field": 22,
+    "endurance": 23
+  },
+  "baseline": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "sha256": "bf6aec4650f1965ba233352d10e83886b5e96c15969783a44fe05862bcd9b86f",
+      "bytes": 20879
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "sha256": "1098f70eb39f9264b3f03435e6d8888536915740860706899bf4794caf2bb3a7",
+      "bytes": 23873
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "sha256": "74bff601caffa6a0220ac97126708a4edc23413e9069e3cb5b50a7a48028834f",
+      "bytes": 12657
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+      "sha256": "ccd0703ffaf71da5891893c1bb9f9d68bde8a604749a89e50c80757cb944065e",
+      "bytes": 2524
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+      "sha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328",
+      "bytes": 5115
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "20918d39ac38ef35a6bdcd998566e581e6191a6ecc9567fdc89601dc20348818",
+      "bytes": 14643
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.CombatHealth.cs",
+      "sha256": "36fee54078ea662dcc80cdf4b7ce4cd1803e2ef8ce934f5d9da6bd5b54757a88",
+      "bytes": 3491
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/damo/31.lua",
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "bytes": 1052
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/damo/172.lua",
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+      "bytes": 1418
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "bytes": 470245
+    }
+  ],
+  "proofs": [
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/accepted/132-mobile-damo-root-combat/MANIFEST.json",
+      "sha256": "86ffef231fa841281c26378893b9b057a6bb9c1fdeb13a103ef085bf5a5603ca",
+      "bytes": 25388
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-damo-next-ledger/CATALOG8_HASH_PROOF.json",
+      "sha256": "b5483a526d6a9a6b4be0c243fb6d2668dc46797d051b7fdc39b8f79428f2fde0",
+      "bytes": 2444
+    },
+    {
+      "path": "/workspace/shared/jianxia-recovery-20261018/work/mobile-damo-next-ledger/STATIC_REUSE_CHECK.json",
+      "sha256": "abdf0b59bd3392ed212ace8a26525647e4b9a5b530584e9acf51e5208a0b8f3a",
+      "bytes": 446
+    },
+    {
+      "path": "/workspace/shared/mobile-damo-next-host/SHARED_DRAFT.json",
+      "sha256": "96c2ab1791fda277676eee1634cca44d80a48ab11b514449265ad3b5df75df66",
+      "bytes": 2239
+    }
+  ],
+  "source172": {
+    "repository": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "gitOid": "a9ad25749071afe56daa3abc7d3087c408684365",
+    "bytes": 1418,
+    "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+  },
+  "samplingBodyUnchanged": true
+}

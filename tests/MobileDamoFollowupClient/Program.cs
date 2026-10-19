@@ -1,0 +1,160 @@
+using System.Reflection;
+using System.Net;
+using System.Net.Sockets;
+using Jianxia2.Shared;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.Client.SkillVisual;
+using Jianxia2.Client.World;
+using Jianxia2.Client.SkillVisual.Tumo;
+using Wire = Jianxia2.Shared.Packet;
+using Mobile = Jianxia2.MobileWorldProtocol.Packet;
+int checks=0;
+void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);checks++;Console.WriteLine("PASS "+label);}
+void Reject(Action action,string code,string label){bool caught=false;try{action();}catch(Exception e)when(e is InvalidDataException or ArgumentException){caught=e.Message==code;}Check(caught,label);}
+await using var h=await Harness.Create();h.Ready();
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==9&&MobileBladeRootCombatContract.IsCatalogShapeValid(h.StateValue.Definitions),"catalog9_seven_rows_one_frozen_followup");
+Check(h.Damo.Followup==new MobileBladeFollowupDefinition(172,1,18,"NEW-damo172-after-first-impact-core18-v1")&&MobileBladeRootCombatContract.ExpectedImpactCount(h.Damo)==2,"only_exact_172_L1_core18_policy_grants_second_impact");
+Check(!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Damo with{Followup=null})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Damo with{Followup=h.Damo.Followup! with{DelayAcceptedCoreFrames=17}})&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Damo with{Followup=h.Damo.Followup! with{SourceSkillId=173}}),"no_missing_shortened_or_other_child_plan");
+Check(h.StateValue.Definitions.Take(6).All(d=>d.Followup is null&&MobileBladeRootCombatContract.ExpectedImpactCount(d)==1)&&!MobileBladeRootCombatContract.IsDefinitionShapeValid(h.Zhanmo with{Followup=h.Damo.Followup}),"old_six_keep_single_impact");
+var demo=h.Tumo with{DefinitionId=MobileBladeActionContract.TumoDefinitionId};Check(MobileBladeActionContract.IsDefinitionShapeValid(demo)&&!MobileBladeActionContract.IsDefinitionShapeValid(demo with{Followup=h.Damo.Followup}),"demo22_cannot_acquire_followup");
+Reject(()=>h.PublishState(h.StateValue with{StateSequence=2,ActionCatalogVersion=8}),"mobile_tumo_demo_state_domain","old_catalog8_rejected");
+var first=await h.Cast(11038);Check(first.SpellId==11038&&first.SpellSerial>0,"actual187_remains_explicit_parent11038");h.Accept(first);h.CastStage(first);
+var w1=h.Witness(first,2,200,1440,1240);var w2=h.Witness(first,2,200,1245,1045,2);
+Reject(()=>h.Publish(w2),"mobile_blade_root_impact_witness","ordinal2_cannot_arrive_before_consumed1");
+Reject(()=>h.Stop(first),"mobile_blade_root_stop_before_hurt","normal197_requires_impact_plan");
+h.Publish(w1);h.Hurt(w1,first);var e1=h.Client.BladeRootEnduranceEvents[^1];
+Check(e1.ImpactOrdinal==1&&e1.Damage==200&&h.Client.CurrentBladeRootEnduranceEvent(e1),"first_exact176_event_current");
+Reject(()=>h.Hurt(w1,first),"mobile_blade_root_hurt_without_witness","duplicate_first176_rejected");
+Reject(()=>h.Stop(first),"mobile_blade_root_stop_before_hurt","first_nonlethal_cannot_complete_two_impact_plan");
+Reject(()=>h.Publish(w1),"mobile_blade_root_impact_witness","repeated_ordinal1_witness_rejected");
+Reject(()=>h.Publish(w2 with{CastInstance=w2.CastInstance+1}),"mobile_blade_action_pending_definition","second_witness_cannot_change_accepted_instance");
+h.Publish(w2);Reject(()=>h.Hurt(w2 with{Damage=199},first),"mobile_blade_root_hurt_without_witness","second176_must_match_its_armed_witness");h.Hurt(w2,first);var e2=h.Client.BladeRootEnduranceEvents[^1];
+Reject(()=>h.Hurt(w2,first),"mobile_blade_root_hurt_without_witness","duplicate_second176_rejected");
+Check(e2.ImpactOrdinal==2&&e2.Damage==e1.Damage&&e2.Sequence>e1.Sequence&&h.Client.CurrentBladeRootEnduranceEvent(e1)&&h.Client.CurrentBladeRootEnduranceEvent(e2),"equal_damage_two_events_not_deduplicated_and_regeneration_gap_allowed");
+Check(h.Client.BladeRootEnduranceEvents.Count(e=>e.Kind==MobileTumoDemoEventKind.Cast)==1&&h.Client.BladeRootEnduranceEvents.Where(e=>e.Kind==MobileTumoDemoEventKind.Hurt).All(e=>e.CastSerial==first.SpellSerial&&e.SkillId==11038&&e.Definition.Followup==h.Damo.Followup),"one195_one_parent_root_two_admitted_hurts");
+Reject(()=>h.Publish(w2 with{Ordinal=3}),"mobile_tumo_demo_state_domain","ordinal3_never_admitted");h.Stop(first);h.Ready();
+var old=await h.Cast(11036);h.Accept(old);h.CastStage(old);var one=h.Witness(old,2,180,1440,1260);
+Reject(()=>h.Publish(one with{Ordinal=2}),"mobile_tumo_demo_state_domain","old_six_cannot_gain_ordinal2");h.Publish(one);h.Hurt(one,old);h.Stop(old);h.Ready();Check(!h.Client.BladeRootEndurancePending,"old_single_plan_still_completes_after_one");
+var zero=await h.Cast(11038);h.Accept(zero);h.CastStage(zero);var z1=h.Witness(zero,2,0,1440,1440);h.Publish(z1);h.Hurt(z1,zero);var z2=h.Witness(zero,1,0,1440,1440,2);h.Publish(z2);h.Hurt(z2,zero);
+Check(h.Client.BladeRootEnduranceEvents[^1].ImpactOrdinal==2&&h.Client.BladeRootEnduranceEvents[^1].AttackResult==1&&h.Client.BladeRootEnduranceEvents[^2].Damage==0,"zero_and_dodge_each_consume_one_ordinal");h.Stop(zero);h.Ready();
+var fatal=await h.Cast(11038);h.Accept(fatal);h.CastStage(fatal);var f=h.Witness(fatal,2,1440,1440,0,1,MobileBladeRootCombatContract.FirstImpactLethalSkip);
+Reject(()=>h.Publish(f with{FollowupSkipReason=null},false),"mobile_tumo_demo_state_domain","lethal_first_requires_explicit_skip");
+Reject(()=>h.Publish(w1 with{CastSerial=f.CastSerial,CastInstance=f.CastInstance,FollowupSkipReason=MobileBladeRootCombatContract.FirstImpactLethalSkip}),"mobile_tumo_demo_state_domain","nonlethal_cannot_forge_skip");
+h.Publish(f,false);Reject(()=>h.Stop(fatal),"mobile_blade_root_stop_before_hurt","skip_witness_without176_cannot_complete");h.Hurt(f,fatal);h.Die();var corpse=h.Client.BladeRootEnduranceEvents[^1];
+Check(h.Client.CurrentBladeRootEnduranceEvent(corpse)&&corpse.FinalHp==0,"171_same_creation_keeps_confirmed_fatal_receipt");
+Reject(()=>h.Publish(h.Witness(fatal,2,1,1,0,2),false),"mobile_blade_root_impact_witness","lethal_skip_never_authorizes_second_corpse_hit");h.Stop(fatal);h.Recreate();h.Ready();Check(!h.Client.CurrentBladeRootEnduranceEvent(corpse),"83_new82_retires_old_fatal_feedback");
+var refresh=await h.Cast(11038);h.Accept(refresh);h.CastStage(refresh);var r1=h.Witness(refresh,2,10,1440,1430);h.Publish(r1);h.Hurt(r1,refresh);var r2=h.Witness(refresh,2,10,1430,1420,2);h.Publish(r2);h.Recreate();
+Reject(()=>h.Hurt(r2,refresh),"mobile_blade_root_hurt_without_witness","armed_second_cannot_rebind_new_target_creation");h.Stop(refresh,canceled:true);h.Ready();
+var cancel=await h.Cast(11038);h.Accept(cancel);h.CastStage(cancel);var c1=h.Witness(cancel,2,10,1440,1430);h.Publish(c1);h.Hurt(c1,cancel);h.Stop(cancel,canceled:true);h.Ready();Check(!h.Client.BladeRootEndurancePending,"cancel_between_impacts_retires_without_fabricating_second");
+var leave=await h.Cast(11038);h.Accept(leave);h.CastStage(leave);var l1=h.Witness(leave,2,10,1440,1430);h.Publish(l1);h.Hurt(l1,leave);
+var prefix=h.Call("CaptureTumoLeavingPrefix");h.Call("RetireScope");h.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);h.Field("_tumoRetiredPrefix",prefix);h.Field("_bladeRootEnduranceAccepted",false);
+Check(!h.Drain(MobileWorldCodec.EncodeSpellStop(h.StopValue(leave))),"leaving_prefix_keeps_first_consumed_but_requires_second");
+var l2=h.Witness(leave,2,10,1431,1421,2);var state=h.PendingState(l2);
+Check(!h.DrainState(state with{RootImpact=l1}),"leaving_prefix_rejects_replayed_first_witness");
+Check(h.DrainState(state)&&h.Drain(h.HurtPacket(l2,leave))&&h.Drain(MobileWorldCodec.EncodeSpellStop(h.StopValue(leave))),"leaving_exact_second176_and_normal197_drain");
+Check(!h.Drain(h.HurtPacket(l2,leave))&&!h.DrainState(state),"ended_prefix_cannot_replay_second");
+await using var fatalLeaving=await Harness.Create();fatalLeaving.Ready();
+var fl=await fatalLeaving.Cast(11038);fatalLeaving.Accept(fl);fatalLeaving.CastStage(fl);
+var fw=fatalLeaving.Witness(fl,2,1440,1440,0,1,MobileBladeRootCombatContract.FirstImpactLethalSkip);
+fatalLeaving.Publish(fw,false);
+var fp=fatalLeaving.Call("CaptureTumoLeavingPrefix");fatalLeaving.Call("RetireScope");fatalLeaving.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);fatalLeaving.Field("_tumoRetiredPrefix",fp);fatalLeaving.Field("_bladeRootEnduranceAccepted",false);
+Check(!fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"leaving_fatal_witness_not_consumed_cannot_stop");
+Check(fatalLeaving.Drain(fatalLeaving.HurtPacket(fw,fl))&&fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"leaving_actual_fatal176_then_explicit_skip_completes");
+fatalLeaving.Call("RetireScope");Check(!fatalLeaving.Drain(MobileWorldCodec.EncodeSpellStop(fatalLeaving.StopValue(fl))),"another_scope_epoch_cannot_reuse_ended_prefix");
+Console.WriteLine($"FINALPASS {checks} Damo followup client checks; outgoing187 loopback and incoming synthetic; no Core clock or formula claim");
+
+sealed class Harness : IAsyncDisposable
+{
+    public MobileBootstrapClient Client { get; }
+    public ObjGuid Hero { get; } = ObjGuid.Create(42, 11);
+    public ObjGuid Npc { get; } = ObjGuid.Create(28732, 10);
+    private InstGuid Map { get; } = InstGuid.Create(1, 8, 1);
+    public New_OrdinaryRenderScope Scope { get; private set; } = null!;
+    public New_OrdinaryObject Target { get; private set; } = null!;
+    public MobileBladeActionDefinition Tumo { get; }
+    public MobileBladeActionDefinition Wubu { get; }
+    public MobileBladeActionDefinition Zhanmo { get; }
+    public MobileBladeActionDefinition Ranmu { get; }
+    public MobileBladeActionDefinition Fengmo { get; }
+    public MobileBladeActionDefinition Wuchang { get; }
+    public MobileBladeActionDefinition Damo { get; }
+    public MobileBladeActionDefinition Definition(int display) => display switch {1038=>Tumo,11027=>Wubu,11036=>Zhanmo,11037=>Ranmu,11040=>Fengmo,11041=>Wuchang,11038=>Damo,_=>throw new InvalidDataException("fixture_definition")};
+    private MobileTumoDemoState _state = new();
+    private TcpListener _listener = null!; private TcpClient _peer = null!;
+    private long _generation = 1;
+    public int MaximumHp { get; }
+    public MobileTumoDemoState StateValue => _state;
+    private Harness(bool endurance)
+    {
+        MaximumHp = endurance ? 1440 : 144;
+        Client = new(requireGodotPresentation: true, monotonicMilliseconds: () => 0, enableRepeatedPath: true, enableNativeClock: true, enableOrdinaryCreature: true, enableEquipmentCrossMap: true, enableMultiCornerPath: true, enableBladeRootCombat: !endurance, enableBladeRootEndurance: endurance);
+        Tumo = new() { DefinitionId = MobileBladeRootCombatContract.TumoDefinitionId, ConfigurationDigest = new string(endurance ? 'c' : 'a', 64), SourceSkillId = 2359, DisplaySkillId = 1038, Level = 1, ManaCost = 1, ChantMilliseconds = 0, ChannelMilliseconds = 666, CastMilliseconds = 266, NormalStopMilliseconds = 1000 };
+        Wubu = Tumo with { DefinitionId = MobileBladeRootCombatContract.WubuDefinitionId, ConfigurationDigest = new string(endurance ? 'd' : 'b', 64), SourceSkillId = 2360, DisplaySkillId = 11027, ChannelMilliseconds = 500, CastMilliseconds = 500 };
+        Zhanmo = Tumo with {DefinitionId=MobileBladeRootCombatContract.ZhanmoDefinitionId, ConfigurationDigest=new string('f',64),SourceSkillId=24,DisplaySkillId=11036,ManaCost=2,CastMilliseconds=333};
+        Ranmu = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.RanmuDefinitionId, ConfigurationDigest=new string('a',64),SourceSkillId=27,DisplaySkillId=11037,ManaCost=5,NormalStopMilliseconds=1034};
+        Fengmo = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.FengmoDefinitionId, ConfigurationDigest=new string('b',64),SourceSkillId=25,DisplaySkillId=11040,ManaCost=3,ChannelMilliseconds=600,CastMilliseconds=433,NormalStopMilliseconds=1034};
+        Wuchang = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.WuchangDefinitionId,ConfigurationDigest=new string('9',64),SourceSkillId=28,DisplaySkillId=11041,ManaCost=6,ChannelMilliseconds=600,CastMilliseconds=266,NormalStopMilliseconds=1000};
+        Damo = Zhanmo with {DefinitionId=MobileBladeRootCombatContract.DamoDefinitionId,ConfigurationDigest=new string('8',64),SourceSkillId=31,DisplaySkillId=11038,ManaCost=14,ChannelMilliseconds=466,CastMilliseconds=400,NormalStopMilliseconds=1301,Followup=MobileBladeRootCombatContract.DamoFollowup};
+    }
+    public void SetMp(int mp) => Field("<Presentation>k__BackingField", new MobileBootstrapSnapshot(Client.Presentation.Map, Client.Presentation.Entered, Client.Presentation.Hero! with {Mp=mp}, Client.Presentation.Npcs));
+    public static async Task<Harness> Create(bool endurance = true)
+    {
+        var h = new Harness(endurance); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
+        if (!await h.Client.Connection.ConnectAsync("127.0.0.1", ((IPEndPoint)h._listener.LocalEndpoint).Port)) throw new IOException("loopback_connect");
+        h._peer = await incoming;
+        h.Scope = new(h.Hero, h.Map, 2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
+        h.Field("<Phase>k__BackingField", MobileBootstrapPhase.InMap); h.Field("<EnteredMap>k__BackingField", new PlayerEnterMap(h.Hero, h.Map, default, new(0, 0, 1)));
+        h.Field("<RepeatedPath>k__BackingField", new MobileRepeatedPathState(h.Hero, default, new(0, 0, 1))); h.Field("<OrdinaryScope>k__BackingField", h.Scope);
+        h.Field("<Presentation>k__BackingField", new MobileBootstrapSnapshot(new MobileMapPresentation(h.Client.InstanceId, h.Client.ConnectionGeneration, h.Client.ScopeEpoch, h.Hero, h.Map, default) { PortalTravel = true }, true, new MobileHeroPresentation(h.Hero, h.Map, default, 1011, "fixture", 1, 100, 100, 0, false) { Mp = 20, MaxMp = 20 }, new Dictionary<ObjGuid, MobileNpcPresentation>()));
+        var owner = typeof(MobileBootstrapClient).GetNestedType("SelectedWorldOwner", BindingFlags.NonPublic)!;
+        h.Field("_worldOwner", Activator.CreateInstance(owner, h.Client.InstanceId, 0L, 0L, h.Hero)); h.Field("_combatHasSpeed", true); h.Field(endurance ? "_bladeRootEnduranceAccepted" : "_bladeRootCombatAccepted", true);
+        uint id = MobileTumoWeaponCatalog.WireGuid(42);
+        ItemInSlot Blade() => new() { Slot = 10, Item = new() { Guid = id, SerialNumber = id, TypeId = 1001, Count = 1, Creator = 42, Owner = 42 } };
+        var body = new HeroCreateBody(); body.Hero.Inventory.BagCapacity = 64; body.Hero.Inventory.Equipment.Add(Blade()); body.Player.VisibleEquipment.Add(Blade());
+        h.Field("<EquipmentState>k__BackingField", new MobileEquipmentState(h.Hero, body, tumoDemo: true));
+        ((Dictionary<ObjGuid, CreateObjectMessage>)typeof(MobileBootstrapClient).GetField("_objects", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(h.Client)!).Add(h.Hero, new(h.Hero, body));
+        h._state = new() { PolicyId = endurance ? MobileBladeRootEnduranceContract.PolicyId : MobileBladeRootCombatContract.PolicyId, ActionCatalogVersion = MobileBladeRootCombatContract.ActionCatalogVersion, Definitions = [h.Tumo, h.Wubu, h.Zhanmo, h.Ranmu, h.Fengmo, h.Wuchang, h.Damo], Enabled = true, Saved = true, CharacterId = 42, Generation = 1, MovementSession = "root-fixture", MapId = 8, StateSequence = 0, PlayerRevision = 1, Revision = 0, ServerTimeMs = 100, NextCastSequence = 1, TargetUid = 28732, TargetKnown = true, TargetCreationGeneration = 1, TargetHealth = endurance ? MobileBladeRootEnduranceContract.TargetHealth : null, Status = "ready", Available = true, Weapon = new() { Known = true, Approved = true, WireGuid = id, Serial = id, Type = 1001, SourceInstanceId = 1, SourceGeneration = 1, BagSlot = -1, InventoryRevision = 1 } };
+        return h;
+    }
+    public void Field(string name, object? value) => typeof(MobileBootstrapClient).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(Client, value);
+    public object? Call(string name, params object?[] args)
+    { try { return typeof(MobileBootstrapClient).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(Client, args); } catch (TargetInvocationException e) when (e.InnerException is not null) { System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw(); throw; } }
+    public void World(Mobile p) => Call("HandleWorld", p);
+    public Mobile CreateNpc(uint uid = 28732)
+    {
+        var d = MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d => d.SpawnId == uid);
+        var body = new CreatureCreateBody { Locatable = new() { InstanceGuidConsumedDiscarded = Map, Position = new(d.X, d.Y, d.Z), Direction = d.HeadingDegrees switch { 0 => new(0,0,1), 90 => new(1,0,0), 180 => new(0,0,-1), 270 => new(-1,0,0), _ => throw new InvalidDataException("fixture_heading") }, ModelId = d.ModelId, LifeTimeMilliseconds = -1 }, Unit = new() { CharPrototypeId = d.PrototypeId }, Creature = new() { SpawnId = uid, NameOverride = d.Name } };
+        body.Values32[4] = 1; body.Values64[3] = body.Values64[4] = MaximumHp; return MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(uid, 10), body), Hero);
+    }
+    private void State(MobileTumoDemoState state) => Call("ReceiveTumoDemoState", new Wire(MobileTumoDemoOp.State, WireJson.Encode(state)));
+    public void PublishState(MobileTumoDemoState value) { State(value); _state = value; }
+    public void Ready() { PublishState(_state with { StateSequence = _state.StateSequence + 1, RootImpact = null,
+        TargetKnown = true, TargetCreationGeneration = _generation,
+        PendingCastSerial = 0, PendingCastInstance = 0, PendingDefinitionId = "", Status = "ready", Available = true }); }
+    public async Task<MobileSpellCastRequest> Cast(int display, New_OrdinaryObject? target = null)
+    {
+        if (!Client.TryCastBladeRootEndurance(target ?? Target, display)) throw new Exception("actual187_not_admitted");
+        using var timeout = new CancellationTokenSource(3000); var p = await FrameCodec.ReadAsync(_peer.GetStream(), timeout.Token) ?? throw new IOException("closed");
+        if (p.Opcode != 187) throw new InvalidDataException("not187"); return MobileWorldCodec.DecodeSpellCastRequest(new(p.Opcode, p.Payload));
+    }
+    private static ulong Instance(MobileSpellCastRequest cast) => 1000UL + cast.SpellSerial;
+    public Mobile StagePacket(ushort opcode, MobileSpellCastRequest cast, uint duration) => MobileWorldCodec.EncodeSpellStage(opcode, new(Hero, default, cast.Direction, Instance(cast), checked((uint)cast.SpellId), 1, cast.Target, cast.TargetPosition, cast.SpellSerial, 0, duration, 0, 1));
+    public void Accept(MobileSpellCastRequest cast) { World(MobileWorldCodec.EncodeSpellCastResponse(new(cast.SpellSerial, Instance(cast), 0))); World(StagePacket(193, cast, 0)); World(StagePacket(194, cast, Definition(cast.SpellId).ChannelMilliseconds)); }
+    public void CastStage(MobileSpellCastRequest cast) => World(StagePacket(195, cast, Definition(cast.SpellId).CastMilliseconds));
+    public MobileBladeRootImpactWitness Witness(MobileSpellCastRequest cast, int result, long damage, long before, long after, int ordinal = 1, string? skip = null) => new() { CastSerial = cast.SpellSerial, CastInstance = Instance(cast), DefinitionId = Definition(cast.SpellId).DefinitionId, TargetUid = cast.Target.Uid, TargetCreationGeneration = _generation, Ordinal = ordinal, FollowupSkipReason = skip, AttackResult = result, Damage = damage, HpBefore = before, HpAfter = after, MaximumHp = MaximumHp, TargetHealth = Client.EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.TargetHealth : null };
+    public MobileTumoDemoState PendingState(MobileBladeRootImpactWitness w, bool known = true) => _state with { StateSequence = _state.StateSequence + 1, RootImpact = w, TargetKnown = known, TargetCreationGeneration = known ? _generation : 0, PendingCastSerial = w.CastSerial, PendingCastInstance = w.CastInstance, PendingDefinitionId = w.DefinitionId, Status = "busy", Available = false };
+    public void Publish(MobileBladeRootImpactWitness w, bool known = true) { var next = PendingState(w, known); State(next); _state = next; }
+    public Mobile HurtPacket(MobileBladeRootImpactWitness w, MobileSpellCastRequest cast) => MobileWorldCodec.EncodeUnitHurt(new(cast.Target, Hero, w.AttackResult, w.Damage, w.HpAfter, checked((uint)cast.SpellId)));
+    public void Hurt(MobileBladeRootImpactWitness w, MobileSpellCastRequest cast) => World(HurtPacket(w, cast));
+    public MobileSpellStop StopValue(MobileSpellCastRequest cast, bool canceled = false) => new(Hero, default, cast.Direction, Instance(cast), checked((uint)cast.SpellId), 1, cast.Target, cast.TargetPosition, cast.SpellSerial, 0, canceled, 0);
+    public void Stop(MobileSpellCastRequest cast, bool canceled = false) => World(MobileWorldCodec.EncodeSpellStop(StopValue(cast, canceled)));
+    public void Health(ulong hp) => World(AttributeCodec.Encode(AttributeCodec.CreateMasked(85, Npc, ObjectPropertyType.Creature, new AttributeValue[] { new(3, hp), new(4, (ulong)MaximumHp) })));
+    public void Die() { var writer = new PacketWriter(); writer.Guid(Npc); writer.String16(""); World(new(171, writer.ToArray())); }
+    public void Recreate(uint uid = 28732) { World(MobileWorldCodec.EncodeRemoveObject(ObjGuid.Create(uid, 10))); World(CreateNpc(uid)); Target = Scope.Registry.FindController(Npc)!; _generation++; }
+    public bool Drain(Mobile p) => (bool)Call("TryDrainRetiredTumoPacket", new Wire(p.Opcode, p.Payload))!;
+    public bool DrainState(MobileTumoDemoState state) => (bool)Call("TryDrainRetiredTumoPacket", new Wire(MobileTumoDemoOp.State, WireJson.Encode(state)))!;
+    public ValueTask DisposeAsync() { Client.Dispose(); _peer.Dispose(); _listener.Stop(); return ValueTask.CompletedTask; }
+}

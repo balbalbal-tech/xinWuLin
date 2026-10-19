@@ -69,6 +69,7 @@ public partial class GameUi
         if (state.Selected is { } definition) SpriteIn(current, "$Icon", SourceIcons.Get(MobileTumoDemoView.IconOf(definition.DisplaySkillId)));
         TextIn(current, "$level", state.Selected?.Level.ToString() ?? "");
         string tooltip = "快捷1 · " + state.Name + " · NEW" + state.ModeName + "\n" + state.CostText + "；" + state.MpText + "\n" + state.Reason;
+        if (state.RootCombat && state.Selected is not null) tooltip += "\n" + state.SupportText + (state.FollowupText.Length == 0 ? "" : "\n" + state.FollowupText);
         current.TooltipText = tooltip;
         foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
@@ -150,9 +151,10 @@ public partial class GameUi
         var basic = panel.Object("$jiBenPage?")!;
         foreach (var (id, row) in _mobileBladeRows)
             if (GodotObject.IsInstanceValid(row)) TextIn(row, "$skillInfo", id == state.SelectedDisplaySkillId ? "已选为下一次快捷1" : "点击选择 · NEW" + state.ModeName);
-        TextIn(basic, "$SpellName", state.Name); TextIn(basic, "$SpellUseLevel", "NEW" + state.ModeName + "资格");
+        TextIn(basic, "$SpellName", state.Name);
+        TextIn(basic, "$SpellUseLevel", state.RootCombat ? "须装备本档服务器确认的真实戒刀。" : "NEW" + state.ModeName + "资格");
         TextIn(basic, "$UpdataNeed", "不学习、不升级、不写正常六技快捷排列。");
-        panel.SetRichTextWithin(basic, "$SpellDesc", state.RootEndurance ? "单个耐打目标试验：仅提高本档无赖测试血量，倍率由服务器确认；屠魔/无怖原试验公式保持，刀法耗蓝读取服务器配置；可未命中，不含子技能链或完整原平衡。" : state.RootField ? "野外单主根试验：手动选择当前已确认目标；真实服务器结算，可未命中。不含子技能链或完整AI，不承诺29并发。" : state.RootCombat ? "独立单主根试验：真实服务器结算，可能未命中；不含子技能链或完整原平衡。" : "本独立测试只演示原动作与声音，不造成伤害。");
+        panel.SetRichTextWithin(basic, "$SpellDesc", state.RootCombat ? state.SupportText : "本独立测试只演示原动作与声音，不造成伤害。");
         panel.SetRichTextWithin(basic, "$SpellDetail", state.Details);
         VisibleIn(basic, "$SpellSkillTable", false); VisibleIn(basic, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(basic, "$infoTable") is { } details) ReflowMobileCombatSkillDetails(panel, details);

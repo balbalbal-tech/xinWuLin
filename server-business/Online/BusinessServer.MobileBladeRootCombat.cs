@@ -19,9 +19,11 @@ public sealed partial class BusinessServer
         TumoTargetAllowed(entry.Subject.SourceNpcId)&&_store.State.MobileTumoCasts!.Values.Any(ledger=>ledger.Casts.LastOrDefault() is{Status:"pending"} root&&
             RootAcceptedTargetUid(root)==entry.Subject.SourceNpcId&&root.TargetSessionEpoch==_mobilePracticeWorldEpoch&&root.TargetCreation==generation);
 
-    private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root)
+    private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1)
     {
-        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||!cast.CastSent||root.RootImpact is not null||
+        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||!cast.CastSent||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
+            (ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
+                root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||
             RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||
             !TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope))
             throw new InvalidOperationException("blade_root_impact_admission");
@@ -46,20 +48,30 @@ public sealed partial class BusinessServer
         // LastFrame is this exact NPC's most recently completed source frame,
         // not a fabricated conversion of the NEW millisecond action schedule.
         uint frame=checked((uint)entry.Creature.InspectRuntime().LastFrame);
-        var result=CommitTumo(peer,next=>MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,
-            checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
-            PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null),Validate);
+        // This counter advances only in MobileRegionCoreStage.MainLoop after
+        // accepted Core admission; repeated/rejected polls cannot pay the delay.
+        long acceptedCoreFrame=_mobileAcceptedFrames;
+        uint? targetUid=MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null;
+        var result=CommitTumo(peer,next=>ordinal==1?
+            MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,
+                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
+                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame):
+            MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,
+                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
+                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame),Validate);
         try
         {
             long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);
             if(hp!=result.Trace.HpAfter)throw new InvalidOperationException("blade_root_health_publication_mismatch");
         }
         catch{EnterMobileGlobalRecovery();throw;}
+        var committed=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
         var witness=new MobileBladeRootImpactWitness{CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,
-            DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=1,
+            DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=ordinal,
+            FollowupSkipReason=ordinal==1?committed.FollowupSkipReason:null,
             AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth};
         if(!(MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
-        // Single writer: the one-shot witness precedes exactly one native176.
+        // Each ordinal has one committed witness and exactly one native176.
         // Later queries return ordinary state, never another witness or damage.
         PublishMobileTumoState(peer,impactWitness:witness);
         SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(new(snap.Guid,scope.Hero,witness.AttackResult,witness.Damage,witness.HpAfter,cast.Stage.SpellId)));

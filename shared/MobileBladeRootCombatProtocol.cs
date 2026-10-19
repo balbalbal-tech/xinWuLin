@@ -6,8 +6,8 @@ public static class MobileBladeRootCombatContract
 {
     public const string RuntimeMode="new-mobile-blade-root-combat-25-8-v1";
     public const string PolicyId="new-blade-gs2359-2360-root-combat-v1";
-    public const int ActionCatalogVersion=8;
-    public const string CatalogFreshError="blade_root_catalog8_requires_new_fresh_save";
+    public const int ActionCatalogVersion=9;
+    public const string CatalogFreshError="blade_root_catalog9_requires_new_fresh_save";
     public const string TumoDefinitionId="gs2359-mobile1038-l1-root-combat-v1";
     public const string WubuDefinitionId="gs2360-mobile11027-l1-root-combat-v1";
     public const string ZhanmoDefinitionId="gs24-mobile11036-l1-root-combat-v1";
@@ -15,14 +15,32 @@ public static class MobileBladeRootCombatContract
     public const string FengmoDefinitionId="gs25-mobile11040-l1-root-combat-v1";
     public const string WuchangDefinitionId="gs28-mobile11041-l1-root-combat-v1";
     public const string DamoDefinitionId="gs31-mobile11038-l1-root-combat-v1";
+    public const string FirstImpactLethalSkip="first-impact-lethal";
+    public static readonly MobileBladeFollowupDefinition DamoFollowup=new(172,1,18,"NEW-damo172-after-first-impact-core18-v1");
+    public static int ExpectedImpactCount(MobileBladeActionDefinition? definition)=>
+        !IsDefinitionShapeValid(definition)?0:definition!.Followup is null?1:2;
+    public static bool MatchesImpactOrdinal(MobileBladeActionDefinition? definition,int ordinal)=>
+        ordinal>=1&&ordinal<=ExpectedImpactCount(definition);
+    public static bool IsImpactPlanComplete(MobileBladeActionDefinition? definition,int consumed,bool firstImpactLethalSkip)
+    {
+        int count=ExpectedImpactCount(definition);
+        return count>0&&(firstImpactLethalSkip?count==2&&consumed==1:consumed==count);
+    }
+    internal static bool HasImpactOrdinalAndSkip(MobileBladeRootImpactWitness w)=>
+        MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)&&
+        (w.DefinitionId==DamoDefinitionId?w.Ordinal is 1 or 2:w.Ordinal==1)&&
+        (w.FollowupSkipReason is null||w.DefinitionId==DamoDefinitionId&&w.Ordinal==1&&
+            w.FollowupSkipReason==FirstImpactLethalSkip&&w.HpAfter==0)&&
+        // A lethal first Damo impact must explicitly terminate its continuation.
+        (w.DefinitionId!=DamoDefinitionId||w.Ordinal!=1||w.HpAfter!=0||w.FollowupSkipReason==FirstImpactLethalSkip);
     public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";
     public const uint TargetUid=28732;
     public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)=>MobileBladeRootAdmissionShapes.MatchesDefinition(d);
     public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>MobileBladeRootAdmissionShapes.MatchesCatalog(values);
     public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&HasWitnessValues(w);
     internal static bool HasWitnessValues(MobileBladeRootImpactWitness? w)=>w is not null&&
-        w.CastSerial>0&&w.CastInstance>0&&MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)&&
-        w.TargetCreationGeneration>0&&w.Ordinal==1&&
+        w.CastSerial>0&&w.CastInstance>0&&HasImpactOrdinalAndSkip(w)&&
+        w.TargetCreationGeneration>0&&
         w.TargetHealth is null&&w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
         w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&
         (w.AttackResult!=1||w.Damage==0);
@@ -40,6 +58,8 @@ public sealed record MobileBladeRootImpactWitness
     public uint TargetUid{get;init;}
     public long TargetCreationGeneration{get;init;}
     public int Ordinal{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? FollowupSkipReason{get;init;}
     public int AttackResult{get;init;}
     public long Damage{get;init;}
     public long HpBefore{get;init;}

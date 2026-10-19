@@ -13,7 +13,8 @@ public sealed partial class MobileBootstrapClient
         public bool RootEndurance { get; init; }
         public long TargetGeneration { get; init; }
         public int Stage { get; init; }
-        public bool ImpactConsumed { get; init; }
+        public int ImpactsConsumed { get; init; }
+        public bool FirstImpactLethalSkip { get; init; }
         public bool ImpactInvalidated { get; init; }
         public bool Ended { get; init; }
         public MobileBladeRootImpactWitness? Witness { get; init; }
@@ -29,7 +30,7 @@ public sealed partial class MobileBootstrapClient
             _tumoState?.Generation ?? 0, _tumoState?.MovementSession ?? "", _tumoRoot?.Serial ?? 0,
             _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition)
         { RootCombat = BladeRootMode, RootField = EnableBladeRootField, RootEndurance = EnableBladeRootEndurance, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
-            Witness = _bladeRootWitness, ImpactConsumed = _bladeRootImpactConsumed, ImpactInvalidated = _bladeRootImpactInvalidated };
+            Witness = _bladeRootWitness, ImpactsConsumed = _bladeRootImpactsConsumed, FirstImpactLethalSkip = _bladeRootFirstImpactLethalSkip, ImpactInvalidated = _bladeRootImpactInvalidated };
     }
     private bool TryDrainRetiredTumoPacket(Jianxia2.Shared.Packet packet)
     {
@@ -46,8 +47,9 @@ public sealed partial class MobileBootstrapClient
             if (!held.RootCombat) return state.RootImpact is null;
             if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
             if (state.RootImpact is not { } witness) return true;
-            if (held.Ended || held.Stage != 3 || held.ImpactConsumed || held.ImpactInvalidated || held.Witness is not null ||
+            if (held.Ended || held.Stage != 3 || held.FirstImpactLethalSkip || held.ImpactInvalidated || held.Witness is not null ||
                 held.Definition is not { } stateDefinition || !state.Saved || !state.Definitions.Any(d => Equals(d, stateDefinition)) ||
+                witness.Ordinal != held.ImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(stateDefinition, witness.Ordinal) ||
                 !(held.RootEndurance ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : held.RootField ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness)) || witness.CastSerial != held.Serial ||
                 witness.CastInstance != held.Instance || witness.DefinitionId != stateDefinition.DefinitionId ||
                 witness.TargetUid != held.Target.Uid || witness.TargetCreationGeneration != held.TargetGeneration ||
@@ -59,10 +61,12 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode == 176 && held.RootCombat)
         {
             var hurt = MobileWorldCodec.DecodeUnitHurt(new(packet.Opcode, packet.Payload));
-            if (held.Stage != 3 || held.Witness is not { } witness || held.ImpactConsumed || held.ImpactInvalidated ||
+            if (held.Stage != 3 || held.Witness is not { } witness || held.FirstImpactLethalSkip || held.ImpactInvalidated ||
+                witness.Ordinal != held.ImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(definition, witness.Ordinal) ||
                 hurt.Target != held.Target || hurt.Attacker != held.Hero || hurt.SpellId != definition.DisplaySkillId ||
                 hurt.AttackResult != witness.AttackResult || hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter) return false;
-            _tumoRetiredPrefix = held with { Witness = null, ImpactConsumed = true }; return true;
+            _tumoRetiredPrefix = held with { Witness = null, ImpactsConsumed = witness.Ordinal,
+                FirstImpactLethalSkip = witness.FollowupSkipReason == MobileBladeRootCombatContract.FirstImpactLethalSkip }; return true;
         }
         if (packet.Opcode == 188)
         {
@@ -86,7 +90,8 @@ public sealed partial class MobileBootstrapClient
             var s = MobileWorldCodec.DecodeSpellStop(new(packet.Opcode, packet.Payload));
             bool same = held.Instance != 0 && s.Caster == held.Hero && s.Target == held.Target && s.SpellSerial == held.Serial &&
                 s.InstanceId == held.Instance && s.SpellId == definition.DisplaySkillId && s.Level == definition.Level && s.Flags == 0;
-            if (!same || held.RootCombat && (held.Witness is not null || held.Stage < 1 || !s.IsCanceled && (held.Stage != 3 || !held.ImpactConsumed))) return false;
+            if (!same || held.RootCombat && (held.Witness is not null || held.Stage < 1 || !s.IsCanceled &&
+                (held.Stage != 3 || !MobileBladeRootCombatContract.IsImpactPlanComplete(definition, held.ImpactsConsumed, held.FirstImpactLethalSkip)))) return false;
             if (held.RootCombat) _tumoRetiredPrefix = held with { Ended = true };
             return true;
         }

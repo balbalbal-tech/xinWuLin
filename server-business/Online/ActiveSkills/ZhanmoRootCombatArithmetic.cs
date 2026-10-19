@@ -106,12 +106,13 @@ internal static class ZhanmoRootCombatArithmetic
     private static readonly PhysicalRootSpec FengmoSpec = new(25, 11040, FengmoRootCombatArithmetic.Contract, true);
     private static readonly PhysicalRootSpec WuchangSpec = new(28, 11041, WuchangRootCombatArithmetic.Contract, true);
     private static readonly PhysicalRootSpec DamoSpec = new(31, 11038, DamoRootCombatArithmetic.Contract, true);
+    private static readonly PhysicalRootSpec DamoNextSpec = new(172, 11038, DamoNextCombatArithmetic.Contract, true);
     internal static BladeRootCombatTrace Resolve(BladePhysicalAttackSnapshot s, int currentHp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
         ResolveSource(24, s, currentHp, probabilitySeed, externalSeed, health);
     internal static BladeRootCombatTrace ResolveSource(int source, BladePhysicalAttackSnapshot s, int currentHp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health) =>
-        ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec, 25 => FengmoSpec, 28 => WuchangSpec, 31 => DamoSpec,
+        ResolveCore(source switch { 24 => ZhanmoSpec, 27 => RanmuSpec, 25 => FengmoSpec, 28 => WuchangSpec, 31 => DamoSpec, 172 => DamoNextSpec,
             _ => throw new NotSupportedException("blade_physical_root_source") },
             s, currentHp, probabilitySeed, externalSeed, health);
     private static BladeRootCombatTrace ResolveCore(PhysicalRootSpec spec, BladePhysicalAttackSnapshot s, int currentHp,
@@ -173,6 +174,11 @@ internal static class ZhanmoRootCombatArithmetic
         else if (spec.Source == 31)
         {
             var result = DamoRootCombatArithmetic.Evaluate(attack.Value, weapon.Value);
+            raw = result.RawFactor; factorProbability = result.FactorProbability;
+        }
+        else if (spec.Source == 172)
+        {
+            var result = DamoNextCombatArithmetic.Evaluate(attack.Value, weapon.Value);
             raw = result.RawFactor; factorProbability = result.FactorProbability;
         }
         else

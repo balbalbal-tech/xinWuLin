@@ -1,17 +1,17 @@
 # 技能实际覆盖速查
 
-**当前可用的是分能力的六技与四刀，还不能说“所有技能都能用、动作特效都齐”。** 菜单12不包含所有技能；legacy 116个显示项和子技能借用的 family 图标不等于116个可施放根技能。
+**当前覆盖分能力的六技与七项试验技能，还不能说“所有技能都能用、动作特效都齐”。** 菜单12不包含所有技能；legacy 116个显示项和子技能借用的 family 图标不等于116个可施放根技能。
 
-当前已发表快照：**2026-10-18 22:27 UTC，第185批 / 本地121**，main `daf8abdbd83d42d50b038d7d9769e73b7fab58be`。本页更新当前结论；旧第179批文档的21:07快照仍保留在Git历史，不能再据旧表判断斩魔/燃木尚未接入。下表“已接”只指明确的有限生产通路，不表示完整原版机制、原Unity粒子一致或已做Windows人工画面/听音验收。
+当前已发表快照：**第196批 / 本地132（达摩武经），本页核对于2026-10-19 UTC**，main `969467b82626d42fb18131c48af342a3c86b4f87`。本次同批已验的目录9达摩追击另见下文，不能把它误记为第196批已有内容。此前第185批四项/目录5快照保留在Git历史；不要据旧表判断后续三项尚未接入。下表“已接”只指明确的有限生产通路，不表示完整原版机制、原Unity粒子一致或已做Windows人工画面/听音验收。
 
-## 四刀：菜单22与23–25不要选混
+## 七项试验技能：菜单22与23–25不要选混
 
 - **22 / BladeActionDemo：** 原目录2，仅屠魔、无怖；动作与实际耗蓝演示，**无伤害**，原独立档保持。
-- **23 / BladeRootCombat：** 目录5四刀，NEW单主根试验战斗，单个无赖目标。
-- **24 / BladeRootField：** 同四刀，服务器最多29条真实known目标；手动选目标，非29并发压测或完整AI。
-- **25 / BladeRootEndurance：** 同四刀，仅单个无赖的服务器确认NEW `144×10=1440` 耐打策略；不改23/24怪血。
+- **23 / BladeRootCombat：** 本次目录9七项技能，NEW主根与达摩一次追击试验，单个无赖目标。
+- **24 / BladeRootField：** 同七项技能，服务器最多29条真实known目标；手动选目标，非29并发压测或完整AI。
+- **25 / BladeRootEndurance：** 同七项技能，仅单个无赖的服务器确认NEW `144×10=1440` 耐打策略；不改23/24怪血。
 
-23–25须各自独立的 **catalog5新档**；启动器默认目录已带 `-catalog5`。旧目录档保留、不会迁移，须对应原版本读取。每次只开一个客户端：I装备本档真戒刀，经原门户到府西8，K显式选技能，手动选当前活目标后按1；选中本身不攻击。MP、当前目标生命及资格均来自服务器。
+23–25须各自独立的 **catalog9新档**；启动器默认目录已带 `-catalog9`。旧目录档保留、不会迁移，须对应原版本读取。每次只开一个客户端：I装备本档真戒刀，经原门户到府西8，K显式选技能，手动选当前活目标后按1；选中本身不攻击。MP、当前目标生命及资格均来自服务器。
 
 | 名称：GS → 显示ID | L1耗蓝 | 已接动作 / 声音 | Ready / Go / Hit及子链边界 |
 |---|---|---|---|
@@ -19,10 +19,13 @@
 | 无怖刀法：2360 → 11027 | 1 | 原skill_sl_01动作；原zmdf | **原sfx_ks_hit的Shape19/null未闭**；未接2364／Missile620／扇区子链 |
 | 斩魔刀法：24 → 11036 | 2 | 原act_j2_m1动作；原zmdf | 已接手部Ready刀光1000ms；**Go/Hit键确切映射未闭**，未接子链；不是屠魔1038 |
 | 燃木刀法：27 → 11037 | 5 | 原skill_sl_1009_m1动作；**原Channel声音为空** | 已接手部Ready1033ms；**原Go/Hit为空**；rmdf只属未接missile，不补造声音或命中特效 |
+| 封魔刀法：25 → 11040 | 3 | 原skill_sl_1011_m1动作；原fmgf | 已接Ready900ms/0.6；Go地址别名未闭，Hit地址已知但几何与Shape19/null依赖未闭；未接后续链 |
+| 无常刀法：28 → 11041 | 6 | 原skill_sl_1008_m1动作；施放wcgfA，真实正伤害wcgfB | 已接Ready700ms，原空scale保留prefab比例；Go/Hit七层网格身份未闭。击退、Next1910、子168、missile58均未执行 |
+| 达摩武经：31 → 11038 | 14 | 原skill_sl_1006_m1动作；施放dmwjA，真实正伤害dmwjB | 已接Ready1300ms/0.8；Go部分依赖未闭，Hit原为空。目录9已接同一目标生命的Next172一次额外伤害，首击致死跳过；眩晕、子173/174、missile59尚未接入 |
 
-耗蓝表列当前服务器L1配置，实际界面仍读服务器descriptor，不按图标或客户端静态表猜数。22的两项不因上表四行而扩成四项。
+耗蓝表列当前服务器L1配置，实际界面仍读服务器descriptor，不按图标或客户端静态表猜数。22始终仅两项，无伤害演示；不会因为上表增加而开放其它技能。
 
-**真实伤害边界：** 23–25四刀都只接NEW单主根实伤，可未命中；真实176数字/存活hurt/死亡与原命中粒子分开。沿现NEW基础属性、命中与防御规则和有限调度，未恢复完整原版平衡、子技能链、missile或范围攻击。斩魔/燃木不再只有legacy本地演示；当前新通路依服务器实际187/188、193/194/195/197及伤害账，旧666ms代理回调不作为实伤证明。
+**真实伤害边界：** 23–25七项接NEW主根实伤，目录9达摩另接一次172追击，可未命中；真实176数字/存活hurt/死亡与原命中粒子分开。沿现NEW基础属性、命中与防御规则和有限调度，未恢复完整原版平衡、其余子技能链、missile或范围攻击。斩魔/燃木不再只有legacy本地演示；当前新通路依服务器实际187/188、193/194/195/197及伤害账，旧666ms代理回调不作为实伤证明。
 
 ## 六技：独立能力与学习门保持
 
@@ -37,13 +40,21 @@
 | 文殊出云腿：39 → 11073 | **无现成编号预设**；须专用CombatWenshu＋Practice并真实学习 | 已接原3007动作 | 已接原wscyt打击声 | **部分**：原Hit网格/时序已接；粒子调度为NEW兼容 | 已接有界missile碰撞/伤害账 | 39→184已接；185未纳当前实际阶段 |
 | 大须弥掌：41 → 11075 | 4、12；CombatDaxumi；韦陀结束后NEW4秒一次窗口 | 已接原3014动作 | 已接dxmzA施放声、lhq打击声 | Ready/Hit原为空；**Go Shape19未接** | 已接单阶段有界碰撞/伤害账 | 当前单根41；4秒窗口是NEW测试规则 |
 
-- 六技与四刀是不同档/能力；23–25不授予六技，菜单12也不含文殊。文殊有代码通路但无现成编号预设，不能直接当菜单内已开放项。
+- 六技与七项试验技能是不同档/能力；23–25不授予六技，菜单12也不含文殊。文殊有代码通路但无现成编号预设，不能直接当菜单内已开放项。
 - 空手普通攻击另用11或12、原显示11001，须真实武器槽空；不代表全武器普攻已开放。20/21女琴/笛/灵枝为换装与移动，不算新增战斗技能。
+
+## 界面与使用边界
+
+K页只在已确认目录内选择下次快捷1；当前内力取Hero实时投影，消耗取所选服务器定义。必须装备本档服务器确认的真实戒刀，并选择当前活目标。改选不会改变在途技能；未知状态、内力不足、换图/换角色或未获服务器准入均不释放安全门。
+
+简短提示按所选技能区分“原配置为空”和“尚未接入”，完整技术差异在此表保留。真实伤害数字及受伤动作不等于原命中特效。无常原UseAR0/TargetType1与本档NEW单目标命中试验不同；Next1910即使子168概率为0仍有独立伤害/击退，当前未执行。达摩原WeaponLimit40与真刀Detail3位8相容，但本档唯一实例准入是NEW试验资格，不代表原学技条件已还原。
 
 ## 实测范围与来源
 
-本次仅更新文档，不重跑SDK。燃木批实际Host158、consumer25、Godot0/0、原actor32、K节点111、PS93/菜单240均自然成功；它们分别证明协议/账、消费、编译、有限原资源节点、UI与配置，**不是Windows玩家端人工画面或听音验收**。六技沿此前各批实证，未借燃木测试宣称全矩阵重测。原资源须按发布路径实际恢复；“已接”不等于所有材质、随机粒子、声音混音与原版逐像素一致。
+各功能沿独立已封记录。最新达摩批实际consumer25、Godot0/0、actor46、K节点168、PS93/菜单240均自然成功；UI日志无警告，actor退出的ObjectDB警告保留。它们分别证明消费、编译、有限原资源节点、UI与配置，**不是Windows玩家端人工画面或听音验收**。六技及旧六项沿此前各批实证，未借达摩测试宣称全矩阵重测。原资源须按发布路径实际恢复；“已接”不等于所有材质、随机粒子、声音混音与原版逐像素一致。
 
-- 当前入口/成本/目录：`scripts/Start-MobileTestMenu.ps1`、23–25各preset；`shared/MobileBladeActionProtocol.cs`、`MobileBladeRootCombatProtocol.cs`（目录5）、Field/Endurance契约。
+本次同批已验目录9加入达摩31→172一次追击：仅服务器确认的达摩定义启用，首击后NEW等待18个已接受Core帧，首击致死跳过，仍只扣一次MP14；眩晕、173/174及missile59未接。Host实链记录同一creation在648/666帧两次伤害、另一根接受离场后取消后续；consumer37、actor24、同第二DLL的原K183及PS93/菜单240通过。首actor fixture的身体/武器mesh计数失败保留，修该QA后通过；本UI无运行期源修改。该新结果随本页同批交付，与上方196官方快照分清，原22仍两项无伤害。
+
+- 当前入口/成本/目录：`scripts/Start-MobileTestMenu.ps1`、23–25各preset；`shared/MobileBladeActionProtocol.cs`、`MobileBladeRootCombatProtocol.cs`（本次目录9）、Field/Endurance契约。
 - 六技ID/通路：`client/Business/MobileCombatShortcutBook.cs`、`CombatTestSkillIconCatalog.cs`、`BusinessMain.MobileCombat.cs`及`client/SkillVisual/`对应原SourceData/Mobile*Visuals。
-- 四刀：`server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs`、各主根算术；`client/SkillVisual/Tumo/TumoDemoReceiptPresentation.cs`。详细边界见[斩魔](../mobile-zhanmo-root/SOURCE_BOUNDARY.md)、[燃木](../mobile-ranmu-root/SOURCE_BOUNDARY.md)、[燃木实际验收](../mobile-ranmu-root/UI.md)。
+- 七项：`server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs`、各主根算术；`client/SkillVisual/Tumo/TumoDemoReceiptPresentation.cs`。详细边界见[达摩](../mobile-damo-root/SOURCE_BOUNDARY.md)、[无常](../mobile-wuchang-root/SOURCE_BOUNDARY.md)、[封魔](../mobile-fengmo-root/SOURCE_BOUNDARY.md)、[斩魔](../mobile-zhanmo-root/SOURCE_BOUNDARY.md)、[燃木](../mobile-ranmu-root/SOURCE_BOUNDARY.md)、[燃木实际验收](../mobile-ranmu-root/UI.md)。

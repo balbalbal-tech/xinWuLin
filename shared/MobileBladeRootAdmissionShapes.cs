@@ -39,5 +39,6 @@ internal static class MobileBladeRootAdmissionShapes
     private static bool Matches(Shape row,MobileBladeActionDefinition value)=>
         value.SourceSkillId==row.Source&&value.DisplaySkillId==row.Display&&value.DefinitionId==row.Id&&
         value.Level==row.Level&&value.ManaCost==row.Mana&&value.ChantMilliseconds==row.Chant&&
-        value.ChannelMilliseconds==row.Channel&&value.CastMilliseconds==row.Cast&&value.NormalStopMilliseconds==row.NormalStop;
+        value.ChannelMilliseconds==row.Channel&&value.CastMilliseconds==row.Cast&&value.NormalStopMilliseconds==row.NormalStop&&
+        value.Followup==(row.Source==31?MobileBladeRootCombatContract.DamoFollowup:null);
 }

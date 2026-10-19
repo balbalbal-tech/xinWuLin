@@ -35,6 +35,10 @@ internal sealed record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     // Present only in the isolated NEW combat world. V2 no-damage rejects it.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? RootImpact{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? FollowupImpact{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? FirstImpactAcceptedCoreFrame{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? FollowupDueAcceptedCoreFrame{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FollowupSkipReason{get;init;}
     // Catalog8 source24/25/27/28/31 freeze the real source blade and attack projection.
     // Nullable preserves exact old two-skill/demo JSON and legacy diagnostics.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public BladePhysicalAttackSnapshot? PhysicalAttack{get;init;}
@@ -172,7 +176,7 @@ internal static class MobileTumoDemoPolicy
                    v.Status is not("pending" or "resolved" or "cancelled")||
                    (v.Status=="pending"?(i!=c.Casts.Count-1||v.EndedMs!=0||v.Reason.Length!=0):v.EndedMs<v.AcceptedMs||v.Reason.Length is <1 or >128))
                     throw new InvalidDataException("mobile_tumo_cast_receipt");
-                if(!MobileBladeRootCombatPolicy.WorldEnabled(s)&&(v.RootImpact is not null||v.TargetSessionEpoch is not null))
+                if(!MobileBladeRootCombatPolicy.WorldEnabled(s)&&(v.RootImpact is not null||v.FollowupImpact is not null||v.FirstImpactAcceptedCoreFrame is not null||v.FollowupDueAcceptedCoreFrame is not null||v.FollowupSkipReason is not null||v.TargetSessionEpoch is not null))
                     throw new InvalidDataException("blade_demo_forbids_root_impact");
             }
         }
@@ -215,8 +219,8 @@ internal static class MobileTumoDemoPolicy
         _=DefinitionFor(next,root); // End/cancel cannot erase or reinterpret the accepted skill.
         if(root.Sequence!=sequence||now<root.AcceptedMs||reason.Length is <1 or >128)throw new InvalidOperationException("mobile_tumo_end_identity");
         if(root.Status!="pending")return root;
-        if(MobileBladeRootCombatPolicy.WorldEnabled(next)&&!cancelled&&root.RootImpact is null)
-            throw new InvalidOperationException("blade_root_completion_requires_impact");
+        if(MobileBladeRootCombatPolicy.WorldEnabled(next)&&!cancelled&&!MobileBladeRootCombatPolicy.ImpactPlanComplete(next,root))
+            throw new InvalidOperationException("blade_root_completion_requires_impact_plan");
         var ended=root with{Status=cancelled?"cancelled":"resolved",EndedMs=now,Reason=reason};
         next.MobileTumoCasts![id]=ledger with{Revision=checked(ledger.Revision+1),Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),ended]};
         var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};
