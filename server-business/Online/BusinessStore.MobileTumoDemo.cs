@@ -135,7 +135,8 @@ internal static class MobileTumoDemoPolicy
     {
         var exact=definition is null?null:MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.For(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeBladeBasicAttackContract.DefinitionId?
-            OrdinaryRootDefinitions.ForBlade(state):MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
+            OrdinaryRootDefinitions.ForBlade(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId?
+            OrdinaryRootDefinitions.ForGlove(state):MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
             BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId):MobileBladeRootCombatPolicy.WorldEnabled(state)?
             BladeRootCombatDefinitions.Find(definition.DisplaySkillId):BladeActionDefinitions.Find(definition.DisplaySkillId);
         if(definition is null||exact is null||definition!=exact)
@@ -256,10 +257,11 @@ internal static class MobileTumoDemoPolicy
                 }
                 else if(v.Cooldown is not null||v.CooldownReadyAtMs is not null)
                     throw new InvalidDataException("blade_demo_forbids_cooldown");
-                if(definition.SourceSkillId is 3 or 24 or 27 or 25 or 28 or 31)
+                if(definition.SourceSkillId is 2 or 3 or 24 or 27 or 25 or 28 or 31)
                 {
                     if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
-                    ZhanmoRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
+                    if(definition.SourceSkillId==2)OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
+                    else ZhanmoRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
                     if(v.PhysicalAttack!.WeaponGuid!=v.WeaponGuid||v.PhysicalAttack.WeaponSerial!=v.WeaponSerial)
                         throw new InvalidDataException("zhanmo_accepted_weapon_mismatch");
                 }
@@ -333,6 +335,11 @@ internal static class MobileTumoDemoPolicy
             if(ordinaryDispatchFrame is not long dispatch||dispatch<0)throw new InvalidOperationException("ordinary_root_dispatch_frame");
             MobileOrdinaryRootCastPolicy.RequireOrigin(ordinaryOrigin);
             if(emptyOrdinary)ordinaryAttack=OrdinaryRootCombatArithmetic.Capture(next,id);
+            else if(definition.SourceSkillId==2)
+            {
+                if(!OrdinaryGloveRootCombatArithmetic.IsEquipped(next,id))
+                    throw new InvalidOperationException(MobileBladeGloveBasicAttackContract.WeaponRequiredError);
+            }
             else if(!OrdinaryBladeRootCombatArithmetic.IsEquipped(next,id))
                 throw new InvalidOperationException(MobileBladeBladeBasicAttackContract.WeaponRequiredError);
             ordinaryMissile=new(dispatch,ordinaryOrigin!);
@@ -351,7 +358,8 @@ internal static class MobileTumoDemoPolicy
         }
         if(!ordinary&&(!weapon.Known||!weapon.Approved)||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
-        var physical=definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):
+        var physical=definition.SourceSkillId==2?OrdinaryGloveRootCombatArithmetic.Capture(next,id):
+            definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
         var magic=definition.SourceSkillId==46?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41?LuohanRootCombatArithmetic.Capture(next,id):null;
         var value=new StoredMobileTumoCast{OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",

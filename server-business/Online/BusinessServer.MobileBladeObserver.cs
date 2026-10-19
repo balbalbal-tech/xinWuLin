@@ -37,6 +37,7 @@ public sealed partial class BusinessServer
         (!MobileBladeObserverContract.RequiresCompleteCapability(held.Cast.Definition)||held.Source.BladeRootObserverCompleteAccepted)&&
         (!MobileBladeObserverContract.RequiresBasicAttackCapability(held.Cast.Definition)||held.Source.BladeRootBasicAttackAccepted)&&
         (!MobileBladeObserverContract.RequiresBladeBasicAttackCapability(held.Cast.Definition)||held.Source.BladeRootBladeBasicAttackAccepted)&&
+        (!MobileBladeObserverContract.RequiresGloveBasicAttackCapability(held.Cast.Definition)||held.Source.BladeRootGloveBasicAttackAccepted)&&
         TumoOwner(held.Source,out var source)&&ReferenceEquals(source,held.Scope)&&ReferenceEquals(source.Runtime,held.Runtime)&&
         ReferenceEquals(source.PlayerConnection,held.Cast.Lease)&&ReferenceEquals(source.Registry.Inspect(held.Runtime).RootLifetime,held.Root)&&
         TumoHeldTargetCurrent(source,held.Cast,true);
@@ -46,6 +47,7 @@ public sealed partial class BusinessServer
         (!MobileBladeObserverContract.RequiresCompleteCapability(held.Cast.Definition)||item.Peer.BladeRootObserverCompleteAccepted)&&
         (!MobileBladeObserverContract.RequiresBasicAttackCapability(held.Cast.Definition)||item.Peer.BladeRootBasicAttackAccepted)&&
         (!MobileBladeObserverContract.RequiresBladeBasicAttackCapability(held.Cast.Definition)||item.Peer.BladeRootBladeBasicAttackAccepted)&&
+        (!MobileBladeObserverContract.RequiresGloveBasicAttackCapability(held.Cast.Definition)||item.Peer.BladeRootGloveBasicAttackAccepted)&&
         ReadyRemoteRecipient(item.Peer,out var scope)&&ReferenceEquals(scope,item.Scope)&&ReferenceEquals(scope.PlayerConnection,item.Lease)&&
         scope.Instance==held.Scope.Instance&&scope.Map.MobileMapId==8&&
         scope.KnownPlayers.TryGetValue(held.Scope.Character,out var known)&&ReferenceEquals(known,held.Scope)&&
@@ -70,7 +72,8 @@ public sealed partial class BusinessServer
         if(!MobileBladeRootCombatEnabled||!peer.BladeRootObserverAccepted||!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||MobileBladeObserverContract.RequiresGloveGroupCapability(cast.Definition)&&!peer.BladeRootObserverGloveGroupAccepted||
             MobileBladeObserverContract.RequiresCompleteCapability(cast.Definition)&&!peer.BladeRootObserverCompleteAccepted||
             MobileBladeObserverContract.RequiresBasicAttackCapability(cast.Definition)&&!peer.BladeRootBasicAttackAccepted||
-            MobileBladeObserverContract.RequiresBladeBasicAttackCapability(cast.Definition)&&!peer.BladeRootBladeBasicAttackAccepted)return;
+            MobileBladeObserverContract.RequiresBladeBasicAttackCapability(cast.Definition)&&!peer.BladeRootBladeBasicAttackAccepted||
+            MobileBladeObserverContract.RequiresGloveBasicAttackCapability(cast.Definition)&&!peer.BladeRootGloveBasicAttackAccepted)return;
         if(_mobileBladeObservers.ContainsKey(peer.Id))throw new InvalidOperationException("blade_observer_unretired_root");
         if(!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||scope.Runtime is not{} runtime)return;
         var held=new BladeObserverPublication(peer,scope,runtime,scope.Registry.Inspect(runtime).RootLifetime,cast);

@@ -297,6 +297,17 @@ public partial class MobileTumoDemoUiProbe : Node
             Check(submitted==4&&attempts==before+1&&previous==key&&notice.Contains("一次普通攻击")&&
                 !notice.Contains("空手")&&Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,
                 "blade_basic_new_confirmed_gate_requires_explicit_single_click_and_keeps_K");
+            // New real1005 outcome comes from the same dedicated Networking
+            // API. Display11001 alone does not mean empty-slot GS1.
+            canSubmit=false;reason=MobileBladeGloveBasicAttackContract.WeaponRequiredError;
+            before=attempts;await Tap();
+            Check(submitted==4&&attempts==before+1&&previous==key&&notice.Contains("当前武器")&&
+                notice.Contains("I/F4")&&notice.Contains("换上飞鱼手或卸下武器")&&!notice.Contains("requires_real1005"),
+                "glove_basic_unsupported_weapon_reason_retains_selection_without_submission");
+            canSubmit=true;before=attempts;await Tap();await Frames(5);
+            Check(submitted==5&&attempts==before+1&&previous==key&&notice.Contains("一次普通攻击")&&
+                !notice.Contains("空手")&&Field<int>(business,"_mobileBladeSelectedDisplayId")==11038,
+                "glove_basic_confirmed_outcome_needs_explicit_click_and_preserves_K");
         }
         finally{_basicClickProbeInput=null;gesture.Cancel();business.Free();}
     }

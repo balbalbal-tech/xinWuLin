@@ -6,7 +6,9 @@ internal static class OrdinaryRootDefinitions
     internal static MobileBladeActionDefinition For(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?Endurance:Normal;
     internal static readonly MobileBladeActionDefinition BladeNormal=CreateBlade(false),BladeEndurance=CreateBlade(true);
     internal static MobileBladeActionDefinition ForBlade(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?BladeEndurance:BladeNormal;
-    internal static MobileBladeActionDefinition? Find(string id,string digest)=>new[]{Normal,Endurance,BladeNormal,BladeEndurance}.SingleOrDefault(d=>d.DefinitionId==id&&d.ConfigurationDigest==digest);
+    internal static readonly MobileBladeActionDefinition GloveNormal=CreateGlove(false),GloveEndurance=CreateGlove(true);
+    internal static MobileBladeActionDefinition ForGlove(OnlineState state)=>MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?GloveEndurance:GloveNormal;
+    internal static MobileBladeActionDefinition? Find(string id,string digest)=>new[]{Normal,Endurance,BladeNormal,BladeEndurance,GloveNormal,GloveEndurance}.SingleOrDefault(d=>d.DefinitionId==id&&d.ConfigurationDigest==digest);
     private static MobileBladeActionDefinition Create(bool endurance)
     {
         string recipe=MobileBladeBasicAttackContract.CanonicalRules+"|source="+MobileBasicAttackPolicy.SourceSha256+"|"+
@@ -25,5 +27,15 @@ internal static class OrdinaryRootDefinitions
         return new(){DefinitionId=MobileBladeBladeBasicAttackContract.DefinitionId,ConfigurationDigest=Adventure.AdventureInitialPolicy.Digest(recipe),
             SourceSkillId=3,DisplaySkillId=11017,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=500,CastMilliseconds=500,
             NormalStopMilliseconds=1000,Requirement=MobileBladeBladeBasicAttackContract.Requirement,Cooldown=MobileBladeBladeBasicAttackContract.Cooldown};
+    }
+    private static MobileBladeActionDefinition CreateGlove(bool endurance)
+    {
+        string recipe=MobileBladeGloveBasicAttackContract.CanonicalRules+"|lua="+OrdinaryGloveRootCombatArithmetic.SourceLuaSha256+
+            "|skills="+OrdinaryGloveRootCombatArithmetic.SourceSkillsSha256+"|missiles="+OrdinaryGloveRootCombatArithmetic.SourceMissilesSha256+"|"+
+            OrdinaryGloveRootCombatArithmetic.CanonicalRules+"|"+BasicAttackMissileSource.ClockAdapter+"|health="+
+            (endurance?"NEW-single28732-test144x10-v1:1440":"known-root-target144");
+        return new(){DefinitionId=MobileBladeGloveBasicAttackContract.DefinitionId,ConfigurationDigest=Adventure.AdventureInitialPolicy.Digest(recipe),
+            SourceSkillId=2,DisplaySkillId=11001,Level=1,ManaCost=0,ChantMilliseconds=0,ChannelMilliseconds=667,CastMilliseconds=400,
+            NormalStopMilliseconds=1067,Requirement=MobileBladeGloveBasicAttackContract.Requirement,Cooldown=MobileBladeGloveBasicAttackContract.Cooldown};
     }
 }

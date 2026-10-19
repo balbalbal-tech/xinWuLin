@@ -101,6 +101,10 @@ internal static class ZhanmoRootCombatArithmetic
     // The only callers select one of these exact root/continuation specifications.
     // Sampling, RNG order, defense and health settlement share this one body.
     private sealed record PhysicalRootSpec(int Source, int Display, string Contract, bool SourceSeries7);
+    private static readonly PhysicalRootSpec OrdinaryGloveSpec = new(2, 11001, OrdinaryGloveRootCombatArithmetic.Contract, true);
+    internal static BladeRootCombatTrace ResolveOrdinaryGlove(BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
+        ResolveCore(OrdinaryGloveSpec,s,hp,probabilitySeed,externalSeed,health,grant);
     private static readonly PhysicalRootSpec OrdinaryBladeSpec = new(3, 11017, OrdinaryBladeRootCombatArithmetic.Contract, true);
     internal static BladeRootCombatTrace ResolveOrdinaryBlade(BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
@@ -124,8 +128,8 @@ internal static class ZhanmoRootCombatArithmetic
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? dachengPassive)
     {
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || currentHp < 1 || currentHp > health.MaxHp ||
-            s.Version != 1 || s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != 3 || s.Durability == 0 ||
-            s.WeaponGuid == 0 || s.WeaponSerial == 0 || s.SourceInstanceId != 1 || s.SourceGeneration != 1 ||
+            s.Version != 1 || s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != (spec.Source==2?0:3) || s.Durability == 0 ||
+            s.WeaponGuid == 0 || s.WeaponSerial == 0 || s.SourceInstanceId != (spec.Source==2?2:1) || s.SourceGeneration != 1 ||
             s.Attributes != BladeRootCombatArithmetic.ProjectTestAttributes(s.PlayerLevel, s.PlayerRoute))
             throw new NotSupportedException("zhanmo_actual_finite_attack_domain");
         var projected = Project(s);
@@ -162,7 +166,7 @@ internal static class ZhanmoRootCombatArithmetic
         attack = sampled.Values.Attack; weapon = sampled.Values.Weapon;
         KnownBladeFactorInt K(int v) => KnownBladeFactorInt.FromKnown(v);
         int factorProbability;
-        if (spec.Source == 3)
+        if (spec.Source is 2 or 3)
         {
             // Original ordinary Lua X100; no skill PB20 or GS24 X180.
             raw = attack.Value; factorProbability = 100;

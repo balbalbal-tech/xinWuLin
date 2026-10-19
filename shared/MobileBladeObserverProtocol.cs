@@ -18,6 +18,9 @@ public static class MobileBladeObserverContract
     public const string BladeBasicAttackPolicyId="NEW-root-innate-blade-basic-current-known-observer-v5";
     public const int BladeBasicAttackVersion=5;
     public static bool RequiresBladeBasicAttackCapability(MobileBladeActionDefinition? value)=>MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(value);
+    public const string GloveBasicAttackPolicyId="NEW-root-innate-glove-basic-current-known-observer-v6";
+    public const int GloveBasicAttackVersion=6;
+    public static bool RequiresGloveBasicAttackCapability(MobileBladeActionDefinition? value)=>MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(value);
     public static bool IsEpoch(string? value)=>value is{Length:32}&&value.All(char.IsAsciiHexDigit);
     public static bool IsDefinitionValid(MobileBladeActionDefinition? value)=>
         MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(value)||value is not null&&(value.SourceSkillId,value.DisplaySkillId) is
@@ -30,9 +33,9 @@ public static class MobileBladeObserverContract
     public static bool RequiresCompleteCapability(MobileBladeActionDefinition? value)=>
         IsDefinitionValid(value)&&value!.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28 or 31 or 41 or 46;
     public static string PolicyIdFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
-        (RequiresBladeBasicAttackCapability(value)?BladeBasicAttackPolicyId:RequiresBasicAttackCapability(value)?BasicAttackPolicyId:RequiresCompleteCapability(value)?CompletePolicyId:RequiresGloveGroupCapability(value)?GloveGroupPolicyId:PolicyId):throw new ArgumentException("blade_observer_definition");
+        (RequiresGloveBasicAttackCapability(value)?GloveBasicAttackPolicyId:RequiresBladeBasicAttackCapability(value)?BladeBasicAttackPolicyId:RequiresBasicAttackCapability(value)?BasicAttackPolicyId:RequiresCompleteCapability(value)?CompletePolicyId:RequiresGloveGroupCapability(value)?GloveGroupPolicyId:PolicyId):throw new ArgumentException("blade_observer_definition");
     public static int VersionFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
-        (RequiresBladeBasicAttackCapability(value)?BladeBasicAttackVersion:RequiresBasicAttackCapability(value)?BasicAttackVersion:RequiresCompleteCapability(value)?CompleteVersion:RequiresGloveGroupCapability(value)?GloveGroupVersion:Version):throw new ArgumentException("blade_observer_definition");
+        (RequiresGloveBasicAttackCapability(value)?GloveBasicAttackVersion:RequiresBladeBasicAttackCapability(value)?BladeBasicAttackVersion:RequiresBasicAttackCapability(value)?BasicAttackVersion:RequiresCompleteCapability(value)?CompleteVersion:RequiresGloveGroupCapability(value)?GloveGroupVersion:Version):throw new ArgumentException("blade_observer_definition");
     public static bool IsPolicyValid(string? id,int version,MobileBladeActionDefinition? value)=>
         IsDefinitionValid(value)&&id==PolicyIdFor(value!)&&version==VersionFor(value!);
     public static bool IsStartValid(MobileBladeObserverStart? value)=>value is not null&&

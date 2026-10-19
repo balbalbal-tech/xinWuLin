@@ -15,7 +15,7 @@ public static class MobileBladeCooldownContract
         "per-full-definition|same-operation-replay-first|failed-no-charge|cancel-retains-deadline|followup-no-reset|"+
         "cold-absolute-deadline|UTC-backward-extends|before-max-accepted-reject-new|UTC-forward-and-downtime-count|"+
         "no-persisted-monotonic-ticks|client-countdown-is-prediction-only|"+MobileBladeRootAdmissionShapes.CooldownCanonicalRows;
-    public static MobileBladeCooldownPolicy? ForDefinitionId(string? id)=>id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Cooldown:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Cooldown:MobileBladeRootAdmissionShapes.CooldownFor(id);
+    public static MobileBladeCooldownPolicy? ForDefinitionId(string? id)=>id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Cooldown:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Cooldown:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Cooldown:MobileBladeRootAdmissionShapes.CooldownFor(id);
     public static bool IsPolicyValid(string? id,MobileBladeCooldownPolicy? policy)=>
         ForDefinitionId(id) is{} expected&&policy==expected;
     public static bool IsSnapshotValid(IReadOnlyList<MobileBladeActionDefinition>? definitions,

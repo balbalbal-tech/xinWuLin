@@ -67,6 +67,8 @@ public sealed record MobileTumoDemoState:Versioned
     public MobileBladeBasicAttackState? BasicAttack{get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileBladeBladeBasicAttackState? BladeBasicAttack{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileBladeGloveBasicAttackState? GloveBasicAttack{get;init;}
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

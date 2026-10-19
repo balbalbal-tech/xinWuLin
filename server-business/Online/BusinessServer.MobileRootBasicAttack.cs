@@ -8,10 +8,12 @@ public sealed partial class BusinessServer
         MobileTumoEquipmentPolicy.CurrentWeapon(_store.State,scope.Character) is null;
     private bool RootOrdinaryEquipment(MobileSelection scope,MobileBladeActionDefinition definition)=>
         MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?RootBasicEmpty(scope):
-        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
+        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character):
+        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
     private static bool RootOrdinaryCapability(Peer peer,MobileBladeActionDefinition definition)=>
         MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootBasicAttackAccepted:
-        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)&&peer.BladeRootBladeBasicAttackAccepted;
+        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?peer.BladeRootBladeBasicAttackAccepted:
+        MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)&&peer.BladeRootGloveBasicAttackAccepted;
     private bool RootBasicReady(Peer peer,MobileSelection scope,long now,MobileBladeActionDefinition definition)=>RootOrdinaryCapability(peer,definition)&&
         AllBusinessSaved&&scope.SpeedReady&&scope.Map.MobileMapId==8&&TumoIdle(scope)&&RootOrdinaryEquipment(scope,definition)&&
         _store.State.MobileTumoCasts![scope.Character] is{} owner&&owner.Casts.Count<MobileTumoDemoPolicy.MaximumCasts&&

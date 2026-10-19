@@ -24,10 +24,11 @@ public sealed record MobileTumoDemoEvent(long Sequence, MobileTumoDemoEventKind 
 public sealed partial class MobileBootstrapClient
 {
     public bool EnableBladeActionDemo { get; }
-    private bool _bladeRootEnemyChaseAccepted, _bladeRootBasicAttackAccepted, _bladeRootBladeBasicAttackAccepted;
-    private BladeCooldownProjection? _bladeBasicCooldown, _bladeBladeBasicCooldown;
+    private bool _bladeRootEnemyChaseAccepted, _bladeRootBasicAttackAccepted, _bladeRootBladeBasicAttackAccepted, _bladeRootGloveBasicAttackAccepted;
+    private BladeCooldownProjection? _bladeBasicCooldown, _bladeBladeBasicCooldown, _bladeGloveBasicCooldown;
     public bool CanUseBladeRootBasicAttack => _bladeRootBasicAttackAccepted && CanUseBladeRootPresentation;
     public bool CanUseBladeRootBladeBasicAttack => _bladeRootBladeBasicAttackAccepted && CanUseBladeRootBasicAttack;
+    public bool CanUseBladeRootGloveBasicAttack => _bladeRootGloveBasicAttackAccepted && CanUseBladeRootBasicAttack;
     public bool CanUseBladeRootEnemyChase => _bladeRootEnemyChaseAccepted && CanUseBladeRootEnemyCombat;
     private bool _tumoDemoAccepted, _tumoSending, _tumoAwaitFresh;
     private string? _tumoStateRequest;
@@ -132,7 +133,9 @@ public sealed partial class MobileBootstrapClient
         _ = Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), _tumoCancellation.Token);
         return true; // No predictedMP, stage, animation, damage or learned skill.
     }
-    // Two closed confirmed ordinary roots; never a fourteenth/fifteenth K skill.
+    // Three closed confirmed ordinary roots; none is a selectable K skill.
+    // GS1 and GS2 share display11001: only the confirmed real slot chooses a request;
+    // all later events and witnesses remain bound to the accepted root DefinitionId.
     public string BladeRootBasicAttackUnavailableReason(New_OrdinaryObject target) => BasicAttackPreflight(target, out _);
     private string BasicAttackPreflight(New_OrdinaryObject target, out MobileBladeActionDefinition? definition)
     {
@@ -157,7 +160,14 @@ public sealed partial class MobileBootstrapClient
                 return "blade_root_basic_attack_waiting_for_state";
             definition = blade.Definition; projection = _bladeBladeBasicCooldown;
         }
-        else return CanUseBladeRootBladeBasicAttack ? MobileBladeBladeBasicAttackContract.WeaponRequiredError : MobileBladeBasicAttackContract.WeaponRequiredError;
+        else if (CanUseBladeRootGloveBasicAttack && item?.TypeId == MobileLuohanWeaponCatalog.Type)
+        {
+            if (_tumoState.GloveBasicAttack is not { WeaponEquipped: true } glove || !TumoWeaponEquipped(glove.Definition))
+                return "blade_root_basic_attack_waiting_for_state";
+            definition = glove.Definition; projection = _bladeGloveBasicCooldown;
+        }
+        else return CanUseBladeRootGloveBasicAttack ? MobileBladeGloveBasicAttackContract.WeaponRequiredError :
+            CanUseBladeRootBladeBasicAttack ? MobileBladeBladeBasicAttackContract.WeaponRequiredError : MobileBladeBasicAttackContract.WeaponRequiredError;
         if (_tumoState is not { Enabled: true, Saved: true, PendingCastSerial: 0, CooldownClockValid: true } state ||
             state.Status is not ("ready" or "weapon_required") || projection is not { } cd)
             return "blade_root_basic_attack_waiting_for_state";
@@ -172,9 +182,10 @@ public sealed partial class MobileBootstrapClient
     public bool CanCastBladeRootBasicAttack(New_OrdinaryObject target) => BladeRootBasicAttackUnavailableReason(target).Length == 0;
     public bool TryCastBladeRootBasicAttack(New_OrdinaryObject target) => BasicAttackPreflight(target, out var definition).Length == 0 &&
         definition is not null && SendTumoCast(target, definition);
-    private static bool TumoBasicStateShapeValid(MobileTumoDemoState state, bool accepted, bool bladeAccepted) =>
+    private static bool TumoBasicStateShapeValid(MobileTumoDemoState state, bool accepted, bool bladeAccepted, bool gloveAccepted) =>
         (accepted ? MobileBladeBasicAttackContract.IsStateValid(state.BasicAttack, state.ServerTimeMs, state.CooldownClockValid) : state.BasicAttack is null) &&
-        (bladeAccepted ? accepted && MobileBladeBladeBasicAttackContract.IsStateValid(state.BladeBasicAttack, state.ServerTimeMs, state.CooldownClockValid) : state.BladeBasicAttack is null);
+        (bladeAccepted ? accepted && MobileBladeBladeBasicAttackContract.IsStateValid(state.BladeBasicAttack, state.ServerTimeMs, state.CooldownClockValid) : state.BladeBasicAttack is null) &&
+        (gloveAccepted ? accepted && MobileBladeGloveBasicAttackContract.IsStateValid(state.GloveBasicAttack, state.ServerTimeMs, state.CooldownClockValid) : state.GloveBasicAttack is null);
     private void ObserveBasicAttackState(MobileTumoDemoState state)
     {
         if (state.BasicAttack is not { } basic) return;
@@ -198,6 +209,18 @@ public sealed partial class MobileBootstrapClient
             throw new InvalidDataException("blade_blade_basic_cooldown_regression");
         if (_bladeBladeBasicCooldown is not { } same || same.Deadline != basic.ReadyAtMs || same.ServerTime != state.ServerTimeMs)
             _bladeBladeBasicCooldown = new(basic.ReadyAtMs, state.ServerTimeMs, Math.Max(0, basic.ReadyAtMs - state.ServerTimeMs), BladeCooldownNow());
+    }
+    private void ObserveGloveBasicAttackState(MobileTumoDemoState state)
+    {
+        if (state.GloveBasicAttack is not { } basic) return;
+        if (_bladeGasSupply is not null && _tumoState?.GloveBasicAttack != basic)
+            throw new InvalidDataException("blade_glove_basic_supply_changed_state");
+        if (_tumoState?.GloveBasicAttack is { } old && old.Definition != basic.Definition)
+            throw new InvalidDataException("blade_glove_basic_definition_changed");
+        if (_bladeGloveBasicCooldown is { } previous && basic.ReadyAtMs < previous.Deadline)
+            throw new InvalidDataException("blade_glove_basic_cooldown_regression");
+        if (_bladeGloveBasicCooldown is not { } same || same.Deadline != basic.ReadyAtMs || same.ServerTime != state.ServerTimeMs)
+            _bladeGloveBasicCooldown = new(basic.ReadyAtMs, state.ServerTimeMs, Math.Max(0, basic.ReadyAtMs - state.ServerTimeMs), BladeCooldownNow());
     }
     private static bool TumoImpactStageValid(MobileBladeActionDefinition? definition, int stage) =>
         MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition) ? stage is >= 1 and <= 3 : stage == 3;
@@ -224,8 +247,8 @@ public sealed partial class MobileBootstrapClient
             if (a.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (a.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (a.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { BladeRootBladeBasicAttack = BladeRootMode, BladeRootBasicAttack = BladeRootMode, BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeRootGloveBasicAttackAccepted = false; _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return a with { BladeRootGloveBasicAttack = BladeRootMode, BladeRootBladeBasicAttack = BladeRootMode, BladeRootBasicAttack = BladeRootMode, BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
@@ -234,14 +257,16 @@ public sealed partial class MobileBootstrapClient
             if (r.BladeRootCombat && !EnableBladeRootCombat) throw new InvalidOperationException("mobile_blade_root_combat_not_enabled");
             if (r.BladeRootField && !EnableBladeRootField) throw new InvalidOperationException("mobile_blade_root_field_not_enabled");
             if (r.BladeRootEndurance && !EnableBladeRootEndurance) throw new InvalidOperationException("mobile_blade_root_endurance_not_enabled");
-            _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
-            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { BladeRootBladeBasicAttack = BladeRootMode, BladeRootBasicAttack = BladeRootMode, BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
+            _bladeRootGloveBasicAttackAccepted = false; _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver();
+            _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; return r with { BladeRootGloveBasicAttack = BladeRootMode, BladeRootBladeBasicAttack = BladeRootMode, BladeRootBasicAttack = BladeRootMode, BladeRootEnemyChase = BladeRootMode, BladeRootEnemyCombat = BladeRootMode, BladeRootObserver = BladeRootMode, BladeRootObserverGloveGroup = BladeRootMode, BladeRootObserverComplete = BladeRootMode, TumoDemo = false, BladeActionDemo = EnableBladeActionDemo, BladeRootCombat = EnableBladeRootCombat, BladeRootField = EnableBladeRootField, BladeRootEndurance = EnableBladeRootEndurance };
         }
-        if (opcode == Op.Logout) { _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
+        if (opcode == Op.Logout) { _bladeRootGloveBasicAttackAccepted = false; _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; }
         return value;
     }
     private void AcceptTumoDemoAuthentication(AuthResult auth)
     {
+        if(auth.BladeRootGloveBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootBasicAttackAccepted))throw new InvalidDataException("blade_glove_basic_unrequested_capability");
+        _bladeRootGloveBasicAttackAccepted=BladeRootMode&&auth.BladeRootGloveBasicAttackAccepted;
         if(auth.BladeRootBladeBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootBasicAttackAccepted))throw new InvalidDataException("blade_blade_basic_unrequested_capability");
         _bladeRootBladeBasicAttackAccepted=BladeRootMode&&auth.BladeRootBladeBasicAttackAccepted;
         if(auth.BladeRootBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_basic_unrequested_capability");
@@ -289,6 +314,7 @@ public sealed partial class MobileBootstrapClient
         var fieldTargets = EnableBladeRootField ? BindBladeRootFieldTargets(state) : null;
         ObserveBasicAttackState(state);
         ObserveBladeBasicAttackState(state);
+        ObserveGloveBasicAttackState(state);
         ObserveBladeCooldownState(state);
         ObserveBladeRootImpactState(state);
         _tumoCatalog ??= state.Definitions.ToArray();
@@ -316,9 +342,9 @@ public sealed partial class MobileBootstrapClient
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
-            !TumoBasicStateShapeValid(s, _bladeRootBasicAttackAccepted && BladeRootMode, _bladeRootBladeBasicAttackAccepted && BladeRootMode) || !TumoCooldownStateShapeValid(s, BladeRootMode) || !TumoGasStateShapeValid(s, BladeRootMode) ||
+            !TumoBasicStateShapeValid(s, _bladeRootBasicAttackAccepted && BladeRootMode, _bladeRootBladeBasicAttackAccepted && BladeRootMode, _bladeRootGloveBasicAttackAccepted && BladeRootMode) || !TumoCooldownStateShapeValid(s, BladeRootMode) || !TumoGasStateShapeValid(s, BladeRootMode) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
-            (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !(s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId) || _bladeRootBasicAttackAccepted && s.BasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootBladeBasicAttackAccepted && s.BladeBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId)) ||
+            (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !(s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId) || _bladeRootBasicAttackAccepted && s.BasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootBladeBasicAttackAccepted && s.BladeBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootGloveBasicAttackAccepted && s.GloveBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "clock_unavailable" or "ready") ||
             s.Available != (s.Status == "ready") || s.Available && (!s.Saved || s.PendingCastSerial != 0) ||
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
@@ -424,7 +450,7 @@ public sealed partial class MobileBootstrapClient
         RetireBladeGasSupply();
         if (_tumoStateRequest is { } id) { _pending.Remove(id); _controlDeadline.Complete(id); }
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();
-        _bladeBasicCooldown = null; _bladeBladeBasicCooldown = null;
+        _bladeBasicCooldown = null; _bladeBladeBasicCooldown = null; _bladeGloveBasicCooldown = null;
         _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0;
         _tumoKnownTarget = null; _tumoKnownCreation = null; _tumoEvents.Clear(); _tumoError = ""; _tumoAwaitFresh = false;
         _tumoRetiredPrefix = null; ResetBladeRootImpact(); ResetBladeRootFieldTargets(); ClearBladeCooldownState();

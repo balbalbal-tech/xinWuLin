@@ -19,11 +19,12 @@ internal sealed record OrdinaryRootCollision(
 // recomputes proofs and seeds only; it never schedules a missile or HP write.
 internal static class MobileOrdinaryRootCastPolicy
 {
-    internal static bool IsOrdinary(StoredMobileTumoCast cast)=>cast.DefinitionId is MobileBladeBasicAttackContract.DefinitionId or MobileBladeBladeBasicAttackContract.DefinitionId;
+    internal static bool IsOrdinary(StoredMobileTumoCast cast)=>cast.DefinitionId is MobileBladeBasicAttackContract.DefinitionId or MobileBladeBladeBasicAttackContract.DefinitionId or MobileBladeGloveBasicAttackContract.DefinitionId;
     internal static bool IsCurrentWeaponValid(OnlineState state,uint id,StoredMobileTumoCast cast)=>cast.DefinitionId switch
     {
         MobileBladeBasicAttackContract.DefinitionId=>OrdinaryRootCombatArithmetic.IsEmpty(state,id),
         MobileBladeBladeBasicAttackContract.DefinitionId=>OrdinaryBladeRootCombatArithmetic.IsEquipped(state,id),
+        MobileBladeGloveBasicAttackContract.DefinitionId=>OrdinaryGloveRootCombatArithmetic.IsEquipped(state,id),
         _=>false
     };
     private static BasicAttackMissileSource.TickAction Inspect(StoredMobileTumoCast cast,long frame,long? activation,long? collision)=>
@@ -31,6 +32,7 @@ internal static class MobileOrdinaryRootCastPolicy
         {
             MobileBladeBasicAttackContract.DefinitionId=>BasicAttackMissileSource.InspectTick(cast.OrdinaryMissile!.DispatchFrame,frame,activation,collision),
             MobileBladeBladeBasicAttackContract.DefinitionId=>BladeBasicAttackMissileSource.InspectTick(cast.OrdinaryMissile!.DispatchFrame,frame,activation,collision),
+            MobileBladeGloveBasicAttackContract.DefinitionId=>GloveBasicAttackMissileSource.InspectTick(cast.OrdinaryMissile!.DispatchFrame,frame,activation,collision),
             _=>throw new InvalidDataException("ordinary_root_source_not_closed")
         };
     internal static bool Complete(StoredMobileTumoCast cast)=>cast.OrdinaryMissile?.RetiredFrame is not null&&
@@ -59,6 +61,12 @@ internal static class MobileOrdinaryRootCastPolicy
             if(cast.PhysicalAttack is not null||cast.WeaponGuid!=0||cast.WeaponSerial!=0)
                 throw new InvalidDataException("ordinary_root_empty_weapon_snapshot");
             OrdinaryRootCombatArithmetic.ValidateSnapshot(state,id,cast.OrdinaryAttack);
+        }
+        else if(cast.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId)
+        {
+            if(cast.OrdinaryAttack is not null||cast.WeaponGuid!=MobileLuohanWeaponCatalog.WireGuid(id)||cast.WeaponSerial!=cast.WeaponGuid)
+                throw new InvalidDataException("ordinary_root_glove_weapon_snapshot");
+            OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
         }
         else
         {
