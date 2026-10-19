@@ -65,7 +65,7 @@ internal partial class AdventureView
                 if (_bladeObserverVisual is { } impactVisual && _bladeObserverIdentity is not null &&
                     _bladeObserverVisualSeed?.Start.PublicationId == receipt.Start.PublicationId)
                     impactVisual.ObserveConfirmedDamage(_bladeObserverVisualId, identity, receipt.Sequence, receipt.AttackResult,
-                        receipt.Damage, target, Current, 1);
+                        receipt.Damage, target, Current, receipt.ImpactOrdinal);
                 if (receipt.Damage > 0 && receipt.FinalHp > 0 && !target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)
                     {
                     try { PlayMobileBladeRootLivingHurt(target, receipt.Damage, receipt.FinalHp, false); }

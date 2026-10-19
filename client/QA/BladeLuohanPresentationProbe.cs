@@ -6,6 +6,10 @@ using Jianxia2.Client.SkillVisual;
 using Jianxia2.Client.SkillVisual.Tumo;
 using Jianxia2.Client.SkillVisual.Weituo;
 using Jianxia2.Client.SkillVisual.Wenshu;
+using Jianxia2.Client.SkillVisual.Wuchang;
+using Jianxia2.Client.SkillVisual.Damo;
+using Jianxia2.Client.SkillVisual.Daxumi;
+using Jianxia2.Client.SkillVisual.Fuhu;
 namespace Jianxia2.Client.QA;
 
 // Original actor/glove-with-no-hand-model and mesh/texture/audio; synthetic
@@ -155,6 +159,51 @@ public partial class BladeLuohanPresentationProbe : Node3D
                 Check(groupFatalFinished()&&!Nodes(groupVisual).OfType<WeituoReadyEffect>().Any(n=>!n.Finished),$"public_{groupSource}_83_newcreation_closure_clears_effects");
                 RemoveChild(groupActor);Check(!groupVisual.Active,$"public_{groupSource}_remote_actor_exit_retires_root");
                 groupActor.QueueFree();groupTarget.QueueFree();groupVisual.QueueFree();
+            }
+            // V3 representatives: two independent confirmed impacts, empty41 effects,
+            // and Fuhu's nonzero chant. The other sealed source renderers are unchanged.
+            foreach(int fullDisplay in new[]{11041,11038,11075,11046})
+            {
+                int fullSource=fullDisplay switch{11041=>28,11038=>31,11075=>41,_=>46};
+                string fullId=fullDisplay switch{11041=>MobileBladeRootCombatContract.WuchangDefinitionId,11038=>MobileBladeRootCombatContract.DamoDefinitionId,11075=>MobileBladeRootCombatContract.DaxumiDefinitionId,_=>MobileBladeRootCombatContract.FuhuDefinitionId};
+                string fullClip=fullDisplay switch{11041=>WuchangPresentationProfile.ClipName,11038=>DamoPresentationProfile.ClipName,11075=>DaxumiPresentationProfile.ClipName,_=>FuhuSourceData.ClipName};
+                uint fullChant=fullDisplay==11046?633u:0u,fullChannel=fullDisplay switch{11041=>600u,11038=>466u,11075=>433u,_=>0u},fullCast=fullDisplay switch{11041=>266u,11038=>400u,11075=>266u,_=>433u};
+                int fullStop=fullDisplay switch{11038=>1301,11046=>1067,_=>1000};
+                var fullDefinition=definition with{DefinitionId=fullId,SourceSkillId=fullSource,DisplaySkillId=fullDisplay,ManaCost=fullDisplay switch{11041=>6,11038=>14,11046=>8,_=>0},ChantMilliseconds=fullChant,ChannelMilliseconds=fullChannel,CastMilliseconds=fullCast,NormalStopMilliseconds=fullStop,Followup=fullDisplay switch{11041=>MobileBladeRootCombatContract.WuchangFollowup,11038=>MobileBladeRootCombatContract.DamoFollowup,_=>null},Cooldown=MobileBladeCooldownContract.ForDefinitionId(fullId),Requirement=MobileLuohanRootContract.RequirementForDefinitionId(fullId)};
+                Check(MobileBladeObserverContract.RequiresCompleteCapability(fullDefinition),$"complete_{fullSource}_exact_v3_definition");
+                var fullActor=new ActorView();AddChild(fullActor);fullActor.Initialize(43,"",TrainingAssets.Model,Colors.White,true);fullActor.SetProcess(false);fullActor.ConfigureDirectSourceLocomotion();fullActor.UpdateState(Vector3.Zero,false,false,true);fullActor._Process(.01);
+                fullActor.SetCombatTestEquipmentAppearance(fullDisplay==11046?CombatTestEquipmentAppearance.Staff:fullDisplay==11075?CombatTestEquipmentAppearance.FlyingFishHand:CombatTestEquipmentAppearance.Blade);fullActor._Process(.01);
+                var fullTarget=new ActorView();AddChild(fullTarget);fullTarget.Initialize(28732,"",HumanoidImpactTargets.Model,Colors.White,true);fullTarget.SetProcess(false);fullTarget.UpdateState(Vector3.Zero,false,false,true);
+                var fullVisual=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(fullVisual);bool fullCurrent=true;
+                var fullRoot=new TumoDemoVisualIdentity(new object(),new object(),new object(),1,(43UL<<32)|1,fullDefinition,true);
+                Check(fullVisual.BindObservedRoot(300,fullRoot,fullActor)&&fullVisual.Observe(300,fullRoot,301,193,checked((int)fullChant))&&fullActor.CurrentClip==fullClip&&actor.CurrentClip==heroClip,$"complete_{fullSource}_193_remote_original_action_and_duration");
+                Check(fullActor.EquippedAppearanceAttachmentCount==(fullDisplay==11075?0:1),$"complete_{fullSource}_actual_source_weapon_model_or_true_hand0");
+                fullVisual.Advance(fullChant/1000.0);
+                Check(fullVisual.Observe(300,fullRoot,302,194,checked((int)fullChannel))&&fullVisual.ChannelSoundCount==(fullDisplay==11046?0:1),$"complete_{fullSource}_194_exact_channel_or_original_empty");
+                fullVisual.Advance(fullChannel/1000.0);
+                Check(fullVisual.Observe(300,fullRoot,303,195,checked((int)fullCast))&&fullVisual.DamageSoundCount==0,$"complete_{fullSource}_195_never_infers_damage_sound");
+                Check(fullVisual.ReadyStartCount==(fullDisplay is 11041 or 11038?1:0),$"complete_{fullSource}_original_ready_presence_only");
+                Check(fullVisual.ObserveConfirmedDamage(300,fullRoot,304,2,15,fullTarget,()=>fullCurrent,1)&&fullVisual.DamageSoundCount==1,$"complete_{fullSource}_first_true_positive176_damage_sound_once");
+                Check(!fullVisual.ObserveConfirmedDamage(300,fullRoot,305,2,15,fullTarget,()=>fullCurrent,1)&&fullVisual.DamageSoundCount==1,$"complete_{fullSource}_duplicate_ordinal1_silent");
+                if(fullDisplay is 11041 or 11038)
+                {
+                    fullVisual.Advance(1);
+                    Check(fullVisual.Active&&fullActor.CurrentClip=="idle",$"complete_{fullSource}_natural_animation_end_keeps_pending_second_impact");
+                    Check(!fullVisual.ObserveConfirmedDamage(300,fullRoot with{TargetCreation=new object()},305,2,15,fullTarget,()=>true,2),$"complete_{fullSource}_second_impact_cannot_change_target_creation");
+                    Check(fullVisual.ObserveConfirmedDamage(300,fullRoot,305,2,15,fullTarget,()=>fullCurrent,2)&&fullVisual.DamageSoundCount==2,$"complete_{fullSource}_second_confirmed_ordinal_plays_own_sound_after_action_tail");
+                    Check(!fullVisual.ObserveConfirmedDamage(300,fullRoot,306,2,15,fullTarget,()=>true,2)&&!fullVisual.ObserveConfirmedDamage(300,fullRoot,306,2,15,fullTarget,()=>true,3),$"complete_{fullSource}_duplicate_second_and_third_ordinal_silent");
+                }
+                else fullVisual.Advance(fullStop/1000.0-(fullChant+fullChannel)/1000.0);
+                Check(fullVisual.Observe(300,fullRoot,307,197)&&!fullVisual.Active&&fullVisual.PlayingSoundCount>0,$"complete_{fullSource}_197_does_not_cut_confirmed_audio");
+                fullCurrent=false;fullVisual.Advance(0);
+                Check(fullVisual.PlayingSoundCount==(fullDisplay==11046?0:1),$"complete_{fullSource}_target_retirement_clears_all_damage_audio_only");
+                fullVisual.Retire();Check(fullVisual.PlayingSoundCount==0,$"complete_{fullSource}_scope_retirement_clears_channel_and_damage");
+                if(fullDisplay==11046)
+                {
+                    var fullEarly=fullRoot with{Serial=2,Instance=(43UL<<32)|2};fullVisual.BindObservedRoot(310,fullEarly,fullActor);fullVisual.Observe(310,fullEarly,311,193,633);fullVisual.Advance(.2);
+                    Check(fullVisual.Observe(310,fullEarly,312,197,isCanceled:true)&&!fullVisual.Active&&fullVisual.ChannelSoundCount==0,$"complete_{fullSource}_cancel_during633_chant_does_not_invent194_or_damage");
+                }
+                fullActor.QueueFree();fullTarget.QueueFree();fullVisual.QueueFree();
             }
             visual.QueueFree();actor.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
             GD.Print($"FINALPASS BLADE_LUOHAN {_checks}");GetTree().Quit(0);

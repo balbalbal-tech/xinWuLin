@@ -1,7 +1,8 @@
 namespace Jianxia2.Shared;
 
 // NEW same-known-instance observer bridge. Version1 is source35 only; an explicit
-// GloveGroup capability admits source36/38/39 under version2. These two controls
+// GloveGroup capability admits source36/38/39 under version2; Complete admits
+// the remaining nine sealed definitions under version3. These two controls
 // correlate the original193/194/195/176/197; they do not grant owner casts.
 public static class MobileBladeObserverContract
 {
@@ -10,17 +11,22 @@ public static class MobileBladeObserverContract
     public const int Version=1;
     public const string GloveGroupPolicyId="NEW-root-glove-group-current-known-observer-v2";
     public const int GloveGroupVersion=2;
+    public const string CompletePolicyId="NEW-root-complete-current-known-observer-v3";
+    public const int CompleteVersion=3;
     public static bool IsEpoch(string? value)=>value is{Length:32}&&value.All(char.IsAsciiHexDigit);
     public static bool IsDefinitionValid(MobileBladeActionDefinition? value)=>
-        value is{Level:1,ChantMilliseconds:0,ChannelMilliseconds:166,CastMilliseconds:300,NormalStopMilliseconds:1000}&&
-        (value.SourceSkillId,value.DisplaySkillId) is (35,11069) or (36,11070) or (38,11072) or (39,11073)&&
+        value is not null&&(value.SourceSkillId,value.DisplaySkillId) is
+        (2359,1038) or (2360,11027) or (24,11036) or (27,11037) or (25,11040) or (28,11041) or (31,11038) or
+        (35,11069) or (36,11070) or (38,11072) or (39,11073) or (41,11075) or (46,11046)&&
         MobileBladeRootCombatContract.IsDefinitionShapeValid(value);
     public static bool RequiresGloveGroupCapability(MobileBladeActionDefinition? value)=>
         IsDefinitionValid(value)&&value!.SourceSkillId is 36 or 38 or 39;
+    public static bool RequiresCompleteCapability(MobileBladeActionDefinition? value)=>
+        IsDefinitionValid(value)&&value!.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28 or 31 or 41 or 46;
     public static string PolicyIdFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
-        (RequiresGloveGroupCapability(value)?GloveGroupPolicyId:PolicyId):throw new ArgumentException("blade_observer_definition");
+        (RequiresCompleteCapability(value)?CompletePolicyId:RequiresGloveGroupCapability(value)?GloveGroupPolicyId:PolicyId):throw new ArgumentException("blade_observer_definition");
     public static int VersionFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
-        (RequiresGloveGroupCapability(value)?GloveGroupVersion:Version):throw new ArgumentException("blade_observer_definition");
+        (RequiresCompleteCapability(value)?CompleteVersion:RequiresGloveGroupCapability(value)?GloveGroupVersion:Version):throw new ArgumentException("blade_observer_definition");
     public static bool IsPolicyValid(string? id,int version,MobileBladeActionDefinition? value)=>
         IsDefinitionValid(value)&&id==PolicyIdFor(value!)&&version==VersionFor(value!);
     public static bool IsStartValid(MobileBladeObserverStart? value)=>value is not null&&
@@ -44,7 +50,7 @@ public static class MobileBladeObserverContract
         value.TargetSessionEpoch==start.TargetSessionEpoch&&value.Witness is{} w&&
         w.CastSerial==start.CastSerial&&w.CastInstance==start.CastInstance&&w.DefinitionId==start.Definition!.DefinitionId&&
         w.TargetUid==start.TargetUid&&w.TargetCreationGeneration==start.TargetCreationGeneration&&
-        w.Ordinal==1&&w.FollowupSkipReason is null&&w.TargetHealth==start.TargetHealth&&w.MaximumHp==start.MaximumHp&&
+        MobileBladeRootCombatContract.MatchesImpactOrdinal(start.Definition,w.Ordinal)&&w.TargetHealth==start.TargetHealth&&w.MaximumHp==start.MaximumHp&&
         (start.RuntimeMode switch
         {
             MobileBladeRootCombatContract.RuntimeMode=>MobileBladeRootCombatContract.IsWitnessShapeValid(w),

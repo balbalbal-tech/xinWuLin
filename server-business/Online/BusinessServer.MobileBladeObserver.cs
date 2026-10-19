@@ -6,8 +6,8 @@ namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
-    // NEW closed35/36/38/39 public bridge. The three added skills require
-    // explicit GloveGroup acceptance at both peers; source35 retains version1.
+    // NEW sealed13 public bridge. Exact old35/v1 and GloveGroup/v2 remain;
+    // the other nine definitions require explicit Complete/v3 at both peers.
     // the private owner state, receipt, inventory and random seeds never fan out.
     private bool MobileBladeObserverAdmission(Peer incoming)=>MobileBladeRootCombatEnabled&&incoming.BladeRootObserverAccepted&&
         _peers.Values.Where(p=>!ReferenceEquals(p,incoming)&&p.MobileWorld?.Runtime is not null).All(p=>p.BladeRootObserverAccepted&&BladeRootPeerAccepted(p));
@@ -20,7 +20,8 @@ public sealed partial class BusinessServer
         internal readonly object Root=root;
         internal readonly TumoCast Cast=cast;
         internal readonly List<BladeObserverRecipient> Observers=[];
-        internal bool CastPublished,ImpactPublished;
+        internal bool ChannelPublished,CastPublished,FirstImpactLethalSkip;
+        internal int ImpactCount;
     }
     private readonly Dictionary<long,BladeObserverPublication> _mobileBladeObservers=[];
     private readonly Dictionary<MobileSelection,long> _mobileBladeObserverCreations=[];
@@ -33,12 +34,14 @@ public sealed partial class BusinessServer
     }
     private bool CurrentBladeObserverSource(BladeObserverPublication held)=>MobileBladeRootCombatEnabled&&held.Source.BladeRootObserverAccepted&&
         (!MobileBladeObserverContract.RequiresGloveGroupCapability(held.Cast.Definition)||held.Source.BladeRootObserverGloveGroupAccepted)&&
+        (!MobileBladeObserverContract.RequiresCompleteCapability(held.Cast.Definition)||held.Source.BladeRootObserverCompleteAccepted)&&
         TumoOwner(held.Source,out var source)&&ReferenceEquals(source,held.Scope)&&ReferenceEquals(source.Runtime,held.Runtime)&&
         ReferenceEquals(source.PlayerConnection,held.Cast.Lease)&&ReferenceEquals(source.Registry.Inspect(held.Runtime).RootLifetime,held.Root)&&
         TumoHeldTargetCurrent(source,held.Cast,true);
     private bool CurrentBladeObserverRecipient(BladeObserverPublication held,BladeObserverRecipient item)=>
         !ReferenceEquals(held.Source,item.Peer)&&item.Peer.BladeRootObserverAccepted&&BladeRootPeerAccepted(item.Peer)&&
         (!MobileBladeObserverContract.RequiresGloveGroupCapability(held.Cast.Definition)||item.Peer.BladeRootObserverGloveGroupAccepted)&&
+        (!MobileBladeObserverContract.RequiresCompleteCapability(held.Cast.Definition)||item.Peer.BladeRootObserverCompleteAccepted)&&
         ReadyRemoteRecipient(item.Peer,out var scope)&&ReferenceEquals(scope,item.Scope)&&ReferenceEquals(scope.PlayerConnection,item.Lease)&&
         scope.Instance==held.Scope.Instance&&scope.Map.MobileMapId==8&&
         scope.KnownPlayers.TryGetValue(held.Scope.Character,out var known)&&ReferenceEquals(known,held.Scope)&&
@@ -60,7 +63,8 @@ public sealed partial class BusinessServer
     }
     private void BeginMobileBladeObserver(Peer peer,MobileSelection scope,TumoCast cast)
     {
-        if(!MobileBladeRootCombatEnabled||!peer.BladeRootObserverAccepted||!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||MobileBladeObserverContract.RequiresGloveGroupCapability(cast.Definition)&&!peer.BladeRootObserverGloveGroupAccepted)return;
+        if(!MobileBladeRootCombatEnabled||!peer.BladeRootObserverAccepted||!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||MobileBladeObserverContract.RequiresGloveGroupCapability(cast.Definition)&&!peer.BladeRootObserverGloveGroupAccepted||
+            MobileBladeObserverContract.RequiresCompleteCapability(cast.Definition)&&!peer.BladeRootObserverCompleteAccepted)return;
         if(_mobileBladeObservers.ContainsKey(peer.Id))throw new InvalidOperationException("blade_observer_unretired_root");
         if(!MobileBladeObserverContract.IsDefinitionValid(cast.Definition)||scope.Runtime is not{} runtime)return;
         var held=new BladeObserverPublication(peer,scope,runtime,scope.Registry.Inspect(runtime).RootLifetime,cast);
@@ -81,23 +85,37 @@ public sealed partial class BusinessServer
         }
         if(held.Observers.Count==0)return;
         _mobileBladeObservers.Add(peer.Id,held);
-        SendBladeObserverBatch(held,item=>[new(MobileBladeObserverContract.Start,WireJson.Encode(item.Start)),
-            MobileWorldCodec.EncodeSpellStage(193,cast.Stage with{AnimationTime=cast.Definition.ChantMilliseconds}),
-            MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds})]);
+        held.ChannelPublished=cast.ChannelSent;
+        SendBladeObserverBatch(held,item=>cast.ChannelSent?
+            [new(MobileBladeObserverContract.Start,WireJson.Encode(item.Start)),
+             MobileWorldCodec.EncodeSpellStage(193,cast.Stage with{AnimationTime=cast.Definition.ChantMilliseconds}),
+             MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds})]:
+            [new(MobileBladeObserverContract.Start,WireJson.Encode(item.Start)),
+             MobileWorldCodec.EncodeSpellStage(193,cast.Stage with{AnimationTime=cast.Definition.ChantMilliseconds})]);
+    }
+    private void PublishMobileBladeObserverChannel(Peer peer,TumoCast cast)
+    {
+        if(!_mobileBladeObservers.TryGetValue(peer.Id,out var held))return;
+        if(!ReferenceEquals(held.Cast,cast)||held.ChannelPublished||!cast.ChannelSent||held.CastPublished)
+            throw new InvalidOperationException("blade_observer_channel_order");
+        held.ChannelPublished=true;
+        SendBladeObserverBatch(held,_=>[MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds})]);
     }
     private void PublishMobileBladeObserverCast(Peer peer,TumoCast cast)
     {
         if(!_mobileBladeObservers.TryGetValue(peer.Id,out var held))return;
-        if(!ReferenceEquals(held.Cast,cast)||held.CastPublished)throw new InvalidOperationException("blade_observer_cast_order");
+        if(!ReferenceEquals(held.Cast,cast)||!held.ChannelPublished||held.CastPublished)throw new InvalidOperationException("blade_observer_cast_order");
         held.CastPublished=true;
         SendBladeObserverBatch(held,_=>[MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds})]);
     }
     private void PublishMobileBladeObserverImpact(Peer peer,TumoCast cast,MobileBladeRootImpactWitness witness,MobileUnitHurt hurt)
     {
         if(!_mobileBladeObservers.TryGetValue(peer.Id,out var held))return;
-        if(!ReferenceEquals(held.Cast,cast)||!held.CastPublished||held.ImpactPublished||witness.Ordinal!=1)
+        if(!ReferenceEquals(held.Cast,cast)||!held.CastPublished||held.FirstImpactLethalSkip||
+            witness.Ordinal!=held.ImpactCount+1||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,witness.Ordinal))
             throw new InvalidOperationException("blade_observer_impact_order");
-        held.ImpactPublished=true;
+        held.ImpactCount=witness.Ordinal;
+        held.FirstImpactLethalSkip=witness.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip;
         SendBladeObserverBatch(held,item=>
         {
             var proof=new MobileBladeObserverImpact{PolicyId=item.Start.PolicyId,PolicyVersion=item.Start.PolicyVersion,
@@ -111,7 +129,8 @@ public sealed partial class BusinessServer
     private void EndMobileBladeObserver(Peer peer,TumoCast cast,bool cancelled)
     {
         if(!_mobileBladeObservers.Remove(peer.Id,out var held))return;
-        if(!ReferenceEquals(held.Cast,cast)||!cancelled&&!held.ImpactPublished)throw new InvalidOperationException("blade_observer_stop_order");
+        if(!ReferenceEquals(held.Cast,cast)||!cancelled&&!MobileBladeRootCombatContract.IsImpactPlanComplete(
+            cast.Definition,held.ImpactCount,held.FirstImpactLethalSkip))throw new InvalidOperationException("blade_observer_stop_order");
         var actual=held.Scope.Registry.CaptureMetric(held.Runtime);
         var stage=cast.Stage;
         SendBladeObserverBatch(held,_=>[MobileWorldCodec.EncodeSpellStop(new(stage.Caster,MetricWire(actual.State.Position),stage.Direction,

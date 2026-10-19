@@ -314,6 +314,7 @@ public sealed partial class BusinessServer
                         {
                             cast.ChannelSent=true;
                             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds}));
+                            PublishMobileBladeObserverChannel(peer,cast);
                         }
                         if(!cancelled&&cast.ChannelSent&&!cast.CastSent&&elapsed>=(double)cast.Definition.ChantMilliseconds+cast.Definition.ChannelMilliseconds)
                         {

@@ -9,16 +9,17 @@ public sealed record MobileBladeObserverEvent(long Sequence, MobileTumoDemoEvent
     MobileBladeObserverStart Start, New_OrdinaryObject Caster, object CasterCreation, object CasterDeath, int CasterRefresh,
     New_OrdinaryObject Target, object TargetCreation, int TargetRefresh, object ObserverHero,
     Vector3f Position, Vector3f Direction, uint AnimationTime = 0, bool IsCanceled = false,
-    int AttackResult = 0, long Damage = 0, long FinalHp = 0);
+    int AttackResult = 0, long Damage = 0, long FinalHp = 0, int ImpactOrdinal = 0);
 
 public sealed partial class MobileBootstrapClient
 {
-    private bool _bladeObserverAccepted, _bladeObserverGloveGroupAccepted;
+    private bool _bladeObserverAccepted, _bladeObserverGloveGroupAccepted, _bladeObserverCompleteAccepted;
     private sealed class BladeObserverRoot(MobileBladeObserverEvent seed)
     {
         internal readonly MobileBladeObserverEvent Seed = seed;
         internal int Stage;
-        internal bool Consumed;
+        internal int Consumed;
+        internal bool FirstImpactLethalSkip;
         internal MobileBladeRootImpactWitness? Witness;
     }
     private BladeObserverRoot? _bladeObserverRoot;
@@ -30,6 +31,7 @@ public sealed partial class MobileBootstrapClient
     public bool CanUseBladeObserver => _bladeObserverAccepted && CanUseBladeRootPresentation &&
         EnteredMap?.InstanceGuid.MapId == 8 && RemotePlayerScope is { Registry.Active: true } && OrdinaryScope is { Registry.Active: true };
     public bool CanUseBladeObserverGloveGroup => _bladeObserverGloveGroupAccepted && CanUseBladeObserver;
+    public bool CanUseBladeObserverComplete => _bladeObserverCompleteAccepted && CanUseBladeObserver;
     public IReadOnlyList<MobileBladeObserverEvent> BladeObserverEvents => _bladeObserverEvents.AsReadOnly();
     private string BladeObserverRuntime => EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.RuntimeMode :
         EnableBladeRootField ? MobileBladeRootFieldContract.RuntimeMode : MobileBladeRootCombatContract.RuntimeMode;
@@ -52,6 +54,8 @@ public sealed partial class MobileBootstrapClient
             var start = ReadControl<MobileBladeObserverStart>(packet);
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
+            if (MobileBladeObserverContract.RequiresCompleteCapability(start.Definition) && !_bladeObserverCompleteAccepted)
+                throw new InvalidDataException("blade_observer_complete_capability");
             if (MobileBladeObserverContract.RequiresGloveGroupCapability(start.Definition) && !_bladeObserverGloveGroupAccepted)
                 throw new InvalidDataException("blade_observer_glove_group_capability");
             if (!BladeObserverOwner(start.ObserverCharacterId, start.ObserverGeneration, start.ObserverMovementSession, start.MapId) ||
@@ -67,7 +71,7 @@ public sealed partial class MobileBootstrapClient
                 target.Snapshot().Body.Unit.IsDead || OrdinaryScope.Project(target).Asset != OrdinaryAssetContract.Creature1183 ||
                 OrdinaryScope.Project(target).MaximumHealth64 != start.MaximumHp) return; // No unknown or late-known replay.
             if (caster.Snapshot().Body is not PlayerCreateBody player ||
-                player.Player.VisibleEquipment.SingleOrDefault(i => i.Slot == 10)?.Item.TypeId != MobileLuohanWeaponCatalog.Type) return;
+                player.Player.VisibleEquipment.SingleOrDefault(i => i.Slot == 10)?.Item.TypeId != start.Definition!.Requirement!.WeaponType) return;
             if (_bladeObserverCasters.TryGetValue(start.CasterUid, out var old) &&
                 (ReferenceEquals(old.Creation, caster.CreationIdentity) ? start.CasterCharacterGeneration != old.CharacterGeneration || start.CasterCreationGeneration != old.Generation : start.CasterCharacterGeneration < old.CharacterGeneration || start.CasterCreationGeneration <= old.Generation)) return;
             if (_bladeObserverTargets.TryGetValue(start.TargetUid, out var priorTarget) &&
@@ -84,7 +88,9 @@ public sealed partial class MobileBootstrapClient
         var impact = ReadControl<MobileBladeObserverImpact>(packet);
         if (_bladeObserverRoot is not { } root || impact.PublicationId != root.Seed.Start.PublicationId) return;
         if (!CurrentBladeObserverIdentity(root.Seed)) { _bladeObserverRoot = null; return; }
-        if (impact.RequestId != "" || root.Stage != 3 || root.Consumed || root.Witness is not null ||
+        if (impact.RequestId != "" || root.Stage != 3 || root.Witness is not null ||
+            MobileBladeRootCombatContract.IsImpactPlanComplete(root.Seed.Start.Definition!, root.Consumed, root.FirstImpactLethalSkip) ||
+            impact.Witness?.Ordinal != root.Consumed + 1 ||
             !MobileBladeObserverContract.IsImpactValid(impact, root.Seed.Start)) throw new InvalidDataException("blade_observer_impact_witness");
         root.Witness = impact.Witness;
     }
@@ -101,11 +107,12 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode == 176)
         {
             var hurt = MobileWorldCodec.DecodeUnitHurt(packet);
-            if (root.Stage != 3 || root.Consumed || root.Witness is not { } w || hurt.Target != root.Seed.Target.Guid ||
+            if (root.Stage != 3 || root.Witness is not { } w || w.Ordinal != root.Consumed + 1 || hurt.Target != root.Seed.Target.Guid ||
                 hurt.SpellId != start.Definition!.DisplaySkillId || hurt.AttackResult != w.AttackResult || hurt.Damage != w.Damage || hurt.FinalHp != w.HpAfter)
                 throw new InvalidDataException("blade_observer_hurt_without_witness");
-            root.Witness = null; root.Consumed = true;
-            AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Hurt, AttackResult = hurt.AttackResult, Damage = hurt.Damage, FinalHp = hurt.FinalHp });
+            root.Witness = null; root.Consumed = w.Ordinal;
+            root.FirstImpactLethalSkip = w.Ordinal == 1 && w.FollowupSkipReason == "first-impact-lethal";
+            AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Hurt, AttackResult = hurt.AttackResult, Damage = hurt.Damage, FinalHp = hurt.FinalHp, ImpactOrdinal = w.Ordinal });
             return true;
         }
         if (packet.Opcode == 197)
@@ -114,7 +121,7 @@ public sealed partial class MobileBootstrapClient
             if (stop.SpellSerial != start.CastSerial || stop.InstanceId != start.CastInstance) return true;
             if (stop.Target != root.Seed.Target.Guid || stop.SpellId != start.Definition!.DisplaySkillId || stop.Level != 1 || stop.Flags != 0 ||
                 stop.InterruptBy is < 0 or > 5 || !ObserverPose(stop.Position, stop.Direction, stop.TargetPosition) || root.Stage < 1 ||
-                root.Witness is not null || !stop.IsCanceled && (root.Stage != 3 || !root.Consumed)) throw new InvalidDataException("blade_observer_stop_order");
+                root.Witness is not null || !stop.IsCanceled && (root.Stage != 3 || !MobileBladeRootCombatContract.IsImpactPlanComplete(start.Definition!, root.Consumed, root.FirstImpactLethalSkip))) throw new InvalidDataException("blade_observer_stop_order");
             RemotePlayerScope!.Registry.ApplyRemoteSpellStagePose(root.Seed.Caster, root.Seed.CasterCreation, stop.Position, stop.Direction);
             AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Stop, Position = stop.Position, Direction = stop.Direction, IsCanceled = stop.IsCanceled });
             _bladeObserverRoot = null; return true;

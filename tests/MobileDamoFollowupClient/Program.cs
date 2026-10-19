@@ -462,7 +462,69 @@ var gloveNewCaster=gloveObserver.ObserverStart(22,11070) with{CasterCreationGene
 Check(gloveObserver.Client.BladeObserverEvents.Count==1,"group_fresh_caster_generation_binds_new36");
 gloveObserver.Call("RetireTumoDemo");gloveObserver.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);gloveObserver.ObserverStage(gloveNewCaster,194);
 Check(!gloveObserver.Client.CanUseBladeObserverGloveGroup&&gloveObserver.Client.BladeObserverEvents.Count==0,"group_scope_retirement_blocks_delayed_stages");
-Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public35 and glove-group observer controls; synthetic wire, no Host or Store claim");
+// Complete V3 adds representative single, two-impact, glove41 and nonzero-chant46 branches.
+await using var completeObserver=await Harness.Create();
+var completeAuth=(AuthRequest)completeObserver.Call("PrepareTumoDemoAuthentication",Op.AuthLogin,new AuthRequest())!;
+var completeResume=(ResumeRequest)completeObserver.Call("PrepareTumoDemoAuthentication",Op.AuthResume,new ResumeRequest())!;
+Check(completeAuth.BladeRootObserverComplete&&completeResume.BladeRootObserverComplete,"complete_auth_resume_request_explicit_v3_capability");
+Reject(()=>completeObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverCompleteAccepted=true}),"blade_observer_complete_unrequested_capability","complete_acceptance_requires_base_observer");
+completeObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootObserverGloveGroupAccepted=true});
+completeObserver.PublishState(completeObserver.StateValue with{StateSequence=1,MovementSession=new string('a',32)});completeObserver.EnableObserver();completeObserver.CreateObserverCaster();
+Check(completeObserver.Client.CanUseBladeObserverGloveGroup&&!completeObserver.Client.CanUseBladeObserverComplete,"v1_v2_server_does_not_implicitly_authorize_v3");
+Reject(()=>completeObserver.ObserverControl(completeObserver.ObserverStart(1,11046)),"blade_observer_complete_capability","valid_complete_start_requires_accepted_v3");
+completeObserver.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootObserverAccepted=true,BladeRootObserverGloveGroupAccepted=true,BladeRootObserverCompleteAccepted=true});
+Check(completeObserver.Client.CanUseBladeObserverComplete,"complete_capability_confirmed_in_current_scope");
+Reject(()=>completeObserver.ObserverControl(completeObserver.ObserverStart(2,1038) with{PolicyId=MobileBladeObserverContract.GloveGroupPolicyId,PolicyVersion=2}),"blade_observer_start_shape","v3_blade_cannot_borrow_glove_v2_policy");
+var completeOwn=await completeObserver.Cast(1038);var completeOwnState=completeObserver.Client.BladeRootEnduranceState;var completeOwnCooldown=completeObserver.Client.BladeCooldownFor(1038);int completeOwnEvents=completeObserver.Client.BladeRootEnduranceEvents.Count;
+uint completeSerial=10;
+foreach(int completeDisplay in new[]{1038,11041,11038,11075,11046})
+{
+    var completeDefinition=completeObserver.Definition(completeDisplay);uint completeWeapon=checked((uint)completeDefinition.Requirement!.WeaponType);
+    completeObserver.ObserverEquip(completeWeapon==1005?1001u:1005u);
+    var completeWrongWeapon=completeObserver.ObserverStart(completeSerial++,completeDisplay);int completeBefore=completeObserver.Client.BladeObserverEvents.Count;
+    completeObserver.ObserverControl(completeWrongWeapon);completeObserver.ObserverStage(completeWrongWeapon,193);
+    Check(completeObserver.Client.BladeObserverEvents.Count==completeBefore,$"complete_{completeDisplay}_requires_exact_visible_weapon_type");
+    completeObserver.ObserverEquip(completeWeapon);
+    var completeStart=completeObserver.ObserverStart(completeSerial++,completeDisplay);completeObserver.ObserverControl(completeStart);completeObserver.ObserverStage(completeStart,193);
+    Check(completeObserver.Client.BladeObserverEvents[^1].AnimationTime==completeDefinition.ChantMilliseconds,$"complete_{completeDisplay}_193_uses_actual_held_chant");
+    completeObserver.ObserverStage(completeStart,194);completeObserver.ObserverStage(completeStart,195);
+    int completeExpected=MobileBladeRootCombatContract.ExpectedImpactCount(completeDefinition);
+    var completeFirst=completeObserver.ObserverImpact(completeStart,2,15,1440,1425);
+    if(completeExpected==2)
+        Reject(()=>completeObserver.ObserverControl(completeObserver.ObserverImpact(completeStart,2,15,1440,1425,2)),"blade_observer_impact_witness",$"complete_{completeDisplay}_ordinal2_cannot_skip_first");
+    completeObserver.ObserverControl(completeFirst);completeObserver.ObserverHurt(completeFirst);
+    Check(completeObserver.Client.BladeObserverEvents[^1].ImpactOrdinal==1,$"complete_{completeDisplay}_event_carries_verified_first_ordinal");
+    Reject(()=>completeObserver.ObserverHurt(completeFirst),"blade_observer_hurt_without_witness",$"complete_{completeDisplay}_duplicate_raw176_without_new_witness_rejected");
+    if(completeExpected==2)
+    {
+        Reject(()=>completeObserver.ObserverStop(completeStart),"blade_observer_stop_order",$"complete_{completeDisplay}_normal197_waits_for_second_impact");
+        Reject(()=>completeObserver.ObserverControl(completeFirst),"blade_observer_impact_witness",$"complete_{completeDisplay}_duplicate_witness1_cannot_rearm");
+        var completeSecond=completeObserver.ObserverImpact(completeStart,2,15,1440,1425,2);
+        completeObserver.ObserverControl(completeSecond);completeObserver.ObserverHurt(completeSecond);
+        Check(completeObserver.Client.BladeObserverEvents[^1] is{ImpactOrdinal:2,Damage:15,FinalHp:1425},$"complete_{completeDisplay}_same_value176_uses_second_exact_witness");
+    }
+    completeObserver.ObserverStop(completeStart);
+    Check(completeObserver.Client.BladeObserverEvents[^1].Kind==MobileTumoDemoEventKind.Stop&&ReferenceEquals(completeOwnState,completeObserver.Client.BladeRootEnduranceState)&&completeObserver.Client.BladeRootEnduranceState!.Gas!.Current==10&&completeObserver.Client.Presentation.CurrentMp==100&&completeObserver.Client.BladeCooldownFor(1038)==completeOwnCooldown&&completeObserver.Client.BladeRootEnduranceEvents.Count==completeOwnEvents&&completeObserver.Client.BladeRootEndurancePending,$"complete_{completeDisplay}_normal_plan_keeps_private_owner_state_cd_and_pending");
+}
+completeObserver.Accept(completeOwn);completeObserver.Stop(completeOwn,true);completeObserver.Ready();
+completeObserver.ObserverEquip(1001);
+var completeSkip=completeObserver.ObserverStart(30,11038);completeObserver.ObserverControl(completeSkip);completeObserver.ObserverStage(completeSkip,193);completeObserver.ObserverStage(completeSkip,194);completeObserver.ObserverStage(completeSkip,195);
+completeObserver.Health(0);completeObserver.Die();
+var completeFatal=completeObserver.ObserverImpact(completeSkip,2,1440,1440,0,1,true);
+completeObserver.ObserverControl(completeFatal);
+Reject(()=>completeObserver.ObserverStop(completeSkip),"blade_observer_stop_order","fatal_skip_control_alone_cannot_complete_without176");
+completeObserver.ObserverHurt(completeFatal);
+Reject(()=>completeObserver.ObserverControl(completeObserver.ObserverImpact(completeSkip,2,0,0,0,2)),"blade_observer_impact_witness","consumed_fatal_skip_forbids_second_impact");
+completeObserver.ObserverStop(completeSkip);var completeFatalEvent=completeObserver.Client.BladeObserverEvents[^2];
+Check(completeFatalEvent.ImpactOrdinal==1&&completeObserver.Client.CurrentBladeObserverEvent(completeFatalEvent),"fatal_first176_consumes_skip_and_same_creation_tail_remains_current");
+completeObserver.Recreate();Check(!completeObserver.Client.CurrentBladeObserverEvent(completeFatalEvent),"complete_new_target_creation_clears_fatal_old_root");
+completeObserver.ObserverEquip(1010);var completeEarly=completeObserver.ObserverStart(31,11046) with{TargetCreationGeneration=2};completeObserver.ObserverControl(completeEarly);completeObserver.ObserverStage(completeEarly,193);completeObserver.ObserverStop(completeEarly,true);
+Check(completeObserver.Client.BladeObserverEvents.Count==2&&completeObserver.Client.BladeObserverEvents[^1].IsCanceled,"fuhu633_chant_can_cancel_before194_without_impact");
+completeObserver.ObserverEquip(1001);var completeLeave=completeObserver.ObserverStart(32,11041) with{TargetCreationGeneration=2};completeObserver.ObserverControl(completeLeave);completeObserver.ObserverStage(completeLeave,193);completeObserver.ObserverStage(completeLeave,194);completeObserver.ObserverStage(completeLeave,195);
+var completeLeaveHit=completeObserver.ObserverImpact(completeLeave,1,0,1440,1440);completeObserver.ObserverControl(completeLeaveHit);completeObserver.ObserverHurt(completeLeaveHit);
+completeObserver.Call("RetireTumoDemo");completeObserver.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);completeObserver.ObserverControl(completeObserver.ObserverImpact(completeLeave,2,15,1440,1425,2));
+Check(!completeObserver.Client.CanUseBladeObserverComplete&&completeObserver.Client.BladeObserverEvents.Count==0,"complete_leave_after_first_zero_cannot_consume_late_second_witness");
+Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
 });
@@ -706,12 +768,12 @@ sealed class Harness : IAsyncDisposable
         var definition=start.Definition!;uint duration=opcode switch{193=>definition.ChantMilliseconds,194=>definition.ChannelMilliseconds,_=>definition.CastMilliseconds};var position=Target.Snapshot().Body.Locatable.Position;
         World(MobileWorldCodec.EncodeSpellStage(opcode,new(ObserverGuid,position,new(1,0,0),start.CastInstance,checked((uint)definition.DisplaySkillId),1,Npc,position,start.CastSerial,0,duration,0,1)));
     }
-    public MobileBladeObserverImpact ObserverImpact(MobileBladeObserverStart start,int result,long damage,long before,long after)=>new(){
+    public MobileBladeObserverImpact ObserverImpact(MobileBladeObserverStart start,int result,long damage,long before,long after,int ordinal=1,bool fatalSkip=false)=>new(){
         PolicyId=start.PolicyId,PolicyVersion=start.PolicyVersion,PublicationId=start.PublicationId,ObserverCharacterId=start.ObserverCharacterId,
         ObserverGeneration=start.ObserverGeneration,ObserverMovementSession=start.ObserverMovementSession,MapId=start.MapId,CasterUid=start.CasterUid,
         CasterCreationGeneration=start.CasterCreationGeneration,TargetSessionEpoch=start.TargetSessionEpoch,
         Witness=new(){CastSerial=start.CastSerial,CastInstance=start.CastInstance,DefinitionId=start.Definition!.DefinitionId,TargetUid=start.TargetUid,
-            TargetCreationGeneration=start.TargetCreationGeneration,Ordinal=1,AttackResult=result,Damage=damage,HpBefore=before,HpAfter=after,MaximumHp=1440,
+            TargetCreationGeneration=start.TargetCreationGeneration,Ordinal=ordinal,FollowupSkipReason=fatalSkip?"first-impact-lethal":null,AttackResult=result,Damage=damage,HpBefore=before,HpAfter=after,MaximumHp=1440,
             TargetHealth=MobileBladeRootEnduranceContract.TargetHealth}};
     public void ObserverHurt(MobileBladeObserverImpact impact){var w=impact.Witness!;World(MobileWorldCodec.EncodeUnitHurt(new(Npc,ObserverGuid,w.AttackResult,w.Damage,w.HpAfter,checked((uint)_state.Definitions.Single(d=>d.DefinitionId==w.DefinitionId).DisplaySkillId))));}
     public void ObserverStop(MobileBladeObserverStart start,bool canceled=false)
