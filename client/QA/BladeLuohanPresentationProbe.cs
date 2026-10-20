@@ -26,7 +26,7 @@ public partial class BladeLuohanPresentationProbe : Node3D
     private void Check(bool ok,string label){if(!ok)throw new InvalidDataException(label);_checks++;GD.Print("PASS BLADE_LUOHAN "+label);}
     private static IEnumerable<Node> Nodes(Node n){yield return n;foreach(Node c in n.GetChildren())foreach(var x in Nodes(c))yield return x;}
     private static bool Live(Node n)=>GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
-    private void GeometryDiagnosticProbe()
+    private void GeometryDiagnosticProbe(bool mapSources = false)
     {
         string Diagnostic(AdventureView.MobileGeometryStage stage, Exception error) =>
             AdventureView.MobileGeometryDiagnostic(stage, error, 2, 10025, System.Environment.CurrentManagedThreadId);
@@ -43,14 +43,62 @@ public partial class BladeLuohanPresentationProbe : Node3D
         string located = Diagnostic(AdventureView.MobileGeometryStage.GeometryEvent, thrown);
         Check(located.Contains("GeometryDiagnosticProbe") && located.Contains("entry_thread=") && located.Contains("current_thread=") && !located.Contains("/workspace/") && !located.Contains("C:/"), "geometry_stack_has_method_without_full_filesystem_path_and_thread_context");
         Check(Diagnostic(AdventureView.MobileGeometryStage.MapLoad, new InvalidOperationException("The requested operation requires an element of type 'Number', but the target element has type 'String'.")).Contains("reason=json_element_kind_mismatch"), "geometry_json_kind_mismatch_has_bounded_reason");
+        if (mapSources) GeometrySourcesContractChecks();
         GD.Print(located);
-        GD.Print($"GEOMETRY_DIAGNOSTIC_PASS checks={_checks} scope=format_and_stage_contract_only real_map_load=false");
+        GD.Print($"GEOMETRY_DIAGNOSTIC_PASS checks={_checks} scope={(mapSources ? "format_stage_and_real_map_sources_contract" : "format_and_stage_contract_only")} real_map_load=false");
         GetTree().Quit(0);
+    }
+    private void GeometrySourcesContractChecks()
+    {
+        string root = ProjectSettings.GlobalizePath("res://");
+        var definition = MobileMapDefinition.Default;
+        string relative = definition.ResourceDirectory[6..] + "/map.json";
+        using var actual = System.Text.Json.JsonDocument.Parse(AssetFile.Read(root, relative, default));
+        var map = actual.RootElement;
+        var sources = map.GetProperty("sources");
+        Check(sources.ValueKind == System.Text.Json.JsonValueKind.Object && sources.EnumerateObject().Count() == 2191 &&
+            sources.TryGetProperty(definition.SceneIdentity, out var originalScene) && originalScene.ValueKind == System.Text.Json.JsonValueKind.String,
+            "actual_official_map25_sources_object_has_2191_keys_and_exact_scene");
+        bool oldThrows = false;
+        try { _ = sources.EnumerateArray().Any(source => source.GetString() == definition.SceneIdentity); }
+        catch (InvalidOperationException) { oldThrows = true; }
+        Check(oldThrows, "actual_official_object_reproduces_original_array_api_failure");
+        MobileBootstrapAssets.VerifyGeometryIdentity(map, definition);
+        Check(true, "same_actual_map_passes_fixed_production_identity_contract");
+        string SceneMap(string value) => "{\"" + definition.SceneIdentity + "\":" + value + "}";
+        string Sample(string source, string schema = "1", string id = "10025") =>
+            "{\"schemaVersion\":" + schema + ",\"id\":" + id + ",\"sources\":" + source + "}";
+        bool Rejected(string json)
+        {
+            using var sample = System.Text.Json.JsonDocument.Parse(json);
+            try { MobileBootstrapAssets.VerifyGeometryIdentity(sample.RootElement, definition); return false; }
+            catch (InvalidDataException error) when (error.Message == "mobile_map_identity") { return true; }
+        }
+        string valid = SceneMap("\"" + new string('a', 64) + "\"");
+        Check(Rejected(Sample("[\"" + definition.SceneIdentity + "\"]")), "legacy_array_sources_shape_is_rejected_without_json_kind_exception");
+        Check(Rejected(Sample("null")), "unknown_null_sources_shape_is_rejected");
+        Check(Rejected(Sample("{}")), "missing_exact_scene_key_is_rejected");
+        Check(Rejected(Sample(SceneMap("123"))), "nonstring_scene_source_value_is_rejected");
+        Check(Rejected(Sample(SceneMap("\"bad\""))) && Rejected(Sample(SceneMap("\"" + new string('z', 64) + "\""))), "malformed_scene_digest_shape_is_rejected");
+        Check(Rejected(Sample(valid, id: "10008")) && Rejected(Sample(valid, id: "\"10025\"")), "wrong_or_wrong_typed_map_identity_is_rejected");
+        Check(Rejected(Sample(valid, schema: "2")) && Rejected(Sample(valid, schema: "\"1\"")), "wrong_or_wrong_typed_schema_is_rejected");
+        Check(Rejected(Sample(valid.Replace("Assets/", "assets/", StringComparison.Ordinal))), "scene_path_key_match_is_ordinal_exact");
+        using (var edited = System.Text.Json.JsonDocument.Parse(Sample(valid)))
+            MobileBootstrapAssets.VerifyGeometryIdentity(edited.RootElement, definition);
+        Check(true, "valid_edited_source_digest_is_not_a_historical_hash_lock");
+        string firstTexture = map.GetProperty("textures").EnumerateObject().First().Value.GetProperty("path").GetString()!;
+        bool reachedMissingTexture = false;
+        try { _ = MobileBootstrapAssets.VerifyGeometry(root, default, definition); }
+        catch (InvalidDataException error) when (error.Message.StartsWith("asset_read_failed:" + firstTexture[6..] + ":", StringComparison.Ordinal))
+        { reachedMissingTexture = !System.IO.File.Exists(System.IO.Path.Combine(root, firstTexture[6..])); }
+        Check(reachedMissingTexture, "original_verify_crosses_real_four_files_and_fails_closed_at_first_missing_png");
+        GD.Print($"MAP_SOURCES_CONTRACT_PASS actual_map=10025 sources=2191 textures=887 complete_map_load=false expected_missing_texture={firstTexture}");
     }
     public override async void _Ready()
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_MAP_SOURCES_PROBE")=="1"){GeometryDiagnosticProbe(mapSources:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GEOMETRY_DIAGNOSTIC_PROBE")=="1"){GeometryDiagnosticProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_STAFF_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(staff:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GLOVE_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(glove:true);return;}

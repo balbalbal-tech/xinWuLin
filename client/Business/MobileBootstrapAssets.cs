@@ -32,9 +32,7 @@ internal static class MobileBootstrapAssets
         byte[] mapBytes = AssetFile.Read(root, mapPath[6..], stop);
         using var mapDocument = JsonDocument.Parse(mapBytes);
         var map = mapDocument.RootElement;
-        if (map.GetProperty("schemaVersion").GetInt32() != 1 || map.GetProperty("id").GetUInt32() != definition.ResourceMapId ||
-            !map.GetProperty("sources").EnumerateArray().Any(source => source.GetString() == definition.SceneIdentity))
-            throw new InvalidDataException("mobile_map_identity");
+        VerifyGeometryIdentity(map, definition);
         long total = mapBytes.Length;
         foreach (string sidecar in new[] { "navigation.json.gz", "ground.json.gz", "rendering.json.gz" })
             total += AssetFile.Read(root, definition.ResourceDirectory[6..] + "/" + sidecar, stop).Length;
@@ -50,6 +48,23 @@ internal static class MobileBootstrapAssets
         if (textures == 0 || total > MapBudget) throw new InvalidDataException("mobile_map_resource_closure");
         _ = AssetFile.Read(root, TrainingAssets.Font[6..], stop);
         return mapPath;
+    }
+
+    // Converted maps store source paths as object keys and source digests as
+    // string values. Validate this shape, never pin a historical digest value.
+    internal static void VerifyGeometryIdentity(JsonElement map, MobileMapDefinition definition)
+    {
+        if (map.ValueKind != JsonValueKind.Object ||
+            !map.TryGetProperty("schemaVersion", out var schema) || schema.ValueKind != JsonValueKind.Number ||
+            !schema.TryGetInt32(out int version) || version != 1 ||
+            !map.TryGetProperty("id", out var id) || id.ValueKind != JsonValueKind.Number ||
+            !id.TryGetUInt32(out uint mapId) || mapId != definition.ResourceMapId ||
+            !map.TryGetProperty("sources", out var sources) || sources.ValueKind != JsonValueKind.Object ||
+            !sources.TryGetProperty(definition.SceneIdentity, out var scene) || scene.ValueKind != JsonValueKind.String)
+            throw new InvalidDataException("mobile_map_identity");
+        string digest = scene.GetString() ?? "";
+        if (digest.Length != 64 || digest.Any(c => !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))))
+            throw new InvalidDataException("mobile_map_identity");
     }
 
     internal static IReadOnlyList<ModelClosure> VerifyActor(string project, bool hero, CancellationToken stop, bool westNpc = false, bool eastGuide = false, bool learningNpc = false, bool combatHumanoid = false, bool femaleHero = false)
