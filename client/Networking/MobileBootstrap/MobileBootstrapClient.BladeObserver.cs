@@ -178,7 +178,7 @@ public sealed partial class MobileBootstrapClient
         {
             if (row is null || row.Item is null) throw new InvalidDataException("blade_observer_equipment_identity");
             var item = row.Item;
-            uint expected = item.TypeId switch { 1001 => MobileTumoWeaponCatalog.WireGuid(owner.Uid), 1005 => MobileLuohanWeaponCatalog.WireGuid(owner.Uid), 1010 => MobileFuhuWeaponCatalog.WireGuid(owner.Uid), _ => 0 };
+            uint expected = MobileRootWeaponInventoryCatalog.KnownWire(owner.Uid,item.TypeId,_rootWeaponSupplyAccepted);
             if (row.Slot != 10 || expected == 0 || item.Guid != expected || item.SerialNumber != expected || item.Owner != owner.Uid ||
                 item.Creator != owner.Uid || item.Count != 1 || item.Status != 0) throw new InvalidDataException("blade_observer_equipment_identity");
         }

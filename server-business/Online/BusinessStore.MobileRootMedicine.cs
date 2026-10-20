@@ -85,8 +85,7 @@ internal static class MobileRootMedicinePolicy
     {
         if(Find(state,id) is null)return;
         var owner=Shape(state,id);var inventory=state.AdventurePlayers[id].Inventory;
-        if(inventory.NextInstanceId!=8||inventory.Items.Count!=3+HeldStackCount(state,id)||inventory.Items.Keys.Any(k=>k is<1 or>7))
-            throw new InvalidDataException("root_medicine_inventory_membership");
+        MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(MobileTumoEquipmentPolicy.Find(state,id)??throw new InvalidDataException("root_medicine_weapon_owner"),inventory,true,Items(state,id).Select(i=>i.SourceInstanceId));
         foreach(var initial in owner.Grant.Items)
         {
             long instance=initial.SourceInstanceId;int left=Remaining(owner,instance);
@@ -103,7 +102,7 @@ internal static class MobileRootMedicinePolicy
     }
     internal static void Validate(OnlineState state)
     {
-        var allWire=MobileWeaponSupplyPolicy.AllIdentifiers(state).SelectMany(x=>new[]{x.Guid,x.Serial}).ToHashSet();
+        MobileRootWeaponExtensionPolicy.CompleteIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(state),MobileRootWeaponExtensionPolicy.AllMedicineGrantIdentities(state));
         foreach(var (id,metric) in state.MobileMetricRecords)
         {
             if(metric?.RootMedicine is null)continue;
@@ -112,7 +111,7 @@ internal static class MobileRootMedicinePolicy
             if(metric.CharacterGeneration!=owner.Generation||g.AcceptedMs<p.CreatedUtc.ToUnixTimeMilliseconds()||g.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()||
                metric.Medicine is not null||metric.HpMedicine is not null)
                 throw new InvalidDataException("root_medicine_grant_owner");
-            foreach(var item in g.Items)if(!allWire.Add(item.WireGuid))throw new InvalidDataException("root_medicine_wire_collision");
+
             var operations=new HashSet<string>(StringComparer.Ordinal){g.OperationId};
             long time=g.AcceptedMs,pr=g.PlayerRevision,ar=g.ActorRevision,mr=g.MetricRevision;
             CheckRevisions(pr,ar,mr,p.Revision,actor.Revision,metric.Revision);
@@ -193,14 +192,14 @@ internal static class MobileRootMedicinePolicy
         RequireAvailable(next,id,m,now);
         var p=next.AdventurePlayers[id];var inventory=p.Inventory;
         if(p.Revision!=expectedPlayerRevision)throw new InvalidOperationException(MobileRootMedicineContract.StaleError);
-        if(inventory.NextInstanceId!=4||inventory.Items.Count!=3)throw new InvalidOperationException("root_medicine_inventory_before_grant");
+        MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(MobileTumoEquipmentPolicy.Find(next,id)??throw new InvalidDataException("root_medicine_weapon_owner"),inventory,false,[]);
         var slots=Enumerable.Range(0,inventory.BagSlots.Count).Where(i=>inventory.BagSlots[i]==0).Take(4).ToArray();
         if(slots.Length!=4)throw new InvalidOperationException("root_medicine_four_free_slots_required");
         var r=NextRevisions(next,id,m);var rows=new MobileRootMedicineItem[4];
         for(int index=0;index<4;index++)
         {
             int instance=4+index;bool hp=MobileRootMedicineContract.IsHp(instance);uint wire=MobileRootMedicineContract.WireGuid(id,instance);
-            if(MobileWeaponSupplyPolicy.AllIdentifiers(next).Any(i=>i.Guid==wire||i.Serial==wire))throw new InvalidOperationException("root_medicine_wire_collision");
+            if(MobileRootWeaponExtensionPolicy.CompleteIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(next),MobileRootWeaponExtensionPolicy.AllMedicineGrantIdentities(next)).Any(i=>i.Guid==wire||i.Serial==wire))throw new InvalidOperationException("root_medicine_wire_collision");
             rows[index]=new(instance,1,wire,wire,1,(uint)slots[index],MobileRootMedicineContract.InitialQuantity(instance),hp?34501u:34511u);
         }
         var grant=new MobileRootMedicineGrantReceipt(MobileRootMedicineContract.PolicyId,1,operation,requestHash,id,generation,movementSession,mapId,now,r.Player,r.Actor,r.Metric,rows);
@@ -211,7 +210,7 @@ internal static class MobileRootMedicinePolicy
                 Name=hp?"续命丹":"无常散",Quantity=(int)row.Count,Weight=0,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=MobileMedicineSource.Sha256});
             inventory.BagSlots[(int)row.Slot]=row.SourceInstanceId;
         }
-        inventory.NextInstanceId=8;
+        inventory.NextInstanceId=MobileRootWeaponExtensionPolicy.NextInstanceId(MobileTumoEquipmentPolicy.Find(next,id)??throw new InvalidDataException("root_medicine_weapon_owner"),true);
         var owner=new StoredMobileRootMedicine{PolicyId=MobileRootMedicineContract.PolicyId,Version=1,CharacterId=id,Generation=generation,Revision=1,
             SourceSha256=MobileMedicineSource.Sha256,ProfileSha256=MobileRootMedicinePolicy.ProfileSha256,Grant=grant,Uses=[]};
         Publish(next,id,m,owner,r,m.Resources);return grant;

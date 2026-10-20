@@ -65,7 +65,7 @@ internal sealed record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? DefinitionId{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ConfigurationDigest{get;init;}
 }
-internal sealed record StoredMobileTumoCasts
+internal sealed partial record StoredMobileTumoCasts
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionPolicyId{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionSha256{get;init;}
@@ -225,6 +225,7 @@ internal static class MobileTumoDemoPolicy
             else if(c.Gas is not null||c.GasRevision is not null||c.GasPolicyId is not null||c.GasSupplies is not null)throw new InvalidDataException("blade_demo_forbids_gas");
             MobilePlayerRootExtensionPolicy.Validate(c);
             MobilePlayerRootBatch2Policy.Validate(c);
+            MobilePlayerRootWeaponPolicy.Validate(c);
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
@@ -241,7 +242,7 @@ internal static class MobileTumoDemoPolicy
                     var after=before with{Current=gasValue,Revision=gasRevision};
                     if(v.GasCost!=cost||v.GasBefore!=before||v.GasAfter!=after)
                         throw new InvalidDataException("luohan_gas_receipt");
-                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
+                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.WireGuid(definition.SourceSkillId,id):definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
                         definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
                         MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
                 }
@@ -268,10 +269,11 @@ internal static class MobileTumoDemoPolicy
                 }
                 else if(v.Cooldown is not null||v.CooldownReadyAtMs is not null)
                     throw new InvalidDataException("blade_demo_forbids_cooldown");
-                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458)
+                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458 or 116 or 722)
                 {
                     if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
-                    if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
+                    if(definition.SourceSkillId is 116 or 722)RootWeaponLiveCombatAdapter.ValidateSnapshot(definition.SourceSkillId,s,id,v.PhysicalAttack);
+                    else if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
                     else if(definition.SourceSkillId==2)OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
                     else ZhanmoRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
                     if(v.PhysicalAttack!.WeaponGuid!=v.WeaponGuid||v.PhysicalAttack.WeaponSerial!=v.WeaponSerial)
@@ -375,7 +377,7 @@ internal static class MobileTumoDemoPolicy
         }
         if(!ordinary&&(!weapon.Known||!weapon.Approved)||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)
             throw new InvalidOperationException("mobile_tumo_mana_or_weapon");
-        var physical=definition.SourceSkillId==6?OrdinaryStaffRootCombatArithmetic.Capture(next,id):
+        var physical=definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.Capture(definition.SourceSkillId,next,id):definition.SourceSkillId==6?OrdinaryStaffRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==2?OrdinaryGloveRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==2458?YangyanRootCombatArithmetic.Capture(next,id):
@@ -385,7 +387,7 @@ internal static class MobileTumoDemoPolicy
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=emptyOrdinary?0:weapon.WireGuid,WeaponSerial=emptyOrdinary?0:weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
-        next.MobileTumoCasts[id]=MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition);
+        next.MobileTumoCasts[id]=MobilePlayerRootWeaponPolicy.Activated(MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition),definition);
         next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;

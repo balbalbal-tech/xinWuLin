@@ -223,6 +223,10 @@ public sealed partial class BusinessServer
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic?null:definition switch
             {
+                {SourceSkillId:116,DisplaySkillId:11806,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareStick116Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
+                {SourceSkillId:722,DisplaySkillId:11026,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareSpear722Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:2458,DisplaySkillId:11926,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareYangyanMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:51,DisplaySkillId:11058,Level:1,ManaCost:65} when MobileBladeRootCombatEnabled=>

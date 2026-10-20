@@ -376,9 +376,10 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
                 else if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
-                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458)
+                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458 or 116 or 722)
                 {
-                    if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
+                    if(definition.SourceSkillId is 116 or 722)RootWeaponLiveCombatAdapter.ValidateSnapshot(definition.SourceSkillId,state,id,cast.PhysicalAttack);
+                    else if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                     else if(definition.SourceSkillId==2)OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                     else ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                     if(cast.PhysicalAttack!.WeaponGuid!=cast.WeaponGuid||cast.PhysicalAttack.WeaponSerial!=cast.WeaponSerial)
@@ -569,6 +570,12 @@ internal static class MobileBladeRootCombatPolicy
                 LuohanRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
+        if(definition.SourceSkillId is 116 or 722)
+        {
+            if(followup||cast.WuyingThree is not null)throw new InvalidDataException("root_weapon_skill_primary_only");
+            RootWeaponLiveCombatAdapter.ValidateSnapshot(definition.SourceSkillId,state,id,cast.PhysicalAttack);
+            return RootWeaponCombatArithmetic.Resolve(definition.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
         if(definition.SourceSkillId==2458)
         {
             YangyanRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);

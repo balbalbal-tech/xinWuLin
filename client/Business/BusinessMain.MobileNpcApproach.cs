@@ -80,7 +80,7 @@ public partial class BusinessMain
     private void RequestApproachedNpc(MobileNpcSelection selected)
     {
         if (selected.Entry.Guid == ObjGuid.Create(24849, 10))
-        { if(selected.Owner.CanUseFemaleEquipment)OpenMobileFemaleEquipment(selected);else OpenMobileStarter261(selected); return; }
+        { if(selected.Owner.CanUseRootWeaponSupply)OpenMobileRootWeapons(selected);else if(selected.Owner.CanUseFemaleEquipment)OpenMobileFemaleEquipment(selected);else OpenMobileStarter261(selected); return; }
         bool sent = selected.Owner.TryRequestNpcMain(out _);
         ShowMobileNpcRequestFeedback(selected.Owner);
         GD.Print(sent ? "MOBILE_NPC_SELECTED request=241 uid=24860" : "MOBILE_NPC_SELECTED request_rejected_locally uid=24860");

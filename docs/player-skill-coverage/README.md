@@ -1,6 +1,6 @@
 # Source-listed player skills and ordinary menu25 integration
 
-Current second-batch behavior is documented in [player-skill-batch2](../player-skill-batch2/README.md). The regenerated JSON/CSV below reflect catalog20. The first-batch sections retained here are historical, not the current three-hit/visual completion claim.
+The regenerated JSON/CSV now reflect the independent catalog21 candidate: 18 direct attacks, one separately typed self-support skill and one passive once-grant. The other 354 source-listed roots remain unadmitted. See [stick/spear integration](../player-root-stick-spear/INTEGRATION_STATUS.md) for GS116/722 and [batch2](../player-skill-batch2/README.md) for prior three-hit/visual behavior. The first-batch sections below are retained history, not current feature or publication claims.
 
 ## Boundary and reproducibility
 

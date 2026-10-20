@@ -440,7 +440,7 @@ public partial class BusinessMain
         ProcessMobileIronSpear();
         ProcessMobileTaskJournal();
         if (!MobileHeroActionsBlocked)
-        { ProcessMobileEquipment(); ProcessMobileLifeSkillJournal(); ProcessMobileFemaleEquipment(); }
+        { ProcessMobileEquipment(); ProcessMobileLifeSkillJournal(); ProcessMobileFemaleEquipment(); ProcessMobileRootWeapons(); }
         if (!ReferenceEquals(owner, _mobile)) return;
         if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
         { if (!TryMobileReconnect(owner)) MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }

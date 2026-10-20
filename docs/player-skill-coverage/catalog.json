@@ -17,10 +17,10 @@
     "gsExactMappedPlayerRoots": 362,
     "unmappedPlayerRoots": 12,
     "excludedNonStudy": 99,
-    "ordinaryDirectAttackDefinitions": 16,
+    "ordinaryDirectAttackDefinitions": 18,
     "ordinarySelfSupportDefinitions": 1,
     "existingPassiveOnceGrants": 1,
-    "sourceRootsWithoutCurrentOrdinaryGrant": 356,
+    "sourceRootsWithoutCurrentOrdinaryGrant": 354,
     "lanes": {
       "support": 165,
       "weapons": 155,
@@ -1843,8 +1843,8 @@
         }
       ],
       "lane": "weapons",
-      "effectiveBehavior": "unreviewed",
-      "semanticReview": "flag-derived-allocation-requires-semantic-review",
+      "effectiveBehavior": "direct-attack",
+      "semanticReview": "source-reviewed",
       "passive": false,
       "unityAttackFlag": true,
       "unityWeaponMask": 128,
@@ -1905,14 +1905,14 @@
       ],
       "coverage": {
         "ui": "source-study-slot-present",
-        "learning": "source-listed-no-current-ordinary-learning-grant",
-        "equipment": "not-verified-for-current-menu25",
-        "request": "not-admitted-current-ordinary-chain",
-        "server": "not-implemented-current-ordinary-chain",
-        "action": "source-name-only-not-runtime-asset-proof",
-        "effects": "not-verified",
-        "hit": "not-implemented",
-        "cancel": "not-implemented"
+        "learning": "NEW-menu23-25-trial-L1-not-source-teacher-conditions",
+        "equipment": "explicit-NPC24849-once-grant-real-source-item-1006-instance9",
+        "request": "original187-accepted-current-closed-root",
+        "server": "source-Type0-L1-primary-real-equipped-source-snapshot-MP3-with-NEW-finite-five10-baseline",
+        "action": "original-m1-full-keytail-and-source-194-channel-audio",
+        "effects": "original-Ready-Go-missile-and-hit-particles-not-restored-no-substitute",
+        "hit": "NEW-one-primary-noNext746-no-three-Missile400;positive176-original-yjpfqB",
+        "cancel": "owned-root-197-cleanup-no-refund-cold-pending-terminated"
       },
       "sourceGsScript": "\\script\\skill\\杨门枪骑\\杨家破风枪.lua"
     },
@@ -21179,8 +21179,8 @@
         }
       ],
       "lane": "weapons",
-      "effectiveBehavior": "unreviewed",
-      "semanticReview": "flag-derived-allocation-requires-semantic-review",
+      "effectiveBehavior": "direct-attack",
+      "semanticReview": "source-reviewed",
       "passive": false,
       "unityAttackFlag": true,
       "unityWeaponMask": 64,
@@ -21241,14 +21241,14 @@
       ],
       "coverage": {
         "ui": "source-study-slot-present",
-        "learning": "source-listed-no-current-ordinary-learning-grant",
-        "equipment": "not-verified-for-current-menu25",
-        "request": "not-admitted-current-ordinary-chain",
-        "server": "not-implemented-current-ordinary-chain",
-        "action": "source-name-only-not-runtime-asset-proof",
-        "effects": "not-verified",
-        "hit": "not-implemented",
-        "cancel": "not-implemented"
+        "learning": "NEW-menu23-25-trial-L1-not-source-teacher-conditions",
+        "equipment": "explicit-NPC24849-once-grant-real-source-item-1009-instance8",
+        "request": "original187-accepted-current-closed-root",
+        "server": "source-Type0-L1-primary-real-equipped-source-snapshot-MP3-with-NEW-finite-five10-baseline",
+        "action": "original-m1-full-keytail-and-source-194-channel-audio",
+        "effects": "original-Ready-Go-missile-and-hit-particles-not-restored-no-substitute",
+        "hit": "NEW-one-primary-noNext242-noSub243-noMissile69",
+        "cancel": "owned-root-197-cleanup-no-refund-cold-pending-terminated"
       },
       "sourceGsScript": "\\script\\skill\\丐帮污衣\\驱蛇棍法.lua"
     },

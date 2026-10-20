@@ -12,9 +12,12 @@ Check(PlayerSkillCatalog.Matches(42,11076)&&PlayerSkillCatalog.Matches(51,11058)
 Check(!PlayerSkillCatalog.Matches(42,11069)&&!PlayerSkillCatalog.Matches(51,11046),"no-lookalike-alias");
 Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,0),"missing-version-explicit-reject");
 Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,18),"old-version-explicit-reject");
-Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,19),"exact-version-admit");
+Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,19),"catalog19-client-update-required");
+Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,20),"catalog20-client-update-required");
+Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,MobileBladeRootCombatContract.ActionCatalogVersion),"exact-current-version-admit");
 Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(false,0),"non-root-unchanged");
 Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(false,19),"non-root-unrequested-extension");
+Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(false,MobileBladeRootCombatContract.ActionCatalogVersion),"non-root-current-extension-not-requested");
 Check(System.Text.Json.JsonSerializer.Deserialize<AuthRequest>("{}")!.PlayerRootCatalogVersion==0,"old-json-not-silently-upgraded");
 foreach(var s in MobilePlayerRootExtensionContract.All)
 {

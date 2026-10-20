@@ -33,7 +33,7 @@ internal sealed record StoredTumoWeaponInstance
     [JsonRequired] public string RebuildSha256{get;init;}="";
     [JsonRequired] public StoredTumoWeaponGrant Grant{get;init;}=null!;
 }
-internal sealed record StoredTumoWeaponOwner
+internal sealed partial record StoredTumoWeaponOwner
 {
     [JsonRequired] public int Version{get;init;}
     [JsonRequired] public string Policy{get;init;}="";
@@ -56,12 +56,18 @@ internal static class MobileTumoEquipmentPolicy
         1=>new(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,3,53,30,MobileTumoWeaponCatalog.Name,MobileTumoWeaponCatalog.InitialGrant,Template),
         2=>new(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,0,3,35,MobileLuohanWeaponCatalog.Name,MobileLuohanWeaponCatalog.InitialGrant,GloveTemplate),
         3=>new(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,8,86,30,MobileFuhuWeaponCatalog.Name,MobileFuhuWeaponCatalog.InitialGrant,StaffTemplate),
+        8 or 9=>RootExtraDefinition(id,index),
         _=>throw new InvalidDataException("mobile_tumo_weapon_unproven_instance")
     };
+    private static ItemDefinition RootExtraDefinition(uint id,int index)
+    {
+        var d=MobileRootWeaponExtensionPolicy.Definition(index);
+        return new(d.Type,d.WireGuid(id),d.SourceInstanceId,d.Detail,d.Particular,d.Weight,d.Name,MobileRootWeaponExtensionPolicy.InitialGrant,d.Template);
+    }
     internal static StoredTumoWeaponOwner? Find(OnlineState state,uint id)=>state.MobileTumoWeapons?.GetValueOrDefault(id);
     private static bool Dual(OnlineState state)=>MobileBladeRootCombatPolicy.WorldEnabled(state);
     internal static IEnumerable<StoredTumoWeaponInstance> Instances(StoredTumoWeaponOwner owner)
-    {yield return owner.Item;if(owner.Glove is{} glove)yield return glove;if(owner.Staff is{} staff)yield return staff;}
+    {yield return owner.Item;if(owner.Glove is{} glove)yield return glove;if(owner.Staff is{} staff)yield return staff;foreach(var item in MobileRootWeaponExtensionPolicy.Instances(owner))yield return item;}
     internal static StoredTumoWeaponInstance Instance(OnlineState state,uint id,uint type)=>
         Instances(Find(state,id)??throw new InvalidDataException("mobile_tumo_weapon_owner")).SingleOrDefault(x=>x.Type==type)
         ??throw new InvalidDataException("mobile_tumo_weapon_type");
@@ -81,7 +87,7 @@ internal static class MobileTumoEquipmentPolicy
         if(!MobileTumoDemoPolicy.WorldEnabled(state)||state.MobileTumoWeapons.Count!=state.Characters.Count||
             state.NextCharacterId is 0 or >MobileTumoWeaponCatalog.CharacterLimitExclusive)
             throw new InvalidDataException("mobile_tumo_weapon_world_owner");
-        MobileWeaponSupplyCatalog.RequireUniqueIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(state));
+        MobileRootWeaponExtensionPolicy.CompleteIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(state),MobileRootWeaponExtensionPolicy.AllMedicineGrantIdentities(state));
         foreach(var id in state.Characters.Keys)ValidatePlayer(state,id);
     }
     internal static void ValidatePlayer(OnlineState state,uint id)
@@ -94,12 +100,16 @@ internal static class MobileTumoEquipmentPolicy
            owner.Character!=id||owner.Generation!=player.CharacterGeneration||
            id is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive||owner.Revision is <1 or >1_000_000_000||owner.Item is null||
            dual!=(owner.Glove is not null)||dual!=(owner.Staff is not null))throw new InvalidDataException("mobile_tumo_weapon_owner_or_version");
-        var inventory=player.Inventory;int count=dual?3:1;
+        var inventory=player.Inventory;
         bool rootMedicine=dual&&MobileRootMedicinePolicy.HasMedicine(state,id);
-        int medicineCount=rootMedicine?MobileRootMedicinePolicy.HeldStackCount(state,id):0;
-        if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=(rootMedicine?8:count+1)||inventory.Items is null||inventory.Items.Count!=count+medicineCount||
-           inventory.StorageSlots is not null||inventory.Equipment is null||inventory.Equipment.Count>1||inventory.Equipment.Keys.Any(x=>x!=2)||
-           inventory.Equipment.Values.Any(x=>x<1||x>count))throw new InvalidDataException("mobile_tumo_weapon_inventory_membership");
+        if(dual)
+        {
+            MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(owner,inventory,rootMedicine,MobileRootMedicinePolicy.Items(state,id).Select(i=>i.SourceInstanceId));
+            MobileRootWeaponExtensionPolicy.ValidateExtension(owner,inventory,player.CharacterGeneration,player.CreatedUtc.ToUnixTimeMilliseconds(),player.Revision,actor.Revision);
+        }
+        else if(owner.RootWeaponExtension is not null||inventory is null||inventory.Version!=1||inventory.NextInstanceId!=2||inventory.Items is null||inventory.Items.Count!=1||
+            inventory.StorageSlots is not null||inventory.Equipment is null||inventory.Equipment.Count>1||inventory.Equipment.Keys.Any(x=>x!=2)||inventory.Equipment.Values.Any(x=>x!=1))
+            throw new InvalidDataException("mobile_tumo_weapon_inventory_membership");
         ValidateItem(owner.Item,1);
         if(owner.Glove is{} glove)ValidateItem(glove,2);
         if(owner.Staff is{} staff)ValidateItem(staff,3);

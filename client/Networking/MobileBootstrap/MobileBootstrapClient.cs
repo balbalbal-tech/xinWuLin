@@ -209,7 +209,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
 
     public bool RequestEquipment(MobileEquipmentState expected,MobileEquipmentItem item)
     {
-        if(TumoDemoAdmitted&&(!TumoIdle||TumoPending)||_ironSpearPending is not null||!CanMutateLivingHero||!EquipmentInventoryEnabled||_femaleEquipmentPending is not null||FemaleEquipmentAccepted&&!FemaleEquipmentIdle||!WorldOwnerCurrent||Phase!=MobileBootstrapPhase.InMap||!ReferenceEquals(expected,EquipmentState)||!expected.Active||expected.Busy||!Connection.Connected||!_objects.TryGetValue(HeroGuid,out var currentHero)||currentHero.Body is not HeroCreateBody)return false;
+        if(_rootWeaponOperation is not null||TumoDemoAdmitted&&(!TumoIdle||TumoPending)||_ironSpearPending is not null||!CanMutateLivingHero||!EquipmentInventoryEnabled||_femaleEquipmentPending is not null||FemaleEquipmentAccepted&&!FemaleEquipmentIdle||!WorldOwnerCurrent||Phase!=MobileBootstrapPhase.InMap||!ReferenceEquals(expected,EquipmentState)||!expected.Active||expected.Busy||!Connection.Connected||!_objects.TryGetValue(HeroGuid,out var currentHero)||currentHero.Body is not HeroCreateBody)return false;
         var packet=expected.Begin(item);_equipmentRequestedAt=_milliseconds();
         _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_movementScope.Token);return true;
     }
@@ -241,6 +241,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
         var femaleLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureFemaleEquipmentLeavingPrefix() : null;
         var tumoLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureTumoLeavingPrefix() : null;
+        var rootWeaponLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureRootWeaponLeavingPrefix() : null;
         var rootMedicineLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureRootMedicineLeavingPrefix() : null;
         value = PrepareTumoDemoAuthentication(opcode,value);
         value = PrepareFemaleProfileAuthentication(opcode,value);
@@ -254,6 +255,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareRemoteCombatPreviewAuthentication(opcode,value);
         value = PrepareMedicineAuthentication(opcode,value);
         value = PrepareRootMedicineAuthentication(opcode,value);
+        value = PrepareRootWeaponAuthentication(opcode,value);
         value = PrepareIronSpearAuthentication(opcode,value);
         value = PrepareWanderAuthentication(opcode,value);
         value = PrepareChaseAuthentication(opcode,value);
@@ -273,11 +275,14 @@ public sealed partial class MobileBootstrapClient : IDisposable
             _femaleEquipmentRetiredPrefix = femaleLeavingPrefix;
             _tumoRetiredPrefix = tumoLeavingPrefix;
             _rootMedicineRetired = rootMedicineLeavingPrefix;
+            _rootWeaponRetired = rootWeaponLeavingPrefix;
             if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
         if(opcode==MobileTumoDemoOp.StateRequest || opcode==MobileBladeGasSupplyContract.Request)
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_tumoCancellation.Token);
+        else if(MobileRootWeaponSupplyContract.IsRequestOpcode(opcode))
+            _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_rootWeaponCancellation.Token);
         else if(opcode==MobileRootMedicineContract.Request)
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_rootMedicineCancellation.Token);
         else if(IsFemaleEquipmentRequest(opcode))
@@ -333,6 +338,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
             {
                 if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
+                if(TryDrainRootWeaponPacket(packet))continue;
+                if(packet.Opcode==MobileRootWeaponSupplyContract.Reply){ReceiveRootWeaponControl(packet);continue;}
                 if(TryDrainRootMedicinePacket(packet))continue;
                 if(TryDrainRetiredTumoPacket(packet))continue;
                 if(packet.Opcode==MobileTumoDemoOp.State){ReceiveTumoDemoState(packet);continue;}
@@ -445,6 +452,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     _multiCornerPathAccepted=auth.MultiCornerPathAccepted;
                     AcceptTumoDemoAuthentication(auth);
                     AcceptRootMedicineAuthentication(auth);
+                    AcceptRootWeaponAuthentication(auth);
                     AcceptFemaleProfileAuthentication(auth);
                     AcceptFemaleEquipmentAuthentication(auth);
                     if(auth.CombatLuohanStopAccepted!=EnableCombatLuohanStop)throw new InvalidDataException("mobile_combat_luohan_stop_capability_not_accepted");
@@ -570,6 +578,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if(EnableCombatPractice&&packet.Opcode is 188 or 193 or 194 or 195 or 176){if(Phase==MobileBootstrapPhase.Leaving)return;ReceiveCombatPracticeWorld(packet);return;}
         if(TryReceiveMedicineShortcutWorld(packet))return;
         if(TryReceiveWanderWorld(packet))return;
+        if(TryReceiveRootWeaponWorld(packet))return;
         if(TryReceiveRootMedicineWorld(packet))return;
         if(TryReceiveMedicineWorld(packet))return;
         if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
@@ -676,8 +685,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     if (obj.Body is HeroCreateBody heroBody)
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractRootMedicineInventory(obj.Guid,heroBody) ?? ExtractMedicineInventory(obj.Guid,heroBody) : null;
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted);
-                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted);
+                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted);
                         if(BladeRootMode && _rootMedicineAccepted)SyncRootMedicineSlots();
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);
@@ -780,7 +789,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 relocateScope.ApplyRelocate(relocateGuid, relocatePosition, relocateDirection);
                 return;
             case 171 or 172 when EnableOrdinaryCreature:
-                if(ReceiveHeroLife(packet)){if(packet.Opcode==171){InvalidateMedicineSession();RetireRootMedicineOperation();RetireMedicineShortcut();RetireIronSpear();}return;}
+                if(ReceiveHeroLife(packet)){if(packet.Opcode==171){InvalidateMedicineSession();RetireRootMedicineOperation();RetireRootWeapons();RetireMedicineShortcut();RetireIronSpear();}return;}
                 if(ReceiveRemotePlayerLife(packet))return;
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } lifeScope || !lifeScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
@@ -981,7 +990,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (_objects.Remove(removed))
                 {
                     RemoveCount++; _npcs.Remove(removed); _renamedObjects.Remove(removed);
-                    if (removed == HeroGuid) { RetireRootMedicine(); EquipmentState?.Retire();EquipmentState=null; HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
+                    if (removed == HeroGuid) { RetireRootMedicine(); RetireRootWeapons(); EquipmentState?.Retire();EquipmentState=null; HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
                     if (RequireGodotPresentation)
                         Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs(), HeroAttributes, _renamedObjects);
                 }
@@ -992,7 +1001,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     throw new InvalidDataException("mobile_leave_scope");
                 RetireTumoDemo();
         RetireRemoteCombatPreview();
-        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireRootMedicine(); RetireMedicineShortcut(); RetireIronSpear(); RetireFemaleEquipment();
+        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireRootMedicine(); RetireRootWeapons(); RetireMedicineShortcut(); RetireIronSpear(); RetireFemaleEquipment();
                 RetireNpcDialogue();
                 // Original43 leaves the world and stops Hero movement;44 clears entities.
                 TransitionMotion = RepeatedPath is { } moving
@@ -1116,7 +1125,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     {
         RetireTumoDemo();
         RetireRemoteCombatPreview();
-        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireRootMedicine(); RetireMedicineShortcut(); RetireIronSpear(); RetireFemaleEquipment();
+        RetireHeroLife(); RetireStarter261(); RetireCombatPractice(); RetireMedicine(); RetireRootMedicine(); RetireRootWeapons(); RetireMedicineShortcut(); RetireIronSpear(); RetireFemaleEquipment();
         RetireNpcDialogue();
         _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null; RemotePlayerScope?.Retire(); RemotePlayerScope=null;
@@ -1155,10 +1164,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
             MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
-        _ => AdmitRootMedicineControl(opcode,value)||AdmitBladeGasSupplyControl(opcode,value)||AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
+        _ => AdmitRootWeaponControl(opcode,value)||AdmitRootMedicineControl(opcode,value)||AdmitBladeGasSupplyControl(opcode,value)||AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
     };
     private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
-        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest||op==MobileBladeGasSupplyContract.Request||op==MobileRootMedicineContract.Request;
+        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest||op==MobileBladeGasSupplyContract.Request||op==MobileRootMedicineContract.Request||MobileRootWeaponSupplyContract.IsRequestOpcode(op);
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult or StarterStoryOp.Reply;
     public void Dispose() { Disconnect(); Connection.Dispose(); }
@@ -1294,9 +1303,10 @@ public sealed partial class MobileEquipmentState
             items.Any(i=>i.Storage==1&&next.Contains(i.Slot)))throw new InvalidDataException("root_medicine_equipment_slot");
         rootMedicineSlots=next.ToHashSet();
     }
-    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false)
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false,bool allowRootWeaponExtension=false)
     {
-        this.tumoDemo=tumoDemo;this.luohanRoot=luohanRoot;
+        this.tumoDemo=tumoDemo;this.luohanRoot=luohanRoot;this.rootWeaponExtension=allowRootWeaponExtension;
+        if(allowRootWeaponExtension&&!luohanRoot)throw new InvalidDataException("root_weapon_extension_requires_root_inventory");
         if(luohanRoot&&!tumoDemo)throw new InvalidDataException("luohan_equipment_requires_root_domain");
         if(tumoDemo&&(femaleEquipment||reserveMedicineSlot||reserveHpMedicineSlot||allowIronSpear||allowWeaponSupply))throw new InvalidDataException("tumo_equipment_mixed_domain");
         this.femaleEquipment=femaleEquipment;
@@ -1305,7 +1315,7 @@ public sealed partial class MobileEquipmentState
         Hero=hero;this.allowWeaponSupply=allowWeaponSupply;this.allowIronSpear=allowIronSpear;this.reserveMedicineSlot=reserveMedicineSlot||allowIronSpear;this.reserveHpMedicineSlot=reserveHpMedicineSlot||allowIronSpear;
         if(body.Hero.Inventory.BagCapacity!=64)throw new InvalidDataException("equipment_bag_capacity");
         var next=(inventoryBag??body.Hero.Inventory.Bag).Select(x=>Read(1,x)).Concat(body.Hero.Inventory.Equipment.Select(x=>Read(0,x))).ToList();
-        Validate(next);if(tumoDemo&&next.Count!=(luohanRoot?3:1))throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
+        Validate(next);if(tumoDemo&&(luohanRoot?!MobileRootWeaponInventoryCatalog.CompleteInitialSet(next.Select(i=>i.TypeId),rootWeaponExtension):next.Count!=1))throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
         CheckVisible(body.Player.VisibleEquipment);
     }
     private MobileEquipmentItem Read(int storage,ItemInSlot v)

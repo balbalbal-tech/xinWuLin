@@ -109,6 +109,7 @@ public sealed partial class BusinessServer
         {
             BeforeMobileMetricHeartbeatForTest?.Invoke(uint.Parse(runtime.Input.CharacterId));
             var beforeMetric=scope.Registry.CaptureMetric(runtime);
+            var rootWeaponIdleProof=CaptureRootWeaponIdleAdvance(peer,scope,runtime,beforeMetric);
             var previous=beforeMetric.State.Position;
             var remoteMotion=new List<RemoteMotionDelivery>();
             var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled||ObservesMobilePath(scope)
@@ -129,6 +130,7 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
+            AdvanceRootWeaponIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootWeaponIdleProof);
             if((peer.CombatRetaliationAccepted||peer.CombatHpMedicineAccepted||MobileBladeRootCombatEnabled&&TumoOwner(peer,out var passiveScope)&&ReferenceEquals(passiveScope,scope))&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
                 PublishMobileRetaliationHealth(peer,scope,result.Snapshot.Resources.Hp,result.Snapshot.Resources.MaxHp);
             if((peer.CombatFuhuAccepted||peer.CombatMedicineAccepted||peer.TumoDemoAccepted)&&(beforeMetric.Resources.Mp!=result.Snapshot.Resources.Mp||beforeMetric.Resources.MaxMp!=result.Snapshot.Resources.MaxMp))

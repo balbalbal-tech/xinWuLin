@@ -23,7 +23,7 @@ def build(root, source):
     careers={int(m[0]):(m[1],int(m[2]),int(m[3])) for m in re.findall(r'new\((\d+), "([^"]+)", (\d+), (\d+), "m_', (root/'client/Business/OriginalSkillUiCatalog.cs').read_text())}
     reviews={x['clientSkillId']:x['review'] for x in json.loads((root/'docs/player-skill-coverage/support-semantic-review.json').read_text())['skills']}
     roots=[];excluded=[]
-    current={2359,2360,24,27,25,28,31,35,36,38,39,41,46,42,51,2458}
+    current={2359,2360,24,27,25,28,31,35,36,38,39,41,46,42,51,2458,116,722}
     for skill in skills:
         native=skill['native'];cid=native['spellID'];studies=skill['study'];flags=native['spellFlags']
         if not studies:
@@ -76,6 +76,15 @@ def build(root, source):
                 action='original-123-curves-1128-keys-silent-source-animation',
                 effects='source-Ready-Go-Hit-and-sounds-empty-no-borrowed-effect',
                 hit='NEW-single-primary-no2481-AggregatedQi-no2465-proc')
+        if gid in (116,722):
+            row['coverage'].update(
+                learning='NEW-menu23-25-trial-L1-not-source-teacher-conditions',
+                equipment='explicit-NPC24849-once-grant-real-source-item-'+('1009-instance8' if gid==116 else '1006-instance9'),
+                server='source-Type0-L1-primary-real-equipped-source-snapshot-MP3-with-NEW-finite-five10-baseline',
+                action='original-m1-full-keytail-and-source-194-channel-audio',
+                effects='original-Ready-Go-missile-and-hit-particles-not-restored-no-substitute',
+                hit='NEW-one-primary-noNext242-noSub243-noMissile69' if gid==116 else 'NEW-one-primary-noNext746-no-three-Missile400;positive176-original-yjpfqB',
+                cancel='owned-root-197-cleanup-no-refund-cold-pending-terminated')
         if gid==30:
             row['coverage'].update(learning='existing-NEW-fresh-owner-source30-L1-once-grant',equipment='passive-owner-baseline-not-weapon-cast',request='passive-confirmation-no-187',server='source-HP5percent-MP10-accuracy20-once-known-baseline',action='passive-no-active-animation',effects='no-active-effect',hit='source-accuracy-contribution',cancel='not-applicable-passive-no-runtime-toggle')
         if gid==26:

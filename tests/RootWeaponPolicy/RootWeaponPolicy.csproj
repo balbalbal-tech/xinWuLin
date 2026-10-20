@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <HostSnapshot Condition="'$(HostSnapshot)'==''">../../server-business/Online/bin/Debug/net8.0</HostSnapshot>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(HostSnapshot)/*.dll"/><None Update="catalog20-definitions.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>

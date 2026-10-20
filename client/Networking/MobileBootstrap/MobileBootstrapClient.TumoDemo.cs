@@ -57,7 +57,7 @@ public sealed partial class MobileBootstrapClient
         (_tumoRoot is not null || _tumoAwaitFresh) && _milliseconds() >= _tumoRequestedAt &&
         _milliseconds() - _tumoRequestedAt >= 5000 ? "tumo_demo_waiting_for_completion" : "";
     // NEW feedback deadline only; it never clears a pending root or grants a cast.
-    private bool TumoPending => _selfSupportRoot is not null || _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh || _bladeGasSupply is not null || _rootMedicineOperation is not null;
+    private bool TumoPending => _rootWeaponOperation is not null || _selfSupportRoot is not null || _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh || _bladeGasSupply is not null || _rootMedicineOperation is not null;
     public bool BladeActionDemoPending => EnableBladeActionDemo && TumoPending;
     public string BladeActionDemoError => EnableBladeActionDemo ? TumoError : "";
     public IReadOnlyList<MobileTumoDemoEvent> TumoDemoEvents => _tumoEvents.AsReadOnly();
@@ -96,7 +96,7 @@ public sealed partial class MobileBootstrapClient
     private bool TumoWeaponEquipped(MobileBladeActionDefinition definition) =>
         _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
-        equipment.LuohanRootDomain == BladeRootMode && equipment.Items.Count == (BladeRootMode ? 3 : 1) &&
+        equipment.LuohanRootDomain == BladeRootMode && (BladeRootMode ? MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.Items.Select(i=>i.TypeId),_rootWeaponSupplyAccepted) : equipment.Items.Count==1) &&
         equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10) is { } item &&
         item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&
         (BladeRootMode ? MobileLuohanRootContract.MatchesEquipment(definition, weapon) : item.TypeId == 1001);
@@ -149,7 +149,7 @@ public sealed partial class MobileBootstrapClient
         if (!TumoIdle || !_combatHasSpeed) return "moving";
         if (!IsTumoTarget(target)) return "target_unavailable";
         if (EquipmentState is not { Active: true, Busy: false, TumoDomain: true, LuohanRootDomain: true } equipment ||
-            equipment.Hero != HeroGuid || equipment.Items.Count != 3 || equipment.HasEquippedWeapon is null)
+            equipment.Hero != HeroGuid || !MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.Items.Select(i=>i.TypeId),_rootWeaponSupplyAccepted) || equipment.HasEquippedWeapon is null)
             return "blade_root_basic_attack_waiting_for_state";
         var item = equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10);
         BladeCooldownProjection? projection;
@@ -382,12 +382,10 @@ public sealed partial class MobileBootstrapClient
             s.Available != (s.Status == "ready") || s.Available && (!s.Saved || s.PendingCastSerial != 0) ||
             s.Code is null || s.Code.Length > 256 || s.Weapon is not { } w || w.InventoryRevision < 0)
             throw new InvalidDataException("mobile_tumo_demo_state_domain");
-        bool glove = BladeRootMode && w.Type == MobileLuohanWeaponCatalog.Type;
-        bool staff = BladeRootMode && w.Type == MobileFuhuWeaponCatalog.Type;
-        if (w.Known && (w.WireGuid != (staff ? MobileFuhuWeaponCatalog.WireGuid(HeroGuid.Uid) : glove ? MobileLuohanWeaponCatalog.WireGuid(HeroGuid.Uid) : MobileTumoWeaponCatalog.WireGuid(HeroGuid.Uid)) ||
-            w.Serial != w.WireGuid || w.Type != (staff ? MobileFuhuWeaponCatalog.Type : glove ? MobileLuohanWeaponCatalog.Type : MobileTumoWeaponCatalog.Type) ||
-            w.SourceInstanceId != (staff ? MobileFuhuWeaponCatalog.SourceInstanceId : glove ? MobileLuohanWeaponCatalog.SourceInstanceId : 1) || w.SourceGeneration != 1 || w.BagSlot is < -1 or > 63) ||
-            w.Approved && !w.Known || !w.Known && w.BagSlot != -2)
+        uint expectedWire=MobileRootWeaponInventoryCatalog.KnownWire(HeroGuid.Uid,w.Type,BladeRootMode&&_rootWeaponSupplyAccepted);
+        long expectedInstance=MobileRootWeaponInventoryCatalog.KnownInstance(w.Type,BladeRootMode&&_rootWeaponSupplyAccepted);
+        if (w.Known && (expectedWire==0||w.WireGuid!=expectedWire||w.Serial!=w.WireGuid||w.SourceInstanceId!=expectedInstance||
+            !BladeRootMode&&w.Type!=1001||w.SourceGeneration!=1||w.BagSlot is < -1 or >63)||w.Approved&&!w.Known||!w.Known&&w.BagSlot!=-2)
             throw new InvalidDataException("mobile_tumo_demo_weapon_qualification");
     }
     private bool ReceiveTumoDemoFailure(ActionResult result)
