@@ -38,7 +38,10 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     public override void _Process(double delta)
     {
-        if (!Current()) return;
+        // Revocation is a teardown edge, not a pause. Otherwise a retired
+        // registry/owner leaves old meshes, names and health children in-tree
+        // forever when no later packet calls Reconcile (disconnect/map exit).
+        if (!Current()) { Retire(); return; }
         try
         {
             // One presentation-frame advance, separate from packet receipt and

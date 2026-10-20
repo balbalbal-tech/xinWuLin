@@ -107,7 +107,10 @@ public sealed partial class BusinessServer
             if(MetricPoint.Distance(arrival,new(reverse.X,reverse.Z))<=MobileWalkPortal.ActivationRadius)throw new InvalidOperationException("portal_arrival_overlap");
             var id=scope.Character;var player=_store.State.AdventurePlayers[id];var actor=_store.State.Gameplay.Actors[id];
             long epoch=checked(_wholeSelectionEpoch+1);uint speed=checked(_mobileNextSpeedEpoch+1);
-            var proposal=_store.PrepareMobilePortal(id,target,arrival);var record=proposal.Proposal.MobileMetricRecords[id];
+            var castLedger=_store.State.MobileTumoCasts?.GetValueOrDefault(id);
+            var heldRoot=castLedger?.Casts.LastOrDefault();
+            var castSession=_mobileTumoSessions.GetValueOrDefault(peer.Id);var heldCast=castSession?.Cast;
+            var proposal=_store.PrepareMobilePortal(id,target,arrival,Now);var record=proposal.Proposal.MobileMetricRecords[id];
             var membership=_npc.PrepareAdventureTransferMembership(new(id,actor.Generation),target.SourceGsMapId);
             var mirror=MobileMetricStorePolicy.Mirror(arrival,target);
             targetRegistry=_mobilePortalRegistries[target.MobileMapId];
@@ -124,6 +127,15 @@ public sealed partial class BusinessServer
                     !_peers.TryGetValue(peer.Id,out var held)||!ReferenceEquals(held,peer)||!_selected.TryGetValue(id,out var owner)||owner!=peer.Id||peer.Character!=id||
                     !ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||!ReferenceEquals(scope.PlayerConnection,lease)||lease.Retired||!oldRegistry.IsLive(pending.Runtime))
                     throw new InvalidOperationException("portal_commit_fence");
+                if(heldRoot is{Status:"pending"}&&
+                    (!ReferenceEquals(_store.State.MobileTumoCasts?.GetValueOrDefault(id),castLedger)||
+                     !ReferenceEquals(castLedger!.Casts.LastOrDefault(),heldRoot)||
+                     !ReferenceEquals(_mobileTumoSessions.GetValueOrDefault(peer.Id),castSession)||!ReferenceEquals(castSession?.Cast,heldCast)||
+                     heldCast is not null&&(!ReferenceEquals(castSession!.Scope,scope)||!ReferenceEquals(heldCast.Lease,lease)||
+                         heldCast.Receipt.Sequence!=heldRoot.Sequence||MobileBladeRootCombatEnabled&&heldRoot.TargetSessionEpoch!=_mobilePracticeWorldEpoch||
+                         RootAcceptedTargetUid(heldRoot)!=heldCast.Target.Subject.SourceNpcId||
+                         !_mobilePracticeCreations.TryGetValue(heldCast.TargetCreation,out long creation)||creation!=heldRoot.TargetCreation)))
+                    throw new InvalidOperationException("portal_cast_owner_stale");
                 membership.Validate();
                 ValidateMobileTypedRegionForTransfer(scope);
                 if(boundedTransfer is not null)oldRegistry.ValidateBoundedTransfer(boundedTransfer);

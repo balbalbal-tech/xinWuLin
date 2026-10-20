@@ -8,9 +8,10 @@ public partial class BusinessMain
         if (input is not InputEventKey { Pressed: true, Echo: false } key) return false;
         if (key.Keycode == Key.Escape && _ui.MobileCombatSkillsOpen)
         { _ui.CloseMobileCombatSkills(); GetViewport().SetInputAsHandled(); return true; }
-        if (_ui.TextFocused || key.AltPressed || key.CtrlPressed || key.MetaPressed || key.ShiftPressed || !MobileCombatOwnerCurrent(_mobile)) return false;
+        if (!MobileCombatWindowFocused || _ui.TextFocused || key.AltPressed || key.CtrlPressed || key.MetaPressed || key.ShiftPressed || !MobileCombatOwnerCurrent(_mobile)) return false;
         if (key.Keycode == Key.K)
         {
+            CancelMobileCombatGesture();
             if (!_ui.ToggleMobileCombatSkills()) return false;
             GetViewport().SetInputAsHandled(); return true;
         }

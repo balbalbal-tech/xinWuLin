@@ -43,7 +43,7 @@ public partial class BusinessMain
          _mobileBladeRootFieldEnabled ? owner.CanUseBladeRootField && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :
          _mobileBladeRootCombatEnabled ? owner.CanUseBladeRootCombat && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeActionDemo :
          owner.CanUseBladeActionDemo && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat) && owner.Connection.Connected && _adventure.HeroReady;
-    private bool MobileTumoInputReady => MobileTumoOwnerCurrent(_mobile) && !MobileHeroActionsBlocked && !_ui.ModalOpen && !_ui.TextFocused;
+    private bool MobileTumoInputReady => MobileCombatWindowFocused && MobileTumoOwnerCurrent(_mobile) && !MobileHeroActionsBlocked && !_ui.ModalOpen && !_ui.TextFocused;
     private void CancelMobileTumoGesture()
     { _mobileTumoClick.Cancel(); _mobileTumoPressed = _mobileTumoReleased = null; }
     private void ResetMobileTumoDemoUi()
@@ -180,7 +180,9 @@ public partial class BusinessMain
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
             if ((key.Keycode == Key.K || key.Keycode == Key.Escape) && _ui.MobileTumoDemoOpen)
-            { _ui.CloseMobileTumoDemo(); GetViewport().SetInputAsHandled(); return true; }
+            { CancelMobileTumoGesture(); _ui.CloseMobileTumoDemo(); GetViewport().SetInputAsHandled(); return true; }
+            // Opening or closing K retires a world click even before the next physics tick.
+            if (key.Keycode == Key.K) CancelMobileTumoGesture();
             if (MobileTumoInputReady && (key.Keycode == Key.K ? _ui.ToggleMobileTumoDemo() :
                 key.Keycode == Key.Key1 && _ui.HandleMobileTumoDemoShortcut()))
             { GetViewport().SetInputAsHandled(); return true; }
@@ -269,6 +271,7 @@ public partial class BusinessMain
     private void ProcessMobileTumoDemoTarget()
     {
         if (!MobileBladeUiEnabled) return;
+        RetireUnavailableMobileCombatInput();
         var released = _mobileTumoReleased; _mobileTumoReleased = null;
         if (released is not null && MobileTumoInputReady && MobileTumoSelectionCurrent(released) &&
             !SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileTumoReleasePosition) &&

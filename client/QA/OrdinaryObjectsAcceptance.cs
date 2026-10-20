@@ -97,8 +97,13 @@ public partial class OrdinaryObjectsAcceptance : Node
             Check(adapter.Failure is null && adapter.Scope.Registry.Active && adapter.DisplayName(d) == "新创建",
                 "obsolete_error_finally_cannot_fail_or_remove_replacement");
             await Until(() => adapter.ActiveLoads == 0, "all_pending_finished");
-            adapter.Scope.Retire(); adapter.Reconcile();
-            Check(adapter.ActorCount == 0 && !newEntry.Alive, "scope_retirement_releases_actor_nodes");
+            var retiredActor = adapter.Actor(d)!;
+            adapter.Scope.Retire(); // No later receive/reconcile is promised after scope revocation.
+            adapter._Process(0);
+            Check(adapter.ActorCount == 0 && !newEntry.Alive && !retiredActor.IsInsideTree() && retiredActor.IsQueuedForDeletion(),
+                "scope_retirement_frame_releases_actor_and_label_without_reconcile");
+            adapter._Process(0); // Repeated revoked frames cannot dispose twice.
+            Check(adapter.ActorCount == 0 && adapter.Failure is null, "retired_frame_is_idempotent");
             view.Clear(false);
             // A second real view scope exercises teardown while a load owns a candidate.
             view.ApplyMobileBootstrap(new(map with { ScopeEpoch = 2 }, true, null, new Dictionary<ObjGuid, MobileNpcPresentation>()));
@@ -110,6 +115,8 @@ public partial class OrdinaryObjectsAcceptance : Node
             second.Receive(Create(a, "清场中的加载", 74));
             await Until(() => clearHeld.Task.IsCompleted || second.Failure is not null, "clear_hold_reached");
             Check(clearHeld.Task.IsCompleted, "clear_candidate_at_publication_gate");
+            second.Scope.Retire(); second._Process(0);
+            Check(clearCancelled && second.ActorCount == 0, "scope_retirement_frame_cancels_held_candidate");
             view.Clear(false);
             Check(clearCancelled && !second.Scope.Registry.Active, "view_clear_cancels_pending_before_geometry_release");
             clearRelease.SetResult();

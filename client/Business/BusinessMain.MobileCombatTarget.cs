@@ -13,7 +13,7 @@ public partial class BusinessMain
     private readonly SourceClickGesture _mobileCombatClick = new();
     private MobileCombatSelection? _mobileCombatPressed, _mobileCombatReleased, _mobileCombatSelected;
     private Vector2 _mobileCombatReleasePosition;
-    private bool MobileCombatInputReady => MobileCombatOwnerCurrent(_mobile) && !_ui.ModalOpen && !_ui.TextFocused;
+    private bool MobileCombatInputReady => MobileCombatWindowFocused && MobileCombatOwnerCurrent(_mobile) && !_ui.ModalOpen && !_ui.TextFocused;
 
     private static bool MobileCombatPracticeTarget(MobileBootstrapClient owner, New_OrdinaryRenderScope scope,
         New_OrdinaryObject entry) => ReferenceEquals(owner.OrdinaryScope, scope) && scope.Current(entry) &&
@@ -101,6 +101,7 @@ public partial class BusinessMain
 
     private void ProcessMobileCombatTargetSelection()
     {
+        RetireUnavailableMobileCombatInput();
         ProcessMobileTargetCycle();
         ProcessMobileCombatCorpsePick();
         var released = _mobileCombatReleased; _mobileCombatReleased = null;
