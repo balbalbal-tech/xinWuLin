@@ -1,6 +1,10 @@
 # Source-listed player skills and ordinary menu25 integration
 
-The regenerated JSON/CSV now reflect the independent catalog21 candidate: 18 direct attacks, one separately typed self-support skill and one passive once-grant. The other 354 source-listed roots remain unadmitted. See [stick/spear integration](../player-root-stick-spear/INTEGRATION_STATUS.md) for GS116/722 and [batch2](../player-skill-batch2/README.md) for prior three-hit/visual behavior. The first-batch sections below are retained history, not current feature or publication claims.
+The regenerated JSON/CSV reflect the combined catalog28 candidate: 22 direct attacks, two self-support skills and one passive once-grant. The other349 source-listed roots remain unadmitted. Catalog28 is a negotiated version, not a count. The [four-root qi extension](../mobile-aggregated-qi-extension/COMMON_INTEGRATION.md) binds new current Yangyan2458/Lieyang1056/Meihua2374 definitions to an immutable-prefix v4 resource suffix and adds Jingang2376's source Cleanup3 primary no earlier than866ms. Old23 resource definitions/owners remain exact history; no login migration or balance reset occurs. [Qiongtu2336](../mobile-qiongtu/README.md) and the independently typed Wuxiang53 state/observer remain unchanged. Wuxiang is not an NPC damage root. Original unresolved particles, AOE and derived behavior remain explicit gaps. This is a local integration candidate, not publication authorization.
+
+The `observer` coverage column distinguishes admitted public root contracts, actual two-client verification, and owner-only support. Runtime and native evidence remain layered; metadata is never an execution grant. In particular the combined23 change corrects the older ordinary owner176 presentation-forwarding omission for42/51/722 and2374. Controller-only probes had not covered that outer dispatcher.
+
+See [stick/spear integration](../player-root-stick-spear/INTEGRATION_STATUS.md) and [batch2](../player-skill-batch2/README.md) for historical layers. All first-batch sections below are retained history, not current feature or publication claims.
 
 ## Boundary and reproducibility
 

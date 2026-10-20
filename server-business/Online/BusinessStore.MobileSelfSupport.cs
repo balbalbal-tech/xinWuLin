@@ -29,6 +29,8 @@ internal static class MobileSelfSupportPolicy
         var owner=m.SelfSupport??new(MobileSelfSupportContract.PolicyId,MobileSelfSupportContract.SourceRowSha256,id,generation,[]);
         if(owner.Casts.SingleOrDefault(c=>c.OperationId==operation) is{} replay)
         {if(replay.RequestHash!=hash)throw new InvalidOperationException("support_replay_conflict");return replay;}
+        if(MobileWuxiangLedger.BlocksOtherSupport(m.Wuxiang,now,session,map,Deaths(next,id)))
+            throw new InvalidOperationException("support_wuxiang_busy");
         if(p.Hp<=0||m.Resources.Hp<=0||MobileRootEnemyCombatPolicy.IsDead(m))throw new InvalidOperationException("support_dead");
         if(owner.Casts.Count>=MobileSelfSupportContract.MaximumCasts||owner.Casts.LastOrDefault()?.Status=="pending"||next.MobileTumoCasts![id].Casts.LastOrDefault()?.Status=="pending")throw new InvalidOperationException("support_busy");
         if(!MobileSelfSupportContract.WeaponAllowed(MobileTumoEquipmentPolicy.View(next,id)))throw new InvalidOperationException("support_real_blade_required");

@@ -25,7 +25,8 @@ internal sealed record MobileRootEnemyCounterReceipt(
     [property:JsonRequired] uint SeedBefore,[property:JsonRequired] MobileNpc701PracticeTrace Trace,
     [property:JsonRequired] long? DeathSequence,
     [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileRootEnemyChaseEvidence? Chase=null,
-    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileSelfSupportMitigation? SelfSupport=null);
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileSelfSupportMitigation? SelfSupport=null,
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] WuxiangCounterWitness? Wuxiang=null);
 internal sealed record MobileRootEnemyDeathReceipt(
     [property:JsonRequired] long Sequence,[property:JsonRequired] long CounterSequence,
     [property:JsonRequired] long AcceptedMs,[property:JsonRequired] long AfterCastSequence,[property:JsonRequired] long? CancelledCastSequence,
@@ -134,6 +135,11 @@ internal static class MobileRootEnemyCombatPolicy
                     if(support.DeathCount!=d.Deaths.Count(x=>x.CounterSequence<r.Sequence))throw new InvalidDataException("support_death_scope");
                     applied=support.AppliedDamage;
                 }
+                if(r.Wuxiang is{} shield)
+                {
+                    MobileWuxiangStorePolicy.ValidateCounter(m,r,d.Deaths.Count(x=>x.CounterSequence<r.Sequence));
+                    applied=shield.AppliedDamage;
+                }
                 if(!Same(trace,r.Trace)||r.AppliedDamage!=applied||r.HpAfter!=r.HpBefore-applied||
                    (r.HpAfter==0?r.DeathSequence is null||d.Deaths.Count(x=>x.Sequence==r.DeathSequence&&x.CounterSequence==r.Sequence)!=1:r.DeathSequence is not null))
                     throw new InvalidDataException("root_enemy_counter_replay");
@@ -185,7 +191,7 @@ internal static class MobileRootEnemyCombatPolicy
         Validate(next);return m;
     }
     internal static MobileRootEnemyCounterReceipt StageCounter(OnlineState next,uint id,int generation,long now,long causeSequence,int firstPositiveOrdinal,
-        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs,MobileRootEnemyChaseEvidence? chase=null,MobileSelfSupportMitigation? support=null)
+        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs,MobileRootEnemyChaseEvidence? chase=null,MobileSelfSupportMitigation? support=null,WuxiangContext? shieldContext=null)
     {
         var m=Require(next,id,generation,now);
         if(IsDead(m)||actualHp is <1 or >105||maxHp!=105||m.Resources.Hp!=actualHp)
@@ -206,13 +212,22 @@ internal static class MobileRootEnemyCombatPolicy
             if(support.DeathCount!=d.Deaths.Count)throw new InvalidOperationException("support_death_scope");
             applied=support.AppliedDamage;
         }
+        var shield=shieldContext is null?null:MobileWuxiangStorePolicy.ProposeCounter(next,id,shieldContext,now,
+            d.Counters.Count+1L,causeSequence,firstPositiveOrdinal,source,seed,actualHp,engagementElapsedMs,chase,trace.RawDamage);
+        if(shield is not null)
+        {
+            if(shield.Replay||support is not null||shield.Witness is null||shield.Before!=MobileWuxiangStorePolicy.Resources(m))
+                throw new InvalidOperationException("wuxiang_counter_exclusive_proposal");
+            applied=shield.Witness.AppliedDamage;
+            next.MobileMetricRecords[id]=m with{Wuxiang=shield.Ledger};
+        }
         int after=actualHp-applied;
         long? deathSequence=after==0?d.Deaths.Count+1L:null;
         int increments=after==0&&next.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"}?2:1;
         if(m.Revision>AdventureInitialPolicy.MaximumRevision-increments||next.AdventurePlayers[id].Revision>AdventureInitialPolicy.MaximumRevision-increments||next.Gameplay.Actors[id].Revision==long.MaxValue)
             throw new InvalidOperationException("root_enemy_revision_capacity");
         var receipt=new MobileRootEnemyCounterReceipt(d.Counters.Count+1L,causeSequence,firstPositiveOrdinal,now,attempt,engagementElapsedMs,source,
-            MobileNpc701RootSource.SourceSha256,chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256,actualHp,after,applied,seed,trace,deathSequence,chase,support);
+            MobileNpc701RootSource.SourceSha256,chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256,actualHp,after,applied,seed,trace,deathSequence,chase,support,shield?.Witness);
         var deaths=d.Deaths;
         if(after==0)
         {
@@ -223,6 +238,7 @@ internal static class MobileRootEnemyCombatPolicy
         }
         var updated=d with{Revision=checked(d.Revision+1),Seed=trace.NextSeed,Counters=[..d.Counters,receipt],Deaths=deaths};
         Publish(next,id,updated,after);
+        if(shield is not null)MobileWuxiangStorePolicy.Validate(next);
         if(after==0&&next.MobileMetricRecords[id].SelfSupport?.Casts.LastOrDefault() is{Status:"pending"} self)
             MobileSelfSupportPolicy.StageEnd(next,id,self.Sequence,Math.Max(now,self.AcceptedMs),"death");
         return receipt;

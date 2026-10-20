@@ -27,10 +27,11 @@ public sealed partial class BusinessServer
 
     private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)
     {
-        bool lieyang=MobileAggregatedQiRootContract.IsLieyang(cast.Definition.DefinitionId);
+        bool lieyang=MobileAggregatedQiExtensionContract.IsLieyangFamily(cast.Definition.DefinitionId);
+        bool jingang=MobileAggregatedQiExtensionContract.IsJingang(cast.Definition.DefinitionId);
         bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId);
         if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
-            (lieyang?!LieyangDue(peer,scope,cast,root,ordinal):triple?root.WuyingThree is null||ordinal!=root.WuyingThree.Impacts.Count+1||MobileWuyingThreePolicy.Complete(root.WuyingThree):
+            (jingang?!JingangDue(scope,cast,root):lieyang?!LieyangDue(peer,scope,cast,root,ordinal):triple?root.WuyingThree is null||ordinal!=root.WuyingThree.Impacts.Count+1||MobileWuyingThreePolicy.Complete(root.WuyingThree):
                 ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
                 root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||
             RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||
@@ -53,6 +54,7 @@ public sealed partial class BusinessServer
         void Validate()
         {
             if(lieyang&&!LieyangDue(peer,scope,cast,root,ordinal))throw new InvalidOperationException("lieyang_stale_schedule");
+            if(jingang&&!JingangDue(scope,cast,root))throw new InvalidOperationException("jingang_stale_cleanup_schedule");
             entry.Creature.ValidateCombatHealth(proof);
             ValidateDaxumiDefense();
             var weapon=MobileTumoEquipmentPolicy.View(_store.State,scope.Character);
@@ -75,7 +77,10 @@ public sealed partial class BusinessServer
         uint? targetUid=MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null;
         long tripleElapsed=triple&&ordinal>1?WuyingElapsed(cast):0;
         long lieyangElapsed=lieyang?LieyangElapsed(cast):0;
-        var result=CommitTumo(peer,next=>lieyang?
+        long jingangElapsed=jingang?JingangElapsed(cast):0;
+        var result=CommitTumo(peer,next=>jingang?
+            MobileBladeRootCombatPolicy.StageJingangCleanupImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),
+                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,jingangElapsed):lieyang?
             MobileBladeRootCombatPolicy.StageLieyangImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),
                 root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,lieyangElapsed):triple?
             MobileBladeRootCombatPolicy.StageWuyingThreeImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),

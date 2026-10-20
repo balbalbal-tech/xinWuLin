@@ -76,8 +76,7 @@ internal static class MobileAggregatedQiDefinitions
 
 internal static class MobileAggregatedQiStorePolicy
 {
-    internal static MobileAggregatedQiView View(OnlineState state,uint id)=>state.MobileAggregatedQi?.GetValueOrDefault(id) is{} owner?
-        new(AggregatedQiReducer.PolicyId,1,AggregatedQiReducer.PolicySha256,true,owner.Current,AggregatedQiReducer.Capacity,owner.Revision):MobileAggregatedQiRootContract.Inactive();
+    internal static MobileAggregatedQiView View(OnlineState state,uint id)=>MobileAggregatedQiExtensionStorePolicy.View(state,id);
     internal static StoredMobileTumoCast StageAccepted(OnlineState next,uint id,StoredMobileTumoCast cast,string? movementSession)
     {
         if(!MobileAggregatedQiDefinitions.IsResourceDefinition(cast.DefinitionId))

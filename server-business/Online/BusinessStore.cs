@@ -147,7 +147,7 @@ internal sealed partial class BusinessStore:IDisposable
         AdventureCreationService.Validate(s);
         MobileFemaleProfilePolicy.Validate(s);
         MobileTumoDemoPolicy.Validate(s);
-        MobileAggregatedQiStorePolicy.Validate(s);
+        MobileAggregatedQiStorePolicy.Validate(s);MobileAggregatedQiExtensionStorePolicy.Validate(s);
         MobileRuntimePolicy.Validate(s);
         MobileMetricStorePolicy.Validate(s);
         MobileEquipmentPreviewPolicy.Validate(s);

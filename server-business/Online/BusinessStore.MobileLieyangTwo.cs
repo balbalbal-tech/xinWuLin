@@ -13,7 +13,7 @@ internal sealed record StoredMobileLieyangImpact(
 internal static class MobileLieyangTwoPolicy
 {
     internal static StoredMobileLieyangTwoPlan Create()=>new(1,LieyangSource.SchedulePolicy,[]);
-    internal static bool Is(StoredMobileTumoCast c)=>c.DefinitionId==AggregatedQiReducer.LieyangDefinition;
+    internal static bool Is(StoredMobileTumoCast c)=>MobileAggregatedQiExtensionContract.IsLieyangFamily(c.DefinitionId);
     internal static bool Complete(StoredMobileLieyangTwoPlan? p)=>p is{Impacts.Length:>0 and <=2}&&
         (p.Impacts.Length==2||p.Impacts[^1].Impact.Trace.HpAfter==0);
     internal static void Validate(StoredMobileTumoCast c,uint uid,MobileBladeTargetHealthPolicy health)

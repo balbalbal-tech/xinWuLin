@@ -246,7 +246,7 @@ public sealed partial class BusinessServer
                         // They recheck the exact live lease/NPC/position/expiry instead.
                         validateOwner();validateContact();
                         if(!RootWeaponSupplyPeersCompatible(peer))throw new InvalidOperationException("root_weapon_supply_observer_capability_required");
-                        if(!ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],owner)||MobileSelfSupportBusy(peer)||
+                        if(!ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],owner)||MobileSelfSupportBusy(peer)||MobileWuxiangPending(peer)||
                             _mobileRootMedicineSessions.GetValueOrDefault(peer.Id)?.Permit is not null||TumoSessionFor(peer).Cast is not null||
                             _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is{Status:"pending"}||!TumoIdle(scope)||
                             scope.Registry.CaptureMetric(scope.Runtime!)!=metric)throw new InvalidOperationException("root_weapon_supply_fence_changed");

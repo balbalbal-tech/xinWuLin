@@ -26,10 +26,10 @@ OnlineState World(bool endurance)=>new()
         Policy=endurance?MobileBladeRootEnduranceContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,
         Sha256=endurance?MobileBladeRootCombatPolicy.EnduranceHash:MobileBladeRootCombatPolicy.Hash}
 };
-Check(MobileBladeRootCombatContract.ActionCatalogVersion==23,"combined_version23");
-foreach(int old in new[]{0,18,19,20,21,22,24})
+Check(MobileBladeRootCombatContract.ActionCatalogVersion==28,"combined_version28");
+foreach(int old in new[]{0,18,19,20,21,22,23,24,25,26,27})
     Check(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,old),"root_rejects_other_version_"+old);
-Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,23),"root_accepts23");
+Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(true,28),"root_accepts28");
 Check(MobilePlayerRootExtensionContract.AcceptsClientCatalog(false,0),"unrelated_profile_keeps_zero");
 var historical=JsonSerializer.Deserialize<Dictionary<string,MobileBladeActionDefinition[]>>(
     File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"catalog20-definitions.json")))!;
@@ -47,10 +47,12 @@ foreach(bool endurance in new[]{false,true})
     var c20=endurance?BladeRootEnduranceDefinitions.Catalog20All:BladeRootCombatDefinitions.Catalog20All;
     var c21=endurance?BladeRootEnduranceDefinitions.Catalog21All:BladeRootCombatDefinitions.Catalog21All;
     var c22=endurance?BladeRootEnduranceDefinitions.Catalog22All:BladeRootCombatDefinitions.Catalog22All;
-    Check(current.Count==20&&c21.Count==18&&c22.Count==19,prefix+"_separate_frozen_counts");
+    var c23=endurance?BladeRootEnduranceDefinitions.Catalog23All:BladeRootCombatDefinitions.Catalog23All;
+    Check(current.Count==22&&c21.Count==18&&c22.Count==19&&c23.Count==20,prefix+"_separate_frozen_counts");
+    Check(c23.All(d=>(endurance?BladeRootEnduranceDefinitions.Find(d.DefinitionId):BladeRootCombatDefinitions.Find(d.DefinitionId))==d),prefix+"_exact23_history_unchanged");
     Check(c22.Take(c21.Count).SequenceEqual(c21),prefix+"_exact21_prefix_in22");
     Check(c22[^1].DefinitionId==MobileMeihuaRootContract.DefinitionId,prefix+"_22_meihua_identity");
-    Check(current.Select(x=>x.DefinitionId).Distinct().Count()==20&&current.Select(x=>x.DisplaySkillId).Distinct().Count()==20,prefix+"_unique_current_ids");
+    Check(current.Select(x=>x.DefinitionId).Distinct().Count()==22&&current.Select(x=>x.DisplaySkillId).Distinct().Count()==22,prefix+"_unique_current_ids");
     Check(endurance?MobileBladeRootEnduranceContract.IsCatalogShapeValid(current):
         MobileBladeRootCombatContract.IsCatalogShapeValid(current),prefix+"_ordered_current_shape");
     Check(!(endurance?MobileBladeRootEnduranceContract.IsCatalogShapeValid(c22):
@@ -58,7 +60,7 @@ foreach(bool endurance in new[]{false,true})
     var reversed=current.Reverse().ToArray();
     Check(!(endurance?MobileBladeRootEnduranceContract.IsCatalogShapeValid(reversed):
         MobileBladeRootCombatContract.IsCatalogShapeValid(reversed)),prefix+"_catalog_order_rejected");
-    foreach(var d in c19.Concat(c20).Concat(c21).Concat(c22).Distinct())
+    foreach(var d in c19.Concat(c20).Concat(c21).Concat(c22).Concat(c23).Distinct())
         Check(MobileTumoDemoPolicy.DefinitionFor(world,Receipt(d))==d,prefix+"_historical_receipt_"+d.DefinitionId);
     foreach(var d in current)
     {
@@ -72,7 +74,15 @@ foreach(bool endurance in new[]{false,true})
     var oldYangyan=c22.Single(d=>d.SourceSkillId==2458);
     var newYangyan=current.Single(d=>d.SourceSkillId==2458);
     Check(oldYangyan.DefinitionId!=newYangyan.DefinitionId&&oldYangyan.ConfigurationDigest!=newYangyan.ConfigurationDigest,prefix+"_yangyan_distinct_history");
-    Check(current.Where(d=>d.SourceSkillId is not(2458 or 1056)).SequenceEqual(c22.Where(d=>d.SourceSkillId!=2458)),prefix+"_unrelated_roots_unchanged");
+    Check(current.Where(d=>d.SourceSkillId is not(2458 or 1056 or 2336 or 2374 or 2376)).SequenceEqual(c22.Where(d=>d.SourceSkillId is not(2458 or 2374))),prefix+"_unrelated_roots_unchanged");
+    var jingang=current.Single(d=>d.SourceSkillId==2376);
+    Check(MobileBladeObserverContract.RequiresCompleteCapability(jingang)&&jingang.AggregatedQiCost?.Amount==2&&
+        jingang.ManaCost==0&&jingang.ChannelMilliseconds==266&&jingang.CastMilliseconds==600&&
+        MobileBladeRootCombatContract.ExpectedImpactCount(jingang)==1,prefix+"_jingang_866_cleanup_single_source_primary");
+    var qiongtu=current.Single(d=>d.SourceSkillId==2336);
+    Check(MobileBladeObserverContract.RequiresCompleteCapability(qiongtu)&&
+        MobileBladeRootCombatContract.ExpectedImpactCount(qiongtu)==1&&qiongtu.Requirement!.WeaponType==1009&&
+        qiongtu.ManaCost==1&&qiongtu.NormalStopMilliseconds==834,prefix+"_qiongtu_complete_single_primary");
     world.MobileTumoCasts=new(){{1,new(){Character=1,Casts=[Receipt(oldYangyan)],NextSequence=2}}};
     Check(MobileTumoDemoPolicy.ReadyAt(world,1,newYangyan)==2500,prefix+"_v1_to_v2_family_cooldown");
     world.MobileTumoCasts[1]=world.MobileTumoCasts[1] with{Casts=[Receipt(newYangyan)]};

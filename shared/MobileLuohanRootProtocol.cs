@@ -18,13 +18,13 @@ public static class MobileLuohanRootContract
         "key-tail466.6667ms|NEW-cooldown2000ms|no-fetter177178-or-original-learning-claim";
     public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>id==MobileBladeStaffBasicAttackContract.DefinitionId?MobileBladeStaffBasicAttackContract.Requirement:id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Requirement:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Requirement:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Requirement:MobileBladeRootAdmissionShapes.RequirementFor(id);
     public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
-        MobileAggregatedQiRootContract.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d)||d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
+        MobileAggregatedQiExtensionContract.MatchesDefinition(d)||MobileAggregatedQiRootContract.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d)||d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
         (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42&&d.ManaCost==0);
     public static bool IsGasStateValid(MobileBladeGasState? gas)=>MobileBladeGasSupplyContract.IsGasStateValid(gas);
     public static bool MatchesEquipment(MobileBladeActionDefinition? d,MobileTumoWeaponState? weapon)=>
         IsRequirementValid(d)&&weapon is{Known:true,Approved:true}&&weapon.Type==d!.Requirement!.WeaponType;
     public static bool HasResources(MobileBladeActionDefinition? d,int currentMp,MobileBladeGasState? gas,MobileAggregatedQiView? qi=null)=>
         IsRequirementValid(d)&&IsGasStateValid(gas)&&currentMp>=0&&
-        (MobileAggregatedQiRootContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiRootContract.HasResources(d,qi)&&currentMp>=d.ManaCost:
+        (MobileAggregatedQiExtensionContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiExtensionContract.HasResources(d,qi)&&currentMp>=d.ManaCost:MobileAggregatedQiRootContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiRootContract.HasResources(d,qi)&&currentMp>=d.ManaCost:
         d.Requirement!.CostKind=="mp"?currentMp>=d.Requirement.Amount:gas!.Current>=d.Requirement.Amount);
 }

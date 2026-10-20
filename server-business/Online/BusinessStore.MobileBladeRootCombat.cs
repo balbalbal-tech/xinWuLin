@@ -309,6 +309,7 @@ internal static class MobileBladeRootCombatPolicy
     }
     private static void ValidatePlan(OnlineState state,StoredMobileTumoCast cast)
     {
+        MobileJingangRootPolicy.ValidateCleanup(cast);
         MobileLieyangTwoPolicy.Validate(cast,TargetUidFor(state,cast),TargetHealthFor(state,cast));
         if(MobileLieyangTwoPolicy.Is(cast))return;
         MobileWuyingThreePolicy.Validate(cast,cast.WuyingThree,TargetUidFor(state,cast),TargetHealthFor(state,cast));
@@ -390,7 +391,8 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("zhanmo_accepted_weapon_mismatch");
                 }
                 else if(cast.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
-                MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);
+                MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
+                MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
                 MobileOrdinaryRootCastPolicy.Validate(state,id,cast);
                 ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
@@ -448,8 +450,11 @@ internal static class MobileBladeRootCombatPolicy
         string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,int ordinal,long elapsedFromAcceptanceMs)=>
         StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,0,false,
             lieyangOrdinal:ordinal,lieyangElapsedFromAcceptanceMs:elapsedFromAcceptanceMs);
+    internal static StoredMobileBladeRootImpact StageJingangCleanupImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long elapsedFromAcceptanceMs)=>
+        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,0,false,jingangElapsedFromAcceptanceMs:elapsedFromAcceptanceMs);
     private static StoredMobileBladeRootImpact StageOrdinal(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
-        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null,int? tripleOrdinal=null,long? tripleElapsedFromFirstMs=null,int? lieyangOrdinal=null,long? lieyangElapsedFromAcceptanceMs=null)
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null,int? tripleOrdinal=null,long? tripleElapsedFromFirstMs=null,int? lieyangOrdinal=null,long? lieyangElapsedFromAcceptanceMs=null,long? jingangElapsedFromAcceptanceMs=null)
     {
         RequireAcceptedTargetUid(next,targetUid);int version=LedgerVersion(next);var health=HealthPolicy(next);
         if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
@@ -467,9 +472,16 @@ internal static class MobileBladeRootCombatPolicy
             throw new InvalidOperationException("daxumi_impact_revision_before_acceptance");
         _=TargetHealthFor(next,cast);ValidatePlan(next,cast);
         bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId);
-        bool lieyang=MobileLieyangTwoPolicy.Is(cast);
+        bool lieyang=MobileLieyangTwoPolicy.Is(cast);bool jingang=MobileJingangRootPolicy.Is(cast);
         var plan=FollowupFor(next,cast);bool planned=plan is not null;
-        if(lieyang)
+        if(jingang)
+        {
+            if(followup||planned||tripleOrdinal is not null||lieyangOrdinal is not null||tripleElapsedFromFirstMs is not null||lieyangElapsedFromAcceptanceMs is not null||
+               cast.RootImpact is not null||cast.JingangCleanup is not null||jingangElapsedFromAcceptanceMs is not long elapsed||elapsed<MobileAggregatedQiExtensionContract.JingangCleanupMilliseconds)
+                throw new InvalidOperationException("jingang_cleanup_early_stale_or_duplicate");
+        }
+        else if(jingangElapsedFromAcceptanceMs is not null)throw new InvalidOperationException("jingang_cleanup_elapsed_forbidden");
+        else if(lieyang)
         {
             if(followup||tripleOrdinal is not null||tripleElapsedFromFirstMs is not null||lieyangOrdinal is not int o||o is <1 or >2||
                 o!=Impacts(cast).Count+1||lieyangElapsedFromAcceptanceMs is not long elapsed||elapsed<LieyangSource.CandidateImpact(o).OffsetMilliseconds||
@@ -508,12 +520,13 @@ internal static class MobileBladeRootCombatPolicy
         var impact=new StoredMobileBladeRootImpact{OrdinaryCollision=ordinaryCollision,ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
-        var after=lieyang?cast with{LieyangTwo=MobileLieyangTwoPolicy.Append(cast,lieyangOrdinal!.Value,lieyangElapsedFromAcceptanceMs!.Value,impact,TargetUidFor(next,cast),health)}:
+        var after=jingang?MobileJingangRootPolicy.AppendCleanup(cast,jingangElapsedFromAcceptanceMs!.Value,impact):lieyang?cast with{LieyangTwo=MobileLieyangTwoPolicy.Append(cast,lieyangOrdinal!.Value,lieyangElapsedFromAcceptanceMs!.Value,impact,TargetUidFor(next,cast),health)}:
             triple?cast with{WuyingThree=MobileWuyingThreePolicy.Append(cast,cast.WuyingThree,tripleOrdinal!.Value,tripleElapsedFromFirstMs!.Value,impact,TargetUidFor(next,cast),health)}:
             followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
             FirstImpactAcceptedCoreFrame=planned?acceptedCoreFrame:null,FollowupDueAcceptedCoreFrame=planned?checked(acceptedCoreFrame+plan!.DelayAcceptedCoreFrames):null,
             FollowupSkipReason=planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
         after=MobileAggregatedQiStorePolicy.StagePrimary(next,id,after);
+        after=MobileAggregatedQiExtensionStorePolicy.StagePrimary(next,id,after);
         // Compute all checked increments before publishing any proposal field.
         var nextCasts=casts with{Revision=checked(casts.Revision+1),Casts=[..casts.Casts.Take(casts.Casts.Count-1),after]};
         var nextOwner=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,DrawCount=checked(owner.DrawCount+trace.DrawCount),
@@ -545,10 +558,22 @@ internal static class MobileBladeRootCombatPolicy
             return WuyingThreeImpactCombatArithmetic.Resolve(ordinal,cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(tripleOrdinal is not null)throw new InvalidDataException("wuying_three_ordinal_forbidden");
-        if(MobileMeihuaRootContract.IsMeihua(cast.DefinitionId))
+        if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("qiongtu_single_primary_only");
+            MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
+            return QiongtuRootCombatArithmetic.Resolve(cast.QiongtuSnapshot!.Stick,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
+        if(MobileJingangRootPolicy.Is(cast))
+        {
+            if(followup)throw new InvalidDataException("jingang_primary_only");
+            MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
+            return JingangRootCombatArithmetic.Resolve(cast.JingangSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
+        }
+        if(MobileAggregatedQiExtensionContract.IsMeihuaFamily(cast.DefinitionId))
         {
             if(followup)throw new InvalidDataException("meihua_primary_only");
-            MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);
+            MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
             return MeihuaRootCombatArithmetic.Resolve(cast.MeihuaSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
         }
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))

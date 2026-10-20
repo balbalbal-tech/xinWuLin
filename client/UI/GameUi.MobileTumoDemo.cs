@@ -235,6 +235,7 @@ public partial class GameUi
             }
         }
         AddMobileSelfSupportRow(panel,template,grid,owner,epoch,rowIndex,cell);
+        AddMobileWuxiangRow(panel,template,grid,owner,epoch,rowIndex+(_mobileSelfSupport is{Granted:true}?1:0),cell);
         _mobileBladeScroll?.RefreshBounds();
     }
     private void RenderMobileTumoDemoDetails()
@@ -259,6 +260,7 @@ public partial class GameUi
         }
         RenderMobileBladeGasRefill(panel, basic, state);
         RenderMobileRootMedicineSupply();
+        RenderMobileWuxiangDetails();
         RenderMobileSelfSupportDetails();
         if (_mobileRootBindingButton is { } binding && GodotObject.IsInstanceValid(binding))
         {

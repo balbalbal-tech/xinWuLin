@@ -346,6 +346,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if(packet.Opcode==MobileBladeEnemyCombatContract.Impact){ReceiveBladeEnemyImpact(packet);continue;}
                 if(packet.Opcode is MobileRootMedicineContract.State or MobileRootMedicineContract.Reply){ReceiveRootMedicineControl(packet);continue;}
                 if(packet.Opcode==MobileBladeGasSupplyContract.Reply){ReceiveBladeGasSupplyReply(packet);continue;}
+                if(TryReceiveWuxiangObserverControl(packet))continue;
                 if(packet.Opcode is MobileBladeObserverContract.Start or MobileBladeObserverContract.Impact){ReceiveBladeObserverControl(packet);continue;}
                 if(TryDrainRetiredFemaleEquipmentPacket(packet))continue;
                 if(packet.Opcode is MobileFemaleEquipmentOp.State or MobileFemaleEquipmentOp.Reply){ReceiveFemaleEquipmentControl(packet);continue;}
@@ -567,6 +568,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
         ObserveBladeEnemyLifecycle(packet);
         if(TryReceiveBladeEnemyWorld(packet))return;
         ObserveBladeRootCombatLifecycle(packet);
+        ObserveWuxiangObserverLifecycle(packet);
+        if(TryReceiveWuxiangObserverWorld(packet))return;
         ObserveBladeObserverLifecycle(packet);
         if(TryReceiveBladeObserverWorld(packet))return;
         if(TryReceiveTumoDemoWorld(packet))return;

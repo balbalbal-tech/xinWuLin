@@ -3,7 +3,7 @@ using Jianxia2.Shared;
 int checks=0;
 void C(bool v,string s){if(!v)throw new Exception(s);checks++;Console.WriteLine("PASS "+s);}
 var y=MobileAggregatedQiRootContract.Yangyan();var l=MobileAggregatedQiRootContract.Lieyang();var inactive=MobileAggregatedQiRootContract.Inactive();
-C(MobileBladeRootCombatContract.ActionCatalogVersion==23,"private catalog23 handshake");
+C(MobileBladeRootCombatContract.ActionCatalogVersion==27,"combined catalog27 handshake with original23 resource policy");
 C(MobileAggregatedQiRootContract.PolicySha256.Length==64,"policy digest");
 C(y.SourceSkillId==2458&&y.DisplaySkillId==11926&&y.ManaCost==1&&y.AggregatedQiCost is null,"new yangyan mp1 no qi charge");
 C(l.SourceSkillId==1056&&l.DisplaySkillId==11931&&l.ManaCost==0&&l.AggregatedQiCost?.Amount==1,"lieyang independent qi1 not free");

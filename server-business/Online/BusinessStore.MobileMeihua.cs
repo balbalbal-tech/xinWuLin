@@ -18,7 +18,7 @@ internal sealed partial record StoredMobileTumoCasts
 // provider still rejects missing attributes and never synthesizes defaults.
 internal static class MobileMeihuaRootPolicy
 {
-    private static bool Matches(StoredMobileTumoCast c)=>MobileMeihuaRootContract.IsMeihua(c.DefinitionId);
+    private static bool Matches(StoredMobileTumoCast c)=>MobileAggregatedQiExtensionContract.IsMeihuaFamily(c.DefinitionId);
     internal static void ValidateMarker(StoredMobileTumoCasts owner)
     {
         var first=owner.Casts.FirstOrDefault(Matches);
@@ -35,7 +35,7 @@ internal static class MobileMeihuaRootPolicy
     }
     internal static StoredMobileTumoCasts Activated(StoredMobileTumoCasts owner,MobileBladeActionDefinition d)
     {
-        if(!MobileMeihuaRootContract.MatchesDefinition(d))return owner;
+        if(!MobileMeihuaRootContract.MatchesDefinition(d)&&!(MobileAggregatedQiExtensionContract.IsMeihua(d.DefinitionId)&&MobileAggregatedQiExtensionContract.MatchesDefinition(d)))return owner;
         var first=owner.Casts.FirstOrDefault(Matches)??throw new InvalidOperationException("meihua_accept_receipt_required");
         if(owner.MeihuaValuePolicyId is not null){ValidateMarker(owner);return owner;}
         if(owner.MeihuaValuePolicySha256 is not null||owner.MeihuaValuePolicyFirstSequence is not null)

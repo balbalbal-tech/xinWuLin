@@ -25,7 +25,7 @@ public sealed partial class BusinessServer
         bool alive=_store.State.MobileMetricRecords[scope.Character].Resources.Hp>0&&!MobilePlayerIsDead(peer);
         bool active=alive&&weapon&&last is not null&&MobileSelfSupportLedger.Active(last,now,session,map,MobileSelfSupportPolicy.Deaths(_store.State,scope.Character));
         bool pending=_mobileSelfSupportSessions.TryGetValue(peer.Id,out var held)&&ReferenceEquals(held.Scope,scope);
-        string status=!AllBusinessSaved?"save_pending":!alive?"dead":pending||last?.Status=="pending"?"busy":!weapon?"weapon_required":
+        string status=!AllBusinessSaved?"save_pending":!alive?"dead":pending||last?.Status=="pending"||MobileWuxiangBlocksSupport(peer,now)?"busy":!weapon?"weapon_required":
             owner?.Casts.Count>=MobileSelfSupportContract.MaximumCasts?"capacity_exhausted":now<MobileSelfSupportLedger.ReadyAt(owner)?"cooldown":!TumoIdle(scope)?"moving":RootMedicinePending(peer)||
             _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault()?.Status=="pending"?"busy":
             scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp<MobileSelfSupportContract.ManaCost?"mana_insufficient":"ready";

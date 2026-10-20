@@ -101,7 +101,13 @@ public sealed partial class BusinessServer
             var trace=MobileNpc701RootSource.Resolve(metric.Resources.Hp,seed);
             long acceptedAt=Now;
             var support=MobileSelfSupportMitigationFor(peer,scope,acceptedAt,trace.RawDamage);
-            int after=metric.Resources.Hp-(support?.AppliedDamage??trace.RawDamage);
+            var wuxiangContext=WuxiangCounterContext(peer,scope,acceptedAt);
+            var wuxiang=wuxiangContext is null?null:MobileWuxiangStorePolicy.ProposeCounter(_store.State,scope.Character,wuxiangContext,acceptedAt,
+                (record.RootEnemyCombat?.Counters.Count??0)+1L,held.Cause,held.Ordinal,
+                new MobileRootEnemySnapshot(8,28732,1183,4058,_mobilePracticeWorldEpoch,PracticeCreation(held.NpcCreation),npc.Revision,checked((int)npc.ResourceState.Hp),checked((int)npc.ResourceState.MaxHp)),
+                seed,metric.Resources.Hp,elapsed,CaptureRootEnemyChase(held,metric.State.Position),trace.RawDamage);
+            if(wuxiang is not null&&support is not null)throw new InvalidOperationException("wuxiang_jinzhong_exclusive");
+            int after=metric.Resources.Hp-(wuxiang?.Witness?.AppliedDamage??support?.AppliedDamage??trace.RawDamage);
             Action validateHealth,applyHealth;
             if(after==0)
             {
@@ -122,7 +128,7 @@ public sealed partial class BusinessServer
             }
             var source=new MobileRootEnemySnapshot(8,28732,1183,4058,_mobilePracticeWorldEpoch,PracticeCreation(held.NpcCreation),npc.Revision,checked((int)npc.ResourceState.Hp),checked((int)npc.ResourceState.MaxHp));
             var receipt=CommitRootEnemy(peer,next=>MobileRootEnemyCombatPolicy.StageCounter(next,scope.Character,checked((int)held.Lease.CharacterGeneration),acceptedAt,
-                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed,CaptureRootEnemyChase(held,metric.State.Position),support),Validate);
+                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed,CaptureRootEnemyChase(held,metric.State.Position),support,wuxiangContext),Validate);
             try
             {
                 applyHealth();held.LastElapsed=elapsed;held.Attempts++;

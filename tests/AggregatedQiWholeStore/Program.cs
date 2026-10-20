@@ -67,7 +67,7 @@ using(var store=Open(normal))
  var legacy=BladeRootEnduranceDefinitions.Find(MobilePlayerRootBatch2Contract.YangyanDefinitionId)!;
  var v2=MobileAggregatedQiDefinitions.Find(store.State,AggregatedQiReducer.YangyanDefinition)!;
  Check(legacy.DefinitionId!=v2.DefinitionId&&legacy.ConfigurationDigest!=v2.ConfigurationDigest,"v1_v2_exact_identity_and_digest_separate");
- Check(BladeRootEnduranceDefinitions.Find(11926)==v2&&BladeRootEnduranceDefinitions.Find(11931) is not null&&MobileBladeRootCombatContract.ActionCatalogVersion==23,"private_catalog23_explicit_new_roots");
+ Check(BladeRootEnduranceDefinitions.Find(11926)==v2&&BladeRootEnduranceDefinitions.Find(11931) is not null&&MobileBladeRootCombatContract.ActionCatalogVersion==27,"joint_catalog27_retains_explicit_qi_roots");
  Check(MobileTumoDemoPolicy.ReadyAt(store.State,id,v2)==MobileTumoDemoPolicy.ReadyAt(store.State,id,legacy),"v2_respects_last_legacy_family_cooldown");
  var n=Clone(store.State);int mp=n.MobileMetricRecords[id].Resources.Mp;int? gas=n.MobileTumoCasts![id].Gas;
  var accepted=Accept(n);BusinessStore.Validate(n);

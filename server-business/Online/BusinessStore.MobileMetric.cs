@@ -50,6 +50,8 @@ internal sealed record StoredMobileMetric
     public StoredMobileRootMedicine? RootMedicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileSelfSupport? SelfSupport { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileWuxiang? Wuxiang { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredMobileMedicine? Medicine { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -116,6 +118,7 @@ internal static class MobileMetricStorePolicy
         MobileRootEnemyCombatPolicy.Validate(s);
         MobileRootMedicinePolicy.Validate(s);
         MobileSelfSupportPolicy.Validate(s);
+        MobileWuxiangStorePolicy.Validate(s);
         MobileMedicinePolicy.Validate(s);
         MobileMedicineShortcutPolicy.Validate(s);
         MobileHpMedicineShortcutPolicy.Validate(s);
