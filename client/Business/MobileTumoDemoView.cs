@@ -16,7 +16,7 @@ internal sealed record MobileTumoDemoView(
     bool? TargetLocallyInRange = null,
     Jianxia2.Client.Networking.MobileBootstrap.MobileBladeCooldownSnapshot Cooldown = default,
     Jianxia2.Shared.MobileBladeGasState? Gas = null,
-    bool GasSupplyKnown = false, bool CanRefillGas = false, bool GasRefillPending = false, string GasRefillError = "")
+    bool GasSupplyKnown = false, bool CanRefillGas = false, bool GasRefillPending = false, string GasRefillError = "", bool RootEnduranceCamp = false)
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
@@ -68,7 +68,7 @@ internal sealed record MobileTumoDemoView(
     internal bool EnduranceHealthCurrent => EndurancePolicyKnown && TargetKnown && TargetSelected &&
         TargetHealth is >= 0 && TargetMaximumHealth == TargetHealthPolicy!.MaxHp && TargetHealth <= TargetMaximumHealth;
     internal string EndurancePolicyText => EndurancePolicyKnown && TargetHealthPolicy is { } policy ?
-        "服务器确认NEW测试基准" + policy.BaseHp + "×" + policy.Multiplier + "，最大生命" + policy.MaxHp + "；仅单个无赖目标，不改变野外29目标血量。" :
+        "服务器确认NEW测试基准" + policy.BaseHp + "×" + policy.Multiplier + "，最大生命" + policy.MaxHp + (RootEnduranceCamp ? "；营地目标使用此耐打策略，原野外模式不变。" : "；仅单个无赖目标，不改变野外29目标血量。") :
         "等待服务器确认耐打测试血量策略；不从当前生命推算倍率。";
     // Read-only fresh-grant confirmation. Resource values below are the actual
     // current hero82/85 projection, never the grant's predicted resource totals.
@@ -109,7 +109,7 @@ internal sealed record MobileTumoDemoView(
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
         !WeaponEligible ? (RootCombat ? WeaponRequirementText : "请装备本模式服务器确认的真实戒刀；旧外观戒刀不能用于此演示。") :
         !TargetKnown ? (RootCombat ? "当前目标记录未就绪。若仍在泉州，请关闭K，在系统菜单点“地图说明”，按原门户位置前往泉州府西8；到达后等待当前目标同步。" : "等待当前练习目标的服务器记录。") :
-        !TargetSelected ? (RootField ? "点击场景中服务器已确认的当前活目标；切换目标不会自动攻击，不能对空处或自身提交。" : RootCombat ? "点击场景中的真实无赖28732选中目标；不能对空处或自身提交。" : "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。") :
+        !TargetSelected ? (RootEnduranceCamp ? "点击附近测试营地中已确认的活目标；切换目标不会自动攻击。" : RootField ? "点击场景中服务器已确认的当前活目标；切换目标不会自动攻击，不能对空处或自身提交。" : RootCombat ? "点击场景中的真实无赖28732选中目标；不能对空处或自身提交。" : "点击场景中的真实无赖28732选中目标；不能对空处或自身演示。") :
         RootEndurance && !EnduranceHealthCurrent ? "当前目标生命尚未与服务器耐打策略同步，请等待当前状态。" :
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         RootCombat && !GasKnown ? GasText :
@@ -141,9 +141,9 @@ internal sealed record MobileTumoDemoView(
         null or "" => "当前操作尚不可提交，请读取服务器状态。",
         _ => rootCombat ? "服务器尚未确认本次单主根战斗资格，请重新读取状态核对。" : "服务器尚未确认本次演示资格，请重新读取状态核对。"
     };
-    internal string ModeName => RootEndurance ? "单个耐打目标试验" : RootField ? "野外29人形怪单主根试验" : RootCombat ? "单主根试验战斗" : "动作演示";
+    internal string ModeName => RootEnduranceCamp ? "耐打测试营地" : RootEndurance ? "单个耐打目标试验" : RootField ? "野外29人形怪单主根试验" : RootCombat ? "单主根试验战斗" : "动作演示";
     internal string OpenLabel => RootEndurance ? "耐打试验 K" : RootField ? "野外试验 K" : RootCombat ? "主根试验 K" : "动作演示 K";
-    internal string ModeSummary => RootEndurance ? (EndurancePolicyKnown ? "NEW单个耐打目标×" + TargetHealthPolicy!.Multiplier + "；仅本档无赖，非原版血量。" : "NEW单个耐打目标试验；血量策略待服务器确认。") : RootField ? "NEW野外29人形怪单主根试验；仅当前已确认目标，原机制未完整。" : RootCombat ? "NEW单主根试验战斗；原机制未完整。" : "NEW刀法动作演示，无伤害。";
+    internal string ModeSummary => RootEnduranceCamp ? "NEW耐打测试营地；只对当前已确认目标操作，非原版刷怪配置。" : RootEndurance ? (EndurancePolicyKnown ? "NEW单个耐打目标×" + TargetHealthPolicy!.Multiplier + "；仅本档无赖，非原版血量。" : "NEW单个耐打目标试验；血量策略待服务器确认。") : RootField ? "NEW野外29人形怪单主根试验；仅当前已确认目标，原机制未完整。" : RootCombat ? "NEW单主根试验战斗；原机制未完整。" : "NEW刀法动作演示，无伤害。";
     internal string TargetHealthText => RootEndurance && !EndurancePolicyKnown ? "当前目标生命未知，等待服务器确认耐打策略。" :
         RootEndurance && TargetKnown && TargetSelected && !EnduranceHealthCurrent ? "当前目标：" + TargetName + "；生命未知，等待当前目标与耐打策略同步。" :
         !TargetKnown || !TargetSelected ? "当前目标未选中或已失效，生命未知。" :
@@ -184,7 +184,7 @@ internal sealed record MobileTumoDemoView(
         "达摩追加一次追击；首击致死则跳过，眩晕和其他后续招式未接。" :
         "达摩追击尚待服务器确认；尚无眩晕。" : "";
     internal string Details => RootCombat ?
-        (RootEndurance ? "NEW单个耐打目标试验；" + EndurancePolicyText :
+        (RootEndurance ? (RootEnduranceCamp ? "NEW耐打测试营地；" : "NEW单个耐打目标试验；") + EndurancePolicyText :
             RootField ? "NEW野外29人形怪单主根试验；当前目标目录最多29条，并非29同时战斗或完整AI。" :
             "NEW单主根试验战斗；可能未命中，非完整原版平衡。" + (DamoFollowupKnown || WuchangFollowupKnown ? "" : "不执行子技能链。")) + "\n" +
         CostText + "；" + MpText + "。\n" + CooldownText + "\n" + TargetHealthText + "\n" +

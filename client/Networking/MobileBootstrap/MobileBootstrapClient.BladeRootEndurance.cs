@@ -7,7 +7,9 @@ public sealed partial class MobileBootstrapClient
     // NEW isolated test health policy. The ordinary wire HP/rendering paths are
     // unchanged; only this negotiated root may consume an exact1440 witness.
     public bool EnableBladeRootEndurance { get; }
-    private bool _bladeRootEnduranceAccepted;
+    private bool _bladeRootEnduranceAccepted, _bladeRootEnduranceCampAccepted;
+    private bool BladeRootEnduranceCampAdmitted => EnableBladeRootEndurance && _bladeRootEnduranceCampAccepted;
+    public bool CanUseBladeRootEnduranceCamp => BladeRootEnduranceCampAdmitted && CanUseBladeRootEndurance;
     private bool BladeRootEnduranceAdmitted => EnableBladeRootEndurance && _bladeRootEnduranceAccepted;
     public bool CanUseBladeRootEndurance => BladeRootEnduranceAdmitted && CanUseBladePresentation;
     public MobileTumoDemoState? BladeRootEnduranceState => EnableBladeRootEndurance ? _tumoState : null;

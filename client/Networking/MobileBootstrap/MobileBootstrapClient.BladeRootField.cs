@@ -26,19 +26,26 @@ public sealed partial class MobileBootstrapClient
     // At most the29 configured identities. Keep this generation/creation history
     // even when a current directory row disappears, until the entire scope retires.
     private readonly Dictionary<uint, BladeFieldBinding> _bladeFieldHistory = [];
-    private bool IsCurrentBladeRootFieldTarget(New_OrdinaryObject target) => CanUseBladeRootField &&
+    private bool UsesBladeRootTargetDirectory => EnableBladeRootField || BladeRootEnduranceCampAdmitted;
+    private bool IsCurrentBladeRootFieldTarget(New_OrdinaryObject target) => (CanUseBladeRootField || CanUseBladeRootEnduranceCamp) &&
         EnteredMap?.InstanceGuid.MapId == 8 && OrdinaryScope is { } scope && scope.Current(target) &&
         scope.AllowsCreature(target.Guid) && target.Guid == ObjGuid.Create(target.Guid.Uid, 10) &&
         _bladeFieldTargets.TryGetValue(target.Guid.Uid, out var bound) && ReferenceEquals(bound.Entry, target) &&
         ReferenceEquals(bound.Creation, target.CreationIdentity) && bound.Refresh == target.RefreshCount &&
-        !target.Snapshot().Body.Unit.IsDead && scope.Project(target).Asset == OrdinaryAssetContract.Creature1183;
-    private long TumoTargetGeneration(New_OrdinaryObject target) => EnableBladeRootField
+        !target.Snapshot().Body.Unit.IsDead && scope.Project(target).Asset == OrdinaryAssetContract.Creature1183 &&
+        (!BladeRootEnduranceCampAdmitted || scope.AllowBladeEnduranceCamp && scope.Project(target).MaximumHealth64 == MobileBladeRootEnduranceContract.TargetHealth.MaxHp);
+    private long TumoTargetGeneration(New_OrdinaryObject target) => UsesBladeRootTargetDirectory
         ? _bladeFieldTargets[target.Guid.Uid].Generation : _tumoState!.TargetCreationGeneration;
-    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableBladeRootEndurance
+    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => BladeRootEnduranceCampAdmitted
+        ? MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness) : EnableBladeRootEndurance
         ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : EnableBladeRootField
         ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness);
-    private bool TumoTargetStateShapeValid(MobileTumoDemoState state) => TumoTargetStateShapeValid(state, EnableBladeRootField);
-    private static bool TumoTargetStateShapeValid(MobileTumoDemoState state, bool field) => field
+    private bool TumoTargetStateShapeValid(MobileTumoDemoState state) => TumoTargetStateShapeValid(state, EnableBladeRootField, BladeRootEnduranceCampAdmitted);
+    private static bool TumoTargetStateShapeValid(MobileTumoDemoState state, bool field, bool camp = false) => camp
+        ? state.TargetUid == MobileTumoDemoContract.TargetUid && (!state.TargetKnown || state.MapId == 8 && state.TargetCreationGeneration > 0) &&
+            MobileBladeEnduranceCampContract.IsTargetsShapeValid(state.Targets) && (state.MapId == 8 || state.Targets!.Length == 0) &&
+            (state.TargetKnown ? state.Targets!.Any(t => t.Uid == state.TargetUid && t.CreationGeneration == state.TargetCreationGeneration) : !state.Targets!.Any(t => t.Uid == state.TargetUid))
+        : field
         ? state.TargetUid == 0 && !state.TargetKnown && state.TargetCreationGeneration == 0 &&
             MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) && (state.MapId == 8 || state.Targets!.Length == 0)
         : state.Targets is null && state.TargetUid == MobileTumoDemoContract.TargetUid &&
@@ -52,7 +59,8 @@ public sealed partial class MobileBootstrapClient
             var guid = ObjGuid.Create(row.Uid, 10);
             if (OrdinaryScope is not { } scope || scope.Registry.FindController(guid) is not { } entry ||
                 !scope.Current(entry) || !scope.AllowsCreature(guid) || entry.Snapshot().Body.Unit.IsDead ||
-                scope.Project(entry).Asset != OrdinaryAssetContract.Creature1183)
+                scope.Project(entry).Asset != OrdinaryAssetContract.Creature1183 ||
+                BladeRootEnduranceCampAdmitted && (!scope.AllowBladeEnduranceCamp || scope.Project(entry).MaximumHealth64 != MobileBladeRootEnduranceContract.TargetHealth.MaxHp))
                 throw new InvalidDataException("mobile_blade_root_field_target_not_created");
             if (_bladeFieldHistory.TryGetValue(row.Uid, out var previous) &&
                 (ReferenceEquals(previous.Entry, entry) && ReferenceEquals(previous.Creation, entry.CreationIdentity)

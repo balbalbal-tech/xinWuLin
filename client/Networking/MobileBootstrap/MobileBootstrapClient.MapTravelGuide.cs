@@ -8,6 +8,9 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, bool CrossMapNegotiated,
     string? CurrentMapName, string? TargetMapName, MobileWalkPortal? Portal)
 {
+    // NEW negotiated camp help: initial layout only, never a live target position.
+    public bool EnduranceCampHint { get; init; }
+
     public static MobileMapTravelGuideSnapshot Create(MobileMapPresentation map, bool crossMapNegotiated)
     {
         if (map.InstanceGuid.MapId is not (25 or 8)) return new(map, crossMapNegotiated, null, null, null);
@@ -30,6 +33,8 @@ public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, boo
             text += "当前会话支持跨图；切换仍由服务器最终校验。\n前往" + TargetMapName + "：自行走近“" + portal.Name + "”。\n门户 X " +
                 portal.X.ToString("0.###", CultureInfo.InvariantCulture) + " / Z " + portal.Z.ToString("0.###", CultureInfo.InvariantCulture) +
                 "，触发半径 " + MobileWalkPortal.ActivationRadius.ToString(CultureInfo.InvariantCulture) + "。\n";
+        if (EnduranceCampHint && Map.InstanceGuid.MapId == 8)
+            text += "NEW耐打测试营地：入口附近新增10个目标，初始区域 X 57–70 / Z 7–18。\n对照右上角自身坐标走近并停稳。点击目标选中，再点同一目标可普通攻击；技能用K选择，关闭后按1。\n这是临时测试布置，不是原版刷怪配置或怪物实时坐标；攻击结果由服务器确认。\n";
         return text + "这里只提供25↔8原门户说明，不提供其他地图传送。\n返回角色列表：先关闭对话，再用系统→角色列表（或 Esc）；这不会把角色传回城。\n本说明不会移动、传送或提交任何业务请求。";
     }
 }
@@ -45,6 +50,7 @@ public sealed partial class MobileBootstrapClient
             EnteredMap is not { } entered || Presentation is not { Entered: true, Map: { } map, Hero: { } hero } ||
             map.FacadeId != InstanceId || map.ConnectionGeneration != ConnectionGeneration || map.ScopeEpoch != ScopeEpoch ||
             map.InstanceGuid != entered.InstanceGuid || hero.Guid != HeroGuid) return null;
-        return MobileMapTravelGuideSnapshot.Create(map, EnableCrossMap && map.PortalTravel);
+        return MobileMapTravelGuideSnapshot.Create(map, EnableCrossMap && map.PortalTravel) with
+        { EnduranceCampHint = CanUseBladeRootEnduranceCamp && map.InstanceGuid.MapId == 8 };
     }
 }

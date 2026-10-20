@@ -81,7 +81,7 @@ public sealed partial class BusinessServer
             DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=ordinal,
             FollowupSkipReason=ordinal==1?committed.FollowupSkipReason:null,
             AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth};
-        if(!(MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
+        if(!(MobileBladeRootEnduranceEnabled?(peer.BladeRootEnduranceCampAccepted?MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness):MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness)):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
         // Each ordinal has one committed witness and exactly one native176.
         // Later queries return ordinary state, never another witness or damage.
         PublishMobileTumoState(peer,impactWitness:witness);

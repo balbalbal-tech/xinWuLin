@@ -29,7 +29,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
         float SourceHeadingDegrees, int SourceSpawnLevel, int SourceTemplateLevel,
         int Race, int Camp, int Element, int LeftWeapon, int RightWeapon,
-        float TemplateWalkSpeed, float TemplateRunSpeed, float TemplateWalkTurn, float TemplateRunTurn);
+        float TemplateWalkSpeed, float TemplateRunSpeed, float TemplateWalkTurn, float TemplateRunTurn)
+    { internal bool EnduranceCamp {get;init;} }
     internal sealed record OpaqueSix(int Object32, int Unit32, long Object64, long Locatable64, long Unit64, long Creature64);
     internal sealed record Flags(int Locatable, int UiName, int Aura, int NavAdd, int NavIgnore,
         int Pvp, int PkMode, int TeamSide, int BattleGroup, int CurrentSpellGroup, int SummonSpellId, int CreatureCapabilities);
@@ -95,8 +96,9 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
             throw new InvalidDataException("ordinary_creature_region_contract");
         if(template.PrototypeId==1183 && (sourceProjection is null || walkNavigation is not null))throw new InvalidDataException("combat_creature_projected_stationary_owner_required");
         if(targetHealth is not null&&(!Jianxia2.Shared.MobileBladeRootEnduranceContract.IsKnownHealthPolicy(targetHealth)||template.PrototypeId!=1183||sourceProjection is null||
-            targetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth&&(template.SpawnId!=28732||template.ModelId!=4058||practiceWander||walkNavigation is not null)))
+            targetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth&&(!template.EnduranceCamp&&template.SpawnId!=28732||template.ModelId!=4058||practiceWander||walkNavigation is not null)))
             throw new InvalidDataException("ordinary_target_health_policy");
+        if(template.EnduranceCamp&&(targetHealth!=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth||practiceWander||rootEnemyChase))throw new InvalidDataException("endurance_camp_passive_health_domain");
         CombatTargetHealth=template.PrototypeId==1183?targetHealth??Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth:null;
         DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth);
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
@@ -107,7 +109,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,true)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander||rootEnemyChase?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:CombatTargetHealth?.MaxHp??100,initialMaxHp:CombatTargetHealth?.MaxHp??100,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase)
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:CombatTargetHealth?.MaxHp??100,initialMaxHp:CombatTargetHealth?.MaxHp??100,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
@@ -160,6 +162,14 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         var result=verified with{SpawnId=d.SpawnId,X=d.X,Y=d.Y,Z=d.Z,SourceHeadingDegrees=d.HeadingDegrees};
         ValidateTemplate(result);return result;
     }
+    internal static Template SelectEnduranceCampSpawn(Template verified,uint uid)
+    {
+        ValidateTemplate(verified);
+        if(verified.SpawnId!=28732||verified.PrototypeId!=1183||verified.EnduranceCamp)throw new InvalidDataException("endurance_camp_base");
+        var d=Jianxia2.Shared.MobileBladeEnduranceCampContract.TargetCatalog.Single(x=>x.SpawnId==uid);
+        var value=verified with{SpawnId=d.SpawnId,X=d.X,Y=d.Y,Z=d.Z,SourceHeadingDegrees=d.HeadingDegrees,EnduranceCamp=true};
+        ValidateTemplate(value);return value;
+    }
     internal static byte CombatDirection(Template value)
     {
         ValidateTemplate(value);
@@ -180,7 +190,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         }
         if(v.PrototypeId==1183)
         {
-            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:true,includeCombatField:true).Single(x=>x.SpawnId==v.SpawnId);
+            var d=v.EnduranceCamp?Jianxia2.Shared.MobileBladeEnduranceCampContract.TargetCatalog.Single(x=>x.SpawnId==v.SpawnId):Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:true,includeCombatField:true).Single(x=>x.SpawnId==v.SpawnId);
             if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
                 v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
                 v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=9||v.Race!=2||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||

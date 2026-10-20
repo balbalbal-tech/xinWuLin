@@ -61,7 +61,8 @@ public partial class BusinessMain
     {
         var state = MobileBladeState(owner);
         bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootEnduranceEnabled ?
-            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootEnduranceContract.ActionCatalogVersion && MobileBladeRootEnduranceContract.IsCatalogShapeValid(state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) :
+            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootEnduranceContract.ActionCatalogVersion && MobileBladeRootEnduranceContract.IsCatalogShapeValid(state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) &&
+            (!owner.CanUseBladeRootEnduranceCamp || MobileBladeEnduranceCampContract.IsTargetsShapeValid(state.Targets)) :
             _mobileBladeRootFieldEnabled ?
             state.PolicyId == MobileBladeRootFieldContract.PolicyId && state.ActionCatalogVersion == MobileBladeRootFieldContract.ActionCatalogVersion && MobileBladeRootFieldContract.IsCatalogShapeValid(state.Definitions) && MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) :
             _mobileBladeRootCombatEnabled ?
@@ -76,7 +77,7 @@ public partial class BusinessMain
         var target = current ? selected!.Scope.Project(selected.Entry) : null;
         return new(source, definitions, _mobileBladeSelectedDisplayId, state?.PendingDefinitionId ?? "", owner.Presentation.CurrentMp,
             state?.Weapon?.Known == true, weaponEligible,
-            _mobileBladeRootFieldEnabled ? source && state!.Targets is { Length: > 0 } : state?.TargetKnown == true, current, target?.Name ?? "",
+            owner.CanUseBladeRootEnduranceCamp || _mobileBladeRootFieldEnabled ? source && state!.Targets is { Length: > 0 } : state?.TargetKnown == true, current, target?.Name ?? "",
             _mobileBladeRootEnduranceEnabled ? owner.BladeRootEndurancePending : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldPending : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatPending : owner.BladeActionDemoPending, current && MobileBladeCanCast(owner, selected!.Entry, _mobileBladeSelectedDisplayId),
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled),
             MobileBladeDamageUiEnabled, current && MobileBladeDamageUiEnabled ? target?.Health64 : null, current && MobileBladeDamageUiEnabled ? target?.MaximumHealth64 : null, _mobileBladeRootFieldEnabled,
@@ -91,7 +92,8 @@ public partial class BusinessMain
             source && MobileBladeDamageUiEnabled && owner.HasBladeTestGasSupply,
             source && MobileBladeDamageUiEnabled && owner.CanRefillBladeTestGas,
             MobileBladeDamageUiEnabled && owner.BladeTestGasRefillPending,
-            MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "");
+            MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "",
+            RootEnduranceCamp: owner.CanUseBladeRootEnduranceCamp && owner.EnteredMap?.InstanceGuid.MapId == 8);
     }
     private void ProcessMobileTumoDemoUi()
     {

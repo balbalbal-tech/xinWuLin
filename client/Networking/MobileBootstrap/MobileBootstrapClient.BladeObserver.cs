@@ -54,6 +54,8 @@ public sealed partial class MobileBootstrapClient
             var start = ReadControl<MobileBladeObserverStart>(packet);
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
+            if (start.RuntimeMode == MobileBladeRootEnduranceContract.RuntimeMode && start.TargetUid != MobileBladeRootEnduranceContract.TargetUid && !BladeRootEnduranceCampAdmitted)
+                throw new InvalidDataException("blade_endurance_camp_observer_capability");
             if (MobileBladeObserverContract.RequiresStaffBasicAttackCapability(start.Definition) && !_bladeRootStaffBasicAttackAccepted)
                 throw new InvalidDataException("blade_observer_staff_basic_capability");
             if (MobileBladeObserverContract.RequiresGloveBasicAttackCapability(start.Definition) && !_bladeRootGloveBasicAttackAccepted)

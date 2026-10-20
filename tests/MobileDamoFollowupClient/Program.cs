@@ -926,6 +926,52 @@ Check(!ReferenceEquals(enemyface_creation,enemyface_h.Target.CreationIdentity)&&
 enemyface_h.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);
 Reject(()=>enemyface_h.World(enemyface_packet),"ordinary_face_phase","retired_phase_cannot_apply63_to_old_scope");
 
+// Current25 nearby Camp is separately negotiated; no menu24 or client AI is enabled.
+await using var camp_h=await Harness.Create(camp:true);camp_h.Ready();camp_h.ReceiveMp(100);
+var camp_entries=camp_h.Scope.Entries.Where(e=>MobileBladeEnduranceCampContract.IsTarget(e.Guid.Uid)).OrderBy(e=>e.Guid.Uid).ToArray();
+var camp_a=camp_entries.Single(e=>e.Guid.Uid==MobileBladeEnduranceCampContract.TargetCatalog[0].SpawnId);var camp_b=camp_entries.Single(e=>e.Guid.Uid==MobileBladeEnduranceCampContract.TargetCatalog[1].SpawnId);
+Check(camp_h.Client.CanUseBladeRootEnduranceCamp&&camp_h.Client.CanUseBladeRootEndurance&&!camp_h.Client.CanUseBladeRootField&&camp_entries.Length==11&&camp_entries.All(e=>camp_h.Client.IsBladeRootEnduranceTarget(e)&&camp_h.Scope.Project(e).MaximumHealth64==1440),"camp_exact_eleven_current25_targets_share1440_without_menu24");
+Check(camp_h.StateValue.PolicyId==MobileBladeRootEnduranceContract.PolicyId&&camp_h.StateValue.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&!camp_h.Scope.AllowPathMotion&&!camp_h.Scope.AllowCombatWander&&MobileBladeEnduranceCampContract.TargetCatalog.All(d=>!camp_h.Scope.AllowsBladeEnemyChase(ObjGuid.Create(d.SpawnId,10))),"camp_preserves_original_policy_health_and_no_new_AI_or_walk");
+camp_h.EnableBasic();camp_h.EnableBladeBasic();camp_h.EnableGloveBasic();camp_h.EnableStaffBasic();
+foreach(var weapon in new uint[]{1001,1005,1010})
+{
+    if(camp_h.StateValue.Weapon!.Type!=weapon)await camp_h.Swap(weapon);
+    foreach(var target in camp_entries)
+    {
+        var pos=camp_h.Scope.Project(target).Position;camp_h.PlaceHero(new(pos.X-.5f,0,pos.Z));
+        Check(camp_h.Client.CanCastBladeRootBasicAttack(target)&&camp_h.StateValue.Definitions.Where(d=>d.Requirement!.WeaponType==weapon).All(d=>camp_h.Client.CanCastBladeRootEndurance(target,d.DisplaySkillId)),"camp_each_target_accepts_matching_ordinary_and_original_skill_preflight_"+weapon+"_"+target.Guid.Uid);
+    }
+}
+await camp_h.Swap(1001);var camp_posA=camp_h.Scope.Project(camp_a).Position;camp_h.PlaceHero(new(camp_posA.X-.5f,0,camp_posA.Z));
+var camp_castA=await camp_h.Cast(1038,camp_a);camp_h.Accept(camp_castA);
+Check(camp_castA.Target==camp_a.Guid&&!camp_h.Client.TryCastBladeRootEndurance(camp_b,1038)&&camp_h.Client.BladeRootEnduranceEvents[^1].Target==camp_a,"camp_accepted_A_root_never_retargets_to_B");
+camp_h.CastStage(camp_castA);var camp_hit=camp_h.Witness(camp_castA,2,1,1440,1439);
+Check(MobileBladeEnduranceCampContract.IsWitnessShapeValid(camp_hit)&&!MobileBladeRootEnduranceContract.IsWitnessShapeValid(camp_hit),"camp_witness_uses_explicit_catalog_not_old_single_contract");
+camp_h.Publish(camp_hit);camp_h.Hurt(camp_hit,camp_castA);camp_h.Stop(camp_castA);camp_h.Ready();
+Check(camp_h.Client.BladeRootEnduranceEvents.Any(e=>e.Kind==MobileTumoDemoEventKind.Hurt&&e.Target==camp_a)&&camp_h.Scope.Project(camp_b).Health64==1440,"camp_A_receipt_is_real_held_target_and_does_not_change_B_health");
+var camp_posB=camp_h.Scope.Project(camp_b).Position;camp_h.PlaceHero(new(camp_posB.X-.5f,0,camp_posB.Z));var camp_basic=await camp_h.BasicCast(camp_b);camp_h.Accept(camp_basic);camp_h.CastStage(camp_basic);camp_h.Stop(camp_basic);camp_h.BladeBasicReady();
+Check(camp_basic.Target==camp_b.Guid&&camp_basic.SpellId==11017,"camp_real_ordinary187_targets_selected_B_with_existing_weapon_source");
+Reject(()=>camp_h.PublishState(camp_h.StateValue with{StateSequence=camp_h.StateValue.StateSequence+1,Targets=[new(99999,1)]}),"mobile_tumo_demo_state_domain","camp_rejects_arbitrary_target_directory");
+var camp_originalDead=new PacketWriter();camp_originalDead.Guid(camp_h.Npc);camp_originalDead.String16("");camp_h.World(new(171,camp_originalDead.ToArray()));
+camp_h.PublishState(camp_h.StateValue with{StateSequence=camp_h.StateValue.StateSequence+1,TargetKnown=false,TargetCreationGeneration=0,Targets=camp_h.StateValue.Targets!.Where(t=>t.Uid!=28732).ToArray()});
+Check(!camp_h.Client.IsBladeRootEnduranceTarget(camp_h.Target)&&camp_h.Client.IsBladeRootEnduranceTarget(camp_a)&&camp_h.Client.IsBladeRootEnduranceTarget(camp_b),"camp_survives_original28732_death_with_remaining_targets");
+camp_h.World(MobileWorldCodec.EncodeRemoveObject(camp_a.Guid));Check(!camp_h.Client.IsBladeRootEnduranceTarget(camp_a)&&camp_h.Client.IsBladeRootEnduranceTarget(camp_b),"camp_A83_retires_only_A_selection");
+camp_h.World(camp_h.CreateNpc(camp_a.Guid.Uid));var camp_freshA=camp_h.Scope.Registry.FindController(camp_a.Guid)!;
+Check(!camp_h.Client.IsBladeRootEnduranceTarget(camp_freshA),"camp_same_UID_new82_waits_for_fresh_directory");
+Reject(()=>camp_h.PublishState(camp_h.StateValue with{StateSequence=camp_h.StateValue.StateSequence+1}),"mobile_blade_root_field_target_generation","camp_old_server_generation_cannot_bind_replacement");
+camp_h.PublishState(camp_h.StateValue with{StateSequence=camp_h.StateValue.StateSequence+1,Targets=camp_h.StateValue.Targets!.Select(t=>t.Uid==camp_a.Guid.Uid?t with{CreationGeneration=2}:t).ToArray()});
+Check(camp_h.Client.IsBladeRootEnduranceTarget(camp_freshA),"camp_new_generation_rebinds_only_replacement_A");
+await using var camp_leaving=await Harness.Create(camp:true);camp_leaving.Ready();camp_leaving.ReceiveMp(100);var camp_leaveTarget=camp_leaving.Scope.Registry.FindController(camp_a.Guid)!;var camp_leavePos=camp_leaving.Scope.Project(camp_leaveTarget).Position;camp_leaving.PlaceHero(new(camp_leavePos.X-.5f,0,camp_leavePos.Z));
+var camp_leaveCast=await camp_leaving.Cast(1038,camp_leaveTarget);camp_leaving.Accept(camp_leaveCast);camp_leaving.CastStage(camp_leaveCast);var camp_leaveHit=camp_leaving.Witness(camp_leaveCast,2,1,1440,1439);var camp_leaveState=camp_leaving.PendingState(camp_leaveHit);var camp_prefix=camp_leaving.Call("CaptureTumoLeavingPrefix");camp_leaving.Call("RetireScope");camp_leaving.Field("_tumoRetiredPrefix",camp_prefix);camp_leaving.Field("<Phase>k__BackingField",MobileBootstrapPhase.Leaving);camp_leaving.Field("_bladeRootEnduranceCampAccepted",false);
+Check(!camp_leaving.DrainState(camp_leaveState with{RootImpact=camp_leaveHit with{TargetUid=28732}})&&camp_leaving.DrainState(camp_leaveState)&&camp_leaving.Drain(camp_leaving.HurtPacket(camp_leaveHit,camp_leaveCast)),"camp_retired_prefix_captures_capability_and_drains_only_held_target_receipt");
+var camp_login=(AuthRequest)camp_h.Call("PrepareTumoDemoAuthentication",Op.AuthLogin,new AuthRequest())!;var camp_resume=(ResumeRequest)camp_h.Call("PrepareTumoDemoAuthentication",Op.AuthResume,new ResumeRequest())!;
+Check(camp_login.BladeRootEnduranceCamp&&camp_resume.BladeRootEnduranceCamp&&!camp_login.BladeRootField,"camp_requested_on_current25_login_and_resume_only");
+await using var camp_old=await Harness.Create();camp_old.Ready();camp_old.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true});
+Check(!camp_old.Client.CanUseBladeRootEnduranceCamp&&camp_old.Client.IsBladeRootEnduranceTarget(camp_old.Target),"old_server_falls_back_to_original_single_target25");
+Reject(()=>camp_old.PublishState(camp_old.StateValue with{StateSequence=camp_old.StateValue.StateSequence+1,Targets=[new(28732,1)]}),"mobile_tumo_demo_state_domain","old_server_domain_does_not_silently_admit_camp_directory");
+await using var camp_wrong=await Harness.Create(endurance:false);
+Reject(()=>camp_wrong.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootCombatAccepted=true,BladeRootEnduranceCampAccepted=true}),"blade_endurance_camp_unrequested_capability","camp_is_not_granted_to_other_Root_modes");
+
 Console.WriteLine($"FINALPASS {checks} Root client checks including bounded public observer v1/v2/v3 controls; synthetic wire, no Host or Store claim");
 
 
@@ -983,10 +1029,10 @@ sealed class Harness : IAsyncDisposable
     public int MaximumHp { get; }
     public long ClockMs { get; set; }
     public MobileTumoDemoState StateValue => _state;
-    private readonly bool _chase;
-    private Harness(bool endurance,bool chase)
+    private readonly bool _chase, _camp;
+    private Harness(bool endurance,bool chase,bool camp)
     {
-        _chase=chase; MaximumHp = endurance ? 1440 : 144;
+        _chase=chase; _camp=camp; MaximumHp = endurance ? 1440 : 144;
         Client = new(requireGodotPresentation: true, monotonicMilliseconds: () => ClockMs, enableRepeatedPath: true, enableNativeClock: true, enableOrdinaryCreature: true, enableEquipmentCrossMap: true, enableMultiCornerPath: true, enableBladeRootCombat: !endurance, enableBladeRootEndurance: endurance);
         Tumo = new() { DefinitionId = MobileBladeRootCombatContract.TumoDefinitionId, ConfigurationDigest = new string(endurance ? 'c' : 'a', 64), SourceSkillId = 2359, DisplaySkillId = 1038, Level = 1, ManaCost = 1, ChantMilliseconds = 0, ChannelMilliseconds = 666, CastMilliseconds = 266, NormalStopMilliseconds = 1000 };
         Tumo = Tumo with { Cooldown = MobileBladeCooldownContract.ForDefinitionId(Tumo.DefinitionId), Requirement = MobileLuohanRootContract.RequirementForDefinitionId(Tumo.DefinitionId) };
@@ -1036,12 +1082,14 @@ sealed class Harness : IAsyncDisposable
         World(AttributeCodec.Encode(AttributeCodec.CreateMasked(85,Hero,ObjectPropertyType.Hero,new AttributeValue[]{new(5,checked((ulong)mp)),new(6,110)})));
         if(!ReferenceEquals(hero,Client.Presentation.Hero))throw new InvalidDataException("fixture85_replaced_creation");
     }
-    public static async Task<Harness> Create(bool endurance = true,bool chase = false)
+    public static async Task<Harness> Create(bool endurance = true,bool chase = false,bool camp = false)
     {
-        var h = new Harness(endurance,chase); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
+        if(camp&&!endurance)throw new ArgumentException("fixture_camp_requires_endurance");
+        var h = new Harness(endurance,chase,camp); h._listener = new(IPAddress.Loopback, 0); h._listener.Start(); var incoming = h._listener.AcceptTcpClientAsync();
         if (!await Task.Run(() => h.Client.Connection.ConnectAsync("127.0.0.1", ((IPEndPoint)h._listener.LocalEndpoint).Port))) throw new IOException("loopback_connect");
         h._peer = await incoming;
-        h.Scope = new(h.Hero, h.Map, 2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true, allowBladeEnemyChase:chase); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
+        h.Scope = new(h.Hero, h.Map, camp?2+MobileBladeEnduranceCampContract.TargetCatalog.Count:2, OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true, allowCombatNpc: true, allowBladeEnemyChase:chase,allowBladeEnduranceCamp:camp); h.Scope.Receive(h.CreateNpc()); h.Target = h.Scope.Registry.FindController(h.Npc)!;
+        if(camp){foreach(var d in MobileBladeEnduranceCampContract.TargetCatalog)h.Scope.Receive(h.CreateNpc(d.SpawnId));h.Field("_bladeRootEnduranceCampAccepted",true);}
         h.Field("<Phase>k__BackingField", MobileBootstrapPhase.InMap); h.Field("<EnteredMap>k__BackingField", new PlayerEnterMap(h.Hero, h.Map, default, new(0, 0, 1)));
         h.Field("<RepeatedPath>k__BackingField", new MobileRepeatedPathState(h.Hero, default, new(0, 0, 1))); h.Field("<OrdinaryScope>k__BackingField", h.Scope);
         h.Field("<Presentation>k__BackingField", new MobileBootstrapSnapshot(new MobileMapPresentation(h.Client.InstanceId, h.Client.ConnectionGeneration, h.Client.ScopeEpoch, h.Hero, h.Map, default) { PortalTravel = true }, true, new MobileHeroPresentation(h.Hero, h.Map, default, 1011, "fixture", 1, 100, 105, 0, false) { Mp = 100, MaxMp = 110 }, new Dictionary<ObjGuid, MobileNpcPresentation>()));
@@ -1057,6 +1105,7 @@ sealed class Harness : IAsyncDisposable
         h.Field("<EquipmentState>k__BackingField", new MobileEquipmentState(h.Hero, body, tumoDemo: true, luohanRoot: true));
         ((Dictionary<ObjGuid, CreateObjectMessage>)typeof(MobileBootstrapClient).GetField("_objects", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(h.Client)!).Add(h.Hero, new(h.Hero, body));
         h._state = new() { PolicyId = endurance ? MobileBladeRootEnduranceContract.PolicyId : MobileBladeRootCombatContract.PolicyId, ActionCatalogVersion = MobileBladeRootCombatContract.ActionCatalogVersion, DachengPassive = MobileDachengPassiveContract.Grant, Definitions = [h.Tumo, h.Wubu, h.Zhanmo, h.Ranmu, h.Fengmo, h.Wuchang, h.Damo, h.Luohan, h.Jiaye, h.Weituo, h.Wenshu, h.Daxumi, h.Fuhu], Enabled = true, Saved = true, CharacterId = 42, Generation = 1, MovementSession = "root-fixture", MapId = 8, StateSequence = 0, PlayerRevision = 1, Revision = 0, ServerTimeMs = 100, NextCastSequence = 1, TargetUid = 28732, TargetKnown = true, TargetCreationGeneration = 1, TargetHealth = endurance ? MobileBladeRootEnduranceContract.TargetHealth : null, Status = "ready", Available = true, Weapon = new() { Known = true, Approved = true, WireGuid = id, Serial = id, Type = 1001, SourceInstanceId = 1, SourceGeneration = 1, BagSlot = -1, InventoryRevision = 1 } };
+        if(camp)h._state=h._state with{Targets=h.Scope.Entries.Where(e=>MobileBladeEnduranceCampContract.IsTarget(e.Guid.Uid)).OrderBy(e=>e.Guid.Uid).Select(e=>new MobileBladeRootFieldTarget(e.Guid.Uid,1)).ToArray()};
         h.PlaceNearTarget(); // Existing casts now satisfy the actual Host range precondition.
         h._state = h._state with { Cooldowns=h._state.Definitions.Select(d=>new MobileBladeCooldownState(d.DefinitionId,0)).ToArray(),CooldownClockValid=true,Gas=new(MobileLuohanRootContract.GasPolicyId,1,10,10,1) };
         return h;
@@ -1067,7 +1116,7 @@ sealed class Harness : IAsyncDisposable
     public void World(Mobile p) => Call("HandleWorld", p);
     public Mobile CreateNpc(uint uid = 28732)
     {
-        var d = MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d => d.SpawnId == uid);
+        var d = _camp&&uid!=28732 ? MobileBladeEnduranceCampContract.TargetCatalog.Single(d=>d.SpawnId==uid) : MobileOrdinaryDefinitions.ForMap(8,true,true,true).Single(d => d.SpawnId == uid);
         var body = new CreatureCreateBody { Locatable = new() { InstanceGuidConsumedDiscarded = Map, Position = new(d.X, d.Y, d.Z), Direction = d.HeadingDegrees switch { 0 => new(0,0,1), 90 => new(1,0,0), 180 => new(0,0,-1), 270 => new(-1,0,0), _ => throw new InvalidDataException("fixture_heading") }, ModelId = d.ModelId, LifeTimeMilliseconds = -1 }, Unit = new() { CharPrototypeId = d.PrototypeId }, Creature = new() { SpawnId = uid, NameOverride = d.Name } };
         if(_chase){body.Values32[9]=BitConverter.SingleToInt32Bits(4);body.Values32[10]=BitConverter.SingleToInt32Bits(360);}
         body.Values32[4] = 1; body.Values64[3] = body.Values64[4] = MaximumHp; return MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(uid, 10), body), Hero);
@@ -1147,9 +1196,9 @@ sealed class Harness : IAsyncDisposable
         PendingCastSerial=0,PendingCastInstance=0,PendingDefinitionId="",Status="ready",Available=true,
         StaffBasicAttack=new(MobileBladeStaffBasicAttackContract.PolicyId,1,StaffBasic,Client.EquipmentState!.Equipment.Any(i=>i.Item.TypeId==1010),deadline)}); }
     public MobileBladeObserverStart ObserverStaffStart(uint serial)=>ObserverStart(serial,11277) with{PolicyId=MobileBladeObserverContract.PolicyIdFor(StaffBasic),PolicyVersion=MobileBladeObserverContract.VersionFor(StaffBasic),Definition=StaffBasic};
-    public async Task<MobileSpellCastRequest> BasicCast()
+    public async Task<MobileSpellCastRequest> BasicCast(New_OrdinaryObject? target = null)
     {
-        if(!Client.TryCastBladeRootBasicAttack(Target))throw new InvalidDataException("fixture_basic_cast_"+Client.BladeRootBasicAttackUnavailableReason(Target));
+        if(!Client.TryCastBladeRootBasicAttack(target ?? Target))throw new InvalidDataException("fixture_basic_cast_"+Client.BladeRootBasicAttackUnavailableReason(Target));
         var packet=await ReadWire();if(packet.Opcode!=187)throw new InvalidDataException("fixture_basic187");
         return MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
     }

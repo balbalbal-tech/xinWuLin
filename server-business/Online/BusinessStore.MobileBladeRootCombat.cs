@@ -226,7 +226,7 @@ internal static class MobileBladeRootCombatPolicy
     }
     internal static void RequireAcceptedTargetUid(OnlineState state,uint? uid)
     {
-        if(EnduranceWorldEnabled(state)?uid!=MobileBladeRootEnduranceContract.TargetUid:
+        if(EnduranceWorldEnabled(state)?uid is not uint enduranceUid||!MobileBladeEnduranceCampContract.IsTarget(enduranceUid):
            FieldWorldEnabled(state)?uid is not uint actual||!MobileBladeRootFieldContract.IsTarget(actual):uid is not null)
             throw new InvalidDataException("blade_root_accepted_target_uid");
     }

@@ -42,7 +42,7 @@ public sealed partial class BusinessServer
         var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
         var snap=old.Creature.Capture();
         if(!snap.Live||!snap.IsDead||old.Creature.CombatTargetHealth is not{} health||snap.ResourceState.MaxHp!=health.MaxHp||
-            health!=(MobileBladeRootEnduranceEnabled&&old.Subject.SourceNpcId==28732?Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth:Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth)||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
+            health!=(MobileBladeRootEnduranceEnabled&&Jianxia2.Shared.MobileBladeEnduranceCampContract.IsTarget(old.Subject.SourceNpcId)?Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth:Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth)||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
             throw new InvalidOperationException("combat_rebuild_common_dead_owner");
         maps.ValidateCombatReplacement(old);
         var world=old.LoadedWorld??throw new InvalidOperationException("combat_rebuild_world");

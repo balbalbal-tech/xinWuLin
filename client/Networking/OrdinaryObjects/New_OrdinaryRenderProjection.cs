@@ -113,6 +113,7 @@ public sealed class New_OrdinaryRenderScope
     public bool AllowCombatFieldWander { get; }
     public bool AllowsCombatWander(ObjGuid guid)=>AllowCombatWander&&Instance.MapId==8&&guid==ObjGuid.Create(guid.Uid,10)&&definitions.ContainsKey(guid)&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,guid.Uid,AllowCombatDensityWander,AllowCombatFieldWander);
     public bool AllowBladeEnemyChase { get; }
+    public bool AllowBladeEnduranceCamp { get; }
     public bool AllowsBladeEnemyChase(ObjGuid guid)=>AllowBladeEnemyChase&&Instance.MapId==MobileBladeEnemyCombatContract.MapId&&
         guid==ObjGuid.Create(MobileBladeEnemyCombatContract.NpcUid,10)&&definitions.TryGetValue(guid,out var d)&&
         d.PrototypeId==MobileBladeEnemyCombatContract.PrototypeId&&d.ModelId==MobileBladeEnemyCombatContract.ModelId;
@@ -124,9 +125,11 @@ public sealed class New_OrdinaryRenderScope
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false, bool allowBladeEnduranceCamp = false)
     {
         if(allowBladeEnemyChase&&(!allowCombatNpc||!crossMapEntries||allowPathMotion||allowCombatWander||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("blade_enemy_chase_scope");
+        if(allowBladeEnduranceCamp && (!allowCombatNpc || allowCombatDensity || allowCombatField || allowPathMotion || allowCombatWander || admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !crossMapEntries))throw new ArgumentException("blade_endurance_camp_scope");
+        AllowBladeEnduranceCamp=allowBladeEnduranceCamp;
         AllowBladeEnemyChase=allowBladeEnemyChase;
         if(allowCombatWander&&(!allowCombatNpc||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("combat_wander_scope");
         AllowCombatWander=allowCombatWander;
@@ -144,6 +147,7 @@ public sealed class New_OrdinaryRenderScope
         if(allowPathMotion && (admissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) || !(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("ordinary_path_policy");
         if (allowWestCreature && (admissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId != 8 || allowPathMotion)) throw new ArgumentException("ordinary_west_policy");
         IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries, includeLearningNpc: crossMapEntries, includeCombatNpc: allowCombatNpc, includeCombatDensity: allowCombatDensity, includeCombatField: allowCombatField) : Array.Empty<MobileOrdinaryDefinition>();
+        if(allowBladeEnduranceCamp && instance.MapId==8)entries=entries.Concat(MobileBladeEnduranceCampContract.TargetCatalog).ToArray();
         if (admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && (entries.Count != capacity || crossMapEntries && allowPathMotion)) throw new ArgumentException("ordinary_entry_table");
         definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(entries.ToDictionary(d => ObjGuid.Create(d.SpawnId,10)));
         if(admissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1 && (capacity!=1||!allowPathMotion||!(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("remote_scope_policy");
