@@ -35,7 +35,7 @@ public partial class GameUi
             { button.Disabled = false; button.TooltipText = hint; button.FocusMode = FocusModeEnum.None; }
         }
         Bind("$menuBtn", ToggleAdventureHudMenu, "MobileBootstrapMenu", "系统菜单");
-        Bind("$WorldMapBtn", ShowMobileMapTravelGuide, "MobileMapTravelGuide", "地图与返回说明（只读，不会传送）");
+        Bind("$WorldMapBtn", ShowMobileMapTravelGuide, "MobileMapTravelGuide", "地图说明与步行门户（需明确点击，不会瞬移）");
         Bind("$bagBtn", () =>
         {
             if (MobileEquipmentToggleRequested?.Invoke() == true && _adventureHudMenu is { } menu) menu.Visible = false;

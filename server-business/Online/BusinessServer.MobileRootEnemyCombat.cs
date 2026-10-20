@@ -32,15 +32,20 @@ public sealed partial class BusinessServer
     {scope=peer.MobileWorld!;return peer.BladeRootEnemyCombatAccepted&&MobileBladeRootCombatEnabled&&TumoOwner(peer,out scope);}
     private void QueueMobileRootEnemyCombat(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal,MobileBladeRootImpactWitness hit)
     {
+        ApplyRootEnemyControl(peer,scope,cast,root,ordinal,hit);
         if(!peer.BladeRootEnemyCombatAccepted||cast.Target.Subject.SourceNpcId!=MobileBladeEnemyCombatContract.NpcUid||hit.Damage<=0||hit.HpAfter<=0||
             ordinal==2&&root.RootImpact?.Trace.Damage>0||root.Sequence<=_mobileRootEnemyObservedThrough.GetValueOrDefault(scope.Character))return;
         _mobileRootEnemyObservedThrough[scope.Character]=root.Sequence; // Rejected causes are consumed; never backfill.
         if(_mobileRootEnemyEngagement is not null||!RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||
             scope.PlayerConnection is not{} lease||KnownTumoTarget(scope,28732) is not{} actual||!ReferenceEquals(actual,cast.Target))return;
+        CancelRootEnemyReturnHome(actual);
         _mobileRootEnemyEngagement=new(peer,scope,lease,actual,root.Sequence,ordinal,_time.GetTimestamp());
     }
     private void RetireMobileRootEnemyCombat(Peer peer)
-    {if(_mobileRootEnemyEngagement is{} held&&ReferenceEquals(held.Peer,peer))RetireRootEnemyEngagement(held);}
+    {
+        if(_rootEnemyControlOwner is{} control&&ReferenceEquals(control.Peer,peer))RetireRootEnemyControl(control);
+        if(_mobileRootEnemyEngagement is{} held&&ReferenceEquals(held.Peer,peer))RetireRootEnemyEngagement(held);
+    }
     private T CommitRootEnemy<T>(Peer peer,Func<OnlineState,T> stage,Action validate)
     {
         if(!AllBusinessSaved||_mobileGrowthLease is not null||!RootEnemyOwner(peer,out var scope))throw new InvalidOperationException("root_enemy_commit_owner");
@@ -64,6 +69,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileRootEnemyCombat()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("root_enemy_gate");
+        if(_rootEnemyControlOwner is{} control)IsRootEnemyControlPaused(control.Npc);
         if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobileRootEnemyEngagement is not{} held)return;
         var peer=held.Peer;var scope=held.Scope;
         double elapsedDouble=_time.GetElapsedTime(held.Started,_time.GetTimestamp()).TotalMilliseconds;
@@ -74,6 +80,9 @@ public sealed partial class BusinessServer
         {RetireRootEnemyEngagement(held);return;}
         var npc=held.Npc.Creature.Capture();var metric=scope.Registry.CaptureMetric(runtime);
         if(metric.Resources.Hp<=0||npc.IsDead){RetireRootEnemyEngagement(held);return;}
+        // NEW pause suspends dispatch, not the lifetime/cooldown clock. No queued attacks or catch-up.
+        if(IsRootEnemyControlPaused(held.Npc))
+        {StopRootEnemyChase(held,held.ChasePlans>held.StoppedPlan);return;}
         if(!PracticeNear(MetricWire(metric.State.Position),npc.Position,MobileBladeEnemyCombatContract.RangeMetres)||
             peer.BladeRootEnemyChaseAccepted&&Jianxia2.MobileMetric.MetricPoint.Distance(held.Npc.Creature.InspectProjectedState().SourcePoint.Metric,metric.State.Position)>MobileBladeEnemyChaseContract.RangeMetres)
         {

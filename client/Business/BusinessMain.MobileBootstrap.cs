@@ -232,6 +232,7 @@ public partial class BusinessMain
         InitializeMobileEquipment();
         InitializeMobileLifeSkillJournal();
         InitializeMobileTaskJournal();
+        InitializeMobilePortalWalk();
         InitializeMobileCombat();
         InitializeMobileTumoDemoUi();
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;

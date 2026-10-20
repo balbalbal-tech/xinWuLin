@@ -5,6 +5,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
+    public event Func<MobileMapPresentation, bool>? MobilePortalWalkRequested;
     private Func<MobileMapTravelGuideSnapshot?>? _mobileMapTravelGuideProvider;
     private SourcePrefabView? _mobileMapTravelGuidePanel;
     internal bool MobileMapTravelGuideOpen => _section == "mobile-map-travel-guide" && ModalOpen &&
@@ -25,7 +26,8 @@ public partial class GameUi
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_map_guide_source_template"); template.Visible = false;
         var rich = panel.SetRichText("$connectLbl", GsText(snapshot.Describe()));
         bool campGuide = snapshot.EnduranceCampHint && snapshot.Map.InstanceGuid.MapId == 8;
-        float row = panel.GridCell(grid).Y; int optionRows = campGuide ? 2 : 1; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
+        bool portalWalk = snapshot.CrossMapNegotiated && snapshot.Portal is not null;
+        float row = panel.GridCell(grid).Y; int optionRows = 1 + (campGuide ? 1 : 0) + (portalWalk ? 1 : 0); Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         if (rich is not null && original is Rect2 clip)
         {
             var owner = (Control)rich.GetParent(); var labelRect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
@@ -56,11 +58,30 @@ public partial class GameUi
                 ShowMobileMapTravelGuide(); // Rechecks current owner; never reuse a captured position.
             };
         }
+        Control? walkItem = null;
+        if (portalWalk)
+        {
+            walkItem = panel.CloneSubtree(template, grid);
+            walkItem.Position = item.Position;
+            item.Position += new Vector2(0, row);
+            TextIn(walkItem, "$nameLbl", "步行至本图门户");
+            var walkButton = FirstButton(walkItem) ?? throw new InvalidDataException("mobile_map_guide_walk_button");
+            walkButton.Name = "MobileMapTravelGuideWalkPortal";
+            walkButton.TooltipText = "仅本次真实寻路；新移动或空格停止。到达后由服务器校验转图，不会连跳。";
+            walkButton.Pressed += () =>
+            {
+                if (!MobileMapTravelGuideOpen || !ReferenceEquals(panel, _mobileMapTravelGuidePanel) ||
+                    _mobileMapTravelGuideProvider?.Invoke() is not { } current || current.Map != snapshot.Map) return;
+                if (MobilePortalWalkRequested?.Invoke(snapshot.Map) == true) CloseMobileMapTravelGuide();
+                else TextIn(walkItem, "$nameLbl", "路线或状态不可用（重试）");
+            };
+        }
         if (original is not null)
         {
             var options = new Control { Name = "MobileMapGuideOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(options);
             var position = item.Position; item.Reparent(options, false); item.Position = position;
             if (refreshItem is not null) { var refreshPosition = refreshItem.Position; refreshItem.Reparent(options, false); refreshItem.Position = refreshPosition; }
+            if (walkItem is not null) { var walkPosition = walkItem.Position; walkItem.Reparent(options, false); walkItem.Position = walkPosition; }
             panel.MakeScroll(grid, bounds, options, "MobileMapGuideOptionsScroll");
         }
         grid.GetParent().MoveChild(grid, -1);

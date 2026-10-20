@@ -4,7 +4,7 @@ using Jianxia2.Shared;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
-// NEW read-only help. Map identity is the current admitted 44/42 projection;
+// NEW help snapshot plus explicit one-shot portal walking. Map identity is the current admitted 44/42 projection;
 // names/endpoints use the same original-worlddb policy data as Host portals.
 public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, bool CrossMapNegotiated,
     string? CurrentMapName, string? TargetMapName, MobileWalkPortal? Portal)
@@ -48,24 +48,40 @@ public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, boo
     }
     public string Describe()
     {
-        string text = DescribeCampDirection() + "地图与返回说明（NEW只读）\n当前地图：" +
+        string text = DescribeCampDirection() + "地图与返回说明（NEW）\n当前地图：" +
             (CurrentMapName ?? "名称尚未开放") + "（" + Map.InstanceGuid.MapId.ToString(CultureInfo.InvariantCulture) + "）\n";
         if (!CrossMapNegotiated)
             text += "当前会话未启用跨图。请使用匹配的跨图测试入口重新连接；本说明不会开启地图。\n";
         else if (Portal is not { } portal || TargetMapName is null)
             text += "当前地图的门户说明尚未开放，不能据此确认可前往的地图。\n";
         else
-            text += "当前会话支持跨图；切换仍由服务器最终校验。\n前往" + TargetMapName + "：自行走近“" + portal.Name + "”。\n门户 X " +
+            text += "当前会话支持跨图；切换仍由服务器最终校验。\n前往" + TargetMapName + "：走近“" + portal.Name + "”。\n门户 X " +
                 portal.X.ToString("0.###", CultureInfo.InvariantCulture) + " / Z " + portal.Z.ToString("0.###", CultureInfo.InvariantCulture) +
                 "，触发半径 " + MobileWalkPortal.ActivationRadius.ToString(CultureInfo.InvariantCulture) + "。\n";
         if (EnduranceCampHint && Map.InstanceGuid.MapId == 8)
             text += "NEW耐打测试营地：入口附近新增28只耐打测试怪，相邻约5–6米；最近初始坐标 X 63.5 / Z 11.5，距传送落点约5.7米。初始分布区域 X 38.5–71.5 / Z 5.5–33.5，原目标28732保持原位，总计29只。\n对照右上角自身坐标走近并停稳。点击目标选中，再点同一目标可普通攻击；技能用K选择，关闭后按1。\n这是临时测试布置，不是原版刷怪配置或怪物实时坐标；攻击结果由服务器确认。\n";
-        return text + "这里只提供25↔8原门户说明，不提供其他地图传送。\n返回角色列表：先关闭对话，再用系统→角色列表（或 Esc）；这不会把角色传回城。\n本说明不会移动、传送或提交任何业务请求。";
+        return text + "这里只提供25↔8原门户说明，不提供其他地图传送。\n返回角色列表：先关闭对话，再用系统→角色列表（或 Esc）；这不会把角色传回城。\n打开或刷新说明不会移动。仅点击“步行至本图门户”才提交一次真实寻路；不可达时不会直线穿越，不会瞬移或跨图后继续寻路。";
     }
 }
 
 public sealed partial class MobileBootstrapClient
 {
+    // One explicit click = one existing path operation. No arrival callback,
+    // transfer request, timer or persistent travel intent is introduced here.
+    // Replacing movement, death and scope retirement retain their normal fences.
+    public bool RequestWalkToCurrentPortal(MobileMapPresentation expectedMap)
+    {
+        var guide = ReadMapTravelGuide();
+        if (guide is not { CrossMapNegotiated: true, Portal: { } portal } ||
+            guide.Map != expectedMap || guide.Map.InstanceGuid.MapId is not (25 or 8) ||
+            portal.SourceMapId != guide.Map.InstanceGuid.MapId || !MultiCornerPathAccepted ||
+            RepeatedPath is not { CanClick: true } || !CanUseLocalPath()) return false;
+        // The endpoint is the exact shared source portal, never its target-map spawn.
+        // RequestRepeatedPath validates the complete navigation route before replacing
+        // an existing operation, and queues only the normal movement packet batch.
+        return RequestRepeatedPath(new((float)portal.X, 0, (float)portal.Z));
+    }
+
     public MobileMapTravelGuideSnapshot? ReadMapTravelGuide()
     {
         // Successful AuthResult must match the exact RuntimeMode before selection

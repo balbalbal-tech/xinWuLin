@@ -418,6 +418,7 @@ public sealed partial class BusinessServer
         CompleteMobileCombatAutomaticRebuild();
         CompleteMobileRetaliations();
         CompleteMobileRootEnemyCombat();
+        CompleteMobileRootEnemyReturnHome();
         CompleteMobileWenshu();
         TickMobileBasicAttack(true);
         TickMobileRootBasicAttack();

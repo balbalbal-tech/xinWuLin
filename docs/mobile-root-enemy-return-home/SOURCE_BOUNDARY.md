@@ -1,0 +1,17 @@
+# NEW single NPC noncombat return-home
+
+This temporary gameplay policy is NEW, not recovered native return, evade, hate reset, or native chase memberC0. It supplements the existing named chase scheduler only for map8 UID28732 / prototype1183 / model4058, the original menu25 single retaliating 无赖. The other 28 Endurance targets remain passive; Field29 is not expanded.
+
+After the current engagement retires, its FIFO is stopped before dropping ownership. Only a negotiated chase-capable engagement may start return. Return owns the exact live NPC entry, creation and loaded world, not the departed player's lease. Its endpoint is the existing source template X/Z used to construct that NPC. It reuses InspectPracticeChasePlan/TryQueueRootEnemyChase and therefore the same source-region navigation and real finite FIFO, plus the already negotiated original215/217 publication. It never snaps, teleports, changes heading by fiat, sends fake83/82, or creates a replacement.
+
+NEW bounds: at most four successful route plans, at least six accepted Core frames between plans, and fewer than400 accepted Core frames from return creation. These are explicitly temporary scheduler choices, not original timings. Arrival requires stationary motion and empty pending/current/route tokens within0.02m of home. Unreachable navigation, queue rejection or exhausted bounds retires return after stopping motion. A control pause stops the route and consumes the same original return deadline; expiry can replan within the original budget.
+
+A new eligible positive committed impact stops return before starting a fresh ordinary first-owner engagement; this does not revive the retired cause or retarget an active engagement. Control and return lanes share IsRootEnemyControlPaused(MobileOrdinaryMapEntry), and the control/combat lane calls PauseRootEnemyReturnHome(actual) synchronously when applying control to stop any return before the next accepted movement step, and supplies CancelRootEnemyReturnHome(actual) immediately before engagement creation. No owner is searched or selected during return.
+
+Death, disposed/retired loaded world, destroyed NPC, or replacement identity invalidates return. Death/disposal already cancels its source FIFO; return does not call into a dead source owner. No return state is persisted or reconstructed on cold startup. No health mutation, healing, respawn, damage, attack, random draw, new packet, or new source arithmetic is added. Existing144/1440 health and540 replacement policy remain untouched.
+
+## Evidence and limits
+
+The isolated MobileRootEnemyReturnHomePolicy executable compiles the actual production return-home partial and contract against explicitly fake adapters. Twenty-five checks pass for endpoint/budget/capability, pending/moving guards, stop-on-pause and bounded resume, arrival, timeout, death, retired world, replacement, unreachable/rejected route, exact cancellation, mutual exclusion, unsaved state and cold initialization. It does not prove real navigation, TCP, gameplay visuals, live death/540, or end-to-end Damo172 integration. Root full build and serial Host validation remain required.
+
+Existing chase Host assertions that owner Leave leaves an empty FIFO indefinitely need to distinguish the stopped retired chase from the newly queued noncombat home route; old cause replay remains forbidden. This is an intentional documented NEW difference, not a regression to mask by changing original packet or health rules.

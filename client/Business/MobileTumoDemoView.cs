@@ -103,7 +103,7 @@ internal sealed record MobileTumoDemoView(
     internal string Reason => GasRefillPending ? GasRefillReason : Pending ? PendingText :
         RootEndurance && !EndurancePolicyKnown ? EndurancePolicyText :
         !SourceKnown ? (RootCombat ? "等待服务器确认当前单主根试验战斗目录。" : "等待服务器确认两项刀法演示配置。") :
-        Selected is null ? (RootCombat ? "先按K选择本档服务器已确认的技能，再使用快捷1。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :
+        Selected is null ? (RootCombat ? "先按K，用1–6选择编辑槽并绑定本档服务器已确认的技能，再使用对应快捷键。" : "先按K明确选择屠魔或无怖，再使用快捷1。") :
         RootCombat && !RequirementKnown ? "技能装备与资源要求尚待服务器确认。" :
         ManaCost is null or < 0 ? "内力消耗未知，暂不能提交。" :
         !WeaponKnown ? "当前装备资格未知，等待服务器确认。" :
@@ -119,7 +119,7 @@ internal sealed record MobileTumoDemoView(
         RootCombat && (!CooldownKnown || !Cooldown.ClockValid || Cooldown.RemainingMs > 0) ? CooldownText :
         !CanSubmit ? (string.IsNullOrWhiteSpace(Status) ? "当前操作尚不可提交，请等待服务器状态。" : Status) :
         TargetLocallyInRange is null ? "当前位置与目标距离待同步，请停止移动后再操作。" :
-        "已选中" + TargetName + "，快捷1将提交一次" + Name + ModeName + "。";
+        "已选中" + TargetName + (RootCombat ? "，对应快捷槽将提交一次" : "，快捷1将提交一次") + Name + ModeName + "。";
     // Never expose an arbitrary server/internal exception or filesystem path.
     internal static string ServerReason(string? error, string? status, string? code, bool rootCombat = false, bool rootField = false) => (error is { Length: > 0 } ? error : code is { Length: > 0 } ? code : status) switch
     {

@@ -12,7 +12,11 @@ public sealed partial class BusinessServer
     {
         try{StopRootEnemyChase(held,false);}
         catch{_mobileRootEnemyEngagement=null;EnterMobileGlobalRecovery();throw;}
-        if(ReferenceEquals(_mobileRootEnemyEngagement,held))_mobileRootEnemyEngagement=null;
+        if(ReferenceEquals(_mobileRootEnemyEngagement,held))
+        {
+            _mobileRootEnemyEngagement=null;
+            BeginRootEnemyReturnHome(held);
+        }
     }
     private void StopRootEnemyChase(RootEnemyEngagement held,bool requireCommand)
     {
