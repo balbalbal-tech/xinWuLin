@@ -18,7 +18,7 @@ public partial class OriginalTargetSelection
             EnsureLoaded();_localIdentity=identity;_localEntityId=target.EntityId;
             _target=target;_targetParent=target.GetParent();Age=retainedAge;long serial=++_serial;
             _exit=()=>{if(serial==_serial&&ReferenceEquals(_localIdentity,identity)&&ReferenceEquals(_target,target))Clear("target_retired");};
-            target.TreeExiting+=_exit;TopLevel=true;GlobalTransform=target.GlobalTransform;Visible=true;
+            target.TreeExiting+=_exit;TopLevel=true;GlobalTransform=NewTopDownSelectionTransform(target);Visible=true;
             Diagnostic="original_sfx_ty1003_local";UpdateLayers();return true;
         }
         catch(Exception error){_loadFailed=true;Clear("original_selection_assets_failed");GD.PrintErr("ORIGINAL_TARGET_SELECTION_FAILED "+error.GetType().Name+" "+error.Message);return false;}

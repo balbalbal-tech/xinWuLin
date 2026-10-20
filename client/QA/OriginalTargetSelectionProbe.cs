@@ -59,7 +59,8 @@ public partial class OriginalTargetSelectionProbe:Node3D
             var marker=view.QaOriginalTargetSelection??throw new InvalidDataException("marker_not_created");ulong markerId=marker.GetInstanceId();
             await Wait(.15);
             Check(marker.Current?.EntityId==105004&&marker.TargetInstanceId==firstActor.GetInstanceId()&&marker.MeshCount==2&&marker.VisibleMeshCount==2,"original_two_layers_visible_after_emission");
-            Check(marker.GlobalTransform.IsEqualApprox(firstActor.GlobalTransform),"target_root_transform_matches_original_attachment");
+            Check(marker.GlobalTransform.IsEqualApprox(firstActor.GlobalTransform *
+                new Transform3D(new Basis(Vector3.Right,-Mathf.Pi/3),Vector3.Zero)),"new_topdown_selection_adaptation_preserves_root_origin");
             var geometry=marker.GetChildren().OfType<MeshInstance3D>().ToArray();
             Check(geometry.Length==2&&VertexCount(geometry[0].Mesh!)==72&&
                 VertexCount(geometry[1].Mesh!)==4,"original_mesh_and_local_billboard_distinct");
