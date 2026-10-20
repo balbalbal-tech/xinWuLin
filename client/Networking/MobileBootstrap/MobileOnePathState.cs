@@ -25,14 +25,25 @@ public sealed class MobileOnePathState
         if (hero.TypeId != 11 || !Domain(position) || !Direction(direction)) throw new InvalidDataException("mobile_motion_initial");
         HeroGuid = hero; _x = position.X; _z = position.Z; _direction = direction;
     }
-    public static NavigationMesh LoadNavigation(string path)
+    public static NavigationMesh LoadNavigation(string path, MobileMapDefinition? definition = null)
     {
+        definition ??= MobileMapDefinition.Default;
         using var doc = JsonDocument.Parse(NavigationMesh.ReadPayload(path));
-        var root = doc.RootElement; var nav = root.GetProperty("navigation");
-        if (root.GetProperty("schemaVersion").GetInt32() != 1 || nav.GetProperty("kind").GetString() != "unity-native-navmesh-v16" ||
-            nav.GetProperty("source").GetProperty("scene").GetString() != "Assets/AssetUse/Scene/10025_quanzhou.unity")
+        VerifyNavigationIdentity(doc.RootElement, definition);
+        return NavigationMesh.FromJson(doc.RootElement.GetProperty("navigation"));
+    }
+    internal static void VerifyNavigationIdentity(JsonElement root, MobileMapDefinition definition)
+    {
+        // Definition is selected from the closed supported-map catalog, never
+        // inferred from the payload or from a caller-supplied scene string.
+        if (root.ValueKind != JsonValueKind.Object ||
+            !root.TryGetProperty("schemaVersion", out var schema) || schema.ValueKind != JsonValueKind.Number ||
+            !schema.TryGetInt32(out int version) || version != 1 ||
+            !root.TryGetProperty("navigation", out var nav) || nav.ValueKind != JsonValueKind.Object ||
+            !nav.TryGetProperty("kind", out var kind) || kind.ValueKind != JsonValueKind.String || kind.GetString() != "unity-native-navmesh-v16" ||
+            !nav.TryGetProperty("source", out var source) || source.ValueKind != JsonValueKind.Object ||
+            !source.TryGetProperty("scene", out var scene) || scene.ValueKind != JsonValueKind.String || scene.GetString() != definition.SceneIdentity)
             throw new InvalidDataException("mobile_navigation_identity");
-        return NavigationMesh.FromJson(nav);
     }
     public void SetNavigation(NavigationMesh navigation)
     {

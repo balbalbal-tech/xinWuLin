@@ -421,7 +421,8 @@ public partial class BusinessMain
         {
             if (!ReferenceEquals(_mobileNavigationOwner, motion))
             {
-                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath((owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition.ResourceDirectory + "/navigation.json.gz")));
+                var definition = (owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition;
+                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath(definition.ResourceDirectory + "/navigation.json.gz"), definition));
                 _mobileNavigationOwner = motion; _mobileMotionTime = now;
             }
             owner.AdvanceOnePath(Math.Max(0, now - _mobileMotionTime) / 1000d);
@@ -430,7 +431,8 @@ public partial class BusinessMain
         {
             if (!ReferenceEquals(_mobileRepeatedNavigationOwner, repeated))
             {
-                repeated.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath((owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition.ResourceDirectory + "/navigation.json.gz")));
+                var definition = (owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition;
+                repeated.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath(definition.ResourceDirectory + "/navigation.json.gz"), definition));
                 _mobileRepeatedNavigationOwner = repeated; _mobileMotionTime = now;
             }
             owner.AdvanceRepeated(delta);

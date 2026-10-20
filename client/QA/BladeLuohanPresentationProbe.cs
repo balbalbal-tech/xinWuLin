@@ -94,10 +94,47 @@ public partial class BladeLuohanPresentationProbe : Node3D
         Check(reachedMissingTexture, "original_verify_crosses_real_four_files_and_fails_closed_at_first_missing_png");
         GD.Print($"MAP_SOURCES_CONTRACT_PASS actual_map=10025 sources=2191 textures=887 complete_map_load=false expected_missing_texture={firstTexture}");
     }
+    private void NavigationIdentityProbe()
+    {
+        var east = MobileMapDefinition.Default;
+        var west = MobileMapDefinition.Resolve(8, portalTravel:true);
+        string PathFor(MobileMapDefinition definition) => ProjectSettings.GlobalizePath(definition.ResourceDirectory + "/navigation.json.gz");
+        var oldDefault = Jianxia2.Client.Networking.MobileBootstrap.MobileOnePathState.LoadNavigation(PathFor(east));
+        Check(oldDefault.IsNative && oldDefault.PolygonCount > 0, "original25_navigation_default_call_remains_valid");
+        var currentEast = Jianxia2.Client.Networking.MobileBootstrap.MobileOnePathState.LoadNavigation(PathFor(east), east);
+        var currentWest = Jianxia2.Client.Networking.MobileBootstrap.MobileOnePathState.LoadNavigation(PathFor(west), west);
+        Check(currentEast.IsNative && currentEast.PolygonCount == oldDefault.PolygonCount, "explicit_confirmed25_definition_loads_original25_mesh");
+        Check(currentWest.IsNative && currentWest.PolygonCount > 0, "explicit_confirmed8_definition_loads_original8_mesh");
+        bool RejectedLoad(string path, MobileMapDefinition? definition = null)
+        {
+            try { _ = Jianxia2.Client.Networking.MobileBootstrap.MobileOnePathState.LoadNavigation(path, definition); return false; }
+            catch (InvalidDataException error) when (error.Message == "mobile_navigation_identity") { return true; }
+        }
+        Check(RejectedLoad(PathFor(west)), "old_default25_call_still_rejects_actual8_navigation");
+        Check(RejectedLoad(PathFor(west), east) && RejectedLoad(PathFor(east), west), "actual25_8_navigation_cross_identity_is_rejected_both_directions");
+        using var actualWest = System.Text.Json.JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.ReadPayload(PathFor(west)));
+        Check(actualWest.RootElement.GetProperty("navigation").GetProperty("source").GetProperty("scene").GetString() == west.SceneIdentity,
+            "actual8_original_scene_matches_confirmed_catalog_definition");
+        bool RejectedShape(string scene, string kind = "\"unity-native-navmesh-v16\"", string schema = "1")
+        {
+            using var sample = System.Text.Json.JsonDocument.Parse("{\"schemaVersion\":" + schema + ",\"navigation\":{\"kind\":" + kind + ",\"source\":{\"scene\":" + scene + "}}}");
+            try { Jianxia2.Client.Networking.MobileBootstrap.MobileOnePathState.VerifyNavigationIdentity(sample.RootElement, west); return false; }
+            catch (InvalidDataException error) when (error.Message == "mobile_navigation_identity") { return true; }
+        }
+        Check(RejectedShape("\"Assets/AssetUse/Scene/unknown.unity\"") && RejectedShape("null") && RejectedShape("8"), "unknown_or_nonstring_scene_is_rejected");
+        string sourceScene = System.Text.Json.JsonSerializer.Serialize(west.SceneIdentity);
+        Check(RejectedShape(sourceScene, kind:"\"unknown\"") && RejectedShape(sourceScene, kind:"null") && RejectedShape(sourceScene, schema:"2"), "unknown_navigation_kind_or_schema_remains_rejected");
+        bool unsupported = false;
+        try { _ = MobileMapDefinition.Resolve(999); } catch (ArgumentOutOfRangeException) { unsupported = true; }
+        Check(unsupported, "definition_catalog_does_not_admit_arbitrary_map_ids");
+        GD.Print($"NAVIGATION_IDENTITY_PASS checks={_checks} original25_polygons={currentEast.PolygonCount} original8_polygons={currentWest.PolygonCount} full_scene=false");
+        GetTree().Quit(0);
+    }
     public override async void _Ready()
     {
         try
         {
+            if(System.Environment.GetEnvironmentVariable("JIANXIA_NAVIGATION_IDENTITY_PROBE")=="1"){NavigationIdentityProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_MAP_SOURCES_PROBE")=="1"){GeometryDiagnosticProbe(mapSources:true);return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_GEOMETRY_DIAGNOSTIC_PROBE")=="1"){GeometryDiagnosticProbe();return;}
             if(System.Environment.GetEnvironmentVariable("JIANXIA_STAFF_BASIC_ATTACK_PROBE")=="1"){await BasicAttackProbe(staff:true);return;}
