@@ -6,6 +6,8 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     public event Func<MobileMapPresentation, bool>? MobilePortalWalkRequested;
+    public event Func<MobileMapPresentation, MobilePathOperation, bool>? MobilePortalWalkCancelRequested;
+    internal Func<MobileMapPresentation, MobilePortalWalkView>? MobilePortalWalkStateProvider { get; set; }
     private Func<MobileMapTravelGuideSnapshot?>? _mobileMapTravelGuideProvider;
     private SourcePrefabView? _mobileMapTravelGuidePanel;
     internal bool MobileMapTravelGuideOpen => _section == "mobile-map-travel-guide" && ModalOpen &&
@@ -24,10 +26,12 @@ public partial class GameUi
         _mobileMapTravelGuidePanel = panel; panel.Bind("$bgBtn", () => { });
         var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("mobile_map_guide_source_grid");
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_map_guide_source_template"); template.Visible = false;
-        var rich = panel.SetRichText("$connectLbl", GsText(snapshot.Describe()));
+        var walkView = MobilePortalWalkStateProvider?.Invoke(snapshot.Map) ?? new(MobilePortalWalkStatus.Unavailable);
+        string GuideText() => walkView.Description + "\n\n" + snapshot.Describe();
+        var rich = panel.SetRichText("$connectLbl", GsText(GuideText()));
         bool campGuide = snapshot.EnduranceCampHint && snapshot.Map.InstanceGuid.MapId == 8;
         bool portalWalk = snapshot.CrossMapNegotiated && snapshot.Portal is not null;
-        float row = panel.GridCell(grid).Y; int optionRows = 1 + (campGuide ? 1 : 0) + (portalWalk ? 1 : 0); Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
+        float row = panel.GridCell(grid).Y; int optionRows = 1 + (campGuide ? 1 : 0) + (portalWalk ? 2 : 0); Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         if (rich is not null && original is Rect2 clip)
         {
             var owner = (Control)rich.GetParent(); var labelRect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
@@ -59,22 +63,61 @@ public partial class GameUi
             };
         }
         Control? walkItem = null;
+        Control? cancelWalkItem = null;
         if (portalWalk)
         {
             walkItem = panel.CloneSubtree(template, grid);
             walkItem.Position = item.Position;
             item.Position += new Vector2(0, row);
-            TextIn(walkItem, "$nameLbl", "步行至本图门户");
             var walkButton = FirstButton(walkItem) ?? throw new InvalidDataException("mobile_map_guide_walk_button");
             walkButton.Name = "MobileMapTravelGuideWalkPortal";
-            walkButton.TooltipText = "仅本次真实寻路；新移动或空格停止。到达后由服务器校验转图，不会连跳。";
+            cancelWalkItem = panel.CloneSubtree(template, grid);
+            cancelWalkItem.Position = item.Position;
+            item.Position += new Vector2(0, row);
+            TextIn(cancelWalkItem, "$nameLbl", "取消本次门户步行");
+            var cancelWalkButton = FirstButton(cancelWalkItem) ?? throw new InvalidDataException("mobile_map_guide_cancel_walk_button");
+            cancelWalkButton.Name = "MobileMapTravelGuideCancelPortal";
+            cancelWalkButton.TooltipText = "只停止当前这次门户路线；不会停止后续地面点击或NPC路线。";
+            bool renderedWalkControl = false;
+            void RefreshWalkControl()
+            {
+                if (!MobileMapTravelGuideOpen || !ReferenceEquals(panel, _mobileMapTravelGuidePanel)) return;
+                var current = _mobileMapTravelGuideProvider?.Invoke();
+                var next = current?.Map == snapshot.Map
+                    ? MobilePortalWalkStateProvider?.Invoke(snapshot.Map) ?? new(MobilePortalWalkStatus.Unavailable)
+                    : new(MobilePortalWalkStatus.Unavailable);
+                if (renderedWalkControl && next == walkView) return;
+                walkView = next; renderedWalkControl = true;
+                TextIn(walkItem, "$nameLbl", walkView.ActionText);
+                walkButton.Disabled = !walkView.CanStart;
+                walkButton.TooltipText = walkView.Description;
+                cancelWalkButton.Disabled = walkView.Status != MobilePortalWalkStatus.Walking;
+                if (rich is not null) rich.Text = GuideText();
+            }
             walkButton.Pressed += () =>
             {
                 if (!MobileMapTravelGuideOpen || !ReferenceEquals(panel, _mobileMapTravelGuidePanel) ||
                     _mobileMapTravelGuideProvider?.Invoke() is not { } current || current.Map != snapshot.Map) return;
-                if (MobilePortalWalkRequested?.Invoke(snapshot.Map) == true) CloseMobileMapTravelGuide();
-                else TextIn(walkItem, "$nameLbl", "路线或状态不可用（重试）");
+                if (walkView.CanStart) MobilePortalWalkRequested?.Invoke(snapshot.Map);
+                RefreshWalkControl();
             };
+            MobilePathOperation? pressedCancelOperation = null;
+            cancelWalkButton.ButtonDown += () => pressedCancelOperation = walkView.Operation;
+            cancelWalkButton.Pressed += () =>
+            {
+                // Freeze the exact operation at press-down, not release. The
+                // cancellation action never turns into a retry/new movement.
+                var operation = pressedCancelOperation; pressedCancelOperation = null;
+                if (!MobileMapTravelGuideOpen || !ReferenceEquals(panel, _mobileMapTravelGuidePanel) ||
+                    operation is null || _mobileMapTravelGuideProvider?.Invoke() is not { } current || current.Map != snapshot.Map) return;
+                MobilePortalWalkCancelRequested?.Invoke(snapshot.Map, operation);
+                RefreshWalkControl();
+            };
+            RefreshWalkControl();
+            // NEW presentation-only observation. Movement stays in its existing
+            // owner; this node issues no requests, retries, or arrival actions.
+            panel.AddChild(new MobilePortalWalkGuideObserver { Name = "MobilePortalWalkGuideObserver", Refresh = RefreshWalkControl });
+
         }
         if (original is not null)
         {
@@ -82,8 +125,17 @@ public partial class GameUi
             var position = item.Position; item.Reparent(options, false); item.Position = position;
             if (refreshItem is not null) { var refreshPosition = refreshItem.Position; refreshItem.Reparent(options, false); refreshItem.Position = refreshPosition; }
             if (walkItem is not null) { var walkPosition = walkItem.Position; walkItem.Reparent(options, false); walkItem.Position = walkPosition; }
+            if (cancelWalkItem is not null) { var cancelPosition = cancelWalkItem.Position; cancelWalkItem.Reparent(options, false); cancelWalkItem.Position = cancelPosition; }
             panel.MakeScroll(grid, bounds, options, "MobileMapGuideOptionsScroll");
         }
         grid.GetParent().MoveChild(grid, -1);
     }
+}
+
+// Lives and dies with this exact retained guide panel, never a travel intent.
+internal partial class MobilePortalWalkGuideObserver : Node
+{
+    internal Action? Refresh { get; set; }
+    public override void _Process(double delta) => Refresh?.Invoke();
+    public override void _ExitTree() => Refresh = null;
 }

@@ -56,7 +56,7 @@ public partial class OriginalTargetSelection : Node3D
         {
             EnsureLoaded();Current=identity;_target=target;_targetParent=target.GetParent();Age=retainedAge;long serial=++_serial;
             _exit=()=>{if(serial==_serial&&Current==identity&&ReferenceEquals(_target,target))Clear("target_retired");};
-            target.TreeExiting+=_exit;TopLevel=true;GlobalTransform=NewTopDownSelectionTransform(target);Visible=true;
+            target.TreeExiting+=_exit;TopLevel=true;GlobalTransform=target.GlobalTransform;Visible=true;
             Diagnostic="original_sfx_ty1003";UpdateLayers();return true;
         }
         catch(Exception error){_loadFailed=true;Clear("original_selection_assets_failed");GD.PrintErr("ORIGINAL_TARGET_SELECTION_FAILED "+error.GetType().Name+" "+error.Message);return false;}
@@ -74,18 +74,15 @@ public partial class OriginalTargetSelection : Node3D
         if(!TargetValid()){Clear("target_retired");return;}
         if(!double.IsFinite(delta)||delta<0){Clear("invalid_frame_delta");return;}
         var target=_target!;
-        Age+=delta;GlobalTransform=NewTopDownSelectionTransform(target);
+        Age+=delta;GlobalTransform=target.GlobalTransform;
         // A hidden parent (map transition/occlusion tooling) must not leave a
         // detached TopLevel visual. Ordinary depth occlusion remains in shader.
         Visible=target.IsVisibleInTree();UpdateLayers();
     }
-    // NEW selection-only presentation adaptation for the reconstruction's -90 X
-    // top-down camera. Source layers compose to -30 X; this additional -60 X
-    // makes their authored XY graphic parallel to the XZ ground plane.
-    // This is not original Unity attachment parity. Keep the controller origin,
-    // ignore model amendment/heading/scale, and retain source depth testing.
-    private static Transform3D NewTopDownSelectionTransform(ActorView target) =>
-        target.GlobalTransform * new Transform3D(new Basis(Vector3.Right, -Mathf.Pi / 3), Vector3.Zero);
+    // Original RealShowChoosedEffect attaches at the controller root with
+    // identity local rotation. The authored particle layers already compose to
+    // -30 X after reflection. Do not add a camera-facing/model amendment:
+    // the previous NEW -60 X flattened their oblique footprint into a circle.
 
     private void UpdateLayers()
     {

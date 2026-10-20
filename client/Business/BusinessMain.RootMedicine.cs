@@ -50,6 +50,12 @@ public partial class BusinessMain
                 if (!Current() || !_ui.MobileEquipmentOpen || owner.RootMedicine.Value is not { } state || state.Revision != revision ||
                     !state.Items.Any(current => ReferenceEquals(current, item))) return false;
                 bool queued = owner.TryUseRootMedicine(item); ObserveMobileRootMedicine(owner); return queued;
+            }, (item, revision) =>
+            {
+                if (!Current() || _ui.ModalOpen || _ui.TextFocused || owner.RootMedicine.Value is not { } state || state.Revision != revision ||
+                    !state.Items.Any(current => ReferenceEquals(current, item))) return false;
+                // Submit once through the existing authorization/88 receiver. Never send an extra88 or mutate local resources.
+                bool queued = owner.TryUseRootMedicine(item); ObserveMobileRootMedicine(owner); return queued;
             });
     }
 }

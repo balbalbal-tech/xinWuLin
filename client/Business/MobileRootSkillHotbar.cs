@@ -20,6 +20,17 @@ internal sealed class MobileRootSkillHotbar
         if (!catalogKnown || id <= 0 || !admittedIds.Contains(id)) return false;
         _bindings[EditingSlot] = id; return true;
     }
+    // NEW local UX: a disk preference is never an admission. Restore only after
+    // the current role's confirmed catalog arrives, discarding retired IDs.
+    internal bool Restore(IReadOnlyList<int>? bindings, bool catalogKnown, IEnumerable<int> admittedIds)
+    {
+        if (!catalogKnown || bindings is null || bindings.Count != SlotCount || bindings.Any(id => id < 0))
+            return false;
+        var admitted = admittedIds.Where(id => id > 0).ToHashSet();
+        for (int i = 0; i < SlotCount; i++) _bindings[i] = admitted.Contains(bindings[i]) ? bindings[i] : 0;
+        EditingSlot = 0;
+        return true;
+    }
     internal void Reconcile(bool catalogKnown, IEnumerable<int> admittedIds)
     {
         if (!catalogKnown) return;

@@ -48,7 +48,7 @@ public partial class GameUi
         pane.SetText("$BossNamelab", MobileCombatTargetFeedbackText.Name(info));
         pane.SetText("$boxmpLbl", MobileCombatTargetFeedbackText.Health(info));
         pane.SetFill("$myBossSlider/fg", info.Ratio);
-        current.TooltipText = info.Name + " · 气血 " + info.HealthText + "（服务器当前记录）\nNEW所选练习怪信息栏，复用原Boss外观。";
+        current.TooltipText = info.Name + " · 气血 " + info.HealthText + "（服务器当前记录）\nNEW所选战斗目标信息栏，复用原Boss外观；目标死亡或离场即解除，重生后须重新选择。";
         var toScreen = GetViewport().GetScreenTransform();
         var viewport = toScreen * GetViewport().GetVisibleRect();
         var source = toScreen * root.GetGlobalTransformWithCanvas();

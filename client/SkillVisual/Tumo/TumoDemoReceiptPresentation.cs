@@ -60,7 +60,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
-        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); }
+        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts(); }
         ClearDamageSound();
         _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _lastDamageReceipt = 0; _damageOrdinal = 0;
         UnbindCaster(); StopAnimation();
@@ -129,7 +129,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     _castReceipt = receipt;
                     break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
                 case TumoDemoVisualAction.Stop:
-                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); if(definition.DisplaySkillId is 11001 or 11017 or 11277 or 11075 or 11046)ClearDamageSound();} break; // Normal Hero197 preserves pose/audio tails; matching41/46 cancellation revokes its owned damage tail.
+                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); CancelBladeBasicImpact(owner); if(definition.DisplaySkillId is 11001 or 11017 or 11277 or 11075 or 11046)ClearDamageSound();} break; // Normal Hero197 preserves confirmed Hit/audio tails; matching cancellation revokes its owned tail.
             }
             Diagnostic = "receipt_" + opcode + "_" + action;
         }
@@ -158,6 +158,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         _damageOrdinal = impactOrdinal; _lastDamageReceipt = receipt; // Zero/miss consumes its exact ordinal too.
         if(held.Definition!.DisplaySkillId==11072)BindWeituoTarget(owner,target,targetCurrent);
         if (attackResult != 2 || damage == 0) return false;
+        bool bladeImpact = held.Definition!.DisplaySkillId == 11017 && PlayBladeBasicImpact(owner, target, targetCurrent);
         try
         {
             if (held.Definition!.DisplaySkillId == 11069)
@@ -183,7 +184,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         catch (Exception error)
         {
             ClearDamageSound(); GD.PushWarning("blade_actual176_sound_unavailable_once:" + error.GetType().Name);
-            return false; // A missing OGG never blocks numbers, hurt, or Death.
+            return bladeImpact; // A missing OGG never blocks the original Hit, numbers, hurt, or Death.
         }
     }
     private void ClearDamageSound()
@@ -204,7 +205,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }
         if (!double.IsFinite(delta) || delta < 0 || delta > 60) return;
-        AdvanceLuohan(delta); AdvanceJiaye(delta); AdvanceWeituo(delta); AdvanceWenshu(delta); AdvanceFuhu(delta);
+        AdvanceLuohan(delta); AdvanceJiaye(delta); AdvanceWeituo(delta); AdvanceWenshu(delta); AdvanceFuhu(delta); AdvanceBladeBasicImpacts(delta);
         if (_animation is { Finished: false } sampler)
         {
             if (!Valid(sampler) || !_caster!.OwnsZhanmoAnimation(sampler, _lease)) { StopAnimation(); return; }
@@ -276,7 +277,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private void Clear()
     {
         _sequence.Retire(_sequence.Owner); _damageIdentity = null; _castReceipt = 0;
-        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu();
+        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts();
         _caster = null; _casterParent = null;
     }
     public override void _ExitTree() => Clear();

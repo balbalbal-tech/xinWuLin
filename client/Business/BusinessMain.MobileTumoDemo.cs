@@ -20,10 +20,16 @@ public partial class BusinessMain
     private object _mobileTumoUiIdentity = new();
     private string _mobileTumoLastError = "", _mobileGasRefillLastError = "";
     private readonly MobileRootSkillHotbar _mobileRootHotbar = new();
+    private MobileRootSkillHotbarPreferences? _mobileRootHotbarPreferences;
+    private MobileRootSkillHotbarPreferences.Scope? _mobileRootHotbarPreferenceScope;
+    private uint _mobileRootHotbarPreferenceCharacter;
+    private int _mobileRootHotbarPreferenceGeneration;
+    private bool _mobileRootHotbarStorageWarned;
     private int _mobileBladeSelectedDisplayId; //0 is no selection, never a cast fallback.
 
     private void InitializeMobileTumoDemoUi()
     {
+        _mobileRootHotbarPreferences = new(ProjectSettings.GlobalizePath("user://preferences/new-mobile-root-hotbar-v1"));
         _ui.MobileTumoDemoRequested += CastMobileTumoDemo;
         _ui.MobileTumoDemoSelectionRequested += SelectMobileBladeAction;
         _ui.MobileTumoDemoSlotRequested += SelectMobileRootHotbarSlot;
@@ -54,6 +60,7 @@ public partial class BusinessMain
         _mobileTumoUiOwner = null; _mobileTumoUiScope = null; _mobileTumoUiHero = null;
         _mobileTumoUiIdentity = new(); _mobileTumoLastError = _mobileGasRefillLastError = ""; _mobileBladeSelectedDisplayId = 0;
         _mobileRootHotbar.Reset();
+        _mobileRootHotbarPreferenceScope = null; _mobileRootHotbarPreferenceCharacter = 0; _mobileRootHotbarPreferenceGeneration = 0;
         _ui?.ResetMobileTumoDemo(); _adventure?.ClearMobileTumoDemoVisual(); _adventure?.ClearMobileTumoDemoTarget();
     }
     private bool MobileTumoSelectionCurrent(MobileTumoSelection value) => MobileTumoOwnerCurrent(value.Owner) &&
@@ -75,7 +82,7 @@ public partial class BusinessMain
         // Only a confirmed catalog may retire a local binding. A pending/unknown read is not a revocation.
         if (source)
         {
-            _mobileRootHotbar.Reconcile(true, definitions.Select(d => d.DisplaySkillId));
+            ReconcileMobileRootHotbarPreferences(owner, state!, definitions);
             if (!definitions.Any(d => d.DisplaySkillId == _mobileBladeSelectedDisplayId)) _mobileBladeSelectedDisplayId = 0;
         }
         int displayId = explicitDisplayId ?? (MobileBladeDamageUiEnabled ? _mobileRootHotbar[_mobileRootHotbar.EditingSlot] : _mobileBladeSelectedDisplayId);
@@ -103,6 +110,50 @@ public partial class BusinessMain
             MobileBladeDamageUiEnabled && owner.BladeTestGasRefillPending,
             MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "",
             RootEnduranceCamp: owner.CanUseBladeRootEnduranceCamp && owner.EnteredMap?.InstanceGuid.MapId == 8);
+    }
+    private void ReconcileMobileRootHotbarPreferences(MobileBootstrapClient owner, MobileTumoDemoState state,
+        IReadOnlyList<MobileBladeActionDefinition> definitions)
+    {
+        if (!MobileBladeDamageUiEnabled || !MobileTumoOwnerCurrent(owner) ||
+            state.CharacterId == 0 || state.CharacterId != owner.HeroGuid.Uid || state.Generation <= 0) return;
+        int[] admitted = definitions.Select(d => d.DisplaySkillId).ToArray();
+        int[] before = _mobileRootHotbar.Snapshot();
+        if (_mobileRootHotbarPreferenceCharacter != state.CharacterId || _mobileRootHotbarPreferenceGeneration != state.Generation)
+        {
+            // Both identity and catalog have already been validated by Networking.
+            // The endpoint matches the explicit local-only connection in this scene.
+            _mobileRootHotbar.Reset();
+            _mobileRootHotbarPreferenceCharacter = state.CharacterId;
+            _mobileRootHotbarPreferenceGeneration = state.Generation;
+            _mobileRootHotbarPreferenceScope = MobileRootSkillHotbarPreferences.Scope.Create(
+                "127.0.0.1", _port, MobileWorldProfileFlag, state.PolicyId, _mobileAccount, state.CharacterId, state.Generation);
+            before = _mobileRootHotbar.Snapshot();
+            if (_mobileRootHotbarPreferenceScope is { } scope && _mobileRootHotbarPreferences is { } preferences)
+            {
+                var result = preferences.Read(scope, out var saved);
+                if (result == MobileRootSkillHotbarPreferences.ReadResult.Loaded)
+                {
+                    _mobileRootHotbar.Restore(saved, true, admitted);
+                    before = saved!;
+                }
+                else if (result is MobileRootSkillHotbarPreferences.ReadResult.Invalid or MobileRootSkillHotbarPreferences.ReadResult.Unavailable)
+                    WarnMobileRootHotbarStorage("本机技能快捷键记录无法读取，槽位暂为空；可重新绑定。");
+            }
+        }
+        _mobileRootHotbar.Reconcile(true, admitted);
+        if (!before.SequenceEqual(_mobileRootHotbar.Snapshot())) SaveMobileRootHotbarPreferences();
+    }
+    private void SaveMobileRootHotbarPreferences()
+    {
+        if (_mobileRootHotbarPreferenceScope is { } scope && _mobileRootHotbarPreferences is { } preferences &&
+            !preferences.Write(scope, _mobileRootHotbar.Snapshot()))
+            WarnMobileRootHotbarStorage("快捷键已生效，但未能保存到本机；重进角色后可能需要重新绑定。");
+    }
+    private void WarnMobileRootHotbarStorage(string notice)
+    {
+        if (_mobileRootHotbarStorageWarned) return;
+        _mobileRootHotbarStorageWarned = true;
+        _ui.SetAdventureNotice(notice, prominent: true);
     }
     private void ObserveMobileRootHotbar(MobileBootstrapClient owner)
     {
@@ -173,7 +224,11 @@ public partial class BusinessMain
         if (!MobileTumoOwnerCurrent(_mobile) || _mobile is not { } owner || !_ui.MobileTumoDemoOpen) return;
         var state = BuildMobileTumoView(owner);
         if (!state.SourceKnown || !state.Definitions.Any(d => d.DisplaySkillId == displaySkillId)) return;
-        if (MobileBladeDamageUiEnabled) _mobileRootHotbar.Bind(displaySkillId, state.SourceKnown, state.Definitions.Select(d => d.DisplaySkillId));
+        if (MobileBladeDamageUiEnabled)
+        {
+            if (_mobileRootHotbar.Bind(displaySkillId, state.SourceKnown, state.Definitions.Select(d => d.DisplaySkillId)))
+                SaveMobileRootHotbarPreferences();
+        }
         else _mobileBladeSelectedDisplayId = displaySkillId;
         // Local next-cast choice only. It never changes an accepted networking root.
         ObserveMobileRootHotbar(owner);

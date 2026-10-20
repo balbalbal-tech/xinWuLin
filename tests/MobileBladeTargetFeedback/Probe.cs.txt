@@ -1,0 +1,147 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.Client.UI;
+using Jianxia2.Client.World;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+
+BusinessMain.Run();
+
+namespace Jianxia2.Client.Business
+{
+    // This owner seam represents existing negotiated eligibility, not a server.
+    sealed class Owner(New_OrdinaryRenderScope scope) { public New_OrdinaryRenderScope OrdinaryScope = scope; }
+    sealed class TargetUi
+    {
+        internal MobileCombatTargetInfo? Info;
+        internal void ClearMobileCombatTargetInfo() => Info = null;
+        internal void ObserveMobileCombatTargetInfo(MobileCombatTargetInfo? info) => Info = info;
+    }
+    public partial class BusinessMain
+    {
+        private sealed record MobileTumoSelection(Owner Owner, New_OrdinaryRenderScope Scope,
+            New_OrdinaryObject Entry, object Creation, object Death);
+        private sealed record MobileCombatSelection(Owner Owner, New_OrdinaryRenderScope Scope,
+            New_OrdinaryObject Entry, object Creation, object Death);
+        private MobileTumoSelection? _mobileTumoSelected;
+        private bool MobileBladeUiEnabled = true, MobileBladeDamageUiEnabled = true, ownerCurrent = true, targetAdmitted = true;
+        private readonly TargetUi _ui = new();
+        private bool MobileTumoOwnerCurrent(Owner owner) => ownerCurrent;
+        private bool MobileBladeTarget(Owner owner, New_OrdinaryObject entry) => targetAdmitted && !entry.Snapshot().Body.Unit.IsDead;
+        private bool MobileCombatTargetCurrent(MobileCombatSelection value) => false; // practice is not this probe's subject
+        /* SELECTION_GATE */
+        private static int checks;
+        private static void Check(bool ok, string label)
+        { if (!ok) throw new Exception("FAIL " + label); checks++; Console.WriteLine("PASS " + label); }
+        internal static void Run()
+        {
+            var hero = ObjGuid.Create(42, 11);
+            var map = InstGuid.Create(1, 8, 1);
+            var definitions = MobileOrdinaryDefinitions.ForMap(8, true, true, true)
+                .Concat(MobileBladeEnduranceCampContract.TargetCatalog).ToArray();
+            var scope = new New_OrdinaryRenderScope(hero, map, definitions.Length,
+                OrdinaryAdmissionPolicy.CanonicalCreatureV1, crossMapEntries: true,
+                allowCombatNpc: true, allowBladeEnemyChase: true, allowBladeEnduranceCamp: true);
+            Jianxia2.MobileWorldProtocol.Packet Create(MobileOrdinaryDefinition definition)
+            {
+                var body = new CreatureCreateBody {
+                    Locatable = new() { InstanceGuidConsumedDiscarded = map,
+                        Position = new(definition.X, 0, definition.Z), Direction = definition.HeadingDegrees switch {
+                            0 => new(0, 0, 1), 90 => new(1, 0, 0), 180 => new(0, 0, -1), 270 => new(-1, 0, 0), _ => throw new Exception("heading") },
+                        ModelId = definition.ModelId, LifeTimeMilliseconds = -1 },
+                    Unit = new() { CharPrototypeId = definition.PrototypeId },
+                    Creature = new() { SpawnId = definition.SpawnId, NameOverride = definition.Name }
+                };
+                body.Values32[4] = 1; body.Values32[23] = definition.LeftWeapon; body.Values32[24] = definition.RightWeapon;
+                body.Values64[3] = body.Values64[4] = 1440;
+                return MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(definition.SpawnId, 10), body), hero);
+            }
+            var targets = definitions.Where(d => d.PrototypeId == 1183).ToArray();
+            foreach (var target in targets) scope.Receive(Create(target));
+            Check(targets.Length == 29 && scope.Entries.Count() == 29, "actual menu25 camp registry contains 29 independently created enemies");
+            var owner = new Owner(scope);
+            var business = new BusinessMain();
+            MobileTumoSelection Selection(New_OrdinaryObject entry) => new(owner, scope, entry, entry.CreationIdentity, entry.DeathIdentity);
+            var first = scope.Entries.First(); var second = scope.Entries.Skip(1).First();
+            business._mobileTumoSelected = Selection(first);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is { Hp: 1440, MaxHp: 1440 }, "menu25 selection publishes full current HP without a practice selection");
+            var head = new HeadProjection(scope);
+            var actor = new ActorView(first.Guid.Uid);
+            head.Apply(actor, scope.Project(first));
+            Check(actor.OverheadHealth?.State.Hp == business._ui.Info!.Hp, "head and target panel read the same authoritative creation projection");
+            scope.ApplyHealth64(first.Guid, 359, null); // decoded ordinary85 HP sample, no receipt/predicted damage
+            business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
+            Check(business._ui.Info is { Hp: 359, MaxHp: 1440 } && actor.OverheadHealth?.State.Hp == 359,
+                "damage refreshes both displays immediately, preserving received maximum");
+            Check(MobileCombatTargetFeedbackText.Health(business._ui.Info!) == "359/1440 · 24% · 低气血",
+                "menu25 low-health cue reports the actual 1440 denominator");
+            scope.ApplyHealth64(second.Guid, 17, null); business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info!.Hp == 359, "another nearby camp target cannot overwrite selected HP");
+            business._mobileTumoSelected = Selection(second); business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info!.Hp == 17, "explicit target switch reads the new exact entry");
+            business._mobileTumoSelected = Selection(first);
+            scope.ApplyHealth64(first.Guid, null, 0); business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
+            Check(business._ui.Info is null && actor.OverheadHealth is { Visible: false, Processing: false },
+                "unavailable maximum hides both displays instead of retaining a stale value");
+            scope.ApplyHealth64(first.Guid, 359, 1440); business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
+            Check(business._ui.Info?.Hp == 359 && actor.OverheadHealth is { Processing: true },
+                "current valid maximum recovers both displays using the same actor");
+            scope.ApplyHealth64(first.Guid, 0, null); business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
+            Check(business._ui.Info is null && actor.OverheadHealth!.State.Fraction == 0,
+                "received zero HP does not keep a positive selected or head bar");
+            scope.ApplyDead(first.Guid, true); // post171 authoritative death also fences selection
+            scope.ApplyHealth64(first.Guid, 1, null); business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
+            Check(business._ui.Info is null && !actor.OverheadHealth!.State.Show(true, scope.Project(first).Dead, true),
+                "death stays hidden even if the same corpse reports HP1");
+            var deadSelection = business._mobileTumoSelected!;
+            scope.ApplyDead(first.Guid, false); business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null && !business.MobileTumoSelectionCurrent(deadSelection),
+                "old pre-death selection cannot revive if the same entry becomes living");
+            scope.Receive(MobileWorldCodec.EncodeRemoveObject(first.Guid));
+            var definition = targets.Single(d => d.SpawnId == first.Guid.Uid);
+            scope.Receive(Create(definition)); var fresh = scope.Registry.FindController(first.Guid)!;
+            business.SyncMobileBladeTargetInfo();
+            Check(!ReferenceEquals(first, fresh) && business._ui.Info is null && !business.MobileTumoSelectionCurrent(deadSelection),
+                "83 then82 same-UID respawn cannot restore an old panel or attack selection");
+            var freshActor = new ActorView(fresh.Guid.Uid); head.Apply(freshActor, scope.Project(fresh));
+            Check(freshActor.OverheadHealth?.State.Hp == 1440 && actor.OverheadHealth?.State.Hp == 1,
+                "respawn head HP belongs to the replacement actor, not the old corpse");
+            business._mobileTumoSelected = Selection(fresh); business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Hp == 1440, "fresh explicit respawn selection restores current HP");
+            business.ownerCurrent = false; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null, "owner loss clears the target panel");
+            business.ownerCurrent = true; business.targetAdmitted = false; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null, "negotiated target eligibility loss is not bypassed by the display");
+            business.targetAdmitted = true; business.MobileBladeDamageUiEnabled = false; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null, "non-damage action demo never claims target health");
+            business.MobileBladeDamageUiEnabled = true; business._mobileTumoSelected = null; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null, "cleared selection does not search by UID or retain the previous HP");
+            business.MobileBladeUiEnabled = false; business._ui.Info = MobileCombatTargetInfo.Observe(true, false, "practice", 70, 100);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Name == "practice", "non-blade mode leaves the independent practice target consumer untouched");
+            business.MobileBladeUiEnabled = true; business._mobileTumoSelected = Selection(fresh);
+            scope.Retire(); business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info is null, "retired map scope cannot retain or project an old target");
+            Console.WriteLine($"FINALPASS {checks} source-bound menu25 target/head feedback checks; real ordinary registry; no Godot, actual Host, or pixel acceptance claim");
+        }
+    }
+    sealed class HeadProjection(New_OrdinaryRenderScope scope)
+    {
+        internal void Apply(ActorView actor, New_OrdinaryRenderProjection value) => ApplyReceivedOverheadHealth(actor, value);
+        /* HEAD_HEALTH */
+    }
+    // Actual health state model, with draw-node lifecycle calls recorded only.
+    sealed class HeadBar(uint entity)
+    {
+        internal OverheadHealthState State = new(entity, 1);
+        internal bool Visible = true, Processing;
+        internal void SetProcess(bool value) => Processing = value;
+    }
+    sealed class ActorView(uint entity)
+    {
+        internal HeadBar? OverheadHealth;
+        internal bool SetOverheadHealth(int generation, long revision, int hp, int maximum)
+        { OverheadHealth ??= new(entity); return OverheadHealth.State.TryApply(entity, generation, revision, hp, maximum); }
+    }
+}

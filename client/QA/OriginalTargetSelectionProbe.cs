@@ -34,6 +34,13 @@ public partial class OriginalTargetSelectionProbe:Node3D
                 GsMap=105,ClientMap=10008,ServerTimeMs=1000,Monsters=monsters}};
     }
     private static int VertexCount(Mesh mesh){using var arrays=mesh.SurfaceGetArrays(0);return arrays[(int)Mesh.ArrayType.Vertex].AsVector3Array().Length;}
+    private static Vector2 ProjectedExtent(MeshInstance3D mesh,Camera3D camera)
+    {
+        using var arrays=mesh.Mesh!.SurfaceGetArrays(0);
+        var points=arrays[(int)Mesh.ArrayType.Vertex].AsVector3Array()
+            .Select(vertex=>camera.UnprojectPosition(mesh.GlobalTransform*vertex)).ToArray();
+        return new(points.Max(p=>p.X)-points.Min(p=>p.X),points.Max(p=>p.Y)-points.Min(p=>p.Y));
+    }
     private static Action Exit(OriginalTargetSelection marker)=>(Action)(typeof(OriginalTargetSelection).GetField("_exit",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(marker)??throw new InvalidDataException("owner_exit_delegate_missing"));
     private static CombatTestState Life(CombatTestState state,long id,bool alive,bool nextGeneration=false)=>state with{
         Revision=state.Revision+1,Combat=state.Combat! with{Monsters=state.Combat.Monsters.Select(m=>m.EntityId==id?m with{
@@ -59,15 +66,22 @@ public partial class OriginalTargetSelectionProbe:Node3D
             var marker=view.QaOriginalTargetSelection??throw new InvalidDataException("marker_not_created");ulong markerId=marker.GetInstanceId();
             await Wait(.15);
             Check(marker.Current?.EntityId==105004&&marker.TargetInstanceId==firstActor.GetInstanceId()&&marker.MeshCount==2&&marker.VisibleMeshCount==2,"original_two_layers_visible_after_emission");
-            Check(marker.GlobalTransform.IsEqualApprox(firstActor.GlobalTransform *
-                new Transform3D(new Basis(Vector3.Right,-Mathf.Pi/3),Vector3.Zero)),"new_topdown_selection_adaptation_preserves_root_origin");
+            Check(marker.GlobalTransform.IsEqualApprox(firstActor.GlobalTransform),"original_controller_root_attachment_without_added_rotation");
             var geometry=marker.GetChildren().OfType<MeshInstance3D>().ToArray();
             Check(geometry.Length==2&&VertexCount(geometry[0].Mesh!)==72&&
                 VertexCount(geometry[1].Mesh!)==4,"original_mesh_and_local_billboard_distinct");
+            var footprint=ProjectedExtent(geometry[0],camera);
+            var halo=ProjectedExtent(geometry[1],camera);
+            Check(footprint.X>0&&Math.Abs(footprint.Y/footprint.X-.5667804f)<.002f&&
+                halo.X>0&&Math.Abs(halo.Y/halo.X-.5f)<.002f,"authored_oblique_mesh_and_halo_project_without_camera_facing_rotation");
+            _observations.Add(new{kind="current_camera_projected_geometry_not_pixel_acceptance",
+                meshHeightWidth=footprint.Y/footprint.X,haloHeightWidth=halo.Y/halo.X});
             Check(OriginalTargetSelection.ShaderCode.Contains("depth_draw_never")&&!OriginalTargetSelection.ShaderCode.Contains("depth_test_disabled")&&
                 OriginalTargetSelection.ShaderCode.Contains("blend_mix")&&OriginalTargetSelection.ShaderCode.Contains("cull_disabled"),"source_alpha_depth_test_material_configuration");
             float size0=geometry[0].Scale.X;await Wait(.35);float size1=geometry[0].Scale.X;
             Check(Math.Abs(size0-size1)>.0001f&&marker.Age>.45,"original_weighted_size_curve_advances_naturally");
+            var pulsed=ProjectedExtent(geometry[0],camera);
+            Check(Math.Abs(pulsed.Y/pulsed.X-footprint.Y/footprint.X)<.002f,"source_pulse_preserves_oblique_projection");
             double switchAge=marker.Age;var oldExit=Exit(marker);var second=view.QaSelectionReference(105006)!;
             Check(view.QaSelectionReferenceApply(second),"switch_target_selection");await Wait(.15);
             Check(marker.GetInstanceId()==markerId&&marker.Current?.EntityId==105006&&marker.MeshCount==2&&marker.Age>=switchAge,"switch_reuses_one_effect_two_meshes");

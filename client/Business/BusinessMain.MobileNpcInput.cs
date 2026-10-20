@@ -81,6 +81,7 @@ public partial class BusinessMain
         ProcessMobileRemotePlayerSelection();
         SyncMobileNpcVisualSelection();
         ProcessMobileTumoDemoTarget();
+        SyncMobileBladeTargetInfo();
         var selected = _mobileNpcReleased; _mobileNpcReleased = null;
         if (selected is null) return;
         if (!MobileNpcSelectionCurrent(selected) || SourceClickGesture.IsPointerOverGui(GetViewport(), _mobileNpcReleasePosition) ||

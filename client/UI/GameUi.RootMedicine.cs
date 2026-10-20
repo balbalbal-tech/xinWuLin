@@ -41,7 +41,7 @@ public partial class GameUi
     };
     internal void ObserveMobileRootMedicine(object owner, object hero, object bladeOwner, RootMedicineSnapshot snapshot, bool canSupply,
         long? hp, long? maxHp, long? mp, long? maxMp, Func<MobileRootMedicineItem, bool> canUse, Func<bool> supply,
-        Func<MobileRootMedicineItem, long, bool> use)
+        Func<MobileRootMedicineItem, long, bool> use, Func<MobileRootMedicineItem, long, bool>? quickUse = null)
     {
         bool ownerChanged = !ReferenceEquals(owner, _rootMedicineOwner) || !ReferenceEquals(hero, _rootMedicineHero);
         var oldTip = RootMedicineTipOpen ? _rootMedicineTipItem : null;
@@ -53,13 +53,14 @@ public partial class GameUi
         _rootMedicineOwner = owner; _rootMedicineHero = hero; _rootMedicineBladeOwner = bladeOwner; _rootMedicine = snapshot;
         _rootMedicineCanSupply = canSupply; _rootMedicineCanUse = canUse; _rootMedicineSupply = supply; _rootMedicineUse = use;
         _rootMedicineHp = hp; _rootMedicineMaxHp = maxHp; _rootMedicineMp = mp; _rootMedicineMaxMp = maxMp;
-        if (ownerChanged) _rootMedicineLastError = "";
+        if (ownerChanged) { ResetMobileRootMedicineQuickUse(); _rootMedicineLastError = ""; }
+        _rootMedicineQuickUse = quickUse;
         if (snapshot.Error != _rootMedicineLastError)
         {
             _rootMedicineLastError = snapshot.Error;
             if (snapshot.Error.Length > 0) SetAdventureNotice(RootMedicineReason(snapshot.Error), prominent: true);
         }
-        RenderMobileRootMedicineSupply();
+        RenderMobileRootMedicineSupply(); RenderMobileRootMedicineQuickUse();
         if (!MobileEquipmentOpen) { CloseMobileRootMedicineTip(); return; }
         if (inventoryChanged) { CloseMobileRootMedicineTip(); RenderMobileEquipment(); }
         if (changed && !ownerChanged && oldTip is { } old && CurrentRootMedicine(old.SourceInstanceId) is { } current &&
@@ -73,7 +74,7 @@ public partial class GameUi
     internal void ResetMobileRootMedicine()
     {
         bool redraw = MobileEquipmentOpen && _rootMedicine?.Value?.Items.Length > 0;
-        CloseMobileRootMedicineTip(); _rootMedicineOwner = _rootMedicineHero = _rootMedicineBladeOwner = null;
+        CloseMobileRootMedicineTip(); ResetMobileRootMedicineQuickUse(); _rootMedicineOwner = _rootMedicineHero = _rootMedicineBladeOwner = null;
         _rootMedicine = null; _rootMedicineCanUse = null; _rootMedicineUse = null; _rootMedicineSupply = null; _rootMedicineCanSupply = false;
         _rootMedicineHp = _rootMedicineMaxHp = _rootMedicineMp = _rootMedicineMaxMp = null; _rootMedicineLastError = "";
         RenderMobileRootMedicineSupply(); if (redraw) RenderMobileEquipment();
@@ -103,7 +104,7 @@ public partial class GameUi
         bool granted = RootMedicineKnown && _rootMedicine!.Value!.Granted;
         button.Text = granted ? "测试药已领取（仅一次）" : "领取测试药（各100，仅一次）";
         string status = _rootMedicine?.Pending == true ? "正在等待服务器确认；不会自动重试。" : !RootMedicineKnown ? "药品状态尚未同步。" :
-            granted ? "本角色已领取；按 I/F4 打开背包，点击药品后使用1个。" : !_rootMedicineCanSupply ? "请停下并等待当前操作结束；死亡时不能领取。" : "NEW一次供给：续命丹、无常散各100，按99+1分栈。按 I/F4 在背包使用。";
+            granted ? "本角色已领取；关闭面板后点击NEW HP/MP药位使用1个，或按 I/F4 打开背包。" : !_rootMedicineCanSupply ? "请停下并等待当前操作结束；死亡时不能领取。" : "NEW一次供给：续命丹、无常散各100，按99+1分栈。按 I/F4 在背包使用。";
         if (_rootMedicine?.Error.Length > 0) status += "\n" + RootMedicineReason(_rootMedicine.Error);
         button.TooltipText = status;
         if (!button.Visible || _mobileTumoPanel?.Object("$jiBenPage?") is not { } basic || SourcePrefabView.ChildComponent<Label>(basic, "$UpdataNeed") is not { } label) return;
