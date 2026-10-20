@@ -257,6 +257,8 @@ public partial class BusinessMain
         _connectionGeneration++; _authenticationGeneration++;
         // Retire protocol ownership before hiding or cancelling the renderer.
         retired?.Dispose(); _connection = null!;
+        // Retired map navigation must not survive a failed transfer or reconnect.
+        _mobileNavigationOwner = null; _mobileRepeatedNavigationOwner = null; _mobileMotionTime = 0;
         _ui.ResetMobileEquipment();
         _adventure?.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
         _mobileAuthIntent = _mobileSelectIntent = _mobileListIntent = _mobileCatalogIntent =
@@ -477,6 +479,9 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            // Presentation callbacks may synchronously close this connection.
+            // Do not repopulate the cleared scene/UI with its retired snapshot.
+            if (!ReferenceEquals(owner, _mobile)) return;
             _adventure.ApplyMobileHeroLife(owner);
             if(owner.EquipmentInventoryEnabled && owner.EquipmentState is {} equipment && _adventure.MobileBinding is {} equipmentBinding)
                 _adventure.ApplyMobileEquipment(equipmentBinding,equipment);
