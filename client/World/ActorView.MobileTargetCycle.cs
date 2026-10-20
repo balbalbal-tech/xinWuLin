@@ -12,7 +12,7 @@ public partial class ActorView
         {
             if (!GodotObject.IsInstanceValid(mesh) || mesh.IsQueuedForDeletion() ||
                 !mesh.IsVisibleInTree() || mesh.Mesh is null) continue;
-            var transform = mesh.GlobalTransform; var bounds = mesh.GetAabb();
+            if (!TryCurrentSourceBounds(mesh, out var transform, out var bounds)) continue;
             if (!transform.IsFinite() || Mathf.Abs(transform.Basis.Determinant()) < .000001f ||
                 !bounds.Position.IsFinite() || !bounds.Size.IsFinite()) continue;
             Vector3 center = transform * bounds.GetCenter();

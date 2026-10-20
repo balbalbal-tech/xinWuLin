@@ -12,11 +12,11 @@ public partial class ActorView
         foreach (var mesh in _sourceMeshes.Values)
         {
             if (!GodotObject.IsInstanceValid(mesh) || mesh.IsQueuedForDeletion() || !mesh.IsVisibleInTree() || mesh.Mesh is null) continue;
-            var transform = mesh.GlobalTransform;
+            if (!TryCurrentSourceBounds(mesh, out var transform, out var bounds)) continue;
             if (!transform.IsFinite() || Mathf.Abs(transform.Basis.Determinant()) < .000001f) continue;
             var inverse = transform.AffineInverse();
             // Do not normalize local direction: t remains the world ray distance under scale.
-            if (TryMeshBoxHit(mesh.GetAabb(), inverse * origin, inverse.Basis * direction, distance, out float hit))
+            if (TryMeshBoxHit(bounds, inverse * origin, inverse.Basis * direction, distance, out float hit))
             { distance = hit; found = true; }
         }
         return found;
