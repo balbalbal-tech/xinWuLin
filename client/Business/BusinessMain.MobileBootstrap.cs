@@ -391,8 +391,37 @@ public partial class BusinessMain
         try { ProcessMobileBootstrapCore(delta); }
         catch (Exception error)
         {
+            // Capture only bounded state before failure retires the presentation scope.
+            var failurePhase = _mobile?.Phase.ToString() ?? "none";
+            var failureMap = _mobile?.Presentation.Map?.ResourceMapId ?? 0;
+            // Exception messages from resource parsers can contain paths or payload data.
+            // Only exact, application-owned reason codes may cross this diagnostic boundary.
+            var failureReason = error.Message switch
+            {
+                "mobile_navigation_identity" => "mobile_navigation_identity",
+                "mobile_navigation_map_missing" => "mobile_navigation_map_missing",
+                "navigation_payload_too_large" => "navigation_payload_too_large",
+                "navigation_expansion_limit" => "navigation_expansion_limit",
+                "invalid_navigation_vertices" => "invalid_navigation_vertices",
+                "invalid_navigation_coordinate" => "invalid_navigation_coordinate",
+                "navigation_polygon_limit" => "navigation_polygon_limit",
+                "invalid_native_polygon" => "invalid_native_polygon",
+                "navigation_index_limit" => "navigation_index_limit",
+                "empty_navigation" => "empty_navigation",
+                "degenerate_navigation_polygon" => "degenerate_navigation_polygon",
+                "nonconvex_navigation_polygon" => "nonconvex_navigation_polygon",
+                "navigation_spatial_limit" => "navigation_spatial_limit",
+                "navigation_portal_limit" => "navigation_portal_limit",
+                "invalid_navigation_portal" => "invalid_navigation_portal",
+                "invalid_portal_index" => "invalid_portal_index",
+                "portal_outside_polygons" => "portal_outside_polygons",
+                "invalid_navigation_index" => "invalid_navigation_index",
+                "nonmanifold_navigation_edge" => "nonmanifold_navigation_edge",
+                "mobile_render_position_nonfinite" => "mobile_render_position_nonfinite",
+                _ => "redacted"
+            };
             _mobile?.FailPresentation("mobile_ui_presentation_failure");
-            GD.PushError("MOBILE_UI_FAILED kind=" + error.GetType().Name);
+            GD.PushError($"MOBILE_UI_FAILED kind={error.GetType().Name} reason={failureReason} phase={failurePhase} map={failureMap}");
             MobileRetireConnection();
             try { _ui.ShowBusinessLogin("移动包界面或资源载入失败，连接已关闭"); }
             catch (Exception loginError) { GD.PushError("MOBILE_LOGIN_UI_FAILED kind=" + loginError.GetType().Name); }
