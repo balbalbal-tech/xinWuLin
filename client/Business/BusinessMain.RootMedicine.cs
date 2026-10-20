@@ -27,7 +27,7 @@ public partial class BusinessMain
             _rootMedicineOwner = owner; _rootMedicineHero = hero; _rootMedicineScope = owner.ScopeEpoch;
         }
         // At most one actually submitted initial read per current owner/scope.
-        // Opening the existing bag explicitly requests a later refresh.
+        // Opening K or the existing bag explicitly requests a later refresh.
         if (!_rootMedicineInitialRead && !owner.RootMedicine.Pending)
             _rootMedicineInitialRead = owner.TryRequestRootMedicineState();
         ObserveMobileRootMedicine(owner);

@@ -13,6 +13,7 @@ public sealed partial class BusinessServer
         internal long StateSequence;
         internal readonly Dictionary<string,(string Hash,MobileRootMedicineReply Reply)> Requests=[];
         internal RootMedicinePermit? Permit;
+        internal readonly Dictionary<long,RootMedicinePublishedView> Views=[];
         internal void CancelForDeath()
         {
             // Death does not replace the movement/Tumo session. Keep its publication
@@ -21,6 +22,7 @@ public sealed partial class BusinessServer
             // the persisted ledger, while an unconsumed original88 must fail closed.
             Permit=null;
             Requests.Clear();
+            Views.Clear();
         }
     }
     private sealed record RootMedicinePermit(MobileRootMedicineRequest Request,MobileRootMedicineAuthorization Authorization,
@@ -75,11 +77,13 @@ public sealed partial class BusinessServer
         // View is deliberately side-effect-free: expiry is checked before requests.
         bool busy=MobileSelfSupportBusy(peer)||session.Permit is not null||!AllBusinessSaved||!TumoIdle(scope)||TumoSessionFor(peer).Cast is not null||
             _store.State.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"};
-        return new(){RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,MapId=checked((int)scope.Map.MobileMapId),
+        var view=new MobileRootMedicineState{RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,MapId=checked((int)scope.Map.MobileMapId),
             StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,
             Granted=granted,Saved=AllBusinessSaved,CanSupply=!granted&&!busy&&resources.Hp>0&&player.Inventory.BagSlots.Count(v=>v==0)>=4,Busy=busy,
             Hp=resources.Hp,MaxHp=resources.MaxHp,Mp=resources.Mp,MaxMp=resources.MaxMp,HpUsed=MobileRootMedicinePolicy.HpUsed(_store.State,id),
             MpUsed=MobileRootMedicinePolicy.MpUsed(_store.State,id),Code=code,Items=MobileRootMedicinePolicy.Items(_store.State,id)};
+        RememberRootMedicineSupplyView(peer,scope,session,view);
+        return view;
     }
     private MobileRootMedicineReply RootMedicineReply(Peer peer,MobileRootMedicineRequest request,string stage,bool accepted,string code="",
         MobileRootMedicineAuthorization? authorization=null,MobileRootMedicineGrantReceipt? grant=null,MobileRootMedicineUseReceipt? use=null,bool replay=false)=>new()
@@ -149,8 +153,9 @@ public sealed partial class BusinessServer
                 {
                     if(owner is not null)throw new InvalidOperationException(MobileRootMedicineContract.SupplyError);
                     if(request.Item is not null||request.ExpectedMedicineRevision!=0)throw new InvalidOperationException(MobileRootMedicineContract.StaleError);
+                    long supplyRevision=RequireRootMedicineSupplyView(peer,scope,session,request);
                     var grant=CommitRootMedicine(peer,next=>MobileRootMedicinePolicy.StageSupply(next,id,player.CharacterGeneration,operation,hash,Now,
-                        request.ExpectedPlayerRevision,request.MovementSession,request.MapId),Validate);
+                        supplyRevision,request.MovementSession,request.MapId),Validate);
                     try{foreach(var item in grant.Items)SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,RootMedicineWireItem(item,id))));}
                     catch{EnterMobileGlobalRecovery();throw;}
                     reply=RootMedicineReply(peer,request,"completed",true,grant:grant);

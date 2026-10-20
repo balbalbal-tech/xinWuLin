@@ -35,6 +35,8 @@ public partial class GameUi
         MobileRootMedicineContract.StaleError => "状态已变化，请确认最新数量后重试。",
         MobileRootMedicineContract.SupplyError => "本角色已领取过这批测试药。",
         MobileRootMedicineContract.PendingError => "正在等待药品操作完成，请勿重复点击。",
+        "root_medicine_view_required" => "请重新打开K技能栏或背包，取得当前药品状态后再领取。",
+        "root_medicine_view_expired" => "领取状态已过期，请重新打开K技能栏或背包刷新。",
         "root_medicine_waiting_for_completion" => "结果尚未确认；不会自动重复领取或使用。",
         null or "" => "",
         _ => "药品操作未完成，请查看最新状态后重试。"

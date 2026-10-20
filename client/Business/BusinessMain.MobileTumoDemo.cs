@@ -219,7 +219,12 @@ public partial class BusinessMain
     private void RefreshMobileTumoDemo()
     {
         if (MobileTumoOwnerCurrent(_mobile) && _mobile is { } owner)
+        {
             RequestMobileBladeState(owner);
+            // Explicit K/open refresh only. Never claim, use, or retry an item.
+            if (MobileRootMedicineOwnerCurrent(owner) && !owner.RootMedicine.Pending)
+                _rootMedicineInitialRead |= owner.TryRequestRootMedicineState();
+        }
     }
     private void SelectMobileBladeAction(int displaySkillId)
     {

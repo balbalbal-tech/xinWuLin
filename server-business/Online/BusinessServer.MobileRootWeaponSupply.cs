@@ -161,26 +161,12 @@ public sealed partial class BusinessServer
             FreeCells=player.Inventory.FreeCells,Weight=player.Inventory.CurrentWeight,MaximumWeight=player.Inventory.MaximumWeight,Items=items};
         if(!MobileRootWeaponSupplyContract.ValidState(result,id))throw new InvalidDataException("root_weapon_supply_state");
         long key=result.Sequence;
-        if(!session.Views.ContainsKey(key)&&session.Views.Count>=16)session.Views.Remove(session.Views.Keys.First());
+        if(!session.Views.ContainsKey(key)&&session.Views.Count>=16)session.Views.Remove(session.Views.Keys.Min());
         session.Views[key]=new(owner.Revision,player.Revision,actor.Revision,RootWeaponSemanticFingerprint(_store.State,id),_time.GetTimestamp(),scope.PlayerConnection!,scope.Runtime!);
         return result;
     }
-    private static string RootWeaponSemanticFingerprint(OnlineState state,uint id,StoredMobileMetricResources? provenBeforeResources=null)
-    {
-        // Source idle-heartbeat durability advances these two bookkeeping
-        // counters even with identical gameplay. Normalize exactly those two
-        // top-level revisions, never arbitrary nested revision/cast/item fields.
-        static string WithoutBookkeepingRevision(object value)
-        {
-            var json=JsonSerializer.SerializeToElement(value,BusinessStore.Json);
-            using var stream=new MemoryStream();using(var writer=new Utf8JsonWriter(stream))
-            {writer.WriteStartObject();foreach(var property in json.EnumerateObject())if(!property.Name.Equals("revision",StringComparison.OrdinalIgnoreCase))property.WriteTo(writer);writer.WriteEndObject();}
-            return Encoding.UTF8.GetString(stream.ToArray());
-        }
-        return MobileRootWeaponSupplyContract.Digest(WithoutBookkeepingRevision(state.AdventurePlayers[id])+"|"+
-            WithoutBookkeepingRevision(provenBeforeResources is null?state.MobileMetricRecords[id]:state.MobileMetricRecords[id] with{Resources=provenBeforeResources})+"|"+JsonSerializer.Serialize(new{Actor=state.Gameplay.Actors[id],
-                Weapon=state.MobileTumoWeapons![id],Casts=state.MobileTumoCasts![id],Combat=state.MobileBladeRootCombats![id]},BusinessStore.Json));
-    }
+    private static string RootWeaponSemanticFingerprint(OnlineState state,uint id,StoredMobileMetricResources? provenBeforeResources=null)=>
+        RootPublishedSemanticFingerprint(state,id,provenBeforeResources);
     private static MobileRootWeaponSupplyGrant RootWeaponSupplyGrantView(StoredMobileRootWeaponGrant g)=>new(g.OperationId,g.RequestHash,g.AcceptedMs,
         g.OwnerRevisionBefore,g.OwnerRevisionAfter,g.PlayerRevisionBefore,g.PlayerRevisionAfter,g.ActorRevision,
         g.Items.Select(i=>new MobileRootWeaponSupplyItem(i.Instance.SourceInstanceId,i.Instance.SourceGeneration,i.Instance.Type,i.Instance.Guid,i.Instance.Serial,1,(uint)i.InitialBagSlot)).ToArray());

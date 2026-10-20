@@ -77,7 +77,10 @@ public sealed partial class MobileBootstrapClient
         if (!CanUseBladeRootMedicine || _rootMedicineOperation is not null || _tumoState is not { } owner || Presentation.Hero is not { } hero) return false;
         var request = new MobileRootMedicineRequest { RequestId = Guid.NewGuid().ToString("N"), Action = action,
             CharacterId = owner.CharacterId, Generation = owner.Generation, MovementSession = owner.MovementSession, MapId = owner.MapId,
-            ExpectedMedicineRevision = _rootMedicineState?.Revision ?? 0, ExpectedPlayerRevision = Math.Max(_rootMedicineState?.PlayerRevision ?? 0, owner.PlayerRevision), Item = item };
+            ExpectedMedicineRevision = _rootMedicineState?.Revision ?? 0,
+            // Supply binds the exact issued medicine view, never a revision
+            // synthesized by taking max across unrelated owner publications.
+            ExpectedPlayerRevision = action == "supply" ? _rootMedicineState?.PlayerRevision ?? 0 : Math.Max(_rootMedicineState?.PlayerRevision ?? 0, owner.PlayerRevision), Item = item };
         _rootMedicineSending = true;
         try
         {
