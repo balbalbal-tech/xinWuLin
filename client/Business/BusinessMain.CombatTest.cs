@@ -225,12 +225,12 @@ public partial class BusinessMain
         if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision==_combatTestNpcNavigation&&state is{Map:100}&&
             reply.Saved&&CombatTestContactCurrent&&state.MenuToken.Length>0&&state.MenuExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
         {
-            string notice=!reply.Accepted?"操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state):
+            string notice=!reply.Accepted?"操作未完成："+ExplainCombatTestRejection(reply.Code,state):
                 pending.Request is CombatTestActionRequest completed?"已确认并保存：“"+(state.Menu.SingleOrDefault(m=>m.Action==completed.Action)?.Label??completed.Action)+"”。":"";
             _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,notice,AdventureMapProfiles.Find(105,10008) is not null);
             _combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
         }
-        if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state),true);
+        if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+ExplainCombatTestRejection(reply.Code,state),true);
         else if(pending.Opcode==CombatTestOp.Command)_ui.SetAdventureNotice("测试操作已确认 · 已保存");
     }
     private bool CombatTestActionMatches(ActionResult result)=>_combatTestRequest is{} p&&CombatTestPendingCurrent(p)&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode;
@@ -245,7 +245,7 @@ public partial class BusinessMain
         {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
         if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;_combatTestNextRead=0;
-        _ui.SetCombatTestNpcBusy(true);_ui.SetCombatTestNpcNotice("操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null));_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null),true);return true;
+        _ui.SetCombatTestNpcBusy(true);_ui.SetCombatTestNpcNotice("操作未完成："+ExplainCombatTestRejection(result.Error,null));_ui.SetAdventureNotice("测试操作未完成："+ExplainCombatTestRejection(result.Error,null),true);return true;
     }
     private void ProcessCombatTest()
     {

@@ -88,10 +88,13 @@ public partial class BusinessMain
     private bool CombatTestSkillResourcesReady(CombatTestState state,out string reason)
     {
         if(state.Mana<state.CombatManaCost||state.Stamina<state.CombatStaminaCost)
-        {reason="当前内力或体力不足";return false;}
+        {reason=CombatTestCastFeedback.InsufficientResources(state.Mana,state.CombatManaCost,state.Stamina,state.CombatStaminaCost);return false;}
         long elapsed=Math.Max(0,checked((long)Time.GetTicksMsec())-_combatTestSkillClockAt);
-        if(state.Combat is not{} combat||_combatTestSkillClockEpoch!=combat.Epoch||combat.CooldownUntilMs-combat.ServerTimeMs>elapsed)
-        {reason="技能冷却中";return false;}
+        if(state.Combat is not{} combat||_combatTestSkillClockEpoch!=combat.Epoch)
+        {reason=CombatTestCastFeedback.Cooldown(0);return false;}
+        long remaining=CombatTestCastFeedback.RemainingCooldown(combat.CooldownUntilMs,combat.ServerTimeMs,elapsed);
+        if(remaining>0)
+        {reason=CombatTestCastFeedback.Cooldown(remaining);return false;}
         reason="";return true;
     }
     private bool CombatTestTargetCurrent(CombatTestTargetRef target,out CombatTestMonsterSnapshot monster)
