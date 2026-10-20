@@ -24,11 +24,12 @@ public partial class GameUi
         var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("mobile_map_guide_source_grid");
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_map_guide_source_template"); template.Visible = false;
         var rich = panel.SetRichText("$connectLbl", GsText(snapshot.Describe()));
-        float row = panel.GridCell(grid).Y; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
+        bool campGuide = snapshot.EnduranceCampHint && snapshot.Map.InstanceGuid.MapId == 8;
+        float row = panel.GridCell(grid).Y; int optionRows = campGuide ? 2 : 1; Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         if (rich is not null && original is Rect2 clip)
         {
             var owner = (Control)rich.GetParent(); var labelRect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
-            float bottom = grid.Position.Y + clip.End.Y; float shown = Math.Min(rich.Size.Y, Math.Max(30, bottom - labelRect.Position.Y - 17 - row));
+            float bottom = grid.Position.Y + clip.End.Y; float shown = Math.Min(rich.Size.Y, Math.Max(30, bottom - labelRect.Position.Y - 17 - row * optionRows));
             var content = new Control { Name = "MobileMapGuideText", Position = rich.Position, MouseFilter = MouseFilterEnum.Ignore };
             owner.AddChild(content); rich.Reparent(content, false); rich.Position = Vector2.Zero;
             var scroll = panel.MakeScroll(owner, new(content.Position, new(rich.Size.X, shown)), content, "MobileMapGuideTextScroll");
@@ -39,10 +40,28 @@ public partial class GameUi
         TextIn(item, "$nameLbl", "关闭说明");
         var button = FirstButton(item) ?? throw new InvalidDataException("mobile_map_guide_source_button"); button.Name = "MobileMapTravelGuideClose";
         button.Pressed += () => { if (MobileMapTravelGuideOpen && ReferenceEquals(panel, _mobileMapTravelGuidePanel)) CloseMobileMapTravelGuide(); };
+        Control? refreshItem = null;
+        if (campGuide)
+        {
+            refreshItem = panel.CloneSubtree(template, grid);
+            refreshItem.Position = item.Position;
+            item.Position += new Vector2(0, row);
+            TextIn(refreshItem, "$nameLbl", "刷新营地方向（不移动）");
+            var refreshButton = FirstButton(refreshItem) ?? throw new InvalidDataException("mobile_map_guide_refresh_button");
+            refreshButton.Name = "MobileMapTravelGuideRefresh";
+            refreshButton.Pressed += () =>
+            {
+                if (!MobileMapTravelGuideOpen || !ReferenceEquals(panel, _mobileMapTravelGuidePanel)) return;
+                CloseMobileMapTravelGuide();
+                ShowMobileMapTravelGuide(); // Rechecks current owner; never reuse a captured position.
+            };
+        }
         if (original is not null)
         {
             var options = new Control { Name = "MobileMapGuideOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(options);
-            var position = item.Position; item.Reparent(options, false); item.Position = position; panel.MakeScroll(grid, bounds, options, "MobileMapGuideOptionsScroll");
+            var position = item.Position; item.Reparent(options, false); item.Position = position;
+            if (refreshItem is not null) { var refreshPosition = refreshItem.Position; refreshItem.Reparent(options, false); refreshItem.Position = refreshPosition; }
+            panel.MakeScroll(grid, bounds, options, "MobileMapGuideOptionsScroll");
         }
         grid.GetParent().MoveChild(grid, -1);
     }

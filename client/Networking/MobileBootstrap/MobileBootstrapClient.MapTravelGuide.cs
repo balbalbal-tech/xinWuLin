@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
@@ -10,6 +11,30 @@ public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, boo
 {
     // NEW negotiated camp help: initial layout only, never a live target position.
     public bool EnduranceCampHint { get; init; }
+    // Current local movement projection, never the immutable entry position or
+    // a claimed server-confirmed position. Null means guidance must stay unknown.
+    public Vector3f? CampGuidePosition { get; init; }
+
+    public string DescribeCampDirection()
+    {
+        if (!EnduranceCampHint || Map.InstanceGuid.MapId != 8) return "";
+        const double landmarkX = 63.5, landmarkZ = 11.5;
+        string text = "找测试怪：营地入口参考点 X 63.5 / Z 11.5\n";
+        if (CampGuidePosition is not { } position || !float.IsFinite(position.X) || !float.IsFinite(position.Z))
+            return text + "当前移动位置未确认，暂不计算距离；请入场后刷新指引。\n";
+        double dx = landmarkX - position.X, dz = landmarkZ - position.Z;
+        double distance = Math.Sqrt(dx * dx + dz * dz);
+        string Number(double value) => value.ToString("0.0", CultureInfo.InvariantCulture);
+        string Axis(string axis, double delta) => Math.Abs(delta) < 0.5
+            ? axis + " 已接近参考值"
+            : axis + (delta > 0 ? " 增大约 " : " 减小约 ") + Number(Math.Abs(delta));
+        text += "当前位置（本机预测）：X " + Number(position.X) + " / Z " + Number(position.Z) +
+            "；距参考点直线约 " + Number(distance) + " 米。\n";
+        text += distance <= 2
+            ? "你已在入口参考点附近。关闭说明后查看周围测试怪；附近不代表仍有存活目标。\n"
+            : "对照右上角坐标：" + Axis("X", dx) + "；" + Axis("Z", dz) + "。关闭说明后点击可走地面靠近，再打开刷新。\n";
+        return text + "数值不是屏幕方向或可通行路线；参考点不是怪物实时位置。指引仅在打开或刷新时更新，不会自动移动。\n\n";
+    }
 
     public static MobileMapTravelGuideSnapshot Create(MobileMapPresentation map, bool crossMapNegotiated)
     {
@@ -23,7 +48,7 @@ public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, boo
     }
     public string Describe()
     {
-        string text = "地图与返回说明（NEW只读）\n当前地图：" +
+        string text = DescribeCampDirection() + "地图与返回说明（NEW只读）\n当前地图：" +
             (CurrentMapName ?? "名称尚未开放") + "（" + Map.InstanceGuid.MapId.ToString(CultureInfo.InvariantCulture) + "）\n";
         if (!CrossMapNegotiated)
             text += "当前会话未启用跨图。请使用匹配的跨图测试入口重新连接；本说明不会开启地图。\n";
@@ -51,6 +76,12 @@ public sealed partial class MobileBootstrapClient
             map.FacadeId != InstanceId || map.ConnectionGeneration != ConnectionGeneration || map.ScopeEpoch != ScopeEpoch ||
             map.InstanceGuid != entered.InstanceGuid || hero.Guid != HeroGuid) return null;
         return MobileMapTravelGuideSnapshot.Create(map, EnableCrossMap && map.PortalTravel) with
-        { EnduranceCampHint = CanUseBladeRootEnduranceCamp && map.InstanceGuid.MapId == 8 };
+        {
+            EnduranceCampHint = CanUseBladeRootEnduranceCamp && map.InstanceGuid.MapId == 8,
+            CampGuidePosition = CanUseBladeRootEnduranceCamp && map.InstanceGuid.MapId == 8 && TransitionMotion is null &&
+                hero.InstanceGuid == map.InstanceGuid && Presentation.ContainsCreation(hero.Guid, hero) &&
+                RepeatedPath is { IsRetired: false } path && path.HeroGuid == hero.Guid
+                ? path.Motion.Position : null
+        };
     }
 }
