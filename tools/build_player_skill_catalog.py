@@ -23,7 +23,7 @@ def build(root, source):
     careers={int(m[0]):(m[1],int(m[2]),int(m[3])) for m in re.findall(r'new\((\d+), "([^"]+)", (\d+), (\d+), "m_', (root/'client/Business/OriginalSkillUiCatalog.cs').read_text())}
     reviews={x['clientSkillId']:x['review'] for x in json.loads((root/'docs/player-skill-coverage/support-semantic-review.json').read_text())['skills']}
     roots=[];excluded=[]
-    current={2359,2360,24,27,25,28,31,35,36,38,39,41,46,42,51}
+    current={2359,2360,24,27,25,28,31,35,36,38,39,41,46,42,51,2458}
     for skill in skills:
         native=skill['native'];cid=native['spellID'];studies=skill['study'];flags=native['spellFlags']
         if not studies:
@@ -64,16 +64,28 @@ def build(root, source):
              'sourceGsScript':r['LvlSetScript'] if r else None}
         if gid in (42,51):
             row['coverage'].update(action='implemented-original-curves-and-audio',effects='original-prefab-dependencies-unresolved-no-substitute',hit='NEW-single-primary-source-children-not-restored',learning='NEW-menu23-25-trial-L1-not-source-teacher-conditions')
+        if gid==42:
+            row['coverage'].update(server='NEW-three-independent-wholecommit-impacts-source42-188-189-L1',
+                hit='NEW-single-target-X30-X30-X85-at0-300-600ms-no190191-replacement',
+                cancel='owned-root-197-no-later-ordinal-no-refund-cold-pending-terminated')
+        if gid==51:
+            row['coverage'].update(effects='Ready4-of6-source-systems-eight-particles;two-builtin-capacity0-and-Go-unimplemented')
+        if gid==2458:
+            row['coverage'].update(learning='NEW-menu23-25-trial-L1-not-source-teacher-conditions',
+                equipment='real-equipped-blade1001',server='GS2458-primary-AtoE360-with-NEW-finite-owner-baseline-MP1',
+                action='original-123-curves-1128-keys-silent-source-animation',
+                effects='source-Ready-Go-Hit-and-sounds-empty-no-borrowed-effect',
+                hit='NEW-single-primary-no2481-AggregatedQi-no2465-proc')
         if gid==30:
             row['coverage'].update(learning='existing-NEW-fresh-owner-source30-L1-once-grant',equipment='passive-owner-baseline-not-weapon-cast',request='passive-confirmation-no-187',server='source-HP5percent-MP10-accuracy20-once-known-baseline',action='passive-no-active-animation',effects='no-active-effect',hit='source-accuracy-contribution',cancel='not-applicable-passive-no-runtime-toggle')
         if gid==26:
-            row['coverage'].update(learning='NEW-menu23-25-self-support-trial-L1',equipment='real-equipped-blade1001',request='original187-self-target-accepted',server='NEW-mp1-10sec-20percent-post-source-mitigation',action='193-194-195-197-consumed-no-original-animation-playback',effects='original-assets-not-imported',hit='self-buff-no-NPC-damage',cancel='owned-self-197-cleanup-no-refund')
+            row['coverage'].update(learning='NEW-menu23-25-self-support-trial-L1',equipment='real-equipped-blade1001',request='original187-self-target-accepted',server='NEW-mp1-10sec-20percent-post-source-mitigation-not-original-GS-MP5-defense-formula',action='original-m1-curves-and-one-jzzA-on-owned-receipt',effects='golden-shield-particles-not-admitted-null-Sprite-emission-unresolved',hit='self-buff-no-NPC-damage',cancel='owned-self-197-cleanup-no-refund')
         roots.append(row)
     roots.sort(key=lambda x:x['clientSkillId']);assert len(roots)==374 and sum(len(x['study']) for x in roots)==395
     assert len({x['gsSkillId'] for x in roots if x['gsSkillId']})==362
     result={'schemaVersion':1,'source':data['provenance'],'unityExportSha256':hashlib.sha256(raw).hexdigest(),'gsSkillsSha256':hashlib.sha256(gs_raw).hexdigest(),
             'boundary':'374 unique source SpellStudy-listed roots, not 374 learned/executable skills; original studyStatus and maxLevel are preserved, including zero. Unity and GS weapon masks are distinct. No worlddb data is server combat authority.',
-            'counts':{'rawUnityRecords':len(skills),'sourceListedPlayerRoots':len(roots),'sourceStudySlots':395,'gsExactMappedPlayerRoots':362,'unmappedPlayerRoots':12,'excludedNonStudy':len(excluded),'lanes':dict(Counter(x['lane'] for x in roots))},'skills':roots,'excluded':excluded}
+            'counts':{'rawUnityRecords':len(skills),'sourceListedPlayerRoots':len(roots),'sourceStudySlots':395,'gsExactMappedPlayerRoots':362,'unmappedPlayerRoots':12,'excludedNonStudy':len(excluded),'ordinaryDirectAttackDefinitions':len(current),'ordinarySelfSupportDefinitions':1,'existingPassiveOnceGrants':1,'sourceRootsWithoutCurrentOrdinaryGrant':len(roots)-len(current)-2,'lanes':dict(Counter(x['lane'] for x in roots))},'skills':roots,'excluded':excluded}
     out=root/'docs/player-skill-coverage';out.mkdir(parents=True,exist_ok=True)
     (out/'catalog.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     with (out/'catalog.csv').open('w',newline='',encoding='utf-8-sig') as f:

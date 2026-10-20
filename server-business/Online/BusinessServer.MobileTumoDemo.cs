@@ -29,6 +29,8 @@ public sealed partial class BusinessServer
         internal readonly MobileBladeActionDefinition Definition=definition;
         internal readonly MobileSpellStage Stage=stage;
         internal readonly long Timestamp=timestamp,MovementSerial=movementSerial;
+        internal long? WuyingFirstImpactTimestamp;
+        internal WuyingThreeScheduleFence? WuyingAcceptedFence;
         internal bool CastSent;
         internal bool ChannelSent;
     }
@@ -221,6 +223,8 @@ public sealed partial class BusinessServer
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic?null:definition switch
             {
+                {SourceSkillId:2458,DisplaySkillId:11926,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareYangyanMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:51,DisplaySkillId:11058,Level:1,ManaCost:65} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareIndraMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 // Existing core MP8 capability is exact GS46, not an arbitrary debit.
@@ -275,6 +279,7 @@ public sealed partial class BusinessServer
             ulong instance=((ulong)id<<32)|checked((uint)receipt.Sequence);
             var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);
             session.Cast=new(scope.PlayerConnection!,target,receipt,definition,stage,_time.GetTimestamp(),session.MovementSerial);
+            if(MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId))session.Cast.WuyingAcceptedFence=WuyingScheduleFence(peer,scope,session.Cast,receipt);
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=definition.ChantMilliseconds}));
             // Existing zero-Chant definitions keep immediate194. Source46 has
@@ -326,7 +331,7 @@ public sealed partial class BusinessServer
                     {
                         bool basic=MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition);
                         bool cancelled=basic&&!RootOrdinaryEquipment(scope,cast.Definition)||!ReferenceEquals(cast.Lease,scope.PlayerConnection)||session.MovementSerial!=cast.MovementSerial||!TumoIdle(scope)||
-                            !TumoHeldTargetCurrent(scope,cast,MobileBladeRootCombatEnabled&&root.RootImpact is not null);
+                            !TumoHeldTargetCurrent(scope,cast,MobileBladeRootCombatEnabled&&MobileBladeRootCombatPolicy.Impacts(root).Count>0);
                         double elapsed=_time.GetElapsedTime(cast.Timestamp,_time.GetTimestamp()).TotalMilliseconds;
                         if(!double.IsFinite(elapsed)||elapsed<0)throw new InvalidOperationException("mobile_tumo_monotonic_time");
                         if(!cancelled&&!cast.ChannelSent&&elapsed>=cast.Definition.ChantMilliseconds)
@@ -360,10 +365,25 @@ public sealed partial class BusinessServer
                                 root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
                             }
                         }
+                        if(!cancelled&&MobileBladeRootCombatEnabled&&MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId)&&
+                            cast.CastSent&&!MobileWuyingThreePolicy.Complete(root.WuyingThree))
+                        {
+                            if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;
+                            else
+                            {
+                                long hitElapsed=WuyingElapsed(cast);
+                                var decision=WuyingThreeSchedulePolicy.Decide(cast.WuyingAcceptedFence??throw new InvalidOperationException("wuying_accepted_fence_missing"),
+                                    MobileBladeRootCombatPolicy.Impacts(root).Count+1,hitElapsed,WuyingCurrent(peer,scope,cast,root),null);
+                                if(decision.Kind==WuyingThreeScheduleDecisionKind.Stop)cancelled=true;
+                                else if(decision.Kind==WuyingThreeScheduleDecisionKind.DueOrdinal)
+                                {
+                                    CommitAndPublishBladeRootImpact(peer,scope,cast,root,decision.Ordinal!.Value);
+                                    root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
+                                }
+                            }
+                        }
                         bool planComplete=basic?root.OrdinaryMissile?.RetiredFrame is not null:
-                            !MobileBladeRootCombatEnabled||MobileBladeRootCombatContract.IsImpactPlanComplete(
-                            cast.Definition,root.RootImpact is null?0:root.FollowupImpact is null?1:2,
-                            root.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip);
+                            !MobileBladeRootCombatEnabled||MobileBladeRootCombatPolicy.ImpactPlanComplete(_store.State,root);
                         if(cancelled||elapsed>=cast.Definition.NormalStopMilliseconds&&planComplete)
                         {
                             CommitTumo(peer,next=>MobileTumoDemoPolicy.StageEnd(next,scope.Character,root.Sequence,Math.Max(Now,root.AcceptedMs),cancelled,cancelled?"accepted_movement_or_target_retired":MobileBladeRootCombatEnabled?"root_combat_complete":"demo_action_complete"));

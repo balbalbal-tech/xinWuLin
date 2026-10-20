@@ -1,5 +1,6 @@
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.ActiveSkills;
 namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
@@ -26,8 +27,10 @@ public sealed partial class BusinessServer
 
     private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)
     {
+        bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId);
         if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
-            (ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
+            (triple?root.WuyingThree is null||ordinal!=root.WuyingThree.Impacts.Count+1||MobileWuyingThreePolicy.Complete(root.WuyingThree):
+                ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||
                 root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||
             RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||
             !TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope))
@@ -68,7 +71,10 @@ public sealed partial class BusinessServer
         // accepted Core admission; repeated/rejected polls cannot pay the delay.
         long acceptedCoreFrame=_mobileAcceptedFrames;
         uint? targetUid=MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null;
-        var result=CommitTumo(peer,next=>ordinal==1?
+        long tripleElapsed=triple&&ordinal>1?WuyingElapsed(cast):0;
+        var result=CommitTumo(peer,next=>triple?
+            MobileBladeRootCombatPolicy.StageWuyingThreeImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),
+                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,tripleElapsed):ordinal==1?
             MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,
                 checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
                 PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame,ordinaryPoint,ordinaryCoreFrame):
@@ -81,10 +87,11 @@ public sealed partial class BusinessServer
             if(hp!=result.Trace.HpAfter)throw new InvalidOperationException("blade_root_health_publication_mismatch");
         }
         catch{EnterMobileGlobalRecovery();throw;}
+        if(triple&&ordinal==1)cast.WuyingFirstImpactTimestamp=_time.GetTimestamp();
         var committed=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
         var witness=new MobileBladeRootImpactWitness{CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,
             DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=ordinal,
-            FollowupSkipReason=ordinal==1?committed.FollowupSkipReason:null,
+            FollowupSkipReason=triple?(MobileBladeRootCombatPolicy.IsLethalThree(committed)?MobilePlayerRootBatch2Contract.LethalSkip:null):ordinal==1?committed.FollowupSkipReason:null,
             AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth};
         if(!(MobileBladeRootEnduranceEnabled?(peer.BladeRootEnduranceCampAccepted?MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness):MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness)):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
         // Each ordinal has one committed witness and exactly one native176.

@@ -68,9 +68,10 @@ internal static class BladeRootCombatDefinitions
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog17All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
     internal static readonly MobileBladeActionDefinition Fuhu=WithCooldown(WithDachengPassive(CreateFuhu()));
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog18All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>MobilePlayerRootExtensionContract.Definition(s))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog19All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>MobilePlayerRootExtensionContract.Definition(s))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootBatch2Contract.Current.Select(s=>MobilePlayerRootBatch2Contract.Definition(s))).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
-    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
     {
         var requirement=MobileLuohanRootContract.RequirementForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_requirement_definition");

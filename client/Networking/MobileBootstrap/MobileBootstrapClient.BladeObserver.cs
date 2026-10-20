@@ -125,7 +125,7 @@ public sealed partial class MobileBootstrapClient
                 hurt.SpellId != start.Definition!.DisplaySkillId || hurt.AttackResult != w.AttackResult || hurt.Damage != w.Damage || hurt.FinalHp != w.HpAfter)
                 throw new InvalidDataException("blade_observer_hurt_without_witness");
             root.Witness = null; root.Consumed = w.Ordinal;
-            root.FirstImpactLethalSkip = w.Ordinal == 1 && w.FollowupSkipReason == "first-impact-lethal";
+            root.FirstImpactLethalSkip = MobileBladeRootCombatContract.IsLethalPlanSkip(w);
             AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Hurt, AttackResult = hurt.AttackResult, Damage = hurt.Damage, FinalHp = hurt.FinalHp, ImpactOrdinal = w.Ordinal });
             return true;
         }

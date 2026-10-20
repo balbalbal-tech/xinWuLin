@@ -1,0 +1,1085 @@
+{
+  "PlayerSkillExtensionPolicyId": "NEW-source-player-roots42-51-single-primary-v1",
+  "PlayerSkillExtensionSha256": "9F60512B3298F2E63D8E920CD2FA8AD91580268C506395BEA434A98F7F478734",
+  "Version": 50,
+  "Character": 1,
+  "Generation": 1,
+  "Revision": 13,
+  "NextSequence": 5,
+  "Gas": 1,
+  "GasRevision": 4,
+  "Casts": [
+    {
+      "Sequence": 1,
+      "OperationId": "DE362FCFDCBE91E014529E618871955B7720D1528929E55BE9A6F9C5B7C9C4E6",
+      "RequestHash": "E47BAFA4256FE1535871E368A24CD1D7E7339CCBF232D58A102DBA59CCFF221E",
+      "Serial": 5,
+      "AcceptedMs": 1792490703669,
+      "Cooldown": {
+        "PolicyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+        "Version": 1,
+        "DurationMs": 4000
+      },
+      "CooldownReadyAtMs": 1792490707669,
+      "EndedMs": 1792490704711,
+      "Status": "resolved",
+      "Reason": "root_combat_complete",
+      "MpBefore": 99,
+      "MpAfter": 99,
+      "MaxMp": 110,
+      "Requirement": {
+        "PolicyId": "NEW-root-defined-weapon-resource-v1",
+        "Version": 1,
+        "WeaponType": 1005,
+        "CostKind": "gas",
+        "Amount": 3
+      },
+      "GasBefore": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 10,
+        "Maximum": 10,
+        "Revision": 1
+      },
+      "GasAfter": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 7,
+        "Maximum": 10,
+        "Revision": 2
+      },
+      "GasCost": 3,
+      "MagicAttack": {
+        "Version": 1,
+        "InventoryRevision": 3,
+        "WeaponGuid": 1694498817,
+        "WeaponSerial": 1694498817,
+        "SourceInstanceId": 2,
+        "SourceGeneration": 1,
+        "ItemSeed": 2082984428,
+        "CreationTime": 1792490665,
+        "Detail": 0,
+        "Durability": 70,
+        "PhysicalPacked": 2621459,
+        "MagicPacked": 2162704,
+        "WeaponSeries": 0,
+        "PlayerLevel": 1,
+        "PlayerRoute": 0,
+        "Attributes": {
+          "Strength18": 10,
+          "Dexterity19": 10,
+          "Energy20": 10,
+          "Vitalty21": 10,
+          "Observe22": 10
+        },
+        "Physical": {
+          "Minimum": 24,
+          "Maximum": 45
+        },
+        "Magic": {
+          "Minimum": 26,
+          "Maximum": 43
+        }
+      },
+      "WeaponGuid": 1694498817,
+      "WeaponSerial": 1694498817,
+      "TargetCreation": 1,
+      "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+      "TargetUid": 28732,
+      "TargetHealth": {
+        "Id": "NEW-single28732-test144x10-v1",
+        "Version": 1,
+        "BaseHp": 144,
+        "Multiplier": 10,
+        "MaxHp": 1440
+      },
+      "RootImpact": {
+        "ResolvedMs": 1792490703715,
+        "Frame": 686,
+        "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+        "MapId": 8,
+        "TargetUid": 28732,
+        "TargetCreation": 1,
+        "TargetRevision": 1,
+        "MaximumHp": 1440,
+        "TargetHealth": {
+          "Id": "NEW-single28732-test144x10-v1",
+          "Version": 1,
+          "BaseHp": 144,
+          "Multiplier": 10,
+          "MaxHp": 1440
+        },
+        "Trace": {
+          "Contract": "NEW-wuying42-L1-real-glove-Type1-primary-v1",
+          "SourceSkillId": 42,
+          "DisplaySkillId": 11076,
+          "SkillLevel": 1,
+          "ActualPlayerLevel": 1,
+          "ActualPlayerRoute": 0,
+          "Attributes": {
+            "Strength18": 10,
+            "Dexterity19": 10,
+            "Energy20": 10,
+            "Vitalty21": 10,
+            "Observe22": 10
+          },
+          "RawFactor": 9,
+          "FactorProbability": 100,
+          "HitRate": 95,
+          "SeedBefore": 949765653,
+          "SeedAfter": 1488193914,
+          "DrawCount": 5,
+          "HitDraw": {
+            "NextSeed": 1454493582,
+            "Draw": 82,
+            "Passed": true
+          },
+          "FactorDraw": {
+            "NextSeed": 4074554635,
+            "Draw": 35,
+            "Passed": true
+          },
+          "Settlement": {
+            "PreDefense": 9,
+            "FixedDefenseAfterPenetration": 3,
+            "PercentDefenseAmount": 0,
+            "AppliedDefense": 3,
+            "AfterDefense": 6,
+            "SeriesPercent": 100,
+            "CriticalChance": 0,
+            "CriticalDraw": {
+              "NextSeed": 1488193914,
+              "Draw": 14,
+              "Passed": false
+            },
+            "CriticalBonus": 0,
+            "DestinyPerThousand": 1000,
+            "Damage": 6,
+            "HpBefore": 1440,
+            "HpAfter": 1434
+          },
+          "HpBefore": 1440,
+          "HpAfter": 1434,
+          "Damage": 6,
+          "Outcome": "hit",
+          "MagicAttack": {
+            "Snapshot": {
+              "Version": 1,
+              "InventoryRevision": 3,
+              "WeaponGuid": 1694498817,
+              "WeaponSerial": 1694498817,
+              "SourceInstanceId": 2,
+              "SourceGeneration": 1,
+              "ItemSeed": 2082984428,
+              "CreationTime": 1792490665,
+              "Detail": 0,
+              "Durability": 70,
+              "PhysicalPacked": 2621459,
+              "MagicPacked": 2162704,
+              "WeaponSeries": 0,
+              "PlayerLevel": 1,
+              "PlayerRoute": 0,
+              "Attributes": {
+                "Strength18": 10,
+                "Dexterity19": 10,
+                "Energy20": 10,
+                "Vitalty21": 10,
+                "Observe22": 10
+              },
+              "Physical": {
+                "Minimum": 24,
+                "Maximum": 45
+              },
+              "Magic": {
+                "Minimum": 26,
+                "Maximum": 43
+              }
+            },
+            "ExternalSeedBefore": 3802195971,
+            "ExternalSeedAfter": 3163711277,
+            "ExternalDrawCount": 2,
+            "AttackExternalDraw": 1101756099,
+            "WeaponExternalDraw": 1581855638,
+            "MaximumOverrideDraw": {
+              "NextSeed": 158634780,
+              "Draw": 80,
+              "Passed": false
+            },
+            "MidpointOverrideDraw": {
+              "NextSeed": 846748305,
+              "Draw": 5,
+              "Passed": false
+            },
+            "SampledAttack": 31,
+            "SampledWeapon": 27,
+            "Type1Settlement": {
+              "Attack": 31,
+              "Factor": 9,
+              "PreDefense": 9,
+              "Defense": {
+                "Fixed": 3,
+                "Percent": 0,
+                "Total": 3,
+                "Applied": 3,
+                "Residual": 6
+              },
+              "SeriesFactor": 100,
+              "AfterSeries": 6,
+              "CriticalChance": 0,
+              "CriticalDraw": 14,
+              "CriticalBonus": 0,
+              "AfterCritical": 6,
+              "Destiny": 1000,
+              "AfterDestiny": 6,
+              "Damage": 6,
+              "HpBefore": 1440,
+              "HpAfter": 1434,
+              "NextSeed": 1488193914,
+              "SampledWeapon": 27
+            }
+          },
+          "DachengPassive": {
+            "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+            "Version": 1,
+            "SourceSkillId": 30,
+            "DisplaySkillId": 11045,
+            "Level": 1,
+            "Active": true,
+            "Revision": 2,
+            "BaseMaxHp": 100,
+            "BaseMaxMp": 100,
+            "BaseAccuracy": 100,
+            "MaxHp": 105,
+            "MaxMp": 110,
+            "Accuracy": 120
+          }
+        }
+      },
+      "DachengPassive": {
+        "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+        "Version": 1,
+        "SourceSkillId": 30,
+        "DisplaySkillId": 11045,
+        "Level": 1,
+        "Active": true,
+        "Revision": 2,
+        "BaseMaxHp": 100,
+        "BaseMaxMp": 100,
+        "BaseAccuracy": 100,
+        "MaxHp": 105,
+        "MaxMp": 110,
+        "Accuracy": 120
+      },
+      "SourceSkillId": 42,
+      "DisplaySkillId": 11076,
+      "SkillLevel": 1,
+      "ManaCost": 0,
+      "DefinitionId": "gs42-mobile11076-l1-root-combat-v1",
+      "ConfigurationDigest": "181075D3E695E834C29D74617C3E376F23AC4AC88860384537EA8381726D3BAE"
+    },
+    {
+      "Sequence": 2,
+      "OperationId": "819C9625004B73AE4FB6969D9C485372328336A0147C91B5BA3380D2A7B852FA",
+      "RequestHash": "042362D8434B988919A32C24614804FDCC87E174B4C854D14F14FE03C99D9F17",
+      "Serial": 7,
+      "AcceptedMs": 1792490707675,
+      "Cooldown": {
+        "PolicyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+        "Version": 1,
+        "DurationMs": 4000
+      },
+      "CooldownReadyAtMs": 1792490711675,
+      "EndedMs": 1792490708686,
+      "Status": "resolved",
+      "Reason": "root_combat_complete",
+      "MpBefore": 99,
+      "MpAfter": 99,
+      "MaxMp": 110,
+      "Requirement": {
+        "PolicyId": "NEW-root-defined-weapon-resource-v1",
+        "Version": 1,
+        "WeaponType": 1005,
+        "CostKind": "gas",
+        "Amount": 3
+      },
+      "GasBefore": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 7,
+        "Maximum": 10,
+        "Revision": 2
+      },
+      "GasAfter": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 4,
+        "Maximum": 10,
+        "Revision": 3
+      },
+      "GasCost": 3,
+      "MagicAttack": {
+        "Version": 1,
+        "InventoryRevision": 3,
+        "WeaponGuid": 1694498817,
+        "WeaponSerial": 1694498817,
+        "SourceInstanceId": 2,
+        "SourceGeneration": 1,
+        "ItemSeed": 2082984428,
+        "CreationTime": 1792490665,
+        "Detail": 0,
+        "Durability": 70,
+        "PhysicalPacked": 2621459,
+        "MagicPacked": 2162704,
+        "WeaponSeries": 0,
+        "PlayerLevel": 1,
+        "PlayerRoute": 0,
+        "Attributes": {
+          "Strength18": 10,
+          "Dexterity19": 10,
+          "Energy20": 10,
+          "Vitalty21": 10,
+          "Observe22": 10
+        },
+        "Physical": {
+          "Minimum": 24,
+          "Maximum": 45
+        },
+        "Magic": {
+          "Minimum": 26,
+          "Maximum": 43
+        }
+      },
+      "WeaponGuid": 1694498817,
+      "WeaponSerial": 1694498817,
+      "TargetCreation": 1,
+      "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+      "TargetUid": 28732,
+      "TargetHealth": {
+        "Id": "NEW-single28732-test144x10-v1",
+        "Version": 1,
+        "BaseHp": 144,
+        "Multiplier": 10,
+        "MaxHp": 1440
+      },
+      "RootImpact": {
+        "ResolvedMs": 1792490707685,
+        "Frame": 758,
+        "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+        "MapId": 8,
+        "TargetUid": 28732,
+        "TargetCreation": 1,
+        "TargetRevision": 2,
+        "MaximumHp": 1440,
+        "TargetHealth": {
+          "Id": "NEW-single28732-test144x10-v1",
+          "Version": 1,
+          "BaseHp": 144,
+          "Multiplier": 10,
+          "MaxHp": 1440
+        },
+        "Trace": {
+          "Contract": "NEW-wuying42-L1-real-glove-Type1-primary-v1",
+          "SourceSkillId": 42,
+          "DisplaySkillId": 11076,
+          "SkillLevel": 1,
+          "ActualPlayerLevel": 1,
+          "ActualPlayerRoute": 0,
+          "Attributes": {
+            "Strength18": 10,
+            "Dexterity19": 10,
+            "Energy20": 10,
+            "Vitalty21": 10,
+            "Observe22": 10
+          },
+          "RawFactor": 11,
+          "FactorProbability": 100,
+          "HitRate": 95,
+          "SeedBefore": 1488193914,
+          "SeedAfter": 2935620995,
+          "DrawCount": 5,
+          "HitDraw": {
+            "NextSeed": 1586755623,
+            "Draw": 23,
+            "Passed": true
+          },
+          "FactorDraw": {
+            "NextSeed": 1458412072,
+            "Draw": 72,
+            "Passed": true
+          },
+          "Settlement": {
+            "PreDefense": 11,
+            "FixedDefenseAfterPenetration": 3,
+            "PercentDefenseAmount": 0,
+            "AppliedDefense": 3,
+            "AfterDefense": 8,
+            "SeriesPercent": 100,
+            "CriticalChance": 0,
+            "CriticalDraw": {
+              "NextSeed": 2935620995,
+              "Draw": 95,
+              "Passed": false
+            },
+            "CriticalBonus": 0,
+            "DestinyPerThousand": 1000,
+            "Damage": 8,
+            "HpBefore": 1434,
+            "HpAfter": 1426
+          },
+          "HpBefore": 1434,
+          "HpAfter": 1426,
+          "Damage": 8,
+          "Outcome": "hit",
+          "MagicAttack": {
+            "Snapshot": {
+              "Version": 1,
+              "InventoryRevision": 3,
+              "WeaponGuid": 1694498817,
+              "WeaponSerial": 1694498817,
+              "SourceInstanceId": 2,
+              "SourceGeneration": 1,
+              "ItemSeed": 2082984428,
+              "CreationTime": 1792490665,
+              "Detail": 0,
+              "Durability": 70,
+              "PhysicalPacked": 2621459,
+              "MagicPacked": 2162704,
+              "WeaponSeries": 0,
+              "PlayerLevel": 1,
+              "PlayerRoute": 0,
+              "Attributes": {
+                "Strength18": 10,
+                "Dexterity19": 10,
+                "Energy20": 10,
+                "Vitalty21": 10,
+                "Observe22": 10
+              },
+              "Physical": {
+                "Minimum": 24,
+                "Maximum": 45
+              },
+              "Magic": {
+                "Minimum": 26,
+                "Maximum": 43
+              }
+            },
+            "ExternalSeedBefore": 3163711277,
+            "ExternalSeedAfter": 4259475943,
+            "ExternalDrawCount": 2,
+            "AttackExternalDraw": 472878932,
+            "WeaponExternalDraw": 2129737971,
+            "MaximumOverrideDraw": {
+              "NextSeed": 2086671181,
+              "Draw": 81,
+              "Passed": false
+            },
+            "MidpointOverrideDraw": {
+              "NextSeed": 2600779942,
+              "Draw": 42,
+              "Passed": false
+            },
+            "SampledAttack": 39,
+            "SampledWeapon": 19,
+            "Type1Settlement": {
+              "Attack": 39,
+              "Factor": 11,
+              "PreDefense": 11,
+              "Defense": {
+                "Fixed": 3,
+                "Percent": 0,
+                "Total": 3,
+                "Applied": 3,
+                "Residual": 8
+              },
+              "SeriesFactor": 100,
+              "AfterSeries": 8,
+              "CriticalChance": 0,
+              "CriticalDraw": 95,
+              "CriticalBonus": 0,
+              "AfterCritical": 8,
+              "Destiny": 1000,
+              "AfterDestiny": 8,
+              "Damage": 8,
+              "HpBefore": 1434,
+              "HpAfter": 1426,
+              "NextSeed": 2935620995,
+              "SampledWeapon": 19
+            }
+          },
+          "DachengPassive": {
+            "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+            "Version": 1,
+            "SourceSkillId": 30,
+            "DisplaySkillId": 11045,
+            "Level": 1,
+            "Active": true,
+            "Revision": 2,
+            "BaseMaxHp": 100,
+            "BaseMaxMp": 100,
+            "BaseAccuracy": 100,
+            "MaxHp": 105,
+            "MaxMp": 110,
+            "Accuracy": 120
+          }
+        }
+      },
+      "DachengPassive": {
+        "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+        "Version": 1,
+        "SourceSkillId": 30,
+        "DisplaySkillId": 11045,
+        "Level": 1,
+        "Active": true,
+        "Revision": 2,
+        "BaseMaxHp": 100,
+        "BaseMaxMp": 100,
+        "BaseAccuracy": 100,
+        "MaxHp": 105,
+        "MaxMp": 110,
+        "Accuracy": 120
+      },
+      "SourceSkillId": 42,
+      "DisplaySkillId": 11076,
+      "SkillLevel": 1,
+      "ManaCost": 0,
+      "DefinitionId": "gs42-mobile11076-l1-root-combat-v1",
+      "ConfigurationDigest": "181075D3E695E834C29D74617C3E376F23AC4AC88860384537EA8381726D3BAE"
+    },
+    {
+      "Sequence": 3,
+      "OperationId": "74E3E6D675EBE8C0BADDACA54BCB5A129B4671E87699312A2C76A8CBA6926B56",
+      "RequestHash": "FDE0FC9C55F4E1081B79382AD4C2736876FBFCFFE946CCDF53F8D3F58D9C35E6",
+      "Serial": 8,
+      "AcceptedMs": 1792490711686,
+      "Cooldown": {
+        "PolicyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+        "Version": 1,
+        "DurationMs": 4000
+      },
+      "CooldownReadyAtMs": 1792490715686,
+      "EndedMs": 1792490712710,
+      "Status": "resolved",
+      "Reason": "root_combat_complete",
+      "MpBefore": 100,
+      "MpAfter": 100,
+      "MaxMp": 110,
+      "Requirement": {
+        "PolicyId": "NEW-root-defined-weapon-resource-v1",
+        "Version": 1,
+        "WeaponType": 1005,
+        "CostKind": "gas",
+        "Amount": 3
+      },
+      "GasBefore": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 4,
+        "Maximum": 10,
+        "Revision": 3
+      },
+      "GasAfter": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 1,
+        "Maximum": 10,
+        "Revision": 4
+      },
+      "GasCost": 3,
+      "MagicAttack": {
+        "Version": 1,
+        "InventoryRevision": 3,
+        "WeaponGuid": 1694498817,
+        "WeaponSerial": 1694498817,
+        "SourceInstanceId": 2,
+        "SourceGeneration": 1,
+        "ItemSeed": 2082984428,
+        "CreationTime": 1792490665,
+        "Detail": 0,
+        "Durability": 70,
+        "PhysicalPacked": 2621459,
+        "MagicPacked": 2162704,
+        "WeaponSeries": 0,
+        "PlayerLevel": 1,
+        "PlayerRoute": 0,
+        "Attributes": {
+          "Strength18": 10,
+          "Dexterity19": 10,
+          "Energy20": 10,
+          "Vitalty21": 10,
+          "Observe22": 10
+        },
+        "Physical": {
+          "Minimum": 24,
+          "Maximum": 45
+        },
+        "Magic": {
+          "Minimum": 26,
+          "Maximum": 43
+        }
+      },
+      "WeaponGuid": 1694498817,
+      "WeaponSerial": 1694498817,
+      "TargetCreation": 1,
+      "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+      "TargetUid": 28732,
+      "TargetHealth": {
+        "Id": "NEW-single28732-test144x10-v1",
+        "Version": 1,
+        "BaseHp": 144,
+        "Multiplier": 10,
+        "MaxHp": 1440
+      },
+      "RootImpact": {
+        "ResolvedMs": 1792490711695,
+        "Frame": 830,
+        "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+        "MapId": 8,
+        "TargetUid": 28732,
+        "TargetCreation": 1,
+        "TargetRevision": 4,
+        "MaximumHp": 1440,
+        "TargetHealth": {
+          "Id": "NEW-single28732-test144x10-v1",
+          "Version": 1,
+          "BaseHp": 144,
+          "Multiplier": 10,
+          "MaxHp": 1440
+        },
+        "Trace": {
+          "Contract": "NEW-wuying42-L1-real-glove-Type1-primary-v1",
+          "SourceSkillId": 42,
+          "DisplaySkillId": 11076,
+          "SkillLevel": 1,
+          "ActualPlayerLevel": 1,
+          "ActualPlayerRoute": 0,
+          "Attributes": {
+            "Strength18": 10,
+            "Dexterity19": 10,
+            "Energy20": 10,
+            "Vitalty21": 10,
+            "Observe22": 10
+          },
+          "RawFactor": 11,
+          "FactorProbability": 100,
+          "HitRate": 95,
+          "SeedBefore": 2935620995,
+          "SeedAfter": 407442944,
+          "DrawCount": 5,
+          "HitDraw": {
+            "NextSeed": 4034260084,
+            "Draw": 84,
+            "Passed": true
+          },
+          "FactorDraw": {
+            "NextSeed": 2850450505,
+            "Draw": 5,
+            "Passed": true
+          },
+          "Settlement": {
+            "PreDefense": 11,
+            "FixedDefenseAfterPenetration": 3,
+            "PercentDefenseAmount": 0,
+            "AppliedDefense": 3,
+            "AfterDefense": 8,
+            "SeriesPercent": 100,
+            "CriticalChance": 0,
+            "CriticalDraw": {
+              "NextSeed": 407442944,
+              "Draw": 44,
+              "Passed": false
+            },
+            "CriticalBonus": 0,
+            "DestinyPerThousand": 1000,
+            "Damage": 8,
+            "HpBefore": 1427,
+            "HpAfter": 1419
+          },
+          "HpBefore": 1427,
+          "HpAfter": 1419,
+          "Damage": 8,
+          "Outcome": "hit",
+          "MagicAttack": {
+            "Snapshot": {
+              "Version": 1,
+              "InventoryRevision": 3,
+              "WeaponGuid": 1694498817,
+              "WeaponSerial": 1694498817,
+              "SourceInstanceId": 2,
+              "SourceGeneration": 1,
+              "ItemSeed": 2082984428,
+              "CreationTime": 1792490665,
+              "Detail": 0,
+              "Durability": 70,
+              "PhysicalPacked": 2621459,
+              "MagicPacked": 2162704,
+              "WeaponSeries": 0,
+              "PlayerLevel": 1,
+              "PlayerRoute": 0,
+              "Attributes": {
+                "Strength18": 10,
+                "Dexterity19": 10,
+                "Energy20": 10,
+                "Vitalty21": 10,
+                "Observe22": 10
+              },
+              "Physical": {
+                "Minimum": 24,
+                "Maximum": 45
+              },
+              "Magic": {
+                "Minimum": 26,
+                "Maximum": 43
+              }
+            },
+            "ExternalSeedBefore": 4259475943,
+            "ExternalSeedAfter": 3997458097,
+            "ExternalDrawCount": 2,
+            "AttackExternalDraw": 1022354189,
+            "WeaponExternalDraw": 1998729048,
+            "MaximumOverrideDraw": {
+              "NextSeed": 245784850,
+              "Draw": 50,
+              "Passed": false
+            },
+            "MidpointOverrideDraw": {
+              "NextSeed": 3720120607,
+              "Draw": 7,
+              "Passed": false
+            },
+            "SampledAttack": 38,
+            "SampledWeapon": 32,
+            "Type1Settlement": {
+              "Attack": 38,
+              "Factor": 11,
+              "PreDefense": 11,
+              "Defense": {
+                "Fixed": 3,
+                "Percent": 0,
+                "Total": 3,
+                "Applied": 3,
+                "Residual": 8
+              },
+              "SeriesFactor": 100,
+              "AfterSeries": 8,
+              "CriticalChance": 0,
+              "CriticalDraw": 44,
+              "CriticalBonus": 0,
+              "AfterCritical": 8,
+              "Destiny": 1000,
+              "AfterDestiny": 8,
+              "Damage": 8,
+              "HpBefore": 1427,
+              "HpAfter": 1419,
+              "NextSeed": 407442944,
+              "SampledWeapon": 32
+            }
+          },
+          "DachengPassive": {
+            "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+            "Version": 1,
+            "SourceSkillId": 30,
+            "DisplaySkillId": 11045,
+            "Level": 1,
+            "Active": true,
+            "Revision": 2,
+            "BaseMaxHp": 100,
+            "BaseMaxMp": 100,
+            "BaseAccuracy": 100,
+            "MaxHp": 105,
+            "MaxMp": 110,
+            "Accuracy": 120
+          }
+        }
+      },
+      "DachengPassive": {
+        "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+        "Version": 1,
+        "SourceSkillId": 30,
+        "DisplaySkillId": 11045,
+        "Level": 1,
+        "Active": true,
+        "Revision": 2,
+        "BaseMaxHp": 100,
+        "BaseMaxMp": 100,
+        "BaseAccuracy": 100,
+        "MaxHp": 105,
+        "MaxMp": 110,
+        "Accuracy": 120
+      },
+      "SourceSkillId": 42,
+      "DisplaySkillId": 11076,
+      "SkillLevel": 1,
+      "ManaCost": 0,
+      "DefinitionId": "gs42-mobile11076-l1-root-combat-v1",
+      "ConfigurationDigest": "181075D3E695E834C29D74617C3E376F23AC4AC88860384537EA8381726D3BAE"
+    },
+    {
+      "Sequence": 4,
+      "OperationId": "931178EA7AB84AA29F932AE9A25F6B798FC57B8C495B11A638F2CC20B2C63ED4",
+      "RequestHash": "90BBE36A17ECFEC69518FFC324C1FFCE38120C5063867535E312FA8543E106C5",
+      "Serial": 10,
+      "AcceptedMs": 1792490716109,
+      "Cooldown": {
+        "PolicyId": "NEW-player-root-51-cooldown-utc-ms-v1",
+        "Version": 1,
+        "DurationMs": 6000
+      },
+      "CooldownReadyAtMs": 1792490722109,
+      "EndedMs": 1792490718186,
+      "Status": "resolved",
+      "Reason": "root_combat_complete",
+      "MpBefore": 100,
+      "MpAfter": 35,
+      "MaxMp": 110,
+      "Requirement": {
+        "PolicyId": "NEW-root-defined-weapon-resource-v1",
+        "Version": 1,
+        "WeaponType": 1010,
+        "CostKind": "mp",
+        "Amount": 65
+      },
+      "GasBefore": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 1,
+        "Maximum": 10,
+        "Revision": 4
+      },
+      "GasAfter": {
+        "PolicyId": "NEW-root-gas10-no-refill-v1",
+        "Version": 1,
+        "Current": 1,
+        "Maximum": 10,
+        "Revision": 4
+      },
+      "GasCost": 0,
+      "MagicAttack": {
+        "Version": 1,
+        "InventoryRevision": 4,
+        "WeaponGuid": 1711276033,
+        "WeaponSerial": 1711276033,
+        "SourceInstanceId": 3,
+        "SourceGeneration": 1,
+        "ItemSeed": 2561489574,
+        "CreationTime": 1792490665,
+        "Detail": 8,
+        "Durability": 70,
+        "PhysicalPacked": 1835020,
+        "MagicPacked": 2883607,
+        "WeaponSeries": 0,
+        "PlayerLevel": 1,
+        "PlayerRoute": 0,
+        "Attributes": {
+          "Strength18": 10,
+          "Dexterity19": 10,
+          "Energy20": 10,
+          "Vitalty21": 10,
+          "Observe22": 10
+        },
+        "Physical": {
+          "Minimum": 17,
+          "Maximum": 33
+        },
+        "Magic": {
+          "Minimum": 33,
+          "Maximum": 54
+        }
+      },
+      "WeaponGuid": 1711276033,
+      "WeaponSerial": 1711276033,
+      "TargetCreation": 1,
+      "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+      "TargetUid": 28732,
+      "TargetHealth": {
+        "Id": "NEW-single28732-test144x10-v1",
+        "Version": 1,
+        "BaseHp": 144,
+        "Multiplier": 10,
+        "MaxHp": 1440
+      },
+      "RootImpact": {
+        "ResolvedMs": 1792490717286,
+        "Frame": 931,
+        "TargetSessionEpoch": "83D6F524DFB48FD5708148578E906CFE",
+        "MapId": 8,
+        "TargetUid": 28732,
+        "TargetCreation": 1,
+        "TargetRevision": 5,
+        "MaximumHp": 1440,
+        "TargetHealth": {
+          "Id": "NEW-single28732-test144x10-v1",
+          "Version": 1,
+          "BaseHp": 144,
+          "Multiplier": 10,
+          "MaxHp": 1440
+        },
+        "Trace": {
+          "Contract": "NEW-indra51-L1-real-staff-Type1-X180Z100-primary-v1",
+          "SourceSkillId": 51,
+          "DisplaySkillId": 11058,
+          "SkillLevel": 1,
+          "ActualPlayerLevel": 1,
+          "ActualPlayerRoute": 0,
+          "Attributes": {
+            "Strength18": 10,
+            "Dexterity19": 10,
+            "Energy20": 10,
+            "Vitalty21": 10,
+            "Observe22": 10
+          },
+          "RawFactor": 181,
+          "FactorProbability": 100,
+          "HitRate": 95,
+          "SeedBefore": 407442944,
+          "SeedAfter": 3972280065,
+          "DrawCount": 5,
+          "HitDraw": {
+            "NextSeed": 3403325829,
+            "Draw": 29,
+            "Passed": true
+          },
+          "FactorDraw": {
+            "NextSeed": 554735294,
+            "Draw": 94,
+            "Passed": true
+          },
+          "Settlement": {
+            "PreDefense": 181,
+            "FixedDefenseAfterPenetration": 3,
+            "PercentDefenseAmount": 5,
+            "AppliedDefense": 8,
+            "AfterDefense": 173,
+            "SeriesPercent": 100,
+            "CriticalChance": 0,
+            "CriticalDraw": {
+              "NextSeed": 3972280065,
+              "Draw": 65,
+              "Passed": false
+            },
+            "CriticalBonus": 0,
+            "DestinyPerThousand": 1000,
+            "Damage": 173,
+            "HpBefore": 1419,
+            "HpAfter": 1246
+          },
+          "HpBefore": 1419,
+          "HpAfter": 1246,
+          "Damage": 173,
+          "Outcome": "hit",
+          "MagicAttack": {
+            "Snapshot": {
+              "Version": 1,
+              "InventoryRevision": 4,
+              "WeaponGuid": 1711276033,
+              "WeaponSerial": 1711276033,
+              "SourceInstanceId": 3,
+              "SourceGeneration": 1,
+              "ItemSeed": 2561489574,
+              "CreationTime": 1792490665,
+              "Detail": 8,
+              "Durability": 70,
+              "PhysicalPacked": 1835020,
+              "MagicPacked": 2883607,
+              "WeaponSeries": 0,
+              "PlayerLevel": 1,
+              "PlayerRoute": 0,
+              "Attributes": {
+                "Strength18": 10,
+                "Dexterity19": 10,
+                "Energy20": 10,
+                "Vitalty21": 10,
+                "Observe22": 10
+              },
+              "Physical": {
+                "Minimum": 17,
+                "Maximum": 33
+              },
+              "Magic": {
+                "Minimum": 33,
+                "Maximum": 54
+              }
+            },
+            "ExternalSeedBefore": 3997458097,
+            "ExternalSeedAfter": 3258075147,
+            "ExternalDrawCount": 2,
+            "AttackExternalDraw": 1769317422,
+            "WeaponExternalDraw": 1629037573,
+            "MaximumOverrideDraw": {
+              "NextSeed": 3225116411,
+              "Draw": 11,
+              "Passed": false
+            },
+            "MidpointOverrideDraw": {
+              "NextSeed": 1126556364,
+              "Draw": 64,
+              "Passed": false
+            },
+            "SampledAttack": 45,
+            "SampledWeapon": 39,
+            "Type1Settlement": {
+              "Attack": 45,
+              "Factor": 181,
+              "PreDefense": 181,
+              "Defense": {
+                "Fixed": 3,
+                "Percent": 5,
+                "Total": 8,
+                "Applied": 8,
+                "Residual": 173
+              },
+              "SeriesFactor": 100,
+              "AfterSeries": 173,
+              "CriticalChance": 0,
+              "CriticalDraw": 65,
+              "CriticalBonus": 0,
+              "AfterCritical": 173,
+              "Destiny": 1000,
+              "AfterDestiny": 173,
+              "Damage": 173,
+              "HpBefore": 1419,
+              "HpAfter": 1246,
+              "NextSeed": 3972280065,
+              "SampledWeapon": 39
+            }
+          },
+          "DachengPassive": {
+            "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+            "Version": 1,
+            "SourceSkillId": 30,
+            "DisplaySkillId": 11045,
+            "Level": 1,
+            "Active": true,
+            "Revision": 2,
+            "BaseMaxHp": 100,
+            "BaseMaxMp": 100,
+            "BaseAccuracy": 100,
+            "MaxHp": 105,
+            "MaxMp": 110,
+            "Accuracy": 120
+          }
+        }
+      },
+      "DachengPassive": {
+        "PolicyId": "NEW-source30-L1-fresh-grant-known-baseline-v1",
+        "Version": 1,
+        "SourceSkillId": 30,
+        "DisplaySkillId": 11045,
+        "Level": 1,
+        "Active": true,
+        "Revision": 2,
+        "BaseMaxHp": 100,
+        "BaseMaxMp": 100,
+        "BaseAccuracy": 100,
+        "MaxHp": 105,
+        "MaxMp": 110,
+        "Accuracy": 120
+      },
+      "SourceSkillId": 51,
+      "DisplaySkillId": 11058,
+      "SkillLevel": 1,
+      "ManaCost": 65,
+      "DefinitionId": "gs51-mobile11058-l1-root-combat-v1",
+      "ConfigurationDigest": "E53EEE0749B050A062D5BA2DCF4FBE39BD0B772A7F6E91C8079A4B92D9D37CEE"
+    }
+  ]
+}

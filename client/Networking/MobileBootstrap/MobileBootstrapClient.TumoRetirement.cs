@@ -77,7 +77,7 @@ public sealed partial class MobileBootstrapClient
                 hurt.Target != held.Target || hurt.Attacker != held.Hero || hurt.SpellId != definition.DisplaySkillId ||
                 hurt.AttackResult != witness.AttackResult || hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter) return false;
             _tumoRetiredPrefix = held with { Witness = null, ImpactsConsumed = witness.Ordinal,
-                FirstImpactLethalSkip = witness.FollowupSkipReason == MobileBladeRootCombatContract.FirstImpactLethalSkip }; return true;
+                FirstImpactLethalSkip = MobileBladeRootCombatContract.IsLethalPlanSkip(witness) }; return true;
         }
         if (packet.Opcode == 188)
         {

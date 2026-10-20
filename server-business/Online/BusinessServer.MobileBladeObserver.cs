@@ -127,7 +127,7 @@ public sealed partial class BusinessServer
             witness.Ordinal!=held.ImpactCount+1||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,witness.Ordinal))
             throw new InvalidOperationException("blade_observer_impact_order");
         held.ImpactCount=witness.Ordinal;
-        held.FirstImpactLethalSkip=witness.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip;
+        held.FirstImpactLethalSkip=MobileBladeRootCombatContract.IsLethalPlanSkip(witness);
         SendBladeObserverBatch(held,item=>
         {
             var proof=new MobileBladeObserverImpact{PolicyId=item.Start.PolicyId,PolicyVersion=item.Start.PolicyVersion,

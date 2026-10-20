@@ -34,7 +34,7 @@ public sealed partial class BusinessServer
     {
         ApplyRootEnemyControl(peer,scope,cast,root,ordinal,hit);
         if(!peer.BladeRootEnemyCombatAccepted||cast.Target.Subject.SourceNpcId!=MobileBladeEnemyCombatContract.NpcUid||hit.Damage<=0||hit.HpAfter<=0||
-            ordinal==2&&root.RootImpact?.Trace.Damage>0||root.Sequence<=_mobileRootEnemyObservedThrough.GetValueOrDefault(scope.Character))return;
+            MobileBladeRootCombatPolicy.FirstPositiveBefore(root,ordinal)||root.Sequence<=_mobileRootEnemyObservedThrough.GetValueOrDefault(scope.Character))return;
         _mobileRootEnemyObservedThrough[scope.Character]=root.Sequence; // Rejected causes are consumed; never backfill.
         if(_mobileRootEnemyEngagement is not null||!RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||
             scope.PlayerConnection is not{} lease||KnownTumoTarget(scope,28732) is not{} actual||!ReferenceEquals(actual,cast.Target))return;

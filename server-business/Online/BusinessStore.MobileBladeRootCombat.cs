@@ -286,9 +286,19 @@ internal static class MobileBladeRootCombatPolicy
         throw new InvalidDataException("blade_followup_closed_parent_source");
     }
     internal static bool HasFollowup(OnlineState state,StoredMobileTumoCast cast)=>FollowupFor(state,cast) is not null;
+    internal static IReadOnlyList<StoredMobileBladeRootImpact> Impacts(StoredMobileTumoCast cast)=>
+        MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId)?cast.WuyingThree?.Impacts.Select(x=>x.Impact).ToArray()??[]:
+        cast.RootImpact is null?[]:cast.FollowupImpact is null?[cast.RootImpact]:[cast.RootImpact,cast.FollowupImpact];
+    internal static StoredMobileBladeRootImpact? ImpactAt(StoredMobileTumoCast? cast,int ordinal)=>
+        cast is null||ordinal<1?null:Impacts(cast).ElementAtOrDefault(ordinal-1);
+    internal static bool FirstPositiveBefore(StoredMobileTumoCast cast,int ordinal)=>Impacts(cast).Take(ordinal-1).Any(i=>i.Trace.Damage>0);
+    internal static bool IsLethalThree(StoredMobileTumoCast cast)=>MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId)&&
+        Impacts(cast) is{Count:>0 and <3} hits&&hits[^1].Trace.HpAfter==0;
+
     internal static bool ImpactPlanComplete(OnlineState state,StoredMobileTumoCast cast)
     {
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))return MobileOrdinaryRootCastPolicy.Complete(cast);
+        if(MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId))return MobileWuyingThreePolicy.Complete(cast.WuyingThree);
         if(cast.RootImpact is null)return false;
         if(!HasFollowup(state,cast))return cast.FollowupImpact is null&&cast.FollowupSkipReason is null;
         return cast.RootImpact.Trace.HpAfter==0?
@@ -297,6 +307,8 @@ internal static class MobileBladeRootCombatPolicy
     }
     private static void ValidatePlan(OnlineState state,StoredMobileTumoCast cast)
     {
+        MobileWuyingThreePolicy.Validate(cast,cast.WuyingThree,TargetUidFor(state,cast),TargetHealthFor(state,cast));
+        if(MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId))return;
         var plan=FollowupFor(state,cast);bool follow=plan is not null;
         if(!follow)
         {
@@ -364,7 +376,7 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
                 else if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
-                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31)
+                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458)
                 {
                     if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                     else if(definition.SourceSkillId==2)OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
@@ -377,11 +389,14 @@ internal static class MobileBladeRootCombatPolicy
                 ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
                 ValidatePlan(state,cast);
-                Check(cast.RootImpact,false);Check(cast.FollowupImpact,true);
-                void Check(StoredMobileBladeRootImpact? impact,bool followup)
+                var committed=Impacts(cast);
+                for(int ordinal=1;ordinal<=committed.Count;ordinal++)Check(committed[ordinal-1],ordinal);
+                void Check(StoredMobileBladeRootImpact? impact,int ordinal)
                 {
                     if(impact is null)return;
-                    int source=followup?FollowupFor(state,cast)!.SourceSkillId:definition.SourceSkillId;
+                    bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId);
+                    bool followup=!triple&&ordinal==2;
+                    int source=triple?MobileWuyingThreePolicy.SourceFor(ordinal):followup?FollowupFor(state,cast)!.SourceSkillId:definition.SourceSkillId;
                     if(impact.Trace is not{} trace||impact.ResolvedMs<cast.AcceptedMs||
                        (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
                        impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
@@ -392,7 +407,7 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("blade_root_impact_identity");
                     // Replay checks each ordinal and both streams. It is never a
                     // command to reapply either HP mutation after a cold load.
-                    var exact=ResolveCast(state,id,cast,trace.HpBefore,seed,external,health,followup);
+                    var exact=ResolveCast(state,id,cast,trace.HpBefore,seed,external,health,followup,triple?ordinal:null);
                     if(trace!=exact)throw new InvalidDataException("blade_root_impact_arithmetic");
                     seed=exact.SeedAfter;draws=checked(draws+exact.DrawCount);
                     if(exact.PhysicalAttack is{} sampled)
@@ -418,8 +433,12 @@ internal static class MobileBladeRootCombatPolicy
     internal static StoredMobileBladeRootImpact StageFollowupImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
         string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame)=>
         StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,acceptedCoreFrame,true);
+    internal static StoredMobileBladeRootImpact StageWuyingThreeImpact(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,int ordinal,long elapsedFromFirstMs)=>
+        StageOrdinal(next,id,generation,sequence,now,frame,sessionEpoch,targetCreation,targetRevision,hpBefore,targetUid,0,false,
+            tripleOrdinal:ordinal,tripleElapsedFromFirstMs:elapsedFromFirstMs);
     private static StoredMobileBladeRootImpact StageOrdinal(OnlineState next,uint id,int generation,long sequence,long now,uint frame,
-        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null)
+        string sessionEpoch,long targetCreation,long targetRevision,int hpBefore,uint? targetUid,long acceptedCoreFrame,bool followup,MobileWenshuOrigin? ordinaryTargetPoint=null,long? ordinaryCoreFrame=null,int? tripleOrdinal=null,long? tripleElapsedFromFirstMs=null)
     {
         RequireAcceptedTargetUid(next,targetUid);int version=LedgerVersion(next);var health=HealthPolicy(next);
         if(!WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||
@@ -436,8 +455,16 @@ internal static class MobileBladeRootCombatPolicy
         if(cast.TargetDefense is{} targetDefense&&targetRevision<targetDefense.TargetRevision)
             throw new InvalidOperationException("daxumi_impact_revision_before_acceptance");
         _=TargetHealthFor(next,cast);ValidatePlan(next,cast);
+        bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId);
         var plan=FollowupFor(next,cast);bool planned=plan is not null;
-        if(!followup)
+        if(triple)
+        {
+            if(followup||tripleOrdinal is not int o||o!=Impacts(cast).Count+1||o is <1 or >3||
+               tripleElapsedFromFirstMs is not long elapsed||elapsed<MobileWuyingThreePolicy.DelayFor(o)||
+               MobileWuyingThreePolicy.Complete(cast.WuyingThree))throw new InvalidOperationException("wuying_three_early_stale_or_duplicate");
+        }
+        else if(tripleOrdinal is not null||tripleElapsedFromFirstMs is not null)throw new InvalidOperationException("wuying_three_ordinal_forbidden");
+        else if(!followup)
         {
             if(cast.RootImpact is not null||cast.FollowupImpact is not null||planned&&(acceptedCoreFrame<1||acceptedCoreFrame>long.MaxValue-plan!.DelayAcceptedCoreFrames))
                 throw new InvalidOperationException("blade_root_first_impact_plan");
@@ -458,11 +485,12 @@ internal static class MobileBladeRootCombatPolicy
             ordinaryCollision=new(sourceFrame,ordinaryTargetPoint!);
         }
         else if(ordinaryTargetPoint is not null||ordinaryCoreFrame is not null)throw new InvalidOperationException("ordinary_root_collision_forbidden");
-        var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health,followup);
+        var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health,followup,tripleOrdinal);
         var impact=new StoredMobileBladeRootImpact{OrdinaryCollision=ordinaryCollision,ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
-        var after=followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
+        var after=triple?cast with{WuyingThree=MobileWuyingThreePolicy.Append(cast,cast.WuyingThree,tripleOrdinal!.Value,tripleElapsedFromFirstMs!.Value,impact,TargetUidFor(next,cast),health)}:
+            followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
             FirstImpactAcceptedCoreFrame=planned?acceptedCoreFrame:null,FollowupDueAcceptedCoreFrame=planned?checked(acceptedCoreFrame+plan!.DelayAcceptedCoreFrames):null,
             FollowupSkipReason=planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
         // Compute all checked increments before publishing any proposal field.
@@ -476,10 +504,18 @@ internal static class MobileBladeRootCombatPolicy
         next.AdventurePlayers[id].Revision=playerRevision;return impact;
     }
     private static BladeRootCombatTrace ResolveCast(OnlineState state,uint id,StoredMobileTumoCast cast,
-        int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,bool followup=false)
+        int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,bool followup=false,int? tripleOrdinal=null)
     {
         var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
         MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
+        if(MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not int ordinal||cast.PhysicalAttack is not null||cast.OrdinaryAttack is not null)
+                throw new InvalidDataException("wuying_three_snapshot_or_ordinal");
+            LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
+            return WuyingThreeImpactCombatArithmetic.Resolve(ordinal,cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
+        if(tripleOrdinal is not null)throw new InvalidDataException("wuying_three_ordinal_forbidden");
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))
         {
             if(followup||cast.MagicAttack is not null)throw new InvalidDataException("ordinary_root_primary_only");
@@ -533,6 +569,11 @@ internal static class MobileBladeRootCombatPolicy
                 LuohanRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
+        if(definition.SourceSkillId==2458)
+        {
+            YangyanRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
+            return YangyanRootCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
         if(definition.SourceSkillId is 3 or 24 or 27 or 25 or 28 or 31)
         {
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);

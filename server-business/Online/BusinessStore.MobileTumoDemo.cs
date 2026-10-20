@@ -46,6 +46,7 @@ internal sealed record StoredMobileTumoCast
     // modes retain their exact nullable JSON shape and reject a non-null value.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileBladeTargetHealthPolicy? TargetHealth{get;init;}
     // Present only in the isolated NEW combat world. V2 no-damage rejects it.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileWuyingThreePlan? WuyingThree{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? RootImpact{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileBladeRootImpact? FollowupImpact{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? FirstImpactAcceptedCoreFrame{get;init;}
@@ -68,6 +69,9 @@ internal sealed record StoredMobileTumoCasts
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionPolicyId{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionSha256{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillBatch2PolicyId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillBatch2Sha256{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? PlayerSkillBatch2FirstSequence{get;init;}
     [JsonRequired] public int Version{get;init;}=2;
     [JsonRequired] public uint Character{get;init;}
     [JsonRequired] public int Generation{get;init;}
@@ -133,15 +137,15 @@ internal static class MobileTumoDemoPolicy
             !s.ActiveSkills.ContainsKey(id)&&!s.CombatSkills.ContainsKey(id);
     }
     private static bool HashText(string? s)=>s is{Length:64}&&s.All(char.IsAsciiHexDigit);
-    private static MobileBladeActionDefinition RequireDefinition(OnlineState state,MobileBladeActionDefinition? definition)
+    private static MobileBladeActionDefinition RequireDefinition(OnlineState state,MobileBladeActionDefinition? definition,bool historical=false)
     {
         var exact=definition is null?null:MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.For(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeBladeBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.ForBlade(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.ForGlove(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeStaffBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.ForStaff(state):MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
-            BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId):MobileBladeRootCombatPolicy.WorldEnabled(state)?
-            BladeRootCombatDefinitions.Find(definition.DisplaySkillId):BladeActionDefinitions.Find(definition.DisplaySkillId);
+            (historical?BladeRootEnduranceDefinitions.Find(definition.DefinitionId):BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId)):MobileBladeRootCombatPolicy.WorldEnabled(state)?
+            (historical?BladeRootCombatDefinitions.Find(definition.DefinitionId):BladeRootCombatDefinitions.Find(definition.DisplaySkillId)):BladeActionDefinitions.Find(definition.DisplaySkillId);
         if(definition is null||exact is null||definition!=exact)
             throw new InvalidDataException("blade_action_cast_definition");
         return exact;
@@ -160,7 +164,7 @@ internal static class MobileTumoDemoPolicy
         if(matches.Length!=1)throw new InvalidDataException("blade_action_cast_definition");
         return matches[0];
     }
-    internal static MobileBladeActionDefinition DefinitionFor(OnlineState state,StoredMobileTumoCast receipt)=>RequireDefinition(state,DefinitionFor(receipt));
+    internal static MobileBladeActionDefinition DefinitionFor(OnlineState state,StoredMobileTumoCast receipt)=>RequireDefinition(state,DefinitionFor(receipt),historical:true);
     // Absolute UTC deadline from the accepted ledger, never from login time,
     // EndedMs, a client countdown or process-local monotonic ticks.
     internal static long ReadyAt(OnlineState state,uint id,MobileBladeActionDefinition definition)
@@ -168,12 +172,14 @@ internal static class MobileTumoDemoPolicy
         definition=RequireDefinition(state,definition);
         if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return 0;
         var ledger=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException("blade_root_cooldown_owner");
-        var prior=ledger.Casts.LastOrDefault(c=>c.DefinitionId==definition.DefinitionId);
+        var prior=ledger.Casts.LastOrDefault(c=>CooldownRelated(c.DefinitionId,definition.DefinitionId));
         if(prior is null)return 0;
-        if(DefinitionFor(state,prior)!=definition||prior.Cooldown!=definition.Cooldown||prior.CooldownReadyAtMs is not long ready)
+        if(!CooldownRelated(DefinitionFor(state,prior).DefinitionId,definition.DefinitionId)||prior.CooldownReadyAtMs is not long ready)
             throw new InvalidDataException("blade_root_cooldown_receipt");
         return ready;
     }
+    private static bool CooldownRelated(string? left,string? right)=>left==right||
+        MobilePlayerRootBatch2Contract.IsWuyingFamily(left)&&MobilePlayerRootBatch2Contract.IsWuyingFamily(right);
     internal static long MaximumAcceptedMs(OnlineState state,uint id)
     {
         if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return 0;
@@ -218,6 +224,7 @@ internal static class MobileTumoDemoPolicy
             if(rootWorld){_=Gas(s,id);MobileBladeGasSupplyStorePolicy.ValidateShape(c,id,p.CharacterGeneration);}
             else if(c.Gas is not null||c.GasRevision is not null||c.GasPolicyId is not null||c.GasSupplies is not null)throw new InvalidDataException("blade_demo_forbids_gas");
             MobilePlayerRootExtensionPolicy.Validate(c);
+            MobilePlayerRootBatch2Policy.Validate(c);
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
@@ -255,13 +262,13 @@ internal static class MobileTumoDemoPolicy
                        v.AcceptedMs<0||v.AcceptedMs>long.MaxValue-policy.DurationMs||ready!=v.AcceptedMs+policy.DurationMs||
                        i>0&&v.AcceptedMs<c.Casts[i-1].AcceptedMs)
                         throw new InvalidDataException("blade_root_cooldown_receipt");
-                    var previous=c.Casts.Take(i).LastOrDefault(p=>p.DefinitionId==definition.DefinitionId);
+                    var previous=c.Casts.Take(i).LastOrDefault(p=>CooldownRelated(p.DefinitionId,definition.DefinitionId));
                     if(previous is not null&&(previous.CooldownReadyAtMs is not long previousReady||v.AcceptedMs<previousReady))
                         throw new InvalidDataException("blade_root_cooldown_history");
                 }
                 else if(v.Cooldown is not null||v.CooldownReadyAtMs is not null)
                     throw new InvalidDataException("blade_demo_forbids_cooldown");
-                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31)
+                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458)
                 {
                     if(!MobileBladeRootCombatPolicy.WorldEnabled(s))throw new InvalidDataException("zhanmo_requires_combat_world");
                     if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(s,id,v.PhysicalAttack);
@@ -282,7 +289,7 @@ internal static class MobileTumoDemoPolicy
                    v.Status is not("pending" or "resolved" or "cancelled")||
                    (v.Status=="pending"?(i!=c.Casts.Count-1||v.EndedMs!=0||v.Reason.Length!=0):v.EndedMs<v.AcceptedMs||v.Reason.Length is <1 or >128))
                     throw new InvalidDataException("mobile_tumo_cast_receipt");
-                if(!MobileBladeRootCombatPolicy.WorldEnabled(s)&&(v.RootImpact is not null||v.FollowupImpact is not null||v.FirstImpactAcceptedCoreFrame is not null||v.FollowupDueAcceptedCoreFrame is not null||v.FollowupSkipReason is not null||v.TargetSessionEpoch is not null))
+                if(!MobileBladeRootCombatPolicy.WorldEnabled(s)&&(v.WuyingThree is not null||v.RootImpact is not null||v.FollowupImpact is not null||v.FirstImpactAcceptedCoreFrame is not null||v.FollowupDueAcceptedCoreFrame is not null||v.FollowupSkipReason is not null||v.TargetSessionEpoch is not null))
                     throw new InvalidDataException("blade_demo_forbids_root_impact");
             }
             if(rootWorld)
@@ -371,13 +378,14 @@ internal static class MobileTumoDemoPolicy
         var physical=definition.SourceSkillId==6?OrdinaryStaffRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==2?OrdinaryGloveRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):
+            definition.SourceSkillId==2458?YangyanRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
         var magic=definition.SourceSkillId is 46 or 51?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42?LuohanRootCombatArithmetic.Capture(next,id):null;
-        var value=new StoredMobileTumoCast{OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
+        var value=new StoredMobileTumoCast{WuyingThree=MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId)?MobileWuyingThreePolicy.Create():null,OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=emptyOrdinary?0:weapon.WireGuid,WeaponSerial=emptyOrdinary?0:weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
-        next.MobileTumoCasts[id]=MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition);
+        next.MobileTumoCasts[id]=MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition);
         next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;

@@ -11,7 +11,7 @@ using Jianxia2.Client.SkillVisual.Tumo;
 namespace Jianxia2.Client.QA;
 
 // Synthetic admitted receipts on actual original actor/skeleton and original Ogg.
-// This proves presentation gates, not live TCP, original Ready/Go, or native GS51.
+// V2 also proves the four recovered Ready systems. Not live TCP, original Go, or native GS51.
 public partial class IndraPresentationProbe : Node3D
 {
     private int _checks;
@@ -66,7 +66,8 @@ public partial class IndraPresentationProbe : Node3D
             var sampler = Nodes(actor).OfType<ZhanmoSourceAnimation>().Single(n => !n.Finished);
             Check(sampler.BoundTrackCount == 123 && !visual.Observe(1, first, 1, 193, 0),
                 "all123_paths_bound_and_duplicate193_suppressed");
-            Check(visual.ReadyStartCount == 0, "unresolved_ready_not_substituted");
+            Check(visual.IndraReadyStartCount == 1 && visual.IndraReadyVisibleParticleCount == 8,
+                "original_ready_four_of_six_systems_eight_particles");
             actor._Process(.01);
             Check(!sampler.Finished && actor.CurrentClip == source.ClipName, "idle_cannot_overwrite_source_lease");
             Check(!visual.ObserveConfirmedDamage(1, first, 2, 2, 23, target, () => current),
@@ -80,7 +81,7 @@ public partial class IndraPresentationProbe : Node3D
                 Check(audio is not null && Nodes(visual).OfType<AudioStreamPlayer>()
                     .Any(p => Math.Abs(p.Stream.GetLength() - audio.GetLength()) < 1e-8), "actual_channel_stream_original_wzzC");
             Check(visual.Observe(1, first, 3, 195, 433) && visual.ActionCount == 1 &&
-                visual.DamageSoundCount == 0 && !Nodes(visual).OfType<MeshInstance3D>().Any(),
+                visual.DamageSoundCount == 0 && Nodes(visual).OfType<MeshInstance3D>().Count() == 8,
                 "195_no_replayed_animGo_no_unresolved_go_geometry_no_predicted_hit");
             Check(!visual.ObserveConfirmedDamage(1, first with { TargetCreation = new object() }, 4, 2, 23, target, () => current),
                 "wrong_target_creation_cannot_emit_sound");

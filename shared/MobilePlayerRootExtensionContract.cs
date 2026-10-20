@@ -15,7 +15,7 @@ public sealed record MobilePlayerRootSpec(int GsSkillId,int ClientSkillId,Mobile
 }
 public static class MobilePlayerRootExtensionContract
 {
-    public const string UpgradeError="mobile_player_skill_catalog_upgrade_required：请更新配套客户端（技能目录v19）";
+    public const string UpgradeError="mobile_player_skill_catalog_upgrade_required：请更新配套客户端（技能目录v20）";
     public static bool AcceptsClientCatalog(bool rootMode,int version)=>rootMode?version==MobileBladeRootCombatContract.ActionCatalogVersion:version==0;
     public const string PolicyId="NEW-source-player-roots42-51-single-primary-v1";
     public const string WuyingDefinitionId="gs42-mobile11076-l1-root-combat-v1";

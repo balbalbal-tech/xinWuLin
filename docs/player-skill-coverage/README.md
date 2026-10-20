@@ -1,5 +1,7 @@
 # Source-listed player skills and ordinary menu25 integration
 
+Current second-batch behavior is documented in [player-skill-batch2](../player-skill-batch2/README.md). The regenerated JSON/CSV below reflect catalog20. The first-batch sections retained here are historical, not the current three-hit/visual completion claim.
+
 ## Boundary and reproducibility
 
 The inventory contains 374 unique SpellStudy-listed Unity roots across 395 career slots, from 473 raw records. It excludes 99 non-study records (including basic role actions, medicines and internal records). 362 roots have exact GS identity mappings; 12 remain unresolved. These numbers are **not** claims that every skill is learnable now or executable. Original study status, levels, prerequisite skill lists and zero-valued limits remain available in `catalog.json`.

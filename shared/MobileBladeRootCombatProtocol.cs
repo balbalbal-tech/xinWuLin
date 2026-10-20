@@ -6,7 +6,7 @@ public static class MobileBladeRootCombatContract
 {
     public const string RuntimeMode="new-mobile-blade-root-combat-25-8-v1";
     public const string PolicyId="new-blade-gs2359-2360-root-combat-v1";
-    public const int ActionCatalogVersion=19;
+    public const int ActionCatalogVersion=20;
     public const string CatalogFreshError="blade_root_catalog18_requires_new_fresh_save";
     public const string TumoDefinitionId="gs2359-mobile1038-l1-root-combat-v1";
     public const string WubuDefinitionId="gs2360-mobile11027-l1-root-combat-v1";
@@ -25,16 +25,20 @@ public static class MobileBladeRootCombatContract
     public static readonly MobileBladeFollowupDefinition DamoFollowup=new(172,1,18,"NEW-damo172-after-first-impact-core18-v1");
     public static readonly MobileBladeFollowupDefinition WuchangFollowup=new(1910,1,11,"NEW-wuchang1910-after-first-impact-core11-v1");
     public static int ExpectedImpactCount(MobileBladeActionDefinition? definition)=>
-        !IsDefinitionShapeValid(definition)?0:definition!.Followup is null?1:2;
+        !IsDefinitionShapeValid(definition)?0:MobilePlayerRootBatch2Contract.IsWuyingThree(definition!.DefinitionId)?3:definition!.Followup is null?1:2;
     public static bool MatchesImpactOrdinal(MobileBladeActionDefinition? definition,int ordinal)=>
         ordinal>=1&&ordinal<=ExpectedImpactCount(definition);
     public static bool IsImpactPlanComplete(MobileBladeActionDefinition? definition,int consumed,bool firstImpactLethalSkip)
     {
         int count=ExpectedImpactCount(definition);
-        return count>0&&(firstImpactLethalSkip?count==2&&consumed==1:consumed==count);
+        return count>0&&(firstImpactLethalSkip?(count==2&&consumed==1||count==3&&consumed is 1 or 2):consumed==count);
     }
     internal static bool HasImpactOrdinalAndSkip(MobileBladeRootImpactWitness w)
     {
+        if(MobilePlayerRootBatch2Contract.IsWuyingThree(w.DefinitionId))
+            return w.Ordinal is >=1 and <=3&&
+                (w.FollowupSkipReason is null||w.Ordinal<3&&w.HpAfter==0&&w.FollowupSkipReason==MobilePlayerRootBatch2Contract.LethalSkip)&&
+                (w.HpAfter!=0||w.Ordinal==3||w.FollowupSkipReason==MobilePlayerRootBatch2Contract.LethalSkip);
         bool followup=MobileBladeRootAdmissionShapes.HasFollowup(w.DefinitionId);
         return (MobileBladeRootAdmissionShapes.ContainsDefinitionId(w.DefinitionId)||w.DefinitionId==MobileBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeBladeBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId||w.DefinitionId==MobileBladeStaffBasicAttackContract.DefinitionId)&&
             (followup?w.Ordinal is 1 or 2:w.Ordinal==1)&&
@@ -43,6 +47,9 @@ public static class MobileBladeRootCombatContract
             // A lethal first impact must explicitly terminate its closed plan.
             (!followup||w.Ordinal!=1||w.HpAfter!=0||w.FollowupSkipReason==FirstImpactLethalSkip);
     }
+    public static bool IsLethalPlanSkip(MobileBladeRootImpactWitness witness)=>
+        witness.FollowupSkipReason==FirstImpactLethalSkip||
+        MobilePlayerRootBatch2Contract.IsWuyingThree(witness.DefinitionId)&&witness.FollowupSkipReason==MobilePlayerRootBatch2Contract.LethalSkip;
     public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";
     public const uint TargetUid=28732;
     public static bool IsDefinitionShapeValid(MobileBladeActionDefinition? d)=>MobileBladeRootAdmissionShapes.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d);

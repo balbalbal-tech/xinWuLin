@@ -37,7 +37,7 @@ public sealed partial class MobileBootstrapClient
         if(_selfSupportRoot is{} held&&support.PendingSerial==held.Serial&&held.Instance!=0&&support.PendingInstance!=held.Instance)
             throw new InvalidDataException("support_pending_instance");
     }
-    private void RetireSelfSupport()=>_selfSupportRoot=null;
+    private void RetireSelfSupport(){_selfSupportRoot=null;_selfSupportVisualEvents.Clear();}
     private bool TryReceiveMobileSelfSupportWorld(MobilePacket packet)
     {
         if(!BladeRootMode)return false;
@@ -65,7 +65,7 @@ public sealed partial class MobileBootstrapClient
             int expected=packet.Opcode-192;
             if(root.Instance==0||stage.InstanceId!=root.Instance||root.Stage+1!=expected||stage.Level!=1||stage.SubSkillId!=0||stage.Flags!=0||stage.CastSpeed!=1||!MobileTargetCastDirection.IsLegal(stage.Direction)||
                 stage.AnimationTime!=(packet.Opcode==195?MobileSelfSupportContract.CastMs:0u))throw new InvalidDataException("support_stage_domain");
-            _selfSupportRoot=root with{Stage=expected};return true;
+            _selfSupportRoot=root with{Stage=expected};AddSelfSupportVisual(root,packet.Opcode);return true;
         }
         if(packet.Opcode==197)
         {
@@ -76,7 +76,7 @@ public sealed partial class MobileBootstrapClient
             RequireSelfSupport(root,stop.SpellSerial,stop.Caster,stop.Target);
             if(root.Instance==0||stop.InstanceId!=root.Instance||root.Stage!=3||stop.Level!=1||stop.InterruptBy!=0||stop.Flags!=0)
                 throw new InvalidDataException("support_stop_domain");
-            FinishSelfSupport();return true;
+            AddSelfSupportVisual(root,197,stop.IsCanceled);FinishSelfSupport();return true;
         }
         return false;
     }

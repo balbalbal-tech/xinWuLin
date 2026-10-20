@@ -68,8 +68,8 @@ internal static class MobileRootEnemyCombatPolicy
     private static StoredMobileBladeRootImpact Cause(OnlineState state,uint id,long sequence,int ordinal,MobileRootEnemySnapshot source)
     {
         var root=state.MobileTumoCasts?.GetValueOrDefault(id)?.Casts.SingleOrDefault(c=>c.Sequence==sequence);
-        var impact=ordinal==1?root?.RootImpact:ordinal==2?root?.FollowupImpact:null;
-        if(root is null||impact is null||impact.Trace.Damage<=0||impact.Trace.HpAfter<=0||ordinal==2&&root.RootImpact?.Trace.Damage>0||
+        var impact=MobileBladeRootCombatPolicy.ImpactAt(root,ordinal);
+        if(root is null||impact is null||impact.Trace.Damage<=0||impact.Trace.HpAfter<=0||MobileBladeRootCombatPolicy.FirstPositiveBefore(root,ordinal)||
            source is null||source.MapId!=8||source.Uid!=28732||source.PrototypeId!=1183||source.ModelId!=4058||
            source.SessionEpoch!=impact.TargetSessionEpoch||!MobileBladeRootCombatPolicy.IsEpoch(source.SessionEpoch)||
            source.CreationGeneration!=impact.TargetCreation||source.Revision<impact.TargetRevision||source.Hp<1||source.Hp>source.MaxHp||

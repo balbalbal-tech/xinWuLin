@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation><SourceCurvePath Condition="'$(SourceCurvePath)'==''">../../client/SkillVisual/UnitySourceCurve.cs</SourceCurvePath></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/SkillVisual/Indra/IndraReadySourceData.cs" Link="SourceData.cs"/>
+    <Compile Include="../../client/SkillVisual/Indra/IndraReadyTimeline.cs" Link="Timeline.cs"/>
+    <Compile Include="$(SourceCurvePath)" Link="UnitySourceCurve.cs"/>
+  </ItemGroup>
+</Project>

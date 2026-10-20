@@ -14,5 +14,7 @@ internal static class PlayerRootExtensionDefinitions
         }
         WuyingRootCombatArithmetic.ValidateSource();
         IndraRootCombatArithmetic.ValidateSource();
+        WuyingThreeImpactSource.ValidateOriginalSources(root);
+        YangyanRootCombatArithmetic.ValidateSource();
     }
 }

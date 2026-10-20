@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(HostBinaryDirectory)' == ''">
+    <ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+  </ItemGroup>
+  <!-- Optional narrow lane check against a hash-recorded source-built Host snapshot.
+       This is not a full Host build or ordinary-player/TCP acceptance result. -->
+  <ItemGroup Condition="'$(HostBinaryDirectory)' != ''">
+    <Reference Include="$(HostBinaryDirectory)/*.dll" />
+    <Compile Include="../../server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs" Link="Production/YangyanRootCombatArithmetic.cs" />
+    <Content Include="$(SourceResources)/native/skillfunctions.lua" Link="CombatSkills/Resources/native/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceResources)/native/skills.txt" Link="CombatSkills/Resources/native/skills.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../server-business/Online/CombatSkills/Resources/yangyan/*.lua" Link="CombatSkills/Resources/yangyan/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -18,6 +18,7 @@ internal sealed partial class BusinessStore
             long endTime=Math.Max(now,root.AcceptedMs);
             endTime=Math.Max(endTime,root.RootImpact?.ResolvedMs??0);
             endTime=Math.Max(endTime,root.FollowupImpact?.ResolvedMs??0);
+            endTime=Math.Max(endTime,MobileBladeRootCombatPolicy.Impacts(root).Select(i=>i.ResolvedMs).DefaultIfEmpty(0).Max());
             endTime=Math.Max(endTime,root.OrdinaryMissile?.ActivatedMs??0);
             endTime=Math.Max(endTime,root.OrdinaryMissile?.RetiredMs??0);
             MobileTumoDemoPolicy.StageEnd(next,id,root.Sequence,endTime,true,"accepted_portal_departure");

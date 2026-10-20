@@ -56,7 +56,7 @@ public sealed partial class MobileBootstrapClient
             hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter)
             throw new InvalidDataException("mobile_blade_root_hurt_without_witness");
         _bladeRootWitness = null; _bladeRootImpactsConsumed = witness.Ordinal; // Zero and dodge also consume exactly once.
-        _bladeRootFirstImpactLethalSkip = witness.FollowupSkipReason == MobileBladeRootCombatContract.FirstImpactLethalSkip;
+        _bladeRootFirstImpactLethalSkip = MobileBladeRootCombatContract.IsLethalPlanSkip(witness);
         AddTumoEvent(MobileTumoDemoEventKind.Hurt, root, default, default, 0, hurt: hurt, impactOrdinal: witness.Ordinal);
         // No HP continuity assumption: original regeneration/85 may occur between impacts.
         // No HP/death write. Original85/171 remain their independent authorities.
