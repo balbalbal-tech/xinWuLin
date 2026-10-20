@@ -77,7 +77,7 @@ internal partial class AdventureView
                 continue;
             ushort opcode = receipt.Kind switch
             { MobileTumoDemoEventKind.Chant => 193, MobileTumoDemoEventKind.Channel => 194, MobileTumoDemoEventKind.Cast => 195, MobileTumoDemoEventKind.Stop => 197, _ => 0 };
-            _tumoVisual.Observe(_tumoVisualRoot, identity, receipt.Sequence, opcode, checked((int)receipt.AnimationTime), receipt.IsCanceled);
+            _tumoVisual.Observe(_tumoVisualRoot, identity, receipt.Sequence, opcode, checked((int)receipt.AnimationTime), receipt.IsCanceled, receipt.TargetPosition);
             MobileTumoDemoVisualDiagnostic = _tumoVisual.Diagnostic;
             if (receipt.Kind == MobileTumoDemoEventKind.Stop)
             { _tumoVisualIdentity = null; _tumoVisualRoot = 0; }

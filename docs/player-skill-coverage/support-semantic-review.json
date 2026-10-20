@@ -1,0 +1,2728 @@
+{
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "scope": "Manual semantic triage of early source families; not all support skills implemented. Area control/trap skills remain with their corresponding attack lane.",
+  "skills": [
+    {
+      "gsSkillId": 21,
+      "clientSkillId": 11039,
+      "name": "混元一气功",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 80,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林俗家弟子入门心法,有助于外伤回复",
+      "study": [
+        {
+          "Id": 101,
+          "genreId": 1,
+          "fence": 1,
+          "spellid": 11039,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "9553b6d913c0088d36c095993ec6a99bb611c775f8b3deb1770992c86bceca69",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 22,
+      "clientSkillId": 11034,
+      "name": "少林刀法",
+      "review": "Passive",
+      "gsWeaponMask": 8,
+      "unityWeaponMask": 80,
+      "gsTarget": 0,
+      "unityTarget": 1,
+      "description": "少林刀系基本功法,提高用刀技巧",
+      "study": [
+        {
+          "Id": 102,
+          "genreId": 1,
+          "fence": 2,
+          "spellid": 11034,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11039
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "7cbd27d5e7d64f66b315a72064a57a6c7f2b15572d71f7433e54d2416628718a",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 30,
+      "clientSkillId": 11045,
+      "name": "大乘如来心法",
+      "review": "Passive",
+      "gsWeaponMask": 40,
+      "unityWeaponMask": 80,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林高级心法,用佛法提高自身生命",
+      "study": [
+        {
+          "Id": 110,
+          "genreId": 1,
+          "fence": 10,
+          "spellid": 11045,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 47,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11044
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "642ee5730fe29d15fbd43c8b43ad771aa28b11c2b4bf9ce3a84b6acc430ab8ca",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 33,
+      "clientSkillId": 11066,
+      "name": "少林罗汉功",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林武僧入门心法,有助于内外气回复",
+      "study": [
+        {
+          "Id": 301,
+          "genreId": 3,
+          "fence": 1,
+          "spellid": 11066,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "4234018d71264bdfe7cdc2e4bd9f9a15497b6fadeccabf831a22db326356963b",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 45,
+      "clientSkillId": 11051,
+      "name": "少林禅圆功",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 512,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林禅僧入门心法,有助于内气回复",
+      "study": [
+        {
+          "Id": 201,
+          "genreId": 2,
+          "fence": 1,
+          "spellid": 11051,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "57846e42fc2da0847b8f23ef501f5f3cd4ade0085e83ca6b79e45c19f6636819",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 47,
+      "clientSkillId": 11052,
+      "name": "少林修心法",
+      "review": "Passive",
+      "gsWeaponMask": 256,
+      "unityWeaponMask": 512,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林禅僧基本心法,增强禅功效果",
+      "study": [
+        {
+          "Id": 203,
+          "genreId": 2,
+          "fence": 3,
+          "spellid": 11052,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 12,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11051
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "b4e84a3b0471dad9f54406a057ca503dff2c15426a30cc9cf31b968ba87b2729",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 58,
+      "clientSkillId": 11908,
+      "name": "唐门暗器",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "唐门入门心法，提高使用暗器的基本技巧",
+      "study": [
+        {
+          "Id": 1901,
+          "genreId": 19,
+          "fence": 1,
+          "spellid": 11908,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "36d3fdad04bf4f336adc211d5b79992092c37d48a2ed4f1436f57e27056f7360",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 75,
+      "clientSkillId": 11502,
+      "name": "玉女心经",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋出家弟子入门心法,有助于内气回复",
+      "study": [
+        {
+          "Id": 1001,
+          "genreId": 10,
+          "fence": 1,
+          "spellid": 11502,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "011eb4b106abf37b266a904c9ecbfb712278d70f06a0799556391b94522a7842",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 77,
+      "clientSkillId": 11504,
+      "name": "峨嵋佛意",
+      "review": "Passive",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋初级心法，增强佛法效果",
+      "study": [
+        {
+          "Id": 1004,
+          "genreId": 10,
+          "fence": 4,
+          "spellid": 11504,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 12,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11503
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "472be1d258f4a14b1322d89365e46273ca9eceb923e73585b0a9221c72137199",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 90,
+      "clientSkillId": 11520,
+      "name": "望月心法",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 2048,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋俗家弟子入门心法，有助于内力回复并能提升自身灵巧性",
+      "study": [
+        {
+          "Id": 1101,
+          "genreId": 11,
+          "fence": 1,
+          "spellid": 11520,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "2e6c3cbade19b64ada3fcc46662eb80940b6f29c94018465e0f9ee54fd57dd20",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 92,
+      "clientSkillId": 11522,
+      "name": "曲艺精通",
+      "review": "Passive",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋初级心法，更和谐的溶入琴音之中，使连续弹琴成为可能",
+      "study": [
+        {
+          "Id": 1103,
+          "genreId": 11,
+          "fence": 3,
+          "spellid": 11522,
+          "studyLevel": 9,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 12,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11520
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "553f5900ab4979e62af0d081de7205d19f1a8c6072358d14d5e4d21cb4b9fcc3",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 96,
+      "clientSkillId": 11526,
+      "name": "余音绕梁功",
+      "review": "Passive",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋中级心法，使琴曲余音绕梁，久久不绝",
+      "study": [
+        {
+          "Id": 1107,
+          "genreId": 11,
+          "fence": 7,
+          "spellid": 11526,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 29,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11522
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "52211f49ee69c4d91a49282653d120f01285f66b079fb5259c13615595c55fb1",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 103,
+      "clientSkillId": 11816,
+      "name": "混天气功",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮净衣弟子入门心法，有助于外伤回复",
+      "study": [
+        {
+          "Id": 1401,
+          "genreId": 14,
+          "fence": 1,
+          "spellid": 11816,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "6507f826221751f01295508b9932ff20e4f297cf289041b909b241d3363067ea",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 104,
+      "clientSkillId": 11792,
+      "name": "丐帮掌法",
+      "review": "Passive",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮基本拳掌功法，提高用护手技巧",
+      "study": [
+        {
+          "Id": 1402,
+          "genreId": 14,
+          "fence": 2,
+          "spellid": 11792,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11816
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "fab4d508cd756670f31c339578a3e073b38204e63ddfb72c3cbdd73d0d3d0bd5",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 106,
+      "clientSkillId": 11797,
+      "name": "千斤闸",
+      "review": "Passive",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮中级心法，有如千斤之闸立于洪流，减少受伤动作",
+      "study": [
+        {
+          "Id": 1407,
+          "genreId": 14,
+          "fence": 7,
+          "spellid": 11797,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 34,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11795
+          ],
+          "costSpellLevel": [
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "3e5757e68b8c7de16f72fe3cce405dcf96469f162b2d396c63fecbb65315c937",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 114,
+      "clientSkillId": 11805,
+      "name": "天行气功",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮污衣弟子入门心法，提高身体敏捷度",
+      "study": [
+        {
+          "Id": 1501,
+          "genreId": 15,
+          "fence": 1,
+          "spellid": 11805,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "fd498055c750e0027c2f8259eaa0d031ed11025361390a6b86cab468546333c4",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 115,
+      "clientSkillId": 11817,
+      "name": "丐帮棍法",
+      "review": "Passive",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮基础棍法，提高用棍技巧",
+      "study": [
+        {
+          "Id": 1503,
+          "genreId": 15,
+          "fence": 3,
+          "spellid": 11817,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11805
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "585a89422aaa738302225147a220900bd1bcfffb9d4dd0832c386aca698f3cb4",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 125,
+      "clientSkillId": 11325,
+      "name": "武当剑经",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当道家弟子入门心法，有助于内力回复",
+      "study": [
+        {
+          "Id": 601,
+          "genreId": 6,
+          "fence": 1,
+          "spellid": 11325,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "0d6297d28b2578e73b221434715c473704ba63112641405d6baaf4d9c30d09b4",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 147,
+      "clientSkillId": 11349,
+      "name": "武当奇经",
+      "review": "Passive",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 1024,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当俗家弟子入门心法，提高自身战意",
+      "study": [
+        {
+          "Id": 701,
+          "genreId": 7,
+          "fence": 1,
+          "spellid": 11349,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 0,
+          "userLevel": 1,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "e3d2aabfe6d1e465e2305c9c237d4d8a65c55de90fae8b70087a8a25b95af422",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 148,
+      "clientSkillId": 11350,
+      "name": "武当笔法",
+      "review": "Passive",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当基本笔法，提高用笔技巧",
+      "study": [
+        {
+          "Id": 703,
+          "genreId": 7,
+          "fence": 3,
+          "spellid": 11350,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11349
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "4ad4a89589defc68f4674380db81d19bd7688f564e3ae89037aba8994a64d57a",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 23,
+      "clientSkillId": 11035,
+      "name": "斗佛战法",
+      "review": "SelfBuff",
+      "gsWeaponMask": 8,
+      "unityWeaponMask": 80,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林基本功法,短时间内减少受到的伤害。",
+      "study": [
+        {
+          "Id": 103,
+          "genreId": 1,
+          "fence": 3,
+          "spellid": 11035,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11039
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "cf5fd8d1b73d788b898e3efca68917b3d2e5d1210d8de2ebfe42ae410a0cd790",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 26,
+      "clientSkillId": 11043,
+      "name": "金钟罩",
+      "review": "SelfBuff",
+      "gsWeaponMask": 40,
+      "unityWeaponMask": 80,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林独门心法,大大增强自身外功防御力",
+      "study": [
+        {
+          "Id": 106,
+          "genreId": 1,
+          "fence": 6,
+          "spellid": 11043,
+          "studyLevel": 10,
+          "maxLevel": 20,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11039
+          ],
+          "costSpellLevel": [
+            5
+          ]
+        }
+      ],
+      "sourceRowSha256": "fb2feb1ac4b157b6e158def243c285b39bb1c3160cee599f812a72f22f5168e5",
+      "status": "implemented_NEW_trial_pending_merged_Host_test",
+      "blockedBy": []
+    },
+    {
+      "gsSkillId": 34,
+      "clientSkillId": 11067,
+      "name": "七宝神照心法",
+      "review": "SelfBuff",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林武僧基本心法,聚集内气随时爆发,并可使攻击附带浑厚劲力",
+      "study": [
+        {
+          "Id": 302,
+          "genreId": 3,
+          "fence": 2,
+          "spellid": 11067,
+          "studyLevel": 10,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11066
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "bf00a82bffd1ee500cc5b3d2e8f72c870ae1bb4343ee16b481b278478bd660b7",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 37,
+      "clientSkillId": 11068,
+      "name": "慧眼咒",
+      "review": "SelfBuff",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林独门心法,增加攻击命中率",
+      "study": [
+        {
+          "Id": 305,
+          "genreId": 3,
+          "fence": 5,
+          "spellid": 11068,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11066
+          ],
+          "costSpellLevel": [
+            5
+          ]
+        }
+      ],
+      "sourceRowSha256": "9c6b768a355d48561c1b3438609141d0aa23b0dc22a481cee70a88589ad9fbf6",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 43,
+      "clientSkillId": 11074,
+      "name": "少林龙爪手",
+      "review": "SelfBuff",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林72绝技之一,用内气发动,使攻击如龙爪般灵巧并威力无穷",
+      "study": [
+        {
+          "Id": 311,
+          "genreId": 3,
+          "fence": 11,
+          "spellid": 11074,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 55,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11071
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "8b4aa7a13164569dcb5b3583cbf7f0444da9d7f042c30fa67b854df8fd55759b",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 49,
+      "clientSkillId": 11053,
+      "name": "破魔咒",
+      "review": "SelfBuff",
+      "gsWeaponMask": 256,
+      "unityWeaponMask": 512,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林初级禅功,可提高自身对不善之物的攻击",
+      "study": [
+        {
+          "Id": 205,
+          "genreId": 2,
+          "fence": 5,
+          "spellid": 11053,
+          "studyLevel": 8,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 20,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11052
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "615e0bb373f0b4b076ffeb475ca2b0536a7f5fa9a3e22472b9e37a4171290806",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 50,
+      "clientSkillId": 11056,
+      "name": "金刚不坏",
+      "review": "SelfBuff",
+      "gsWeaponMask": 256,
+      "unityWeaponMask": 512,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林独门心法,大大增强自身内功防御力",
+      "study": [
+        {
+          "Id": 206,
+          "genreId": 2,
+          "fence": 6,
+          "spellid": 11056,
+          "studyLevel": 10,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11055
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "3e279ca7ad4c1ef03f8214b31cbdac0e1544f814d094a3f1cf432c9d42f20761",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 53,
+      "clientSkillId": 11057,
+      "name": "无相神功",
+      "review": "SelfBuff",
+      "gsWeaponMask": 256,
+      "unityWeaponMask": 512,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "少林进阶禅功,可以抵消自身受到外功伤害",
+      "study": [
+        {
+          "Id": 209,
+          "genreId": 2,
+          "fence": 9,
+          "spellid": 11057,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 36,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11056
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "d3e869dc258b2ecadaa23e99503b15cd3925512fa9c9705ba59472ea9d0ccbca",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 60,
+      "clientSkillId": 11909,
+      "name": "心眼",
+      "review": "SelfBuff",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "唐门基本暗器术，使用暗器更具杀伤力",
+      "study": [
+        {
+          "Id": 1902,
+          "genreId": 19,
+          "fence": 2,
+          "spellid": 11909,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11908
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "cf7e866999b30c1a8f92cf5f77dbc7303590cd9595be293a6c4fac8fc1c97f4e",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 66,
+      "clientSkillId": 11916,
+      "name": "秋毫明查",
+      "review": "SelfBuff",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "唐门中级心法，可以发现敌人埋设的陷阱",
+      "study": [
+        {
+          "Id": 1909,
+          "genreId": 19,
+          "fence": 9,
+          "spellid": 11916,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 27,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11913
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "139e64917ae6f4f582489bda8dd953bcdfbfb0291626625ccc13210ffe3c5601",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 68,
+      "clientSkillId": 11918,
+      "name": "淬毒秘术",
+      "review": "SelfBuff",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "唐门中级秘技，在武器上淬毒，使攻击附带毒伤害",
+      "study": [
+        {
+          "Id": 1911,
+          "genreId": 19,
+          "fence": 11,
+          "spellid": 11918,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 34,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11912
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "4b0bf80a5c5b101ecde3e639a23cc0464ea99ae3d397dcfa9f53121a9a9c6892",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 71,
+      "clientSkillId": 11921,
+      "name": "含沙射影",
+      "review": "SelfBuff",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "唐门高级心法，运气全身筋脉将敌人释放的毒反弹回去",
+      "study": [
+        {
+          "Id": 1914,
+          "genreId": 19,
+          "fence": 14,
+          "spellid": 11921,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 45,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11918
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "c008eaedf679acac948b5761bb2eeb7f4618e5049c41d0b431e43e12822768ba",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 105,
+      "clientSkillId": 11794,
+      "name": "通臂拳",
+      "review": "SelfBuff",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮初级拳法，提高普通拳法攻击力",
+      "study": [
+        {
+          "Id": 1403,
+          "genreId": 14,
+          "fence": 3,
+          "spellid": 11794,
+          "studyLevel": 5,
+          "maxLevel": 15,
+          "studyStatus": 1,
+          "userLevel": 12,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11816
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "f9520d5b1e17d01601889f4ae256235cd8cebe6c302ce54b82bad5581be03c1b",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 111,
+      "clientSkillId": 11799,
+      "name": "醉蝶",
+      "review": "SelfBuff",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮高级心法，醉意之中受伤越重爆发出越大的伤害",
+      "study": [
+        {
+          "Id": 1410,
+          "genreId": 14,
+          "fence": 10,
+          "spellid": 11799,
+          "studyLevel": 8,
+          "maxLevel": 18,
+          "studyStatus": 1,
+          "userLevel": 48,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11797
+          ],
+          "costSpellLevel": [
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "d291ea747b907ab5715f85515f05f9b4dfa18038923a8afcf4f1eac1d1c13fd3",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 118,
+      "clientSkillId": 11808,
+      "name": "泥鳅功",
+      "review": "SelfBuff",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮中级心法，身如泥鳅滑不留手，在战场上来去自如",
+      "study": [
+        {
+          "Id": 1504,
+          "genreId": 15,
+          "fence": 4,
+          "spellid": 11808,
+          "studyLevel": 8,
+          "maxLevel": 18,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11817
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "5d1fd5f3e7fed413a0c32107b0eb2f318db11ba21a8057c487145c3e0b009ca4",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 122,
+      "clientSkillId": 11813,
+      "name": "偷天换日",
+      "review": "SelfBuff",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "丐帮高级功法，使用后如果受到攻击自动偷取敌人的武功招式留为己用",
+      "study": [
+        {
+          "Id": 1508,
+          "genreId": 15,
+          "fence": 8,
+          "spellid": 11813,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 48,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11809
+          ],
+          "costSpellLevel": [
+            5
+          ]
+        }
+      ],
+      "sourceRowSha256": "30ce519e88900aba6b7b158c4422a7f0daea71704fb4bf33da3426116214d93f",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 132,
+      "clientSkillId": 11331,
+      "name": "无我心法",
+      "review": "SelfBuff",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当独门心法，驱动内气作为屏障，抵挡外来攻击",
+      "study": [
+        {
+          "Id": 603,
+          "genreId": 6,
+          "fence": 3,
+          "spellid": 11331,
+          "studyLevel": 9,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11325
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "9c55f533fddc0eda0c7f944c473295a1c996115880022a2e82d005ec69ea79e6",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 150,
+      "clientSkillId": 11352,
+      "name": "六气化玉功",
+      "review": "SelfBuff",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当初级功法，可化解所受伤害",
+      "study": [
+        {
+          "Id": 704,
+          "genreId": 7,
+          "fence": 4,
+          "spellid": 11352,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 16,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11349
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "e0ec3555efcacf291b06effa4f93936e8bd7c4ba773a1acca8197cc8a27cea1f",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 76,
+      "clientSkillId": 11503,
+      "name": "观音诀",
+      "review": "HealOrResource",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 1,
+      "description": "峨嵋初级佛法，为单体恢复生命",
+      "study": [
+        {
+          "Id": 1003,
+          "genreId": 10,
+          "fence": 3,
+          "spellid": 11503,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11502
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "b0b2961988828adddda0e23bb01efea1813994e622f5e8912f0369ff1e00eeb7",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 79,
+      "clientSkillId": 11506,
+      "name": "渡元诀",
+      "review": "HealOrResource",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 3,
+      "description": "峨嵋初级佛法，帮助目标恢复内力",
+      "study": [
+        {
+          "Id": 1005,
+          "genreId": 10,
+          "fence": 5,
+          "spellid": 11506,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 20,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11503
+          ],
+          "costSpellLevel": [
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "aff4824e5e9eb746cec5d6ef84efcdca92d7798710ce78a3072f915db6157e31",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 62,
+      "clientSkillId": 11912,
+      "name": "解毒秘术",
+      "review": "Cleanse",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 0,
+      "unityTarget": 3,
+      "description": "唐门初级秘技，为单体解毒",
+      "study": [
+        {
+          "Id": 1905,
+          "genreId": 19,
+          "fence": 5,
+          "spellid": 11912,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 17,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11909
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "deef37ef727edb9c003d7b25ee5fa79119b7a1beb4e68c86e31090338fc84243",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 82,
+      "clientSkillId": 11509,
+      "name": "清音梵唱",
+      "review": "Cleanse",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 1,
+      "description": "峨嵋中级佛法，消除已方的负面效果",
+      "study": [
+        {
+          "Id": 1008,
+          "genreId": 10,
+          "fence": 8,
+          "spellid": 11509,
+          "studyLevel": 7,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 30,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11506
+          ],
+          "costSpellLevel": [
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "b5fa098f52ca0f7ae75c90d01a08a947d33aae95862221776d0aadffad714768",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 88,
+      "clientSkillId": 11515,
+      "name": "大慈大悲咒",
+      "review": "Revive",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 3,
+      "description": "峨嵋顶级佛法，大慈大悲救苦救难，使目标原地复活",
+      "study": [
+        {
+          "Id": 1014,
+          "genreId": 10,
+          "fence": 14,
+          "spellid": 11515,
+          "studyLevel": 7,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 55,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11511
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "f68cd7d8660f8beee7aada5ef72838c87c27a4068a46f2aa5a00d2c99c1b5ead",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 40,
+      "clientSkillId": 11071,
+      "name": "罗汉阵",
+      "review": "PartyOrAreaSupport",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": -1,
+      "unityTarget": 0,
+      "description": "少林秘传阵法,大大提高战斗效率",
+      "study": [
+        {
+          "Id": 308,
+          "genreId": 3,
+          "fence": 8,
+          "spellid": 11071,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 37,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11068
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "4d2b9d18ddfd464c6165256964b30d64899448d8c15d061f4d4271ef168136ff",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 80,
+      "clientSkillId": 11508,
+      "name": "佛光普照",
+      "review": "PartyOrAreaSupport",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": -1,
+      "unityTarget": 0,
+      "description": "峨嵋中级佛法，增强范围内友方的防御力",
+      "study": [
+        {
+          "Id": 1007,
+          "genreId": 10,
+          "fence": 7,
+          "spellid": 11508,
+          "studyLevel": 5,
+          "maxLevel": 15,
+          "studyStatus": 1,
+          "userLevel": 23,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11503
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "7669240aa7fe562987cc3bdc387d6c4246fde51c077eb07823105e23fed93c89",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 89,
+      "clientSkillId": 11516,
+      "name": "万相神功",
+      "review": "PartyOrAreaSupport",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "峨嵋镇派佛法，佛法无边包揽世间万相，使范围内友方脱离苦难，自身杀气全无并不受任何外界扰乱",
+      "study": [
+        {
+          "Id": 1015,
+          "genreId": 10,
+          "fence": 15,
+          "spellid": 11516,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 80,
+          "levelRequire": 1,
+          "costType": 3,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "bef01bc1ff98651367476eae544dd744b966450e67d9e5ad01f3132765e39eb3",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 155,
+      "clientSkillId": 11357,
+      "name": "北斗七星阵",
+      "review": "PartyOrAreaSupport",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": -1,
+      "unityTarget": 0,
+      "description": "武当秘传阵法，多名弟子配合后互为攻防，威力大增",
+      "study": [
+        {
+          "Id": 709,
+          "genreId": 7,
+          "fence": 9,
+          "spellid": 11357,
+          "studyLevel": 7,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 36,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11353
+          ],
+          "costSpellLevel": [
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "363f5b29f337c7ef3d5f88d45948dddecadab774f0af8af2e07e9ec9762c02aa",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 119,
+      "clientSkillId": 11809,
+      "name": "妙手诀",
+      "review": "IndependentTargetControl",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "丐帮中级技能，能削弱敌人攻击力",
+      "study": [
+        {
+          "Id": 1505,
+          "genreId": 15,
+          "fence": 5,
+          "spellid": 11809,
+          "studyLevel": 7,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 28,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11811
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "4fded04a775bac74083ac17c401745d34229b265066caa0c1743c99765321fb2",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 120,
+      "clientSkillId": 11812,
+      "name": "偷龙转凤",
+      "review": "IndependentTargetControl",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "丐帮中级功法，偷取敌人身上的各种功法留为己用",
+      "study": [
+        {
+          "Id": 1509,
+          "genreId": 15,
+          "fence": 9,
+          "spellid": 11812,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 35,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11809
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "d95ef8c14d94389634eb76a52f540f96f0024dcc17a7f6ec13536e33a33bb52e",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 121,
+      "clientSkillId": 11810,
+      "name": "霸王卸甲",
+      "review": "IndependentTargetControl",
+      "gsWeaponMask": 32,
+      "unityWeaponMask": 64,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "丐帮高级功法，瞬间用极强大的气流将敌人防其损坏失效",
+      "study": [
+        {
+          "Id": 1507,
+          "genreId": 15,
+          "fence": 7,
+          "spellid": 11810,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 40,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11808
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "6df2dae1ad2448f86f7026b48277a916b5a14de0ef8331a69c75b7ae380edbf0",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 134,
+      "clientSkillId": 11334,
+      "name": "缠梦剑意",
+      "review": "IndependentTargetControl",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "武当剑法木系中级剑意，御气缠敌双腿，使敌人移动大卫迟缓",
+      "study": [
+        {
+          "Id": 609,
+          "genreId": 6,
+          "fence": 9,
+          "spellid": 11334,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 29,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11328
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "680793fee58ec130f7cab9d0c52d0efcc271a181f11eac61753887af6eada655",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 135,
+      "clientSkillId": 11335,
+      "name": "落霜剑意",
+      "review": "IndependentTargetControl",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "武当剑法水系中级剑意，御气锁敌双手，使敌人动作大为迟钝",
+      "study": [
+        {
+          "Id": 606,
+          "genreId": 6,
+          "fence": 6,
+          "spellid": 11335,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 29,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11327
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "45edd3c331316a1aede5948652896eb2a91e10c28d9784f938cb8cfac53de8c7",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 59,
+      "clientSkillId": 11911,
+      "name": "暗器制作术",
+      "review": "NonCombatCraft",
+      "gsWeaponMask": -1,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门基本秘技，记录制作暗器的方法",
+      "study": [
+        {
+          "Id": 1904,
+          "genreId": 19,
+          "fence": 4,
+          "spellid": 11911,
+          "studyLevel": 9,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 14,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11909
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "055ba154038da3fa9c39ccd751348e1100380ae3c0ee929d3a2764c4ef06734d",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 64,
+      "clientSkillId": 11914,
+      "name": "机关破解术",
+      "review": "NonCombatCraft",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 3,
+      "unityTarget": 5,
+      "description": "唐门初级秘技，可以拆除陷阱并回收陷阱道具",
+      "study": [
+        {
+          "Id": 1907,
+          "genreId": 19,
+          "fence": 7,
+          "spellid": 11914,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 22,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11910
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "256edbc27adb918028f43dd196b1e8611b36399c2edc523d40d7696e7eba0fe5",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 29,
+      "clientSkillId": 11044,
+      "name": "舍身诀",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 40,
+      "unityWeaponMask": 80,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "少林外家秘招,舍身成仁,冲刺攻击,随时牵制敌人",
+      "study": [
+        {
+          "Id": 109,
+          "genreId": 1,
+          "fence": 9,
+          "spellid": 11044,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 39,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11043
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "dcb71b11f12b853e8ef6fa331272cbe6439ab63a6415e62ff4de6dca428cbf70",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 61,
+      "clientSkillId": 11910,
+      "name": "毒刺骨",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门初级陷阱，使范围内敌人中毒",
+      "study": [
+        {
+          "Id": 1903,
+          "genreId": 19,
+          "fence": 3,
+          "spellid": 11910,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 12,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11908
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "5ef2e51fcb07c9d69ccf35bb65fdfd1c0d2b9305296ce2ff84bd53330d169ecc",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 63,
+      "clientSkillId": 11913,
+      "name": "勾魂阱",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门初级陷阱，使小范围敌人陷入混乱",
+      "study": [
+        {
+          "Id": 1906,
+          "genreId": 19,
+          "fence": 6,
+          "spellid": 11913,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 20,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11908
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "9a7316b61fd852007219907a7ca6d86821ada3c1079cda87ea2d5d17380f4e6e",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 67,
+      "clientSkillId": 11917,
+      "name": "穿心刺",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门中级陷阱，对小范围敌人释放猛毒",
+      "study": [
+        {
+          "Id": 1910,
+          "genreId": 19,
+          "fence": 10,
+          "spellid": 11917,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 30,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11914
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "f1e4a464bcb3de55586548723c75a7272a9e1eaf2298de40837afce251f051fd",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 69,
+      "clientSkillId": 11919,
+      "name": "夺魄幡",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门中级陷阱，使小范围敌人睡眠",
+      "study": [
+        {
+          "Id": 1912,
+          "genreId": 19,
+          "fence": 12,
+          "spellid": 11919,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 36,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11916
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "fa1cd5f4d5d9d8f3d997392e75257209cd32d645a9ba828980f46fd1dd9ddc58",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 72,
+      "clientSkillId": 11922,
+      "name": "锁命针",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 2,
+      "unityWeaponMask": 4,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "唐门高级陷阱，使小范围敌人中毒并降低移动速度",
+      "study": [
+        {
+          "Id": 1915,
+          "genreId": 19,
+          "fence": 15,
+          "spellid": 11922,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 50,
+          "levelRequire": 3,
+          "costType": 2,
+          "costSpell": [
+            11917,
+            11919
+          ],
+          "costSpellLevel": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sourceRowSha256": "a67fcc2456084d5fc03395a64fe1e2a4b3e9e07ca59e72b5cb07827601e15bbf",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 91,
+      "clientSkillId": 11521,
+      "name": "随意曲",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋初级琴曲，用琴音随意伤害前方大片敌人",
+      "study": [
+        {
+          "Id": 1102,
+          "genreId": 11,
+          "fence": 2,
+          "spellid": 11521,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11520
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "bf62fa9e120da3511cefd985b6c804d37534c6fc4f33fde4591f27d363f2a5b9",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 93,
+      "clientSkillId": 11523,
+      "name": "月蚀曲",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋初级琴曲，琴音扰乱敌方经脉，使其使用武功会损失生命",
+      "study": [
+        {
+          "Id": 1104,
+          "genreId": 11,
+          "fence": 4,
+          "spellid": 11523,
+          "studyLevel": 8,
+          "maxLevel": 18,
+          "studyStatus": 1,
+          "userLevel": 17,
+          "levelRequire": 2,
+          "costType": 0,
+          "costSpell": [
+            11521
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "be6a13b4cbfa5c6559f37266b5de2325481511788d046be4d46da5a7ff651736",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 95,
+      "clientSkillId": 11528,
+      "name": "静夜思",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋中级琴曲，扰乱敌方攻击并催人入睡",
+      "study": [
+        {
+          "Id": 1108,
+          "genreId": 11,
+          "fence": 8,
+          "spellid": 11528,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 25,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11523
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "dbabbde4a46dd09222e70899f4cac861a3a0370b87bbc734849880c1d6fe3f82",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 97,
+      "clientSkillId": 11525,
+      "name": "阳关三叠",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋中级琴曲，扰乱敌方防御并使动作混乱",
+      "study": [
+        {
+          "Id": 1106,
+          "genreId": 11,
+          "fence": 6,
+          "spellid": 11525,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 33,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11523
+          ],
+          "costSpellLevel": [
+            5
+          ]
+        }
+      ],
+      "sourceRowSha256": "373b06581022a88a9a540ad7cb88329673ec373be6f917dfb29b6f233782e440",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 98,
+      "clientSkillId": 11527,
+      "name": "覆水心法",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "峨嵋中级心法，重新演奏被打断的曲目节省内气",
+      "study": [
+        {
+          "Id": 1109,
+          "genreId": 11,
+          "fence": 9,
+          "spellid": 11527,
+          "studyLevel": 6,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 37,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11524
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "5243bb86ba2938bc343acbf6e2c7b5c80a1c2d51dac0db49cb17299f0cb940a2",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 100,
+      "clientSkillId": 11529,
+      "name": "乌夜啼",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋高级琴曲，扰乱敌方内气并降低作战效率",
+      "study": [
+        {
+          "Id": 1110,
+          "genreId": 11,
+          "fence": 10,
+          "spellid": 11529,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 48,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11528
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "75697b55d437d8c4f34c170c5d3aafc7f1c08a08c5622ffd05ae89ca4000927e",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 101,
+      "clientSkillId": 11530,
+      "name": "迷心飘香曲",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋顶级琴曲，用琴音大范围伤敌并致敌眩晕",
+      "study": [
+        {
+          "Id": 1111,
+          "genreId": 11,
+          "fence": 11,
+          "spellid": 11530,
+          "studyLevel": 7,
+          "maxLevel": 17,
+          "studyStatus": 1,
+          "userLevel": 55,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11525
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "c60e8c2a86af1acc41b85e57be840e3fd5df7004331799f6a1b6addafc15ec9f",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 102,
+      "clientSkillId": 11531,
+      "name": "天音镇魂曲",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1024,
+      "unityWeaponMask": 2048,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "峨嵋镇派琴曲，使敌方武功全失，不知所从",
+      "study": [
+        {
+          "Id": 1113,
+          "genreId": 11,
+          "fence": 13,
+          "spellid": 11531,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 80,
+          "levelRequire": 1,
+          "costType": 3,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "d85d927699e5869ff1b6b2aaede3be12912849044416f8ddce19f72caf119387",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 109,
+      "clientSkillId": 11795,
+      "name": "逍遥游",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 1,
+      "unityWeaponMask": 2,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "丐帮初级拳法，威力不凡并能以气势致敌眩晕",
+      "study": [
+        {
+          "Id": 1404,
+          "genreId": 14,
+          "fence": 4,
+          "spellid": 11795,
+          "studyLevel": 5,
+          "maxLevel": 15,
+          "studyStatus": 1,
+          "userLevel": 17,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11816
+          ],
+          "costSpellLevel": [
+            2
+          ]
+        }
+      ],
+      "sourceRowSha256": "d273349c3d3aa9fc15d470e7ec2e1de2334afbe4e302ff6bf68f504d990c2273",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 137,
+      "clientSkillId": 11336,
+      "name": "玄武剑阵",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "武当剑法土系中级剑意，御气形成剑阵，伤害所有范围内目标",
+      "study": [
+        {
+          "Id": 618,
+          "genreId": 6,
+          "fence": 18,
+          "spellid": 11336,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 30,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11330
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "7176dfd4dcb6ae88cadae20b67492db5b950256a9dce943fd5d2e886fbeed02f",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 138,
+      "clientSkillId": 11337,
+      "name": "御剑诀",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 4,
+      "unityWeaponMask": 8,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "武当神秘剑意，御剑飞行，瞬间到达指定地点",
+      "study": [
+        {
+          "Id": 604,
+          "genreId": 6,
+          "fence": 4,
+          "spellid": 11337,
+          "studyLevel": 5,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 36,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": [
+            11325
+          ],
+          "costSpellLevel": [
+            6
+          ]
+        }
+      ],
+      "sourceRowSha256": "17bac64691785a4da3045d3eed8356b471bd3ef716ae576cff06dd40379d892c",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 149,
+      "clientSkillId": 11351,
+      "name": "太乙逍遥功",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 0,
+      "unityTarget": 0,
+      "description": "武当初级笔法，用笔连续攻击单一单人",
+      "study": [
+        {
+          "Id": 702,
+          "genreId": 7,
+          "fence": 2,
+          "spellid": 11351,
+          "studyLevel": 5,
+          "maxLevel": 15,
+          "studyStatus": 1,
+          "userLevel": 10,
+          "levelRequire": 4,
+          "costType": 0,
+          "costSpell": null,
+          "costSpellLevel": null
+        }
+      ],
+      "sourceRowSha256": "94cf5a1addc9330a99f60e47025c79500fa443288ea51c9fe0af9e87a41fd39e",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 151,
+      "clientSkillId": 11353,
+      "name": "梯云纵",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 0,
+      "unityTarget": 2,
+      "description": "武当独家轻功，可迅速跳到敌人身后，攻其不备",
+      "study": [
+        {
+          "Id": 707,
+          "genreId": 7,
+          "fence": 7,
+          "spellid": 11353,
+          "studyLevel": 4,
+          "maxLevel": 0,
+          "studyStatus": 1,
+          "userLevel": 21,
+          "levelRequire": 5,
+          "costType": 0,
+          "costSpell": [
+            11352
+          ],
+          "costSpellLevel": [
+            1
+          ]
+        }
+      ],
+      "sourceRowSha256": "31d8a6a860c4ead14e1679e52eb16f0fbb1ffbfb0d34d707a7a757f04243748d",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 156,
+      "clientSkillId": 11358,
+      "name": "残影诀",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 1,
+      "unityTarget": 0,
+      "description": "武当神秘笔法，从敌人视野中消失，可突然出现致敌重伤",
+      "study": [
+        {
+          "Id": 711,
+          "genreId": 7,
+          "fence": 11,
+          "spellid": 11358,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 42,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11354
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "18efd7913a03362f04cb9ccbbc8d830e46d034cd4095f8d4aeaff15be94cf9f3",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    },
+    {
+      "gsSkillId": 157,
+      "clientSkillId": 11359,
+      "name": "乾坤诀",
+      "review": "AttackLaneNotSupport",
+      "gsWeaponMask": 512,
+      "unityWeaponMask": 1024,
+      "gsTarget": 1,
+      "unityTarget": 2,
+      "description": "武当高级笔法，瞬间近身敌人并发出连招攻击",
+      "study": [
+        {
+          "Id": 712,
+          "genreId": 7,
+          "fence": 12,
+          "spellid": 11359,
+          "studyLevel": 6,
+          "maxLevel": 16,
+          "studyStatus": 1,
+          "userLevel": 48,
+          "levelRequire": 3,
+          "costType": 0,
+          "costSpell": [
+            11353
+          ],
+          "costSpellLevel": [
+            4
+          ]
+        }
+      ],
+      "sourceRowSha256": "62121c34eb2cf24bc3ce3feaa6ca736f0d1034e35017612d1fcadd171bcdedb3",
+      "status": "prepared_not_granted",
+      "blockedBy": [
+        "original level Lua formula not closed in available evidence",
+        "actual required equipment and authoritative state executor must be closed before enabling"
+      ]
+    }
+  ]
+}

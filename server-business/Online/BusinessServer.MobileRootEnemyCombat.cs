@@ -99,7 +99,9 @@ public sealed partial class BusinessServer
             var record=_store.State.MobileMetricRecords[scope.Character];
             uint seed=record.RootEnemyCombat?.Seed??BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4));
             var trace=MobileNpc701RootSource.Resolve(metric.Resources.Hp,seed);
-            int after=metric.Resources.Hp-trace.RawDamage;
+            long acceptedAt=Now;
+            var support=MobileSelfSupportMitigationFor(peer,scope,acceptedAt,trace.RawDamage);
+            int after=metric.Resources.Hp-(support?.AppliedDamage??trace.RawDamage);
             Action validateHealth,applyHealth;
             if(after==0)
             {
@@ -119,8 +121,8 @@ public sealed partial class BusinessServer
                     throw new InvalidOperationException("root_enemy_captured_scope_changed");
             }
             var source=new MobileRootEnemySnapshot(8,28732,1183,4058,_mobilePracticeWorldEpoch,PracticeCreation(held.NpcCreation),npc.Revision,checked((int)npc.ResourceState.Hp),checked((int)npc.ResourceState.MaxHp));
-            var receipt=CommitRootEnemy(peer,next=>MobileRootEnemyCombatPolicy.StageCounter(next,scope.Character,checked((int)held.Lease.CharacterGeneration),Now,
-                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed,CaptureRootEnemyChase(held,metric.State.Position)),Validate);
+            var receipt=CommitRootEnemy(peer,next=>MobileRootEnemyCombatPolicy.StageCounter(next,scope.Character,checked((int)held.Lease.CharacterGeneration),acceptedAt,
+                held.Cause,held.Ordinal,source,seed,metric.Resources.Hp,metric.Resources.MaxHp,elapsed,CaptureRootEnemyChase(held,metric.State.Position),support),Validate);
             try
             {
                 applyHealth();held.LastElapsed=elapsed;held.Attempts++;

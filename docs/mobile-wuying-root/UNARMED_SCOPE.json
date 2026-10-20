@@ -1,0 +1,967 @@
+{
+  "version": 1,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "originalWorkingLaneCount": 33,
+  "semanticDirectAttackLaneCount": 26,
+  "reclassifiedSupportCount": 7,
+  "method": "Actual Study roots only; semantic effects and descriptions override Unity isAttack flag. No duplicate child skills counted.",
+  "skills": [
+    {
+      "clientSkillId": 1034,
+      "gsSkillId": 2328,
+      "name": "御龙掌法",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": "YulongPresentationProfile plus NEW sandbox single impact; not ordinary menu25",
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 1034,
+          "name": "御龙掌法",
+          "chantAction": "skill_gb_1004",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "quan|0;quan|0;quan|0;quan|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11022,
+      "gsSkillId": 2329,
+      "name": "山崩",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": "ShanbengPresentationProfile plus NEW sandbox single impact; not ordinary menu25",
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11022,
+          "name": "山崩",
+          "chantAction": "skill_gb_01",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "quan|0;quan|0;quan|0;quan|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11063,
+      "gsSkillId": 2374,
+      "name": "梅花",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11063,
+          "name": "梅花拳法",
+          "chantAction": "skill_sl_3004",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11064,
+      "gsSkillId": 2375,
+      "name": "游龙飞步",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11064,
+          "name": "游龙飞步",
+          "chantAction": "skill_sl_3003",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_sl_skr3003_sf01|false|target;sfx_sl_skr3003_sf02|false|self",
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            1033
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11065,
+      "gsSkillId": 2376,
+      "name": "金刚怒目",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11065,
+          "name": "金刚怒目",
+          "chantAction": "skill_sl_3002",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            866
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11068,
+      "gsSkillId": 37,
+      "name": "慧眼咒",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "accuracy buff",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 11068,
+          "name": "慧眼咒",
+          "chantAction": "skill_sl_3009",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_sl_skr3009_sf|false|self|null|300000",
+          "hit": null,
+          "missile": null,
+          "sound": "hyz|0;hyz|0;hyz|0;hyz|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1066
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11069,
+      "gsSkillId": 35,
+      "name": "罗汉拳",
+      "lane": "unarmed",
+      "status": "existing_ordinary_NEW_primary_keep_no_reimplementation",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11069,
+          "name": "罗汉拳",
+          "chantAction": "skill_sl_3011",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            466
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11070,
+      "gsSkillId": 36,
+      "name": "迦叶腿",
+      "lane": "unarmed",
+      "status": "existing_ordinary_NEW_primary_keep_no_reimplementation",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11070,
+          "name": "迦叶腿",
+          "chantAction": "skill_sl_3010",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11072,
+      "gsSkillId": 38,
+      "name": "韦陀拳",
+      "lane": "unarmed",
+      "status": "existing_ordinary_NEW_primary_keep_no_reimplementation",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11072,
+          "name": "韦陀拳",
+          "chantAction": "skill_sl_3008",
+          "goAction": null,
+          "ready": "sfx_sl_skr3008_sf|true|self",
+          "go": "sfx_sl_skr3008|true|self",
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11073,
+      "gsSkillId": 39,
+      "name": "文殊出云腿",
+      "lane": "unarmed",
+      "status": "existing_ordinary_NEW_primary_keep_no_reimplementation",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11073,
+          "name": "文殊出云腿",
+          "chantAction": "skill_sl_3007",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            433
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11075,
+      "gsSkillId": 41,
+      "name": "大须弥掌",
+      "lane": "unarmed",
+      "status": "existing_ordinary_NEW_primary_keep_no_reimplementation",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11075,
+          "name": "大须弥掌",
+          "chantAction": "skill_sl_3014",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_sl_skr3014|false|targetpos",
+          "hit": null,
+          "missile": null,
+          "sound": "dxmzA|0;dxmzA|0;dxmzA|0;dxmzA|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11076,
+      "gsSkillId": 42,
+      "name": "无影脚",
+      "lane": "unarmed",
+      "status": "candidate_GS42_source_arithmetic_ready_public_chain_and_engine_verification_in_progress",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11076,
+          "name": "无影脚",
+          "chantAction": "skill_sl_3013",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_sl_skr3013_2sf|false|target;sfx_sl_skr3013_1sf|false|target",
+          "hit": null,
+          "missile": null,
+          "sound": "wyjA|0;wyjA|0;wyjA|0;wyjA|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11077,
+      "gsSkillId": 44,
+      "name": "如来神掌",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11077,
+          "name": "如来神掌",
+          "chantAction": "skill_sl_3005",
+          "goAction": null,
+          "ready": "sfx_sl_skr3005_sf|true|self|null|6700",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            6733
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11400,
+      "gsSkillId": 353,
+      "name": "狂风爪",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11400,
+          "name": "狂风爪",
+          "chantAction": "skill_5d_2002",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_5d_skr2002_sf|false|targetpos",
+          "hit": null,
+          "missile": null,
+          "sound": "kfz|0;kfz|0;kfz|0;kfz|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1366
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11791,
+      "gsSkillId": 2330,
+      "name": "醉八仙",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "damage buff",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 11791,
+          "name": "醉八仙",
+          "chantAction": "skill_gb_1002",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11793,
+      "gsSkillId": 107,
+      "name": "霸王拳",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11793,
+          "name": "霸王拳",
+          "chantAction": "skill_gb_1010",
+          "goAction": null,
+          "ready": "sfx_gb_skr1010_sf|true|self|$zuoshou|900|0.75;sfx_gb_skr1010_sf|true|self|$youshou|900|0.75",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11794,
+      "gsSkillId": 105,
+      "name": "通臂拳",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "basic attack modifier",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 11794,
+          "name": "通臂拳",
+          "chantAction": "skill_gb_1001",
+          "goAction": null,
+          "ready": "sfx_gb_skr1010_sf|true|self|$zuoshou|900|0.75;sfx_gb_skr1010_sf|true|self|$youshou|900|0.75",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            933
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11798,
+      "gsSkillId": 110,
+      "name": "六合拳法",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11798,
+          "name": "六合掌法",
+          "chantAction": "skill_gb_1008",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_gb_skr1010_sf|true|self|$zuoshou|866;sfx_gb_skr1010_sf|true|self|$youshou|866",
+          "hit": null,
+          "missile": null,
+          "sound": "lhqfA|0;lhqfA|0;lhqfA|0;lhqfA|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            866
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11799,
+      "gsSkillId": 111,
+      "name": "醉蝶",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "damage scaling buff",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 11799,
+          "name": "醉蝶",
+          "chantAction": "skill_gb_1007",
+          "goAction": null,
+          "ready": "sfx_gb_skr1007_sf|true|self|null|900",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "zdB|0;zdB|0;zdB|0;zdB|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11800,
+      "gsSkillId": 112,
+      "name": "醉拳",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11800,
+          "name": "醉拳",
+          "chantAction": "skill_gb_1006",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_gb_skr1006_sf|true|self",
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            266
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 11801,
+      "gsSkillId": 113,
+      "name": "降龙十八掌",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 11801,
+          "name": "降龙十八掌",
+          "chantAction": "skill_gb_1005",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            4833
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12075,
+      "gsSkillId": 2450,
+      "name": "溢血爪",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 12075,
+          "name": "溢血爪",
+          "chantAction": "skill_mj_3004",
+          "goAction": null,
+          "ready": null,
+          "go": "sfx_mj_skr3003_01sf|true|self",
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12076,
+      "gsSkillId": 2451,
+      "name": "灭魂印",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": "SourceSingle Miehun action/audio; not ordinary menu25",
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 12076,
+          "name": "灭魂印",
+          "chantAction": "skill_mj_3003",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12077,
+      "gsSkillId": 2452,
+      "name": "嗜血",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": "Shixue source presentation; not ordinary menu25",
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 1035,
+          "name": "阳炎刀",
+          "chantAction": "skill_mj_1003",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "lyza|0;lyza|0;lyza|0;lyza|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12079,
+      "gsSkillId": 1132,
+      "name": "断骨爪",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 12079,
+          "name": "断骨爪",
+          "chantAction": "skill_mj_3001",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            1366
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12080,
+      "gsSkillId": 1133,
+      "name": "腐伤印",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12080,
+          "name": "腐伤印",
+          "chantAction": "skill_mj_3011",
+          "goAction": null,
+          "ready": "sfx_mj_skr3011_01sf|true|self",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "fsy|0;fsy|0;fsy|0;fsy|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1866
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12082,
+      "gsSkillId": 1135,
+      "name": "崩血印",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12082,
+          "name": "崩血印",
+          "chantAction": "skill_mj_3009",
+          "goAction": null,
+          "ready": "sfx_mj_skr3009_01sf|true|self",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            2133
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12084,
+      "gsSkillId": 1137,
+      "name": "寒血印",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "paralysis/silence control",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12084,
+          "name": "寒血印",
+          "chantAction": "skill_mj_3008",
+          "goAction": null,
+          "ready": "sfx_mj_skr3008_01sf|true|self",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "hxy|0;hxy|0;hxy|0;hxy|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            1933
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12086,
+      "gsSkillId": 1139,
+      "name": "追魂印",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "movement-triggered damage state",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12086,
+          "name": "追魂印",
+          "chantAction": "skill_mj_3007",
+          "goAction": null,
+          "ready": "sfx_mj_skr3007_sf|true|self",
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            1966
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12087,
+      "gsSkillId": 1140,
+      "name": "弑颈爪",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 20,
+      "originalCastEvidence": [
+        {
+          "castId": 12087,
+          "name": "弑颈爪",
+          "chantAction": "skill_mj_3006",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12088,
+      "gsSkillId": 1141,
+      "name": "寒冰血障",
+      "lane": "support",
+      "status": "reclassified_support_control_not_direct_attack",
+      "reclassificationReason": "damage-to-health conversion buff",
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12088,
+          "name": "寒冰血障",
+          "chantAction": "skill_mj_3013",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": "hbxz|0;hbxz|0;hbxz|0;hbxz|0",
+          "stageMilliseconds": [
+            0,
+            0,
+            966
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12090,
+      "gsSkillId": 1143,
+      "name": "殒殇印",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 2,
+      "originalCastEvidence": [
+        {
+          "castId": 12090,
+          "name": "殒殇印",
+          "chantAction": "skill_mj_3012",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            4300
+          ]
+        }
+      ]
+    },
+    {
+      "clientSkillId": 12091,
+      "gsSkillId": 1213,
+      "name": "寒冰绵掌",
+      "lane": "unarmed",
+      "status": "source_identity_only_not_current_ordinary_runtime",
+      "reclassificationReason": null,
+      "legacySandboxOnly": null,
+      "sourceAttackFlag": true,
+      "sourceGsType": 1,
+      "originalCastEvidence": [
+        {
+          "castId": 12091,
+          "name": "寒冰绵掌",
+          "chantAction": "skill_mj_3005",
+          "goAction": null,
+          "ready": null,
+          "go": null,
+          "hit": null,
+          "missile": null,
+          "sound": null,
+          "stageMilliseconds": [
+            0,
+            0,
+            4733
+          ]
+        }
+      ]
+    }
+  ]
+}

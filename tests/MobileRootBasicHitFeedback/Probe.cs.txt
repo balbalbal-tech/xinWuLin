@@ -1,0 +1,181 @@
+using Jianxia2.Shared;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.SkillVisual.Tumo;
+using Jianxia2.Client.World;
+
+Probe.Run(args[0], args[1] == "gap");
+internal static class Probe
+{
+    internal static int Checks;
+    internal static string Root = "";
+    internal static void Check(bool value, string label)
+    { if (!value) throw new InvalidDataException(label); Checks++; Console.WriteLine("PASS " + label); }
+    internal static MobileBladeActionDefinition Definition(int source) => new()
+    {
+        DefinitionId = source switch { 1 => MobileBladeBasicAttackContract.DefinitionId, 2 => MobileBladeGloveBasicAttackContract.DefinitionId, 3 => MobileBladeBladeBasicAttackContract.DefinitionId, _ => MobileBladeStaffBasicAttackContract.DefinitionId },
+        SourceSkillId = source, DisplaySkillId = source is 1 or 2 ? 11001 : source == 3 ? 11017 : 11277,
+        Level = 1, ConfigurationDigest = new string('a', 64), ChantMilliseconds = 0,
+        ChannelMilliseconds = source is 1 or 2 ? 667u : 500u,
+        CastMilliseconds = source is 1 or 2 ? 400u : source == 3 ? 500u : 433u,
+        NormalStopMilliseconds = source is 1 or 2 ? 1067 : 1000,
+        Requirement = source switch { 1 => MobileBladeBasicAttackContract.Requirement, 2 => MobileBladeGloveBasicAttackContract.Requirement, 3 => MobileBladeBladeBasicAttackContract.Requirement, _ => MobileBladeStaffBasicAttackContract.Requirement },
+        Cooldown = source switch { 1 => MobileBladeBasicAttackContract.Cooldown, 2 => MobileBladeGloveBasicAttackContract.Cooldown, 3 => MobileBladeBladeBasicAttackContract.Cooldown, _ => MobileBladeStaffBasicAttackContract.Cooldown }
+    };
+    internal static void Run(string root, bool gap)
+    {
+        Root = root;
+        foreach (int source in new[] { 1, 2, 3, 6 })
+        {
+            var d = Definition(source);
+            Check(MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d) && MobileBladeRootCombatContract.MatchesImpactOrdinal(d, 1) && !MobileBladeRootCombatContract.MatchesImpactOrdinal(d, 2), $"GS{source}_real_definition_one_actual176");
+            var h = new AdventureView(d);
+            h.Send();
+            bool routed = !gap || source == 3;
+            Check(h.Visual.Routed == (routed ? 1 : 0) && h.Visual.DamageSoundCount == (routed ? 1 : 0), $"GS{source}_{(gap ? "baseline" : "fixed")}_outer_to_existing_sound_route");
+            Check(h.Numbers == 1 && h.Actor.Hurts == 1, $"GS{source}_independent_numbers_and_living_hurt_preserved");
+            Check(h.Visual.BladeImpacts == (source == 3 ? 1 : 0), $"GS{source}_only11017_retains_original_blade_hit");
+            if (routed)
+            {
+                Check(h.Visual.SoundPaths.Single() == "SkillVisual/SourceSingle/Source/yjpfqB.ogg", $"GS{source}_exact_existing_ogg_path");
+                h.Send(); Check(h.Visual.DamageSoundCount == 1, $"GS{source}_same_receipt_cannot_replay_sound");
+                h.Receipt = h.Receipt with { Sequence = 5 }; h.Send();
+                Check(h.Visual.DamageSoundCount == 1, $"GS{source}_new_sequence_same_ordinal_cannot_replay_sound");
+            }
+            foreach (int result in new[] { 1, 2 })
+            {
+                var zero = new AdventureView(d); zero.Receipt = zero.Receipt with { AttackResult = result, Damage = 0 }; zero.Send();
+                Check(zero.Visual.DamageSoundCount == 0 && zero.Visual.BladeImpacts == 0 && zero.Numbers == 1 && zero.Actor.Hurts == 0, $"GS{source}_result{result}_zero_no_sound_or_impact");
+                zero.Receipt = zero.Receipt with { Sequence = 5, AttackResult = 2, Damage = 9 }; zero.Send();
+                Check(zero.Visual.DamageSoundCount == 0, $"GS{source}_zero_consumes_exact_ordinal");
+            }
+            var lethal = new AdventureView(d); lethal.Actor.Dead = true; lethal.Receipt.Target.State.Body.Unit.IsDead = true; lethal.Receipt = lethal.Receipt with { FinalHp = 0 }; lethal.Send();
+            Check(lethal.Visual.DamageSoundCount == (routed ? 1 : 0) && lethal.Actor.Hurts == 0 && lethal.Actor.Dead, $"GS{source}_current_corpse_sound_does_not_revive_or_hurt");
+            var retired = new AdventureView(d); retired.Send(); retired.Adapter.Actor = new();
+            Check(retired.Visual.CurrentTarget == false, $"GS{source}_closure_rejects_replacement_actor");
+            foreach (string guard in new[] { "scope", "epoch", "binding", "network", "actor", "missing-held", "missing-visual", "queued-visual" })
+            {
+                var bad = new AdventureView(d); bad.Invalidate(guard); bad.Send();
+                Check(bad.Visual.DamageSoundCount == 0, $"GS{source}_outer_{guard}_blocks_sound");
+            }
+            var direct = new AdventureView(d);
+            Check(!direct.Visual.ObserveConfirmedDamage(1, direct.Identity with { TargetCreation = new object() }, 4, 2, 9, direct.Actor, () => true), $"GS{source}_inner_wrong_creation_rejected");
+            Check(!direct.Visual.ObserveConfirmedDamage(2, direct.Identity, 4, 2, 9, direct.Actor, () => true), $"GS{source}_inner_wrong_owner_rejected");
+            Check(!direct.Visual.ObserveConfirmedDamage(1, direct.Identity, 4, 2, 9, direct.Actor, () => false), $"GS{source}_inner_stale_target_rejected");
+            Check(!direct.Visual.ObserveConfirmedDamage(1, direct.Identity, 1, 2, 9, direct.Actor, () => true), $"GS{source}_inner_not_after193_rejected");
+            Check(direct.Visual.ObserveConfirmedDamage(1, direct.Identity, 2, 2, 9, direct.Actor, () => true), $"GS{source}_existing_inner_sound_accepts_actual176_after193_before195");
+        }
+        string presentation = File.ReadAllText(Path.Combine(root, "client/SkillVisual/Tumo/TumoDemoReceiptPresentation.cs"));
+        Check(presentation.Contains("action == TumoDemoVisualAction.Chant && MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition)) _castReceipt = receipt"), "production193_sets_ordinary_early176_receipt_boundary");
+        Check(presentation.Contains("if (attackResult != 2 || damage == 0) return false;"), "production_miss_zero_gate_precedes_sound");
+        Check(presentation.Contains("if(definition.DisplaySkillId is 11001 or 11017 or 11277 or 11075 or 11046)ClearDamageSound();"), "matching_cancel_keeps_existing_basic_sound_cleanup");
+        Check(presentation.Contains("!Valid(_damageTarget) || !current()"), "production_process_retires_stale_target_tail");
+        Console.WriteLine($"FINALPASS {Checks} focused production route/inner/sequence checks; explicit engine/network doubles; no live host or audible playback claim; mode={(gap ? "baseline-gap" : "fixed")}");
+    }
+}
+namespace Godot
+{
+    public class GodotObject { public static bool IsInstanceValid(Node? n) => n is not null && n.Alive; }
+    public class Node : GodotObject
+    {
+        public bool Alive = true, Queued, Inside = true;
+        public event Action? TreeExiting;
+        public Node? Parent;
+        public bool IsQueuedForDeletion() => Queued;
+        public bool IsInsideTree() => Inside;
+        public Node? GetParent() => Parent;
+        public void AddChild(Node n) => n.Parent = this;
+        public void RemoveChild(Node n) => n.Parent = null;
+        public void QueueFree() { Queued = true; TreeExiting?.Invoke(); }
+    }
+    public sealed class AudioStreamPlayer : Node { public void Stop() { } }
+    public static class GD { public static void PushWarning(string message) => Console.WriteLine("WARNING " + message); }
+}
+namespace Jianxia2.Client.World
+{
+    internal sealed class ActorView : Godot.Node
+    {
+        public bool Dead, NativePresentation = true;
+        public string ModelPath = MobileBootstrapAssets.CombatHumanoidModel;
+        public int Hurts;
+        public int TrainingClipTrackCount(string name) => name == "hurt" ? 1 : 0;
+        public void ReplayMobileBladeRootHurt() => Hurts++;
+    }
+    internal static class MobileBootstrapAssets { public const string CombatHumanoidModel = "original-target"; }
+    internal sealed class Target { public Snapshot State = new(); public Snapshot Snapshot() => State; }
+    internal sealed class Snapshot { public Body Body = new(); }
+    internal sealed class Body { public Unit Unit = new(); }
+    internal sealed class Unit { public bool IsDead; }
+}
+namespace Jianxia2.Client.Networking.MobileBootstrap
+{
+    internal sealed record MobileTumoDemoEvent(long Sequence, MobileBladeActionDefinition Definition, Target Target, object TargetCreation, object CasterCreation)
+    { public long ScopeEpoch = 1; public uint SkillId => (uint)Definition.DisplaySkillId; public uint CastSerial = 1; public ulong CastInstance = 10; public bool RootCombat = true; public int AttackResult { get; init; } = 2; public long Damage { get; init; } = 9; public long FinalHp { get; init; } = 10; public int ImpactOrdinal = 1; }
+    internal sealed class MobileBootstrapClient
+    { public object OrdinaryScope = new(); public bool Current = true; public bool CurrentBladeRootCombatEvent(MobileTumoDemoEvent receipt) => Current; }
+    internal sealed class MobileBootstrapViewBinding { public long ScopeEpoch = 1; }
+}
+namespace Jianxia2.Client.SkillVisual
+{
+    internal sealed class MobileCombatNumbers : Godot.Node
+    { public int Count; public void Observe(int a, MobileBootstrapClient b, MobileBootstrapViewBinding c, long d, ActorView e, int f, long g, Func<bool> current) { if(current()) Count++; } }
+    internal sealed class OriginalParticleDiagnosticOnce { public static OriginalParticleDiagnosticOnce Process = new(); public void TryReport(int skill, Action<string> report) { } }
+}
+namespace Jianxia2.Client.Business
+{
+    internal sealed class Adapter { public object Scope = null!; public ActorView? Actor; public ActorView? CurrentCombatActor(Target target, object creation) => Actor; }
+    internal partial class AdventureView
+    {
+        private Godot.Node? _held = new(); private TumoDemoReceiptPresentation? _tumoVisual; private long _tumoVisualRoot = 1;
+        private Adapter? ordinaryObjects; public bool BindingCurrent = true;
+        public MobileBootstrapClient Owner = new(); public MobileBootstrapViewBinding Binding = new();
+        public MobileTumoDemoEvent Receipt; public ActorView Actor = new(); public Adapter Adapter; public TumoDemoVisualIdentity Identity; public TumoDemoReceiptPresentation Visual;
+        public int Numbers => _bladeRootNumbers?.Count ?? 0;
+        private bool MobileCurrent(MobileBootstrapViewBinding binding) => BindingCurrent;
+        public AdventureView(MobileBladeActionDefinition definition)
+        {
+            Receipt = new(4, definition, new(), new(), new());
+            Adapter = new() { Scope = Owner.OrdinaryScope, Actor = Actor }; ordinaryObjects = Adapter;
+            Identity = new(Owner.OrdinaryScope, Receipt.CasterCreation, Receipt.TargetCreation, 1, 10, definition, true);
+            Visual = new(); Visual.Bind(Identity); _tumoVisual = Visual;
+        }
+        public void Send() => ObserveMobileBladeRootHurt(Owner, Binding, Receipt);
+        public void Invalidate(string guard)
+        {
+            switch(guard)
+            { case "scope": Adapter.Scope = new(); break; case "epoch": Binding.ScopeEpoch = 2; break; case "binding": BindingCurrent = false; break; case "network": Owner.Current = false; break; case "actor": Adapter.Actor = null; break; case "missing-held": _held = null; break; case "missing-visual": _tumoVisual = null; break; case "queued-visual": Visual.Queued = true; break; }
+        }
+    }
+}
+namespace Jianxia2.Client.SkillVisual.Tumo
+{
+    using Godot;
+    internal sealed class TumoDemoReceiptPresentation : Node
+    {
+        private readonly TumoDemoReceiptSequence _sequence = new(); private bool CurrentCaster { get { Routed++; return true; } }
+        private TumoDemoVisualIdentity? _damageIdentity; private long _damageOwner, _castReceipt, _lastDamageReceipt; private int _damageOrdinal;
+        private readonly List<AudioStreamPlayer> _damageSounds = new(), _sounds = new();
+        private ActorView? _damageTarget; private Func<bool>? _damageTargetCurrent; private Action? _damageTargetExit;
+        internal int DamageSoundCount { get; private set; }
+        internal int Routed, BladeImpacts; internal List<string> SoundPaths = new(); internal bool CurrentTarget => _damageTargetCurrent?.Invoke() ?? false;
+        private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) && !n.IsQueuedForDeletion() && n.IsInsideTree();
+        internal void Bind(TumoDemoVisualIdentity identity)
+        { Probe.Check(_sequence.BindAccepted188(1, identity), "sequence_accepts_exact_root"); Probe.Check(_sequence.Observe(1, identity, 1, 193, identity.Definition!.DisplaySkillId, 1) == TumoDemoVisualAction.Chant, "sequence_accepts193_without195"); _damageIdentity = identity; _damageOwner = 1; _castReceipt = 1; }
+        // The production method below is copied verbatim at test time, except no
+        // in-method test counters are injected. Routed counts come from the exact
+        // existing method's CurrentCaster property read in this explicit double.
+        /* CONFIRMED_DAMAGE */
+        /* CLEAR_DAMAGE */
+        private bool PlayBladeBasicImpact(long owner, ActorView target, Func<bool> current) { BladeImpacts++; return true; }
+        private void BindWeituoTarget(long owner, ActorView target, Func<bool> current) { }
+        private bool PlayLuohanImpact(long a,long b,ActorView c,Func<bool> d) => false;
+        private bool PlayJiayeImpact(long a,long b,ActorView c,Func<bool> d) => false;
+        private bool PlayWeituoImpact(long a,ActorView c,Func<bool> d) => false;
+        private bool PlayWenshuImpact(long a,ActorView c,Func<bool> d) => false;
+        private AudioStreamPlayer PlaySound(string path)
+        { byte[] bytes = File.ReadAllBytes(Path.Combine(Probe.Root, "client", path)); if (!bytes.AsSpan(0,4).SequenceEqual("OggS"u8)) throw new InvalidDataException("ogg"); SoundPaths.Add(path); var p = new AudioStreamPlayer(); _sounds.Add(p); return p; }
+    }
+    internal static class UnarmedSourceData { internal const string HurtSoundPath = "SkillVisual/SourceSingle/Source/yjpfqB.ogg"; }
+    internal static class DamoPresentationProfile { internal const string DamageSoundPath = "unused"; }
+    internal static class WuchangPresentationProfile { internal const string DamageSoundPath = "unused"; }
+}

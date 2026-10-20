@@ -11,6 +11,8 @@ using Jianxia2.Client.SkillVisual.Daxumi;
 using Jianxia2.Client.SkillVisual.Unarmed;
 using Jianxia2.Client.SkillVisual.BladeBasic;
 using Jianxia2.Client.SkillVisual.StaffBasic;
+using Jianxia2.Client.SkillVisual.Wuying;
+using Jianxia2.Client.SkillVisual.Indra;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
@@ -60,7 +62,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!Valid(this) || !Valid(caster) || caster.Dead || caster.ModelPath != ZhanmoSourceData.MaleModelPath ||
             !_sequence.BindAccepted188(owner, identity)) return false;
-        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts(); }
+        if (_caster is not null && !ReferenceEquals(_caster, caster)) { ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts(); ClearDamoGo(); }
         ClearDamageSound();
         _damageIdentity = identity; _damageOwner = owner; _castReceipt = 0; _lastDamageReceipt = 0; _damageOrdinal = 0;
         UnbindCaster(); StopAnimation();
@@ -69,7 +71,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         Diagnostic = diagnostic; return true;
     }
     internal bool Observe(long owner, TumoDemoVisualIdentity current, long receipt, ushort opcode,
-        int animationTime = 0, bool isCanceled = false)
+        int animationTime = 0, bool isCanceled = false, Jianxia2.MobileWorldProtocol.Vector3f? targetPosition = null)
     {
         if (!CurrentCaster) { Clear(); return false; }
         if (current.Definition is not { } definition) return false;
@@ -101,6 +103,7 @@ internal partial class TumoDemoReceiptPresentation : Node
                     {
                         source = definition.DisplaySkillId switch
                         { 11001 => ZhanmoSourceData.FromUnarmed(UnarmedSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"), UnarmedSourceData.Root + "unarmed-m1.json", default, 1_500_000))),
+                            11076 => WuyingPresentationProfile.Load(), 11058 => IndraPresentationProfile.Load(),
                             11017 => BladeBasicPresentationProfile.Load(), 11277 => StaffBasicPresentationProfile.Load(),
                             1038 => TumoPresentationProfile.Load(), 11027 => WubuPresentationProfile.Load(), 11036 => ZhanmoSourceData.Load(1011),
                             11037 => RanmuPresentationProfile.Load(), 11040 => FengmoPresentationProfile.Load(), 11041 => WuchangPresentationProfile.Load(), 11038 => DamoPresentationProfile.Load(), 11075 => DaxumiPresentationProfile.Load(),
@@ -121,15 +124,17 @@ internal partial class TumoDemoReceiptPresentation : Node
                     // Ranmu has an empty original Channel sound. Its missile-only rmdf is not this receipt.
                     if (definition.DisplaySkillId is not (11037 or 11069 or 11070 or 11072 or 11073 or 11046 or 11277))
                     {
-                        PlaySound(definition.DisplaySkillId == 11001 ? UnarmedSourceData.ChannelSoundPath : definition.DisplaySkillId == 11017 ? BladeBasicPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11075 ? "assets/audio/dxmzA.ogg" : definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
+                        PlaySound(definition.DisplaySkillId == 11076 ? WuyingPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11058 ? IndraPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11001 ? UnarmedSourceData.ChannelSoundPath : definition.DisplaySkillId == 11017 ? BladeBasicPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11075 ? "assets/audio/dxmzA.ogg" : definition.DisplaySkillId == 11038 ? DamoPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11041 ? WuchangPresentationProfile.ChannelSoundPath : definition.DisplaySkillId == 11040 ? OriginalFengmoSoundPath : OriginalSoundPath);
                         ChannelSoundCount++;
                     }
                     break;
                 case TumoDemoVisualAction.CastWithoutReplay:
                     _castReceipt = receipt;
-                    break; // Original animIdGo is empty. No local CastPoint, unverified Go address, or legacy hit is invoked.
+                    if (definition.DisplaySkillId == 11038) StartDamoGo(owner, targetPosition);
+                    if (definition.DisplaySkillId == 11076) ReportWuyingGoGap();
+                    break; // Original animIdGo is empty. No animation replay, local CastPoint, unverified Go address or legacy hit.
                 case TumoDemoVisualAction.Stop:
-                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); CancelBladeBasicImpact(owner); if(definition.DisplaySkillId is 11001 or 11017 or 11277 or 11075 or 11046)ClearDamageSound();} break; // Normal Hero197 preserves confirmed Hit/audio tails; matching cancellation revokes its owned tail.
+                    StopAnimation(); if(isCanceled){CancelWeituoCast(owner); CancelWenshuCast(owner); CancelBladeBasicImpact(owner); CancelDamoGo(owner); if(definition.DisplaySkillId is 11001 or 11017 or 11277 or 11075 or 11046 or 11076 or 11058)ClearDamageSound();} break; // Normal Hero197 preserves confirmed Hit/audio tails; matching cancellation revokes its owned tail.
             }
             Diagnostic = "receipt_" + opcode + "_" + action;
         }
@@ -149,7 +154,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     {
         if (!CurrentCaster || !_sequence.Active || _castReceipt == 0 || receipt <= _castReceipt || receipt <= _lastDamageReceipt ||
             owner != _damageOwner || _damageIdentity is not { RootCombat: true } held || current is null || !current.RootCombat ||
-            held.Definition?.DisplaySkillId is not (11001 or 11017 or 11277 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) || !Equals(held.Definition, current.Definition) ||
+            held.Definition?.DisplaySkillId is not (11001 or 11017 or 11277 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046 or 11076 or 11058) || !Equals(held.Definition, current.Definition) ||
             impactOrdinal != _damageOrdinal + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(held.Definition, impactOrdinal) ||
             !ReferenceEquals(held.Scope, current.Scope) || !ReferenceEquals(held.CasterCreation, current.CasterCreation) ||
             !ReferenceEquals(held.TargetCreation, current.TargetCreation) || held.Serial != current.Serial || held.Instance != current.Instance ||
@@ -178,7 +183,7 @@ internal partial class TumoDemoReceiptPresentation : Node
             // Original HealthComponent invokes the damage sound for each nonzero176.
             // Keep the at-most-two confirmed tails; a second impact does not cut the first.
             if (held.Definition!.DisplaySkillId == 11046) OriginalParticleDiagnosticOnce.Process.TryReport(11046, message => GD.PushWarning(message));
-            _damageSounds.Add(PlaySound(held.Definition!.DisplaySkillId is 11001 or 11017 or 11277 ? UnarmedSourceData.HurtSoundPath : held.Definition!.DisplaySkillId == 11046 ? "SkillVisual/Fuhu/Source/bwqC.ogg" : held.Definition!.DisplaySkillId == 11075 ? "assets/audio/lhq.ogg" : held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath)); DamageSoundCount++;
+            _damageSounds.Add(PlaySound(held.Definition!.DisplaySkillId == 11076 ? WuyingPresentationProfile.DamageSoundPath : held.Definition!.DisplaySkillId == 11058 ? IndraPresentationProfile.DamageSoundPath : held.Definition!.DisplaySkillId is 11001 or 11017 or 11277 ? UnarmedSourceData.HurtSoundPath : held.Definition!.DisplaySkillId == 11046 ? "SkillVisual/Fuhu/Source/bwqC.ogg" : held.Definition!.DisplaySkillId == 11075 ? "assets/audio/lhq.ogg" : held.Definition!.DisplaySkillId == 11038 ? DamoPresentationProfile.DamageSoundPath : WuchangPresentationProfile.DamageSoundPath)); DamageSoundCount++;
             return true;
         }
         catch (Exception error)
@@ -205,7 +210,7 @@ internal partial class TumoDemoReceiptPresentation : Node
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }
         if (!double.IsFinite(delta) || delta < 0 || delta > 60) return;
-        AdvanceLuohan(delta); AdvanceJiaye(delta); AdvanceWeituo(delta); AdvanceWenshu(delta); AdvanceFuhu(delta); AdvanceBladeBasicImpacts(delta);
+        AdvanceLuohan(delta); AdvanceJiaye(delta); AdvanceWeituo(delta); AdvanceWenshu(delta); AdvanceFuhu(delta); AdvanceBladeBasicImpacts(delta); AdvanceDamoGo(delta);
         if (_animation is { Finished: false } sampler)
         {
             if (!Valid(sampler) || !_caster!.OwnsZhanmoAnimation(sampler, _lease)) { StopAnimation(); return; }
@@ -277,7 +282,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     private void Clear()
     {
         _sequence.Retire(_sequence.Owner); _damageIdentity = null; _castReceipt = 0;
-        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts();
+        ClearDamageSound(); UnbindCaster(); StopAnimation(); ClearSounds(); ClearLuohan(); ClearJiaye(); ClearWeituo(); ClearWenshu(); ClearBladeBasicImpacts(); ClearDamoGo();
         _caster = null; _casterParent = null;
     }
     public override void _ExitTree() => Clear();

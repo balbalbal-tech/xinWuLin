@@ -52,7 +52,8 @@ internal static class BladeRootEnduranceDefinitions
     // Exact catalog17 records remain for named legacy-save recognition.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog17All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
     internal static readonly MobileBladeActionDefinition Fuhu=BladeRootCombatDefinitions.WithCooldown(BladeRootCombatDefinitions.WithDachengPassive(Create(BladeRootCombatDefinitions.CreateFuhu())));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog18All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>Create(MobilePlayerRootExtensionContract.Definition(s)))).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)

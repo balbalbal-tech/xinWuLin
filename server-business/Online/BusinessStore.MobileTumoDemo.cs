@@ -66,6 +66,8 @@ internal sealed record StoredMobileTumoCast
 }
 internal sealed record StoredMobileTumoCasts
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionPolicyId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerSkillExtensionSha256{get;init;}
     [JsonRequired] public int Version{get;init;}=2;
     [JsonRequired] public uint Character{get;init;}
     [JsonRequired] public int Generation{get;init;}
@@ -215,6 +217,7 @@ internal static class MobileTumoDemoPolicy
             string gasPolicy=MobileLuohanRootContract.GasPolicyId;int supplyIndex=0;
             if(rootWorld){_=Gas(s,id);MobileBladeGasSupplyStorePolicy.ValidateShape(c,id,p.CharacterGeneration);}
             else if(c.Gas is not null||c.GasRevision is not null||c.GasPolicyId is not null||c.GasSupplies is not null)throw new InvalidDataException("blade_demo_forbids_gas");
+            MobilePlayerRootExtensionPolicy.Validate(c);
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
@@ -237,9 +240,9 @@ internal static class MobileTumoDemoPolicy
                 }
                 else if(v.Requirement is not null||v.GasBefore is not null||v.GasAfter is not null||v.GasCost is not null||v.MagicAttack is not null||v.OrdinaryAttack is not null||v.OrdinaryMissile is not null)
                     throw new InvalidDataException("blade_demo_forbids_luohan_fields");
-                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
+                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42 or 46 or 51)
                 {
-                    if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(s,id,v.MagicAttack);
+                    if(definition.SourceSkillId is 46 or 51)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(s,id,v.MagicAttack);
                     else LuohanRootCombatArithmetic.ValidateSnapshot(s,id,v.MagicAttack);
                     if(v.PhysicalAttack is not null||v.MagicAttack!.WeaponGuid!=v.WeaponGuid||v.MagicAttack.WeaponSerial!=v.WeaponSerial)
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
@@ -369,12 +372,12 @@ internal static class MobileTumoDemoPolicy
             definition.SourceSkillId==2?OrdinaryGloveRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
-        var magic=definition.SourceSkillId==46?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41?LuohanRootCombatArithmetic.Capture(next,id):null;
+        var magic=definition.SourceSkillId is 46 or 51?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42?LuohanRootCombatArithmetic.Capture(next,id):null;
         var value=new StoredMobileTumoCast{OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=emptyOrdinary?0:weapon.WireGuid,WeaponSerial=emptyOrdinary?0:weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
-        next.MobileTumoCasts[id]=casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]};
+        next.MobileTumoCasts[id]=MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition);
         next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;

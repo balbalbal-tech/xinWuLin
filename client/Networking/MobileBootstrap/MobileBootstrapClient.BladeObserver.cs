@@ -9,7 +9,11 @@ public sealed record MobileBladeObserverEvent(long Sequence, MobileTumoDemoEvent
     MobileBladeObserverStart Start, New_OrdinaryObject Caster, object CasterCreation, object CasterDeath, int CasterRefresh,
     New_OrdinaryObject Target, object TargetCreation, int TargetRefresh, object ObserverHero,
     Vector3f Position, Vector3f Direction, uint AnimationTime = 0, bool IsCanceled = false,
-    int AttackResult = 0, long Damage = 0, long FinalHp = 0, int ImpactOrdinal = 0);
+    int AttackResult = 0, long Damage = 0, long FinalHp = 0, int ImpactOrdinal = 0)
+{
+    // Present only when copied from a validated actual stage/stop, not the seed.
+    public Vector3f? TargetPosition { get; init; }
+}
 
 public sealed partial class MobileBootstrapClient
 {
@@ -133,7 +137,7 @@ public sealed partial class MobileBootstrapClient
                 stop.InterruptBy is < 0 or > 5 || !ObserverPose(stop.Position, stop.Direction, stop.TargetPosition) || root.Stage < 1 ||
                 root.Witness is not null || !stop.IsCanceled && (root.Stage != 3 || !TumoImpactPlanComplete(start.Definition!, root.Consumed, root.FirstImpactLethalSkip))) throw new InvalidDataException("blade_observer_stop_order");
             RemotePlayerScope!.Registry.ApplyRemoteSpellStagePose(root.Seed.Caster, root.Seed.CasterCreation, stop.Position, stop.Direction);
-            AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Stop, Position = stop.Position, Direction = stop.Direction, IsCanceled = stop.IsCanceled });
+            AddBladeObserverEvent(root.Seed with { Kind = MobileTumoDemoEventKind.Stop, Position = stop.Position, Direction = stop.Direction, TargetPosition = stop.TargetPosition, IsCanceled = stop.IsCanceled });
             _bladeObserverRoot = null; return true;
         }
         var stage = MobileWorldCodec.DecodeSpellStage(packet);
@@ -145,7 +149,7 @@ public sealed partial class MobileBootstrapClient
         root.Stage++;
         RemotePlayerScope!.Registry.ApplyRemoteSpellStagePose(root.Seed.Caster, root.Seed.CasterCreation, stage.Position, stage.Direction);
         AddBladeObserverEvent(root.Seed with { Kind = packet.Opcode switch { 193 => MobileTumoDemoEventKind.Chant, 194 => MobileTumoDemoEventKind.Channel, _ => MobileTumoDemoEventKind.Cast },
-            Position = stage.Position, Direction = stage.Direction, AnimationTime = duration });
+            Position = stage.Position, Direction = stage.Direction, TargetPosition = stage.TargetPosition, AnimationTime = duration });
         return true;
     }
     private static bool ObserverPose(Vector3f position, Vector3f direction, Vector3f target) =>

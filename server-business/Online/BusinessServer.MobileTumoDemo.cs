@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
     }
     private string TumoStatus(Peer peer,MobileSelection scope,MobileTumoWeaponState weapon,MobileOrdinaryMapEntry? target,long now)
     {
-        if(RootMedicinePending(peer))return "busy";
+        if(RootMedicinePending(peer)||MobileSelfSupportBusy(peer))return "busy";
         if(!AllBusinessSaved)return "save_pending";
         if(!scope.SpeedReady)return "loading";
         if(_store.State.MobileTumoCasts![scope.Character] is{} ledger&&(ledger.Casts.Count>=MobileTumoDemoPolicy.MaximumCasts||ledger.Casts.LastOrDefault() is{Status:"pending"}))return "busy";
@@ -129,6 +129,7 @@ public sealed partial class BusinessServer
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
             DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),Gas=MobileTumoDemoPolicy.Gas(_store.State,id),
             GasSupplyPolicy=MobileBladeRootCombatEnabled?MobileBladeGasSupplyContract.Policy:null,
+            SelfSupport=MobileSelfSupportView(peer,now),
             BasicAttack=peer.BladeRootBasicAttackAccepted?new(MobileBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.For(_store.State),RootBasicEmpty(scope),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.For(_store.State))):null,
             BladeBasicAttack=peer.BladeRootBladeBasicAttackAccepted?new(MobileBladeBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.ForBlade(_store.State),OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,id),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.ForBlade(_store.State))):null,
             GloveBasicAttack=peer.BladeRootGloveBasicAttackAccepted?new(MobileBladeGloveBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.ForGlove(_store.State),OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.ForGlove(_store.State))):null,
@@ -170,6 +171,7 @@ public sealed partial class BusinessServer
         MobileSpellCastRequest? request=null;var requestedScope=peer.MobileWorld;long requestedEpoch=peer.WholeSelectionEpoch;bool committed=false;
         try
         {
+            if(TryHandleMobilePlayerSelfSupport(peer,packet))return true;
             request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
             if(!TumoOwner(peer,out var scope,true))throw new InvalidOperationException("mobile_tumo_owner_unavailable");
             var session=TumoSessionFor(peer);var id=scope.Character;
@@ -181,6 +183,7 @@ public sealed partial class BusinessServer
                 if(prior.RequestHash!=requestHash)throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");
                 PublishMobileTumoState(peer);return true; // Never replay a committed stage or charge.
             }
+            if(MobileSelfSupportBusy(peer))throw new InvalidOperationException("support_busy");
             if(RootMedicinePending(peer))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);
             var definition=peer.BladeRootStaffBasicAttackAccepted&&request.SpellId==11277?OrdinaryRootDefinitions.ForStaff(_store.State):peer.BladeRootBladeBasicAttackAccepted&&request.SpellId==11017?OrdinaryRootDefinitions.ForBlade(_store.State):peer.BladeRootGloveBasicAttackAccepted&&request.SpellId==11001&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id)?OrdinaryRootDefinitions.ForGlove(_store.State):peer.BladeRootBasicAttackAccepted&&request.SpellId==11001?OrdinaryRootDefinitions.For(_store.State):MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.Find(request.SpellId):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId):BladeActionDefinitions.Find(request.SpellId);
             if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!TumoTargetAllowed(request.Target.Uid)||MobileBladeRootEnduranceEnabled&&request.Target.Uid!=28732&&!peer.BladeRootEnduranceCampAccepted)
@@ -214,10 +217,12 @@ public sealed partial class BusinessServer
             // uses the same whole-commit and exact live metric compare, without
             // inventing a zero-mana lease or charging either MP/AP.
             bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
-                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073)||(definition.SourceSkillId==41&&definition.DisplaySkillId==11075))&&
+                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073)||(definition.SourceSkillId==41&&definition.DisplaySkillId==11075)||(definition.SourceSkillId==42&&definition.DisplaySkillId==11076))&&
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic?null:definition switch
             {
+                {SourceSkillId:51,DisplaySkillId:11058,Level:1,ManaCost:65} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareIndraMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 // Existing core MP8 capability is exact GS46, not an arbitrary debit.
                 {SourceSkillId:46,DisplaySkillId:11046,Level:1,ManaCost:8} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareMetricMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
@@ -302,10 +307,11 @@ public sealed partial class BusinessServer
     private void MarkMobileTumoMovement(Peer peer)
     {if(peer.TumoDemoAccepted&&_mobileTumoSessions.TryGetValue(peer.Id,out var s))s.MovementSerial=checked(s.MovementSerial+1);}
     private void RetireMobileTumoDemo(Peer peer)
-    {RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
+    {RetireMobileSelfSupport(peer);RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
     private void TickMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        TickMobileSelfSupport();
         foreach(var peer in _peers.Values.ToArray())
         {
             if(!TumoOwner(peer,out var scope))continue;
@@ -383,7 +389,7 @@ public sealed partial class BusinessServer
         try
         {
             var reader=new PacketReader(packet.Payload);uint source=reader.U32(),target=reader.U32();reader.EnsureEnd();
-            if(RootMedicinePending(peer)||!TumoOwner(peer,out var scope,true)||!TumoIdle(scope)||!AllBusinessSaved||
+            if(MobileSelfSupportBusy(peer)||RootMedicinePending(peer)||!TumoOwner(peer,out var scope,true)||!TumoIdle(scope)||!AllBusinessSaved||
                 _store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is{Status:"pending"})
                 throw new InvalidOperationException("mobile_tumo_equipment_busy");
             var lease=scope.PlayerConnection;var runtime=scope.Runtime;bool equip=packet.Opcode==98;

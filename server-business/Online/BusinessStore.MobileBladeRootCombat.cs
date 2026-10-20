@@ -157,10 +157,10 @@ internal static class MobileBladeRootCombatPolicy
         string.Join("|",BladeRootEnduranceDefinitions.Catalog17All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string Hash=AdventureInitialPolicy.Digest(LegacyCatalog17Hash+
         "|catalog18|cast-owner-v48|Fuhu46-primary-X70Z90-Type1-real-staff-MP8|"+MobileFuhuRootContract.CanonicalRules+"|"+
-        FuhuRootCombatArithmetic.CanonicalRules+"|"+MobileFuhuWeaponCatalog.Policy+"|"+string.Join("|",BladeRootCombatDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        FuhuRootCombatArithmetic.CanonicalRules+"|"+MobileFuhuWeaponCatalog.Policy+"|"+string.Join("|",BladeRootCombatDefinitions.Catalog18All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static readonly string FieldHash=AdventureInitialPolicy.Digest(LegacyCatalog17FieldHash+"|catalog18|cast-owner-v49|"+Hash);
     internal static readonly string EnduranceHash=AdventureInitialPolicy.Digest(LegacyCatalog17EnduranceHash+"|catalog18|cast-owner-v50|"+Hash+"|"+
-        string.Join("|",BladeRootEnduranceDefinitions.All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
+        string.Join("|",BladeRootEnduranceDefinitions.Catalog18All.Select(d=>d.DefinitionId+":"+d.ConfigurationDigest)));
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
         marker.Version==4&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyFieldHash||
@@ -356,9 +356,9 @@ internal static class MobileBladeRootCombatPolicy
                 MobileDachengPassivePolicy.ValidateAccepted(state,id,cast.DachengPassive);
                 var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
                 uint targetUid=TargetUidFor(state,cast);var health=TargetHealthFor(state,cast);
-                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
+                if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42 or 46 or 51)
                 {
-                    if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
+                    if(definition.SourceSkillId is 46 or 51)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
                     else LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
                     if(cast.PhysicalAttack is not null||cast.MagicAttack!.WeaponGuid!=cast.WeaponGuid||cast.MagicAttack.WeaponSerial!=cast.WeaponSerial)
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
@@ -511,12 +511,16 @@ internal static class MobileBladeRootCombatPolicy
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
             return ZhanmoRootCombatArithmetic.ResolveSource(plan.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
-        if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 46)
+        if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42 or 46 or 51)
         {
             if(followup||cast.PhysicalAttack is not null)throw new InvalidDataException("luohan_primary_only");
-            if(definition.SourceSkillId==46)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
+            if(definition.SourceSkillId is 46 or 51)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
             else LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
-            return definition.SourceSkillId==46?
+            return definition.SourceSkillId==42?
+                WuyingRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
+                definition.SourceSkillId==51?
+                IndraRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
+                definition.SourceSkillId==46?
                 FuhuRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
                 definition.SourceSkillId==41?
                 DaxumiRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive,cast.TargetDefense!):

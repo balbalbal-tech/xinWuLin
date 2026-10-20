@@ -77,7 +77,7 @@ internal partial class AdventureView
                 _bladeObserverVisualSeed?.Start.PublicationId != receipt.Start.PublicationId) continue;
             ushort opcode = receipt.Kind switch { MobileTumoDemoEventKind.Chant => 193, MobileTumoDemoEventKind.Channel => 194,
                 MobileTumoDemoEventKind.Cast => 195, MobileTumoDemoEventKind.Stop => 197, _ => 0 };
-            active.Observe(_bladeObserverVisualId, identity, receipt.Sequence, opcode, checked((int)receipt.AnimationTime), receipt.IsCanceled);
+            active.Observe(_bladeObserverVisualId, identity, receipt.Sequence, opcode, checked((int)receipt.AnimationTime), receipt.IsCanceled, receipt.TargetPosition);
             BladeObserverVisualDiagnostic = active.Diagnostic;
             if (receipt.Kind == MobileTumoDemoEventKind.Stop) _bladeObserverIdentity = null;
             // Normal197 retires this action; its already-confirmed Hit/audio tail

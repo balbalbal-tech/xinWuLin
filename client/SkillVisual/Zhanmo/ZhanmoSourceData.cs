@@ -7,7 +7,7 @@ namespace Jianxia2.Client.SkillVisual.Zhanmo;
 /// <summary>Exact original act_j2 body clips and skill_mj_1003 body clips; male-only skill_sl_1009/skill_sl_1005/skill_sl_1011/skill_gb_01 profiles.
 /// The shared parser/sampler never substitutes one skill or body for another. Database stage defaults are evidence,
 /// not an authority for GS damage, network arrivals, Lua overrides, or cast speed.</summary>
-public sealed class ZhanmoSourceData
+public sealed partial class ZhanmoSourceData
 {
     public const string Root = "SkillVisual/Zhanmo/Source/";
     public const string MaleClipName = "act_j2_m1", FemaleClipName = "act_j2_w1";

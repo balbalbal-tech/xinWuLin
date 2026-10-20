@@ -28,6 +28,7 @@ public partial class GameUi
     internal void ResetMobileTumoDemo()
     {
         ++_mobileTumoEpoch; _mobileTumoOwner = null; _mobileTumoView = null;
+        _mobileSelfSupport=null;_mobileSelfSupportReady=false;_mobileSelfSupportPending=false;
         CloseMobileTumoDemo(); _mobileBladeRows.Clear(); _mobileTumoSlot = null; _mobileTumoOpen = null;
         if (_mobileTumoHud is { } old && GodotObject.IsInstanceValid(old))
         { old.Visible = false; old.GetParent()?.RemoveChild(old); old.QueueFree(); }
@@ -233,6 +234,7 @@ public partial class GameUi
                 };
             }
         }
+        AddMobileSelfSupportRow(panel,template,grid,owner,epoch,rowIndex,cell);
         _mobileBladeScroll?.RefreshBounds();
     }
     private void RenderMobileTumoDemoDetails()
@@ -257,6 +259,7 @@ public partial class GameUi
         }
         RenderMobileBladeGasRefill(panel, basic, state);
         RenderMobileRootMedicineSupply();
+        RenderMobileSelfSupportDetails();
         if (_mobileRootBindingButton is { } binding && GodotObject.IsInstanceValid(binding))
         {
             binding.Text = "编辑快捷" + (_mobileRootEditingSlot + 1) + " · 按1–6或点击切换";

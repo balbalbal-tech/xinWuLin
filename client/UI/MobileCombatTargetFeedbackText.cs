@@ -18,4 +18,18 @@ internal static class MobileCombatTargetFeedbackText
         string cue = percent <= 25 ? " · 低气血" : "";
         return info.HealthText + " · " + shown + "%" + cue;
     }
+
+    internal static string Distance(MobileCombatTargetInfo info) => info.Distance switch
+    {
+        null => "", // Practice retains its existing independent presentation.
+        { HorizontalMeters: { } horizontal, HeightMeters: { } height, LocallyInRange: { } within } =>
+            "NEW技能距离 · 水平" + horizontal.ToString("0.00", CultureInfo.InvariantCulture) +
+            "米 · 高差" + height.ToString("0.00", CultureInfo.InvariantCulture) + "米\n" +
+            (within ? "本机距离检查通过，施放仍由服务器确认" : "距离未满足，请手动调整位置并停止"),
+        _ => "NEW技能距离待同步\n请停止移动并等待当前状态，不保留旧距离"
+    };
+
+    internal const string DistanceTooltip = "NEW只读技能距离提示：使用当前所选目标与本机线协议位置，数值四舍五入显示；" +
+        "是否在范围内直接采用现有未舍入距离检查，不代表武器、资源或冷却已就绪，也不是服务器施放确认。" +
+        "不用于普通攻击范围判断，不自动移动、攻击或重试。";
 }

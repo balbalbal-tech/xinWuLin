@@ -67,7 +67,8 @@ internal static class BladeRootCombatDefinitions
     // Exact catalog17 records remain for named legacy-save recognition.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog17All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi});
     internal static readonly MobileBladeActionDefinition Fuhu=WithCooldown(WithDachengPassive(CreateFuhu()));
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog18All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>MobilePlayerRootExtensionContract.Definition(s))).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
@@ -230,6 +231,7 @@ internal static class BladeRootCombatDefinitions
     }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
+        PlayerRootExtensionDefinitions.ValidateOriginalSources(resourceRoot);
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
         LuohanRootCombatArithmetic.ValidateSource();
         JiayeRootCombatArithmetic.ValidateSource();

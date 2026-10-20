@@ -125,9 +125,11 @@ Check(h.Client.BladeCooldownFor(11041).RemainingMs==7750&&!h.Client.TryCastBlade
 h.PublishState(h.StateValue with{StateSequence=h.StateValue.StateSequence+1,ServerTimeMs=16100});
 var old=await h.Cast(11036);h.Accept(old);h.CastStage(old);var one=h.Witness(old,2,180,1440,1260);
 Reject(()=>h.Publish(one with{Ordinal=2}),"mobile_tumo_demo_state_domain","old_five_cannot_gain_ordinal2");h.Publish(one);h.Hurt(one,old);h.Stop(old);h.Ready();Check(!h.Client.BladeRootEndurancePending,"old_single_plan_still_completes_after_one");
-var damo=await h.Cast(11038);h.Accept(damo);h.CastStage(damo);
+var damo=await h.Cast(11038);h.Accept(damo);var damoGoPosition=new Vector3f(3.25f,.625f,-4.5f);h.CastStage(damo,damoGoPosition);
+Check(h.Client.BladeRootEnduranceEvents[^1] is {Kind:MobileTumoDemoEventKind.Cast} damoStage && damoStage.TargetPosition==damoGoPosition && damoStage.TargetPosition!=damo.TargetPosition && damoStage.TargetPosition!=damoStage.Position,"owner195_preserves_exact_wire_target_not_request_actor_or_snapshot");
 var d1=h.Witness(damo,2,40,1440,1400);var d2=h.Witness(damo,2,40,1401,1361,2);
 h.Publish(d1);h.Hurt(d1,damo);
+Check(h.Client.BladeRootEnduranceEvents[^1].TargetPosition is null,"owner176_has_no_fabricated_target_position");
 Reject(()=>h.Stop(damo),"mobile_blade_root_stop_before_hurt","damo_still_requires_its_second_impact");
 h.Publish(d2);h.Hurt(d2,damo);h.Stop(damo);h.Ready();
 var damoHurts=h.Client.BladeRootEnduranceEvents.Where(e=>e.Kind==MobileTumoDemoEventKind.Hurt&&e.CastSerial==damo.SpellSerial).ToArray();
@@ -516,7 +518,8 @@ foreach(int completeDisplay in new[]{1038,11041,11038,11075,11046})
     completeObserver.ObserverEquip(completeWeapon);
     var completeStart=completeObserver.ObserverStart(completeSerial++,completeDisplay);completeObserver.ObserverControl(completeStart);completeObserver.ObserverStage(completeStart,193);
     Check(completeObserver.Client.BladeObserverEvents[^1].AnimationTime==completeDefinition.ChantMilliseconds,$"complete_{completeDisplay}_193_uses_actual_held_chant");
-    completeObserver.ObserverStage(completeStart,194);completeObserver.ObserverStage(completeStart,195);
+    completeObserver.ObserverStage(completeStart,194);var completeGoPosition=new Vector3f(-3.5f,.875f,6.25f);completeObserver.ObserverStage(completeStart,195,completeGoPosition);
+    Check(completeObserver.Client.BladeObserverEvents[^1] is {Kind:MobileTumoDemoEventKind.Cast} publicStage && publicStage.TargetPosition==completeGoPosition && publicStage.Position!=completeGoPosition,$"observer_{completeDisplay}_195_keeps_exact_wire_target_position");
     int completeExpected=MobileBladeRootCombatContract.ExpectedImpactCount(completeDefinition);
     var completeFirst=completeObserver.ObserverImpact(completeStart,2,15,1440,1425);
     if(completeExpected==2)
@@ -1238,9 +1241,9 @@ sealed class Harness : IAsyncDisposable
         if (p.Opcode != 187) throw new InvalidDataException("not187"); return MobileWorldCodec.DecodeSpellCastRequest(new(p.Opcode, p.Payload));
     }
     private static ulong Instance(MobileSpellCastRequest cast) => 1000UL + cast.SpellSerial;
-    public Mobile StagePacket(ushort opcode, MobileSpellCastRequest cast, uint duration) => MobileWorldCodec.EncodeSpellStage(opcode, new(Hero, default, cast.Direction, Instance(cast), checked((uint)cast.SpellId), 1, cast.Target, cast.TargetPosition, cast.SpellSerial, 0, duration, 0, 1));
+    public Mobile StagePacket(ushort opcode, MobileSpellCastRequest cast, uint duration, Vector3f? targetPosition = null) => MobileWorldCodec.EncodeSpellStage(opcode, new(Hero, default, cast.Direction, Instance(cast), checked((uint)cast.SpellId), 1, cast.Target, targetPosition ?? cast.TargetPosition, cast.SpellSerial, 0, duration, 0, 1));
     public void Accept(MobileSpellCastRequest cast) { World(MobileWorldCodec.EncodeSpellCastResponse(new(cast.SpellSerial, Instance(cast), 0))); World(StagePacket(193, cast, Definition(cast.SpellId).ChantMilliseconds)); World(StagePacket(194, cast, Definition(cast.SpellId).ChannelMilliseconds)); }
-    public void CastStage(MobileSpellCastRequest cast) => World(StagePacket(195, cast, Definition(cast.SpellId).CastMilliseconds));
+    public void CastStage(MobileSpellCastRequest cast, Vector3f? targetPosition = null) => World(StagePacket(195, cast, Definition(cast.SpellId).CastMilliseconds, targetPosition));
     public MobileBladeRootImpactWitness Witness(MobileSpellCastRequest cast, int result, long damage, long before, long after, int ordinal = 1, string? skip = null) => new() { CastSerial = cast.SpellSerial, CastInstance = Instance(cast), DefinitionId = Definition(cast.SpellId).DefinitionId, TargetUid = cast.Target.Uid, TargetCreationGeneration = _generation, Ordinal = ordinal, FollowupSkipReason = skip, AttackResult = result, Damage = damage, HpBefore = before, HpAfter = after, MaximumHp = MaximumHp, TargetHealth = Client.EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.TargetHealth : null };
     public MobileTumoDemoState PendingState(MobileBladeRootImpactWitness w, bool known = true) => _state with { StateSequence = _state.StateSequence + 1, RootImpact = w, TargetKnown = known, TargetCreationGeneration = known ? _generation : 0, PendingCastSerial = w.CastSerial, PendingCastInstance = w.CastInstance, PendingDefinitionId = w.DefinitionId, Status = "busy", Available = false };
     public void Publish(MobileBladeRootImpactWitness w, bool known = true) { var next = PendingState(w, known); State(next); _state = next; }
@@ -1302,10 +1305,10 @@ sealed class Harness : IAsyncDisposable
         Definition=Definition(display),TargetHealth=MobileBladeRootEnduranceContract.TargetHealth,MaximumHp=1440};
     public void ObserverControl(MobileBladeObserverStart start)=>Call("ReceiveBladeObserverControl",new Wire(MobileBladeObserverContract.Start,WireJson.Encode(start)));
     public void ObserverControl(MobileBladeObserverImpact impact)=>Call("ReceiveBladeObserverControl",new Wire(MobileBladeObserverContract.Impact,WireJson.Encode(impact)));
-    public void ObserverStage(MobileBladeObserverStart start,ushort opcode)
+    public void ObserverStage(MobileBladeObserverStart start,ushort opcode,Vector3f? targetPosition=null)
     {
         var definition=start.Definition!;uint duration=opcode switch{193=>definition.ChantMilliseconds,194=>definition.ChannelMilliseconds,_=>definition.CastMilliseconds};var position=Target.Snapshot().Body.Locatable.Position;
-        World(MobileWorldCodec.EncodeSpellStage(opcode,new(ObserverGuid,position,new(1,0,0),start.CastInstance,checked((uint)definition.DisplaySkillId),1,Npc,position,start.CastSerial,0,duration,0,1)));
+        World(MobileWorldCodec.EncodeSpellStage(opcode,new(ObserverGuid,position,new(1,0,0),start.CastInstance,checked((uint)definition.DisplaySkillId),1,Npc,targetPosition ?? position,start.CastSerial,0,duration,0,1)));
     }
     public MobileBladeObserverImpact ObserverImpact(MobileBladeObserverStart start,int result,long damage,long before,long after,int ordinal=1,bool fatalSkip=false)=>new(){
         PolicyId=start.PolicyId,PolicyVersion=start.PolicyVersion,PublicationId=start.PublicationId,ObserverCharacterId=start.ObserverCharacterId,

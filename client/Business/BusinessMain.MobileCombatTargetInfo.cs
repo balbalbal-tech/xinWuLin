@@ -13,8 +13,18 @@ public partial class BusinessMain
             !MobileTumoSelectionCurrent(selected))
         { _ui.ClearMobileCombatTargetInfo(); return; }
         var actual = selected.Scope.Project(selected.Entry);
+        var distance = MobileCombatTargetDistance.Unknown;
+        if (selected.Owner.RepeatedPath is { IsRetired: false } path)
+        {
+            // Use the same current predictor/snapshot pair as Networking, not
+            // an actor transform, remembered UID, or an inferred skill range.
+            var self = path.Motion.Position;
+            var target = selected.Entry.Snapshot().Body.Locatable.Position;
+            distance = MobileCombatTargetDistance.Observe(selected.Owner.BladeTargetLocallyInRange(selected.Entry),
+                self.X, self.Y, self.Z, target.X, target.Y, target.Z);
+        }
         _ui.ObserveMobileCombatTargetInfo(MobileCombatTargetInfo.Observe(true, actual.Dead,
-            actual.Name, actual.Health64, actual.MaximumHealth64));
+            actual.Name, actual.Health64, actual.MaximumHealth64, distance));
     }
 
     private void SyncMobileCombatTargetInfo(MobileCombatSelection selected)

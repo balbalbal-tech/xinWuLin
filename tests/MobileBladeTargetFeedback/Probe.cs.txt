@@ -10,7 +10,18 @@ BusinessMain.Run();
 namespace Jianxia2.Client.Business
 {
     // This owner seam represents existing negotiated eligibility, not a server.
-    sealed class Owner(New_OrdinaryRenderScope scope) { public New_OrdinaryRenderScope OrdinaryScope = scope; }
+    sealed class MotionSample { internal Vector3f Position; }
+    sealed class PathSample { internal bool IsRetired; internal MotionSample Motion = new(); }
+    sealed class Owner(New_OrdinaryRenderScope scope)
+    {
+        public New_OrdinaryRenderScope OrdinaryScope = scope;
+        public PathSample? RepeatedPath = new();
+        internal bool CanUseBladePresentation = true, TumoIdle = true;
+        private bool IsTumoTarget(New_OrdinaryObject target) => OrdinaryScope.Current(target) && !target.Snapshot().Body.Unit.IsDead;
+        /* RANGE_PREFLIGHT */
+        /* RANGE_GATE */
+        /* RANGE_GEOMETRY */
+    }
     sealed class TargetUi
     {
         internal MobileCombatTargetInfo? Info;
@@ -63,9 +74,40 @@ namespace Jianxia2.Client.Business
             var business = new BusinessMain();
             MobileTumoSelection Selection(New_OrdinaryObject entry) => new(owner, scope, entry, entry.CreationIdentity, entry.DeathIdentity);
             var first = scope.Entries.First(); var second = scope.Entries.Skip(1).First();
+            var firstPosition = first.Snapshot().Body.Locatable.Position;
+            owner.RepeatedPath!.Motion.Position = new(firstPosition.X + .5f, firstPosition.Y, firstPosition.Z);
             business._mobileTumoSelected = Selection(first);
             business.SyncMobileBladeTargetInfo();
             Check(business._ui.Info is { Hp: 1440, MaxHp: 1440 }, "menu25 selection publishes full current HP without a practice selection");
+            Check(business._ui.Info?.Distance is { HorizontalMeters: .5, HeightMeters: 0, LocallyInRange: true },
+                "new readout uses current wire-space geometry and the exact existing range preflight");
+            owner.RepeatedPath.Motion.Position = new(firstPosition.X + 2, firstPosition.Y, firstPosition.Z);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance is { HorizontalMeters: 2, HeightMeters: 0, LocallyInRange: false },
+                "walking outside the existing skill range updates without casting or changing selection");
+            owner.RepeatedPath.Motion.Position = new(firstPosition.X + 1.199f, firstPosition.Y, firstPosition.Z);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance?.LocallyInRange == true, "unrounded position just inside the current range remains inside");
+            owner.RepeatedPath.Motion.Position = new(firstPosition.X + 1.201f, firstPosition.Y, firstPosition.Z);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance?.LocallyInRange == false,
+                "rounding both sides to 1.20 for display cannot grant the outside position a cast");
+            owner.RepeatedPath.Motion.Position = new(firstPosition.X, firstPosition.Y + 1, firstPosition.Z);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance is { HorizontalMeters: 0, HeightMeters: 1, LocallyInRange: false },
+                "strict one-unit height rejection remains visible even at zero horizontal distance");
+            owner.TumoIdle = false; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance == MobileCombatTargetDistance.Unknown,
+                "movement or pending position replaces the old distance with unknown instead of retaining it");
+            owner.TumoIdle = true; owner.RepeatedPath.IsRetired = true; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance == MobileCombatTargetDistance.Unknown,
+                "retired movement predictor does not supply a distance");
+            owner.RepeatedPath = null; business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance == MobileCombatTargetDistance.Unknown,
+                "absent movement predictor does not substitute a rendered position");
+            owner.RepeatedPath = new(); owner.RepeatedPath.Motion.Position = new(firstPosition.X + .5f, firstPosition.Y, firstPosition.Z);
+            business.SyncMobileBladeTargetInfo();
+            Check(business._ui.Info?.Distance?.HorizontalMeters == .5, "fresh current predictor restores only its current distance");
             var head = new HeadProjection(scope);
             var actor = new ActorView(first.Guid.Uid);
             head.Apply(actor, scope.Project(first));
@@ -80,6 +122,11 @@ namespace Jianxia2.Client.Business
             Check(business._ui.Info!.Hp == 359, "another nearby camp target cannot overwrite selected HP");
             business._mobileTumoSelected = Selection(second); business.SyncMobileBladeTargetInfo();
             Check(business._ui.Info!.Hp == 17, "explicit target switch reads the new exact entry");
+            var secondPosition = second.Snapshot().Body.Locatable.Position;
+            double dx = owner.RepeatedPath.Motion.Position.X - secondPosition.X;
+            double dz = owner.RepeatedPath.Motion.Position.Z - secondPosition.Z;
+            Check(business._ui.Info.Distance?.HorizontalMeters == Math.Sqrt(dx * dx + dz * dz),
+                "explicit target switch replaces distance using the new exact entry");
             business._mobileTumoSelected = Selection(first);
             scope.ApplyHealth64(first.Guid, null, 0); business.SyncMobileBladeTargetInfo(); head.Apply(actor, scope.Project(first));
             Check(business._ui.Info is null && actor.OverheadHealth is { Visible: false, Processing: false },
@@ -120,6 +167,7 @@ namespace Jianxia2.Client.Business
             business.MobileBladeUiEnabled = false; business._ui.Info = MobileCombatTargetInfo.Observe(true, false, "practice", 70, 100);
             business.SyncMobileBladeTargetInfo();
             Check(business._ui.Info?.Name == "practice", "non-blade mode leaves the independent practice target consumer untouched");
+            Check(business._ui.Info?.Distance is null, "non-blade practice never inherits the blade range cue");
             business.MobileBladeUiEnabled = true; business._mobileTumoSelected = Selection(fresh);
             scope.Retire(); business.SyncMobileBladeTargetInfo();
             Check(business._ui.Info is null, "retired map scope cannot retain or project an old target");

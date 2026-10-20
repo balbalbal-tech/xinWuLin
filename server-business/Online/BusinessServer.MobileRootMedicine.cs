@@ -52,7 +52,7 @@ public sealed partial class BusinessServer
         }
         return true;
     }
-    private bool RootMedicineBusy(Peer peer,MobileSelection scope)=>RootMedicinePending(peer)||!AllBusinessSaved||!TumoIdle(scope)||
+    private bool RootMedicineBusy(Peer peer,MobileSelection scope)=>MobileSelfSupportBusy(peer)||RootMedicinePending(peer)||!AllBusinessSaved||!TumoIdle(scope)||
         TumoSessionFor(peer).Cast is not null||_store.State.MobileTumoCasts![scope.Character].Casts.LastOrDefault() is{Status:"pending"};
     private MobileSelection RequireRootMedicineOwner(Peer peer,MobileRootMedicineRequest request)
     {
@@ -73,7 +73,7 @@ public sealed partial class BusinessServer
         var actor=_store.State.Gameplay.Actors[id];var resources=scope.Registry.CaptureMetric(scope.Runtime!).Resources;
         bool granted=MobileRootMedicinePolicy.Find(_store.State,id) is not null;
         // View is deliberately side-effect-free: expiry is checked before requests.
-        bool busy=session.Permit is not null||!AllBusinessSaved||!TumoIdle(scope)||TumoSessionFor(peer).Cast is not null||
+        bool busy=MobileSelfSupportBusy(peer)||session.Permit is not null||!AllBusinessSaved||!TumoIdle(scope)||TumoSessionFor(peer).Cast is not null||
             _store.State.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"};
         return new(){RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,MapId=checked((int)scope.Map.MobileMapId),
             StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,

@@ -30,9 +30,9 @@ internal partial class AdventureView
             MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
             ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
 
-        // Original wcgfB/dmwjB or Luohan mesh/lhq is authorized by this admitted actual176.
+        // Original basic yjpfqB, wcgfB/dmwjB or Luohan mesh/lhq requires this admitted actual176.
         // Current corpses remain valid; the closure retires the sound on83/new creation.
-        if (receipt.SkillId is (11017 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
+        if (receipt.SkillId is (11001 or 11017 or 11277 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
         {
             var identity = new TumoDemoVisualIdentity(owner.OrdinaryScope!, receipt.CasterCreation, receipt.TargetCreation,
                 receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);

@@ -34,6 +34,19 @@ assert 'ProcessMobileTumoDemoTarget();\n        SyncMobileBladeTargetInfo();' in
 source = pathlib.Path(__file__).with_name('Probe.cs.txt').read_text()
 source = source.replace('/* SELECTION_GATE */', member('client/Business/BusinessMain.MobileTumoDemo.cs', 'private bool MobileTumoSelectionCurrent('))
 source = source.replace('/* HEAD_HEALTH */', member('client/Business/OrdinaryObjectActorAdapter.cs', 'private void ApplyReceivedOverheadHealth('))
+for marker, signature in [
+    ('/* RANGE_PREFLIGHT */', 'public bool? BladeTargetLocallyInRange('),
+    ('/* RANGE_GATE */', 'private static bool BladeTargetWithinLocalRange('),
+    ('/* RANGE_GEOMETRY */', 'private static bool TumoTargetWithinRange('),
+]:
+    source = source.replace(marker, member('client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs', signature))
+target_adapter = (root / 'client/Business/BusinessMain.MobileCombatTargetInfo.cs').read_text()
+assert 'selected.Owner.BladeTargetLocallyInRange(selected.Entry)' in target_adapter
+assert 'path.Motion.Position' in target_adapter and 'selected.Entry.Snapshot().Body.Locatable.Position' in target_adapter
+assert not any(operation in target_adapter for operation in ['TryCast', 'SendPacket', 'TryMove', 'GlobalPosition'])
+target_ui = (root / 'client/UI/GameUi.MobileCombatTargetInfo.cs').read_text()
+assert 'Name = "MobileCombatTargetDistance", MouseFilter = MouseFilterEnum.Ignore' in target_ui
+assert 'distance.Text = ""; distance.Visible = false;' in target_ui
 paths = [
     'client/Business/BusinessMain.MobileCombatTargetInfo.cs',
     'client/Business/MobileCombatTargetInfo.cs',

@@ -24,7 +24,8 @@ internal sealed record MobileRootEnemyCounterReceipt(
     [property:JsonRequired] int HpBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int AppliedDamage,
     [property:JsonRequired] uint SeedBefore,[property:JsonRequired] MobileNpc701PracticeTrace Trace,
     [property:JsonRequired] long? DeathSequence,
-    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileRootEnemyChaseEvidence? Chase=null);
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileRootEnemyChaseEvidence? Chase=null,
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] MobileSelfSupportMitigation? SelfSupport=null);
 internal sealed record MobileRootEnemyDeathReceipt(
     [property:JsonRequired] long Sequence,[property:JsonRequired] long CounterSequence,
     [property:JsonRequired] long AcceptedMs,[property:JsonRequired] long AfterCastSequence,[property:JsonRequired] long? CancelledCastSequence,
@@ -126,7 +127,14 @@ internal static class MobileRootEnemyCombatPolicy
                    r.HpBefore is <1 or >105||r.HpAfter<0||r.HpAfter>r.HpBefore||r.SeedBefore!=seed)
                     throw new InvalidDataException("root_enemy_counter_identity");
                 var trace=MobileNpc701RootSource.Resolve(r.HpBefore,seed);
-                if(!Same(trace,r.Trace)||r.AppliedDamage!=trace.RawDamage||r.HpAfter!=r.HpBefore-trace.RawDamage||
+                int applied=trace.RawDamage;
+                if(r.SelfSupport is{} support)
+                {
+                    MobileSelfSupportLedger.ValidateMitigation(m.SelfSupport,support,r.AcceptedMs,trace.RawDamage,support.AppliedDamage);
+                    if(support.DeathCount!=d.Deaths.Count(x=>x.CounterSequence<r.Sequence))throw new InvalidDataException("support_death_scope");
+                    applied=support.AppliedDamage;
+                }
+                if(!Same(trace,r.Trace)||r.AppliedDamage!=applied||r.HpAfter!=r.HpBefore-applied||
                    (r.HpAfter==0?r.DeathSequence is null||d.Deaths.Count(x=>x.Sequence==r.DeathSequence&&x.CounterSequence==r.Sequence)!=1:r.DeathSequence is not null))
                     throw new InvalidDataException("root_enemy_counter_replay");
                 seed=trace.NextSeed;priorTime=r.AcceptedMs;priorCause=r.CauseSequence;attempt=r.Attempt;elapsed=r.ElapsedMilliseconds;previous=r;
@@ -177,7 +185,7 @@ internal static class MobileRootEnemyCombatPolicy
         Validate(next);return m;
     }
     internal static MobileRootEnemyCounterReceipt StageCounter(OnlineState next,uint id,int generation,long now,long causeSequence,int firstPositiveOrdinal,
-        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs,MobileRootEnemyChaseEvidence? chase=null)
+        MobileRootEnemySnapshot source,uint seed,int actualHp,int maxHp,long engagementElapsedMs,MobileRootEnemyChaseEvidence? chase=null,MobileSelfSupportMitigation? support=null)
     {
         var m=Require(next,id,generation,now);
         if(IsDead(m)||actualHp is <1 or >105||maxHp!=105||m.Resources.Hp!=actualHp)
@@ -191,13 +199,20 @@ internal static class MobileRootEnemyCombatPolicy
            attempt>32||engagementElapsedMs<elapsed+1000||engagementElapsedMs>40000||
            d.Revives.Count>0&&(now<d.Revives[^1].AcceptedMs||causeSequence<=d.Deaths[^1].AfterCastSequence||impact.ResolvedMs<d.Revives[^1].AcceptedMs))
             throw new InvalidOperationException("root_enemy_counter_clock_capacity_or_seed");
-        var trace=MobileNpc701RootSource.Resolve(actualHp,seed);int after=actualHp-trace.RawDamage;
+        var trace=MobileNpc701RootSource.Resolve(actualHp,seed);int applied=trace.RawDamage;
+        if(support is not null)
+        {
+            MobileSelfSupportLedger.ValidateMitigation(m.SelfSupport,support,now,trace.RawDamage,support.AppliedDamage);
+            if(support.DeathCount!=d.Deaths.Count)throw new InvalidOperationException("support_death_scope");
+            applied=support.AppliedDamage;
+        }
+        int after=actualHp-applied;
         long? deathSequence=after==0?d.Deaths.Count+1L:null;
         int increments=after==0&&next.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"}?2:1;
         if(m.Revision>AdventureInitialPolicy.MaximumRevision-increments||next.AdventurePlayers[id].Revision>AdventureInitialPolicy.MaximumRevision-increments||next.Gameplay.Actors[id].Revision==long.MaxValue)
             throw new InvalidOperationException("root_enemy_revision_capacity");
         var receipt=new MobileRootEnemyCounterReceipt(d.Counters.Count+1L,causeSequence,firstPositiveOrdinal,now,attempt,engagementElapsedMs,source,
-            MobileNpc701RootSource.SourceSha256,chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256,actualHp,after,trace.RawDamage,seed,trace,deathSequence,chase);
+            MobileNpc701RootSource.SourceSha256,chase is null?MobileNpc701RootSource.ProfileSha256:MobileNpc701RootSource.ChaseProfileSha256,actualHp,after,applied,seed,trace,deathSequence,chase,support);
         var deaths=d.Deaths;
         if(after==0)
         {
@@ -207,7 +222,10 @@ internal static class MobileRootEnemyCombatPolicy
             deaths=[..deaths,new MobileRootEnemyDeathReceipt(deathSequence!.Value,receipt.Sequence,now,next.MobileTumoCasts![id].Casts.Count,cancelled,before,before with{Resources=before.Resources with{Hp=0}})];
         }
         var updated=d with{Revision=checked(d.Revision+1),Seed=trace.NextSeed,Counters=[..d.Counters,receipt],Deaths=deaths};
-        Publish(next,id,updated,after);return receipt;
+        Publish(next,id,updated,after);
+        if(after==0&&next.MobileMetricRecords[id].SelfSupport?.Casts.LastOrDefault() is{Status:"pending"} self)
+            MobileSelfSupportPolicy.StageEnd(next,id,self.Sequence,Math.Max(now,self.AcceptedMs),"death");
+        return receipt;
     }
     internal static MobileRootEnemyReviveReceipt StageRevive(OnlineState next,uint id,int generation,long now,long deathSequence,int method=2)
     {

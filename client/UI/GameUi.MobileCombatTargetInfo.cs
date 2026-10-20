@@ -6,8 +6,11 @@ public partial class GameUi
 {
     private SourcePrefabView? _mobileCombatTargetInfoSource, _mobileCombatTargetInfoOwnerHud;
     private Control? _mobileCombatTargetInfoBar;
+    private Label? _mobileCombatTargetDistanceLabel;
     internal void ClearMobileCombatTargetInfo()
     {
+        if (_mobileCombatTargetDistanceLabel is { } distance && GodotObject.IsInstanceValid(distance) && !distance.IsQueuedForDeletion())
+        { distance.Text = ""; distance.Visible = false; }
         if (_mobileCombatTargetInfoBar is { } bar && GodotObject.IsInstanceValid(bar) && !bar.IsQueuedForDeletion())
         {
             bar.Visible = false;
@@ -40,6 +43,15 @@ public partial class GameUi
             bar.MouseFilter = MouseFilterEnum.Ignore; _mobileCombatTargetInfoBar = bar;
             if (view.Object("$BossNamelab") is { } name) name.Position = new Vector2(0, -132);
             if (view.Object("$boxmpLbl") is { } health) health.Position = new Vector2(0, -87);
+            var distanceLabel = new Label { Name = "MobileCombatTargetDistance", MouseFilter = MouseFilterEnum.Ignore,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                AutowrapMode = TextServer.AutowrapMode.WordSmart, ClipText = true };
+            if (view.Object("$boxmpLbl") is { } healthSource && Tree(healthSource).OfType<Label>().FirstOrDefault() is { } font)
+                distanceLabel.AddThemeFontOverride("font", font.GetThemeFont("font"));
+            distanceLabel.AddThemeColorOverride("font_color", new Color(1, .9f, .65f));
+            distanceLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+            distanceLabel.AddThemeConstantOverride("outline_size", 3);
+            bar.AddChild(distanceLabel); _mobileCombatTargetDistanceLabel = distanceLabel;
         }
         var pane = _mobileCombatTargetInfoSource!;
         var root = pane.Object("MainWindow")!;
@@ -61,6 +73,17 @@ public partial class GameUi
         current.Scale = Vector2.One * scale;
         current.Position = source.AffineInverse() * new Vector2(viewport.Position.X + viewport.Size.X / 2, viewport.Position.Y + 280)
             - new Vector2(0, -90) * scale;
+        if (_mobileCombatTargetDistanceLabel is { } distance && GodotObject.IsInstanceValid(distance))
+        {
+            // NEW two-line readout below the original HP bar. Ignore input so
+            // this informational label cannot intercept world/skill clicks.
+            distance.Position = new Vector2(-369, -50);
+            distance.Size = new Vector2(738, 44 / (scale * sourceScale));
+            distance.AddThemeFontSizeOverride("font_size", Math.Max(12, (int)Math.Round(15 / (scale * sourceScale))));
+            distance.Text = MobileCombatTargetFeedbackText.Distance(info);
+            distance.Visible = distance.Text.Length != 0;
+            current.TooltipText += info.Distance is null ? "" : "\n" + MobileCombatTargetFeedbackText.DistanceTooltip;
+        }
         pane.Visible = true; current.Visible = true;
     }
 }
