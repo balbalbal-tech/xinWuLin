@@ -62,7 +62,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
              !NewSourceTable5TemplateCapability.IsCanonical(originalTable5) || template!=originalTable5.HpRecoveryFlag14D0))
             throw new ArgumentException("table5_capability_requires_explicit_isolated_native_profile");
         if(nativeSourcePair&&(originalTable5 is null||playerRegistry is null||regionOwner is not NewMobileRuntimeRegistry.NativeTable5PairWorld))throw new ArgumentException("exact_private_native_pair_required");
-        if(enduranceCamp&&(!enduranceTarget||rootEnemyChase||sourceId is not (28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747)))throw new ArgumentException("ordinary_endurance_camp_exact_stationary_target");
+        if(enduranceCamp&&(!enduranceTarget||rootEnemyChase||sourceId is not (28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)))throw new ArgumentException("ordinary_endurance_camp_exact_stationary_target");
         if(enduranceTarget&&(sourcePoint is null||(!enduranceCamp&&sourceId!=28732)||template!=1183||practiceWander||walkNavigation is not null||hp!=1440||maxHp!=1440||originalTable5 is not null||nativeSourcePair))
             throw new ArgumentException("ordinary_endurance_requires_exact_projected_stationary28732");
         this.practiceWander=practiceWander;this.rootEnemyChase=rootEnemyChase;

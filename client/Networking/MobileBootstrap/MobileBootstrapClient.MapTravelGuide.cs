@@ -34,7 +34,7 @@ public sealed record MobileMapTravelGuideSnapshot(MobileMapPresentation Map, boo
                 portal.X.ToString("0.###", CultureInfo.InvariantCulture) + " / Z " + portal.Z.ToString("0.###", CultureInfo.InvariantCulture) +
                 "，触发半径 " + MobileWalkPortal.ActivationRadius.ToString(CultureInfo.InvariantCulture) + "。\n";
         if (EnduranceCampHint && Map.InstanceGuid.MapId == 8)
-            text += "NEW耐打测试营地：入口附近新增10个目标，初始区域 X 57–70 / Z 7–18。\n对照右上角自身坐标走近并停稳。点击目标选中，再点同一目标可普通攻击；技能用K选择，关闭后按1。\n这是临时测试布置，不是原版刷怪配置或怪物实时坐标；攻击结果由服务器确认。\n";
+            text += "NEW耐打测试营地：入口附近新增28只耐打测试怪，相邻约5–6米；最近初始坐标 X 63.5 / Z 11.5，距传送落点约5.7米。初始分布区域 X 38.5–71.5 / Z 5.5–33.5，原目标28732保持原位，总计29只。\n对照右上角自身坐标走近并停稳。点击目标选中，再点同一目标可普通攻击；技能用K选择，关闭后按1。\n这是临时测试布置，不是原版刷怪配置或怪物实时坐标；攻击结果由服务器确认。\n";
         return text + "这里只提供25↔8原门户说明，不提供其他地图传送。\n返回角色列表：先关闭对话，再用系统→角色列表（或 Esc）；这不会把角色传回城。\n本说明不会移动、传送或提交任何业务请求。";
     }
 }

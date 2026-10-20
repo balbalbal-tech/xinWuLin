@@ -16,6 +16,35 @@ FixtureThread.Run(async () =>
 int checks=0;
 void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);checks++;Console.WriteLine("PASS "+label);}
 void Reject(Action action,string code,string label){bool caught=false;try{action();}catch(Exception e)when(e is InvalidDataException or ArgumentException){caught=e.Message==code;}Check(caught,label);}
+if (Environment.GetEnvironmentVariable("JIANXIA_CAMP_EXPANSION_PROBE") == "1")
+{
+    Check(MobileBladeEnduranceCampContract.CatalogVersion==2 && MobileBladeEnduranceCampContract.TargetCatalog.Count==28 && MobileBladeEnduranceCampContract.MaximumTargets==29,"expanded_exact_version2_catalog28_plus_original");
+    await using var expanded=await Harness.Create(camp:true);expanded.Ready();expanded.ReceiveMp(100);expanded.EnableBasic();expanded.EnableBladeBasic();
+    var all=expanded.Scope.Entries.Where(e=>MobileBladeEnduranceCampContract.IsTarget(e.Guid.Uid)).OrderBy(e=>e.Guid.Uid).ToArray();
+    Check(all.Length==29&&all.Select(e=>e.Guid.Uid).Distinct().Count()==29&&all.All(e=>expanded.Client.IsBladeRootEnduranceTarget(e)&&expanded.Scope.Project(e).MaximumHealth64==1440),"expanded29_admitted_current_selectable_with1440");
+    Check(!expanded.Client.CanUseBladeRootField&&!expanded.Scope.AllowPathMotion&&!expanded.Scope.AllowCombatWander&&MobileBladeEnduranceCampContract.TargetCatalog.All(d=>!expanded.Scope.AllowsBladeEnemyChase(ObjGuid.Create(d.SpawnId,10))),"expanded_keeps_menu25_passive_no_new_AI");
+    foreach(var target in all)
+    {
+        var p=expanded.Scope.Project(target).Position;expanded.PlaceHero(new(p.X-.5f,0,p.Z));
+        Check(expanded.Client.CanCastBladeRootBasicAttack(target)&&expanded.Client.CanCastBladeRootEndurance(target,1038),"expanded_target_ordinary_and_representative_skill_"+target.Guid.Uid);
+    }
+    var last=all[^1];var lp=expanded.Scope.Project(last).Position;expanded.PlaceHero(new(lp.X-.5f,0,lp.Z));var cast=await expanded.Cast(1038,last);
+    Check(cast.Target==last.Guid,"expanded_last_catalog_target_serializes_exact187_target");
+    Check(!MobileBladeEnduranceCampContract.IsTargetsShapeValid(all.Skip(1).Select(e=>new MobileBladeRootFieldTarget(e.Guid.Uid,1)).Append(new(99999,1)).ToArray()),"expanded_rejects_arbitrary_extra_UID");
+    var login=(AuthRequest)expanded.Call("PrepareTumoDemoAuthentication",Op.AuthLogin,new AuthRequest())!;
+    var resume=(ResumeRequest)expanded.Call("PrepareTumoDemoAuthentication",Op.AuthResume,new ResumeRequest())!;
+    Check(login.BladeRootEnduranceCamp&&resume.BladeRootEnduranceCamp&&login.BladeRootEnduranceCampVersion==2&&resume.BladeRootEnduranceCampVersion==2,"expanded_login_resume_request_catalog2");
+    await using var negotiation=await Harness.Create();
+    Reject(()=>negotiation.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootEnduranceCampAccepted=true}),"blade_endurance_camp_catalog_version","expanded_rejects_old_bool_only_camp_server");
+    Reject(()=>negotiation.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootEnduranceCampAccepted=true,BladeRootEnduranceCampVersion=3}),"blade_endurance_camp_catalog_version","expanded_rejects_unknown_catalog_version");
+    Reject(()=>negotiation.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootEnduranceCampVersion=2}),"blade_endurance_camp_catalog_version","expanded_rejects_version_without_acceptance");
+    negotiation.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true});
+    Check(!negotiation.Client.CanUseBladeRootEnduranceCamp,"expanded_no_camp_acceptance_keeps_legacy_single_target_mode");
+    negotiation.Call("AcceptTumoDemoAuthentication",new AuthResult{BladeRootEnduranceAccepted=true,BladeRootEnduranceCampAccepted=true,BladeRootEnduranceCampVersion=2});
+    Check(negotiation.Client.CanUseBladeRootEnduranceCamp,"expanded_exact2_acceptance_admitted");
+    Console.WriteLine("CAMP_EXPANSION_FINALPASS "+checks);return;
+}
+
 await using var h=await Harness.Create();
 Check(h.Client.BladeTargetLocallyInRange(h.Target) is null&&!h.Client.TryCastBladeRootEndurance(h.Target,11041)&&h.IssuedSerial==0&&!h.PacketWaiting,"range_unknown_before_current_state_never_submits");
 h.Ready();h.PlaceHero(default);
@@ -930,7 +959,7 @@ Reject(()=>enemyface_h.World(enemyface_packet),"ordinary_face_phase","retired_ph
 await using var camp_h=await Harness.Create(camp:true);camp_h.Ready();camp_h.ReceiveMp(100);
 var camp_entries=camp_h.Scope.Entries.Where(e=>MobileBladeEnduranceCampContract.IsTarget(e.Guid.Uid)).OrderBy(e=>e.Guid.Uid).ToArray();
 var camp_a=camp_entries.Single(e=>e.Guid.Uid==MobileBladeEnduranceCampContract.TargetCatalog[0].SpawnId);var camp_b=camp_entries.Single(e=>e.Guid.Uid==MobileBladeEnduranceCampContract.TargetCatalog[1].SpawnId);
-Check(camp_h.Client.CanUseBladeRootEnduranceCamp&&camp_h.Client.CanUseBladeRootEndurance&&!camp_h.Client.CanUseBladeRootField&&camp_entries.Length==11&&camp_entries.All(e=>camp_h.Client.IsBladeRootEnduranceTarget(e)&&camp_h.Scope.Project(e).MaximumHealth64==1440),"camp_exact_eleven_current25_targets_share1440_without_menu24");
+Check(camp_h.Client.CanUseBladeRootEnduranceCamp&&camp_h.Client.CanUseBladeRootEndurance&&!camp_h.Client.CanUseBladeRootField&&camp_entries.Length==MobileBladeEnduranceCampContract.MaximumTargets&&camp_entries.All(e=>camp_h.Client.IsBladeRootEnduranceTarget(e)&&camp_h.Scope.Project(e).MaximumHealth64==1440),"camp_exact_catalog_current25_targets_share1440_without_menu24");
 Check(camp_h.StateValue.PolicyId==MobileBladeRootEnduranceContract.PolicyId&&camp_h.StateValue.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&!camp_h.Scope.AllowPathMotion&&!camp_h.Scope.AllowCombatWander&&MobileBladeEnduranceCampContract.TargetCatalog.All(d=>!camp_h.Scope.AllowsBladeEnemyChase(ObjGuid.Create(d.SpawnId,10))),"camp_preserves_original_policy_health_and_no_new_AI_or_walk");
 camp_h.EnableBasic();camp_h.EnableBladeBasic();camp_h.EnableGloveBasic();camp_h.EnableStaffBasic();
 foreach(var weapon in new uint[]{1001,1005,1010})
