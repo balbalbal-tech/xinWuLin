@@ -9,7 +9,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private readonly string _mobilePracticeWorldEpoch=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-    private readonly Dictionary<object,long> _mobilePracticeCreations=new(ReferenceEqualityComparer.Instance);
+    private readonly MobilePracticeCreationRegistry _mobilePracticeCreations=new();
     private sealed record PracticeCastContext(object Scope,object Creation,MobilePlayerSenderLease Lease,long Sequence,uint Serial,ulong Instance,Vector3f Position,long MovementSerial);
     private readonly Dictionary<uint,PracticeCastContext> _mobilePracticeCasts=[];
     private readonly Dictionary<long,long> _mobilePracticeMovement=[];
@@ -28,7 +28,7 @@ public sealed partial class BusinessServer
         foreach(var item in _mobilePracticeCasts.Where(p=>ReferenceEquals(p.Value.Scope,peer.MobileWorld)).ToArray())_mobilePracticeCasts.Remove(item.Key);
     }
     private long PracticeCreation(object identity)
-    {if(!_mobilePracticeCreations.TryGetValue(identity,out long value))_mobilePracticeCreations.Add(identity,value=_mobilePracticeCreations.Count+1L);return value;}
+    =>_mobilePracticeCreations.GetOrCreate(identity);
     private static bool PracticeNear(Vector3f a,Vector3f b,double range)
     {double x=a.X-b.X,z=a.Z-b.Z;return double.IsFinite(x)&&double.IsFinite(z)&&Math.Abs(a.Y-b.Y)<1&&x*x+z*z<=range*range;}
     private MobileOrdinaryMapEntry PracticeTarget(Peer peer,double range,uint targetUid)
