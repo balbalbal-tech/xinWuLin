@@ -329,6 +329,10 @@ public sealed partial class BusinessServer
                             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,cast.Stage with{AnimationTime=cast.Definition.ChannelMilliseconds}));
                             PublishMobileBladeObserverChannel(peer,cast);
                         }
+                        // A target can move during chant/channel. A normal range loss is
+                        // a cancelled held root, not a failed commit after publishing195.
+                        if(!cancelled&&cast.ChannelSent&&!cast.CastSent&&elapsed>=(double)cast.Definition.ChantMilliseconds+cast.Definition.ChannelMilliseconds&&
+                            MobileBladeRootCombatEnabled&&!basic&&!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;
                         if(!cancelled&&cast.ChannelSent&&!cast.CastSent&&elapsed>=(double)cast.Definition.ChantMilliseconds+cast.Definition.ChannelMilliseconds)
                         {
                             cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
@@ -343,7 +347,7 @@ public sealed partial class BusinessServer
                         {
                             // An outside death/removal is cancellation, never a
                             // permit to damage a corpse or a new same-UID life.
-                            if(!TumoHeldTargetCurrent(scope,cast,false))cancelled=true;
+                            if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;
                             else if(root.FollowupDueAcceptedCoreFrame is{} due&&_mobileAcceptedFrames>=due)
                             {
                                 CommitAndPublishBladeRootImpact(peer,scope,cast,root,2);

@@ -76,6 +76,21 @@ public partial class BladeJiayePresentationProbe : Node3D
             var fatalImpact=Nodes(target).OfType<JiayeMeshImpact>().Single(n=>!n.Finished);
             RemoveChild(target);Check(fatalImpact.Finished,"actual_actor_tree_exit_immediately_retires_hit");target.QueueFree();
             visual.Retire();Check(!visual.Active&&visual.JiayeActiveCount==0,"scope_retirement_clears_all_source_visuals");
+            // Local motion must retire every original action owner, including
+            // Jiaye. It does not synthesize a stop receipt, hit or new cast.
+            int impactsBeforeMovement = visual.JiayeImpactCount;
+            var moving = Root(7);
+            var movingSampler = Nodes(actor).OfType<JiayeSourceAnimation>().Single(n => !n.Finished);
+            actor.SetMobileBladeIdleHeading(visual, 0);
+            actor.UpdateState(Vector3.Zero, true, false, true);
+            actor.SetMobileMotionHeading(90, true);
+            Check(movingSampler.Finished && actor.CurrentClip == "run" && visual.Active,
+                "movement_retires_original_jiaye_sampler_without_synthesizing197");
+            visual.Advance(.05);
+            Check(actor.CurrentClip == "run" && visual.JiayeImpactCount == impactsBeforeMovement,
+                "old_jiaye_tick_cannot_reclaim_run_or_infer_an_impact");
+            Check(visual.Observe(7, moving, 4, 197, isCanceled: true) && !visual.Active && actor.CurrentClip == "run",
+                "later_matching197_completes_without_overwriting_movement");
             visual.QueueFree();actor.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);SourceModelLoader.Clear();
             GD.Print($"FINALPASS BLADE_JIAYE {_checks}");GetTree().Quit(0);
         }

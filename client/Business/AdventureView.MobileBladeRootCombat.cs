@@ -65,7 +65,7 @@ internal partial class AdventureView
             !target.NativePresentation || target.ModelPath != MobileBootstrapAssets.CombatHumanoidModel ||
             target.TrainingClipTrackCount("hurt") == 0)
             throw new InvalidDataException("blade_root_original_hurt_actor_unavailable");
-        target.Action("hurt", target.TrainingClipLength("hurt"));
+        target.ReplayMobileBladeRootHurt();
         return true;
     }
 

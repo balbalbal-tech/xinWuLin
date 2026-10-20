@@ -1,0 +1,25 @@
+using Jianxia2.BusinessHost;
+using Jianxia2.MobileWorldProtocol;
+int checks=0;
+void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+bool Dispatch(Vector3f target,bool ordinary=false)=>MobileRootSkillImpactPolicy.CanDispatch(ordinary,new(0,0,0),target);
+Check(Dispatch(new(0,0,0)),"same point accepted");
+Check(Dispatch(new(MathF.BitDecrement(1.2f),0,0)),"last float inside existing1.2 range accepted");
+Check(!Dispatch(new(1.2f,0,0)),"first float outside double1.2 boundary rejected exactly as previous PracticeNear");
+Check(Dispatch(new(.7f,0,.7f))&&!Dispatch(new(.9f,0,.9f)),"radial range not square bounds");
+Check(Dispatch(new(1,0,0))&&!Dispatch(new(2,0,0)),"target moved away during chant loses impact admission");
+Check(Dispatch(new(0,MathF.BitDecrement(1f),0))&&!Dispatch(new(0,1,0)),"existing strict height boundary retained");
+Check(!Dispatch(new(float.NaN,0,0))&&!Dispatch(new(float.PositiveInfinity,0,0)),"nonfinite positions rejected");
+Check(Dispatch(new(20,0,20),true),"ordinary missile source geometry not replaced by skill range");
+if(args.Length!=1)throw new ArgumentException("checkout path required for dispatch wiring checks");
+string server=Path.Combine(args[0],"server-business/Online");
+string tick=File.ReadAllText(Path.Combine(server,"BusinessServer.MobileTumoDemo.cs"));
+string impact=File.ReadAllText(Path.Combine(server,"BusinessServer.MobileBladeRootCombat.cs"));
+int guard=tick.IndexOf("MobileBladeRootCombatEnabled&&!basic&&!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;",StringComparison.Ordinal);
+int stage=tick.IndexOf("cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195",StringComparison.Ordinal);
+Check(guard>=0&&guard<stage,"range guard precedes195 publication");
+Check(tick.Contains("if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;"),"followup uses same impact admission");
+Check(impact.Contains("TumoHeldTargetCurrent(scope,cast,false)&&MobileRootSkillImpactPolicy.CanDispatch("),"dead stale unknown and replacement target checks precede range");
+Check(impact.Contains("!MobileRootSkillImpactPolicy.CanDispatch(false,"),"commit revalidation uses identical range policy");
+Check(tick.Contains("if(cancelled||elapsed>=cast.Definition.NormalStopMilliseconds&&planComplete)")&&tick.Contains("EndMobileBladeObserver(peer,cast,cancelled);"),"existing cancellation terminal and observer end preserved");
+Console.WriteLine($"PASS {checks} focused impact admission checks (policy plus source wiring, not live host)");

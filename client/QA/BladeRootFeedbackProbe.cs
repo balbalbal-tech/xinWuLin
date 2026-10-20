@@ -43,6 +43,23 @@ public partial class BladeRootFeedbackProbe : Node3D
             var position = actor.Position; float heading = actor.SourceHeadingDegrees;
             Check(AdventureView.PlayMobileBladeRootLivingHurt(actor, 40, 104, false) && actor.CurrentClip == "hurt", "positive_living_receipt_plays_original_hurt");
             Check(!actor.Dead && actor.Position == position && actor.SourceHeadingDegrees == heading, "hurt_does_not_write_life_or_pose");
+            var animator = Nodes(actor).OfType<AnimationPlayer>().First();
+            double part = Math.Min(.1, actor.TrainingClipLength("hurt") / 3);
+            animator.Advance(part); actor._Process(part);
+            Check(actor.TrainingPlaybackPosition > 0, "first_hurt_reaches_nonzero_time");
+            Check(AdventureView.PlayMobileBladeRootLivingHurt(actor, 40, 64, false) &&
+                actor.CurrentClip == "hurt" && actor.TrainingPlaybackPosition == 0,
+                "distinct_positive_hit_restarts_same_hurt_at_frame_zero");
+            animator.Advance(part); actor._Process(part);
+            double playingPosition = actor.TrainingPlaybackPosition;
+            Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 0, 64, false) &&
+                actor.TrainingPlaybackPosition == playingPosition, "zero_damage_does_not_restart_active_hurt");
+            Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 40, 64, true) &&
+                actor.TrainingPlaybackPosition == playingPosition, "dead_entry_does_not_restart_active_hurt");
+            Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 64, 0, false) &&
+                actor.TrainingPlaybackPosition == playingPosition, "fatal176_does_not_restart_active_hurt");
+            Check(!actor.Dead && actor.Position == position && actor.SourceHeadingDegrees == heading,
+                "repeated_hurt_preserves_authoritative_pose_and_life");
             actor._Process(actor.TrainingClipLength("hurt") + .01); actor._Process(.01);
             Check(actor.CurrentClip == "idle", "original_hurt_length_returns_to_idle");
             Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 0, 144, false) && actor.CurrentClip == "idle", "zero_damage_does_not_invent_flinch");
@@ -51,6 +68,12 @@ public partial class BladeRootFeedbackProbe : Node3D
             actor.UpdateState(actor.Position, false, true, true);
             Check(actor.Dead && actor.CurrentClip == "death", "independent_life_update_uses_existing_death");
             Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 40, 104, false) && actor.CurrentClip == "death", "late_positive_receipt_never_covers_death");
+            animator.Advance(Math.Min(.1, actor.TrainingClipLength("death") / 3));
+            double deathPosition = actor.TrainingPlaybackPosition;
+            actor.UpdateState(actor.Position, false, true, true);
+            Check(!AdventureView.PlayMobileBladeRootLivingHurt(actor, 40, 104, false) &&
+                actor.CurrentClip == "death" && actor.TrainingPlaybackPosition == deathPosition,
+                "repeated_dead_snapshot_and_late_hurt_do_not_restart_death");
 
             var numbers = new MobileCombatNumbers(); AddChild(numbers); numbers.SetProcess(false);
             object owner = new(), scope = new(); bool current = true;

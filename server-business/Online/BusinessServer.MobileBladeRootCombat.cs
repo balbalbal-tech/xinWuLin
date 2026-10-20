@@ -15,6 +15,11 @@ public sealed partial class BusinessServer
             ReferenceEquals(entry.PlayerRegistry,scope.Registry)&&ReferenceEquals(entry.CreationIdentity,cast.TargetCreation)&&
             current.Live&&ReferenceEquals(current.CreationIdentity,cast.TargetCreation);
     }
+    private bool TumoHeldImpactTargetCurrent(MobileSelection scope,TumoCast cast)=>
+        TumoHeldTargetCurrent(scope,cast,false)&&MobileRootSkillImpactPolicy.CanDispatch(
+            MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition),
+            MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),cast.Target.Creature.Capture().Position);
+
     private bool MobileBladeRootReplacementBlocked(MobileOrdinaryMapEntry entry,long generation)=>MobileBladeRootCombatEnabled&&
         TumoTargetAllowed(entry.Subject.SourceNpcId)&&_store.State.MobileTumoCasts!.Values.Any(ledger=>ledger.Casts.LastOrDefault() is{Status:"pending"} root&&
             RootAcceptedTargetUid(root)==entry.Subject.SourceNpcId&&root.TargetSessionEpoch==_mobilePracticeWorldEpoch&&root.TargetCreation==generation);
@@ -53,7 +58,7 @@ public sealed partial class BusinessServer
                 (MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition)?
                     !RootOrdinaryEquipment(scope,cast.Definition)||ordinaryPoint is null||RootBasicTargetPoint(scope,entry)!=ordinaryPoint||ordinaryCoreFrame!=_mobileCore!.Frame:
                     !weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||
-                    !PracticeNear(MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position,1.2)))
+                    !MobileRootSkillImpactPolicy.CanDispatch(false,MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position)))
                 throw new InvalidOperationException("blade_root_impact_stale_owner");
         }
         // LastFrame is this exact NPC's most recently completed source frame,

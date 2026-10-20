@@ -13,11 +13,24 @@ public sealed partial class BusinessServer
         internal long StateSequence;
         internal readonly Dictionary<string,(string Hash,MobileRootMedicineReply Reply)> Requests=[];
         internal RootMedicinePermit? Permit;
+        internal void CancelForDeath()
+        {
+            // Death does not replace the movement/Tumo session. Keep its publication
+            // high-water mark: the client retains state/inventory across 171/172.
+            // Drop cached authorizations too; completed operations still replay from
+            // the persisted ledger, while an unconsumed original88 must fail closed.
+            Permit=null;
+            Requests.Clear();
+        }
     }
     private sealed record RootMedicinePermit(MobileRootMedicineRequest Request,MobileRootMedicineAuthorization Authorization,
         long Started,object Runtime,object Lease);
     private readonly Dictionary<long,RootMedicineSession> _mobileRootMedicineSessions=[];
     private void RetireRootMedicine(Peer peer)=>_mobileRootMedicineSessions.Remove(peer.Id);
+    private void CancelRootMedicineForDeath(Peer peer)
+    {
+        if(_mobileRootMedicineSessions.TryGetValue(peer.Id,out var session))session.CancelForDeath();
+    }
     private RootMedicineSession RootMedicineSessionFor(Peer peer)
     {
         var scope=peer.MobileWorld??throw new InvalidOperationException("root_medicine_scope");
