@@ -45,7 +45,8 @@ public partial class GameUi
         var root = pane.Object("MainWindow")!;
         var current = _mobileCombatTargetInfoBar!;
         pane.SetVisible("$BossNamelab", true); pane.SetVisible("$boxmpLbl", true);
-        pane.SetText("$BossNamelab", info.Name); pane.SetText("$boxmpLbl", info.HealthText);
+        pane.SetText("$BossNamelab", MobileCombatTargetFeedbackText.Name(info));
+        pane.SetText("$boxmpLbl", MobileCombatTargetFeedbackText.Health(info));
         pane.SetFill("$myBossSlider/fg", info.Ratio);
         current.TooltipText = info.Name + " · 气血 " + info.HealthText + "（服务器当前记录）\nNEW所选练习怪信息栏，复用原Boss外观。";
         var toScreen = GetViewport().GetScreenTransform();
