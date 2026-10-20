@@ -1,0 +1,47 @@
+using System.Text.Json;
+using Jianxia2.Shared;
+int checks=0;
+void C(bool v,string s){if(!v)throw new Exception(s);checks++;Console.WriteLine("PASS "+s);}
+var y=MobileAggregatedQiRootContract.Yangyan();var l=MobileAggregatedQiRootContract.Lieyang();var inactive=MobileAggregatedQiRootContract.Inactive();
+C(MobileBladeRootCombatContract.ActionCatalogVersion==23,"private catalog23 handshake");
+C(MobileAggregatedQiRootContract.PolicySha256.Length==64,"policy digest");
+C(y.SourceSkillId==2458&&y.DisplaySkillId==11926&&y.ManaCost==1&&y.AggregatedQiCost is null,"new yangyan mp1 no qi charge");
+C(l.SourceSkillId==1056&&l.DisplaySkillId==11931&&l.ManaCost==0&&l.AggregatedQiCost?.Amount==1,"lieyang independent qi1 not free");
+foreach(var d in new[]{y,l}){
+ C(MobileBladeRootCombatContract.IsDefinitionShapeValid(d),"root exact shape "+d.SourceSkillId);
+ C(MobileLuohanRootContract.MatchesEquipment(d,new(){Known=true,Approved=true,Type=1001}),"real blade shape "+d.SourceSkillId);
+ C(MobileBladeObserverContract.IsDefinitionValid(d)&&MobileBladeObserverContract.RequiresCompleteCapability(d),"complete observer shape "+d.SourceSkillId);
+ C(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{ManaCost=7}),"mutated cost rejected "+d.SourceSkillId);
+ C(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{Requirement=d.Requirement! with{CostKind="gas"}}),"gas substitution rejected "+d.SourceSkillId);
+ C(!MobileBladeRootCombatContract.IsDefinitionShapeValid(d with{SourceSkillId=1069}),"child not root "+d.SourceSkillId);
+}
+C(MobileAggregatedQiRootContract.IsViewValid(inactive)&&inactive.Current is null&&inactive.Revision is null,"inactive not fabricated current zero");
+C(MobileAggregatedQiRootContract.HasResources(l,inactive),"first acceptance can activate NEW initial1");
+var zero=inactive with{Activated=true,Current=0,Revision=1};var one=zero with{Current=1,Revision=2};var cap=zero with{Current=3,Revision=4};
+C(MobileAggregatedQiRootContract.IsViewValid(zero)&&!MobileAggregatedQiRootContract.HasResources(l,zero),"cold zero cannot cast cost1");
+C(MobileAggregatedQiRootContract.HasResources(y,zero),"zero qi does not block MP skill");
+C(!MobileAggregatedQiRootContract.HasResources(l,null),"missing public counter no authorization");
+C(!MobileAggregatedQiRootContract.IsViewValid(zero with{Current=null}),"active missing balance rejected");
+C(!MobileAggregatedQiRootContract.IsViewValid(zero with{Capacity=10}),"shaolin-like cap rejected");
+C(!MobileAggregatedQiRootContract.IsViewValid(inactive with{Current=0}),"inactive explicit zero rejected");
+C(!MobileAggregatedQiRootContract.IsViewValid(one with{Current=4}),"over cap rejected");
+C(MobileAggregatedQiRootContract.IsMonotonic(zero,one),"increasing revision accepted shape");
+C(!MobileAggregatedQiRootContract.IsMonotonic(one,zero),"revision rollback rejected");
+C(!MobileAggregatedQiRootContract.IsMonotonic(one,inactive),"owner reset rejected");
+C(!MobileAggregatedQiRootContract.IsMonotonic(one,one with{Current=2}),"same revision mutation rejected");
+C(MobileAggregatedQiRootContract.IsMonotonic(cap,cap with{Revision=5}),"cap zero delta receipt progresses");
+C(MobileBladeRootCombatContract.ExpectedImpactCount(l)==2&&MobileBladeRootCombatContract.ExpectedImpactCount(y)==1,"independent counts");
+C(!MobileBladeRootCombatContract.MatchesImpactOrdinal(l,0)&&MobileBladeRootCombatContract.MatchesImpactOrdinal(l,2)&&!MobileBladeRootCombatContract.MatchesImpactOrdinal(l,3),"exact two ordinal range");
+MobileBladeRootImpactWitness W(int ordinal,long hp,string? skip=null)=>new(){CastSerial=1,CastInstance=1,DefinitionId=l.DefinitionId,TargetUid=28732,TargetCreationGeneration=1,Ordinal=ordinal,AttackResult=2,Damage=144-hp,HpBefore=144,HpAfter=hp,MaximumHp=144,FollowupSkipReason=skip};
+C(MobileBladeRootCombatContract.IsWitnessShapeValid(W(1,130))&&MobileBladeRootCombatContract.IsWitnessShapeValid(W(2,130)),"each nonlethal witness");
+C(!MobileBladeRootCombatContract.IsWitnessShapeValid(W(1,0)),"lethal first must explicitly skip");
+C(MobileBladeRootCombatContract.IsWitnessShapeValid(W(1,0,MobileAggregatedQiRootContract.LethalSkip)),"lieyang specific lethal skip");
+C(!MobileBladeRootCombatContract.IsWitnessShapeValid(W(1,0,MobileBladeRootCombatContract.FirstImpactLethalSkip)),"no old followup identity reuse");
+C(!MobileBladeRootCombatContract.IsWitnessShapeValid(W(3,130)),"third witness forbidden");
+C(MobileBladeRootCombatContract.IsImpactPlanComplete(l,1,true)&&!MobileBladeRootCombatContract.IsImpactPlanComplete(l,1,false)&&MobileBladeRootCombatContract.IsImpactPlanComplete(l,2,false),"complete prefix semantics");
+var old=MobilePlayerRootBatch2Contract.Definition(MobilePlayerRootBatch2Contract.Yangyan);
+C(old.DefinitionId!=y.DefinitionId&&MobileBladeRootCombatContract.IsDefinitionShapeValid(old),"historical v1 definition still interpretable");
+C(!JsonSerializer.Serialize(old).Contains("AggregatedQiCost"),"legacy null field omitted");
+C(!MobileBladeRootCombatContract.IsDefinitionShapeValid(old with{AggregatedQiCost=MobileAggregatedQiRootContract.LieyangCost}),"cannot retrofit old definition cost");
+C(MobilePlayerRootBatch2Contract.Find(y.DefinitionId) is null&&MobilePlayerRootBatch2Contract.Current.Contains(MobilePlayerRootBatch2Contract.Yangyan),"catalog20 immutable source list");
+Console.WriteLine($"PASS AggregatedQiContract {checks}");

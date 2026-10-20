@@ -1,0 +1,101 @@
+{
+  "original": [
+    {
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/skill/少林武僧/梅花.lua",
+      "bytes": 1386,
+      "gitBlob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/skill/少林武僧/梅花(子).lua",
+      "bytes": 1018,
+      "gitBlob": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Resources/skill_sl_3004_m1.anim",
+      "bytes": 463828,
+      "gitBlob": "f2f898501776b428604f2858e2769f6dcf8ad3c7",
+      "sha256": "74af2e320212fe9b34e1b6832810f6c2bad0cadd5c24cb7bd5e9d5f19ba383ec"
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/AssetUse/Effect/sfx_sl_skr3003_hit.prefab",
+      "bytes": 272635,
+      "gitBlob": "ee3833d116ec9116c3a6e18b75d4c18f062e5277",
+      "sha256": "a37acff4a49c5cec4e4521146f54fe6c1f5a1448117aa7098132250061cd5041"
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/OtherAssets/Audio/wtq.ogg",
+      "bytes": 8072,
+      "gitBlob": "b96a31b1668edf34ff6f243315ef852ea2bc9363",
+      "sha256": "86d1c6e3f2330c602945e1a6d5775051b7638f6668fb70e4b89d571568417a18"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellEffectType.cs",
+      "bytes": 1161,
+      "gitBlob": "980ac923a494df045734cb03e1f73b5b57d66664",
+      "sha256": "a8e5be35566ecf747a452d0115f90608b5c1cecb64e1476aa42d8a71321db778"
+    }
+  ],
+  "UnitySkillExport": {
+    "sha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e",
+    "provenance": {
+      "sourceRepository": "balbalbal-tech/jianxia2",
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+      "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+    },
+    "scriptStatus": "literal_data_available is export status, NOT possession of raw MeiHuaQuanFa.lua"
+  },
+  "runtimeScope": "NEW one current NPC primary; no aggregated qi, Recovery, AOE or missile dispatch",
+  "sourceData": {
+    "gs": 2374,
+    "unity": 11063,
+    "type": 1,
+    "series": 0,
+    "useAR": 1,
+    "weaponLimit": 1,
+    "item": 1005,
+    "mana": 1,
+    "gasDebit": 0,
+    "rawGasLimit": -10,
+    "damageVector": "damage_life_monster,200,200,200,200,200,0,0,0,0,0,0,20,0,100,100",
+    "next": 2377,
+    "rawNextWait": 3,
+    "rawMissile": 604,
+    "rawMissileWait": 12,
+    "rawMissileCount": 2,
+    "stages": [
+      0,
+      133,
+      566,
+      0
+    ],
+    "action": "skill_sl_3004_m1",
+    "hit": "sfx_sl_skr3003_hit|1",
+    "sound": "wtq",
+    "recovery": {
+      "id": 678,
+      "type": 9,
+      "args": "0,0",
+      "executed": false
+    }
+  },
+  "derived": {
+    "path": "client/SkillVisual/Meihua/Source/meihua-m1.json",
+    "sha256": "9236262f2cc8fe409b0f8fb530c1ea4d8311c1a1ae9e5c77708f0e89a543779b"
+  }
+}

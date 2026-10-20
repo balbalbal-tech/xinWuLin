@@ -3,6 +3,7 @@ using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.SkillVisual;
 using Jianxia2.Client.SkillVisual.Tumo;
 using Jianxia2.Client.World;
+using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
 internal partial class AdventureView
@@ -30,16 +31,16 @@ internal partial class AdventureView
             MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
             ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target));
 
-        // Original basic yjpfqB, wcgfB/dmwjB or Luohan mesh/lhq requires this admitted actual176.
-        // Current corpses remain valid; the closure retires the sound on83/new creation.
-        if (receipt.SkillId is (11001 or 11017 or 11277 or 11041 or 11038 or 11069 or 11070 or 11072 or 11073 or 11075 or 11046) && _tumoVisual is { } visual && GodotObject.IsInstanceValid(visual) && !visual.IsQueuedForDeletion())
-        {
-            var identity = new TumoDemoVisualIdentity(owner.OrdinaryScope!, receipt.CasterCreation, receipt.TargetCreation,
-                receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);
-            visual.ObserveConfirmedDamage(_tumoVisualRoot, identity, receipt.Sequence, receipt.AttackResult, receipt.Damage, target, () =>
+        // Do not maintain a second per-skill allowlist here. The admitted exact
+        // root descriptor owns routing; the receipt controller owns source FX,
+        // silent-source behavior, ordinal/replay gates and creation-bound tails.
+        var identity = new TumoDemoVisualIdentity(owner.OrdinaryScope!, receipt.CasterCreation, receipt.TargetCreation,
+            receipt.CastSerial, receipt.CastInstance, receipt.Definition, receipt.RootCombat);
+        ForwardMobileBladeRootConfirmedDamage(receipt.SkillId, _tumoVisual, _tumoVisualRoot, identity,
+            receipt.Sequence, receipt.AttackResult, receipt.Damage, target, () =>
                 MobileCurrent(binding) && owner.CurrentBladeRootCombatEvent(receipt) &&
-                ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target), receipt.ImpactOrdinal);
-        }
+                ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target),
+            receipt.ImpactOrdinal, out _);
 
         if (receipt.Damage <= 0) return;
         if (receipt.FinalHp > 0 && !target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)
@@ -55,6 +56,25 @@ internal partial class AdventureView
             _bladeRootWubuGapReported = true;
             GD.PushWarning("BladeRootCombat11027/sfx_ks_hit：Shape19 Sprite未绑定，原null发射语义未恢复；真实伤害数字照常显示。");
         }
+    }
+    // The production owner path above is the only dispatcher. A true return
+    // means forwarded, NOT damage acceptance or a visible effect. The controller
+    // independently rejects stale/duplicate/zero/miss events and intentionally
+    // has no effect for source-empty roots. Tests exercise this exact seam rather
+    // than bypassing it by calling ObserveConfirmedDamage directly.
+    internal static bool ForwardMobileBladeRootConfirmedDamage(uint skillId, TumoDemoReceiptPresentation? visual,
+        long root, TumoDemoVisualIdentity identity, long sequence, int attackResult, long damage,
+        ActorView target, Func<bool> targetCurrent, int ordinal, out bool presented)
+    {
+        presented = false;
+        if (identity is not { RootCombat: true, Definition: { } definition } ||
+            definition.DisplaySkillId != skillId ||
+            !(MobileBladeRootCombatContract.IsDefinitionShapeValid(definition) ||
+              MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition)) ||
+            visual is null || !GodotObject.IsInstanceValid(visual) || visual.IsQueuedForDeletion())
+            return false;
+        presented = visual.ObserveConfirmedDamage(root, identity, sequence, attackResult, damage, target, targetCurrent, ordinal);
+        return true;
     }
     // This seam receives only an admitted actual176 from the caller above. It is
     // also exercised with synthetic receipts by the narrow original-node probe.

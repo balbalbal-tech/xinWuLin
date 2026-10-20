@@ -70,9 +70,11 @@ internal static class BladeRootCombatDefinitions
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog18All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog19All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>MobilePlayerRootExtensionContract.Definition(s))).ToArray());
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog20All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootBatch2Contract.Current.Select(s=>MobilePlayerRootBatch2Contract.Definition(s))).ToArray());
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog20All.Concat(MobilePlayerRootWeaponContract.All.Select(s=>MobilePlayerRootWeaponContract.Definition(s))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog21All{get;}=Array.AsReadOnly(Catalog20All.Concat(MobilePlayerRootWeaponContract.All.Select(s=>MobilePlayerRootWeaponContract.Definition(s))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog22All{get;}=Array.AsReadOnly(Catalog21All.Append(MobileMeihuaRootContract.Definition()).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog22All.Select(d=>d.DefinitionId==MobilePlayerRootBatch2Contract.YangyanDefinitionId?MobileAggregatedQiRootContract.Yangyan():d).Append(MobileAggregatedQiRootContract.Lieyang()).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
-    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
     {
         var requirement=MobileLuohanRootContract.RequirementForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_requirement_definition");
@@ -234,6 +236,7 @@ internal static class BladeRootCombatDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         PlayerRootExtensionDefinitions.ValidateOriginalSources(resourceRoot);
+        LieyangSource.ValidateSource(resourceRoot);
         BladeActionDefinitions.ValidateOriginalSources(resourceRoot);
         LuohanRootCombatArithmetic.ValidateSource();
         JiayeRootCombatArithmetic.ValidateSource();

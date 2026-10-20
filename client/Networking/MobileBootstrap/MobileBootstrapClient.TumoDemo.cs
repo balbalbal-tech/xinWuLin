@@ -101,7 +101,7 @@ public sealed partial class MobileBootstrapClient
         item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&
         (BladeRootMode ? MobileLuohanRootContract.MatchesEquipment(definition, weapon) : item.TypeId == 1001);
     private bool TumoResourcesAvailable(MobileBladeActionDefinition definition) => BladeRootMode
-        ? Presentation.CurrentMp is long mp && mp is >= 0 and <= int.MaxValue && MobileLuohanRootContract.HasResources(definition, (int)mp, _tumoState?.Gas)
+        ? Presentation.CurrentMp is long mp && mp is >= 0 and <= int.MaxValue && MobileLuohanRootContract.HasResources(definition, (int)mp, _tumoState?.Gas, _tumoState?.AggregatedQi)
         : Presentation.CurrentMp >= definition.ManaCost;
     private static bool TumoGasStateShapeValid(MobileTumoDemoState state, bool root) => root
         ? MobileBladeGasSupplyContract.IsStateValid(state.Gas, state.GasSupplyPolicy)
@@ -340,6 +340,7 @@ public sealed partial class MobileBootstrapClient
         if (_tumoRoot is { } pending && state.PendingCastSerial == pending.Serial &&
             (state.PendingDefinitionId != pending.Definition.DefinitionId || pending.Instance != 0 && state.PendingCastInstance != pending.Instance))
             throw new InvalidDataException("mobile_blade_action_pending_definition");
+        ValidateAggregatedQiTransition(state);
         bool suppliedGas = ValidateBladeGasStateTransition(state);
         var fieldTargets = UsesBladeRootTargetDirectory ? BindBladeRootFieldTargets(state) : null;
         ObserveBasicAttackState(state);
@@ -376,6 +377,7 @@ public sealed partial class MobileBootstrapClient
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
             !TumoBasicStateShapeValid(s, _bladeRootBasicAttackAccepted && BladeRootMode, _bladeRootBladeBasicAttackAccepted && BladeRootMode, _bladeRootGloveBasicAttackAccepted && BladeRootMode, _bladeRootStaffBasicAttackAccepted && BladeRootMode) || !TumoCooldownStateShapeValid(s, BladeRootMode) || !TumoGasStateShapeValid(s, BladeRootMode) ||
+            (BladeRootMode ? !MobileAggregatedQiRootContract.IsViewValid(s.AggregatedQi) : s.AggregatedQi is not null) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !(s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId) || _bladeRootBasicAttackAccepted && s.BasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootBladeBasicAttackAccepted && s.BladeBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootGloveBasicAttackAccepted && s.GloveBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootStaffBasicAttackAccepted && s.StaffBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "clock_unavailable" or "ready") ||

@@ -55,9 +55,11 @@ internal static class BladeRootEnduranceDefinitions
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog18All{get;}=Array.AsReadOnly(new[]{Tumo,Wubu,Zhanmo,Ranmu,Fengmo,Wuchang,Damo,Luohan,Jiaye,Weituo,Wenshu,Daxumi,Fuhu});
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog19All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>Create(MobilePlayerRootExtensionContract.Definition(s)))).ToArray());
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog20All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootBatch2Contract.Current.Select(s=>Create(MobilePlayerRootBatch2Contract.Definition(s)))).ToArray());
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog20All.Concat(MobilePlayerRootWeaponContract.All.Select(s=>Create(MobilePlayerRootWeaponContract.Definition(s)))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog21All{get;}=Array.AsReadOnly(Catalog20All.Concat(MobilePlayerRootWeaponContract.All.Select(s=>Create(MobilePlayerRootWeaponContract.Definition(s)))).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog22All{get;}=Array.AsReadOnly(Catalog21All.Append(Create(MobileMeihuaRootContract.Definition())).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog22All.Select(d=>d.DefinitionId==MobilePlayerRootBatch2Contract.YangyanDefinitionId?Create(MobileAggregatedQiRootContract.Yangyan()):d).Append(Create(MobileAggregatedQiRootContract.Lieyang())).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
-    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
     {
         var health=MobileBladeRootEnduranceContract.TargetHealth;

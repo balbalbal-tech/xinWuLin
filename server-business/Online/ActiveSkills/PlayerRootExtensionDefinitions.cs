@@ -17,5 +17,9 @@ internal static class PlayerRootExtensionDefinitions
         WuyingThreeImpactSource.ValidateOriginalSources(root);
         YangyanRootCombatArithmetic.ValidateSource();
         RootWeaponCombatArithmetic.ValidateSource();
+        MeihuaRootCombatArithmetic.ValidateSource();
+        if(MeihuaRootCombatArithmetic.ProducerHash!=MobileMeihuaRootContract.AttributeProducerSha256||
+            !string.Equals(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(MeihuaRootCombatArithmetic.CanonicalRules))),MobileMeihuaRootContract.ArithmeticRulesSha256,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("meihua_frozen_provider_contract_hash");
     }
 }

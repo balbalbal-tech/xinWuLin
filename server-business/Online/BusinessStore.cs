@@ -18,7 +18,7 @@ internal sealed class LocalAccount
     [JsonRequired]public string Username{get;set;}="";[JsonRequired]public string Salt{get;set;}="";[JsonRequired]public string PasswordHash{get;set;}="";[JsonRequired]public int Iterations{get;set;}=PasswordCredentials.Iterations;
 }
 internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:JsonRequired]string Account,[property:JsonRequired]string Name,[property:JsonRequired]string ProvenanceKind,[property:JsonRequired]string ProvenanceDescription,[property:JsonRequired]List<string> AuthorizedBusinessNpcs);
-internal sealed class OnlineState
+internal sealed partial class OnlineState
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredMobileTumoWorld? MobileTumoWorld {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<uint,StoredTumoWeaponOwner>? MobileTumoWeapons {get;set;}
@@ -147,6 +147,7 @@ internal sealed partial class BusinessStore:IDisposable
         AdventureCreationService.Validate(s);
         MobileFemaleProfilePolicy.Validate(s);
         MobileTumoDemoPolicy.Validate(s);
+        MobileAggregatedQiStorePolicy.Validate(s);
         MobileRuntimePolicy.Validate(s);
         MobileMetricStorePolicy.Validate(s);
         MobileEquipmentPreviewPolicy.Validate(s);

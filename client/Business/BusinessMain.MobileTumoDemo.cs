@@ -110,7 +110,7 @@ public partial class BusinessMain
             source && MobileBladeDamageUiEnabled && owner.CanRefillBladeTestGas,
             MobileBladeDamageUiEnabled && owner.BladeTestGasRefillPending,
             MobileBladeDamageUiEnabled ? owner.BladeTestGasRefillError ?? "" : "",
-            RootEnduranceCamp: owner.CanUseBladeRootEnduranceCamp && owner.EnteredMap?.InstanceGuid.MapId == 8);
+            RootEnduranceCamp: owner.CanUseBladeRootEnduranceCamp && owner.EnteredMap?.InstanceGuid.MapId == 8, AggregatedQi: owner.AggregatedQi);
     }
     private void ReconcileMobileRootHotbarPreferences(MobileBootstrapClient owner, MobileTumoDemoState state,
         IReadOnlyList<MobileBladeActionDefinition> definitions)
