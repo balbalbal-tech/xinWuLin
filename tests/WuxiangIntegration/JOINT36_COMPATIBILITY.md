@@ -1,0 +1,9 @@
+# Joint36 test-only support compatibility additions
+
+This adds joint36-cold/Program.cs and its project, plus a portable run helper. It changes only the two receiver Program.cs fixtures' injected synthetic catalog metadata from historical3/2 literals to the referenced current contract constants. The same narrow synthetic two-definition world remains intentional: these receiver tests are not full catalog, Auth or Host authorization tests.
+
+The constructor fixture accepts four distinct exited real save directories: old53 owner and fault histories, private32 (2337 but no107) and private33 (107 but no2337). It copies only their top-level JSON into private fresh directories, never merges characters, and performs two full BusinessServer constructor/Validate/Dispose passes per clone. It does not call StartAsync. It checks full state semantics, resources/RNG/revisions, exact receipts/counters, absence of the other new root's markers/snapshots, existing Qi preservation and original/clone JSON byte equality. No saves or credentials are included here; generate them with the separately recorded real TCP fixtures.
+
+The helper expects prebuilt exact production Host/Client outputs. Configure the official .NET8/Godot4.6.3 Mono/source-built Lua bridge environment, then pass repository root, original maps_s.pak, four exited save paths and a fresh output directory. It only builds test projects and invokes the existing unchanged native53 owner/observer QA. Native QA source is not duplicated or claimed as new.
+
+Source preparation and execution outcomes are separate. Read the accompanying evidence package for the actual final five pins, measured check counts and any failure/warnings. Never inherit previous common28 PASS just because53-specific files are unchanged: joint36's shared UnitySourceCurve and observer catalog did change. Missing visuals and any earlier unexplained Field failure remain separate boundaries.

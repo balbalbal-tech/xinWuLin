@@ -393,6 +393,8 @@ internal static class MobileBladeRootCombatPolicy
                 else if(cast.PhysicalAttack is not null)throw new InvalidDataException("blade_monster_factor_forbids_attack_snapshot");
                 MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
                 MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
+                MobileGunsaoRootPolicy.ValidateAccepted(state,id,cast);
+                MobileBawangRootPolicy.ValidateAccepted(state,id,cast);
                 MobileOrdinaryRootCastPolicy.Validate(state,id,cast);
                 ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
@@ -558,6 +560,18 @@ internal static class MobileBladeRootCombatPolicy
             return WuyingThreeImpactCombatArithmetic.Resolve(ordinal,cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(tripleOrdinal is not null)throw new InvalidDataException("wuying_three_ordinal_forbidden");
+        if(MobileGunsaoRootContract.IsGunsao(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("gunsao_single_primary_only");
+            MobileGunsaoRootPolicy.ValidateAccepted(state,id,cast);
+            return GunsaoRootCombatArithmetic.Resolve(cast.GunsaoSnapshot!.Stick,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
+        if(MobileBawangRootContract.IsBawang(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("bawang_single_primary_only");
+            MobileBawangRootPolicy.ValidateAccepted(state,id,cast);
+            return BawangRootCombatArithmetic.Resolve(cast.BawangSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
+        }
         if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
         {
             if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("qiongtu_single_primary_only");

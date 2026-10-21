@@ -20,9 +20,9 @@ internal sealed record MobileTumoDemoView(
 {
     internal const string LegacyNotice = "旧屠魔v1已由刀法动作演示v2替代，请使用BladeActionDemo入口和独立新档；旧存档保留且不会迁移。";
     internal static string NameOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", 11069 => "罗汉拳", 11070 => "迦叶腿", 11072 => "韦陀拳", 11073 => "文殊出云腿", 11075 => "大须弥掌", 11046 => "伏虎气功", 11076 => "无影脚", 11058 => "因陀罗雷印破", 11926 => "阳炎刀", 11931 => "烈炀斩", 11063 => "梅花拳法", 11065 => "金刚怒目", 11802 => "穷途棍法", 11806 => "驱蛇棍法", 11026 => "杨家破风枪", _ => "尚未选择刀法" };
+    { 1038 => "屠魔刀法", 11027 => "无怖刀法", 11036 => "斩魔刀法", 11037 => "燃木刀法", 11040 => "封魔刀法", 11041 => "无常刀法", 11038 => "达摩武经", 11069 => "罗汉拳", 11070 => "迦叶腿", 11072 => "韦陀拳", 11073 => "文殊出云腿", 11075 => "大须弥掌", 11046 => "伏虎气功", 11076 => "无影脚", 11058 => "因陀罗雷印破", 11926 => "阳炎刀", 11931 => "烈炀斩", 11063 => "梅花拳法", 11065 => "金刚怒目", 11802 => "穷途棍法", 11803 => "棍扫六合", 11793 => "霸王拳", 11806 => "驱蛇棍法", 11026 => "杨家破风枪", _ => "尚未选择刀法" };
     internal static string IconOf(int displaySkillId) => displaySkillId switch
-    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", 11069 => "UI_Skill:luo_han_quan", 11070 => "UI_Skill:jia_ye_tui", 11072 => "UI_Skill:wei_tuo_quan", 11073 => "UI_Skill:wen_shu_chu_yun_tui", 11075 => "UI_Skill:da_xu_mi_zhang", 11046 => "UI_Skill:fu_hu_qi_gong", 11076 => "UI_Skill:wu_ying_jiao", 11058 => "UI_Skill:yin_tuo_luo_lei_yin_po", 11926 => "UI_Skill:yang_yan_dao", 11931 => "UI_Skill:lie_yang_zhan", 11063 => "UI_Skill:mei_hua_quan_fa", 11065 => "UI_Skill:jin_gang_nu_mu", 11802 => "UI_Skill:qiong_tu_gun_fa", 11806 => "UI_Skill:qu_she_gun_fa", 11026 => "UI_Skill:yang_jia_po_feng_qiang", _ => "" };
+    { 1038 => "UI_Skill:tu_mo_dao_fa", 11027 => "UI_Skill:wu_bu_dao_fa", 11036 => "UI_Skill:zhan_mo_dao_fa", 11037 => "UI_Skill:ran_mu_dao_fa", 11040 => "UI_Skill:feng_mo_gun_fa", 11041 => "UI_Skill:wu_chang_gun_fa", 11038 => "UI_Skill:da_mo_wu_jing", 11069 => "UI_Skill:luo_han_quan", 11070 => "UI_Skill:jia_ye_tui", 11072 => "UI_Skill:wei_tuo_quan", 11073 => "UI_Skill:wen_shu_chu_yun_tui", 11075 => "UI_Skill:da_xu_mi_zhang", 11046 => "UI_Skill:fu_hu_qi_gong", 11076 => "UI_Skill:wu_ying_jiao", 11058 => "UI_Skill:yin_tuo_luo_lei_yin_po", 11926 => "UI_Skill:yang_yan_dao", 11931 => "UI_Skill:lie_yang_zhan", 11063 => "UI_Skill:mei_hua_quan_fa", 11065 => "UI_Skill:jin_gang_nu_mu", 11802 => "UI_Skill:qiong_tu_gun_fa", 11803 => "UI_Skill:gun_sao_liu_he", 11793 => "UI_Skill:ba_wang_quan", 11806 => "UI_Skill:qu_she_gun_fa", 11026 => "UI_Skill:yang_jia_po_feng_qiang", _ => "" };
     internal Jianxia2.Shared.MobileBladeActionDefinition? Selected => SourceKnown ? Definitions.SingleOrDefault(d => d.DisplaySkillId == SelectedDisplaySkillId) : null;
     internal string Name => Selected is { } d ? NameOf(d.DisplaySkillId) : RootCombat ? "尚未选择技能" : NameOf(0);
     internal long? ManaCost => Selected?.ManaCost;
@@ -180,7 +180,9 @@ internal sealed record MobileTumoDemoView(
         11931 => "消耗聚气1；原1056/1069伤害双段与动作声音；NEW 333/599毫秒结算，首击致死跳过。缓速、1070/1201及飞行未接。",
         11065 => "消耗独立聚气2；原金刚动作，NEW Cleanup第3阶段866毫秒单NPC结算，非266毫秒出招点；无原命中声效。2380概率子招未接。",
         11063 => "NEW单NPC主击；显式世界五属性、真实拳套、MP1、1秒冷却；原动作命中特效声音；NEW主击提交触发2377聚气+1，不执行Recovery或原Wait3时序。",
+        11793 => "NEW单NPC主击；真实拳套normal-attack与显式五属性，源MP4/X180，1秒冷却；原完整动作、Sphere一层命中与bwqC。双手Ready及三null-Sprite层禁用；未执行眩晕、子236、弹道与群攻。",
         11802 => "NEW单NPC主击；真实水火棍、显式五属性、MP1、1秒冷却；原动作和命中声，194无声。导弹69、2340/2341、扇形群攻与命中特效未恢复。",
+        11803 => "NEW单NPC主击；真实水火棍、显式五属性、MP1、1秒冷却；原动作和命中声，194无声。NEW停步可取消，与原可移不可取消不同；群攻、596/2342与原Go特效未恢复。",
         11806 => "NEW单次主击；真实水火棍、MP3、2秒冷却；原动作声音，242/243派生及棍影未恢复。",
         11026 => "NEW单次主击；真实铁枪、MP3、4秒冷却；原动作声音，746及原三飞行段未恢复。",
         _ => "先选择服务器已确认的技能，查看当前可用内容。"

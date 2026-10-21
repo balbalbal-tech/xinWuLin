@@ -375,6 +375,8 @@ public sealed partial class MobileBootstrapClient
             s.Revision < 0 || s.ServerTimeMs < 0 || s.SourceSkillId != 0 || s.DisplaySkillId != 0 || s.Level != 0 || s.ManaCost != 0 ||
             s.ActionCatalogVersion != (BladeRootMode ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) ||
             !(BladeRootMode ? MobileBladeRootCombatContract.IsCatalogShapeValid(s.Definitions) : MobileBladeActionContract.IsCatalogShapeValid(s.Definitions)) ||
+            BladeRootMode && s.Definitions!.Any(d=>MobileGunsaoRootContract.IsGunsao(d.DefinitionId)&&!MobileGunsaoRootContract.MatchesWorldDefinition(d,EnableBladeRootEndurance)) ||
+            BladeRootMode&&s.Definitions.Any(d=>MobileBawangRootContract.IsBawang(d.DefinitionId)&&!MobileBawangRootContract.MatchesWorldDefinition(d,EnableBladeRootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:EnableBladeRootField?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode)) ||
             s.RootImpact is not null && (!BladeRootMode || !BladeRootWitnessShapeValid(s.RootImpact)) ||
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||

@@ -57,6 +57,8 @@ public sealed partial class MobileBootstrapClient
                 !TumoBasicStateShapeValid(state, held.BasicAttackAccepted, held.BladeBasicAttackAccepted, held.GloveBasicAttackAccepted, held.StaffBasicAttackAccepted) || !TumoCooldownStateShapeValid(state, held.RootCombat) || !TumoGasStateShapeValid(state, held.RootCombat)) return false;
             if (!held.RootCombat) return state.RootImpact is null;
             if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
+            if(state.Definitions!.Any(d=>MobileGunsaoRootContract.IsGunsao(d.DefinitionId)&&!MobileGunsaoRootContract.MatchesWorldDefinition(d,held.RootEndurance)))return false;
+            if(state.Definitions!.Any(d=>MobileBawangRootContract.IsBawang(d.DefinitionId)&&!MobileBawangRootContract.MatchesWorldDefinition(d,held.RootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:held.RootField?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode)))return false;
             if (state.RootImpact is not { } witness) return true;
             if (held.Ended || !TumoImpactStageValid(held.Definition, held.Stage) || held.FirstImpactLethalSkip || held.ImpactInvalidated || held.Witness is not null ||
                 held.Definition is not { } stateDefinition || !state.Saved || !(state.Definitions.Any(d => Equals(d, stateDefinition)) || held.BasicAttackAccepted && state.BasicAttack?.Definition == stateDefinition || held.BladeBasicAttackAccepted && state.BladeBasicAttack?.Definition == stateDefinition || held.GloveBasicAttackAccepted && state.GloveBasicAttack?.Definition == stateDefinition || held.StaffBasicAttackAccepted && state.StaffBasicAttack?.Definition == stateDefinition) ||

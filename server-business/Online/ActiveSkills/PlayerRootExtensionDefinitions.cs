@@ -19,6 +19,11 @@ internal static class PlayerRootExtensionDefinitions
         RootWeaponCombatArithmetic.ValidateSource();
         MeihuaRootCombatArithmetic.ValidateSource();
         QiongtuRootCombatArithmetic.ValidateSource();
+        GunsaoRootCombatArithmetic.ValidateSource();
+        if(!string.Equals(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(GunsaoRootCombatArithmetic.CanonicalRules))),MobileGunsaoRootContract.ArithmeticRulesSha256,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("gunsao_recovery_source_arithmetic_contract_hash");
+        BawangRootCombatArithmetic.ValidateSource();
+        if(BawangRootCombatArithmetic.ProducerId!=MobileBawangRootContract.AttributeProducerId||BawangRootCombatArithmetic.ProducerHash!=MobileBawangRootContract.AttributeProducerSha256||BawangRootCombatArithmetic.ArithmeticRulesSha256!=MobileBawangRootContract.ArithmeticRulesSha256)throw new InvalidDataException("bawang_recovered_provider_contract_hash");
         if(!string.Equals(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(QiongtuRootCombatArithmetic.CanonicalRules))),MobileQiongtuRootContract.ArithmeticRulesSha256,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("qiongtu_source_arithmetic_contract_hash");
         if(MeihuaRootCombatArithmetic.ProducerHash!=MobileMeihuaRootContract.AttributeProducerSha256||

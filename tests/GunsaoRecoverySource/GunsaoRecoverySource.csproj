@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><CompileCandidateSources Condition="'$(CompileCandidateSources)'==''">true</CompileCandidateSources></PropertyGroup>
+<Target Name="RequirePinnedHost" BeforeTargets="ResolveReferences"><Error Condition="'$(HostSnapshot)' == ''" Text="Supply explicit source-built HostSnapshot; no implicit production build." /></Target>
+<ItemGroup>
+<Reference Include="$(HostSnapshot)/*.dll" Exclude="$(HostSnapshot)/Jianxia2.BusinessHost.Tests.dll"/>
+<Compile Include="../../shared/MobileGunsaoRootContract.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Compile Include="../../server-business/Online/ActiveSkills/GunsaoSourceConfig.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Compile Include="../../server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Content Include="$(HostSnapshot)/CombatSkills/Resources/**/*"><Link>CombatSkills/Resources/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+</ItemGroup>
+</Project>
