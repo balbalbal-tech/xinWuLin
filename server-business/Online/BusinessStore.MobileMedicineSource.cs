@@ -15,28 +15,19 @@ internal static class MobileMedicineSource
     internal const string GitBlob="55597aab9f4d748a925bdc056cccb6c22c6d3dcb";
     // Original 714216 AddNeiLiPercent: signed32 multiplication/division, then
     // clamp the increment to the missing MP. The current profile is exactly100.
+    // The legacy Max100 entry now consumes the same pinned source definition;
+    // its original finite resource domain and rejection behavior are unchanged.
+    private static readonly Lazy<ImmediateMedicineDefinition> Current=new(()=>MobileImmediateMedicineCatalog.Load(
+        Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")).Require(1,0,45,ImmediateMedicineEffect.ManaPercent));
     internal static int RestoreMana(int before,int maximum)
     {
         if(maximum!=100||before<0||before>=maximum)
             throw new InvalidOperationException("mobile_medicine_mana_domain_or_full");
-        int delta=checked(maximum*60)/100;
-        return checked(before+Math.Min(delta,maximum-before));
+        return Current.Value.Restore(before,maximum);
     }
     internal static MobileMedicineDefinition Load(string path)
     {
-        using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
-        if(file.Length is <1 or >1048576)throw new InvalidDataException("mobile_medicine_source_length");
-        byte[] bytes=new byte[checked((int)file.Length)];file.ReadExactly(bytes);
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=Sha256)
-            throw new InvalidDataException("mobile_medicine_source_sha");
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        var rows=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback)
-            .GetString(bytes).Replace("\r\n","\n",StringComparison.Ordinal).Split('\n');
-        var c=rows[122].Split('\t');
-        if(c.Length!=30||c[0]!="无常散"||c[1]!="1"||c[2]!="0"||c[3]!="45"||c[4]!="0"||c[5]!="1"||c[6]!="99"||
-            c[7]!="imme_mana_percent_add"||c[8]!="60"||c[9]!=""||c[10]!=""||c[11]!=c[7]||c[12]!=c[8]||
-            c[13]!=""||c[14]!=""||c[15]!=""||c[16]!="1"||c[17]!="-1"||c[23]!=""||c[24]!="7"||c[27]!="1080"||c[28]!="198")
-            throw new InvalidDataException("mobile_medicine_source_row");
-        return new(1,0,45,c[0],0,1,99,7,1080,198,60,Sha256);
+        var d=MobileImmediateMedicineCatalog.Load(path).Require(1,0,45,ImmediateMedicineEffect.ManaPercent);
+        return new(d.Genre,d.Detail,d.Particular,d.Name,d.Weight,d.Price,d.MaximumStack,d.SourceGrade,d.SourceCooldown,d.SourceEffect,d.Percent,d.SourceSha256);
     }
 }

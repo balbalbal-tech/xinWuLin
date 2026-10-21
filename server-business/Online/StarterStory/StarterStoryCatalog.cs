@@ -8,7 +8,11 @@ namespace Jianxia2.BusinessHost.StarterStory;
 
 internal sealed record StarterStoryDefinition(int Id, string Name, string FromNpc, string ToNpc,
     string FromKey, string ToKey, IReadOnlyList<string> AcceptDialogue, IReadOnlyList<string> FinishDialogue,
-    string AcceptTip, string FinishTip, int SourceLine);
+    string AcceptTip, string FinishTip, int SourceLine)
+{
+    // Other mode-specific catalogs retain their existing bounded handlers.
+    internal StarterStoryActionRules? Actions { get; init; }
+}
 
 // Finite source-rule implementation, not original Lua execution or original native
 // API equivalence. Every source and extracted dialogue is closed by checked hashes.
@@ -114,7 +118,8 @@ internal sealed class StarterStoryCatalog
             definitions.Add(id, new(id, cells[0], cells[3], cells[4], NpcKey(cells[3]), NpcKey(cells[4]),
                 Array.AsReadOnly(accept.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
                 Array.AsReadOnly(finish.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
-                accept[23], finish[23], row.GetProperty("line").GetInt32()));
+                accept[23], finish[23], row.GetProperty("line").GetInt32())
+                { Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards")) });
         }
         if (definitions.Count != 3) throw new InvalidDataException("starter_task_count");
         return new(definitions);

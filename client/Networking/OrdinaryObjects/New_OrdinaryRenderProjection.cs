@@ -6,7 +6,26 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
-public enum OrdinaryAssetContract { Male1011, Female10212, Creature1116, Creature1797, Creature1166, Creature1449, Creature1183 }
+// BEGIN GENERATED ORDINARY NPC PRESENTATION V1
+public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6 }
+public sealed record OrdinaryNpcProp(uint ModelId, string ResourceName, string ModelPath);
+public sealed record OrdinaryNpcPresentation(OrdinaryAssetContract Asset, uint PrototypeId, uint ModelId, string ModelPath, bool ShowCombatStats, int FallbackHeading, OrdinaryNpcProp? RightProp);
+public static class OrdinaryNpcPresentations
+{
+    private static readonly IReadOnlyList<OrdinaryNpcPresentation> entries = Array.AsReadOnly(new OrdinaryNpcPresentation[] {
+        new(OrdinaryAssetContract.Creature1116, 1116u, 4075u, "res://assets/characters/npc_10045.gltf", false, 270, new OrdinaryNpcProp(3035u, "wea_npc_10040_spear", "res://assets/characters/wea_npc_10040_spear.gltf")),
+        new(OrdinaryAssetContract.Creature1797, 1797u, 4300u, "res://assets/characters/npc_10170.gltf", false, 180, null),
+        new(OrdinaryAssetContract.Creature1166, 1166u, 4152u, "res://assets/characters/npc_10107.gltf", false, 180, null),
+        new(OrdinaryAssetContract.Creature1449, 1449u, 4134u, "res://assets/characters/npc_10088.gltf", false, 270, null),
+        new(OrdinaryAssetContract.Creature1183, 1183u, 4058u, "res://assets/characters/monster_10019.gltf", true, 270, null),
+    });
+    public static IReadOnlyList<OrdinaryNpcPresentation> Entries => entries;
+    public static OrdinaryNpcPresentation? Find(uint prototypeId, uint modelId) => entries.FirstOrDefault(x => x.PrototypeId == prototypeId && x.ModelId == modelId);
+    public static OrdinaryNpcPresentation? Find(OrdinaryAssetContract asset) => entries.FirstOrDefault(x => x.Asset == asset);
+    public static OrdinaryNpcPresentation Require(OrdinaryAssetContract asset) => Find(asset) ?? throw new InvalidDataException("ordinary_npc_asset");
+    public static bool IsResourcePath(string? path) => !string.IsNullOrEmpty(path) && entries.Any(x => x.ModelPath == path || x.RightProp?.ModelPath == path);
+}
+// END GENERATED ORDINARY NPC PRESENTATION V1
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
     Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null, int? Level = null)
 {
@@ -49,9 +68,12 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         {
             if (unit.CharPrototypeId != (definition?.PrototypeId ?? 1116u) || loc.ModelId != (definition?.ModelId ?? 4075u) || npc.Creature.SpawnId != (definition?.SpawnId ?? 24849u))
                 throw Invalid("creature_asset");
-            var asset = (unit.CharPrototypeId, loc.ModelId) switch { (1116u,4075u) => OrdinaryAssetContract.Creature1116, (1797u,4300u) => OrdinaryAssetContract.Creature1797, (1166u,4152u) => OrdinaryAssetContract.Creature1166, (1449u,4134u) => OrdinaryAssetContract.Creature1449, (1183u,4058u) => OrdinaryAssetContract.Creature1183, _ => throw Invalid("unmapped_asset") };
+            var presentation = OrdinaryNpcPresentations.Find(unit.CharPrototypeId, loc.ModelId) ?? throw Invalid("unmapped_asset");
+            if (canonical && (definition!.LeftWeapon != 0 || definition.RightWeapon < 0 ||
+                (presentation.RightProp?.ModelId ?? 0u) != (uint)definition.RightWeapon)) throw Invalid("canonical_presentation_weapons");
+            var asset = presentation.Asset;
             return new(message.Guid, asset, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
-                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees, Health64:asset==OrdinaryAssetContract.Creature1183?body.Values64[3]:null, MaximumHealth64:asset==OrdinaryAssetContract.Creature1183?body.Values64[4]:null, Level:asset==OrdinaryAssetContract.Creature1183?body.Values32[4]:null);
+                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees, Health64:presentation.ShowCombatStats?body.Values64[3]:null, MaximumHealth64:presentation.ShowCombatStats?body.Values64[4]:null, Level:presentation.ShowCombatStats?body.Values32[4]:null);
         }
         if (message.Guid.TypeId == 11 && body is PlayerCreateBody player && body is not HeroCreateBody)
         {

@@ -40,20 +40,13 @@ internal static class MobileWeaponInstancePolicy
     internal const string RebuildSha256="ed7382e75f534e6b3c151bcd73a2ea5ac3caf709416da646b757fcc95dfc9869";
     private sealed record Identity(uint Character,int Generation,uint Guid,uint Serial,uint Type,int Ordinal,MobileIronSpearGrant Grant);
     internal readonly record struct Template(int Ordinal,int Genre,int Detail,int Particular,WeaponTemplate Fields);
-    internal static Template Resolve(uint type)=>type switch
+    internal static Template Resolve(uint type)
     {
-        1006=>new(0,0,6,97,new(0,6,0,70,SourceAttack.PackPair(new(10,30)),0)),
-        1008=>new(1,0,4,108,new(0,4,0,50,SourceAttack.PackPair(new(10,24)),0)),
-        1009=>new(2,0,5,29,new(0,5,0,70,SourceAttack.PackPair(new(18,36)),0)),
-        1011=>new(3,0,9,75,new(0,9,0,70,SourceAttack.PackPair(new(14,28)),0)),
-        1002=>new(4,0,7,1,new(0,7,0,70,SourceAttack.PackPair(new(13,27)),SourceAttack.PackPair(new(22,44)))),
-        1005=>new(5,0,0,3,new(0,0,0,70,SourceAttack.PackPair(new(20,40)),SourceAttack.PackPair(new(17,33)))),
-        1007=>new(6,0,1,42,new(0,1,0,70,SourceAttack.PackPair(new(16,32)),0)),
-        1013=>new(7,0,11,1,new(0,11,0,70,SourceAttack.PackPair(new(13,27)),SourceAttack.PackPair(new(17,33)))),
-        // Exact GS(0,14,10016) durability50; mobile prototype durable70 is separate presentation metadata.
-        1015=>new(8,0,14,10016,new(0,14,0,50,SourceAttack.PackPair(new(60,120)),0)),
-        _=>throw new InvalidDataException("mobile_weapon_instance_unproven_type")
-    };
+        // Preserve the old preview-mode admission: ordinary-only blade/staff definitions
+        // do not gain a preview ordinal or an instance producer through this lookup.
+        var d=MobileWeaponSourceTemplates.RequirePreview(type,MobileIronSpearPolicy.SourceSha256);
+        return new(d.PreviewOrdinal!.Value,d.Genre,d.Detail,d.Particular,d.Fields);
+    }
     internal static uint TimeSeconds(long unixMilliseconds)
     {
         if(unixMilliseconds<0||unixMilliseconds/1000>uint.MaxValue)throw new InvalidDataException("mobile_weapon_instance_time_domain");

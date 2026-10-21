@@ -29,15 +29,16 @@ internal static class MobileRootMedicinePolicy
         "actual-root-only;FightState0;Party-null;no-learned-active-combat-or-Practice-status-owner;sourceGrade7-not-level-gate";
     internal static readonly string ProfileSha256=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
         MobileRootMedicineContract.CanonicalRules+"|"+DomainRules+"|source="+MobileMedicineSource.Sha256))).ToLowerInvariant();
-    private static readonly Lazy<bool> Source=new(()=>
+    private static readonly Lazy<(ImmediateMedicineDefinition Hp,ImmediateMedicineDefinition Mp)> Source=new(()=>
     {
-        string path=Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt");
-        if(MobileHpMedicineSource.Load(path)!=new MobileHpMedicineDefinition(1,0,42,"续命丹",0,1,99,7,3240,199,60,MobileMedicineSource.Sha256)||
-           MobileMedicineSource.Load(path)!=new MobileMedicineDefinition(1,0,45,"无常散",0,1,99,7,1080,198,60,MobileMedicineSource.Sha256))
+        var catalog=MobileImmediateMedicineCatalog.Load(Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt"));
+        var hp=catalog.Require(1,0,42,ImmediateMedicineEffect.LifePercent);var mp=catalog.Require(1,0,45,ImmediateMedicineEffect.ManaPercent);
+        if(hp.MaximumStack!=MobileRootMedicineContract.MaximumStack||mp.MaximumStack!=MobileRootMedicineContract.MaximumStack)
             throw new InvalidDataException("root_medicine_original_source");
-        return true;
+        return(hp,mp);
     });
     internal static void ValidateSource(){_=Source.Value;}
+    private static ImmediateMedicineDefinition DefinitionFor(long instance)=>MobileRootMedicineContract.IsHp(instance)?Source.Value.Hp:Source.Value.Mp;
     internal static StoredMobileRootMedicine? Find(OnlineState state,uint id)=>state.MobileMetricRecords.GetValueOrDefault(id)?.RootMedicine;
     internal static bool HasMedicine(OnlineState state,uint id)=>MobileBladeRootCombatPolicy.WorldEnabled(state)&&Find(state,id) is not null;
     internal static long Revision(OnlineState state,uint id)=>Find(state,id)?.Revision??0;
@@ -49,17 +50,21 @@ internal static class MobileRootMedicinePolicy
     internal static int RestoreLife(int before,int maximum)
     {
         if(maximum!=105||before<1||before>=maximum)throw new InvalidOperationException("root_medicine_health_domain_or_full");
-        return checked(before+Math.Min(checked(maximum*60)/100,maximum-before));
+        return Source.Value.Hp.Restore(before,maximum);
     }
     internal static int RestoreMana(int before,int maximum)
     {
         if(maximum!=110||before<0||before>=maximum)throw new InvalidOperationException("root_medicine_mana_domain_or_full");
-        return checked(before+Math.Min(checked(maximum*60)/100,maximum-before));
+        return Source.Value.Mp.Restore(before,maximum);
     }
-    internal static bool ItemShape(StoredAdventureItem? item)=>item is not null&&item.InstanceId is>=4 and<=7&&item.Generation==1&&
-        item.Genre==1&&item.Detail==0&&item.Particular==(MobileRootMedicineContract.IsHp(item.InstanceId)?42:45)&&
-        item.Name==(MobileRootMedicineContract.IsHp(item.InstanceId)?"续命丹":"无常散")&&item.Weight==0&&item.RequiredLevel==0&&item.EquipmentSlot==0&&
-        item.SourceCatalogSha256==MobileMedicineSource.Sha256&&item.Quantity>=1&&item.Quantity<=MobileRootMedicineContract.InitialQuantity(item.InstanceId);
+    internal static bool ItemShape(StoredAdventureItem? item)
+    {
+        if(item is null||item.InstanceId is <4 or >7||item.Generation!=1)return false;
+        var d=DefinitionFor(item.InstanceId);
+        return item.Genre==d.Genre&&item.Detail==d.Detail&&item.Particular==d.Particular&&item.Name==d.Name&&item.Weight==d.Weight&&
+            item.RequiredLevel==0&&item.EquipmentSlot==0&&item.SourceCatalogSha256==d.SourceSha256&&item.Quantity>=1&&
+            item.Quantity<=d.MaximumStack&&item.Quantity<=MobileRootMedicineContract.InitialQuantity(item.InstanceId);
+    }
     private static StoredMobileRootMedicine Shape(OnlineState state,uint id)
     {
         var owner=Find(state,id)??throw new InvalidDataException("root_medicine_owner");
@@ -205,9 +210,10 @@ internal static class MobileRootMedicinePolicy
         var grant=new MobileRootMedicineGrantReceipt(MobileRootMedicineContract.PolicyId,1,operation,requestHash,id,generation,movementSession,mapId,now,r.Player,r.Actor,r.Metric,rows);
         foreach(var row in rows)
         {
-            bool hp=MobileRootMedicineContract.IsHp(row.SourceInstanceId);
-            inventory.Items.Add(row.SourceInstanceId,new StoredAdventureItem{InstanceId=row.SourceInstanceId,Generation=1,Genre=1,Detail=0,Particular=hp?42:45,
-                Name=hp?"续命丹":"无常散",Quantity=(int)row.Count,Weight=0,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=MobileMedicineSource.Sha256});
+            var d=DefinitionFor(row.SourceInstanceId);
+            inventory.Items.Add(row.SourceInstanceId,new StoredAdventureItem{InstanceId=row.SourceInstanceId,Generation=1,
+                Genre=d.Genre,Detail=d.Detail,Particular=d.Particular,Name=d.Name,Quantity=(int)row.Count,Weight=d.Weight,
+                RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=d.SourceSha256});
             inventory.BagSlots[(int)row.Slot]=row.SourceInstanceId;
         }
         inventory.NextInstanceId=MobileRootWeaponExtensionPolicy.NextInstanceId(MobileTumoEquipmentPolicy.Find(next,id)??throw new InvalidDataException("root_medicine_weapon_owner"),true);

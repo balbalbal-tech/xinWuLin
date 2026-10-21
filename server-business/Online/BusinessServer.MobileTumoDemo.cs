@@ -59,6 +59,10 @@ public sealed partial class BusinessServer
         if(MobileBladeRootEnduranceEnabled)BladeRootEnduranceDefinitions.ValidateOriginalSources(root);
         else if(MobileBladeRootCombatEnabled)BladeRootCombatDefinitions.ValidateOriginalSources(root);
         else BladeActionDefinitions.ValidateOriginalSources(root);
+        // Demo-only startup must reject the same stale generated cost projection.
+        foreach(var definition in new[]{BladeActionDefinitions.Tumo,BladeActionDefinitions.Wubu})
+            _=ConfiguredSkillManaDebit.Require(definition.SourceSkillId,definition.DisplaySkillId,
+                definition.Level,definition.ManaCost,false);
         _mobileTumoManaCost=BladeActionDefinitions.Tumo.ManaCost;
         if(_mobileTumoManaCost!=1||BladeActionDefinitions.Wubu.ManaCost!=_mobileTumoManaCost)
             throw new InvalidDataException("blade_action_source_mana_domain");
@@ -233,45 +237,14 @@ public sealed partial class BusinessServer
             var qiOwner=_store.State.MobileAggregatedQi?.GetValueOrDefault(id);
             var qiExtensionOwner=_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id);
             var qiRecoveryOwner=_store.State.MobileAggregatedQiRecovery?.GetValueOrDefault(id);
-            NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic||qiOnly?null:definition switch
-            {
-                {SourceSkillId:2367,DisplaySkillId:11049,Level:1,ManaCost:10} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareMingjing2367Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:2337,DisplaySkillId:11803,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareGunsao2337Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:110,DisplaySkillId:11798,Level:1,ManaCost:5} when MobileBladeRootCombatEnabled&&MobileLiuheRootContract.MatchesDefinition(definition)=>
-                    scope.Registry.PrepareLiuhe110Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:107,DisplaySkillId:11793,Level:1,ManaCost:4} when MobileBladeRootCombatEnabled&&MobileBawangRootContract.MatchesDefinition(definition)=>
-                    scope.Registry.PrepareBawang107Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:2336,DisplaySkillId:11802,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareQiongtu2336Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:2374,DisplaySkillId:11063,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareMeihua2374Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:116,DisplaySkillId:11806,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareStick116Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:722,DisplaySkillId:11026,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareSpear722Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:2458,DisplaySkillId:11926,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareYangyanMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:51,DisplaySkillId:11058,Level:1,ManaCost:65} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareIndraMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                // Existing core MP8 capability is exact GS46, not an arbitrary debit.
-                {SourceSkillId:46,DisplaySkillId:11046,Level:1,ManaCost:8} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareMetricMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:31,DisplaySkillId:11038,Level:1,ManaCost:14} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareDamoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:28,DisplaySkillId:11041,Level:1,ManaCost:6} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareWuchangMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:25,DisplaySkillId:11040,Level:1,ManaCost:3} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareFengmoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:27,DisplaySkillId:11037,Level:1,ManaCost:5} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareRanmuMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:24,DisplaySkillId:11036,Level:1,ManaCost:2} when MobileBladeRootCombatEnabled=>
-                    scope.Registry.PrepareZhanmoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                {SourceSkillId:2359 or 2360,Level:1,ManaCost:1}=>
-                    scope.Registry.PrepareTumoDemoMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
-                _=>throw new InvalidOperationException("blade_action_named_mana_definition")
-            };
+            // Compiled Host definitions and their generated mana projection must agree.
+            // Client-supplied amounts never construct a debit capability.
+            if(!gasCost&&!basic&&!qiOnly&&MobileBladeRootCombatEnabled&&
+                !MobileBladeRootCombatContract.IsDefinitionShapeValid(definition))
+                throw new InvalidOperationException("blade_action_named_mana_definition");
+            NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic||qiOnly?null:
+                scope.Registry.PrepareConfiguredSkillMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp,
+                    ConfiguredSkillManaDebit.Require(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost,MobileBladeRootCombatEnabled));
             if(mana is not null&&(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost))
                 throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);

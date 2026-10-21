@@ -46,10 +46,10 @@ internal sealed partial record StoredTumoWeaponOwner
 }
 internal static class MobileTumoEquipmentPolicy
 {
-    internal static WeaponTemplate Template=>new(0,3,0,70,SourceAttack.PackPair(new(20,40)),0);
+    internal static WeaponTemplate Template=>MobileWeaponSourceTemplates.Require(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.SourceSha256).Fields;
     internal static WeaponTemplate GloveTemplate=>MobileWeaponInstancePolicy.Resolve(MobileLuohanWeaponCatalog.Type).Fields;
     // Exact original weapon.txt line140: GS(0,8,86), durability70, physical13..27, magic22..44.
-    internal static WeaponTemplate StaffTemplate=>new(0,8,0,70,SourceAttack.PackPair(new(13,27)),SourceAttack.PackPair(new(22,44)));
+    internal static WeaponTemplate StaffTemplate=>MobileWeaponSourceTemplates.Require(MobileFuhuWeaponCatalog.Type,MobileTumoWeaponCatalog.SourceSha256).Fields;
     private readonly record struct ItemDefinition(uint Type,uint Wire,int Index,int Detail,int Particular,int Weight,string Name,string Grant,WeaponTemplate Template);
     private static ItemDefinition Definition(uint id,int index)=>index switch
     {

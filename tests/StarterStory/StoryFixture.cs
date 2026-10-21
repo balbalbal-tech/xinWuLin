@@ -33,17 +33,11 @@ internal sealed class StoryFixture : IDisposable
             var credential = PasswordCredentials.Create(Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
             Store.State.Accounts.Add("storytest", new() { Username = "storytest", Salt = credential.Salt, PasswordHash = credential.Hash });
             var now = new DateTimeOffset(2026, 10, 6, 0, 0, 0, TimeSpan.Zero);
-            Store.State.Characters.Add(1, new(1, "storytest", "剧情测试", AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.Provenance, []));
-            Store.State.Gameplay.Actors.Add(1, new() { Id = 1, Generation = 1, Level = 1, Potential = 0,
-                Map = 100, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
-                Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] },
-                Travel = new() { FightState = 0, PartyId = null, InteractionDomain = "owned-npc-only" } });
-            var p = AdventureInitialPolicy.NewPlayer(1, now, 1011, "male"); Store.State.AdventurePlayers.Add(1, p);
             string nonce = AdventureInitialPolicy.Digest("fixture-story-creation");
-            Store.State.AdventureCreations.Add(AdventureInitialPolicy.CreationKey("storytest", nonce), new() { Account = "storytest", NonceSha256 = nonce,
-                RequestSha256 = AdventureInitialPolicy.RequestDigest("剧情测试", 1011, "male"), CharacterId = 1, CharacterGeneration = 1,
-                Name = "剧情测试", AppearanceId = 1011, Gender = "male", PolicyId = p.PolicyId, PolicySha256 = p.PolicySha256, CreatedUtc = now });
-            Store.State.NextCharacterId = 2; Store.Save();
+            // Use production fresh creation, never backfill an imported actor.
+            Store.CreateAdventurePlayer("storytest", AdventureInitialPolicy.CreationKey("storytest", nonce), nonce,
+                AdventureInitialPolicy.RequestDigest("剧情测试", 1011, "male"), "剧情测试", 1011, "male", now,
+                (_, _) => () => { });
         }
         Navigation = AdventureNavigation.Load(Path.Combine(root, "server-business/Online", AdventureNavigation.ResourceRelativePath));
         var catalog = StarterStoryCatalog.Load(Path.Combine(root, "server-business/Online", StarterStoryCatalog.ResourceRelativePath));

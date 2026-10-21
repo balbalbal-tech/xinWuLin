@@ -244,6 +244,11 @@ internal static class BladeRootCombatDefinitions
     }
     internal static void ValidateOriginalSources(string resourceRoot)
     {
+        // A stale build projection must fail before gameplay; source proof below
+        // remains mandatory. Regenerate, never manually synchronize two cost tables.
+        foreach(var definition in All.Where(d=>d.ManaCost>0))
+            _=Jianxia2.Server.GS.WalkStep.ConfiguredSkillManaDebit.Require(
+                definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost,true);
         PlayerRootExtensionDefinitions.ValidateOriginalSources(resourceRoot);
         LieyangSource.ValidateSource(resourceRoot);
         JingangSource.ValidateSource(resourceRoot);

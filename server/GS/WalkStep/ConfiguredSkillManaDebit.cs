@@ -1,0 +1,27 @@
+namespace Jianxia2.Server.GS.WalkStep;
+
+// Code-owned capability, not a deserializable DTO. Generated instances are the
+// only constructor callers. This does not grant a learned skill: the Host must
+// first admit the immutable definition, equipment, resources and target.
+public sealed partial class ConfiguredSkillManaDebit
+{
+    public int SourceSkillId { get; }
+    public int DisplaySkillId { get; }
+    public int Level { get; }
+    public int Cost { get; }
+    private readonly bool requiresRootCombat;
+    private ConfiguredSkillManaDebit(int source,int display,int level,int cost,bool root)
+    {SourceSkillId=source;DisplaySkillId=display;Level=level;Cost=cost;requiresRootCombat=root;}
+    public static ConfiguredSkillManaDebit Require(int source,int display,int level,int definitionCost,bool rootCombat)
+    {
+        var value=Rows.FirstOrDefault(r=>r.SourceSkillId==source&&r.DisplaySkillId==display&&r.Level==level);
+        if(value is null||value.Cost!=definitionCost||value.requiresRootCombat&&!rootCombat)
+            throw new InvalidOperationException("configured_skill_mana_definition_mismatch");
+        return value;
+    }
+    internal void Validate()
+    {
+        if(Cost is <1 or >1000000||!Rows.Any(row=>ReferenceEquals(row,this)))
+            throw new InvalidOperationException("configured_skill_mana_capability");
+    }
+}

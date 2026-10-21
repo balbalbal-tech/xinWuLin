@@ -27,27 +27,7 @@ internal static class OrdinaryPlayerEquipmentAppearance
             if (entry.Item.Count != 1) { unmapped++; continue; }
             if (entry.Slot == 10)
             {
-                weapon = entry.Item.TypeId switch
-                {
-                    1012 => CombatTestEquipmentAppearance.JadeMelodyQin,
-                    1014 => CombatTestEquipmentAppearance.ShortFlute,
-                    1004 => CombatTestEquipmentAppearance.WhiteFeather,
-                    1013 => CombatTestEquipmentAppearance.BlackIronClaw,
-                    1015 => CombatTestEquipmentAppearance.NoviceDagger,
-                    1005 => CombatTestEquipmentAppearance.FlyingFishHand,
-                    1007 => CombatTestEquipmentAppearance.WillowDart,
-                    1001 => CombatTestEquipmentAppearance.Blade,
-                    1006 => CombatTestEquipmentAppearance.IronSpear,
-                    1008 => CombatTestEquipmentAppearance.BambooBow,
-                    1009 => CombatTestEquipmentAppearance.WaterFireStick,
-                    1011 => CombatTestEquipmentAppearance.JudgePen,
-                    1002 => CombatTestEquipmentAppearance.WillowDualBlade,
-                    1010 => CombatTestEquipmentAppearance.Staff,
-                    2249 => CombatTestEquipmentAppearance.OriginalSword,
-                    2171 => CombatTestEquipmentAppearance.OriginalBlade,
-                    2177 => CombatTestEquipmentAppearance.OriginalStaff,
-                    _ => null
-                };
+                weapon = CombatTestEquipmentAppearance.FindByUnity(entry.Item.TypeId);
                 if (weapon is null) unmapped++;
             }
             else if (entry.Slot == 2 && entry.Item.TypeId == 7595)

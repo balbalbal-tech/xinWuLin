@@ -91,20 +91,19 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             await serial.WaitAsync(stop); acquired = true;
             bool female = load.Asset == OrdinaryAssetContract.Female10212;
             bool player = load.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212;
-            bool westNpc = load.Asset == OrdinaryAssetContract.Creature1797;
-            bool eastGuide = load.Asset == OrdinaryAssetContract.Creature1166;
-            bool learningNpc = load.Asset == OrdinaryAssetContract.Creature1449;
-            bool combatHumanoid = load.Asset == OrdinaryAssetContract.Creature1183;
-            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide, learningNpc, combatHumanoid, femaleHero:female), stop);
+            var presentation = player ? null : OrdinaryNpcPresentations.Require(load.Asset);
+            var closure = await Task.Run(() => player
+                ? MobileBootstrapAssets.VerifyActor(project, true, stop, femaleHero:female)
+                : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : combatHumanoid ? MobileBootstrapAssets.CombatHumanoidModel : learningNpc ? MobileBootstrapAssets.LearningNpcModel : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
+                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : presentation!.ModelPath,
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
-            if (!player && !westNpc && !eastGuide && !learningNpc && !combatHumanoid) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
-                ResourceName = "wea_npc_10040_spear", ModelPath = MobileBootstrapAssets.SpearModel });
+            if (presentation?.RightProp is { } prop) candidate.SetSourceProps(null, new NativeModelState {
+                ModelId = prop.ModelId, ResourceName = prop.ResourceName, ModelPath = prop.ModelPath });
             candidate.Name = "OrdinaryActor_" + load.Entry.Guid.Raw.ToString("x16");
             var label = new Label3D { Name = "OrdinaryName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
                 FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
@@ -141,7 +140,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
-        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, value.Asset == OrdinaryAssetContract.Creature1183);
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true);
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
@@ -166,13 +165,13 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
-        actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
+        actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : OrdinaryNpcPresentations.Require(value.Asset).FallbackHeading));
         actor.SetSourceScale(1);
     }
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {
         if (scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
-            value.Asset != OrdinaryAssetContract.Creature1183) return;
+            OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats != true) return;
         // Exact admitted82/85 values. The combat creature uses its own received
         // absolute HP; remote players retain the existing proportional contract.
         // No absolute HP is reconstructed from the

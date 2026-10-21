@@ -124,9 +124,13 @@ internal sealed partial class StarterStoryService
             long prior = player.Tasks[StarterStoryPolicy.CompletionVariable(taskId)]; player.Tasks[StarterStoryPolicy.CompletionVariable(taskId)] &= ~StarterStoryPolicy.CompletionMask(taskId);
             effects.Add(new("completion-bit-clear", taskId, prior, player.Tasks[StarterStoryPolicy.CompletionVariable(taskId)]));
             player.Tasks[slot] = taskId; effects.Add(new("active-task", slot, 0, taskId));
-            prior = player.Tasks[3359]; player.Tasks[3359] = checked(prior + 1); effects.Add(new("task-variable-add", 241, prior, player.Tasks[3359], "3359"));
+            if (catalog.Definitions[taskId].Actions is { } sourceActions)
+                ApplySourceActions(player, actor, sourceActions.Accept, effects);
+            else
+            {
+                prior = player.Tasks[3359]; player.Tasks[3359] = checked(prior + 1); effects.Add(new("task-variable-add", 241, prior, player.Tasks[3359], "3359"));
+            }
             if (StarterTownPolicy.IsTask(taskId)) AcceptTown(player, taskId, effects);
-            if (taskId == 263) Reset3378(player, effects);
             if (taskId == 268) effects.Add(new("statistic", 965, 0, 1, "MainTask_New6B"));
             if (taskId == 273)
             {
@@ -159,24 +163,8 @@ internal sealed partial class StarterStoryService
                 ApplyCityRewards(player, actor, taskId, effects);
                 return;
             }
-            prior = player.Experience; player.Experience = awardExperience(prior, 10);
-            if (player.Experience < prior || player.Experience > Math.Min(StarterStoryPolicy.ExperienceCap, checked(prior + 10)))
-                throw new InvalidDataException("starter_experience_adapter_domain");
-            effects.Add(new("experience", 243, prior, player.Experience, StarterStoryPolicy.ExperiencePolicy));
-            if (taskId == 261)
-            {
-                // The exact finite metric is derived from the canonical finished
-                // bit in the same snapshot. No second writable counter or external
-                // telemetry send can drift/replay independently of that completion.
-                effects.Add(new("statistic", 964, 0, 1, "MainTask_New1B"));
-            }
-            if (taskId == 262) GrantWeapon(player, effects);
-            if (taskId == 263)
-            {
-                var economy = actor.Economy!;
-                prior = economy.Cash!.Value; economy.Cash = checked(prior + 50);
-                effects.Add(new("cash", 245, prior, economy.Cash.Value)); Reset3378(player, effects);
-            }
+            var sourceActions = catalog.Definitions[taskId].Actions ?? throw new InvalidDataException("starter_action_rules_required");
+            ApplySourceActions(player, actor, sourceActions.Finish, effects);
         });
 
     // Equipment is a NEW authoritative transfer of an existing singleton owned
@@ -321,9 +309,14 @@ internal sealed partial class StarterStoryService
         if(taskId is 279 or 282 && !ObjectiveMet(player,taskId))return "novice_actual_items_required";
         if(taskId == 281 && player.Inventory.NextInstanceId > int.MaxValue)return "starter_item_identity_exhausted";
         if(taskId == 280 && actor.Economy!.Cash > long.MaxValue-50)return "starter_cash_overflow";
-        if ((taskId is 262 or 264 or 265 or 266 or 267 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
+        if (task.Actions is { } sourceActions)
+        {
+            if (sourceActions.FinishItemCount != 0 && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
+            if (actor.Economy!.Cash > long.MaxValue - sourceActions.FinishCash) return "starter_cash_overflow";
+        }
+        if ((taskId is 264 or 265 or 266 or 267 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
         if (taskId == 273 && actor.Economy!.Cash > long.MaxValue - 500) return "starter_cash_overflow";
-        if ((taskId is 263 or 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
+        if ((taskId is 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
         return "";
     }
     private static bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
@@ -353,7 +346,7 @@ internal sealed partial class StarterStoryService
     {
         long before = player.Tasks[3378]; player.Tasks[3378] = 0; effects.Add(new("task-variable-set", 657, before, 0, "3378"));
     }
-    private static void GrantWeapon(StoredAdventurePlayer player, List<StarterStoryEffect> effects)
+    private static void GrantWeapon(StoredAdventurePlayer player, StarterStoryAction action, List<StarterStoryEffect> effects)
     {
         long id = player.Inventory.NextInstanceId;
         var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = StarterStoryCatalog.RewardGenre,
@@ -362,7 +355,7 @@ internal sealed partial class StarterStoryService
             EquipmentSlot = StarterStoryCatalog.RewardEquipmentSlot, SourceCatalogSha256 = StarterStoryCatalog.SourceSha256 };
         int cell = player.Inventory.BagSlots.IndexOf(0);
         player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
-        effects.Add(new("item-grant", 244, 0, id, "0,0,10015,1,1,-1,-1,-1,-1,-1,-1"));
+        effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
     }
     private static bool HasRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells >= StarterStoryPolicy.RequiredFreeCells &&
         p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= StarterStoryPolicy.RequiredWeight;
