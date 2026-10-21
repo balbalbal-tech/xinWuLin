@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><CompileCandidateSources Condition="'$(CompileCandidateSources)'==''">true</CompileCandidateSources></PropertyGroup>
+<Target Name="RequirePinnedHost" BeforeTargets="ResolveReferences"><Error Condition="'$(HostSnapshot)' == ''" Text="Supply explicit source-built HostSnapshot; no implicit production build." /></Target>
+<ItemGroup>
+<Reference Include="$(HostSnapshot)/*.dll" Exclude="$(HostSnapshot)/Jianxia2.BusinessHost.Tests.dll"/>
+<Compile Include="../../shared/MobileMingjingRootContract.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Compile Include="../../server-business/Online/ActiveSkills/MingjingSourceConfig.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Compile Include="../../server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs" Condition="'$(CompileCandidateSources)'=='true'"/>
+<Content Include="$(HostSnapshot)/CombatSkills/Resources/**/*"><Link>CombatSkills/Resources/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+<Content Include="../../server-business/Online/CombatSkills/Resources/mingjing/2367.lua"><Link>CombatSkills/Resources/mingjing/2367.lua</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+</ItemGroup>
+</Project>

@@ -58,6 +58,7 @@ public sealed partial class MobileBootstrapClient
             if (!held.RootCombat) return state.RootImpact is null;
             if (!MobileBladeRootCombatContract.IsCatalogShapeValid(state.Definitions)) return false;
             if(state.Definitions!.Any(d=>MobileGunsaoRootContract.IsGunsao(d.DefinitionId)&&!MobileGunsaoRootContract.MatchesWorldDefinition(d,held.RootEndurance)))return false;
+            if(state.Definitions!.Any(d=>MobileMingjingRootContract.IsMingjing(d.DefinitionId)&&!MobileMingjingRootContract.MatchesWorldDefinition(d,held.RootEndurance)))return false;
             if(state.Definitions!.Any(d=>MobileBawangRootContract.IsBawang(d.DefinitionId)&&!MobileBawangRootContract.MatchesWorldDefinition(d,held.RootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:held.RootField?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode)))return false;
             if (state.RootImpact is not { } witness) return true;
             if (held.Ended || !TumoImpactStageValid(held.Definition, held.Stage) || held.FirstImpactLethalSkip || held.ImpactInvalidated || held.Witness is not null ||

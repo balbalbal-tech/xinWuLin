@@ -28,11 +28,11 @@ internal static class MobileBladeRootAdmissionShapes
     });
 
     internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
-        HasDigestShape(value)&&(MobileAggregatedQiExtensionContract.MatchesDefinition(value)||MobileAggregatedQiRootContract.MatchesDefinition(value)||value!.AggregatedQiCost is null&&(Rows.Any(row=>Matches(row,value!))||MobilePlayerRootExtensionContract.MatchesDefinition(value)||MobilePlayerRootBatch2Contract.MatchesDefinition(value)||MobilePlayerRootWeaponContract.MatchesDefinition(value)||MobileMeihuaRootContract.MatchesDefinition(value)||MobileQiongtuRootContract.MatchesDefinition(value)||MobileGunsaoRootContract.MatchesDefinition(value)||MobileBawangRootContract.MatchesDefinition(value)));
+        HasDigestShape(value)&&(MobileAggregatedQiExtensionContract.MatchesDefinition(value)||MobileAggregatedQiRootContract.MatchesDefinition(value)||value!.AggregatedQiCost is null&&(Rows.Any(row=>Matches(row,value!))||MobilePlayerRootExtensionContract.MatchesDefinition(value)||MobilePlayerRootBatch2Contract.MatchesDefinition(value)||MobilePlayerRootWeaponContract.MatchesDefinition(value)||MobileMeihuaRootContract.MatchesDefinition(value)||MobileQiongtuRootContract.MatchesDefinition(value)||MobileGunsaoRootContract.MatchesDefinition(value)||MobileBawangRootContract.MatchesDefinition(value)||MobileMingjingRootContract.MatchesDefinition(value)));
 
     internal static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)
     {
-        if(values is null||values.Count!=Rows.Count+MobilePlayerRootBatch2Contract.Current.Count+MobilePlayerRootWeaponContract.All.Count+6)return false;
+        if(values is null||values.Count!=Rows.Count+MobilePlayerRootBatch2Contract.Current.Count+MobilePlayerRootWeaponContract.All.Count+7)return false;
         for(int i=0;i<Rows.Count;i++)
             if(!HasDigestShape(values[i])||values[i].AggregatedQiCost is not null||!Matches(Rows[i],values[i]))return false;
         int at=Rows.Count;
@@ -50,10 +50,11 @@ internal static class MobileBladeRootAdmissionShapes
         if(!MobileQiongtuRootContract.MatchesDefinition(values[at++]))return false;
         if(values[at].DefinitionId!=MobileAggregatedQiExtensionContract.JingangDefinitionId||!MobileAggregatedQiExtensionContract.MatchesDefinition(values[at++]))return false;
         if(!MobileGunsaoRootContract.MatchesDefinition(values[at++]))return false;
-        return MobileBawangRootContract.MatchesDefinition(values[at]);
+        if(!MobileBawangRootContract.MatchesDefinition(values[at++]))return false;
+        return MobileMingjingRootContract.MatchesDefinition(values[at]);
     }
 
-    internal static bool ContainsDefinitionId(string? id)=>MobileAggregatedQiExtensionContract.IsResourceDefinition(id)||MobileAggregatedQiRootContract.IsResourceDefinition(id)||Rows.Any(row=>row.Id==id)||(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)) is not null;
+    internal static bool ContainsDefinitionId(string? id)=>MobileAggregatedQiExtensionContract.IsResourceDefinition(id)||MobileAggregatedQiRootContract.IsResourceDefinition(id)||Rows.Any(row=>row.Id==id)||(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id)) is not null;
 
     internal static bool HasFollowup(string? id)=>Rows.Any(row=>row.Id==id&&row.Followup is not null);
 
@@ -70,7 +71,7 @@ internal static class MobileBladeRootAdmissionShapes
                 46=>new(MobileFuhuRootContract.CooldownPolicyId,1,row.CooldownMs),
                 _=>new(MobileBladeCooldownContract.PolicyId,MobileBladeCooldownContract.Version,row.CooldownMs)
             };
-        return MobileAggregatedQiExtensionContract.Find(id)?.Cooldown??MobileAggregatedQiRootContract.Find(id)?.Cooldown??(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id))?.Cooldown;
+        return MobileAggregatedQiExtensionContract.Find(id)?.Cooldown??MobileAggregatedQiRootContract.Find(id)?.Cooldown??(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id))?.Cooldown;
     }
     // Exact sealed catalog12 canonical prefix. Appending a row cannot reinterpret old hashes.
     internal static string CooldownCanonicalRows=>string.Join("|",Rows.Take(7).Select(row=>FormattableString.Invariant($"{row.Source}:{row.Display}:{row.Id}:{row.CooldownMs}")));
@@ -80,7 +81,7 @@ internal static class MobileBladeRootAdmissionShapes
         foreach(var row in Rows)
             if(row.Id==id)return new(MobileLuohanRootContract.RequirementPolicyId,1,
                 row.Source==46?1010u:row.Source is 35 or 36 or 38 or 39 or 41?1005u:1001u,row.Source is 35 or 36 or 38 or 39 or 41?"gas":"mp",row.Source is 38 or 39 or 41?2:row.Source is 35 or 36?1:row.Mana);
-        return MobileAggregatedQiExtensionContract.Find(id)?.Requirement??MobileAggregatedQiRootContract.Find(id)?.Requirement??(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id))?.Requirement;
+        return MobileAggregatedQiExtensionContract.Find(id)?.Requirement??MobileAggregatedQiRootContract.Find(id)?.Requirement??(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id))?.Requirement;
     }
     private static bool HasDigestShape(MobileBladeActionDefinition? value)=>
         value is not null&&value.ConfigurationDigest is{Length:64}&&value.ConfigurationDigest.All(char.IsAsciiHexDigit);

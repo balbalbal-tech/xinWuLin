@@ -234,6 +234,7 @@ internal static class MobileTumoDemoPolicy
             MobileQiongtuRootPolicy.ValidateMarker(c);
             MobileGunsaoRootPolicy.ValidateMarker(c);
             MobileBawangRootPolicy.ValidateMarker(c);
+            MobileMingjingRootPolicy.ValidateMarker(c);
             for(int i=0;i<c.Casts.Count;i++)
             {
                 var v=c.Casts[i];var definition=DefinitionFor(s,v);
@@ -250,7 +251,7 @@ internal static class MobileTumoDemoPolicy
                     var after=before with{Current=gasValue,Revision=gasRevision};
                     if(v.GasCost!=cost||v.GasBefore!=before||v.GasAfter!=after)
                         throw new InvalidDataException("luohan_gas_receipt");
-                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.SourceSkillId==2337?MobileGunsaoRootPolicy.WireGuid(id):definition.SourceSkillId==2336?MobileQiongtuRootPolicy.WireGuid(id):definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.WireGuid(definition.SourceSkillId,id):definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
+                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.SourceSkillId==2367?MobileMingjingRootPolicy.WireGuid(id):definition.SourceSkillId==2337?MobileGunsaoRootPolicy.WireGuid(id):definition.SourceSkillId==2336?MobileQiongtuRootPolicy.WireGuid(id):definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.WireGuid(definition.SourceSkillId,id):definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
                         definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
                         MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
                 }
@@ -292,6 +293,7 @@ internal static class MobileTumoDemoPolicy
                 MobileQiongtuRootPolicy.ValidateAccepted(s,id,v);
                 MobileGunsaoRootPolicy.ValidateAccepted(s,id,v);
                 MobileBawangRootPolicy.ValidateAccepted(s,id,v);
+                MobileMingjingRootPolicy.ValidateAccepted(s,id,v);
                 MobileOrdinaryRootCastPolicy.Validate(s,id,v);
                 DaxumiRootCombatArithmetic.ValidateAccepted(s,v);
                 MobileDachengPassivePolicy.ValidateAccepted(s,id,v.DachengPassive);
@@ -402,12 +404,13 @@ internal static class MobileTumoDemoPolicy
         var bawang=MobileBawangRootContract.IsBawang(definition.DefinitionId)?MobileBawangRootPolicy.Capture(next,id):null;
         var qiongtu=MobileQiongtuRootContract.IsQiongtu(definition.DefinitionId)?MobileQiongtuRootPolicy.Capture(next,id):null;
         var gunsao=MobileGunsaoRootContract.IsGunsao(definition.DefinitionId)?MobileGunsaoRootPolicy.Capture(next,id):null;
-        var value=new StoredMobileTumoCast{GunsaoSnapshot=gunsao,BawangSnapshot=bawang,QiongtuSnapshot=qiongtu,JingangSnapshot=jingang,LieyangTwo=MobileAggregatedQiExtensionContract.IsLieyangFamily(definition.DefinitionId)?MobileLieyangTwoPolicy.Create():null,MeihuaSnapshot=meihua,WuyingThree=MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId)?MobileWuyingThreePolicy.Create():null,OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
+        var mingjing=MobileMingjingRootContract.IsMingjing(definition.DefinitionId)?MobileMingjingRootPolicy.Capture(next,id):null;
+        var value=new StoredMobileTumoCast{MingjingSnapshot=mingjing,GunsaoSnapshot=gunsao,BawangSnapshot=bawang,QiongtuSnapshot=qiongtu,JingangSnapshot=jingang,LieyangTwo=MobileAggregatedQiExtensionContract.IsLieyangFamily(definition.DefinitionId)?MobileLieyangTwoPolicy.Create():null,MeihuaSnapshot=meihua,WuyingThree=MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId)?MobileWuyingThreePolicy.Create():null,OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
             MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=emptyOrdinary?0:weapon.WireGuid,WeaponSerial=emptyOrdinary?0:weapon.Serial,TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
         value=MobileAggregatedQiExtensionContract.IsResourceDefinition(value.DefinitionId)?MobileAggregatedQiExtensionStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession,aggregatedQiPublicationComplete):MobileAggregatedQiStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession);
-        next.MobileTumoCasts[id]=MobileBawangRootPolicy.Activated(MobileGunsaoRootPolicy.Activated(MobileQiongtuRootPolicy.Activated(MobileJingangRootPolicy.Activated(MobileMeihuaRootPolicy.Activated(MobilePlayerRootWeaponPolicy.Activated(MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition),definition),definition),definition),definition),definition),definition);
+        next.MobileTumoCasts[id]=MobileMingjingRootPolicy.Activated(MobileBawangRootPolicy.Activated(MobileGunsaoRootPolicy.Activated(MobileQiongtuRootPolicy.Activated(MobileJingangRootPolicy.Activated(MobileMeihuaRootPolicy.Activated(MobilePlayerRootWeaponPolicy.Activated(MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition),definition),definition),definition),definition),definition),definition),definition);
         next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);
         return value;

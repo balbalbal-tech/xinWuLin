@@ -231,6 +231,8 @@ public sealed partial class BusinessServer
             var qiExtensionOwner=_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic||qiOnly?null:definition switch
             {
+                {SourceSkillId:2367,DisplaySkillId:11049,Level:1,ManaCost:10} when MobileBladeRootCombatEnabled=>
+                    scope.Registry.PrepareMingjing2367Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:2337,DisplaySkillId:11803,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareGunsao2337Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:107,DisplaySkillId:11793,Level:1,ManaCost:4} when MobileBladeRootCombatEnabled&&MobileBawangRootContract.MatchesDefinition(definition)=>

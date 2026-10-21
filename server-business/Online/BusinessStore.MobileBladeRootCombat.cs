@@ -395,6 +395,7 @@ internal static class MobileBladeRootCombatPolicy
                 MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
                 MobileGunsaoRootPolicy.ValidateAccepted(state,id,cast);
                 MobileBawangRootPolicy.ValidateAccepted(state,id,cast);
+                MobileMingjingRootPolicy.ValidateAccepted(state,id,cast);
                 MobileOrdinaryRootCastPolicy.Validate(state,id,cast);
                 ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
@@ -560,6 +561,12 @@ internal static class MobileBladeRootCombatPolicy
             return WuyingThreeImpactCombatArithmetic.Resolve(ordinal,cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(tripleOrdinal is not null)throw new InvalidDataException("wuying_three_ordinal_forbidden");
+        if(MobileMingjingRootContract.IsMingjing(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("mingjing_single_primary_only");
+            MobileMingjingRootPolicy.ValidateAccepted(state,id,cast);
+            return MingjingRootCombatArithmetic.Resolve(cast.MingjingSnapshot!.Staff,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
         if(MobileGunsaoRootContract.IsGunsao(cast.DefinitionId))
         {
             if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("gunsao_single_primary_only");

@@ -74,8 +74,10 @@ internal static class BladeRootCombatDefinitions
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog22All{get;}=Array.AsReadOnly(Catalog21All.Append(MobileMeihuaRootContract.Definition()).ToArray());
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog23All{get;}=Array.AsReadOnly(Catalog22All.Select(d=>d.DefinitionId==MobilePlayerRootBatch2Contract.YangyanDefinitionId?MobileAggregatedQiRootContract.Yangyan():d).Append(MobileAggregatedQiRootContract.Lieyang()).ToArray());
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog28All{get;}=Array.AsReadOnly(Catalog23All.Select(d=>d.DefinitionId switch{MobileAggregatedQiRootContract.YangyanDefinitionId=>MobileAggregatedQiExtensionContract.Yangyan(),MobileAggregatedQiRootContract.LieyangDefinitionId=>MobileAggregatedQiExtensionContract.Lieyang(),MobileMeihuaRootContract.DefinitionId=>MobileAggregatedQiExtensionContract.Meihua(),_=>d}).Append(MobileQiongtuRootContract.Definition()).Append(MobileAggregatedQiExtensionContract.Jingang()).ToArray());
-    // Append-only recovery32; preserved current28 definitions retain exact hashes.
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog28All.Append(MobileGunsaoRootContract.Definition()).Append(MobileBawangRootContract.Definition()).ToArray());
+    // Exact published catalog36 prefix, including Gunsao, Bawang and all Qi v4 identities.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog36All{get;}=Array.AsReadOnly(Catalog28All.Append(MobileGunsaoRootContract.Definition()).Append(MobileBawangRootContract.Definition()).ToArray());
+    // Candidate40 appends Mingjing without reinterpreting any earlier root hash.
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog36All.Append(MobileMingjingRootContract.Definition()).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)

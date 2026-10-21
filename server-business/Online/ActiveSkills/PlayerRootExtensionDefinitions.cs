@@ -20,6 +20,9 @@ internal static class PlayerRootExtensionDefinitions
         MeihuaRootCombatArithmetic.ValidateSource();
         QiongtuRootCombatArithmetic.ValidateSource();
         GunsaoRootCombatArithmetic.ValidateSource();
+        MingjingRootCombatArithmetic.ValidateSource();
+        if(!string.Equals(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(MingjingRootCombatArithmetic.CanonicalRules))),MobileMingjingRootContract.ArithmeticRulesSha256,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("mingjing_source_arithmetic_contract_hash");
         if(!string.Equals(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(GunsaoRootCombatArithmetic.CanonicalRules))),MobileGunsaoRootContract.ArithmeticRulesSha256,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("gunsao_recovery_source_arithmetic_contract_hash");
         BawangRootCombatArithmetic.ValidateSource();
