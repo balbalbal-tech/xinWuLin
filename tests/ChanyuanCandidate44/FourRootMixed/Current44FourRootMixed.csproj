@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="Program.cs;RuntimePins.cs;BladeRootWireProbe.cs;ChanyuanCrossCandidateAssertions.cs"/></ItemGroup>
+  <ItemGroup Condition="'$(HostSnapshot)' != '' and '$(NetworkingSnapshot)' != ''">
+    <Reference Include="$(HostSnapshot)/*.dll"/>
+    <Compile Include="$(NetworkingSnapshot)/**/*.cs" LinkBase="ProductionClient"/>
+    <Content Include="$(HostSnapshot)/**/*" Exclude="$(HostSnapshot)/*.dll;$(HostSnapshot)/*.pdb;$(HostSnapshot)/*.deps.json;$(HostSnapshot)/*.runtimeconfig.json"><Link>%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <Target Name="RequireExplicitSnapshots" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(HostSnapshot)' == '' or '$(NetworkingSnapshot)' == ''" Text="current44_explicit_HostSnapshot_and_NetworkingSnapshot_required"/>
+    <Error Condition="!Exists('$(HostSnapshot)/Jianxia2.BusinessHost.dll')" Text="current44_host_missing"/>
+    <Error Condition="!Exists('$(NetworkingSnapshot)/MobileBootstrap/MobileBootstrapClient.Chanyuan.cs')" Text="current44_actual_networking_source_missing"/>
+  </Target>
+</Project>

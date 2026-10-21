@@ -396,6 +396,7 @@ internal static class MobileBladeRootCombatPolicy
                 MobileGunsaoRootPolicy.ValidateAccepted(state,id,cast);
                 MobileBawangRootPolicy.ValidateAccepted(state,id,cast);
                 MobileMingjingRootPolicy.ValidateAccepted(state,id,cast);
+                MobileLiuheRootPolicy.ValidateAccepted(state,id,cast);
                 MobileOrdinaryRootCastPolicy.Validate(state,id,cast);
                 ordinaryEvents+=MobileOrdinaryRootCastPolicy.EventCount(cast);
                 if(cast.Status!="pending")ended++;
@@ -573,6 +574,12 @@ internal static class MobileBladeRootCombatPolicy
             if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("gunsao_single_primary_only");
             MobileGunsaoRootPolicy.ValidateAccepted(state,id,cast);
             return GunsaoRootCombatArithmetic.Resolve(cast.GunsaoSnapshot!.Stick,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+        }
+        if(MobileLiuheRootContract.IsLiuhe(cast.DefinitionId))
+        {
+            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("liuhe_single_primary_only");
+            MobileLiuheRootPolicy.ValidateAccepted(state,id,cast);
+            return LiuheRootCombatArithmetic.Resolve(cast.LiuheSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
         }
         if(MobileBawangRootContract.IsBawang(cast.DefinitionId))
         {

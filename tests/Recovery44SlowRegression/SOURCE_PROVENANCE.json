@@ -1,0 +1,118 @@
+{
+  "status": "NEW_LOCATION_SOURCE_ONLY_NOT_COMPILED_OR_RUN",
+  "originalActualRuns": [
+    {
+      "mode": "standard",
+      "session": 98239,
+      "assertions": 84,
+      "result": "recovery-20261020/blade44-slow-threeworld-source-v1/handoff-standard84-safe-v1/RESULT.json",
+      "resultSha256": "9e260885bfd3907ac1637bbf1266436a2adade6b2ba8ee43022922b6798a6410"
+    },
+    {
+      "mode": "endurance",
+      "session": 81520,
+      "assertions": 84,
+      "result": "recovery-20261020/blade44-slow-threeworld-source-v1/handoff-endurance84-safe-v1/RESULT.json",
+      "resultSha256": "71239458ccdc7f4bb8459c5ae11054c4fdffb7693b682a72b9a1783bf024bf13"
+    },
+    {
+      "mode": "field",
+      "session": 23589,
+      "assertions": 172,
+      "result": "recovery-20261020/blade44-slow-threeworld-source-v1/handoff-field172-safe-v1/RESULT.json",
+      "resultSha256": "174bb319114954e899362d15e884a56058257b1bfbe030205447fbb4f488d613"
+    }
+  ],
+  "mappings": [
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/Common/ReplayAuthorityBoundary.cs",
+      "portablePath": "tests/Recovery44SlowRegression/Common/ReplayAuthorityBoundary.cs",
+      "actualSha256": "6a0b0a8cbed51b58f57f50f848cd1fc1429948a8db6f063bc9297f508cd7986a",
+      "afterSha256": "6a0b0a8cbed51b58f57f50f848cd1fc1429948a8db6f063bc9297f508cd7986a",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/Common/SafeWireEvidence.cs",
+      "portablePath": "tests/Recovery44SlowRegression/Common/SafeWireEvidence.cs",
+      "actualSha256": "f38277d4fc526574e3aedb9103681a962d28a291596b029a066f3ba594193908",
+      "afterSha256": "f38277d4fc526574e3aedb9103681a962d28a291596b029a066f3ba594193908",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/Common/SourceIdleMpAudit.cs",
+      "portablePath": "tests/Recovery44SlowRegression/Common/SourceIdleMpAudit.cs",
+      "actualSha256": "3b908e3266cb3729e89299492455c737d61a10a24e3331af3891fbfa7da1d5f3",
+      "afterSha256": "3b908e3266cb3729e89299492455c737d61a10a24e3331af3891fbfa7da1d5f3",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowField/BladeRootWireProbe.cs",
+      "portablePath": "tests/Recovery44SlowRegression/SlowField/BladeRootWireProbe.cs",
+      "actualSha256": "dd6d88a5ddfd5c3b4e8e4eb7484b301d4b0cc0b2c761e09476c4711e5791a84d",
+      "afterSha256": "dd6d88a5ddfd5c3b4e8e4eb7484b301d4b0cc0b2c761e09476c4711e5791a84d",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowField/Program.cs",
+      "portablePath": "tests/Recovery44SlowRegression/SlowField/Program.cs",
+      "actualSha256": "2b3369a1001e045f1ad7960cbd9b01c92eabc8a72d81f98b47697d2ca72622af",
+      "afterSha256": "2b3369a1001e045f1ad7960cbd9b01c92eabc8a72d81f98b47697d2ca72622af",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowField/SlowField.csproj",
+      "portablePath": "tests/Recovery44SlowRegression/SlowField/SlowField.csproj",
+      "actualSha256": "0e7e0b4148bc7efc1ca41840758572aee45e2086d4447d33c114033c2faedf81",
+      "afterSha256": "0e7e0b4148bc7efc1ca41840758572aee45e2086d4447d33c114033c2faedf81",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowHost/BladeRootWireProbe.cs",
+      "portablePath": "tests/Recovery44SlowRegression/SlowHost/BladeRootWireProbe.cs",
+      "actualSha256": "dd6d88a5ddfd5c3b4e8e4eb7484b301d4b0cc0b2c761e09476c4711e5791a84d",
+      "afterSha256": "dd6d88a5ddfd5c3b4e8e4eb7484b301d4b0cc0b2c761e09476c4711e5791a84d",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowHost/Program.cs",
+      "portablePath": "tests/Recovery44SlowRegression/SlowHost/Program.cs",
+      "actualSha256": "e614e218ba1d2ad4536927c5d155449006e4fe8a7677ff1c9788c1ca66c34865",
+      "afterSha256": "e614e218ba1d2ad4536927c5d155449006e4fe8a7677ff1c9788c1ca66c34865",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    },
+    {
+      "actualCompiledPath": "recovery-20261020/blade44-slow-threeworld-source-v1/tests/SlowHost/SlowHost.csproj",
+      "portablePath": "tests/Recovery44SlowRegression/SlowHost/SlowHost.csproj",
+      "actualSha256": "0e7e0b4148bc7efc1ca41840758572aee45e2086d4447d33c114033c2faedf81",
+      "afterSha256": "0e7e0b4148bc7efc1ca41840758572aee45e2086d4447d33c114033c2faedf81",
+      "exactBytes": true,
+      "newLocationCompiled": false,
+      "newLocationExecuted": false
+    }
+  ],
+  "productionChanged": false,
+  "notInherited": [
+    "candidate43 ordinary results",
+    "movement",
+    "reentry",
+    "crossplayer",
+    "zeropeer",
+    "new formal255 Host pair"
+  ]
+}

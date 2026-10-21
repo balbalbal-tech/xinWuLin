@@ -239,6 +239,8 @@ public sealed partial class BusinessServer
                     scope.Registry.PrepareMingjing2367Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:2337,DisplaySkillId:11803,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>
                     scope.Registry.PrepareGunsao2337Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
+                {SourceSkillId:110,DisplaySkillId:11798,Level:1,ManaCost:5} when MobileBladeRootCombatEnabled&&MobileLiuheRootContract.MatchesDefinition(definition)=>
+                    scope.Registry.PrepareLiuhe110Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:107,DisplaySkillId:11793,Level:1,ManaCost:4} when MobileBladeRootCombatEnabled&&MobileBawangRootContract.MatchesDefinition(definition)=>
                     scope.Registry.PrepareBawang107Mana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp),
                 {SourceSkillId:2336,DisplaySkillId:11802,Level:1,ManaCost:1} when MobileBladeRootCombatEnabled=>

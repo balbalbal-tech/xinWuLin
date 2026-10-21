@@ -1,0 +1,2364 @@
+{
+  "status": "SOURCE_ONLY_FIXED_INPUTS_NOT_RUN",
+  "files": [
+    {
+      "base": "host44",
+      "path": "Admission1228.dll",
+      "bytes": 40448,
+      "sha256": "90fcbfd6d0460934a92ada08061979e85a571d908da6df5689b3907717781f7a"
+    },
+    {
+      "base": "host44",
+      "path": "Admission1228.pdb",
+      "bytes": 17068,
+      "sha256": "1b17f398e28b03c11fa79e9b058b82a17eb36518b2e7ba268a9e5c432650cf08"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/canonical-creature1116-v1.json",
+      "bytes": 668,
+      "sha256": "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/canonical-creature1166-v1.json",
+      "bytes": 661,
+      "sha256": "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/canonical-creature1183-v1.json",
+      "bytes": 652,
+      "sha256": "5ff564508a94f8d8fb9f3fac82145dc5b6a2acd0ebfb16918288bd1d2681e733"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/canonical-creature1449-v1.json",
+      "bytes": 652,
+      "sha256": "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/canonical-creature1797-v1.json",
+      "bytes": 667,
+      "sha256": "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/quanzhou-navigation-provenance.json",
+      "bytes": 4347,
+      "sha256": "e32fcaa367303764c6fd3dfe1f6b9ddbf2dd2cdf11b50e743e66f74e4e118aa4"
+    },
+    {
+      "base": "host44",
+      "path": "Adventure/Resources/quanzhou-navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/city-source-contract.json",
+      "bytes": 25121,
+      "sha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/female-source-contract.json",
+      "bytes": 7177,
+      "sha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/female-visual-identity.json",
+      "bytes": 4617,
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/manifest.json",
+      "bytes": 3163,
+      "sha256": "f7e2bdc98c3af7daedfa0fcdf2f2919b40fd0067f5f7afe85c78e90226851a7d"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/item/ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "base": "host44",
+      "path": "CityTour/Resources/original/settings/npc_search.ini",
+      "bytes": 29141,
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/bawang/107.lua",
+      "bytes": 1308,
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/damo/172.lua",
+      "bytes": 1418,
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/jingang/2380.lua",
+      "bytes": 1235,
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/lieyang/1069.lua",
+      "bytes": 1332,
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/lieyang/1070.lua",
+      "bytes": 1045,
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/lieyang/1201.lua",
+      "bytes": 939,
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/meihua/2377.lua",
+      "bytes": 1018,
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/gs1228.lua",
+      "bytes": 1064,
+      "sha256": "42941014c7df51ea1dd876fae8cf114875cb291d5c618cf2c6ca45f5bfc6a621"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/magic_attenuation.txt",
+      "bytes": 455,
+      "sha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/manifest.json",
+      "bytes": 1568,
+      "sha256": "878e958181d9487d2952a38abb3225bd16dfc8244d3f03835d6c7c43c366d752"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/skill_process_callback_s.lua",
+      "bytes": 24358,
+      "sha256": "903117c75ae86b487ff776bee01e434a85a8980bc3bf6b0c60628d2e0ecb683a"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/teacher/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/teacher/manifest.json",
+      "bytes": 745,
+      "sha256": "95363aeb438ba892170ac79328442d22e58ff56041b75f7be44f1238cccb5670"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/teacher/skill_tree.lua",
+      "bytes": 3661,
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/teacher/teacher.lua",
+      "bytes": 3176,
+      "sha256": "dade0a4b34c7c095f5888fd2120bf0a4fb9add8a911ed1c5a8f6fe48fd3863e7"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/tumo/2362.lua",
+      "bytes": 1035,
+      "sha256": "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/tumo/2363.lua",
+      "bytes": 1140,
+      "sha256": "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wubu/2364.lua",
+      "bytes": 1140,
+      "sha256": "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuchang/1910.lua",
+      "bytes": 1004,
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuying/188.lua",
+      "bytes": 1172,
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuying/189.lua",
+      "bytes": 1340,
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuying/190.lua",
+      "bytes": 1001,
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuying/191.lua",
+      "bytes": 1001,
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/yangyan/2465.lua",
+      "bytes": 1273,
+      "sha256": "b9e49bc0de4693023269172df90288184971a2a8f578ff751b75f4d5c54bb6ee"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/yangyan/2481.lua",
+      "bytes": 977,
+      "sha256": "f747f3e8e535d57ca5a33144e0b5672755c3c82046a7880c4d0d9f2da838936a"
+    },
+    {
+      "base": "host44",
+      "path": "CombatSkills/Resources/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/appearance-weapons.catalog.json",
+      "bytes": 3192,
+      "sha256": "ba2a1b598b4fd183f1a9d3d4fb88b0588b1026d2b40284bbac4278d15a07e678"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/catalog.json",
+      "bytes": 26533,
+      "sha256": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/cap.txt",
+      "bytes": 763350,
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/cloth.txt",
+      "bytes": 824147,
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/shoe.txt",
+      "bytes": 729435,
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestItems/Resources/original/settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestMap/Resources/npcs.original.txt",
+      "bytes": 699994,
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestMap/Resources/quanzhou-west-Npc_S.dat",
+      "bytes": 1709,
+      "sha256": "b0ac086554b0730bc5025d8f5a0090e3010bb5f18960b7e1bed401538e48e4bf"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestMap/Resources/quanzhou-west-navigation.json.gz",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47"
+    },
+    {
+      "base": "host44",
+      "path": "CombatTestMap/Resources/quanzhou-west.ini.raw",
+      "bytes": 477,
+      "sha256": "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/original/maps/map_list.ini",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/original/script/task/faction/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/original/script/\u4e2d\u539f\u4e00\u533a/\u5c11\u6797/npc/\u5c11\u6797\u65b9\u4e08.lua",
+      "bytes": 2183,
+      "sha256": "69a239d8ed1d4c355b90e14ad2f856129ddab6612aa4d99283e3a37726d523f5"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u95e8\u6d3e\u63a5\u5f15\u4eba.lua",
+      "bytes": 434,
+      "sha256": "364362d2c6e6dd1f401a72c90a0ce6f42641f5161cbf7924c2b0dc749065c2aa"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/original/settings/npc_search.ini",
+      "bytes": 29141,
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/sect-guide-worlddb.json",
+      "bytes": 4719,
+      "sha256": "3e98419eb366b7738910231c341d0fe42b5f80ff766c3a5483ac482d1e8832fa"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/semantic-anchor-projection.json",
+      "bytes": 3331,
+      "sha256": "761bc6af5f51dcbe1143002aedbac5e40d89f4d4f61d655a4b42c57296e81c80"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/shaolin-navigation.json.gz",
+      "bytes": 175717,
+      "sha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/shaolin-npc-semantic-anchors.json",
+      "bytes": 4913,
+      "sha256": "d482d32eab45b36df528f031c4e905a077ebcb90ae164e57ab1aabe14e75defa"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/shaolin-worlddb.json",
+      "bytes": 3952,
+      "sha256": "43396fee356707e60eb45ec18d0090d45b011bedb1fda03d3238bdf2fe3f4681"
+    },
+    {
+      "base": "host44",
+      "path": "FactionTravel/Resources/source-contract.json",
+      "bytes": 3617,
+      "sha256": "ddea39ea293937393cdfcf2849d30cc1a2a490092af48ca0f723e9675273b9b6"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActiveAiOwnership.dll",
+      "bytes": 46080,
+      "sha256": "e753b78d1b8b835187446df4c80391cabe7e67856068b296614238d0ca73198f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActiveAiOwnership.pdb",
+      "bytes": 19276,
+      "sha256": "973eb2cbc5e29c755b59b64e53897d369f09c8265ca616963cc550ace9501ed7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActiveEnemySearch.dll",
+      "bytes": 39424,
+      "sha256": "d0e5b1edc2e8ba6f0e421b3d00c352523ffa97ff15166c7c4d0db13e7f8c8747"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActiveEnemySearch.pdb",
+      "bytes": 16596,
+      "sha256": "0224c93655703193f491fae5cebd5a8fa2636e98505fe4f4f5e7037cbf0fd93c"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorCommands.dll",
+      "bytes": 12800,
+      "sha256": "77b72b06cffdd28e39216791f0b489637146921ae339300a3622bc5581577ac5"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorCommands.pdb",
+      "bytes": 12768,
+      "sha256": "e238341bb2df237dd45593960c31d0206b71880a95831ed235b18d6ccb634e28"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorInitialization.dll",
+      "bytes": 13824,
+      "sha256": "ccafd5baaac64f469db83a7880176aa0568aef02ed356b867d23b7bf3ad310c3"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorInitialization.pdb",
+      "bytes": 12140,
+      "sha256": "a098aa01e889ec2920d1cf0b95ea046134d9d3fee468696c0032a131806bfdb7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorSubobjects.dll",
+      "bytes": 12800,
+      "sha256": "ba1fbbfd560fb5b1104b49b3c08118d2f37eca829676af69ba88e998f8e3a5e5"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ActorSubobjects.pdb",
+      "bytes": 12084,
+      "sha256": "42f65e133b425a5e7176f5ff2a3071c23dc70b29e909e1d04dfb5eb4a1eb5ecf"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AllocationArithmetic.dll",
+      "bytes": 5120,
+      "sha256": "cac060c80784d26a9430d3b38f26aaf4704612b3b54e473ada670ad694115ef1"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AllocationArithmetic.pdb",
+      "bytes": 10856,
+      "sha256": "c35634cbb75410e7069e41b49ab79de490d5a49f3f3be3ae9b92a07acabfa2fc"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributeConstruction.dll",
+      "bytes": 15360,
+      "sha256": "2f50341900fe0c13a72b16173f8405ccbd113676c524494a548149a7477d1eb9"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributeConstruction.pdb",
+      "bytes": 13768,
+      "sha256": "75685e5e1b641268204a9d7c294547ace694fe616ff7ccda74ac06dd563e8ca8"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributeFreshReset.dll",
+      "bytes": 13824,
+      "sha256": "6db9a3119a7167e8d62bf7dd23a5c8e20f34e2df94fd59945ac18b5786220169"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributeFreshReset.pdb",
+      "bytes": 12996,
+      "sha256": "ea79637ce48e72ad44523b6d899c444832f23bbfdfdce87849b556c044fc9141"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributePackets.dll",
+      "bytes": 9728,
+      "sha256": "5eb19feb5fda49c65597642f798f337485e21d070061a454d499ed3dbf04ce1f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.AttributePackets.pdb",
+      "bytes": 11988,
+      "sha256": "7d89aba3d114aad819afe85e22fdf43a0f51440e0358cf726881771c19e54e53"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CharacterConstruction.dll",
+      "bytes": 10240,
+      "sha256": "0287efc047aae08bfe116a59d221a4a6fcb8d5e8954dbde389b19725f877fd0e"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CharacterConstruction.pdb",
+      "bytes": 12680,
+      "sha256": "d240486bbc6e55c8d345b67b92e150d6963c5381be637af1efe87feab7c3daf7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerComposition.dll",
+      "bytes": 8704,
+      "sha256": "f03d6f4848ae98f0f03ee83d9c98fda1e1a99980aee24100e123d3cbfe22c604"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerComposition.pdb",
+      "bytes": 12244,
+      "sha256": "bb7cae6d52d34fbb4517764c566ba79b8d30e0211f20d06f34680ea80adb138f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerDrain.dll",
+      "bytes": 7680,
+      "sha256": "4f94c5d586ecedcb928c228b30f610ad680810b351a01e76acf9616594bda7ae"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerDrain.pdb",
+      "bytes": 11412,
+      "sha256": "2cd91fe8251ed7526dd8e13ef225b18455da6b573c2e2fd2a85596eb4e4a3f93"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerRouting.dll",
+      "bytes": 14336,
+      "sha256": "24a704d6db07b58720f011a1913987718d150996723e7494c4d10db42c88b04a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.CheckerRouting.pdb",
+      "bytes": 15644,
+      "sha256": "4fe0b8a8b6cbcc24aedb823260027b126d865e4c42eddf0d8805ee671d450f70"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Ef8ManagedStorage.dll",
+      "bytes": 27648,
+      "sha256": "3a604771ccf7fdd982a1190f8d613450fbe71d2c97630378ed20f1190240cb50"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Ef8ManagedStorage.pdb",
+      "bytes": 16064,
+      "sha256": "4fbd8a7fa2e0d4039d2509c05725220bf618dbe7c5d549c04a140afd01ac47d8"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.EquipmentAttackSource.dll",
+      "bytes": 26112,
+      "sha256": "31db6be16dddbbec1686873854ea35f39344f9d2a93952c1d2226200735e2666"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.EquipmentAttackSource.pdb",
+      "bytes": 15196,
+      "sha256": "696fd4142629d5ce3c6e76fd06c8dd08b2d56bdd86072c0315dbac3bfcb3d055"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.EventCenterStatistics.dll",
+      "bytes": 8192,
+      "sha256": "b5d62e1a74d747e641c9259620f96e217953063e4033c17a3c486c1f75474a91"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.EventCenterStatistics.pdb",
+      "bytes": 11580,
+      "sha256": "dadb3a300bec92818f051f23308990282687c26e4cc251becb04f522a31598ed"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.HeartbeatMaintenance.dll",
+      "bytes": 49664,
+      "sha256": "d906285fcb6fa0c114ac651bf02dab3cb006ec6f823f9e8fd25271bf03e4144d"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.HeartbeatMaintenance.pdb",
+      "bytes": 20108,
+      "sha256": "dba71d6d8d952eb230255355b7feac3a79c857c8a7e2fe11b0de1fcdd127f1b5"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 6656,
+      "sha256": "5e46a0c2d311a068ea7e19e04d58019ac4f70133695a88418912d87b58563bfa"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.IndexedAttributeHelpers.pdb",
+      "bytes": 11308,
+      "sha256": "842fe7175c7625bf77192107709af05a919862cca3c71e9370530819711ef181"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 14336,
+      "sha256": "161b650633f1bb0239c43f12c9475eff27dca17b0d6dd981863341818cc6e986"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.InplaceAttributeCallers.pdb",
+      "bytes": 16464,
+      "sha256": "8c81b12304d7f42cb9f9073068c347a48f5e6876283d06c0e7e3cef6294ab3e2"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "2af5f9205e0d117bab5c2e4513e9febce118d4975660a408c986eb56bd182c73"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12400,
+      "sha256": "f7522cf47db7dec2d6db02c8bcc173532267da682b90da467677c95536fd752e"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Lifecycle.dll",
+      "bytes": 42496,
+      "sha256": "1241ce3accdf132c4dd3b8d858653c8e8bc2e79cbf9fa4326daff949c7b43da5"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Lifecycle.pdb",
+      "bytes": 19208,
+      "sha256": "382b747f9e343a9b78cff48c7377e387570871b15eb40a9843d451bfb23efe4f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MobileRegionSampling.dll",
+      "bytes": 28672,
+      "sha256": "e76e9d5934beec27a5bd8c2b8a4f01acd5138e3b527cffb2ffec9f91f22d3e35"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MobileRegionSampling.pdb",
+      "bytes": 15804,
+      "sha256": "423e1d7915d0fca079376be53268ff8a2102aca00a1d3bb3c070dab69064e872"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MovementOccupancy.dll",
+      "bytes": 11264,
+      "sha256": "3bf96307818ef289047854a85b510a9f3232165e75881f9926975f82a025ca52"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MovementOccupancy.pdb",
+      "bytes": 12384,
+      "sha256": "81559ae0be37dd6a4f3ec427d7408d7fdc4e75cad36ff3914f0cbf302bbd31c6"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MovementProbe.dll",
+      "bytes": 17408,
+      "sha256": "b13327d0ce42ed43f0d895249a42bc796b90e05a2383753bcf253fd67accad09"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.MovementProbe.pdb",
+      "bytes": 13580,
+      "sha256": "19c3851522a7047ac9a6d78d1341635344ee07ee1fe3ff346ef57cf503f6f5c5"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NativeSkill701.dll",
+      "bytes": 723968,
+      "sha256": "fa92d3072222a98ca7e5aedb4e38a7d59526c14f7040d6300f4b83da2fd321d7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NativeSkill701.pdb",
+      "bytes": 29372,
+      "sha256": "6473acd295d0218cc5c05e32304e1fc46458dff9645ef75f32252d8a632ddefe"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild1240.dll",
+      "bytes": 13312,
+      "sha256": "fe4fe05a203b903aeae0fe83a59c60bff2ae77e694450f49ea074968d600f978"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild1240.pdb",
+      "bytes": 12552,
+      "sha256": "932c9bb7a5282c91b8871ddf58ffc99093b4285dbac33e1d64dd4f89b73dcb99"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild1388.dll",
+      "bytes": 9728,
+      "sha256": "f81e6542303e83ca4a28fb813477e85ed99673cd4f4cf226fb90fe7ec2bd1154"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild1388.pdb",
+      "bytes": 11800,
+      "sha256": "7579f4f0c7bd893246b09f4e78b3c9c307d673dbde1b6613e0f8acbc0f55a648"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild14d8.dll",
+      "bytes": 31232,
+      "sha256": "c2d55e393e491ad1c4f64ec9f10b65cb2458938ae8a21d3110e06fce75da7161"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcChild14d8.pdb",
+      "bytes": 16548,
+      "sha256": "908a36cd6a8ace94d0daf886f12a42b59f9502f59ccd3106d701d46d31af7a4a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcConstructionPrerequisites.dll",
+      "bytes": 6656,
+      "sha256": "d45d63b9bdf4807ec113d51f576f6c723fa7d41b0ed226d8330c5d9cbb84e7cf"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcConstructionPrerequisites.pdb",
+      "bytes": 11476,
+      "sha256": "4ec533ab1ea89d5185389078f369ef64bf69bb504b88d715b685769a1ef2c02c"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcFreshConstruction.dll",
+      "bytes": 156672,
+      "sha256": "3744583ce09fcc9f949f02e7a3f30ae30667f3cf2f4d85a7753a6982c2b27a8f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcFreshConstruction.pdb",
+      "bytes": 42920,
+      "sha256": "162a7eaf492b6230249be3843255838feb8db895c3bbd95a566f2518bcfc1865"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcLateChildren.dll",
+      "bytes": 10752,
+      "sha256": "f2ed4148cacebbee131141ef53afab73c7bb511aeeb1a65537900d23091ff100"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.NpcLateChildren.pdb",
+      "bytes": 12164,
+      "sha256": "fac0a6162777f871aeb44affcc3226776b3ac3066c1549b14d89e605dc62b5f8"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PassiveRegeneration1228.dll",
+      "bytes": 44032,
+      "sha256": "69f0d72aa1de3e62f1ad9093b320d99862267b53ee35f6b3755144e550d7a1d1"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PassiveRegeneration1228.pdb",
+      "bytes": 18072,
+      "sha256": "11272ecaf030500715e4bafbcafdec25112dad5c1090e8ed9af3c88a7be8a4e7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerBaseAttributes.dll",
+      "bytes": 17408,
+      "sha256": "1937d504d63ea10f5559b6b9d9419d18de47d7bd3483f074b2fbe656cd403859"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerBaseAttributes.pdb",
+      "bytes": 13056,
+      "sha256": "e9fb26dd5ebf3a6179f4276c287672146da8f7e385767f83f57b00434b4791ed"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerBaseRecordSource.dll",
+      "bytes": 14336,
+      "sha256": "c31d5f74a9898bc36ff48fb3b75b94f71ca51464107694bccbba73a90d5ef3cb"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerBaseRecordSource.pdb",
+      "bytes": 12488,
+      "sha256": "56e03dd6318581eef6af069e63eae3895c613e6c1868805b22230ae62e614993"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerCallbackBinding.dll",
+      "bytes": 8704,
+      "sha256": "4da6cde5b3931e2b4fe458ff774ce67db7a77428245154316a1b8b3db7be188f"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerCallbackBinding.pdb",
+      "bytes": 11916,
+      "sha256": "099c1a7806e3a4f81f44d8dea6cdcaa6743418cfded34f7c1f600c87a078348b"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerLocalQueueConsumer.dll",
+      "bytes": 11264,
+      "sha256": "7255494b08722592d156684cda8934d5ab9a9f373c74614c9b6487defed22296"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "bytes": 12740,
+      "sha256": "a9e3fcae2e02baa89549b3423c8dd2b7940531cfae5a381900243cb486250b76"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "65caef7b22b3e27d990c4e78ea5433e7da78e4aa72198436268e3053d59ec188"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12092,
+      "sha256": "bbc2a2b528d5482398d42ed45aedd767a7c94e93394468095ec024519161f551"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerPreCheckerLeaves.dll",
+      "bytes": 6144,
+      "sha256": "65c5d2838ad40d6d980fe78efd339e6939faef8f56b6c792d33b2311477dcd29"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "bytes": 11436,
+      "sha256": "aec61eb4e8d3718da16548e813aac81c9b1fc27211dbb3eae939c8f51d14a446"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8704,
+      "sha256": "81c4cde2bf01a63e9a1e6efab4090d3ea835e4e507c5bf9e261682e85373e98a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12388,
+      "sha256": "f9b87304dd7b079204859b0fb5b8157907997075ce1e05df8bb554149c6f73dc"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerTaskStateBinding.dll",
+      "bytes": 157184,
+      "sha256": "b436bc0e1a3b1edd9be2ba7031ee3ec12359aa1afba4ec75ecf87e5b664627ed"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerTaskStateBinding.pdb",
+      "bytes": 15336,
+      "sha256": "e1b0286b8d59d2d630f5cd0e3a8f8f4368908c3d960628541810873e18589a43"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerZeroAttackSource.dll",
+      "bytes": 14336,
+      "sha256": "d4660cdc0b0e0b7946936097889e408157896620e7b5627588e1b0fa5e0bd354"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.PlayerZeroAttackSource.pdb",
+      "bytes": 12736,
+      "sha256": "da982f12d9369a6a132e2966d64401748229fb894b4c8f88be8d8f2c9b53bc69"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RegionReceivers.dll",
+      "bytes": 7168,
+      "sha256": "e2dea4e67160cd98c3ce04c8d0d8166c4e2354edcca20d652c132d380eb3cf67"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RegionReceivers.pdb",
+      "bytes": 11656,
+      "sha256": "66ca353bea738db5aabc3903380575f4ad6e14e407a4972e07626ced84999cf7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RegionTopology.dll",
+      "bytes": 12800,
+      "sha256": "985dfe2b4bedbf0a3fac5982c321fc76087ee9c1e86c5881804df6384cbe4da7"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RegionTopology.pdb",
+      "bytes": 12616,
+      "sha256": "3bc0cc0796e2a869a68307258a2307e9ba754b757955345b7a593fbd01d383f3"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RelationVectorBinding.dll",
+      "bytes": 25600,
+      "sha256": "ca56e63cba24684026027201e27bc46ea8f002ce5a72d803c2b2caee3fd2ee67"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.RelationVectorBinding.pdb",
+      "bytes": 17324,
+      "sha256": "7f041ce923debe33d814a41db8a7a9ec97d6915580fa91f980ac406481790cd3"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 14336,
+      "sha256": "4ef7bd418235c5e481626763151148c2ce700aba2b79873da27ad11e6b62b08c"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "bytes": 13168,
+      "sha256": "d9e9bbf777b016cd80e8c393d0543078aa5d8defd4128307f914b3d891f73080"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SendBuffer.dll",
+      "bytes": 24576,
+      "sha256": "6fd73a801afa2a882d3b407b6071d332ec40cddc3baaebb7f4014168c6f84982"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SendBuffer.pdb",
+      "bytes": 14016,
+      "sha256": "f67124e86ed73cdff9f78526e271a0c41799a5b8effad6b8c4ffa3ee05b69b30"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 9728,
+      "sha256": "5e02edf4e73dea63ba3491d4aa9b25e0c6eb34d2cabf472900aa1c03a93bbd80"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Slot0AttributeCaller.pdb",
+      "bytes": 14260,
+      "sha256": "41147fa119d12ec6b790e03160e6d6ba15668cb2702702bb7cb14a874f149e8a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 6144,
+      "sha256": "5e24e78d1b5d8231bca1be47065719d9455358c07913d41f1617aa3e6c81dbc1"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.Slot9AttributeCaller.pdb",
+      "bytes": 11308,
+      "sha256": "d05c57b35c9dfc5d696d465e59582ec1cb8d9f8bd89fbcdcdc952937d080cc4a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SourceFrameClock.dll",
+      "bytes": 12288,
+      "sha256": "243719e6b467899357c82c5babc3710b1d2b4decf9e8be477de6f73d96b80a21"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SourceFrameClock.pdb",
+      "bytes": 11884,
+      "sha256": "0352664bad5588949e43694a8279d9f90f6b7f4c0b5c962e134d95d0a35c9d95"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SourceLoop.dll",
+      "bytes": 15360,
+      "sha256": "8342f96b05fb74a3511a79de0571f7cd5eb62c6e45eea6c22eb20cf6db4282ce"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.SourceLoop.pdb",
+      "bytes": 13388,
+      "sha256": "211f85abe3e284dd429dc62bebe1ef498b3e26340c0c2511dfbba44f30caee65"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WalkDispatch.dll",
+      "bytes": 51200,
+      "sha256": "b6d31348178dbd3d7b3d1f84c451b3915bd5480d9a771a93681239769c32cc90"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WalkDispatch.pdb",
+      "bytes": 20208,
+      "sha256": "ee93ecd44af66e4ab1d9d11cc3cc2331f12a91f52d6c3d04fdfe070a9b023e03"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WalkStep.dll",
+      "bytes": 1345024,
+      "sha256": "5191b0680634b22c3f32c584187b55b4ce1f51d2a371a95df122c8d1ee84eb5a"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WalkStep.pdb",
+      "bytes": 195100,
+      "sha256": "7c546337d8c2e39f9f60b80b4fe68142116d024cc5fa0ec0a9d5e2c1ab70d708"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WorldSetTime24.dll",
+      "bytes": 7168,
+      "sha256": "0d690d898b826b94e6c7e6228770472869957d778eb9d9c4a5f3a0d418c30aa9"
+    },
+    {
+      "base": "host44",
+      "path": "GsFoundation.WorldSetTime24.pdb",
+      "bytes": 11752,
+      "sha256": "dd60e67366f11d60cef28938b1d48a032a8ca8f67550466f013fef34bbb98353"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessHost",
+      "bytes": 72568,
+      "sha256": "61e8b53f2143acca210a0e0dbc73afb56b6cea1fbc27ada1c968f3ff8c36b4bf"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessHost.deps.json",
+      "bytes": 30802,
+      "sha256": "d74b1aaea9a6447e3126a5f3d0a4ca97b9fde5fecfca4b8ec07c7434a205c5f5"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessHost.dll",
+      "bytes": 4930560,
+      "sha256": "6b2c09a47ac71f07889b6ac0b03a5b2e1c7a0a7f7ba9171d83735216611f5da3"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessHost.pdb",
+      "bytes": 1041184,
+      "sha256": "f2d012728aaf7179f28e12867a8942619e11163de223ecae0cc904a96ef7f6ef"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessHost.runtimeconfig.json",
+      "bytes": 257,
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessScripts.dll",
+      "bytes": 681472,
+      "sha256": "7bf9372655f8cfc120e5411bde4b8bf2c02a94bc77894205429dc885f9b40363"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.BusinessScripts.pdb",
+      "bytes": 161104,
+      "sha256": "da12a7dbab17da4b1538ef7b79247d6117658a2dce9aa9ff1398f834578b96b0"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileMetric.dll",
+      "bytes": 25600,
+      "sha256": "b97c26a313fdeb72d1cb7323e5b9eebb5304c59caaf5eaaf6ab16ee94b2a7a1c"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileMetric.pdb",
+      "bytes": 15924,
+      "sha256": "b1d3f32fd06dbaa7a27fd1a7c6530c824d75b939da7d31f4d384deea02999ba7"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileSourceMovementOrder.dll",
+      "bytes": 18944,
+      "sha256": "e538e5b3c64a6207ac83ea9c2b371246df2c8c0403ae090c253a8547607d6c99"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileSourceMovementOrder.pdb",
+      "bytes": 14284,
+      "sha256": "c14fc3852ef21f743851cb1490daaaab815f7e1988451bd7444f8fff41ea1e04"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileWorldRegions.dll",
+      "bytes": 20992,
+      "sha256": "421e7955ff16f8b59432e633e825550bf9575e6e3a9665191a27c54c957a8b02"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.MobileWorldRegions.pdb",
+      "bytes": 15136,
+      "sha256": "7f52db73130bd6eef262092d5a014bd19bae209170a390f135f0aa0047b03e74"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.Shared.dll",
+      "bytes": 1546752,
+      "sha256": "db0fc18e7b77eb14acdbd27835cc6af7611b8f61042c09f37e9199d695e08bfb"
+    },
+    {
+      "base": "host44",
+      "path": "Jianxia2.Shared.pdb",
+      "bytes": 265896,
+      "sha256": "4616f4228d8c2d89fe27db47d1da0bfb3cd2c4cdb31bad0fa58bb396932daab6"
+    },
+    {
+      "base": "host44",
+      "path": "MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "72a22bd2505172ce3a2d0bbd676679c5c788ee84da4337853d2d3e579eea38e4"
+    },
+    {
+      "base": "host44",
+      "path": "MobileAttributeProtocol.pdb",
+      "bytes": 13580,
+      "sha256": "4ad0391272f45ec2702da031eb8ce9ac0039995c0940470bf12e6d4de8aeeda1"
+    },
+    {
+      "base": "host44",
+      "path": "MobileMedicine/Resources/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "base": "host44",
+      "path": "MobileWorldProtocol.dll",
+      "bytes": 240128,
+      "sha256": "53c7dd191aa625cdddff748192b093b3a18cffce0b7e13a36cc0a47f762353d0"
+    },
+    {
+      "base": "host44",
+      "path": "MobileWorldProtocol.pdb",
+      "bytes": 80272,
+      "sha256": "e5075fa1c8203299261718acb73c622ac4b1ef081e50228634fbd0fc96f96fcc"
+    },
+    {
+      "base": "host44",
+      "path": "NoviceHunting/Resources/source-contract.json",
+      "bytes": 51710,
+      "sha256": "3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3"
+    },
+    {
+      "base": "host44",
+      "path": "OrdinaryCrafting/Resources/recipe.txt",
+      "bytes": 84458,
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812"
+    },
+    {
+      "base": "host44",
+      "path": "OrdinaryCrafting/Resources/skills_compose.txt",
+      "bytes": 1702,
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25"
+    },
+    {
+      "base": "host44",
+      "path": "OrdinaryCrafting/Resources/source-manifest.json",
+      "bytes": 1032,
+      "sha256": "f96490bc727879ad30f9fb152b275b426371ab4b9fc7d5c9d495a8ce515dfea6"
+    },
+    {
+      "base": "host44",
+      "path": "OrdinaryCrafting/Resources/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsConfiguration.dll",
+      "bytes": 64512,
+      "sha256": "30bfcfb438a1a06ca3f01e746a9b6fb1fef86db931b4707171c990f6f090c4fe"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsConfiguration.pdb",
+      "bytes": 28968,
+      "sha256": "1e2579ce8a8c75393be186b6e6fa581dd50335dbb8b6600e8e9c44a90b60f3bd"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsMaps.dll",
+      "bytes": 25088,
+      "sha256": "ad04cc1ab6ecd2c15e4233dcb01cd558125576061cb5e27cc64bd709df772576"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsMaps.pdb",
+      "bytes": 15296,
+      "sha256": "ba4aa2df0df86432183626867e416c3efd42060a16af5118e6d9df81b34862f4"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsPak.dll",
+      "bytes": 17408,
+      "sha256": "8a5e9708751cb6cf7c520a27214df4eabbf521db4ed23054505898bbca5187d1"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsPak.pdb",
+      "bytes": 14464,
+      "sha256": "76479f45ede5fec9d3493e9962e2a18d7edcb5a764e2c06f0c3a63b4e11cf8e3"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsRegionGrid.dll",
+      "bytes": 16384,
+      "sha256": "1d8ec361adfd99fee4798bf074da7897a2c17c2c09319b0db56137ef24000cd7"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsRegionGrid.pdb",
+      "bytes": 13704,
+      "sha256": "cda3ecc30e328ed1fad28f6d8f87fb924cd0a5b8cd0eb25f587202fc3bcdf304"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsWorldSlotAllocation.dll",
+      "bytes": 16384,
+      "sha256": "5949d427e3a3646fb9c22f905b463b5b4124105c9f2c39b274111dc09acd3f5e"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.GsWorldSlotAllocation.pdb",
+      "bytes": 13212,
+      "sha256": "13937a6434f8adc5cc7db97d1c865cc00a6f934b042b1fd80fc1eee692ebb154"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.SystemTimeTask.dll",
+      "bytes": 9728,
+      "sha256": "d4689070485d444f833898a6db863cb0da1e044e44bfa92bac4265b235f0d3be"
+    },
+    {
+      "base": "host44",
+      "path": "Recovered.SystemTimeTask.pdb",
+      "bytes": 12320,
+      "sha256": "7afdeb1555504ab0c643c43bb28818c55abae4f77ccffbadc3e42856e6cf9a30"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/first-slice-source-contract.json",
+      "bytes": 13324,
+      "sha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/manifest.json",
+      "bytes": 3878,
+      "sha256": "bfb37d6cad40025f5217d1a05db81146a331ce5117211d34ed3cf51ebab7deaf"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/script/system_switch_config.lua",
+      "bytes": 6989,
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/script/task/global_task/npc_talk.lua",
+      "bytes": 2238,
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "base": "host44",
+      "path": "StarterStory/Resources/original/settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/display-resource-closure.json",
+      "bytes": 15793,
+      "sha256": "da715168044dce44d9cf05b8e14a855b296e7ce1ad27df8f8c9ad7e6af4a95c8"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/manifest.json",
+      "bytes": 3166,
+      "sha256": "0384e99cade88333f379194bae09c6dd67557f74fc25cf772922119b8891694a"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+      "bytes": 2901,
+      "sha256": "7470035bb2c0fbe266db76f61798cb24df9ea3f1d4cd0f283503d97b88ee4f4f"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTown/Resources/source-contract.json",
+      "bytes": 13439,
+      "sha256": "86c437a2f7185f115e62953311ebc47412e60529925fb4cb74f6e2904cabe85a"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/manifest.json",
+      "bytes": 2038,
+      "sha256": "1333451410010b4f731c64b7d433b0bfbefa3ba346524bb897670b8325d2f0de"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/original/settings/trigger/kill.txt",
+      "bytes": 63659,
+      "sha256": "76b956bed14bb5b14b5423299d73b355f2c1c991264ba53f81995797f8e1084d"
+    },
+    {
+      "base": "host44",
+      "path": "StarterTraining/Resources/source-contract.json",
+      "bytes": 3621,
+      "sha256": "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7"
+    },
+    {
+      "base": "root44",
+      "path": "client/Business/MobileTumoDemoView.cs",
+      "bytes": 26665,
+      "sha256": "348ed1ea9feb82e8e71ec7454a7e278e72c9c393580c4e777a9e32e8741a9f0a"
+    },
+    {
+      "base": "root44",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs",
+      "bytes": 47825,
+      "sha256": "ee3ee9daf23237b66904a96e50264b5dbad257986e291d09ddf7821532453c75"
+    },
+    {
+      "base": "root44",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoRetirement.cs",
+      "bytes": 11144,
+      "sha256": "3f7e86076c31658713f0fadb3747fc619c44aaff9b9da20db806341d799cdd19"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Liuhe/LiuhePresentationProfile.cs",
+      "bytes": 1588,
+      "sha256": "bfbae85f5d3db9e600e0bafaa3dafd02b56aa5c3f0a4cc7c5f917d26ba05e921"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Liuhe/Source/110-curves.json",
+      "bytes": 195345,
+      "sha256": "be15fd080cd54daca63877223be3376d1e3d205aaa1fd361c27d2343d64b8be6"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Liuhe/Source/lhqfA.ogg",
+      "bytes": 11535,
+      "sha256": "dcc5c3e7289b7eb4a5537181fec219481b8d83104bf68a42b0fe9bf402e000fe"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Liuhe/Source/lhqfC.ogg",
+      "bytes": 8671,
+      "sha256": "0c108d5197ae686b334ed356897ee854184b3803ea080318847971aadaca501d"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Tumo/TumoDemoReceiptPresentation.cs",
+      "bytes": 22648,
+      "sha256": "ad7d66598f19a44b007144912b76cde252c43feb73b83000d9d41a1ab4839a89"
+    },
+    {
+      "base": "root44",
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceData.Liuhe.cs",
+      "bytes": 2784,
+      "sha256": "08f5e2c55036c9d835e900fb333d4f6cb0060614d04cf447bfb6222f81d56912"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "bytes": 34681,
+      "sha256": "884ac04787591aadbfb46e5d6748085c4bded0ff75d97289c43b2a9b45017056"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "bytes": 12817,
+      "sha256": "e9a97b57281cc4b04c01e9e3dbeb39d214b2e8411e398bba000e7739d3a7ca82"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/LiuheFiniteValuePolicy.cs",
+      "bytes": 2227,
+      "sha256": "96d688bdb265e5711fc6c6c42b750fc4f1db277401ad381e3ded98d27bd4a495"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/LiuheRootCombatArithmetic.cs",
+      "bytes": 14752,
+      "sha256": "26de0b0cb7c77d58d15b6409dd05a98a1523d48f408ef769d1857763b39d1e4b"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+      "bytes": 3683,
+      "sha256": "fb54d84912c076fb855df9cf7eb1e1f18646f03269ba3d94fdf76eac610ab05d"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/LiuheSourceConfig.cs",
+      "bytes": 6234,
+      "sha256": "bd5923b3a8d95f65dc9e6f2633adc2e540da1e43c3d00402b6a58965c8a0cad4"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/PlayerRootExtensionDefinitions.cs",
+      "bytes": 3534,
+      "sha256": "8458b13174c5e3bf4ca35dcbdf2ccac536cfc905460127098fc6ede8261ecaf6"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "bytes": 45394,
+      "sha256": "f4e1e9acd4670f8a170c9f25e620749da68c468e9ca88420c77e31b0763eab14"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 62881,
+      "sha256": "c514b28438820dd16fb0fe864aac0fdf55a0c21ecf24b4dd1dbf55c3f5cbf171"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.MobileLiuhe.cs",
+      "bytes": 4828,
+      "sha256": "d43af4e19f68afa5a43423369a8952e8e1050b7b2bf1dda945d75010bb7d8f84"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 44972,
+      "sha256": "b59948f1b626acef3ddf5fce8500ecd5dbe12b9dc3db5efa8074de3f1c4186ba"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/CombatSkills/Resources/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "base": "root44",
+      "path": "server/GS/WalkStep/FiniteMetricMana.Liuhe.cs",
+      "bytes": 327,
+      "sha256": "96da8289f524c017db599635101ac44240ac98c137bc47000d9a10d4075024fb"
+    },
+    {
+      "base": "root44",
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.MetricMana.Liuhe.cs",
+      "bytes": 529,
+      "sha256": "4b7ff82b0ebee51f736b1e76e8150b0c2c9efcdd01cf09af5103d2b21554c437"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileBladeObserverProtocol.cs",
+      "bytes": 9572,
+      "sha256": "083af4b24b4531a927fdc1a32889fd908e4e5d6deeb9828f492873da70804acb"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileBladeRootAdmissionShapes.cs",
+      "bytes": 9231,
+      "sha256": "de95136020c82d6d665b5342684780b09bb8580833631225936e4158da1ca9d6"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "bytes": 6992,
+      "sha256": "bbeda0ca1743c9849ea48368d0b7740ddcd632fce4718f6d829071ce2dc3d804"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileLiuheRootContract.cs",
+      "bytes": 5592,
+      "sha256": "b6a0bea7289d79d9448e32fe39c558e0ac95407be8c0a0df0505eb89cae35689"
+    },
+    {
+      "base": "root44",
+      "path": "client/Business/BusinessMain.MobileChanyuan.cs",
+      "bytes": 740,
+      "sha256": "9ac56fc3f27bed737c420982be3e7a62b2ec6831094df32a0bd36a6da8e630ac"
+    },
+    {
+      "base": "root44",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.Chanyuan.cs",
+      "bytes": 8393,
+      "sha256": "5d72ad225ea03d5dc64742664e1dd926f584b33b5f388cdb1b6a9ba905107b86"
+    },
+    {
+      "base": "root44",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 119206,
+      "sha256": "23bfb8792c8edda328568e33112e7aee2fb217cc6153650f938144a04cb5ebef"
+    },
+    {
+      "base": "root44",
+      "path": "client/UI/GameUi.MobileChanyuan.cs",
+      "bytes": 3490,
+      "sha256": "505f9ab1d4d9a73f9674a45540142e0410f43b83baf2323ef181cc8d924e2b5a"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ActiveSkills/AggregatedQiRecoveryOwner.cs",
+      "bytes": 13127,
+      "sha256": "5ed3058a5d9df6e1e7a03902ef804042d59c2b32f5630bbde56b9b80a6693638"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessServer.MobileIdleTurn.cs",
+      "bytes": 2537,
+      "sha256": "2629a4b621b7bb7332c2b2fd6d1f12c4c34fe0ef6c5d96317647262f639d286d"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "bytes": 12557,
+      "sha256": "144489eb08e1ebc8dc0cf5dd657d499a4ee151bf817289c1a2a2f6b961db91c3"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 115294,
+      "sha256": "f74121673754deb2fe6e61bed0a92e7b3ad7c855bdef6d327afc4f688e16ca01"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.AggregatedQi.cs",
+      "bytes": 15867,
+      "sha256": "edc2bc3feccf72bbe3895f2be4104f11e3558a51be66940724b96a4ba92c98c5"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.AggregatedQiExtension.cs",
+      "bytes": 17720,
+      "sha256": "0d7d969ebbb7b3887366c37b3b196c36d425403a86208235a39de65ad79dd9f5"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.AggregatedQiRecovery.cs",
+      "bytes": 17642,
+      "sha256": "6126b568bf0e3fc3893513cfdd89c8936976c207b7ef18d3ed32bbcb34e1ec4b"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.MobileMingjing.cs",
+      "bytes": 7635,
+      "sha256": "993961a7e90cdeb3877a7996e9198d81777fa3491926d8bf5c33937a8babdda3"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/BusinessStore.cs",
+      "bytes": 24265,
+      "sha256": "7685de6cc747e915b2b5f4b96ef97e57df46ca2addc62dd706fd85ea08e2ebef"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuan.cs",
+      "bytes": 14111,
+      "sha256": "2bc4fd3ceeb3cef1ddbe3678100ca8340cd9ad4e6bc1e2783594a0bf6090ecc0"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanContact.cs",
+      "bytes": 4817,
+      "sha256": "8192b018e21a577214f7ed584b4a9f601a53fc947b550fa533792ee578914696"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanIdleProof.cs",
+      "bytes": 1389,
+      "sha256": "6a6223c5b1659ae6521f4c5e0dad3a48e7f2b843828a2a5dd4736ee928e385ce"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanLearning.cs",
+      "bytes": 9755,
+      "sha256": "43adf8fc126ad92f9e8bf41b9bce40826607f63fb4a76fafb209c8740eca5c89"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanNegotiation.cs",
+      "bytes": 934,
+      "sha256": "fa6b3cb3833799bf519327252bcadd2497c80a881d250579f7bc4912fce029e5"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/BusinessStore.MobileChanyuan.cs",
+      "bytes": 8944,
+      "sha256": "82117013ad8c81175c45186a483f76b1ebfd83acebf65669eae4a5c94ab52b72"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/ChanyuanSnapshotProducer.cs",
+      "bytes": 3356,
+      "sha256": "34a00f7f6195be5635a3a8705411613269d0783a16a65f40186eb6a34a4af573"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/ChanyuanRecovery/MobileChanyuanLedger.cs",
+      "bytes": 12947,
+      "sha256": "1ae9218abe26416b735ebbb05f3a903a0469cab8be08475dbcd7881b3f9cedc6"
+    },
+    {
+      "base": "root44",
+      "path": "server/GS/WalkStep/FiniteChanyuanLearning.cs",
+      "bytes": 4195,
+      "sha256": "7a7b33b94dd5f860fb96467805b3b54f2ae6b5fce4a11bae5f198f4e9eefb95c"
+    },
+    {
+      "base": "root44",
+      "path": "server/GS/WalkStep/FiniteChanyuanManaRecovery.cs",
+      "bytes": 2916,
+      "sha256": "d9bb5ffc1e9a0c781b30f7c3a812e240c63d59a8c0f16615c3ab88473efe7d10"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileAggregatedQiRecoveryContract.cs",
+      "bytes": 6477,
+      "sha256": "6704e0dcd98654a8eaf894ebe39fe4940bca8c2b6bbbf46822879c77346fc963"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileAggregatedQiRecoveryWireContract.cs",
+      "bytes": 4029,
+      "sha256": "e981e42b8c175d3d71702ca99a360f5c4f4ba6ea203b4b70f6ce321b5dcd9508"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileChanyuanContract.cs",
+      "bytes": 1414,
+      "sha256": "4abc9a9a9a57624bf76a3585b9897f4cb1afc8449a4076bad6ceee5b857d8c6d"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileChanyuanLearningProtocol.cs",
+      "bytes": 6886,
+      "sha256": "f0b3deeb2f7d0e6e12c5d6dc878d049043e26090a5e8fabc1885a5609aa3dae4"
+    },
+    {
+      "base": "root44",
+      "path": "shared/MobileMingjingRootContract.cs",
+      "bytes": 4884,
+      "sha256": "3cc39c99aa2c3d10259cd9dc80cd1f19cd6352695fddea9ca92b60e1c05275b5"
+    },
+    {
+      "base": "root44",
+      "path": "docs/mobile-bootstrap-godot/godot-static-projection.json",
+      "bytes": 1463,
+      "sha256": "5a3b3c75042a3bd50d4f49266b0c3d86fb93912a43b8fdc6bbd0c0b9fdbd5551"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "base": "root44",
+      "path": "client/assets/maps/10008_quanzhoufuxi/navigation.json.gz",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47"
+    },
+    {
+      "base": "root44",
+      "path": "shared/New_MobileMapDefinition.cs",
+      "bytes": 3925,
+      "sha256": "6ec0b4ee34bc0779709d10f3d8f2358b8873e6af0e80acf9bfe99619de225660"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/autoexec.source.base64",
+      "bytes": 178181,
+      "sha256": "899b7048ccd7798ebe9c6864f6ead1ab279c4a63309a0db36c483d27d6492d71"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/functions.source.base64",
+      "bytes": 1525,
+      "sha256": "9c2d4b0d4bd7e4c68304f06d2b1c26c57f06d913730959fc7d3bec3ffb0b06fe"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/gather-skills.source.base64",
+      "bytes": 2437,
+      "sha256": "367611bfbad6770c774ab742bfb88a153ade4af962a938ed7d0a2041004dc2d9"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/learning.module.base64",
+      "bytes": 10421,
+      "sha256": "9c8510e251831181c47f04a556da0f4d5a54dd5220d480d2534978b490eea4d9"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/learning.source.base64",
+      "bytes": 10229,
+      "sha256": "e39243e84070f1ef073178d5f6cff32dfc571dad365a28b17ea539a0c6c57404"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/old-system.source.base64",
+      "bytes": 5769,
+      "sha256": "b7cbfab4a2653d39bca5714dbc14b36f46c2b443430248375e1c2b0f3bb83642"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/sources.json",
+      "bytes": 1757,
+      "sha256": "e3e4b799b392522b32272cac88a06ba11c1f52552c5704315a0ab05e2382dee9"
+    },
+    {
+      "base": "root44",
+      "path": "server-business/ModernLua/data/npc-learning/switch.source.base64",
+      "bytes": 9321,
+      "sha256": "1001712efe34aa59dc494797d7e6039318aabd86ee36a814c4f8da4cd61a25fe"
+    },
+    {
+      "base": "source43",
+      "path": "business-world.json",
+      "bytes": 218485,
+      "sha256": "e6a14ee1880db44038080663a91285d9593145d2d7f75ea8fd99ef9607bd9c12"
+    },
+    {
+      "base": "source43",
+      "path": "business-world.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "base": "source43",
+      "path": "mobile-bootstrap-save.json",
+      "bytes": 180,
+      "sha256": "210c0b3a4db80e2bd2541248f62490e7b56c85dffb15d55bef9b8bc9976cbd2f"
+    },
+    {
+      "base": "source42",
+      "path": "business-world.json",
+      "bytes": 241784,
+      "sha256": "22766dfd13c3fbd8cf9185bf95196b46e9835a7cd21fbb036195eb0803dd058d"
+    },
+    {
+      "base": "source42",
+      "path": "business-world.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "base": "source42",
+      "path": "mobile-bootstrap-save.json",
+      "bytes": 180,
+      "sha256": "210c0b3a4db80e2bd2541248f62490e7b56c85dffb15d55bef9b8bc9976cbd2f"
+    },
+    {
+      "base": "maps",
+      "path": "",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+    },
+    {
+      "base": "native",
+      "path": "",
+      "bytes": 522264,
+      "sha256": "eb841484c3723fe772e7d1be3e810dc2806174c7f3560ed95e4ff9d71448f9d2"
+    }
+  ],
+  "sets": [
+    {
+      "base": "host44",
+      "directory": "",
+      "files": [
+        "Admission1228.dll",
+        "Admission1228.pdb",
+        "Adventure/Resources/canonical-creature1116-v1.json",
+        "Adventure/Resources/canonical-creature1166-v1.json",
+        "Adventure/Resources/canonical-creature1183-v1.json",
+        "Adventure/Resources/canonical-creature1449-v1.json",
+        "Adventure/Resources/canonical-creature1797-v1.json",
+        "Adventure/Resources/quanzhou-navigation-provenance.json",
+        "Adventure/Resources/quanzhou-navigation.json.gz",
+        "CityTour/Resources/city-source-contract.json",
+        "CityTour/Resources/female-source-contract.json",
+        "CityTour/Resources/female-visual-identity.json",
+        "CityTour/Resources/manifest.json",
+        "CityTour/Resources/original/settings/gtask/gtask_condition.txt",
+        "CityTour/Resources/original/settings/gtask/gtask_dialog.txt",
+        "CityTour/Resources/original/settings/gtask/gtask_main.txt",
+        "CityTour/Resources/original/settings/gtask/gtask_prize.txt",
+        "CityTour/Resources/original/settings/item/other.txt",
+        "CityTour/Resources/original/settings/item/ring.txt",
+        "CityTour/Resources/original/settings/item/usable.txt",
+        "CityTour/Resources/original/settings/npc_search.ini",
+        "CombatSkills/Resources/bawang/107.lua",
+        "CombatSkills/Resources/dacheng/30.lua",
+        "CombatSkills/Resources/damo/172.lua",
+        "CombatSkills/Resources/damo/31.lua",
+        "CombatSkills/Resources/fengmo/25.lua",
+        "CombatSkills/Resources/gunsao/2337.lua",
+        "CombatSkills/Resources/indra/51.lua",
+        "CombatSkills/Resources/jingang/2376.lua",
+        "CombatSkills/Resources/jingang/2380.lua",
+        "CombatSkills/Resources/lieyang/1056.lua",
+        "CombatSkills/Resources/lieyang/1069.lua",
+        "CombatSkills/Resources/lieyang/1070.lua",
+        "CombatSkills/Resources/lieyang/1201.lua",
+        "CombatSkills/Resources/liuhe/110.lua",
+        "CombatSkills/Resources/meihua/2374.lua",
+        "CombatSkills/Resources/meihua/2377.lua",
+        "CombatSkills/Resources/mingjing/2367.lua",
+        "CombatSkills/Resources/native/gs1228.lua",
+        "CombatSkills/Resources/native/magic_attenuation.txt",
+        "CombatSkills/Resources/native/manifest.json",
+        "CombatSkills/Resources/native/skill_process_callback_s.lua",
+        "CombatSkills/Resources/native/skillfunctions.lua",
+        "CombatSkills/Resources/native/skills.txt",
+        "CombatSkills/Resources/qiongtu/2336.lua",
+        "CombatSkills/Resources/ranmu/27.lua",
+        "CombatSkills/Resources/root-weapons/116.lua",
+        "CombatSkills/Resources/root-weapons/722.lua",
+        "CombatSkills/Resources/teacher/faction_head.lua",
+        "CombatSkills/Resources/teacher/manifest.json",
+        "CombatSkills/Resources/teacher/skill_tree.lua",
+        "CombatSkills/Resources/teacher/teacher.lua",
+        "CombatSkills/Resources/tumo/2359.lua",
+        "CombatSkills/Resources/tumo/2362.lua",
+        "CombatSkills/Resources/tumo/2363.lua",
+        "CombatSkills/Resources/wubu/2360.lua",
+        "CombatSkills/Resources/wubu/2364.lua",
+        "CombatSkills/Resources/wuchang/1910.lua",
+        "CombatSkills/Resources/wuchang/28.lua",
+        "CombatSkills/Resources/wuying/188.lua",
+        "CombatSkills/Resources/wuying/189.lua",
+        "CombatSkills/Resources/wuying/190.lua",
+        "CombatSkills/Resources/wuying/191.lua",
+        "CombatSkills/Resources/wuying/42.lua",
+        "CombatSkills/Resources/yangyan/2458.lua",
+        "CombatSkills/Resources/yangyan/2465.lua",
+        "CombatSkills/Resources/yangyan/2481.lua",
+        "CombatSkills/Resources/zhanmo/24.lua",
+        "CombatTestItems/Resources/appearance-weapons.catalog.json",
+        "CombatTestItems/Resources/catalog.json",
+        "CombatTestItems/Resources/original/settings/item/cap.txt",
+        "CombatTestItems/Resources/original/settings/item/cloth.txt",
+        "CombatTestItems/Resources/original/settings/item/ring.txt",
+        "CombatTestItems/Resources/original/settings/item/shoe.txt",
+        "CombatTestItems/Resources/original/settings/item/usable.txt",
+        "CombatTestItems/Resources/original/settings/item/weapon.txt",
+        "CombatTestMap/Resources/npcs.original.txt",
+        "CombatTestMap/Resources/quanzhou-west-Npc_S.dat",
+        "CombatTestMap/Resources/quanzhou-west-navigation.json.gz",
+        "CombatTestMap/Resources/quanzhou-west.ini.raw",
+        "FactionTravel/Resources/original/maps/map_list.ini",
+        "FactionTravel/Resources/original/script/task/faction/faction_head.lua",
+        "FactionTravel/Resources/original/script/\u4e2d\u539f\u4e00\u533a/\u5c11\u6797/npc/\u5c11\u6797\u65b9\u4e08.lua",
+        "FactionTravel/Resources/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u95e8\u6d3e\u63a5\u5f15\u4eba.lua",
+        "FactionTravel/Resources/original/settings/npc_search.ini",
+        "FactionTravel/Resources/sect-guide-worlddb.json",
+        "FactionTravel/Resources/semantic-anchor-projection.json",
+        "FactionTravel/Resources/shaolin-navigation.json.gz",
+        "FactionTravel/Resources/shaolin-npc-semantic-anchors.json",
+        "FactionTravel/Resources/shaolin-worlddb.json",
+        "FactionTravel/Resources/source-contract.json",
+        "GsFoundation.ActiveAiOwnership.dll",
+        "GsFoundation.ActiveAiOwnership.pdb",
+        "GsFoundation.ActiveEnemySearch.dll",
+        "GsFoundation.ActiveEnemySearch.pdb",
+        "GsFoundation.ActorCommands.dll",
+        "GsFoundation.ActorCommands.pdb",
+        "GsFoundation.ActorInitialization.dll",
+        "GsFoundation.ActorInitialization.pdb",
+        "GsFoundation.ActorSubobjects.dll",
+        "GsFoundation.ActorSubobjects.pdb",
+        "GsFoundation.AllocationArithmetic.dll",
+        "GsFoundation.AllocationArithmetic.pdb",
+        "GsFoundation.AttributeConstruction.dll",
+        "GsFoundation.AttributeConstruction.pdb",
+        "GsFoundation.AttributeFreshReset.dll",
+        "GsFoundation.AttributeFreshReset.pdb",
+        "GsFoundation.AttributePackets.dll",
+        "GsFoundation.AttributePackets.pdb",
+        "GsFoundation.CharacterConstruction.dll",
+        "GsFoundation.CharacterConstruction.pdb",
+        "GsFoundation.CheckerComposition.dll",
+        "GsFoundation.CheckerComposition.pdb",
+        "GsFoundation.CheckerDrain.dll",
+        "GsFoundation.CheckerDrain.pdb",
+        "GsFoundation.CheckerRouting.dll",
+        "GsFoundation.CheckerRouting.pdb",
+        "GsFoundation.Ef8ManagedStorage.dll",
+        "GsFoundation.Ef8ManagedStorage.pdb",
+        "GsFoundation.EquipmentAttackSource.dll",
+        "GsFoundation.EquipmentAttackSource.pdb",
+        "GsFoundation.EventCenterStatistics.dll",
+        "GsFoundation.EventCenterStatistics.pdb",
+        "GsFoundation.HeartbeatMaintenance.dll",
+        "GsFoundation.HeartbeatMaintenance.pdb",
+        "GsFoundation.IndexedAttributeHelpers.dll",
+        "GsFoundation.IndexedAttributeHelpers.pdb",
+        "GsFoundation.InplaceAttributeCallers.dll",
+        "GsFoundation.InplaceAttributeCallers.pdb",
+        "GsFoundation.IntrusiveLists.dll",
+        "GsFoundation.IntrusiveLists.pdb",
+        "GsFoundation.Lifecycle.dll",
+        "GsFoundation.Lifecycle.pdb",
+        "GsFoundation.MobileRegionSampling.dll",
+        "GsFoundation.MobileRegionSampling.pdb",
+        "GsFoundation.MovementOccupancy.dll",
+        "GsFoundation.MovementOccupancy.pdb",
+        "GsFoundation.MovementProbe.dll",
+        "GsFoundation.MovementProbe.pdb",
+        "GsFoundation.NativeSkill701.dll",
+        "GsFoundation.NativeSkill701.pdb",
+        "GsFoundation.NpcChild1240.dll",
+        "GsFoundation.NpcChild1240.pdb",
+        "GsFoundation.NpcChild1388.dll",
+        "GsFoundation.NpcChild1388.pdb",
+        "GsFoundation.NpcChild14d8.dll",
+        "GsFoundation.NpcChild14d8.pdb",
+        "GsFoundation.NpcConstructionPrerequisites.dll",
+        "GsFoundation.NpcConstructionPrerequisites.pdb",
+        "GsFoundation.NpcFreshConstruction.dll",
+        "GsFoundation.NpcFreshConstruction.pdb",
+        "GsFoundation.NpcLateChildren.dll",
+        "GsFoundation.NpcLateChildren.pdb",
+        "GsFoundation.PassiveRegeneration1228.dll",
+        "GsFoundation.PassiveRegeneration1228.pdb",
+        "GsFoundation.PlayerBaseAttributes.dll",
+        "GsFoundation.PlayerBaseAttributes.pdb",
+        "GsFoundation.PlayerBaseRecordSource.dll",
+        "GsFoundation.PlayerBaseRecordSource.pdb",
+        "GsFoundation.PlayerCallbackBinding.dll",
+        "GsFoundation.PlayerCallbackBinding.pdb",
+        "GsFoundation.PlayerLocalQueueConsumer.dll",
+        "GsFoundation.PlayerLocalQueueConsumer.pdb",
+        "GsFoundation.PlayerPreCheckerCallbacks.dll",
+        "GsFoundation.PlayerPreCheckerCallbacks.pdb",
+        "GsFoundation.PlayerPreCheckerLeaves.dll",
+        "GsFoundation.PlayerPreCheckerLeaves.pdb",
+        "GsFoundation.PlayerTaskSetter.dll",
+        "GsFoundation.PlayerTaskSetter.pdb",
+        "GsFoundation.PlayerTaskStateBinding.dll",
+        "GsFoundation.PlayerTaskStateBinding.pdb",
+        "GsFoundation.PlayerZeroAttackSource.dll",
+        "GsFoundation.PlayerZeroAttackSource.pdb",
+        "GsFoundation.RegionReceivers.dll",
+        "GsFoundation.RegionReceivers.pdb",
+        "GsFoundation.RegionTopology.dll",
+        "GsFoundation.RegionTopology.pdb",
+        "GsFoundation.RelationVectorBinding.dll",
+        "GsFoundation.RelationVectorBinding.pdb",
+        "GsFoundation.ScalarPairAttributeHelpers.dll",
+        "GsFoundation.ScalarPairAttributeHelpers.pdb",
+        "GsFoundation.SendBuffer.dll",
+        "GsFoundation.SendBuffer.pdb",
+        "GsFoundation.Slot0AttributeCaller.dll",
+        "GsFoundation.Slot0AttributeCaller.pdb",
+        "GsFoundation.Slot9AttributeCaller.dll",
+        "GsFoundation.Slot9AttributeCaller.pdb",
+        "GsFoundation.SourceFrameClock.dll",
+        "GsFoundation.SourceFrameClock.pdb",
+        "GsFoundation.SourceLoop.dll",
+        "GsFoundation.SourceLoop.pdb",
+        "GsFoundation.WalkDispatch.dll",
+        "GsFoundation.WalkDispatch.pdb",
+        "GsFoundation.WalkStep.dll",
+        "GsFoundation.WalkStep.pdb",
+        "GsFoundation.WorldSetTime24.dll",
+        "GsFoundation.WorldSetTime24.pdb",
+        "Jianxia2.BusinessHost",
+        "Jianxia2.BusinessHost.deps.json",
+        "Jianxia2.BusinessHost.dll",
+        "Jianxia2.BusinessHost.pdb",
+        "Jianxia2.BusinessHost.runtimeconfig.json",
+        "Jianxia2.BusinessScripts.dll",
+        "Jianxia2.BusinessScripts.pdb",
+        "Jianxia2.MobileMetric.dll",
+        "Jianxia2.MobileMetric.pdb",
+        "Jianxia2.MobileSourceMovementOrder.dll",
+        "Jianxia2.MobileSourceMovementOrder.pdb",
+        "Jianxia2.MobileWorldRegions.dll",
+        "Jianxia2.MobileWorldRegions.pdb",
+        "Jianxia2.Shared.dll",
+        "Jianxia2.Shared.pdb",
+        "MobileAttributeProtocol.dll",
+        "MobileAttributeProtocol.pdb",
+        "MobileMedicine/Resources/usable.txt",
+        "MobileWorldProtocol.dll",
+        "MobileWorldProtocol.pdb",
+        "NoviceHunting/Resources/source-contract.json",
+        "OrdinaryCrafting/Resources/recipe.txt",
+        "OrdinaryCrafting/Resources/skills_compose.txt",
+        "OrdinaryCrafting/Resources/source-manifest.json",
+        "OrdinaryCrafting/Resources/usable.txt",
+        "Recovered.GsConfiguration.dll",
+        "Recovered.GsConfiguration.pdb",
+        "Recovered.GsMaps.dll",
+        "Recovered.GsMaps.pdb",
+        "Recovered.GsPak.dll",
+        "Recovered.GsPak.pdb",
+        "Recovered.GsRegionGrid.dll",
+        "Recovered.GsRegionGrid.pdb",
+        "Recovered.GsWorldSlotAllocation.dll",
+        "Recovered.GsWorldSlotAllocation.pdb",
+        "Recovered.SystemTimeTask.dll",
+        "Recovered.SystemTimeTask.pdb",
+        "StarterStory/Resources/first-slice-source-contract.json",
+        "StarterStory/Resources/manifest.json",
+        "StarterStory/Resources/original/script/lib/globalfunctions.lua",
+        "StarterStory/Resources/original/script/system_switch_config.lua",
+        "StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+        "StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+        "StarterStory/Resources/original/script/task/global_task/npc_talk.lua",
+        "StarterStory/Resources/original/settings/gtask/gtask_condition.txt",
+        "StarterStory/Resources/original/settings/gtask/gtask_dialog.txt",
+        "StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+        "StarterStory/Resources/original/settings/gtask/gtask_prize.txt",
+        "StarterStory/Resources/original/settings/item/weapon.txt",
+        "StarterTown/Resources/display-resource-closure.json",
+        "StarterTown/Resources/manifest.json",
+        "StarterTown/Resources/original/script/lib/globalfunctions.lua",
+        "StarterTown/Resources/original/script/task/global_task/gtask_data.lua",
+        "StarterTown/Resources/original/script/task/global_task/gtask_head.lua",
+        "StarterTown/Resources/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+        "StarterTown/Resources/original/settings/gtask/gtask_condition.txt",
+        "StarterTown/Resources/original/settings/gtask/gtask_dialog.txt",
+        "StarterTown/Resources/original/settings/gtask/gtask_main.txt",
+        "StarterTown/Resources/original/settings/gtask/gtask_prize.txt",
+        "StarterTown/Resources/source-contract.json",
+        "StarterTraining/Resources/manifest.json",
+        "StarterTraining/Resources/original/script/lib/globalfunctions.lua",
+        "StarterTraining/Resources/original/script/task/global_task/gtask_data.lua",
+        "StarterTraining/Resources/original/script/task/global_task/gtask_head.lua",
+        "StarterTraining/Resources/original/settings/gtask/gtask_condition.txt",
+        "StarterTraining/Resources/original/settings/gtask/gtask_dialog.txt",
+        "StarterTraining/Resources/original/settings/gtask/gtask_main.txt",
+        "StarterTraining/Resources/original/settings/gtask/gtask_prize.txt",
+        "StarterTraining/Resources/original/settings/trigger/kill.txt",
+        "StarterTraining/Resources/source-contract.json"
+      ]
+    },
+    {
+      "base": "root44",
+      "directory": "server-business/ModernLua/data/npc-learning",
+      "files": [
+        "autoexec.source.base64",
+        "functions.source.base64",
+        "gather-skills.source.base64",
+        "learning.module.base64",
+        "learning.source.base64",
+        "old-system.source.base64",
+        "sources.json",
+        "switch.source.base64"
+      ]
+    },
+    {
+      "base": "source43",
+      "directory": "",
+      "files": [
+        "business-world.json",
+        "business-world.lock",
+        "mobile-bootstrap-save.json"
+      ]
+    },
+    {
+      "base": "source42",
+      "directory": "",
+      "files": [
+        "business-world.json",
+        "business-world.lock",
+        "mobile-bootstrap-save.json"
+      ]
+    }
+  ]
+}

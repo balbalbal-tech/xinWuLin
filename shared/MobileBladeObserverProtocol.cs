@@ -28,13 +28,13 @@ public static class MobileBladeObserverContract
     public static bool IsDefinitionValid(MobileBladeActionDefinition? value)=>
         MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(value)||value is not null&&(value.SourceSkillId,value.DisplaySkillId) is
         (2359,1038) or (2360,11027) or (24,11036) or (27,11037) or (25,11040) or (28,11041) or (31,11038) or
-        (35,11069) or (36,11070) or (38,11072) or (39,11073) or (41,11075) or (46,11046) or (42,11076) or (51,11058) or (1056,11931) or (2458,11926) or (116,11806) or (722,11026) or (2374,11063) or (2336,11802) or (2337,11803) or (2376,11065) or (107,11793) or (2367,11049)&&
+        (35,11069) or (36,11070) or (38,11072) or (39,11073) or (41,11075) or (46,11046) or (42,11076) or (51,11058) or (1056,11931) or (2458,11926) or (116,11806) or (722,11026) or (2374,11063) or (2336,11802) or (2337,11803) or (2376,11065) or (107,11793) or (2367,11049) or (110,11798)&&
         MobileBladeRootCombatContract.IsDefinitionShapeValid(value);
     public static bool RequiresBasicAttackCapability(MobileBladeActionDefinition? value)=>MobileBladeBasicAttackContract.IsDefinitionShapeValid(value);
     public static bool RequiresGloveGroupCapability(MobileBladeActionDefinition? value)=>
         IsDefinitionValid(value)&&value!.SourceSkillId is 36 or 38 or 39;
     public static bool RequiresCompleteCapability(MobileBladeActionDefinition? value)=>
-        IsDefinitionValid(value)&&value!.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28 or 31 or 41 or 46 or 42 or 51 or 1056 or 2458 or 116 or 722 or 2374 or 2336 or 2337 or 2376 or 107 or 2367;
+        IsDefinitionValid(value)&&value!.SourceSkillId is 2359 or 2360 or 24 or 27 or 25 or 28 or 31 or 41 or 46 or 42 or 51 or 1056 or 2458 or 116 or 722 or 2374 or 2336 or 2337 or 2376 or 107 or 2367 or 110;
     public static string PolicyIdFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
         (RequiresStaffBasicAttackCapability(value)?StaffBasicAttackPolicyId:RequiresGloveBasicAttackCapability(value)?GloveBasicAttackPolicyId:RequiresBladeBasicAttackCapability(value)?BladeBasicAttackPolicyId:RequiresBasicAttackCapability(value)?BasicAttackPolicyId:RequiresCompleteCapability(value)?CompletePolicyId:RequiresGloveGroupCapability(value)?GloveGroupPolicyId:PolicyId):throw new ArgumentException("blade_observer_definition");
     public static int VersionFor(MobileBladeActionDefinition value)=>IsDefinitionValid(value)?
@@ -44,6 +44,7 @@ public static class MobileBladeObserverContract
     public static bool IsStartValid(MobileBladeObserverStart? value)=>value is not null&&
         IsPolicyValid(value.PolicyId,value.PolicyVersion,value.Definition)&&IsEpoch(value.PublicationId)&&
         (!MobileBawangRootContract.IsBawang(value.Definition?.DefinitionId)||MobileBawangRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode))&&
+        (!MobileLiuheRootContract.IsLiuhe(value.Definition?.DefinitionId)||MobileLiuheRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode))&&
         value.ObserverCharacterId>0&&value.ObserverGeneration>0&&IsEpoch(value.ObserverMovementSession)&&value.MapId==8&&
         value.CasterUid>0&&value.CasterUid!=value.ObserverCharacterId&&value.CasterCharacterGeneration>0&&value.CasterCreationGeneration>0&&
         IsEpoch(value.TargetSessionEpoch)&&value.TargetCreationGeneration>0&&value.CastSerial>0&&

@@ -1,0 +1,20 @@
+{
+  "status": "STATIC_CONSERVATIVE_COUNT_NOT_A_RUNTIME_VECTOR",
+  "sourceSha256": "a5925134563dd478cc01d3268157f73e8583deca6a3a8829538cbf31a4be8490",
+  "methodTraceUpperBounds": {
+    "BuildExcludingNineAndEighteen": 54,
+    "NineExcludingOneEighty": 57,
+    "OneEighty": 55,
+    "Eighteen": 20
+  },
+  "totalUpperBound": 186,
+  "proposedFixedTraceCaptureLimit": 256,
+  "effectsLimitUnchanged": 128,
+  "notes": [
+    "Preflight/ValidateCollections/R/Need/KnownValue emit no trace. A/F each emit1. StoreAttr emits2 plus4 for HP. Resolve emits at most5.",
+    "EmptyEffects12, eachVectorGetter5, twoRegens10. Build54 deliberately combines mutually exclusive maxima.",
+    "Nine57 includes cap/negative stores conservatively, though finite profile excludes many. OneEighty55 includes player, zero-counter and four extra reads. Eighteen20.",
+    "No original omitted trace is synthesized. Effects and trace remain fail-closed if truncated.",
+    "Source-only proposed next change must strictly recognize exact cardinality0/1/2 by frame%9 and%180, plus per-PC input/Mode/Operand/order/commit checks."
+  ]
+}
