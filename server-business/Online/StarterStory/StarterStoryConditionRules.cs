@@ -1,0 +1,71 @@
+using System.Globalization;
+using System.Text.Json;
+
+namespace Jianxia2.BusinessHost.StarterStory;
+
+internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment }
+internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0);
+
+// Bounded interpretation of verified gtask_condition rows, not general Lua execution.
+// Params are cells 3..8; cells 9..10 are original comments, not executable input.
+internal sealed class StarterStoryConditionRules
+{
+    internal IReadOnlyList<StarterStoryCondition> Accept { get; }
+    internal IReadOnlyList<StarterStoryCondition> Finish { get; }
+    private StarterStoryConditionRules(StarterStoryCondition[] accept, StarterStoryCondition[] finish)
+    { Accept = Array.AsReadOnly(accept); Finish = Array.AsReadOnly(finish); }
+    internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows)
+    {
+        if(rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() is <1 or >256) throw Invalid();
+        var definitions = new Dictionary<int,StarterStoryCondition>();
+        foreach(var row in rows.EnumerateArray())
+        {
+            if(row.ValueKind != JsonValueKind.Object || !row.TryGetProperty("cells",out var cells) ||
+                cells.ValueKind != JsonValueKind.Array || cells.GetArrayLength()!=10 ||
+                cells.EnumerateArray().Any(c=>c.ValueKind!=JsonValueKind.String)) throw Invalid();
+            string[] c=cells.EnumerateArray().Select(x=>x.GetString()!).ToArray();
+            int id=Number(c[0],1,int.MaxValue);
+            void Tail(int from) { if(c.Skip(from).Take(8-from).Any(x=>x.Length!=0)) throw Invalid(); }
+            StarterStoryCondition condition;
+            switch(c[1])
+            {
+                case "Lv":
+                    // Rebirth is not modeled by this admitted first slice.
+                    Tail(3); condition=new(id,StarterStoryConditionKind.MinimumLevel,Value:Number(c[2],1,100)); break;
+                case "Tv":
+                    Tail(5); if(c[2]!="3359" || c[4]!="1") throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.TaskVariableEquals,3359,Number(c[3],0,int.MaxValue)); break;
+                case "CheckPlayerRoute":
+                    Tail(3); if(c[2]!="1") throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.NoPlayerRoute); break;
+                case "ExTask":
+                    Tail(2); condition=new(id,StarterStoryConditionKind.PreviousTaskComplete); break;
+                case "Equip":
+                    Tail(6); if(c[2]!="2" || c[3]!="0" || c[4]!="0" || c[5]!="10015") throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.SourceEquipment,2); break;
+                default: throw Invalid();
+            }
+            if(!definitions.TryAdd(id,condition)) throw Invalid();
+        }
+        StarterStoryCondition[] References(string text, bool accepting)
+        {
+            if(text.Length>512 || accepting && text.Length==0) throw Invalid();
+            if(text.Length==0) return [];
+            string[] tokens=text.Split('&');
+            if(tokens.Length>32) throw Invalid();
+            var result=new List<StarterStoryCondition>(); var seen=new HashSet<int>();
+            foreach(string token in tokens)
+            {
+                int id=Number(token,1,int.MaxValue);
+                if(!seen.Add(id)||!definitions.TryGetValue(id,out var condition) ||
+                    (accepting ? condition.Kind==StarterStoryConditionKind.SourceEquipment : condition.Kind!=StarterStoryConditionKind.SourceEquipment)) throw Invalid();
+                result.Add(condition);
+            }
+            return result.ToArray();
+        }
+        return new(References(accept,true),References(finish,false));
+    }
+    private static int Number(string s,int min,int max) =>
+        s.Length>0 && s.All(char.IsAsciiDigit) && int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out int n) && n>=min && n<=max ? n : throw Invalid();
+    private static InvalidDataException Invalid()=>new("starter_condition_domain");
+}

@@ -84,7 +84,7 @@ internal sealed partial class StarterStoryService
         {
             string accept = AcceptCode(player, actor, npcKey, task.Id), finish = FinishCode(player, actor, npcKey, task.Id);
             return new StarterStoryTaskView(task.Id, task.Name, task.FromKey, task.ToKey, ActiveSlot(player, task.Id) != 0,
-                Complete(player, task.Id), ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
+                Complete(player, task.Id), task.Conditions is { } conditions ? ConditionsMet(conditions.Finish, player, actor, task.Id) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
                 RenderDialogue(task.AcceptDialogue, task.FromNpc, state.Characters[player.CharacterId].Name, player.Gender),
                 RenderDialogue(task.FinishDialogue, task.ToNpc, state.Characters[player.CharacterId].Name, player.Gender));
         }).ToArray();

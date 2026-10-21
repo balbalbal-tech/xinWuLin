@@ -12,9 +12,24 @@ internal static class MobileMedicinePolicy
         if(id is 0 or >=0x80000000u)throw new InvalidDataException("mobile_medicine_identity_domain");
         return 0x80000000u|id;
     }
-    internal static bool ItemShape(StoredAdventureItem item)=>item is not null&&item.InstanceId is >=1 and <=2&&item.Generation==1&&
-        item.Genre==1&&item.Detail==0&&item.Particular==45&&item.Name=="无常散"&&item.Weight==0&&
-        item.RequiredLevel==0&&item.EquipmentSlot==0&&item.SourceCatalogSha256==MobileMedicineSource.Sha256&&item.Quantity is >=1 and <=99;
+    internal static bool ItemShape(StoredAdventureItem item)
+    {
+        if(item is null||item.InstanceId is <1 or >2||item.Generation!=1)return false;
+        var d=MobileMedicineSource.Definition;
+        return item.Genre==d.Genre&&item.Detail==d.Detail&&item.Particular==d.Particular&&item.Name==d.Name&&item.Weight==d.Weight&&
+            item.RequiredLevel==0&&item.EquipmentSlot==0&&item.SourceCatalogSha256==d.SourceSha256&&
+            item.Quantity>=1&&item.Quantity<=MaximumUses&&item.Quantity<=d.MaximumStack;
+    }
+    // Pure construction only: caller must establish owner, contact, once-only receipt,
+    // free slot and wire identity before inserting this item into the proposal.
+    internal static StoredAdventureItem CreateGrantedItem(long instance)
+    {
+        if(instance is <1 or >2)throw new InvalidOperationException("mobile_medicine_instance_domain");
+        var d=MobileMedicineSource.Definition;
+        if(d.MaximumStack<MaximumUses)throw new InvalidDataException("mobile_medicine_source_stack_capacity");
+        return new(){InstanceId=instance,Generation=1,Genre=d.Genre,Detail=d.Detail,Particular=d.Particular,
+            Name=d.Name,Quantity=MaximumUses,Weight=d.Weight,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=d.SourceSha256};
+    }
     internal static int Remaining(StoredMobileMedicine value)=>99-value.Uses.Count;
     internal static bool InventoryEligible(OnlineState state,uint id)
     {
@@ -35,7 +50,7 @@ internal static class MobileMedicinePolicy
         if(
             !state.AdventurePlayers.TryGetValue(id,out var p)||!state.Gameplay.Actors.TryGetValue(id,out var a)||
             value.Policy!=Id||value.CharacterId!=id||value.CharacterGeneration!=p.CharacterGeneration||
-            metric.CharacterGeneration!=p.CharacterGeneration||value.SourceSha256!=MobileMedicineSource.Sha256||value.ProfileSha256!=ProfileSha256||value.SourceGrade!=7||
+            metric.CharacterGeneration!=p.CharacterGeneration||value.SourceSha256!=MobileMedicineSource.Sha256||value.ProfileSha256!=ProfileSha256||value.SourceGrade!=MobileMedicineSource.Definition.SourceGrade||
             metric.GrowthPolicy!=MobileMetricGrowthPolicy.Id||metric.PracticeSkill is null||a.Level!=2||a.Economy?.Cash!=0||
             value.Grant is not {} grant||value.Uses is not{Count:<=MaximumUses})
             throw new InvalidDataException("mobile_medicine_owner");

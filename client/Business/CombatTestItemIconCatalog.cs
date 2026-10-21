@@ -44,8 +44,13 @@ internal static class CombatTestItemIconCatalog
     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
     {
-        int iconId=itemTypeId switch{1012=>30641,1014=>30617,1004=>10004,1001=>10001,1002=>10002,1005=>10005,1007=>10007,1013=>30663,1015=>30672,1006=>10006,1008=>30619,1009=>30649,1011=>30591,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
-        return Items.SingleOrDefault(x=>x.IconId==iconId);
+        // Clothing remains its established independent presentation witness.
+        if(itemTypeId==7595)return Items.SingleOrDefault(x=>x.IconId==32872);
+        var weapon=CombatTestEquipmentAppearance.FindByUnity(itemTypeId);
+        if(weapon is null)return null;
+        return Items.SingleOrDefault(x=>x.Genre==weapon.Genre&&x.Detail==weapon.Detail&&
+            x.Particular==weapon.Particular&&x.Name==weapon.Name&&x.Slot==2&&
+            x.SourceSha256==CombatTestEquipmentAppearance.WeaponSourceSha256);
     }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)
     {

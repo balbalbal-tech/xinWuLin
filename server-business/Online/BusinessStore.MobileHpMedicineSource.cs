@@ -20,9 +20,11 @@ internal static class MobileHpMedicineSource
         if(maximum!=100||before<1||before>=maximum)throw new InvalidOperationException("mobile_hp_medicine_health_domain_or_full");
         return Current.Value.Restore(before,maximum);
     }
-    internal static MobileHpMedicineDefinition Load(string path)
-    {
-        var d=MobileImmediateMedicineCatalog.Load(path).Require(1,0,42,ImmediateMedicineEffect.LifePercent);
-        return new(d.Genre,d.Detail,d.Particular,d.Name,d.Weight,d.Price,d.MaximumStack,d.SourceGrade,d.SourceCooldown,d.SourceEffect,d.Percent,d.SourceSha256);
-    }
+    // One verified definition feeds enablement, inventory construction and validation.
+    // Callers still own the closed v1 grant quantity, wire identity and resource domain.
+    internal static MobileHpMedicineDefinition Definition=>Project(Current.Value);
+    private static MobileHpMedicineDefinition Project(ImmediateMedicineDefinition d)=>new(
+        d.Genre,d.Detail,d.Particular,d.Name,d.Weight,d.Price,d.MaximumStack,d.SourceGrade,d.SourceCooldown,d.SourceEffect,d.Percent,d.SourceSha256);
+    internal static MobileHpMedicineDefinition Load(string path)=>Project(
+        MobileImmediateMedicineCatalog.Load(path).Require(1,0,42,ImmediateMedicineEffect.LifePercent));
 }

@@ -7,7 +7,7 @@ internal sealed partial class BusinessStore
     private MobileMedicineDefinition? _mobileMedicineDefinition;
     internal void ConfigureMobileMedicine(bool enabled,MobileMedicineDefinition? definition=null)
     {
-        if(enabled&&(!MobilePracticeEnabled||definition!=new MobileMedicineDefinition(1,0,45,"无常散",0,1,99,7,1080,198,60,MobileMedicineSource.Sha256)))
+        if(enabled&&(!MobilePracticeEnabled||definition is null||definition!=MobileMedicineSource.Definition||definition.MaximumStack<MobileMedicinePolicy.MaximumUses))
             throw new InvalidOperationException("mobile_medicine_actual_source_required");
         MobileMedicineEnabled=enabled;_mobileMedicineDefinition=enabled?definition:null;
     }
@@ -60,11 +60,11 @@ internal sealed partial class BusinessStore
         var grant=new MobileMedicineGrantReceipt(operationId,now,contact,instance,1,MobileMedicinePolicy.InventorySlot,MobileMedicinePolicy.WireSlot,wire,99,r.Player,r.Actor,r.Metric);
         // RequiredLevel0 is explicit NEW unrestricted host metadata. Original7
         // remains SourceGrade and is not an equipment/player-level requirement.
-        inventory.Items.Add(instance,new StoredAdventureItem{InstanceId=instance,Generation=1,Genre=1,Detail=0,Particular=45,
-            Name="无常散",Quantity=99,Weight=0,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=MobileMedicineSource.Sha256});
+        var definition=_mobileMedicineDefinition!;
+        inventory.Items.Add(instance,MobileMedicinePolicy.CreateGrantedItem(instance));
         inventory.NextInstanceId=checked(instance+1);inventory.BagSlots[MobileMedicinePolicy.InventorySlot]=instance;
         var ledger=new StoredMobileMedicine(MobileMedicinePolicy.Id,id,generation,MobileMedicineSource.Sha256,
-            MobileMedicinePolicy.ProfileSha256,7,grant,[]);
+            MobileMedicinePolicy.ProfileSha256,definition.SourceGrade,grant,[]);
         PublishMobileMedicineProposal(next,id,m,ledger,r);
         return grant;
     }

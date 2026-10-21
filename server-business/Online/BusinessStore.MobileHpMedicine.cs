@@ -7,7 +7,7 @@ internal sealed partial class BusinessStore
     private MobileHpMedicineDefinition? _mobileHpMedicineDefinition;
     internal void ConfigureMobileHpMedicine(bool enabled,MobileHpMedicineDefinition? definition=null)
     {
-        if(enabled&&(!MobileMedicineEnabled||definition!=new MobileHpMedicineDefinition(1,0,42,"续命丹",0,1,99,7,3240,199,60,MobileHpMedicineSource.Sha256)))
+        if(enabled&&(!MobileMedicineEnabled||definition is null||definition!=MobileHpMedicineSource.Definition||definition.MaximumStack<MobileHpMedicinePolicy.MaximumUses))
             throw new InvalidOperationException("mobile_medicine_actual_source_required");
         MobileHpMedicineEnabled=enabled;_mobileHpMedicineDefinition=enabled?definition:null;
     }
@@ -39,11 +39,11 @@ internal sealed partial class BusinessStore
         var grant=new MobileMedicineGrantReceipt(operationId,now,contact,instance,1,MobileHpMedicinePolicy.InventorySlot,MobileHpMedicinePolicy.WireSlot,wire,99,r.Player,r.Actor,r.Metric);
         // RequiredLevel0 is explicit NEW unrestricted host metadata. Original7
         // remains SourceGrade and is not an equipment/player-level requirement.
-        inventory.Items.Add(instance,new StoredAdventureItem{InstanceId=instance,Generation=1,Genre=1,Detail=0,Particular=42,
-            Name="续命丹",Quantity=99,Weight=0,RequiredLevel=0,EquipmentSlot=0,SourceCatalogSha256=MobileHpMedicineSource.Sha256});
+        var definition=_mobileHpMedicineDefinition!;
+        inventory.Items.Add(instance,MobileHpMedicinePolicy.CreateGrantedItem(instance));
         inventory.NextInstanceId=checked(instance+1);inventory.BagSlots[MobileHpMedicinePolicy.InventorySlot]=instance;
         var ledger=new StoredMobileHpMedicine(MobileHpMedicinePolicy.Id,id,generation,MobileHpMedicineSource.Sha256,
-            MobileHpMedicinePolicy.ProfileSha256,7,grant,[]);
+            MobileHpMedicinePolicy.ProfileSha256,definition.SourceGrade,grant,[]);
         PublishMobileHpMedicineProposal(next,id,m,ledger,r);
         return grant;
     }

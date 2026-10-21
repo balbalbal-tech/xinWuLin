@@ -1,0 +1,265 @@
+{
+  "scope": "five existing reconstructed mobile canonical template projections; not full old-GS NPC loader",
+  "fieldSources": {
+    "schema": {
+      "classification": "NEW-schema",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.schema",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Validation only"
+    },
+    "sourceSha256": {
+      "classification": "inherited-digest-declaration",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.sourceSha256",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Validation only; declaration not independently proved"
+    },
+    "displaySha256": {
+      "classification": "inherited-digest-declaration",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.displaySha256",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Validation only; declaration not independently proved"
+    },
+    "spawnId": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.spawnId",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Guid/create-body identity and existing registry ownership"
+    },
+    "prototypeId": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.prototypeId",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Runtime template selection and create-body Unit.CharPrototypeId"
+    },
+    "modelId": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.modelId",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Create-body Locatable.ModelId"
+    },
+    "name": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.name",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Create-body Creature.NameOverride"
+    },
+    "x": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.x",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Initial/projected spawn position"
+    },
+    "y": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.y",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Initial/projected spawn position; finite domain horizontal"
+    },
+    "z": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.z",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Initial/projected spawn position"
+    },
+    "sourceHeadingDegrees": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.sourceHeadingDegrees",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Initial heading; existing source-direction adapter"
+    },
+    "sourceSpawnLevel": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.sourceSpawnLevel",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Stored/validated metadata only in this ordinary path"
+    },
+    "sourceTemplateLevel": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.sourceTemplateLevel",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[4] level"
+    },
+    "race": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.race",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[5]"
+    },
+    "camp": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.camp",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[6]"
+    },
+    "element": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.element",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[7]"
+    },
+    "leftWeapon": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.leftWeapon",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[23]"
+    },
+    "rightWeapon": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.rightWeapon",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "TryBuildBody Values32[24]"
+    },
+    "templateWalkSpeed": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.templateWalkSpeed",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Stored/validated metadata only; effective motion remains existing NEW 0/4 policy"
+    },
+    "templateRunSpeed": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.templateRunSpeed",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Stored/validated metadata only; effective motion remains existing NEW 0/4 policy"
+    },
+    "templateWalkTurn": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.templateWalkTurn",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Stored/validated metadata only; effective motion remains existing NEW 0/4 policy"
+    },
+    "templateRunTurn": {
+      "classification": "inherited-extraction-upstream-unverified",
+      "currentSource": "Adventure/Resources/canonical-creature*-v1.json.templateRunTurn",
+      "rawTable": null,
+      "rawColumn": null,
+      "rawRow": null,
+      "luaSource": null,
+      "note": "Existing reconstruction value preserved; not newly attributed to an old-GS field.",
+      "runtimeConsumption": "Stored/validated metadata only; effective motion remains existing NEW 0/4 policy"
+    }
+  },
+  "registry": {
+    "mapId": "NEW finite mobile deployment routing, unchanged",
+    "spawnId/prototypeId": "cross-checked against existing extracted JSON; raw upstream mapping not independently proven",
+    "mapDefault": "NEW compatibility for existing spawn=0 calls",
+    "fileName/sha256": "current extraction artifact byte identity, not original upstream identity"
+  },
+  "runtimeOverridesNotChanged": [
+    "Initial HP/MP and targetHealth policy",
+    "Effective motion 0 or 4 and bounded AI ownership",
+    "Spawn admission and EnduranceCamp transform",
+    "Script/lifetime/rebuild/drop policy"
+  ],
+  "upstreamEvidence": {
+    "formal256Audit": "NPC/monster audit identifies exporter as not closed",
+    "availableOldGsReader": "server/GS/Npcs/Recovered_NpcDefinitions.cs",
+    "availableOldGsRawTable": "server-business/Online/CombatTestMap/Resources/npcs.original.txt",
+    "warning": "Raw table uses name hash/resource keys; no unproven numeric prototype join performed"
+  },
+  "resources": [
+    {
+      "path": "server-business/Online/Adventure/Resources/canonical-creature1116-v1.json",
+      "sha256": "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/canonical-creature1166-v1.json",
+      "sha256": "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/canonical-creature1797-v1.json",
+      "sha256": "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/canonical-creature1449-v1.json",
+      "sha256": "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/canonical-creature1183-v1.json",
+      "sha256": "5ff564508a94f8d8fb9f3fac82145dc5b6a2acd0ebfb16918288bd1d2681e733"
+    }
+  ]
+}

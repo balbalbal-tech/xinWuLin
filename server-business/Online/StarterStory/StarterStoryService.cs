@@ -280,28 +280,30 @@ internal sealed partial class StarterStoryService
     private string AcceptCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
         if (!catalog.Definitions.TryGetValue(taskId, out var task) || !TaskVisible(player, taskId)) return "starter_task_unsupported";
+        if (taskId is >= 261 and <= 263 && task.Conditions is null) return "starter_condition_missing";
         string contact = ContactCode(player, npcKey, task.FromKey); if (contact.Length != 0) return contact;
         if (Complete(player, taskId)) return "starter_task_completed";
         if (ActiveSlot(player, taskId) != 0) return "starter_task_already_accepted";
         if (!Enumerable.Range(2968, 10).Any(slot => player.Tasks[slot] == 0)) return "starter_task_slots_full";
         if (!HasRoom(player)) return "starter_inventory_reserve";
-        if (taskId == 261 && (actor.Level < 1 || player.Tasks[3359] != 0 || StarterStoryPolicy.ValidRoute(player.Route))) return "starter_prerequisite";
+        if (task.Conditions is { } conditions && !ConditionsMet(conditions.Accept, player, actor, taskId)) return "starter_prerequisite";
         if (CityTourPolicy.IsCityTask(taskId))
         {
             if (catalog.CityTour is null || !Complete(player, CityTourPolicy.PreviousTask(taskId, player.Gender))) return "starter_prerequisite";
             if (taskId != CityTourPolicy.FirstTask(player.Gender) && player.CityTour is null) return "city_adoption_required";
         }
-        else if (taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
+        else if (task.Conditions is null && taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
         if (player.Tasks[3359] == int.MaxValue) return "starter_task_counter_exhausted";
         return "";
     }
     private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
         if (!catalog.Definitions.TryGetValue(taskId, out var task) || !TaskVisible(player, taskId)) return "starter_task_unsupported";
+        if (taskId is >= 261 and <= 263 && task.Conditions is null) return "starter_condition_missing";
         string contact = ContactCode(player, npcKey, task.ToKey); if (contact.Length != 0) return contact;
         if (Complete(player, taskId)) return "starter_task_completed";
         if (ActiveSlot(player, taskId) == 0) return "starter_task_not_accepted";
-        if (taskId == 263 && !ObjectiveMet(player, taskId)) return "starter_equipment_required";
+        if (task.Conditions is { } conditions && !ConditionsMet(conditions.Finish, player, actor, taskId)) return "starter_equipment_required";
         if (taskId == 273 && !ObjectiveMet(player, taskId)) return "starter_training_objective_required";
         if (taskId == 274 && !ObjectiveMet(player, taskId)) return "starter_teacher_visit_required";
         if (taskId == 277 && !ObjectiveMet(player, taskId)) return "starter_team_required";
@@ -357,6 +359,19 @@ internal sealed partial class StarterStoryService
         player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
         effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
     }
+    private static bool ConditionsMet(IReadOnlyList<StarterStoryCondition> conditions, StoredAdventurePlayer player, LearningActor actor, int taskId) =>
+        conditions.All(c => c.Kind switch
+        {
+            StarterStoryConditionKind.MinimumLevel => actor.Level >= c.Value,
+            StarterStoryConditionKind.TaskVariableEquals => player.Tasks.TryGetValue(c.Key, out long value) && value == c.Value,
+            StarterStoryConditionKind.NoPlayerRoute => !StarterStoryPolicy.ValidRoute(player.Route),
+            StarterStoryConditionKind.PreviousTaskComplete => taskId > 261 && Complete(player, taskId - 1),
+            // Original Equip observes the descriptor. Existing provenance and item
+            // identity checks remain stricter NEW admission, never weakened by config.
+            StarterStoryConditionKind.SourceEquipment => player.Inventory.Equipment.TryGetValue(c.Key, out long id) &&
+                player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item),
+            _ => false
+        });
     private static bool HasRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells >= StarterStoryPolicy.RequiredFreeCells &&
         p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= StarterStoryPolicy.RequiredWeight;
     private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);

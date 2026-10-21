@@ -15,16 +15,26 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
 {
     internal const string Profile = "new-mobile-ordinary-creature-v1";
     internal const string Policy = Profile + "/state-v1";
-    internal const string TemplateSha256 = "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5";
-    internal const string Map8TemplateSha256 = "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a";
-    internal const string SecondTemplateSha256 = "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f";
-    internal const string SecondTemplateFile = "canonical-creature1166-v1.json";
-    internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
-    internal const string LearningTemplateFile = "canonical-creature1449-v1.json";
-    internal const string LearningTemplateSha256 = "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad";
+// BEGIN GENERATED ORDINARY TEMPLATE CONTRACTS V1
     internal const string CombatTemplateFile = "canonical-creature1183-v1.json";
     internal const string CombatTemplateSha256 = "5ff564508a94f8d8fb9f3fac82145dc5b6a2acd0ebfb16918288bd1d2681e733";
+    internal const string LearningTemplateFile = "canonical-creature1449-v1.json";
+    internal const string LearningTemplateSha256 = "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad";
+    internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
+    internal const string Map8TemplateSha256 = "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a";
+    internal const string SecondTemplateFile = "canonical-creature1166-v1.json";
+    internal const string SecondTemplateSha256 = "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f";
     internal const string TemplateFile = "canonical-creature1116-v1.json";
+    internal const string TemplateSha256 = "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5";
+    internal sealed record TemplateContract(uint MapId, uint SpawnId, bool IsMapDefault, string FileName, string Sha256, Template Template);
+    internal static readonly System.Collections.Generic.IReadOnlyList<TemplateContract> TemplateContracts = System.Array.AsReadOnly(new TemplateContract[] {
+        new(25u, 24849u, true, TemplateFile, TemplateSha256, new Template("new-canonical-creature-template-v1", "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686", "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e", 24849u, 1116u, 4075u, "\u91ce\u53df\uff08\u6e38\u620f\u6307\u5f15\uff09", 74.41600036621094f, 0.0f, 79.4822998046875f, 270.0f, 0, 80, 1, 0, 0, 0, 3035, 0.0f, 0.0f, 0.0f, 0.0f)),
+        new(25u, 24848u, false, SecondTemplateFile, SecondTemplateSha256, new Template("new-canonical-creature-template-v1", "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7", "56f7ac656c9d57cc616fb5a4d73f1776e5c54054d652c956cfeffde9a7303655", 24848u, 1166u, 4152u, "\u5c71\u6cb3\u5e7b\u5883\u63a5\u5f15\u4eba", 77.2667007446289f, 0.0f, 83.0531997680664f, 180.0f, 0, 80, 1, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f)),
+        new(8u, 28732u, false, CombatTemplateFile, CombatTemplateSha256, new Template("new-canonical-creature-template-v1", "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7", "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7", 28732u, 1183u, 4058u, "\u65e0\u8d56", 34.099998474121094f, 0.0f, 52.29999923706055f, 270.0f, 0, 9, 2, 0, 0, 0, 0, 0.5f, 1.0f, 360.0f, 360.0f)),
+        new(25u, 24860u, false, LearningTemplateFile, LearningTemplateSha256, new Template("new-canonical-creature-template-v1", "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686", "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e", 24860u, 1449u, 4134u, "\u674e\u4e30\u6536", 125.55599975585938f, 0.0f, 52.40060043334961f, 270.0f, 0, 80, 1, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f)),
+        new(8u, 45132u, true, Map8TemplateFile, Map8TemplateSha256, new Template("new-canonical-creature-template-v1", "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7", "98311ba5bbd458b51092674f074d60a664a73bcc8997d681478e8d1f9a0356d3", 45132u, 1797u, 4300u, "\u660e\u6559\u63a5\u5f15\u4eba\u53f8\u884c\u65b9", 14.93239974975586f, 0.0f, 10.260000228881836f, 180.0f, 0, 80, 1, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f)),
+    });
+// END GENERATED ORDINARY TEMPLATE CONTRACTS V1
     internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
         uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
         float SourceHeadingDegrees, int SourceSpawnLevel, int SourceTemplateLevel,
@@ -127,8 +137,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal static Template ReadTemplate(string path,uint mapId=25,uint spawnId=0)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        var expected = mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256)
-            :mapId==8?(spawnId==28732?CombatTemplateSha256:Map8TemplateSha256):throw new ArgumentOutOfRangeException(nameof(mapId));
+        var contract = RequireTemplateContract(mapId, spawnId);
+        var expected = contract.Sha256;
         var actual = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         if (actual != expected)
         {
@@ -151,6 +161,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
           NumberHandling = JsonNumberHandling.Strict, MaxDepth = 4 })
             ?? throw new InvalidDataException("ordinary_creature_template_missing");
+        if (value.PrototypeId != contract.Template.PrototypeId || value.SpawnId != contract.SpawnId)
+            throw new InvalidDataException("ordinary_creature_template_route_identity");
         ValidateTemplate(value); return value;
     }
     internal static Template SelectCombatSpawn(Template verified,uint spawnId,bool includeCombatDensity,bool includeCombatField=false)
@@ -176,57 +188,33 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(value.PrototypeId!=1183)throw new InvalidDataException("combat_direction_template");
         return value.SourceHeadingDegrees switch {270=>48,90=>16,0=>0,_=>throw new InvalidDataException("combat_direction_source")};
     }
+    internal static TemplateContract RequireTemplateContract(uint mapId, uint spawnId = 0)
+    {
+        // Zero keeps the two existing map-default call sites. Unknown nonzero
+        // IDs may not silently borrow another template's pinned identity.
+        var contract = TemplateContracts.FirstOrDefault(c => c.MapId == mapId &&
+            (spawnId == 0 ? c.IsMapDefault : c.SpawnId == spawnId));
+        return contract ?? throw new InvalidDataException("ordinary_creature_template_route");
+    }
     private static void ValidateTemplate(Template v)
     {
-        if(v.PrototypeId==1449)
-        {
-            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(25,true,true).Single(x=>x.SpawnId==24860);
-            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686"||v.DisplaySha256!="84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e"||
-                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
-                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
-                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
-                throw new InvalidDataException("ordinary_creature_learning_template_contract");
-            return;
-        }
-        if(v.PrototypeId==1183)
-        {
-            var d=v.EnduranceCamp?Jianxia2.Shared.MobileBladeEnduranceCampContract.TargetCatalog.Single(x=>x.SpawnId==v.SpawnId):Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(8,true,includeCombatNpc:true,includeCombatDensity:true,includeCombatField:true).Single(x=>x.SpawnId==v.SpawnId);
-            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
-                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
-                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=9||v.Race!=2||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
-                v.TemplateWalkSpeed!=.5f||v.TemplateRunSpeed!=1||v.TemplateWalkTurn!=360||v.TemplateRunTurn!=360)
-                throw new InvalidDataException("ordinary_creature_combat_template_contract");
-            return;
-        }
-        if(v.PrototypeId==1166)
-        {
-            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(25,true).Single(x=>x.SpawnId==24848);
-            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="56f7ac656c9d57cc616fb5a4d73f1776e5c54054d652c956cfeffde9a7303655"||
-                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
-                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
-                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
-                throw new InvalidDataException("ordinary_creature_second_template_contract");
-            return;
-        }
-        if(v.PrototypeId==1797)
-        {
-            if(v.Schema!="new-canonical-creature-template-v1"||v.SpawnId!=45132||v.ModelId!=4300||
-                v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
-                v.DisplaySha256!="98311ba5bbd458b51092674f074d60a664a73bcc8997d681478e8d1f9a0356d3"||v.Name!="明教接引人司行方"||
-                v.X!=14.93239974975586f||v.Y!=0||v.Z!=10.260000228881836f||v.SourceHeadingDegrees!=180||
-                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
-                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
-                throw new InvalidDataException("ordinary_creature_map8_template_contract");
-            return;
-        }
-        if (v.Schema != "new-canonical-creature-template-v1" || v.SpawnId != 24849 || v.PrototypeId != 1116 || v.ModelId != 4075 ||
-            v.SourceSha256 != "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686" ||
-            v.DisplaySha256 != "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e" || v.Name != "野叟（游戏指引）" ||
-            v.X != 74.41600036621094f || v.Y != 0 || v.Z != 79.4822998046875f || v.SourceHeadingDegrees != 270 ||
-            v.SourceSpawnLevel != 0 || v.SourceTemplateLevel != 80 || v.Race != 1 || v.Camp != 0 || v.Element != 0 ||
-            v.LeftWeapon != 0 || v.RightWeapon != 3035 || v.TemplateWalkSpeed != 0 || v.TemplateRunSpeed != 0 ||
-            v.TemplateWalkTurn != 0 || v.TemplateRunTurn != 0)
-            throw new InvalidDataException("ordinary_creature_template_contract");
+        ArgumentNullException.ThrowIfNull(v);
+        var contract = TemplateContracts.FirstOrDefault(c => c.Template.PrototypeId == v.PrototypeId)
+            ?? throw new InvalidDataException("ordinary_creature_template_prototype");
+        if (v.EnduranceCamp && v.PrototypeId != 1183)
+            throw new InvalidDataException("ordinary_creature_template_camp_domain");
+        var definitions = v.EnduranceCamp ? Jianxia2.Shared.MobileBladeEnduranceCampContract.TargetCatalog :
+            Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(contract.MapId, true, true, true, true, true);
+        var d = definitions.FirstOrDefault(d => d.SpawnId == v.SpawnId);
+        if (d is null || d.PrototypeId != v.PrototypeId || d.ModelId != v.ModelId || d.Name != v.Name ||
+            d.LeftWeapon != v.LeftWeapon || d.RightWeapon != v.RightWeapon ||
+            (v.PrototypeId != 1183 && v.SpawnId != contract.SpawnId))
+            throw new InvalidDataException("ordinary_creature_template_spawn_identity");
+        // Existing extracted metadata comes from the SHA-verified build-time
+        // resource. Only the existing admitted spawn transform is substituted.
+        var expected = contract.Template with { SpawnId = d.SpawnId, X = d.X, Y = d.Y, Z = d.Z,
+            SourceHeadingDegrees = d.HeadingDegrees, EnduranceCamp = v.EnduranceCamp };
+        if (v != expected) throw new InvalidDataException("ordinary_creature_template_contract");
     }
     internal Snapshot Capture()
     {
