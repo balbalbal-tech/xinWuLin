@@ -369,6 +369,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateTumoDemoState(MobileTumoDemoState s)
     {
+        if(BladeRootMode&&!MobileAggregatedQiRecoveryWireContract.MatchesState(s,RecoveryQiRuntimeMode))throw new InvalidDataException("aggregated_qi_recovery_live_definition_pin");
         if(BladeRootMode&&s.ActionCatalogVersion!=MobileBladeRootCombatContract.ActionCatalogVersion)throw new InvalidDataException(MobilePlayerRootExtensionContract.UpgradeError);
         if (s.PolicyId != (EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.PolicyId : EnableBladeRootField ? MobileBladeRootFieldContract.PolicyId : EnableBladeRootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
             s.Generation <= 0 || string.IsNullOrEmpty(s.MovementSession) || s.MovementSession.Length > 128 ||
@@ -383,7 +384,7 @@ public sealed partial class MobileBootstrapClient
             s.NextCastSequence <= 0 || !TumoTargetStateShapeValid(s) || !TumoTargetHealthShapeValid(s, EnableBladeRootEndurance) ||
             !(BladeRootMode ? MobileDachengPassiveContract.IsGrantValid(s.DachengPassive) : s.DachengPassive is null) ||
             !TumoBasicStateShapeValid(s, _bladeRootBasicAttackAccepted && BladeRootMode, _bladeRootBladeBasicAttackAccepted && BladeRootMode, _bladeRootGloveBasicAttackAccepted && BladeRootMode, _bladeRootStaffBasicAttackAccepted && BladeRootMode) || !TumoCooldownStateShapeValid(s, BladeRootMode) || !TumoGasStateShapeValid(s, BladeRootMode) ||
-            (BladeRootMode ? !MobileAggregatedQiExtensionContract.IsViewValid(s.AggregatedQi) : s.AggregatedQi is not null) ||
+            (BladeRootMode ? !MobileAggregatedQiRecoveryContract.IsViewValid(s.AggregatedQi) : s.AggregatedQi is not null) ||
             (s.PendingCastSerial == 0) != (s.PendingCastInstance == 0) || s.PendingDefinitionId is null ||
             (s.PendingCastSerial == 0 ? s.PendingDefinitionId.Length != 0 : !(s.Definitions.Any(d => d.DefinitionId == s.PendingDefinitionId) || _bladeRootBasicAttackAccepted && s.BasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootBladeBasicAttackAccepted && s.BladeBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootGloveBasicAttackAccepted && s.GloveBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId || _bladeRootStaffBasicAttackAccepted && s.StaffBasicAttack?.Definition.DefinitionId == s.PendingDefinitionId)) ||
             s.Status is not ("loading" or "save_pending" or "wrong_map" or "weapon_required" or "target_unavailable" or "moving" or "mana_insufficient" or "busy" or "clock_unavailable" or "ready") ||

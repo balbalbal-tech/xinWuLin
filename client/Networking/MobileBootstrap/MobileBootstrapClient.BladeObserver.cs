@@ -56,6 +56,8 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode == MobileBladeObserverContract.Start)
         {
             var start = ReadControl<MobileBladeObserverStart>(packet);
+            if(MobileAggregatedQiRecoveryContract.IsResourceDefinition(start.Definition?.DefinitionId)&&!MobileAggregatedQiRecoveryWireContract.MatchesObserver(start))
+                throw new InvalidDataException("aggregated_qi_recovery_observer_definition_pin");
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
             if (start.RuntimeMode == MobileBladeRootEnduranceContract.RuntimeMode && start.TargetUid != MobileBladeRootEnduranceContract.TargetUid && !BladeRootEnduranceCampAdmitted)

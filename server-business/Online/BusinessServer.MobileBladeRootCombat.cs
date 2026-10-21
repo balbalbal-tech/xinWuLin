@@ -27,8 +27,8 @@ public sealed partial class BusinessServer
 
     private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)
     {
-        bool lieyang=MobileAggregatedQiExtensionContract.IsLieyangFamily(cast.Definition.DefinitionId);
-        bool jingang=MobileAggregatedQiExtensionContract.IsJingang(cast.Definition.DefinitionId);
+        bool lieyang=MobileAggregatedQiRecoveryContract.IsLieyangFamily(cast.Definition.DefinitionId);
+        bool jingang=MobileAggregatedQiRecoveryContract.IsJingang(cast.Definition.DefinitionId);
         bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId);
         if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||
             (jingang?!JingangDue(scope,cast,root):lieyang?!LieyangDue(peer,scope,cast,root,ordinal):triple?root.WuyingThree is null||ordinal!=root.WuyingThree.Impacts.Count+1||MobileWuyingThreePolicy.Complete(root.WuyingThree):
@@ -51,8 +51,10 @@ public sealed partial class BusinessServer
         }
         ValidateDaxumiDefense();
         var weaponOwner=_store.State.MobileTumoWeapons![scope.Character];
+        New_CanonicalCreatureState.LieyangSlowHealthLease? slowProof=null;
         void Validate()
         {
+            if(slowProof is not null)entry.Creature.ValidateLieyangSlowHealth(slowProof);
             if(lieyang&&!LieyangDue(peer,scope,cast,root,ordinal))throw new InvalidOperationException("lieyang_stale_schedule");
             if(jingang&&!JingangDue(scope,cast,root))throw new InvalidOperationException("jingang_stale_cleanup_schedule");
             entry.Creature.ValidateCombatHealth(proof);
@@ -78,7 +80,9 @@ public sealed partial class BusinessServer
         long tripleElapsed=triple&&ordinal>1?WuyingElapsed(cast):0;
         long lieyangElapsed=lieyang?LieyangElapsed(cast):0;
         long jingangElapsed=jingang?JingangElapsed(cast):0;
-        var result=CommitTumo(peer,next=>jingang?
+        var result=CommitTumo(peer,next=>
+        {
+            var impact=jingang?
             MobileBladeRootCombatPolicy.StageJingangCleanupImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),
                 root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,jingangElapsed):lieyang?
             MobileBladeRootCombatPolicy.StageLieyangImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),
@@ -90,11 +94,15 @@ public sealed partial class BusinessServer
                 PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame,ordinaryPoint,ordinaryCoreFrame):
             MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,
                 checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
-                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame),Validate);
+                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame);
+            slowProof=StageOrdinaryLieyangSlow(next,scope.Character,entry,proof,impact,ordinal);
+            return impact;
+        },Validate);
         try
         {
             long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);
             if(hp!=result.Trace.HpAfter)throw new InvalidOperationException("blade_root_health_publication_mismatch");
+            CompleteOrdinaryLieyangSlow(peer,scope,cast,slowProof);
         }
         catch{EnterMobileGlobalRecovery();throw;}
         if(triple&&ordinal==1)cast.WuyingFirstImpactTimestamp=_time.GetTimestamp();

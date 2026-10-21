@@ -61,10 +61,12 @@ internal static class BladeRootEnduranceDefinitions
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog28All{get;}=Array.AsReadOnly(Catalog23All.Select(d=>d.DefinitionId switch{MobileAggregatedQiRootContract.YangyanDefinitionId=>Create(MobileAggregatedQiExtensionContract.Yangyan()),MobileAggregatedQiRootContract.LieyangDefinitionId=>Create(MobileAggregatedQiExtensionContract.Lieyang()),MobileMeihuaRootContract.DefinitionId=>Create(MobileAggregatedQiExtensionContract.Meihua()),_=>d}).Append(Create(MobileQiongtuRootContract.Definition())).Append(Create(MobileAggregatedQiExtensionContract.Jingang())).ToArray());
     // Exact published catalog36 prefix, including Gunsao, Bawang and all Qi v4 identities.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog36All{get;}=Array.AsReadOnly(Catalog28All.Append(Create(MobileGunsaoRootContract.Definition())).Append(Create(MobileBawangRootContract.Definition())).ToArray());
-    // Candidate40 appends Mingjing without reinterpreting any earlier root hash.
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog36All.Append(Create(MobileMingjingRootContract.Definition())).ToArray());
+    // Exact catalogue40 source retains Mingjing and all four historical Qi v4 identities.
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog40All{get;}=Array.AsReadOnly(Catalog36All.Append(Create(MobileMingjingRootContract.Definition())).ToArray());
+    // Candidate43 changes only the four named Qi families; all other current40 roots stay exact.
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog40All.Select(d=>d.DefinitionId switch{MobileAggregatedQiExtensionContract.YangyanDefinitionId=>Create(MobileAggregatedQiRecoveryContract.Yangyan()),MobileAggregatedQiExtensionContract.LieyangDefinitionId=>Create(MobileAggregatedQiRecoveryContract.Lieyang()),MobileAggregatedQiExtensionContract.MeihuaDefinitionId=>Create(MobileAggregatedQiRecoveryContract.Meihua()),MobileAggregatedQiExtensionContract.JingangDefinitionId=>Create(MobileAggregatedQiRecoveryContract.Jingang()),_=>d}).ToArray());
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
-    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog40All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog36All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog28All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
     {
         var health=MobileBladeRootEnduranceContract.TargetHealth;

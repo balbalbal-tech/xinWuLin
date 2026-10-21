@@ -172,6 +172,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
                 projectedSource=authority.NewReadPracticeWanderPoint();
             }
             else authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp,controlledLastHitDirection);
+            if(hp==0)authority.NewRetireLieyangSlow(root,Jianxia2.Shared.MobileLieyangSlowRetirement.Death);
             if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
         }
     }

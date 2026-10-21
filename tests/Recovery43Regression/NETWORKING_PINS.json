@@ -1,0 +1,496 @@
+{
+  "files": [
+    {
+      "path": "ConnectionKeepalive.cs",
+      "sha256": "5edf54114056df93e8647616f7461b59366fd6e4e3f9107a6f5a876f2e8cf387"
+    },
+    {
+      "path": "ConnectionReceiveDispatcher.cs",
+      "sha256": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+    },
+    {
+      "path": "GameConnection.cs",
+      "sha256": "1aaa7a8357b4b6413713966428fc12af040a83d735eefb32c69f452462a69ab1"
+    },
+    {
+      "path": "MobileBootstrap/MobileAttributeState.cs",
+      "sha256": "f800c63648bcfa6eefe60c87ee89b812d541ec79422c21454688615fc44d34d9"
+    },
+    {
+      "path": "MobileBootstrap/MobileBladeRootCombatLaunchOptions.cs",
+      "sha256": "dc4f9827624c9d54580b21fef500422799b291744ae7e37d2b6fac248f179437"
+    },
+    {
+      "path": "MobileBootstrap/MobileBladeRootEnduranceLaunchOptions.cs",
+      "sha256": "f0c99f3a3a71d001eeda6c90a3a00920f515fcf9967db862faea0eb957fe2c94"
+    },
+    {
+      "path": "MobileBootstrap/MobileBladeRootFieldLaunchOptions.cs",
+      "sha256": "80ce5705c28a196d69825a73ea63f881ec4dfd4f722ab399cd9b56df4d432a6f"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.AggregatedQi.cs",
+      "sha256": "0712e51badcf5574f31dc67e5364ad465abd2c6f922458a9526593276dbf06d9"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Announcements.cs",
+      "sha256": "a2b4818c3e7dfc4d49676a76e812b05fd94debabc3c0b751f9e4341397d4631f"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BasicAttack.cs",
+      "sha256": "1284a166bf3e59a3675b3411f669d046ad4724a95b6af745bbb26340d20d1d28"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeCooldown.cs",
+      "sha256": "80228d77982e3007b7ffe2c1760f1aacfc7ad1db2949c235ce4617580d505f39"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeEnemyCombat.cs",
+      "sha256": "7362d410fe714b0e512531eb18d08bf6accaff518676dcd1b1426b761ab865a4"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeGasSupply.cs",
+      "sha256": "bf3c9ea44c239b651f4da4bebabf49dd37bb8f3548defa6ae5f7e42e25e9c1f1"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeObserver.cs",
+      "sha256": "eb92046dc6008efc2312889e6859418e6575e66799fedacac97e449bb08a7274"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs",
+      "sha256": "58cb848231ab609971df73eb6afe5708f9d1eded1aeb264974de2d0062f190a5"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeRootEndurance.cs",
+      "sha256": "d5a74c270e07b0be5a3b6664262192409f534b4db14098f86654548ded0d319b"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.BladeRootField.cs",
+      "sha256": "afe9b8b67415551210d31c3adb587670029678dad56821ab48a606e957a2a479"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Chanyuan.cs",
+      "sha256": "5d72ad225ea03d5dc64742664e1dd926f584b33b5f388cdb1b6a9ba905107b86"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Chase.cs",
+      "sha256": "7c214a9ead3d2bed650c37cd078e79e0f458e4c244795185f356904a93094937"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.CombatCooldown.cs",
+      "sha256": "c51a83d9cb8987462e3bb66e91bef24d47cc2b4a807ebb9409c310b4fb7522f6"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "sha256": "ab703f4916aac9231ba0a4731a828eae4d879ade90516c356474d77093ab5330"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.DaxumiWindow.cs",
+      "sha256": "8761ffbe5f696956561292c335b0c53dc5ee15feee5dab8639e258a44bb733a9"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.DensityChase.cs",
+      "sha256": "cd7bdcb6427c5a857630a900f397bb8e6a0bbb8e7d730c3165ac65127415c671"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs",
+      "sha256": "4559c22a011da09b78540bc980f3c043851870581535928041b03b1fafbe651a"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.FemaleEquipment.cs",
+      "sha256": "9f2eb391353b20fc0947b91eb46604dee91883d2793f5eed3ecfd1923d4f1c84"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.FemaleProfile.cs",
+      "sha256": "aca94c475905857c280741b62ca90e202223391bff6aeaace7fc01ff8165bfc6"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "sha256": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.HeroLife.cs",
+      "sha256": "e3346c3ef022c472df550dff9a228a0fd37e2d398c2582baf571e568ef88d3ff"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.IronSpear.cs",
+      "sha256": "8382fc967ea098cefe1c5c3314598b5fceaaa4fb26b1ec73ea1815495588759c"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.JiayeTiming.cs",
+      "sha256": "a11d0325b34da84d3d25d2fca142aace15d0a18bb879e445c199588680e20fc6"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.LethalRetaliation.cs",
+      "sha256": "90ff0ecf9f87a92410787d6de45e23326a4a3e994e5c166b1b023dd837eab311"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.LifeSkills.cs",
+      "sha256": "d26381ab5a0509a60ec899d215f50f69ba65c1daf6e661fd86b27eba0ecdbcdc"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.LuohanStop.cs",
+      "sha256": "a41714bfb6a5feb13d72f2cb58ec4b48cfd45b722e6ca0befa974c424845d262"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.LuohanTiming.cs",
+      "sha256": "cb5fccd1c9565c13b181ce8b01d5241d13139f1e70b89d708f7fecf88b9083b6"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.ManualLevelUp.cs",
+      "sha256": "98d0296e1c41a7eed12f18c148050dfbb6bfa43c3c845a40accc5f00fddb9aa4"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.MapTravelGuide.cs",
+      "sha256": "77b5df583ff526fd0a4cea7ad13ff3cffdd561c6fc61af03c0d789fffe7f6823"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Medicine.cs",
+      "sha256": "9598645f057372bf4448dec71fd85cebe8f5709424aca529fb8499f939658574"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.MedicineShortcut.cs",
+      "sha256": "6de7ff435e351fd3991063bf7cf304fa31c453fe4091bbd363c289128868241d"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.MovementCompletion.cs",
+      "sha256": "6e2dd820bff9c175e9a9af023d8cef79be6c860e4354d767fae8e0e90a501c84"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.MultiCornerPath.cs",
+      "sha256": "d313e4956265b04baeac30d2de0701a4d03b481ff990cc6fec395533558a8cf6"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.NpcDialogue.cs",
+      "sha256": "7ccccab47e975f96f83001ce40eef0a74d7340130af16b15e1b62e139f749dfd"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+      "sha256": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.RemoteCombatPreview.cs",
+      "sha256": "f13937286ba56a3fd2024e6b1aae35cea48817546bb32ac367461163eb408e66"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.RemotePlayerLife.cs",
+      "sha256": "5eecccd8bcf79d29a3b9ddf3e141413b297b2fa5cc81e07772cabe0219c4b35d"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.RootMedicine.cs",
+      "sha256": "8e16dcd41b3a8001cb7c872047b94f0a3b57dd74ff5c52b478f608ed2f0a9a2c"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.RootWeapons.cs",
+      "sha256": "03e717d082c5c1a625c9547d9e1161e34cb5715ded5bd8cc60a89f76a549a989"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.SelfSupport.cs",
+      "sha256": "f4d4fdf9e45d4073d56a4f8a51d6c5476d7c96afb62d121de5decb5aaf01cd09"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.SelfSupportVisuals.cs",
+      "sha256": "0a31587ad0bc4f60ad539b0b610912adcfebd63c108a07738be83df30146a9b5"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Starter261.cs",
+      "sha256": "c69ad5877a52894fb792e7588ebc39902de2ea8eed1971c89aea786cff6f9c03"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.TaskNotifications.cs",
+      "sha256": "b8de121e7863f6d1586f7e58fd2aab828efdc4e2c0d438fb952aa079dccce200"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.TestPreparation.cs",
+      "sha256": "5aae10118ba02ea15588d29fa888419809e3a4df5467f74f09cb32858494276c"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.TestSupply.cs",
+      "sha256": "7e65aa443a33545f76941b31476c45aee030d22a4ba8a57be62433cb1225529f"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.TumoDemo.cs",
+      "sha256": "a4f0157707fa23cffbabe149e66a547638b1b67cf6e97e5a63492c05eed088e4"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.TumoRetirement.cs",
+      "sha256": "16b6668fdfc7a87025cc7025a4b52a9f0e01303a98998ed241c1e3da7808ada3"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Wander.cs",
+      "sha256": "6c500b307fd10cb7742debdd5e24e25fcd46755715ecef222e8a07dde85cc251"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.Wuxiang.cs",
+      "sha256": "596fd830445c1c8f38175e7abe60ef50b68ff1b6f2012cbd49b4aa252c80820c"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.WuxiangObserver.cs",
+      "sha256": "0799171149712f3fed72cc0af93d216593c409f478da3d023fbe116a1770e7fc"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.WuxiangVisuals.cs",
+      "sha256": "49261bddd2105d48f133abde88c2cd79222d0f22ff1246eaa467200f9c9506ea"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "23bfb8792c8edda328568e33112e7aee2fb217cc6153650f938144a04cb5ebef"
+    },
+    {
+      "path": "MobileBootstrap/MobileBootstrapPresentation.cs",
+      "sha256": "9a01847e8b8f255512cf540ff7f1386646b1e975ae891bffaf56b48ae852e058"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatBasicAttackLaunchOptions.cs",
+      "sha256": "03fd6bd735608e77859bfb9b98c78b9076385026246c5169e949c334483d0db5"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatChaseLaunchOptions.cs",
+      "sha256": "552a9e486225c4257e516fad53564adbb7858e2838870b2cbd74d5f48400c4c8"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatDaxumiLaunchOptions.cs",
+      "sha256": "644d6f31502088857541e21373dd6e1cff3cd9fb9dd9ab234e9e12f99aec4f05"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatDensityChaseLaunchOptions.cs",
+      "sha256": "39d227f3ccb3d5f7bb544bed8c885cf0738bd9777e614df57bdb455ab49d115b"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatDensityLaunchOptions.cs",
+      "sha256": "67713e3508c07690d9944b97db75539284b7ae9d2e880de7faa9b8cb408714e9"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatDensityWanderLaunchOptions.cs",
+      "sha256": "56e0b5216f2cfa7c6e627e7ba89b949bb040f2736607b92d41530a26203281cb"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatFieldLaunchOptions.cs",
+      "sha256": "72b4f89a769adf7ced87fc5c15ee59766e521d39745b72f8969ec7947cba4dfd"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatFieldWanderLaunchOptions.cs",
+      "sha256": "c0aa5fb85e4f7d3c2b0fc0674c2e81340c113f16644698d9598e69c5ee3c68c8"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatFuhuLaunchOptions.cs",
+      "sha256": "4ea0e1ee6daee3bc4ff2e4bb0535e17742680b83b95be06d1ea45aa45d15c95d"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatFuhuStopLaunchOptions.cs",
+      "sha256": "815f0c654e3975155b926e039e582b97e0f09c9a6a0e05f735d0b4987c59d4ae"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatFuhuTimingLaunchOptions.cs",
+      "sha256": "f50378ed8b12090a12e52a8a9ad46a020f2840d366f6c31a0ad705d9d2f46cec"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatHpMedicineLaunchOptions.cs",
+      "sha256": "6625af8c94a453b1f04fc3e8b9c2560f18fbfd396332323be522976390f8aec2"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatJiayeStopLaunchOptions.cs",
+      "sha256": "ec8ab47ade8d04797d5db2e0de9f866d7bd86c7b976ce96f48d132e164a2aae6"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatJiayeTimingLaunchOptions.cs",
+      "sha256": "b503663e71a0cef90553ced41ccb9b5b18dd13c4f1e04dc88d9d06c05165a775"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatLuohanStopLaunchOptions.cs",
+      "sha256": "18cd316124d55b81e5dc1e75ee3072fa2cd178707fc2fa5b8872590c4363e1a3"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatLuohanTimingLaunchOptions.cs",
+      "sha256": "869a15b802245fcca6413897e04574af397440cfe2a2ae6b294d899817402d04"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatMedicineLaunchOptions.cs",
+      "sha256": "c3c523b3eaf3d5d965b64d07932f9650e60e267b9e619268892c922e7def271a"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatNumberAdmission.cs",
+      "sha256": "2387a09af19f7768dcb14688f1c9460b87ab1269024b181bd967aa167aaffb38"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatPracticeLaunchOptions.cs",
+      "sha256": "9e192bf7e0e243328b17fb0ffd78b293cee33d1e59981925099a9eb258008f88"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatRemoteLifeLaunchOptions.cs",
+      "sha256": "b4588742e8df1f034d4746adef31519cc81b2b2cc235427099848e82171fe540"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatRetaliationLaunchOptions.cs",
+      "sha256": "0def5f2418f87fa5b29dc9f0bacc7dbe121e4ebb484ff5683cc831420bd48b3b"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatReviveLaunchOptions.cs",
+      "sha256": "cc2c0d40c2e54f503decdda44125a9072e56cfb6ef22aead05b7383bcbd7f1e5"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatSecondLaunchOptions.cs",
+      "sha256": "2135f9d54b14334b3872995d3da09e0ac8f5acf8661e651eecc25ca1d1d9e196"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatWanderLaunchOptions.cs",
+      "sha256": "bf8dd7b3a1aa5ded6b6aa9cce76920e6023eeee79fd9a4939b22b6d0911d7149"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatWeituoLaunchOptions.cs",
+      "sha256": "fc238001257ea85baccd4b509a818587daf848e1f8dd03d263169a4620047ec7"
+    },
+    {
+      "path": "MobileBootstrap/MobileCombatWenshuLaunchOptions.cs",
+      "sha256": "db7d285f639ac2af5642d78faf9471ad56d7e6b3092368bd8b760535336645b6"
+    },
+    {
+      "path": "MobileBootstrap/MobileCreationProfile.cs",
+      "sha256": "8420655f6e08fca98ce226dcaf43c8c096a2e49cdd63061d36279837e8156d04"
+    },
+    {
+      "path": "MobileBootstrap/MobileEquipmentCombatLaunchOptions.cs",
+      "sha256": "18efdd1541fd09a87478b7c27dcd5c14fe2f28f9d8d617c946e1b8b1b6e5da3d"
+    },
+    {
+      "path": "MobileBootstrap/MobileEquipmentState.Female.cs",
+      "sha256": "003a0a78ec7384d92c43d2657782c5a16895f60281f55e4dec27cd5e8c45004a"
+    },
+    {
+      "path": "MobileBootstrap/MobileEquipmentState.RootWeapons.cs",
+      "sha256": "303e459793cfc14c732c1cde61a0523f94757546fb460039ccb85384cdfad402"
+    },
+    {
+      "path": "MobileBootstrap/MobileEquipmentState.Tumo.cs",
+      "sha256": "f13018d40a28540f43ea3ecd761e3fa9e023a033cef64c32e78af3164b991ba3"
+    },
+    {
+      "path": "MobileBootstrap/MobileFemaleProfileLaunchOptions.cs",
+      "sha256": "38f016e5732a0595c8a93872efd7e2086f3a94e473a8e8b7babbde96fee51e10"
+    },
+    {
+      "path": "MobileBootstrap/MobileFuhuConfirmedCastAdmission.cs",
+      "sha256": "7238ae7a753b753fe256f0366eac449e72ca707ba7feb66e32106df7c0943d53"
+    },
+    {
+      "path": "MobileBootstrap/MobileFuhuMpFeedback.cs",
+      "sha256": "2950a1e687a248bbc9a1d6e7c30372d36be1cf404d68ac1ebc0753f2606db851"
+    },
+    {
+      "path": "MobileBootstrap/MobileHpMedicineShortcutLaunchOptions.cs",
+      "sha256": "06e5738ea4348d6250f34d6ff7036a09cabe5d111c29795efac1896176b6bb33"
+    },
+    {
+      "path": "MobileBootstrap/MobileIronSpearLaunchOptions.cs",
+      "sha256": "5c7a85998c10eb346f7d6d0ad3e8cf8f336bacdf19e36fb105b23b5319870873"
+    },
+    {
+      "path": "MobileBootstrap/MobileManualLevelUpLaunchOptions.cs",
+      "sha256": "232ebdf3d6da8af5cf559823f975635f1306815a35492fd19073f6c356399029"
+    },
+    {
+      "path": "MobileBootstrap/MobileMedicineShortcutLaunchOptions.cs",
+      "sha256": "0dc9fc1ad6a57752fc399e96df1d0488be40cc8e0175b7edee92f99c2164667a"
+    },
+    {
+      "path": "MobileBootstrap/MobileMultiCornerPathLaunchOptions.cs",
+      "sha256": "5e26307e64bbe42b4de5043a2240e17a3e10817f20747e983993ac6817a90fd5"
+    },
+    {
+      "path": "MobileBootstrap/MobileNpcDialogueLaunchOptions.cs",
+      "sha256": "f1f2323f489ac4c134cff3552e47bcdeb433cc044b9e746f2e728a379cbdfa79"
+    },
+    {
+      "path": "MobileBootstrap/MobileNpcRequestFeedback.cs",
+      "sha256": "b10ffd652ba09a97f57978a3b8bf7cd61a68d91594a6cf82916c64dc2df0bcd0"
+    },
+    {
+      "path": "MobileBootstrap/MobileOnePathState.cs",
+      "sha256": "9ed0e29d614e4f873952e89e7935aeb8a5a98c950e3db9a1be40a9ece8ace06c"
+    },
+    {
+      "path": "MobileBootstrap/MobilePortalWalkControl.cs",
+      "sha256": "67863b8c43ae62911781ddf11ef950dfe03440c5d9f60b3e0486aa2e81d09b04"
+    },
+    {
+      "path": "MobileBootstrap/MobileRemoteCombatFuhuPreviewLaunchOptions.cs",
+      "sha256": "014b088897f02ee7e8ec2cb8aa70962f9b8493d0fb8f814e8d01cd175cca9f0c"
+    },
+    {
+      "path": "MobileBootstrap/MobileRemoteCombatJiayePreviewLaunchOptions.cs",
+      "sha256": "ec333afab86321ac4cabd222b2c6d9ab11f099bf55165ea8237e00b63ce7b22f"
+    },
+    {
+      "path": "MobileBootstrap/MobileRemoteCombatPreviewLaunchOptions.cs",
+      "sha256": "402e25f95cf457e0f1b49b4e6572252cb6c1efd8cf430d35fc79d9b491b6fb62"
+    },
+    {
+      "path": "MobileBootstrap/MobileRemoteFuhuChantAdmission.cs",
+      "sha256": "d51c9e9fc9f8ed07e88fc184f2ee88805c3658efd43e22fdff761ae07578b31d"
+    },
+    {
+      "path": "MobileBootstrap/MobileRepeatedPathState.cs",
+      "sha256": "93c3c99a4bfd74e50187c79685645ac3ce8601d220766624ad7c9f663305a046"
+    },
+    {
+      "path": "MobileBootstrap/MobileRootWeaponPairBuffer.cs",
+      "sha256": "8f36f45992356e03dbd6df1b679635663dea3e2769d4829812e5dd2659b4c545"
+    },
+    {
+      "path": "MobileBootstrap/MobileStarter261LaunchOptions.cs",
+      "sha256": "a45dc8c48f8b4fc73104e265f532c45c07a0d551814b25371dc621cfe73d39a2"
+    },
+    {
+      "path": "MobileBootstrap/MobileTaskValueNotificationLaunchOptions.cs",
+      "sha256": "f3ea006cd3acdb0a37b1c51ce1536a0b29c044f91420177351d40f666c51d093"
+    },
+    {
+      "path": "MobileBootstrap/MobileTestSupplyFeedback.cs",
+      "sha256": "695a5187a31c7e3e4c45a6334b7c7bd04094b54b74b9dcd9c83ee7e5efdad7d8"
+    },
+    {
+      "path": "MobileBootstrap/MobileTumoDemoLaunchOptions.cs",
+      "sha256": "5753bc4ce90bfcfa216913a61219e55c5629b660d5b2af36f923606f65233981"
+    },
+    {
+      "path": "MobileBootstrap/MobileWeaponInstanceLaunchOptions.cs",
+      "sha256": "6e911160fe9af69d69c946d99d351d208be501b7253ba8eddf3bed620e1c1bd9"
+    },
+    {
+      "path": "MobileBootstrap/MobileWeaponSupplyLaunchOptions.cs",
+      "sha256": "db6367f818525306fdb5f6c4a7332fc83c5ae06277835fecb30b7a6f4bc93cc4"
+    },
+    {
+      "path": "MobileBootstrap/NewMobileReconnectState.cs",
+      "sha256": "a3b87f495d393156aa736efc2ef8ffc189fb5aa74e0483c7b4c19ae0507cd557"
+    },
+    {
+      "path": "MobileBootstrap/New_NativeLoginOwner.cs",
+      "sha256": "120c18e402a14532a71d626fe424bcf0311a6630c68828b219f32074ba51cf90"
+    },
+    {
+      "path": "OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+      "sha256": "ec351c001c0f75c842ef7120f017234812735ae6fbf049a41a7f5b8d53dc2a83"
+    },
+    {
+      "path": "OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "b042253d7a1b97d47971c02fd48194a4e9c2a3f716ae66af1e9a44240bb4cf94"
+    },
+    {
+      "path": "OrdinaryObjects/OrdinaryOverheadName.cs",
+      "sha256": "3ddc9e19c30665075b1800242d1027733795ee3eebf6be3e7d1672844aaa304b"
+    },
+    {
+      "path": "OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs",
+      "sha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e"
+    },
+    {
+      "path": "OrdinaryObjects/Recovered_RemotePlayerMotion.cs",
+      "sha256": "c7c822497dda6b8466cf83eef35756b8a2ce7dfa89c4c0ce7c0507778bd44d7f"
+    },
+    {
+      "path": "OrdinaryObjects/SourcePlayerPhysicsConfiguration.cs",
+      "sha256": "ccf46a7d3c2497efde1dca5ee4fb6eee75979ef605770d23d0fccba3ac0cbf26"
+    }
+  ]
+}

@@ -132,7 +132,7 @@ public sealed partial class BusinessServer
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
             DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),Gas=MobileTumoDemoPolicy.Gas(_store.State,id),
             GasSupplyPolicy=MobileBladeRootCombatEnabled?MobileBladeGasSupplyContract.Policy:null,
-            AggregatedQi=MobileBladeRootCombatEnabled?MobileAggregatedQiStorePolicy.View(_store.State,id):null,
+            AggregatedQi=MobileBladeRootCombatEnabled?MobileAggregatedQiRecoveryStorePolicy.View(_store.State,id):null,
             SelfSupport=MobileSelfSupportView(peer,now),Wuxiang=MobileWuxiangView(peer,now),Chanyuan=MobileChanyuanView(peer),
             BasicAttack=peer.BladeRootBasicAttackAccepted?new(MobileBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.For(_store.State),RootBasicEmpty(scope),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.For(_store.State))):null,
             BladeBasicAttack=peer.BladeRootBladeBasicAttackAccepted?new(MobileBladeBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.ForBlade(_store.State),OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,id),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.ForBlade(_store.State))):null,
@@ -167,6 +167,7 @@ public sealed partial class BusinessServer
                 _store.State.MobileDachengPassives=next.MobileDachengPassives;
                 _store.State.MobileAggregatedQi=next.MobileAggregatedQi;
                 _store.State.MobileAggregatedQiExtensions=next.MobileAggregatedQiExtensions;
+                _store.State.MobileAggregatedQiRecovery=next.MobileAggregatedQiRecovery;
             });
         }
         finally{_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}
@@ -177,6 +178,7 @@ public sealed partial class BusinessServer
         MobileSpellCastRequest? request=null;var requestedScope=peer.MobileWorld;long requestedEpoch=peer.WholeSelectionEpoch;bool committed=false;
         try
         {
+            TickOrdinaryLieyangSlow();
             if(TryHandleMobilePlayerWuxiang(peer,packet))return true;
             if(TryHandleMobilePlayerSelfSupport(peer,packet))return true;
             request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));
@@ -196,6 +198,7 @@ public sealed partial class BusinessServer
             if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!TumoTargetAllowed(request.Target.Uid)||MobileBladeRootEnduranceEnabled&&request.Target.Uid!=28732&&!peer.BladeRootEnduranceCampAccepted)
                 throw new InvalidOperationException("mobile_tumo_skill_or_target");
             var target=KnownTumoTarget(scope,request.Target.Uid)??throw new InvalidOperationException("mobile_tumo_target_unavailable");
+            bool slowChase=PrepareOrdinaryLieyangSlow(peer,scope,definition,target);
             bool basic=MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition);
             var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);
             if(basic&&!RootOrdinaryEquipment(scope,definition))throw new InvalidOperationException(definition.SourceSkillId==6?MobileBladeStaffBasicAttackContract.WeaponRequiredError:definition.SourceSkillId==2?MobileBladeGloveBasicAttackContract.WeaponRequiredError:definition.SourceSkillId==3?MobileBladeBladeBasicAttackContract.WeaponRequiredError:MobileBladeBasicAttackContract.WeaponRequiredError);
@@ -212,7 +215,7 @@ public sealed partial class BusinessServer
             }
             if(basic?!RootBasicReady(peer,scope,acceptedAt,definition):TumoStatus(peer,scope,weapon,target,acceptedAt)!="ready")throw new InvalidOperationException("mobile_tumo_not_ready");
             var metric=scope.Registry.CaptureMetric(scope.Runtime!);var npc=target.Creature.Capture();
-            if(MobileBladeRootCombatEnabled&&!MobileLuohanRootContract.HasResources(definition,metric.Resources.Mp,MobileTumoDemoPolicy.Gas(_store.State,id),MobileAggregatedQiStorePolicy.View(_store.State,id)))
+            if(MobileBladeRootCombatEnabled&&!MobileLuohanRootContract.HasResources(definition,metric.Resources.Mp,MobileTumoDemoPolicy.Gas(_store.State,id),MobileAggregatedQiRecoveryStorePolicy.View(_store.State,id)))
                 throw new InvalidOperationException(definition.AggregatedQiCost is not null?MobileAggregatedQiRootContract.InsufficientError:definition.Requirement!.CostKind=="gas"?MobileLuohanRootContract.GasInsufficientError:"mobile_tumo_mana_insufficient");
             var position=MetricWire(metric.State.Position);
             if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(position,request.Position,1)||
@@ -226,9 +229,10 @@ public sealed partial class BusinessServer
             bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
                 ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073)||(definition.SourceSkillId==41&&definition.DisplaySkillId==11075)||(definition.SourceSkillId==42&&definition.DisplaySkillId==11076))&&
                 definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
-            bool qiOnly=MobileBladeRootCombatEnabled&&definition.ManaCost==0&&definition.AggregatedQiCost is not null&&MobileAggregatedQiExtensionContract.MatchesDefinition(definition);
+            bool qiOnly=MobileBladeRootCombatEnabled&&definition.ManaCost==0&&definition.AggregatedQiCost is not null&&MobileAggregatedQiRecoveryContract.MatchesDefinition(definition);
             var qiOwner=_store.State.MobileAggregatedQi?.GetValueOrDefault(id);
             var qiExtensionOwner=_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id);
+            var qiRecoveryOwner=_store.State.MobileAggregatedQiRecovery?.GetValueOrDefault(id);
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic||qiOnly?null:definition switch
             {
                 {SourceSkillId:2367,DisplaySkillId:11049,Level:1,ManaCost:10} when MobileBladeRootCombatEnabled=>
@@ -278,9 +282,9 @@ public sealed partial class BusinessServer
             long? ordinaryDispatchFrame=basic?_mobileCore!.Frame:null;
             void Validate()
             {
-                if(MobileAggregatedQiExtensionContract.IsResourceDefinition(definition.DefinitionId)&&
-                    (session.Cast is not null||!ReferenceEquals(qiExtensionOwner,_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id))||!ReferenceEquals(qiOwner,_store.State.MobileAggregatedQi?.GetValueOrDefault(id))||!ReferenceEquals(TumoSessionFor(peer),session)||
-                     !MobileAggregatedQiExtensionContract.HasResources(definition,MobileAggregatedQiStorePolicy.View(_store.State,id))))
+                if(MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId)&&
+                    (session.Cast is not null||!ReferenceEquals(qiRecoveryOwner,_store.State.MobileAggregatedQiRecovery?.GetValueOrDefault(id))||!ReferenceEquals(qiExtensionOwner,_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id))||!ReferenceEquals(qiOwner,_store.State.MobileAggregatedQi?.GetValueOrDefault(id))||!ReferenceEquals(TumoSessionFor(peer),session)||
+                     !MobileAggregatedQiRecoveryContract.HasResources(definition,MobileAggregatedQiRecoveryStorePolicy.View(_store.State,id))))
                     throw new InvalidOperationException("aggregated_qi_accept_owner_changed");
                 if(mana is not null)scope.Registry.ValidateMetricMana(mana);
                 else
@@ -297,8 +301,12 @@ public sealed partial class BusinessServer
                     !scope.Knows(target.Subject.SourceNpcId,target.CreationIdentity)||!ReferenceEquals(target.CreationIdentity,proof.CreationIdentity))
                     throw new InvalidOperationException("mobile_tumo_cast_authority_changed");
             }
-            var receipt=CommitTumo(peer,next=>MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
-                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense,ordinaryDispatchFrame,ordinaryPoint,MobileAggregatedQiExtensionContract.IsResourceDefinition(definition.DefinitionId)?session.Token:null,session.Cast is null),Validate);
+            var receipt=CommitTumo(peer,next=>
+            {
+                var accepted=MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
+                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense,ordinaryDispatchFrame,ordinaryPoint,MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId)?session.Token:null,session.Cast is null);
+                return MobileLieyangSlowStorePolicy.StageAccepted(next,id,accepted,slowChase);
+            },Validate);
             committed=true;
             try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}
             catch{EnterMobileGlobalRecovery();throw;}
@@ -306,7 +314,7 @@ public sealed partial class BusinessServer
             var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);
             session.Cast=new(scope.PlayerConnection!,target,receipt,definition,stage,_time.GetTimestamp(),session.MovementSerial);
             if(MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId))session.Cast.WuyingAcceptedFence=WuyingScheduleFence(peer,scope,session.Cast,receipt);
-            if(MobileAggregatedQiExtensionContract.IsLieyangFamily(definition.DefinitionId))session.Cast.LieyangAcceptedFence=LieyangScheduleFence(peer,scope,session.Cast,receipt);
+            if(MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition.DefinitionId))session.Cast.LieyangAcceptedFence=LieyangScheduleFence(peer,scope,session.Cast,receipt);
             SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));
             SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=definition.ChantMilliseconds}));
             // Existing zero-Chant definitions keep immediate194. Source46 has
@@ -339,10 +347,11 @@ public sealed partial class BusinessServer
     private void MarkMobileTumoMovement(Peer peer)
     {if(peer.TumoDemoAccepted&&_mobileTumoSessions.TryGetValue(peer.Id,out var s))s.MovementSerial=checked(s.MovementSerial+1);}
     private void RetireMobileTumoDemo(Peer peer)
-    {RetireMobileChanyuan(peer);RetireMobileWuxiang(peer);RetireMobileSelfSupport(peer);RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
+    {RetireOrdinaryLieyangSlow(peer);RetireMobileChanyuan(peer);RetireMobileWuxiang(peer);RetireMobileSelfSupport(peer);RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
     private void TickMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;
+        TickOrdinaryLieyangSlow();
         TickMobileWuxiang();
         TickMobileSelfSupport();
         foreach(var peer in _peers.Values.ToArray())
@@ -376,7 +385,7 @@ public sealed partial class BusinessServer
                         {
                             cast.CastSent=true;SendMobile(peer,MobileWorldCodec.EncodeSpellStage(195,cast.Stage with{AnimationTime=cast.Definition.CastMilliseconds}));
                             PublishMobileBladeObserverCast(peer,cast);
-                            if(MobileBladeRootCombatEnabled&&!basic&&!MobileAggregatedQiExtensionContract.IsJingang(cast.Definition.DefinitionId))CommitAndPublishBladeRootImpact(peer,scope,cast,root);
+                            if(MobileBladeRootCombatEnabled&&!basic&&!MobileAggregatedQiRecoveryContract.IsJingang(cast.Definition.DefinitionId))CommitAndPublishBladeRootImpact(peer,scope,cast,root);
                         }
                         // Reload the committed record: the first transaction may
                         // have frozen a followup clock or a first-lethal skip.
@@ -410,7 +419,7 @@ public sealed partial class BusinessServer
                                 }
                             }
                         }
-                        if(!cancelled&&MobileAggregatedQiExtensionContract.IsLieyangFamily(cast.Definition.DefinitionId)&&cast.CastSent&&!MobileLieyangTwoPolicy.Complete(root.LieyangTwo))
+                        if(!cancelled&&MobileAggregatedQiRecoveryContract.IsLieyangFamily(cast.Definition.DefinitionId)&&cast.CastSent&&!MobileLieyangTwoPolicy.Complete(root.LieyangTwo))
                         {
                             if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;
                             else if(LieyangDue(peer,scope,cast,root,2))
@@ -419,7 +428,7 @@ public sealed partial class BusinessServer
                                 root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
                             }
                         }
-                        if(!cancelled&&MobileBladeRootCombatEnabled&&MobileAggregatedQiExtensionContract.IsJingang(cast.Definition.DefinitionId)&&cast.CastSent&&root.RootImpact is null)
+                        if(!cancelled&&MobileBladeRootCombatEnabled&&MobileAggregatedQiRecoveryContract.IsJingang(cast.Definition.DefinitionId)&&cast.CastSent&&root.RootImpact is null)
                         {
                             if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;
                             else if(JingangDue(scope,cast,root))

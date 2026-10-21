@@ -1,0 +1,624 @@
+[
+  {
+    "definitionId": "gs2359-mobile1038-l1-root-combat-v1",
+    "configurationDigest": "BADF28EAE64E2138D69625C1514EC8D82CC52227F92327A95BAA4416FFC20C5D",
+    "sourceSkillId": 2359,
+    "displaySkillId": 1038,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 666,
+    "castMilliseconds": 266,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs2360-mobile11027-l1-root-combat-v1",
+    "configurationDigest": "5C7617646396A033245E47F7CDAFACE4B04B642F980BC4369FB0798B43302339",
+    "sourceSkillId": 2360,
+    "displaySkillId": 11027,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 500,
+    "castMilliseconds": 500,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 5000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs24-mobile11036-l1-root-combat-v1",
+    "configurationDigest": "17EF79666069C876FC6BA7BB1578D3CB7E177544931B303A52840113C7A7A238",
+    "sourceSkillId": 24,
+    "displaySkillId": 11036,
+    "level": 1,
+    "manaCost": 2,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 666,
+    "castMilliseconds": 333,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 2000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 2
+    }
+  },
+  {
+    "definitionId": "gs27-mobile11037-l1-root-combat-v1",
+    "configurationDigest": "86FC886A3366C7330EE4A32302E6AAA42D6DC307E81142BE9545526A29B87691",
+    "sourceSkillId": 27,
+    "displaySkillId": 11037,
+    "level": 1,
+    "manaCost": 5,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 666,
+    "castMilliseconds": 333,
+    "normalStopMilliseconds": 1034,
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 4000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 5
+    }
+  },
+  {
+    "definitionId": "gs25-mobile11040-l1-root-combat-v1",
+    "configurationDigest": "DB574866857D66E45F400D4D7117FE75A77F730E47A4828994CAB5F7FB3EDE3F",
+    "sourceSkillId": 25,
+    "displaySkillId": 11040,
+    "level": 1,
+    "manaCost": 3,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 600,
+    "castMilliseconds": 433,
+    "normalStopMilliseconds": 1034,
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 3000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 3
+    }
+  },
+  {
+    "definitionId": "gs28-mobile11041-l1-root-combat-v1",
+    "configurationDigest": "C2F60D6A566A87A8CED9F0F11FB4A0AABDE79B2BED0FA8004DB21E9AFFF68B81",
+    "sourceSkillId": 28,
+    "displaySkillId": 11041,
+    "level": 1,
+    "manaCost": 6,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 600,
+    "castMilliseconds": 266,
+    "normalStopMilliseconds": 1000,
+    "followup": {
+      "sourceSkillId": 1910,
+      "level": 1,
+      "delayAcceptedCoreFrames": 11,
+      "policyId": "NEW-wuchang1910-after-first-impact-core11-v1"
+    },
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 8000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 6
+    }
+  },
+  {
+    "definitionId": "gs31-mobile11038-l1-root-combat-v1",
+    "configurationDigest": "A91DAD05C10EDBA8355E66C52BE465A4F9CFADCDC2669EA2135DE3F80D541101",
+    "sourceSkillId": 31,
+    "displaySkillId": 11038,
+    "level": 1,
+    "manaCost": 14,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 466,
+    "castMilliseconds": 400,
+    "normalStopMilliseconds": 1301,
+    "followup": {
+      "sourceSkillId": 172,
+      "level": 1,
+      "delayAcceptedCoreFrames": 18,
+      "policyId": "NEW-damo172-after-first-impact-core18-v1"
+    },
+    "cooldown": {
+      "policyId": "NEW-blade-seven-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 6500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 14
+    }
+  },
+  {
+    "definitionId": "gs35-mobile11069-l1-root-combat-v1",
+    "configurationDigest": "A5422BB85CFF682F6E5D2AF2E472E3A43DE81736DA6725CEC8B50D61BC2B80D2",
+    "sourceSkillId": 35,
+    "displaySkillId": 11069,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 166,
+    "castMilliseconds": 300,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-luohan35-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 2000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs36-mobile11070-l1-root-combat-v1",
+    "configurationDigest": "A8FC22DF6B42FDD7D07C0CD0F207FDF6778552900D2F4817E73203D3192839F0",
+    "sourceSkillId": 36,
+    "displaySkillId": 11070,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 166,
+    "castMilliseconds": 300,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-jiaye36-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 2500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs38-mobile11072-l1-root-combat-v1",
+    "configurationDigest": "F8F2BF8E65ECE3CE111F3102F87E3964B6DF46223A413D38FC0B217267937503",
+    "sourceSkillId": 38,
+    "displaySkillId": 11072,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 166,
+    "castMilliseconds": 300,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-weituo38-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 3000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 2
+    }
+  },
+  {
+    "definitionId": "gs39-mobile11073-l1-root-combat-v1",
+    "configurationDigest": "3F855367DBFEB4EAC0D8D88E914FE1EBEF52FE6E2103032F5B9130DE3AC21F56",
+    "sourceSkillId": 39,
+    "displaySkillId": 11073,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 166,
+    "castMilliseconds": 300,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-wenshu39-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 3500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 2
+    }
+  },
+  {
+    "definitionId": "gs41-mobile11075-l1-root-combat-v1",
+    "configurationDigest": "FA8F33A8125F4CCA91DF3438DD521596CB7AD7FEC993719024CC521FD014336B",
+    "sourceSkillId": 41,
+    "displaySkillId": 11075,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 433,
+    "castMilliseconds": 266,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-daxumi41-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 4000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 2
+    }
+  },
+  {
+    "definitionId": "gs46-mobile11046-l1-root-combat-v1",
+    "configurationDigest": "44F50F7D2EEFC433DD54AE5DC2021C851F3EA760C6FF6B210F727AE165BFBCD1",
+    "sourceSkillId": 46,
+    "displaySkillId": 11046,
+    "level": 1,
+    "manaCost": 8,
+    "chantMilliseconds": 633,
+    "channelMilliseconds": 0,
+    "castMilliseconds": 433,
+    "normalStopMilliseconds": 1067,
+    "cooldown": {
+      "policyId": "NEW-fuhu46-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 4500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1010,
+      "costKind": "mp",
+      "amount": 8
+    }
+  },
+  {
+    "definitionId": "gs42-mobile11076-l1-three-impact-v2",
+    "configurationDigest": "0D3992D3910A011CC30D92799AF4E2D0D9F89B88E1487A10771BC7E2539F118B",
+    "sourceSkillId": 42,
+    "displaySkillId": 11076,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 0,
+    "castMilliseconds": 566,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 4000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "gas",
+      "amount": 3
+    }
+  },
+  {
+    "definitionId": "gs51-mobile11058-l1-root-combat-v1",
+    "configurationDigest": "C2A660E51A938C2F3690C8CF5FE431783E730F06416765A17EFA625503ECB8C4",
+    "sourceSkillId": 51,
+    "displaySkillId": 11058,
+    "level": 1,
+    "manaCost": 65,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 1166,
+    "castMilliseconds": 433,
+    "normalStopMilliseconds": 2067,
+    "cooldown": {
+      "policyId": "NEW-player-root-51-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 6000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1010,
+      "costKind": "mp",
+      "amount": 65
+    }
+  },
+  {
+    "definitionId": "gs2458-mobile11926-l1-aggregated-root-v3",
+    "configurationDigest": "b95045738f68939cf993a5a7c845d90240514a5f1527d4ae44273c6a0e3d0e93",
+    "sourceSkillId": 2458,
+    "displaySkillId": 11926,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 633,
+    "castMilliseconds": 366,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-player-root-2458-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1500
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs116-mobile11806-l1-root-primary-v1",
+    "configurationDigest": "5847E7A1FC75C3700562DDDA6C3FE1E3E80FF76CEB4A08C31E7602BB4A01FF39",
+    "sourceSkillId": 116,
+    "displaySkillId": 11806,
+    "level": 1,
+    "manaCost": 3,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 333,
+    "castMilliseconds": 366,
+    "normalStopMilliseconds": 701,
+    "cooldown": {
+      "policyId": "NEW-player-root-116-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 2000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1009,
+      "costKind": "mp",
+      "amount": 3
+    }
+  },
+  {
+    "definitionId": "gs722-mobile11026-l1-root-primary-v1",
+    "configurationDigest": "68B5B8C365F07D0DB9235936B365BE5A33F269E08A0D52F662C17CBF8578A594",
+    "sourceSkillId": 722,
+    "displaySkillId": 11026,
+    "level": 1,
+    "manaCost": 3,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 267,
+    "castMilliseconds": 833,
+    "normalStopMilliseconds": 1534,
+    "cooldown": {
+      "policyId": "NEW-player-root-722-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 4000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1006,
+      "costKind": "mp",
+      "amount": 3
+    }
+  },
+  {
+    "definitionId": "gs2374-mobile11063-l1-aggregated-primary-v2",
+    "configurationDigest": "ad9d40b15999accb9202b12c3daa5b3e74bd3e2917967e8604f9cbeb9a06fb14",
+    "sourceSkillId": 2374,
+    "displaySkillId": 11063,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 133,
+    "castMilliseconds": 566,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-player-root-2374-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs1056-mobile11931-l1-two-impact-aggregated-v2",
+    "configurationDigest": "28e0179825e001f702bf007ef1bb3047d21ddf597bd0fcdaea62857510e3e038",
+    "sourceSkillId": 1056,
+    "displaySkillId": 11931,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 333,
+    "castMilliseconds": 266,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-lieyang1056-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-aggregated-qi-four-root-source-cost-v4",
+      "version": 1,
+      "weaponType": 1001,
+      "costKind": "aggregated_qi",
+      "amount": 1
+    },
+    "aggregatedQiCost": {
+      "policyId": "NEW-player-aggregated-qi-four-root-extension-v4",
+      "version": 1,
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs2336-mobile11802-l1-root-primary-v1",
+    "configurationDigest": "C879F7EC423DCFE566B3BA761BBFD331D60F242C38EA60A0567DE78A17F1E909",
+    "sourceSkillId": 2336,
+    "displaySkillId": 11802,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 166,
+    "castMilliseconds": 166,
+    "normalStopMilliseconds": 834,
+    "cooldown": {
+      "policyId": "NEW-player-root-2336-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1009,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs2376-mobile11065-l1-cleanup-primary-v1",
+    "configurationDigest": "c9c0e986a55f7a84280c11eba59d2766354bc281a1f2e723d3957d02460e632f",
+    "sourceSkillId": 2376,
+    "displaySkillId": 11065,
+    "level": 1,
+    "manaCost": 0,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 266,
+    "castMilliseconds": 600,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-jingang2376-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-aggregated-qi-four-root-source-cost-v4",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "aggregated_qi",
+      "amount": 2
+    },
+    "aggregatedQiCost": {
+      "policyId": "NEW-player-aggregated-qi-four-root-extension-v4",
+      "version": 1,
+      "amount": 2
+    }
+  },
+  {
+    "definitionId": "gs2337-mobile11803-l1-root-primary-recovery-v2",
+    "configurationDigest": "A5AA61FAB597B25240D8EA508EFC98D6E41102318F26E178FDE9E20D4AEF6A4F",
+    "sourceSkillId": 2337,
+    "displaySkillId": 11803,
+    "level": 1,
+    "manaCost": 1,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 233,
+    "castMilliseconds": 700,
+    "normalStopMilliseconds": 934,
+    "cooldown": {
+      "policyId": "NEW-player-root-2337-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1009,
+      "costKind": "mp",
+      "amount": 1
+    }
+  },
+  {
+    "definitionId": "gs107-mobile11793-l1-root-primary-recovery-v3",
+    "configurationDigest": "2B0A5C72B353B0E1B4C6D71EAEFC8A479E23C0F6D6DE1D29764EA76D442DD051",
+    "sourceSkillId": 107,
+    "displaySkillId": 11793,
+    "level": 1,
+    "manaCost": 4,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 566,
+    "castMilliseconds": 333,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-player-root-107-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 1000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "mp",
+      "amount": 4
+    }
+  },
+  {
+    "definitionId": "gs110-mobile11798-l1-root-primary-recovery-v1",
+    "configurationDigest": "60F3B246E4561C1E0B16A28AF19E68438AC632ED784CFE6FBBBBA201ED1738B3",
+    "sourceSkillId": 110,
+    "displaySkillId": 11798,
+    "level": 1,
+    "manaCost": 5,
+    "chantMilliseconds": 0,
+    "channelMilliseconds": 566,
+    "castMilliseconds": 300,
+    "normalStopMilliseconds": 1000,
+    "cooldown": {
+      "policyId": "NEW-player-root-110-cooldown-utc-ms-v1",
+      "version": 1,
+      "durationMs": 2000
+    },
+    "requirement": {
+      "policyId": "NEW-root-defined-weapon-resource-v1",
+      "version": 1,
+      "weaponType": 1005,
+      "costKind": "mp",
+      "amount": 5
+    }
+  }
+]

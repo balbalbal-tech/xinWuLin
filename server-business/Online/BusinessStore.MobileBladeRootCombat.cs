@@ -530,6 +530,7 @@ internal static class MobileBladeRootCombatPolicy
             FollowupSkipReason=planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
         after=MobileAggregatedQiStorePolicy.StagePrimary(next,id,after);
         after=MobileAggregatedQiExtensionStorePolicy.StagePrimary(next,id,after);
+        after=MobileAggregatedQiRecoveryStorePolicy.StagePrimary(next,id,after);
         // Compute all checked increments before publishing any proposal field.
         var nextCasts=casts with{Revision=checked(casts.Revision+1),Casts=[..casts.Casts.Take(casts.Casts.Count-1),after]};
         var nextOwner=owner with{Revision=checked(owner.Revision+1),ProbabilitySeed=trace.SeedAfter,DrawCount=checked(owner.DrawCount+trace.DrawCount),
@@ -591,7 +592,7 @@ internal static class MobileBladeRootCombatPolicy
             MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
             return JingangRootCombatArithmetic.Resolve(cast.JingangSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
         }
-        if(MobileAggregatedQiExtensionContract.IsMeihuaFamily(cast.DefinitionId))
+        if(MobileAggregatedQiRecoveryContract.IsMeihuaFamily(cast.DefinitionId))
         {
             if(followup)throw new InvalidDataException("meihua_primary_only");
             MobileMeihuaRootPolicy.ValidateAccepted(state,id,cast);MobileJingangRootPolicy.ValidateAccepted(state,id,cast);

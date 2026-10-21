@@ -19,7 +19,7 @@ public sealed partial class BusinessServer
     // No UTC reconstruction after cold load. The first fence and monotonic origin
     // exist only for this accepted live cast. A late pump never invents a third hit.
     private bool LieyangDue(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal)=>
-        MobileAggregatedQiExtensionContract.IsLieyangFamily(cast.Definition.DefinitionId)&&ordinal is 1 or 2&&
+        MobileAggregatedQiRecoveryContract.IsLieyangFamily(cast.Definition.DefinitionId)&&ordinal is 1 or 2&&
         cast.LieyangAcceptedFence is{} accepted&&accepted==LieyangScheduleFence(peer,scope,cast,root)&&
         root.LieyangTwo is{} plan&&plan.Impacts.Length+1==ordinal&&!MobileLieyangTwoPolicy.Complete(plan)&&
         root.Status=="pending"&&root.DefinitionId==cast.Definition.DefinitionId&&root.ConfigurationDigest==cast.Definition.ConfigurationDigest&&

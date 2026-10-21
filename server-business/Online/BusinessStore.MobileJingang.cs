@@ -32,7 +32,7 @@ internal static class MobileJingangRootPolicy
             throw new InvalidDataException("jingang_typed_provider_hash_mismatch");
     }
     internal const string CleanupPolicy="NEW-jingang2376-cleanup3-accepted-monotonic866-v1";
-    internal static bool Is(StoredMobileTumoCast c)=>MobileAggregatedQiExtensionContract.IsJingang(c.DefinitionId);
+    internal static bool Is(StoredMobileTumoCast c)=>MobileAggregatedQiRecoveryContract.IsJingang(c.DefinitionId);
     internal static void ValidateMarker(StoredMobileTumoCasts owner)
     {
         var first=owner.Casts.FirstOrDefault(Is);
@@ -46,7 +46,7 @@ internal static class MobileJingangRootPolicy
     }
     internal static StoredMobileTumoCasts Activated(StoredMobileTumoCasts owner,MobileBladeActionDefinition d)
     {
-        if(!MobileAggregatedQiExtensionContract.IsJingang(d.DefinitionId))return owner;
+        if(!MobileAggregatedQiRecoveryContract.IsJingang(d.DefinitionId))return owner;
         var first=owner.Casts.FirstOrDefault(Is)??throw new InvalidOperationException("jingang_accept_receipt_required");
         if(owner.JingangValuePolicyId is not null){ValidateMarker(owner);return owner;}
         if(owner.JingangValuePolicySha256 is not null||owner.JingangValuePolicyFirstSequence is not null)throw new InvalidOperationException("jingang_partial_marker");

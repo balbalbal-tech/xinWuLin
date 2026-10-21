@@ -233,7 +233,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         var resources=ReadResources();var motion=live?runtime.CaptureMotion():null;
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
-            configuration, opaque, flags, movement, resources, potentials, relationships,
+            configuration, opaque, flags, CaptureLieyangSlowMotion(), resources, potentials, relationships,
             retiredDirection??(motion is {} facing?new(checked((float)facing.State.Facing.X),0,checked((float)facing.State.Facing.Z)):configuration.SourceHeadingDegrees switch {0=>new(0,0,1),90=>new(1,0,0),180=>new(0,0,-1),270=>new(-1,0,0),_=>throw new InvalidDataException("ordinary_source_heading_unsupported")}),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
     }
     internal Snapshot? FaceIdleTarget(AcceptedCoreFrame frame,Func<NewMobileMetricSnapshot?> resolveTarget)

@@ -29,7 +29,7 @@ internal sealed record MobileTumoDemoView(
     internal bool RequirementKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsRequirementValid(Selected);
     internal bool GasKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileLuohanRootContract.IsGasStateValid(Gas);
     internal string GasText => !RootCombat ? "" : GasKnown ? "当前Gas：" + Gas!.Current + "/" + Gas.Maximum + "（服务器记录，不自动补充）" : "当前Gas未知，等待服务器同步。";
-    internal bool AggregatedQiKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileAggregatedQiExtensionContract.IsViewValid(AggregatedQi);
+    internal bool AggregatedQiKnown => RootCombat && SourceKnown && Jianxia2.Shared.MobileAggregatedQiRecoveryContract.IsViewValid(AggregatedQi);
     internal string AggregatedQiText => !AggregatedQiKnown ? "聚气状态待服务器同步。" : AggregatedQi!.Activated ? "当前聚气：" + AggregatedQi.Current + "/" + AggregatedQi.Capacity + "（NEW独立资源，无自动恢复）" : "聚气尚未激活；首次授权技能接受时NEW初始1，上限3，旧余额不重置。";
     internal bool ShowGasRefill => RootCombat && SourceKnown && GasSupplyKnown;
     internal bool GasRefillReady => ShowGasRefill && GasKnown && CurrentHp is > 0 &&
@@ -54,7 +54,7 @@ internal sealed record MobileTumoDemoView(
         Selected!.AggregatedQiCost is{} qi ? "消耗聚气" + qi.Amount : Selected!.Requirement!.CostKind == "gas" ? "消耗Gas" + Selected.Requirement.Amount : "消耗内力" + Selected.Requirement.Amount :
         Selected is { ManaCost: >= 0 } d ? "消耗内力" + d.ManaCost : "内力消耗待选择已确认刀法";
     internal bool ResourcesEnough => CurrentMp is >= 0 && (RootCombat ? RequirementKnown && GasKnown &&
-        (Jianxia2.Shared.MobileAggregatedQiExtensionContract.IsResourceDefinition(Selected!.DefinitionId) ? Jianxia2.Shared.MobileAggregatedQiExtensionContract.HasResources(Selected,AggregatedQi) && CurrentMp >= Selected.ManaCost : Selected!.Requirement!.CostKind == "gas" ? Gas!.Current >= Selected.Requirement.Amount : CurrentMp >= Selected.Requirement.Amount) :
+        (Jianxia2.Shared.MobileAggregatedQiRecoveryContract.IsResourceDefinition(Selected!.DefinitionId) ? Jianxia2.Shared.MobileAggregatedQiRecoveryContract.HasResources(Selected,AggregatedQi) && CurrentMp >= Selected.ManaCost : Selected!.Requirement!.CostKind == "gas" ? Gas!.Current >= Selected.Requirement.Amount : CurrentMp >= Selected.Requirement.Amount) :
         Selected is { ManaCost: >= 0 } d && CurrentMp >= d.ManaCost);
     internal string WeaponRequirementText => !RootCombat ? "须装备本模式服务器确认的真实戒刀。" :
         !RequirementKnown ? "装备要求待选择服务器已确认的技能。" : Selected!.Requirement!.WeaponType switch
@@ -118,7 +118,7 @@ internal sealed record MobileTumoDemoView(
         CurrentMp is null or < 0 ? "当前内力未知，暂不能提交。" :
         RootCombat && !GasKnown ? GasText :
         RootCombat && Selected!.Requirement!.CostKind == "gas" && Gas!.Current < Selected.Requirement.Amount ? "当前Gas不足，需要" + Selected.Requirement.Amount + "；不会自动补充。" :
-        RootCombat && Jianxia2.Shared.MobileAggregatedQiExtensionContract.IsResourceDefinition(Selected!.DefinitionId) && !AggregatedQiKnown ? AggregatedQiText :
+        RootCombat && Jianxia2.Shared.MobileAggregatedQiRecoveryContract.IsResourceDefinition(Selected!.DefinitionId) && !AggregatedQiKnown ? AggregatedQiText :
         Selected!.AggregatedQiCost is not null && !ResourcesEnough ? "当前聚气不足；阳炎刀或梅花拳法提交主击可积累，取消不退款。" :
         CurrentMp.Value < ManaCost.Value ? "当前内力不足，需要" + ManaCost.Value + "。" :
         TargetLocallyInRange == false ? "目标超出当前可施放范围，请手动走近并停止后再操作。" :
@@ -177,6 +177,7 @@ internal sealed record MobileTumoDemoView(
         11076 => "NEW受限L1三击42/188/189；逐段权威结算；原动作声音；不含190/191替代及组合前置。",
         11058 => "NEW单次主击；原动作声音及起手4/6系统；施放特效及201后续未恢复。",
         11926 => "原伤害与动作、音效为空；NEW主击提交（含未命中）聚气+1，上限3；2481原等待单位与2465触发未恢复。",
+        11931 when Selected.DefinitionId == Jianxia2.Shared.MobileAggregatedQiRecoveryContract.LieyangDefinitionId => "消耗聚气1；原1056/1069双段。NEW第二段正伤且存活的追击靶28732移速85%持续3秒，不刷新；原概率、1070/1201及飞行未接。",
         11931 => "消耗聚气1；原1056/1069伤害双段与动作声音；NEW 333/599毫秒结算，首击致死跳过。缓速、1070/1201及飞行未接。",
         11065 => "消耗独立聚气2；原金刚动作，NEW Cleanup第3阶段866毫秒单NPC结算，非266毫秒出招点；无原命中声效。2380概率子招未接。",
         11063 => "NEW单NPC主击；显式世界五属性、真实拳套、MP1、1秒冷却；原动作命中特效声音；NEW主击提交触发2377聚气+1，不执行Recovery或原Wait3时序。",

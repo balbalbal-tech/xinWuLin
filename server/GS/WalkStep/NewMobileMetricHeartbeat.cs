@@ -278,7 +278,7 @@ public sealed partial class FiniteWalkAuthority
      authority.metricRouteToken=current.Token;mark("NEW.metric.current-retarget-without-establishment");
     }
    }
-   if(!MetricAction.TryAcceptedCallback(authority.metric!,new(authority.metric!.Lifetime,checked((ulong)frame.Context.Frame)),out var plan,out var code))throw new InvalidOperationException(code);
+   if(!authority.TryLieyangSlowAcceptedCallback(new(authority.metric!.Lifetime,checked((ulong)frame.Context.Frame)),out var plan,out var code))throw new InvalidOperationException(code);
    var fence=authority.ValidateMetricPlan(plan!);
    if(plan!.BecameIdle)authority.ApplyMetricSourceStop(mark);
    if(plan.DistanceConsumed>0)s.Data=s.Data with {Flags1448=Known<int>.Of(s.Data.Flags1448.Value|0x1000000)};

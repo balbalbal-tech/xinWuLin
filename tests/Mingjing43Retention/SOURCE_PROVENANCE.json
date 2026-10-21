@@ -1,0 +1,376 @@
+{
+  "status": "SOURCE_ONLY_PORTABLE_NEW_PATHS_NOT_RUN",
+  "inputSourceCount": 37,
+  "files": [
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/BladeRootWireProbe.cs",
+      "sourceSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "afterSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "bytes": 3414,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/Mingjing43RetentionHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/Mingjing43RetentionHost.csproj",
+      "sourceSha256": "23532293d160d54242c2fdf14b9ac3188087be6120cc70bda148ac6cd4b5df59",
+      "afterSha256": "c8007ecacba27d8fb248a4d460747d45f7d437c751b7b7d2303396f566588594",
+      "bytes": 1681,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/NpcSourceHpTailFixture.cs",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/NpcSourceHpTailFixture.cs",
+      "sourceSha256": "79071c28c01991e74cbfc6e72f798a5cd38038730de15872d3697bd8b96ad5b2",
+      "afterSha256": "79071c28c01991e74cbfc6e72f798a5cd38038730de15872d3697bd8b96ad5b2",
+      "bytes": 3800,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/NpcSourceHpTailProof.cs",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/NpcSourceHpTailProof.cs",
+      "sourceSha256": "4a08285363f3b0114e8ca10c111ca5f837f7b77aaafc5d54fdc8f696785d445a",
+      "afterSha256": "4a08285363f3b0114e8ca10c111ca5f837f7b77aaafc5d54fdc8f696785d445a",
+      "bytes": 9004,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/Program.cs",
+      "sourceSha256": "4e79fbdb9772bbc65b0b059af20bb1690434eeb625eee7d2d1e6c9a75671609d",
+      "afterSha256": "4e79fbdb9772bbc65b0b059af20bb1690434eeb625eee7d2d1e6c9a75671609d",
+      "bytes": 52203,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceOwner/catalog40-endurance-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-owner-prepared-v2/overlay/tests/Mingjing43RetentionHost/catalog40-endurance-definitions.json",
+      "sourceSha256": "83bf059c98b291d23c77db4445093a3cf0a3dcbf0c68e974a894ea2f5272bd17",
+      "afterSha256": "83bf059c98b291d23c77db4445093a3cf0a3dcbf0c68e974a894ea2f5272bd17",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner193",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/BladeRootWireProbe.cs",
+      "sourceSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "afterSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "bytes": 3414,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/Mingjing43StandardRetentionHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/Mingjing43StandardRetentionHost.csproj",
+      "sourceSha256": "16fbb9ce4d80a16b19ec50fa292534da2b4d11617ec0273cda505d701dfffe0f",
+      "afterSha256": "16214064b52c812bc8e1a29c3c7ca625070ba1417a530e189499c36628802f35",
+      "bytes": 1680,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/NpcPrimaryPublicationBinding.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/NpcPrimaryPublicationBinding.cs",
+      "sourceSha256": "f55dd36412f4b0c9008867e03c12096c5289c21f3ca4fbcbe310abe15e32c612",
+      "afterSha256": "f55dd36412f4b0c9008867e03c12096c5289c21f3ca4fbcbe310abe15e32c612",
+      "bytes": 6636,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/NpcPrimaryPublicationFixture.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/NpcPrimaryPublicationFixture.cs",
+      "sourceSha256": "91588dc90b82cfb9f24e26d246a1cf62022b4c454b89b41f12b27f4e8e34b532",
+      "afterSha256": "91588dc90b82cfb9f24e26d246a1cf62022b4c454b89b41f12b27f4e8e34b532",
+      "bytes": 10175,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/NpcSourceDeathTailProof.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/NpcSourceDeathTailProof.cs",
+      "sourceSha256": "839c21836bc8a26ea8a2a4d3f26776863766798432644b570ff86c036abd4f4e",
+      "afterSha256": "839c21836bc8a26ea8a2a4d3f26776863766798432644b570ff86c036abd4f4e",
+      "bytes": 11236,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/NpcSourceHpTailProof.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/NpcSourceHpTailProof.cs",
+      "sourceSha256": "f8a830eca946955b0b784ff3b1837d9eb8f54bfa01a9f20f4cdaed8dd680d885",
+      "afterSha256": "f8a830eca946955b0b784ff3b1837d9eb8f54bfa01a9f20f4cdaed8dd680d885",
+      "bytes": 9352,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/Program.cs",
+      "sourceSha256": "bcc6dfa292d8f4eca9f78376e8fd06112d7497239f4ff24b5c684399a591bf1f",
+      "afterSha256": "bcc6dfa292d8f4eca9f78376e8fd06112d7497239f4ff24b5c684399a591bf1f",
+      "bytes": 59900,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardOwner/catalog40-standard-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43StandardRetentionHost/catalog40-standard-definitions.json",
+      "sourceSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "afterSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/BladeRootWireProbe.cs",
+      "sourceSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "afterSha256": "3987f57895f0e9eb6484d5f848ad991cdbde4150210ff7db984da63b8a4e0d54",
+      "bytes": 3414,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/Mingjing43FieldRetentionHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/Mingjing43FieldRetentionHost.csproj",
+      "sourceSha256": "194975e33735b5719f349af4829ace81421125222c03ffa53ff45e8b0845a51d",
+      "afterSha256": "a8aca8ae9a8ff73fad8e5cc90d0e71ab8c8cd091d027acfab2a4890dba724756",
+      "bytes": 1677,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/NpcPrimaryPublicationBinding.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/NpcPrimaryPublicationBinding.cs",
+      "sourceSha256": "f55dd36412f4b0c9008867e03c12096c5289c21f3ca4fbcbe310abe15e32c612",
+      "afterSha256": "f55dd36412f4b0c9008867e03c12096c5289c21f3ca4fbcbe310abe15e32c612",
+      "bytes": 6636,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/NpcPrimaryPublicationFixture.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/NpcPrimaryPublicationFixture.cs",
+      "sourceSha256": "91588dc90b82cfb9f24e26d246a1cf62022b4c454b89b41f12b27f4e8e34b532",
+      "afterSha256": "91588dc90b82cfb9f24e26d246a1cf62022b4c454b89b41f12b27f4e8e34b532",
+      "bytes": 10175,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/NpcSourceDeathTailProof.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/NpcSourceDeathTailProof.cs",
+      "sourceSha256": "839c21836bc8a26ea8a2a4d3f26776863766798432644b570ff86c036abd4f4e",
+      "afterSha256": "839c21836bc8a26ea8a2a4d3f26776863766798432644b570ff86c036abd4f4e",
+      "bytes": 11236,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/NpcSourceHpTailProof.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/NpcSourceHpTailProof.cs",
+      "sourceSha256": "f8a830eca946955b0b784ff3b1837d9eb8f54bfa01a9f20f4cdaed8dd680d885",
+      "afterSha256": "f8a830eca946955b0b784ff3b1837d9eb8f54bfa01a9f20f4cdaed8dd680d885",
+      "bytes": 9352,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/Program.cs",
+      "sourceSha256": "4113e7c02cb99d94006531e571f199287de6a7cf809cb195cb2b0016a0173c08",
+      "afterSha256": "4113e7c02cb99d94006531e571f199287de6a7cf809cb195cb2b0016a0173c08",
+      "bytes": 59871,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldOwner/catalog40-field-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-two-owner-prepared-v3/overlay/tests/Mingjing43FieldRetentionHost/catalog40-field-definitions.json",
+      "sourceSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "afterSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-owner201",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/WorldCold/Mingjing43WorldCold.csproj",
+      "sourcePath": "weapon-lane-mingjing43-worldcold-prepared-v1/overlay/tests/Mingjing43WorldCold/Mingjing43WorldCold.csproj",
+      "sourceSha256": "4f7a3f6e1f87d9099daea9ce87780d2e43b3849feb394ee12f6e8aec3ad6f3b8",
+      "afterSha256": "be05c8cefa4e7d955f7c0280afa864ae9ac9b6f0bf3f394a052e7969755fc145",
+      "bytes": 1194,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-normal50-cold39",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/WorldCold/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-worldcold-prepared-v1/overlay/tests/Mingjing43WorldCold/Program.cs",
+      "sourceSha256": "f6e9f58211e4e7073f5373fe42635276bdddfc9a266f5a3f6da2e2f2962b160a",
+      "afterSha256": "f6e9f58211e4e7073f5373fe42635276bdddfc9a266f5a3f6da2e2f2962b160a",
+      "bytes": 16971,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-normal50-cold39",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/WorldCold/README.md",
+      "sourcePath": "weapon-lane-mingjing43-worldcold-prepared-v1/overlay/tests/Mingjing43WorldCold/README.md",
+      "sourceSha256": "9c3d2e1782c89328f62e4e18d9f72aa8e278bb5898fdbe3fd5518bc45724ca2e",
+      "afterSha256": "579c34ae8ad573bfc54dc5eb61fc99ac2f65ffe6371dc70dba1ccf5df8b4f21c",
+      "bytes": 1154,
+      "change": "portability documentation only: explicit HostSnapshot and origin/new-path distinction",
+      "sourceRunStatus": "actual43-normal50-cold39",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceObserver/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43EnduranceObserverHost/BladeRootWireProbe.cs",
+      "sourceSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "afterSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "bytes": 2848,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceObserver/Mingjing43EnduranceObserverHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43EnduranceObserverHost/Mingjing43EnduranceObserverHost.csproj",
+      "sourceSha256": "a4a37d2f75dfab7f0818dd7544422aa444a1d78faa352d1550e99168ffcd27c3",
+      "afterSha256": "b39aacd2066abd25e20b5b42cdaf4f5e2c99dc426afbc29d0b31c1cb5e932225",
+      "bytes": 1647,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceObserver/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43EnduranceObserverHost/Program.cs",
+      "sourceSha256": "1c00fbbdc1989ce5a21cb87698798e8121603bad9e2775711ca94029536eb1b6",
+      "afterSha256": "1c00fbbdc1989ce5a21cb87698798e8121603bad9e2775711ca94029536eb1b6",
+      "bytes": 28905,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/EnduranceObserver/catalog40-endurance-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43EnduranceObserverHost/catalog40-endurance-definitions.json",
+      "sourceSha256": "83bf059c98b291d23c77db4445093a3cf0a3dcbf0c68e974a894ea2f5272bd17",
+      "afterSha256": "83bf059c98b291d23c77db4445093a3cf0a3dcbf0c68e974a894ea2f5272bd17",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldObserver/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43FieldObserverHost/BladeRootWireProbe.cs",
+      "sourceSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "afterSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "bytes": 2848,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldObserver/Mingjing43FieldObserverHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43FieldObserverHost/Mingjing43FieldObserverHost.csproj",
+      "sourceSha256": "99ccac0c58058df22955bdbcf5ee928d82dfa195e5d58a11a92b1e22a92bae98",
+      "afterSha256": "15666c5db2ba7b5f452d8c52f08a73de851b7f8ec00f862e33a28a6609823c85",
+      "bytes": 1643,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldObserver/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43FieldObserverHost/Program.cs",
+      "sourceSha256": "1dfe49577916033fdf35b70b918182ac2899e8a9d38b23f8e5a18c423e10240a",
+      "afterSha256": "1dfe49577916033fdf35b70b918182ac2899e8a9d38b23f8e5a18c423e10240a",
+      "bytes": 30048,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/FieldObserver/catalog40-field-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43FieldObserverHost/catalog40-field-definitions.json",
+      "sourceSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "afterSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-123",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardObserver/BladeRootWireProbe.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43StandardObserverHost/BladeRootWireProbe.cs",
+      "sourceSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "afterSha256": "86e774e331777ded8548f07a1d18ca333f9c18908047d0eb0611fae07f61ac0e",
+      "bytes": 2848,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-144",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardObserver/Mingjing43StandardObserverHost.csproj",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43StandardObserverHost/Mingjing43StandardObserverHost.csproj",
+      "sourceSha256": "05412e4785869e3ea040947a13718c135c86aa6ea9fe28c6bbe84ab612757a6b",
+      "afterSha256": "1a1c667ae39487506686839900cfb1c83e6d60a2eeaed64b90b3c555b78383f2",
+      "bytes": 1646,
+      "change": "remove private/default snapshot fallback; require explicit binary/Networking inputs; no ProjectReference added",
+      "sourceRunStatus": "actual43-observer-144",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardObserver/Program.cs",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43StandardObserverHost/Program.cs",
+      "sourceSha256": "2036a012b5a91eb4bac09eabdee65a3996d38172dd3c92dd75343a875356dab4",
+      "afterSha256": "2036a012b5a91eb4bac09eabdee65a3996d38172dd3c92dd75343a875356dab4",
+      "bytes": 35658,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-144",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "tests/Mingjing43Retention/StandardObserver/catalog40-standard-definitions.json",
+      "sourcePath": "weapon-lane-mingjing43-observer-prepared-v1/overlay/tests/Mingjing43StandardObserverHost/catalog40-standard-definitions.json",
+      "sourceSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "afterSha256": "a3d27f50284e47a425bb02ac54c9b7eaed89088fcb294e3651cc9ab3a5868db3",
+      "bytes": 17641,
+      "change": "byte-identical move",
+      "sourceRunStatus": "actual43-observer-144",
+      "portableExecution": "NOT_COMPILED_NOT_RUN"
+    }
+  ]
+}

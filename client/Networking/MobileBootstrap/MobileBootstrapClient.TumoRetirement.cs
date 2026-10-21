@@ -47,6 +47,8 @@ public sealed partial class MobileBootstrapClient
         if (packet.Opcode == MobileTumoDemoOp.State)
         {
             var state = ReadControl<MobileTumoDemoState>(packet);
+            string retiredMode=held.RootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:held.RootField?MobileBladeRootFieldContract.RuntimeMode:held.RootCombat?MobileBladeRootCombatContract.RuntimeMode:"";
+            if(held.RootCombat&&!MobileAggregatedQiRecoveryWireContract.MatchesState(state,retiredMode))return false;
             bool owner = state.CharacterId == held.Hero.Uid && state.MapId == held.Map &&
                 state.PolicyId == (held.RootEndurance ? MobileBladeRootEnduranceContract.PolicyId : held.RootField ? MobileBladeRootFieldContract.PolicyId : held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
                 state.ActionCatalogVersion == (held.RootCombat ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) &&
