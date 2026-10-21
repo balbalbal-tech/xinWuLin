@@ -37,6 +37,7 @@ public partial class BusinessMain
         _ui.MobileBladeGasRefillRequested += RefillMobileBladeTestGas;
         _ui.MobileSelfSupportRequested += CastMobileSelfSupport;
         _ui.MobileWuxiangRequested += CastMobileWuxiang;
+        _ui.MobileChanyuanLearningRequested += RequestMobileChanyuanLearning;
     }
     private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
     private bool MobileBladeDamageUiEnabled => _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;
@@ -166,6 +167,7 @@ public partial class BusinessMain
         _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, selected, slots, _mobileRootHotbar.EditingSlot);
         _ui.ObserveMobileSelfSupport(owner.SelfSupportState,owner.CanCastSelfSupport,owner.SelfSupportPending);
         _ui.ObserveMobileWuxiang(owner.WuxiangState,owner.CanCastWuxiang,owner.WuxiangPending);
+        _ui.ObserveMobileChanyuan(owner.ChanyuanLearning.Value,owner.CanRequestChanyuanLearning,owner.ChanyuanLearning.Pending);
     }
     private void SelectMobileRootHotbarSlot(int slot)
     {

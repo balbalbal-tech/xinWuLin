@@ -31,6 +31,7 @@ public sealed partial class BusinessServer
   // NEW durability boundary: select recipients at the source point, publish only
   // after the existing metric save succeeds. No new timer, route or ACK.
   _store.SaveMobileMetric(scope.Character,snapshot);
+  InterruptMobileChanyuan(peer);
   scope.Direction=MetricWire(snapshot.State.Facing);
   PublishRemotePlayerMotion(scope,pending);
   return true;

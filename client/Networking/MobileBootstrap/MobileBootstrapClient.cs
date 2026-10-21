@@ -241,6 +241,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new InvalidOperationException("mobile_client_control_phase_or_shape");
         var femaleLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureFemaleEquipmentLeavingPrefix() : null;
         var tumoLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureTumoLeavingPrefix() : null;
+        var chanyuanLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureChanyuanLeavingPrefix() : null;
         var rootWeaponLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureRootWeaponLeavingPrefix() : null;
         var rootMedicineLeavingPrefix = opcode is Op.CharacterLeave or Op.Logout ? CaptureRootMedicineLeavingPrefix() : null;
         value = PrepareTumoDemoAuthentication(opcode,value);
@@ -256,6 +257,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareMedicineAuthentication(opcode,value);
         value = PrepareRootMedicineAuthentication(opcode,value);
         value = PrepareRootWeaponAuthentication(opcode,value);
+        value = PrepareChanyuanAuthentication(opcode,value);
         value = PrepareIronSpearAuthentication(opcode,value);
         value = PrepareWanderAuthentication(opcode,value);
         value = PrepareChaseAuthentication(opcode,value);
@@ -276,11 +278,14 @@ public sealed partial class MobileBootstrapClient : IDisposable
             _tumoRetiredPrefix = tumoLeavingPrefix;
             _rootMedicineRetired = rootMedicineLeavingPrefix;
             _rootWeaponRetired = rootWeaponLeavingPrefix;
+            _chanyuanRetired = chanyuanLeavingPrefix;
             if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
         if(opcode==MobileTumoDemoOp.StateRequest || opcode==MobileBladeGasSupplyContract.Request)
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_tumoCancellation.Token);
+        else if(value is MobileChanyuanLearningRequest)
+            _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_chanyuanCancellation.Token);
         else if(MobileRootWeaponSupplyContract.IsRequestOpcode(opcode))
             _=Connection.SendPacketAsync(new(opcode,WireJson.Encode((object)(value with{RequestId=id}))),_rootWeaponCancellation.Token);
         else if(opcode==MobileRootMedicineContract.Request)
@@ -338,6 +343,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             {
                 if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
+                if(TryReceiveChanyuanControl(packet))continue;
                 if(TryDrainRootWeaponPacket(packet))continue;
                 if(packet.Opcode==MobileRootWeaponSupplyContract.Reply){ReceiveRootWeaponControl(packet);continue;}
                 if(TryDrainRootMedicinePacket(packet))continue;
@@ -454,6 +460,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     AcceptTumoDemoAuthentication(auth);
                     AcceptRootMedicineAuthentication(auth);
                     AcceptRootWeaponAuthentication(auth);
+                    AcceptChanyuanAuthentication(auth);
                     AcceptFemaleProfileAuthentication(auth);
                     AcceptFemaleEquipmentAuthentication(auth);
                     if(auth.CombatLuohanStopAccepted!=EnableCombatLuohanStop)throw new InvalidDataException("mobile_combat_luohan_stop_capability_not_accepted");
@@ -1167,7 +1174,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
             MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
-        _ => AdmitRootWeaponControl(opcode,value)||AdmitRootMedicineControl(opcode,value)||AdmitBladeGasSupplyControl(opcode,value)||AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
+        _ => AdmitChanyuanControl(opcode,value)||AdmitRootWeaponControl(opcode,value)||AdmitRootMedicineControl(opcode,value)||AdmitBladeGasSupplyControl(opcode,value)||AdmitTumoDemoControl(opcode,value)||AdmitFemaleEquipmentControl(opcode,value)||AdmitStarter261Control(opcode,value)||AdmitCombatPracticeControl(opcode,value)||AdmitMedicineControl(opcode,value)||AdmitIronSpearControl(opcode,value)
     };
     private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
         Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest||op==MobileBladeGasSupplyContract.Request||op==MobileRootMedicineContract.Request||MobileRootWeaponSupplyContract.IsRequestOpcode(op);

@@ -133,7 +133,7 @@ public sealed partial class BusinessServer
             DachengPassive=MobileDachengPassivePolicy.Snapshot(_store.State,id),Gas=MobileTumoDemoPolicy.Gas(_store.State,id),
             GasSupplyPolicy=MobileBladeRootCombatEnabled?MobileBladeGasSupplyContract.Policy:null,
             AggregatedQi=MobileBladeRootCombatEnabled?MobileAggregatedQiStorePolicy.View(_store.State,id):null,
-            SelfSupport=MobileSelfSupportView(peer,now),Wuxiang=MobileWuxiangView(peer,now),
+            SelfSupport=MobileSelfSupportView(peer,now),Wuxiang=MobileWuxiangView(peer,now),Chanyuan=MobileChanyuanView(peer),
             BasicAttack=peer.BladeRootBasicAttackAccepted?new(MobileBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.For(_store.State),RootBasicEmpty(scope),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.For(_store.State))):null,
             BladeBasicAttack=peer.BladeRootBladeBasicAttackAccepted?new(MobileBladeBladeBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.ForBlade(_store.State),OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,id),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.ForBlade(_store.State))):null,
             GloveBasicAttack=peer.BladeRootGloveBasicAttackAccepted?new(MobileBladeGloveBasicAttackContract.PolicyId,1,OrdinaryRootDefinitions.ForGlove(_store.State),OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id),MobileTumoDemoPolicy.ReadyAt(_store.State,id,OrdinaryRootDefinitions.ForGlove(_store.State))):null,
@@ -337,7 +337,7 @@ public sealed partial class BusinessServer
     private void MarkMobileTumoMovement(Peer peer)
     {if(peer.TumoDemoAccepted&&_mobileTumoSessions.TryGetValue(peer.Id,out var s))s.MovementSerial=checked(s.MovementSerial+1);}
     private void RetireMobileTumoDemo(Peer peer)
-    {RetireMobileWuxiang(peer);RetireMobileSelfSupport(peer);RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
+    {RetireMobileChanyuan(peer);RetireMobileWuxiang(peer);RetireMobileSelfSupport(peer);RetireMobileBladeObserver(peer);_mobileTumoSessions.Remove(peer.Id);}
     private void TickMobileTumoDemo()
     {
         if(!MobileTumoDemoEnabled||!AllBusinessSaved||_unpublishedRecoveryRequired)return;

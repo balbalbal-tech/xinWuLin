@@ -77,6 +77,8 @@ public sealed record MobileTumoDemoState:Versioned
     public MobileSelfSupportState? SelfSupport{get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MobileWuxiangState? Wuxiang { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MobileChanyuanLearningState? Chanyuan { get; init; }
     public uint TargetUid{get;init;}
     public bool TargetKnown{get;init;}
     public long TargetCreationGeneration{get;init;}

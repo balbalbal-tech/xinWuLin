@@ -1,0 +1,9 @@
+<Project>
+  <!-- This subtree only: source-built Host and actual Client references, never ProjectReference rebuilds. -->
+  <PropertyGroup>
+    <ChanyuanSourceRoot Condition="'$(ChanyuanSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../..'))</ChanyuanSourceRoot>
+    <HostSnapshot Condition="'$(HostSnapshot)' == ''">$(ChanyuanSourceRoot)/server-business/Online/bin/Debug/net8.0</HostSnapshot>
+    <ClientSnapshot Condition="'$(ClientSnapshot)' == ''">$(ChanyuanSourceRoot)/client/Networking</ClientSnapshot>
+    <ClientBin Condition="'$(ClientBin)' == ''">$(ChanyuanSourceRoot)/client/.godot/mono/temp/bin/Debug</ClientBin>
+  </PropertyGroup>
+</Project>

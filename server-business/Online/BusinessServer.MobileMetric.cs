@@ -109,6 +109,7 @@ public sealed partial class BusinessServer
         {
             BeforeMobileMetricHeartbeatForTest?.Invoke(uint.Parse(runtime.Input.CharacterId));
             var beforeMetric=scope.Registry.CaptureMetric(runtime);
+            var chanyuanIdleProof=CaptureChanyuanIdleAdvance(peer,scope,runtime,beforeMetric);
             var rootWeaponIdleProof=CaptureRootWeaponIdleAdvance(peer,scope,runtime,beforeMetric);
             var rootMedicineIdleProof=CaptureRootMedicineIdleAdvance(peer,scope,runtime,beforeMetric);
             var previous=beforeMetric.State.Position;
@@ -121,6 +122,7 @@ public sealed partial class BusinessServer
             {
                 if(!MobilePlayerIsDead(peer)||!(peer.CombatReviveAccepted||peer.BladeRootEnemyCombatAccepted)||result.Snapshot.Resources.Hp!=0)
                     throw new InvalidOperationException("mobile_player_dead_hold_mismatch");
+                ObserveMobileChanyuanDeath(peer);
                 // NEW typed dead hold preserves the last durable position/resources.
                 return;
             }
@@ -131,6 +133,7 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
+            AdvanceChanyuanIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,chanyuanIdleProof);
             AdvanceRootWeaponIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootWeaponIdleProof);
             AdvanceRootMedicineIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootMedicineIdleProof);
             if((peer.CombatRetaliationAccepted||peer.CombatHpMedicineAccepted||MobileBladeRootCombatEnabled&&TumoOwner(peer,out var passiveScope)&&ReferenceEquals(passiveScope,scope))&&(beforeMetric.Resources.Hp!=result.Snapshot.Resources.Hp||beforeMetric.Resources.MaxHp!=result.Snapshot.Resources.MaxHp))
@@ -143,6 +146,7 @@ public sealed partial class BusinessServer
             // NEW adapter policy: no ordinary owner47/48/49, not a claim that GS is observer-only.
             if(MobileTwoPlayersEnabled)PublishRemotePlayerMotion(scope,remoteMotion);
             if(MobileCrossMapEnabled)ObserveMobilePortalArrival(peer,scope,runtime,result.Snapshot,previous);
+            ObserveMobileChanyuan(peer,scope,runtime);
             if(MobileRepeatedEnabled)return;
             foreach(var e in result.Events)
                 if(e.Kind=="stopped"&&e.Identity!=scope.LastTerminalIdentity)

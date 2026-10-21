@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup><ItemGroup Condition="'$(Formal252HostSnapshot)' != ''"><Reference Include="$(Formal252HostSnapshot)/*.dll"/><Content Include="$(Formal252HostSnapshot)/**/*" Exclude="$(Formal252HostSnapshot)/*.dll;$(Formal252HostSnapshot)/*.pdb;$(Formal252HostSnapshot)/*.deps.json;$(Formal252HostSnapshot)/*.runtimeconfig.json"><Link>%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup><Target Name="RequirePinnedFormal252Host" BeforeTargets="ResolveAssemblyReferences">
+  <Error Condition="'$(Formal252HostSnapshot)' == ''" Text="reverse252_explicit_Formal252HostSnapshot_required_not_current38" />
+  <GetFileHash Files="$(Formal252HostSnapshot)/Jianxia2.BusinessHost.dll" Algorithm="SHA256">
+    <Output TaskParameter="Items" ItemName="_Formal252HostHashed" />
+  </GetFileHash>
+  <Error Condition="'%(_Formal252HostHashed.FileHash)' != 'F6DE0DA15DEEB7F0B64E8979819663A27CFB9CE21DC410BF16550C0F7ADA6314'" Text="reverse252_requires_exact_frozen252_Host_not38" />
+  <GetFileHash Files="$(Formal252HostSnapshot)/Jianxia2.Shared.dll" Algorithm="SHA256">
+    <Output TaskParameter="Items" ItemName="_Formal252SharedHashed" />
+  </GetFileHash>
+  <Error Condition="'%(_Formal252SharedHashed.FileHash)' != 'AD675C33D129B5290F8E62E62AF267BD276F7955689261D651621734AB0B7497'" Text="reverse252_requires_exact_frozen252_Shared_not38" />
+  <GetFileHash Files="$(Formal252HostSnapshot)/GsFoundation.WalkStep.dll" Algorithm="SHA256">
+    <Output TaskParameter="Items" ItemName="_Formal252WalkStepHashed" />
+  </GetFileHash>
+  <Error Condition="'%(_Formal252WalkStepHashed.FileHash)' != 'BB41844CE1F8CD47C26E0669B3C23F3DC7027975EC1ED5DEA29710D5B1E5E80E'" Text="reverse252_requires_exact_frozen252_WalkStep_not38" />
+</Target></Project>

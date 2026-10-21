@@ -57,7 +57,7 @@ public sealed partial class MobileBootstrapClient
         (_tumoRoot is not null || _tumoAwaitFresh) && _milliseconds() >= _tumoRequestedAt &&
         _milliseconds() - _tumoRequestedAt >= 5000 ? "tumo_demo_waiting_for_completion" : "";
     // NEW feedback deadline only; it never clears a pending root or grants a cast.
-    private bool TumoPending => _wuxiangRoot is not null || _rootWeaponOperation is not null || _selfSupportRoot is not null || _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh || _bladeGasSupply is not null || _rootMedicineOperation is not null;
+    private bool TumoPending => _chanyuanPending is not null || _wuxiangRoot is not null || _rootWeaponOperation is not null || _selfSupportRoot is not null || _tumoRoot is not null || _tumoStateRequest is not null || _tumoAwaitFresh || _bladeGasSupply is not null || _rootMedicineOperation is not null;
     public bool BladeActionDemoPending => EnableBladeActionDemo && TumoPending;
     public string BladeActionDemoError => EnableBladeActionDemo ? TumoError : "";
     public IReadOnlyList<MobileTumoDemoEvent> TumoDemoEvents => _tumoEvents.AsReadOnly();
@@ -359,6 +359,7 @@ public sealed partial class MobileBootstrapClient
             _tumoKnownTarget = target; _tumoKnownCreation = target.CreationIdentity;
         }
         if (fieldTargets is not null) CommitBladeRootFieldTargets(fieldTargets);
+        AcceptChanyuanTumoState(state);
         ObserveWuxiangState(state);
         ObserveSelfSupportState(state);
         _tumoState = state; _tumoError = state.Code;
@@ -484,6 +485,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void RetireTumoDemo()
     {
+        RetireChanyuan();
         RetireWuxiang();
         RetireSelfSupport();
         RetireBladeEnemyCombat();

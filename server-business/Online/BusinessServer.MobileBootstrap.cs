@@ -470,6 +470,8 @@ public sealed partial class BusinessServer
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        if(IsChanyuanTypedEnvelope(packet))
+        {if(MobileBladeRootCombatEnabled&&peer.ChanyuanAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileRootWeaponSupplyContract.IsRequestOpcode(packet.Opcode))
         {if(MobileBladeRootCombatEnabled&&peer.RootWeaponSupplySha256==MobileRootWeaponSupplyContract.Sha256)return false;
             // Mobile Root never falls through to legacy CombatTest schema.

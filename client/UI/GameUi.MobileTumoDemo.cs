@@ -28,6 +28,7 @@ public partial class GameUi
     internal void ResetMobileTumoDemo()
     {
         ++_mobileTumoEpoch; _mobileTumoOwner = null; _mobileTumoView = null;
+        _mobileChanyuan=null;_mobileChanyuanReady=false;_mobileChanyuanPending=false;
         _mobileSelfSupport=null;_mobileSelfSupportReady=false;_mobileSelfSupportPending=false;
         CloseMobileTumoDemo(); _mobileBladeRows.Clear(); _mobileTumoSlot = null; _mobileTumoOpen = null;
         if (_mobileTumoHud is { } old && GodotObject.IsInstanceValid(old))
@@ -236,6 +237,7 @@ public partial class GameUi
         }
         AddMobileSelfSupportRow(panel,template,grid,owner,epoch,rowIndex,cell);
         AddMobileWuxiangRow(panel,template,grid,owner,epoch,rowIndex+(_mobileSelfSupport is{Granted:true}?1:0),cell);
+        AddMobileChanyuanRow(panel,template,grid,owner,epoch,rowIndex+(_mobileSelfSupport is{Granted:true}?1:0)+(_mobileWuxiang is{Granted:true}?1:0),cell);
         _mobileBladeScroll?.RefreshBounds();
     }
     private void RenderMobileTumoDemoDetails()
@@ -262,6 +264,7 @@ public partial class GameUi
         RenderMobileRootMedicineSupply();
         RenderMobileWuxiangDetails();
         RenderMobileSelfSupportDetails();
+        RenderMobileChanyuanDetails();
         if (_mobileRootBindingButton is { } binding && GodotObject.IsInstanceValid(binding))
         {
             binding.Text = "编辑快捷" + (_mobileRootEditingSlot + 1) + " · 按1–6或点击切换";
