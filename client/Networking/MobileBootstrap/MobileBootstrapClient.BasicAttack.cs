@@ -8,6 +8,10 @@ public sealed partial class MobileBootstrapClient
 {
     public bool EnableGsNpcHealthV2 {get;}
     private MobileNpcHealthDomainV2? _gsNpcHealthDomain;
+    private IReadOnlyList<MobileConfiguredSpawnDescriptor> _configuredNonCombatNpcs=Array.Empty<MobileConfiguredSpawnDescriptor>();
+    private IReadOnlyList<MobileConfiguredSpawnDescriptor> ConfiguredRenderSpawns(uint map)=>_configuredNonCombatNpcs.Concat((EnableGsNpcHealthV2||EnableRegisteredSkillTargets)?MobileConfiguredSpawnCatalog.Monsters:Array.Empty<MobileConfiguredSpawnDescriptor>()).Where(d=>d.MapId==map).ToArray();
+    public bool IsConfiguredBasicTarget(ObjGuid guid)=>EnableGsNpcHealthV2&&_gsNpcHealthDomain is not null&&guid==ObjGuid.Create(guid.Uid,10)&&MobileConfiguredSpawnCatalog.IsMonster(guid.Uid)&&_combatRebuildTargets.TryGetValue(guid.Uid,out var bound)&&OrdinaryScope is {} scope&&scope.Current(bound.Target);
+
     private static void ValidateGsNpcHealthClientOptions(bool enabled,params (string Name,bool Value)[] values)
     {
         if(!enabled)return;
@@ -17,11 +21,15 @@ public sealed partial class MobileBootstrapClient
     private MobileNpcHealthDomainV2? ValidateGsNpcHealthAcceptance(AuthResult result)
     {
         if(result.GsNpcHealthAcceptedVersion!=(EnableGsNpcHealthV2?2:0)||EnableGsNpcHealthV2!=(result.GsNpcHealthDomainV2 is not null))throw new InvalidDataException("mobile_gs_npc_health_not_accepted");
+        if(result.ConfiguredPopulationDigest!=((EnableGsNpcHealthV2||EnableRegisteredSkillTargets)?MobileConfiguredSpawnCatalog.Digest:null))throw new InvalidDataException("configured_population_not_accepted");
+        var noncombat=result.ConfiguredNonCombatNpcUids??Array.Empty<uint>();
+        if(noncombat.Count>MobileConfiguredSpawnCatalog.NonCombatNpcs.Count||noncombat.Distinct().Count()!=noncombat.Count||noncombat.Any(uid=>MobileConfiguredSpawnCatalog.Find(uid)?.Role!=MobileConfiguredSpawnRole.NonCombatNpc))throw new InvalidDataException("configured_noncombat_roster");
+        _configuredNonCombatNpcs=noncombat.Select(uid=>MobileConfiguredSpawnCatalog.Find(uid)!).ToArray();
         if(result.GsNpcHealthDomainV2 is {} domain)MobileNpcHealthDomainContract.ValidateDescriptor(domain);
         return result.GsNpcHealthDomainV2;
     }
     private bool BasicHealthTargetCurrent(New_OrdinaryObject target)=>!EnableGsNpcHealthV2||
-        _gsNpcHealthDomain is {} domain&&target.Guid.Uid==28732&&target.Snapshot().Body.Values64[4]==domain.MaxHp;
+        _gsNpcHealthDomain is {} domain&&IsConfiguredBasicTarget(target.Guid)&&_combatRebuildTargets.TryGetValue(target.Guid.Uid,out var bound)&&ReferenceEquals(bound.Target,target)&&target.Snapshot().Body.Values64[4]==domain.MaxHp;
     public bool EnableCombatBasicAttack { get; }
     private bool _combatBasicAttackAccepted;
     public bool CanUseCombatBasicAttack => CanUseCombatPractice && EnableCombatBasicAttack && _combatBasicAttackAccepted;
@@ -46,7 +54,7 @@ public sealed partial class MobileBootstrapClient
         if (!EnableCombatBasicAttack || !_combatBasicAttackAccepted)
         { if (state.BasicAttack is not null) throw new InvalidDataException("mobile_basic_attack_unnegotiated_state"); return; }
         var b = state.BasicAttack;
-        if (b is null || b.PolicyId != (EnableGsNpcHealthV2?MobileNpcHealthDomainContract.BasicAttackPolicy:"new-mobile-innate-unarmed-gs1-v1") || b.NpcHealthDomainV2!=_gsNpcHealthDomain || !b.Innate ||
+        if (b is null || b.PolicyId != (EnableGsNpcHealthV2?MobileNpcHealthDomainContract.BasicAttackPolicy:"new-mobile-innate-unarmed-gs1-v1") || b.NpcHealthDomainV2!=_gsNpcHealthDomain || b.ConfiguredPopulationDigest!=(EnableGsNpcHealthV2?MobileConfiguredSpawnCatalog.Digest:null) || !b.Innate ||
             b.Revision < 0 || b.ServerTimeMs < 0 || b.NextCastSequence <= 0 || b.CooldownUntilMs != 0 ||
             b.OccupiedUntilMs < 0 || b.PendingCastId is null || b.PendingCastId.Length > 128 ||
             b.Status is not ("ready" or "pending" or "skill_pending" or "weapon_equipped" or "appearance_unsupported" or "dead" or "not_ready") ||
@@ -97,7 +105,7 @@ public sealed partial class MobileBootstrapClient
         var targetPosition = target.Snapshot().Body.Locatable.Position;
         if (!MobileTargetCastDirection.TryResolve(motion.Position, targetPosition, motion.Direction, out var direction)) return false;
         var packet = MobileWorldCodec.EncodeSpellCastRequest(new(11001, ++_combatSerial, target.Guid,
-            targetPosition, _combatSpeedEpoch, motion.Position, direction));
+            targetPosition, _combatSpeedEpoch, motion.Position, direction){ConfiguredTarget=EnableGsNpcHealthV2?new(MobileConfiguredSpawnCatalog.Digest,EnteredMap!.InstanceGuid.Raw,_combatRebuildTargets[target.Guid.Uid].Generation):null});
         ClearFuhuTiming(); ClearLuohanTiming(); ClearJiayeTiming(); ClearBasicAttackRoot();
         _combatMissileImpacts.Clear(); _combatImpactOrdinal = 0; _combatImpactTerminal = false; _combatWenshuCastConfirmed = false;
         _combatPendingRoot = 1; _combatPendingDisplay = 11001; _combatTarget = target;

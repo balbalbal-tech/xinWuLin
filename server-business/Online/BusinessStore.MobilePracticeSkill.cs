@@ -5,7 +5,11 @@ using Jianxia2.BusinessHost.Adventure;
 
 namespace Jianxia2.BusinessHost;
 
-internal sealed record MobilePracticeTargetStamp([property:JsonRequired] string SessionEpoch,[property:JsonRequired] uint TargetUid,[property:JsonRequired] long CreationGeneration,[property:JsonRequired] long Revision,[property:JsonRequired] int Hp,[property:JsonRequired] int MaxHp,[property:JsonRequired] int TargetLevel);
+internal sealed record MobilePracticeTargetStamp([property:JsonRequired] string SessionEpoch,[property:JsonRequired] uint TargetUid,[property:JsonRequired] long CreationGeneration,[property:JsonRequired] long Revision,[property:JsonRequired] int Hp,[property:JsonRequired] int MaxHp,[property:JsonRequired] int TargetLevel)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public string? PopulationDigest{get;init;}
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public string? WorldIdentity{get;init;}
+}
 internal sealed record MobilePracticeLearnReceipt([property:JsonRequired] string OperationId,[property:JsonRequired] long LearnedMs,[property:JsonRequired] int CharacterGeneration,[property:JsonRequired] int ActualLevel,[property:JsonRequired] int SkillId,[property:JsonRequired] int SkillLevel,[property:JsonRequired] string SourceSha256,[property:JsonRequired] string ProfileSha256,[property:JsonRequired] uint ProbabilitySeed,[property:JsonRequired] uint ByteSeed);
 internal sealed record MobilePracticeImpactReceipt([property:JsonRequired] int StageSkill,[property:JsonRequired] long ResolvedMs,[property:JsonRequired] MobilePracticeTargetStamp TargetBefore,[property:JsonRequired] int HpAfter,[property:JsonRequired] int Damage,[property:JsonRequired] LuohanImpactTrace Trace,[property:JsonRequired] LuohanSubTrace? Sub)
 {

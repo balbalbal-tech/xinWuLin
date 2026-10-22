@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "repository": "balbalbal-tech/gs",
+  "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceProfile": "original-gs",
+  "description": "Pinned original GS L1 costs; existing execution mechanisms only.",
+  "table": {
+    "localPath": "native/skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "rows": [
+    {
+      "sourceSkillId": 24,
+      "displaySkillId": 11036,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 25,
+      "tableLineSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "source": {
+        "localPath": "zhanmo/24.lua",
+        "upstreamPath": "script/skill/少林俗家/斩魔刀法.lua",
+        "gitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5",
+        "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "bytes": 1262
+      },
+      "manaCost": 2
+    },
+    {
+      "sourceSkillId": 25,
+      "displaySkillId": 11040,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 26,
+      "tableLineSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "source": {
+        "localPath": "fengmo/25.lua",
+        "upstreamPath": "script/skill/少林俗家/封魔棍法.lua",
+        "gitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+        "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "bytes": 1357
+      },
+      "manaCost": 3
+    },
+    {
+      "sourceSkillId": 27,
+      "displaySkillId": 11037,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 28,
+      "tableLineSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "source": {
+        "localPath": "ranmu/27.lua",
+        "upstreamPath": "script/skill/少林俗家/燃木刀法.lua",
+        "gitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86",
+        "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "bytes": 1293
+      },
+      "manaCost": 5
+    },
+    {
+      "sourceSkillId": 28,
+      "displaySkillId": 11041,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 29,
+      "tableLineSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "source": {
+        "localPath": "wuchang/28.lua",
+        "upstreamPath": "script/skill/少林俗家/无常棍法.lua",
+        "gitBlob": "eb97250735abc05ca0b82f857f439321adb97d36",
+        "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "bytes": 1375
+      },
+      "manaCost": 6
+    },
+    {
+      "sourceSkillId": 31,
+      "displaySkillId": 11038,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 32,
+      "tableLineSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "source": {
+        "localPath": "damo/31.lua",
+        "upstreamPath": "script/skill/少林俗家/达摩武经.lua",
+        "gitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5",
+        "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "bytes": 1052
+      },
+      "manaCost": 14
+    },
+    {
+      "sourceSkillId": 107,
+      "displaySkillId": 11793,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 102,
+      "tableLineSha256": "db1e804ec6fab4e0d9623912642222e56a8edd6bb5ede407614982431521e94b",
+      "source": {
+        "upstreamPath": "script/skill/丐帮净衣/霸王拳.lua",
+        "gitBlob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+        "bytes": 1308,
+        "localPath": "bawang/107.lua",
+        "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+      },
+      "manaCost": 4
+    },
+    {
+      "sourceSkillId": 110,
+      "displaySkillId": 11798,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 105,
+      "tableLineSha256": "31aab04e3ac8d7ba15e2e795dac0c495bd7889f7cbd2ba16944900846858bcd9",
+      "source": {
+        "upstreamPath": "script/skill/丐帮净衣/六合拳法.lua",
+        "gitBlob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+        "bytes": 1322,
+        "localPath": "liuhe/110.lua",
+        "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+      },
+      "manaCost": 5
+    },
+    {
+      "sourceSkillId": 2359,
+      "displaySkillId": 1038,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 2054,
+      "tableLineSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "source": {
+        "localPath": "tumo/2359.lua",
+        "upstreamPath": "script/skill/少林俗家/屠魔刀法.lua",
+        "gitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246",
+        "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "bytes": 1353
+      },
+      "manaCost": 1
+    },
+    {
+      "sourceSkillId": 2360,
+      "displaySkillId": 11027,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "tableLine": 2055,
+      "tableLineSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "source": {
+        "localPath": "wubu/2360.lua",
+        "upstreamPath": "script/skill/少林俗家/无怖刀法.lua",
+        "gitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917",
+        "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "bytes": 1352
+      },
+      "manaCost": 1
+    }
+  ]
+}

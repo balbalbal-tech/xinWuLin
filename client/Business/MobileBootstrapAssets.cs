@@ -76,11 +76,14 @@ internal static class MobileBootstrapAssets
         string[] models = hero ? [femaleHero ? MobileBootstrapPresentation.FemaleHeroModelPath : TrainingAssets.Model] : combatHumanoid ? [CombatHumanoidModel] : learningNpc ? [LearningNpcModel] : eastGuide ? [EastGuideModel] : westNpc ? [WestNpcModel] : [NpcModel, SpearModel];
         return VerifyModels(root, models, stop, femaleHero);
     }
-    internal static IReadOnlyList<ModelClosure> VerifyOrdinaryCreature(string project, OrdinaryAssetContract asset, CancellationToken stop)
+    internal static IReadOnlyList<ModelClosure> VerifyOrdinaryCreature(string project, OrdinaryAssetContract asset, CancellationToken stop, NewTaskNpcVisualCatalog.Binding? visualOverride=null)
     {
         var presentation = OrdinaryNpcPresentations.Require(asset);
-        string[] models = presentation.RightProp is { } prop ? [presentation.ModelPath, prop.ModelPath] : [presentation.ModelPath];
-        return VerifyModels(Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar), models, stop, false);
+        if(visualOverride is not null&&visualOverride.Original!=presentation)throw new InvalidDataException("new_npc_visual_presentation_mismatch");
+        string[] models = visualOverride is not null?[visualOverride.ModelPath]:presentation.RightProp is { } prop ? [presentation.ModelPath, prop.ModelPath] : [presentation.ModelPath];
+        var closure=VerifyModels(Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar), models, stop, false);
+        if(visualOverride is not null)NewTaskNpcVisualCatalog.VerifyFiles(project,visualOverride,closure);
+        return closure;
     }
     private static IReadOnlyList<ModelClosure> VerifyModels(string root, string[] models, CancellationToken stop, bool femaleHero)
     {

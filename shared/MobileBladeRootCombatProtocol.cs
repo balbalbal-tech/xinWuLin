@@ -73,6 +73,8 @@ public static class MobileBladeRootCombatContract
 // captured accepted root may consume it; catalog/state refresh is not authority.
 public sealed record MobileBladeRootImpactWitness
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public RegisteredTargetRef? RegisteredTarget {get;init;}
+
     public uint CastSerial{get;init;}
     public ulong CastInstance{get;init;}
     public string DefinitionId{get;init;}="";

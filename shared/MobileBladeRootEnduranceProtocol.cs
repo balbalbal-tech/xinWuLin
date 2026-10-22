@@ -12,7 +12,7 @@ public static class MobileBladeRootEnduranceContract
     public static readonly MobileBladeTargetHealthPolicy StandardHealth=new("NEW-single28732-test144-v1",1,144,1,144);
     public static readonly MobileBladeTargetHealthPolicy TargetHealth=new("NEW-single28732-test144x10-v1",1,144,10,1440);
     public static bool IsTargetHealthValid(MobileBladeTargetHealthPolicy? value)=>value==TargetHealth;
-    public static bool IsKnownHealthPolicy(MobileBladeTargetHealthPolicy? value)=>value==StandardHealth||value==TargetHealth;
+    public static bool IsKnownHealthPolicy(MobileBladeTargetHealthPolicy? value)=>value==StandardHealth||value==TargetHealth||value==RegisteredSkillTargets.Health;
     public static bool IsCatalogShapeValid(IReadOnlyList<MobileBladeActionDefinition>? values)=>MobileBladeRootCombatContract.IsCatalogShapeValid(values);
     public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&w.TargetUid==TargetUid&&
         w.CastSerial>0&&w.CastInstance>0&&MobileBladeRootCombatContract.HasImpactOrdinalAndSkip(w)&&

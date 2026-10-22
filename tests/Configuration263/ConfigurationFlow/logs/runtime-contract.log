@@ -1,0 +1,128 @@
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/deploy-runtime-contract/config/runtime-skill-costs.json"}
+SOURCE_INVENTORY 033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588 <SOURCE_FREEZE>/FINAL_SOURCE_INVENTORY.json
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/deploy-runtime-contract/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+PASS nine explicit source verified startup entries
+PASS all non cost fields exact 2359
+PASS full content identity cost 2359
+PASS complete definition accepted 2359
+PASS sealed runtime cost 2359
+PASS forged shape denied 2359
+PASS forged shape denied 2359
+PASS forged shape denied 2359
+PASS forged shape denied 2359
+PASS forged shape denied 2359
+PASS unchanged impact plan 2359
+PASS wrong content cannot mint token
+PASS all non cost fields exact 2360
+PASS full content identity cost 2360
+PASS complete definition accepted 2360
+PASS sealed runtime cost 2360
+PASS forged shape denied 2360
+PASS forged shape denied 2360
+PASS forged shape denied 2360
+PASS forged shape denied 2360
+PASS forged shape denied 2360
+PASS unchanged impact plan 2360
+PASS wrong content cannot mint token
+PASS all non cost fields exact 24
+PASS full content identity cost 24
+PASS complete definition accepted 24
+PASS sealed runtime cost 24
+PASS forged shape denied 24
+PASS forged shape denied 24
+PASS forged shape denied 24
+PASS forged shape denied 24
+PASS forged shape denied 24
+PASS unchanged impact plan 24
+PASS wrong content cannot mint token
+PASS all non cost fields exact 27
+PASS full content identity cost 27
+PASS complete definition accepted 27
+PASS sealed runtime cost 27
+PASS forged shape denied 27
+PASS forged shape denied 27
+PASS forged shape denied 27
+PASS forged shape denied 27
+PASS forged shape denied 27
+PASS unchanged impact plan 27
+PASS wrong content cannot mint token
+PASS all non cost fields exact 25
+PASS full content identity cost 25
+PASS complete definition accepted 25
+PASS sealed runtime cost 25
+PASS forged shape denied 25
+PASS forged shape denied 25
+PASS forged shape denied 25
+PASS forged shape denied 25
+PASS forged shape denied 25
+PASS unchanged impact plan 25
+PASS wrong content cannot mint token
+PASS all non cost fields exact 28
+PASS full content identity cost 28
+PASS complete definition accepted 28
+PASS sealed runtime cost 28
+PASS forged shape denied 28
+PASS forged shape denied 28
+PASS forged shape denied 28
+PASS forged shape denied 28
+PASS forged shape denied 28
+PASS unchanged impact plan 28
+PASS wrong content cannot mint token
+PASS all non cost fields exact 31
+PASS full content identity cost 31
+PASS complete definition accepted 31
+PASS sealed runtime cost 31
+PASS forged shape denied 31
+PASS forged shape denied 31
+PASS forged shape denied 31
+PASS forged shape denied 31
+PASS forged shape denied 31
+PASS unchanged impact plan 31
+PASS wrong content cannot mint token
+PASS all non cost fields exact 107
+PASS full content identity cost 107
+PASS complete definition accepted 107
+PASS sealed runtime cost 107
+PASS forged shape denied 107
+PASS forged shape denied 107
+PASS forged shape denied 107
+PASS forged shape denied 107
+PASS forged shape denied 107
+PASS unchanged impact plan 107
+PASS wrong content cannot mint token
+PASS all non cost fields exact 110
+PASS full content identity cost 110
+PASS complete definition accepted 110
+PASS sealed runtime cost 110
+PASS forged shape denied 110
+PASS forged shape denied 110
+PASS forged shape denied 110
+PASS forged shape denied 110
+PASS forged shape denied 110
+PASS unchanged impact plan 110
+PASS wrong content cannot mint token
+PASS both full catalogs exact
+PASS unknown execution capability
+PASS unknown mechanism
+PASS path escape
+PASS table row mismatch
+PASS zero cost
+PASS cost upper bound
+PASS original provenance misclaim
+PASS duplicate capability
+PASS unknown config field
+PASS duplicate JSON key
+PASS bounded JSON bytes
+PASS no compiled fallback
+PASS source cost mismatch
+PASS preflight no session mutation
+PASS commit accepted exact content
+PASS auth mismatched config
+PASS failed preflight preserves prior state
+PASS later unrelated domain failure
+PASS late failure does not replace config
+PASS map retirement retains config
+PASS reset clears config
+FINALPASS RuntimeSkillConfiguration 122 identity=0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3 profile=original-gs

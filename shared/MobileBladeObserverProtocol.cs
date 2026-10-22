@@ -53,7 +53,7 @@ public static class MobileBladeObserverContract
             MobileGunsaoRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode))&&
         (!MobileMingjingRootContract.IsMingjing(value.Definition!.DefinitionId)||
             MobileMingjingRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode))&&
-        (value.RuntimeMode switch
+        (value.RegisteredTarget is not null?value.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode&&RegisteredSkillTargets.Valid(value.RegisteredTarget)&&RegisteredSkillTargets.Allows(value.Definition)&&value.RegisteredTarget.Uid==value.TargetUid&&value.RegisteredTarget.WorldEpoch==value.TargetSessionEpoch&&value.RegisteredTarget.CreationGeneration==value.TargetCreationGeneration&&value.TargetHealth==RegisteredSkillTargets.Health&&value.MaximumHp==144:value.RuntimeMode switch
         {
             MobileBladeRootCombatContract.RuntimeMode=>value.TargetUid==28732&&value.TargetHealth is null&&value.MaximumHp==144,
             MobileBladeRootFieldContract.RuntimeMode=>MobileBladeRootFieldContract.IsTarget(value.TargetUid)&&value.TargetHealth is null&&value.MaximumHp==144,
@@ -69,7 +69,7 @@ public static class MobileBladeObserverContract
         w.CastSerial==start.CastSerial&&w.CastInstance==start.CastInstance&&w.DefinitionId==start.Definition!.DefinitionId&&
         w.TargetUid==start.TargetUid&&w.TargetCreationGeneration==start.TargetCreationGeneration&&
         MobileBladeRootCombatContract.MatchesImpactOrdinal(start.Definition,w.Ordinal)&&w.TargetHealth==start.TargetHealth&&w.MaximumHp==start.MaximumHp&&
-        (start.RuntimeMode switch
+        (start.RegisteredTarget is not null?w.RegisteredTarget==start.RegisteredTarget&&RegisteredSkillTargets.Witness(w):start.RuntimeMode switch
         {
             MobileBladeRootCombatContract.RuntimeMode=>MobileBladeRootCombatContract.IsWitnessShapeValid(w),
             MobileBladeRootFieldContract.RuntimeMode=>MobileBladeRootFieldContract.IsWitnessShapeValid(w),
@@ -79,6 +79,8 @@ public static class MobileBladeObserverContract
 }
 public sealed record MobileBladeObserverStart : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public RegisteredTargetRef? RegisteredTarget {get;init;}
+
     public string PolicyId{get;init;}="";
     public int PolicyVersion{get;init;}
     public string PublicationId{get;init;}="";

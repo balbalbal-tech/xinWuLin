@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
                 ObserverMovementSession=TumoSessionFor(destination).Token,MapId=checked((int)observer.Map.MobileMapId),RuntimeMode=AuthenticationRuntimeMode,
                 CasterUid=scope.Character,CasterCharacterGeneration=checked((int)cast.Lease.CharacterGeneration),CasterCreationGeneration=creation,
                 TargetSessionEpoch=_mobilePracticeWorldEpoch,TargetUid=cast.Target.Subject.SourceNpcId,TargetCreationGeneration=PracticeCreation(cast.TargetCreation),
-                CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,Definition=cast.Definition,TargetHealth=cast.Receipt.TargetHealth,MaximumHp=health.MaxHp};
+                CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,Definition=cast.Definition,RegisteredTarget=cast.Receipt.RegisteredTarget,TargetHealth=cast.Receipt.TargetHealth,MaximumHp=health.MaxHp};
             var item=new BladeObserverRecipient(destination,observer,lease,start);
             if(MobileBladeObserverContract.IsStartValid(start)&&CurrentBladeObserverRecipient(held,item))held.Observers.Add(item);
         }

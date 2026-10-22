@@ -1,0 +1,73 @@
+{
+  "baselineChecks": 756,
+  "combinedChecks": 744,
+  "baselineLogSha256": "e2600c13bc76d65d0655f5c81dac441a514de79687c8afd934506e9307fcb65d",
+  "combinedLogSha256": "4873ffeaf03eab1b78819d6bcf0410a5878f726e99826b629c8efbff76dd58a2",
+  "missingPassLabels": [
+    "bounded actual miss retry budget"
+  ],
+  "extraPassLabels": [
+    "both clients bind identical replacement creation"
+  ],
+  "passMultiplicityDifferences": {
+    "GS3 native kill attempt": [
+      8,
+      5
+    ],
+    "actual187 11798 target 630101": [
+      2,
+      1
+    ],
+    "actual47 route": [
+      15,
+      14
+    ],
+    "both clients bind identical replacement creation": [
+      0,
+      1
+    ],
+    "bounded actual miss retry budget": [
+      1,
+      0
+    ],
+    "duplicate no cost damage RNG replay 11798/630101": [
+      2,
+      1
+    ],
+    "native source HP exact receipt 11798/630101": [
+      2,
+      1
+    ],
+    "observer witness exact creation ref 11798/630101": [
+      2,
+      1
+    ],
+    "read-only root state request": [
+      17,
+      15
+    ],
+    "resolved real root 11798:root_combat_complete": [
+      3,
+      2
+    ],
+    "server exact cost and other target unchanged 11798/630101": [
+      2,
+      1
+    ]
+  },
+  "interpretation": {
+    "fixedDeadlineChecksPreserved": 600,
+    "requiredPositiveMechanismsAndTargets": [
+      "GS3/A",
+      "GS3/B",
+      "GS107/A",
+      "GS107/B",
+      "GS110/A",
+      "GS110/B"
+    ],
+    "retryLabelsOnlyExecuteAfterActualMiss": "The baseline needed one actual GS110/B miss retry; r2 all six primary casts produced positive native damage without that retry. No RNG or damage was forced.",
+    "nativeKillAttempts": "The baseline native GS3 kill needed8 attempts; r2 needed5. Each attempt uses actual TCP187 and native collision.",
+    "extraAssertion": "Both real clients bound the same already-minted replacement creation.",
+    "noDeletedChecks": true
+  }
+}

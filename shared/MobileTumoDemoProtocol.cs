@@ -20,6 +20,8 @@ public static class MobileTumoDemoOp
 }
 public sealed record MobileTumoDemoState:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public RegisteredTargetRef[]? RegisteredTargets {get;init;}
+
     public string PolicyId{get;init;}="";
     public int ActionCatalogVersion{get;init;}
     public MobileBladeActionDefinition[] Definitions{get;init;}=[];

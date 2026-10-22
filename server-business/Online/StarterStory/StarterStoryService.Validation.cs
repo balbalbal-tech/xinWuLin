@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost.SourceItems;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.CityTour;
 using Jianxia2.BusinessHost.StarterTraining;
@@ -107,7 +108,7 @@ internal sealed partial class StarterStoryService
             player.CityTour is not null && (Complete(player, 268) || ActiveSlot(player, 268) != 0) ? 1 : 0, player.Inventory.Version, catalog.Training is null ? null : new(StarterTrainingPolicy.Id, StarterTrainingCatalog.SourceSha256,
                 player.StarterTraining is not null, player.StarterTraining?.KillCount ?? 0, StarterTrainingPolicy.TargetCount,
                 player.StarterTraining?.TriggerCompleted ?? false, player.StarterTraining?.MainTaskNew11B ?? 0), ProjectTown(player), catalog.Novice is null ? null : new(NoviceHunting.NovicePolicy.Id,NoviceHunting.NoviceCatalog.Sha256,player.NoviceHunting is not null,player.NoviceHunting?.Completions.ContainsKey(279)==true))
-            { JournalRewards = player.MobileTaskFlow is null ? ProjectJournalRewards(player) : null };
+            { JournalRewards = player.MobileTaskFlow is null ? ProjectJournalRewards(player) : null, TaskItemReceipts=player.MobileTaskFlow is null?null:Array.AsReadOnly(MobileTaskSourceItemPolicy.Receipts(player).Select(SourceItemWireProjection.Receipt).ToArray()) };
     }
 
     // Source gtask_head845–848 substitutes NpcName, GetSafeName and <sex>.
@@ -119,6 +120,9 @@ internal sealed partial class StarterStoryService
         return Array.AsReadOnly(source.Select(line => line
             .Replace("NpcName", "<color=green>" + npcName + "<color>", StringComparison.Ordinal)
             .Replace("PlayerName", "<color=green>" + safe + "<color>", StringComparison.Ordinal)
-            .Replace("<sex>", gender == "female" ? "女侠" : "大侠", StringComparison.Ordinal)).ToArray());
+            .Replace("<sex>", gender == "female" ? "女侠" : "大侠", StringComparison.Ordinal)
+            .Replace("<person>", gender == "female" ? "女侠" : "少侠", StringComparison.Ordinal)
+            .Replace("<bro_sis>", gender == "female" ? "女侠" : "大侠", StringComparison.Ordinal)
+            .Replace("<tbro_tsis>", gender == "female" ? "女侠" : "大侠", StringComparison.Ordinal)).ToArray());
     }
 }

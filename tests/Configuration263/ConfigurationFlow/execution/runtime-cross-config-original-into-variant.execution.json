@@ -1,0 +1,14 @@
+{
+  "label": "runtime-cross-config-original-into-variant",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-runtime-transactions-variant/Jianxia2.BusinessHost.Tests.dll",
+    "<PRIVATE_TEST_OUTPUT>/runtime-tcp-original/fists-resolved.json",
+    "<SOURCE_ROOT>",
+    "--expect-cross-config-rejection"
+  ],
+  "start": "2026-10-22T05:37:31.253620+00:00",
+  "end": "2026-10-22T05:37:32.048473+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/runtime-cross-config-original-into-variant.log"
+}

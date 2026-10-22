@@ -30,7 +30,9 @@ internal sealed partial class StarterStoryService
                     player.Tasks[action.Key] = action.Kind == StarterStoryActionKind.AddTaskVariable ? checked(prior + action.Amount) : action.Amount;
                     effects.Add(new(action.Kind == StarterStoryActionKind.AddTaskVariable ? "task-variable-add" : "task-variable-set", action.SourceId, prior, player.Tasks[action.Key], action.Key.ToString(CultureInfo.InvariantCulture))); break;
                 case StarterStoryActionKind.Statistic: effects.Add(new("statistic", action.SourceId, 0, action.Amount, action.Text)); break;
-                case StarterStoryActionKind.SourceItem: GrantWeapon(player, action, effects); break;
+                case StarterStoryActionKind.SourceItem:
+                    if(mobileRules is not null)throw new InvalidDataException("mobile_task_source_item_adapter_required");
+                    GrantWeapon(player, action, effects); break;
                 default: throw new InvalidDataException("starter_action_kind_unsupported");
             }
         }

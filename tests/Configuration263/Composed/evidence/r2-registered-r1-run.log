@@ -1,0 +1,778 @@
+RUNTIME_ROOT_BUILD {"Sha256":"d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a","SourceInventorySha256":"033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588"}
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/config/runtime-skill-costs.json"}
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+PASS actual full Client DLL identity matches final build
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW registered root targets: canonical24 source144 HP; GS3/107/110 primary only; exact roster epoch/instance/generation; native540 respawn, no area/child restoration.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS primary TCP
+PASS missing/wrong registered capability denied before registration
+PASS auth rejection no account or durable mutation
+PASS missing/wrong registered capability denied before registration
+PASS auth rejection no account or durable mutation
+PASS bilateral NEW capability no old29
+PASS actual fresh source creation
+PASS select primary
+PASS actual45
+PASS actual98 equip 1001
+PASS actual47 route
+PASS actual45
+PASS read-only root state request
+ROSTER 1 scalar=0 hp=144
+PASS 24 actual references source144 no global target
+PASS exact24 native roots no legacy target/camp
+PASS observer TCP
+PASS observer auth
+PASS observer fresh source character
+PASS observer select
+PASS actual45
+PASS actual47 route
+PASS actual45
+PASS read-only root state request
+PASS observer identical24 directory
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11017 target 630100
+PASS resolved real root 11017:root_combat_complete
+IMPACT 11017/630100 before=144 native=111 trace=144->111 damage=33 ref=True health=True
+PASS native source HP exact receipt 11017/630100
+PASS server exact cost and other target unchanged 11017/630100
+PASS observer witness exact creation ref 11017/630100
+PASS duplicate no cost damage RNG replay 11017/630100
+PASS positive native damage proven 11017/630100
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11017 target 630101
+PASS resolved real root 11017:root_combat_complete
+IMPACT 11017/630101 before=144 native=112 trace=144->112 damage=32 ref=True health=True
+PASS native source HP exact receipt 11017/630101
+PASS server exact cost and other target unchanged 11017/630101
+PASS observer witness exact creation ref 11017/630101
+PASS duplicate no cost damage RNG replay 11017/630101
+PASS positive native damage proven 11017/630101
+PASS actual98 equip 1005
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11793 target 630100
+PASS resolved real root 11793:root_combat_complete
+IMPACT 11793/630100 before=111 native=50 trace=111->49 damage=62 ref=True health=True
+PASS native source HP exact receipt 11793/630100
+PASS server exact cost and other target unchanged 11793/630100
+PASS observer witness exact creation ref 11793/630100
+PASS duplicate no cost damage RNG replay 11793/630100
+PASS positive native damage proven 11793/630100
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11793 target 630101
+PASS resolved real root 11793:root_combat_complete
+IMPACT 11793/630101 before=113 native=46 trace=113->46 damage=67 ref=True health=True
+PASS native source HP exact receipt 11793/630101
+PASS server exact cost and other target unchanged 11793/630101
+PASS observer witness exact creation ref 11793/630101
+PASS duplicate no cost damage RNG replay 11793/630101
+PASS positive native damage proven 11793/630101
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11798 target 630100
+PASS resolved real root 11798:root_combat_complete
+IMPACT 11798/630100 before=50 native=1 trace=50->0 damage=50 ref=True health=True
+PASS native source HP exact receipt 11798/630100
+PASS server exact cost and other target unchanged 11798/630100
+PASS observer witness exact creation ref 11798/630100
+PASS duplicate no cost damage RNG replay 11798/630100
+PASS positive native damage proven 11798/630100
+PASS actual47 route
+PASS read-only root state request
+PASS actual187 11798 target 630101
+PASS resolved real root 11798:root_combat_complete
+IMPACT 11798/630101 before=46 native=1 trace=46->0 damage=46 ref=True health=True
+PASS native source HP exact receipt 11798/630101
+PASS server exact cost and other target unchanged 11798/630101
+PASS observer witness exact creation ref 11798/630101
+PASS duplicate no cost damage RNG replay 11798/630101
+PASS positive native damage proven 11798/630101
+PASS read-only root state request
+PASS both clients bind identical replacement creation
+PASS actual98 equip 1001
+PASS actual47 route
+PASS read-only root state request
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS forged creation refused without mutation
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS foreign epoch refused without mutation
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS foreign instance refused without mutation
+PASS actual negative187
+SYMBOLIC mobile_tumo_skill_or_target
+PASS noncombat merchant cannot attack
+PASS actual negative187
+SYMBOLIC mobile_tumo_skill_or_target
+PASS arbitrary UID cannot attack
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS missing registered reference cannot fall back to UID
+PASS actual negative187
+SYMBOLIC registered_root_not_connected
+PASS non-enabled root cannot bypass UI through187
+SAFE_LIFE_DIAGNOSTIC {"Uid":630101,"Phase":"before-far-reference","IsDead":false,"Hp":144,"RuntimeDead":false,"RuntimeLive":true,"ClientObject":true,"ClientBound":true,"Roster":[{"Uid":630100,"CreationGeneration":25},{"Uid":630101,"CreationGeneration":26},{"Uid":630102,"CreationGeneration":3},{"Uid":630103,"CreationGeneration":4},{"Uid":630104,"CreationGeneration":5},{"Uid":630105,"CreationGeneration":6},{"Uid":630106,"CreationGeneration":7},{"Uid":630107,"CreationGeneration":8},{"Uid":630108,"CreationGeneration":9},{"Uid":630109,"CreationGeneration":10},{"Uid":630110,"CreationGeneration":11},{"Uid":630111,"CreationGeneration":12},{"Uid":630112,"CreationGeneration":13},{"Uid":630113,"CreationGeneration":14},{"Uid":630114,"CreationGeneration":15},{"Uid":630115,"CreationGeneration":16},{"Uid":630116,"CreationGeneration":17},{"Uid":630117,"CreationGeneration":18},{"Uid":630118,"CreationGeneration":19},{"Uid":630119,"CreationGeneration":20},{"Uid":630120,"CreationGeneration":21},{"Uid":630121,"CreationGeneration":22},{"Uid":630122,"CreationGeneration":23},{"Uid":630123,"CreationGeneration":24}],"Peers":[{"Known":true,"SameCreation":true,"ContainsEntry":true},{"Known":true,"SameCreation":true,"ContainsEntry":true}],"Wire":[{"Opcode":82,"Timestamp":28475609111924},{"Opcode":83,"Timestamp":28515856114796},{"Opcode":82,"Timestamp":28516003072800}]}
+PASS actual negative187
+SYMBOLIC mobile_tumo_position_or_range
+PASS valid registered B still requires actual range
+SYMBOLIC mobile_tumo_cast_replay_conflict
+PASS same cast serial changed target cannot damage or recharge
+PASS unrestored roots remain unavailable
+PASS GS3 native kill attempt
+PASS GS3 native kill attempt
+PASS GS3 native kill attempt
+PASS GS3 native kill attempt
+PASS GS3 native kill attempt
+PASS A source death bit and HP1 tombstone independent of B
+PASS native source540 lifecycle timer
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life not replaced before deadline
+PASS old life retained at exact deadline
+PASS source540 recreated fresh A without resetting B
+PASS read-only root state request
+PASS respawn new generation same world
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS old cast tail cannot hit new same-UID life
+PASS old accepted packet duplicate cannot damage newborn
+PASS actual98 equip 1005
+PASS actual47 route
+PASS read-only root state request
+PASS paid pending before map exit
+PASS paid admission before cancellation
+PASS actual47 route
+PASS actual45
+PASS actual47 then43/44 map cancellation no refund/no impact
+PASS actual47 route
+PASS actual45
+PASS actual47 route
+PASS read-only root state request
+PASS actual paid cast before cold snapshot
+PASS snapshot contains accepted unexecuted primary
+PASS durable exact new capability mode
+[peer-close] peer=2 phase=Ready reason=EndOfStream exception=none
+[peer-close] peer=1 phase=Ready reason=EndOfStream exception=none
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW registered root targets: canonical24 source144 HP; GS3/107/110 primary only; exact roster epoch/instance/generation; native540 respawn, no area/child restoration.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS cold TCP
+PASS cold capability auth
+PASS cold select
+PASS actual45
+PASS read-only root state request
+PASS cold new life epoch/native144 preserves paid mana
+PASS real pending cold recovery terminal no refund/recharge/hit
+PASS actual98 equip 1001
+PASS actual47 route
+PASS read-only root state request
+PASS actual negative187
+SYMBOLIC registered_target_request_not_current
+PASS pre-cold world reference cannot hit cold newborn
+PASS TOTAL 744
+[peer-close] peer=1 phase=Ready reason=ServiceStop exception=none

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><DefineConstants>$(DefineConstants);FINAL_CLIENT_DLL</DefineConstants><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj"/>
+<Reference Include="Jianxia2.Client"><HintPath>../../client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll</HintPath></Reference>
+<Compile Include="../RegisteredSkillTargetsTcp/Program.cs" Link="Program.cs"/>
+<Compile Include="../RegisteredSkillTargetsTcp/BladeRootWireProbe.cs" Link="BladeRootWireProbe.cs"/>
+</ItemGroup>
+</Project>

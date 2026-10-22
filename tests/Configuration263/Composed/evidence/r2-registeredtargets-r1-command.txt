@@ -1,0 +1,1 @@
+<RUNTIME_TOOLS>/dotnet8/dotnet build <VALIDATION_ROOT>/RegisteredTargets/RegisteredTargets.csproj -m:1 --disable-build-servers -p:UseSharedCompilation=false -p:BuildProjectReferences=false -p:FinalBin=<VALIDATION_ROOT>/final-base-r2 

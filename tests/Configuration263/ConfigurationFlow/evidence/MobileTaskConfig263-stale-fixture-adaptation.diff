@@ -1,0 +1,36 @@
+--- frozen-phase1-test
++++ isolated-final263-test
+@@ -42,7 +42,7 @@
+ var catalog=StarterStoryMobileV2Catalog.Load(resources,2);
+ Check(catalog.Story.SourceAdmission!.Admissions.Count==1272&&catalog.Capability(250)==""&&catalog.Capability(261)=="","full source plus configuration-only supported content");
+ Check(catalog.Story.Definitions[250].SourceOrigin=="NEW-reconstruction-content-not-original-GS"&&catalog.Story.Definitions[262].SourceOrigin=="original-gs-pinned","NEW task250 not substituted for original262");
+-Check(catalog.Capability(262)!=""&&catalog.Capability(263)!="","unimplemented original262 item and263 equip remain denied");
++Check(catalog.Capability(262)==""&&catalog.Capability(263)!="","current original262 executable and263 Equip remains denied");
+ string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
+ var projection=MobileBootstrapLaunch.ReadProjection(Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"));
+ string save=Path.Combine(output,"save");MobileBootstrapLaunch.PrepareSaveDirectory(save,MobileBootstrapAudience.GodotEquipmentCrossMapAdmission);
+@@ -119,7 +119,7 @@
+    // Drain already-issued movement persistence before isolating the denied command.
+    for(int i=0;i<40;i++){host.PollMobileBootstrapOnce();a.Pump();Thread.Sleep(1);}
+    var beforeWrong=JsonSerializer.Serialize(host.Store.State.AdventurePlayers[aId]);
+-   var wrong=new MobileTaskFlowRequest{TaskFlowVersion=2,CatalogIdentity=catalog.Identity,NpcKey="weapons",TaskId=250,Session=oldSession.Session,ExpectedRevision=oldSession.Revision};
++   var wrong=new MobileTaskFlowRequest{TaskFlowVersion=MobileTaskFlowContract.Version,CatalogIdentity=catalog.Identity,NpcKey="weapons",TaskId=250,Session=oldSession.Session,ExpectedRevision=oldSession.Revision};
+    var sending=typeof(MobileBootstrapClient).GetField("_starter261Sending",BindingFlags.NonPublic|BindingFlags.Instance)!;
+    Jianxia2.Shared.StarterStoryReply rejected;
+    sending.SetValue(a,true);try{rejected=Call<Jianxia2.Shared.StarterStoryReply>(a,StarterStoryOp.Finish,wrong,true);}finally{sending.SetValue(a,false);}
+@@ -142,7 +142,7 @@
+  var duplicateMenu=a.Starter261.Reply!.Menu!;string beforeDuplicate=JsonSerializer.Serialize(host.Store.State.AdventurePlayers[aId]);
+  var duplicateSending=typeof(MobileBootstrapClient).GetField("_starter261Sending",BindingFlags.NonPublic|BindingFlags.Instance)!;
+  Jianxia2.Shared.StarterStoryReply duplicateReply;
+- duplicateSending.SetValue(a,true);try{duplicateReply=Call<Jianxia2.Shared.StarterStoryReply>(a,StarterStoryOp.Finish,new MobileTaskFlowRequest{TaskFlowVersion=2,CatalogIdentity=catalog.Identity,NpcKey=duplicateMenu.NpcKey,TaskId=250,Session=duplicateMenu.Session,ExpectedRevision=duplicateMenu.Revision},true);}finally{duplicateSending.SetValue(a,false);}
++ duplicateSending.SetValue(a,true);try{duplicateReply=Call<Jianxia2.Shared.StarterStoryReply>(a,StarterStoryOp.Finish,new MobileTaskFlowRequest{TaskFlowVersion=MobileTaskFlowContract.Version,CatalogIdentity=catalog.Identity,NpcKey=duplicateMenu.NpcKey,TaskId=250,Session=duplicateMenu.Session,ExpectedRevision=duplicateMenu.Revision},true);}finally{duplicateSending.SetValue(a,false);}
+  Console.WriteLine("DUPLICATE_FINISH_DIAGNOSTIC accepted="+duplicateReply.Accepted+" code="+duplicateReply.Code);
+  Check(!duplicateReply.Accepted&&duplicateReply.Code=="starter_task_completed"&&beforeDuplicate==JsonSerializer.Serialize(host.Store.State.AdventurePlayers[aId]),"actual repeated finish packet cannot double award");
+ 
+@@ -160,5 +160,5 @@
+  Check(ColdCall<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=aId}).Success,"cold select");
+  ColdUntil(()=>reconnect.Phase==MobileBootstrapPhase.Loading);Check(reconnect.CompleteMapLoad(reconnect.ScopeEpoch),"cold map load");ColdUntil(()=>reconnect.Phase==MobileBootstrapPhase.InMap&&reconnect.HeroAttributes is not null);
+  Check(reconnect.HeroAttributes!.ReadRaw(22)==(ulong)(10+reward),"current client cold projection exact balance");
+- File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{passed=true,checks,reward,merchant,catalog=catalog.Identity,sourceAdmission=catalog.Story.SourceAdmission!.Identity,original262Enabled=false}));Console.WriteLine("FINALPASS "+checks);
++ File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{passed=true,checks,reward,merchant,catalog=catalog.Identity,sourceAdmission=catalog.Story.SourceAdmission!.Identity,original262Enabled=true}));Console.WriteLine("FINALPASS "+checks);
+ }finally{cold.DisposeAsync().AsTask().GetAwaiter().GetResult();}

@@ -21,6 +21,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private Func<bool> bindingCurrent = null!;
     private Func<Vector3f, Vector3> renderPosition = null!;
     private string project = "";
+    private NewTaskNpcVisualCatalog visualCatalog=null!;
     private bool active, serialDisposed;
     internal int ActiveLoads { get; private set; }
     internal int ActorCount => shown.Count;
@@ -34,7 +35,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     internal void Initialize(New_OrdinaryRenderScope value, Func<bool> current, Func<Vector3f, Vector3> position, string root)
     {
         if (active || scope is not null) throw new InvalidOperationException("ordinary_adapter_initialized");
-        scope = value; bindingCurrent = current; renderPosition = position; project = root; active = true;
+        scope = value; bindingCurrent = current; renderPosition = position; project = root; visualCatalog=NewTaskNpcVisualCatalog.Load(root); active = true;
     }
     public override void _Process(double delta)
     {
@@ -92,14 +93,15 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             bool female = load.Asset == OrdinaryAssetContract.Female10212;
             bool player = load.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212;
             var presentation = player ? null : OrdinaryNpcPresentations.Require(load.Asset);
+            var visualOverride=visualCatalog.Resolve(load.Entry.Guid.Uid,load.Asset);
             var closure = await Task.Run(() => player
                 ? MobileBootstrapAssets.VerifyActor(project, true, stop, femaleHero:female)
-                : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop), stop);
+                : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop,visualOverride), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : presentation!.ModelPath,
+                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (visualOverride?.ModelPath??presentation!.ModelPath),
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
             if (presentation?.RightProp is { } prop) candidate.SetSourceProps(null, new NativeModelState {
@@ -140,7 +142,8 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
-        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true);
+        var visualOverride=visualCatalog.Resolve(value.Guid.Uid,value.Asset);
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true)+(visualOverride is null?"":"（"+visualOverride.Notice+"）");
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);

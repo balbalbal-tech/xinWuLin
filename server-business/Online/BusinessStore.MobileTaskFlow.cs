@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json.Serialization;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.StarterStory;
@@ -19,7 +20,8 @@ internal sealed class StoredMobileTaskFlow
     [JsonRequired] public List<StoredMobileTaskReceipt> Receipts { get; set; }=[];
 }
 internal sealed record StoredMobileTaskReceipt([property:JsonRequired]int Sequence,[property:JsonRequired]int TaskId,[property:JsonRequired]bool Finish,[property:JsonRequired]long PlayerRevision,
-    [property:JsonRequired]int Level,[property:JsonRequired]int ActiveSlot,[property:JsonRequired]long ExperienceAward,[property:JsonRequired]int Statistics);
+    [property:JsonRequired]int Level,[property:JsonRequired]int ActiveSlot,[property:JsonRequired]long ExperienceAward,[property:JsonRequired]int Statistics,
+    [property:JsonRequired]long AcceptedMs,[property:JsonRequired]IReadOnlyList<SourceItemGrantReceipt> ItemGrants);
 
 internal static class MobileTaskFlowPolicy
 {
@@ -47,7 +49,7 @@ internal static class MobileTaskFlowPolicy
         if(h.Version!=MobileTaskFlowContract.Version||h.Policy!=MobileTaskFlowContract.Policy||h.Generation!=p.CharacterGeneration||
             h.CatalogIdentity is not{Length:64}||h.Receipts is null||h.Receipts.Count>MobileTaskFlowContract.MaximumTasks*2||
             p.Tasks is null||!AdventureInitialPolicy.TaskIds.ToHashSet().SetEquals(p.Tasks.Keys)||
-            h.Receipts.Any(r=>r is null||r.TaskId<1||r.PlayerRevision<2||r.PlayerRevision>p.Revision||r.ExperienceAward<0||r.Statistics<0))
+            h.Receipts.Any(r=>r is null||r.TaskId<1||r.PlayerRevision<2||r.PlayerRevision>p.Revision||r.ExperienceAward<0||r.Statistics<0||r.AcceptedMs<0||r.ItemGrants is null||r.ItemGrants.Count>1||!r.Finish&&r.ItemGrants.Count!=0||r.ItemGrants.Any(g=>g is null||g.Context is null)))
             throw new InvalidDataException("mobile_task_v2_history_shape");
     }
     // Structural profile checks are separate from mandatory trusted-source replay
@@ -61,11 +63,10 @@ internal static class MobileTaskFlowPolicy
             !AdventureInitialPolicy.ProfileValid(p)||p.AppearanceId!=1011||p.Gender!="male"||p.Sect!=0||p.Route!=0||
             !MobilePlayerDeathPolicy.ValidHealth(metric,p.Hp,p.MaxHp)||p.MaxHp!=100||a.Level is <1 or >2||a.Skills.Count!=0||a.Economy?.Cash!=0||
             a.Economy.Skill3Recipes is not{Count:0}||a.Travel?.FightState!=0||a.Travel.PartyId is not null||
-            p.Inventory.Items.Count!=0||p.Inventory.Equipment.Count!=0||p.Inventory.BagSlots.Any(x=>x!=0)||
             p.CombatResources is not null||p.NoviceHunting is not null||p.OrdinaryCrafting is not null||p.OrdinaryProgression is not null||
             p.OrdinaryStorage is not null||p.HeadgearUse is not null||p.Quest283 is not null||p.FactionTravel is not null||p.CityTour is not null||
             p.StarterTraining is not null||p.StarterTown is not null||s.ActiveSkills.ContainsKey(id)||s.CombatSkills.ContainsKey(id)||s.MobileRuntimeRecords.ContainsKey(id))return false;
-        try{Structure(p);}catch(InvalidDataException){return false;}
+        try{Structure(p);if(!MobileTaskSourceItemPolicy.InventoryShape(p))return false;}catch(InvalidDataException){return false;}
         return true;
     }
     internal static void Validate(OnlineState s,StarterStoryMobileV2Catalog? catalog)
@@ -78,6 +79,8 @@ internal static class MobileTaskFlowPolicy
             Structure(p);
             if(catalog is null||h.CatalogIdentity!=catalog.Identity)throw new InvalidDataException("mobile_task_v2_trusted_catalog_required");
             if(!Eligible(s,id))throw new InvalidDataException("mobile_task_v2_profile");
+            MobileTaskSourceItemPolicy.ValidateTimes(p);
+            var verifiedGrants=new List<SourceItemGrantReceipt>();
             var tasks=AdventureInitialPolicy.TaskIds.ToDictionary(x=>x,_=>0L);
             long experience=0,priorRevision=0;int sequence=0,level=1;var accepted=new HashSet<int>();var completed=new HashSet<int>();
             var growth=p.OrdinaryGrowth?.Receipts.OrderBy(x=>x.ExpectedPlayerRevision).ToArray()??[];int growIndex=0;
@@ -115,18 +118,25 @@ internal static class MobileTaskFlowPolicy
                     foreach(int offset in new[]{0,10,20,30})tasks[r.ActiveSlot+offset]=0;
                     tasks[cell.Variable]|=cell.Mask;
                 }
-                long priorExp=experience;int statistics=0;
+                long priorExp=experience;int statistics=0,grantIndex=0;
                 foreach(var a in r.Finish?d.Actions!.Finish:d.Actions!.Accept)
                     switch(a.Kind){
                         case StarterStoryActionKind.Experience:experience=catalog.AwardExperience(experience,a.Amount);break;
                         case StarterStoryActionKind.AddTaskVariable:tasks[a.Key]=checked(tasks[a.Key]+a.Amount);break;
                         case StarterStoryActionKind.SetTaskVariable:tasks[a.Key]=a.Amount;break;
                         case StarterStoryActionKind.Statistic:statistics=checked(statistics+a.Amount);break;
+                        case StarterStoryActionKind.SourceItem:
+                            if(!r.Finish||grantIndex>=r.ItemGrants.Count)throw new InvalidDataException("mobile_task_item_receipt_missing");
+                            var grant=r.ItemGrants[grantIndex++];var context=MobileTaskSourceItemPolicy.Context(catalog,p,d,a,r.Sequence,r.PlayerRevision,r.AcceptedMs);
+                            var definition=AuthorizedTaskItemGrant.FromCompiledFinish(catalog.SourceItems,context,a.Text,a.SourceName).Definition;
+                            if(grant.Context!=context||grant.RawSourceArguments!=a.Text||!SourceItemGrantPolicy.ReceiptMatchesDefinition(grant,definition))throw new InvalidDataException("mobile_task_item_receipt_source_binding");
+                            verifiedGrants.Add(grant);break;
                         default:throw new InvalidDataException("mobile_task_v2_action_unsupported");}
-                if(r.ExperienceAward!=experience-priorExp||r.Statistics!=statistics)throw new InvalidDataException("mobile_task_v2_reward_receipt");
+                if(r.ExperienceAward!=experience-priorExp||r.Statistics!=statistics||grantIndex!=r.ItemGrants.Count)throw new InvalidDataException("mobile_task_v2_reward_receipt");
             }
             ApplyGrowth(long.MaxValue);
             if(p.Experience!=experience||s.Gameplay.Actors[id].Level!=level||tasks.Any(x=>p.Tasks[x.Key]!=x.Value))throw new InvalidDataException("mobile_task_v2_replay_mismatch");
+            SourceItemInventoryHostAdapter.ValidateTaskOnly(catalog.SourceItems,p,verifiedGrants);
             OrdinaryGrowthService.Validate(s);
         }
     }
@@ -141,6 +151,7 @@ internal sealed partial class BusinessStore
         var catalog=_mobileTaskFlowCatalog??throw new InvalidOperationException("mobile_task_v2_disabled");var p=proposal.AdventurePlayers[id];
         if(p.Revision!=1||p.Experience!=0||p.Tasks.Values.Any(x=>x!=0)||p.MobileTaskFlow is not null||!proposal.MobileMetricRecords.TryGetValue(id,out var metric)||metric.GrowthPolicy is not null)
             throw new InvalidDataException("mobile_task_v2_fresh_required");
+        p.Inventory.NextInstanceId=SharedDynamicInventoryAllocator.DynamicStart;
         p.MobileTaskFlow=new(){CatalogIdentity=catalog.Identity,Generation=p.CharacterGeneration};
         proposal.MobileMetricRecords[id]=metric with{GrowthPolicy=MobileTaskFlowContract.Policy};ValidateMobileTaskFlow(proposal);
     }

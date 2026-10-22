@@ -1,7 +1,7 @@
 namespace Jianxia2.Server.GS.WalkStep;
 
-// Code-owned capability, not a deserializable DTO. Generated instances are the
-// only constructor callers. This does not grant a learned skill: the Host must
+// Code-owned capability, not a deserializable DTO. Validated startup instances
+// and the retained legacy registries are the only constructor callers. This does not grant a learned skill: the Host must
 // first admit the immutable definition, equipment, resources and target.
 public sealed partial class ConfiguredSkillManaDebit
 {

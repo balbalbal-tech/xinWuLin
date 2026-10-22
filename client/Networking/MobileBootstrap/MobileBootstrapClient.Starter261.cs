@@ -22,7 +22,7 @@ public sealed partial class MobileBootstrapClient
     private New_OrdinaryObject? CurrentStarter261Npc => CanMutateLivingHero && EnableStarter261 && _starter261Accepted &&
         EnableManualLevelUp && _manualLevelUpAccepted && EnableEquipmentCrossMap && WorldOwnerCurrent &&
         Connection.Connected && Phase==MobileBootstrapPhase.InMap && EnteredMap?.InstanceGuid.MapId==25 &&
-        OrdinaryScope is { Registry.Active:true } scope ? scope.Registry.FindController(ObjGuid.Create(24849,10)) : null;
+        OrdinaryScope is { Registry.Active:true } scope ? (TaskFlowVersion==0?scope.Registry.FindController(ObjGuid.Create(24849,10)):SelectedTaskFlowNpc) : null;
     public bool CanUseStarter261 => CurrentStarter261Npc is { Alive:true } npc && !npc.Snapshot().Body.Unit.IsDead;
     public MobileStarter261Snapshot Starter261
     {
@@ -31,7 +31,7 @@ public sealed partial class MobileBootstrapClient
     public bool TryRequestStarter261State()=>SubmitStarter261(StarterStoryOp.StateRequest,TaskFlowVersion==0?new EmptyRequest():TaskFlowRequest());
     public bool TryOpenStarter261()
     { TickStarter261();return _starter261Reply?.State is {} state &&
-        SubmitStarter261(StarterStoryOp.Open,TaskFlowVersion==0?new StarterStoryOpenRequest{NpcKey="yesou",ExpectedRevision=state.Revision}:TaskFlowRequest() with{NpcKey="yesou",ExpectedRevision=state.Revision}); }
+        SubmitStarter261(StarterStoryOp.Open,TaskFlowVersion==0?new StarterStoryOpenRequest{NpcKey="yesou",ExpectedRevision=state.Revision}:TaskFlowRequest() with{ExpectedRevision=state.Revision}); }
     public bool TryAcceptStarter261()=>SubmitStarter261Task(StarterStoryOp.Accept);
     public bool TryFinishStarter261()=>SubmitStarter261Task(StarterStoryOp.Finish);
     private bool SubmitStarter261Task(ushort opcode)
@@ -87,8 +87,11 @@ public sealed partial class MobileBootstrapClient
         if(reply.State is {} state && (state.CharacterId!=_selectingCharacter||state.Generation<1||state.Revision<1||
             !ValidTaskFlowTasks(state.Tasks)))
             throw new InvalidDataException("mobile_starter261_state_owner");
+        if(reply.State is {} itemState)ValidateTaskItemState(itemState);
         if(reply.Menu is {} menu && (reply.State is not {} owner||menu.CharacterId!=owner.CharacterId||
-            menu.Generation!=owner.Generation||menu.NpcKey!="yesou"||menu.SourceSpawnId!=24849||menu.Revision<1||
+            menu.Generation!=owner.Generation||
+            (TaskFlowVersion==0?menu.NpcKey!="yesou"||menu.SourceSpawnId!=24849:
+             !_taskFlowNpcRoles.Any(r=>r.Key==menu.NpcKey&&r.Key==_taskFlowNpcKey&&r.SourceSpawnId==menu.SourceSpawnId&&r.EntryId==menu.SourceEntryId))||menu.Revision<1||
             string.IsNullOrEmpty(menu.Session)||!ValidTaskFlowTasks(menu.Tasks)))
             throw new InvalidDataException("mobile_starter261_menu_owner");
         if(reply.InventoryContext is not null||reply.Accepted&&reply.RequestOpcode!=StarterStoryOp.Close&&reply.State is null)

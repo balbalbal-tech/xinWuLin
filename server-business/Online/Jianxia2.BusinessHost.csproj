@@ -37,5 +37,10 @@
   </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/SourceLoop/GsFoundation.SourceLoop.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../runtime/MobileSourceMovementOrder/Jianxia2.MobileSourceMovementOrder.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="SourceItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="ActiveSkills/BoundedOriginalManaReader.cs" />
+    <Content Include="../../config/runtime-skill-sources/**/*" Link="config/runtime-skill-sources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
 

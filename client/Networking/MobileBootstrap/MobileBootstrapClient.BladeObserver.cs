@@ -60,7 +60,8 @@ public sealed partial class MobileBootstrapClient
                 throw new InvalidDataException("aggregated_qi_recovery_observer_definition_pin");
             if (!MobileBladeObserverContract.IsStartValid(start) || start.RequestId != "")
                 throw new InvalidDataException("blade_observer_start_shape");
-            if (start.RuntimeMode == MobileBladeRootEnduranceContract.RuntimeMode && start.TargetUid != MobileBladeRootEnduranceContract.TargetUid && !BladeRootEnduranceCampAdmitted)
+            if (start.RegisteredTarget is not null&&!EnableRegisteredSkillTargets||EnableRegisteredSkillTargets&&start.RegisteredTarget is null)throw new InvalidDataException("registered_observer_capability");
+            if (!EnableRegisteredSkillTargets&&start.RuntimeMode == MobileBladeRootEnduranceContract.RuntimeMode && start.TargetUid != MobileBladeRootEnduranceContract.TargetUid && !BladeRootEnduranceCampAdmitted)
                 throw new InvalidDataException("blade_endurance_camp_observer_capability");
             if (MobileBladeObserverContract.RequiresStaffBasicAttackCapability(start.Definition) && !_bladeRootStaffBasicAttackAccepted)
                 throw new InvalidDataException("blade_observer_staff_basic_capability");
@@ -86,6 +87,7 @@ public sealed partial class MobileBootstrapClient
                 OrdinaryScope!.Registry.FindController(targetGuid) is not { } target || !OrdinaryScope.Current(target) ||
                 target.Snapshot().Body.Unit.IsDead || OrdinaryScope.Project(target).Asset != OrdinaryAssetContract.Creature1183 ||
                 OrdinaryScope.Project(target).MaximumHealth64 != start.MaximumHp) return; // No unknown or late-known replay.
+            if(EnableRegisteredSkillTargets&&CurrentRegisteredReference(target)!=start.RegisteredTarget)return;
             if (caster.Snapshot().Body is not PlayerCreateBody player ||
                 (MobileBladeBasicAttackContract.IsDefinitionShapeValid(start.Definition) ? player.Player.VisibleEquipment.Any(i => i.Slot == 10) : player.Player.VisibleEquipment.SingleOrDefault(i => i.Slot == 10)?.Item.TypeId != start.Definition!.Requirement!.WeaponType)) return;
             if (_bladeObserverCasters.TryGetValue(start.CasterUid, out var old) &&

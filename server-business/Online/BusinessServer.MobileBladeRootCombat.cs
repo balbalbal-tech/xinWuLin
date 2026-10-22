@@ -7,6 +7,7 @@ public sealed partial class BusinessServer
 {
     private bool TumoHeldTargetCurrent(MobileSelection scope,TumoCast cast,bool allowOwnDeadImpact)
     {
+        if(RegisteredTargetsEnabled&&cast.Receipt.RegisteredTarget!=RegisteredReference(cast.Target))return false;
         if(!allowOwnDeadImpact)return KnownTumoTarget(scope,cast.Target.Subject.SourceNpcId) is{} target&&ReferenceEquals(target,cast.Target)&&ReferenceEquals(target.CreationIdentity,cast.TargetCreation);
         // A committed lethal hit may finish its own held root. Never look up a
         // replacement by UID and attach the old root to that new creation.
@@ -39,8 +40,8 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("blade_root_impact_admission");
         var entry=cast.Target;var snap=entry.Creature.Capture();
         var proof=entry.Creature.PrepareCombatHealth(cast.TargetCreation,snap.Revision);
-        if(proof.TargetHealth!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||
-            root.TargetHealth!=(MobileBladeRootEnduranceEnabled?proof.TargetHealth:null))
+        if(RootHealth(proof)!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||
+            root.TargetHealth!=(MobileBladeRootEnduranceEnabled?RootHealth(proof):null))
             throw new InvalidOperationException("blade_root_impact_health_policy");
         void ValidateDaxumiDefense()
         {
@@ -100,8 +101,10 @@ public sealed partial class BusinessServer
         },Validate);
         try
         {
+            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke("before-impact",scope.Character,entry.Subject.SourceNpcId);
             long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);
             if(hp!=result.Trace.HpAfter)throw new InvalidOperationException("blade_root_health_publication_mismatch");
+            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke("after-impact",scope.Character,entry.Subject.SourceNpcId);
             CompleteOrdinaryLieyangSlow(peer,scope,cast,slowProof);
         }
         catch{EnterMobileGlobalRecovery();throw;}
@@ -110,8 +113,8 @@ public sealed partial class BusinessServer
         var witness=new MobileBladeRootImpactWitness{CastSerial=cast.Stage.SpellSerial,CastInstance=cast.Stage.InstanceId,
             DefinitionId=cast.Definition.DefinitionId,TargetUid=entry.Subject.SourceNpcId,TargetCreationGeneration=root.TargetCreation,Ordinal=ordinal,
             FollowupSkipReason=lieyang?(ordinal==1&&result.Trace.HpAfter==0?MobileAggregatedQiRootContract.LethalSkip:null):triple?(MobileBladeRootCombatPolicy.IsLethalThree(committed)?MobilePlayerRootBatch2Contract.LethalSkip:null):ordinal==1?committed.FollowupSkipReason:null,
-            AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth};
-        if(!(MobileBladeRootEnduranceEnabled?(peer.BladeRootEnduranceCampAccepted?MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness):MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness)):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
+            AttackResult=result.Trace.Outcome=="hit"?2:1,Damage=result.Trace.Damage,HpBefore=result.Trace.HpBefore,HpAfter=result.Trace.HpAfter,MaximumHp=proof.MaxHp,TargetHealth=root.TargetHealth,RegisteredTarget=root.RegisteredTarget};
+        if(!(RegisteredTargetsEnabled?RegisteredSkillTargets.Witness(witness):MobileBladeRootEnduranceEnabled?(peer.BladeRootEnduranceCampAccepted?MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness):MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness)):MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.IsWitnessShapeValid(witness):MobileBladeRootCombatContract.IsWitnessShapeValid(witness))){EnterMobileGlobalRecovery();throw new InvalidOperationException("blade_root_witness_domain");}
         // Each ordinal has one committed witness and exactly one native176.
         // Later queries return ordinary state, never another witness or damage.
         PublishMobileTumoState(peer,impactWitness:witness);

@@ -1,0 +1,511 @@
+{
+  "status": "FINAL_ASSIGNED_GATES_PASS",
+  "generatedUtc": "2026-10-22T06:03:46.410625+00:00",
+  "rawEvidenceArchiveSha256": "62d287c8cbf3f8246a4dff9575445135eb48512574157099f81ab6a05462a5a7",
+  "files": [
+    {
+      "path": "COMPOSED_RESULTS.json",
+      "sha256": "87f7785cb8a8aa540251f32a76c60a3a685fe1dcc333a4ae9651c7fa198b19d5",
+      "bytes": 18850,
+      "sourceSha256": "c91f8f41bb495d964268d53912a8e49d35053d100128bb10c5804259306e6365",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "IMPORTS.json",
+      "sha256": "8605fa3c37b353849e13169b638a57cd2895b58cbad2a5b487b8530445798e57",
+      "bytes": 2226,
+      "sourceSha256": "02de9413cb8ee8c9d157a6dbbbb49b042e5733e2e87af3b54cb8aa90f4593c72",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "OrdinaryPool/OrdinaryPool.csproj",
+      "sha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "bytes": 928,
+      "sourceSha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "OrdinaryPool/Program.cs",
+      "sha256": "877e5e45fab224836d01ec2956408f8df08a98bbf2cfa5a1648b5d90c6b7e2eb",
+      "bytes": 25095,
+      "sourceSha256": "877e5e45fab224836d01ec2956408f8df08a98bbf2cfa5a1648b5d90c6b7e2eb",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "OrdinaryPool/StarterReplyWireProbe.cs",
+      "sha256": "5f9ba16204683283dccb51e33b08fef017fa6ec461ed566caf7eb8d8b9e6a692",
+      "bytes": 2189,
+      "sourceSha256": "5f9ba16204683283dccb51e33b08fef017fa6ec461ed566caf7eb8d8b9e6a692",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "PRIOR_FAILURES.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "sourceSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "PoolContracts/PoolContracts.csproj",
+      "sha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "bytes": 928,
+      "sourceSha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "PoolContracts/Program.cs",
+      "sha256": "e8f42e01a67c7593c1450ba07291fee358008624d4654f87140c1138ea30823c",
+      "bytes": 2753,
+      "sourceSha256": "e8f42e01a67c7593c1450ba07291fee358008624d4654f87140c1138ea30823c",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d80610553793d498764796d71b27cb01fe811b81521e579ef727ea1cb825287a",
+      "bytes": 5118,
+      "sourceSha256": "d80610553793d498764796d71b27cb01fe811b81521e579ef727ea1cb825287a",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "REVISION_PARENT.json",
+      "sha256": "2ff7a602f756e53cf44711ab08f1a599427457bd4fd59186eebc7f1a3854631f",
+      "bytes": 505,
+      "sourceSha256": "37d04160728409b89e1462d1847e311208c12a3ed5cdfa867c79fd72624dd3db",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "RegisteredTargets/BladeRootWireProbe.cs",
+      "sha256": "3ac1e946f54e5d74a8d9d4a2e0d996306f27cf3d8669824a10dec25e96e77590",
+      "bytes": 3723,
+      "sourceSha256": "3ac1e946f54e5d74a8d9d4a2e0d996306f27cf3d8669824a10dec25e96e77590",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RegisteredTargets/Program.cs",
+      "sha256": "83a2fbf83fb819a40d81e38a368ec5a54d47599744aef4931fb7e5b1a0beccc7",
+      "bytes": 30966,
+      "sourceSha256": "83a2fbf83fb819a40d81e38a368ec5a54d47599744aef4931fb7e5b1a0beccc7",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RegisteredTargets/RegisteredTargets.csproj",
+      "sha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "bytes": 928,
+      "sourceSha256": "1ed797b7877823471ab6365818b6bfb7c27b8e967a5d443a95e89b4dc8c38f92",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/BladeRootWireProbe.cs",
+      "sha256": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+      "bytes": 2790,
+      "sourceSha256": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/FixturePreparation.cs",
+      "sha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "bytes": 1320,
+      "sourceSha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/Program.cs",
+      "sha256": "0e0b2b510b43009b9374d728318db1b7fe92de221ff0a67a8d62838e79d63305",
+      "bytes": 32219,
+      "sourceSha256": "0e0b2b510b43009b9374d728318db1b7fe92de221ff0a67a8d62838e79d63305",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/RootCurrent.csproj",
+      "sha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+      "bytes": 858,
+      "sourceSha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/SourceOfferChecks.cs",
+      "sha256": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+      "bytes": 4103,
+      "sourceSha256": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RootCurrent/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "sourceSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "RuntimeBindings.cs",
+      "sha256": "bb94e0099ceb10df98cccf5a196a505a5dd581e867d57181f8a4d7535c05bec8",
+      "bytes": 6226,
+      "sourceSha256": "bb94e0099ceb10df98cccf5a196a505a5dd581e867d57181f8a4d7535c05bec8",
+      "pathNormalizationOnly": false,
+      "classification": "exact executed test source/project"
+    },
+    {
+      "path": "evidence/FINAL_READ_ONLY_RECHECK.json",
+      "sha256": "2a4c4e3de4646b108a5c6a3a8f77f98184c0325d64aae09ca70e12c7fb233738",
+      "bytes": 3380,
+      "sourceSha256": "6617549909b152cc73e1d1629ad8bce06b449144b07b150d9121e560473c56a0",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/ORDINARY_COVERAGE_COMPARISON.json",
+      "sha256": "0a1fa6e259dfec92d92af971b72240a52784afc69a8619d6464c73a14553042d",
+      "bytes": 542,
+      "sourceSha256": "0a1fa6e259dfec92d92af971b72240a52784afc69a8619d6464c73a14553042d",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/REGISTERED_COVERAGE_COMPARISON.json",
+      "sha256": "fbf025eb3763be877809d9c9d01a0ba1d710d3e5b71c3ecbacfca019ba363f03",
+      "bytes": 1907,
+      "sourceSha256": "fbf025eb3763be877809d9c9d01a0ba1d710d3e5b71c3ecbacfca019ba363f03",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/ROOT_BUILD_IDENTITY.json",
+      "sha256": "17fba58448b5bfec81c34812eb0d86d7473e6eba450ecbf4d8a22624ea12cff2",
+      "bytes": 7159,
+      "sourceSha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-contracts-r1-deployment.json",
+      "sha256": "fd12c6f3ec33709778f08f6b1ef03bb21b572d4c747ea1a39caf8e2dda69543a",
+      "bytes": 15726,
+      "sourceSha256": "1eb6bd5440bc32d7c5972d5c994ad55d06130c8e0703897d847586c3f189cb66",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-contracts-r1-run-command.txt",
+      "sha256": "fe07da1282e708d6e81e348bd54245fd208e5a824a78510673b61d06294e5bc5",
+      "bytes": 187,
+      "sourceSha256": "859656b9ee722f679dbf15220a482008911030349dc6fa8ccfc9aef7164f6ba3",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-contracts-r1-run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-contracts-r1-run.log",
+      "sha256": "d3953432c8918ba450ca3257e5c20a3b35266ab480b09281aaef6af8aaa18ed5",
+      "bytes": 4891,
+      "sourceSha256": "d2e31e283549ad281f35ce8fef1659238f1222f336ee975924e0d200023c1162",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinary-r1-deployment.json",
+      "sha256": "21832e38cb7d4c72fe69fc19d401e61ad8c7e63442296a6d7522c5fa415216ae",
+      "bytes": 15836,
+      "sourceSha256": "8bdab1f824940eb399b1ab05ae41afd9cfe072b4be7d3491d17a7ae2d51fe9ce",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinary-r1-run-command.txt",
+      "sha256": "6e2b22b8754e4ffedac53757f6d75439a9c8b078598c98e72fd0665f98ae0ded",
+      "bytes": 206,
+      "sourceSha256": "292474ec017243fa63927af454ffde90bfeebf825d6da537e840ae15604a48f2",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinary-r1-run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinary-r1-run.log",
+      "sha256": "ba04172d85c117b594f4c4bb2852d195bfbb414ce8351f790df14ae5af689805",
+      "bytes": 31631,
+      "sourceSha256": "ddf02146d3de638d9c9c22772a47d8e6d7cebcb6e79aae0e63a13713f79d8c37",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinarypool-r1-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinarypool-r1-build.log",
+      "sha256": "41210dab198611531c820d8845126601dd7c3c147879e9e0f7139da863fac6df",
+      "bytes": 936,
+      "sourceSha256": "c4170eadab34639eeb89930c4e939526a7882ed8a2c33db42bad30f277c06952",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-ordinarypool-r1-command.txt",
+      "sha256": "fa75725646f82a3b3a2f2b823146112219ef4df22d4fe8d79fe71cf1fbf7e625",
+      "bytes": 224,
+      "sourceSha256": "16f6cfaa71fe077405fccc899ff3a034819ac00016341f743d86eecfad3dfdc0",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-poolcontracts-r1-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-poolcontracts-r1-build.log",
+      "sha256": "026b68f7431f86d65d0b237a0959996063ac92b6cb7dd843d916bea27396d3c3",
+      "bytes": 289,
+      "sourceSha256": "4654bf9671735e45b50c3d5a3255f8396b2d456c14d9020918b95707c9d00dc4",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-poolcontracts-r1-command.txt",
+      "sha256": "1df0d7bd31c55e0afd194ca08727302b97eff65180a2edb0950ea03ea1e35b95",
+      "bytes": 226,
+      "sourceSha256": "755d5f2e3c65dd7525e3e1a53b4d681c2cd4cf0f4c75fd1b94c8ddf7d8ff1af7",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registered-r1-deployment.json",
+      "sha256": "42014daab3c597b7f5b4e57f1a376a7e0ea79a1306c82178cd612d0e59151a2d",
+      "bytes": 15850,
+      "sourceSha256": "cfaf1978b87b0e7c6e5d68264cc9011967a339d62a8019a407eab308f9331fff",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registered-r1-run-command.txt",
+      "sha256": "0d2acfec77c6ff43859ad61dfc793f06082e746fb2d114dda14a39b3853791f1",
+      "bytes": 190,
+      "sourceSha256": "61ef2f67f9b90f3ad860946fa71e6ea37f890948a0bcf2771df18eec1420cdb1",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registered-r1-run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registered-r1-run.log",
+      "sha256": "68dd259ab86f90c4b79bdc5e068bc51ddb67d2340314828146b84792d902451c",
+      "bytes": 36588,
+      "sourceSha256": "4873ffeaf03eab1b78819d6bcf0410a5878f726e99826b629c8efbff76dd58a2",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registeredtargets-r1-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registeredtargets-r1-build.log",
+      "sha256": "5bea0d4cf81c20d5bf5621591fef6ddb61cf22c45fa36dc401baa608e543dcf5",
+      "bytes": 305,
+      "sourceSha256": "f54abff67c6ecf241eb24fa7b068d677b8cec89668835de69096910e8c178f82",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-registeredtargets-r1-command.txt",
+      "sha256": "14d0bebcfcc43be8269f6a90682d8f7483a440c8bb7d3c63eab8bd56035c4dcc",
+      "bytes": 234,
+      "sourceSha256": "433d6c24e7d54f25c62e08dbef7a3da7ce561478fea39c7dfae8e4165b0ff109",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-a-r1-deployment.json",
+      "sha256": "bf457db191e56b240ec97b3a651809e6e193570ba2b4284bff34da2391bdf908",
+      "bytes": 16145,
+      "sourceSha256": "960d4f37f5caa43598279d5073a0a26394820270443079ed95faefb82b966f5f",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-a-r1-run-command.txt",
+      "sha256": "5ad1259d2193a4ca1caa80a8cd24621e832c1e7223998c1c5e7f12e4e826ad1c",
+      "bytes": 182,
+      "sourceSha256": "caf4ff2bda8ef74864ef1ed8e23e3cf474b7647ace0b5ea7472b05796c384f7e",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-a-r1-run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-a-r1-run.log",
+      "sha256": "0950021059bab24a77d7a39ecb16621cb480b002e2db71f6375903840a022340",
+      "bytes": 21156,
+      "sourceSha256": "8792f6214124c8a1bb7b2f3a8b274e07870f2166c0bf58ae15f7821955f272b2",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-a-r1-source-variant.json",
+      "sha256": "0580af54d7023cd57914f14368708079c57daae43974b233be7b515adf82af1d",
+      "bytes": 270,
+      "sourceSha256": "0580af54d7023cd57914f14368708079c57daae43974b233be7b515adf82af1d",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-b-r1-deployment.json",
+      "sha256": "1ed6bc85753cc7163dff61e545132e8ae01a5ad27165159afed99099707b2aea",
+      "bytes": 16145,
+      "sourceSha256": "a5a5313acf35f59b69301e1f4b403acc836a5b59842066408f7927c93fc67943",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-b-r1-run-command.txt",
+      "sha256": "212864dad25f647171aab450a199c91f9b4322cf93e08e49366a7d67613820a4",
+      "bytes": 182,
+      "sourceSha256": "5f46254c8ad07c7dc622b06a3891e896425d7f67833c6e87d389944481af8b2b",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-b-r1-run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-b-r1-run.log",
+      "sha256": "cad902b5326a612914d21a13a0c3f1f8783ef7144fa65055d575f5e17303a269",
+      "bytes": 21160,
+      "sourceSha256": "a4981c9f0c0559419f673d9274cff062b48689d96984300d72413d09391e9e12",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-b-r1-source-variant.json",
+      "sha256": "4f2b8f8d92c7c7a7e68b8066b6060e787bca8a6c149b6616369d1b791dd4ed7a",
+      "bytes": 272,
+      "sourceSha256": "4f2b8f8d92c7c7a7e68b8066b6060e787bca8a6c149b6616369d1b791dd4ed7a",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-r1-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-r1-build.log",
+      "sha256": "8352cea0c299f922b319c11300644c04d73f28a9b444b55e7f02ec4bbc1b2d72",
+      "bytes": 281,
+      "sourceSha256": "1dea46f7e52bfda4347d8fdd6004f1418f70353fd181e21a484275687a2b1838",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "evidence/r2-root-r1-command.txt",
+      "sha256": "065922ba273f4ac9ad24991e43d6d83dce765ebc0022159767df24ef70e248a6",
+      "bytes": 222,
+      "sourceSha256": "939b90314df9501835a6b481f478d310c7d27d929d9c3749cdc0bb78baf2ea02",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "runs/r2-registered-r1/summary.json",
+      "sha256": "0a3fca151fb8cf3500b0477324b74529f7372d7fa1ebd91399d73d39b9c938b6",
+      "bytes": 4840,
+      "sourceSha256": "0a3fca151fb8cf3500b0477324b74529f7372d7fa1ebd91399d73d39b9c938b6",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "runs/r2-root-a-r1/RESULT.json",
+      "sha256": "f0496c7aa84018a500f7ffb5698d54dbd0c9b2827a26e4ac29275133ccc80981",
+      "bytes": 333,
+      "sourceSha256": "f0496c7aa84018a500f7ffb5698d54dbd0c9b2827a26e4ac29275133ccc80981",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "runs/r2-root-b-r1/RESULT.json",
+      "sha256": "b063847785d5d6a2ba05bcde8351358355b217571b04f7a0f7389ad62510ebcc",
+      "bytes": 334,
+      "sourceSha256": "b063847785d5d6a2ba05bcde8351358355b217571b04f7a0f7389ad62510ebcc",
+      "pathNormalizationOnly": true,
+      "classification": "safe result or actual execution evidence; paths normalized"
+    },
+    {
+      "path": "PUBLICATION.md",
+      "sha256": "4056c5b57664dab76b305da0edade1a9b02f7676f793eb9cde0c7b6a7f225645",
+      "bytes": 1049,
+      "sourceSha256": null,
+      "pathNormalizationOnly": false,
+      "classification": "publication boundary guide"
+    }
+  ],
+  "fileCount": 62,
+  "excluded": [
+    "credentials/tokens",
+    "world/account/admission files",
+    "deployed binaries",
+    "private absolute-path logs",
+    "working helper scripts"
+  ]
+}

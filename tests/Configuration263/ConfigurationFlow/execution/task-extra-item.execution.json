@@ -1,0 +1,15 @@
+{
+  "label": "task-extra-item",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-task-extra-item/Jianxia2.BusinessHost.Tests.dll",
+    "<SOURCE_ROOT>",
+    "<PINNED_MAPS>",
+    "<PRIVATE_TEST_OUTPUT>/task-extra-item",
+    "extra-config-item"
+  ],
+  "start": "2026-10-22T05:36:50.817501+00:00",
+  "end": "2026-10-22T05:37:00.720979+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/task-extra-item.log"
+}

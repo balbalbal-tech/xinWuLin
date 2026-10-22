@@ -11,48 +11,56 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private readonly StarterStoryMobileV2Catalog? _mobileTaskFlowV2Catalog;
-    private sealed record TaskFlowAuthenticationDecision(int Version,string? Identity,MobileTaskFlowExperienceDomain? ExperienceDomain);
+    private sealed record TaskFlowAuthenticationDecision(int Version,string? Identity,MobileTaskFlowExperienceDomain? ExperienceDomain,IReadOnlyList<MobileTaskNpcRole>? NpcRoles,string? ItemPolicy,IReadOnlyList<SourceItemGrantCapability>? ItemCapabilities,IReadOnlyList<SourceItemTaskGrantBinding>? ItemBindings);
     private sealed partial class Peer
     {
+        internal IReadOnlyList<MobileTaskNpcRole>? TaskFlowNpcRoles;
+        internal string? TaskItemPolicyIdentity;
+        internal IReadOnlyList<SourceItemGrantCapability>? TaskItemCapabilities;
+        internal IReadOnlyList<SourceItemTaskGrantBinding>? TaskItemBindings;
         internal int TaskFlowVersionAccepted;
         internal string? TaskFlowCatalogIdentity;
         internal MobileTaskFlowExperienceDomain? TaskFlowExperienceDomain;
     }
-    private static StarterStoryMobileV2Catalog? PrepareMobileTaskFlow(BusinessServerOptions options)
+    internal static void ValidateMobileTaskFlowOptions(MobileBootstrapOptions? mobile,bool hasStarterSource,bool hasOtherTaskSources)
     {
-        int version=options.MobileBootstrap?.TaskFlowVersion??0;
-        if(options.MobileBootstrap?.TaskExperienceRulesVersion is not(null or 1 or 2)||version==0&&options.MobileBootstrap?.TaskExperienceRulesVersion==2)throw new InvalidDataException("mobile_task_experience_rules_options");
-        if(version==0)return null;
-        if(version!=MobileTaskFlowContract.Version||options.MobileBootstrap?.EnableStarter261!=true||
-            options.MobileBootstrap.EnableManualLevelUp!=true||options.StarterStoryRoot is null||
-            options.CityTourRoot is not null||options.StarterTrainingRoot is not null||options.StarterTownRoot is not null||options.NoviceHuntingRoot is not null)
-            throw new InvalidDataException("mobile_task_v2_options_unsupported");
-        var mobile=options.MobileBootstrap;
+        int version=mobile?.TaskFlowVersion??0;
+        if(mobile?.TaskExperienceRulesVersion is not(null or 1 or 2)||version==0&&mobile?.TaskExperienceRulesVersion==2)throw new InvalidDataException("mobile_task_experience_rules_options");
+        if(version==0)return;
+        if(version!=MobileTaskFlowContract.Version||mobile?.EnableStarter261!=true||
+            mobile.EnableManualLevelUp!=true||!hasStarterSource||hasOtherTaskSources)
+            throw new InvalidDataException("mobile_task_v3_options_unsupported");
         if(mobile.EnableCombatPractice||mobile.EnableCombatBasicAttack||mobile.EnableCombatMedicine||mobile.EnableCombatHpMedicine||
            mobile.EnableWeaponSupply||mobile.EnableWeaponInstance||mobile.EnableEquipmentCombat||mobile.EnableTumoDemo||mobile.EnableBladeActionDemo||
            mobile.EnableBladeRootCombat||mobile.EnableBladeRootField||mobile.EnableBladeRootEndurance)
-            throw new InvalidDataException("mobile_task_v2_profile_combination_unsupported");
-        return StarterStoryMobileV2Catalog.Load(options.StarterStoryRoot,mobile.TaskExperienceRulesVersion);
+            throw new InvalidDataException("mobile_task_v3_profile_combination_unsupported");
+    }
+    private static StarterStoryMobileV2Catalog? PrepareMobileTaskFlow(BusinessServerOptions options)
+    {
+        ValidateMobileTaskFlowOptions(options.MobileBootstrap,options.StarterStoryRoot is not null,
+            options.CityTourRoot is not null||options.StarterTrainingRoot is not null||options.StarterTownRoot is not null||options.NoviceHuntingRoot is not null);
+        if(options.MobileBootstrap?.TaskFlowVersion is null or 0)return null;
+        return StarterStoryMobileV2Catalog.Load(options.StarterStoryRoot!,options.MobileBootstrap.TaskExperienceRulesVersion);
     }
     // Pure negotiation: root commits this decision only after all feature checks.
     private bool PreflightMobileTaskFlow(int version,bool starter,bool manual,out TaskFlowAuthenticationDecision decision,out string error)
     {
-        decision=new(0,null,null);error="mobile_task_flow_version_mismatch";
+        decision=new(0,null,null,null,null,null,null);error="mobile_task_flow_version_mismatch";
         if(_mobileTaskFlowV2Catalog is null){if(version!=0)return false;error="";return true;}
         if(version!=MobileTaskFlowContract.Version||!starter||!manual)return false;
-        decision=new(version,_mobileTaskFlowV2Catalog.Identity,_mobileTaskFlowV2Catalog.ExperienceDomain);error="";return true;
+        decision=new(version,_mobileTaskFlowV2Catalog.Identity,_mobileTaskFlowV2Catalog.ExperienceDomain,Array.AsReadOnly(_mobileTaskFlowV2Catalog.MobileNpcRoles.Select(x=>new MobileTaskNpcRole(x.Key,x.Name,x.SourceSpawnId,checked((uint)x.EntryId),x.ModelId,x.MapId)).ToArray()),_mobileTaskFlowV2Catalog.SourceItems.Identity,_mobileTaskFlowV2Catalog.ItemCapabilities,_mobileTaskFlowV2Catalog.ItemBindings);error="";return true;
     }
     private static void CommitMobileTaskFlowDecision(Peer peer,TaskFlowAuthenticationDecision decision)
-    {peer.TaskFlowVersionAccepted=decision.Version;peer.TaskFlowCatalogIdentity=decision.Identity;peer.TaskFlowExperienceDomain=decision.ExperienceDomain;}
+    {peer.TaskFlowVersionAccepted=decision.Version;peer.TaskFlowCatalogIdentity=decision.Identity;peer.TaskFlowExperienceDomain=decision.ExperienceDomain;peer.TaskFlowNpcRoles=decision.NpcRoles;peer.TaskItemPolicyIdentity=decision.ItemPolicy;peer.TaskItemCapabilities=decision.ItemCapabilities;peer.TaskItemBindings=decision.ItemBindings;}
     private bool HasMobileTaskFlow(Peer p)=>p.TaskFlowVersionAccepted==MobileTaskFlowContract.Version&&
         _mobileTaskFlowV2Catalog is not null&&p.TaskFlowCatalogIdentity==_mobileTaskFlowV2Catalog.Identity;
     private StarterStoryMenu? CurrentMobileTaskFlowMenu(Peer peer,StarterStoryCaller caller)
     {
         if(!_mobileStarter261Menus.TryGetValue(peer.Id,out var menu))return null;
         if(!ValidateMobileStarter261Menu(peer,menu)){_mobileStarter261Menus.Remove(peer.Id);return null;}
-        var view=_starterStory!.View(caller,"yesou");var npc=_starterStory.NpcBindings.Single(n=>n.Key=="yesou");
+        var view=_starterStory!.View(caller,menu.Proof.NpcKey);var npc=_starterStory.NpcBindings.Single(n=>n.Key==menu.Proof.NpcKey);
         return view is null?null:new(menu.Token,caller.CharacterId,caller.Generation,menu.IssuedRevision,
-            npc.Key,npc.Name,npc.UnitySpawnId,npc.UnityEntryId,menu.Expires,view.Tasks.Select(ProjectStarterTask).ToArray());
+            npc.Key,npc.Name,npc.UnitySpawnId,npc.UnityEntryId,menu.Expires,view.Tasks.Where(t=>t.FromNpcKey==npc.Key||t.ToNpcKey==npc.Key).Select(ProjectStarterTask).ToArray());
     }
     private void SendMobileTaskFlow(Peer peer,ushort opcode,string id,bool accepted,string code,StarterStoryCaller? caller,
         bool saved=true,IReadOnlyList<StoryEffect>? effects=null,bool replay=false)
@@ -70,27 +78,28 @@ public sealed partial class BusinessServer
             request.CatalogIdentity!=_mobileTaskFlowV2Catalog!.Identity?"mobile_task_flow_version_mismatch":
             caller is null?"starter_owner_required":MobileStarter261Admission(caller);
         if(code is not null){SendMobileTaskFlow(peer,packet.Opcode,id,false,code,null);return;}
-        if(packet.Opcode==StarterStoryOp.StateRequest){IssueMobileStarter261StateReceipt(peer,caller!);SendMobileTaskFlow(peer,packet.Opcode,id,true,"",caller);return;}
+        if(packet.Opcode==StarterStoryOp.StateRequest){IssueMobileStarter261StateReceipt(peer,caller!,request.NpcKey);SendMobileTaskFlow(peer,packet.Opcode,id,true,"",caller);return;}
         if(packet.Opcode==StarterStoryOp.Close){_mobileStarter261StateReceipts.Remove(peer.Id);
             bool ok=_mobileStarter261Menus.TryGetValue(peer.Id,out var held)&&held.Token==request.Session;
             if(ok)_mobileStarter261Menus.Remove(peer.Id);SendMobileTaskFlow(peer,packet.Opcode,id,ok,ok?"":"starter_session_stale",caller);return;}
         if(packet.Opcode==StarterStoryOp.Open){
             _mobileStarter261Menus.Remove(peer.Id);
-            code=request.NpcKey!="yesou"?"starter_npc_unsupported":
+            code=_mobileTaskFlowV2Catalog!.Role(request.NpcKey) is null?"starter_npc_unsupported":
                 !_mobileStarter261StateReceipts.Remove(peer.Id,out var issued)||request.ExpectedRevision!=issued.IssuedRevision||
-                !ValidateMobileStarter261Menu(peer,issued)?"starter_revision_stale":null;
-            if(code is null)try{CreateMobileStarter261Menu(peer,caller!);}catch(InvalidOperationException){code="starter_npc_contact_required";}
+                issued.Proof.NpcKey!=request.NpcKey||!ValidateMobileStarter261Menu(peer,issued)?"starter_revision_stale":null;
+            if(code is null)try{CreateMobileStarter261Menu(peer,caller!,request.NpcKey);}catch(InvalidOperationException){code="starter_npc_contact_required";}
             SendMobileTaskFlow(peer,packet.Opcode,id,code is null,code??"",caller);return;
         }
         if(packet.Opcode is not(StarterStoryOp.Accept or StarterStoryOp.Finish)){SendMobileTaskFlow(peer,packet.Opcode,id,false,"mobile_task_v2_operation_unsupported",caller);return;}
         code=_mobileTaskFlowV2Catalog!.Capability(request.TaskId);if(code.Length==0)code=null;
         if(code is null&&(!_mobileStarter261Menus.TryGetValue(peer.Id,out var menu)||request.Session!=menu.Token||
-            request.ExpectedRevision!=menu.IssuedRevision||!ValidateMobileStarter261Menu(peer,menu)))code="starter_session_stale";
+            request.ExpectedRevision!=menu.IssuedRevision||request.NpcKey!=menu.Proof.NpcKey||!ValidateMobileStarter261Menu(peer,menu)))code="starter_session_stale";
         if(code is not null){_mobileStarter261Menus.Remove(peer.Id);_mobileStarter261StateReceipts.Remove(peer.Id);SendMobileTaskFlow(peer,packet.Opcode,id,false,code,caller);return;}
+        string npcKey=_mobileStarter261Menus[peer.Id].Proof.NpcKey;
         long revision=_store.State.AdventurePlayers[caller!.CharacterId].Revision;
         var result=ExecuteMobileTaskFlow(peer,()=>packet.Opcode==StarterStoryOp.Accept?
-            _starterStory!.Accept(caller,"yesou",request.TaskId,revision):_starterStory!.Finish(caller,"yesou",request.TaskId,revision));
-        if(result.Accepted){_mobileStarter261Menus.Remove(peer.Id);CreateMobileStarter261Menu(peer,caller);}
+            _starterStory!.Accept(caller,npcKey,request.TaskId,revision):_starterStory!.Finish(caller,npcKey,request.TaskId,revision));
+        if(result.Accepted){_mobileStarter261Menus.Remove(peer.Id);CreateMobileStarter261Menu(peer,caller,npcKey);}
         SendMobileTaskFlow(peer,packet.Opcode,id,result.Accepted,result.Code,caller,result.Saved,
             result.Effects.Select(e=>new StoryEffect(e.Kind,e.SourceId,e.Before,e.After,e.Detail)).ToArray());
     }
@@ -119,7 +128,7 @@ public sealed partial class BusinessServer
         var caller=StarterCaller(peer);var code=!HasMobileTaskFlow(peer)?"mobile_task_flow_version_mismatch":caller is null?"starter_owner_required":MobileStarter261Admission(caller);
         foreach(var frame in cached.Frames){if(BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))!=StarterStoryOp.Reply)continue;
             var old=WireJson.Decode<StoryReply>(frame.AsSpan(4));
-            if(code is null&&cached.Op==StarterStoryOp.StateRequest)IssueMobileStarter261StateReceipt(peer,caller!);
+            if(cached.Op==StarterStoryOp.StateRequest)_mobileStarter261StateReceipts.Remove(peer.Id);
             SendMobileTaskFlow(peer,cached.Op,old.RequestId,code is null&&old.Accepted,code??old.Code,caller,replay:true);}
         return true;
     }

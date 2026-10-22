@@ -334,12 +334,13 @@ internal static class MobileTumoDemoPolicy
     }
     internal static StoredMobileTumoCast StageAccept(OnlineState next,uint id,int generation,string operation,string requestHash,uint serial,long now,
         int expectedMp,int expectedMaxMp,long targetCreation,MobileBladeActionDefinition definition,string? targetSessionEpoch=null,uint? targetUid=null,DaxumiTargetDefenseSnapshot? targetDefense=null,
-        long? ordinaryDispatchFrame=null,MobileWenshuOrigin? ordinaryOrigin=null,string? aggregatedQiMovementSession=null,bool aggregatedQiPublicationComplete=false,ConfiguredWeaponCombatApproval? configuredApproval=null)
+        long? ordinaryDispatchFrame=null,MobileWenshuOrigin? ordinaryOrigin=null,string? aggregatedQiMovementSession=null,bool aggregatedQiPublicationComplete=false,ConfiguredWeaponCombatApproval? configuredApproval=null,RegisteredTargetRef? registeredTarget=null)
     {
         definition=RequireDefinition(next,definition,historical:next.MobileTumoCasts?.GetValueOrDefault(id)?.Casts.Any(c=>c.OperationId==operation)==true);
         MobileAggregatedQiStorePolicy.Validate(next);MobileAggregatedQiExtensionStorePolicy.Validate(next);MobileAggregatedQiRecoveryStorePolicy.Validate(next);
         MobileBladeRootCombatPolicy.RequireAcceptedTargetUid(next,targetUid);
-        var targetHealth=MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next)?MobileBladeRootEnduranceContract.TargetHealth:null;
+        RegisteredSkillTargetStore.Require(next,registeredTarget,targetUid,targetSessionEpoch,targetCreation,definition);
+        var targetHealth=RegisteredSkillTargetStore.Enabled(next)?RegisteredSkillTargets.Health:MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next)?MobileBladeRootEnduranceContract.TargetHealth:null;
         var dachengPassive=MobileDachengPassivePolicy.Snapshot(next,id);
         if(MobileBladeRootCombatPolicy.WorldEnabled(next)?!MobileBladeRootCombatPolicy.IsEpoch(targetSessionEpoch):targetSessionEpoch is not null)
             throw new InvalidOperationException("blade_root_cast_epoch_domain");
@@ -348,7 +349,7 @@ internal static class MobileTumoDemoPolicy
         var casts=next.MobileTumoCasts![id];
         if(casts.Version!=CastVersion(next))throw new InvalidOperationException("mobile_tumo_cast_ledger");
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
-        {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.DachengPassive!=dachengPassive||
+        {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.RegisteredTarget!=registeredTarget||prior.DachengPassive!=dachengPassive||
             ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
         var configured=ConfiguredWeaponCombatPolicy.Prepare(next,id,definition,configuredApproval);
         if(configured is null)ConfiguredWeaponPolicy.RequireLegacyCombat(next,id);
@@ -424,7 +425,7 @@ internal static class MobileTumoDemoPolicy
         var gunsao=MobileGunsaoRootContract.IsGunsao(definition.DefinitionId)?MobileGunsaoRootPolicy.Capture(next,id):null;
         var mingjing=MobileMingjingRootContract.IsMingjing(definition.DefinitionId)?MobileMingjingRootPolicy.Capture(next,id):null;
         var value=new StoredMobileTumoCast{ConfiguredAttack=configured,LiuheSnapshot=liuhe,MingjingSnapshot=mingjing,GunsaoSnapshot=gunsao,BawangSnapshot=bawang,QiongtuSnapshot=qiongtu,JingangSnapshot=jingang,LieyangTwo=MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition.DefinitionId)?MobileLieyangTwoPolicy.Create():null,MeihuaSnapshot=meihua,WuyingThree=MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId)?MobileWuyingThreePolicy.Create():null,OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status="pending",
-            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=configured?.Source.WeaponGuid??(emptyOrdinary?0:weapon.WireGuid),WeaponSerial=configured?.Source.WeaponSerial??(emptyOrdinary?0:weapon.Serial),TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,TargetDefense=targetDefense,
+            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=configured?.Source.WeaponGuid??(emptyOrdinary?0:weapon.WireGuid),WeaponSerial=configured?.Source.WeaponSerial??(emptyOrdinary?0:weapon.Serial),TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,RegisteredTarget=registeredTarget,TargetDefense=targetDefense,
             SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,
             DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};
         value=MobileAggregatedQiRecoveryContract.IsResourceDefinition(value.DefinitionId)?MobileAggregatedQiRecoveryStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession,aggregatedQiPublicationComplete):MobileAggregatedQiExtensionContract.IsResourceDefinition(value.DefinitionId)?MobileAggregatedQiExtensionStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession,aggregatedQiPublicationComplete):MobileAggregatedQiStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession);

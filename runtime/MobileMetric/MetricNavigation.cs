@@ -46,6 +46,7 @@ public sealed class MetricNavigation
         if(!mesh.IsNative) throw new InvalidDataException("metric_navigation_domain");
         return new(mesh,map);
     }
+    public bool ContainsDisk(MetricPoint point,double radius)=>point.IsValid&&_mesh.ContainsDisk((float)point.X,(float)point.Z,radius);
     public bool Contains(MetricPoint point) => point.IsValid && _mesh.Contains((float)point.X,(float)point.Z);
     public bool ContainsSegment(MetricPoint from,MetricPoint to) => from.IsValid && to.IsValid && _mesh.ContainsSegment(from.ToWire(),to.ToWire());
     // NEW bounded admission of the original47 remaining-points list. The caller

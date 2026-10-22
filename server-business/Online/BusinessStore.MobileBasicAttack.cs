@@ -28,11 +28,11 @@ internal sealed partial class BusinessStore
   MobileBasicAttackPolicy.Validate(next);
  }
  internal MobileBasicRootReceipt StageMobileBasicRoot(OnlineState next,uint id,int generation,string operation,long now,long frame,
-  MobilePracticeTargetStamp target,MobileWenshuOrigin origin,uint initialProbability,uint initialAttack)
+  MobilePracticeTargetStamp target,MobileWenshuOrigin origin,uint initialProbability,uint initialAttack,string? intentSha256=null)
  {
   var m=RequireBasicProposal(next,id,generation,now);var v=m.BasicAttack;
   if(v?.Casts.FirstOrDefault(c=>c.OperationId==operation) is {} prior)
-  {if(prior.Target!=target||prior.Origin!=origin)throw new InvalidOperationException("basic_replay_conflict");return prior;}
+  {if(prior.Target!=target||prior.Origin!=origin||prior.IntentSha256!=intentSha256)throw new InvalidOperationException("basic_replay_conflict");return prior;}
   if(MobilePlayerDeathPolicy.IsDead(m))throw new InvalidOperationException("basic_dead");
   if(MobileEquipmentExchangePolicy.CurrentWeapon(next,id) is not null)throw new InvalidOperationException("basic_weapon_equipped");
   if(m.PracticeSkill?.Casts.LastOrDefault()?.Status=="pending"||v?.Casts.LastOrDefault()?.Status=="pending")throw new InvalidOperationException("basic_shared_pending");
@@ -45,7 +45,7 @@ internal sealed partial class BusinessStore
    v=new(MobileBasicNpcLifecycleDomain is not null?Jianxia2.Shared.MobileNpcLifecycleDomainContract.BasicAttackPolicy:MobileBasicNpcHealthDomain is null?MobileBasicAttackPolicy.Id:Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy,MobileBasicAttackPolicy.SourceSha256,MobileBasicAttackPolicy.ProfileFor(MobileBasicNpcHealthDomain),generation,
     initialProbability,initialAttack,initialProbability,initialAttack,[]){NpcHealthDomainV2=MobileBasicNpcHealthDomain,NpcLifecycleDomain=MobileBasicNpcLifecycleDomain};
   }
-  var root=new MobileBasicRootReceipt(v.Casts.Count+1L,operation,now,checked(now+MobileBasicAttackPolicy.MinimumActionMs),frame,origin,target,"pending");
+  var root=new MobileBasicRootReceipt(v.Casts.Count+1L,operation,now,checked(now+MobileBasicAttackPolicy.MinimumActionMs),frame,origin,target,"pending"){IntentSha256=intentSha256};
   PutBasic(next,id,m,v with{Casts=v.Casts.Append(root).ToArray()});return root;
  }
  private (StoredMobileMetric Metric,StoredMobileBasicAttack Value,MobileBasicRootReceipt Root) RequireBasicRoot(OnlineState next,uint id,int generation,long sequence,long now)

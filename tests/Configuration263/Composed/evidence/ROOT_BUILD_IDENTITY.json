@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "revision": "r2",
+  "utc": "2026-10-22T05:32:06.784265+00:00",
+  "sourceInventory": "<SOURCE_FREEZE>/FINAL_SOURCE_INVENTORY.json",
+  "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588",
+  "sourceFilesVerifiedUnchanged": 4303,
+  "buildMode": "Debug; serialized full Rebuild Shared then Host then Client; no Git or export",
+  "projects": [
+    {
+      "project": "shared",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "log": "<BUILD_ROOT>/shared-attempt1.log",
+      "logSha256": "f86f0d202c7b33c87ecc5784c58cc5b3452eb89e75ac4418221547f56433ee0c"
+    },
+    {
+      "project": "host",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "log": "<BUILD_ROOT>/host-attempt1.log",
+      "logSha256": "24dc140ac23d05885341ef89ad2478b642acc5ef337deafb8e1ef4f1f7127135"
+    },
+    {
+      "project": "client",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "log": "<BUILD_ROOT>/client-attempt1.log",
+      "logSha256": "2bf7a9730ef2ddb9b430c83b83be3c8e536f56e5853ee96e1fd2bd512de1389c"
+    }
+  ],
+  "coreBinaries": [
+    {
+      "component": "shared",
+      "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+      "bytes": 1786880
+    },
+    {
+      "component": "shared",
+      "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+      "sha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+      "bytes": 304068
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+      "bytes": 5346816
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.pdb",
+      "sha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+      "bytes": 1137312
+    },
+    {
+      "component": "client",
+      "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+      "bytes": 13824512
+    },
+    {
+      "component": "client",
+      "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "sha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+      "bytes": 4358456
+    }
+  ],
+  "copyOutputChecks": [
+    {
+      "component": "shared",
+      "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/config/runtime-skill-costs.json",
+      "sha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-costs.json",
+      "sha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+      "matchesSource": true
+    },
+    {
+      "component": "client",
+      "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/config/runtime-skill-costs.json",
+      "sha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/bawang/107.lua",
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/damo/31.lua",
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/fengmo/25.lua",
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/liuhe/110.lua",
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/native/skillfunctions.lua",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/ranmu/27.lua",
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/tumo/2359.lua",
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/wubu/2360.lua",
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/wuchang/28.lua",
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/config/runtime-skill-sources/zhanmo/24.lua",
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/SourceItems/Resources/original/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/SourceItems/Resources/source-item-capabilities.json",
+      "sha256": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+      "matchesSource": true
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/SourceItems/Resources/source-item-capabilities.sha256",
+      "sha256": "a165dea24a0a8b3d0abbe958d6610261ee6fd6d6474b54cab4e5bfe1c3ec98e1",
+      "matchesSource": true
+    }
+  ],
+  "testScope": "Build only; no composed runtime pass inferred"
+}

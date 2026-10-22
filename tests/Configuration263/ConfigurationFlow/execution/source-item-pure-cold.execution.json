@@ -1,0 +1,13 @@
+{
+  "label": "source-item-pure-cold",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-source-item-pure/Jianxia2.BusinessHost.Tests.dll",
+    "<PRIVATE_TEST_OUTPUT>/source-item-pure-input",
+    "--cold"
+  ],
+  "start": "2026-10-22T05:37:28.580701+00:00",
+  "end": "2026-10-22T05:37:28.946799+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/source-item-pure-cold.log"
+}

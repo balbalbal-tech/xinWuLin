@@ -24,6 +24,6 @@ public sealed partial class MobileBootstrapClient
 
     // The old modes never acquire an unannounced health policy. This same check
     // is applied to a captured retired prefix before any witness is drained.
-    private static bool TumoTargetHealthShapeValid(MobileTumoDemoState state, bool endurance) => endurance
+    private static bool TumoTargetHealthShapeValid(MobileTumoDemoState state, bool endurance,bool registered=false) => registered?state.TargetHealth==RegisteredSkillTargets.Health:endurance
         ? MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) : state.TargetHealth is null;
 }

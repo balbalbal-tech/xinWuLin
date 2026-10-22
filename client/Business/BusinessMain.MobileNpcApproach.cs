@@ -79,6 +79,8 @@ public partial class BusinessMain
     }
     private void RequestApproachedNpc(MobileNpcSelection selected)
     {
+        if(selected.Owner.IsTaskFlowNpc(selected.Entry))
+        { if(selected.Owner.TrySelectTaskFlowNpc(selected.Entry))OpenMobileStarter261(selected); return; }
         if (selected.Entry.Guid == ObjGuid.Create(24849, 10))
         { if(selected.Owner.CanUseRootWeaponSupply)OpenMobileRootWeapons(selected);else if(selected.Owner.CanUseFemaleEquipment)OpenMobileFemaleEquipment(selected);else OpenMobileStarter261(selected); return; }
         bool sent = selected.Owner.TryRequestNpcMain(out _);

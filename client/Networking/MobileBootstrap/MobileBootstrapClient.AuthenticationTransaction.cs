@@ -8,7 +8,7 @@ public sealed partial class MobileBootstrapClient
     private sealed record ClientAuthenticationDecision(AuthResult Reply,
         TumoAuthenticationDecision Tumo, RootMedicineAuthenticationDecision Medicine,
         TaskFlowAuthenticationDecision TaskFlow, MobileNpcHealthDomainV2? NpcHealth,
-        bool ConfiguredEquipment, bool RootWeapon, bool Chanyuan,ConfiguredCombatDecision ConfiguredCombat);
+        bool ConfiguredEquipment, bool RootWeapon, bool Chanyuan,ConfiguredCombatDecision ConfiguredCombat,string? SkillCostIdentity);
 
     private ClientAuthenticationDecision PreflightAuthentication(AuthResult auth)
     {
@@ -53,6 +53,7 @@ public sealed partial class MobileBootstrapClient
         throw new InvalidDataException("mobile_manual_level_capability_unsupported");
         if (auth.TaskValueNotificationsAccepted != EnableTaskValueNotifications)
         throw new InvalidDataException("mobile_task_notification_capability_unsupported");
+        if(!MobileSkillCostDomains.MatchesAuthentication(BladeRootMode,auth.PlayerRootCatalogVersion,auth.SkillCostConfigurationSha256))throw new InvalidDataException("skill_cost_authentication_identity");
         var tumo = PreflightTumoAuthentication(auth);
         var medicine = PreflightRootMedicineAuthentication(auth);
         var npcHealth = ValidateGsNpcHealthAcceptance(auth);
@@ -68,13 +69,14 @@ public sealed partial class MobileBootstrapClient
         // Keep a late domain validation to exercise failure after every earlier decision.
         var equipment = PreflightConfiguredEquipmentAuthentication(auth);
         var configuredCombat=PreflightConfiguredCombatAuthentication(auth);
-        return new(auth, tumo, medicine, taskFlow, npcHealth, equipment, rootWeapon, chanyuan,configuredCombat);
+        return new(auth, tumo, medicine, taskFlow, npcHealth, equipment, rootWeapon, chanyuan,configuredCombat,auth.SkillCostConfigurationSha256);
     }
 
     // Only assignments: all possible feature rejection belongs to PreflightAuthentication.
     private void CommitAuthentication(ClientAuthenticationDecision decision)
     {
         var auth = decision.Reply;
+        _acceptedSkillCostIdentity=decision.SkillCostIdentity;
         _medicineShortcutAccepted=auth.CombatMedicineShortcutAccepted;
         _hpMedicineShortcutAccepted=auth.CombatHpMedicineShortcutAccepted;
         _combatWanderAccepted=auth.CombatWanderAccepted;
@@ -180,6 +182,8 @@ public sealed partial class MobileBootstrapClient
         _bladeObserverCompleteAccepted = false;
         _bladeRootEnduranceCampAccepted = false;
         _acceptedRootCatalogVersion = 0;
+        _acceptedSkillCostIdentity = null;
+        _registeredTargetHealth=null;
         _tumoDemoAccepted = false;
         _bladeRootCombatAccepted = false;
         _bladeRootFieldAccepted = false;

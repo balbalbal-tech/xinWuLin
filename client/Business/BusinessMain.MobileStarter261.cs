@@ -14,7 +14,7 @@ public partial class BusinessMain
     private bool MobileStarter261OwnerCurrent(MobileNpcSelection selected) =>
         _mobileStarter261Enabled && !_mobileExiting && !_leaving && !_logoutPending &&
         ReferenceEquals(_mobile, selected.Owner) && selected.Owner.CanUseStarter261 &&
-        selected.Entry.Guid == ObjGuid.Create(24849, 10) &&
+        (selected.Owner.AcceptedTaskFlowVersion==MobileTaskFlowContract.Version?selected.Owner.IsSelectedTaskFlowNpc(selected.Entry):selected.Entry.Guid == ObjGuid.Create(24849, 10)) &&
         ReferenceEquals(selected.Owner.OrdinaryScope, selected.Scope) && selected.Scope.Current(selected.Entry) &&
         ReferenceEquals(selected.Entry.CreationIdentity, selected.Creation) &&
         ReferenceEquals(selected.Entry.DeathIdentity, _mobileStarter261Death) && !selected.Entry.Snapshot().Body.Unit.IsDead &&
@@ -28,7 +28,7 @@ public partial class BusinessMain
         _mobileStarter261Death = selected.Entry.DeathIdentity;
         if (!MobileStarter261OwnerCurrent(selected)) return;
         if (!selected.Owner.TryRequestStarter261State())
-        { _ui.SetMobileBootstrapNotice("野叟任务查询未发出，请确认连接和当前交谈状态"); return; }
+        { _ui.SetMobileBootstrapNotice("任务查询未发出，请确认连接和当前交谈状态"); return; }
         _mobileStarter261Selection = selected; _mobileStarter261OpenAfterState = true;
         _mobileStarter261ViewSignature = ""; _mobileStarter261ViewToken = new object();
         RenderMobileStarter261(selected);
@@ -59,7 +59,7 @@ public partial class BusinessMain
         {
             _mobileStarter261OpenAfterState = false;
             if (!selected.Owner.TryOpenStarter261())
-            { RenderMobileStarter261(selected); _ui.ShowMobileStarter261LocalError("交谈请求未发出，请关闭后重新点击野叟"); return; }
+            { RenderMobileStarter261(selected); _ui.ShowMobileStarter261LocalError("交谈请求未发出，请关闭后重新点击当前NPC"); return; }
         }
         RenderMobileStarter261(selected);
     }
@@ -79,7 +79,7 @@ public partial class BusinessMain
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) ||
                 !ReferenceEquals(reply?.Menu, selected.Owner.Starter261.Reply?.Menu)) return false;
             bool queued = finish ? selected.Owner.TryFinishStarter261() : selected.Owner.TryAcceptStarter261();
-            if (!queued) _ui.ShowMobileStarter261LocalError("任务请求未发出，请关闭后重新点击野叟");
+            if (!queued) _ui.ShowMobileStarter261LocalError("任务请求未发出，请关闭后重新点击当前NPC");
             return queued;
         }, CloseMobileStarter261, selected.Owner.CanUseCombatPractice ? () =>
         {

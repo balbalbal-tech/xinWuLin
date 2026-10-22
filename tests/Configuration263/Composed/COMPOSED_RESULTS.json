@@ -1,0 +1,415 @@
+{
+  "scope": "final263 r2 composed DLL regression; no GUI claim",
+  "builds": [
+    {
+      "label": "r2-root-r1",
+      "exit": 0
+    },
+    {
+      "label": "r2-registeredtargets-r1",
+      "exit": 0
+    },
+    {
+      "label": "r2-ordinarypool-r1",
+      "exit": 0
+    },
+    {
+      "label": "r2-poolcontracts-r1",
+      "exit": 0
+    }
+  ],
+  "runs": [
+    {
+      "label": "r2-root-a-r1",
+      "exit": 0,
+      "terminal": [
+        "FINALPASS RootCurrent 92 current46/world56 sourceV3 owner5 medicine3 actual TCP and direct Store boundaries; no GUI claim"
+      ],
+      "bindings": [
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        },
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        }
+      ],
+      "configurations": [
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/config/runtime-skill-costs.json"
+        },
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-root-a-r1/config/runtime-skill-costs.json"
+        }
+      ]
+    },
+    {
+      "label": "r2-root-b-r1",
+      "exit": 0,
+      "terminal": [
+        "FINALPASS RootCurrent 92 current46/world56 sourceV3 owner5 medicine3 actual TCP and direct Store boundaries; no GUI claim"
+      ],
+      "bindings": [
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        },
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        }
+      ],
+      "configurations": [
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/config/runtime-skill-costs.json"
+        },
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/config/runtime-skill-costs.json"
+        }
+      ]
+    },
+    {
+      "label": "r2-registered-r1",
+      "exit": 0,
+      "terminal": [
+        "PASS TOTAL 744"
+      ],
+      "bindings": [
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        }
+      ],
+      "configurations": [
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-registered-r1/config/runtime-skill-costs.json"
+        }
+      ]
+    },
+    {
+      "label": "r2-ordinary-r1",
+      "exit": 0,
+      "terminal": [
+        "PASS actual configured pool TCP checks=750"
+      ],
+      "bindings": [
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        }
+      ],
+      "configurations": [
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/config/runtime-skill-costs.json"
+        }
+      ]
+    },
+    {
+      "label": "r2-contracts-r1",
+      "exit": 0,
+      "terminal": [
+        "PASS checks=65"
+      ],
+      "bindings": [
+        {
+          "Name": "Jianxia2.BusinessHost",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.BusinessHost.dll",
+          "Sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.BusinessHost.pdb",
+          "PdbSha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+          "CodeView": "551b31f5-5af2-43d6-8c88-b08fee299b81",
+          "PdbStamp": 2156077508
+        },
+        {
+          "Name": "Jianxia2.Client",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.Client.dll",
+          "Sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.Client.pdb",
+          "PdbSha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+          "CodeView": "aeeac13c-cb1c-4ce0-aa05-efdbf7c00666",
+          "PdbStamp": 3756279087
+        },
+        {
+          "Name": "Jianxia2.Shared",
+          "Dll": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.Shared.dll",
+          "Sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+          "Pdb": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/Jianxia2.Shared.pdb",
+          "PdbSha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+          "CodeView": "b8eb6a7b-1652-461b-9d01-df40317163f2",
+          "PdbStamp": 2395883033
+        }
+      ],
+      "configurations": [
+        {
+          "Identity": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+          "Rows": 9,
+          "SourceProfile": "original-gs",
+          "ConfigurationPath": "<VALIDATION_ROOT>/composed263-deployment-r2-contracts-r1/config/runtime-skill-costs.json"
+        }
+      ]
+    }
+  ],
+  "privateFixturesExcluded": true,
+  "retainedPriorEvidence": [],
+  "parentRevision": {
+    "parentRevision": "final263-r1",
+    "parentEvidenceSha256": "6e8588e8931a8b44426afc1fd21317505d5c385e6667779474ae01c026927c49",
+    "parentStatus": "blocked_ordinary_legacy261_projection",
+    "newFinalBuildIdentity": {
+      "path": "<BUILD_ROOT>/BUILD_IDENTITY.json",
+      "sha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+      "status": "PASS",
+      "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588"
+    },
+    "oldFixturesNotCopied": true
+  },
+  "sourceRecheck": {
+    "status": "PASS",
+    "checkedUtc": "2026-10-22T06:02:11.989979+00:00",
+    "rootBuildIdentitySha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+    "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588",
+    "sourceFilesVerifiedUnchanged": 4303,
+    "coreBinariesVerifiedUnchanged": [
+      {
+        "component": "shared",
+        "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+        "bytes": 1786880
+      },
+      {
+        "component": "shared",
+        "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+        "sha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+        "bytes": 304068
+      },
+      {
+        "component": "host",
+        "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+        "sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+        "bytes": 5346816
+      },
+      {
+        "component": "host",
+        "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.pdb",
+        "sha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+        "bytes": 1137312
+      },
+      {
+        "component": "client",
+        "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+        "bytes": 13824512
+      },
+      {
+        "component": "client",
+        "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+        "sha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+        "bytes": 4358456
+      }
+    ],
+    "originalNineCostConfigurationSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+    "newR2Fixtures": {
+      "r2-root-a-r1": {
+        "worldSha256": "b481e1189ea9a0413bd3b4ec9aa514b5f9adc8da2017c169becae69697ce92c4",
+        "admissionSha256": "fc9c7ee60c9bd372fef5404d53e9bee1f0964ff16c2a2163cabb727487cad1a4",
+        "result": {
+          "Result": "PASS",
+          "Checks": 92,
+          "Catalog": 46,
+          "World": 56,
+          "WeaponOwner": 5,
+          "MedicineOwner": 3,
+          "Source": "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82",
+          "Damage": 50,
+          "MedicineBefore": 1,
+          "MedicineAfter": 70,
+          "FinalHp": 54,
+          "FinalMp": 101,
+          "NextInstance": 13,
+          "GuiTested": false
+        },
+        "hostAndColdProcessStopped": true
+      },
+      "r2-root-b-r1": {
+        "worldSha256": "6cd108965ff09b3539184d933c0306a815a9515626da1a0c8d49d9895e4e4d61",
+        "admissionSha256": "0548926f8a563b674ec5658e89a7b7e5567f2b5b299c8dbf2b5049d1cd76828d",
+        "result": {
+          "Result": "PASS",
+          "Checks": 92,
+          "Catalog": 46,
+          "World": 56,
+          "WeaponOwner": 5,
+          "MedicineOwner": 3,
+          "Source": "6dfc271b0f86a438d12cefe692b01ee9408296782711e1de01b0c96c884189b2",
+          "Damage": 378,
+          "MedicineBefore": 1,
+          "MedicineAfter": 70,
+          "FinalHp": 54,
+          "FinalMp": 101,
+          "NextInstance": 13,
+          "GuiTested": false
+        },
+        "hostAndColdProcessStopped": true
+      }
+    },
+    "aProviderFixtureUnchangedAfterBothQaConsumers": true,
+    "noProductionFilesWrittenByThisValidation": true
+  }
+}

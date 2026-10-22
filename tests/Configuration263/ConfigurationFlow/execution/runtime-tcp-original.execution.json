@@ -1,0 +1,14 @@
+{
+  "label": "runtime-tcp-original",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-runtime-tcp-original/Jianxia2.BusinessHost.Tests.dll",
+    "<SOURCE_ROOT>",
+    "<PINNED_MAPS>",
+    "<PRIVATE_TEST_OUTPUT>/runtime-tcp-original"
+  ],
+  "start": "2026-10-22T05:35:46.823826+00:00",
+  "end": "2026-10-22T05:36:18.206980+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/runtime-tcp-original.log"
+}

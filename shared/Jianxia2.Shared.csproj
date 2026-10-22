@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup><Compile Remove="MobileWorldProtocol/**/*.cs" /><Compile Remove="MobileMovementProtocol/**/*.cs" /><Compile Remove="MobileAttributeProtocol/**/*.cs" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources/configured-ordinary-spawns-v1.json" LogicalName="Jianxia2.ConfiguredOrdinarySpawns" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/runtime-skill-execution-templates.json" LogicalName="MobileSkillRuntime.ExecutionTemplates" />
+    <Content Include="../config/runtime-skill-costs.json" Link="config/runtime-skill-costs.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

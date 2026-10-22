@@ -1,0 +1,74 @@
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/deploy-task-reward23-current2/config/runtime-skill-costs.json"}
+SOURCE_INVENTORY 033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588 <SOURCE_FREEZE>/FINAL_SOURCE_INVENTORY.json
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+PDB_MATCH Jianxia2.Client.dll aeeac13c-cb1c-4ce0-aa05-efdbf7c00666 3756279087 dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411
+CURRENT_RUNTIME_ASSEMBLY Jianxia2.Client e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c <VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Client.dll
+PDB_MATCH Jianxia2.Shared.dll b8eb6a7b-1652-461b-9d01-df40317163f2 2395883033 013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306
+CURRENT_RUNTIME_ASSEMBLY Jianxia2.Shared 0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873 <VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.Shared.dll
+PDB_MATCH Jianxia2.BusinessHost.dll 551b31f5-5af2-43d6-8c88-b08fee299b81 2156077508 f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7
+CURRENT_RUNTIME_ASSEMBLY Jianxia2.BusinessHost c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94 <VALIDATION_ROOT>/deploy-task-reward23-current2/Jianxia2.BusinessHost.dll
+PASS full source plus configuration-only supported content
+PASS NEW task250 not substituted for original262
+PASS current original262 executable and263 Equip remains denied
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW equipment crossmap preview v1: six persistent appearance-only items; two players/map25+8; no combat.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS actual current TCP
+PASS actual authenticated configured contact catalog
+PASS fresh current task world role
+PASS actual select
+PASS actual45
+PASS whole47 validated from actual origin
+PASS actual original47 whole route
+ROUTE actor=1 map=25 points=1 actual=MetricPoint { X = 74.43028611803484, Z = 79.47147914003104, IsValid = True } local=Vector3f { X = 74.416, Y = 0, Z = 79.4823 } remaining=0.01792120221363136
+PASS configured contact binds actual selected controller
+PASS actual261 request
+PASS 261 saved
+PASS actual261 request
+PASS 261 saved
+PASS real state and menu contain configuration-only task250
+PASS actual261 request
+PASS 261 saved
+PASS actual261 request
+PASS 261 saved
+PASS original261 remains original reward10
+PASS actual261 request
+PASS 261 saved
+PASS whole47 validated from actual origin
+PASS actual original47 whole route
+ROUTE actor=1 map=25 points=5 actual=MetricPoint { X = 54.71274689979279, Z = 48.28957251889799, IsValid = True } local=Vector3f { X = 54.6073, Y = 0, Z = 47.7477 } remaining=0.5520373185149912
+PASS NEW merchant actual selected NPC binding
+PASS actual261 request
+PASS 261 saved
+PASS actual261 request
+PASS 261 saved
+PASS actual merchant role menu no task-ID branch
+WRONG_CONTACT_DIAGNOSTIC accepted=False code=starter_session_stale memoryUnchanged=True
+PASS wrong previous NPC session rejected without mutation
+PASS actual261 request
+PASS 261 saved
+PASS actual261 request
+PASS 261 saved
+PASS configured reward actual request with storage fault
+PASS storage failure rolls back whole EXP flags history and disk
+PASS actual261 request
+PASS 261 saved
+PASS configuration-only reward reaches real committed state
+PASS completed task has no duplicate award
+DUPLICATE_FINISH_DIAGNOSTIC accepted=False code=starter_task_completed
+PASS actual repeated finish packet cannot double award
+PASS configuration-derived exact experience domain
+[peer-close] peer=1 phase=Ready reason=ServiceStop exception=none
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW equipment crossmap preview v1: six persistent appearance-only items; two players/map25+8; no combat.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS current cold reopen replays configured rewards and flags
+PASS current client real cold TCP
+PASS cold authentication current config identity
+PASS cold select
+PASS cold map load
+PASS current client cold projection exact balance
+FINALPASS 50
+[peer-close] peer=1 phase=Ready reason=ServiceStop exception=none

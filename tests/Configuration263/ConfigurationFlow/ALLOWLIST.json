@@ -1,0 +1,905 @@
+{
+  "generatedUtc": "2026-10-22T05:57:28.805917+00:00",
+  "status": "FINAL_ASSIGNED_GATES_PASS",
+  "root": "public-evidence",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "124743136d3b07abab302f31cb333dcf0ac1d194ba7011795ea4908ea731a398",
+      "bytes": 1733,
+      "classification": "publication boundary guide; not a wrapper",
+      "sourceSha256": null,
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "RuntimeBindings.cs",
+      "sha256": "734f44da9c230bc262fcac8874e6b673758ee3dc4882e8a6c67841d8c7a92e87",
+      "bytes": 5500,
+      "classification": "actual executed test-only production DLL/PDB/source identity validator",
+      "sourceSha256": "734f44da9c230bc262fcac8874e6b673758ee3dc4882e8a6c67841d8c7a92e87",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "4de3f434cdc840cbdcc95cf327a74acc42ef46e3461a3a4cf55eddbe80c604c8",
+      "bytes": 5676,
+      "classification": "final composed summary",
+      "sourceSha256": "4de3f434cdc840cbdcc95cf327a74acc42ef46e3461a3a4cf55eddbe80c604c8",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/BUILD_IDENTITY.json",
+      "sha256": "17fba58448b5bfec81c34812eb0d86d7473e6eba450ecbf4d8a22624ea12cff2",
+      "bytes": 7159,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/COMPOSED_CONFIGURATION_FLOW_RESULT.json",
+      "sha256": "add3487bdddaaec85258114ef6fbd84a17514934335f6c4fb19f8734c727bebe",
+      "bytes": 13171,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "f069fc65071c2fa1dd70b6f195af508b0f6e56c39d71a36f5f04f5ed8d594f6b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/EXECUTION_INDEX.json",
+      "sha256": "c2d087e334363053c756fa25b3e5e76d2f469bfd876f78e51a1c88b47495bcf7",
+      "bytes": 8855,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "c2d087e334363053c756fa25b3e5e76d2f469bfd876f78e51a1c88b47495bcf7",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/FINAL_BASE.json",
+      "sha256": "9cfe04b0ec9d1511a0b2ec6e389f013ffe47148fc09e8961647f21d4735c4a83",
+      "bytes": 15728,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "d5cfe0fa9574551941f41628a4fa4edf1db73272509866ecbc3eadd499483262",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/FULL_SOURCE_ADMISSION.json",
+      "sha256": "a92eaef6910f888c79aeef740aa8e4178eeb5c265814bf2a942a81d0047f7aa1",
+      "bytes": 828321,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "a92eaef6910f888c79aeef740aa8e4178eeb5c265814bf2a942a81d0047f7aa1",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/FULL_SOURCE_ADMISSION.tsv",
+      "sha256": "517ad599f7f0acb76adc549f278929cede7a372d4acea8dd52f29bbf3fcc6296",
+      "bytes": 609392,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "517ad599f7f0acb76adc549f278929cede7a372d4acea8dd52f29bbf3fcc6296",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MERCHANT_IDENTITY_OBSERVER.json",
+      "sha256": "21f96d9d5a90479879cad6d0d7bb6801deb44bdd4fab3dbd4718ec35eb6fe4c5",
+      "bytes": 15499,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "21f96d9d5a90479879cad6d0d7bb6801deb44bdd4fab3dbd4718ec35eb6fe4c5",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MERCHANT_RESOURCE_IDENTITIES.json",
+      "sha256": "7d7c5c8136a19e8502694c64ea50f8813b6ebb4d3a50e8dadb8792072f95554f",
+      "bytes": 2656,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "7d7c5c8136a19e8502694c64ea50f8813b6ebb4d3a50e8dadb8792072f95554f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MobileTaskConfig263-domain-adaptation.diff",
+      "sha256": "ae0da713f2a179bd3349837eb73344e8a12ae1f194df932ad80df502ab291393",
+      "bytes": 897,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "ae0da713f2a179bd3349837eb73344e8a12ae1f194df932ad80df502ab291393",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MobileTaskConfig263-domain-adaptation.json",
+      "sha256": "7a62dac3e3662fcb429e141024bf716b1ece7000443ef7f4db69a5ae452b330a",
+      "bytes": 364,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "7a62dac3e3662fcb429e141024bf716b1ece7000443ef7f4db69a5ae452b330a",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MobileTaskConfig263-stale-fixture-adaptation.diff",
+      "sha256": "8b57b4a22f130e815ba44a3701828814da1cd66b5bfd2c130b90151be620041b",
+      "bytes": 4740,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "8b57b4a22f130e815ba44a3701828814da1cd66b5bfd2c130b90151be620041b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/MobileTaskConfig263-stale-fixture-adaptation.json",
+      "sha256": "918f0c17c385706a77b5640e51b6a4f5119f49e3a8a11dd543382fa3863da0a0",
+      "bytes": 460,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "918f0c17c385706a77b5640e51b6a4f5119f49e3a8a11dd543382fa3863da0a0",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/NINE_SKILL_MATRIX.json",
+      "sha256": "54d51bfbb3a80d9f40ddc57632418408d186d3151d9dbded5a2e3e7ba33dfe30",
+      "bytes": 8285,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "54d51bfbb3a80d9f40ddc57632418408d186d3151d9dbded5a2e3e7ba33dfe30",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/R2_SCOPE.json",
+      "sha256": "05fdd2758e79f30762c34c2d789e180afd1475f23afc185c1185fd8bf5d1a85d",
+      "bytes": 335,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "05fdd2758e79f30762c34c2d789e180afd1475f23afc185c1185fd8bf5d1a85d",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/ROOT_UNION_INPUT.json",
+      "sha256": "ca7f407140c4c27c55d6e9faec2928647dad0f139f7b0e7e9fd12f56180c3265",
+      "bytes": 2812,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "947dc0a3ee608a850468867048f8b441eb8f6dd7cb8f48cfd0061ba603b70581",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/ROOT_UNION_READ_ONLY_VERIFICATION.json",
+      "sha256": "4696e69a927b4313348129206b1caf4af5b04680b592e479b608d6900aa8f732",
+      "bytes": 437,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "4696e69a927b4313348129206b1caf4af5b04680b592e479b608d6900aa8f732",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/SOURCE_UNCHANGED_AFTER_VALIDATION.json",
+      "sha256": "8470ec1bd6f3f50c5c8fc12d90340b3e48a61c61425c26efa286f5cc83e558c6",
+      "bytes": 175,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "8470ec1bd6f3f50c5c8fc12d90340b3e48a61c61425c26efa286f5cc83e558c6",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/TEST_SOURCE_STAGING.json",
+      "sha256": "3d64babd4f1792f62ff601cb723631bca897832d706726c956ef3f84e21db97a",
+      "bytes": 10816,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "9b4ea05daf7ee5eaa22e719c4cf765bdba78cd305ffc683f85e97de094806c33",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/runtime-contract-same-binaries.json",
+      "sha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "bytes": 753,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/runtime-transactions-same-binaries.json",
+      "sha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "bytes": 753,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "evidence/same-final-runtime-binaries.json",
+      "sha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "bytes": 753,
+      "classification": "safe result/provenance or retained test adaptation",
+      "sourceSha256": "614db26dc4723e08459f236d3a64de1eb137a9a52563620bf89106b01b094f19",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/MerchantIdentity-build1.execution.json",
+      "sha256": "ff6e7e207b9faf1632dcf866beecaa80290278b84d13ed037a6c7fc19ae03bcb",
+      "bytes": 592,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "29f809988d4696778bc6e0445cd8ddbc1dd14796f7f481e7ba540199b79f1dee",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/MobileOriginal262-build1.execution.json",
+      "sha256": "cfc9e75d69d4634e01d4abd09ec45f512b9196f83d813ecd991eb6d2c9113207",
+      "bytes": 596,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "9bef2d7149cae7f75a0944189bc4b8dbad1e8833be723373014c34f2a068c85a",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/MobileTaskConfig263-build1.execution.json",
+      "sha256": "cc0794235ef8b6ca7de3a67bb9f385ea0a80b35b123e34fcde7b6b6ec18edaf9",
+      "bytes": 604,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "3f52024f1d79679b220bbe49a86589c730996938a8a99dbaeee7924844d9d744",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/RuntimeSkillConfiguration-build1.execution.json",
+      "sha256": "ccbd5eed8b9cbd3cf57dc3e37b9a9014e53cc0f3fb13a5a2774cdff79d87cf95",
+      "bytes": 628,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "12abca8c63b28c1f82f9d7e1efce3b803a4ef8e58844c14c50d9971ab14fc3e0",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/RuntimeSkillConfigurationTcp-build1.execution.json",
+      "sha256": "a31d2cd41e5743d3146aa5f01214eaf7674f3e75c9061c959d81ad67abb09d64",
+      "bytes": 640,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "444708c77c5c97a2bde115079ec53638b65b4a22409cb84093110540a081f4cc",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/RuntimeSkillConfigurationTransactions-build1.execution.json",
+      "sha256": "e2ae8d1d89942c0280a850a9284f3f2ff713b6a5f921c56805bc02b50b32f6ff",
+      "bytes": 676,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "9d25702871a03a5fdafa23d4dbf8117973d45d379e2ea0a563fde55358607bf6",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/SourceItemInventoryHost-build1.execution.json",
+      "sha256": "a0524e18c0acf36e0f6460ac986b807b8ec44f1817a16b67cfa6c6dac64fc8d1",
+      "bytes": 620,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "a93b817221f8b8a120089bb9c76e45dc3c353f07d99167358e19361625ee9c51",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/SourceItemPure-build1.execution.json",
+      "sha256": "079ee108cf9cc336b6876b503d8f2e879246771d4e5bfae9f3488e168f6f9a0a",
+      "bytes": 584,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "1847ecb7bf21b29c101f7fbb3c94ffc2f8183db6a85a828e65169f57e82b9e36",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/TaskCompiler-build1.execution.json",
+      "sha256": "23edb8ea65b801ef57e166d34c8b2367225da7419d2210ee13fb7fd24509563b",
+      "bytes": 576,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "68e9a30a6106440c3379f65722c260fe3460e76c356c055a49f762000ee58d92",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/merchant-headless.execution.json",
+      "sha256": "6570abe62ee8c552b484be616c485b77d5f5363c69e4670812a40c42127c1a1e",
+      "bytes": 606,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "cfe95429c38ec616d6af76a42815f0bffc089b2e221fcce3baf83a0a9582d9c8",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/merchant-identity-observer.execution.json",
+      "sha256": "2d2459458b34d9c3e3fa6be64c113dd8a10da4f62e3d5180ba673a3c6da992f3",
+      "bytes": 632,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "d5b4ac32b71039dd74f440358fa89f1352ba47e8ccf3d0d6100daa12d2b33a44",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-contract-variant.execution.json",
+      "sha256": "a1460b5cea606d1f53710d23e95beeac791c0bbe781e52047c2e412fdb756d07",
+      "bytes": 341,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "04561dd94d38297dce1473782b864074bc9f6a968a2eaf5a1e307896d192ad1d",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-contract.execution.json",
+      "sha256": "0bb0f9e2b1cdf9273a7eb87dddbab2bc79c41ba382483fb5bc1486f4f6d1dc46",
+      "bytes": 317,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "6a01b5eb65815ac168f9f29de51121e8e77494704f8f5f44095277767e8208fa",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-cross-config-original-into-variant.execution.json",
+      "sha256": "92575ac9a1195eab7259daccebd7c4fdc49e7ddf55ba96b73e440f90a2845e16",
+      "bytes": 511,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "1f32b556be1ce1c95559db8f01ae0e73f73000fa0533280b2cfaf770c516e83b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-cross-config-variant-into-original.execution.json",
+      "sha256": "b1e70cc4aa83c7b65e4b112df44cb1e02c459142ea9f6a4fb9fb3ced07d0075a",
+      "bytes": 502,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "f0a0f6fd5e3118b1ef7817cbda212b54c12ac74f7d3f81d9d9bd2ccbcf273fcf",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-tcp-original.execution.json",
+      "sha256": "b030c2fd964fbe343808a8f1e631007dfc493aa8192abb3d124e80ccbc0c9d11",
+      "bytes": 421,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "0c93466f14de24a70acfd0e88b1eb5be26f1ffcc2314c89174de088391abd2b7",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-tcp-variant.execution.json",
+      "sha256": "77290bfc75dbc86ec2cb37ddaaa3acb7fe44c6825571aea2fb6e7ff19f394a9a",
+      "bytes": 417,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "2f58c3b2c9229c7abd46a177c9a29a5443f9450c6c14884c52c9b9b40541648c",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-transactions-variant.execution.json",
+      "sha256": "2f5117cecd8b66b2fa5db26ce1b58b1831659b35d24c41d5282ba82b7c5b9777",
+      "bytes": 443,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "9024f428831c45615ac2c886f535ecff9ac9160deae51a22f594d723afbd269f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/runtime-transactions.execution.json",
+      "sha256": "e838346a4a4b450718523910785ebf3ccc62f63e6f1b6062e1112e7f1dc5a4d5",
+      "bytes": 420,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "05e8ab2344cf756a181b543b7e9293300e8e3d5a8e97d7b424fd02f32d66a66e",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/source-item-host.execution.json",
+      "sha256": "fd916bb9a9aef7f1f428c99b224dbcd3dff11b1f5b1bb0ebb277171662654ced",
+      "bytes": 363,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "5f185e57997ece9dcca9a8caaf2551a18c4271251e30eb57572013c0c18af149",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/source-item-pure-cold.execution.json",
+      "sha256": "b03bcbf5f0cb47498246dcaf48b39f50246a951a8e14899e9e9922de1ff09eb3",
+      "bytes": 393,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "572a24c08c52ff9f93017136ab4e87713010839118aad977227a488c26b0edfc",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/source-item-pure.execution.json",
+      "sha256": "266a3b507ff94391fee67d36cf89fbf40dc76f285c441c05b7407ef8e9ae705a",
+      "bytes": 369,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "c9f6032eaa4ab1cef6d26f8aa5965c4054c2ee6b9541280e7046c06a4de4a6f4",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/source-item-root-union.execution.json",
+      "sha256": "b736ee56b57d883cf183ef1387b66a10e837533c2a0d0b85fbe7e5bfff999e34",
+      "bytes": 490,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "cab6617298098f0a6d647bb2633942cf4e404448a04acdfb312aa6b8e39d929c",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-compiler.execution.json",
+      "sha256": "c362d62cb6846bd3e55206917a48ec07e695041d9daa41485413f260bd26163e",
+      "bytes": 418,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "873ebe3ba6f53e737dd949bb98db64a6cc754cb9cf0a223841cfd9e40b865eee",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-extra-growth.execution.json",
+      "sha256": "0d49111e793026f540c0baa6fd7688e8ac0936af96f1bfbd3c943fefcb2c926c",
+      "bytes": 436,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "5f183f6ebd49bb3726d249a0607cc45376188fea178037764f250441efe37b20",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-extra-item.execution.json",
+      "sha256": "6ae3206f2e48379a8679d9aac688bc243f9aa2112e94ff1f79b25b42c245b51f",
+      "bytes": 426,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "674ef52f7d9b961c18cf589c60fe39236c0e693a6ffaf7066972fba27ddd81b0",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-original.execution.json",
+      "sha256": "64e3a5eb9f0cd22e7684875a09a8a3450350e498fab0757ffa3ceb10782dba2b",
+      "bytes": 393,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "7154aa2b007a7376e363a09bdfa47e6884baf69aec528a1f9ec73c7c46c5487f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-reward23-current2.execution.json",
+      "sha256": "e16e9ca0dc3ea1521349152edfcdc89292bcd540384b4b41e601f5322feb3852",
+      "bytes": 455,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "a98a0c8e738caad1b63ab17ffe57d91744cb0f0af07dbe5cb15db18723e4d70b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "execution/task-reward29-current2.execution.json",
+      "sha256": "76d4ff841347d840903375972d8f46f894c1ca1345e9c0be663ea4e85f134cec",
+      "bytes": 455,
+      "classification": "executed command and true terminal code; normalized paths",
+      "sourceSha256": "0779da977cb5d3fb96fc91110533929af4142ddeaf36c163b63a20460936e20b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "historical-fixture/MobileTaskConfig263.Program.cs",
+      "sha256": "a6efe4fda300e12d119b570ee896fca8ab9993d1c0c6a5ad81024350779a4d80",
+      "bytes": 18596,
+      "classification": "frozen older optional fixture with obsolete expectations; final corrected source in projects/MobileTaskConfig263 was independently rebuilt and run in r2",
+      "sourceSha256": "a6efe4fda300e12d119b570ee896fca8ab9993d1c0c6a5ad81024350779a4d80",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "logs/MerchantIdentity-build1.log",
+      "sha256": "c2d4e583f794bca19499fdb792a195720db80f28b542249aeb1457c90a59a8b5",
+      "bytes": 319,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "b242509eb36bdfd900d161b7a8509f68cbf9f3449c3b86a3a6045121ab432853",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/MobileOriginal262-build1.log",
+      "sha256": "65da298346f7054f5b4aadf7f5fa5adcaa2c47e191814ff486640dfd031f3f85",
+      "bytes": 323,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "ad17360a293951a1740bbd9e58f2d2312b985ae0d49118dcb4c98f372f460662",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/MobileTaskConfig263-build1.log",
+      "sha256": "841669f7a823c8dd357961a4efcfde8366adab9df0b9a97b77d9774ba89e8d9b",
+      "bytes": 331,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "7c26bd4afeae0dd09ddbd916109e96dbf4f2dfbb52cb7b71120e67a04ad7b759",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/RuntimeSkillConfiguration-build1.log",
+      "sha256": "33c3b3da19bfe3f92d095db19940e99861d6342d3e35a56102a5ac1ae3dc2322",
+      "bytes": 355,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "fa7c20a9faafc27f9da336ca59b7ce329af4792ec4147f7166a545bb563fc031",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/RuntimeSkillConfigurationTcp-build1.log",
+      "sha256": "3300ce7ad79fcfa30239a1b705aaf6fc597fac86cfbaf57f4d3787c324410e79",
+      "bytes": 367,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "7f1c8dd97fee213f31280041a05c5c72a451e079bd2d6fb93ba495054d813cd2",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/RuntimeSkillConfigurationTransactions-build1.log",
+      "sha256": "7356d98e9a5e3226937f1d31f6589e94b04cbc9c98d783a3456806193c0a5e56",
+      "bytes": 403,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "c4d4142ffd39c1201e750f22e6c2d2052364867615de6b1f60e9f03a7cc3b337",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/SourceItemInventoryHost-build1.log",
+      "sha256": "57fcb037b46931128488e118c3397ed4728d59669321c6cd657d677051b1bc78",
+      "bytes": 347,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "9127c822d6830d245ee399567ce0d56fc0f711869a6859fc0668cd7e06c5360d",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/SourceItemPure-build1.log",
+      "sha256": "48318b9c8e65cf1f759a3d84256f462c835bfc659a8ce551f379fd8e42d32a5b",
+      "bytes": 311,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "2824d1c953321f74353179d3a3e12388fd0631afe0acf4fe00f1c4719dcf52c4",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/TaskCompiler-build1.log",
+      "sha256": "ded4f5be6dce9c92b194eecf776cbc12207d2b0670be0e2dbbe57e0f38f0ca4a",
+      "bytes": 303,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "eaf9f96b47f38b7b9a69c31774c49b52030f1c89f6e617be466a0536232d1365",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/merchant-headless.log",
+      "sha256": "69e03b47ca4f464f5a8b84708582f6f0abfcc9113a324df932b79357fd832d3f",
+      "bytes": 792,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "69e03b47ca4f464f5a8b84708582f6f0abfcc9113a324df932b79357fd832d3f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/merchant-identity-observer.log",
+      "sha256": "35c0dc3a6a33f2c9181f8377dc8c843abb7359dd25ed27915da7d9990b5e9f29",
+      "bytes": 1626,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "b3a10e4c10677e730a67382876d0bd2fdd0c9e6130e319fc7acae90b09817e93",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-contract-variant.log",
+      "sha256": "7aeca5a23d5ad120227f8c90d50608fc5d900330808446a225b5477f02693260",
+      "bytes": 5622,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "4d8804a97518e9626171efa799ae79e627109a0ebab80cb30acff204a8f0125c",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-contract.log",
+      "sha256": "411e526de3cc8d0eb1651b187840a883454e578fc670d57501814fd0e6577a98",
+      "bytes": 5556,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "5414a8c2d1eaf5351ac48c8ede045db08d381d2fc682134290e056de8508ebc9",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-cross-config-original-into-variant.log",
+      "sha256": "8c9fd45249330cfac16a1a40b7e5ce35747e16bf9c384ab203d8ea1cab5261cf",
+      "bytes": 1924,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "a82d8e9d63297aa48e43443a20b0d40a66d84fe646470e04801471fd1e6fbca6",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-cross-config-variant-into-original.log",
+      "sha256": "2a4d57d8cc2bf8f70beb9a43612df7e8e763f0f232e776de42395ad413b2f079",
+      "bytes": 1863,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "54cf219293d3701625df014656316115370627135cf6230bd4ffc7c72920adad",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-tcp-original.log",
+      "sha256": "b55000dffe8e67f0d53f8b68f7c984505f559e77cb0d09f44e04120530a31234",
+      "bytes": 17389,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "ff5bd5562c470fa39341c531ad0684fa34bb07df02d0f57fa29426a7d09aa9d8",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-tcp-variant.log",
+      "sha256": "daf3e9745af808ab995b902b53b093abe5c96d9e9fb10d43b4d57889c68c7376",
+      "bytes": 17387,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "fceb82646388b85ef813582b5e9a26fa5d50cd164bcd6515d1c6fd13d7f1fb01",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-transactions-variant.log",
+      "sha256": "466f49abe683a7668cfea933077d0086d96af9a9fcf8e01e6a18ff9466087841",
+      "bytes": 4205,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "3a8cdd52d02ed1fe7aa018c7e672c63147a9e10cff8942c8bdf7cc7057b4b949",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/runtime-transactions.log",
+      "sha256": "f77d8bdc2c49eed1b32bae573b8a2b69e967e9b1891d5d71feb29070ea0f2d48",
+      "bytes": 4144,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "2494ff11eebcc37ed1a3ed34784e63c8a05b920bfd06cfe20717cce578bcdb25",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/source-item-host.log",
+      "sha256": "ebb954bb86d3dee74da68ec35c6fc5c492a1e10655b508ca4c7aff9c949d17ad",
+      "bytes": 1762,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "7331f25b386c0a1998e33b0a8d353139bbd18d8ddc26d9f2de4bd8a3eddd8c14",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/source-item-pure-cold.log",
+      "sha256": "5553bbdc3787498973eb479e2b4faa4ed6651671a71e5348fc3c9705ff326f03",
+      "bytes": 1699,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "c1affbd504271ccc7c8d82a008512a7c3ff82005aece86e25ec5d4514ad02b5f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/source-item-pure.log",
+      "sha256": "c94beb045096e4a1925e3f9fcf9da87c8ad7bb97583047325eeed0e0978ba83b",
+      "bytes": 3277,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "54538eb3332c247e2bb61f7a95d757769840deafed9bafeca95b6fb82dc22102",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/source-item-root-union.log",
+      "sha256": "d3dc8b2c6f90e0cb2506cf6dcbefbfb1e959e3be1b6155d3b4dfbe9ed1326712",
+      "bytes": 1907,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "2a59ad47b66a060b8282a03816c223e62554729e813d38e545888ec54f4d7b52",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-compiler.log",
+      "sha256": "cf6e649a151d66b7e094effd0f1a1ad9693b6d9d71870638181a3ab807b88dea",
+      "bytes": 3212,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "427087b9944a26a0c3976fb173c348d52f1bf6c6f6b61b73b6c6b74e1611364c",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-extra-growth.log",
+      "sha256": "d2d99f459f93e75c44e6019ab5a18491ce8add761564d4b07dc839ced99e7230",
+      "bytes": 8400,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "e4f3e57698e3bddad22e3ed3d772063b79215452156aa82e40ffe6e986f1b274",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-extra-item.log",
+      "sha256": "f124c312a922b024bd588dd23d731d9dd39fb2e185ab30256217b3c98b85988f",
+      "bytes": 8248,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "0c4be0046e4f3ac3482ef43457c5445f6c20d6f0ccd85821400f56baf5354c7f",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-original.log",
+      "sha256": "8f74d35bcbee28c3fb057d741b975cbe9e0f98eef6933c817a858b860c356e96",
+      "bytes": 7981,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "cd027daccbb0b9d5752a93704732be977e006f66aa9eb010cddde73d464c52b2",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-reward23-current2.log",
+      "sha256": "3ab4411f3224f3a5d7d05037d152853c1047b53bc3a35694d7c17d84021305a9",
+      "bytes": 5812,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "4d771273f9c3e48cc06cc1ba9e93ed76ed7e56ccfe01107503feb0d17712917b",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "logs/task-reward29-current2.log",
+      "sha256": "72ff5d37c71b584ffa74cf4fcf80df54b0d8be629e5ef34c8ff44c303ff49ba5",
+      "bytes": 5812,
+      "classification": "actual execution stdout/stderr; normalized paths",
+      "sourceSha256": "d5036c7a933e7afc8612fdaa0157dd1449f0517859a40bc70b6bf599e2880bb0",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "manifests/FINAL_BINARIES.json",
+      "sha256": "3dac82a04eaec55506861552fb8a7e415cdd3b6515cc467756ad63629cc2b33e",
+      "bytes": 14889,
+      "classification": "actual final binary identity manifest; no binary content",
+      "sourceSha256": "3dac82a04eaec55506861552fb8a7e415cdd3b6515cc467756ad63629cc2b33e",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "manifests/FINAL_CONFIGURATION.original.json",
+      "sha256": "ad8c3d13a7854971a2f21c6250968cc826ac3699ea904622f82525b0ca590cb7",
+      "bytes": 473,
+      "classification": "actual original configuration identity manifest; normalized paths",
+      "sourceSha256": "c837ff7310890ade23bf689406f0cab97af98bd5cc6653c78a0325c432e4c983",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "manifests/FINAL_CONFIGURATION.variant.json",
+      "sha256": "c26ee9f1bdd995d6d654bef8ea6509098a6f8cfba2bc4665f8c936458112e270",
+      "bytes": 478,
+      "classification": "actual NEW configuration identity manifest; normalized paths",
+      "sourceSha256": "585930a302b3619f80c63ac8ca3b19add38aa7dfd6fdc4068be434f6ecc708b4",
+      "pathNormalizationOnly": true
+    },
+    {
+      "path": "projects/MerchantIdentity/MerchantIdentity.cs",
+      "sha256": "e6b3d54b9b8b1b1e4d344411dc4ffdef3e356d1f50688599ba8203f8ad13a2c0",
+      "bytes": 2340,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "e6b3d54b9b8b1b1e4d344411dc4ffdef3e356d1f50688599ba8203f8ad13a2c0",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MerchantIdentity/MerchantIdentity.csproj",
+      "sha256": "8f72f0cc8e929479f0ea8ebc62a195d61d2602c5604bd61abc9dee2dadeef769",
+      "bytes": 484,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "8f72f0cc8e929479f0ea8ebc62a195d61d2602c5604bd61abc9dee2dadeef769",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MerchantIdentity/MerchantIdentity.tscn",
+      "sha256": "c22834b95ceb0e5b67c37aa7da41c69e64213b00a921c672472c12660d688cb1",
+      "bytes": 171,
+      "classification": "actual executed Godot observer scene",
+      "sourceSha256": "c22834b95ceb0e5b67c37aa7da41c69e64213b00a921c672472c12660d688cb1",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MerchantIdentity/staged-project.godot",
+      "sha256": "fc8251cd96553e16ef0c3ee6b88ec40b3bc189afa551d687ea2d69bfe72bf8a5",
+      "bytes": 930,
+      "classification": "actual Godot staging configuration; not a standalone project template",
+      "sourceSha256": "fc8251cd96553e16ef0c3ee6b88ec40b3bc189afa551d687ea2d69bfe72bf8a5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileOriginal262/MobileOriginal262.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileOriginal262/Program.cs",
+      "sha256": "d101d08ce8acc3cf087f14cb5ff683ce76979b76137c387d4cb1c9e8e0e908c7",
+      "bytes": 28296,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "d101d08ce8acc3cf087f14cb5ff683ce76979b76137c387d4cb1c9e8e0e908c7",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileOriginal262/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileTaskConfig263/MobileTaskConfig263.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileTaskConfig263/Program.cs",
+      "sha256": "3d6e8240a7f2ddc9561f3e9ff69f361369e115047f113725932ad9f47c8a7ddf",
+      "bytes": 18698,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "3d6e8240a7f2ddc9561f3e9ff69f361369e115047f113725932ad9f47c8a7ddf",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/MobileTaskConfig263/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfiguration/Program.cs",
+      "sha256": "398c7505169ef7ea3bd65fd30fe5ffc840de032359722b33caa226e90e151968",
+      "bytes": 7029,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "398c7505169ef7ea3bd65fd30fe5ffc840de032359722b33caa226e90e151968",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfiguration/RuntimeSkillConfiguration.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTcp/BladeRootWireProbe.cs",
+      "sha256": "8aeab852436b47a187aa2327b3e53c6c1bc33bda95892d74e3746abc868abc08",
+      "bytes": 2740,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "8aeab852436b47a187aa2327b3e53c6c1bc33bda95892d74e3746abc868abc08",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTcp/FixturePreparation.cs",
+      "sha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "bytes": 1320,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTcp/Program.cs",
+      "sha256": "03e17cde9a896badb63c0ad4b8422bd7b23e7244167067529e9e78ca64c04194",
+      "bytes": 21902,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "03e17cde9a896badb63c0ad4b8422bd7b23e7244167067529e9e78ca64c04194",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTcp/RuntimeSkillConfigurationTcp.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTcp/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTransactions/Program.cs",
+      "sha256": "1a5fc3134a323854c3c7e15fb0990b9765e5105816eb0061ad0f69041fc028ed",
+      "bytes": 9803,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "1a5fc3134a323854c3c7e15fb0990b9765e5105816eb0061ad0f69041fc028ed",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/RuntimeSkillConfigurationTransactions/RuntimeSkillConfigurationTransactions.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/SourceItemInventoryHost/Program.cs",
+      "sha256": "f6784434aa8d9c191ce2359ee9d42a2b1d1390922d48854264a4ad27c54e9d04",
+      "bytes": 10338,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "f6784434aa8d9c191ce2359ee9d42a2b1d1390922d48854264a4ad27c54e9d04",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/SourceItemInventoryHost/SourceItemInventoryHost.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/SourceItemPure/Program.cs",
+      "sha256": "0a53f1daf706e92241f31b73dd6c0691affb4d52c96587ec6ad7c6b3b72242a7",
+      "bytes": 21145,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "0a53f1daf706e92241f31b73dd6c0691affb4d52c96587ec6ad7c6b3b72242a7",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/SourceItemPure/SourceItemPure.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/TaskCompiler/Program.cs",
+      "sha256": "7cd831468a808760e6de08f9d678880723fc25a9b2901521dc34427eb16ac084",
+      "bytes": 7588,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "7cd831468a808760e6de08f9d678880723fc25a9b2901521dc34427eb16ac084",
+      "pathNormalizationOnly": false
+    },
+    {
+      "path": "projects/TaskCompiler/TaskCompiler.csproj",
+      "sha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "bytes": 778,
+      "classification": "actual final executed test source/project; not a production implementation copy",
+      "sourceSha256": "6bd41b959863dcd09202245a2b74e36e80763657d8ffa383795b2a92620b50d5",
+      "pathNormalizationOnly": false
+    }
+  ],
+  "fileCount": 111,
+  "excluded": [
+    "raw private-runtime",
+    "deployments and final-base",
+    "DLL/PDB/bin/obj/.godot",
+    "private account/login/admission records",
+    "raw absolute-private-path logs",
+    "working records unrelated to test evidence"
+  ],
+  "testSourceRule": "Actual executed test sources/projects only, plus explicitly labeled historical failed fixture. No portable wrapper created or represented as executed."
+}

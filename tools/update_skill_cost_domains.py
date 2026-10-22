@@ -3,6 +3,7 @@
 Published cost domains are immutable. Source changes here create a new isolated
 candidate, not a hot migration or permission to reinterpret existing receipts.
 """
+raise SystemExit("Retired compiled-cost generator: current root schema loads config/runtime-skill-costs.json at startup. Use matching source/config deployments, not regenerated C#.")
 import argparse,pathlib,subprocess,tempfile
 from generate_skill_cost_domains import generate
 p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1]);p.add_argument('--dotnet',required=True);p.add_argument('--source-root',type=pathlib.Path);p.add_argument('--check',action='store_true');p.add_argument('--verify-host',action='store_true');a=p.parse_args();root=a.root.resolve()

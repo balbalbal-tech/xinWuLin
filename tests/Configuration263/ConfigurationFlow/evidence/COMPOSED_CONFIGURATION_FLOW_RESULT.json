@@ -1,0 +1,278 @@
+{
+  "revision": "263r2",
+  "r1PassesCounted": false,
+  "status": "PASS",
+  "generatedUtc": "2026-10-22T05:57:28.714500+00:00",
+  "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588",
+  "productionSourceFilesUnchanged": 4303,
+  "coreBinaries": [
+    {
+      "component": "shared",
+      "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+      "bytes": 1786880
+    },
+    {
+      "component": "shared",
+      "path": "<SOURCE_ROOT>/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+      "sha256": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+      "bytes": 304068
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+      "bytes": 5346816
+    },
+    {
+      "component": "host",
+      "path": "<SOURCE_ROOT>/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.pdb",
+      "sha256": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+      "bytes": 1137312
+    },
+    {
+      "component": "client",
+      "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+      "bytes": 13824512
+    },
+    {
+      "component": "client",
+      "path": "<SOURCE_ROOT>/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "sha256": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411",
+      "bytes": 4358456
+    }
+  ],
+  "finalCompositeOnly": true,
+  "buildIdentitySha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+  "historicalTestAdaptations": [
+    "The optional MobileTaskConfig263 final source is byte-identical to the corrected r1 test source; its two expectation-only adaptations are retained as provenance, not replayed as r2 failures. No r1 successful result is counted."
+  ],
+  "historicalLaneResultsNotCounted": true,
+  "results": [
+    {
+      "label": "task-compiler",
+      "status": "PASS",
+      "checks": 31,
+      "scope": "Actual final Host task compiler. Full1272 admissions; typed261/262/263; executable261/262;263 Equip denied.",
+      "log": "<VALIDATION_ROOT>/evidence/task-compiler.log",
+      "logSha256": "427087b9944a26a0c3976fb173c348d52f1bf6c6f6b61b73b6c6b74e1611364c",
+      "start": "2026-10-22T05:37:22.436218+00:00",
+      "end": "2026-10-22T05:37:25.130805+00:00"
+    },
+    {
+      "label": "task-original",
+      "status": "PASS",
+      "checks": 73,
+      "scope": "Real final Client/Host TCP original261→262 grant, rollback, duplicate/stale rejection, cold replay and10 corruptions.",
+      "log": "<VALIDATION_ROOT>/evidence/task-original.log",
+      "logSha256": "cd027daccbb0b9d5752a93704732be977e006f66aa9eb010cddde73d464c52b2",
+      "start": "2026-10-22T05:35:37.700713+00:00",
+      "end": "2026-10-22T05:35:46.700362+00:00"
+    },
+    {
+      "label": "task-extra-item",
+      "status": "PASS",
+      "checks": 79,
+      "scope": "Configuration-only NEW task250 and source item0/0/10001; same production DLLs; fresh world.",
+      "log": "<VALIDATION_ROOT>/evidence/task-extra-item.log",
+      "logSha256": "0c4be0046e4f3ac3482ef43457c5445f6c20d6f0ccd85821400f56baf5354c7f",
+      "start": "2026-10-22T05:36:50.817501+00:00",
+      "end": "2026-10-22T05:37:00.720979+00:00"
+    },
+    {
+      "label": "task-extra-growth",
+      "status": "PASS",
+      "checks": 81,
+      "scope": "Additional actual manual622 level-up preserves bag items/next12 and cold replay.",
+      "log": "<VALIDATION_ROOT>/evidence/task-extra-growth.log",
+      "logSha256": "e4f3e57698e3bddad22e3ed3d772063b79215452156aa82e40ffe6e986f1b274",
+      "start": "2026-10-22T05:37:00.851720+00:00",
+      "end": "2026-10-22T05:37:10.801473+00:00"
+    },
+    {
+      "label": "task-reward23-current2",
+      "status": "PASS",
+      "checks": 50,
+      "scope": "Only external test task250 reward23; final263 fixture expectations; actual TCP rollback, repeat/stale rejection, cold balance33.",
+      "log": "<VALIDATION_ROOT>/evidence/task-reward23-current2.log",
+      "logSha256": "4d771273f9c3e48cc06cc1ba9e93ed76ed7e56ccfe01107503feb0d17712917b",
+      "start": "2026-10-22T05:37:10.955039+00:00",
+      "end": "2026-10-22T05:37:16.564771+00:00"
+    },
+    {
+      "label": "task-reward29-current2",
+      "status": "PASS",
+      "checks": 50,
+      "scope": "Only external test task250 reward29; same final production binaries; actual TCP/cold balance39.",
+      "log": "<VALIDATION_ROOT>/evidence/task-reward29-current2.log",
+      "logSha256": "d5036c7a933e7afc8612fdaa0157dd1449f0517859a40bc70b6bf599e2880bb0",
+      "start": "2026-10-22T05:37:16.698047+00:00",
+      "end": "2026-10-22T05:37:22.307816+00:00"
+    },
+    {
+      "label": "merchant-headless",
+      "status": "PASS",
+      "checks": 10,
+      "scope": "Actual final TaskMerchantVisualProbe Godot scene: TCP-derived reencoded82, actual Actor, original mesh, noncombat/lifetime ownership.",
+      "log": "<VALIDATION_ROOT>/evidence/merchant-headless.log",
+      "logSha256": "69e03b47ca4f464f5a8b84708582f6f0abfcc9113a324df932b79357fd832d3f",
+      "start": "2026-10-22T05:37:33.021615+00:00",
+      "end": "2026-10-22T05:37:34.201281+00:00"
+    },
+    {
+      "label": "merchant-identity-observer",
+      "status": "PASS",
+      "checks": 10,
+      "scope": "Independent wrapper verifies actual loaded final Client/Shared MVID, SHA and PDB then calls the actual final production QA class.",
+      "log": "<VALIDATION_ROOT>/evidence/merchant-identity-observer.log",
+      "logSha256": "b3a10e4c10677e730a67382876d0bd2fdd0c9e6130e319fc7acae90b09817e93",
+      "start": "2026-10-22T05:37:34.322348+00:00",
+      "end": "2026-10-22T05:37:35.167518+00:00"
+    },
+    {
+      "label": "source-item-pure",
+      "status": "PASS",
+      "checks": 19,
+      "scope": "Pure source/item/allocator/wire groups reference actual final Host/Shared, not locally compiled implementation.",
+      "log": "<VALIDATION_ROOT>/evidence/source-item-pure.log",
+      "logSha256": "54538eb3332c247e2bb61f7a95d757769840deafed9bafeca95b6fb82dc22102",
+      "start": "2026-10-22T05:37:25.259754+00:00",
+      "end": "2026-10-22T05:37:25.906627+00:00"
+    },
+    {
+      "label": "source-item-pure-cold",
+      "status": "PASS",
+      "checks": null,
+      "scope": "Separate process reload of pure proposal fixture; no TCP claim.",
+      "log": "<VALIDATION_ROOT>/evidence/source-item-pure-cold.log",
+      "logSha256": "c1affbd504271ccc7c8d82a008512a7c3ff82005aece86e25ec5d4514ad02b5f",
+      "start": "2026-10-22T05:37:28.580701+00:00",
+      "end": "2026-10-22T05:37:28.946799+00:00"
+    },
+    {
+      "label": "source-item-host",
+      "status": "PASS",
+      "checks": 46,
+      "scope": "Actual final Host StoredAdventureInventory append/replay/state/JSON checks; synthetic grants, not transaction/TCP replacement.",
+      "log": "<VALIDATION_ROOT>/evidence/source-item-host.log",
+      "logSha256": "7331f25b386c0a1998e33b0a8d353139bbd18d8ddc26d9f2de4bd8a3eddd8c14",
+      "start": "2026-10-22T05:37:26.029493+00:00",
+      "end": "2026-10-22T05:37:26.504586+00:00"
+    },
+    {
+      "label": "runtime-contract",
+      "status": "PASS",
+      "checks": 122,
+      "scope": "Original external manifest. Standard/endurance full shape/source pins/auth preflight and commit.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-contract.log",
+      "logSha256": "5414a8c2d1eaf5351ac48c8ede045db08d381d2fc682134290e056de8508ebc9",
+      "start": "2026-10-22T05:37:26.638419+00:00",
+      "end": "2026-10-22T05:37:27.072430+00:00"
+    },
+    {
+      "label": "runtime-contract-variant",
+      "status": "PASS",
+      "checks": 122,
+      "scope": "NEW external cost-only manifest/source derivatives; same binaries.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-contract-variant.log",
+      "logSha256": "4d8804a97518e9626171efa799ae79e627109a0ebab80cb30acff204a8f0125c",
+      "start": "2026-10-22T05:37:29.251961+00:00",
+      "end": "2026-10-22T05:37:29.648823+00:00"
+    },
+    {
+      "label": "runtime-tcp-original",
+      "status": "PASS",
+      "checks": 181,
+      "scope": "Nine actual roots, configured debit, exact impact phases/witnesses, positive damage, replay/resume/cold, nine pre-impact crash recoveries.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-tcp-original.log",
+      "logSha256": "ff5bd5562c470fa39341c531ad0684fa34bb07df02d0f57fa29426a7d09aa9d8",
+      "start": "2026-10-22T05:35:46.823826+00:00",
+      "end": "2026-10-22T05:36:18.206980+00:00"
+    },
+    {
+      "label": "runtime-tcp-variant",
+      "status": "PASS",
+      "checks": 181,
+      "scope": "Same final72 DLL/exe bytes; NEW cost-only data; full nine-root TCP matrix repeated fresh.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-tcp-variant.log",
+      "logSha256": "fceb82646388b85ef813582b5e9a26fa5d50cd164bcd6515d1c6fd13d7f1fb01",
+      "start": "2026-10-22T05:36:18.492458+00:00",
+      "end": "2026-10-22T05:36:50.688390+00:00"
+    },
+    {
+      "label": "runtime-transactions",
+      "status": "PASS",
+      "checks": 38,
+      "scope": "Original real registry MP and real BusinessStore replacement rollback, forged definition denial, durable-before-live, replay/CAS.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-transactions.log",
+      "logSha256": "2494ff11eebcc37ed1a3ed34784e63c8a05b920bfd06cfe20717cce578bcdb25",
+      "start": "2026-10-22T05:37:27.193729+00:00",
+      "end": "2026-10-22T05:37:28.554577+00:00"
+    },
+    {
+      "label": "runtime-transactions-variant",
+      "status": "PASS",
+      "checks": 38,
+      "scope": "NEW costs9/7 for fists; same actual transaction checks and same production binaries.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-transactions-variant.log",
+      "logSha256": "3a8cdd52d02ed1fe7aa018c7e672c63147a9e10cff8942c8bdf7cc7057b4b949",
+      "start": "2026-10-22T05:37:29.918605+00:00",
+      "end": "2026-10-22T05:37:31.226255+00:00"
+    },
+    {
+      "label": "runtime-cross-config-original-into-variant",
+      "status": "PASS",
+      "checks": 2,
+      "scope": "Current generated original world cold rejected by NEW config without migration/write.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-cross-config-original-into-variant.log",
+      "logSha256": "a82d8e9d63297aa48e43443a20b0d40a66d84fe646470e04801471fd1e6fbca6",
+      "start": "2026-10-22T05:37:31.253620+00:00",
+      "end": "2026-10-22T05:37:32.048473+00:00"
+    },
+    {
+      "label": "runtime-cross-config-variant-into-original",
+      "status": "PASS",
+      "checks": 2,
+      "scope": "Current generated NEW world cold rejected by original config without migration/write.",
+      "log": "<VALIDATION_ROOT>/evidence/runtime-cross-config-variant-into-original.log",
+      "logSha256": "54cf219293d3701625df014656316115370627135cf6230bd4ffc7c72920adad",
+      "start": "2026-10-22T05:37:32.075359+00:00",
+      "end": "2026-10-22T05:37:32.886083+00:00"
+    },
+    {
+      "label": "source-item-root-union",
+      "status": "PASS",
+      "checks": 60,
+      "scope": "Actual final Host source item checks plus read-only current-run RootCurrent equipment10/12 + consumed medicine11 owner5/medicine3 next13 union.",
+      "log": "<VALIDATION_ROOT>/evidence/source-item-root-union.log",
+      "logSha256": "2a59ad47b66a060b8282a03816c223e62554729e813d38e545888ec54f4d7b52",
+      "start": "2026-10-22T05:57:18.112778+00:00",
+      "end": "2026-10-22T05:57:20.323780+00:00"
+    }
+  ],
+  "preservedNonzeroAttempts": [],
+  "pending": [],
+  "boundaries": [
+    "No original GS executable run. Raw1272 tasks are not1272 runnable tasks.",
+    "Task/root mutual exclusion unchanged. No old-save migration or reused historical fixture.",
+    "Merchant is actual engine headless Actor proof, not a complete live GUI playthrough.",
+    "Synthetic pure/Host state tests do not replace actual task transaction TCP.",
+    "Normal Program/Godot entrypoints and root equipment/registered-target full matrix are covered by separate final-composite validation suites and excluded from this suite count.",
+    "No production changes, production rebuild, Git write, upload or publication performed here.",
+    "Private runtime saves, generated credentials and deployed binaries remain outside source deliverables."
+  ],
+  "evidence": {
+    "sourceInventory": "evidence/SOURCE_UNCHANGED_AFTER_VALIDATION.json",
+    "fullSourceAdmission": "evidence/FULL_SOURCE_ADMISSION.json",
+    "fullSourceAdmissionTSV": "evidence/FULL_SOURCE_ADMISSION.tsv",
+    "nineSkillMatrix": "evidence/NINE_SKILL_MATRIX.json",
+    "same72Binaries": "evidence/same-final-runtime-binaries.json",
+    "merchantResourceIdentities": "evidence/MERCHANT_RESOURCE_IDENTITIES.json",
+    "testSourceLedger": "evidence/TEST_SOURCE_STAGING.json",
+    "optionalTestAdaptations": [
+      "evidence/MobileTaskConfig263-stale-fixture-adaptation.diff",
+      "evidence/MobileTaskConfig263-domain-adaptation.diff"
+    ]
+  }
+}

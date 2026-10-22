@@ -46,7 +46,7 @@ public sealed partial class BusinessServer
         return entry;
     }
     private MobilePracticeTargetStamp PracticeStamp(New_CanonicalCreatureState.CombatHealthLease proof)=>
-        new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),checked((int)proof.MaxHp),9);
+        new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),checked((int)proof.MaxHp),9){PopulationDigest=proof.Owner.ConfiguredSpawn?.PopulationDigest,WorldIdentity=proof.Owner.ConfiguredSpawn is null?null:"1/8/1"};
     private void PracticeChanged(Peer peer)
     {RetireTerminalMobileRemoteCombat(peer);RetireTerminalMobileFuhuTiming(peer);RetireTerminalMobileLuohanTiming(peer);RetireTerminalMobileJiayeTiming(peer);if(!peer.IsClosing){RememberMobileBasicAvailability(peer);Send(peer,OrdinaryCombatOp.Changed,MobilePracticeView(peer));}}
     private bool HandleMobilePracticeCast(Peer peer,Packet packet)

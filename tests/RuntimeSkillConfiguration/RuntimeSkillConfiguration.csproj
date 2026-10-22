@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel></PropertyGroup>
+<ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj"/><Reference Include="Jianxia2.Client"><HintPath>../../client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll</HintPath></Reference><Reference Include="GodotSharp"><HintPath>../../client/.godot/mono/temp/bin/Debug/GodotSharp.dll</HintPath></Reference></ItemGroup>
+</Project>

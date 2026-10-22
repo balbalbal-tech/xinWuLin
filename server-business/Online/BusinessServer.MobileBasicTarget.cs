@@ -8,12 +8,12 @@ public sealed partial class BusinessServer
     {
         if(!Monitor.IsEntered(_gate)||MobileBasicAdmission(peer,true) is not null)throw new InvalidOperationException("basic_target_owner");
         var scope=peer.MobileWorld!;var lease=scope.PlayerConnection!;
-        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,uid,peer.CombatDensityAccepted,peer.CombatFieldAccepted))throw new InvalidOperationException("basic_target_capability");
-        var entry=_mobileOrdinaryMaps?.FindSource(uid)??throw new InvalidOperationException("basic_target_missing");
+        if(!MobileBasicTargetAllowed(peer,uid))throw new InvalidOperationException("basic_target_capability");
+        var entry=_mobileOrdinaryMaps?.Find(scope.Instance.MapId,uid)??throw new InvalidOperationException("basic_target_missing");
         var world=entry.LoadedWorld??throw new InvalidOperationException("basic_target_world");
         var snap=entry.Creature.Capture();var spatial=entry.Creature.InspectProjectedState();var actual=entry.Creature.InspectRuntime();
         bool moving=actual.Action==1&&MobileCombatWanderAccepted(peer,uid)&&entry.Creature.PracticeWanderEnabled&&snap.Move.IsMoving;
-        if(world.IsRetired||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity)||
+        if(entry.Role!=MobileConfiguredSpawnRole.CombatMonster||world.IsRetired||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity)||
             !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||entry.Instance!=scope.Instance||!snap.Live||snap.IsDead||
             !ReferenceEquals(snap.CreationIdentity,entry.CreationIdentity)||!actual.PoolResolvesSame||!actual.SameFifo||!actual.AttributeOwnerIsSelf||
             actual.Kind!=0||(actual.Action!=0&&!moving)||snap.ResourceState.Hp<=0||snap.ResourceState.MaxHp!=(MobileGsNpcHealthDomain?.MaxHp??144)||entry.Creature.GsHealthDomain!=MobileGsNpcHealthDomain||entry.Creature.GsLifecycleDomain!=MobileGsNpcLifecycleDomain||
@@ -34,7 +34,7 @@ public sealed partial class BusinessServer
             if(!Monitor.IsEntered(_gate)||!MobileBasicFor(peer)||peer.IsClosing||peer.Stop.IsCancellationRequested||lease.Retired||
                 !ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,lease)||peer.WholeSelectionEpoch!=lease.SelectionEpoch||
                 !scope.Registry.IsLive(scope.Runtime!)||!scope.Registry.IsPlayerConnectionCurrent(scope.Runtime!,lease,lease.Link)||
-                !ReferenceEquals(_mobileOrdinaryMaps?.FindSource(uid),entry)||world.IsRetired||!scope.Knows(uid,entry.CreationIdentity))
+                !ReferenceEquals(_mobileOrdinaryMaps?.Find(scope.Instance.MapId,uid),entry)||world.IsRetired||!scope.Knows(uid,entry.CreationIdentity))
                 throw new InvalidOperationException("basic_target_proof_retired");
             var current=reader.Capture();var target=entry.Creature.InspectProjectedState();var owner=entry.Creature.InspectRuntime();
             if(!ReferenceEquals(current.RootLifetime,caster.RootLifetime)||current.Metric.RootRevision!=caster.Metric.RootRevision||

@@ -162,7 +162,7 @@ internal static class LiuheRootCombatArithmetic
         ValidateSource();ValidateSnapshotShape(snapshot);var config=LiuheSource.Parameters;
         if(!targetIsNpc)throw new NotSupportedException("liuhe_NEW_primary_npc_only");
         var expectedHealth=KnownEnduranceWorld(snapshot.Attributes)?MobileBladeRootEnduranceContract.TargetHealth:MobileBladeRootEnduranceContract.StandardHealth;
-        if(health!=expectedHealth||hp<1||hp>health.MaxHp)throw new NotSupportedException("liuhe_target_health_domain");
+        if((health!=expectedHealth&&health!=RegisteredSkillTargets.Health)||hp<1||hp>health.MaxHp)throw new NotSupportedException("liuhe_target_health_domain");
         var g=snapshot.Glove;var projected=Project(g);
         int rate=TrainingArithmetic.HitRate(new(BladeRootCombatArithmetic.DachengAccuracy(grant),0,0,0,10,10,5,95));
         var hit=TrainingArithmetic.DrawProbability(probabilitySeed,rate);

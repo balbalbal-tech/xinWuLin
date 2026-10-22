@@ -56,7 +56,7 @@ public sealed partial class BusinessServer
             .Select(p=>(Peer:p,Scope:p.MobileWorld!,Entries:p.MobileWorld!.OrdinaryEntries.ToArray())).ToArray();
         foreach(var r in replacements)
         {
-            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!(r.Peer.CombatPracticeAccepted&&Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,old.Subject.SourceNpcId,r.Peer.CombatDensityAccepted,r.Peer.CombatFieldAccepted)||MobileBladeRootCombatEnabled&&BladeRootPeerAccepted(r.Peer)&&TumoTargetAllowed(old.Subject.SourceNpcId)))
+            if(r.Scope.Instance!=old.Instance||!ReferenceEquals(r.Scope.Sampler,sampler)||!(r.Peer.CombatPracticeAccepted&&MobileBasicTargetAllowed(r.Peer,old.Subject.SourceNpcId)||MobileBladeRootCombatEnabled&&BladeRootPeerAccepted(r.Peer)&&TumoTargetAllowed(old.Subject.SourceNpcId)))
                 throw new InvalidOperationException("combat_rebuild_observer_scope");
             if(r.Scope.Ready&&!r.Peer.IsClosing&&(r.Scope.PlayerConnection is not{} lease||
                 !TryValidateMobilePlayerSender(lease,out var current)||!ReferenceEquals(current,r.Peer)))

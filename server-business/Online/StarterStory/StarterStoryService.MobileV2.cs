@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost.SourceItems;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.StarterStory;
@@ -20,7 +21,9 @@ internal sealed partial class StarterStoryService
         if(finish ? ActiveSlot(p,id)==0 : ActiveSlot(p,id)!=0)return finish?"starter_task_not_accepted":"starter_task_already_accepted";
         if(!finish&&mobileTaskFlow.ActiveSlots.Any(slot=>p.Tasks[slot]!=0))return "mobile_task_v2_active_task_exists";
         if(!MobileV2Conditions(finish?d.Conditions!.Finish:d.Conditions!.Accept,p,a,id))return "starter_prerequisite";
-        if(!HasRoom(p))return "starter_inventory_reserve";
+        if(time.GetUtcNow().ToUnixTimeMilliseconds()<MobileTaskSourceItemPolicy.CommittedTime(p))return "mobile_task_clock_rollback";
+        var reserve=finish?d.FinishReserve:d.AcceptReserve;
+        if(p.Inventory.FreeCells<reserve.FreeCells||p.Inventory.MaximumWeight-p.Inventory.CurrentWeight<reserve.FreeWeight)return "starter_inventory_reserve";
         try
         {
             long exp=p.Experience;var variables=new Dictionary<int,long>(p.Tasks);
@@ -30,10 +33,15 @@ internal sealed partial class StarterStoryService
                     case StarterStoryActionKind.AddTaskVariable:variables[action.Key]=checked(variables[action.Key]+action.Amount);break;
                     case StarterStoryActionKind.SetTaskVariable:variables[action.Key]=action.Amount;break;
                     case StarterStoryActionKind.Statistic:break;
+                    case StarterStoryActionKind.SourceItem:
+                        if(!finish)return "mobile_task_item_accept_unsupported";
+                        var context=MobileTaskSourceItemPolicy.Context(mobileTaskFlow,p,d,action,p.MobileTaskFlow!.Receipts.Count+1,checked(p.Revision+1),time.GetUtcNow().ToUnixTimeMilliseconds());
+                        _=SourceItemInventoryHostAdapter.StageTaskGrant(mobileTaskFlow.SourceItems,p,AuthorizedTaskItemGrant.FromCompiledFinish(mobileTaskFlow.SourceItems,context,action.Text,action.SourceName),MobileTaskSourceItemPolicy.Receipts(p),reserve.FreeCells,reserve.FreeWeight);
+                        break;
                     default:return "mobile_task_v2_action_unsupported";}
             if(variables.Values.Any(x=>x<0))return "mobile_task_v2_variable_domain";
         }
-        catch(Exception e) when(e is OverflowException or InvalidDataException){return "mobile_task_v2_reward_domain";}
+        catch(Exception e) when(e is OverflowException or InvalidDataException or InvalidOperationException){return "mobile_task_v2_reward_domain";}
         return "";
     }
     private StarterStoryReply ExecuteMobileV2(StarterStoryCaller caller,string npc,int id,long revision,bool finish)=>
@@ -45,9 +53,18 @@ internal sealed partial class StarterStoryService
             else{p.Tasks[slot]=id;p.Tasks[cell.Variable]&=~cell.Mask;}
             long before=p.Experience;
             var actions=finish?d.Actions!.Finish:d.Actions!.Accept;
-            ApplySourceActions(p,a,actions,effects,rules);
-            var h=p.MobileTaskFlow!;
+            var h=p.MobileTaskFlow!;long acceptedMs=time.GetUtcNow().ToUnixTimeMilliseconds();var grants=new List<SourceItemGrantReceipt>();
+            foreach(var action in actions)
+            {
+                if(action.Kind!=StarterStoryActionKind.SourceItem){ApplySourceActions(p,a,new[]{action},effects,rules);continue;}
+                var context=MobileTaskSourceItemPolicy.Context(rules,p,d,action,h.Receipts.Count+1,checked(p.Revision+1),acceptedMs);
+                var authority=AuthorizedTaskItemGrant.FromCompiledFinish(rules.SourceItems,context,action.Text,action.SourceName);
+                var grant=SourceItemInventoryHostAdapter.StageTaskGrant(rules.SourceItems,p,authority,MobileTaskSourceItemPolicy.Receipts(p),d.FinishReserve.FreeCells,d.FinishReserve.FreeWeight);
+                if(grant.Replayed||grant.PlayerRevision!=p.Revision+1)throw new InvalidDataException("mobile_task_item_stage_contract");
+                p.Inventory=grant.Inventory;grants.Add(grant.Receipt);
+                effects.Add(new("source-item-grant-only",action.SourceId,0,grant.Receipt.InstanceId,action.SourceName));
+            }
             h.Receipts.Add(new(h.Receipts.Count+1,id,finish,checked(p.Revision+1),a.Level,slot,p.Experience-before,
-                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount)));
+                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly()));
         });
 }

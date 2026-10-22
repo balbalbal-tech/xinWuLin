@@ -13,6 +13,8 @@ public partial class BusinessMain
     internal BusinessWorldProfile? WorldProfileOverride { get; init; }
     private BusinessWorldProfile _worldProfile;
     private bool _worldProfileConfigured, _worldProfileRejected, _mobileExiting, _mobileConnecting;
+    private int _mobileTaskFlowVersion;
+    private bool _mobileRegisteredSkillTargetsEnabled;
     private bool _mobileOnePathEnabled;
     private bool _mobileRepeatedEnabled;
     private bool _mobileOwnerHpFixtureEnabled;
@@ -109,6 +111,8 @@ public partial class BusinessMain
     {
         try
         {
+            _mobileTaskFlowVersion=MobileTaskFlowContract.ParseLaunchArguments(args);
+            _mobileRegisteredSkillTargetsEnabled=RegisteredSkillTargetsLaunch.ParseArguments(args);
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
             _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
             if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
@@ -150,6 +154,21 @@ public partial class BusinessMain
             _mobileBladeRootCombatEnabled=MobileBladeRootCombatLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileBladeRootFieldEnabled=MobileBladeRootFieldLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileBladeRootEnduranceEnabled=MobileBladeRootEnduranceLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
+            if(_mobileBladeRootCombatEnabled||_mobileBladeRootFieldEnabled||_mobileBladeRootEnduranceEnabled)
+            {
+                // External data is deliberately not loaded from a compiled fallback or Lua.
+                // Works with Godot byte-loaded assemblies and exported projects alike.
+                // GlobalizePath(res://) is not an exported-file path. Keep this data external.
+                string costPath=OS.HasFeature("editor")?ProjectSettings.GlobalizePath("res://config/runtime-skill-costs.json"):Path.Combine(Path.GetDirectoryName(OS.GetExecutablePath())!,MobileSkillRuntimeConfiguration.RelativePath);
+                try
+                {
+                    if(MobileSkillRuntimeConfiguration.IsInitialized)throw new InvalidDataException("skill_cost_configuration_loaded_before_godot_bootstrap");
+                    MobileSkillRuntimeConfiguration.InitializeFromFile(costPath);
+                }
+                catch(Exception error) when(error is IOException or InvalidDataException or UnauthorizedAccessException)
+                {GD.PushError("SKILL_COST_CONFIGURATION_FAILED path="+costPath+" reason="+error.Message);throw new InvalidDataException("skill_cost_configuration_unavailable:"+error.Message,error);}
+                GD.Print("SKILL_COST_CONFIGURATION identity="+MobileSkillRuntimeConfiguration.Current.Identity+" source="+MobileSkillRuntimeConfiguration.Current.SourceProfile+" firstExplicitBootstrap=true path="+costPath);
+            }
             _configuredEquipmentCombatLaunchEnabled=Jianxia2.Shared.ConfiguredWeaponCombatLaunch.ClientEnabled(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileBladeRootEnduranceEnabled&&_mobileEquipmentCrossMapEnabled&&_mobileRepeatedEnabled&&_mobileMultiCornerPathEnabled,ConfiguredEquipmentCombatEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
@@ -216,6 +235,16 @@ public partial class BusinessMain
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
                 !int.TryParse(args[ports[0].index + 1], out _port) || _port is < 1 or > 65535))
                 throw new InvalidDataException("business_port_flag_invalid");
+            if(_mobileTaskFlowVersion!=0&&(_worldProfile!=BusinessWorldProfile.MobileDecompressedBootstrapV1||
+                !_mobileEquipmentCrossMapEnabled||!_mobileStarter261Enabled||!_mobileManualLevelUpEnabled||
+                _mobileCombatPracticeEnabled||_mobileCombatBasicAttackEnabled||_mobileCombatMedicineEnabled||_mobileCombatHpMedicineEnabled||
+                _mobileWeaponSupplyEnabled||_mobileWeaponInstanceEnabled||_mobileEquipmentCombatEnabled||_mobileBladeActionDemoEnabled||
+                _mobileBladeRootCombatEnabled||_mobileBladeRootFieldEnabled||_mobileBladeRootEnduranceEnabled))
+                throw new InvalidDataException("mobile_task_v3_profile_combination_unsupported");
+            if(_mobileRegisteredSkillTargetsEnabled&&(_worldProfile!=BusinessWorldProfile.MobileDecompressedBootstrapV1||
+                !_mobileBladeRootEnduranceEnabled||!_mobileEquipmentCrossMapEnabled||!_mobileRepeatedEnabled||!_mobileMultiCornerPathEnabled||
+                _mobileGsNpcHealthV2Enabled||_mobileTaskFlowVersion!=0))
+                throw new InvalidDataException("registered_targets_require_isolated_endurance");
             _worldProfileConfigured = true;
             return true;
         }

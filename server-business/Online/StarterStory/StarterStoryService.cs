@@ -47,6 +47,7 @@ internal sealed partial class StarterStoryService
         this.awardExperience = awardExperience ?? StarterStoryPolicy.AwardExperience;
         this.time = time ?? TimeProvider.System;
         Validate(state);MobileTaskFlowPolicy.Validate(state,mobileTaskFlow);
+        if(mobileTaskFlow is not null&&state.AdventurePlayers.Values.Any(p=>p.MobileTaskFlow is not null&&MobileTaskSourceItemPolicy.CommittedTime(p)>this.time.GetUtcNow().ToUnixTimeMilliseconds()))throw new InvalidDataException("mobile_task_clock_rollback");
         if (catalog.CityTour is null && state.AdventurePlayers.Values.Any(p => p.CityTour is not null))
             throw new InvalidDataException("city_catalog_required_for_existing_state");
         if (catalog.CityTour is not null) CityTourContacts.Validate(navigation);

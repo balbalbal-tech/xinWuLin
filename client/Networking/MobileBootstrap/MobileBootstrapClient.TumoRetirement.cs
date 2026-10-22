@@ -9,8 +9,11 @@ public sealed partial class MobileBootstrapClient
         string? Request, int Generation, string Session, uint Serial, ulong Instance, ObjGuid Target, MobileBladeActionDefinition? Definition)
     {
         public BladeGasSupplyPending? GasSupply { get; init; }
+        public bool RegisteredTargets {get;init;}
+        public RegisteredTargetRef? RegisteredTarget {get;init;}
         public bool RootCombat { get; init; }
         public int RootCatalogVersion { get; init; }
+        public string? SkillCostIdentity { get; init; }
         public bool BasicAttackAccepted { get; init; }
         public bool BladeBasicAttackAccepted { get; init; }
         public bool GloveBasicAttackAccepted { get; init; }
@@ -28,7 +31,8 @@ public sealed partial class MobileBootstrapClient
     }
     private TumoRetiredPrefix? _tumoRetiredPrefix;
     private bool TumoRetiredPrefixCurrent => _tumoRetiredPrefix is { } held && Phase == MobileBootstrapPhase.Leaving &&
-        held.Connection == ConnectionGeneration && held.Epoch + 1 == ScopeEpoch && _worldOwner is null;
+        held.Connection == ConnectionGeneration && held.Epoch + 1 == ScopeEpoch && _worldOwner is null &&
+        (!held.RootCombat || held.SkillCostIdentity == _acceptedSkillCostIdentity && held.SkillCostIdentity == MobileSkillCostDomains.SourceDigest);
     private TumoRetiredPrefix? CaptureTumoLeavingPrefix()
     {
         if (TumoRetiredPrefixCurrent && _tumoRetiredPrefix is { } old) return old with { Epoch = ScopeEpoch };
@@ -36,7 +40,7 @@ public sealed partial class MobileBootstrapClient
         return new(ConnectionGeneration, ScopeEpoch, hero.Guid, (int)EnteredMap!.InstanceGuid.MapId, _tumoStateRequest,
             _tumoState?.Generation ?? 0, _tumoState?.MovementSession ?? "", _tumoRoot?.Serial ?? 0,
             _tumoRoot?.Instance ?? 0, _tumoRoot?.Target.Guid ?? default, _tumoRoot?.Definition)
-        { StaffBasicAttackAccepted = _bladeRootStaffBasicAttackAccepted, GloveBasicAttackAccepted = _bladeRootGloveBasicAttackAccepted, BladeBasicAttackAccepted = _bladeRootBladeBasicAttackAccepted, BasicAttackAccepted = _bladeRootBasicAttackAccepted, GasSupply = _bladeGasSupply, RootCombat = BladeRootMode, RootCatalogVersion = _acceptedRootCatalogVersion, RootField = EnableBladeRootField, RootEndurance = EnableBladeRootEndurance, EnduranceCamp = BladeRootEnduranceCampAdmitted, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
+        { RegisteredTargets=EnableRegisteredSkillTargets,RegisteredTarget=_tumoRoot?.RegisteredTarget, StaffBasicAttackAccepted = _bladeRootStaffBasicAttackAccepted, GloveBasicAttackAccepted = _bladeRootGloveBasicAttackAccepted, BladeBasicAttackAccepted = _bladeRootBladeBasicAttackAccepted, BasicAttackAccepted = _bladeRootBasicAttackAccepted, GasSupply = _bladeGasSupply, RootCombat = BladeRootMode, RootCatalogVersion = _acceptedRootCatalogVersion, SkillCostIdentity = _acceptedSkillCostIdentity, RootField = EnableBladeRootField, RootEndurance = EnableBladeRootEndurance, EnduranceCamp = BladeRootEnduranceCampAdmitted, TargetGeneration = _tumoRoot?.TargetGeneration ?? 0, Stage = _tumoStage,
             Witness = _bladeRootWitness, ImpactsConsumed = _bladeRootImpactsConsumed, FirstImpactLethalSkip = _bladeRootFirstImpactLethalSkip, ImpactInvalidated = _bladeRootImpactInvalidated };
     }
     private bool TryDrainRetiredTumoPacket(Jianxia2.Shared.Packet packet)
@@ -49,13 +53,13 @@ public sealed partial class MobileBootstrapClient
         {
             var state = ReadControl<MobileTumoDemoState>(packet);
             string retiredMode=held.RootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:held.RootField?MobileBladeRootFieldContract.RuntimeMode:held.RootCombat?MobileBladeRootCombatContract.RuntimeMode:"";
-            if(held.RootCombat&&!MobileAggregatedQiRecoveryWireContract.MatchesState(state,retiredMode))return false;
+            if(held.RootCombat&&!(held.RegisteredTargets?RegisteredTargetSourceStateValid(state,retiredMode):MobileAggregatedQiRecoveryWireContract.MatchesState(state,retiredMode)))return false;
             bool owner = state.CharacterId == held.Hero.Uid && state.MapId == held.Map &&
                 state.PolicyId == (held.RootEndurance ? MobileBladeRootEnduranceContract.PolicyId : held.RootField ? MobileBladeRootFieldContract.PolicyId : held.RootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) &&
                 (held.RootCombat ? held.RootCatalogVersion > 0 && held.RootCatalogVersion == _acceptedRootCatalogVersion && state.ActionCatalogVersion == held.RootCatalogVersion : state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion) &&
                 (state.RequestId.Length == 0 || state.RequestId == held.Request) &&
                 (held.Generation == 0 || state.Generation == held.Generation && state.MovementSession == held.Session);
-            if (!owner || !TumoTargetStateShapeValid(state, held.RootField, held.EnduranceCamp) || !TumoTargetHealthShapeValid(state, held.RootEndurance) ||
+            if (!owner || !TumoTargetStateShapeValid(state, held.RootField, held.EnduranceCamp,held.RegisteredTargets) || !TumoTargetHealthShapeValid(state, held.RootEndurance,held.RegisteredTargets) ||
                 !(held.RootCombat ? MobileDachengPassiveContract.IsGrantValid(state.DachengPassive) : state.DachengPassive is null) ||
                 !TumoBasicStateShapeValid(state, held.BasicAttackAccepted, held.BladeBasicAttackAccepted, held.GloveBasicAttackAccepted, held.StaffBasicAttackAccepted) || !TumoCooldownStateShapeValid(state, held.RootCombat) || !TumoGasStateShapeValid(state, held.RootCombat)) return false;
             if (!held.RootCombat) return state.RootImpact is null;
@@ -68,7 +72,7 @@ public sealed partial class MobileBootstrapClient
             if (held.Ended || !TumoImpactStageValid(held.Definition, held.Stage) || held.FirstImpactLethalSkip || held.ImpactInvalidated || held.Witness is not null ||
                 held.Definition is not { } stateDefinition || !state.Saved || !(state.Definitions.Any(d => Equals(d, stateDefinition)) || held.BasicAttackAccepted && state.BasicAttack?.Definition == stateDefinition || held.BladeBasicAttackAccepted && state.BladeBasicAttack?.Definition == stateDefinition || held.GloveBasicAttackAccepted && state.GloveBasicAttack?.Definition == stateDefinition || held.StaffBasicAttackAccepted && state.StaffBasicAttack?.Definition == stateDefinition) ||
                 witness.Ordinal != held.ImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(stateDefinition, witness.Ordinal) ||
-                !(held.EnduranceCamp ? MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness) : held.RootEndurance ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : held.RootField ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness)) || witness.CastSerial != held.Serial ||
+                !(held.RegisteredTargets?RegisteredSkillTargets.Witness(witness)&&witness.RegisteredTarget==held.RegisteredTarget:held.EnduranceCamp ? MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness) : held.RootEndurance ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : held.RootField ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness)) || witness.CastSerial != held.Serial ||
                 witness.CastInstance != held.Instance || witness.DefinitionId != stateDefinition.DefinitionId ||
                 witness.TargetUid != held.Target.Uid || witness.TargetCreationGeneration != held.TargetGeneration ||
                 state.PendingCastSerial != held.Serial || state.PendingCastInstance != held.Instance || state.PendingDefinitionId != stateDefinition.DefinitionId)

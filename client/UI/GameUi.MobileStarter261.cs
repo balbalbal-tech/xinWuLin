@@ -51,9 +51,15 @@ public partial class GameUi
         // Text and eligibility come from the real 2107 receipt. This is a NEW
         // finite adapter, not a reconstructed 241 RPC option list or task journal.
         string sourceTalk = task is null ? "" : string.Join("\n", task.Accepted ? task.FinishDialogue : task.AcceptDialogue);
-        string text = name + "\n" + (task?.Name ?? "任务261") + "\n" + status;
+        string text = name + "\n" + (task?.Name ?? (reply?.TaskFlowVersion==MobileTaskFlowContract.Version?"当前任务":"任务261")) + "\n" + status;
         if (sourceTalk.Length > 0) text += "\n" + sourceTalk;
         text += reply?.TaskFlowVersion == MobileTaskFlowContract.Version ? "\nNEW：按当前服务器任务能力开放；奖励、等级和经验由服务器确认" : "\nNEW：仅任务261；奖励、等级和经验由服务器确认";
+        if(reply?.TaskFlowVersion==MobileTaskFlowContract.Version && reply.State is {} inventory)
+        {
+            text+="\n任务奖励背包（服务器只读）：";
+            text+=inventory.Items.Count==0?"空":string.Join("；",inventory.Items.OrderBy(i=>i.BagCell).Select(i=>$"{i.Name} ×{i.Quantity}（格{i.BagCell+1}，重量{i.Weight}）"));
+            text+="\nNEW：来源物品仅可入袋与查看；未开放穿戴、使用或战斗属性。";
+        }
         var rich = panel.SetRichText("$connectLbl", GsText(text.Replace("\\n", "\n")), name, actor);
         Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
         float row = panel.GridCell(grid).Y;

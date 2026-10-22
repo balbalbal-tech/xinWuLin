@@ -7,7 +7,7 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
 // BEGIN GENERATED ORDINARY NPC PRESENTATION V1
-public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6 }
+public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6, Creature1438 = 7 }
 public sealed record OrdinaryNpcProp(uint ModelId, string ResourceName, string ModelPath);
 public sealed record OrdinaryNpcPresentation(OrdinaryAssetContract Asset, uint PrototypeId, uint ModelId, string ModelPath, bool ShowCombatStats, int FallbackHeading, OrdinaryNpcProp? RightProp);
 public static class OrdinaryNpcPresentations
@@ -17,6 +17,7 @@ public static class OrdinaryNpcPresentations
         new(OrdinaryAssetContract.Creature1797, 1797u, 4300u, "res://assets/characters/npc_10170.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1166, 1166u, 4152u, "res://assets/characters/npc_10107.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1449, 1449u, 4134u, "res://assets/characters/npc_10088.gltf", false, 270, null),
+        new(OrdinaryAssetContract.Creature1438, 1438u, 4115u, "res://assets/characters/npc_10069.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1183, 1183u, 4058u, "res://assets/characters/monster_10019.gltf", true, 270, null),
     });
     public static IReadOnlyList<OrdinaryNpcPresentation> Entries => entries;
@@ -147,7 +148,7 @@ public sealed class New_OrdinaryRenderScope
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
     public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false, bool allowBladeEnduranceCamp = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false, bool allowBladeEnduranceCamp = false, IReadOnlyList<MobileConfiguredSpawnDescriptor>? configuredSpawns = null)
     {
         if(allowBladeEnemyChase&&(!allowCombatNpc||!crossMapEntries||allowPathMotion||allowCombatWander||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("blade_enemy_chase_scope");
         if(allowBladeEnduranceCamp && (!allowCombatNpc || allowCombatDensity || allowCombatField || allowPathMotion || allowCombatWander || admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !crossMapEntries))throw new ArgumentException("blade_endurance_camp_scope");
@@ -168,7 +169,12 @@ public sealed class New_OrdinaryRenderScope
             throw new ArgumentException("ordinary_admission_policy");
         if(allowPathMotion && (admissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) || !(instance.MapId==25||allowCrossMapRemote&&instance.MapId==8)))throw new ArgumentException("ordinary_path_policy");
         if (allowWestCreature && (admissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId != 8 || allowPathMotion)) throw new ArgumentException("ordinary_west_policy");
-        IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries, includeLearningNpc: crossMapEntries, includeCombatNpc: allowCombatNpc, includeCombatDensity: allowCombatDensity, includeCombatField: allowCombatField) : Array.Empty<MobileOrdinaryDefinition>();
+        IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries, includeLearningNpc: crossMapEntries, includeCombatNpc: allowCombatNpc && configuredSpawns?.Any(d=>d.Role==MobileConfiguredSpawnRole.CombatMonster)!=true, includeCombatDensity: allowCombatDensity, includeCombatField: allowCombatField) : Array.Empty<MobileOrdinaryDefinition>();
+        if(configuredSpawns is not null)
+        {
+            foreach(var d in configuredSpawns){MobileConfiguredSpawnCatalog.RequireCanonical(d);if(d.MapId!=instance.MapId)throw new ArgumentException("configured_render_map");if(d.Role==MobileConfiguredSpawnRole.CombatMonster&&(!allowCombatNpc||allowBladeEnduranceCamp||allowBladeEnemyChase||allowCombatDensity||allowCombatField))throw new ArgumentException("configured_render_basic_only");}
+            entries=entries.Concat(configuredSpawns.Select(d=>d.Definition)).ToArray();
+        }
         if(allowBladeEnduranceCamp && instance.MapId==8)entries=entries.Concat(MobileBladeEnduranceCampContract.TargetCatalog).ToArray();
         if (admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && (entries.Count != capacity || crossMapEntries && allowPathMotion)) throw new ArgumentException("ordinary_entry_table");
         definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(entries.ToDictionary(d => ObjGuid.Create(d.SpawnId,10)));

@@ -1,0 +1,14 @@
+{
+  "label": "task-original",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-task-original/Jianxia2.BusinessHost.Tests.dll",
+    "<SOURCE_ROOT>",
+    "<PINNED_MAPS>",
+    "<PRIVATE_TEST_OUTPUT>/task-original"
+  ],
+  "start": "2026-10-22T05:35:37.700713+00:00",
+  "end": "2026-10-22T05:35:46.700362+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/task-original.log"
+}

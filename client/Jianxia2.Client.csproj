@@ -8,4 +8,7 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj" /><ProjectReference Include="../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /></ItemGroup>
+  <Target Name="CopySkillCostConfigurationForGodot" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="../config/runtime-skill-costs.json" DestinationFiles="config/runtime-skill-costs.json" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

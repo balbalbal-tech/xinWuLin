@@ -16,7 +16,7 @@ internal sealed class StarterStoryConditionRules
     { Accept = Array.AsReadOnly(accept); Finish = Array.AsReadOnly(finish); }
     internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows)
     {
-        if(rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() is <1 or >256) throw Invalid();
+        if(rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() >4096) throw Invalid();
         var definitions = new Dictionary<int,StarterStoryCondition>();
         foreach(var row in rows.EnumerateArray())
         {
@@ -33,8 +33,8 @@ internal sealed class StarterStoryConditionRules
                     // Rebirth is not modeled by this admitted first slice.
                     Tail(3); condition=new(id,StarterStoryConditionKind.MinimumLevel,Value:Number(c[2],1,100)); break;
                 case "Tv":
-                    Tail(5); if(c[2]!="3359" || c[4]!="1") throw Invalid();
-                    condition=new(id,StarterStoryConditionKind.TaskVariableEquals,3359,Number(c[3],0,int.MaxValue)); break;
+                    Tail(5); if(c[2] is not("3359" or "3378") || c[4]!="1") throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.TaskVariableEquals,Number(c[2],1,int.MaxValue),Number(c[3],0,int.MaxValue)); break;
                 case "CheckPlayerRoute":
                     Tail(3); if(c[2]!="1") throw Invalid();
                     condition=new(id,StarterStoryConditionKind.NoPlayerRoute); break;
@@ -49,7 +49,7 @@ internal sealed class StarterStoryConditionRules
         }
         StarterStoryCondition[] References(string text, bool accepting)
         {
-            if(text.Length>512 || accepting && text.Length==0) throw Invalid();
+            if(text.Length>512) throw Invalid();
             if(text.Length==0) return [];
             string[] tokens=text.Split('&');
             if(tokens.Length>32) throw Invalid();
@@ -57,8 +57,7 @@ internal sealed class StarterStoryConditionRules
             foreach(string token in tokens)
             {
                 int id=Number(token,1,int.MaxValue);
-                if(!seen.Add(id)||!definitions.TryGetValue(id,out var condition) ||
-                    (accepting ? condition.Kind==StarterStoryConditionKind.SourceEquipment : condition.Kind!=StarterStoryConditionKind.SourceEquipment)) throw Invalid();
+                if(!seen.Add(id)||!definitions.TryGetValue(id,out var condition)) throw Invalid();
                 result.Add(condition);
             }
             return result.ToArray();

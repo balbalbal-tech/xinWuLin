@@ -232,18 +232,18 @@ internal static class MobileBladeRootCombatPolicy
         {Version:EnduranceVersion,Policy:MobileBladeRootEnduranceContract.RuntimeMode} marker&&marker.Sha256==EnduranceHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2EnduranceVersion||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostEnduranceVersion;
     internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state)||EnduranceWorldEnabled(state);
     internal static int LedgerVersion(OnlineState state)=>WorldEnabled(state)?state.MobileTumoWorld!.Version:throw new InvalidDataException("blade_root_world_version");
-    internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>EnduranceWorldEnabled(state)?
+    internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>RegisteredSkillTargetStore.Enabled(state)?RegisteredSkillTargets.Health:EnduranceWorldEnabled(state)?
         MobileBladeRootEnduranceContract.TargetHealth:MobileBladeRootEnduranceContract.StandardHealth;
     internal static MobileBladeTargetHealthPolicy TargetHealthFor(OnlineState state,StoredMobileTumoCast cast)
     {
         bool endurance=EnduranceWorldEnabled(state);
-        if(endurance?cast.TargetHealth!=MobileBladeRootEnduranceContract.TargetHealth:cast.TargetHealth is not null)
+        if(endurance?cast.TargetHealth!=HealthPolicy(state):cast.TargetHealth is not null)
             throw new InvalidDataException("blade_root_accepted_target_health");
         return HealthPolicy(state);
     }
     internal static void RequireAcceptedTargetUid(OnlineState state,uint? uid)
     {
-        if(EnduranceWorldEnabled(state)?uid is not uint enduranceUid||!MobileBladeEnduranceCampContract.IsTarget(enduranceUid):
+        if(RegisteredSkillTargetStore.Enabled(state)?uid is not uint registeredUid||!MobileConfiguredSpawnCatalog.IsMonster(registeredUid):EnduranceWorldEnabled(state)?uid is not uint enduranceUid||!MobileBladeEnduranceCampContract.IsTarget(enduranceUid):
            FieldWorldEnabled(state)?uid is not uint actual||!MobileBladeRootFieldContract.IsTarget(actual):uid is not null)
             throw new InvalidDataException("blade_root_accepted_target_uid");
     }

@@ -135,7 +135,7 @@ public partial class BusinessMain
     {
         // The original single-target receipt remains valid only in its own
         // capability. Density/field require a unique actual server row for this UID.
-        if (!owner.EnableCombatDensity && !owner.EnableCombatField) return uid == 28732 ? lesson?.TargetCreationGeneration : null;
+        if (!owner.EnableGsNpcHealthV2 && !owner.EnableCombatDensity && !owner.EnableCombatField) return uid == 28732 ? lesson?.TargetCreationGeneration : null;
         var rows = lesson?.Targets?.Where(target => target.TargetUid == uid).ToArray();
         return rows is { Length: 1 } && rows[0].CreationGeneration > 0 ? rows[0].CreationGeneration : null;
     }

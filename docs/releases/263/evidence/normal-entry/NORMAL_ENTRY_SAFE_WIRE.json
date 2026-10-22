@@ -1,0 +1,512 @@
+{
+  "program-godot-task3-initial-reconnect": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1000,
+      "safe": {
+        "taskFlowVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "taskFlowVersionAccepted": 3,
+        "taskFlowCatalogIdentity": "37ad93097cbfc2097ae1682a2e92975cb98dd20eaa8cb5c5a1dfdc0b3a0e1abe",
+        "taskFlowExperienceDomain": {
+          "quantum": 10,
+          "maximum": 20,
+          "validShape": true
+        },
+        "taskFlowNpcRoles": [
+          {
+            "key": "yesou",
+            "name": "野叟",
+            "sourceSpawnId": 24849,
+            "entryId": 1116,
+            "modelId": 4075,
+            "mapId": 25,
+            "validShape": true
+          },
+          {
+            "key": "weapons",
+            "name": "武器店老板",
+            "sourceSpawnId": 24834,
+            "entryId": 1438,
+            "modelId": 4115,
+            "mapId": 25,
+            "validShape": true
+          }
+        ],
+        "taskItemPolicyIdentity": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+        "taskItemCapabilities": [
+          {
+            "genre": 0,
+            "detail": 0,
+            "particular": 10015,
+            "name": "侠少护腕",
+            "weight": 35,
+            "requiredLevelMetadata": 1,
+            "authority": "balbalbal-tech/gs",
+            "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+            "sourcePath": "settings/item/weapon.txt",
+            "sourceBytes": 671894,
+            "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+            "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+            "physicalLine": 988,
+            "rowSha256": "3bccd6028091577f2a4cc7e2d5ec134d3d95ded8faa2a5e38b9185c26a5006ab",
+            "sourceIdentity": "be70472aa92b32699f13f3cf7edff7783932eb813b13527dc37790708fea89cb",
+            "definitionIdentity": "de51dbf18454aa35ce7a23b92c8bf5f78313ed2c122a415519686f6775fd872c",
+            "policyIdentity": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+            "policyId": "NEW-source-item-grant-only-v1",
+            "mechanism": "NEW-singleton-bag-only-no-use-no-equip-v1",
+            "grantOnly": true,
+            "canEquip": false,
+            "canUse": false,
+            "combatStatsAvailable": false
+          }
+        ],
+        "taskItemBindings": [
+          {
+            "taskId": 262,
+            "actionSourceId": 244,
+            "taskDefinitionIdentity": "b53281d1a76ef307e61fafaca612505cc84b63cb303255598b9c9e9aaf7eb1d6",
+            "definitionIdentity": "de51dbf18454aa35ce7a23b92c8bf5f78313ed2c122a415519686f6775fd872c",
+            "rawSourceArguments": "0,0,10015,1,1,-1,-1,-1,-1,-1,-1"
+          }
+        ]
+      }
+    },
+    {
+      "session": 2,
+      "direction": "C",
+      "opcode": 1003,
+      "safe": {
+        "taskFlowVersion": 3
+      }
+    },
+    {
+      "session": 2,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "taskFlowVersionAccepted": 3,
+        "taskFlowCatalogIdentity": "37ad93097cbfc2097ae1682a2e92975cb98dd20eaa8cb5c5a1dfdc0b3a0e1abe",
+        "taskFlowExperienceDomain": {
+          "quantum": 10,
+          "maximum": 20,
+          "validShape": true
+        },
+        "taskFlowNpcRoles": [
+          {
+            "key": "yesou",
+            "name": "野叟",
+            "sourceSpawnId": 24849,
+            "entryId": 1116,
+            "modelId": 4075,
+            "mapId": 25,
+            "validShape": true
+          },
+          {
+            "key": "weapons",
+            "name": "武器店老板",
+            "sourceSpawnId": 24834,
+            "entryId": 1438,
+            "modelId": 4115,
+            "mapId": 25,
+            "validShape": true
+          }
+        ],
+        "taskItemPolicyIdentity": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+        "taskItemCapabilities": [
+          {
+            "genre": 0,
+            "detail": 0,
+            "particular": 10015,
+            "name": "侠少护腕",
+            "weight": 35,
+            "requiredLevelMetadata": 1,
+            "authority": "balbalbal-tech/gs",
+            "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+            "sourcePath": "settings/item/weapon.txt",
+            "sourceBytes": 671894,
+            "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+            "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+            "physicalLine": 988,
+            "rowSha256": "3bccd6028091577f2a4cc7e2d5ec134d3d95ded8faa2a5e38b9185c26a5006ab",
+            "sourceIdentity": "be70472aa92b32699f13f3cf7edff7783932eb813b13527dc37790708fea89cb",
+            "definitionIdentity": "de51dbf18454aa35ce7a23b92c8bf5f78313ed2c122a415519686f6775fd872c",
+            "policyIdentity": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+            "policyId": "NEW-source-item-grant-only-v1",
+            "mechanism": "NEW-singleton-bag-only-no-use-no-equip-v1",
+            "grantOnly": true,
+            "canEquip": false,
+            "canUse": false,
+            "combatStatsAvailable": false
+          }
+        ],
+        "taskItemBindings": [
+          {
+            "taskId": 262,
+            "actionSourceId": 244,
+            "taskDefinitionIdentity": "b53281d1a76ef307e61fafaca612505cc84b63cb303255598b9c9e9aaf7eb1d6",
+            "definitionIdentity": "de51dbf18454aa35ce7a23b92c8bf5f78313ed2c122a415519686f6775fd872c",
+            "rawSourceArguments": "0,0,10015,1,1,-1,-1,-1,-1,-1,-1"
+          }
+        ]
+      }
+    }
+  ],
+  "program-godot-root-original": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1000,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 2
+      }
+    },
+    {
+      "session": 2,
+      "direction": "C",
+      "opcode": 1003,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 2,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 2
+      }
+    }
+  ],
+  "program-godot-root-new": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1000,
+      "safe": {
+        "skillCostConfigurationSha256": "17F150B70FC98C67A6D41E83E80CE7E355F2869E7AD9072738AE6FC2E7C4E83E",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "17F150B70FC98C67A6D41E83E80CE7E355F2869E7AD9072738AE6FC2E7C4E83E",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 2
+      }
+    },
+    {
+      "session": 2,
+      "direction": "C",
+      "opcode": 1003,
+      "safe": {
+        "skillCostConfigurationSha256": "17F150B70FC98C67A6D41E83E80CE7E355F2869E7AD9072738AE6FC2E7C4E83E",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 2,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "17F150B70FC98C67A6D41E83E80CE7E355F2869E7AD9072738AE6FC2E7C4E83E",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 2
+      }
+    }
+  ],
+  "program-godot-registered-targets-initial-reconnect": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1000,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "rootMedicineMaxVersion": 3,
+        "registeredSkillTargetsSha256": "8432afa4b28360e2c87c85ae7efb173def2f2f9824a749d5eaccbf869c9284fe"
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "rootMedicineSelectedVersion": 2,
+        "registeredSkillTargetsSha256": "8432afa4b28360e2c87c85ae7efb173def2f2f9824a749d5eaccbf869c9284fe",
+        "registeredTargetHealthDomain": {
+          "domainId": "31a83b4f9c51068aaa04edb6e5da90498ecec3a71a2672ebb84018bbf36e5a4f",
+          "gsSourceSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+          "gsRowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+          "gsTemplateKey": "无赖",
+          "displayPrototypeId": 1183,
+          "displayModelId": 4058,
+          "gsBaseHp": 144,
+          "newMultiplier": 1,
+          "maxHp": 144
+        }
+      }
+    },
+    {
+      "session": 2,
+      "direction": "C",
+      "opcode": 1003,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "rootMedicineMaxVersion": 3,
+        "registeredSkillTargetsSha256": "8432afa4b28360e2c87c85ae7efb173def2f2f9824a749d5eaccbf869c9284fe"
+      }
+    },
+    {
+      "session": 2,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "rootMedicineSelectedVersion": 2,
+        "registeredSkillTargetsSha256": "8432afa4b28360e2c87c85ae7efb173def2f2f9824a749d5eaccbf869c9284fe",
+        "registeredTargetHealthDomain": {
+          "domainId": "31a83b4f9c51068aaa04edb6e5da90498ecec3a71a2672ebb84018bbf36e5a4f",
+          "gsSourceSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+          "gsRowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+          "gsTemplateKey": "无赖",
+          "displayPrototypeId": 1183,
+          "displayModelId": 4058,
+          "gsBaseHp": 144,
+          "newMultiplier": 1,
+          "maxHp": 144
+        }
+      }
+    }
+  ],
+  "program-godot-equipment-enabled-reconnect": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1001,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 3,
+        "configuredSourceOffer": {
+          "version": 3,
+          "sha256": "0674cbd1230707f27994f637e10a2677580bd5e04cffaa769859d54cf90619ca",
+          "bindingCount": 1,
+          "sourceSha256s": [
+            "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+          ]
+        }
+      }
+    },
+    {
+      "session": 2,
+      "direction": "C",
+      "opcode": 1003,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 2,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 3,
+        "configuredSourceOffer": {
+          "version": 3,
+          "sha256": "0674cbd1230707f27994f637e10a2677580bd5e04cffaa769859d54cf90619ca",
+          "bindingCount": 1,
+          "sourceSha256s": [
+            "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+          ]
+        }
+      }
+    }
+  ],
+  "program-godot-equipment-default-off": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1001,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 3
+      }
+    }
+  ],
+  "program-godot-equipment-no-admission-off": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1001,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": true,
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEnduranceAccepted": true,
+        "bladeRootEnduranceCampAccepted": true,
+        "rootMedicineSelectedVersion": 3
+      }
+    }
+  ],
+  "program-godot-equipment-no-admission-reject": [
+    {
+      "session": 1,
+      "direction": "C",
+      "opcode": 1001,
+      "safe": {
+        "skillCostConfigurationSha256": "0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3",
+        "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+        "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+        "playerRootCatalogVersion": 46,
+        "bladeRootEndurance": true,
+        "bladeRootEnduranceCamp": true,
+        "rootMedicineMaxVersion": 3
+      }
+    },
+    {
+      "session": 1,
+      "direction": "S",
+      "opcode": 1002,
+      "safe": {
+        "success": false
+      }
+    }
+  ]
+}

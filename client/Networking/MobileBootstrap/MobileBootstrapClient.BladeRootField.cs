@@ -26,8 +26,8 @@ public sealed partial class MobileBootstrapClient
     // At most the29 configured identities. Keep this generation/creation history
     // even when a current directory row disappears, until the entire scope retires.
     private readonly Dictionary<uint, BladeFieldBinding> _bladeFieldHistory = [];
-    private bool UsesBladeRootTargetDirectory => EnableBladeRootField || BladeRootEnduranceCampAdmitted;
-    private bool IsCurrentBladeRootFieldTarget(New_OrdinaryObject target) => (CanUseBladeRootField || CanUseBladeRootEnduranceCamp) &&
+    private bool UsesBladeRootTargetDirectory => EnableRegisteredSkillTargets || EnableBladeRootField || BladeRootEnduranceCampAdmitted;
+    private bool IsCurrentBladeRootFieldTarget(New_OrdinaryObject target) => (CanUseBladeRootField || CanUseBladeRootEnduranceCamp || EnableRegisteredSkillTargets&&CanUseBladeRootEndurance) &&
         EnteredMap?.InstanceGuid.MapId == 8 && OrdinaryScope is { } scope && scope.Current(target) &&
         scope.AllowsCreature(target.Guid) && target.Guid == ObjGuid.Create(target.Guid.Uid, 10) &&
         _bladeFieldTargets.TryGetValue(target.Guid.Uid, out var bound) && ReferenceEquals(bound.Entry, target) &&
@@ -36,12 +36,12 @@ public sealed partial class MobileBootstrapClient
         (!BladeRootEnduranceCampAdmitted || scope.AllowBladeEnduranceCamp && scope.Project(target).MaximumHealth64 == MobileBladeRootEnduranceContract.TargetHealth.MaxHp);
     private long TumoTargetGeneration(New_OrdinaryObject target) => UsesBladeRootTargetDirectory
         ? _bladeFieldTargets[target.Guid.Uid].Generation : _tumoState!.TargetCreationGeneration;
-    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => BladeRootEnduranceCampAdmitted
+    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableRegisteredSkillTargets?RegisteredSkillTargets.Witness(witness):BladeRootEnduranceCampAdmitted
         ? MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness) : EnableBladeRootEndurance
         ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : EnableBladeRootField
         ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness);
-    private bool TumoTargetStateShapeValid(MobileTumoDemoState state) => TumoTargetStateShapeValid(state, EnableBladeRootField, BladeRootEnduranceCampAdmitted);
-    private static bool TumoTargetStateShapeValid(MobileTumoDemoState state, bool field, bool camp = false) => camp
+    private bool TumoTargetStateShapeValid(MobileTumoDemoState state) => (!EnableRegisteredSkillTargets||_registeredTargetHealth is not null&&state.RegisteredTargets is{} rr&&rr.All(r=>r.HealthDomainId==_registeredTargetHealth.DomainId))&&TumoTargetStateShapeValid(state, EnableBladeRootField, BladeRootEnduranceCampAdmitted,EnableRegisteredSkillTargets);
+    private static bool TumoTargetStateShapeValid(MobileTumoDemoState state, bool field, bool camp = false,bool registered=false) => registered?RegisteredSkillTargets.Roster(state):state.RegisteredTargets is not null?false:camp
         ? state.TargetUid == MobileTumoDemoContract.TargetUid && (!state.TargetKnown || state.MapId == 8 && state.TargetCreationGeneration > 0) &&
             MobileBladeEnduranceCampContract.IsTargetsShapeValid(state.Targets) && (state.MapId == 8 || state.Targets!.Length == 0) &&
             (state.TargetKnown ? state.Targets!.Any(t => t.Uid == state.TargetUid && t.CreationGeneration == state.TargetCreationGeneration) : !state.Targets!.Any(t => t.Uid == state.TargetUid))
@@ -57,6 +57,7 @@ public sealed partial class MobileBootstrapClient
         foreach (var row in state.Targets!)
         {
             var guid = ObjGuid.Create(row.Uid, 10);
+            if(EnableRegisteredSkillTargets&&(state.RegisteredTargets?.SingleOrDefault(r=>r.Uid==row.Uid) is not{} rr||rr.WorldInstance!=EnteredMap!.InstanceGuid.Raw||rr.CreationGeneration!=row.CreationGeneration))throw new InvalidDataException("registered_target_roster_binding");
             if (OrdinaryScope is not { } scope || scope.Registry.FindController(guid) is not { } entry ||
                 !scope.Current(entry) || !scope.AllowsCreature(guid) || entry.Snapshot().Body.Unit.IsDead ||
                 scope.Project(entry).Asset != OrdinaryAssetContract.Creature1183 ||

@@ -1,0 +1,60 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Security.Cryptography;
+using Jianxia2.BusinessHost.StarterStory;
+if(args.Length!=2)throw new ArgumentException("resource-root evidence-output");
+string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[1]);Directory.CreateDirectory(output);
+Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gb=Encoding.GetEncoding(54936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+byte[] manifest=File.ReadAllBytes(Path.Combine(root,"manifest.json"));string manifestHash=Convert.ToHexString(SHA256.HashData(manifest)).ToLowerInvariant();
+using var doc=JsonDocument.Parse(manifest);var sources=new Dictionary<string,string[]>();int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);checks++;}
+foreach(var file in doc.RootElement.GetProperty("files").EnumerateArray()){
+ string path=file.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(root,"original",path));
+ Check(bytes.Length==file.GetProperty("bytes").GetInt32()&&Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()==file.GetProperty("sha256").GetString(),"pinned raw bytes "+path);
+ sources[path]=path.EndsWith(".txt")?gb.GetString(bytes).Replace("\r\n","\n").Split('\n'):[];
+}
+var catalog=GsTaskSourceCatalog.Compile(sources,root,manifestHash);
+Check(catalog.Tables["main"].Count==1272&&catalog.Tables["condition"].Count==1870&&catalog.Tables["prize"].Count==1648&&catalog.Tables["dialog"].Count==3756,"full numeric record counts not runnable claims");
+Check(catalog.Admissions.Count==1272,"all main rows retain admission result");
+Check(catalog.Admissions.Where(x=>x.Definition!=null).Select(x=>x.Id).Order().SequenceEqual(new[]{261,262,263}),"current complete typed candidates");
+Check(catalog.Admissions.Where(x=>x.Definition==null).All(x=>x.Diagnostics.Count>0),"no silent row drop");
+Check(catalog.Admissions.Single(x=>x.Id==262).Definition!.Actions!.Finish.Select(x=>x.SourceId).SequenceEqual(new[]{243,244}),"original262 exact actions");
+Check(catalog.Admissions.Single(x=>x.Id==262).Definition!.Actions!.Accept.Single().Kind==StarterStoryActionKind.AddTaskVariable,"source262 increment not set");
+Check(catalog.Admissions.Single(x=>x.Id==263).Definition!.Conditions!.Finish.Single().Kind==StarterStoryConditionKind.SourceEquipment,"equip parse does not imply capability");
+var temporary=Path.Combine(Path.GetTempPath(),"task-config-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(temporary);
+File.Copy(Path.Combine(root,"task-runtime-bindings.json"),Path.Combine(temporary,"task-runtime-bindings.json"));
+JsonObject Config(params (string,string[][])[] tables)=>new(){["schemaVersion"]=1,["classification"]="NEW-reconstruction-content-not-original-GS",["tables"]=JsonSerializer.SerializeToNode(tables.ToDictionary(x=>x.Item1,x=>x.Item2))};
+string[] Original(string table,int id)=>catalog.Tables[table].Single(x=>x.Id==id).Cells.ToArray();
+GsTaskSourceCatalog Changed(JsonObject configuration){File.WriteAllText(Path.Combine(temporary,"task-content-overrides.json"),configuration.ToJsonString());return GsTaskSourceCatalog.Compile(sources,temporary,manifestHash);}
+var task=Original("main",261);task[1]="250";task[0]="TEST ONLY NEW configurable task250";task[8]="90001&964";
+var exp=Original("prize",243);exp[0]="90001";exp[2]="23";
+var configured=Changed(Config(("main",[task]),("prize",[exp])));
+var changed=configured.Admissions.Single(x=>x.Id==250);
+Check(changed.Definition is{} d&&d.Actions!.Finish.First().Amount==23&&changed.Origin=="NEW-reconstruction-content-not-original-GS","configuration-only task ID and reward23 compile without C# branch");
+Check(configured.Identity!=catalog.Identity&&configured.Tables["main"].Single(x=>x.Id==250).Cells[0]!=task[0],"NEW content identity separate; original raw row preserved");
+exp[2]="29";var second=Changed(Config(("main",[task]),("prize",[exp])));
+Check(second.Admissions.Single(x=>x.Id==250).Definition!.Actions!.Finish.First().Amount==29&&second.Identity!=configured.Identity,"configuration-only reward29 changes trusted semantics and identity");
+exp[1]="Command";exp[2]="SetTask(3359,0)";var denied=Changed(Config(("main",[task]),("prize",[exp]))).Admissions.Single(x=>x.Id==250);
+Check(denied.Definition==null&&denied.Diagnostics.Any(x=>x.StartsWith("prize:Command:")),"unknown command denies WHOLE task including otherwise supported reward");
+exp=Original("prize",243);exp[0]="90001";exp[4]="hidden-expiry";
+Check(Changed(Config(("main",[task]),("prize",[exp]))).Admissions.Single(x=>x.Id==250).Definition==null,"nonempty executable parameter cannot disappear");
+exp[4]="";exp[8]="nonexecuted comment";exp[9]="second comment";
+Check(Changed(Config(("main",[task]),("prize",[exp]))).Admissions.Single(x=>x.Id==250).Definition!=null,"comment columns are preserved not executed");
+task[5]="2|1";Check(Changed(Config(("main",[task]),("prize",[exp]))).Admissions.Single(x=>x.Id==250).Diagnostics.Contains("acceptConditions:expression_unsupported"),"OR condition not flattened into AND");
+task[5]="90002";Check(Changed(Config(("main",[task]),("prize",[exp]))).Admissions.Single(x=>x.Id==250).Diagnostics.Any(x=>x.Contains("missing_reference:90002")),"missing reference denied");
+task[5]="";task[7]="";task[8]="";Check(Changed(Config(("main",[task]))).Admissions.Single(x=>x.Id==250).Definition is {Conditions.Accept.Count:0,Actions.Accept.Count:0,Actions.Finish.Count:0},"empty source conditions/actions represented explicitly");
+task[7]="241\n";
+Check(Changed(Config(("main",[task]))).Admissions.Single(x=>x.Id==250).Diagnostics.Contains("acceptActions:expression_unsupported"),"terminal newline expression denied per row");
+var prizeOnly=Original("prize",243);prizeOnly[2]="17";
+Check(Changed(Config(("prize",[prizeOnly]))).Admissions.Single(x=>x.Id==262).Definition!.SourceOrigin=="NEW-reconstruction-content-not-original-GS","referenced NEW prize cannot be labelled original task");
+var original262=catalog.Admissions.Single(x=>x.Id==262).Definition!;
+Check(original262.RawAcceptDialogueRow.Count==25&&original262.UnfinishedDialogue==original262.RawAcceptDialogueRow[24],"complete dialogue retained and source unfinished is get_talk");
+task[7]="";task[9]="4;80";task[10]="1;5";
+Check(Changed(Config(("main",[task]))).Admissions.Single(x=>x.Id==250).Definition is {AcceptReserve.FreeCells:4,AcceptReserve.FreeWeight:80,FinishReserve.FreeCells:1,FinishReserve.FreeWeight:5},"configured phase-specific reserves compiled");
+File.WriteAllText(Path.Combine(temporary,"task-content-overrides.json"),"{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":{\"main\":[],\"main\":[]}}");
+bool duplicateDenied=false;try{GsTaskSourceCatalog.Compile(sources,temporary,manifestHash);}catch(InvalidDataException e){duplicateDenied=e.Message=="task_configuration_duplicate_property";}
+Check(duplicateDenied,"duplicate JSON property rejected not last-value-wins");
+var summary=new{SourceCommit=doc.RootElement.GetProperty("sourceCommit").GetString(),OriginalExecuted=false,checks,Typed=catalog.Admissions.Where(x=>x.Definition!=null).Select(x=>x.Id),Rows=catalog.Admissions};
+File.WriteAllText(Path.Combine(output,"actual-compiler-admission.json"),JsonSerializer.Serialize(summary,new JsonSerializerOptions{WriteIndented=true}));
+File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{passed=true,checks,temporary,sourceManifestHash=manifestHash}));Console.WriteLine("FINALPASS "+checks);

@@ -1,0 +1,770 @@
+RUNTIME_ROOT_BUILD {"Sha256":"d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a","SourceInventorySha256":"033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588"}
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/config/runtime-skill-costs.json"}
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-ordinary-r1/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW configured west pool: 24 stationary source-bound monsters; 1 Unity unit=1 test-meter; basic selected-target only; GS540 accepted-frame respawn, no root-skill admission.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS atomic rollback boundary 0
+PASS no reserved root leak 0
+PASS atomic rollback boundary 1
+PASS no reserved root leak 1
+PASS atomic rollback boundary 2
+PASS no reserved root leak 2
+PASS atomic rollback boundary 3
+PASS no reserved root leak 3
+PASS atomic rollback boundary 4
+PASS no reserved root leak 4
+PASS atomic rollback boundary 5
+PASS no reserved root leak 5
+PASS atomic rollback boundary 6
+PASS no reserved root leak 6
+PASS atomic rollback boundary 7
+PASS no reserved root leak 7
+PASS atomic rollback boundary 8
+PASS no reserved root leak 8
+PASS atomic rollback boundary 9
+PASS no reserved root leak 9
+PASS atomic rollback boundary 10
+PASS no reserved root leak 10
+PASS atomic rollback boundary 11
+PASS no reserved root leak 11
+PASS atomic rollback boundary 12
+PASS no reserved root leak 12
+PASS atomic rollback boundary 13
+PASS no reserved root leak 13
+PASS atomic rollback boundary 14
+PASS no reserved root leak 14
+PASS atomic rollback boundary 15
+PASS no reserved root leak 15
+PASS atomic rollback boundary 16
+PASS no reserved root leak 16
+PASS atomic rollback boundary 17
+PASS no reserved root leak 17
+PASS atomic rollback boundary 18
+PASS no reserved root leak 18
+PASS atomic rollback boundary 19
+PASS no reserved root leak 19
+PASS atomic rollback boundary 20
+PASS no reserved root leak 20
+PASS atomic rollback boundary 21
+PASS no reserved root leak 21
+PASS atomic rollback boundary 22
+PASS no reserved root leak 22
+PASS atomic rollback boundary 23
+PASS no reserved root leak 23
+PASS atomic rollback boundary 24
+PASS no reserved root leak 24
+PASS native slot exhaustion rollback
+PASS exhaustion leaves no roots
+PASS reserved UID cannot overlap
+PASS merchant display only NEW100 no GS combat template/domain
+PASS merchant cannot obtain CombatHealth even with HP field
+PASS merchant excluded from basic and old skill target catalog
+PASS old client real TCP
+PASS old client rejected before account creation
+[peer-close] peer=1 phase=Connected reason=EndOfStream exception=none
+PASS real TCP
+SAFE_ORDINARY_AUTH {"RequestedTaskFlowVersion":0,"TaskFlowVersionAccepted":0,"TaskFlowCatalogIdentity":null,"TaskItemPolicyNull":true,"TaskItemCapabilitiesNull":true}
+PASS real health-v2 auth/domain
+PASS fresh real character
+PASS actual select
+PASS real45
+PASS legacy credential flow real TCP
+PASS credential checked then v2 reject before ticket/owner/account mutation 1001
+[peer-close] peer=3 phase=Connected reason=EndOfStream exception=none
+PASS legacy credential flow real TCP
+PASS credential checked then v2 reject before ticket/owner/account mutation 1003
+[peer-close] peer=4 phase=Connected reason=EndOfStream exception=none
+PASS real47 route
+PASS actual261 request
+SAFE_ACTUAL_STARTER_REPLY {"RequestOpcode":2100,"Accepted":true,"Saved":true,"Code":"","TaskFlowVersion":0,"TaskFlowCatalogIdentity":null,"State":{"CharacterId":1,"Generation":1,"Revision":14,"SourceCatalogSha256":"a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec","Tasks":[{"TaskId":261,"CanAccept":false,"CanFinish":false,"AcceptCode":"starter_wrong_npc","FinishCode":"starter_wrong_npc"}],"TaskItemReceiptsNull":true}}
+PASS story saved
+PASS actual261 request
+SAFE_ACTUAL_STARTER_REPLY {"RequestOpcode":2101,"Accepted":true,"Saved":true,"Code":"","TaskFlowVersion":0,"TaskFlowCatalogIdentity":null,"State":{"CharacterId":1,"Generation":1,"Revision":17,"SourceCatalogSha256":"a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec","Tasks":[{"TaskId":261,"CanAccept":false,"CanFinish":false,"AcceptCode":"starter_wrong_npc","FinishCode":"starter_wrong_npc"}],"TaskItemReceiptsNull":true}}
+PASS story saved
+PASS actual261 request
+SAFE_ACTUAL_STARTER_REPLY {"RequestOpcode":2102,"Accepted":true,"Saved":true,"Code":"","TaskFlowVersion":0,"TaskFlowCatalogIdentity":null,"State":{"CharacterId":1,"Generation":1,"Revision":25,"SourceCatalogSha256":"a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec","Tasks":[{"TaskId":261,"CanAccept":false,"CanFinish":false,"AcceptCode":"starter_wrong_npc","FinishCode":"starter_wrong_npc"}],"TaskItemReceiptsNull":true}}
+PASS story saved
+PASS actual261 request
+SAFE_ACTUAL_STARTER_REPLY {"RequestOpcode":2103,"Accepted":true,"Saved":true,"Code":"","TaskFlowVersion":0,"TaskFlowCatalogIdentity":null,"State":{"CharacterId":1,"Generation":1,"Revision":28,"SourceCatalogSha256":"a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec","Tasks":[{"TaskId":261,"CanAccept":false,"CanFinish":false,"AcceptCode":"starter_wrong_npc","FinishCode":"starter_wrong_npc"}],"TaskItemReceiptsNull":true}}
+PASS story saved
+PASS actual261 request
+SAFE_ACTUAL_STARTER_REPLY {"RequestOpcode":2106,"Accepted":true,"Saved":true,"Code":"","TaskFlowVersion":0,"TaskFlowCatalogIdentity":null,"State":{"CharacterId":1,"Generation":1,"Revision":37,"SourceCatalogSha256":"a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec","Tasks":[{"TaskId":261,"CanAccept":false,"CanFinish":false,"AcceptCode":"starter_wrong_npc","FinishCode":"starter_wrong_npc"}],"TaskItemReceiptsNull":true}}
+PASS story saved
+PASS real622
+PASS real47 route
+PASS real45
+PASS real map8
+PASS real47 route
+PASS actual combat state request
+PASS auth binds current exact config
+PASS durable fresh header config
+PASS 24 actual roots, not old+24
+PASS old28732 omitted only pool mode
+PASS UID full native+wire+decoded 630100
+PASS UID full native+wire+decoded 630101
+PASS UID full native+wire+decoded 630102
+PASS UID full native+wire+decoded 630103
+PASS UID full native+wire+decoded 630104
+PASS UID full native+wire+decoded 630105
+PASS UID full native+wire+decoded 630106
+PASS UID full native+wire+decoded 630107
+PASS UID full native+wire+decoded 630108
+PASS UID full native+wire+decoded 630109
+PASS UID full native+wire+decoded 630110
+PASS UID full native+wire+decoded 630111
+PASS UID full native+wire+decoded 630112
+PASS UID full native+wire+decoded 630113
+PASS UID full native+wire+decoded 630114
+PASS UID full native+wire+decoded 630115
+PASS UID full native+wire+decoded 630116
+PASS UID full native+wire+decoded 630117
+PASS UID full native+wire+decoded 630118
+PASS UID full native+wire+decoded 630119
+PASS UID full native+wire+decoded 630120
+PASS UID full native+wire+decoded 630121
+PASS UID full native+wire+decoded 630122
+PASS UID full native+wire+decoded 630123
+PASS observer TCP
+PASS observer auth
+PASS observer fresh character
+PASS observer select
+PASS real45
+PASS real47 route
+PASS real45
+PASS observer combat roster request
+PASS UID and generation codec roundtrip
+PASS actual selected target187 630100
+PASS impact exact registered target generation 630100
+PASS A hit never damages B
+PASS identical replay causes no RNG/damage/receipt
+PASS real47 route
+PASS UID and generation codec roundtrip
+PASS actual selected target187 630101
+PASS impact exact registered target generation 630101
+PASS B hit never damages A
+PASS real47 route
+PASS UID and generation codec roundtrip
+PASS actual selected target187 630100
+PASS impact exact registered target generation 630100
+PASS UID and generation codec roundtrip
+PASS actual selected target187 630100
+PASS impact exact registered target generation 630100
+PASS captured source lifecycle540
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement before deadline
+PASS no replacement at exact deadline
+PASS only dead A rebuilt; B remains damaged
+PASS retired selected object cannot attack new sameUID
+PASS real47 route
+PASS real45
+PASS map exit clears target/generation/object
+PASS real47 route
+PASS real45
+PASS reentry does not reuse retired client object
+[peer-close] peer=2 phase=Ready reason=EndOfStream exception=none
+PASS same serial changed target rejected without mutation
+[peer-close] peer=5 phase=Ready reason=EndOfStream exception=none
+PASS stale generation rejected after sameUID respawn without mutation
+PASS observer exit preserves population without duplicate creation
+PASS actual configured pool TCP checks=750

@@ -34,7 +34,7 @@ public sealed partial class MobileBootstrapClient
             state.PendingDefinitionId != root.Definition.DefinitionId ||
             witness.CastSerial != root.Serial || witness.CastInstance != root.Instance ||
             witness.DefinitionId != root.Definition.DefinitionId || witness.TargetUid != root.Target.Guid.Uid ||
-            witness.TargetCreationGeneration != root.TargetGeneration || !CurrentBladeRootTarget(root))
+            witness.RegisteredTarget!=root.RegisteredTarget||witness.TargetCreationGeneration != root.TargetGeneration || !CurrentBladeRootTarget(root))
             throw new InvalidDataException("mobile_blade_root_impact_witness");
         _bladeRootWitness = witness;
         // TargetKnown/Available can already be false after this root's own lethal

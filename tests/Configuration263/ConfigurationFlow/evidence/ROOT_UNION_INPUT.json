@@ -1,0 +1,64 @@
+{
+  "providerDeployment": "<COMPOSED_RUN_ROOT>/composed263-deployment-r2-root-a-r1",
+  "fixture": "<COMPOSED_RUN_ROOT>/runs/r2-root-a-r1/configured-equipment-combat-current46/business-world.json",
+  "fixtureSha256Before": "b481e1189ea9a0413bd3b4ec9aa514b5f9adc8da2017c169becae69697ce92c4",
+  "resources": [
+    {
+      "resource": "CombatTestItems/Resources/appearance-weapons.catalog.json",
+      "sha256": "ba2a1b598b4fd183f1a9d3d4fb88b0588b1026d2b40284bbac4278d15a07e678"
+    },
+    {
+      "resource": "CombatTestItems/Resources/catalog.json",
+      "sha256": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649"
+    },
+    {
+      "resource": "CombatTestItems/Resources/configured-sources-v3/registry.json",
+      "sha256": "c4a4ff107e19bb4b8e6710cde0d1050aab71a083701871a9bea6d23d44787817"
+    },
+    {
+      "resource": "CombatTestItems/Resources/configured-sources-v3/tables/7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82.txt",
+      "sha256": "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/cap.txt",
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/cloth.txt",
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/shoe.txt",
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "resource": "CombatTestItems/Resources/original/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e"
+    },
+    {
+      "resource": "MobileMedicine/Resources/NEW-single-percent-policy.v3.json",
+      "sha256": "41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4"
+    },
+    {
+      "resource": "MobileMedicine/Resources/configured-supply.v3.json",
+      "sha256": "d0a2bf3e8a4d46d3c7660f18bd8d3fb42648262475bbdb36cb48b6cbf02631c4"
+    },
+    {
+      "resource": "MobileMedicine/Resources/execution-profiles.v2.json",
+      "sha256": "ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e"
+    },
+    {
+      "resource": "MobileMedicine/Resources/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    }
+  ],
+  "binariesUnchanged": true
+}

@@ -1,0 +1,19 @@
+{
+  "label": "merchant-identity-observer",
+  "command": [
+    "<RUNTIME_TOOLS>/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "--headless",
+    "--path",
+    "<VALIDATION_ROOT>/merchant-identity-client",
+    "res://MerchantIdentity.tscn",
+    "--",
+    "--task-merchant-input",
+    "<PRIVATE_TEST_OUTPUT>/task-original",
+    "--task-merchant-output",
+    "<PRIVATE_TEST_OUTPUT>/merchant-identity-observer"
+  ],
+  "start": "2026-10-22T05:37:34.322348+00:00",
+  "end": "2026-10-22T05:37:35.167518+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/merchant-identity-observer.log"
+}

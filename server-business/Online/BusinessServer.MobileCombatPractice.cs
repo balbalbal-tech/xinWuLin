@@ -130,7 +130,7 @@ public sealed partial class BusinessServer
     private long? MobilePracticeVisibleTargetGeneration(Peer peer,uint targetUid=28732)
     {
         var scope=peer.MobileWorld;var target=_mobileOrdinaryMaps?.Find(8,targetUid);
-        if(!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,targetUid,peer.CombatDensityAccepted,peer.CombatFieldAccepted)||scope is null||target is null||scope.Instance!=target.Instance||!scope.OrdinaryEntries.Contains(target)||
+        if(!MobileBasicTargetAllowed(peer,targetUid)||scope is null||target is null||scope.Instance!=target.Instance||!scope.OrdinaryEntries.Contains(target)||
             !scope.Knows(targetUid,target.CreationIdentity))return null;
         var snapshot=target.Creature.Capture();
         return snapshot.Live&&ReferenceEquals(snapshot.CreationIdentity,target.CreationIdentity)?PracticeCreation(target.CreationIdentity):null;
@@ -157,7 +157,7 @@ public sealed partial class BusinessServer
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
             TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
-            Targets=peer.CombatDensityAccepted?MobileOrdinaryDefinitions.ForMap(8,true,true,true,true,peer.CombatFieldAccepted).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,true,peer.CombatFieldAccepted)).Select(d=>(Uid:d.SpawnId,Generation:MobilePracticeVisibleTargetGeneration(peer,d.SpawnId))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():null,
+            Targets=MobileConfiguredPoolEnabled?_mobileConfiguredSpawns.Where(d=>d.Role==MobileConfiguredSpawnRole.CombatMonster).Select(d=>(Uid:d.RuntimeUid,Generation:MobilePracticeVisibleTargetGeneration(peer,d.RuntimeUid))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():peer.CombatDensityAccepted?MobileOrdinaryDefinitions.ForMap(8,true,true,true,true,peer.CombatFieldAccepted).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,true,peer.CombatFieldAccepted)).Select(d=>(Uid:d.SpawnId,Generation:MobilePracticeVisibleTargetGeneration(peer,d.SpawnId))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():null,
             Combat=skill is null?null:new ActiveSkillState{CharacterId=id,Generation=p.CharacterGeneration,Revision=metric.Revision,
                 PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,
                 Gas=skill.Gas,MaxGas=10,SkillId=35,SkillLevel=1,LearnedSkills=learned,NextCastSequence=skill.Casts.Count+1,

@@ -18,6 +18,19 @@ public sealed class NavigationMesh
     private int _minX=int.MaxValue,_minZ=int.MaxValue,_maxX=int.MinValue,_maxZ=int.MinValue;
     public int PolygonCount => _polygons.Length;
     public bool IsNative { get; }
+    // Conservative full-disk proof within one actual convex source polygon.
+    public bool ContainsDisk(float x,float z,double radius)
+    {
+        if(!float.IsFinite(x)||!float.IsFinite(z)||!double.IsFinite(radius)||radius<=0)return false;
+        foreach(var polygon in _polygons)
+        {
+            double area=0;for(int i=0;i<polygon.Length;i++){var a=_vertices[polygon[i]];var b=_vertices[polygon[(i+1)%polygon.Length]];area+=(double)a.X*b.Z-(double)a.Z*b.X;}
+            double sign=Math.Sign(area),distance=double.PositiveInfinity;
+            for(int i=0;i<polygon.Length;i++){var a=_vertices[polygon[i]];var b=_vertices[polygon[(i+1)%polygon.Length]];double dx=(double)b.X-a.X,dz=(double)b.Z-a.Z,length=Math.Sqrt(dx*dx+dz*dz);if(length==0)continue;distance=Math.Min(distance,sign*(dx*(z-a.Z)-dz*(x-a.X))/length);}
+            if(distance>=radius)return true;
+        }
+        return false;
+    }
 
     public static NavigationMesh Load(string path)
     {

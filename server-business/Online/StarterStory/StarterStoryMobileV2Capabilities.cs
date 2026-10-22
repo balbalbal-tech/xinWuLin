@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost.SourceItems;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Jianxia2.Shared;
@@ -12,7 +13,12 @@ internal sealed record MobileTaskStorage(int Variable, int Bit)
 internal sealed class StarterStoryMobileV2Catalog
 {
     internal StarterStoryCatalog Story { get; }
+    internal SourceItemCatalog SourceItems=>Story.SourceItems;
+    internal IReadOnlyList<SourceItemGrantCapability> ItemCapabilities {get;}
+    internal IReadOnlyList<SourceItemTaskGrantBinding> ItemBindings {get;}
     internal string SourceIdentity { get; }
+    internal IReadOnlyList<TaskNpcRole> MobileNpcRoles { get; }
+    internal TaskNpcRole? Role(string key)=>MobileNpcRoles.SingleOrDefault(x=>x.Key==key);
     internal string Identity { get; }
     internal int ExperienceRulesVersion {get;}
     internal long AwardExperience(long before,int amount)=>ExperienceRulesVersion==StarterStoryMobileExperiencePolicy.Legacy ? StarterStoryPolicy.AwardExperience(before,amount) : StarterStoryMobileExperiencePolicy.Award(before,amount,ExperienceDomain.Maximum);
@@ -29,6 +35,14 @@ internal sealed class StarterStoryMobileV2Catalog
         if(experienceRulesVersion is not(StarterStoryMobileExperiencePolicy.Legacy or StarterStoryMobileExperiencePolicy.PositiveInteger))throw new InvalidDataException("mobile_task_experience_rules_version");
         ExperienceRulesVersion=experienceRulesVersion;
         Story=story;SourceIdentity=sourceIdentity;
+        MobileNpcRoles=Array.AsReadOnly((story.SourceAdmission?.NpcRoles??Array.Empty<TaskNpcRole>()).Where(x=>x.EnabledForMobile).ToArray());
+        if(MobileNpcRoles.Count==0)throw new InvalidDataException("mobile_task_contact_capability_empty");
+        foreach(var role in MobileNpcRoles) {
+            var known=Adventure.AdventureNavigation.Npcs.SingleOrDefault(x=>x.Key==role.Key);
+            if(known is null||known.Name!=role.Name||known.UnitySpawnId!=role.SourceSpawnId||known.UnityEntryId!=role.EntryId||known.ModelResource!=role.Model||
+                role.MapId!=25||role.SourceMapId!=100||Math.Abs(known.Position.X-role.X)>0.00001||Math.Abs(known.Position.Z-role.Z)>0.00001)
+                throw new InvalidDataException("mobile_task_npc_binding_evidence_mismatch");
+        }
         Storage=new System.Collections.ObjectModel.ReadOnlyDictionary<int,MobileTaskStorage>(storage.ToDictionary(x=>x.Key,x=>x.Value));
         ActiveSlots=Array.AsReadOnly(activeSlots.ToArray());
         var denied=new Dictionary<int,string>();
@@ -45,13 +59,17 @@ internal sealed class StarterStoryMobileV2Catalog
         foreach(var d in story.Definitions.Values.Where(d=>denied[d.Id]==""))
             foreach(var action in d.Actions!.Accept.Concat(d.Actions.Finish).Where(a=>a.Kind==StarterStoryActionKind.Experience))
             {quantum=Gcd(quantum,action.Amount);budget=checked(budget+action.Amount);}
+        var grants=story.Definitions.Values.Where(d=>denied[d.Id]=="").SelectMany(d=>d.Actions!.Finish.Where(a=>a.Kind==StarterStoryActionKind.SourceItem).Select(a=>(Task:d,Action:a,Definition:SourceItems.ResolveGrantArguments(a.Text,a.SourceName)))).ToArray();
+        ItemCapabilities=Array.AsReadOnly(grants.Select(g=>g.Definition).DistinctBy(d=>d.Identity).Select(SourceItemWireProjection.Capability).ToArray());
+        ItemBindings=Array.AsReadOnly(grants.Select(g=>new SourceItemTaskGrantBinding(g.Task.Id,g.Action.SourceId,g.Task.SourceRuleIdentity!,g.Definition.Identity,g.Action.Text)).ToArray());
         ExperienceDomain=new(quantum,budget);
         if(!ExperienceDomain.ValidShape)throw new InvalidDataException("mobile_task_v2_experience_budget");
         var canonical=new{Version=MobileTaskFlowContract.Version,SourceIdentity,ActiveSlots,ExperienceDomain,
-            Tasks=story.Definitions.Values.OrderBy(d=>d.Id).Select(d=>new{d.Id,d.Name,d.FromKey,d.ToKey,
+            Tasks=story.Definitions.Values.OrderBy(d=>d.Id).Select(d=>new{d.Id,d.Name,d.FromKey,d.ToKey,d.SourceOrigin,d.AcceptReserve,d.FinishReserve,
                 Storage=Storage[d.Id],AcceptActions=d.Actions?.Accept,FinishActions=d.Actions?.Finish,
                 AcceptConditions=d.Conditions?.Accept,FinishConditions=d.Conditions?.Finish,Denied=denied[d.Id]}).ToArray()};
-        // Keep historical rule1 canonical bytes EXACTLY unchanged. Rule2 is a new archive identity.
+        // Current catalog identity binds the chosen experience policy and all compiled content.
+        // Configuration changes require restart and a fresh test world; no live migration.
         byte[] identityBytes=ExperienceRulesVersion==StarterStoryMobileExperiencePolicy.Legacy?JsonSerializer.SerializeToUtf8Bytes(canonical):JsonSerializer.SerializeToUtf8Bytes(new{ExperienceRulesVersion,Catalog=canonical});
         Identity=Convert.ToHexString(SHA256.HashData(identityBytes)).ToLowerInvariant();
     }
@@ -64,16 +82,19 @@ internal sealed class StarterStoryMobileV2Catalog
         using var doc=JsonDocument.Parse(bytes);var s=doc.RootElement.GetProperty("storage");
         if(s.GetProperty("triggerCountOffset").GetInt32()!=10||s.GetProperty("triggerStateOffset").GetInt32()!=20||s.GetProperty("extraOffset").GetInt32()!=30)
             throw new InvalidDataException("mobile_task_v2_trigger_storage_unsupported");
-        return new(story,StarterStoryCatalog.SourceSha256,
-            s.GetProperty("completion").EnumerateArray().ToDictionary(x=>x.GetProperty("task").GetInt32(),x=>new MobileTaskStorage(x.GetProperty("variable").GetInt32(),x.GetProperty("bit").GetInt32())),
+        return new(story,story.SourceAdmission!.Identity,
+            story.Definitions.Keys.ToDictionary(id=>id,id=>new MobileTaskStorage(3016,(id-1)%31+1)),
             s.GetProperty("activeSlots").EnumerateArray().Select(x=>x.GetInt32()).ToArray(),experienceRulesVersion);
     }
-    internal string Capability(int id)=>Denied.GetValueOrDefault(id,"mobile_task_v2_unknown_task");
-    private static string Compile(StarterStoryDefinition d,string source,int experienceRulesVersion)
+    internal string Capability(int id)=>Denied.TryGetValue(id,out var reason)?reason:
+        Story.SourceAdmission?.Admissions.FirstOrDefault(x=>x.Id==id) is {} row && row.Diagnostics.Count>0
+            ? "mobile_task_v2_source_denied:"+row.Diagnostics[0] : "mobile_task_v2_unknown_task";
+    private string Compile(StarterStoryDefinition d,string source,int experienceRulesVersion)
     {
         if(d.SourceRuleIdentity!=source)return "mobile_task_v2_source_identity";
-        if(d.FromKey!="yesou"||d.ToKey!="yesou")return "mobile_task_v2_npc_unsupported";
+        if(Role(d.FromKey) is null||Role(d.ToKey) is null)return "mobile_task_v2_npc_unsupported";
         if(d.Actions is null||d.Conditions is null)return "mobile_task_v2_rules_missing";
+        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind==StarterStoryConditionKind.SourceEquipment))return "mobile_task_v2_equip_predicate_unavailable";
         if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete)))
             return "mobile_task_v2_condition_unsupported";
         foreach(var a in d.Actions.Accept.Concat(d.Actions.Finish))
@@ -83,8 +104,11 @@ internal sealed class StarterStoryMobileV2Catalog
             else if(a.Kind==StarterStoryActionKind.Statistic){if(a.Text!="MainTask_New1B"||a.Amount!=1)return "mobile_task_v2_statistic_unsupported";}
             else if(a.Kind is StarterStoryActionKind.AddTaskVariable or StarterStoryActionKind.SetTaskVariable)
             {if(a.Key is not(3359 or 3378))return "mobile_task_v2_variable_unsupported";}
+            else if(a.Kind==StarterStoryActionKind.SourceItem)
+            {try{_=SourceItems.ResolveGrantArguments(a.Text,a.SourceName);}catch(InvalidOperationException){return "mobile_task_source_item_capability_missing";}}
             else return "mobile_task_v2_action_unsupported";
         }
+        if(d.Actions.Accept.Any(a=>a.Kind==StarterStoryActionKind.SourceItem)||d.Actions.FinishItemCount>1)return "mobile_task_source_item_phase_or_count_unsupported";
         return "";
     }
 }

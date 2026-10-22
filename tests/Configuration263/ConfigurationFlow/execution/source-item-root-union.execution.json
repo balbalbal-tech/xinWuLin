@@ -1,0 +1,13 @@
+{
+  "label": "source-item-root-union",
+  "command": [
+    "dotnet",
+    "<VALIDATION_ROOT>/deploy-source-item-root-union/Jianxia2.BusinessHost.Tests.dll",
+    "<PRIVATE_TEST_OUTPUT>/source-item-root-union",
+    "<COMPOSED_RUN_ROOT>/runs/r2-root-a-r1/configured-equipment-combat-current46/business-world.json"
+  ],
+  "start": "2026-10-22T05:57:18.112778+00:00",
+  "end": "2026-10-22T05:57:20.323780+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/source-item-root-union.log"
+}

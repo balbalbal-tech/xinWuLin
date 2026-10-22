@@ -1,0 +1,170 @@
+RUNTIME_ROOT_BUILD {"Sha256":"d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a","SourceInventorySha256":"033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588"}
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/config/runtime-skill-costs.json"}
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+PASS isolated deployment has at most one selected NEW source
+PASS deployment medicine exact original full-row66 configured policy
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW menu25 EnduranceCamp: original28732 plus twenty-eight near-portal passive targets, HP1440 and540 deadline; same saves/skills, no aggressive swarm.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS real loopback TCP connects
+PASS real Auth exact catalog46 medicine3
+PASS fresh real create2002 no imported save
+PASS fresh world56 no migration
+PASS actual select current owner
+PASS actual45
+PASS actual current catalog46 state
+PASS fresh medicine view submitted
+PASS fresh medicine view accepted:
+PASS actual original four-stack medicine supply submitted
+PASS actual original four-stack medicine supply accepted:
+PASS actual47 route
+SAFE_ROUTE {"Map":25,"TargetX":74.416,"TargetZ":79.4823,"BeforeToken":0,"LastToken":0,"PendingCount":0,"RouteToken":null,"Moving":false,"Position":{"X":75.316,"Z":78.8006,"IsValid":true},"Ready":true,"Local":{"X":75.13744,"Y":0,"Z":78.935844},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE_TIMING {"WallSeconds":0.1051085,"CpuSeconds":0.1,"WallBudgetSeconds":180,"SimulationStepMs":56,"NativeFifoGateUnchanged":true}
+PASS actual supply menu request
+PASS actual root8/9 grant
+PASS reserved original IDs advance global allocator10
+[peer-close] peer=1 phase=Ready reason=ServiceStop exception=none
+FIXTURE_PRECONDITION current fresh role HP1 MP110; no imported history or schema rewrite
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW menu25 EnduranceCamp: original28732 plus twenty-eight near-portal passive targets, HP1440 and540 deadline; same saves/skills, no aggressive swarm.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS trusted durable grant10 exact selected full source
+PASS exact trusted grant replay no duplicate item or disk write
+PASS real loopback TCP connects
+PASS real Auth exact catalog46 medicine3
+PASS actual select source binding equals grant
+PASS actual45
+PASS actual current catalog46 state
+PASS actual Auth source set committed
+PASS bad source-set digest rejected by pure preflight
+PASS failed preflight leaves accepted source state unchanged
+PASS successful preflight also has no side effects
+PASS self-consistent but unoffered source rejected
+PASS cross-source rejected view does not replace current source set
+PASS bounded offer JSON roundtrip
+PASS duplicate offer keys rejected
+PASS unknown offer fields rejected
+PASS oversized source offer rejected
+PASS 65 source descriptors exceed bound
+PASS nested object in scalar offer field rejected
+PASS duplicate source descriptors rejected
+PASS nested unknown source field rejected
+PASS actual auth offer exact selected source and row
+PASS actual98 equip type900005
+PASS actual inventory equips granted10
+PASS mixed owner medicine view submitted
+PASS mixed owner medicine view accepted:
+PASS actual configured medicine grant submitted
+PASS actual configured medicine grant accepted:
+PASS medicine11 shares global allocator after weapon10
+PASS actual configured medicine66 use submitted
+PASS actual configured medicine66 use accepted:
+PASS actual66 effect receipt native Registry client85 and saved HP agree
+PASS exhausted medicine removed without allocator reuse
+SAFE_MEDICINE_REPLAY {"Action":"configured-supply","Accepted":true,"WasReplay":true,"Code":"","SameState":false,"SameDisk":false,"Phase":"InMap","Failure":""}
+PASS real duplicate medicine configured-supply no regrant heal or inventory reuse; native tick counters independent
+SAFE_MEDICINE_REPLAY {"Action":"use","Accepted":true,"WasReplay":true,"Code":"","SameState":false,"SameDisk":false,"Phase":"InMap","Failure":""}
+PASS real duplicate medicine use no regrant heal or inventory reuse; native tick counters independent
+PASS consumed medicine and lifetime resupply rejected without mutation
+PASS actual47 route
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":0,"PendingCount":0,"RouteToken":null,"Moving":false,"Position":{"X":74.43028611803484,"Z":79.47147914003104,"IsValid":true},"Ready":true,"Local":{"X":74.223755,"Y":0,"Z":79.38476},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":69.10312441798277,"Z":77.23450254853948,"IsValid":true},"Ready":false,"Local":{"X":68.85397,"Y":0,"Z":77.12988},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":63.775962717930696,"Z":74.99752595704807,"IsValid":true},"Ready":false,"Local":{"X":63.484196,"Y":0,"Z":74.87501},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":58.44880101787862,"Z":72.76054936555673,"IsValid":true},"Ready":false,"Local":{"X":58.114418,"Y":0,"Z":72.62014},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":53.12163931782655,"Z":70.52357277406539,"IsValid":true},"Ready":false,"Local":{"X":52.744637,"Y":0,"Z":70.365265},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":48.40915012162664,"Z":68.54470886620766,"IsValid":true},"Ready":false,"Local":{"X":47.99445,"Y":0,"Z":68.37057},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":43.69666092542673,"Z":66.56584495834993,"IsValid":true},"Ready":false,"Local":{"X":43.24426,"Y":0,"Z":66.37587},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":38.88293874224424,"Z":67.99340155532721,"IsValid":true},"Ready":false,"Local":{"X":38.404312,"Y":0,"Z":68.22869},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":35.283690736219405,"Z":71.60191235514552,"IsValid":true},"Ready":false,"Local":{"X":35.00097,"Y":0,"Z":72.10375},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":25,"TargetX":30.7671,"TargetZ":79.619,"BeforeToken":0,"LastToken":1,"PendingCount":0,"RouteToken":1,"Moving":true,"Position":{"X":32.55681758146072,"Z":76.44219750467128,"IsValid":true},"Ready":false,"Local":{"X":32.252277,"Y":0,"Z":76.982765},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE_TIMING {"WallSeconds":49.4242546,"CpuSeconds":53.12,"WallBudgetSeconds":180,"SimulationStepMs":56,"NativeFifoGateUnchanged":true}
+PASS actual45
+PASS actual current catalog46 state
+PASS actual47 route
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":2,"PendingCount":0,"RouteToken":null,"Moving":false,"Position":{"X":67.41000366210938,"Z":7.599999904632568,"IsValid":true},"Ready":true,"Local":{"X":67.21316,"Y":0,"Z":7.7069054},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":65.06663195028307,"Z":8.872682163220155,"IsValid":true},"Ready":false,"Local":{"X":64.85104,"Y":0,"Z":8.989769},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":62.52797926247129,"Z":10.25142127669004,"IsValid":true},"Ready":false,"Local":{"X":62.29208,"Y":0,"Z":10.379538},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":60.18460755064507,"Z":11.524103535277627,"IsValid":true},"Ready":false,"Local":{"X":59.929962,"Y":0,"Z":11.662401},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":57.64595486283333,"Z":12.902842648747512,"IsValid":true},"Ready":false,"Local":{"X":57.371,"Y":0,"Z":13.052171},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":53.54505436713744,"Z":15.130036601275789,"IsValid":true},"Ready":false,"Local":{"X":53.237293,"Y":0,"Z":15.297182},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":48.858310943484994,"Z":17.675401118450935,"IsValid":true},"Ready":false,"Local":{"X":48.513054,"Y":0,"Z":17.86291},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":44.36684849581807,"Z":20.11470878074377,"IsValid":true},"Ready":false,"Local":{"X":43.98566,"Y":0,"Z":20.321732},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":39.87538604815114,"Z":22.554016443036602,"IsValid":true},"Ready":false,"Local":{"X":39.458267,"Y":0,"Z":22.780554},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":35.579204576469735,"Z":24.887267250447138,"IsValid":true},"Ready":false,"Local":{"X":35.127716,"Y":0,"Z":25.132471},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":31.08774212880275,"Z":27.32657491273997,"IsValid":true},"Ready":false,"Local":{"X":30.60032,"Y":0,"Z":27.591293},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":26.725239278450626,"Z":30.28590978116084,"IsValid":true},"Ready":false,"Local":{"X":26.32271,"Y":0,"Z":30.727245},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":22.83172970894023,"Z":34.55478542721964,"IsValid":true},"Ready":false,"Local":{"X":22.398052,"Y":0,"Z":35.030273},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":19.087970507487924,"Z":38.65947354843003,"IsValid":true},"Ready":false,"Local":{"X":18.927242,"Y":0,"Z":39.3015},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":18.48049548966294,"Z":44.148507982975325,"IsValid":true},"Ready":false,"Local":{"X":18.41327,"Y":0,"Z":44.87786},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":18.702857881554543,"Z":49.13751615880004,"IsValid":true},"Ready":false,"Local":{"X":19.46386,"Y":0,"Z":49.293823},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":23.927131925592,"Z":50.21055164621002,"IsValid":true},"Ready":false,"Local":{"X":24.729929,"Y":0,"Z":50.375443},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE {"Map":8,"TargetX":34.1,"TargetZ":52.3,"BeforeToken":2,"LastToken":3,"PendingCount":0,"RouteToken":3,"Moving":true,"Position":{"X":29.151405969629458,"Z":51.28358713361997,"IsValid":true},"Ready":false,"Local":{"X":29.995996,"Y":0,"Z":51.45706},"LocalMoving":true,"MovementWritesCompleted":true}
+SAFE_ROUTE_TIMING {"WallSeconds":92.5623906,"CpuSeconds":98.58,"WallBudgetSeconds":180,"SimulationStepMs":56,"NativeFifoGateUnchanged":true}
+PASS actual187 configured GS3
+PASS real GS3 damage source10 with persistent owner5
+PASS real live target HP equals NEW source receipt
+SAFE_COMBAT {"Catalog":46,"World":56,"Owner":5,"SourceSkillId":3,"SourceInstanceId":10,"SourceSha256":"6dfc271b0f86a438d12cefe692b01ee9408296782711e1de01b0c96c884189b2","RowSha256":"e50d39e0b90eb24bfdf1f9f0117bc6adbff8d4de053219b2961d481bbced3b27","DefinitionSha256":"76f4f54fba113785d8ba74b431f9b713d012d8969738124707617b2be21c2b28","PhysicalPacked":26476734,"Damage":378,"HpAfter":1062,"Outcome":"hit"}
+PASS real duplicate187 no damage RNG debit or receipt
+PASS actual98 equip type1005
+PASS real187 fist 107
+PASS original source 107 exact cost4
+PASS glove cast retains owner5
+PASS fist actual hurt176 stop197
+SAFE_FIST {"SourceSkillId":107,"ManaCost":4,"MpBefore":110,"MpAfter":106,"Damage":65,"Owner":5}
+PASS real187 fist 110
+PASS original source 110 exact cost5
+PASS glove cast retains owner5
+PASS fist actual hurt176 stop197
+SAFE_FIST {"SourceSkillId":110,"ManaCost":5,"MpBefore":106,"MpAfter":101,"Damage":58,"Owner":5}
+PASS real leave enters retired boundary
+PASS captured exact current46 retired state drains
+PASS other old session tail rejected
+PASS forged retired definition rejected
+PASS actual leave completes
+[peer-close] peer=1 phase=Authenticated reason=EndOfStream exception=none
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW menu25 EnduranceCamp: original28732 plus twenty-eight near-portal passive targets, HP1440 and540 deadline; same saves/skills, no aggressive swarm.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS grant after consumed medicine uses12 never11 and preserves owner5
+PASS trusted grant quota exhausted refuses third weapon without allocator or disk mutation
+RUNTIME_ROOT_BUILD {"Sha256":"d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a","SourceInventorySha256":"033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588"}
+RUNTIME_CONFIGURATION {"Identity":"0A486FDDF8CB7EE5971BE1B8F8939112B1394098CC1D801C7797CA788EC071F3","Rows":9,"SourceProfile":"original-gs","ConfigurationPath":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/config/runtime-skill-costs.json"}
+RUNTIME_BINDING {"Name":"Jianxia2.BusinessHost","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.dll","Sha256":"c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.BusinessHost.pdb","PdbSha256":"f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7","CodeView":"551b31f5-5af2-43d6-8c88-b08fee299b81","PdbStamp":2156077508}
+RUNTIME_BINDING {"Name":"Jianxia2.Client","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.dll","Sha256":"e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Client.pdb","PdbSha256":"dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411","CodeView":"aeeac13c-cb1c-4ce0-aa05-efdbf7c00666","PdbStamp":3756279087}
+RUNTIME_BINDING {"Name":"Jianxia2.Shared","Dll":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.dll","Sha256":"0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873","Pdb":"<VALIDATION_ROOT>/composed263-deployment-r2-root-b-r1/Jianxia2.Shared.pdb","PdbSha256":"013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306","CodeView":"b8eb6a7b-1652-461b-9d01-df40317163f2","PdbStamp":2395883033}
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW menu25 EnduranceCamp: original28732 plus twenty-eight near-portal passive targets, HP1440 and540 deadline; same saves/skills, no aggressive swarm.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS distinct-process actual Host current world56 exact complete state
+PASS distinct-process actual TCP connects
+PASS distinct-process actual TCP current_auth_catalog46_medicine3
+PASS distinct-process actual TCP selected_two_exact_offered_sources
+PASS distinct-process actual TCP actual45
+PASS distinct-process actual TCP exact_saved_HP_MP_native_and_client
+PASS distinct-process actual TCP weapon10_12_owner5_no_medicine11
+PASS distinct-process actual TCP medicine_state_request
+PASS distinct-process actual TCP medicine3_lifetime_exhausted
+COLD_PROCESS_EXIT 0
+PASS distinct process current full cold read:[peer-close] peer=1 phase=Ready reason=EndOfStream exception=none
+
+PASS distinct process TCP changes no combat medicine inventory or HP/MP effects
+EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.
+NEW menu25 EnduranceCamp: original28732 plus twenty-eight near-portal passive targets, HP1440 and540 deadline; same saves/skills, no aggressive swarm.
+NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.
+PASS actual Host cold-open exact child-final disk state; login counters not pre-login snapshot
+PASS real loopback TCP connects
+PASS real Auth exact catalog46 medicine3
+PASS actual select current owner
+PASS actual45
+PASS actual current catalog46 state
+PASS cold TCP Registry and client preserve exact HP/MP
+PASS cold actual inventory keeps weapon10/12 excludes consumed medicine11
+PASS cold session no spontaneous recast damage or RNG replay
+PASS old-session retired tail rejected in new current session
+PASS cold configured medicine lifetime view submitted
+PASS cold configured medicine lifetime view accepted:
+PASS cold medicine owner3 lifetime exhausted remains
+FINALPASS RootCurrent 92 current46/world56 sourceV3 owner5 medicine3 actual TCP and direct Store boundaries; no GUI claim
+[peer-close] peer=1 phase=Ready reason=EndOfStream exception=none

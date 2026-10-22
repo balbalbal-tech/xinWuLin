@@ -46,7 +46,7 @@ public sealed partial class BusinessServer
             MobileEquipmentExchangePolicy.CurrentWeapon(_store.State,id) is not null?"weapon_equipped":
             m.PracticeSkill?.Casts.LastOrDefault() is {Status:"pending"}?"skill_pending":
             (v?.Casts.Count??0)>=MobileBasicAttackPolicy.MaximumCasts||MobileBasicAdmission(peer,true) is not null?"not_ready":"ready";
-        return new(){PolicyId=MobileGsNpcHealthDomain is null?MobileBasicAttackPolicy.Id:MobileNpcHealthDomainContract.BasicAttackPolicy,NpcHealthDomainV2=MobileGsNpcHealthDomain,Innate=true,Available=status=="ready",Revision=m.Revision,
+        return new(){PolicyId=MobileGsNpcHealthDomain is null?MobileBasicAttackPolicy.Id:MobileNpcHealthDomainContract.BasicAttackPolicy,NpcHealthDomainV2=MobileGsNpcHealthDomain,ConfiguredPopulationDigest=MobileConfiguredPoolEnabled?MobileConfiguredSpawnCatalog.Digest:null,Innate=true,Available=status=="ready",Revision=m.Revision,
             ServerTimeMs=Now,NextCastSequence=(v?.Casts.Count??0)+1L,PendingCastId=last is {Status:"pending"}?last.OperationId:"",
             CooldownUntilMs=0,OccupiedUntilMs=last is {Status:"pending"}?last.OccupiedUntilMs:0,Status=status};
     }

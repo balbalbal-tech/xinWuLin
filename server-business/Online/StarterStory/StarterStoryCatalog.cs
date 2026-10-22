@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost.SourceItems;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -5,16 +6,6 @@ using System.Text;
 using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
-
-internal sealed record StarterStoryDefinition(int Id, string Name, string FromNpc, string ToNpc,
-    string FromKey, string ToKey, IReadOnlyList<string> AcceptDialogue, IReadOnlyList<string> FinishDialogue,
-    string AcceptTip, string FinishTip, int SourceLine)
-{
-    // Other mode-specific catalogs retain their existing bounded handlers.
-    internal string? SourceRuleIdentity { get; init; }
-    internal StarterStoryActionRules? Actions { get; init; }
-    internal StarterStoryConditionRules? Conditions { get; init; }
-}
 
 // Finite source-rule implementation, not original Lua execution or original native
 // API equivalence. Every source and extracted dialogue is closed by checked hashes.
@@ -30,6 +21,8 @@ internal sealed class StarterStoryCatalog
     internal const string RewardName = "侠少护腕";
     private readonly ReadOnlyDictionary<int, StarterStoryDefinition> definitions;
     internal IReadOnlyDictionary<int, StarterStoryDefinition> Definitions => definitions;
+    internal SourceItemCatalog SourceItems {get;private init;}=SourceItemCatalog.Shipping;
+    internal GsTaskSourceCatalog? SourceAdmission { get; private init; }
     internal Jianxia2.BusinessHost.CityTour.CityTourCatalog? CityTour { get; }
     internal Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? Training { get; }
     internal Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? Town { get; }
@@ -71,7 +64,15 @@ internal sealed class StarterStoryCatalog
         return new(combined, CityTour, Training, town);
     }
 
-    internal static StarterStoryCatalog Load(string resourceRoot)
+    internal static StarterStoryCatalog Load(string resourceRoot, SourceItemCatalog? sourceItems=null)
+        => LoadVerified(resourceRoot, sourceItems, ordinaryMobileProfile: false);
+
+    // Current TaskFlowVersion=0 Mobile owns the pinned first-slice contract.
+    // This is a separate present-day profile, not an old-save/client reader.
+    internal static StarterStoryCatalog LoadOrdinaryMobileProfile(string resourceRoot)
+        => LoadVerified(resourceRoot, null, ordinaryMobileProfile: true);
+
+    private static StarterStoryCatalog LoadVerified(string resourceRoot, SourceItemCatalog? sourceItems, bool ordinaryMobileProfile)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceRoot);
         byte[] manifest = ReadVerified(Path.Combine(resourceRoot, "manifest.json"), 3878, ManifestSha256);
@@ -105,6 +106,35 @@ internal sealed class StarterStoryCatalog
             foreach (var row in root.GetProperty(property).EnumerateArray()) VerifyRow(row, sources[path]);
         foreach (var row in root.GetProperty("weapon").GetProperty("rows").EnumerateArray())
             VerifyRow(row, sources["settings/item/weapon.txt"]);
+        // Server-owned current deployment content; never a save/client-selected path.
+        string itemRoot=Path.Combine(resourceRoot,"source-item-grants");
+        if(sourceItems is null&&Directory.Exists(itemRoot))
+            {
+            var sidecar=new FileInfo(Path.Combine(itemRoot,"source-item-capabilities.sha256"));
+            if(!sidecar.Exists||sidecar.LinkTarget is not null||sidecar.Length is <64 or >66)throw new InvalidDataException("task_item_policy_sidecar");
+            sourceItems=SourceItemCatalog.LoadDirectory(itemRoot,File.ReadAllText(sidecar.FullName).Trim());
+        }
+        sourceItems??=SourceItemCatalog.Shipping;
+        if (ordinaryMobileProfile)
+        {
+            // NEW configurable task content belongs exclusively to schema3.
+            // Never silently present an ignored overlay as ordinary-profile support.
+            string overlay = Path.Combine(resourceRoot, "task-content-overrides.json");
+            if (File.Exists(overlay) || Directory.Exists(overlay))
+                throw new InvalidDataException("mobile_starter_original_profile_overlay_unsupported");
+            return CompileOrdinaryMobileProfile(root, sourceItems);
+        }
+        var compiled = GsTaskSourceCatalog.Compile(sources, resourceRoot, ManifestSha256,sourceItems);
+        var definitions = compiled.Admissions.Where(x => x.Definition is not null).ToDictionary(x => x.Id, x => x.Definition!);
+        if (definitions.Count == 0) throw new InvalidDataException("task_catalog_no_supported_definitions");
+        return new(definitions) { SourceAdmission = compiled,SourceItems=sourceItems };
+    }
+
+    private static StarterStoryCatalog CompileOrdinaryMobileProfile(JsonElement root, SourceItemCatalog sourceItems)
+    {
+        // All rows below have already passed the shared manifest, contract SHA,
+        // original-file SHA/Git-blob and exact-row checks above. Keep that identity
+        // distinct from the configurable full-catalog identity used by schema3.
         var definitions = new Dictionary<int, StarterStoryDefinition>();
         foreach (var row in root.GetProperty("tasks").EnumerateArray())
         {
@@ -114,21 +144,23 @@ internal sealed class StarterStoryCatalog
                 throw new InvalidDataException("starter_task_domain");
             string[] accept = Cells(root.GetProperty("dialogs").EnumerateArray().Single(d => Cells(d)[0] == cells[1] && Cells(d)[1] == "get_talk"));
             string[] finish = Cells(root.GetProperty("dialogs").EnumerateArray().Single(d => Cells(d)[0] == cells[1] && Cells(d)[1] == "finish_talk"));
-            // gtask_data.lua reads contiguous cells3..22, stopping at first empty;
-            // its tip uses cell24. Preserve the raw extra cell25, but do not silently
-            // substitute it for cell24 or invent narration for empty finish dialogs.
-            definitions.Add(id, new(id, cells[0], cells[3], cells[4], NpcKey(cells[3]), NpcKey(cells[4]),
+            // Preserve original contiguous dialogue cells3..22 and tip cell24.
+            definitions.Add(id, new(id, cells[0], cells[3], cells[4], OrdinaryNpcKey(cells[3]), OrdinaryNpcKey(cells[4]),
                 Array.AsReadOnly(accept.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
                 Array.AsReadOnly(finish.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
                 accept[23], finish[23], row.GetProperty("line").GetInt32())
-                { SourceRuleIdentity = SourceSha256, Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards")),
-                  Conditions = StarterStoryConditionRules.Compile(cells[5], cells[6], root.GetProperty("conditions")) });
+                {
+                    SourceRuleIdentity = SourceSha256,
+                    RawAcceptDialogueRow = Array.AsReadOnly(accept), RawFinishDialogueRow = Array.AsReadOnly(finish),
+                    Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards"), sourceItems),
+                    Conditions = StarterStoryConditionRules.Compile(cells[5], cells[6], root.GetProperty("conditions"))
+                });
         }
         if (definitions.Count != 3) throw new InvalidDataException("starter_task_count");
-        return new(definitions);
+        return new(definitions) { SourceItems = sourceItems };
     }
 
-    private static string NpcKey(string name) => name switch { "野叟" => "yesou", "武器店老板" => "weapons", _ => throw new InvalidDataException("starter_npc_domain") };
+    private static string OrdinaryNpcKey(string name) => name switch { "野叟" => "yesou", "武器店老板" => "weapons", _ => throw new InvalidDataException("starter_npc_domain") };
     private static string[] Cells(JsonElement row) => row.GetProperty("cells").EnumerateArray().Select(c => c.GetString()!).ToArray();
     private static void VerifyRow(JsonElement row, string[] lines)
     {

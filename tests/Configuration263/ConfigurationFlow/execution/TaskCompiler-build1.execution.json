@@ -1,0 +1,19 @@
+{
+  "label": "TaskCompiler-build1",
+  "command": [
+    "dotnet",
+    "build",
+    "<VALIDATION_ROOT>/projects/TaskCompiler/TaskCompiler.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:BuildProjectReferences=false",
+    "-p:CompileSourceItemImplementationLocally=false",
+    "-p:UseSharedCompilation=false",
+    "-p:NuGetAudit=false",
+    "-p:RestoreConfigFile=<BUILD_ENV>/NuGet.Config"
+  ],
+  "start": "2026-10-22T05:34:58.763393+00:00",
+  "end": "2026-10-22T05:35:01.607019+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/TaskCompiler-build1.log"
+}

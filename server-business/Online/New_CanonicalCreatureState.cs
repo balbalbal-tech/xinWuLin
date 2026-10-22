@@ -40,7 +40,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         float SourceHeadingDegrees, int SourceSpawnLevel, int SourceTemplateLevel,
         int Race, int Camp, int Element, int LeftWeapon, int RightWeapon,
         float TemplateWalkSpeed, float TemplateRunSpeed, float TemplateWalkTurn, float TemplateRunTurn)
-    { internal bool EnduranceCamp {get;init;} }
+    { internal bool EnduranceCamp {get;init;} internal Jianxia2.Shared.MobileConfiguredSpawnDescriptor? ConfiguredSpawn {get;init;} }
     internal sealed record OpaqueSix(int Object32, int Unit32, long Object64, long Locatable64, long Unit64, long Creature64);
     internal sealed record Flags(int Locatable, int UiName, int Aura, int NavAdd, int NavIgnore,
         int Pvp, int PkMode, int TeamSide, int BattleGroup, int CurrentSpellGroup, int SummonSpellId, int CreatureCapabilities);
@@ -94,6 +94,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     private bool live = true;
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
     internal bool Live => live;
+    internal Jianxia2.Shared.MobileConfiguredSpawnDescriptor? ConfiguredSpawn=>configuration.ConfiguredSpawn;
+    internal Jianxia2.Shared.MobileConfiguredSpawnRole Role=>ConfiguredSpawn?.Role??(configuration.PrototypeId==1183?Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster:Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc);
     internal Jianxia2.Shared.MobileBladeTargetHealthPolicy? CombatTargetHealth {get;}
     internal object CreationIdentity => creation;
     internal OrdinaryGsAttributes? GsSourceAttributes {get;}
@@ -119,7 +121,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         {
             Jianxia2.Shared.MobileNpcHealthDomainContract.ValidateDescriptor(gsHealthDomain);
             OrdinaryGsHealthDomains.Current.Require(gsHealthDomain);
-            if(template.SpawnId!=28732||template.PrototypeId!=1183||template.ModelId!=4058||template.EnduranceCamp||targetHealth is not null||practiceWander||rootEnemyChase||sourceProjection is null||walkNavigation is not null||
+            if((template.ConfiguredSpawn is null?template.SpawnId!=28732:template.ConfiguredSpawn.Role!=Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)||template.PrototypeId!=1183||template.ModelId!=4058||template.EnduranceCamp||targetHealth is not null||practiceWander||rootEnemyChase||sourceProjection is null||walkNavigation is not null||
                 GsSourceAttributes is not {} source||source.BaseHp!=gsHealthDomain.GsBaseHp||source.TemplateKey!=gsHealthDomain.GsTemplateKey||source.Source.RawRowSha256!=gsHealthDomain.GsRowSha256)
                 throw new InvalidDataException("ordinary_gs_health_binding");
             GsHealthDomain=gsHealthDomain;
@@ -139,7 +141,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,true)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander||rootEnemyChase?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:initialGsHp,initialMaxHp:initialGsHp,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp,gsHealthDomain:GsHealthDomain,gsLifecycleDomain:GsLifecycleDomain)
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:initialGsHp,initialMaxHp:initialGsHp,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp,gsHealthDomain:GsHealthDomain,gsLifecycleDomain:GsLifecycleDomain,configuredSpawn:template.ConfiguredSpawn)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),hp:initialGsHp,maxHp:initialGsHp,playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
@@ -219,6 +221,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     private static void ValidateTemplate(Template v)
     {
         ArgumentNullException.ThrowIfNull(v);
+        if(v.ConfiguredSpawn is {} descriptor){ValidateConfiguredTemplate(v,descriptor);return;}
         var contract = TemplateContracts.FirstOrDefault(c => c.Template.PrototypeId == v.PrototypeId)
             ?? throw new InvalidDataException("ordinary_creature_template_prototype");
         if (v.EnduranceCamp && v.PrototypeId != 1183)

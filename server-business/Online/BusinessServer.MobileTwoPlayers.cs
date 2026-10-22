@@ -11,7 +11,8 @@ public sealed partial class BusinessServer
     // two-player loop and the single-player BlocksMobileSelectionTakeover gate.
     private string? MobilePlayerAdmissionRejection(Peer incoming,uint character)
     {
-        if(MobileBladeRootEnduranceEnabled&&!incoming.BladeRootEnduranceCampAccepted)return "mobile_endurance_camp_client_required";
+        if(RegisteredTargetsEnabled&&!incoming.RegisteredTargetsAccepted)return "mobile_registered_targets_client_required";
+        if(MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled&&!incoming.BladeRootEnduranceCampAccepted)return "mobile_endurance_camp_client_required";
         // NEW Root-domain compatibility fence, before selection/runtime/publication.
         // Exact same-owner takeover still follows the original retire/rebind path.
         // Separate characters must agree on life capability; an83/82 rewrite cannot

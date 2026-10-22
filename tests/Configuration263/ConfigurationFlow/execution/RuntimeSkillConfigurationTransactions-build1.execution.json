@@ -1,0 +1,19 @@
+{
+  "label": "RuntimeSkillConfigurationTransactions-build1",
+  "command": [
+    "dotnet",
+    "build",
+    "<VALIDATION_ROOT>/projects/RuntimeSkillConfigurationTransactions/RuntimeSkillConfigurationTransactions.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:BuildProjectReferences=false",
+    "-p:CompileSourceItemImplementationLocally=false",
+    "-p:UseSharedCompilation=false",
+    "-p:NuGetAudit=false",
+    "-p:RestoreConfigFile=<BUILD_ENV>/NuGet.Config"
+  ],
+  "start": "2026-10-22T05:35:11.080649+00:00",
+  "end": "2026-10-22T05:35:14.197787+00:00",
+  "exitCode": 0,
+  "log": "<VALIDATION_ROOT>/evidence/RuntimeSkillConfigurationTransactions-build1.log"
+}

@@ -13,7 +13,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private sealed record MobileStarter261Proof(MobilePlayerSenderLease Lease, object Selection,
-        object Creation, object Root, MetricPoint Position, long ActorRevision, string Tasks);
+        object Creation, object Root, MetricPoint Position, long ActorRevision, string Tasks,string NpcKey="yesou");
     private sealed record MobileStarter261Menu(string Token,long IssuedRevision,long Started,long Expires,
         MobileStarter261Proof Proof);
     private readonly Dictionary<long,MobileStarter261Menu> _mobileStarter261Menus=[];
@@ -21,23 +21,30 @@ public sealed partial class BusinessServer
 
     // NEW bounded contact adapter for the existing original-task transaction.
     // No NPC script, AOI command, or legacy AuthorizedBusinessNpcs grant is implied.
-    private MobileStarter261Proof ResolveMobileStarter261(Peer peer)
+    private MobileStarter261Proof ResolveMobileStarter261(Peer peer,string npcKey="yesou")
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_starter_gate_required");
         if(!MobileBoundedPortalLifetimeEnabled ||
             peer.MobileWorld is not {Ready:true,SpeedReady:true,Runtime:{} runtime,PlayerConnection:{} lease} scope ||
             !ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||!scope.Registry.IsLive(runtime))
             throw new InvalidOperationException("mobile_starter_player_scope");
-        var entry=_mobileOrdinaryMaps?.FindSource(24849)
+        var role=HasMobileTaskFlow(peer)?_mobileTaskFlowV2Catalog!.Role(npcKey):null;
+        if(HasMobileTaskFlow(peer)&&role is null||!HasMobileTaskFlow(peer)&&npcKey!="yesou")throw new InvalidOperationException("mobile_task_role_unsupported");
+        uint sourceSpawn=role?.SourceSpawnId??24849;
+        var entry=_mobileOrdinaryMaps?.FindSource(sourceSpawn)
             ??throw new InvalidOperationException("mobile_starter_npc_missing");
         var npc=entry.Creature.Capture();var root=entry.Creature.InspectRuntime();
         if(!npc.Live||npc.IsDead||!root.Live||root.IsDead||!root.PoolResolvesSame||
             entry.LoadedWorld is not {IsRetired:false} world||world.Descriptor.MapId!=100||
             !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||entry.Instance!=scope.Instance||
-            npc.Instance!=scope.Instance||npc.Guid!=ObjGuid.Create(24849,10)||
-            !scope.OrdinaryEntries.Contains(entry)||!scope.Knows(24849,entry.CreationIdentity)||
+            npc.Instance!=scope.Instance||npc.Guid!=ObjGuid.Create(sourceSpawn,10)||
+            !scope.OrdinaryEntries.Contains(entry)||!scope.Knows(sourceSpawn,entry.CreationIdentity)||
             !ReferenceEquals(npc.CreationIdentity,entry.CreationIdentity))
             throw new InvalidOperationException("mobile_starter_npc_identity");
+        if(role is not null&&(npc.Configuration.PrototypeId!=role.EntryId||npc.Configuration.ModelId!=role.ModelId||npc.Instance.MapId!=role.MapId||
+            Math.Abs(npc.Position.X-role.X)>0.00001||Math.Abs(npc.Position.Z-role.Z)>0.00001||
+            entry.Creature.CombatTargetHealth is not null||entry.Creature.GsHealthDomain is not null))
+            throw new InvalidOperationException("mobile_task_role_identity");
         var metric=scope.Registry.CaptureMetric(runtime);var queue=scope.Registry.InspectMetricQueue(runtime);
         if(metric.State.Moving||queue.PendingCount!=0||queue.RouteToken is not null||metric.Resources.Hp<=0)
             throw new InvalidOperationException("mobile_starter_player_not_idle");
@@ -48,25 +55,25 @@ public sealed partial class BusinessServer
         var actor=_npc.ActorSnapshot(new(scope.Character,player.CharacterGeneration));
         var mirror=MobileMetricStorePolicy.Mirror(point,scope.Map);
         if(player.Position!=mirror||actor.Map!=mirror.Map||actor.X!=mirror.ScriptX||actor.Y!=mirror.ScriptY||
-            _mobileStarter261?.CanContact(player.Position,"yesou")!=true)
+            _mobileStarter261?.CanContact(player.Position,npcKey)!=true)
             throw new InvalidOperationException("mobile_starter_position_mismatch");
         string tasks=string.Join(";",player.Tasks.OrderBy(p=>p.Key).Select(p=>$"{p.Key}:{p.Value}"));
-        return new(lease,scope,entry.CreationIdentity,root.RootLifetime,point,actor.Revision,tasks);
+        return new(lease,scope,entry.CreationIdentity,root.RootLifetime,point,actor.Revision,tasks,npcKey);
     }
     private static bool SameMobileStarter261(MobileStarter261Proof a,MobileStarter261Proof b)=>
         ReferenceEquals(a.Lease,b.Lease)&&ReferenceEquals(a.Selection,b.Selection)&&
         ReferenceEquals(a.Creation,b.Creation)&&ReferenceEquals(a.Root,b.Root)&&a.Position==b.Position&&
-        a.ActorRevision==b.ActorRevision&&a.Tasks==b.Tasks;
+        a.ActorRevision==b.ActorRevision&&a.Tasks==b.Tasks&&a.NpcKey==b.NpcKey;
     private bool ValidateMobileStarter261Menu(Peer peer,MobileStarter261Menu menu)
     {
         double age=_time.GetElapsedTime(menu.Started,_time.GetTimestamp()).TotalSeconds;
         if(!double.IsFinite(age)||age<0||age>=StarterMenuLifetimeSeconds)return false;
-        try{return SameMobileStarter261(menu.Proof,ResolveMobileStarter261(peer));}
+        try{return SameMobileStarter261(menu.Proof,ResolveMobileStarter261(peer,menu.Proof.NpcKey));}
         catch(InvalidOperationException){return false;}
     }
-    private void CreateMobileStarter261Menu(Peer peer,StarterStoryCaller caller)
+    private void CreateMobileStarter261Menu(Peer peer,StarterStoryCaller caller,string npcKey="yesou")
     {
-        var proof=ResolveMobileStarter261(peer);
+        var proof=ResolveMobileStarter261(peer,npcKey);
         _mobileStarter261Menus[peer.Id]=new(Convert.ToHexString(RandomNumberGenerator.GetBytes(32)),
             _store.State.AdventurePlayers[caller.CharacterId].Revision,_time.GetTimestamp(),
             checked(Now+StarterMenuLifetimeSeconds*1000),proof);
@@ -91,11 +98,11 @@ public sealed partial class BusinessServer
             State=view is null?null:ProjectStarterState(view with{Tasks=_mobileStarter261!.ProjectMobileTasks(view.Tasks).ToArray()}),
             Menu=caller is null?null:CurrentMobileStarter261Menu(peer,caller),Effects=effects??[]});
     }
-    private void IssueMobileStarter261StateReceipt(Peer peer,StarterStoryCaller caller)
+    private void IssueMobileStarter261StateReceipt(Peer peer,StarterStoryCaller caller,string npcKey="yesou")
     {
             _mobileStarter261StateReceipts.Remove(peer.Id);
             try {
-                var proof=ResolveMobileStarter261(peer);
+                var proof=ResolveMobileStarter261(peer,npcKey);
                 _mobileStarter261StateReceipts[peer.Id]=new("",_store.State.AdventurePlayers[caller!.CharacterId].Revision,
                     _time.GetTimestamp(),checked(Now+StarterMenuLifetimeSeconds*1000),proof);
             } catch(InvalidOperationException) { /* State remains readable away from the NPC; it grants no contact. */ }

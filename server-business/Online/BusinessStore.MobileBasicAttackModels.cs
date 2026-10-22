@@ -12,6 +12,7 @@ internal sealed record MobileBasicRootReceipt(
  [property:JsonRequired]long DispatchFrame,[property:JsonRequired]MobileWenshuOrigin Origin,
  [property:JsonRequired]MobilePracticeTargetStamp Target,[property:JsonRequired]string Status)
 {
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public string? IntentSha256 {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public long? ActivatedFrame {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public long? ActivatedMs {get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public MobileBasicImpactReceipt? Impact {get;init;}

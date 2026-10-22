@@ -1,0 +1,437 @@
+{
+  "status": "PASS_FRESH_R2_CHECKOUT_FROM_READ_ONLY_ISOLATED_INDEX",
+  "utc": "2026-10-22T06:02:03.060584+00:00",
+  "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588",
+  "sourceFiles": 4303,
+  "scope": "Twenty exact data/source identity paths. Existing isolated indexes read only, fresh checkout output, index/config unchanged, no remote or actual repository writes.",
+  "r2SourceConfigurationAudit": "All newly added hash-sensitive JSON/Lua/table/sidecar files are these20 paths; r2 correction changes only2 production C# and3 test files. Existing modified identity resources retain their prior exact rules.",
+  "beforeAttributesSha256": "5b8c02781c9f4c8dd9e4db2c762f806d04ca615cc898f3ce1d557b9aafbb850a",
+  "proposedAttributesSha256": "579ca60fcd7f3688f79e4cdf0a34388fde630b1fe68c7714a2ac5ef420d3d4c6",
+  "beforeAttributesGitBlob": "102c4e064a4ea2ce4f276bc7b6ffec8600ed3a6b",
+  "proposedAttributesGitBlob": "0753f8b09150f9fca95ce4c2c3e4488ddffe6616",
+  "addedExactRules": 20,
+  "pathsAndPurpose": [
+    {
+      "path": "client/config/runtime-skill-costs.json",
+      "purpose": "Startup-loaded cost manifest identity and matching Host/Client deployment copies."
+    },
+    {
+      "path": "client/configuration/new-task-npc-visuals.json",
+      "purpose": "Merchant visual configuration source identity and reproducible delivery."
+    },
+    {
+      "path": "config/runtime-skill-costs.json",
+      "purpose": "Startup-loaded cost manifest identity and matching Host/Client deployment copies."
+    },
+    {
+      "path": "config/runtime-skill-sources/bawang/107.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/damo/31.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/fengmo/25.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/liuhe/110.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/native/skillfunctions.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/native/skills.txt",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/ranmu/27.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/tumo/2359.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/wubu/2360.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/wuchang/28.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "config/runtime-skill-sources/zhanmo/24.lua",
+      "purpose": "Original Lua/table bytes pinned by runtime skill source SHA/Git blob/line identities."
+    },
+    {
+      "path": "server-business/Online/SourceItems/Resources/original/settings/item/weapon.txt",
+      "purpose": "Source-item policy/table/sidecar identity checked before grants and bag projections."
+    },
+    {
+      "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.json",
+      "purpose": "Source-item policy/table/sidecar identity checked before grants and bag projections."
+    },
+    {
+      "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.sha256",
+      "purpose": "Source-item policy/table/sidecar identity checked before grants and bag projections."
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/task-runtime-bindings.json",
+      "purpose": "Task configuration source bytes retained consistently across deployment."
+    },
+    {
+      "path": "shared/Resources/configured-ordinary-spawns-v1.json",
+      "purpose": "Embedded population bytes validated against MobileConfiguredSpawnCatalog.Digest."
+    },
+    {
+      "path": "shared/Resources/runtime-skill-execution-templates.json",
+      "purpose": "Embedded frozen execution template validated against TemplateSha256."
+    }
+  ],
+  "checks": {
+    "baseline": {
+      "coreAutocrlf": true,
+      "files": [
+        {
+          "path": "client/config/runtime-skill-costs.json",
+          "sourceSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "checkoutSha256": "10c72214766171096d883ee8fde52d5831fe3ecb316c24d6e28fcea1f1d54744",
+          "sourceBytes": 5946,
+          "checkoutBytes": 6113,
+          "identical": false
+        },
+        {
+          "path": "client/configuration/new-task-npc-visuals.json",
+          "sourceSha256": "940b47dcc895c3c126ac55e7bcb0c3f948c41a24d04a3700935153e3340fa05a",
+          "checkoutSha256": "c8fa065bc2cc5174e70f880539a3735cbf588b4a9fab8542197d9df7695f3266",
+          "sourceBytes": 1546,
+          "checkoutBytes": 1593,
+          "identical": false
+        },
+        {
+          "path": "config/runtime-skill-costs.json",
+          "sourceSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "checkoutSha256": "10c72214766171096d883ee8fde52d5831fe3ecb316c24d6e28fcea1f1d54744",
+          "sourceBytes": 5946,
+          "checkoutBytes": 6113,
+          "identical": false
+        },
+        {
+          "path": "config/runtime-skill-sources/bawang/107.lua",
+          "sourceSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+          "checkoutSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+          "sourceBytes": 1308,
+          "checkoutBytes": 1308,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/damo/31.lua",
+          "sourceSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+          "checkoutSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+          "sourceBytes": 1052,
+          "checkoutBytes": 1052,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/fengmo/25.lua",
+          "sourceSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+          "checkoutSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+          "sourceBytes": 1357,
+          "checkoutBytes": 1357,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/liuhe/110.lua",
+          "sourceSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+          "checkoutSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+          "sourceBytes": 1322,
+          "checkoutBytes": 1322,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/native/skillfunctions.lua",
+          "sourceSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+          "checkoutSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+          "sourceBytes": 7016,
+          "checkoutBytes": 7016,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/native/skills.txt",
+          "sourceSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+          "checkoutSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+          "sourceBytes": 470245,
+          "checkoutBytes": 470245,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/ranmu/27.lua",
+          "sourceSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+          "checkoutSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+          "sourceBytes": 1293,
+          "checkoutBytes": 1293,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/tumo/2359.lua",
+          "sourceSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+          "checkoutSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+          "sourceBytes": 1353,
+          "checkoutBytes": 1353,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/wubu/2360.lua",
+          "sourceSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+          "checkoutSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+          "sourceBytes": 1352,
+          "checkoutBytes": 1352,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/wuchang/28.lua",
+          "sourceSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+          "checkoutSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+          "sourceBytes": 1375,
+          "checkoutBytes": 1375,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/zhanmo/24.lua",
+          "sourceSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+          "checkoutSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+          "sourceBytes": 1262,
+          "checkoutBytes": 1262,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/original/settings/item/weapon.txt",
+          "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+          "checkoutSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+          "sourceBytes": 671894,
+          "checkoutBytes": 671894,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.json",
+          "sourceSha256": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+          "checkoutSha256": "e531290833b76dc6290af5ce1b178222f7ad73f8c91d640523577fd5c6e17cc9",
+          "sourceBytes": 1408,
+          "checkoutBytes": 1463,
+          "identical": false
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.sha256",
+          "sourceSha256": "a165dea24a0a8b3d0abbe958d6610261ee6fd6d6474b54cab4e5bfe1c3ec98e1",
+          "checkoutSha256": "da3f5491d39d7a0cf0adebba93fe451abfec51efed804c61f1ee7e9d5d802d8c",
+          "sourceBytes": 65,
+          "checkoutBytes": 66,
+          "identical": false
+        },
+        {
+          "path": "server-business/Online/StarterStory/Resources/task-runtime-bindings.json",
+          "sourceSha256": "ffa2a857f6870bfc2871aa2703ab832cfe376531ee587877417d9669021e5329",
+          "checkoutSha256": "a7f3173fe38bbedc1f2a25749918ccbe0f58c3375099e6ac2965141acaad3852",
+          "sourceBytes": 848,
+          "checkoutBytes": 882,
+          "identical": false
+        },
+        {
+          "path": "shared/Resources/configured-ordinary-spawns-v1.json",
+          "sourceSha256": "98a328d9bf625b3e45d1f8cbbb3b13edd4ea9cca4d72c8bd8c0b3915094637b4",
+          "checkoutSha256": "b8dbf09e862982ec3a9e46d53ec90c57b1c8410c5d7a61b76a6467de6943fbcf",
+          "sourceBytes": 17652,
+          "checkoutBytes": 18243,
+          "identical": false
+        },
+        {
+          "path": "shared/Resources/runtime-skill-execution-templates.json",
+          "sourceSha256": "e8c7f7e2bab281eb0e4161089bbca94dcc40222458123c9939be9de9a1bcfa47",
+          "checkoutSha256": "effc1294f699e8217551b3e3ab5e8edf068091708d41a0982d5defd1587b167c",
+          "sourceBytes": 20559,
+          "checkoutBytes": 21168,
+          "identical": false
+        }
+      ],
+      "identicalCount": 12,
+      "textUnsetCount": 0,
+      "indexAndConfigUnchanged": true,
+      "existingIsolatedIndexSha256": "0604073a7f53aeb481c0566426a6d0edc4bab5b3a47682e4637dacaac271b066",
+      "remoteCount": 0
+    },
+    "proposed": {
+      "coreAutocrlf": true,
+      "files": [
+        {
+          "path": "client/config/runtime-skill-costs.json",
+          "sourceSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "checkoutSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "sourceBytes": 5946,
+          "checkoutBytes": 5946,
+          "identical": true
+        },
+        {
+          "path": "client/configuration/new-task-npc-visuals.json",
+          "sourceSha256": "940b47dcc895c3c126ac55e7bcb0c3f948c41a24d04a3700935153e3340fa05a",
+          "checkoutSha256": "940b47dcc895c3c126ac55e7bcb0c3f948c41a24d04a3700935153e3340fa05a",
+          "sourceBytes": 1546,
+          "checkoutBytes": 1546,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-costs.json",
+          "sourceSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "checkoutSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+          "sourceBytes": 5946,
+          "checkoutBytes": 5946,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/bawang/107.lua",
+          "sourceSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+          "checkoutSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+          "sourceBytes": 1308,
+          "checkoutBytes": 1308,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/damo/31.lua",
+          "sourceSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+          "checkoutSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+          "sourceBytes": 1052,
+          "checkoutBytes": 1052,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/fengmo/25.lua",
+          "sourceSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+          "checkoutSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+          "sourceBytes": 1357,
+          "checkoutBytes": 1357,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/liuhe/110.lua",
+          "sourceSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+          "checkoutSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+          "sourceBytes": 1322,
+          "checkoutBytes": 1322,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/native/skillfunctions.lua",
+          "sourceSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+          "checkoutSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+          "sourceBytes": 7016,
+          "checkoutBytes": 7016,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/native/skills.txt",
+          "sourceSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+          "checkoutSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+          "sourceBytes": 470245,
+          "checkoutBytes": 470245,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/ranmu/27.lua",
+          "sourceSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+          "checkoutSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+          "sourceBytes": 1293,
+          "checkoutBytes": 1293,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/tumo/2359.lua",
+          "sourceSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+          "checkoutSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+          "sourceBytes": 1353,
+          "checkoutBytes": 1353,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/wubu/2360.lua",
+          "sourceSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+          "checkoutSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+          "sourceBytes": 1352,
+          "checkoutBytes": 1352,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/wuchang/28.lua",
+          "sourceSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+          "checkoutSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+          "sourceBytes": 1375,
+          "checkoutBytes": 1375,
+          "identical": true
+        },
+        {
+          "path": "config/runtime-skill-sources/zhanmo/24.lua",
+          "sourceSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+          "checkoutSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+          "sourceBytes": 1262,
+          "checkoutBytes": 1262,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/original/settings/item/weapon.txt",
+          "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+          "checkoutSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+          "sourceBytes": 671894,
+          "checkoutBytes": 671894,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.json",
+          "sourceSha256": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+          "checkoutSha256": "44092ea5d82528a728d69a82df073f354c1cfd6d7d957cdcfcbd670a22be645f",
+          "sourceBytes": 1408,
+          "checkoutBytes": 1408,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.sha256",
+          "sourceSha256": "a165dea24a0a8b3d0abbe958d6610261ee6fd6d6474b54cab4e5bfe1c3ec98e1",
+          "checkoutSha256": "a165dea24a0a8b3d0abbe958d6610261ee6fd6d6474b54cab4e5bfe1c3ec98e1",
+          "sourceBytes": 65,
+          "checkoutBytes": 65,
+          "identical": true
+        },
+        {
+          "path": "server-business/Online/StarterStory/Resources/task-runtime-bindings.json",
+          "sourceSha256": "ffa2a857f6870bfc2871aa2703ab832cfe376531ee587877417d9669021e5329",
+          "checkoutSha256": "ffa2a857f6870bfc2871aa2703ab832cfe376531ee587877417d9669021e5329",
+          "sourceBytes": 848,
+          "checkoutBytes": 848,
+          "identical": true
+        },
+        {
+          "path": "shared/Resources/configured-ordinary-spawns-v1.json",
+          "sourceSha256": "98a328d9bf625b3e45d1f8cbbb3b13edd4ea9cca4d72c8bd8c0b3915094637b4",
+          "checkoutSha256": "98a328d9bf625b3e45d1f8cbbb3b13edd4ea9cca4d72c8bd8c0b3915094637b4",
+          "sourceBytes": 17652,
+          "checkoutBytes": 17652,
+          "identical": true
+        },
+        {
+          "path": "shared/Resources/runtime-skill-execution-templates.json",
+          "sourceSha256": "e8c7f7e2bab281eb0e4161089bbca94dcc40222458123c9939be9de9a1bcfa47",
+          "checkoutSha256": "e8c7f7e2bab281eb0e4161089bbca94dcc40222458123c9939be9de9a1bcfa47",
+          "sourceBytes": 20559,
+          "checkoutBytes": 20559,
+          "identical": true
+        }
+      ],
+      "identicalCount": 20,
+      "textUnsetCount": 20,
+      "indexAndConfigUnchanged": true,
+      "existingIsolatedIndexSha256": "c2c2088cb0e054131afe88440da3db57cacd55c5255abdc3e5c5aa3d3f94f383",
+      "remoteCount": 0
+    }
+  }
+}

@@ -1,0 +1,925 @@
+{
+  "revision": "r2",
+  "authoritativeBuildIdentitySha256": "d48ef4918cc997b710be8268bdddac7f8017f9762ce260b1a2222a2ad75e717a",
+  "status": "PASS",
+  "uniqueLatestAssertions": 121,
+  "latestPassed": 121,
+  "historicalFailedAttempts": 0,
+  "pending": [],
+  "sourceIdentity": {
+    "sourceInventorySha256": "033a78601be6c803c05e4ace4621c61ccb313d82b6f76baad04e0333ae22f588",
+    "filesVerified": 4303,
+    "mismatches": [],
+    "productionModifiedByThisProbe": false,
+    "checkedUtc": "2026-10-22T05:57:37.667439+00:00"
+  },
+  "coreArtifactSha256": {
+    "Jianxia2.Shared.dll": "0755e4db028f467629331e19bd69352ad85ae75d1c04d35f88e6d52d28afc873",
+    "Jianxia2.Shared.pdb": "013a4b54825c0f80fec15c51fb76fb9ba01cdc2a95b77093f02212ff39842306",
+    "Jianxia2.BusinessHost.dll": "c7a7de8c8a95638ce8f94dafdcf3f7a073bf673a7a688635d2286f0f9342fc94",
+    "Jianxia2.BusinessHost.pdb": "f72473bc6ff9f06b4dcc72ad1d0a9e26b69fe1ec481f58e923bd901ff20079e7",
+    "Jianxia2.Client.dll": "e1f78737524530a85eb8f24ed0b11b5bc288540a449ebf75060108ff7cb2d70c",
+    "Jianxia2.Client.pdb": "dd01ec229293f51adef705724748ae6a8250de7c860118546e1f444e99a0e411"
+  },
+  "latest": [
+    {
+      "case": "identity-build",
+      "passed": true,
+      "at": "2026-10-22T05:38:35.681962+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "portable-pdb-identities",
+      "passed": true,
+      "at": "2026-10-22T05:38:35.854993+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "godot-original-scene",
+      "passed": true,
+      "at": "2026-10-22T05:38:37.682244+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "observer-build",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.091894+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-help",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.147957+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "host-version2",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.225598+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-version2-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.323098+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-alias2",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.400497+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_option_unsupported"
+    },
+    {
+      "case": "host-alias2-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.479237+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_option_unsupported"
+    },
+    {
+      "case": "host-unknown-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.563560+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-unknown-version-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.642421+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-invalid-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.727221+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-invalid-version-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.800658+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-missing-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.881002+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version_missing"
+    },
+    {
+      "case": "host-missing-version-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:41.953495+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version_missing"
+    },
+    {
+      "case": "host-duplicate-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:42.023914+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_duplicate_option"
+    },
+    {
+      "case": "host-duplicate-version-sentinel",
+      "passed": true,
+      "at": "2026-10-22T05:38:42.100346+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_duplicate_option"
+    },
+    {
+      "case": "host-task-prerequisites",
+      "passed": true,
+      "at": "2026-10-22T05:38:42.284291+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_v3_options_unsupported"
+    },
+    {
+      "case": "host-task-combat",
+      "passed": true,
+      "at": "2026-10-22T05:38:42.451702+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_v3_profile_combination_unsupported"
+    },
+    {
+      "case": "host-task-root",
+      "passed": true,
+      "at": "2026-10-22T05:38:42.618132+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_v3_options_unsupported"
+    },
+    {
+      "case": "godot-version2",
+      "passed": true,
+      "at": "2026-10-22T05:38:44.128812+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-alias2",
+      "passed": true,
+      "at": "2026-10-22T05:38:45.641012+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-unknown-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:47.056180+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-missing-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:48.464076+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-duplicate-version",
+      "passed": true,
+      "at": "2026-10-22T05:38:49.974124+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task-prerequisites",
+      "passed": true,
+      "at": "2026-10-22T05:38:51.487565+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task-combat",
+      "passed": true,
+      "at": "2026-10-22T05:38:53.097331+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task-root",
+      "passed": true,
+      "at": "2026-10-22T05:38:54.708390+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task-absent-off",
+      "passed": true,
+      "at": "2026-10-22T05:38:56.318584+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task-explicit-zero",
+      "passed": true,
+      "at": "2026-10-22T05:38:57.931579+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-task3-factory",
+      "passed": true,
+      "at": "2026-10-22T05:38:59.441729+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-task-absent-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:00.760177+00:00"
+    },
+    {
+      "case": "program-godot-task-absent",
+      "passed": true,
+      "at": "2026-10-22T05:39:02.676969+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-task-absent-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:02.743485+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-task-zero-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:40:17.337196+00:00"
+    },
+    {
+      "case": "program-godot-task-zero",
+      "passed": true,
+      "at": "2026-10-22T05:40:19.099090+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-task-zero-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:40:19.164064+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-task3-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:07.914669+00:00"
+    },
+    {
+      "case": "program-godot-task3-initial-reconnect",
+      "passed": true,
+      "at": "2026-10-22T05:39:11.292619+00:00",
+      "exitCode": 0,
+      "connections": 2,
+      "interrupted": true
+    },
+    {
+      "case": "program-task3-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:11.357264+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-root-original-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:13.025482+00:00"
+    },
+    {
+      "case": "program-godot-root-original",
+      "passed": true,
+      "at": "2026-10-22T05:39:16.211357+00:00",
+      "exitCode": 0,
+      "connections": 2,
+      "interrupted": true
+    },
+    {
+      "case": "program-godot-root-no-admission-optin-rejected",
+      "passed": true,
+      "at": "2026-10-22T05:39:19.677527+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-root-original-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:19.748387+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "cost-variant-identical-binaries",
+      "passed": true,
+      "at": "2026-10-22T05:39:19.977612+00:00",
+      "originalConfigSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3",
+      "newConfigSha256": "17f150b70fc98c67a6d41e83e80ce7e355f2869e7ad9072738ae6fc2e7c4e83e"
+    },
+    {
+      "case": "program-root-new-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:21.800953+00:00"
+    },
+    {
+      "case": "program-godot-root-new",
+      "passed": true,
+      "at": "2026-10-22T05:39:24.829568+00:00",
+      "exitCode": 0,
+      "connections": 2,
+      "interrupted": true
+    },
+    {
+      "case": "program-root-new-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:24.894397+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "host-cost-missing",
+      "passed": true,
+      "at": "2026-10-22T05:39:25.233038+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": false,
+      "expectedError": ""
+    },
+    {
+      "case": "godot-cost-missing",
+      "passed": true,
+      "at": "2026-10-22T05:39:26.947541+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-cost-corrupt",
+      "passed": true,
+      "at": "2026-10-22T05:39:27.235250+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": false,
+      "expectedError": ""
+    },
+    {
+      "case": "godot-cost-corrupt",
+      "passed": true,
+      "at": "2026-10-22T05:39:29.040199+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-invalid",
+      "passed": true,
+      "at": "2026-10-22T05:39:29.121664+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_boolean"
+    },
+    {
+      "case": "godot-registered-invalid",
+      "passed": true,
+      "at": "2026-10-22T05:39:30.843399+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-missing",
+      "passed": true,
+      "at": "2026-10-22T05:39:30.925707+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_boolean_missing"
+    },
+    {
+      "case": "godot-registered-missing",
+      "passed": true,
+      "at": "2026-10-22T05:39:32.435405+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-duplicate",
+      "passed": true,
+      "at": "2026-10-22T05:39:32.533935+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_duplicate_option"
+    },
+    {
+      "case": "godot-registered-duplicate",
+      "passed": true,
+      "at": "2026-10-22T05:39:34.043108+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-alias",
+      "passed": true,
+      "at": "2026-10-22T05:39:34.129306+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_option_unsupported"
+    },
+    {
+      "case": "godot-registered-alias",
+      "passed": true,
+      "at": "2026-10-22T05:39:35.646515+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-wrong-profile",
+      "passed": true,
+      "at": "2026-10-22T05:39:35.737091+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_isolated_endurance"
+    },
+    {
+      "case": "host-registered-task",
+      "passed": true,
+      "at": "2026-10-22T05:39:35.827275+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_isolated_endurance"
+    },
+    {
+      "case": "godot-registered-wrong-profile",
+      "passed": true,
+      "at": "2026-10-22T05:39:37.439901+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-registered-task",
+      "passed": true,
+      "at": "2026-10-22T05:39:38.960855+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-registered-explicit-false",
+      "passed": true,
+      "at": "2026-10-22T05:39:40.746503+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-root-task-explicit-zero",
+      "passed": true,
+      "at": "2026-10-22T05:39:42.561652+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-registered-true-factory",
+      "passed": true,
+      "at": "2026-10-22T05:39:44.176457+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-registered-targets-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:46.304447+00:00"
+    },
+    {
+      "case": "program-godot-registered-targets-initial-reconnect",
+      "passed": true,
+      "at": "2026-10-22T05:39:49.336846+00:00",
+      "exitCode": 0,
+      "connections": 2,
+      "interrupted": true
+    },
+    {
+      "case": "program-registered-targets-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:49.402297+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-registered-explicit-false-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:39:51.123933+00:00"
+    },
+    {
+      "case": "program-godot-registered-explicit-false",
+      "passed": true,
+      "at": "2026-10-22T05:39:53.306939+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-registered-explicit-false-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:39:53.430637+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "godot-equipment-invalid-bool",
+      "passed": true,
+      "at": "2026-10-22T05:39:55.977826+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-duplicate",
+      "passed": true,
+      "at": "2026-10-22T05:39:57.802428+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-missing",
+      "passed": true,
+      "at": "2026-10-22T05:39:59.883317+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-cli-true",
+      "passed": true,
+      "at": "2026-10-22T05:40:01.603033+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-cli-false",
+      "passed": true,
+      "at": "2026-10-22T05:40:03.217525+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-export-true",
+      "passed": true,
+      "at": "2026-10-22T05:40:04.931887+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-cli-false-over-export",
+      "passed": true,
+      "at": "2026-10-22T05:40:06.699072+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "host-equipment-relative-admission",
+      "passed": true,
+      "at": "2026-10-22T05:40:06.862922+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "configured_combat_launch_isolated_root_profile_required"
+    },
+    {
+      "case": "host-equipment-missing-admission",
+      "passed": true,
+      "at": "2026-10-22T05:40:06.948497+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "missing_option_value:--configured-equipment-combat-admission"
+    },
+    {
+      "case": "production-binaries-unchanged",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.731903+00:00"
+    },
+    {
+      "case": "godot-equipment-unsupported-profile",
+      "passed": true,
+      "at": "2026-10-22T05:40:08.569919+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-unsupported-export-profile",
+      "passed": true,
+      "at": "2026-10-22T05:40:10.178876+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-missing-equipment",
+      "passed": true,
+      "at": "2026-10-22T05:40:11.690303+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-missing-multicorner",
+      "passed": true,
+      "at": "2026-10-22T05:40:13.204485+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-missing-repeated",
+      "passed": true,
+      "at": "2026-10-22T05:40:14.714255+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-equipment-missing-ordinary",
+      "passed": true,
+      "at": "2026-10-22T05:40:16.122119+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "program-root-task-zero-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:40:20.932657+00:00"
+    },
+    {
+      "case": "program-godot-root-task-zero",
+      "passed": true,
+      "at": "2026-10-22T05:40:22.695244+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-root-task-zero-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:40:22.760387+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "host-task-reject-before-source",
+      "passed": true,
+      "at": "2026-10-22T05:40:22.839445+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_task_flow_version"
+    },
+    {
+      "case": "host-registered-reject-before-source",
+      "passed": true,
+      "at": "2026-10-22T05:40:22.919141+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_boolean"
+    },
+    {
+      "case": "host-equipment-invalid-json",
+      "passed": true,
+      "at": "2026-10-22T05:40:23.086578+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": ""
+    },
+    {
+      "case": "host-equipment-unknown-json-field",
+      "passed": true,
+      "at": "2026-10-22T05:40:23.263808+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": ""
+    },
+    {
+      "case": "host-equipment-duplicate-admission",
+      "passed": true,
+      "at": "2026-10-22T05:40:23.350498+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "duplicate_option:--configured-equipment-combat-admission"
+    },
+    {
+      "case": "host-equipment-import",
+      "passed": true,
+      "at": "2026-10-22T05:40:23.427418+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "mobile_bootstrap_incompatible_option:--import-characters"
+    },
+    {
+      "case": "host-registered-root-combat",
+      "passed": true,
+      "at": "2026-10-22T05:40:23.643291+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_isolated_endurance"
+    },
+    {
+      "case": "godot-registered-root-combat",
+      "passed": true,
+      "at": "2026-10-22T05:40:25.051169+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-registered-false-taskzero-root-combat",
+      "passed": true,
+      "at": "2026-10-22T05:40:26.661328+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-root-field",
+      "passed": true,
+      "at": "2026-10-22T05:40:26.754275+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": "registered_targets_isolated_endurance"
+    },
+    {
+      "case": "godot-registered-root-field",
+      "passed": true,
+      "at": "2026-10-22T05:40:28.263048+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "godot-registered-false-taskzero-root-field",
+      "passed": true,
+      "at": "2026-10-22T05:40:29.872456+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "host-registered-health-combination",
+      "passed": true,
+      "at": "2026-10-22T05:40:29.957885+00:00",
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "expectedError": ""
+    },
+    {
+      "case": "godot-registered-health-combination",
+      "passed": true,
+      "at": "2026-10-22T05:40:31.467540+00:00",
+      "exitCode": 0,
+      "connections": 0,
+      "interrupted": false
+    },
+    {
+      "case": "fixture-current-binaries-and-costs",
+      "passed": true,
+      "at": "2026-10-22T05:57:18.008274+00:00",
+      "costManifestSha256": "0a486fddf8cb7ee5971be1b8f8939112b1394098cc1d801c7797ca788ec071f3"
+    },
+    {
+      "case": "fixture-admission-isolated-clone",
+      "passed": true,
+      "at": "2026-10-22T05:57:18.010322+00:00",
+      "onlyChangedField": "SaveDirectory",
+      "allowedAccountCount": 1,
+      "allowedCharacterCount": 1,
+      "allowedTemplateCount": 1,
+      "allowedSourceSha256s": [
+        "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+      ]
+    },
+    {
+      "case": "program-equipment-admitted-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:57:21.248378+00:00"
+    },
+    {
+      "case": "program-godot-equipment-enabled-reconnect",
+      "passed": true,
+      "at": "2026-10-22T05:57:25.075878+00:00",
+      "exitCode": 0,
+      "connections": 2,
+      "interrupted": true
+    },
+    {
+      "case": "program-godot-equipment-default-off",
+      "passed": true,
+      "at": "2026-10-22T05:57:27.542055+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-equipment-admitted-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:57:28.218359+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "program-equipment-no-admission-loopback-listen",
+      "passed": true,
+      "at": "2026-10-22T05:57:30.892780+00:00"
+    },
+    {
+      "case": "program-godot-equipment-no-admission-off",
+      "passed": true,
+      "at": "2026-10-22T05:57:33.160622+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-godot-equipment-no-admission-reject",
+      "passed": true,
+      "at": "2026-10-22T05:57:36.642019+00:00",
+      "exitCode": 0,
+      "connections": 1,
+      "interrupted": false
+    },
+    {
+      "case": "program-equipment-no-admission-graceful-stop",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.359965+00:00",
+      "exitCode": 0
+    },
+    {
+      "case": "fixture-original-state-unchanged",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.476528+00:00"
+    },
+    {
+      "case": "fixture-wire-exact-allowed-sources-and-costs",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.478932+00:00"
+    },
+    {
+      "case": "fixture-all-production-binaries-unchanged",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.529718+00:00"
+    },
+    {
+      "case": "final-production-source-unchanged",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.667767+00:00"
+    },
+    {
+      "case": "final-own-runtime-processes-stopped",
+      "passed": true,
+      "at": "2026-10-22T05:57:37.669131+00:00"
+    }
+  ],
+  "limits": [
+    "Headless real Godot production scene and UI event; no mouse GUI claim",
+    "Actual Program/BusinessEntry and loopback TCP; no constructed BusinessServer or networking options",
+    "Cost-file failures create existing profile marker before constructor failure; no listener",
+    "Original fixture is current263 newly-created state, not legacy262 compatibility",
+    "No production rebuild or source edit by this test",
+    "Base shipping selected medicine2; authorized current configured fixture selected medicine3"
+  ]
+}
