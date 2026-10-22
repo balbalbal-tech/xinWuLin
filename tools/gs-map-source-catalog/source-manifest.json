@@ -1,0 +1,77 @@
+{
+  "repository": "https://github.com/balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "archive": {
+    "path": "data/maps_s.pak",
+    "gitBlob": "ef81bca6a2989c585b2456036b11f3bec0ad2337",
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "bytes": 27162910,
+    "entryCount": 56068
+  },
+  "rawSources": [
+    {
+      "repoPath": "maps/map_list.ini",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb",
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "bytes": 44072,
+      "rawFile": "raw/maps__map_list.ini",
+      "gzip": false
+    },
+    {
+      "repoPath": "maps/worldset_1.ini",
+      "gitBlob": "aa59b5ebd5c501ebdef643bef57364d8aabe4fed",
+      "sha256": "85273441da2d1a156de82d7869e1a054258ae4831d8163df25ba8c0c7850435d",
+      "bytes": 4216,
+      "rawFile": "raw/maps__worldset_1.ini",
+      "gzip": false
+    },
+    {
+      "repoPath": "servercfg.ini",
+      "gitBlob": "a8507773f55d0ee9de33b3a6931e5787b150df3e",
+      "sha256": "8546c40e0c831407ad6cf0cb3d680c33ddce038189a0898d936160b12f34a40e",
+      "bytes": 424,
+      "rawFile": "raw/servercfg.ini",
+      "gzip": false
+    },
+    {
+      "repoPath": "server_package.ini",
+      "gitBlob": "20fc8de0b302164bf2761324cf6e0f92e3d65319",
+      "sha256": "7b698beadf13a51bd1e78b2e165e9cc7efb72532a703d974960d74a08ab79b01",
+      "bytes": 105,
+      "rawFile": "raw/server_package.ini",
+      "gzip": false
+    },
+    {
+      "repoPath": "settings/npcs.txt",
+      "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "bytes": 699994,
+      "rawFile": "raw/npcs.original.txt.gz",
+      "gzip": true
+    },
+    {
+      "repoPath": "settings/npc/npc_replace_name_old.txt",
+      "gitBlob": "99cb3bf35cc0aa4940f6c5656689205aef2df708",
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+      "bytes": 21510,
+      "rawFile": "raw/settings__npc__npc_replace_name_old.txt",
+      "gzip": false
+    }
+  ],
+  "npcReplacementNew": {
+    "repoPath": "settings/npc/npc_replace_name_new.txt",
+    "gitBlob": "99cb3bf35cc0aa4940f6c5656689205aef2df708",
+    "sameBytesAs": "settings/npc/npc_replace_name_old.txt"
+  },
+  "rawBytePolicy": "Base64 tool replies are retained. When connector returns transcoded UTF-8, strict GBK/Latin1 inverse is accepted only if Git blob SHA1 equals pinned repo tree. No lossy decode is used as raw source.",
+  "nativeEvidence": {
+    "repoPath": "SO2GameSvrD",
+    "packedBytes": 4940324,
+    "packedGitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+    "packedSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "derivedUnpackedBytes": 26589960,
+    "derivedUnpackedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false,
+    "derivationDetails": "Derived ELF was read from the existing static recovery archive; independent blockwise LZMA reproduction is pending in the separate native-loader audit at slice freeze. This slice carries only finite disassembly excerpts, not binary."
+  }
+}

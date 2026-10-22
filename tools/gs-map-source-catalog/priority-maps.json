@@ -1,0 +1,1672 @@
+{
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "archivePath": "data/maps_s.pak",
+  "archiveBlob": "ef81bca6a2989c585b2456036b11f3bec0ad2337",
+  "archiveSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "maps": [
+    {
+      "mapId": 100,
+      "stem": "江南区\\泉州",
+      "mapListLine": 9,
+      "worldAssignment": "1",
+      "worPresentInPak": true,
+      "worSource": {
+        "path": "\\maps\\江南区\\泉州.wor",
+        "pathHex": "5c6d6170735cbdadc4cfc7f85cc8aad6dd2e776f72",
+        "fileId": 4015120828,
+        "archiveOffset": 20244661,
+        "decodedSize": 113,
+        "sizeFlags": 536871012,
+        "sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+        "gitBlob": "47f15f2c0d9e69bf97334bca5b9c9d5dc9f6888d",
+        "rawFile": "raw/member_ef51e1bc"
+      },
+      "rect": "76,85,105,102",
+      "iniPresentInPak": true,
+      "iniSource": {
+        "path": "\\maps\\江南区\\泉州.ini",
+        "pathHex": "5c6d6170735cbdadc4cfc7f85cc8aad6dd2e696e69",
+        "fileId": 4014852319,
+        "archiveOffset": 20244535,
+        "decodedSize": 141,
+        "sizeFlags": 536871038,
+        "sha256": "244685b2f2f18735a6fa4fbf214204aa43aee2407bd2ac7ff3f4899a0db8fb0f",
+        "gitBlob": "ee71c435a2d6818dfb29b600c9202e039cb64252",
+        "rawFile": "raw/member_ef4dc8df"
+      },
+      "npcSortsDeclared": "0",
+      "npcSortsLine": 5,
+      "sortConfigurations": [],
+      "spawnPresentInPak": false
+    },
+    {
+      "mapId": 105,
+      "stem": "江南区\\泉州府西",
+      "mapListLine": 29,
+      "worldAssignment": "1",
+      "worPresentInPak": true,
+      "worSource": {
+        "path": "\\maps\\江南区\\泉州府西.wor",
+        "pathHex": "5c6d6170735cbdadc4cfc7f85cc8aad6ddb8aecef72e776f72",
+        "fileId": 3616302865,
+        "archiveOffset": 20485512,
+        "decodedSize": 119,
+        "sizeFlags": 536871016,
+        "sha256": "94fdc9b047f3f1c6b66c84a59009f487727d76c128ca3c93b1b58878c35f7681",
+        "gitBlob": "a34b545182c84eb42eedb00f21668afb644a82a4",
+        "rawFile": "raw/member_d78c6711"
+      },
+      "rect": "85,87,101,101",
+      "iniPresentInPak": true,
+      "iniSource": {
+        "path": "\\maps\\江南区\\泉州府西.ini",
+        "pathHex": "5c6d6170735cbdadc4cfc7f85cc8aad6ddb8aecef72e696e69",
+        "fileId": 3622051484,
+        "archiveOffset": 20485227,
+        "decodedSize": 477,
+        "sizeFlags": 536871197,
+        "sha256": "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f",
+        "gitBlob": "bd5029067ed38ff1dcf5f859864d4f36a650af07",
+        "rawFile": "raw/member_d7e41e9c"
+      },
+      "npcSortsDeclared": "5",
+      "npcSortsLine": 5,
+      "sortConfigurations": [
+        {
+          "section": "NpcSort0",
+          "values": {
+            "Name": {
+              "value": "野兔",
+              "line": 9
+            },
+            "Level": {
+              "value": "1,5",
+              "line": 11
+            },
+            "Number": {
+              "value": "85",
+              "line": 13
+            }
+          }
+        },
+        {
+          "section": "NpcSort1",
+          "values": {
+            "Name": {
+              "value": "灰兔",
+              "line": 16
+            },
+            "Level": {
+              "value": "8,10",
+              "line": 17
+            },
+            "Number": {
+              "value": "100",
+              "line": 18
+            }
+          }
+        },
+        {
+          "section": "NpcSort2",
+          "values": {
+            "Name": {
+              "value": "月亮兔",
+              "line": 21
+            },
+            "Level": {
+              "value": "8,10",
+              "line": 22
+            },
+            "Number": {
+              "value": "1",
+              "line": 23
+            }
+          }
+        },
+        {
+          "section": "NpcSort3",
+          "values": {
+            "Name": {
+              "value": "无赖",
+              "line": 26
+            },
+            "Level": {
+              "value": "20,20",
+              "line": 27
+            },
+            "Number": {
+              "value": "85",
+              "line": 28
+            }
+          }
+        },
+        {
+          "section": "NpcSort4",
+          "values": {
+            "Name": {
+              "value": "野猪",
+              "line": 32
+            },
+            "Level": {
+              "value": "20,20",
+              "line": 33
+            },
+            "Number": {
+              "value": "80",
+              "line": 34
+            }
+          }
+        }
+      ],
+      "spawnPresentInPak": true,
+      "spawnSource": {
+        "path": "\\maps\\江南区\\泉州府西Npc_S.dat",
+        "pathHex": "5c6d6170735cbdadc4cfc7f85cc8aad6ddb8aecef74e70635f532e646174",
+        "fileId": 3249223919,
+        "archiveOffset": 20485616,
+        "decodedSize": 1709,
+        "sizeFlags": 536871790,
+        "sha256": "b0ac086554b0730bc5025d8f5a0090e3010bb5f18960b7e1bed401538e48e4bf",
+        "gitBlob": "ae856341616ae202d897aa2a9706a75446f161f4",
+        "rawFile": "raw/member_c1ab38ef"
+      },
+      "spawnSortsDecoded": 5,
+      "spawnPointCount": 138,
+      "spawnTemplateKeys": [
+        "小白兔",
+        "小灰兔",
+        "小黑兔",
+        "无赖",
+        "小野猪"
+      ],
+      "spawnNames": [
+        "野兔",
+        "灰兔",
+        "月亮兔",
+        "无赖",
+        "野猪"
+      ]
+    }
+  ],
+  "gs105Sorts": [
+    {
+      "sort": 0,
+      "offset": 12,
+      "templateKey": "小白兔",
+      "name": "野兔",
+      "field64": 0,
+      "field66": 3,
+      "script": "\\script\\江南区\\泉州府西\\npc\\泉州府西小白兔.lua",
+      "pointCount": 29,
+      "points": [
+        {
+          "index": 0,
+          "offset": 131,
+          "x": 49090,
+          "y": 97899,
+          "regionX": 95,
+          "regionY": 95
+        },
+        {
+          "index": 1,
+          "offset": 139,
+          "x": 50557,
+          "y": 97433,
+          "regionX": 98,
+          "regionY": 95
+        },
+        {
+          "index": 2,
+          "offset": 147,
+          "x": 48542,
+          "y": 98885,
+          "regionX": 94,
+          "regionY": 96
+        },
+        {
+          "index": 3,
+          "offset": 155,
+          "x": 49014,
+          "y": 99075,
+          "regionX": 95,
+          "regionY": 96
+        },
+        {
+          "index": 4,
+          "offset": 163,
+          "x": 49085,
+          "y": 99110,
+          "regionX": 95,
+          "regionY": 96
+        },
+        {
+          "index": 5,
+          "offset": 171,
+          "x": 49016,
+          "y": 99180,
+          "regionX": 95,
+          "regionY": 96
+        },
+        {
+          "index": 6,
+          "offset": 179,
+          "x": 50170,
+          "y": 98642,
+          "regionX": 97,
+          "regionY": 96
+        },
+        {
+          "index": 7,
+          "offset": 187,
+          "x": 51005,
+          "y": 98338,
+          "regionX": 99,
+          "regionY": 96
+        },
+        {
+          "index": 8,
+          "offset": 195,
+          "x": 50965,
+          "y": 98369,
+          "regionX": 99,
+          "regionY": 96
+        },
+        {
+          "index": 9,
+          "offset": 203,
+          "x": 50928,
+          "y": 98408,
+          "regionX": 99,
+          "regionY": 96
+        },
+        {
+          "index": 10,
+          "offset": 211,
+          "x": 50972,
+          "y": 98451,
+          "regionX": 99,
+          "regionY": 96
+        },
+        {
+          "index": 11,
+          "offset": 219,
+          "x": 51011,
+          "y": 98438,
+          "regionX": 99,
+          "regionY": 96
+        },
+        {
+          "index": 12,
+          "offset": 227,
+          "x": 48576,
+          "y": 99935,
+          "regionX": 94,
+          "regionY": 97
+        },
+        {
+          "index": 13,
+          "offset": 235,
+          "x": 50171,
+          "y": 99987,
+          "regionX": 97,
+          "regionY": 97
+        },
+        {
+          "index": 14,
+          "offset": 243,
+          "x": 50204,
+          "y": 100128,
+          "regionX": 98,
+          "regionY": 97
+        },
+        {
+          "index": 15,
+          "offset": 251,
+          "x": 50791,
+          "y": 99922,
+          "regionX": 99,
+          "regionY": 97
+        },
+        {
+          "index": 16,
+          "offset": 259,
+          "x": 49203,
+          "y": 100375,
+          "regionX": 96,
+          "regionY": 98
+        },
+        {
+          "index": 17,
+          "offset": 267,
+          "x": 50838,
+          "y": 101191,
+          "regionX": 99,
+          "regionY": 98
+        },
+        {
+          "index": 18,
+          "offset": 275,
+          "x": 48548,
+          "y": 101573,
+          "regionX": 94,
+          "regionY": 99
+        },
+        {
+          "index": 19,
+          "offset": 283,
+          "x": 48321,
+          "y": 102350,
+          "regionX": 94,
+          "regionY": 99
+        },
+        {
+          "index": 20,
+          "offset": 291,
+          "x": 49130,
+          "y": 101675,
+          "regionX": 95,
+          "regionY": 99
+        },
+        {
+          "index": 21,
+          "offset": 299,
+          "x": 48774,
+          "y": 102211,
+          "regionX": 95,
+          "regionY": 99
+        },
+        {
+          "index": 22,
+          "offset": 307,
+          "x": 48726,
+          "y": 102291,
+          "regionX": 95,
+          "regionY": 99
+        },
+        {
+          "index": 23,
+          "offset": 315,
+          "x": 48745,
+          "y": 102369,
+          "regionX": 95,
+          "regionY": 99
+        },
+        {
+          "index": 24,
+          "offset": 323,
+          "x": 49807,
+          "y": 102195,
+          "regionX": 97,
+          "regionY": 99
+        },
+        {
+          "index": 25,
+          "offset": 331,
+          "x": 49759,
+          "y": 102255,
+          "regionX": 97,
+          "regionY": 99
+        },
+        {
+          "index": 26,
+          "offset": 339,
+          "x": 49802,
+          "y": 102283,
+          "regionX": 97,
+          "regionY": 99
+        },
+        {
+          "index": 27,
+          "offset": 347,
+          "x": 49271,
+          "y": 102530,
+          "regionX": 96,
+          "regionY": 100
+        },
+        {
+          "index": 28,
+          "offset": 355,
+          "x": 50543,
+          "y": 102515,
+          "regionX": 98,
+          "regionY": 100
+        }
+      ],
+      "recordSha256": "ecebd8b02ab06e7a55525feae96ee9d166a7388347547bf59603000abd0165a4",
+      "sourceRow": {
+        "physicalLine": 329,
+        "rawRowIncludingNewlineSha256": "372544d0462d9b60de84d739736551d1571dcf4cf25faac31627554bfce484a2",
+        "cells": {
+          "模板名字": "小白兔",
+          "Npc类型": "0",
+          "防御的五行": "0",
+          "攻击的五行": "0",
+          "生命": "50",
+          "移动速度": "5",
+          "受伤动作持续时间(游戏桢数)": "17",
+          "闪避动作持续时间(游戏桢数)": "10",
+          "防御动作持续时间(游戏桢数)": "10",
+          "重生时间(游戏桢数)": "540",
+          "NpcResType": "小白兔",
+          "武器资源名称": "空手",
+          "命中率": "10",
+          "会心一击率": "100",
+          "闪避率": "0",
+          "物理攻击加成": "2;3",
+          "内功攻击加成": "0;0",
+          "洞察": "0",
+          "物理防御": "1",
+          "物理防御百分数": "0",
+          "内功防御": "0",
+          "内功防御百分数": "0",
+          "视野": "180",
+          "AI类型": "4",
+          "AI处理时间间隔(游戏祯数)": "36",
+          "技能1编号": "701",
+          "技能1等级": "2",
+          "技能1几率": "100",
+          "技能2编号": "",
+          "技能2等级": "",
+          "技能2几率": "",
+          "技能3编号": "",
+          "技能3等级": "",
+          "技能3几率": "",
+          "技能4编号": "",
+          "技能4等级": "",
+          "技能4几率": "",
+          "掉落物设定文件": "\\settings\\droprate\\npcdroprate136.ini",
+          "掉落物数量": "1",
+          "等级": "2",
+          "经验值1": "2",
+          "经验值2": "2",
+          "攻击速度": "36",
+          "是否boss": "0",
+          "是否对话时转动(0:否;1:是;默认:是)": "",
+          "是否回血(0:否;1:是;默认:是)": "",
+          "BossAISetting": "",
+          "BodyRadius": "",
+          "天命值": "",
+          "五行攻击": "",
+          "五行防御": "",
+          "经脉免疫值": "",
+          "行为树脚本": "",
+          "": ""
+        },
+        "numericTemplateId": null,
+        "numericTemplateIdStatus": "UNKNOWN; table explicit key join only"
+      }
+    },
+    {
+      "sort": 1,
+      "offset": 363,
+      "templateKey": "小灰兔",
+      "name": "灰兔",
+      "field64": 0,
+      "field66": 3,
+      "script": "\\script\\江南区\\泉州府西\\npc\\泉州府西小灰兔.lua",
+      "pointCount": 44,
+      "points": [
+        {
+          "index": 0,
+          "offset": 482,
+          "x": 51038,
+          "y": 93624,
+          "regionX": 99,
+          "regionY": 91
+        },
+        {
+          "index": 1,
+          "offset": 490,
+          "x": 51080,
+          "y": 93779,
+          "regionX": 99,
+          "regionY": 91
+        },
+        {
+          "index": 2,
+          "offset": 498,
+          "x": 51023,
+          "y": 93744,
+          "regionX": 99,
+          "regionY": 91
+        },
+        {
+          "index": 3,
+          "offset": 506,
+          "x": 48847,
+          "y": 95065,
+          "regionX": 95,
+          "regionY": 92
+        },
+        {
+          "index": 4,
+          "offset": 514,
+          "x": 48895,
+          "y": 95060,
+          "regionX": 95,
+          "regionY": 92
+        },
+        {
+          "index": 5,
+          "offset": 522,
+          "x": 48833,
+          "y": 95173,
+          "regionX": 95,
+          "regionY": 92
+        },
+        {
+          "index": 6,
+          "offset": 530,
+          "x": 48880,
+          "y": 95168,
+          "regionX": 95,
+          "regionY": 92
+        },
+        {
+          "index": 7,
+          "offset": 538,
+          "x": 49553,
+          "y": 94537,
+          "regionX": 96,
+          "regionY": 92
+        },
+        {
+          "index": 8,
+          "offset": 546,
+          "x": 50065,
+          "y": 95046,
+          "regionX": 97,
+          "regionY": 92
+        },
+        {
+          "index": 9,
+          "offset": 554,
+          "x": 50692,
+          "y": 95069,
+          "regionX": 99,
+          "regionY": 92
+        },
+        {
+          "index": 10,
+          "offset": 562,
+          "x": 49642,
+          "y": 95872,
+          "regionX": 96,
+          "regionY": 93
+        },
+        {
+          "index": 11,
+          "offset": 570,
+          "x": 51039,
+          "y": 96246,
+          "regionX": 99,
+          "regionY": 93
+        },
+        {
+          "index": 12,
+          "offset": 578,
+          "x": 50991,
+          "y": 96152,
+          "regionX": 99,
+          "regionY": 93
+        },
+        {
+          "index": 13,
+          "offset": 586,
+          "x": 48229,
+          "y": 96293,
+          "regionX": 94,
+          "regionY": 94
+        },
+        {
+          "index": 14,
+          "offset": 594,
+          "x": 49106,
+          "y": 96686,
+          "regionX": 95,
+          "regionY": 94
+        },
+        {
+          "index": 15,
+          "offset": 602,
+          "x": 49751,
+          "y": 97052,
+          "regionX": 97,
+          "regionY": 94
+        },
+        {
+          "index": 16,
+          "offset": 610,
+          "x": 49672,
+          "y": 97226,
+          "regionX": 97,
+          "regionY": 94
+        },
+        {
+          "index": 17,
+          "offset": 618,
+          "x": 50433,
+          "y": 96360,
+          "regionX": 98,
+          "regionY": 94
+        },
+        {
+          "index": 18,
+          "offset": 626,
+          "x": 50972,
+          "y": 96277,
+          "regionX": 99,
+          "regionY": 94
+        },
+        {
+          "index": 19,
+          "offset": 634,
+          "x": 48562,
+          "y": 97551,
+          "regionX": 94,
+          "regionY": 95
+        },
+        {
+          "index": 20,
+          "offset": 642,
+          "x": 48525,
+          "y": 97379,
+          "regionX": 94,
+          "regionY": 95
+        },
+        {
+          "index": 21,
+          "offset": 650,
+          "x": 48520,
+          "y": 97519,
+          "regionX": 94,
+          "regionY": 95
+        },
+        {
+          "index": 22,
+          "offset": 658,
+          "x": 50611,
+          "y": 97380,
+          "regionX": 98,
+          "regionY": 95
+        },
+        {
+          "index": 23,
+          "offset": 666,
+          "x": 47310,
+          "y": 98616,
+          "regionX": 92,
+          "regionY": 96
+        },
+        {
+          "index": 24,
+          "offset": 674,
+          "x": 48077,
+          "y": 99291,
+          "regionX": 93,
+          "regionY": 96
+        },
+        {
+          "index": 25,
+          "offset": 682,
+          "x": 47944,
+          "y": 98370,
+          "regionX": 93,
+          "regionY": 96
+        },
+        {
+          "index": 26,
+          "offset": 690,
+          "x": 47387,
+          "y": 100319,
+          "regionX": 92,
+          "regionY": 97
+        },
+        {
+          "index": 27,
+          "offset": 698,
+          "x": 48030,
+          "y": 99410,
+          "regionX": 93,
+          "regionY": 97
+        },
+        {
+          "index": 28,
+          "offset": 706,
+          "x": 49633,
+          "y": 99548,
+          "regionX": 96,
+          "regionY": 97
+        },
+        {
+          "index": 29,
+          "offset": 714,
+          "x": 46157,
+          "y": 101331,
+          "regionX": 90,
+          "regionY": 98
+        },
+        {
+          "index": 30,
+          "offset": 722,
+          "x": 47510,
+          "y": 100543,
+          "regionX": 92,
+          "regionY": 98
+        },
+        {
+          "index": 31,
+          "offset": 730,
+          "x": 47478,
+          "y": 100438,
+          "regionX": 92,
+          "regionY": 98
+        },
+        {
+          "index": 32,
+          "offset": 738,
+          "x": 47337,
+          "y": 100486,
+          "regionX": 92,
+          "regionY": 98
+        },
+        {
+          "index": 33,
+          "offset": 746,
+          "x": 48244,
+          "y": 101045,
+          "regionX": 94,
+          "regionY": 98
+        },
+        {
+          "index": 34,
+          "offset": 754,
+          "x": 45943,
+          "y": 102313,
+          "regionX": 89,
+          "regionY": 99
+        },
+        {
+          "index": 35,
+          "offset": 762,
+          "x": 46533,
+          "y": 102209,
+          "regionX": 90,
+          "regionY": 99
+        },
+        {
+          "index": 36,
+          "offset": 770,
+          "x": 46524,
+          "y": 101966,
+          "regionX": 90,
+          "regionY": 99
+        },
+        {
+          "index": 37,
+          "offset": 778,
+          "x": 46477,
+          "y": 102087,
+          "regionX": 90,
+          "regionY": 99
+        },
+        {
+          "index": 38,
+          "offset": 786,
+          "x": 47060,
+          "y": 101501,
+          "regionX": 91,
+          "regionY": 99
+        },
+        {
+          "index": 39,
+          "offset": 794,
+          "x": 47742,
+          "y": 101591,
+          "regionX": 93,
+          "regionY": 99
+        },
+        {
+          "index": 40,
+          "offset": 802,
+          "x": 47698,
+          "y": 101679,
+          "regionX": 93,
+          "regionY": 99
+        },
+        {
+          "index": 41,
+          "offset": 810,
+          "x": 47745,
+          "y": 101710,
+          "regionX": 93,
+          "regionY": 99
+        },
+        {
+          "index": 42,
+          "offset": 818,
+          "x": 47779,
+          "y": 101591,
+          "regionX": 93,
+          "regionY": 99
+        },
+        {
+          "index": 43,
+          "offset": 826,
+          "x": 47435,
+          "y": 102435,
+          "regionX": 92,
+          "regionY": 100
+        }
+      ],
+      "recordSha256": "3f7dc1338beb10b43cf7bbfbb90e5686f9fdf4a6a5e439c0628a44f974f1a622",
+      "sourceRow": {
+        "physicalLine": 330,
+        "rawRowIncludingNewlineSha256": "cc3546939bb44ebebb1d490710966949bc0a4bcf47cc59facb104f9e1243cec7",
+        "cells": {
+          "模板名字": "小灰兔",
+          "Npc类型": "0",
+          "防御的五行": "0",
+          "攻击的五行": "0",
+          "生命": "104",
+          "移动速度": "8",
+          "受伤动作持续时间(游戏桢数)": "17",
+          "闪避动作持续时间(游戏桢数)": "10",
+          "防御动作持续时间(游戏桢数)": "10",
+          "重生时间(游戏桢数)": "540",
+          "NpcResType": "小灰兔",
+          "武器资源名称": "空手",
+          "命中率": "30",
+          "会心一击率": "100",
+          "闪避率": "6",
+          "物理攻击加成": "4;8",
+          "内功攻击加成": "0;0",
+          "洞察": "0",
+          "物理防御": "4",
+          "物理防御百分数": "0",
+          "内功防御": "3",
+          "内功防御百分数": "0",
+          "视野": "200",
+          "AI类型": "2",
+          "AI处理时间间隔(游戏祯数)": "36",
+          "技能1编号": "701",
+          "技能1等级": "2",
+          "技能1几率": "100",
+          "技能2编号": "",
+          "技能2等级": "",
+          "技能2几率": "",
+          "技能3编号": "",
+          "技能3等级": "",
+          "技能3几率": "",
+          "技能4编号": "",
+          "技能4等级": "",
+          "技能4几率": "",
+          "掉落物设定文件": "\\settings\\droprate\\npcdroprate137.ini",
+          "掉落物数量": "1",
+          "等级": "5",
+          "经验值1": "6",
+          "经验值2": "6",
+          "攻击速度": "24",
+          "是否boss": "0",
+          "是否对话时转动(0:否;1:是;默认:是)": "",
+          "是否回血(0:否;1:是;默认:是)": "",
+          "BossAISetting": "",
+          "BodyRadius": "",
+          "天命值": "",
+          "五行攻击": "",
+          "五行防御": "",
+          "经脉免疫值": "",
+          "行为树脚本": "",
+          "": ""
+        },
+        "numericTemplateId": null,
+        "numericTemplateIdStatus": "UNKNOWN; table explicit key join only"
+      }
+    },
+    {
+      "sort": 2,
+      "offset": 834,
+      "templateKey": "小黑兔",
+      "name": "月亮兔",
+      "field64": 0,
+      "field66": 3,
+      "script": "\\script\\江南区\\泉州府西\\npc\\泉州府西小黑兔.lua",
+      "pointCount": 4,
+      "points": [
+        {
+          "index": 0,
+          "offset": 953,
+          "x": 50682,
+          "y": 97913,
+          "regionX": 98,
+          "regionY": 95
+        },
+        {
+          "index": 1,
+          "offset": 961,
+          "x": 48639,
+          "y": 99002,
+          "regionX": 94,
+          "regionY": 96
+        },
+        {
+          "index": 2,
+          "offset": 969,
+          "x": 50882,
+          "y": 100194,
+          "regionX": 99,
+          "regionY": 97
+        },
+        {
+          "index": 3,
+          "offset": 977,
+          "x": 47392,
+          "y": 101562,
+          "regionX": 92,
+          "regionY": 99
+        }
+      ],
+      "recordSha256": "7be1356f7bdc1fbd4c74f62bd79b3fc63200f98909fe5eab75e865c760820fb6",
+      "sourceRow": {
+        "physicalLine": 331,
+        "rawRowIncludingNewlineSha256": "86776ab80e98d32f92e9c03ce15814a285254c04180cb03d87edc6c1d076208f",
+        "cells": {
+          "模板名字": "小黑兔",
+          "Npc类型": "0",
+          "防御的五行": "5",
+          "攻击的五行": "5",
+          "生命": "2415",
+          "移动速度": "5",
+          "受伤动作持续时间(游戏桢数)": "17",
+          "闪避动作持续时间(游戏桢数)": "10",
+          "防御动作持续时间(游戏桢数)": "10",
+          "重生时间(游戏桢数)": "3600",
+          "NpcResType": "小黑兔",
+          "武器资源名称": "空手",
+          "命中率": "70",
+          "会心一击率": "100",
+          "闪避率": "12",
+          "物理攻击加成": "6;10",
+          "内功攻击加成": "0;0",
+          "洞察": "10",
+          "物理防御": "6",
+          "物理防御百分数": "0",
+          "内功防御": "2",
+          "内功防御百分数": "0",
+          "视野": "200",
+          "AI类型": "2",
+          "AI处理时间间隔(游戏祯数)": "36",
+          "技能1编号": "701",
+          "技能1等级": "2",
+          "技能1几率": "100",
+          "技能2编号": "",
+          "技能2等级": "",
+          "技能2几率": "",
+          "技能3编号": "",
+          "技能3等级": "",
+          "技能3几率": "",
+          "技能4编号": "",
+          "技能4等级": "",
+          "技能4几率": "",
+          "掉落物设定文件": "\\settings\\droprate\\blueboss\\npcdroprate1-10.ini",
+          "掉落物数量": "10",
+          "等级": "10",
+          "经验值1": "30",
+          "经验值2": "30",
+          "攻击速度": "19",
+          "是否boss": "1",
+          "是否对话时转动(0:否;1:是;默认:是)": "",
+          "是否回血(0:否;1:是;默认:是)": "",
+          "BossAISetting": "",
+          "BodyRadius": "",
+          "天命值": "",
+          "五行攻击": "",
+          "五行防御": "",
+          "经脉免疫值": "",
+          "行为树脚本": "",
+          "": ""
+        },
+        "numericTemplateId": null,
+        "numericTemplateIdStatus": "UNKNOWN; table explicit key join only"
+      }
+    },
+    {
+      "sort": 3,
+      "offset": 985,
+      "templateKey": "无赖",
+      "name": "无赖",
+      "field64": 0,
+      "field66": 3,
+      "script": "\\script\\江南区\\泉州府西\\npc\\泉州府西无赖.lua",
+      "pointCount": 31,
+      "points": [
+        {
+          "index": 0,
+          "offset": 1102,
+          "x": 45022,
+          "y": 94944,
+          "regionX": 87,
+          "regionY": 92
+        },
+        {
+          "index": 1,
+          "offset": 1110,
+          "x": 46869,
+          "y": 94301,
+          "regionX": 91,
+          "regionY": 92
+        },
+        {
+          "index": 2,
+          "offset": 1118,
+          "x": 47612,
+          "y": 94465,
+          "regionX": 92,
+          "regionY": 92
+        },
+        {
+          "index": 3,
+          "offset": 1126,
+          "x": 45186,
+          "y": 95887,
+          "regionX": 88,
+          "regionY": 93
+        },
+        {
+          "index": 4,
+          "offset": 1134,
+          "x": 45171,
+          "y": 95977,
+          "regionX": 88,
+          "regionY": 93
+        },
+        {
+          "index": 5,
+          "offset": 1142,
+          "x": 45219,
+          "y": 95981,
+          "regionX": 88,
+          "regionY": 93
+        },
+        {
+          "index": 6,
+          "offset": 1150,
+          "x": 46282,
+          "y": 95590,
+          "regionX": 90,
+          "regionY": 93
+        },
+        {
+          "index": 7,
+          "offset": 1158,
+          "x": 46969,
+          "y": 95599,
+          "regionX": 91,
+          "regionY": 93
+        },
+        {
+          "index": 8,
+          "offset": 1166,
+          "x": 47019,
+          "y": 95703,
+          "regionX": 91,
+          "regionY": 93
+        },
+        {
+          "index": 9,
+          "offset": 1174,
+          "x": 47029,
+          "y": 95526,
+          "regionX": 91,
+          "regionY": 93
+        },
+        {
+          "index": 10,
+          "offset": 1182,
+          "x": 47760,
+          "y": 95558,
+          "regionX": 93,
+          "regionY": 93
+        },
+        {
+          "index": 11,
+          "offset": 1190,
+          "x": 44987,
+          "y": 96665,
+          "regionX": 87,
+          "regionY": 94
+        },
+        {
+          "index": 12,
+          "offset": 1198,
+          "x": 46025,
+          "y": 97187,
+          "regionX": 89,
+          "regionY": 94
+        },
+        {
+          "index": 13,
+          "offset": 1206,
+          "x": 45708,
+          "y": 96335,
+          "regionX": 89,
+          "regionY": 94
+        },
+        {
+          "index": 14,
+          "offset": 1214,
+          "x": 46852,
+          "y": 96607,
+          "regionX": 91,
+          "regionY": 94
+        },
+        {
+          "index": 15,
+          "offset": 1222,
+          "x": 48214,
+          "y": 96457,
+          "regionX": 94,
+          "regionY": 94
+        },
+        {
+          "index": 16,
+          "offset": 1230,
+          "x": 45417,
+          "y": 97887,
+          "regionX": 88,
+          "regionY": 95
+        },
+        {
+          "index": 17,
+          "offset": 1238,
+          "x": 46075,
+          "y": 98035,
+          "regionX": 89,
+          "regionY": 95
+        },
+        {
+          "index": 18,
+          "offset": 1246,
+          "x": 46029,
+          "y": 98083,
+          "regionX": 89,
+          "regionY": 95
+        },
+        {
+          "index": 19,
+          "offset": 1254,
+          "x": 46064,
+          "y": 98155,
+          "regionX": 89,
+          "regionY": 95
+        },
+        {
+          "index": 20,
+          "offset": 1262,
+          "x": 45951,
+          "y": 98667,
+          "regionX": 89,
+          "regionY": 96
+        },
+        {
+          "index": 21,
+          "offset": 1270,
+          "x": 46486,
+          "y": 98353,
+          "regionX": 90,
+          "regionY": 96
+        },
+        {
+          "index": 22,
+          "offset": 1278,
+          "x": 44769,
+          "y": 99595,
+          "regionX": 87,
+          "regionY": 97
+        },
+        {
+          "index": 23,
+          "offset": 1286,
+          "x": 44709,
+          "y": 99709,
+          "regionX": 87,
+          "regionY": 97
+        },
+        {
+          "index": 24,
+          "offset": 1294,
+          "x": 44804,
+          "y": 99745,
+          "regionX": 87,
+          "regionY": 97
+        },
+        {
+          "index": 25,
+          "offset": 1302,
+          "x": 45474,
+          "y": 99921,
+          "regionX": 88,
+          "regionY": 97
+        },
+        {
+          "index": 26,
+          "offset": 1310,
+          "x": 44705,
+          "y": 101109,
+          "regionX": 87,
+          "regionY": 98
+        },
+        {
+          "index": 27,
+          "offset": 1318,
+          "x": 45484,
+          "y": 101596,
+          "regionX": 88,
+          "regionY": 99
+        },
+        {
+          "index": 28,
+          "offset": 1326,
+          "x": 45449,
+          "y": 101512,
+          "regionX": 88,
+          "regionY": 99
+        },
+        {
+          "index": 29,
+          "offset": 1334,
+          "x": 45439,
+          "y": 101615,
+          "regionX": 88,
+          "regionY": 99
+        },
+        {
+          "index": 30,
+          "offset": 1342,
+          "x": 45077,
+          "y": 102491,
+          "regionX": 88,
+          "regionY": 100
+        }
+      ],
+      "recordSha256": "79fd77b5087177f76d699920d8f21f971d30c9f4cd067cb1139de46e0f9f3798",
+      "sourceRow": {
+        "physicalLine": 48,
+        "rawRowIncludingNewlineSha256": "252f1e97010c2627d39fb472e18554d1cec24fbc212df6d81651bd9c2abd8810",
+        "cells": {
+          "模板名字": "无赖",
+          "Npc类型": "0",
+          "防御的五行": "0",
+          "攻击的五行": "0",
+          "生命": "144",
+          "移动速度": "8",
+          "受伤动作持续时间(游戏桢数)": "17",
+          "闪避动作持续时间(游戏桢数)": "10",
+          "防御动作持续时间(游戏桢数)": "10",
+          "重生时间(游戏桢数)": "540",
+          "NpcResType": "无赖",
+          "武器资源名称": "空手",
+          "命中率": "60",
+          "会心一击率": "100",
+          "闪避率": "0",
+          "物理攻击加成": "6;10",
+          "内功攻击加成": "0;0",
+          "洞察": "5",
+          "物理防御": "4",
+          "物理防御百分数": "3",
+          "内功防御": "0",
+          "内功防御百分数": "4",
+          "视野": "300",
+          "AI类型": "4",
+          "AI处理时间间隔(游戏祯数)": "36",
+          "技能1编号": "701",
+          "技能1等级": "2",
+          "技能1几率": "100",
+          "技能2编号": "",
+          "技能2等级": "",
+          "技能2几率": "",
+          "技能3编号": "",
+          "技能3等级": "",
+          "技能3几率": "",
+          "技能4编号": "",
+          "技能4等级": "",
+          "技能4几率": "",
+          "掉落物设定文件": "\\settings\\droprate\\npcdroprate027.ini",
+          "掉落物数量": "1",
+          "等级": "9",
+          "经验值1": "13",
+          "经验值2": "13",
+          "攻击速度": "33",
+          "是否boss": "0",
+          "是否对话时转动(0:否;1:是;默认:是)": "",
+          "是否回血(0:否;1:是;默认:是)": "",
+          "BossAISetting": "",
+          "BodyRadius": "",
+          "天命值": "",
+          "五行攻击": "",
+          "五行防御": "",
+          "经脉免疫值": "",
+          "行为树脚本": "",
+          "": ""
+        },
+        "numericTemplateId": null,
+        "numericTemplateIdStatus": "UNKNOWN; table explicit key join only"
+      }
+    },
+    {
+      "sort": 4,
+      "offset": 1350,
+      "templateKey": "小野猪",
+      "name": "野猪",
+      "field64": 0,
+      "field66": 3,
+      "script": "\\script\\江南区\\泉州府西\\npc\\泉州府西小野猪.lua",
+      "pointCount": 30,
+      "points": [
+        {
+          "index": 0,
+          "offset": 1469,
+          "x": 45815,
+          "y": 92031,
+          "regionX": 89,
+          "regionY": 89
+        },
+        {
+          "index": 1,
+          "offset": 1477,
+          "x": 47193,
+          "y": 91993,
+          "regionX": 92,
+          "regionY": 89
+        },
+        {
+          "index": 2,
+          "offset": 1485,
+          "x": 47946,
+          "y": 92110,
+          "regionX": 93,
+          "regionY": 89
+        },
+        {
+          "index": 3,
+          "offset": 1493,
+          "x": 47992,
+          "y": 92127,
+          "regionX": 93,
+          "regionY": 89
+        },
+        {
+          "index": 4,
+          "offset": 1501,
+          "x": 49501,
+          "y": 92071,
+          "regionX": 96,
+          "regionY": 89
+        },
+        {
+          "index": 5,
+          "offset": 1509,
+          "x": 50613,
+          "y": 91972,
+          "regionX": 98,
+          "regionY": 89
+        },
+        {
+          "index": 6,
+          "offset": 1517,
+          "x": 50676,
+          "y": 92027,
+          "regionX": 98,
+          "regionY": 89
+        },
+        {
+          "index": 7,
+          "offset": 1525,
+          "x": 50703,
+          "y": 91997,
+          "regionX": 99,
+          "regionY": 89
+        },
+        {
+          "index": 8,
+          "offset": 1533,
+          "x": 45340,
+          "y": 92221,
+          "regionX": 88,
+          "regionY": 90
+        },
+        {
+          "index": 9,
+          "offset": 1541,
+          "x": 45880,
+          "y": 93110,
+          "regionX": 89,
+          "regionY": 90
+        },
+        {
+          "index": 10,
+          "offset": 1549,
+          "x": 46522,
+          "y": 92533,
+          "regionX": 90,
+          "regionY": 90
+        },
+        {
+          "index": 11,
+          "offset": 1557,
+          "x": 46580,
+          "y": 92546,
+          "regionX": 90,
+          "regionY": 90
+        },
+        {
+          "index": 12,
+          "offset": 1565,
+          "x": 46546,
+          "y": 92623,
+          "regionX": 90,
+          "regionY": 90
+        },
+        {
+          "index": 13,
+          "offset": 1573,
+          "x": 47273,
+          "y": 93130,
+          "regionX": 92,
+          "regionY": 90
+        },
+        {
+          "index": 14,
+          "offset": 1581,
+          "x": 47949,
+          "y": 92163,
+          "regionX": 93,
+          "regionY": 90
+        },
+        {
+          "index": 15,
+          "offset": 1589,
+          "x": 47920,
+          "y": 92185,
+          "regionX": 93,
+          "regionY": 90
+        },
+        {
+          "index": 16,
+          "offset": 1597,
+          "x": 47959,
+          "y": 92229,
+          "regionX": 93,
+          "regionY": 90
+        },
+        {
+          "index": 17,
+          "offset": 1605,
+          "x": 47827,
+          "y": 92967,
+          "regionX": 93,
+          "regionY": 90
+        },
+        {
+          "index": 18,
+          "offset": 1613,
+          "x": 48939,
+          "y": 92930,
+          "regionX": 95,
+          "regionY": 90
+        },
+        {
+          "index": 19,
+          "offset": 1621,
+          "x": 49722,
+          "y": 93052,
+          "regionX": 97,
+          "regionY": 90
+        },
+        {
+          "index": 20,
+          "offset": 1629,
+          "x": 49682,
+          "y": 93158,
+          "regionX": 97,
+          "regionY": 90
+        },
+        {
+          "index": 21,
+          "offset": 1637,
+          "x": 50340,
+          "y": 92926,
+          "regionX": 98,
+          "regionY": 90
+        },
+        {
+          "index": 22,
+          "offset": 1645,
+          "x": 50992,
+          "y": 93064,
+          "regionX": 99,
+          "regionY": 90
+        },
+        {
+          "index": 23,
+          "offset": 1653,
+          "x": 44624,
+          "y": 93571,
+          "regionX": 87,
+          "regionY": 91
+        },
+        {
+          "index": 24,
+          "offset": 1661,
+          "x": 46338,
+          "y": 93415,
+          "regionX": 90,
+          "regionY": 91
+        },
+        {
+          "index": 25,
+          "offset": 1669,
+          "x": 48368,
+          "y": 94191,
+          "regionX": 94,
+          "regionY": 91
+        },
+        {
+          "index": 26,
+          "offset": 1677,
+          "x": 48343,
+          "y": 94017,
+          "regionX": 94,
+          "regionY": 91
+        },
+        {
+          "index": 27,
+          "offset": 1685,
+          "x": 48320,
+          "y": 94113,
+          "regionX": 94,
+          "regionY": 91
+        },
+        {
+          "index": 28,
+          "offset": 1693,
+          "x": 49741,
+          "y": 93191,
+          "regionX": 97,
+          "regionY": 91
+        },
+        {
+          "index": 29,
+          "offset": 1701,
+          "x": 50100,
+          "y": 93878,
+          "regionX": 97,
+          "regionY": 91
+        }
+      ],
+      "recordSha256": "37c84e0d8e6c26e79da3a7d7cc934a24de35c6c69f38bd975f7bd6091fe74733",
+      "sourceRow": {
+        "physicalLine": 335,
+        "rawRowIncludingNewlineSha256": "aa2bfb1502c228f9fda33ccb3634b5356aa9e4595da85116d531d57d7b1aac68",
+        "cells": {
+          "模板名字": "小野猪",
+          "Npc类型": "0",
+          "防御的五行": "0",
+          "攻击的五行": "0",
+          "生命": "385",
+          "移动速度": "8",
+          "受伤动作持续时间(游戏桢数)": "17",
+          "闪避动作持续时间(游戏桢数)": "10",
+          "防御动作持续时间(游戏桢数)": "10",
+          "重生时间(游戏桢数)": "540",
+          "NpcResType": "小野猪",
+          "武器资源名称": "空手",
+          "命中率": "87",
+          "会心一击率": "100",
+          "闪避率": "0",
+          "物理攻击加成": "16;22",
+          "内功攻击加成": "0;0",
+          "洞察": "0",
+          "物理防御": "10",
+          "物理防御百分数": "10",
+          "内功防御": "8",
+          "内功防御百分数": "0",
+          "视野": "200",
+          "AI类型": "2",
+          "AI处理时间间隔(游戏祯数)": "27",
+          "技能1编号": "701",
+          "技能1等级": "2",
+          "技能1几率": "100",
+          "技能2编号": "",
+          "技能2等级": "",
+          "技能2几率": "",
+          "技能3编号": "",
+          "技能3等级": "",
+          "技能3几率": "",
+          "技能4编号": "",
+          "技能4等级": "",
+          "技能4几率": "",
+          "掉落物设定文件": "\\settings\\droprate\\npcdroprate142.ini",
+          "掉落物数量": "1",
+          "等级": "14",
+          "经验值1": "34",
+          "经验值2": "34",
+          "攻击速度": "29",
+          "是否boss": "0",
+          "是否对话时转动(0:否;1:是;默认:是)": "",
+          "是否回血(0:否;1:是;默认:是)": "",
+          "BossAISetting": "",
+          "BodyRadius": "",
+          "天命值": "",
+          "五行攻击": "",
+          "五行防御": "",
+          "经脉免疫值": "",
+          "行为树脚本": "",
+          "": ""
+        },
+        "numericTemplateId": null,
+        "numericTemplateIdStatus": "UNKNOWN; table explicit key join only"
+      }
+    }
+  ]
+}
