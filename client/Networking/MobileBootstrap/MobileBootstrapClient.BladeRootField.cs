@@ -36,7 +36,7 @@ public sealed partial class MobileBootstrapClient
         (!BladeRootEnduranceCampAdmitted || scope.AllowBladeEnduranceCamp && scope.Project(target).MaximumHealth64 == MobileBladeRootEnduranceContract.TargetHealth.MaxHp);
     private long TumoTargetGeneration(New_OrdinaryObject target) => UsesBladeRootTargetDirectory
         ? _bladeFieldTargets[target.Guid.Uid].Generation : _tumoState!.TargetCreationGeneration;
-    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableRegisteredSkillTargets?RegisteredSkillTargets.Witness(witness):BladeRootEnduranceCampAdmitted
+    private bool BladeRootWitnessShapeValid(MobileBladeRootImpactWitness witness) => EnableRegisteredSkillTargets?RegisteredSkillTargets.Witness(witness,_tumoRoot?.Definition):BladeRootEnduranceCampAdmitted
         ? MobileBladeEnduranceCampContract.IsWitnessShapeValid(witness) : EnableBladeRootEndurance
         ? MobileBladeRootEnduranceContract.IsWitnessShapeValid(witness) : EnableBladeRootField
         ? MobileBladeRootFieldContract.IsWitnessShapeValid(witness) : MobileBladeRootCombatContract.IsWitnessShapeValid(witness);
