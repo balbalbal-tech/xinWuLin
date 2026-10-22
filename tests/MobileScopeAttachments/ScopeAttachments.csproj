@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CandidateRoot)/client/Business/BusinessMain.MobileScopeAttachments.cs" Link="Production/MobileScopeAttachments.cs" />
+    <Compile Include="$(BaselineRoot)/client/Business/AdventureView.OrdinaryObjects.cs" Link="Production/AdventureView.OrdinaryObjects.cs" />
+    <Compile Include="$(BaselineRoot)/shared/New_MobileMapDefinition.cs" Link="Production/New_MobileMapDefinition.cs" />
+  </ItemGroup>
+</Project>
