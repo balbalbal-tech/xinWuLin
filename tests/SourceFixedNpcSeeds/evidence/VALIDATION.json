@@ -1,0 +1,300 @@
+{
+  "schema": "source-fixed-npc-checkpoint-validation-v1",
+  "authorArchiveSha256": "3da7aeb3e62318904389294be6d647a9a6ea9593681adc1b9b6f003904c55490",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "historicalOriginal": {
+    "checks": 581,
+    "rejections": 53,
+    "warnings": 0,
+    "errors": 0
+  },
+  "historicalIndependentReview": {
+    "status": "NO_BLOCKER_WITHIN_READ_ONLY_PINNED_CANDIDATE_SCOPE",
+    "candidateSha256": "3da7aeb3e62318904389294be6d647a9a6ea9593681adc1b9b6f003904c55490",
+    "productionSourceFilesUnchanged": 4,
+    "authorPackageEntriesUnchanged": 74,
+    "legacySourceFilesUnchanged": 293,
+    "originalSuiteChecks": 581,
+    "originalSuiteRejections": 53,
+    "additionalReviewChecks": 114,
+    "additionalReviewRejections": 68,
+    "totalChecks": 695,
+    "totalRejections": 121,
+    "planIdentitySha256": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+    "build": {
+      "exit": 0,
+      "elapsedSeconds": 3.484,
+      "peakRssKiB": 176032,
+      "singleNode": true,
+      "sharedCompilation": false,
+      "analyzersDisabled": false,
+      "extraFilesBytes": 1419330
+    },
+    "run": {
+      "exit": 0,
+      "elapsedSeconds": 1.499,
+      "peakRssKiB": 104636
+    },
+    "unreviewedClaimNote": "Non-selected catalog rows are not all cross-validated. An independently forged unused row is accepted but cannot change the byte-derived plan. This is not a full-catalog attestation.",
+    "scopeLimit": "36 positive region members only; 504 omitted region observations not evidence of source absence. All capabilities false, selected=null, no runtime/render/script activation tested."
+  },
+  "suiteExpectations": {
+    "original": {
+      "checks": 581,
+      "rejections": 53
+    },
+    "review": {
+      "checks": 695,
+      "rejections": 121
+    }
+  },
+  "reproductionInputs": [
+    {
+      "path": "tests/SourceFixedNpcSeeds/evidence/defaults-fixed-npc-facts.json",
+      "bytes": 140205,
+      "sha256": "cfa2c945f6ce9dfc6fa07722b47fbe6924d937933d7834ca00b546f67a5c77a4"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/evidence/measured-catalog-assemblies.json",
+      "bytes": 809,
+      "sha256": "31dd24916c20a19e74f64a3b4defbf1a03d95be138efafdd63684cf520326551"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-fixtures.zip",
+      "bytes": 124677,
+      "sha256": "cd42b0eb1962c419b219ea7c40c408cb847a7082c41a4a6df372311bb10e9437"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-inputs.json",
+      "bytes": 17936,
+      "sha256": "be6419ba15e2efe75356541686897e2cf1a87b30c7255574f3331851e783ecee"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/Program.cs",
+      "bytes": 24971,
+      "sha256": "aaa0f456eb5af2b3d00a0e667b0e830801196705498386bc3cef590e51693a16"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/SourceFixedNpcSeeds.Tests.csproj",
+      "bytes": 958,
+      "sha256": "65b9050fa2b5804a704f70cd5b9b86cb73df2ca62ed55dd377ff761dfa662c38"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/review/Program.cs",
+      "bytes": 37710,
+      "sha256": "bd68e0313f605c6b4216bdd88057a1a1004a106cfcb50dc61591e00f06a2029e"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/run.py",
+      "bytes": 7371,
+      "sha256": "06a87ba055cf39adb6dd6184ea4d88e485a52a9e24f7f99573fb2c42699b1c11"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs",
+      "bytes": 7991,
+      "sha256": "dee1d99818f39cbd1d82b47416d82b62bf31eb0413f1411182e07e056409344b"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs",
+      "bytes": 7921,
+      "sha256": "23f658eeaf923f57fcdc0f7a7186e6e98f91c1925db88f8deba2eae1502554fd"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs",
+      "bytes": 8307,
+      "sha256": "749770bbc960e1dcee2524ac3678014ac1d4839a093cfeb0204a38efccd14e14"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs",
+      "bytes": 13115,
+      "sha256": "06388010e0a4743cd8bde1df4a9338ef5ef4aa1260248560a15893b90e512209"
+    }
+  ],
+  "sourceMapping": [
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs",
+      "origin": "production/Gs100FixedNpcEvidence.g.cs",
+      "kind": "unchanged",
+      "bytes": 7991,
+      "sha256": "dee1d99818f39cbd1d82b47416d82b62bf31eb0413f1411182e07e056409344b",
+      "originalSha256": "dee1d99818f39cbd1d82b47416d82b62bf31eb0413f1411182e07e056409344b"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs",
+      "origin": "production/SourceFixedNpcBytes.cs",
+      "kind": "unchanged",
+      "bytes": 7921,
+      "sha256": "23f658eeaf923f57fcdc0f7a7186e6e98f91c1925db88f8deba2eae1502554fd",
+      "originalSha256": "23f658eeaf923f57fcdc0f7a7186e6e98f91c1925db88f8deba2eae1502554fd"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs",
+      "origin": "production/SourceFixedNpcPlanner.cs",
+      "kind": "unchanged",
+      "bytes": 8307,
+      "sha256": "749770bbc960e1dcee2524ac3678014ac1d4839a093cfeb0204a38efccd14e14",
+      "originalSha256": "749770bbc960e1dcee2524ac3678014ac1d4839a093cfeb0204a38efccd14e14"
+    },
+    {
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs",
+      "origin": "production/SourceFixedNpcSeeds.cs",
+      "kind": "unchanged",
+      "bytes": 13115,
+      "sha256": "06388010e0a4743cd8bde1df4a9338ef5ef4aa1260248560a15893b90e512209",
+      "originalSha256": "06388010e0a4743cd8bde1df4a9338ef5ef4aa1260248560a15893b90e512209"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/Program.cs",
+      "origin": "tests/Program.cs",
+      "kind": "unchanged",
+      "bytes": 24971,
+      "sha256": "aaa0f456eb5af2b3d00a0e667b0e830801196705498386bc3cef590e51693a16",
+      "originalSha256": "aaa0f456eb5af2b3d00a0e667b0e830801196705498386bc3cef590e51693a16"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/SourceFixedNpcSeeds.Tests.csproj",
+      "origin": "tests/SourceFixedNpcSeeds.Tests.csproj",
+      "kind": "unchanged",
+      "bytes": 958,
+      "sha256": "65b9050fa2b5804a704f70cd5b9b86cb73df2ca62ed55dd377ff761dfa662c38",
+      "originalSha256": "65b9050fa2b5804a704f70cd5b9b86cb73df2ca62ed55dd377ff761dfa662c38"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/original/NuGet.Config",
+      "origin": "tests/NuGet.Config",
+      "kind": "unchanged",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "originalSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/review/Program.cs",
+      "origin": "independent-reviewed-test-source",
+      "kind": "unchanged-independent-review",
+      "bytes": 37710,
+      "sha256": "bd68e0313f605c6b4216bdd88057a1a1004a106cfcb50dc61591e00f06a2029e",
+      "originalSha256": null
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-fixtures.zip",
+      "kind": "deterministic-container-of-41-unchanged-original-files",
+      "bytes": 124677,
+      "sha256": "cd42b0eb1962c419b219ea7c40c408cb847a7082c41a4a6df372311bb10e9437"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-inputs.json",
+      "origin": "fixtures/source-inputs.json",
+      "kind": "metadata-path-only",
+      "bytes": 17936,
+      "sha256": "be6419ba15e2efe75356541686897e2cf1a87b30c7255574f3331851e783ecee",
+      "originalSha256": "52693efcca719ae870c8dd383b68e9ffc93307e946987e7670d5fc4720ddbce5"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/evidence/defaults-fixed-npc-facts.json",
+      "origin": "evidence/defaults-fixed-npc-facts.json",
+      "kind": "metadata-path-only",
+      "bytes": 140205,
+      "sha256": "cfa2c945f6ce9dfc6fa07722b47fbe6924d937933d7834ca00b546f67a5c77a4",
+      "originalSha256": "67b853d9d6e51466ebaf6fc49eb4f257343d337ca8c1fa074c76bf4a7c6731d4"
+    },
+    {
+      "path": "tests/SourceFixedNpcSeeds/evidence/measured-catalog-assemblies.json",
+      "origin": "evidence/catalog-assemblies.json",
+      "kind": "metadata-path-only",
+      "bytes": 809,
+      "sha256": "31dd24916c20a19e74f64a3b4defbf1a03d95be138efafdd63684cf520326551",
+      "originalSha256": "b5b809973caa16c0ce461b19ea9624576793f69472a67f172cc54e30cae9b6ac"
+    }
+  ],
+  "fixtureCounts": {
+    "virtualWitnessPaths": 42,
+    "uniqueOriginalFiles": 41,
+    "positiveRegions": 36,
+    "instances": 38,
+    "templates": 20,
+    "sharedOriginal": "old/new name-replacement table at this source pin is byte-identical and used under both virtual paths",
+    "gzipTableIncludedIn41": true
+  },
+  "newRunnerExecutions": [
+    {
+      "status": "PASS",
+      "suite": "original",
+      "checks": 581,
+      "rejections": 53,
+      "witnessPaths": 42,
+      "uniqueOriginalFiles": 41,
+      "matchesMeasuredDependencyBaseline": true,
+      "assemblies": [
+        {
+          "name": "New.GsSourceSpawnCatalog.dll",
+          "bytes": 41984,
+          "sha256": "476416d11576db2f158456af3d582f157fa6cc2164105d2242593025d4672826",
+          "gitBlob": "5c4c4c8815d345a2a4d412b043c840b58a9dcba1"
+        },
+        {
+          "name": "Recovered.GsFiles.dll",
+          "bytes": 15872,
+          "sha256": "114cda354033c01404f8dc1ac4e23057501f279fec99679db2bc9f4193e4233d",
+          "gitBlob": "89f280937a1dbb261d2889acad0d3bf0bc3a992f"
+        },
+        {
+          "name": "Recovered.GsPak.dll",
+          "bytes": 17408,
+          "sha256": "35e66577e1922400fcbbf44c148b0cbcbb9fad19216c0d230b5ff880a98cc983",
+          "gitBlob": "9817963e4a7d57483c93da314b3b5d149e675658"
+        }
+      ],
+      "fullProductBuild": false,
+      "runtimeOrDisplayActivation": false,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "exactOriginalProjectAndProgramRetained": true,
+      "resultSourceSha256": "6881bc726834f53d64a21feaae74688db6c5182c02c3d857d9e4872cf0d70084",
+      "planIdentitySha256": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b"
+    },
+    {
+      "status": "PASS",
+      "suite": "review",
+      "checks": 695,
+      "rejections": 121,
+      "witnessPaths": 42,
+      "uniqueOriginalFiles": 41,
+      "matchesMeasuredDependencyBaseline": true,
+      "assemblies": [
+        {
+          "name": "New.GsSourceSpawnCatalog.dll",
+          "bytes": 41984,
+          "sha256": "476416d11576db2f158456af3d582f157fa6cc2164105d2242593025d4672826",
+          "gitBlob": "5c4c4c8815d345a2a4d412b043c840b58a9dcba1"
+        },
+        {
+          "name": "Recovered.GsFiles.dll",
+          "bytes": 15872,
+          "sha256": "114cda354033c01404f8dc1ac4e23057501f279fec99679db2bc9f4193e4233d",
+          "gitBlob": "89f280937a1dbb261d2889acad0d3bf0bc3a992f"
+        },
+        {
+          "name": "Recovered.GsPak.dll",
+          "bytes": 17408,
+          "sha256": "35e66577e1922400fcbbf44c148b0cbcbb9fad19216c0d230b5ff880a98cc983",
+          "gitBlob": "9817963e4a7d57483c93da314b3b5d149e675658"
+        }
+      ],
+      "fullProductBuild": false,
+      "runtimeOrDisplayActivation": false,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "exactOriginalProjectAndProgramRetained": true,
+      "resultSourceSha256": "bb0268658af865e549e33f958d3d1b762793ec6744e5ff81877ecbe746e26719",
+      "planIdentitySha256": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b"
+    }
+  ],
+  "isolatedCandidateOnly": true,
+  "fullProductBuildClaimed": false,
+  "runtimeOrDisplayActivation": false
+}

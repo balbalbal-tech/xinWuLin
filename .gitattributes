@@ -845,3 +845,18 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 # Preserve exact source visual adapter evidence and configuration bytes on checkout.
 "/config/source-monster-visual-adapter-v1.json" -text
 "/config/source-monster-visual-evidence-v1.json" -text
+
+# Exact byte-stable GS100 fixed-seed reproduction inputs.
+tests/SourceFixedNpcSeeds/evidence/defaults-fixed-npc-facts.json -text
+tests/SourceFixedNpcSeeds/evidence/measured-catalog-assemblies.json -text
+tests/SourceFixedNpcSeeds/fixtures/source-fixtures.zip -text
+tests/SourceFixedNpcSeeds/fixtures/source-inputs.json -text
+tests/SourceFixedNpcSeeds/original/NuGet.Config -text
+tests/SourceFixedNpcSeeds/original/Program.cs -text
+tests/SourceFixedNpcSeeds/original/SourceFixedNpcSeeds.Tests.csproj -text
+tests/SourceFixedNpcSeeds/review/Program.cs -text
+tests/SourceFixedNpcSeeds/run.py -text
+tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs -text
+tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs -text
+tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs -text
+tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs -text

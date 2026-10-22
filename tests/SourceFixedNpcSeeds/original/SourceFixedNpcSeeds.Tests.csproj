@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../production/*.cs" Link="Production/%(Filename)%(Extension)" />
+    <Reference Include="New.GsSourceSpawnCatalog"><HintPath>../fixtures/catalog-dll/New.GsSourceSpawnCatalog.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsFiles"><HintPath>../fixtures/catalog-dll/Recovered.GsFiles.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsPak"><HintPath>../fixtures/catalog-dll/Recovered.GsPak.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

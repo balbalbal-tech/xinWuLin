@@ -1,0 +1,21 @@
+{
+  "sourceDirectory": "<MEASURED_CATALOG_BINARY_ROOT>",
+  "assemblyFiles": [
+    {
+      "path": "fixtures/catalog-dll/Recovered.GsPak.dll",
+      "bytes": 17408,
+      "sha256": "35e66577e1922400fcbbf44c148b0cbcbb9fad19216c0d230b5ff880a98cc983"
+    },
+    {
+      "path": "fixtures/catalog-dll/Recovered.GsFiles.dll",
+      "bytes": 15872,
+      "sha256": "114cda354033c01404f8dc1ac4e23057501f279fec99679db2bc9f4193e4233d"
+    },
+    {
+      "path": "fixtures/catalog-dll/New.GsSourceSpawnCatalog.dll",
+      "bytes": 41984,
+      "sha256": "476416d11576db2f158456af3d582f157fa6cc2164105d2242593025d4672826"
+    }
+  ],
+  "scope": "Existing genuine current catalog/Files/PAK managed libraries used only to parse small supplied original files; no original GS executable. PAK archive parsing is not called."
+}

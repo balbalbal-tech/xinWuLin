@@ -1,0 +1,353 @@
+{
+  "pins": [
+    {
+      "path": "\\maps\\map_list.ini",
+      "file": "fixtures/maps__map_list.ini",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb",
+      "pinPurpose": "Original GS100 source routing/world rectangle only; no runtime world-slot or metric projection"
+    },
+    {
+      "path": "\\settings\\npc\\npc_replace_name_old.txt",
+      "file": "fixtures/settings__npc__npc_replace_name_old.txt",
+      "bytes": 21510,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+      "gitBlob": "99cb3bf35cc0aa4940f6c5656689205aef2df708",
+      "pinPurpose": "Exact original old/new replacement input; equality at this pin establishes identity replacement"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州.ini",
+      "file": "fixtures/member_ef4dc8df",
+      "bytes": 141,
+      "sha256": "244685b2f2f18735a6fa4fbf214204aa43aee2407bd2ac7ff3f4899a0db8fb0f",
+      "gitBlob": "ee71c435a2d6818dfb29b600c9202e039cb64252",
+      "pinPurpose": "Original GS100 source routing/world rectangle only; no runtime world-slot or metric projection"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州.wor",
+      "file": "fixtures/member_ef51e1bc",
+      "bytes": 113,
+      "sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+      "gitBlob": "47f15f2c0d9e69bf97334bca5b9c9d5dc9f6888d",
+      "pinPurpose": "Original GS100 source routing/world rectangle only; no runtime world-slot or metric projection"
+    },
+    {
+      "path": "\\settings\\npc\\npc_replace_name_new.txt",
+      "file": "fixtures/settings__npc__npc_replace_name_old.txt",
+      "bytes": 21510,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+      "gitBlob": "99cb3bf35cc0aa4940f6c5656689205aef2df708",
+      "pinPurpose": "Exact original old/new replacement input; equality at this pin establishes identity replacement"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_087\\088_Region_S.dat",
+      "file": "fixtures/regions/member_63c7d506",
+      "bytes": 2225,
+      "sha256": "8d744bdbc29b8561cbba0301435faa0ebdce199f840614a7512ad594b59d706a",
+      "gitBlob": "6847c0b097854a9d916b6d139f401eb20721d6dd",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_087\\090_Region_S.dat",
+      "file": "fixtures/regions/member_1af19cd8",
+      "bytes": 2225,
+      "sha256": "99cdcf59f4742fc2e134ea620b301211508711118920285ff0a351570719918f",
+      "gitBlob": "78362df5cd4b497d04faea236a08f804160e39a8",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_088\\087_Region_S.dat",
+      "file": "fixtures/regions/member_2b42dc37",
+      "bytes": 2227,
+      "sha256": "3c000dc29063c8f9a3d7eeb317ca1a289d97fc4f55d5f16cdebcfb924bb8c1e4",
+      "gitBlob": "0785e247d703decbd84ff6d07d6e2844c0752ee4",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_088\\091_Region_S.dat",
+      "file": "fixtures/regions/member_6203c375",
+      "bytes": 2231,
+      "sha256": "10a9618db9a96bb15f53402814b720610fedfa5c4d378059a69892120acec1c5",
+      "gitBlob": "8d49ef805c0c2332e5b07758b6b69760d81029e0",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_089\\083_Region_S.dat",
+      "file": "fixtures/regions/member_d53a7263",
+      "bytes": 2229,
+      "sha256": "9a8e72dc913d19789a3de8637d358c1fd884e5a0bab735cac7a1753a361dbc8e",
+      "gitBlob": "11ac914f37c1099afaba2bc32342f9cbd8d882fc",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_089\\094_Region_S.dat",
+      "file": "fixtures/regions/member_212587d3",
+      "bytes": 2233,
+      "sha256": "681cd34d20af3b5ba71e4fc18abeae120a8f4bfed6de483b5bf2129454525e0a",
+      "gitBlob": "3afaac0bff4d94845bcee533f8baa6a385e0a508",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_089\\095_Region_S.dat",
+      "file": "fixtures/regions/member_b450e30f",
+      "bytes": 2229,
+      "sha256": "ed2619c86b61a631ac911880cebb3469fca1f3abf7209727b59f091ab32b8d16",
+      "gitBlob": "5326110b681655e4caaf07d682a3b5b0ac739074",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_089\\096_Region_S.dat",
+      "file": "fixtures/regions/member_f3fdecb9",
+      "bytes": 2229,
+      "sha256": "6d0420ba64c7b7fd752a76e900b76f00048a377c1fcdec1f743b5b93212a1d7c",
+      "gitBlob": "85146a0e11942d20c7f48fb185595357671343bc",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_090\\083_Region_S.dat",
+      "file": "fixtures/regions/member_b7491453",
+      "bytes": 2229,
+      "sha256": "57fadb4bd331c042a4f36cb15b60503eccb150c51c404cad5a838f0a2809122d",
+      "gitBlob": "3f70f4e877d6f91f775fc35dd8683e5dbb8dd66b",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_090\\085_Region_S.dat",
+      "file": "fixtures/regions/member_46761263",
+      "bytes": 2229,
+      "sha256": "120cfd672a110ae297b203c8d6228f38b23e1789fe3e48215454d60fbf562a07",
+      "gitBlob": "d9a4037ff237745910cc4cfa404cbd5796bbbd14",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_090\\086_Region_S.dat",
+      "file": "fixtures/regions/member_ced524f9",
+      "bytes": 2233,
+      "sha256": "6562697c2350dc75eefd4d48ca993af25218f2b5c71f091cd4c4a4aea62c8365",
+      "gitBlob": "b013406f19cf063d870dad14a97eea1c5d75b61c",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_090\\089_Region_S.dat",
+      "file": "fixtures/regions/member_afeffd99",
+      "bytes": 2231,
+      "sha256": "19c28806b4fbf0f878a3cfe3d5fe6b3d6be12f98bf91bb3f3f9d28fc68192158",
+      "gitBlob": "47b82092efe419fcf56bf1f0b40e3bd32e3ed740",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_090\\094_Region_S.dat",
+      "file": "fixtures/regions/member_63e47abe",
+      "bytes": 2229,
+      "sha256": "7491c8082264e2b3e9a996abd3a2190a285fe7067f9750a6885d840e0a912a8c",
+      "gitBlob": "59d262e9a04ffdcff796d7ee12df98cf0dae8ca5",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_091\\083_Region_S.dat",
+      "file": "fixtures/regions/member_2c065884",
+      "bytes": 2225,
+      "sha256": "81f0dd20fe759ec85061f1ddef1e21310f599e628e3fddf2ec48c252ac38a425",
+      "gitBlob": "59ce481ccbd66b2ec728a98bff0d83dc291c4dcc",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_091\\088_Region_S.dat",
+      "file": "fixtures/regions/member_15b8e9aa",
+      "bytes": 2229,
+      "sha256": "ee19452f27b2d55f6b54f01df682516c3d8ae87e416f59e92f1e86cd7b922764",
+      "gitBlob": "ec8bfff3b381fdb92bb2d42365d13db224bb2d99",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_091\\090_Region_S.dat",
+      "file": "fixtures/regions/member_45696959",
+      "bytes": 2229,
+      "sha256": "8e799f0ad8d8dbde2629ea21c9cf89cc8195c81c37bdc85b2e439c3cc165df28",
+      "gitBlob": "a05bf9dd7dae76cf60e095d728fb3985a444a7a3",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_091\\095_Region_S.dat",
+      "file": "fixtures/regions/member_ce3f32fb",
+      "bytes": 2231,
+      "sha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+      "gitBlob": "8e8ac944f36dd993c2104f02017d668e84fe67a2",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_091\\096_Region_S.dat",
+      "file": "fixtures/regions/member_23a04e97",
+      "bytes": 2229,
+      "sha256": "d1b7114f5959165a6c1ddaee4cd1d074f170f1686886deb5af61c0b5515aa1f9",
+      "gitBlob": "6e4cb6dbb801de89d116e8df191e18b6faa79d95",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_092\\081_Region_S.dat",
+      "file": "fixtures/regions/member_d2d6ad0f",
+      "bytes": 2227,
+      "sha256": "067844c4a2b91d29516fcf249a34adadc3035050c8fc6e7cb02baca8c5c3ea96",
+      "gitBlob": "4894142998995f0083c040530922de52f3a7c3ff",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_092\\083_Region_S.dat",
+      "file": "fixtures/regions/member_925f3f8b",
+      "bytes": 2229,
+      "sha256": "9940da86433bed97c15262b41b9e3babcd251c580226b6100ef881b28300a3ed",
+      "gitBlob": "5aee73968432d228086dd5912347c9d12cfc393b",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_092\\091_Region_S.dat",
+      "file": "fixtures/regions/member_5b359435",
+      "bytes": 2350,
+      "sha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+      "gitBlob": "86ace824c836db1c62b22a4e1d7b0ef19cc5cde3",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_092\\098_Region_S.dat",
+      "file": "fixtures/regions/member_51a797a9",
+      "bytes": 2227,
+      "sha256": "a5a0a20a22d8375734f196c068ab5b8ce4a9978418a640465df7a1cd011c9a61",
+      "gitBlob": "3740f0ea74ee6b24614ab0f4fc1b9d312fbb111c",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_093\\086_Region_S.dat",
+      "file": "fixtures/regions/member_536e7b53",
+      "bytes": 2231,
+      "sha256": "6fa53fb209289889c5ec679faa8bbebc8efa25adcf68a4f7220947c2dfb22630",
+      "gitBlob": "9e4ea64fde2a260487e520e05733b26b1648fcd3",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_093\\092_Region_S.dat",
+      "file": "fixtures/regions/member_65b5e3a2",
+      "bytes": 2231,
+      "sha256": "1adfa6b0a4155c90987863996cd62f7d037483667b5d394163f885062ccbb5c9",
+      "gitBlob": "e951ee4b918db25a5023bdb65ad8be2c0587b340",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_093\\095_Region_S.dat",
+      "file": "fixtures/regions/member_b2348c48",
+      "bytes": 2229,
+      "sha256": "3ee5d661ee68ee88d06c609677166c63646d3aab47095ac753bcab2cf0980151",
+      "gitBlob": "2c3383dba2623ab8bf65e4fd11d761518aabcaba",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_094\\083_Region_S.dat",
+      "file": "fixtures/regions/member_a4faac44",
+      "bytes": 2233,
+      "sha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+      "gitBlob": "4c7928f818fd26b3f94694876ad51c74bed18d26",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_094\\085_Region_S.dat",
+      "file": "fixtures/regions/member_4b4c3cda",
+      "bytes": 2225,
+      "sha256": "0ce66b97edb9a9a97ee00086c67677799be6aba21ac3813918d196140f147bf0",
+      "gitBlob": "eb34f639d414120273b6e3fe30de598dc7903f8d",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_094\\093_Region_S.dat",
+      "file": "fixtures/regions/member_a5c998ba",
+      "bytes": 2229,
+      "sha256": "c0837ddab9f04a30b2924d18d4390aaee78448bf2d57d57548d3159bea659380",
+      "gitBlob": "ec61bb31e8f59066a12c5acef75f762ac67b4feb",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_094\\094_Region_S.dat",
+      "file": "fixtures/regions/member_3f191fac",
+      "bytes": 2229,
+      "sha256": "ff08dad0ce3b3f40ddb2af9c3981add1b4687dd7507cb88204fd71135cd767ff",
+      "gitBlob": "a5b480534b1de527147fd5c021d27a3d17169447",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_094\\097_Region_S.dat",
+      "file": "fixtures/regions/member_2af473f6",
+      "bytes": 2225,
+      "sha256": "62d84f2cd357bd698251e8d73bfea1735c5e9d746ed7c2a3adc9b742362fc998",
+      "gitBlob": "90a906e5c6fb4c24120c433f3ac950f048d38532",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_095\\088_Region_S.dat",
+      "file": "fixtures/regions/member_363faa83",
+      "bytes": 2227,
+      "sha256": "f50c18935e356563f1a0b34a98aba75cad8504231671952acc65bac73d10f62a",
+      "gitBlob": "d99bd98890d97a9b74edf19baea356e7ab796a5a",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_095\\090_Region_S.dat",
+      "file": "fixtures/regions/member_59aba906",
+      "bytes": 2231,
+      "sha256": "c1ab01f05b175e27954a941ca170af649ffb6c3a5aebec88f203adb1ee643074",
+      "gitBlob": "a701cc8a9bc92a9805db31348c8f4d4384db8fac",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_095\\096_Region_S.dat",
+      "file": "fixtures/regions/member_b7e1af73",
+      "bytes": 2229,
+      "sha256": "0003f96593840e6065de1baa32f0d6abcb16fb94c5ba6ee04f6f2a0b7fb21a7f",
+      "gitBlob": "1963fa95975149187fb69cbb9b0f413b5ef7af29",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_096\\097_Region_S.dat",
+      "file": "fixtures/regions/member_03ba834f",
+      "bytes": 2233,
+      "sha256": "25a82ecb65ce28360bb83698fa61302143d840f9ba271a2554828abc90248263",
+      "gitBlob": "922bf45891c922882415ee5b4000d34855d6d9cf",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_097\\098_Region_S.dat",
+      "file": "fixtures/regions/member_669f2d41",
+      "bytes": 2346,
+      "sha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+      "gitBlob": "5fed50bb69790bc0bbeed8d38d55752ec1be21c2",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\maps\\江南区\\泉州\\v_098\\091_Region_S.dat",
+      "file": "fixtures/regions/member_7402029b",
+      "bytes": 2229,
+      "sha256": "b205742fe4d715b5f4854d3ee3a9b305be77961584e4a33c92852caf044c0a92",
+      "gitBlob": "cb38b36cca8cf41cdf4d88014f9e6bdad91731ea",
+      "pinPurpose": "Exact original positive region directory, section2 header, all record boundaries and bytes"
+    },
+    {
+      "path": "\\settings\\npcs.txt",
+      "file": "fixtures/npcs.original.txt.gz",
+      "gzip": true,
+      "bytes": 699994,
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+      "pinPurpose": "Complete original table membership, schema and all used physical rows; not caller-provided row hashes"
+    }
+  ],
+  "externalArchive": {
+    "path": "data/maps_s.pak",
+    "gitBlob": "ef81bca6a2989c585b2456036b11f3bec0ad2337",
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "bytes": 27162910,
+    "entryCount": 56068,
+    "localPath": "<EXTERNAL_MAPS_S_PAK>",
+    "included": false,
+    "requiredForFocusedTests": false
+  },
+  "routing": "Original byte-pinned GS map list, INI, WOR and identity name-replacement files. Not synthetic. Only 36 known-positive region members supplied; omitted region files are not tested or asserted absent.",
+  "factoryScope": "Only GS100 at the stated revision, exact table, 36 reviewed positive-region members and their 38 records. Not a general other-map admission or runtime activation API."
+}
