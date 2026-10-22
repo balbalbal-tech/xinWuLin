@@ -11,7 +11,7 @@ namespace Jianxia2.Client.Business;
 // Finite resource admission for this explicit static profile. Historical asset
 // digests are intentionally not runtime locks: current edited payloads are
 // checked by safe paths, size/format limits and actual instantiated dependencies.
-internal static class MobileBootstrapAssets
+internal static partial class MobileBootstrapAssets
 {
     internal const string MapPath = "res://assets/maps/10025_quanzhou/map.json";
     internal const string NpcModel = "res://assets/characters/npc_10045.gltf";
@@ -97,10 +97,11 @@ internal static class MobileBootstrapAssets
         return Array.AsReadOnly(models.Select(model => ReadModelClosure(root, model, stop)).ToArray());
     }
 
-    private static ModelClosure ReadModelClosure(string root, string model, CancellationToken stop)
+    private static ModelClosure ReadModelClosure(string root, string model, CancellationToken stop, Jianxia2.Shared.SourceVisuals.SourceVisualClientDescriptor? verifiedSource = null)
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
-        if (!OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
+        if (verifiedSource is not null && verifiedSource.Scene != model) throw new InvalidDataException("source_model_descriptor_path");
+        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);

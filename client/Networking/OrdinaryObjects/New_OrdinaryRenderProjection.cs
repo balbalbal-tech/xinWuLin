@@ -5,9 +5,9 @@ using Packet = Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.OrdinaryObjects;
 
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
-public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
+public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1, SourceNpcDisplayV1 }
 // BEGIN GENERATED ORDINARY NPC PRESENTATION V1
-public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6, Creature1438 = 7 }
+public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6, Creature1438 = 7, SourceNpc = 8 }
 public sealed record OrdinaryNpcProp(uint ModelId, string ResourceName, string ModelPath);
 public sealed record OrdinaryNpcPresentation(OrdinaryAssetContract Asset, uint PrototypeId, uint ModelId, string ModelPath, bool ShowCombatStats, int FallbackHeading, OrdinaryNpcProp? RightProp);
 public static class OrdinaryNpcPresentations
@@ -28,7 +28,7 @@ public static class OrdinaryNpcPresentations
 }
 // END GENERATED ORDINARY NPC PRESENTATION V1
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null, int? Level = null)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null, int? Level = null, SourceNpcPresentation? SourceNpc = null)
 {
     // Fixed char_prototype900.speedWalk=2.0, independent of appearance1011.
     // AnimationComponent.PlayAnim505-512 uses this exact float operation order.
@@ -36,11 +36,12 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
     public float? RemotePlayerRunAnimationSpeed => MoveSpeedRaw32 is { } raw
         ? 1f + (BitConverter.Int32BitsToSingle(raw) - 2f) : null;
 
-    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowFemalePlayer = false)
+    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowFemalePlayer = false, SourceNpcPresentation? sourceNpc = null)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
         if (message.Guid == hero || message.Guid.Uid == 0 || loc.InstanceGuidConsumedDiscarded != instance ||
             !Finite(loc.Position) || !Finite(loc.Direction)) throw Invalid("identity_or_position");
+        if (policy == OrdinaryAdmissionPolicy.SourceNpcDisplayV1) return ProjectSource(message, instance, sourceNpc);
         bool canonical = policy == OrdinaryAdmissionPolicy.CanonicalCreatureV1;
         bool remote=policy==OrdinaryAdmissionPolicy.RemotePlayerV1;
         if(allowFemalePlayer&&(!remote||!allowEquipment||instance.MapId!=25))throw Invalid("female_remote_policy");
@@ -96,6 +97,28 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         }
         throw Invalid("ordinary_type");
     }
+    private static New_OrdinaryRenderProjection ProjectSource(CreateObjectMessage message, InstGuid instance, SourceNpcPresentation? source)
+    {
+        if (source is null || !source.Current || source.Owner.Instance != instance || message.Guid != source.Guid ||
+            message.Guid.ServerId != 0 || message.Body is not CreatureCreateBody body) throw Invalid("source_identity");
+        var row = source.Instance; var template = source.Template; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
+        // NEW stationary display: source native0 is +nativeY, mapped by the
+        // server to scene +Z. No client inverse projection or per-species rule.
+        if (row.NativeDirection64 != 0 || loc.Position != new Vector3f(row.X, row.Y, row.Z) || loc.Direction != new Vector3f(0, 0, 1) ||
+            loc.ModelId != template.ModelId || unit.CharPrototypeId != template.PrototypeId || body.Creature.SpawnId != row.RuntimeUid ||
+            NameOf(body.Creature.NameOverride) != template.DisplayName || loc.LifeTimeMilliseconds != -1 ||
+            loc.MasterGuid != default || !string.IsNullOrEmpty(loc.MasterName) || loc.AttachGuid != default || !string.IsNullOrEmpty(loc.AttachNode) ||
+            unit.IsDead || unit.IsInCombat || unit.Buffs.Count != 0 || unit.CooldownGroups.Groups.Length != 3 ||
+            unit.CooldownGroups.Groups.Any(g => g.Cooldowns.Count != 0) || move.IsMoving || move.IsTurning || move.Points.Count != 0 ||
+            move.FacePosition != default || move.TargetPosition != default || move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)
+            throw Invalid("source_display_state");
+        if (body.Values32.Length != body.PropertyCount32 || body.Values64.Length != body.PropertyCount64 ||
+            body.Values32[4] != template.Level || body.Values64[3] != template.InitialHp || body.Values64[4] != template.InitialHp ||
+            body.Values32[18] != -1 || body.Values32.Where((value, index) => index is not (4 or 18)).Any(value => value != 0) ||
+            body.Values64.Where((value, index) => index is not (3 or 4)).Any(value => value != 0)) throw Invalid("source_stats");
+        return new(message.Guid, OrdinaryAssetContract.SourceNpc, loc.Position, template.DisplayName, false, 0,
+            Health64: body.Values64[3], MaximumHealth64: body.Values64[4], Level: body.Values32[4], SourceNpc: source);
+    }
     internal static void ValidateFemaleEquipment(IReadOnlyList<ItemInSlot> equipment,ObjGuid owner)
     {
         if(owner.TypeId!=11||owner.ServerId!=0||owner.Uid is 0 or >0x00ffffff||equipment.Count>1)throw Invalid("female_equipment_owner_or_count");
@@ -146,10 +169,22 @@ public sealed class New_OrdinaryRenderScope
     public bool AllowFemalePlayer { get; }
     public bool AllowWestCreature { get; }
     private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
-    public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
+    public SourceNpcRoster? SourceRoster { get; }
+    public bool AllowsCreature(ObjGuid guid) => SourceRoster is { } source ? source.Find(guid) is not null : definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false, bool allowBladeEnduranceCamp = false, IReadOnlyList<MobileConfiguredSpawnDescriptor>? configuredSpawns = null)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false, bool allowCrossMapRemote = false, bool allowEquipment = false, bool allowCombatNpc = false, bool allowCombatDensity = false, bool allowCombatField = false, bool allowCombatWander = false, bool allowCombatDensityWander = false, bool allowCombatFieldWander = false, bool allowFemalePlayer = false, bool allowBladeEnemyChase = false, bool allowBladeEnduranceCamp = false, IReadOnlyList<MobileConfiguredSpawnDescriptor>? configuredSpawns = null, SourceNpcRoster? sourceRoster = null)
     {
+        if (admissionPolicy == OrdinaryAdmissionPolicy.SourceNpcDisplayV1)
+        {
+            if (sourceRoster is null || !sourceRoster.Active || !sourceRoster.IsCommitted || sourceRoster.Instance != instance || capacity != sourceRoster.Count ||
+                allowPathMotion || allowWestCreature || crossMapEntries || allowCrossMapRemote || allowEquipment || allowCombatNpc || allowCombatDensity || allowCombatField ||
+                allowCombatWander || allowCombatDensityWander || allowCombatFieldWander || allowFemalePlayer || allowBladeEnemyChase || allowBladeEnduranceCamp || configuredSpawns is not null)
+                throw new ArgumentException("source_render_scope");
+            SourceRoster = sourceRoster; Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy;
+            definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(new Dictionary<ObjGuid, MobileOrdinaryDefinition>());
+            Registry = new(hero, Math.Max(1, capacity)); return;
+        }
+        if (sourceRoster is not null) throw new ArgumentException("source_roster_wrong_policy");
         if(allowBladeEnemyChase&&(!allowCombatNpc||!crossMapEntries||allowPathMotion||allowCombatWander||admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1))throw new ArgumentException("blade_enemy_chase_scope");
         if(allowBladeEnduranceCamp && (!allowCombatNpc || allowCombatDensity || allowCombatField || allowPathMotion || allowCombatWander || admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !crossMapEntries))throw new ArgumentException("blade_endurance_camp_scope");
         AllowBladeEnduranceCamp=allowBladeEnduranceCamp;
@@ -195,14 +230,16 @@ public sealed class New_OrdinaryRenderScope
         if (packet.Opcode == 82)
         {
             var decoded = MobileWorldCodec.DecodeCreateObject(packet, Hero);
-            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowsPath(decoded.Guid), allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote, allowEquipment: AllowEquipment, allowFemalePlayer: AllowFemalePlayer);
+            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowsPath(decoded.Guid), allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid), allowCrossMapRemote: AllowCrossMapRemote, allowEquipment: AllowEquipment, allowFemalePlayer: AllowFemalePlayer, sourceNpc: SourceRoster?.Find(decoded.Guid));
             if (Registry.FindController(decoded.Guid) is { } old && Project(old).Asset != next.Asset)
                 throw new InvalidDataException("ordinary_asset_changed");
+            if (SourceRoster is not null && Registry.FindController(decoded.Guid) is not null) throw new InvalidDataException("source_duplicate_create");
             var entry = Registry.Receive82(packet); keys.Add(entry.Guid);
         }
         else if (packet.Opcode == 83)
         {
             var guid = MobileWorldCodec.DecodeRemoveObject(packet);
+            if (SourceRoster is not null) SourceRoster.Remove(guid);
             Registry.Receive83(packet); keys.Remove(guid);
         }
         else throw new InvalidDataException("ordinary_opcode");
@@ -355,10 +392,10 @@ public sealed class New_OrdinaryRenderScope
     public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
-        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowsPath(entry.Guid),AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment,AllowFemalePlayer);
+        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowsPath(entry.Guid),AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment,AllowFemalePlayer, SourceRoster?.Find(entry.Guid));
         return value with { Position=entry.RemoteSpellStopPosition ?? value.Position, Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
-    public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
+    public bool Current(New_OrdinaryObject entry) => Registry.Active && (SourceRoster is null || SourceRoster.Find(entry.Guid) is not null) && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);
-    public void Retire() { Registry.Retire(); keys.Clear(); }
+    public void Retire() { SourceRoster?.Retire(); Registry.Retire(); keys.Clear(); }
 }

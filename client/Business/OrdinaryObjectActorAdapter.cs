@@ -11,8 +11,8 @@ namespace Jianxia2.Client.Business;
 // Real reusable Godot adapter. No socket, replacement registry or AOI policy.
 internal partial class OrdinaryObjectActorAdapter : Node3D
 {
-    private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, CancellationTokenSource Stop);
-    private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, ActorView Actor, Label3D Label);
+    private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, CancellationTokenSource Stop);
+    private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, ActorView Actor, Label3D Label);
     private readonly Dictionary<ObjGuid, Pending> pending = [];
     private readonly Dictionary<ObjGuid, Shown> shown = [];
     private readonly Dictionary<ObjGuid, string> equipmentDiagnostics = [];
@@ -61,6 +61,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private bool Current() => active && IsInsideTree() && bindingCurrent() && scope.Registry.Active;
     private bool Current(Pending load) => Current() && scope.Current(load.Entry) &&
         ReferenceEquals(load.Entry.CreationIdentity, load.Creation) &&
+        (load.Source is null || load.Source.Current && ReferenceEquals(scope.SourceRoster?.Find(load.Entry.Guid), load.Source)) &&
         pending.TryGetValue(load.Entry.Guid, out var found) && ReferenceEquals(found, load);
     internal void Reconcile()
     {
@@ -74,12 +75,12 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             var projection = scope.Project(entry);
             if (shown.TryGetValue(entry.Guid, out var existing))
             {
-                if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset)
+                if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset || !ReferenceEquals(existing.Source, projection.SourceNpc))
                     throw new InvalidOperationException("ordinary_actor_contract_changed");
                 Apply(existing.Actor, existing.Label, projection); continue;
             }
             if (pending.ContainsKey(entry.Guid)) continue;
-            var load = new Pending(entry, entry.CreationIdentity, projection.Asset, new());
+            var load = new Pending(entry, entry.CreationIdentity, projection.Asset, projection.SourceNpc, new());
             pending.Add(entry.Guid, load); ActiveLoads++; _ = Load(load);
         }
     }
@@ -90,18 +91,20 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         {
             var stop = load.Stop.Token;
             await serial.WaitAsync(stop); acquired = true;
+            stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             bool female = load.Asset == OrdinaryAssetContract.Female10212;
             bool player = load.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212;
-            var presentation = player ? null : OrdinaryNpcPresentations.Require(load.Asset);
-            var visualOverride=visualCatalog.Resolve(load.Entry.Guid.Uid,load.Asset);
-            var closure = await Task.Run(() => player
+            var presentation = player || load.Source is not null ? null : OrdinaryNpcPresentations.Require(load.Asset);
+            var visualOverride=load.Source is not null ? null : visualCatalog.Resolve(load.Entry.Guid.Uid,load.Asset);
+            var closure = await Task.Run(() => load.Source is { } source
+                ? MobileBootstrapAssets.VerifySourceCreature(project, source.Visual.Client, stop) : player
                 ? MobileBootstrapAssets.VerifyActor(project, true, stop, femaleHero:female)
                 : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop,visualOverride), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (visualOverride?.ModelPath??presentation!.ModelPath),
+                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (load.Source?.Visual.Client.Scene ?? visualOverride?.ModelPath ?? presentation!.ModelPath),
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
             if (presentation?.RightProp is { } prop) candidate.SetSourceProps(null, new NativeModelState {
@@ -114,16 +117,18 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
                 Modulate = player ? Colors.White : Colors.LightGreen, OutlineSize = 2,
                 VerticalAlignment = VerticalAlignment.Bottom, Position = ActorOverheadHealthBar.NameAnchor };
             candidate.AddChild(label);
-            MobileBootstrapAssets.VerifyLoaded(candidate, closure);
+            candidate.SetSourceScale((float)(load.Source?.Visual.Client.ModelScale ?? 1));
+            if (load.Source is { } sourceBinding) MobileBootstrapAssets.VerifyLoadedSource(candidate, closure, sourceBinding.Visual.Client);
+            else MobileBootstrapAssets.VerifyLoaded(candidate, closure);
             if (BeforePublish is { } gate) await gate(load.Entry.Guid, stop);
             if (!IsInsideTree()) return;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             // Never publish the snapshot captured before asynchronous asset work.
             projection = scope.Project(load.Entry);
-            if (projection.Asset != load.Asset) throw new InvalidDataException("ordinary_asset_changed_during_load");
+            if (projection.Asset != load.Asset || !ReferenceEquals(projection.SourceNpc, load.Source)) throw new InvalidDataException("ordinary_asset_changed_during_load");
             Apply(candidate, label, projection);
-            shown.Add(load.Entry.Guid, new(load.Entry, load.Creation, load.Asset, candidate, label));
+            shown.Add(load.Entry.Guid, new(load.Entry, load.Creation, load.Asset, load.Source, candidate, label));
             candidate.Visible = true; candidate = null;
         }
         catch (OperationCanceledException) { }
@@ -142,8 +147,8 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
-        var visualOverride=visualCatalog.Resolve(value.Guid.Uid,value.Asset);
-        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true)+(visualOverride is null?"":"（"+visualOverride.Notice+"）");
+        var visualOverride=value.SourceNpc is not null ? null : visualCatalog.Resolve(value.Guid.Uid,value.Asset);
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, (value.SourceNpc is not null || OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true))+(value.SourceNpc is not null ? "（原GS地图展示验证，战斗未启用）" : visualOverride is null?"":"（"+visualOverride.Notice+"）");
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
@@ -169,11 +174,11 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
         actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : OrdinaryNpcPresentations.Require(value.Asset).FallbackHeading));
-        actor.SetSourceScale(1);
+        actor.SetSourceScale((float)(value.SourceNpc?.Visual.Client.ModelScale ?? 1));
     }
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {
-        if (scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
+        if (value.SourceNpc is null && scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
             OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats != true) return;
         // Exact admitted82/85 values. The combat creature uses its own received
         // absolute HP; remote players retain the existing proportional contract.
