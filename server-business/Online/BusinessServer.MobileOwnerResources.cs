@@ -62,7 +62,7 @@ public sealed partial class BusinessServer
         }
         return body;
     }
-    private static long RequireMobileOwnerCash(LearningActor actor,MobilePlayerSenderLease lease)
+    private long RequireMobileOwnerCash(LearningActor actor,MobilePlayerSenderLease lease)
     {
         if(actor.Id!=lease.Character||actor.Generation!=lease.CharacterGeneration||actor.Revision<1)
             throw new InvalidOperationException("mobile_owner_cash_authority_identity");
@@ -70,7 +70,13 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("mobile_owner_cash_unknown");
         // Existing metric admission is Cash==0. Keep that finite domain; never
         // turn a missing wallet or an unsupported nonzero state into zero.
-        if(cash!=0)throw new NotSupportedException("mobile_owner_cash_domain");
+        if(_store.State.AdventurePlayers.TryGetValue(lease.Character,out var player)&&player.MobileTaskFlow is not null)
+        {
+            if(_mobileTaskFlowV2Catalog is null||!MobileTaskFlowPolicy.Eligible(_store.State,lease.Character))throw new InvalidOperationException("mobile_task_cash_owner");
+            MobileTaskFlowPolicy.Validate(_store.State,_mobileTaskFlowV2Catalog);
+            if(cash!=MobileTaskFlowPolicy.StructuralCash(player)||!Jianxia2.Shared.MobileTaskCashContract.IsPossibleBalance(_mobileTaskFlowV2Catalog.CashCapabilities,cash))throw new InvalidDataException("mobile_task_cash_replay");
+        }
+        else if(cash!=0)throw new NotSupportedException("mobile_owner_cash_domain");
         return cash;
     }
 }

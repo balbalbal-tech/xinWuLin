@@ -65,7 +65,7 @@ public sealed partial class MobileBootstrapClient
         _=>false
     }));
     private static bool IsStarter261Request(ushort opcode)=>opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or
-        StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close;
+        StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close or StarterStoryOp.Equip or StarterStoryOp.Unequip;
     private Versioned PrepareStarter261Authentication(ushort opcode,Versioned value)
     {
         if(opcode is Op.AuthLogin or Op.AuthRegister && value is AuthRequest auth)
@@ -94,8 +94,15 @@ public sealed partial class MobileBootstrapClient
              !_taskFlowNpcRoles.Any(r=>r.Key==menu.NpcKey&&r.Key==_taskFlowNpcKey&&r.SourceSpawnId==menu.SourceSpawnId&&r.EntryId==menu.SourceEntryId))||menu.Revision<1||
             string.IsNullOrEmpty(menu.Session)||!ValidTaskFlowTasks(menu.Tasks)))
             throw new InvalidDataException("mobile_starter261_menu_owner");
-        if(reply.InventoryContext is not null||reply.Accepted&&reply.RequestOpcode!=StarterStoryOp.Close&&reply.State is null)
+        if(reply.InventoryContext is {} inventory&&(TaskFlowVersion==0||!_taskEquipmentEnabled||reply.State is not{} inventoryState||
+            inventory.CharacterId!=inventoryState.CharacterId||inventory.Generation!=inventoryState.Generation||reply.Menu is not{} inventoryMenu||inventory.Revision!=inventoryMenu.Revision||inventory.Revision>inventoryState.Revision||string.IsNullOrEmpty(inventory.Session))||reply.Accepted&&reply.RequestOpcode!=StarterStoryOp.Close&&reply.State is null)
             throw new InvalidDataException("mobile_starter261_unsupported_reply");
+        // Commit the cash overlay only after all owner/menu/inventory preflight succeeds.
+        if(TaskFlowVersion!=0&&reply.State is{} cashState&&Presentation.Hero is{} cashHero)
+        { _taskCashHero=cashHero;_taskCurrentCash=cashState.Cash;_taskLastItemState=cashState with{
+            TaskCashReceipts=Array.AsReadOnly(cashState.TaskCashReceipts!.ToArray()),
+            TaskEquipmentReceipts=Array.AsReadOnly(cashState.TaskEquipmentReceipts!.ToArray()),
+            TaskItemReceipts=Array.AsReadOnly(cashState.TaskItemReceipts!.ToArray())}; }
         _starter261Pending=null;_starter261Opcode=null;_starter261Reply=reply;
         _starter261State=reply.Accepted?MobileStarter261LoadState.Ready:MobileStarter261LoadState.Error;
         _starter261Error=reply.Accepted?"":reply.Code;

@@ -36,13 +36,19 @@ public sealed partial class MobileBootstrapClient
             return current;
         }
     }
+    private bool _taskEquipmentEnabled;
+    private IReadOnlyList<MobileTaskCashCapability> _taskCashCapabilities=Array.Empty<MobileTaskCashCapability>();
+    private MobileHeroPresentation? _taskCashHero;
+    private StarterStoryState? _taskLastItemState;
+    private long? _taskCurrentCash;
+    public bool TaskEquipmentEnabled=>AcceptedTaskFlowVersion==MobileTaskFlowContract.Version&&_taskEquipmentEnabled;
     private string? _taskItemPolicy;
     private IReadOnlyList<SourceItemGrantCapability> _taskItemCapabilities=Array.Empty<SourceItemGrantCapability>();
     private IReadOnlyList<SourceItemTaskGrantBinding> _taskItemBindings=Array.Empty<SourceItemTaskGrantBinding>();
     public IReadOnlyList<SourceItemGrantCapability> TaskItemCapabilities=>AcceptedTaskFlowVersion==MobileTaskFlowContract.Version?_taskItemCapabilities:Array.Empty<SourceItemGrantCapability>();
     private MobileTaskFlowExperienceDomain? _taskFlowDomain;
     public MobileTaskFlowExperienceDomain? TaskFlowDomain=>AcceptedTaskFlowVersion==MobileTaskFlowContract.Version?_taskFlowDomain:null;
-    private readonly record struct TaskFlowAuthenticationDecision(string? Identity,MobileTaskFlowExperienceDomain? Domain,IReadOnlyList<MobileTaskNpcRole>? NpcRoles,string? ItemPolicy,IReadOnlyList<SourceItemGrantCapability>? ItemCapabilities,IReadOnlyList<SourceItemTaskGrantBinding>? ItemBindings);
+    private readonly record struct TaskFlowAuthenticationDecision(string? Identity,MobileTaskFlowExperienceDomain? Domain,IReadOnlyList<MobileTaskNpcRole>? NpcRoles,string? ItemPolicy,IReadOnlyList<SourceItemGrantCapability>? ItemCapabilities,IReadOnlyList<SourceItemTaskGrantBinding>? ItemBindings,bool EquipmentEnabled,IReadOnlyList<MobileTaskCashCapability>? CashCapabilities);
     private TaskFlowAuthenticationDecision PreflightTaskFlowAuthentication(AuthResult auth)
     {
         if(auth.TaskFlowVersionAccepted!=TaskFlowVersion||
@@ -57,10 +63,12 @@ public sealed partial class MobileBootstrapClient
             auth.TaskItemBindings.Any(b=>!SourceItemGrantContract.IsTaskBindingValid(b,auth.TaskItemCapabilities!))||auth.TaskItemBindings.Select(b=>(b.TaskId,b.ActionSourceId)).Distinct().Count()!=auth.TaskItemBindings.Count||
             !auth.TaskItemCapabilities!.Select(c=>c.DefinitionIdentity).ToHashSet().SetEquals(auth.TaskItemBindings.Select(b=>b.DefinitionIdentity)))
             throw new InvalidDataException("mobile_task_item_authentication");
-        return new(auth.TaskFlowCatalogIdentity,auth.TaskFlowExperienceDomain,auth.TaskFlowNpcRoles,auth.TaskItemPolicyIdentity,auth.TaskItemCapabilities,auth.TaskItemBindings);
+        if(TaskFlowVersion==0?auth.TaskEquipmentEnabled||auth.TaskCashCapabilities is not null:!MobileTaskCashContract.CapabilitiesValid(auth.TaskCashCapabilities)||!MobileTaskCashContract.IsPossibleBalance(auth.TaskCashCapabilities,0))
+            throw new InvalidDataException("mobile_task_cash_authentication");
+        return new(auth.TaskFlowCatalogIdentity,auth.TaskFlowExperienceDomain,auth.TaskFlowNpcRoles,auth.TaskItemPolicyIdentity,auth.TaskItemCapabilities,auth.TaskItemBindings,auth.TaskEquipmentEnabled,auth.TaskCashCapabilities);
     }
     private void CommitTaskFlowAuthentication(TaskFlowAuthenticationDecision decision)
-    { _taskFlowIdentity=decision.Identity;_taskFlowDomain=decision.Domain;_taskFlowNpcRoles=Array.AsReadOnly((decision.NpcRoles??Array.Empty<MobileTaskNpcRole>()).ToArray());_taskFlowNpcKey=_taskFlowNpcRoles.FirstOrDefault()?.Key??"";_taskFlowSelection=null;_taskItemPolicy=decision.ItemPolicy;_taskItemCapabilities=Array.AsReadOnly((decision.ItemCapabilities??Array.Empty<SourceItemGrantCapability>()).ToArray());_taskItemBindings=Array.AsReadOnly((decision.ItemBindings??Array.Empty<SourceItemTaskGrantBinding>()).ToArray()); }
+    { _taskCashHero=null;_taskLastItemState=null;_taskCurrentCash=null;_taskEquipmentEnabled=decision.EquipmentEnabled;_taskCashCapabilities=Array.AsReadOnly((decision.CashCapabilities??Array.Empty<MobileTaskCashCapability>()).ToArray());_taskFlowIdentity=decision.Identity;_taskFlowDomain=decision.Domain;_taskFlowNpcRoles=Array.AsReadOnly((decision.NpcRoles??Array.Empty<MobileTaskNpcRole>()).ToArray());_taskFlowNpcKey=_taskFlowNpcRoles.FirstOrDefault()?.Key??"";_taskFlowSelection=null;_taskItemPolicy=decision.ItemPolicy;_taskItemCapabilities=Array.AsReadOnly((decision.ItemCapabilities??Array.Empty<SourceItemGrantCapability>()).ToArray());_taskItemBindings=Array.AsReadOnly((decision.ItemBindings??Array.Empty<SourceItemTaskGrantBinding>()).ToArray()); }
     private MobileTaskFlowRequest TaskFlowRequest()=>new(){TaskFlowVersion=TaskFlowVersion,CatalogIdentity=_taskFlowIdentity??"",NpcKey=_taskFlowNpcKey};
     private bool ValidTaskFlowTasks(IReadOnlyList<StarterStoryTaskState>? tasks)=>tasks is not null&&
         (TaskFlowVersion==0?tasks.Count==1&&tasks[0].TaskId==261:
@@ -72,20 +80,42 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateTaskItemState(StarterStoryState state)
     {
-        if(TaskFlowVersion==0){if(state.TaskItemReceipts is not null)throw new InvalidDataException("mobile_task_item_unnegotiated");return;}
-        if(state.Items is null||state.Items.Any(i=>i is null)||!SourceItemGrantContract.IsBagStateValid(_taskItemCapabilities,_taskItemBindings,state.TaskItemReceipts,
-            state.Items.Select(i=>new SourceItemGrantBagEntry(i.InstanceId,i.Generation,i.Genre,i.Detail,i.Particular,i.Name,i.Quantity,i.BagCell,i.EquipmentSlot,i.Weight,i.RequiredLevel,i.SourceCatalogSha256)).ToArray(),
-            _taskItemPolicy??"",state.CharacterId,state.Generation,state.Revision)||state.FreeCells!=64-state.Items.Count||state.CurrentWeight!=state.Items.Sum(i=>(long)i.Weight*i.Quantity)||state.MaximumWeight!=1000||
-            state.SourceCatalogSha256!=_taskFlowIdentity||_taskFlowDomain?.Contains(state.Experience)!=true||state.Cash!=0||state.InventoryVersion!=1||
+        if(TaskFlowVersion==0){if(state.TaskItemReceipts is not null||state.TaskCashReceipts is not null||state.TaskEquipmentReceipts is not null)throw new InvalidDataException("mobile_task_item_unnegotiated");return;}
+        if(state.Items is null||state.Items.Any(i=>i is null)||!SourceItemGrantContract.IsInventoryStateValid(_taskItemCapabilities,_taskItemBindings,state.TaskItemReceipts,
+            state.Items.Select(i=>new SourceItemGrantBagEntry(i.InstanceId,i.Generation,i.Genre,i.Detail,i.Particular,i.Name,i.Quantity,i.BagCell,i.EquipmentSlot,i.Weight,i.RequiredLevel,i.SourceCatalogSha256)).ToArray(),state.TaskEquipmentReceipts,
+            _taskItemPolicy??"",state.CharacterId,state.Generation,state.Revision)||state.FreeCells!=64-state.Items.Count(i=>i.BagCell>=0)||state.CurrentWeight!=state.Items.Sum(i=>(long)i.Weight*i.Quantity)||state.MaximumWeight!=1000||
+            state.SourceCatalogSha256!=_taskFlowIdentity||_taskFlowDomain?.Contains(state.Experience)!=true||!MobileTaskCashContract.Validate(_taskCashCapabilities,state.TaskCashReceipts,state.Tasks.Select(t=>new MobileTaskCashTaskState(t.TaskId,t.Accepted,t.Completed)).ToArray(),state.CharacterId,state.Generation,state.Revision,state.Cash)||state.InventoryVersion!=1||
+            state.TaskEquipmentReceipts is null||!_taskEquipmentEnabled&&state.TaskEquipmentReceipts.Count!=0||state.TaskEquipmentReceipts.Any(e=>e.CatalogIdentity!=_taskFlowIdentity)||
             state.TaskItemReceipts!.Any(r=>state.Tasks.SingleOrDefault(t=>t.TaskId==r.TaskId) is not{Completed:true}))
             throw new InvalidDataException("mobile_task_source_item_state");
+        if(Presentation.Hero is {} hero)
+        {
+            if(!ReferenceEquals(_taskCashHero,hero)&&hero.Cash!=state.Cash)throw new InvalidDataException("mobile_task_creation_cash_mismatch");
+            if(ReferenceEquals(_taskCashHero,hero)&&_taskLastItemState is{} prior&&
+                (state.Generation!=prior.Generation||state.Revision<prior.Revision||state.Cash<prior.Cash||
+                 !ReceiptPrefix(prior.TaskCashReceipts!,state.TaskCashReceipts!)||
+                 !ReceiptPrefix(prior.TaskEquipmentReceipts!,state.TaskEquipmentReceipts!)||
+                 !ReceiptPrefix(prior.TaskItemReceipts!,state.TaskItemReceipts!)))throw new InvalidDataException("mobile_task_history_regression");
+        }
     }
-    private bool AdmitTaskFlowControl(ushort opcode,Versioned value)=>value is MobileTaskFlowRequest r&&
+    private static bool ReceiptPrefix<T>(IReadOnlyList<T> before,IReadOnlyList<T> after)=>after.Count>=before.Count&&before.SequenceEqual(after.Take(before.Count));
+    private bool AdmitTaskFlowControl(ushort opcode,Versioned value)=>value is MobileTaskEquipmentRequest e ?
+        _taskEquipmentEnabled&&(opcode is StarterStoryOp.Equip or StarterStoryOp.Unequip)&&e.TaskFlowVersion==TaskFlowVersion&&e.CatalogIdentity==_taskFlowIdentity&&e.NpcKey==_taskFlowNpcKey&&e.MenuSession.Length>0&&e.Session.Length>0&&e.ExpectedRevision>0&&e.InstanceId>=10&&e.ItemGeneration>0 : value is MobileTaskFlowRequest r&&
         r.TaskFlowVersion==TaskFlowVersion&&r.CatalogIdentity==_taskFlowIdentity&&(opcode switch{
             StarterStoryOp.StateRequest=>_taskFlowNpcRoles.Any(x=>x.Key==r.NpcKey),
             StarterStoryOp.Open=>r.NpcKey==_taskFlowNpcKey&&_taskFlowNpcRoles.Any(x=>x.Key==r.NpcKey)&&r.ExpectedRevision>0,
             StarterStoryOp.Accept or StarterStoryOp.Finish=>r.NpcKey==_taskFlowNpcKey&&r.TaskId>0&&r.Session.Length>0&&r.ExpectedRevision>0,
             StarterStoryOp.Close=>r.Session.Length>0,_=>false});
+    public bool TryEquipTaskItem(long instanceId,bool equip)
+    {
+        TickStarter261();if(!TaskEquipmentEnabled||_starter261Reply is not{State:{} state,InventoryContext:{} context,Menu:{} menu}||
+            state.Items.SingleOrDefault(i=>i.InstanceId==instanceId) is not{} item||
+            !_taskItemCapabilities.Any(c=>c.CanEquip&&c.DefinitionIdentity==item.SourceCatalogSha256)||
+            (equip?item.BagCell<0:item.EquipmentSlot<=0))return false;
+        return SubmitStarter261(equip?StarterStoryOp.Equip:StarterStoryOp.Unequip,new MobileTaskEquipmentRequest {
+            TaskFlowVersion=TaskFlowVersion,CatalogIdentity=_taskFlowIdentity!,NpcKey=_taskFlowNpcKey!,MenuSession=menu.Session,Session=context.Session,ExpectedRevision=context.Revision,
+            InstanceId=instanceId,ItemGeneration=item.Generation});
+    }
     public bool TryChooseTaskFlow(int taskId,bool finish)
     {
         TickStarter261();if(TaskFlowVersion==0||_starter261Reply?.Menu is not{} menu)return false;

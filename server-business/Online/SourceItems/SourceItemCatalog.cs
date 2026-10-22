@@ -21,14 +21,14 @@ internal sealed record SourceItemRow(SourceItemOrigin Origin, IReadOnlyList<stri
 internal sealed class SourceItemGrantDefinition
 {
     internal SourceItemGrantDefinition(SourceItemRow row, string policyIdentity, int name, int weight, int level,
-        int smallArt, int largeArt, int description, int quantity, int[] tail)
+        int smallArt, int largeArt, int description, int quantity, int[] tail, SourceEquipmentCapability? equipment)
     {
-        Row = row; PolicyIdentity = policyIdentity; Key = row.Key!.Value;
+        Row = row; PolicyIdentity = policyIdentity; Key = row.Key!.Value; Equipment=equipment;
         Name = row.Cells[name]; Weight = SourceItemCatalog.Number(row.Cells[weight]);
         RequiredLevelMetadata = SourceItemCatalog.Number(row.Cells[level]);
         SmallArtMetadata = row.Cells[smallArt]; LargeArtMetadata = row.Cells[largeArt]; Description = row.Cells[description];
         Quantity = quantity; NativeArgumentTail = Array.AsReadOnly((int[])tail.Clone());
-        Identity = SourceItemCatalog.Digest(FormattableString.Invariant($"{policyIdentity}\n{row.Origin.Identity}\ngrant,bag-view\n{quantity}\n{string.Join(',', tail.Select(v => v.ToString(CultureInfo.InvariantCulture)))}\n{Key.Genre},{Key.Detail},{Key.Particular}\n{Name}\n{Weight}\n{RequiredLevelMetadata}"));
+        Identity = SourceItemCatalog.Digest(FormattableString.Invariant($"{policyIdentity}\n{row.Origin.Identity}\n{CapabilityText}\n{quantity}\n{string.Join(',', tail.Select(v => v.ToString(CultureInfo.InvariantCulture)))}\n{Key.Genre},{Key.Detail},{Key.Particular}\n{Name}\n{Weight}\n{RequiredLevelMetadata}"));
     }
     internal SourceItemKey Key { get; }
     internal SourceItemRow Row { get; }
@@ -44,15 +44,17 @@ internal sealed class SourceItemGrantDefinition
     internal IReadOnlyList<int> NativeArgumentTail { get; }
     internal bool CanGrant => true;
     internal bool CanShowInBag => true;
-    internal bool CanEquip => false;
+    internal SourceEquipmentCapability? Equipment {get;}
+    internal string CapabilityText => Equipment is {} e ? $"grant,bag-view,equip-location\n{e.NativeSlot}\n{e.InventorySlot}\n{e.Mechanism}" : "grant,bag-view\n0\n0\n";
+    internal bool CanEquip => Equipment is not null;
     internal bool CanUse => false;
     internal bool HasExecutableCombatStats => false;
 }
 
 internal sealed class SourceItemCatalog
 {
-    internal const string PolicyId = "NEW-source-item-grant-only-v1";
-    internal const string Mechanism = "NEW-singleton-bag-only-no-use-no-equip-v1";
+    internal const string PolicyId = "NEW-source-item-capabilities-v2";
+    internal const string Mechanism = "NEW-singleton-source-items-v2";
     private readonly IReadOnlyDictionary<SourceItemKey, SourceItemGrantDefinition> _grants;
     private SourceItemCatalog(string identity, SourceItemRow[] rows, Dictionary<SourceItemKey, SourceItemGrantDefinition> grants)
     { Identity = identity; Rows = Array.AsReadOnly(rows); _grants = new ReadOnlyDictionary<SourceItemKey, SourceItemGrantDefinition>(grants); }
@@ -127,7 +129,7 @@ internal sealed class SourceItemCatalog
         if (!Hash(trustedPolicySha256) || Digest(policyBytes) != trustedPolicySha256) throw new InvalidDataException("source_item_policy_hash");
         using var json = JsonDocument.Parse(policyBytes); RejectDuplicateProperties(json.RootElement);
         var policy = JsonSerializer.Deserialize<Policy>(policyBytes, JsonOptions) ?? throw new InvalidDataException("source_item_policy");
-        if (policy.SchemaVersion != 1 || policy.PolicyId != PolicyId || policy.Mechanism != Mechanism ||
+        if (policy.SchemaVersion != 2 || policy.PolicyId != PolicyId || policy.Mechanism != Mechanism ||
             policy.Authority != "balbalbal-tech/gs" || !Hex(policy.Commit, 40) || policy.Sources is not { Length: >= 1 and <= 64 } ||
             policy.Grants is not { Length: >= 1 and <= 4096 }) throw new InvalidDataException("source_item_policy_domain");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -166,7 +168,7 @@ internal sealed class SourceItemCatalog
         foreach (var grant in policy.Grants)
         {
             if (grant is null || grant.Key is null || !sources.TryGetValue(grant.SourcePath, out var source) || !Hash(grant.RowSha256) ||
-                grant.PhysicalLine <= 1 || grant.Capabilities is not { Length: 2 } || !grant.Capabilities.SequenceEqual(new[] { "grant", "bag-view" }) ||
+                grant.PhysicalLine <= 1 || grant.Capabilities is null || !grant.Capabilities.SequenceEqual(grant.Equipment is null ? new[] { "grant", "bag-view" } : new[] { "grant", "bag-view", "equip-location" }) ||
                 grant.Quantity != 1 || grant.NativeArgumentTail is not { Length: 7 } ||
                 !grant.NativeArgumentTail.SequenceEqual(new[] { 1, -1, -1, -1, -1, -1, -1 }))
                 throw new InvalidDataException("source_item_capability_unsupported");
@@ -179,8 +181,9 @@ internal sealed class SourceItemCatalog
                 !TryNumber(row.Cells[source.WeightColumn], out int weight) || weight > 1_000_000 ||
                 !TryNumber(row.Cells[source.RequiredLevelColumn], out int level) || level is < 1 or > 99)
                 throw new InvalidDataException("source_item_grant_metadata");
+            if(grant.Equipment is not null)SourceEquipmentCatalog.Validate(row,grant.Equipment);
             if (!grants.TryAdd(key, new(row, trustedPolicySha256, source.NameColumn, source.WeightColumn, source.RequiredLevelColumn,
-                source.SmallArtColumn, source.LargeArtColumn, source.DescriptionColumn, grant.Quantity, grant.NativeArgumentTail)))
+                source.SmallArtColumn, source.LargeArtColumn, source.DescriptionColumn, grant.Quantity, grant.NativeArgumentTail, grant.Equipment)))
                 throw new InvalidDataException("source_item_duplicate_grant_definition");
         }
         return new(trustedPolicySha256, rows.ToArray(), grants);
@@ -213,5 +216,5 @@ internal sealed class SourceItemCatalog
         int NameColumn, int WeightColumn, int RequiredLevelColumn, int SmallArtColumn, int LargeArtColumn, int DescriptionColumn);
     private sealed record Descriptor(int Genre, int Detail, int Particular);
     private sealed record Capability(Descriptor Key, string SourcePath, int PhysicalLine, string RowSha256,
-        string[] Capabilities, int Quantity, int[] NativeArgumentTail);
+        string[] Capabilities, int Quantity, int[] NativeArgumentTail, SourceEquipmentCapability? Equipment);
 }

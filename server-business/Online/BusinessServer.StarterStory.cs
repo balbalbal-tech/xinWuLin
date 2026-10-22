@@ -243,7 +243,7 @@ public sealed partial class BusinessServer
     }
     private void InvalidateStarterSessions(Peer peer)
     {
-        _mobileStarter261Menus.Remove(peer.Id);_mobileStarter261StateReceipts.Remove(peer.Id);
+        _mobileStarter261Menus.Remove(peer.Id);_mobileStarter261StateReceipts.Remove(peer.Id);_mobileTaskInventorySessions.Remove(peer.Id);
         _quest283Menus.Remove(peer.Id);_starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
     }
     private void ExpireStarterSessions()
@@ -299,5 +299,5 @@ public sealed partial class BusinessServer
         view.Task3359, view.Task3378, view.Tasks.Select(task => view.StarterTown is null ? ProjectStarterTask(task) : ProjectStarterTask(task) with { AcceptDialogue = [], FinishDialogue = [] }).ToArray(), view.Items.Select(item =>
             new StarterStoryItemState(item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name,
                 item.Quantity, item.BagCell, item.EquipmentSlot, item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray(),
-        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { TaskItemReceipts=view.TaskItemReceipts, StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting, JournalRewards = view.JournalRewards, Quest283 = Quest283StoryLinkFor(view) };
+        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { TaskEquipmentReceipts=view.TaskEquipmentReceipts,TaskCashReceipts=view.TaskCashReceipts,TaskItemReceipts=view.TaskItemReceipts, StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting, JournalRewards = view.JournalRewards, Quest283 = Quest283StoryLinkFor(view) };
 }

@@ -16,6 +16,8 @@ internal sealed record TaskNpcRole(string Name, string Key, uint SourceSpawnId, 
 internal sealed class TaskRuntimeBindings
 {
     public int SchemaVersion { get; init; }
+    public bool EquipmentLocationEnabled {get;init;}
+    public bool CashRewardsEnabled {get;init;}
     public string Classification { get; init; } = "";
     public TaskNpcRole[] NpcRoles { get; init; } = [];
 }
@@ -30,9 +32,11 @@ internal sealed class GsTaskSourceCatalog
     internal IReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>> EffectiveTables { get; }
     internal IReadOnlyList<TaskNpcRole> NpcRoles { get; }
     internal string Identity { get; }
+    internal bool EquipmentLocationEnabled {get;}
+    internal bool CashRewardsEnabled {get;}
     private GsTaskSourceCatalog(Dictionary<string, IReadOnlyList<GsTaskSourceRow>> tables, List<GsTaskAdmission> admissions,
-        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective)
-    { Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
+        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective, bool equipment, bool cash)
+    { EquipmentLocationEnabled=equipment;CashRewardsEnabled=cash;Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
 
     internal static GsTaskSourceCatalog Compile(IReadOnlyDictionary<string, string[]> sources, string resourceRoot, string sourceManifestIdentity, SourceItemCatalog? itemCatalog=null)
     {
@@ -55,7 +59,7 @@ internal sealed class GsTaskSourceCatalog
         using(var bindingDoc=JsonDocument.Parse(bindingBytes))RequireUniqueProperties(bindingDoc.RootElement);
         var bindings = JsonSerializer.Deserialize<TaskRuntimeBindings>(bindingBytes, new JsonSerializerOptions { PropertyNameCaseInsensitive = true, UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow })
             ?? throw new InvalidDataException("task_bindings_missing");
-        if (bindings.SchemaVersion != 1 || bindings.Classification != "NEW-reconstruction-semantic-bindings" ||
+        if (bindings.SchemaVersion != 2 || bindings.Classification != "NEW-reconstruction-semantic-bindings" ||
             bindings.NpcRoles is null || bindings.NpcRoles.Length is < 1 or > 32 || bindings.NpcRoles.Any(x=>x is null) || bindings.NpcRoles.Select(x => x.Name).Distinct().Count() != bindings.NpcRoles.Length ||
             bindings.NpcRoles.Select(x => x.Key).Distinct().Count() != bindings.NpcRoles.Length ||
             bindings.NpcRoles.Select(x => x.SourceSpawnId).Distinct().Count() != bindings.NpcRoles.Length ||
@@ -131,7 +135,7 @@ internal sealed class GsTaskSourceCatalog
             catch(InvalidDataException ex) { denied.Add("compiler:combined_rules:"+ex.Message); }
             admissions.Add(new(main.Id, c[0], main.Line, origin, main.Cells, Array.AsReadOnly(denied.Distinct().ToArray()), definition));
         }
-        return new(tables, admissions, bindings.NpcRoles, identity,effective);
+        return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled);
     }
     private static List<GsTaskSourceRow> Resolve(string expression, Dictionary<string,List<GsTaskSourceRow>> table, string phase, List<string> denied)
     {

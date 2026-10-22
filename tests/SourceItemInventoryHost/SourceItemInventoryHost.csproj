@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><BuildInParallel>false</BuildInParallel><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup><ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup><ItemGroup Condition="'$(CompileSourceItemImplementationLocally)' == 'true'">
+<Compile Include="../../server-business/Online/SourceItems/*.cs" Link="LocalImplementation/%(Filename)%(Extension)" />
+<Compile Include="../../server-business/Online/RootDynamicInventoryPolicy.cs" Link="LocalImplementation/RootDynamicInventoryPolicy.cs" />
+<Compile Include="../../server-business/Online/SharedDynamicInventoryAllocator.cs" Link="LocalImplementation/SharedDynamicInventoryAllocator.cs" />
+<Compile Include="../../shared/SourceItemGrantContract.cs" Link="LocalImplementation/SourceItemGrantContract.cs" />
+</ItemGroup></Project>

@@ -30,7 +30,7 @@ internal sealed partial class StarterStoryService
         if(p.MobileTaskFlow is not null)
         {
             MobileTaskFlowPolicy.Structure(p);
-            if(p.Experience is <0 or >StarterStoryPolicy.ExperienceCap||actor.Economy?.Cash!=0)throw new InvalidDataException("mobile_task_v2_asset_shape");
+            if(p.Experience is <0 or >StarterStoryPolicy.ExperienceCap||actor.Economy?.Cash!=MobileTaskFlowPolicy.StructuralCash(p))throw new InvalidDataException("mobile_task_v2_asset_shape");
             AdventureCreationService.ValidateInventory(p.Inventory,actor.Level);return;
         }
         if (p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p))
@@ -91,7 +91,7 @@ internal sealed partial class StarterStoryService
         {
             string accept = AcceptCode(player, actor, npcKey, task.Id), finish = FinishCode(player, actor, npcKey, task.Id);
             return new StarterStoryTaskView(task.Id, task.Name, task.FromKey, task.ToKey, ActiveSlot(player, task.Id) != 0,
-                Complete(player, task.Id), task.Conditions is { } conditions ? ConditionsMet(conditions.Finish, player, actor, task.Id) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
+                Complete(player, task.Id), task.Conditions is { } conditions ? player.MobileTaskFlow is not null?MobileV2Conditions(conditions.Finish,player,actor,task.Id):ConditionsMet(conditions.Finish, player, actor, task.Id) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
                 RenderDialogue(task.AcceptDialogue, task.FromNpc, state.Characters[player.CharacterId].Name, player.Gender),
                 RenderDialogue(task.FinishDialogue, task.ToNpc, state.Characters[player.CharacterId].Name, player.Gender));
         }).ToArray();
@@ -108,7 +108,7 @@ internal sealed partial class StarterStoryService
             player.CityTour is not null && (Complete(player, 268) || ActiveSlot(player, 268) != 0) ? 1 : 0, player.Inventory.Version, catalog.Training is null ? null : new(StarterTrainingPolicy.Id, StarterTrainingCatalog.SourceSha256,
                 player.StarterTraining is not null, player.StarterTraining?.KillCount ?? 0, StarterTrainingPolicy.TargetCount,
                 player.StarterTraining?.TriggerCompleted ?? false, player.StarterTraining?.MainTaskNew11B ?? 0), ProjectTown(player), catalog.Novice is null ? null : new(NoviceHunting.NovicePolicy.Id,NoviceHunting.NoviceCatalog.Sha256,player.NoviceHunting is not null,player.NoviceHunting?.Completions.ContainsKey(279)==true))
-            { JournalRewards = player.MobileTaskFlow is null ? ProjectJournalRewards(player) : null, TaskItemReceipts=player.MobileTaskFlow is null?null:Array.AsReadOnly(MobileTaskSourceItemPolicy.Receipts(player).Select(SourceItemWireProjection.Receipt).ToArray()) };
+            { TaskEquipmentReceipts=player.MobileTaskFlow?.EquipmentReceipts.AsReadOnly(),TaskCashReceipts=player.MobileTaskFlow is null?null:Array.AsReadOnly(player.MobileTaskFlow.Receipts.Select(r=>new Jianxia2.Shared.MobileTaskCashReceipt(r.Sequence,player.CharacterId,player.CharacterGeneration,r.TaskId,catalog.Definitions[r.TaskId].SourceRuleIdentity!,r.Finish,r.PlayerRevision,r.AcceptedMs,r.CashBefore,r.CashAward,r.CashAfter)).ToArray()),JournalRewards = player.MobileTaskFlow is null ? ProjectJournalRewards(player) : null, TaskItemReceipts=player.MobileTaskFlow is null?null:Array.AsReadOnly(MobileTaskSourceItemPolicy.Receipts(player).Select(SourceItemWireProjection.Receipt).ToArray()) };
     }
 
     // Source gtask_head845–848 substitutes NpcName, GetSafeName and <sex>.

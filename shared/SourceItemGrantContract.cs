@@ -8,7 +8,8 @@ public sealed record SourceItemGrantCapability(int Genre, int Detail, int Partic
     int RequiredLevelMetadata, string Authority, string Commit, string SourcePath, long SourceBytes,
     string SourceSha256, string GitBlob, int PhysicalLine, string RowSha256, string SourceIdentity,
     string DefinitionIdentity, string PolicyIdentity, string PolicyId, string Mechanism,
-    bool GrantOnly, bool CanEquip, bool CanUse, bool CombatStatsAvailable);
+    bool GrantOnly, bool CanEquip, bool CanUse, bool CombatStatsAvailable)
+{ public int SourceEquipmentSlot {get;init;} public int EquipmentSlot {get;init;} public string EquipmentMechanism {get;init;}=""; }
 public sealed record SourceItemTaskGrantBinding(int TaskId, int ActionSourceId, string TaskDefinitionIdentity,
     string DefinitionIdentity, string RawSourceArguments);
 public sealed record SourceItemGrantReceiptView(uint OwnerId, int OwnerGeneration, long Sequence, int TaskId,
@@ -23,8 +24,8 @@ public sealed record SourceItemGrantBagEntry(long InstanceId, int InstanceGenera
 
 public static class SourceItemGrantContract
 {
-    public const string PolicyId = "NEW-source-item-grant-only-v1";
-    public const string Mechanism = "NEW-singleton-bag-only-no-use-no-equip-v1";
+    public const string PolicyId = "NEW-source-item-capabilities-v2";
+    public const string Mechanism = "NEW-singleton-source-items-v2";
     public const string Producer = "task-finish-source-item-v1";
     public const string NativeArgumentTail = "1,-1,-1,-1,-1,-1,-1";
     public const string PresentationKind = "NEW-text-placeholder-not-source-art";
@@ -41,10 +42,12 @@ public static class SourceItemGrantContract
             d.SourcePath.Any(char.IsControl) || d.SourcePath.Split('/').Any(s => s.Length == 0 || s is "." or "..") ||
             d.SourceBytes is < 1 or > 32 * 1024 * 1024 || !Hash(d.SourceSha256) || d.GitBlob is not { Length: 40 } || !Hex(d.GitBlob) ||
             d.PhysicalLine < 2 || !Hash(d.RowSha256) || !Hash(d.SourceIdentity) || !Hash(d.DefinitionIdentity) || !Hash(d.PolicyIdentity) ||
-            d.PolicyId != PolicyId || d.Mechanism != Mechanism || !d.GrantOnly || d.CanEquip || d.CanUse || d.CombatStatsAvailable) return false;
+            d.PolicyId != PolicyId || d.Mechanism != Mechanism || d.GrantOnly == d.CanEquip || d.CanUse || d.CombatStatsAvailable ||
+            (d.CanEquip ? d.Genre!=0 || d.Detail!=0 || d.SourceEquipmentSlot!=2 || d.EquipmentSlot!=2 || d.EquipmentMechanism!=SourceItemLocationContract.Mechanism : d.SourceEquipmentSlot!=0 || d.EquipmentSlot!=0 || d.EquipmentMechanism.Length!=0)) return false;
         string source = Digest($"{d.Authority}\n{d.Commit}\n{d.SourcePath}\n{N(d.SourceBytes)}\n{d.SourceSha256}\n{d.GitBlob}\n{N(d.PhysicalLine)}\n{d.RowSha256}");
-        return d.SourceIdentity == source && d.DefinitionIdentity == Digest($"{d.PolicyIdentity}\n{source}\ngrant,bag-view\n1\n{NativeArgumentTail}\n{N(d.Genre)},{N(d.Detail)},{N(d.Particular)}\n{d.Name}\n{N(d.Weight)}\n{N(d.RequiredLevelMetadata)}");
+        return d.SourceIdentity == source && d.DefinitionIdentity == Digest($"{d.PolicyIdentity}\n{source}\n{CapabilityText(d)}\n1\n{NativeArgumentTail}\n{N(d.Genre)},{N(d.Detail)},{N(d.Particular)}\n{d.Name}\n{N(d.Weight)}\n{N(d.RequiredLevelMetadata)}");
     }
+    public static string CapabilityText(SourceItemGrantCapability d)=>d.CanEquip ? $"grant,bag-view,equip-location\n{d.SourceEquipmentSlot}\n{d.EquipmentSlot}\n{d.EquipmentMechanism}" : "grant,bag-view\n0\n0\n";
     public static bool AreCapabilitiesValid(IReadOnlyList<SourceItemGrantCapability>? definitions, string expectedPolicyIdentity)
     {
         if (!Hash(expectedPolicyIdentity) || definitions is null || definitions.Count > 4096 || definitions.Any(d => !IsCapabilityValid(d) || d.PolicyIdentity != expectedPolicyIdentity)) return false;
@@ -69,6 +72,11 @@ public static class SourceItemGrantContract
     public static bool IsBagStateValid(IReadOnlyList<SourceItemGrantCapability>? definitions,
         IReadOnlyList<SourceItemTaskGrantBinding>? bindings, IReadOnlyList<SourceItemGrantReceiptView>? receipts,
         IReadOnlyList<SourceItemGrantBagEntry>? items, string expectedPolicyIdentity, uint ownerId, int ownerGeneration, long playerRevision)
+        =>IsInventoryStateValid(definitions,bindings,receipts,items,[],expectedPolicyIdentity,ownerId,ownerGeneration,playerRevision);
+    public static bool IsInventoryStateValid(IReadOnlyList<SourceItemGrantCapability>? definitions,
+        IReadOnlyList<SourceItemTaskGrantBinding>? bindings,IReadOnlyList<SourceItemGrantReceiptView>? receipts,
+        IReadOnlyList<SourceItemGrantBagEntry>? items,IReadOnlyList<SourceItemLocationReceipt>? locationEvents,
+        string expectedPolicyIdentity,uint ownerId,int ownerGeneration,long playerRevision)
     {
         if (!AreCapabilitiesValid(definitions, expectedPolicyIdentity) || bindings is null || receipts is null || items is null ||
             ownerId == 0 || ownerGeneration < 1 || playerRevision < 1 || receipts.Count > 64 || items.Count != receipts.Count ||
@@ -77,7 +85,8 @@ public static class SourceItemGrantContract
             receipts.Any(r => r is null) || items.Any(i => i is null) ||
             receipts.Select(r => r.InstanceId).Distinct().Count() != receipts.Count ||
             receipts.Select(r => (r.TaskId, r.ActionSourceId)).Distinct().Count() != receipts.Count ||
-            items.Select(i => i.InstanceId).Distinct().Count() != items.Count || items.Select(i => i.BagCell).Distinct().Count() != items.Count) return false;
+            items.Select(i => i.InstanceId).Distinct().Count() != items.Count || items.Where(i=>i.BagCell>=0).Select(i => i.BagCell).Distinct().Count() != items.Count(i=>i.BagCell>=0)) return false;
+        if(!SourceItemLocationContract.TryReplay(definitions,receipts,locationEvents,ownerId,ownerGeneration,playerRevision,out var locations))return false;
         long priorRevision = 0, priorTime = 0;
         foreach (var r in receipts.OrderBy(r => r.InstanceId))
         {
@@ -92,8 +101,7 @@ public static class SourceItemGrantContract
             var i = items.SingleOrDefault(i => i.InstanceId == r.InstanceId);
             if (d is null || b is null || i is null || b.TaskDefinitionIdentity != r.TaskDefinitionIdentity || b.DefinitionIdentity != r.DefinitionIdentity ||
                 d.SourceIdentity != r.SourceIdentity || i.InstanceGeneration != r.InstanceGeneration || i.Genre != d.Genre || i.Detail != d.Detail || i.Particular != d.Particular ||
-                i.Name != d.Name || i.Weight != d.Weight || i.RequiredLevelMetadata != d.RequiredLevelMetadata || i.Quantity != 1 || i.BagCell != r.InitialBagCell ||
-                i.EquipmentSlot != 0 || i.SourceCatalogSha256 != d.DefinitionIdentity) return false;
+                i.Name != d.Name || i.Weight != d.Weight || i.RequiredLevelMetadata != d.RequiredLevelMetadata || i.Quantity != 1 || (!locations.TryGetValue(r.InstanceId,out var location)||i.BagCell!=location.BagCell||i.EquipmentSlot!=location.EquipmentSlot) || i.SourceCatalogSha256 != d.DefinitionIdentity) return false;
             priorRevision = r.PlayerRevisionAfter; priorTime = r.AcceptedMs;
         }
         return true;

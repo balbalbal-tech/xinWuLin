@@ -24,7 +24,7 @@ public partial class GameUi
         foreach (var button in _mobileStarter261Buttons)
             if (GodotObject.IsInstanceValid(button)) button.Disabled = true;
     }
-    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null, Action? testSupply = null, Action? mapGuide = null)
+    internal void ShowMobileStarter261(MobileStarter261Snapshot snapshot, object token, string actor, Func<bool, bool> choose, Action close, Action? practice = null, Action? secondPractice = null, Action? fuhuPractice = null, Action? wenshuPractice = null, Action? medicine = null, Action? weituoPractice = null, Action? ironSpear = null, Action? daxumiPractice = null, bool weaponSupply = false, Action? equipmentInspection = null, Action? testPreparation = null, Action? testSupply = null, Action? mapGuide = null, Func<long,bool,bool>? equipItem = null, IReadOnlyList<SourceItemGrantCapability>? taskItemCapabilities = null)
     {
         if (Page != "adventure" || ModalOpen && !MobileStarter261Open) return;
         var panel = OpenRetainedPanel("LegacyNpcMainWindow", "mobile-starter261", exclusiveTextureLifetime: true);
@@ -36,7 +36,7 @@ public partial class GameUi
         var reply = snapshot.Reply;
         var menu = reply?.Menu;
         var tasks = menu?.Tasks ?? reply?.State?.Tasks;
-        var task = reply?.TaskFlowVersion == MobileTaskFlowContract.Version ? tasks?.FirstOrDefault(t => t.CanFinish || t.CanAccept) ?? tasks?.FirstOrDefault(t => t.Accepted) ?? tasks?.FirstOrDefault() : tasks?.SingleOrDefault(t => t.TaskId == 261);
+        var task = reply?.TaskFlowVersion == MobileTaskFlowContract.Version ? tasks?.FirstOrDefault(t => t.CanFinish || t.CanAccept) ?? tasks?.FirstOrDefault(t => t.Accepted) ?? tasks?.LastOrDefault(t=>t.Completed) ?? tasks?.FirstOrDefault() : tasks?.SingleOrDefault(t => t.TaskId == 261);
         bool ready = snapshot.State == MobileStarter261LoadState.Ready && reply is { Accepted: true } && menu is not null;
         string name = menu?.NpcName ?? "野叟";
         string status = snapshot.State switch
@@ -56,9 +56,9 @@ public partial class GameUi
         text += reply?.TaskFlowVersion == MobileTaskFlowContract.Version ? "\nNEW：按当前服务器任务能力开放；奖励、等级和经验由服务器确认" : "\nNEW：仅任务261；奖励、等级和经验由服务器确认";
         if(reply?.TaskFlowVersion==MobileTaskFlowContract.Version && reply.State is {} inventory)
         {
-            text+="\n任务奖励背包（服务器只读）：";
-            text+=inventory.Items.Count==0?"空":string.Join("；",inventory.Items.OrderBy(i=>i.BagCell).Select(i=>$"{i.Name} ×{i.Quantity}（格{i.BagCell+1}，重量{i.Weight}）"));
-            text+="\nNEW：来源物品仅可入袋与查看；未开放穿戴、使用或战斗属性。";
+            text+=$"\n铜钱：{inventory.Cash}（服务器账户）\n任务物品：";
+            text+=inventory.Items.Count==0?"空":string.Join("；",inventory.Items.OrderBy(i=>i.BagCell).Select(i=>$"{i.Name} ×{i.Quantity}（{(i.EquipmentSlot>0?"武器位已装备":"背包格"+(i.BagCell+1))}，重量{i.Weight}）"));
+            text+=equipItem is null?"\nNEW：当前仅查看来源物品；装备功能未启用。":"\nNEW：仅真实背包/武器位交换；无战斗属性、使用或伪刀外观。";
         }
         var rich = panel.SetRichText("$connectLbl", GsText(text.Replace("\\n", "\n")), name, actor);
         Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default;
@@ -79,6 +79,14 @@ public partial class GameUi
         int index = 0;
         Add("接受任务", "MobileStarter261Accept", ready && task is { CanAccept: true, Accepted: false, Completed: false }, () => choose(false), task?.AcceptCode ?? "任务尚未同步", true);
         Add("完成任务", "MobileStarter261Finish", ready && task is { CanFinish: true, Accepted: true, Completed: false }, () => choose(true), task?.FinishCode ?? "任务尚未同步", true);
+        if(equipItem is not null&&reply?.State is {} equipmentState&&reply.InventoryContext is not null&&reply.Menu is not null)
+            foreach(var item in equipmentState.Items.Where(i=>taskItemCapabilities?.Any(c=>c.CanEquip&&c.DefinitionIdentity==i.SourceCatalogSha256)==true))
+            {
+                bool equip=item.EquipmentSlot==0;
+                Add((equip?"装备 ":"卸下 ")+item.Name,"MobileTaskEquipment"+item.InstanceId,
+                    snapshot.State==MobileStarter261LoadState.Ready&&reply.Accepted,()=>equipItem(item.InstanceId,equip),
+                    "NEW：服务器验证真实实例、来源资格与当前会话；只改变所在背包/武器位，不授予战斗属性",false);
+            }
         if (testPreparation is not null)
             Add("一键准备已开放测试（NEW）", "MobileTestPreparationEntry", ready, () => { testPreparation(); return false; }, "逐项确认原261任务、真实2级及当前已开放技能；不升60、不领取药品装备，停止后保留已保存项目", false);
         if (testSupply is not null)

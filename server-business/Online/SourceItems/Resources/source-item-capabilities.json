@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
-  "policyId": "NEW-source-item-grant-only-v1",
-  "mechanism": "NEW-singleton-bag-only-no-use-no-equip-v1",
+  "schemaVersion": 2,
+  "policyId": "NEW-source-item-capabilities-v2",
+  "mechanism": "NEW-singleton-source-items-v2",
   "authority": "balbalbal-tech/gs",
   "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
   "sources": [
@@ -38,7 +38,8 @@
       "rowSha256": "3bccd6028091577f2a4cc7e2d5ec134d3d95ded8faa2a5e38b9185c26a5006ab",
       "capabilities": [
         "grant",
-        "bag-view"
+        "bag-view",
+        "equip-location"
       ],
       "quantity": 1,
       "nativeArgumentTail": [
@@ -49,7 +50,12 @@
         -1,
         -1,
         -1
-      ]
+      ],
+      "equipment": {
+        "nativeSlot": 2,
+        "inventorySlot": 2,
+        "mechanism": "NEW-source-fist-location-only-v1"
+      }
     }
   ]
 }

@@ -11,7 +11,7 @@ string root=Path.GetFullPath(args[0]),maps=Path.GetFullPath(args[1]),output=Path
 if(Directory.Exists(output))throw new IOException("fresh_output_required");Directory.CreateDirectory(output);
 int checks=0;
 void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
-var original=StarterStoryCatalog.LoadOrdinaryMobileProfile(Path.Combine(root,"server-business/Online/StarterStory/Resources"));
+var original=StarterStoryCatalog.Load(Path.Combine(root,"server-business/Online/StarterStory/Resources"));
 var source=original.Definitions[261];
 string Capability(StarterStoryDefinition d)=>StarterStoryMobileCapability.Compile(d,out _);
 Check(Capability(source)=="","original source task compiles");

@@ -495,7 +495,8 @@ public sealed partial class BusinessServer
         // all world mutations, including already-written movement, are refused.
         if(MobilePlayerIsDead(peer)&&!MobileControlInbound(packet.Opcode)&&packet.Opcode is not (3 or 45 or 57 or MobileTumoDemoOp.StateRequest))
         {SendMobile(peer,MobileWorldCodec.EncodeSystemAnnouncement("mobile_player_dead"));return true;}
-        if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close)
+        if(packet.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close ||
+            packet.Opcode is StarterStoryOp.Equip or StarterStoryOp.Unequip && HasMobileTaskFlow(peer)&&_mobileTaskFlowV2Catalog?.EquipmentEnabled==true)
         {if(MobileStarter261Enabled&&peer.Starter261Accepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(packet.Opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild)
         {if(MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}

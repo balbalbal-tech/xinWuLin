@@ -23,7 +23,7 @@ internal sealed partial class StarterStoryService
                     if (player.Experience < prior || player.Experience > Math.Min(StarterStoryPolicy.ExperienceCap, checked(prior + action.Amount))) throw new InvalidDataException("starter_experience_adapter_domain");
                     effects.Add(new("experience", action.SourceId, prior, player.Experience, StarterStoryPolicy.ExperiencePolicy)); break;
                 case StarterStoryActionKind.Cash:
-                    prior = actor.Economy!.Cash!.Value; actor.Economy.Cash = checked(prior + action.Amount);
+                    prior = actor.Economy!.Cash!.Value; actor.Economy.Cash = mobileRules is null?checked(prior + action.Amount):mobileRules.AwardCash(prior,action.Amount);
                     effects.Add(new("cash", action.SourceId, prior, actor.Economy.Cash.Value)); break;
                 case StarterStoryActionKind.AddTaskVariable: case StarterStoryActionKind.SetTaskVariable:
                     prior = player.Tasks[action.Key];
