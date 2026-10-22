@@ -79,6 +79,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     private Resources ReadResources()
     {
         if(retiredResources is {} retired)return retired;
+        if(sourceRuntime is not null){var sh=sourceRuntime.Inspect();return new(sh.Hp,sh.MaxHp,0,0,0,0,0,0,0,0,0,0);}
         var h=runtime.CaptureHealth();
         return new(h.Hp,h.MaxHp,h.Mp,h.MaxMp,0,0,0,0,0,0,0,0);
     }
@@ -241,6 +242,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     }
     internal Snapshot Capture()
     {
+        if(SourceDisplayOnly)return CaptureSource();
         var resources=ReadResources();var motion=live?runtime.CaptureMotion():null;
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
@@ -258,7 +260,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
     internal void BindFixedLearningSourceScript() => runtime.BindFixedLearningSourceScript();
     internal uint ReadFixedLearningSourceScriptId() => runtime.ReadFixedLearningSourceScriptId();
-    internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;
+    internal NewMobileMetricSnapshot? CaptureMotion()=>live&&!SourceDisplayOnly?runtime.CaptureMotion():null;
     internal bool QueueWalkDemoAfterDiscovery()=>live&&walkDemo&&runtime.QueueWalkDemoOnce();
     internal static Vector3f Wire(MetricPoint point)=>new(checked((float)point.X),0,checked((float)point.Z));
     internal static UnitMove BuildMove(MetricState? state)
@@ -272,6 +274,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal void ContinueHeartbeat(AcceptedCoreFrame frame,Action<DeathNotice>? onDeath=null,Action<WalkNotice>? onWalk=null)
     {
         if(!live)return;
+        if(sourceRuntime is not null){var result=sourceRuntime.Continue(frame);if(!result.FullHeartbeatCompleted)throw new InvalidOperationException("source_stationary_heartbeat_incomplete");return;}
         var before=ReadResources();var motionRevision=runtime.CaptureMotion()?.State.Revision;
         if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
         var expectedRoot=runtime.Inspect().RootLifetime;var expectedCreation=creation;
@@ -301,6 +304,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     // immutable backing-attribute replacement; stale updates have no write prefix.
     internal void SetHealth(object expectedCreation, long expectedRevision, long hp, long maxHp)
     {
+        if(SourceDisplayOnly)throw new InvalidOperationException("source_display_damage_disabled");
         if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
         if (!live || !ReferenceEquals(expectedCreation, creation) || expectedRevision != revision)
             throw new InvalidOperationException("ordinary_creature_stale_transaction");
@@ -316,14 +320,14 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     {
         if (!live) return;
         long next = checked(revision + 1);
-        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
+        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=SourceDisplayOnly?false:runtime.CaptureHealth().IsDead;if(sourceRuntime is not null)sourceRuntime.Dispose();else runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
     // These stored resources are immutable and restricted to 0<=HP<=max<=1e6.
     internal SourceSubjectState ReadSamplingState()
     {
-        if(live)return runtime.ReadSamplingState();
+        if(live)return sourceRuntime?.ReadSamplingState()??runtime.ReadSamplingState();
         var resources=ReadResources();
         return new(0,live?0:2,0,0,0,new(nativeX,nativeY,nativeDirection,0,
             checked((byte)(resources.MaxHp>10000?resources.Hp/(resources.MaxHp/100):resources.Hp*100/resources.MaxHp))));

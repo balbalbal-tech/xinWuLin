@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "profile": "NEW-GS105-source-display-v1",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceInventorySha256": "3b2f7785a5bc0128106f7131504ebae17786645d3c7b52634e03f6645eced4bd",
+  "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "navigationSha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+  "expectedPlanSha256": "9744563b74c9ad6b32cca53c539eca9129119b029035dc76eaea6de49e05b5d0",
+  "visualCatalogPath": "/absolute/SOURCE/config/source-monster-visual-adapter-v1.json",
+  "visualEvidencePath": "/absolute/SOURCE/config/source-monster-visual-evidence-v1.json",
+  "looseFiles": [
+    {
+      "virtualPath": "\\maps\\map_list.ini",
+      "path": "/absolute/VERIFIED_SOURCE/maps/map_list.ini",
+      "gzip": false,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+    },
+    {
+      "virtualPath": "\\settings\\npcs.txt",
+      "path": "/absolute/VERIFIED_SOURCE/settings/npcs.txt.gz",
+      "gzip": true,
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    },
+    {
+      "virtualPath": "\\settings\\npc\\npc_replace_name_old.txt",
+      "path": "/absolute/VERIFIED_SOURCE/settings/npc/npc_replace_name_old.txt",
+      "gzip": false,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+    },
+    {
+      "virtualPath": "\\settings\\npc\\npc_replace_name_new.txt",
+      "path": "/absolute/VERIFIED_SOURCE/settings/npc/npc_replace_name_new.txt",
+      "gzip": false,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+    }
+  ]
+}

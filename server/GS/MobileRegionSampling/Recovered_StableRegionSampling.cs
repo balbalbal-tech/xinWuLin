@@ -124,6 +124,23 @@ public sealed class StableCurrentRegionSampler
     public int LinkedReceiverCount => _receivers.Count;
 
     public int SubjectCount => _subjects.Count;
+    // NEW inspection seam for bounded fast discovery. No cursor, receiver, activation or source state is mutated.
+    public bool ContainsSubject(StableSourceSubject subject)=>_subjects.Any(s=>ReferenceEquals(s,subject));
+    public bool IsEligibleForRecipient(StableSourceSubject subject,int playerIndex,int link)
+    {
+        if(WorldGate0C==-1||WorldGate10==-1||ActivationValue==0||!ContainsSubject(subject))return false;
+        var state=subject.ReadState();ValidateState(state);if(!SampleStateEligible(state))return false;
+        int budget=subject.SourceTypeAt15C==6?1024:100;
+        foreach(var r in _receivers)
+        {if(budget--<=0)break;if(r.PlayerIndex==playerIndex&&r.Link==link)return ReceiverEligible(r,subject);}
+        return false;
+    }
+    private static bool ReceiverEligible(SourceReceiver receiver,StableSourceSubject subject)
+        =>(receiver.Link>=0&&!receiver.Flag4)||receiver.SourceNpcId==subject.SourceNpcId;
+    private static bool SampleStateEligible(SourceSubjectState state)
+        =>(state.AttributeC1&2)==0&&((state.FlagsAt138&0x200)!=0||state.Sample.ActionState is not(5 or 6)||
+            state.CorpseCounter1358<=0&&state.CorpseCounter135C<=0)&&state.BuilderState133C!=10;
+
     /// <summary>NEW bounded primary-list admission seam. Append never resets the
     /// shared cursor or receivers; the caller owns serialization and lifetime.</summary>
     public bool TryAddSubject(StableSourceSubject subject)
@@ -215,16 +232,13 @@ public sealed class StableCurrentRegionSampler
                 var state = subject.ReadState(); ValidateState(state);
                 if ((SharedCursor & 1) != 0 && SharedCursor / 2 == i)
                 {
-                    bool player = (state.FlagsAt138 & 0x200) != 0;
-                    bool allowedState = player || state.Sample.ActionState is not (5 or 6) ||
-                        (state.CorpseCounter1358 <= 0 && state.CorpseCounter135C <= 0);
-                    if ((state.AttributeC1 & 2) == 0 && allowedState && state.BuilderState133C != 10)
+                    if (SampleStateEligible(state))
                     {
                         int budget = subject.SourceTypeAt15C == 6 ? 1024 : 100;
                         foreach (var receiver in _receivers)
                         {
                             if (budget <= 0) break;
-                            bool gate = (receiver.Link >= 0 && !receiver.Flag4) || receiver.SourceNpcId == subject.SourceNpcId;
+                            bool gate = ReceiverEligible(receiver,subject);
                             if (gate)
                             {
                                 var sample = new ObjectSampleForRecipient(frame.Context.Frame, RegionIndex,

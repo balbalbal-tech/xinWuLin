@@ -18,6 +18,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     internal InstGuid Instance { get; }
     internal object RegionOwner { get; }
     internal object CreationIdentity { get; }
+    internal bool SourceDisplayOnly=>Creature.SourceDisplayOnly;
     internal New_MobileWorldRegionOwner? LoadedWorld { get; }
     internal New_CanonicalCreatureState Creature { get; }
     internal StableSourceSubject Subject { get; }
@@ -74,6 +75,13 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         return CreateProjected(New_CanonicalCreatureState.ConfiguredTemplate(descriptor),instance,time,checked((byte)(descriptor.Heading/360*64)),registry,world,gsHealthDomain:health,gsLifecycleDomain:lifecycle);
     }
 
+    internal static MobileOrdinaryMapEntry CreateSource(Jianxia2.Shared.SourceWorld.SourceWorldAttempt attempt,uint uid,
+        InstGuid instance,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+    {
+        var owner=new object();var creature=New_CanonicalCreatureState.CreateSource(attempt,uid,instance,owner,time,registry,world);
+        try{return new(creature,instance,owner,registry,world);}catch{creature.Dispose();throw;}
+    }
+
     internal void BindMapSampler(StableCurrentRegionSampler sampler)
     {
         ArgumentNullException.ThrowIfNull(sampler);
@@ -97,7 +105,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     private bool disposed;
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
-    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null)
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null)
     {
         ArgumentNullException.ThrowIfNull(values);
         entries = new();
@@ -109,6 +117,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
                 throw new InvalidOperationException("ordinary_map_entry_duplicate");
             entries.Add((entry.MapId,entry.Subject.SourceNpcId), entry);
         }
+        if(entries.Values.Any(e=>e.SourceDisplayOnly)&&(sourcePlan is null||entries.Values.Count(e=>e.SourceDisplayOnly)>sourcePlan.Attempts.Count||entries.Values.Any(e=>e.SourceDisplayOnly&&(e.MapId!=8||!sourcePlan.Attempts.Any(a=>ReferenceEquals(a,e.Creature.SourceAttempt))))))throw new InvalidOperationException("source_entry_plan_membership");
         if(configuredSpawns is not null)
         {
             foreach(var d in configuredSpawns){Jianxia2.Shared.MobileConfiguredSpawnCatalog.RequireCanonical(d);if(!entries.TryGetValue((d.MapId,d.RuntimeUid),out var e)||!ReferenceEquals(e.ConfiguredSpawn,d))throw new InvalidOperationException("configured_entry_roster");}
@@ -116,7 +125,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         foreach(var group in entries.Values.GroupBy(e=>e.MapId))
         {
-            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc&&!(configuredSpawns?.Any(d=>d.Role==Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)??false),includeCombatDensity,includeCombatField).Count+(configuredSpawns?.Count(d=>d.MapId==group.Key)??0)+(includeEnduranceCamp&&group.Key==8?Jianxia2.Shared.MobileBladeEnduranceCampContract.CampTargets:0)||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+            if(group.Count(e=>!e.SourceDisplayOnly)>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc&&!(configuredSpawns?.Any(d=>d.Role==Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)??false),includeCombatDensity,includeCombatField).Count+(configuredSpawns?.Count(d=>d.MapId==group.Key)??0)+(includeEnduranceCamp&&group.Key==8?Jianxia2.Shared.MobileBladeEnduranceCampContract.CampTargets:0)||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
             var world=group.First().LoadedWorld;
             if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)

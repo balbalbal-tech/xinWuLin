@@ -8,7 +8,7 @@ namespace Jianxia2.BusinessHost;
 
 /// <summary>NEW finite launch contract. It admits a static presentation only;
 /// it does not change the GS map, wire profile, authority, or original source tables.</summary>
-public static class MobileBootstrapLaunch
+public static partial class MobileBootstrapLaunch
 {
     public const string FemaleProfile="new-mobile-female-map25-v1";
     public const string FemaleEquipmentProfile=Jianxia2.Shared.MobileFemaleEquipmentCatalog.RuntimeMode;
@@ -43,6 +43,7 @@ public static class MobileBootstrapLaunch
     /// Absence of all mobile options preserves the existing ordinary CLI.</summary>
     public static MobileBootstrapOptions? Parse(string[] args)
     {
+        if(args.Contains("--mobile-source-world-config")||args.Contains(Jianxia2.Shared.SourceWorld.SourceWorldWire.Profile))return ParseSourceWorld(args);
         int taskFlowVersion=MobileTaskFlowContract.ParseLaunchArguments(args);
         bool registeredTargets=RegisteredSkillTargetsLaunch.ParseArguments(args);
         bool Requested(string flag)=>args.Select((x,i)=>(x,i)).Any(p=>p.x==flag&&p.i+1<args.Length&&args[p.i+1]=="true");

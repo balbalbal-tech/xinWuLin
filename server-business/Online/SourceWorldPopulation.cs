@@ -1,0 +1,92 @@
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileWorldRegions;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared.SourceWorld;
+
+namespace Jianxia2.BusinessHost;
+
+internal sealed record SourceWorldAttemptOutcome(string AttemptIdentitySha256,int SortIndex,int AttemptIndex,
+    string Phase,string Reason,uint? RuntimeUid,bool Allocated,bool Attached);
+internal sealed record SourceNpcAdmissionReceipt(SourceWorldAttempt Attempt,MobileOrdinaryMapEntry Entry,
+    object Root,object Fifo,object Creation,long Generation,int PoolIndex,object PrivateShimOwner,object WorldOwner,
+    string WorldEpoch,InstGuid Instance,string MembershipPolicy);
+
+/// <summary>Actual startup ownership, not another proposed-spawn planner. Map entries own root disposal.</summary>
+internal sealed class SourceWorldPopulation
+{
+    internal const string MembershipPolicy="NEW-map-level-region0-sampler/private-single-root-shim/native-direction0-v1";
+    internal SourceWorldStartup Startup {get;}
+    internal string WorldEpoch {get;}=System.Guid.NewGuid().ToString("N");
+    internal IReadOnlyList<MobileOrdinaryMapEntry> Entries {get;}
+    internal IReadOnlyList<SourceWorldAttemptOutcome> Outcomes=>Array.AsReadOnly(outcomes);
+    internal IReadOnlyList<SourceNpcAdmissionReceipt> Receipts=>receipts.AsReadOnly();
+    private readonly SourceWorldAttemptOutcome[] outcomes;
+    private readonly List<SourceNpcAdmissionReceipt> receipts=[];
+    private readonly Dictionary<MobileOrdinaryMapEntry,SourceNpcAdmissionReceipt> byEntry=new(ReferenceEqualityComparer.Instance);
+    private bool committed;
+    internal long Queued82 {get;private set;}
+    internal static SourceWorldPopulation Create(SourceWorldStartup startup,TimeProvider time,
+        NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,IEnumerable<uint> occupied)
+        =>new(startup,time,registry,world,occupied);
+    private SourceWorldPopulation(SourceWorldStartup startup,TimeProvider time,NewMobileRuntimeRegistry registry,
+        New_MobileWorldRegionOwner world,IEnumerable<uint> occupied)
+    {
+        Startup=startup;var plan=startup.Plan;var used=occupied.ToHashSet();var entries=new List<MobileOrdinaryMapEntry>();
+        outcomes=new SourceWorldAttemptOutcome[plan.Attempts.Count];
+        try
+        {
+            for(int ordinal=0;ordinal<plan.Attempts.Count;ordinal++)
+            {
+                var a=plan.Attempts[ordinal];
+                SourceWorldAttemptOutcome Result(string phase,string reason,uint? uid=null,bool allocated=false)=>new(a.IdentitySha256,a.Sort.IniSortIndex,a.AttemptIndex,phase,reason,uid,allocated,false);
+                if(a.Display.Status!=SourceNewDisplayAdmissionStatus.WithinNewNavigation)
+                {outcomes[ordinal]=Result("NEW-display-admission",a.Display.Status.ToString());continue;}
+                if(!a.Sort.Template.Capabilities.StationaryDisplayPlan)
+                {outcomes[ordinal]=Result("template-contract",string.Join(",",a.Sort.Template.UnsupportedReasons));continue;}
+                // NEW scoped UID namespace, unrelated to source hash or client prototype. Every failed attempt keeps its ordinal gap.
+                uint uid=checked(910000u+(uint)ordinal);
+                if(!used.Add(uid)){outcomes[ordinal]=Result("allocation","runtime_uid_conflict",uid);continue;}
+                try
+                {
+                    var entry=MobileOrdinaryMapEntry.CreateSource(a,uid,InstGuid.Create(1,8,1),time,registry,world);
+                    entries.Add(entry);outcomes[ordinal]=Result("allocated-unattached","",uid,true);
+                }
+                catch(Exception error)when(error is ArgumentException or InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException)
+                {outcomes[ordinal]=Result("allocation",error.Message,uid);}
+            }
+            Entries=entries.AsReadOnly();
+        }
+        catch{foreach(var e in entries)e.Dispose();throw;}
+    }
+    internal void CommitMembership()
+    {
+        if(committed)throw new InvalidOperationException("source_population_duplicate_commit");
+        foreach(var entry in Entries)
+        {
+            var a=entry.Creature.SourceAttempt!;var root=entry.Creature.InspectSourceRuntime();var state=entry.Creature.Capture();
+            if(!entry.Sampler.ContainsSubject(entry.Subject)||!root.PoolResolvesSame||!root.SameFifo||!root.AttributeOwnerIsSelf||
+                !state.Live||!ReferenceEquals(root.PrivateShimOwner,entry.RegionOwner)||!ReferenceEquals(state.CreationIdentity,entry.CreationIdentity)||
+                state.Instance!=entry.Instance||entry.LoadedWorld is not{IsRetired:false} world||world.Descriptor.MapId!=105)
+                throw new InvalidOperationException("source_population_actual_membership");
+            receipts.Add(new(a,entry,root.RootLifetime,root.FifoLifetime,entry.CreationIdentity,entry.Creature.SourceGeneration,root.PoolIndex,
+                entry.RegionOwner,world,WorldEpoch,entry.Instance,MembershipPolicy));
+            int index=Array.FindIndex(outcomes,x=>x.AttemptIdentitySha256==a.IdentitySha256);
+            outcomes[index]=outcomes[index] with{Phase="NEW-membership",Attached=true};
+        }
+        foreach(var receipt in receipts)byEntry.Add(receipt.Entry,receipt);
+        committed=true;
+    }
+    internal SourceNpcAdmissionReceipt? Find(MobileOrdinaryMapEntry entry)=>committed?byEntry.GetValueOrDefault(entry):null;
+    internal SourceNpcWireInstance[] Roster(uint mapId)=>committed?receipts.Where(r=>r.Instance.MapId==mapId).Select(r=>
+    {
+        var t=Startup.PublicContract.Templates.Single(t=>t.BoundTemplateSha256==r.Attempt.Sort.Template.IdentitySha256);
+        var s=r.Entry.Creature.Capture();var n=r.Entry.Creature.InspectSourceRuntime();
+        return new SourceNpcWireInstance(s.Guid.Uid,t.Ordinal,r.Generation,r.Attempt.IdentitySha256,n.NativeX,n.NativeY,s.Position.X,s.Position.Y,s.Position.Z,0);
+    }).ToArray():throw new InvalidOperationException("source_population_not_committed");
+    internal void RecordQueued82()=>Queued82++;
+    internal object Diagnostics()=>new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+        attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
+        fixedRecords=Startup.Plan.FixedRecords.Count,unsupportedFixed=Startup.Plan.FixedRecords.Select(f=>new{f.IdentitySha256,f.UnsupportedReasons}),
+        perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),
+        failures=outcomes.Where(o=>!o.Attached).GroupBy(o=>new{o.Phase,o.Reason}).Select(g=>new{g.Key.Phase,g.Key.Reason,count=g.Count()})};
+}

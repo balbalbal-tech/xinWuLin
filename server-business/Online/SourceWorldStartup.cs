@@ -1,0 +1,112 @@
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.GS;
+using Jianxia2.BusinessScripts;
+using Jianxia2.Server.GS.Files;
+using Jianxia2.Server.GS.SourceSpawnCatalog;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.MobileMetric;
+using Jianxia2.Shared;
+using Jianxia2.Shared.SourceVisuals;
+using Jianxia2.Shared.SourceWorld;
+
+namespace Jianxia2.BusinessHost;
+
+public sealed record SourceWorldLooseInput(string VirtualPath,string Path,bool Gzip,string Sha256);
+public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,string SourceRevisionSha1,
+    string SourceInventorySha256,string MapsPackageSha256,string NavigationSha256,string ExpectedPlanSha256,
+    string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles);
+
+/// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
+public sealed class SourceWorldStartup
+{
+    public const string VerifiedInventorySha256="3b2f7785a5bc0128106f7131504ebae17786645d3c7b52634e03f6645eced4bd";
+    public const string VerifiedNavigationSha256="554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47";
+    public const int RetainedFixtureCount=4;
+    public string ConfigurationPath {get;}
+    public SourceWorldPlan Plan {get;}
+    public SourceWorldIdentity Identity {get;}
+    public SourceWorldPublicContract PublicContract {get;}
+    private readonly string mapsPath,navigationPath;
+    private SourceWorldStartup(string config,string maps,string nav,SourceWorldPlan plan)
+    {
+        ConfigurationPath=config;mapsPath=maps;navigationPath=nav;Plan=plan;
+        var visuals=plan.Templates.Where(t=>t.VisualBinding is not null&&t.Capabilities.StationaryDisplayPlan).ToArray();
+        var templates=visuals.Select((t,i)=>{var v=t.VisualBinding!.Client;return new SourceNpcWireTemplate(i,t.SourceIdentitySha256,t.IdentitySha256,
+            t.SourceTemplateLookupHash,v.DescriptorId,v.PrototypeId,v.ModelId,plan.Sorts.First(s=>ReferenceEquals(s.Template,t)).DisplayName,t.NativeTemplateInitialLevel,t.InitialHp);}).ToArray();
+        Identity=new(SourceWorldWire.Version,SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,plan.IdentitySha256,
+            visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
+        SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
+    }
+    public NewMobilePopulationBudget Budget()=>NewMobilePopulationBudget.CreateExplicit(Plan.Budget.DynamicAttemptCapacity,
+        checked(Plan.Budget.FixedRecordCapacity+Plan.Budget.RetainedOrdinaryCapacity),Plan.Budget.PlayerCapacity,Plan.Budget.ApprovedAdmissionBytes);
+    public SourceWorldStartup Revalidate(string maps,string nav)
+    {
+        if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
+        var current=Load(ConfigurationPath,maps,nav);
+        if(current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
+        return current;
+    }
+    public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)
+    {
+        foreach(string p in new[]{configPath,mapsPath,navigationPath})if(!Path.IsPathFullyQualified(p))throw new InvalidDataException("source_world_absolute_input_required");
+        var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=8};
+        var configBytes=ReadBounded(configPath,65536);using(var document=JsonDocument.Parse(configBytes,new JsonDocumentOptions{MaxDepth=8}))RequireUnique(document.RootElement);
+        var c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configBytes,json)??throw new InvalidDataException("source_world_configuration");
+        if(c.Version!=SourceWorldWire.Version||c.Profile!=SourceWorldWire.Profile||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
+            c.SourceInventorySha256!=VerifiedInventorySha256||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||c.NavigationSha256!=VerifiedNavigationSha256||
+            c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null))throw new InvalidDataException("source_world_configuration_pin");
+        byte[] pakBytes=ReadBounded(mapsPath,128*1024*1024);RequireHash(pakBytes,c.MapsPackageSha256);
+        byte[] navBytes=ReadBounded(navigationPath,16*1024*1024);RequireHash(navBytes,c.NavigationSha256);
+        var pak=new Recovered_KapkArchive(pakBytes);
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        string[] required=["\\maps\\map_list.ini","\\settings\\npcs.txt","\\settings\\npc\\npc_replace_name_old.txt","\\settings\\npc\\npc_replace_name_new.txt"];
+        if(!c.LooseFiles.Select(x=>x.VirtualPath).Order(StringComparer.Ordinal).SequenceEqual(required.Order(StringComparer.Ordinal)))throw new InvalidDataException("source_world_loose_manifest");
+        var loose=new List<Recovered_LooseMemoryFile>();
+        foreach(var item in c.LooseFiles)
+        {
+            if(!Path.IsPathFullyQualified(item.Path))throw new InvalidDataException("source_world_loose_path");
+            byte[] bytes=ReadBounded(item.Path,16*1024*1024);
+            if(item.Gzip){using var input=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);using var output=new MemoryStream();byte[] block=new byte[8192];int count;while((count=input.Read(block))>0){if(output.Length+count>16*1024*1024)throw new InvalidDataException("source_world_decompressed_budget");output.Write(block,0,count);}bytes=output.ToArray();}
+            RequireHash(bytes,item.Sha256);loose.Add(new(gbk.GetBytes(item.VirtualPath),bytes,"verified-source-file/"+item.Sha256));
+        }
+        var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
+        var catalog=New_GsSpawnCatalogReader.Read(source,105,c.SourceRevisionSha1);
+        var files=catalog.Sources.Select(s=>{if(!source.TryRead(gbk.GetBytes(s.VirtualPath),out var read))throw new InvalidDataException("source_world_input_disappeared");return SourceSpawnFileDigest.Capture(s.VirtualPath,read!.Bytes,s.ContentSha256);}).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
+        var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,105,catalog.MapStem,files);
+        if(map.IdentitySha256!=c.SourceInventorySha256)throw new InvalidDataException("source_world_inventory_pin");
+        if(!Path.IsPathFullyQualified(c.VisualCatalogPath)||!Path.IsPathFullyQualified(c.VisualEvidencePath))throw new InvalidDataException("source_world_visual_path");
+        var visuals=SourceVisualCatalog.Load(ReadBounded(c.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes),ReadBounded(c.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes));
+        var nav=MetricNavigation.Load(navigationPath,MobileMapDefinition.Resolve(8,true));
+        var display=new SourceWorldDisplayAdmission(NewSourceSpawnDisplayProjection.CreateFiniteMap8Diagnostic(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
+        var plan=SourceWorldPlanner.Compile(catalog,map,visuals,new(400,20,200,RetainedFixtureCount,2,512L*1024*1024),new SourceAnchorCyclePreviewV1(map.IdentitySha256,400),display);
+        if(plan.IdentitySha256!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin");
+        return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan);
+    }
+    public void ExportPublicContract(string path)
+    {
+        if(!Path.IsPathFullyQualified(path))throw new InvalidDataException("source_world_absolute_contract_required");
+        byte[] bytes=WireJson.Encode(PublicContract);
+        if(File.Exists(path))
+        {if(!ReadBounded(path,SourceWorldWire.MaximumFramePayloadBytes).AsSpan().SequenceEqual(bytes))throw new InvalidDataException("source_world_contract_output_exists");return;}
+        using var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);output.Write(bytes);output.Flush(true);
+    }
+    private static void RequireUnique(JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Object)
+        {var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var property in value.EnumerateObject()){if(!names.Add(property.Name))throw new InvalidDataException("source_world_duplicate_property");RequireUnique(property.Value);}}
+        else if(value.ValueKind==JsonValueKind.Array)foreach(var item in value.EnumerateArray())RequireUnique(item);
+    }
+    internal static byte[] ReadBounded(string path,int limit)
+    {
+        using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+        long length=input.Length;if(length<1||length>limit)throw new InvalidDataException("source_world_file_budget:"+path);
+        byte[] bytes=new byte[checked((int)length)];input.ReadExactly(bytes);
+        if(input.ReadByte()!=-1||input.Length!=length)throw new InvalidDataException("source_world_file_changed");return bytes;
+    }
+    private static void RequireHash(byte[] bytes,string expected)
+    {if(expected is not{Length:64}||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expected)throw new InvalidDataException("source_world_file_sha256");}
+}

@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission, GodotFemaleMap25Admission, GodotFemaleEquipmentMap25Admission, GodotFemaleEquipmentTwoPlayerMap25Admission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false,bool EnableMultiCornerPath=false,bool EnableTumoDemo=false,bool EnableBladeActionDemo=false,bool EnableBladeRootCombat=false,bool EnableBladeRootField=false,bool EnableBladeRootEndurance=false,bool EnableGsNpcHealthV2=false,int TaskFlowVersion=0,int TaskExperienceRulesVersion=1,bool EnableRegisteredSkillTargets=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false,bool EnableMultiCornerPath=false,bool EnableTumoDemo=false,bool EnableBladeActionDemo=false,bool EnableBladeRootCombat=false,bool EnableBladeRootField=false,bool EnableBladeRootEndurance=false,bool EnableGsNpcHealthV2=false,int TaskFlowVersion=0,int TaskExperienceRulesVersion=1,bool EnableRegisteredSkillTargets=false,SourceWorldStartup? SourceWorld=null,string? SourceWorldContractOutputPath=null);
 
 public sealed partial class BusinessServer
 {
@@ -60,7 +60,7 @@ public sealed partial class BusinessServer
     private bool MobileBoundedPortalLifetimeEnabled=>_mobileOptions?.EnableBoundedPortalLifetimeTransfer==true;
     private MobileMapDefinition? _mobileActiveMap;
     private bool MobileTwoPlayerCrossMapEnabled => _mobileOptions?.Audience is MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
-    private bool MobileEquipmentPreviewEnabled => _mobileOptions?.Audience is MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
+    private bool MobileEquipmentPreviewEnabled => !SourceWorldEnabled&&(_mobileOptions?.Audience is MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission);
     private bool MobileTwoPlayersEnabled => MobileFemaleTwoPlayersEnabled||MobileEquipmentPreviewEnabled|| MobileTwoPlayerCrossMapEnabled||_mobileOptions?.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission;
     private bool MobileCrossMapEnabled => MobileTwoPlayerCrossMapEnabled||_mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission;
     private MobileMapDefinition MobileMap => _mobileActiveMap??MobileMapDefinition.Resolve(_mobileOptions?.MobileMapId??25,MobileCrossMapEnabled);
@@ -94,7 +94,7 @@ public sealed partial class BusinessServer
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.RuntimeMode:MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.RuntimeMode:MobileTumoDemoEnabled?MobileBladeActionContract.RuntimeMode:MobileFemaleTwoPlayersEnabled?MobileBootstrapLaunch.FemaleEquipmentTwoPlayerProfile:MobileFemaleEquipmentEnabled?MobileBootstrapLaunch.FemaleEquipmentProfile:MobileFemaleProfileEnabled?MobileBootstrapLaunch.FemaleProfile:MobileEquipmentPreviewEnabled?(MobileCrossMapEnabled?MobileBootstrapLaunch.EquipmentCrossMapProfile:MobileEquipmentPreviewPolicy.Profile):MobileTwoPlayerCrossMapEnabled?MobileBootstrapLaunch.TwoPlayerCrossMapProfile:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>SourceWorldEnabled?Jianxia2.Shared.SourceWorld.SourceWorldWire.Profile:_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.RuntimeMode:MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.RuntimeMode:MobileTumoDemoEnabled?MobileBladeActionContract.RuntimeMode:MobileFemaleTwoPlayersEnabled?MobileBootstrapLaunch.FemaleEquipmentTwoPlayerProfile:MobileFemaleEquipmentEnabled?MobileBootstrapLaunch.FemaleEquipmentProfile:MobileFemaleProfileEnabled?MobileBootstrapLaunch.FemaleProfile:MobileEquipmentPreviewEnabled?(MobileCrossMapEnabled?MobileBootstrapLaunch.EquipmentCrossMapProfile:MobileEquipmentPreviewPolicy.Profile):MobileTwoPlayerCrossMapEnabled?MobileBootstrapLaunch.TwoPlayerCrossMapProfile:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
@@ -111,6 +111,8 @@ public sealed partial class BusinessServer
         internal bool SpeedReady,PathAccepted,StopQueued;
         internal ulong LastTerminalIdentity;
         internal bool Ready,OrdinaryCreatureMotion;
+        internal SourceRosterDelivery? SourceRoster;
+        internal MobileInitialNpcSnapshotQueue? InitialSnapshots;
         private readonly Dictionary<uint,object> knownCreatures = new();
         internal bool CreatureKnown => knownCreatures.Count!=0; // Legacy singleton walk profile only.
         internal bool Knows(uint sourceId,object creation) => knownCreatures.TryGetValue(sourceId,out var prior)&&ReferenceEquals(prior,creation);
@@ -143,6 +145,7 @@ public sealed partial class BusinessServer
     private static void ValidateMobileBootstrapOptions(BusinessServerOptions o)
     {
         if(o.MobileBootstrap is not{} mobile)return;
+        if(mobile.SourceWorld is not null)ValidateSourceWorldOptions(mobile);
         ValidateMobileFemaleProfileOptions(mobile);
         ValidateMobileTumoOptions(mobile);
         bool multiCornerSingle=mobile.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission&&mobile.MobileMapId==25;
@@ -254,7 +257,7 @@ public sealed partial class BusinessServer
             int capacity=MobileTwoPlayersEnabled?2:1;
             if(MobileBoundedPortalLifetimeEnabled)
             {
-                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:MobileOrdinaryDefinitions.ForMap(25,true,true).Count+MobileOrdinaryDefinitions.ForMap(8,true,true,(MobileCombatPracticeEnabled||MobileTumoDemoEnabled)&&!MobileConfiguredPoolEnabled,MobileCombatPopulationDensityEnabled,MobileCombatPopulationFieldEnabled).Count+_mobileConfiguredSpawns.Count+(MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled?MobileBladeEnduranceCampContract.CampTargets:0));
+                _mobilePortalPlayerPool=SourceWorldEnabled?new NewMobileRuntimeRegistry.SharedPlayerPool(_sourceWorldStartup!.Budget()):new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:MobileOrdinaryDefinitions.ForMap(25,true,true).Count+MobileOrdinaryDefinitions.ForMap(8,true,true,(MobileCombatPracticeEnabled||MobileTumoDemoEnabled)&&!MobileConfiguredPoolEnabled,MobileCombatPopulationDensityEnabled,MobileCombatPopulationFieldEnabled).Count+_mobileConfiguredSpawns.Count+(MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled?MobileBladeEnduranceCampContract.CampTargets:0));
                 Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
             }
             foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool is{} pool
@@ -314,6 +317,13 @@ public sealed partial class BusinessServer
                     }
                     foreach(var descriptor in _mobileConfiguredSpawns.Where(d=>d.Role==MobileConfiguredSpawnRole.NonCombatNpc))
                         entries.Add(MobileOrdinaryMapEntry.CreateConfigured(descriptor,InstGuid.Create(1,checked((ushort)descriptor.MapId),1),_time,_mobilePortalRegistries[descriptor.MapId],_mobileTypedMembers[descriptor.MapId].World));
+                    if(SourceWorldEnabled)
+                    {
+                        if(entries.Count!=SourceWorldStartup.RetainedFixtureCount)throw new InvalidOperationException("source_retained_fixture_count");
+                        _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup!,_time,_mobilePortalRegistries[8],_mobileTypedMembers[8].World,
+                            entries.Select(e=>e.Subject.SourceNpcId).Concat(_store.State.Characters.Keys));
+                        entries.AddRange(_sourceWorldPopulation.Entries);
+                    }
                     if(MobileConfiguredPoolEnabled)
                     {
                         var life=MobileGsNpcLifecycleDomain??throw new InvalidDataException("configured_pool_requires_lifecycle");
@@ -340,7 +350,9 @@ public sealed partial class BusinessServer
                             entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World,targetHealth:MobileBladeRootEnduranceContract.TargetHealth));
                         }
                     }
-                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null);
+                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null,sourcePlan:_sourceWorldStartup?.Plan);
+                    _sourceWorldPopulation?.CommitMembership();
+                    if(_sourceWorldPopulation is not null)Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(_sourceWorldPopulation.Diagnostics()));
                 }
                 catch {foreach(var entry in entries)entry.Dispose();throw;}
                 var east=_mobileOrdinaryMaps.Find(25)!;
@@ -435,6 +447,7 @@ public sealed partial class BusinessServer
         TickMobileRootBasicAttack();
         TickMobileCombatWander();
         PublishSourceMovementMainTail(result);
+        if(result.Advanced)DrainSourceWorldSnapshots(result.Frame);
     }
     private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
     {
@@ -602,7 +615,8 @@ public sealed partial class BusinessServer
             PublishMobileMedicineShortcut(peer);
             if(MobileMovementEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             if(MobileTwoPlayersEnabled)PublishReadyRemotePlayers(peer,selected);
-            // Creature discovery is exclusively an accepted source sample event.
+            BeginSourceWorldRoster(peer,selected);
+            // Legacy Creature discovery remains exclusively an accepted source sample event.
         }
         catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
         return true;
@@ -683,7 +697,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled||MobileFemaleEquipmentEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>e.Role==MobileConfiguredSpawnRole.NonCombatNpc||(MobileConfiguredPoolEnabled&&MobileBasicTargetAllowed(peer,e.Subject.SourceNpcId))||(!MobileConfiguredPoolEnabled&&!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true,true))||(peer.TumoDemoAccepted&&MobileTumoDemoEnabled&&TumoTargetAllowed(e.Subject.SourceNpcId))||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted,peer.CombatFieldAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled||MobileFemaleEquipmentEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId).Where(e=>SourceWorldEnabled?e.SourceDisplayOnly:e.Role==MobileConfiguredSpawnRole.NonCombatNpc||(MobileConfiguredPoolEnabled&&MobileBasicTargetAllowed(peer,e.Subject.SourceNpcId))||(!MobileConfiguredPoolEnabled&&!MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,true,true))||(peer.TumoDemoAccepted&&MobileTumoDemoEnabled&&TumoTargetAllowed(e.Subject.SourceNpcId))||(peer.CombatPracticeAccepted&&MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,e.Subject.SourceNpcId,peer.CombatDensityAccepted,peer.CombatFieldAccepted))).ToArray()??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
         if(MobileRuntimeEnabled)
         {
             var registry=registryForScope??throw new InvalidOperationException("mobile_registry_missing");
@@ -749,6 +763,8 @@ public sealed partial class BusinessServer
     }
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
+        peer.MobileWorld?.InitialSnapshots?.Retire();
+        if(peer.MobileWorld is{} retiringSource)retiringSource.SourceRoster=null;
         RetireMobileRootEnemyCombat(peer);
         RetireMobileNpcDialogue(peer);
         RetireMobilePortalIntent(peer);
@@ -829,6 +845,7 @@ public sealed partial class BusinessServer
     {
         _mobileSamples++;
         if(MobileTwoPlayersEnabled&&PublishRemotePlayerSample(sampler,sample))return;
+        if(PublishSourceWorldSample(sampler,sample))return;
 
         var entry=_mobileOrdinaryMaps?.FindSource(sample.SourceNpcId);
         if(_mobileOrdinaryMaps is not null&&entry is null)return;
