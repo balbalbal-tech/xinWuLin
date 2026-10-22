@@ -320,7 +320,8 @@ public sealed partial class BusinessServer
                     if(SourceWorldEnabled)
                     {
                         if(entries.Count!=SourceWorldStartup.RetainedFixtureCount)throw new InvalidOperationException("source_retained_fixture_count");
-                        _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup!,_time,_mobilePortalRegistries[8],_mobileTypedMembers[8].World,
+                        uint sourceMapId=_sourceWorldStartup!.RuntimeMapBinding.MobileMapId;
+                        _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup,_time,_mobilePortalRegistries[sourceMapId],_mobileTypedMembers[sourceMapId].World,
                             entries.Select(e=>e.Subject.SourceNpcId).Concat(_store.State.Characters.Keys));
                         entries.AddRange(_sourceWorldPopulation.Entries);
                     }
@@ -350,7 +351,7 @@ public sealed partial class BusinessServer
                             entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World,targetHealth:MobileBladeRootEnduranceContract.TargetHealth));
                         }
                     }
-                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null,sourcePlan:_sourceWorldStartup?.Plan);
+                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null,sourcePlan:_sourceWorldStartup?.Plan,sourceBinding:_sourceWorldStartup?.RuntimeMapBinding);
                     _sourceWorldPopulation?.CommitMembership();
                     if(_sourceWorldPopulation is not null)Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(_sourceWorldPopulation.Diagnostics()));
                 }

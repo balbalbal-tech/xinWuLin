@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "policyId": "NEW-explicit-source-runtime-map-binding-v1",
+  "definitionPlanIdentitySha256": "f2495470ad8562181f91a73e151835ddf6d5c55a4e37509405dc586b4d5768e0",
+  "sourceDisplayBindingKey": "gs105-map8-source-display",
+  "bindings": [
+    {
+      "key": "gs105-map8-source-display",
+      "sourceGsMapId": 105,
+      "mobileMapId": 8,
+      "resourceMapId": 10008,
+      "sourceDefinitionIdentitySha256": "1a62841ff3e38f1500def9bfb6e6204585d1f710b04f3e7363f928d064911c90",
+      "admission": "ValidatedDisplayPlan",
+      "projectionState": "ApprovedNewPolicy",
+      "projectionPolicyId": "NEW-map8-portal115-selected-gs105-arrival-pair-v1",
+      "projectionIdentitySha256": "eac6e17156ce1fce1553e4d765a6c56c3fae759911dcbb4ff3b71f9d7e61fcba"
+    },
+    {
+      "key": "gs100-map25-identity",
+      "sourceGsMapId": 100,
+      "mobileMapId": 25,
+      "resourceMapId": 10025,
+      "sourceDefinitionIdentitySha256": "bcbf3964552da27568cb07544f6578a2abe4dc25c563312cdead333883a011e8",
+      "admission": "IdentityOnly",
+      "projectionState": "Unknown",
+      "projectionPolicyId": null,
+      "projectionIdentitySha256": null
+    }
+  ]
+}

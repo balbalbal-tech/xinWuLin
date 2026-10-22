@@ -1,0 +1,130 @@
+{
+  "scope": "Exact checkpoint source leaves; this manifest excludes itself. No original payloads, binaries, credentials or private execution logs.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 57709,
+      "sha256": "fec15e5b96b55524a48302442bfebb25617d6f9d7934eaa6ce8a021273300b3d"
+    },
+    {
+      "path": "config/new-source-runtime-map-bindings-v1.json",
+      "bytes": 1160,
+      "sha256": "b552c642cb3c46e07643f4a7e45aea117c491ff8a63f1b9616f5872abe1ea107"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 94150,
+      "sha256": "e99829df5fc412afbf497069dff3701bd7e0d015aa6250584b6af5381b92265e"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 5029,
+      "sha256": "522dd9b12c5622890aed336fd09a6aa71626a135298da2b94833de5fb0ef8766"
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryMapEntry.cs",
+      "bytes": 14188,
+      "sha256": "bc8c7d3c4c0c9a3baefb2690dba6fe682201c46b9c59fa20001cf646d3ef61d3"
+    },
+    {
+      "path": "server-business/Online/SourceRuntimeMapBindings.cs",
+      "bytes": 13301,
+      "sha256": "693f425d35ec759d4a2376a8611731b2059ebe9a2c0b67d5d26ffc847792074f"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "bytes": 7014,
+      "sha256": "c5de0604348455c734f85c4ada41d0c895d96737670311e565d39fc264f0f40e"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 10381,
+      "sha256": "b5b36b15a0b2068da3701563bfaee6eb284acff309891813c0ced46d19b185b6"
+    },
+    {
+      "path": "tests/SourceMapDefinitions/Program.cs",
+      "bytes": 14881,
+      "sha256": "1ca3db20627b026a6166444bc7daa99d6941d199ff581c4c11e71986219aa6de"
+    },
+    {
+      "path": "tests/SourceMapDefinitions/SourceMapDefinitions.Tests.csproj",
+      "bytes": 511,
+      "sha256": "6660a5612a17cc2d0e34e2f721639ebdabba05062e1850be8959e7e2e031153e"
+    },
+    {
+      "path": "tests/SourceRuntimeBindingStartup/Program.cs",
+      "bytes": 5908,
+      "sha256": "0508c6fa7cfdbdc86fa0035434759bd7f37563535431640e23d3c91ae777e129"
+    },
+    {
+      "path": "tests/SourceRuntimeBindingStartup/SourceRuntimeBindingStartup.csproj",
+      "bytes": 599,
+      "sha256": "cbc208af3f78034716b88da077a29cdbb11fe969c25a88df13fb1b42ae68c071"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/Program.cs",
+      "bytes": 15802,
+      "sha256": "34ee81753fee4ff90990b32113011d3813c4b27ef8990df3db90f58cce4225ac"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/RuntimeMapBindings.Tests.csproj",
+      "bytes": 1128,
+      "sha256": "030f3a507b544002618b9c3b242b14c9a07f1df675c7f7b7b93ea1e995328497"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj",
+      "bytes": 330,
+      "sha256": "fbe7da5a217ebd6a45e188874bec676b90ab9cfede39d17128f8d325ef1dcdcd"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/SourceMapDefinitionCompiler.cs",
+      "bytes": 15278,
+      "sha256": "6f21c7ebd4af3bd4e7f41a622e3fce01eaa683d9f36d9bc83ad462fca09213f9"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/SourceMapDefinitionModels.cs",
+      "bytes": 11261,
+      "sha256": "6f1ec153fd8534f41e30f24b5b51d1ebf632ba9e194e30e4d4c70bacb5466b43"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/INPUT-REQUIREMENTS.json",
+      "bytes": 5511,
+      "sha256": "86a2af60ce7f6d88d7c235ec7a50fa53c6ad8c9fb660718b16c3e457678a8809"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/README.md",
+      "bytes": 7321,
+      "sha256": "c8d13d82f2b37d8f3de9f55edb7b81ea88e2f8b19f88ef895b2f70f95e488d9d"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/REPOSITORY-REQUIREMENTS.json",
+      "bytes": 5348,
+      "sha256": "b0b4775bf306e9c87a48ca40f526bbb2c7b2d379547ff27d2ab63c270b59a7dd"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/VERIFIED-RESULTS.json",
+      "bytes": 2804,
+      "sha256": "64d94460891c28e92edf5e328335b91a472237d7fa9e863da49be731b2a64acd"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/global.json",
+      "bytes": 54,
+      "sha256": "6698ac780f3012e9310cbc516a7075c83b4a37982aa2b390f61c6c8961c2daa1"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/prepare_launch.py",
+      "bytes": 2172,
+      "sha256": "0c8582e231e66a84b8f259573ae522b23b4d02aaef55a157c5839e714ab1c4dc"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/verify_package.py",
+      "bytes": 16105,
+      "sha256": "bdc039dbb9c0d07008c0057308f88ae8b545737aff61c717af849445a2dfaff1"
+    }
+  ]
+}

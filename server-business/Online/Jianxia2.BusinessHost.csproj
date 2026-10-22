@@ -43,5 +43,6 @@
     <Content Include="../../config/runtime-skill-sources/**/*" Link="config/runtime-skill-sources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj" /></ItemGroup>
 </Project>
 

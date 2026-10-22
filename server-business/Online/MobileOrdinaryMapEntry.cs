@@ -105,7 +105,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     private bool disposed;
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
-    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null)
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null,SourceRuntimeMapBinding? sourceBinding=null)
     {
         ArgumentNullException.ThrowIfNull(values);
         entries = new();
@@ -117,7 +117,9 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
                 throw new InvalidOperationException("ordinary_map_entry_duplicate");
             entries.Add((entry.MapId,entry.Subject.SourceNpcId), entry);
         }
-        if(entries.Values.Any(e=>e.SourceDisplayOnly)&&(sourcePlan is null||entries.Values.Count(e=>e.SourceDisplayOnly)>sourcePlan.Attempts.Count||entries.Values.Any(e=>e.SourceDisplayOnly&&(e.MapId!=8||!sourcePlan.Attempts.Any(a=>ReferenceEquals(a,e.Creature.SourceAttempt))))))throw new InvalidOperationException("source_entry_plan_membership");
+        if((sourcePlan is null)!=(sourceBinding is null))throw new InvalidOperationException("source_entry_binding_required");
+        if(sourceBinding is not null)sourceBinding.RequireSourceInventory(sourcePlan!.Map);
+        if(entries.Values.Any(e=>e.SourceDisplayOnly)&&(sourcePlan is null||entries.Values.Count(e=>e.SourceDisplayOnly)>sourcePlan.Attempts.Count||entries.Values.Any(e=>e.SourceDisplayOnly&&(e.MapId!=sourceBinding!.MobileMapId||!sourcePlan.Attempts.Any(a=>ReferenceEquals(a,e.Creature.SourceAttempt))))))throw new InvalidOperationException("source_entry_plan_membership");
         if(configuredSpawns is not null)
         {
             foreach(var d in configuredSpawns){Jianxia2.Shared.MobileConfiguredSpawnCatalog.RequireCanonical(d);if(!entries.TryGetValue((d.MapId,d.RuntimeUid),out var e)||!ReferenceEquals(e.ConfiguredSpawn,d))throw new InvalidOperationException("configured_entry_roster");}
