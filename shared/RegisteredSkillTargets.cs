@@ -8,18 +8,42 @@ public sealed record RegisteredTargetRef(uint Uid,string WorldEpoch,ulong WorldI
     string PopulationDigest,string HealthDomainId);
 public static class RegisteredSkillTargets
 {
-    public const string Mode="gs-business-lua55-online-registered-root-targets-v1";
-    public const string PolicyId="NEW-registered-root-primary3-107-110-source144-v1";
+    public const string Mode="gs-business-lua55-online-registered-root-targets-v2";
+    public const string PolicyId="NEW-registered-root-primary3-24-27-107-110-source144-v2";
+    // Routing metadata only. Membership is considered AFTER the complete current
+    // runtime-cost Endurance definition is validated below. No registration API,
+    // source-ID-only approval or reinterpretation of producer definition pins.
+    private sealed record Primary(int Source,int Display,string Mechanism);
+    private static readonly IReadOnlyList<Primary> Primaries=Array.AsReadOnly(new[]
+    {
+        new Primary(24,11036,"finite-physical-source24-primary"),
+        new Primary(27,11037,"finite-physical-source27-primary"),
+        new Primary(107,11793,"native-bawang-primary"),
+        new Primary(110,11798,"native-liuhe-primary")
+    });
     public static readonly MobileBladeTargetHealthPolicy Health=new("NEW-registered-canonical24-source144-v1",1,144,1,144);
-    public static string Sha256{get;}=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(PolicyId+"|"+MobileConfiguredSpawnCatalog.Digest+"|world-epoch-instance-generation|source144-native540|cold-new-life-pending-cancel|no-area-no-arbitrary-target|GS3-107-110"))).ToLowerInvariant();
-    public static bool Allows(MobileBladeActionDefinition? d)=>d is not null&&
-        (MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(d)||
-         (d.SourceSkillId is 107 or 110)&&MobileBladeRootCombatContract.IsDefinitionShapeValid(d));
-    public static bool AllowsDisplay(int id)=>id is 11017 or 11793 or 11798;
+    public static string Sha256{get;}=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(PolicyId+"|"+MobileConfiguredSpawnCatalog.Digest+
+        "|world-epoch-instance-generation|source144-native540|cold-new-life-pending-cancel|no-area-no-arbitrary-target|"+
+        "GS3-native-blade-basic|exact-current-runtime-cost-Endurance-definition-before-membership|ordinal1-no-followup-no-Qi|"+
+        string.Join("|",Primaries.Select(p=>$"{p.Source}:{p.Display}:{p.Mechanism}"))))).ToLowerInvariant();
+    public static bool Allows(MobileBladeActionDefinition? d)
+    {
+        if(d is null||d.Level!=1||d.Followup is not null||d.AggregatedQiCost is not null)return false;
+        // GS3 retains its separate innate source-missile definition and the
+        // existing exact Host/current-state producer checks. It is not an MP row.
+        if(MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(d))return true;
+        if(!MobileSkillCostDomains.MatchesWorldDefinition(d,MobileBladeRootEnduranceContract.RuntimeMode)||
+            MobileBladeRootCombatContract.ExpectedImpactCount(d)!=1)return false;
+        return Primaries.Any(p=>p.Source==d.SourceSkillId&&p.Display==d.DisplaySkillId);
+    }
+    // Bounded syntax only. MobileWorldProtocol owns an independent narrow list;
+    // the compiled parity test checks both, without a circular assembly link.
+    public static bool AllowsDisplay(int id)=>id is 11017 or 11036 or 11037 or 11793 or 11798;
     public static bool Valid(RegisteredTargetRef? r)=>r is not null&&MobileConfiguredSpawnCatalog.IsMonster(r.Uid)&&
         r.PopulationDigest==MobileConfiguredSpawnCatalog.Digest&&MobileBladeObserverContract.IsEpoch(r.WorldEpoch)&&
         r.WorldInstance>0&&r.CreationGeneration>0&&r.HealthDomainId is{Length:64}&&r.HealthDomainId.All(char.IsAsciiHexDigit);
-    public static bool Witness(MobileBladeRootImpactWitness? w)=>w is not null&&Valid(w.RegisteredTarget)&&
+    public static bool Witness(MobileBladeRootImpactWitness? w,MobileBladeActionDefinition? definition)=>
+        Allows(definition)&&w is not null&&w.DefinitionId==definition!.DefinitionId&&Valid(w.RegisteredTarget)&&
         w.TargetUid==w.RegisteredTarget!.Uid&&w.TargetCreationGeneration==w.RegisteredTarget.CreationGeneration&&
         w.TargetHealth==Health&&w.MaximumHp==Health.MaxHp&&w.Ordinal==1&&w.FollowupSkipReason is null&&
         w.CastSerial>0&&w.CastInstance>0&&w.HpBefore is>0 and<=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&

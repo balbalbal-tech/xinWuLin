@@ -70,7 +70,7 @@ public static class MobileBladeObserverContract
         w.CastSerial==start.CastSerial&&w.CastInstance==start.CastInstance&&w.DefinitionId==start.Definition!.DefinitionId&&
         w.TargetUid==start.TargetUid&&w.TargetCreationGeneration==start.TargetCreationGeneration&&
         MobileBladeRootCombatContract.MatchesImpactOrdinal(start.Definition,w.Ordinal)&&w.TargetHealth==start.TargetHealth&&w.MaximumHp==start.MaximumHp&&
-        (start.RegisteredTarget is not null?w.RegisteredTarget==start.RegisteredTarget&&RegisteredSkillTargets.Witness(w):start.RuntimeMode switch
+        (start.RegisteredTarget is not null?w.RegisteredTarget==start.RegisteredTarget&&RegisteredSkillTargets.Witness(w,start.Definition):start.RuntimeMode switch
         {
             MobileBladeRootCombatContract.RuntimeMode=>MobileBladeRootCombatContract.IsWitnessShapeValid(w),
             MobileBladeRootFieldContract.RuntimeMode=>MobileBladeRootFieldContract.IsWitnessShapeValid(w),
