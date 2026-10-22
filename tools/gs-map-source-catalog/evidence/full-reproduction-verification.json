@@ -1,0 +1,150 @@
+{
+  "result": "PASS",
+  "freshCopiedOutputDirectory": true,
+  "configurationScriptsOnly": true,
+  "originalGsExecuted": false,
+  "executions": [
+    {
+      "script": "effective_catalog.py",
+      "scriptSha256": "bdf8fded0557901ca1ecdc0963ea6c97a59eb334fff252559182d0e1e4b871fb",
+      "exitCode": 0,
+      "elapsedSeconds": 14.160543203353882,
+      "stdoutSha256": "810af8f038a2d032116beb53bdf8a50860dd1874d42434e561ce7a047fb51c54",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "finish_catalog.py",
+      "scriptSha256": "931749dfdc0b9fada2b3617add80f968ac10c4919bbee86071ed6fbe2416d524",
+      "exitCode": 0,
+      "elapsedSeconds": 0.5889298915863037,
+      "stdoutSha256": "853959e096eb72792ac89b1ba5dd14561b5025d9562f6cd2876ce5d3c586fa04",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "join_dynamic_catalog.py",
+      "scriptSha256": "780686d0f1c0864e1ab7b8d6a8ddc36be871172d7fa8dcda746989f30d612b6f",
+      "exitCode": 0,
+      "elapsedSeconds": 0.3299074172973633,
+      "stdoutSha256": "06e2712986818963dcd5e2ada0cbc950c82d116140c44b3f362dabfbcd45fced",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "join_npc_templates.py",
+      "scriptSha256": "67e58b2af12eb0f989c437bacfac37d12fb92950fc08e4d1b88b3dc0f74d06b8",
+      "exitCode": 0,
+      "elapsedSeconds": 0.4854466915130615,
+      "stdoutSha256": "16fb81ad4dd09301f118c43d93657a986accd463c8f9c4bc8305ca7c43793177",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "verify_priority.py",
+      "scriptSha256": "324cfdf166ef76da40479d0bd9de612df7aafdb749ad4bc6d0c014d421276f1d",
+      "exitCode": 0,
+      "elapsedSeconds": 0.20583510398864746,
+      "stdoutSha256": "911c30414e7dbb4749fc31d1b49ffa6beebd3d71d5131a51de85befbbaa30d61",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "comparisons": [
+    {
+      "file": "effective-map-catalog.json",
+      "frozenSha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+      "rerunSha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "priority-fixed-npcs.json",
+      "frozenSha256": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4",
+      "rerunSha256": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "priority-region-directory.json.gz",
+      "frozenSha256": "52b981bfefc912877c9d42c35cabe5962dafd3ddcb671f33bcb74cbfda616f6b",
+      "rerunSha256": "d413b3c27d585fe55257d56956176032aed998d28c058d9cabe6c484a53648b3",
+      "bytesEqual": false,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "all-dynamic-spawn-records.json.gz",
+      "frozenSha256": "35c5c17c29974bc26627cc9ec31e23bf3e2b27b0b7c171b71a0db17a1cd50da5",
+      "rerunSha256": "cea18d00d4c2255f792eb36cd34ba60dcf22b741541689b7ad78e695bfaf8041",
+      "bytesEqual": false,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "configured-dynamic-spawns.json.gz",
+      "frozenSha256": "c60f5d566479422063096b6d27cbe337422f424c48a157517d47b3a12ae9e82c",
+      "rerunSha256": "ddfd27772483fa93582ae78d536a4c3b3244cb25a2da5d915a401ca81ebc4975",
+      "bytesEqual": false,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "region-catalog.json.gz",
+      "frozenSha256": "5b9f990928f76662b6bc3b968bc554d65e207c7878aae640d3f8b32de77e5960",
+      "rerunSha256": "28a6293c28a0923d2213907812f73b6a54eccc70493786bd6e6cb43aba668c8f",
+      "bytesEqual": false,
+      "comparison": "unique directory path index; every complete record and nested NPC/point order exactly equal",
+      "directoryEntries": 92565,
+      "outerDirectoryArrayOrderEqual": false
+    },
+    {
+      "file": "source-npc-template-joins.json.gz",
+      "frozenSha256": "17f5e2388ad814cfa0cb3f5660effb7fb52bd51340f3a7780ab3c2041cad4460",
+      "rerunSha256": "17f5e2388ad814cfa0cb3f5660effb7fb52bd51340f3a7780ab3c2041cad4460",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "evidence/earlier-package-region-intersection.json",
+      "frozenSha256": "6d9652326e3c444af21fcf54694afe5fb51b3a85a1033869de072d99f34521bf",
+      "rerunSha256": "6d9652326e3c444af21fcf54694afe5fb51b3a85a1033869de072d99f34521bf",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "evidence/configured-join-summary.json",
+      "frozenSha256": "47cf3af207f477edf8e6d126c7ac8705cc07d96002c0e044f8a951071b196737",
+      "rerunSha256": "47cf3af207f477edf8e6d126c7ac8705cc07d96002c0e044f8a951071b196737",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "evidence/npc-template-join-summary.json",
+      "frozenSha256": "f3e4633e5d3554286e944ecff90edaa83db0dfa610e07e72dad07517abcd2d15",
+      "rerunSha256": "f3e4633e5d3554286e944ecff90edaa83db0dfa610e07e72dad07517abcd2d15",
+      "bytesEqual": true,
+      "comparison": "exact JSON values including array order"
+    },
+    {
+      "file": "map-coverage.csv",
+      "frozenSha256": "f69b018d92795e55ff94df66b7495b7eaf24296443ee597caaba14b5af82318c",
+      "rerunSha256": "f69b018d92795e55ff94df66b7495b7eaf24296443ee597caaba14b5af82318c",
+      "bytesEqual": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "file": "configured-dynamic-spawns.csv",
+      "frozenSha256": "13f30dd185e3424b632825719bf729f6dcae21814e15ae45f7a2b9c85a8107c7",
+      "rerunSha256": "13f30dd185e3424b632825719bf729f6dcae21814e15ae45f7a2b9c85a8107c7",
+      "bytesEqual": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "file": "priority-dynamic-spawns.csv",
+      "frozenSha256": "54c919eb25a504b13d7c85f129b1f641786b037aa387bb0153fd5b99ddf38950",
+      "rerunSha256": "54c919eb25a504b13d7c85f129b1f641786b037aa387bb0153fd5b99ddf38950",
+      "bytesEqual": true,
+      "comparison": "exact bytes"
+    }
+  ],
+  "preservedFirstSliceAndNativeAuditBytes": 113,
+  "comparisonBoundary": "Only outer region-directory array order is not asserted; unique paths and all nested values/order are checked exactly. Frozen directory bytes are retained.",
+  "externalInputs": {
+    "GS_MAPS_PAK": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "GS_SETTINGS_PAK_gitBlob": "a88deccfd26eadf9faa1763faf4c8dfa9e959aa5",
+    "GS_SERVERLIST_PAK": "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d"
+  }
+}

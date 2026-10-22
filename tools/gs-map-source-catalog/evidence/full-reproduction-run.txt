@@ -1,0 +1,54 @@
+SCRIPT effective_catalog.py SHA256 bdf8fded0557901ca1ecdc0963ea6c97a59eb334fff252559182d0e1e4b871fb EXIT 0
+
+priority 100 38 fixed 301 present 239 missing 0 unresolved
+priority 105 10 fixed 171 present 84 missing 0 unresolved
+{
+  "allMapList": {
+    "mapCount": 693,
+    "withWor": 654,
+    "withIni": 653,
+    "withDynamicDat": 158,
+    "dynamicSortRecords": 461,
+    "dynamicCandidatePoints": 32933,
+    "fixedRecordsDecoded": 3814,
+    "regionFilesUnresolved": 8692,
+    "declaredPositiveSortMaps": 175,
+    "sortCountMismatches": 40
+  },
+  "server1Selected": {
+    "mapCount": 318,
+    "withWor": 318,
+    "withIni": 317,
+    "withDynamicDat": 103,
+    "dynamicSortRecords": 309,
+    "dynamicCandidatePoints": 23584,
+    "fixedRecordsDecoded": 2050,
+    "regionFilesUnresolved": 1023,
+    "declaredPositiveSortMaps": 104,
+    "sortCountMismatches": 15
+  }
+}
+unique regions looked up 92565 present pak 47008
+
+
+SCRIPT finish_catalog.py SHA256 931749dfdc0b9fada2b3617add80f968ac10c4919bbee86071ed6fbe2416d524 EXIT 0
+
+ini config example {'section': 'NpcSort0', 'values': {'Name': {'value': '野兔', 'line': 9}, 'Level': {'value': '1,5', 'line': 11}, 'Number': {'value': '85', 'line': 13}}}
+priority rows [('100', 38), ('105', 10)]
+earlier pak collisions [{'path': '<INPUT_ROOT>/settings_s.pak', 'gitBlob': 'a88deccfd26eadf9faa1763faf4c8dfa9e959aa5', 'entryCount': 1517, 'regionLookupHashIntersection': []}, {'path': '<INPUT_ROOT>/serverlist.pak', 'gitBlob': 'c51b3b7c8752449ccce96001720ff4adf8198770', 'entryCount': 3, 'regionLookupHashIntersection': []}]
+
+
+SCRIPT join_dynamic_catalog.py SHA256 780686d0f1c0864e1ab7b8d6a8ddc36be871172d7fa8dcda746989f30d612b6f EXIT 0
+
+{'allMapList': {'iniSortDeclarations': 547, 'matchedSortDeclarations': 459, 'unmatchedSortDeclarations': 88, 'duplicateDisplayNameMatches': 0, 'iniDatIndexDifferences': 20}, 'server1Selected': {'iniSortDeclarations': 330, 'matchedSortDeclarations': 307, 'unmatchedSortDeclarations': 23, 'duplicateDisplayNameMatches': 0, 'iniDatIndexDifferences': 12}}
+
+
+SCRIPT join_npc_templates.py SHA256 67e58b2af12eb0f989c437bacfac37d12fb92950fc08e4d1b88b3dc0f74d06b8 EXIT 0
+
+{'referencedUniqueKeys': 399, 'uniqueRawKeyAndHash': 396, 'missingRawKeys': 0, 'multipleRawKeyRows': 3, 'ambiguousNativeHashes': 3, 'allNpcsPhysicalDataRows': 4952}
+
+
+SCRIPT verify_priority.py SHA256 324cfdf166ef76da40479d0bd9de612df7aafdb749ad4bc6d0c014d421276f1d EXIT 0
+
+{"status": "PASS", "commit": "5988037fa7f800370581c30c23d3b12a37655a9c", "verifiedPackageMembers": 50, "GS100": {"dynamicSorts": 0, "fixedRecords": 38}, "GS105": {"dynamicSorts": 5, "candidateAnchors": 138, "initialCreationAttempts": 351, "fixedRecords": 10}, "originalGSExecuted": false}
+

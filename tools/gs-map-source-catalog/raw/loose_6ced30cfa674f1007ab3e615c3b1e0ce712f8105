@@ -1,0 +1,34 @@
+[Main]
+;MapLTRegionIndex记录的为小地图的左上角区域坐标
+MapLTRegionIndex=79,84
+;NpcSorts记录的为该地图随机重生NPC的种类的数目
+NpcSorts=3
+
+; [NpcSort0]
+; ;受控制的npc的名称
+; Name=饿狼
+; ;受控制的npc的等级范围，level是等级范围
+; Level=30,30
+; ;受控制的npc的最大出现数量限制
+; Number=140
+
+; [NpcSort1]
+; Name=老虎
+; Level=30,30
+; Number=70
+
+[NpcSort0]
+Name=黄虎王
+Level=40,40
+Number=1
+
+[NpcSort1]
+Name=持叉猎户
+Level=40,40
+Number=150
+
+[NpcSort2]
+Name=持弓猎户
+Level=40,40
+Number=100
+
