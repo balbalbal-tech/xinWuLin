@@ -291,7 +291,7 @@ internal sealed partial class StarterStoryService
         if (Complete(player, taskId)) return "starter_task_completed";
         if (ActiveSlot(player, taskId) != 0) return "starter_task_already_accepted";
         if (!Enumerable.Range(2968, 10).Any(slot => player.Tasks[slot] == 0)) return "starter_task_slots_full";
-        if (!HasRoom(player)) return "starter_inventory_reserve";
+        if (!HasRoom(player, task.AcceptReserve)) return "starter_inventory_reserve";
         if (task.Conditions is { } conditions && !ConditionsMet(conditions.Accept, player, actor, taskId)) return "starter_prerequisite";
         if (CityTourPolicy.IsCityTask(taskId))
         {
@@ -300,7 +300,7 @@ internal sealed partial class StarterStoryService
         }
         else if (task.Conditions is null && taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
         if (player.Tasks[3359] == int.MaxValue) return "starter_task_counter_exhausted";
-        return "";
+        return OrdinarySourceGrantCapacityCode(player, task.Actions?.Accept);
     }
     private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
@@ -314,7 +314,7 @@ internal sealed partial class StarterStoryService
         if (taskId == 273 && !ObjectiveMet(player, taskId)) return "starter_training_objective_required";
         if (taskId == 274 && !ObjectiveMet(player, taskId)) return "starter_teacher_visit_required";
         if (taskId == 277 && !ObjectiveMet(player, taskId)) return "starter_team_required";
-        if (!HasRoom(player)) return "starter_inventory_reserve";
+        if (!HasRoom(player, task.FinishReserve)) return "starter_inventory_reserve";
         if(taskId is 279 or 282 && !ObjectiveMet(player,taskId))return "novice_actual_items_required";
         if(taskId == 281 && player.Inventory.NextInstanceId > int.MaxValue)return "starter_item_identity_exhausted";
         if(taskId == 280 && actor.Economy!.Cash > long.MaxValue-50)return "starter_cash_overflow";
@@ -326,7 +326,7 @@ internal sealed partial class StarterStoryService
         if ((taskId is 264 or 265 or 266 or 267 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
         if (taskId == 273 && actor.Economy!.Cash > long.MaxValue - 500) return "starter_cash_overflow";
         if ((taskId is 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
-        return "";
+        return OrdinarySourceGrantCapacityCode(player, task.Actions?.Finish);
     }
     private bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
         player.MobileTaskFlow is not null ? catalog.Definitions.ContainsKey(taskId) :
@@ -358,12 +358,16 @@ internal sealed partial class StarterStoryService
     }
     private static void GrantWeapon(StoredAdventurePlayer player, StarterStoryAction action, List<StarterStoryEffect> effects)
     {
+        // Defense in depth after whole-phase admission, before any item mutation.
+        string capacity = OrdinarySourceGrantCapacityCode(player, [action]);
+        if (capacity.Length != 0) throw new InvalidDataException(capacity);
+        int cell = player.Inventory.BagSlots.IndexOf(0);
+        if (cell < 0) throw new InvalidDataException("starter_inventory_capacity");
         long id = player.Inventory.NextInstanceId;
         var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = StarterStoryCatalog.RewardGenre,
             Detail = StarterStoryCatalog.RewardDetail, Particular = StarterStoryCatalog.RewardParticular, Name = StarterStoryCatalog.RewardName,
             Quantity = 1, Weight = StarterStoryCatalog.RewardWeight, RequiredLevel = StarterStoryCatalog.RewardRequiredLevel,
             EquipmentSlot = StarterStoryCatalog.RewardEquipmentSlot, SourceCatalogSha256 = StarterStoryCatalog.SourceSha256 };
-        int cell = player.Inventory.BagSlots.IndexOf(0);
         player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
         effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
     }
@@ -380,8 +384,30 @@ internal sealed partial class StarterStoryService
                 player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item),
             _ => false
         });
-    private static bool HasRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells >= StarterStoryPolicy.RequiredFreeCells &&
-        p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= StarterStoryPolicy.RequiredWeight;
+    private static bool HasRoom(StoredAdventurePlayer p, TaskSpaceReserve reserve) => p.Inventory.FreeCells >= reserve.FreeCells &&
+        (long)p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= reserve.FreeWeight;
+
+    // NEW ordinary adapter safety, separate from the original per-phase reserve.
+    // ApplySourceActions executes these lists in order. Its ordinary SourceItem
+    // branch grants one fixed RewardWeight weapon; no other supported action
+    // changes item cells, carried weight or NextInstanceId. This is not a generic
+    // configured-item adapter and must change together with GrantWeapon if that
+    // adapter changes. Mobile schema4 and bounded legacy handlers do not use it.
+    private static string OrdinarySourceGrantCapacityCode(StoredAdventurePlayer player, IReadOnlyList<StarterStoryAction>? actions)
+    {
+        if (actions is null) return "";
+        int freeCells = player.Inventory.FreeCells;
+        long freeWeight = (long)player.Inventory.MaximumWeight - player.Inventory.CurrentWeight;
+        long nextId = player.Inventory.NextInstanceId;
+        foreach (var action in actions)
+        {
+            if (action.Kind != StarterStoryActionKind.SourceItem) continue;
+            if (nextId > int.MaxValue) return "starter_item_identity_exhausted";
+            if (freeCells < 1 || freeWeight < StarterStoryCatalog.RewardWeight) return "starter_inventory_capacity";
+            freeCells--; freeWeight -= StarterStoryCatalog.RewardWeight; nextId++;
+        }
+        return "";
+    }
     private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => p.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Active(p,taskId) : Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);
     private static bool Complete(StoredAdventurePlayer p, int taskId) => p.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Complete(p,taskId) : (p.Tasks.GetValueOrDefault(StarterStoryPolicy.CompletionVariable(taskId)) & StarterStoryPolicy.CompletionMask(taskId)) != 0;
     private static bool ObjectiveMet(StoredAdventurePlayer p, int taskId) => taskId is 279 or 282 ? NovicePolicy.ObjectiveMet(p,taskId) : taskId == 274 ? p.Tasks[3378] == 1 : taskId == 277 ? StarterTownPolicy.HasTeam(p) : taskId == 273 ? p.StarterTraining?.TriggerCompleted == true : taskId != 263 ||
