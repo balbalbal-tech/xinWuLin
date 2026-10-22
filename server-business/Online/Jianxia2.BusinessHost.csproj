@@ -42,5 +42,6 @@
     <Compile Include="../../tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="ActiveSkills/BoundedOriginalManaReader.cs" />
     <Content Include="../../config/runtime-skill-sources/**/*" Link="config/runtime-skill-sources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj" /></ItemGroup>
 </Project>
 

@@ -1,0 +1,167 @@
+using System.Security.Cryptography;
+using System.Text;
+using Jianxia2.Server.GS.SourceSpawnCatalog;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared;
+using Jianxia2.Shared.SourceVisuals;
+using Jianxia2.Shared.SourceWorld;
+
+namespace Jianxia2.BusinessHost;
+
+public sealed record SourceWorldPlannerOptions(int MaximumDynamicAttempts,int MaximumFixedRecords,int MaximumAnchors,
+    int RetainedOrdinaryCount,int PlayerCount,long PoolAdmissionBudgetBytes);
+public sealed record SourcePlacementRequest(SourceSpawnMapIdentity Map,SourceWorldSortPlan Sort,int AttemptIndex);
+public sealed record SourcePlacementDecision(int AnchorOrdinal,SourceOriginalSelectionStatus OriginalStatus,
+    SourceNativePoint? OriginalSelectedPoint,SourceNativePoint NewCandidatePoint);
+
+/// <summary>
+/// A future recovered-selector adapter may own one state across the ordered calls, including source DAT/INI, refs and RNG.
+/// It must not create fresh native selector state per attempt or substitute NEW nav for the original terrain predicates.
+/// </summary>
+public interface ISourceWorldPlacementPolicy
+{
+    string PolicyId { get; }
+    string IdentitySha256 { get; }
+    SourcePlacementDecision Select(SourcePlacementRequest request);
+}
+
+/// <summary>Explicit temporary NEW policy. No offsets, clamp, backfill, spacing or original selection replay.</summary>
+public sealed class SourceAnchorCyclePreviewV1 : ISourceWorldPlacementPolicy
+{
+    public string PolicyId=>"NEW-source-anchor-cycle-display-v1";
+    public string IdentitySha256 { get; }
+    public string ExpectedMapIdentitySha256 { get; }
+    public int MaximumAttemptsPerSort { get; }
+    public SourceAnchorCyclePreviewV1(string expectedMapIdentitySha256,int maximumAttemptsPerSort)
+    {
+        ExpectedMapIdentitySha256=SourceWorldPlanningIdentity.Hex(expectedMapIdentitySha256);
+        if(maximumAttemptsPerSort is <0 or >SourceWorldPlan.MaximumAttempts)throw new SourceSpawnDescriptorException("source_world_cycle_attempt_bound");
+        MaximumAttemptsPerSort=maximumAttemptsPerSort;
+        IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{w.Write(PolicyId);w.Write(ExpectedMapIdentitySha256);w.Write(maximumAttemptsPerSort);w.Write("anchor=attempt%count;no-offset;no-clamp;no-backfill;original=NotReplayed");});
+    }
+    public SourcePlacementDecision Select(SourcePlacementRequest request)
+    {
+        if(request.Map.IdentitySha256!=ExpectedMapIdentitySha256||request.Sort.Template.Map.IdentitySha256!=ExpectedMapIdentitySha256)
+            throw new SourceSpawnDescriptorException("source_world_cycle_foreign_map");
+        if(request.Sort.RequestedAttempts>MaximumAttemptsPerSort||request.AttemptIndex<0||request.AttemptIndex>=request.Sort.RequestedAttempts||request.Sort.Anchors.Count==0)
+            throw new SourceSpawnDescriptorException("source_world_cycle_request_bound");
+        int ordinal=request.AttemptIndex%request.Sort.Anchors.Count;
+        return new(ordinal,SourceOriginalSelectionStatus.NotReplayed,null,request.Sort.Anchors[ordinal].Native);
+    }
+}
+
+/// <summary>Read-only NEW point-coverage diagnostic. A true predicate does not allocate or admit a root.</summary>
+public sealed class SourceWorldDisplayAdmission
+{
+    private readonly Func<NewSourceDisplayPoint,bool>? contains;
+    public NewSourceSpawnDisplayProjection Projection { get; }
+    public string IdentitySha256 { get; }
+    public string NavigationSha256 { get; }
+    public SourceWorldDisplayAdmission(NewSourceSpawnDisplayProjection projection,string navigationSha256,Func<NewSourceDisplayPoint,bool>? pointContains)
+    {
+        ArgumentNullException.ThrowIfNull(projection);Projection=projection;NavigationSha256=SourceWorldPlanningIdentity.Hex(navigationSha256);contains=pointContains;
+        IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{w.Write("NEW-point-only-display-coverage-v1");w.Write(projection.IdentitySha256);w.Write(NavigationSha256);w.Write(pointContains is not null);});
+    }
+    public SourceWorldDisplayAssessment Assess(SourceNativeSpawnDescriptor descriptor)
+    {
+        var sample=Projection.Project(descriptor);
+        var status=sample.Status!=NewSourceDisplayStatus.DisplayOnly||sample.Display is null?SourceNewDisplayAdmissionStatus.UnsupportedProjection:
+            contains is null?SourceNewDisplayAdmissionStatus.NotEvaluated:contains(sample.Display.Value)?SourceNewDisplayAdmissionStatus.WithinNewNavigation:SourceNewDisplayAdmissionStatus.OutsideNewNavigation;
+        return new(IdentitySha256,sample,status);
+    }
+}
+
+/// <summary>Pure catalog-to-plan compilation. No world, registry, root, network or mutable source input is accepted.</summary>
+public static class SourceWorldPlanner
+{
+    public static SourceWorldPlan Compile(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
+        ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
+        if(options.MaximumDynamicAttempts is <0 or >SourceWorldPlan.MaximumAttempts||options.MaximumFixedRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
+            options.MaximumAnchors is <0 or >SourceWorldPlan.MaximumAnchors||options.RetainedOrdinaryCount<0)throw Bad("configured_bounds");
+        if(catalog.MapId!=map.SourceGsMapId||catalog.MapStem!=map.MapStem||catalog.RevisionLabel!=map.RevisionSha1||
+            display.Projection.SourceGsMapId!=map.SourceGsMapId)throw Bad("cross_map_or_revision");
+        var proofs=map.Files.ToDictionary(x=>x.VirtualPath,StringComparer.Ordinal);
+        foreach(var file in catalog.Sources)
+            if(!proofs.TryGetValue(file.VirtualPath,out var proof)||proof.Sha256!=file.ContentSha256||proof.ByteCount!=file.ByteCount)throw Bad("source_manifest_pin");
+        // Validate bounded checked totals before expanding attempts, binding rows or preparing root capacity.
+        int attempts=0,fixedCount=0,anchorCount=0;
+        checked {foreach(var s in catalog.Sorts)attempts+=s.InitialCreationAttempts;foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in catalog.DynamicRecords)anchorCount+=d.CandidateAnchors.Count;}
+        if(attempts>options.MaximumDynamicAttempts||fixedCount>options.MaximumFixedRecords||anchorCount>options.MaximumAnchors)throw Bad("population_bound");
+        var budget=NewMobilePopulationBudget.CreateExplicit(attempts,checked(fixedCount+options.RetainedOrdinaryCount),options.PlayerCount,options.PoolAdmissionBudgetBytes);
+        var requirements=new SourceWorldBudgetRequirements(attempts,fixedCount,options.RetainedOrdinaryCount,options.PlayerCount,
+            budget.OrdinaryNpcCapacity,budget.AvatarNpcCapacity,budget.NpcSlotArrayLength,budget.RequiredAdmissionBytes,budget.MemoryBudgetBytes);
+        var rect=new SourceNativeRegionRect(catalog.RegionRect.Left,catalog.RegionRect.Top,catalog.RegionRect.Right,catalog.RegionRect.Bottom);
+        if(SourceNativeSpawnValidation.Locate(new(checked(rect.Left*512),checked(rect.Top*1024)),rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("region_rectangle");
+        if(catalog.Sorts.Select(x=>x.IniIndex).Distinct().Count()!=catalog.Sorts.Count||catalog.DynamicRecords.Select(x=>x.Index).Distinct().Count()!=catalog.DynamicRecords.Count)throw Bad("duplicate_sort_or_dat");
+        if(catalog.DynamicRecords.Any(x=>!catalog.Sorts.Any(s=>s.NativeJoinedDatIndex==x.Index)))throw Bad("unjoined_dat_record_unsupported");
+        var table=proofs["\\settings\\npcs.txt"];var templates=new Dictionary<string,SourceBoundTemplate>(StringComparer.Ordinal);
+        var keyHashes=new Dictionary<uint,string>();
+        SourceBoundTemplate Bind(New_GsTemplateReference reference)
+        {
+            var row=reference.UniqueRow??throw Bad("unresolved_template_"+reference.Resolution);
+            if(reference.RawKey!=row.TemplateKey||reference.RawKeyHash!=row.NativeLookupHash||New_GsSpawnCatalogReader.NativeTemplateHash(row.TemplateKey)!=row.NativeLookupHash)throw Bad("template_key_hash");
+            if(keyHashes.TryGetValue(row.NativeLookupHash,out string? existing)&&existing!=row.TemplateKey)throw Bad("template_hash_conflict");
+            keyHashes[row.NativeLookupHash]=row.TemplateKey;
+            if(templates.TryGetValue(row.TemplateKey,out var prior))
+            {if(prior.TemplateRowSha256!=row.RawRowSha256||prior.TemplatePhysicalLine!=row.PhysicalLine)throw Bad("template_row_conflict");return prior;}
+            var bound=SourceBoundTemplate.Create(map,table,row.PhysicalLine,row.RawRowSha256,row.NativeLookupHash,catalog.TemplateHeaders,row.Cells,visuals);
+            if(bound.VisualBinding is not null&&bound.VisualBinding.Client.MobileMapId!=display.Projection.MobileMapId)throw Bad("visual_display_map_mismatch");
+            templates.Add(row.TemplateKey,bound);return bound;
+        }
+        var sorts=new List<SourceWorldSortPlan>();
+        var dat= catalog.Sorts.Count==0?null:proofs["\\maps\\"+catalog.MapStem+"Npc_S.dat"];
+        foreach(var sort in catalog.Sorts)
+        {
+            if(sort.NativeJoinedDatIndex is not int joined||sort.NativeAnchorNumberOperand is not int threshold)throw Bad("unresolved_sort_join");
+            var record=catalog.DynamicRecords.SingleOrDefault(x=>x.Index==joined)??throw Bad("missing_dat_record");
+            var template=Bind(record.Template);
+            var anchors=record.CandidateAnchors.Select(p=>new SourceNativeSpawnDescriptor(map,template.SourceTemplateKey,template.SourceTemplateLookupHash,
+                table,template.TemplatePhysicalLine,template.TemplateRowSha256,dat!,sort.IniIndex,record.Index,record.FileOffset,record.RecordSha256,
+                p.Index,p.FileOffset,new(p.X,p.Y),SourceSpawnPointKind.CandidateAnchor,null,new(p.X,p.Y))).ToArray();
+            foreach(var a in anchors)if(SourceNativeSpawnValidation.Locate(a.Native,rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("anchor_outside_source_map");
+            sorts.Add(new(sort.IniIndex,sort.IniNameLine,record.DisplayName,sort.LevelOperand1,sort.LevelOperand2,sort.InitialCreationAttempts,joined,threshold,
+                sort.MatchingDatIndices,template,record.Raw64,record.Raw65,record.Raw66,record.Script,record.ScriptRawHex,anchors));
+        }
+        var fixedPlans=new List<SourceWorldFixedPlan>();var regionPlans=new List<SourceWorldRegionPlan>();
+        foreach(var region in catalog.Regions)
+        {
+            var proof=region.Source is null?null:proofs[region.VirtualPath];
+            regionPlans.Add(new(region.X,region.Y,region.VirtualPath,proof,region.DirectoryWords,region.NpcHeaderWords));
+            foreach(var npc in region.FixedNpcs)
+            {
+                var point=new SourceNativePoint(npc.X,npc.Y);var location=SourceNativeSpawnValidation.Locate(point,rect);
+                if(proof is null||location.Status!=SourceNativeLocationStatus.InRange||location.Grid.RegionX!=region.X||location.Grid.RegionY!=region.Y)throw Bad("fixed_region_conflict");
+                fixedPlans.Add(new(Bind(npc.Template),proof,region.X,region.Y,npc.Index,npc.FileOffset,npc.RecordSha256,npc.DisplayName,point,location,
+                    npc.Raw72,npc.Raw74,npc.Raw76,npc.Script,npc.ScriptRawHex));
+            }
+        }
+        // Explicit policy order: catalog INI order, then increasing attempt ordinal. Native replay adapters must preserve cross-call state.
+        var result=new List<SourceWorldAttempt>(attempts);
+        string policyId=placement.PolicyId,policySha=SourceWorldPlanningIdentity.Hex(placement.IdentitySha256);
+        foreach(var sort in sorts)for(int n=0;n<sort.RequestedAttempts;n++)
+        {
+            var decision=placement.Select(new(map,sort,n));
+            if(decision.AnchorOrdinal<0||decision.AnchorOrdinal>=sort.Anchors.Count)throw Bad("policy_anchor_ordinal");
+            var a=sort.Anchors[decision.AnchorOrdinal];var p=decision.NewCandidatePoint;
+            var location=SourceNativeSpawnValidation.Locate(p,rect);
+            if(location.Status!=SourceNativeLocationStatus.InRange)throw Bad("candidate_outside_source_map");
+            var candidate=new SourceNativeSpawnDescriptor(map,a.SourceTemplateKey,a.SourceTemplateLookupHash,table,a.TemplatePhysicalLine,a.TemplateRowSha256,
+                a.SpawnDat,a.IniSortIndex,a.DatRecordIndex,a.DatRecordOffset,a.DatRecordSha256,a.AnchorIndex,a.AnchorFileOffset,a.Native,
+                SourceSpawnPointKind.PlacementCandidate,n,p);
+            result.Add(new(sort,n,policyId,policySha,decision.OriginalStatus,a,decision.OriginalSelectedPoint,candidate,location,display.Assess(candidate)));
+        }
+        if(placement.PolicyId!=policyId||placement.IdentitySha256!=policySha)throw Bad("policy_identity_changed");
+        return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256);
+    }
+    private static SourceSpawnDescriptorException Bad(string code)=>new("source_world_"+code);
+}
+internal static class SourceWorldPlanningIdentity
+{
+    internal static string Hex(string value)
+    {if(value is null||value.Length!=64||value.Any(c=>!Uri.IsHexDigit(c)))throw new SourceSpawnDescriptorException("source_world_policy_sha");return value.ToLowerInvariant();}
+    internal static string Digest(Action<BinaryWriter> write)
+    {using var stream=new MemoryStream();using(var writer=new BinaryWriter(stream,new UTF8Encoding(false,true),true))write(writer);return Convert.ToHexString(SHA256.HashData(stream.ToArray())).ToLowerInvariant();}
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <FoundationSourceRoot Condition="'$(FoundationSourceRoot)' == ''">$(MSBuildThisFileDirectory)../..</FoundationSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../shared/SourceWorld/*.cs" Link="Shared/%(Filename).cs" />
+    <Compile Include="../../server-business/Online/SourceWorldPlanning.cs" Link="Business/SourceWorldPlanning.cs" />
+    <Compile Include="$(FoundationSourceRoot)/shared/SourceNativeSpawnDescriptor.cs" Link="Foundation/SourceNativeSpawnDescriptor.cs" />
+    <Compile Include="$(FoundationSourceRoot)/shared/SourceNativeSpawnValidation.cs" Link="Foundation/SourceNativeSpawnValidation.cs" />
+    <Compile Include="$(FoundationSourceRoot)/shared/NewSourceSpawnDisplayProjection.cs" Link="Foundation/NewSourceSpawnDisplayProjection.cs" />
+    <Compile Include="$(FoundationSourceRoot)/shared/SourceVisuals/SourceVisualCatalog.cs" Link="Foundation/SourceVisualCatalog.cs" />
+    <Compile Include="$(FoundationSourceRoot)/server/GS/SourceSpawnCatalog/New_GsSpawnCatalog*.cs" Link="Foundation/%(Filename).cs" />
+    <Compile Include="$(FoundationSourceRoot)/server/GS/Files/Recovered_GsFileSource.cs" Link="Foundation/Recovered_GsFileSource.cs" />
+    <Compile Include="$(FoundationSourceRoot)/server/GS/Pak/Recovered_KapkArchive.cs" Link="Foundation/Recovered_KapkArchive.cs" />
+    <Compile Include="$(FoundationSourceRoot)/server/GS/WalkStep/NewMobilePopulationBudget.cs" Link="Foundation/NewMobilePopulationBudget.cs" />
+  </ItemGroup>
+</Project>
