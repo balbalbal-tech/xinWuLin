@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+<PropertyGroup><HostProject Condition="'$(HostProject)' == ''">$(MSBuildProjectDirectory)/../../../server-business/Online/Jianxia2.BusinessHost.csproj</HostProject></PropertyGroup>
+<ItemGroup><ProjectReference Include="$(HostProject)" /></ItemGroup>
+<Target Name="RequireIntegratedHost" BeforeTargets="PrepareForBuild"><Error Condition="!Exists('$(HostProject)')" Text="HostProject must point to an isolated integrated Host project. No mocks or copied Policy are used." /></Target>
+</Project>

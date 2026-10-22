@@ -35,7 +35,7 @@ internal sealed partial class CombatTestCombatService
         foreach(var receipt in test.Receipts)
         {
             RespawnAtCursor();cursor++;
-            if(receipt.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons")
+            if(CombatTestItemPolicy.IsGrantAction(receipt.Action))
             {
                 var grant=test.Items?.Grants.SingleOrDefault(g=>g.OperationId==receipt.OperationId);Require(grant is not null);
                 foreach(var delta in grant!.Deltas)issuedBefore.Add(delta.InstanceId);continue;
