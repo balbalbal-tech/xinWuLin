@@ -21,6 +21,7 @@ public sealed partial class BusinessServer
     private static StarterStoryMobileV2Catalog? PrepareMobileTaskFlow(BusinessServerOptions options)
     {
         int version=options.MobileBootstrap?.TaskFlowVersion??0;
+        if(options.MobileBootstrap?.TaskExperienceRulesVersion is not(null or 1 or 2)||version==0&&options.MobileBootstrap?.TaskExperienceRulesVersion==2)throw new InvalidDataException("mobile_task_experience_rules_options");
         if(version==0)return null;
         if(version!=MobileTaskFlowContract.Version||options.MobileBootstrap?.EnableStarter261!=true||
             options.MobileBootstrap.EnableManualLevelUp!=true||options.StarterStoryRoot is null||
@@ -31,7 +32,7 @@ public sealed partial class BusinessServer
            mobile.EnableWeaponSupply||mobile.EnableWeaponInstance||mobile.EnableEquipmentCombat||mobile.EnableTumoDemo||mobile.EnableBladeActionDemo||
            mobile.EnableBladeRootCombat||mobile.EnableBladeRootField||mobile.EnableBladeRootEndurance)
             throw new InvalidDataException("mobile_task_v2_profile_combination_unsupported");
-        return StarterStoryMobileV2Catalog.Load(options.StarterStoryRoot);
+        return StarterStoryMobileV2Catalog.Load(options.StarterStoryRoot,mobile.TaskExperienceRulesVersion);
     }
     // Pure negotiation: root commits this decision only after all feature checks.
     private bool PreflightMobileTaskFlow(int version,bool starter,bool manual,out TaskFlowAuthenticationDecision decision,out string error)

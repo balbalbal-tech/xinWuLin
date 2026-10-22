@@ -97,7 +97,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
         RequireShape(owner,extension);
         yield return extension.Stick;yield return extension.Spear;
     }
-    internal static long NextInstanceId(StoredTumoWeaponOwner owner,bool medicineGranted)=>ConfiguredWeaponPolicy.NextInstance(owner,HasExtension(owner)?10:medicineGranted?8:4);
+    internal static long NextInstanceId(StoredTumoWeaponOwner owner,bool medicineGranted,ConfiguredMedicineGrantV3? configuredMedicine=null)=>RootDynamicInventoryPolicy.Current(owner,medicineGranted,configuredMedicine);
     private static bool Token(string? value)=>value is{Length:64}&&value.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c));
     private static void RequireRootOwner(StoredTumoWeaponOwner owner)
     {
@@ -157,15 +157,15 @@ internal static partial class MobileRootWeaponExtensionPolicy
     // medicineGranted comes from the validated optional medicine owner, NOT from
     // Items/NextInstanceId. heldMedicineInstances excludes exhausted stacks.
     internal static void ValidateInventoryMembership(StoredTumoWeaponOwner owner,StoredAdventureInventory inventory,
-        bool medicineGranted,IEnumerable<long> heldMedicineInstances)
+        bool medicineGranted,IEnumerable<long> heldMedicineInstances,ConfiguredMedicineGrantV3? configuredMedicine=null)
     {
         RequireRootOwner(owner);
         var medicine=heldMedicineInstances.ToArray();
-        if(medicine.Any(i=>i is<4 or>7)||medicine.Distinct().Count()!=medicine.Length||!medicineGranted&&medicine.Length!=0)
+        if(medicine.Any(i=>i is<4 or>7&&i!=configuredMedicine?.Item.SourceInstanceId)||medicine.Distinct().Count()!=medicine.Length||!medicineGranted&&medicine.Length!=0)
             throw new InvalidDataException("root_weapon_extension_medicine_membership");
         long[] weapons=ConfiguredWeaponPolicy.UnionInstances(owner,HasExtension(owner)?new long[]{1,2,3,8,9}:new long[]{1,2,3});
         var expected=weapons.Concat(medicine).ToHashSet();
-        if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=NextInstanceId(owner,medicineGranted)||inventory.Items is null||
+        if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=NextInstanceId(owner,medicineGranted,configuredMedicine)||inventory.Items is null||
            inventory.Items.Count!=expected.Count||!expected.SetEquals(inventory.Items.Keys)||inventory.StorageSlots is not null||
            inventory.Equipment is null||inventory.Equipment.Count>1||inventory.Equipment.Keys.Any(k=>k!=2)||inventory.Equipment.Values.Any(i=>!weapons.Contains(i)))
             throw new InvalidDataException("root_weapon_extension_inventory_membership");
@@ -181,13 +181,13 @@ internal static partial class MobileRootWeaponExtensionPolicy
     }
     internal static MobileRootWeaponGrantProposal StageGrant(StoredTumoWeaponOwner owner,StoredAdventureInventory inventory,
         MobileRootWeaponGrantRequest request,IEnumerable<MobileWeaponWireIdentity> completeIdentifiers,
-        bool medicineGranted,IEnumerable<long> heldMedicineInstances)
+        bool medicineGranted,IEnumerable<long> heldMedicineInstances,ConfiguredMedicineGrantV3? configuredMedicine=null)
     {
         RequireRootOwner(owner);
         if(request.Character!=owner.Character||request.Generation!=owner.Generation||!Token(request.OperationId)||!Token(request.RequestHash))
             throw new InvalidOperationException("root_weapon_extension_request_owner");
         var medicine=heldMedicineInstances.ToArray();
-        ValidateInventoryMembership(owner,inventory,medicineGranted,medicine);
+        ValidateInventoryMembership(owner,inventory,medicineGranted,medicine,configuredMedicine);
         ValidateExtension(owner,inventory,request.Generation,request.CreatedMs,request.PlayerRevision,request.ActorRevision);
         AdventureCreationService.ValidateInventory(inventory,1,allowRootMedicine:medicineGranted);
         var identities=completeIdentifiers.ToArray();MobileWeaponSupplyCatalog.RequireUniqueIdentifiers(identities);
@@ -236,14 +236,14 @@ internal static partial class MobileRootWeaponExtensionPolicy
             Character=owner.Character,Generation=owner.Generation,Stick=stick,Spear=spear,Grant=grant};
         var updated=owner with{Revision=grant.OwnerRevisionAfter,RootWeaponExtension=extension};
         var candidate=new StoredAdventureInventory{Version=inventory.Version,Width=inventory.Width,Height=inventory.Height,MaximumWeight=inventory.MaximumWeight,
-            NextInstanceId=NextInstanceId(updated,medicineGranted),BagSlots=[..inventory.BagSlots],Equipment=new(inventory.Equipment),Items=new(inventory.Items),StorageSlots=null};
+            NextInstanceId=NextInstanceId(updated,medicineGranted,configuredMedicine),BagSlots=[..inventory.BagSlots],Equipment=new(inventory.Equipment),Items=new(inventory.Items),StorageSlots=null};
         for(int index=0;index<Entries.Count;index++)
         {
             var d=Entries[index];candidate.Items.Add(d.SourceInstanceId,new StoredAdventureItem{InstanceId=d.SourceInstanceId,Generation=1,Genre=0,Detail=d.Detail,
                 Particular=d.Particular,Name=d.Name,Quantity=1,Weight=d.Weight,RequiredLevel=1,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
             candidate.BagSlots[slots[index]]=d.SourceInstanceId;
         }
-        ValidateInventoryMembership(updated,candidate,medicineGranted,medicine);
+        ValidateInventoryMembership(updated,candidate,medicineGranted,medicine,configuredMedicine);
         ValidateExtension(updated,candidate,request.Generation,request.CreatedMs,grant.PlayerRevisionAfter,request.ActorRevision);
         AdventureCreationService.ValidateInventory(candidate,1,allowRootMedicine:medicineGranted);
         return new(updated,candidate,grant.PlayerRevisionAfter,grant,false);

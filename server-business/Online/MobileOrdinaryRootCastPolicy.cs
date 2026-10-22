@@ -20,14 +20,22 @@ internal sealed record OrdinaryRootCollision(
 internal static class MobileOrdinaryRootCastPolicy
 {
     internal static bool IsOrdinary(StoredMobileTumoCast cast)=>cast.DefinitionId is MobileBladeBasicAttackContract.DefinitionId or MobileBladeBladeBasicAttackContract.DefinitionId or MobileBladeGloveBasicAttackContract.DefinitionId or MobileBladeStaffBasicAttackContract.DefinitionId;
-    internal static bool IsCurrentWeaponValid(OnlineState state,uint id,StoredMobileTumoCast cast)=>cast.DefinitionId switch
+    internal static bool IsCurrentWeaponValid(OnlineState state,uint id,StoredMobileTumoCast cast)
+    {
+        if(cast.ConfiguredAttack is not null)
+        {
+            try{ConfiguredWeaponCombatPolicy.RequireCurrent(state,id,cast);return true;}
+            catch(Exception e)when(e is InvalidDataException or InvalidOperationException or NotSupportedException){return false;}
+        }
+        return cast.DefinitionId switch
     {
         MobileBladeBasicAttackContract.DefinitionId=>OrdinaryRootCombatArithmetic.IsEmpty(state,id),
         MobileBladeBladeBasicAttackContract.DefinitionId=>OrdinaryBladeRootCombatArithmetic.IsEquipped(state,id),
         MobileBladeGloveBasicAttackContract.DefinitionId=>OrdinaryGloveRootCombatArithmetic.IsEquipped(state,id),
         MobileBladeStaffBasicAttackContract.DefinitionId=>OrdinaryStaffRootCombatArithmetic.IsEquipped(state,id),
         _=>false
-    };
+        };
+    }
     private static BasicAttackMissileSource.TickAction Inspect(StoredMobileTumoCast cast,long frame,long? activation,long? collision)=>
         cast.DefinitionId switch
         {
@@ -76,6 +84,7 @@ internal static class MobileOrdinaryRootCastPolicy
                 throw new InvalidDataException("ordinary_root_glove_weapon_snapshot");
             OrdinaryGloveRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
         }
+        else if(cast.ConfiguredAttack is not null)ConfiguredWeaponCombatPolicy.ValidateAccepted(state,id,cast);
         else
         {
             if(cast.OrdinaryAttack is not null||cast.WeaponGuid!=MobileTumoWeaponCatalog.WireGuid(id)||cast.WeaponSerial!=cast.WeaponGuid)

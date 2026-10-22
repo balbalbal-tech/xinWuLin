@@ -94,8 +94,9 @@ internal sealed partial class BusinessStore:IDisposable
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false,StarterStory.StarterStoryMobileV2Catalog? mobileTaskFlowCatalog=null)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false,StarterStory.StarterStoryMobileV2Catalog? mobileTaskFlowCatalog=null,MobileNpcLifecycleDomainV1? npcLifecycleDomain=null)
     {
+        openedNpcLifecycleDomain=npcLifecycleDomain;
         _mobileTaskFlowCatalog=mobileTaskFlowCatalog;
         MobileTumoDemoEnabled=tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled;MobileFemaleProfileEnabled=femaleProfileEnabled;MobileFemaleEquipmentEnabled=femaleEquipmentEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
@@ -104,6 +105,7 @@ internal sealed partial class BusinessStore:IDisposable
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
         try{State=File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
+            NpcLifecyclePersistence.Open(State,openedNpcLifecycleDomain,File.Exists(_file));
             MobileTaskFlowPolicy.Open(State,_mobileTaskFlowCatalog,File.Exists(_file));
             MobileFemaleProfilePolicy.Open(State,femaleProfileEnabled,File.Exists(_file),femaleEquipmentEnabled,femaleTwoPlayersEnabled);
             MobileTumoDemoPolicy.Open(State,tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,File.Exists(_file),bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,bladeRootFieldEnabled,bladeRootEnduranceEnabled);
@@ -130,7 +132,8 @@ internal sealed partial class BusinessStore:IDisposable
         ValidateMobileLoginHistories(s);
         MobileEquipmentCombatPolicy.ValidateWorld(s);
         ConfiguredWeaponPolicy.ValidateWorld(s);
-        if(s.Mode!=Mode||s.Version!=1||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
+        NpcLifecyclePersistence.Validate(s);
+        if(s.Version!=1||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
         NpcLearningService.Validate(s.Gameplay,true);
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
         foreach(var p in s.Accounts){var a=p.Value;if(a is null||p.Key!=a.Username||!AccountNameValid(a.Username)||a.Iterations!=PasswordCredentials.Iterations||Convert.FromBase64String(a.Salt).Length!=16||Convert.FromBase64String(a.PasswordHash).Length!=32)throw new InvalidDataException("online_account_schema");}
@@ -229,6 +232,7 @@ internal sealed partial class BusinessStore:IDisposable
     }
     private void ValidateHeldDomain(OnlineState state)
     {
+        NpcLifecyclePersistence.RequireExpected(state,openedNpcLifecycleDomain);
         if(MobileFemaleProfileEnabled)
         {
             if(_freshMobileNavigation is not {Map.MobileMapId:25,Map.AllowsPortalTravel:false})throw new InvalidDataException("mobile_female_map25_navigation_required");

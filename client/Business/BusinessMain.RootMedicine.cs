@@ -38,13 +38,13 @@ public partial class BusinessMain
         { _ui.ResetMobileRootMedicine(); return; }
         long scope = owner.ScopeEpoch;
         bool Current() => MobileRootMedicineOwnerCurrent(owner) && ReferenceEquals(hero, owner.Presentation.Hero) && owner.ScopeEpoch == scope;
-        _ui.ObserveMobileRootMedicine(owner, hero, _mobileTumoUiIdentity, owner.RootMedicine, owner.CanSupplyRootMedicine,
+        _ui.ObserveMobileRootMedicine(owner, hero, _mobileTumoUiIdentity, owner.RootMedicine, owner.CanSupplyRootMedicine||owner.CanSupplyConfiguredRootMedicine,
             owner.Presentation.CurrentHp, owner.Presentation.CurrentMaxHp, owner.Presentation.CurrentMp, owner.Presentation.CurrentMaxMp,
             item => Current() && owner.CanUseRootMedicine(item),
             () =>
             {
                 if (!Current() || !_ui.MobileTumoDemoOpen) return false;
-                bool queued = owner.TrySupplyRootMedicine(); ObserveMobileRootMedicine(owner); return queued;
+                bool queued = owner.CanSupplyConfiguredRootMedicine?owner.TrySupplyConfiguredRootMedicine():owner.TrySupplyRootMedicine(); ObserveMobileRootMedicine(owner); return queued;
             }, (item, revision) =>
             {
                 if (!Current() || !_ui.MobileEquipmentOpen || owner.RootMedicine.Value is not { } state || state.Revision != revision ||

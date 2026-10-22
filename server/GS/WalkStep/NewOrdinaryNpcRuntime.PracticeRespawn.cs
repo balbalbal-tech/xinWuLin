@@ -4,7 +4,8 @@ namespace Jianxia2.Server.GS.WalkStep;
 public sealed record OrdinaryPracticeRespawnDue(object RootLifetime,uint Frame,int Deadline,int DelayFrames);
 public sealed partial class NewOrdinaryNpcRuntime
 {
-    private readonly bool practiceRespawn540;
+    private readonly bool practiceRespawn540; // legacy capability name, not the duration
+    private readonly int practiceRespawnFrames=540;
     public int ReadPracticeRespawnDelay()
     {
         lock(gate)
@@ -23,7 +24,7 @@ public sealed partial class NewOrdinaryNpcRuntime
             var death=authority.NewInspectOrdinaryDeath();
             int delay=authority.NewReadPracticeRespawnDelay(root);
             uint frame=checked((uint)lastFrame);
-            if(death.Action!=6||!death.Dead||death.Occupancy||delay!=540||unchecked((int)frame)<=death.Duration)
+            if(death.Action!=6||!death.Dead||death.Occupancy||delay!=practiceRespawnFrames||unchecked((int)frame)<=death.Duration)
                 throw new InvalidOperationException("practice_respawn_source_boundary_changed");
             return new(root,frame,death.Duration,delay);
         }

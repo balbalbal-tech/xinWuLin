@@ -43,6 +43,7 @@ public sealed partial class BusinessServer
         var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
         var snap=old.Creature.Capture();
         var health=old.Creature.CombatTargetHealth;var gsDomain=old.Creature.GsHealthDomain;
+        if(old.Creature.GsLifecycleDomain!=MobileGsNpcLifecycleDomain)throw new InvalidOperationException("combat_rebuild_lifecycle_domain");
         if(!snap.Live||!snap.IsDead||snap.ResourceState.MaxHp!=old.Creature.CombatMaximumHp||
             (gsDomain is null?health!=(MobileBladeRootEnduranceEnabled&&Jianxia2.Shared.MobileBladeEnduranceCampContract.IsTarget(old.Subject.SourceNpcId)?Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth:Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth):gsDomain!=MobileGsNpcHealthDomain)||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
             throw new InvalidOperationException("combat_rebuild_common_dead_owner");
@@ -79,7 +80,7 @@ public sealed partial class BusinessServer
             // Exact release before allocation: the selected seven-slot pool can
             // be full, and two live roots may not share the source UID.
             old.Dispose();
-            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth,old.Creature.RootEnemyChaseEnabled,old.Creature.GsHealthDomain);
+            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth,old.Creature.RootEnemyChaseEnabled,old.Creature.GsHealthDomain,old.Creature.GsLifecycleDomain);
             fresh.BindMapSampler(sampler);
             maps.ReplaceRetiredCombatEntry(old,fresh);
             foreach(var r in replacements)

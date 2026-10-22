@@ -115,7 +115,7 @@ internal static class MobileTumoEquipmentPolicy
         bool rootMedicine=dual&&MobileRootMedicinePolicy.HasMedicine(state,id);
         if(dual)
         {
-            MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(owner,inventory,rootMedicine,MobileRootMedicinePolicy.Items(state,id).Select(i=>i.SourceInstanceId));
+            MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(owner,inventory,rootMedicine,MobileRootMedicinePolicy.Items(state,id).Select(i=>i.SourceInstanceId),MobileRootMedicinePolicy.ConfiguredGrant(state,id));
             MobileRootWeaponExtensionPolicy.ValidateExtension(owner,inventory,player.CharacterGeneration,player.CreatedUtc.ToUnixTimeMilliseconds(),player.Revision,actor.Revision);
         }
         else if(owner.RootWeaponExtension is not null||inventory is null||inventory.Version!=1||inventory.NextInstanceId!=2||inventory.Items is null||inventory.Items.Count!=1||
@@ -212,7 +212,9 @@ internal static class MobileTumoEquipmentPolicy
     }
     internal static (uint Equipment,uint Bag) StageSwap(OnlineState next,uint id,uint sourceSlot,uint targetSlot,bool equip)
     {
-        ValidatePlayer(next,id);var owner=Find(next,id)!;var player=next.AdventurePlayers[id];var inventory=player.Inventory;uint bag;
+        ValidatePlayer(next,id);
+        if(next.MobileTumoCasts?.GetValueOrDefault(id)?.Casts.LastOrDefault() is{Status:"pending",ConfiguredAttack:not null})throw new InvalidOperationException("configured_combat_pending_equip_forbidden");
+        var owner=Find(next,id)!;var player=next.AdventurePlayers[id];var inventory=player.Inventory;uint bag;
         if(equip)
         {
             if(sourceSlot>=64||inventory.BagSlots[(int)sourceSlot] is not >0||targetSlot!=uint.MaxValue&&targetSlot!=11)

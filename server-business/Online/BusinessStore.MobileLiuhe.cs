@@ -37,7 +37,7 @@ internal static class MobileLiuheRootPolicy
     }
     internal static StoredMobileTumoCasts Activated(StoredMobileTumoCasts owner,MobileBladeActionDefinition definition)
     {
-        if(!MobileLiuheRootContract.MatchesDefinition(definition))return owner;
+        if(!MobileLiuheRootContract.MatchesExecutionDefinition(definition))return owner;
         var first=owner.Casts.FirstOrDefault(Is)??throw new InvalidOperationException("liuhe_accept_receipt_required");
         if(owner.LiuhePolicyId is not null){ValidateMarker(owner);return owner;}
         if(owner.LiuhePolicySha256 is not null||owner.LiuhePolicyFirstSequence is not null||
@@ -54,7 +54,7 @@ internal static class MobileLiuheRootPolicy
             if(c.LiuheSnapshot is not null)throw new InvalidDataException("liuhe_snapshot_for_other_root");
             return;
         }
-        if(c.SourceSkillId!=110||c.DisplaySkillId!=11798||c.SkillLevel!=1||c.ManaCost!=5||
+        if(c.SourceSkillId!=110||c.DisplaySkillId!=11798||c.SkillLevel!=1||c.ManaCost!=(MobileLuohanRootContract.RequirementForDefinitionId(c.DefinitionId)?.Amount??-1)||
             c.BawangSnapshot is not null||c.GunsaoSnapshot is not null||c.MagicAttack is not null||c.PhysicalAttack is not null||c.OrdinaryAttack is not null||c.OrdinaryMissile is not null||
             c.WuyingThree is not null||c.MeihuaSnapshot is not null||c.LieyangTwo is not null||c.QiongtuSnapshot is not null||
             c.JingangSnapshot is not null||c.JingangCleanup is not null||c.AggregatedQi is not null||c.AggregatedQiExtension is not null||

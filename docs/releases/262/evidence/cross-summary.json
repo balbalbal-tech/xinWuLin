@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "smallTestBuilds": [
+    {
+      "label": "entry-root-r1",
+      "exit": 0,
+      "logSha256": "49c605c71bc3be09951ac972bc0b5f8776f75f69940d9028ab81e47cb051a215"
+    },
+    {
+      "label": "entry-task-r1",
+      "exit": 0,
+      "logSha256": "672bdb7243207e01b70901c60c32adcf71851557088ab6c02de2edc5433d9c86"
+    },
+    {
+      "label": "entry-npc-r2",
+      "exit": 0,
+      "logSha256": "ccb4d1842cbcdc4f0392047b1913753ed2d7a80301f961ca907f06fd7df8acca"
+    }
+  ],
+  "rootCurrentCatalog": 46,
+  "rootCurrentWorld": 56,
+  "sourceManifestSha256": "e1c22b6cf6867b06295d0597226a2ccf20299deda67c023e34306625a709897b",
+  "mergedSourcePaths": 177,
+  "sameFinalProductionBinaries": true,
+  "sameRootTestBinary": true,
+  "guiTested": false,
+  "checks": 1323,
+  "runs": [
+    {
+      "label": "entry-root-a-r1",
+      "exit": 0,
+      "checks": 92,
+      "testDllSha256": "e0faf694242c7ead46c37c6bf1f1ccfe21558b786ee2c9139e45ca6f836fc9ae",
+      "runLogSha256": "a74348652d5caa1541b852c6d173715cf9ab3b3afd28fd58422db25381ad23cc",
+      "result": {
+        "Result": "PASS",
+        "Checks": 92,
+        "Catalog": 46,
+        "World": 56,
+        "WeaponOwner": 5,
+        "MedicineOwner": 3,
+        "Source": "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82",
+        "Damage": 62,
+        "MedicineBefore": 1,
+        "MedicineAfter": 70,
+        "FinalHp": 54,
+        "FinalMp": 101,
+        "NextInstance": 13,
+        "GuiTested": false
+      },
+      "combat": {
+        "Catalog": 46,
+        "World": 56,
+        "Owner": 5,
+        "SourceSkillId": 3,
+        "SourceInstanceId": 10,
+        "SourceSha256": "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82",
+        "RowSha256": "de769523241f8c4ae97f741268a288c16dc25218ddad4d24412fdc5735329c13",
+        "DefinitionSha256": "c355d0da1bbdf40969900b1bec8e1054a41aff9d550d6d1ce023c48d2ef4e450",
+        "PhysicalPacked": 4784167,
+        "Damage": 62,
+        "HpAfter": 1378,
+        "Outcome": "hit"
+      },
+      "distinctProcessTcpChecks": 8
+    },
+    {
+      "label": "entry-root-b-r1",
+      "exit": 0,
+      "checks": 92,
+      "testDllSha256": "e0faf694242c7ead46c37c6bf1f1ccfe21558b786ee2c9139e45ca6f836fc9ae",
+      "runLogSha256": "6a9fee0a397499a4f3c37c3d3c8c499f4e4173a5f4869a2ddbe6caf58b520b2d",
+      "result": {
+        "Result": "PASS",
+        "Checks": 92,
+        "Catalog": 46,
+        "World": 56,
+        "WeaponOwner": 5,
+        "MedicineOwner": 3,
+        "Source": "6dfc271b0f86a438d12cefe692b01ee9408296782711e1de01b0c96c884189b2",
+        "Damage": 347,
+        "MedicineBefore": 1,
+        "MedicineAfter": 70,
+        "FinalHp": 54,
+        "FinalMp": 101,
+        "NextInstance": 13,
+        "GuiTested": false
+      },
+      "combat": {
+        "Catalog": 46,
+        "World": 56,
+        "Owner": 5,
+        "SourceSkillId": 3,
+        "SourceInstanceId": 10,
+        "SourceSha256": "6dfc271b0f86a438d12cefe692b01ee9408296782711e1de01b0c96c884189b2",
+        "RowSha256": "e50d39e0b90eb24bfdf1f9f0117bc6adbff8d4de053219b2961d481bbced3b27",
+        "DefinitionSha256": "76f4f54fba113785d8ba74b431f9b713d012d8969738124707617b2be21c2b28",
+        "PhysicalPacked": 26280141,
+        "Damage": 347,
+        "HpAfter": 1093,
+        "Outcome": "hit"
+      },
+      "distinctProcessTcpChecks": 8
+    },
+    {
+      "label": "entry-task-positive-r1",
+      "exit": 0,
+      "checks": 89,
+      "testDllSha256": "f2610493e1c4d15ff872d621d209a45827e4fbf93d42b8f52960ac5e4397439a",
+      "runLogSha256": "d7a23f7e3daf651fc7137a40d73cb88e06d9641a0138b4e2e0f4460997bf3f5c"
+    },
+    {
+      "label": "entry-task-production-r1",
+      "exit": 0,
+      "checks": 74,
+      "testDllSha256": "f2610493e1c4d15ff872d621d209a45827e4fbf93d42b8f52960ac5e4397439a",
+      "runLogSha256": "8df3a2488b62b18c9c41adc6f8de93d9e47bfbc9250b5f091982dedd0b687f30"
+    },
+    {
+      "label": "entry-npc-default-r2",
+      "exit": 0,
+      "checks": 686,
+      "testDllSha256": "e4d8b68708b50813a80abdfdd499266056709dbfd41141a849224b57ff9f7a23",
+      "runLogSha256": "ace49f499a9e054d796ff2f5669bf4c4eb0cc8f9be27669c6b26786b6fab3177"
+    },
+    {
+      "label": "entry-npc-third-r2",
+      "exit": 0,
+      "checks": 274,
+      "testDllSha256": "e4d8b68708b50813a80abdfdd499266056709dbfd41141a849224b57ff9f7a23",
+      "runLogSha256": "bca0839a4f19f6c1e92de0f720d795ac8919b31496616d5680b36c2ba1e0da79"
+    }
+  ],
+  "limitations": [
+    "Task37 EXP uses an explicit in-memory test source catalog, not a changed original source file.",
+    "Root configured equipment grants use trusted Store approval; actual wear and combat use TCP.",
+    "No GUI or normal application launch is implied by this harness.",
+    "NPC modes remain separate from root; startup exclusion guards are retained.",
+    "Integer-space allocator saturation is not claimed; consumed medicine ID reservation and quota exhaustion are covered."
+  ],
+  "historicalHashNote": "runLogSha256 and build log hashes identify original recorded evidence before path normalization. Packaged file hashes and original-to-packaged mappings are in provenance.json."
+}

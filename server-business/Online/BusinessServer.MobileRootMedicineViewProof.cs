@@ -9,7 +9,7 @@ public sealed partial class BusinessServer
     private sealed record RootMedicinePublishedView(long Medicine,long Player,long Actor,string Fingerprint,long Started,object Lease,object Runtime);
     private void RememberRootMedicineSupplyView(Peer peer,MobileSelection scope,RootMedicineSession session,MobileRootMedicineState view)
     {
-        if(!view.CanSupply)return;
+        if(!view.CanSupply&&!view.CanSupplyConfigured)return;
         if(session.Views.Count>=16)session.Views.Remove(session.Views.Keys.Min());
         session.Views[view.StateSequence]=new(view.Revision,view.PlayerRevision,view.PositionRevision,RootPublishedSemanticFingerprint(_store.State,scope.Character),
             _time.GetTimestamp(),scope.PlayerConnection!,scope.Runtime!);

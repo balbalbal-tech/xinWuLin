@@ -8,13 +8,15 @@ internal sealed record StoredRootMedicineExecutionV2(
     [property:JsonRequired] IReadOnlyList<MobileRootMedicineUseReceipt> Uses);
 internal static partial class MobileRootMedicinePolicy
 {
-    internal static IEnumerable<MobileRootMedicineUseReceipt> AllUses(StoredMobileRootMedicine owner)=>owner.Uses.Concat(owner.ExecutionV2?.Uses??[]);
+    internal static IEnumerable<MobileRootMedicineUseReceipt> AllUses(StoredMobileRootMedicine owner)=>owner.Uses.Concat(owner.ExecutionV2?.Uses??[]).Concat(owner.ConfiguredV3?.Uses??[]);
     internal static long LatestUseMs(StoredMobileRootMedicine owner)=>AllUses(owner).LastOrDefault()?.AcceptedMs??0;
     private static string LegacyDigest(StoredMobileRootMedicine owner,long revision)=>Convert.ToHexString(SHA256.HashData(
         JsonSerializer.SerializeToUtf8Bytes(owner with{Version=1,Revision=revision,ExecutionV2=null},BusinessStore.Json))).ToLowerInvariant();
     private static bool VersionShape(StoredMobileRootMedicine owner)
     {
         if(owner.Uses is null)return false;
+        if(owner.Version==3)return Version3Shape(owner);
+        if(owner.ConfiguredV3 is not null)return false;
         if(owner.Version==1)return owner.ExecutionV2 is null&&owner.Uses.All(u=>u is not null&&u.PolicyVersion==1&&u.Execution is null);
         return owner.Version==2&&owner.ExecutionV2 is{} v&&v.Uses is{Count:>=1 and<=200}&&
             v.LegacyRevision==1L+owner.Uses.Count&&v.LegacySha256==LegacyDigest(owner,v.LegacyRevision)&&
@@ -28,6 +30,7 @@ internal static partial class MobileRootMedicinePolicy
         var owner=m.RootMedicine??throw new InvalidOperationException("root_medicine_not_supplied");
         if(AllUses(owner).FirstOrDefault(u=>u.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash)throw new InvalidOperationException("root_medicine_replay_conflict");return prior;}
+        if(owner.Version==3)throw new InvalidOperationException("root_medicine_v3_required");
         if(owner.Grant.OperationId==operation)throw new InvalidOperationException("root_medicine_operation_conflict");
         RequireAvailable(next,id,m,now);
         if(owner.Revision!=expectedMedicineRevision||!MobileRootMedicineContract.IsItemValid(expectedItem,id)||

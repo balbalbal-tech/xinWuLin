@@ -10,11 +10,13 @@ internal sealed partial class BusinessStore
  private StoredMobileMetric RequireBasicProposal(OnlineState next,uint id,int generation,long now)
  {
   if(!MobileBasicAttackEnabled||ReferenceEquals(next,State))throw new InvalidOperationException("basic_private_proposal_required");
+  NpcLifecyclePersistence.RequireExpected(next,openedNpcLifecycleDomain);
   MobileBasicAttackPolicy.RequireOwner(next,id,generation);MobileBasicAttackPolicy.Validate(next);
   if(now<next.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-MobileBasicAttackPolicy.MinimumActionMs)
    throw new InvalidDataException("basic_clock_domain");
   var metric=next.MobileMetricRecords[id];
   if(metric.BasicAttack is {} old&&MobileBasicAttackPolicy.RequireDomain(old)!=MobileBasicNpcHealthDomain)throw new InvalidOperationException("basic_health_history_domain_mismatch_fresh_profile_required");
+  if(metric.BasicAttack is {} history&&history.NpcLifecycleDomain!=MobileBasicNpcLifecycleDomain)throw new InvalidOperationException("basic_lifecycle_history_domain_mismatch_fresh_profile_required");
   return metric;
  }
  private static void PutBasic(OnlineState next,uint id,StoredMobileMetric metric,StoredMobileBasicAttack value)
@@ -40,8 +42,8 @@ internal sealed partial class BusinessStore
   if(v is null)
   {
    if(initialAttack==0)throw new InvalidDataException("basic_attack_seed_zero");
-   v=new(MobileBasicNpcHealthDomain is null?MobileBasicAttackPolicy.Id:Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy,MobileBasicAttackPolicy.SourceSha256,MobileBasicAttackPolicy.ProfileFor(MobileBasicNpcHealthDomain),generation,
-    initialProbability,initialAttack,initialProbability,initialAttack,[]){NpcHealthDomainV2=MobileBasicNpcHealthDomain};
+   v=new(MobileBasicNpcLifecycleDomain is not null?Jianxia2.Shared.MobileNpcLifecycleDomainContract.BasicAttackPolicy:MobileBasicNpcHealthDomain is null?MobileBasicAttackPolicy.Id:Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy,MobileBasicAttackPolicy.SourceSha256,MobileBasicAttackPolicy.ProfileFor(MobileBasicNpcHealthDomain),generation,
+    initialProbability,initialAttack,initialProbability,initialAttack,[]){NpcHealthDomainV2=MobileBasicNpcHealthDomain,NpcLifecycleDomain=MobileBasicNpcLifecycleDomain};
   }
   var root=new MobileBasicRootReceipt(v.Casts.Count+1L,operation,now,checked(now+MobileBasicAttackPolicy.MinimumActionMs),frame,origin,target,"pending");
   PutBasic(next,id,m,v with{Casts=v.Casts.Append(root).ToArray()});return root;

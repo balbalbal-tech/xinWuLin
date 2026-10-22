@@ -40,7 +40,7 @@ public static class MobileAggregatedQiRecoveryWireContract
         _=>false
     };
     public static bool MatchesState(MobileTumoDemoState? state,string? mode)=>state is not null&&KnownMode(mode)&&
-        state.PolicyId==StatePolicy(mode)&&MobileBladeManaV2Contract.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions)&&state.MapId is 25 or 8&&
+        state.PolicyId==StatePolicy(mode)&&MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions)&&state.MapId is 25 or 8&&
         MatchesCatalog(state.Definitions,mode)&&MobileAggregatedQiRecoveryContract.IsViewValid(state.AggregatedQi)&&
         (mode==MobileBladeRootEnduranceContract.RuntimeMode?state.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth:state.TargetHealth is null)&&
         (!state.TargetKnown||state.MapId==8&&TargetAllowed(mode,state.TargetUid))&&

@@ -4,16 +4,16 @@ public sealed partial class MobileBootstrapClient
 {
  private bool TryDecodeConfiguredEquipmentSelection(Packet packet,out ActionResult result,out bool stale)
  {
-  stale=false;if(!ConfiguredWeaponSelectionResult.TryDecode(packet,out result))return false;
+  stale=false;if(!ConfiguredWeaponSelectionResult.TryDecode(packet,out result,_configuredCombatAccepted))return false;
   stale=!_configuredEquipmentAccepted||Phase!=MobileBootstrapPhase.Selecting||!_pending.TryGetValue(result.RequestId,out var op)||op!=Op.CharacterSelect;
-  if(!stale)ConfiguredWeaponViewValidation.Validate(result.ConfiguredEquipment!,_selectingCharacter);
+  if(!stale){ConfiguredWeaponViewValidation.Validate(result.ConfiguredEquipment!,_selectingCharacter,_configuredCombatAccepted);ConfiguredWeaponSourceOffers.ValidateView(_configuredSourceOffer,result.ConfiguredEquipment!);}
   return true;
  }
  private bool _configuredEquipmentAccepted;
  private ConfiguredWeaponViewV2? _configuredEquipmentView;
  private void AcceptConfiguredEquipmentSelection(ConfiguredWeaponViewV2? view)
  {
-  if(view is not null){if(!_configuredEquipmentAccepted)throw new InvalidDataException("configured_view_capability");ConfiguredWeaponViewValidation.Validate(view,_selectingCharacter);}
+  if(view is not null){if(!_configuredEquipmentAccepted)throw new InvalidDataException("configured_view_capability");ConfiguredWeaponViewValidation.Validate(view,_selectingCharacter,_configuredCombatAccepted);ConfiguredWeaponSourceOffers.ValidateView(_configuredSourceOffer,view);}
   _configuredEquipmentView=view is null?null:view with{Items=Array.AsReadOnly(view.Items.ToArray())};
  }
  private Versioned PrepareConfiguredEquipmentAuthentication(ushort op,Versioned value)

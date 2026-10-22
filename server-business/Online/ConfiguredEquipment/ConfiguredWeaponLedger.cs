@@ -7,7 +7,10 @@ internal sealed record ConfiguredWeaponReceiptV2(
  [property:JsonRequired] long OwnerRevisionBefore,[property:JsonRequired] long OwnerRevisionAfter,
  [property:JsonRequired] long PlayerRevisionBefore,[property:JsonRequired] long PlayerRevisionAfter,[property:JsonRequired] long ActorRevision,
  [property:JsonRequired] string TemplateKey,[property:JsonRequired] string DefinitionSha256,[property:JsonRequired] int ClaimLimit,
- [property:JsonRequired] int InitialBagSlot,[property:JsonRequired] StoredTumoWeaponInstance Instance);
+ [property:JsonRequired] int InitialBagSlot,[property:JsonRequired] StoredTumoWeaponInstance Instance)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public ConfiguredWeaponSourceBindingV3? SourceBinding{get;init;}
+}
 internal sealed record ConfiguredWeaponLedgerV2(
  [property:JsonRequired] int Version,[property:JsonRequired] long NextInstanceId,[property:JsonRequired] IReadOnlyList<ConfiguredWeaponReceiptV2> Receipts);
 internal sealed partial record StoredTumoWeaponOwner
@@ -22,7 +25,16 @@ internal sealed partial class OnlineState
 internal sealed class ConfiguredWeaponGrantApproval
 {
  internal uint Character{get;} internal int Generation{get;} internal string TemplateKey{get;} internal int ClaimLimit{get;}
- private ConfiguredWeaponGrantApproval(uint c,int g,string key,int limit){Character=c;Generation=g;TemplateKey=key;ClaimLimit=limit;}
+ internal ConfiguredWeaponSourceBindingV3? SourceBinding{get;}
+ private ConfiguredWeaponGrantApproval(uint c,int g,string key,int limit,ConfiguredWeaponSourceBindingV3? source=null){Character=c;Generation=g;TemplateKey=key;ClaimLimit=limit;SourceBinding=source;}
+ internal static ConfiguredWeaponGrantApproval AuthorizeSource(uint authenticatedCharacter,int generation,string key,string sourceSha256,
+     IReadOnlySet<uint> serverEligibleCharacters,IReadOnlySet<string> serverAllowedTemplates,IReadOnlySet<string> serverAllowedSources,int claimLimit)
+ {
+  var original=Authorize(authenticatedCharacter,generation,key,serverEligibleCharacters,serverAllowedTemplates,claimLimit);
+  if(!serverAllowedSources.Contains(sourceSha256))throw new InvalidOperationException("configured_source_grant_not_authorized");
+  var binding=ConfiguredWeaponSourceRegistry.Shipping.GrantBinding(sourceSha256,key);
+  return new(original.Character,original.Generation,original.TemplateKey,original.ClaimLimit,binding);
+ }
  internal static ConfiguredWeaponGrantApproval Authorize(uint authenticatedCharacter,int generation,string key,
      IReadOnlySet<uint> serverEligibleCharacters,IReadOnlySet<string> serverAllowedTemplates,int claimLimit)
  {

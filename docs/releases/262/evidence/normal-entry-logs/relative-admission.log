@@ -1,0 +1,5 @@
+Unhandled exception. System.IO.InvalidDataException: configured_combat_launch_isolated_root_profile_required
+   at Jianxia2.Shared.ConfiguredWeaponCombatLaunch.ServerAdmission(String[] args, Boolean rootProfile) in $SOURCE_ROOT/shared/ConfiguredWeaponCombatLaunch.cs:line 19
+   at Jianxia2.BusinessHost.BusinessEntry.RunAsync(String[] args) in $SOURCE_ROOT/server-business/Online/BusinessEntry.cs:line 18
+   at Program.<Main>$(String[] args) in $SOURCE_ROOT/server-business/Online/Program.cs:line 2
+   at Program.<Main>(String[] args)

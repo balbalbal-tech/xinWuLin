@@ -1,0 +1,584 @@
+{
+  "transforms": "Private execution paths normalized; repeated source bindings deduplicated; packaging runners parameterized. Assertions and production source unchanged.",
+  "files": [
+    {
+      "path": "docs/releases/262/RELEASE_NOTES.md",
+      "sha256": "872e406a35b960afb1479dae35ddcfda161e64795b5e9b2984995833c203e8b2",
+      "bytes": 1826
+    },
+    {
+      "path": "docs/releases/262/VERIFICATION.md",
+      "sha256": "ad97f36253f1441952ecfa534973811f0468b836a958fd60539aa6078e030c3b",
+      "bytes": 1775
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-commands.json",
+      "sha256": "2b36489dd2bb28d8f0583285c5412e09ce0510a99227bb90e744d453ba064604",
+      "bytes": 2265
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-deployments.json",
+      "sha256": "cbbcc6e091db0c1c8b841c6bee52d62c643034aa5deab515a533f0fae8b9d474",
+      "bytes": 4715
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-prior-failures.json",
+      "sha256": "0f1195a49efbb7d9cb5560c70cdf5a92e9d9df737015a81e18ed9aba689dd31e",
+      "bytes": 3024,
+      "source": "cross-acceptance/evidence/PRIOR_FAILURES.json",
+      "originalSha256": "0f1195a49efbb7d9cb5560c70cdf5a92e9d9df737015a81e18ed9aba689dd31e"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-results.md",
+      "sha256": "d5ab3b407d903e1e1d66c70818d878cf1b10da5ba87b0a268f5b67ffeb2ae41d",
+      "bytes": 7891,
+      "source": "cross-acceptance/tests/RESULTS.md",
+      "originalSha256": "d06140cbc5708733e59922917d6ba965ea3352e0b8c47a2c4665b1546e73ebc7"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-npc-default-r2.log",
+      "sha256": "04e589ccde38669b18f7697d097f5bcbb92cb1140d822b2449d657079311c0da",
+      "bytes": 39959,
+      "source": "cross-acceptance/evidence/entry-npc-default-r2-run.log",
+      "originalSha256": "ace49f499a9e054d796ff2f5669bf4c4eb0cc8f9be27669c6b26786b6fab3177"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-npc-third-r2.log",
+      "sha256": "2ef050ba9a4b922ff5390c29a2fe7696f59d921150d2a12139c1424699abef75",
+      "bytes": 17684,
+      "source": "cross-acceptance/evidence/entry-npc-third-r2-run.log",
+      "originalSha256": "bca0839a4f19f6c1e92de0f720d795ac8919b31496616d5680b36c2ba1e0da79"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-root-a-r1-source.json",
+      "sha256": "0580af54d7023cd57914f14368708079c57daae43974b233be7b515adf82af1d",
+      "bytes": 270,
+      "source": "cross-acceptance/evidence/entry-root-a-r1-source.json",
+      "originalSha256": "0580af54d7023cd57914f14368708079c57daae43974b233be7b515adf82af1d"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-root-a-r1.log",
+      "sha256": "bd347720a4008702d5d5f78e72fcb883dd85a301f8794f03031ea33bde0168b7",
+      "bytes": 14602,
+      "source": "cross-acceptance/evidence/entry-root-a-r1-run.log",
+      "originalSha256": "a74348652d5caa1541b852c6d173715cf9ab3b3afd28fd58422db25381ad23cc"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-root-b-r1-source.json",
+      "sha256": "4f2b8f8d92c7c7a7e68b8066b6060e787bca8a6c149b6616369d1b791dd4ed7a",
+      "bytes": 272,
+      "source": "cross-acceptance/evidence/entry-root-b-r1-source.json",
+      "originalSha256": "4f2b8f8d92c7c7a7e68b8066b6060e787bca8a6c149b6616369d1b791dd4ed7a"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-root-b-r1.log",
+      "sha256": "1d7658e5d16a1a9b0dee70501a543f23b3bc369645c52f3210c8f5d2253a521d",
+      "bytes": 14600,
+      "source": "cross-acceptance/evidence/entry-root-b-r1-run.log",
+      "originalSha256": "6a9fee0a397499a4f3c37c3d3c8c499f4e4173a5f4869a2ddbe6caf58b520b2d"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-task-positive-r1.log",
+      "sha256": "10f078a45b20a331e83778bc11befee735c47e4dab26a03f77f03a28186ff1e3",
+      "bytes": 6772,
+      "source": "cross-acceptance/evidence/entry-task-positive-r1-run.log",
+      "originalSha256": "d7a23f7e3daf651fc7137a40d73cb88e06d9641a0138b4e2e0f4460997bf3f5c"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-runs/entry-task-production-r1.log",
+      "sha256": "f414fbcfaabf8e5a801694cbb4baecc391d2cb38371c7423fd1f6a176e75d98a",
+      "bytes": 6122,
+      "source": "cross-acceptance/evidence/entry-task-production-r1-run.log",
+      "originalSha256": "8df3a2488b62b18c9c41adc6f8de93d9e47bfbc9250b5f091982dedd0b687f30"
+    },
+    {
+      "path": "docs/releases/262/evidence/cross-summary.json",
+      "sha256": "e0988b37803e0bce3cfe8a3b4ec34f8d757c585de68c1aab366593d7a9e3bb22",
+      "bytes": 5140,
+      "source": "cross-acceptance/evidence/SUMMARY.json",
+      "originalSha256": "c47b903208ff649e11708c495d7e2f6d24fefd33816dceced0023288ba42db56"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-binaries.json",
+      "sha256": "1926fd4c27eaea35a16f37da21cfe1b788bc9bffc0cc170d8bbd9aed3ee55a8a",
+      "bytes": 16387,
+      "source": "normal-entry-acceptance/FINAL_PRODUCTION_BINARIES.json",
+      "originalSha256": "1926fd4c27eaea35a16f37da21cfe1b788bc9bffc0cc170d8bbd9aed3ee55a8a"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-commands.json",
+      "sha256": "6eb3326a6d3d2aeeb1ced99abf09ba0ac045da6642eb20aea3dbe33c7e0de288",
+      "bytes": 20974
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/cli-false-over-export.log",
+      "sha256": "593582cd3f567d38b6750159c2fec3eb8ca2a571a51b7810703afb0c5e9e0b4f",
+      "bytes": 634,
+      "source": "normal-entry-acceptance/cli-false-over-export.log",
+      "originalSha256": "593582cd3f567d38b6750159c2fec3eb8ca2a571a51b7810703afb0c5e9e0b4f"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/cli-false.log",
+      "sha256": "3dc08c8676d78599008d04dbed26ec028f36376d1a8af621e07c4f75f2ade12f",
+      "bytes": 635,
+      "source": "normal-entry-acceptance/cli-false.log",
+      "originalSha256": "3dc08c8676d78599008d04dbed26ec028f36376d1a8af621e07c4f75f2ade12f"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/cli-true.log",
+      "sha256": "ec72ffd9a03feee53f0a33cadab1b962e7612c06bb554bc0ad0feb5ba0e9aa88",
+      "bytes": 633,
+      "source": "normal-entry-acceptance/cli-true.log",
+      "originalSha256": "ec72ffd9a03feee53f0a33cadab1b962e7612c06bb554bc0ad0feb5ba0e9aa88"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/default-off.log",
+      "sha256": "3dc08c8676d78599008d04dbed26ec028f36376d1a8af621e07c4f75f2ade12f",
+      "bytes": 635,
+      "source": "normal-entry-acceptance/default-off.log",
+      "originalSha256": "3dc08c8676d78599008d04dbed26ec028f36376d1a8af621e07c4f75f2ade12f"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/duplicate-admission.log",
+      "sha256": "f57be3fd98470d2ada9e70aa4461d6afcaf84c9929febe7b3e5e5741161ac4b3",
+      "bytes": 507,
+      "source": "normal-entry-acceptance/duplicate-admission.log",
+      "originalSha256": "ccc1d620e9705ff74a4a7ea99e1a0534714facd54820fafbb17dc99ab066018f"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/duplicate-client-flag.log",
+      "sha256": "0eab40ec4c49106bea08684c7c856793d37305c44a582f2e9bba57c27e777d2d",
+      "bytes": 508,
+      "source": "normal-entry-acceptance/duplicate-client-flag.log",
+      "originalSha256": "0eab40ec4c49106bea08684c7c856793d37305c44a582f2e9bba57c27e777d2d"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/export-true.log",
+      "sha256": "cad7d45df9266b7f0fc3c43616d2ceb5626625d962ac0263fa457f83a3a10db8",
+      "bytes": 632,
+      "source": "normal-entry-acceptance/export-true.log",
+      "originalSha256": "cad7d45df9266b7f0fc3c43616d2ceb5626625d962ac0263fa457f83a3a10db8"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/export-unsupported-profile.log",
+      "sha256": "8325a3801cd760e9282eede4749f086b91ccb72a363ac3a06bdc260a0dc2f70a",
+      "bytes": 504,
+      "source": "normal-entry-acceptance/export-unsupported-profile.log",
+      "originalSha256": "8325a3801cd760e9282eede4749f086b91ccb72a363ac3a06bdc260a0dc2f70a"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/fixture-suite-final.log",
+      "sha256": "f7498f8e4ee0270c2b6f76b811478c21c1287c36cb456cb5683ab14aced8ca7c",
+      "bytes": 402,
+      "source": "normal-entry-acceptance/fixture-suite-final.log",
+      "originalSha256": "f7498f8e4ee0270c2b6f76b811478c21c1287c36cb456cb5683ab14aced8ca7c"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/godot-original-scene.log",
+      "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8",
+      "bytes": 78,
+      "source": "normal-entry-acceptance/godot-original-scene.log",
+      "originalSha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/import-with-admission.log",
+      "sha256": "fd599dc9b7df5dbf99463ed20d56da280041300958090b38946639efdb39fcda",
+      "bytes": 507,
+      "source": "normal-entry-acceptance/import-with-admission.log",
+      "originalSha256": "5c183144684c63ab251b3e7268754ec94c6a49aa2e3a5e4e0e858be5feeced64"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/invalid-boolean.log",
+      "sha256": "6f2849fb17ed1d8b85bbd0b3587955ef60c442d1e2805bb882fabcdf0944fd06",
+      "bytes": 499,
+      "source": "normal-entry-acceptance/invalid-boolean.log",
+      "originalSha256": "6f2849fb17ed1d8b85bbd0b3587955ef60c442d1e2805bb882fabcdf0944fd06"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/invalid-json.log",
+      "sha256": "55ee470b2ccbc58b6aef13af2b92a1208fe2d8192f6be4f629e93dbf7ffdcb92",
+      "bytes": 553,
+      "source": "normal-entry-acceptance/invalid-json.log",
+      "originalSha256": "d75caf6b8537db89cacbc04f48bbde6fd1b2b6c9ecc54c1c57e65d48ff566311"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-admission.log",
+      "sha256": "c4c8139dbc4b3fdd93ca285a4baca3f71ae23bf97626406375f92baeb07b6031",
+      "bytes": 511,
+      "source": "normal-entry-acceptance/missing-admission.log",
+      "originalSha256": "dd8f7a69f204ac6f819a8b927322e8be23f2e660e686c64d6c396146ecffa869"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-client-value.log",
+      "sha256": "c82c6b4f6668eebe52337bef24ac296aa8b14a028514909ca5e820c34014f559",
+      "bytes": 497,
+      "source": "normal-entry-acceptance/missing-client-value.log",
+      "originalSha256": "c82c6b4f6668eebe52337bef24ac296aa8b14a028514909ca5e820c34014f559"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-equipment-prerequisite.log",
+      "sha256": "fc7894a14498398371c319c15b5161495210d73e55adc6ca710afcf62539c0e0",
+      "bytes": 498,
+      "source": "normal-entry-acceptance/missing-equipment-prerequisite.log",
+      "originalSha256": "fc7894a14498398371c319c15b5161495210d73e55adc6ca710afcf62539c0e0"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-multicorner-prerequisite.log",
+      "sha256": "745778ea140ff5d9980302bfb89ab981eaa9cccb53f7566d7fe140b6d21f0b57",
+      "bytes": 511,
+      "source": "normal-entry-acceptance/missing-multicorner-prerequisite.log",
+      "originalSha256": "745778ea140ff5d9980302bfb89ab981eaa9cccb53f7566d7fe140b6d21f0b57"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-ordinary-prerequisite.log",
+      "sha256": "ecbe1b3837e2cbd5753cf6b2c13d6c7442157afc141e02a84a1e865fda0372bb",
+      "bytes": 500,
+      "source": "normal-entry-acceptance/missing-ordinary-prerequisite.log",
+      "originalSha256": "ecbe1b3837e2cbd5753cf6b2c13d6c7442157afc141e02a84a1e865fda0372bb"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/missing-repeated-prerequisite.log",
+      "sha256": "ecbe1b3837e2cbd5753cf6b2c13d6c7442157afc141e02a84a1e865fda0372bb",
+      "bytes": 500,
+      "source": "normal-entry-acceptance/missing-repeated-prerequisite.log",
+      "originalSha256": "ecbe1b3837e2cbd5753cf6b2c13d6c7442157afc141e02a84a1e865fda0372bb"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/observer-build.log",
+      "sha256": "6cedbb0689e6dbf14d153d928861bb269fbef1ab148d4c56c83f24833eb1cef0",
+      "bytes": 253,
+      "source": "normal-entry-acceptance/observer-build.log",
+      "originalSha256": "7a7ca33daf7e20e754fd927bec4002bc8a5da2292c91ed2c700f057c310becc0"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/prerequisite-suite.log",
+      "sha256": "d2e8459565689ce0dc5826da23e1f906a6572b42b9ad64ec63ede4371a4b226d",
+      "bytes": 217,
+      "source": "normal-entry-acceptance/prerequisite-suite.log",
+      "originalSha256": "d2e8459565689ce0dc5826da23e1f906a6572b42b9ad64ec63ede4371a4b226d"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-default-off.log",
+      "sha256": "24e1b4701eef256573d4ad6349a141ff6552c717124f1fd7af3ec7a869b6fae6",
+      "bytes": 874,
+      "source": "normal-entry-acceptance/program-default-off.log",
+      "originalSha256": "24e1b4701eef256573d4ad6349a141ff6552c717124f1fd7af3ec7a869b6fae6"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-godot-auth-default-off.log",
+      "sha256": "5d0c0ca7640f12d801011202dcd05a5dee92eaad7bf6cffebad22d3c91e54a58",
+      "bytes": 701,
+      "source": "normal-entry-acceptance/program-godot-auth-default-off.log",
+      "originalSha256": "5d0c0ca7640f12d801011202dcd05a5dee92eaad7bf6cffebad22d3c91e54a58"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-godot-auth-enabled.log",
+      "sha256": "8f0091e6a23afff7fca1a2aa089c3abe472bab152fc6c3e8b8ac2004ea5f1d57",
+      "bytes": 697,
+      "source": "normal-entry-acceptance/program-godot-auth-enabled.log",
+      "originalSha256": "8f0091e6a23afff7fca1a2aa089c3abe472bab152fc6c3e8b8ac2004ea5f1d57"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-help.log",
+      "sha256": "39ab2a84579a4c561b4e20cdc2b1968a6066ae107b25adaa758ccb2f731fdab2",
+      "bytes": 5445,
+      "source": "normal-entry-acceptance/program-help.log",
+      "originalSha256": "39ab2a84579a4c561b4e20cdc2b1968a6066ae107b25adaa758ccb2f731fdab2"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-no-admission-normal-auth.log",
+      "sha256": "5d0c0ca7640f12d801011202dcd05a5dee92eaad7bf6cffebad22d3c91e54a58",
+      "bytes": 701,
+      "source": "normal-entry-acceptance/program-no-admission-normal-auth.log",
+      "originalSha256": "5d0c0ca7640f12d801011202dcd05a5dee92eaad7bf6cffebad22d3c91e54a58"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-no-admission-reject-optin.log",
+      "sha256": "77fbe6600c37159fccee9b3d159c9796f83e3233e2a0bda2ac82de6120438eaa",
+      "bytes": 558,
+      "source": "normal-entry-acceptance/program-no-admission-reject-optin.log",
+      "originalSha256": "77fbe6600c37159fccee9b3d159c9796f83e3233e2a0bda2ac82de6120438eaa"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/program-valid-admission.log",
+      "sha256": "b7eb8d66e206b26e9f13c32451c0023a1f46c93e4fd4e303aa0dea8a05171d58",
+      "bytes": 878,
+      "source": "normal-entry-acceptance/program-valid-admission.log",
+      "originalSha256": "b7eb8d66e206b26e9f13c32451c0023a1f46c93e4fd4e303aa0dea8a05171d58"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/relative-admission.log",
+      "sha256": "15ffe72e4d144adfbf753a7f713456db1cab48873cfa60b1734b1c6aad9c035c",
+      "bytes": 535,
+      "source": "normal-entry-acceptance/relative-admission.log",
+      "originalSha256": "3b39b1e4cfedc03e36aa1b030a9cb1b006059d666c507d085d7a736a2ab88c0a"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/unknown-json-field.log",
+      "sha256": "b7c08de4074c9d9a437d7d87a86e2dee34cebf08de6739ba2bf37eaf2fcd2604",
+      "bytes": 1784,
+      "source": "normal-entry-acceptance/unknown-json-field.log",
+      "originalSha256": "2bb04e67f7ebff01b1784a4fc59aab487d3197723e26f106fb57c277f8c9d3b1"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/unsupported-client-profile.log",
+      "sha256": "8325a3801cd760e9282eede4749f086b91ccb72a363ac3a06bdc260a0dc2f70a",
+      "bytes": 504,
+      "source": "normal-entry-acceptance/unsupported-client-profile.log",
+      "originalSha256": "8325a3801cd760e9282eede4749f086b91ccb72a363ac3a06bdc260a0dc2f70a"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-logs/unsupported-server-profile.log",
+      "sha256": "15ffe72e4d144adfbf753a7f713456db1cab48873cfa60b1734b1c6aad9c035c",
+      "bytes": 535,
+      "source": "normal-entry-acceptance/unsupported-server-profile.log",
+      "originalSha256": "3b39b1e4cfedc03e36aa1b030a9cb1b006059d666c507d085d7a736a2ab88c0a"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-report.md",
+      "sha256": "6d31392c29b3dbdbde382b12782d7514cae8f07c8e011e816d9e53bee17a0d5f",
+      "bytes": 5298,
+      "source": "normal-entry-acceptance/REPORT.md",
+      "originalSha256": "342107952858fae6d69f802be7c496d92b4313890cc1f6fc0a308e64dbd32a78"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-resources.json",
+      "sha256": "ec7521649374179221eb6394e30ae39b7997a419d9bf651e9dd87eaec2558078",
+      "bytes": 9751,
+      "source": "normal-entry-acceptance/EXISTING_RESOURCE_IDENTITIES.json",
+      "originalSha256": "26947ba177e0e621d33efa4287d53a52c6cb8b846ea09836dbbe1ca2f9508ac6"
+    },
+    {
+      "path": "docs/releases/262/evidence/normal-entry-result.json",
+      "sha256": "b0d81b57acbb04f83f5abb416b0bdddbab62cef5b58aca9a394f9d0119d3ec4c",
+      "bytes": 17214,
+      "source": "normal-entry-acceptance/FINAL_RESULT.json",
+      "originalSha256": "0ac08e860f0ba4bdc090f2447547be8dd154e35182453f3f947dca9e6808dc66"
+    },
+    {
+      "path": "docs/releases/262/evidence/packaged-test-sources.json",
+      "sha256": "1579aab87c1203861d5a76c44f3ec59c91fc70055ee9954308f39424d6fce945",
+      "bytes": 4675
+    },
+    {
+      "path": "docs/releases/262/evidence/privacy-scan.json",
+      "sha256": "1b74586fff9b1e5d53d241baf11dc27c70ae456c0e1f67a2c2f43dba6854942b",
+      "bytes": 1009
+    },
+    {
+      "path": "docs/releases/262/evidence/production-build.json",
+      "sha256": "7271828d7a89748b2799328c9d8a96fecc83975900c54c70c138a947dd5d3a6e",
+      "bytes": 25207
+    },
+    {
+      "path": "docs/releases/262/evidence/production-dependencies.json",
+      "sha256": "7cb38cef29911162b0c6000a0c3d9c5334df45d002ae8a733028be15a5b9a0e4",
+      "bytes": 14889,
+      "source": "cross-acceptance/evidence/PRODUCTION_HASHES.json",
+      "originalSha256": "7cb38cef29911162b0c6000a0c3d9c5334df45d002ae8a733028be15a5b9a0e4"
+    },
+    {
+      "path": "docs/releases/262/evidence/source-bindings/Jianxia2.BusinessHost.json",
+      "sha256": "61285c39bb07679e62e43f9f0a73e204d6c6b2b6a886d7add9d09b9970604967",
+      "bytes": 97831
+    },
+    {
+      "path": "docs/releases/262/evidence/source-bindings/Jianxia2.Client.json",
+      "sha256": "159404f27e7fcb4af49ca1d0b24f1c6eda5762fd3859a9d950abb34be07c00cc",
+      "bytes": 978486
+    },
+    {
+      "path": "docs/releases/262/evidence/source-bindings/Jianxia2.Shared.json",
+      "sha256": "aa192eeaddf34c4b3ea9d859633f844882fe7a3dd61069bac5f838e7bcad60e4",
+      "bytes": 21568
+    },
+    {
+      "path": "docs/releases/262/evidence/source-bindings/index.json",
+      "sha256": "af16c75df121319bd326983a12d134abe223e57695cff13eaaee3d4db2ed0b74",
+      "bytes": 3366
+    },
+    {
+      "path": "tests/Configuration262/Cross/.gitignore",
+      "sha256": "86455779d3a50dd28ceea0aa738e68d1c23c5bca60efa9810837fe5d2e62db75",
+      "bytes": 92
+    },
+    {
+      "path": "tests/Configuration262/Cross/NpcCurrent/NpcCurrent.csproj",
+      "sha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+      "bytes": 858,
+      "source": "cross-acceptance/tests/NpcCurrent/NpcCurrent.csproj",
+      "originalSha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5"
+    },
+    {
+      "path": "tests/Configuration262/Cross/NpcCurrent/Program.cs",
+      "sha256": "9d6c3faa3a570ec24e739c0b275ed3364267a2851cf5757a9049fa25ec0a5ee1",
+      "bytes": 20583,
+      "source": "cross-acceptance/tests/NpcCurrent/Program.cs",
+      "originalSha256": "9d6c3faa3a570ec24e739c0b275ed3364267a2851cf5757a9049fa25ec0a5ee1"
+    },
+    {
+      "path": "tests/Configuration262/Cross/README.md",
+      "sha256": "5e33391199a9adc395f44e64743d51b76cf4399a0bf2f7d424b07c38b7d9b7c0",
+      "bytes": 3946
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/BladeRootWireProbe.cs",
+      "sha256": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+      "bytes": 2790,
+      "source": "cross-acceptance/tests/RootCurrent/BladeRootWireProbe.cs",
+      "originalSha256": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/FixturePreparation.cs",
+      "sha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "bytes": 1320,
+      "source": "cross-acceptance/tests/RootCurrent/FixturePreparation.cs",
+      "originalSha256": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/Program.cs",
+      "sha256": "5da58f536e68e432793ee5a2b7b8ac81efa3ba338bc3dbb95988d71846173091",
+      "bytes": 31795,
+      "source": "cross-acceptance/tests/RootCurrent/Program.cs",
+      "originalSha256": "5da58f536e68e432793ee5a2b7b8ac81efa3ba338bc3dbb95988d71846173091"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/RootCurrent.csproj",
+      "sha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+      "bytes": 858,
+      "source": "cross-acceptance/tests/RootCurrent/RootCurrent.csproj",
+      "originalSha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/SourceOfferChecks.cs",
+      "sha256": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+      "bytes": 4103,
+      "source": "cross-acceptance/tests/RootCurrent/SourceOfferChecks.cs",
+      "originalSha256": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RootCurrent/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "source": "cross-acceptance/tests/RootCurrent/TestClock.cs",
+      "originalSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36"
+    },
+    {
+      "path": "tests/Configuration262/Cross/RuntimeBindings.cs",
+      "sha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+      "bytes": 3796,
+      "source": "cross-acceptance/tests/RuntimeBindings.cs",
+      "originalSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076"
+    },
+    {
+      "path": "tests/Configuration262/Cross/TaskCurrent/ExperienceCatalogSafety.cs",
+      "sha256": "0f3f3a06d499502464f6bdeabdf238293eb658e0ec442516aad2de202efaf81d",
+      "bytes": 2025,
+      "source": "cross-acceptance/tests/TaskCurrent/ExperienceCatalogSafety.cs",
+      "originalSha256": "0f3f3a06d499502464f6bdeabdf238293eb658e0ec442516aad2de202efaf81d"
+    },
+    {
+      "path": "tests/Configuration262/Cross/TaskCurrent/Program.cs",
+      "sha256": "c77f928b9bdd0787b246f324c85d0a2ca3cab8bd970a095a7f6f867760e94d54",
+      "bytes": 19860,
+      "source": "cross-acceptance/tests/TaskCurrent/Program.cs",
+      "originalSha256": "c77f928b9bdd0787b246f324c85d0a2ca3cab8bd970a095a7f6f867760e94d54"
+    },
+    {
+      "path": "tests/Configuration262/Cross/TaskCurrent/TaskCurrent.csproj",
+      "sha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+      "bytes": 858,
+      "source": "cross-acceptance/tests/TaskCurrent/TaskCurrent.csproj",
+      "originalSha256": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5"
+    },
+    {
+      "path": "tests/Configuration262/Cross/TaskCurrent/TaskFlowSafety.cs",
+      "sha256": "d47cddc01d8d95a316a942540ed2a708f5f146fa0388fceed1989e2711bc52b4",
+      "bytes": 8471,
+      "source": "cross-acceptance/tests/TaskCurrent/TaskFlowSafety.cs",
+      "originalSha256": "d47cddc01d8d95a316a942540ed2a708f5f146fa0388fceed1989e2711bc52b4"
+    },
+    {
+      "path": "tests/Configuration262/Cross/TaskCurrent/TestClock.cs",
+      "sha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "bytes": 1010,
+      "source": "cross-acceptance/tests/TaskCurrent/TestClock.cs",
+      "originalSha256": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36"
+    },
+    {
+      "path": "tests/Configuration262/Cross/build_test.sh",
+      "sha256": "021a603fa4b9d0269f88f2cfe9be6372b37f675815d87cfeada949191a1ea0d3",
+      "bytes": 1078,
+      "source": "cross-acceptance/tests/build_test.sh",
+      "originalSha256": "219dcdf9c5321bc4cc491071ce082cf4691799b832577a763e0c2d2e05e86391"
+    },
+    {
+      "path": "tests/Configuration262/Cross/create_source_variant.py",
+      "sha256": "c3ee1a1c9e44b60efb09e2cf09c1415df5f4902d916659d41c8a3d04db503db3",
+      "bytes": 2367,
+      "source": "cross-acceptance/tests/create_source_variant.py",
+      "originalSha256": "c3ee1a1c9e44b60efb09e2cf09c1415df5f4902d916659d41c8a3d04db503db3"
+    },
+    {
+      "path": "tests/Configuration262/Cross/deploy_test.py",
+      "sha256": "5321e4e49d1813e5e32729eca1f4e68cd598c8d6f0e5ad8dafafaad18c3f170a",
+      "bytes": 1583,
+      "source": "cross-acceptance/tests/deploy_test.py",
+      "originalSha256": "5321e4e49d1813e5e32729eca1f4e68cd598c8d6f0e5ad8dafafaad18c3f170a"
+    },
+    {
+      "path": "tests/Configuration262/Cross/prepare_final.py",
+      "sha256": "cdfa861ba34f39fc2533bab9ffbe2acb9c7db323eb222e377948104643b88c76",
+      "bytes": 1532,
+      "source": "cross-acceptance/tests/prepare_final.py",
+      "originalSha256": "f715d0c841f057d96569dbe2539f23de2b8736e33bd06a50c0d8b5eff5e6fbc2"
+    },
+    {
+      "path": "tests/Configuration262/Cross/run_test.sh",
+      "sha256": "ce1dae8031f49ee772f87f6fc18f08e1eafdc6e2ef4be8a42610f74e35499105",
+      "bytes": 937,
+      "source": "cross-acceptance/tests/run_test.sh",
+      "originalSha256": "e06d2a833c4917b0129be853f8d197d7f3e5573b7e967467b2a0695358a4412f"
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/README.md",
+      "sha256": "e02335ce9f2970556af618da1659110a95a028df80bbe320180dfff0f1633b28",
+      "bytes": 2247
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/observer-source/BusinessExport.tscn",
+      "sha256": "f154b307f3d70fd101e5b50865847bb8a356ca609b9abc3ee65993db001a7b5f",
+      "bytes": 205,
+      "source": "normal-entry-acceptance/observer-source/BusinessExport.tscn",
+      "originalSha256": "f154b307f3d70fd101e5b50865847bb8a356ca609b9abc3ee65993db001a7b5f"
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/observer-source/NormalLaunchProbe.cs",
+      "sha256": "19b3bec10c24d19103974447e15475b44e351d33939136f74cc4a505a8e10e0a",
+      "bytes": 7998,
+      "source": "normal-entry-acceptance/observer-source/NormalLaunchProbe.cs",
+      "originalSha256": "19b3bec10c24d19103974447e15475b44e351d33939136f74cc4a505a8e10e0a"
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/observer-source/NormalLaunchProbe.csproj",
+      "sha256": "98991790fe01c5f3015f81a0d23bb125278721216b1934aa0c5834492ea66d3e",
+      "bytes": 738,
+      "source": "normal-entry-acceptance/observer-source/NormalLaunchProbe.csproj",
+      "originalSha256": "98991790fe01c5f3015f81a0d23bb125278721216b1934aa0c5834492ea66d3e"
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/observer-source/NormalLaunchProbe.tscn",
+      "sha256": "ce06c8b60217080bfedd6c90003776423303411e1e32d124e4004b7db08574bf",
+      "bytes": 176,
+      "source": "normal-entry-acceptance/observer-source/NormalLaunchProbe.tscn",
+      "originalSha256": "ce06c8b60217080bfedd6c90003776423303411e1e32d124e4004b7db08574bf"
+    },
+    {
+      "path": "tests/Configuration262/NormalEntry/verify_entry.py",
+      "sha256": "5d764560bd5a61ad14237f5daa3d7301124274c476415764f194a3401d8faf86",
+      "bytes": 19987,
+      "source": "normal-entry-acceptance/runner-source/verify_entry.py",
+      "originalSha256": "b4e78696ce7ca5eead65cf475c6be146750931b3721bebb9d8de10595607f8ae"
+    }
+  ]
+}

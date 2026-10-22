@@ -74,12 +74,12 @@ public partial class BusinessMain
     {
         var state = MobileBladeState(owner);
         bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootEnduranceEnabled ?
-            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && MobileBladeManaV2Contract.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) &&
+            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) &&
             (!owner.CanUseBladeRootEnduranceCamp || MobileBladeEnduranceCampContract.IsTargetsShapeValid(state.Targets)) :
             _mobileBladeRootFieldEnabled ?
-            state.PolicyId == MobileBladeRootFieldContract.PolicyId && MobileBladeManaV2Contract.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) :
+            state.PolicyId == MobileBladeRootFieldContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) :
             _mobileBladeRootCombatEnabled ?
-            state.PolicyId == MobileBladeRootCombatContract.PolicyId && MobileBladeManaV2Contract.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) :
+            state.PolicyId == MobileBladeRootCombatContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) :
             state.PolicyId == MobileBladeActionContract.PolicyId && state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion && MobileBladeActionContract.IsCatalogShapeValid(state.Definitions));
         var definitions = source ? state!.Definitions : Array.Empty<MobileBladeActionDefinition>();
         // Only a confirmed catalog may retire a local binding. A pending/unknown read is not a revocation.

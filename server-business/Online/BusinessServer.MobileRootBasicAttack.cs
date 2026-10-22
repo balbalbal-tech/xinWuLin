@@ -8,7 +8,7 @@ public sealed partial class BusinessServer
         MobileTumoEquipmentPolicy.CurrentWeapon(_store.State,scope.Character) is null;
     private bool RootOrdinaryEquipment(MobileSelection scope,MobileBladeActionDefinition definition)=>
         MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?RootBasicEmpty(scope):
-        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character):
+        MobileBladeBladeBasicAttackContract.IsDefinitionShapeValid(definition)?(OrdinaryBladeRootCombatArithmetic.IsEquipped(_store.State,scope.Character)||ConfiguredCombatReady(scope)):
         MobileBladeGloveBasicAttackContract.IsDefinitionShapeValid(definition)?OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,scope.Character):
         MobileBladeStaffBasicAttackContract.IsDefinitionShapeValid(definition)&&OrdinaryStaffRootCombatArithmetic.IsEquipped(_store.State,scope.Character);
     private static bool RootOrdinaryCapability(Peer peer,MobileBladeActionDefinition definition)=>

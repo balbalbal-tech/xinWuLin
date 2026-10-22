@@ -30,6 +30,7 @@ public sealed partial class BusinessServer
         try{MobileBasicAttackPolicy.RequireOwner(_store.State,id,player.CharacterGeneration);}
         catch(InvalidDataException){return "basic_owner_domain";}
         if(_store.State.MobileMetricRecords[id].BasicAttack is {} history&&MobileBasicAttackPolicy.RequireDomain(history)!=MobileGsNpcHealthDomain)return "basic_health_history_domain_mismatch_fresh_profile_required";
+        if(_store.State.NpcLifecycleDomain!=MobileGsNpcLifecycleDomain||_store.State.MobileMetricRecords[id].BasicAttack is {} lifeHistory&&lifeHistory.NpcLifecycleDomain!=MobileGsNpcLifecycleDomain)return "basic_lifecycle_history_domain_mismatch_fresh_profile_required";
         if(!mutation)return null; // Still requires the actual ready scope/lease; permits cancellation after death/movement.
         if(peer.MobileWorld?.Instance.MapId!=8)return "basic_map8_required";
         if(MobilePlayerIsDead(peer))return "basic_dead";

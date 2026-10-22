@@ -1,0 +1,88 @@
+[
+  {
+    "test": "RootCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "RootCurrent/FixturePreparation.cs": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "RootCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "RootCurrent/BladeRootWireProbe.cs": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+      "RootCurrent/SourceOfferChecks.cs": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+      "RootCurrent/Program.cs": "5da58f536e68e432793ee5a2b7b8ac81efa3ba338bc3dbb95988d71846173091"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "79e44c22c88145c27eedfefe252a6e77ebd75e3d2eb20d8bb111eb21aca60ecd",
+    "testDllSha256": "e0faf694242c7ead46c37c6bf1f1ccfe21558b786ee2c9139e45ca6f836fc9ae",
+    "label": "entry-root-a-r1"
+  },
+  {
+    "test": "RootCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "RootCurrent/FixturePreparation.cs": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+      "RootCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "RootCurrent/BladeRootWireProbe.cs": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+      "RootCurrent/SourceOfferChecks.cs": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+      "RootCurrent/Program.cs": "5da58f536e68e432793ee5a2b7b8ac81efa3ba338bc3dbb95988d71846173091"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "79e44c22c88145c27eedfefe252a6e77ebd75e3d2eb20d8bb111eb21aca60ecd",
+    "testDllSha256": "e0faf694242c7ead46c37c6bf1f1ccfe21558b786ee2c9139e45ca6f836fc9ae",
+    "label": "entry-root-b-r1"
+  },
+  {
+    "test": "TaskCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "TaskCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "TaskCurrent/TaskFlowSafety.cs": "d47cddc01d8d95a316a942540ed2a708f5f146fa0388fceed1989e2711bc52b4",
+      "TaskCurrent/Program.cs": "c77f928b9bdd0787b246f324c85d0a2ca3cab8bd970a095a7f6f867760e94d54",
+      "TaskCurrent/ExperienceCatalogSafety.cs": "0f3f3a06d499502464f6bdeabdf238293eb658e0ec442516aad2de202efaf81d"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "cb6547dcd76596de265f189c48d86b0980a8c42f529bfd16c24f1139fece29c8",
+    "testDllSha256": "f2610493e1c4d15ff872d621d209a45827e4fbf93d42b8f52960ac5e4397439a",
+    "label": "entry-task-positive-r1"
+  },
+  {
+    "test": "TaskCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "TaskCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+      "TaskCurrent/TaskFlowSafety.cs": "d47cddc01d8d95a316a942540ed2a708f5f146fa0388fceed1989e2711bc52b4",
+      "TaskCurrent/Program.cs": "c77f928b9bdd0787b246f324c85d0a2ca3cab8bd970a095a7f6f867760e94d54",
+      "TaskCurrent/ExperienceCatalogSafety.cs": "0f3f3a06d499502464f6bdeabdf238293eb658e0ec442516aad2de202efaf81d"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "cb6547dcd76596de265f189c48d86b0980a8c42f529bfd16c24f1139fece29c8",
+    "testDllSha256": "f2610493e1c4d15ff872d621d209a45827e4fbf93d42b8f52960ac5e4397439a",
+    "label": "entry-task-production-r1"
+  },
+  {
+    "test": "NpcCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "NpcCurrent/Program.cs": "9d6c3faa3a570ec24e739c0b275ed3364267a2851cf5757a9049fa25ec0a5ee1"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "58caf0e1480946831640d20b2e78aa4bfbc36f57645de2d34d0cf26e7fbd961b",
+    "testDllSha256": "e4d8b68708b50813a80abdfdd499266056709dbfd41141a849224b57ff9f7a23",
+    "label": "entry-npc-default-r2"
+  },
+  {
+    "test": "NpcCurrent",
+    "base": "$FINAL_BASE",
+    "deployment": "$DEPLOYMENT",
+    "testSource": {
+      "NpcCurrent/Program.cs": "9d6c3faa3a570ec24e739c0b275ed3364267a2851cf5757a9049fa25ec0a5ee1"
+    },
+    "commonTestSourceSha256": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "testPdbSha256": "58caf0e1480946831640d20b2e78aa4bfbc36f57645de2d34d0cf26e7fbd961b",
+    "testDllSha256": "e4d8b68708b50813a80abdfdd499266056709dbfd41141a849224b57ff9f7a23",
+    "label": "entry-npc-third-r2"
+  }
+]

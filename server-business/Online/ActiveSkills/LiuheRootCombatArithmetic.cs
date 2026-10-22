@@ -78,8 +78,21 @@ internal static class LiuheRootCombatArithmetic
         48=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.Hash,
         49=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.FieldHash,
         50=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.EnduranceHash,
+        51=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2Hash,
+        52=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2FieldHash,
+        53=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2EnduranceHash,
+        54=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostHash,
+        55=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostFieldHash,
+        56=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
         _=>false
     };
+    private static bool KnownEnduranceWorld(LiuheAttributeWitness a)=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&(a.WorldVersion switch
+    {
+        50=>a.WorldHash==MobileBladeRootCombatPolicy.EnduranceHash,
+        53=>a.WorldHash==MobileBladeRootCombatPolicy.V2EnduranceHash,
+        56=>a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
+        _=>false
+    });
     private static ProjectedPlayerAttack Project(BladePhysicalAttackSnapshot g)=>SourceAttack.Project(
         new(5,g.PlayerRoute,g.Attributes,new(true,1,true,g.Detail,g.Durability,1,g.PhysicalPacked,g.MagicPacked),g.WeaponSeries),ZeroDomain());
 
@@ -148,7 +161,7 @@ internal static class LiuheRootCombatArithmetic
     {
         ValidateSource();ValidateSnapshotShape(snapshot);var config=LiuheSource.Parameters;
         if(!targetIsNpc)throw new NotSupportedException("liuhe_NEW_primary_npc_only");
-        var expectedHealth=snapshot.Attributes.WorldVersion==50?MobileBladeRootEnduranceContract.TargetHealth:MobileBladeRootEnduranceContract.StandardHealth;
+        var expectedHealth=KnownEnduranceWorld(snapshot.Attributes)?MobileBladeRootEnduranceContract.TargetHealth:MobileBladeRootEnduranceContract.StandardHealth;
         if(health!=expectedHealth||hp<1||hp>health.MaxHp)throw new NotSupportedException("liuhe_target_health_domain");
         var g=snapshot.Glove;var projected=Project(g);
         int rate=TrainingArithmetic.HitRate(new(BladeRootCombatArithmetic.DachengAccuracy(grant),0,0,0,10,10,5,95));

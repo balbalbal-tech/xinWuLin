@@ -788,3 +788,16 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 "/server-business/Online/Adventure/Resources/canonical-creature1183-v1.json" -text
 "/server-business/Online/Adventure/Resources/canonical-creature1449-v1.json" -text
 "/server-business/Online/Adventure/Resources/canonical-creature1797-v1.json" -text
+
+# Keep configuration and golden fixture bytes stable on Windows checkouts.
+"/config/ordinary-mp-domains.generated.json" -text
+"/config/ordinary-mp-domains.json" -text
+"/docs/config262-gs-npc/CONSUMER_MATRIX_261.json" -text
+"/docs/configuration262/medicine-capabilities.json" -text
+"/docs/configuration262/medicine-mechanisms.json" -text
+"/server-business/Online/Adventure/Resources/ordinary-gs-lifecycle-v1.json" -text
+"/server-business/Online/CombatTestItems/Resources/configured-sources-v3/registry.json" -text
+"/server-business/Online/MobileMedicine/Resources/NEW-single-percent-policy.v3.json" -text
+"/server-business/Online/MobileMedicine/Resources/configured-supply.v3.json" -text
+"/tests/VerifySkillCostDomains/arithmetic-through261-golden.json" -text
+"/tests/VerifySkillCostDomains/catalog-through45-golden.json" -text

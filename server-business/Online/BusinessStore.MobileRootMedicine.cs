@@ -10,6 +10,7 @@ namespace Jianxia2.BusinessHost;
 // old save, not an instruction to grant inventory during load or selection.
 internal sealed record StoredMobileRootMedicine
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredConfiguredMedicineV3? ConfiguredV3{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredRootMedicineExecutionV2? ExecutionV2{get;init;}
     [JsonRequired] public string PolicyId{get;init;}="";
     [JsonRequired] public int Version{get;init;}
@@ -44,7 +45,7 @@ internal static partial class MobileRootMedicinePolicy
     internal static bool HasMedicine(OnlineState state,uint id)=>MobileBladeRootCombatPolicy.WorldEnabled(state)&&Find(state,id) is not null;
     internal static long Revision(OnlineState state,uint id)=>Find(state,id)?.Revision??0;
     internal static int HpUsed(OnlineState state,uint id)=>Find(state,id) is{} owner?AllUses(owner).Count(u=>MobileRootMedicineContract.IsHp(u.ItemBefore.SourceInstanceId)):0;
-    internal static int MpUsed(OnlineState state,uint id)=>Find(state,id) is{} owner?AllUses(owner).Count(u=>!MobileRootMedicineContract.IsHp(u.ItemBefore.SourceInstanceId)):0;
+    internal static int MpUsed(OnlineState state,uint id)=>Find(state,id) is{} owner?AllUses(owner).Count(u=>u.ItemBefore.SourceInstanceId is 6 or 7):0;
 
     // Same recovered multiply-before-signed-divide source branches, with exact
     // NEW Root maxima. These are separate entries; old Max100 helpers stay closed.
@@ -60,6 +61,7 @@ internal static partial class MobileRootMedicinePolicy
     }
     internal static bool ItemShape(StoredAdventureItem? item)
     {
+        if(item?.InstanceId>=10)return ConfiguredItemShape(item);
         if(item is null||item.InstanceId is <4 or >7||item.Generation!=1)return false;
         var d=DefinitionFor(item.InstanceId);
         return item.Genre==d.Genre&&item.Detail==d.Detail&&item.Particular==d.Particular&&item.Name==d.Name&&item.Weight==d.Weight&&
@@ -73,25 +75,27 @@ internal static partial class MobileRootMedicinePolicy
            owner.PolicyId!=MobileRootMedicineContract.PolicyId||!VersionShape(owner)||owner.CharacterId!=id||owner.Generation!=p.CharacterGeneration||
            owner.SourceSha256!=MobileMedicineSource.Sha256||owner.ProfileSha256!=ProfileSha256||
            !MobileRootMedicineContract.IsGrantValid(owner.Grant)||owner.Grant.CharacterId!=id||owner.Grant.Generation!=owner.Generation||
-           owner.Uses is not{Count:<=MobileRootMedicineContract.MaximumUses}||owner.Uses.Any(u=>u is null)||owner.Revision!=1L+AllUses(owner).Count()||AllUses(owner).Count()>MobileRootMedicineContract.MaximumUses)
+           owner.Uses is not{Count:<=MobileRootMedicineContract.MaximumUses}||owner.Uses.Any(u=>u is null)||owner.Revision!=1L+AllUses(owner).Count()+(owner.Version==3?1:0)||AllUses(owner).Count()>(owner.Version==3?201:200))
             throw new InvalidDataException("root_medicine_owner_shape");
         return owner;
     }
     private static int Remaining(StoredMobileRootMedicine owner,long instance)=>checked((int)MobileRootMedicineContract.InitialQuantity(instance)-AllUses(owner).Count(u=>u.ItemBefore.SourceInstanceId==instance));
     internal static int HeldStackCount(OnlineState state,uint id)
-    {var owner=Shape(state,id);return owner.Grant.Items.Count(i=>Remaining(owner,i.SourceInstanceId)>0);}
+    {var owner=Shape(state,id);return Items(state,id).Length;}
     internal static MobileRootMedicineItem[] Items(OnlineState state,uint id)
     {
         if(Find(state,id) is null)return [];
         var owner=Shape(state,id);
         return owner.Grant.Items.Where(i=>Remaining(owner,i.SourceInstanceId)>0)
-            .Select(i=>i with{Count=checked((uint)Remaining(owner,i.SourceInstanceId))}).ToArray();
+            .Select(i=>i with{Count=checked((uint)Remaining(owner,i.SourceInstanceId))})
+            .Concat(owner.ConfiguredV3 is{} v&&ConfiguredUsed(owner)==0?new[]{v.Grant.Item}:Array.Empty<MobileRootMedicineItem>()).ToArray();
     }
     internal static void ValidateInventory(OnlineState state,uint id)
     {
         if(Find(state,id) is null)return;
         var owner=Shape(state,id);var inventory=state.AdventurePlayers[id].Inventory;
-        MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(MobileTumoEquipmentPolicy.Find(state,id)??throw new InvalidDataException("root_medicine_weapon_owner"),inventory,true,Items(state,id).Select(i=>i.SourceInstanceId));
+        MobileRootWeaponExtensionPolicy.ValidateInventoryMembership(MobileTumoEquipmentPolicy.Find(state,id)??throw new InvalidDataException("root_medicine_weapon_owner"),inventory,true,Items(state,id).Select(i=>i.SourceInstanceId),ConfiguredGrant(state,id));
+        ValidateConfiguredGrant(state,id,owner);
         foreach(var initial in owner.Grant.Items)
         {
             long instance=initial.SourceInstanceId;int left=Remaining(owner,instance);
@@ -122,17 +126,29 @@ internal static partial class MobileRootMedicinePolicy
             long time=g.AcceptedMs,pr=g.PlayerRevision,ar=g.ActorRevision,mr=g.MetricRevision;
             CheckRevisions(pr,ar,mr,p.Revision,actor.Revision,metric.Revision);
             var counts=g.Items.ToDictionary(i=>i.SourceInstanceId,i=>i.Count);
+            var vg=owner.ConfiguredV3?.Grant;int legacyCount=owner.Uses.Count+(owner.ExecutionV2?.Uses.Count??0);
+            if(vg is not null)counts.Add(vg.Item.SourceInstanceId,1);
             var combined=AllUses(owner).ToArray();
             for(int index=0;index<combined.Length;index++)
             {
+                if(vg is not null&&index==legacyCount){time=vg.AcceptedMs;pr=vg.PlayerRevision;ar=vg.ActorRevision;mr=vg.MetricRevision;}
                 var u=combined[index];
-                if(!MobileRootMedicineV2Contract.AnyUse(u)||u.Sequence!=index+1L||u.CharacterId!=id||u.Generation!=owner.Generation||
+                if(!MobileRootMedicineV2Contract.AnyUse(u)||u.Sequence!=index+1L+(u.PolicyVersion==3?1:0)||u.CharacterId!=id||u.Generation!=owner.Generation||
                    !operations.Add(u.OperationId)||u.AcceptedMs<time||u.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()||
                    u.PlayerRevision<=pr||u.ActorRevision<=ar||u.MetricRevision<=mr)
                     throw new InvalidDataException("root_medicine_use_receipt");
-                var initial=g.Items.Single(i=>i.SourceInstanceId==u.ItemBefore.SourceInstanceId);
-                if(u.Execution is{} descriptor)MobileMedicineDefinitionRegistry.VerifyArchived(descriptor);
-                var restored=u.Execution is{} effect?MobileRootMedicineV2Contract.Apply(effect,u.HpBefore,u.MpBefore):DefinitionFor(initial.SourceInstanceId).Apply(u.HpBefore,u.MaxHp,u.MpBefore,u.MaxMp);
+                var initial=vg is not null&&u.ItemBefore.SourceInstanceId==vg.Item.SourceInstanceId?vg.Item:g.Items.Single(i=>i.SourceInstanceId==u.ItemBefore.SourceInstanceId);
+                if(u.Execution is{} descriptor)
+                {
+                    if(u.PolicyVersion==3)
+                    {
+                        if(vg is null||!MobileRootMedicineV3Contract.Matches(descriptor,initial,id,vg))throw new InvalidDataException("configured_medicine_receipt_binding");
+                        if(initial.SourceInstanceId==vg.Item.SourceInstanceId){if(descriptor!=vg.Execution)throw new InvalidDataException("configured_medicine_receipt_archive");}
+                        else ConfiguredMedicineCatalog.VerifyLegacy(descriptor);
+                    }
+                    else MobileMedicineDefinitionRegistry.VerifyArchived(descriptor);
+                }
+                var restored=u.Execution is{} effect?(u.PolicyVersion==3?MobileRootMedicineV3Contract.Apply(effect,u.HpBefore,u.MpBefore):MobileRootMedicineV2Contract.Apply(effect,u.HpBefore,u.MpBefore)):DefinitionFor(initial.SourceInstanceId).Apply(u.HpBefore,u.MaxHp,u.MpBefore,u.MaxMp);
                 if(counts[initial.SourceInstanceId]==0||u.ItemBefore!=(initial with{Count=counts[initial.SourceInstanceId]})||
                    u.HpAfter!=restored.Hp||u.MpAfter!=restored.Mp)
                     throw new InvalidDataException("root_medicine_source_effect_or_quantity");
@@ -232,6 +248,7 @@ internal static partial class MobileRootMedicinePolicy
         if(owner.Version!=1)throw new InvalidOperationException("root_medicine_v2_required");
         if(owner.Uses.FirstOrDefault(u=>u.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash)throw new InvalidOperationException("root_medicine_replay_conflict");return prior;}
+        if(owner.Version==3)throw new InvalidOperationException("root_medicine_v3_required");
         if(owner.Grant.OperationId==operation)throw new InvalidOperationException("root_medicine_operation_conflict");
         RequireAvailable(next,id,m,now);
         if(owner.Revision!=expectedMedicineRevision||!MobileRootMedicineContract.IsItemValid(expectedItem,id)||

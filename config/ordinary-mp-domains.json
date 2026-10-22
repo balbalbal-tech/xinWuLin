@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "domain": "ordinary-glove-pair-cost-v3",
+  "domainVersion": 3,
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceProfile": "original-gs",
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "rows": [
+    {
+      "skillId": 107,
+      "displaySkillId": 11793,
+      "level": 1,
+      "legacyDefinitionId": "gs107-mobile11793-l1-root-primary-recovery-v3",
+      "capability": "bawang-primary",
+      "mechanism": "bounded-mp-l1-v1",
+      "source": {
+        "upstreamPath": "script/skill/丐帮净衣/霸王拳.lua",
+        "gitBlob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+        "bytes": 1308,
+        "localPath": "bawang/107.lua",
+        "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+      }
+    },
+    {
+      "skillId": 110,
+      "displaySkillId": 11798,
+      "level": 1,
+      "legacyDefinitionId": "gs110-mobile11798-l1-root-primary-recovery-v1",
+      "capability": "liuhe-primary",
+      "mechanism": "bounded-mp-l1-v1",
+      "source": {
+        "upstreamPath": "script/skill/丐帮净衣/六合拳法.lua",
+        "gitBlob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+        "bytes": 1322,
+        "localPath": "liuhe/110.lua",
+        "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ public sealed partial class MobileBootstrapClient
     private sealed record ClientAuthenticationDecision(AuthResult Reply,
         TumoAuthenticationDecision Tumo, RootMedicineAuthenticationDecision Medicine,
         TaskFlowAuthenticationDecision TaskFlow, MobileNpcHealthDomainV2? NpcHealth,
-        bool ConfiguredEquipment, bool RootWeapon, bool Chanyuan);
+        bool ConfiguredEquipment, bool RootWeapon, bool Chanyuan,ConfiguredCombatDecision ConfiguredCombat);
 
     private ClientAuthenticationDecision PreflightAuthentication(AuthResult auth)
     {
@@ -67,7 +67,8 @@ public sealed partial class MobileBootstrapClient
         if(auth.FemaleEquipmentAccepted!=EnableFemaleEquipment)throw new InvalidDataException("mobile_female_equipment_capability_not_accepted");
         // Keep a late domain validation to exercise failure after every earlier decision.
         var equipment = PreflightConfiguredEquipmentAuthentication(auth);
-        return new(auth, tumo, medicine, taskFlow, npcHealth, equipment, rootWeapon, chanyuan);
+        var configuredCombat=PreflightConfiguredCombatAuthentication(auth);
+        return new(auth, tumo, medicine, taskFlow, npcHealth, equipment, rootWeapon, chanyuan,configuredCombat);
     }
 
     // Only assignments: all possible feature rejection belongs to PreflightAuthentication.
@@ -117,6 +118,7 @@ public sealed partial class MobileBootstrapClient
         CommitRootMedicineAuthentication(decision.Medicine);
         CommitTaskFlowAuthentication(decision.TaskFlow);
         CommitConfiguredEquipmentAuthentication(decision.ConfiguredEquipment);
+        CommitConfiguredCombatAuthentication(decision.ConfiguredCombat);
         _gsNpcHealthDomain = decision.NpcHealth;
     }
 
@@ -165,6 +167,7 @@ public sealed partial class MobileBootstrapClient
         _chanyuanAccepted = false;
         _rootMedicineAccepted = false;
         _configuredEquipmentAccepted = false;
+        ClearConfiguredCombatAuthentication();
         _wuxiangObserverAccepted = false;
         _bladeRootStaffBasicAttackAccepted = false;
         _bladeRootGloveBasicAttackAccepted = false;
@@ -176,6 +179,7 @@ public sealed partial class MobileBootstrapClient
         _bladeObserverGloveGroupAccepted = false;
         _bladeObserverCompleteAccepted = false;
         _bladeRootEnduranceCampAccepted = false;
+        _acceptedRootCatalogVersion = 0;
         _tumoDemoAccepted = false;
         _bladeRootCombatAccepted = false;
         _bladeRootFieldAccepted = false;

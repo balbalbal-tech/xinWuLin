@@ -1,0 +1,478 @@
+{
+  "candidate": "262-current-r2-entrypoint-physics",
+  "result": "PASS",
+  "acceptanceAssertions": 33,
+  "cases": [
+    {
+      "case": "program-help",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "case": "invalid-json",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.IO.InvalidDataException: configured_combat_admission_domain"
+      ]
+    },
+    {
+      "case": "unknown-json-field",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.Text.Json.JsonException: The JSON property 'unexpected' could not be mapped to any .NET member contained in type 'Jianxia2.BusinessHost.ConfiguredCombatAdmissionDocument'."
+      ]
+    },
+    {
+      "case": "relative-admission",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.IO.InvalidDataException: configured_combat_launch_isolated_root_profile_required"
+      ]
+    },
+    {
+      "case": "missing-admission",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.ArgumentException: missing_option_value:--configured-equipment-combat-admission"
+      ]
+    },
+    {
+      "case": "duplicate-admission",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.ArgumentException: duplicate_option:--configured-equipment-combat-admission"
+      ]
+    },
+    {
+      "case": "unsupported-server-profile",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.IO.InvalidDataException: configured_combat_launch_isolated_root_profile_required"
+      ]
+    },
+    {
+      "case": "import-with-admission",
+      "passed": true,
+      "exitCode": -6,
+      "directoryUnchanged": true,
+      "listenersObserved": [],
+      "errorLines": [
+        "Unhandled exception. System.ArgumentException: mobile_bootstrap_incompatible_option:--import-characters"
+      ]
+    },
+    {
+      "case": "godot-original-scene",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "case": "observer-build",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "case": "default-off",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "ACTUAL_UI_AUTH_TRIGGER {\"Export\":false,\"Parsed\":false,\"Via\":\"existing_GameUi_Authenticate_event\"}",
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":false,\"ActualPhase\":\"Connected\",\"Connected\":true}"
+      ]
+    },
+    {
+      "case": "cli-true",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "ACTUAL_UI_AUTH_TRIGGER {\"Export\":false,\"Parsed\":true,\"Via\":\"existing_GameUi_Authenticate_event\"}",
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":true,\"ActualPhase\":\"Connected\",\"Connected\":true}"
+      ]
+    },
+    {
+      "case": "cli-false",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "ACTUAL_UI_AUTH_TRIGGER {\"Export\":false,\"Parsed\":false,\"Via\":\"existing_GameUi_Authenticate_event\"}",
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":false,\"ActualPhase\":\"Connected\",\"Connected\":true}"
+      ]
+    },
+    {
+      "case": "export-true",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "ACTUAL_UI_AUTH_TRIGGER {\"Export\":true,\"Parsed\":true,\"Via\":\"existing_GameUi_Authenticate_event\"}",
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":true,\"ActualPhase\":\"Connected\",\"Connected\":true}"
+      ]
+    },
+    {
+      "case": "cli-false-over-export",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "ACTUAL_UI_AUTH_TRIGGER {\"Export\":true,\"Parsed\":false,\"Via\":\"existing_GameUi_Authenticate_event\"}",
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":false,\"ActualPhase\":\"Connected\",\"Connected\":true}"
+      ]
+    },
+    {
+      "case": "invalid-boolean",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"configured_combat_launch_boolean_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "duplicate-client-flag",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"configured_combat_launch_duplicate_or_invalid_flag\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "missing-client-value",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"configured_combat_launch_value_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "unsupported-client-profile",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"configured_combat_launch_root_profile_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "export-unsupported-profile",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"configured_combat_launch_root_profile_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "missing-equipment-prerequisite",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"mobile_multicorner_path_profile_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "program-valid-loopback-listener",
+      "passed": true,
+      "listeners": [
+        {
+          "family": "tcp",
+          "localHex": "0100007F:BC35"
+        }
+      ]
+    },
+    {
+      "case": "program-godot-auth-enabled",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        },
+        {
+          "direction": "S",
+          "opcode": 1002,
+          "safe": {
+            "success": true,
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+            "playerRootCatalogVersion": 46,
+            "rootMedicineSelectedVersion": 3,
+            "configuredSourceOffer": {
+              "version": 3,
+              "sha256": "0674cbd1230707f27994f637e10a2677580bd5e04cffaa769859d54cf90619ca",
+              "bindingCount": 1,
+              "sourceSha256s": [
+                "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+              ]
+            }
+          }
+        }
+      ],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":true,\"ActualPhase\":\"Authenticated\",\"BusinessAuthenticated\":true,\"CombatAccepted\":true,\"SourceOfferPresent\":true}"
+      ]
+    },
+    {
+      "case": "program-godot-auth-default-off",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        },
+        {
+          "direction": "S",
+          "opcode": 1002,
+          "safe": {
+            "success": true,
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "rootMedicineSelectedVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":false,\"ActualPhase\":\"Authenticated\",\"BusinessAuthenticated\":true,\"CombatAccepted\":false,\"SourceOfferPresent\":false}"
+      ]
+    },
+    {
+      "case": "program-graceful-stop",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "case": "program-default-loopback-listener",
+      "passed": true,
+      "listeners": [
+        {
+          "family": "tcp",
+          "localHex": "0100007F:81C1"
+        }
+      ]
+    },
+    {
+      "case": "program-no-admission-normal-auth",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        },
+        {
+          "direction": "S",
+          "opcode": 1002,
+          "safe": {
+            "success": true,
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "playerRootCatalogVersion": 46,
+            "rootMedicineSelectedVersion": 3
+          }
+        }
+      ],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"ActualNetworkingType\":\"Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient\",\"ActualNetworkingFlag\":false,\"ActualPhase\":\"Authenticated\",\"BusinessAuthenticated\":true,\"CombatAccepted\":false,\"SourceOfferPresent\":false}"
+      ]
+    },
+    {
+      "case": "program-no-admission-reject-optin",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [
+        {
+          "direction": "C",
+          "opcode": 1001,
+          "safe": {
+            "configuredEquipmentSha256": "f7bf521eb17efd803912b102e268c0e39f1e8e2fd43b46c6b106b698c668f724",
+            "configuredCombatSha256": "4d51377a233aa6cc3a1419e57801444aa2cb319e104c15dd47ee15ae7989415c",
+            "playerRootCatalogVersion": 46,
+            "bladeRootEndurance": true,
+            "rootMedicineMaxVersion": 3
+          }
+        },
+        {
+          "direction": "S",
+          "opcode": 1002,
+          "safe": {
+            "success": false
+          }
+        }
+      ],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"BusinessAuthenticated\":false,\"AuthenticationRejected\":true,\"NetworkingRetired\":false}"
+      ]
+    },
+    {
+      "case": "program-default-graceful-stop",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "case": "production-binaries-unchanged",
+      "passed": true
+    },
+    {
+      "case": "missing-multicorner-prerequisite",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"mobile_blade_root_endurance_isolated_profile_required\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "missing-repeated-prerequisite",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"mobile_equipment_crossmap_profile_conflict\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    },
+    {
+      "case": "missing-ordinary-prerequisite",
+      "passed": true,
+      "exitCode": 0,
+      "wire": [],
+      "observer": [
+        "NORMAL_GODOT_ENTRY_PASS {\"Rejected\":true,\"Rejection\":\"mobile_equipment_crossmap_profile_conflict\",\"NetworkingCreated\":false,\"PhysicsProcessing\":false}"
+      ]
+    }
+  ],
+  "worldVersion": 56,
+  "sourceOffer": {
+    "version": 3,
+    "sha256": "0674cbd1230707f27994f637e10a2677580bd5e04cffaa769859d54cf90619ca",
+    "bindingCount": 1,
+    "sourceSha256s": [
+      "7f01e88b03063a572c133fda0a93f0491e9b51321d5f0454f7d019eadfd4ba82"
+    ]
+  },
+  "admissionAuthorizationSetsUnchanged": true,
+  "privateFixtureCreation": "Reused stopped current46/world56 RootCurrent A world; test account/character created via real TCP registration/normal creation. Only cloned SaveDirectory changed.",
+  "actualProgram": true,
+  "actualGodotBusinessScene": true,
+  "networkingConstruction": "Production GameUi Authenticate event -> BusinessMain.MobileAuthenticate -> CreateMobileClient; observer never constructs server or networking client.",
+  "observer": "Independent Godot observer assembly registers unchanged production script metadata, loads actual Business.tscn, reads private flags/Networking and observes actual TCP; loaded Client/Shared MVIDs verified against final DLL files.",
+  "officialGodot": "4.6.3.stable.mono.official.7d41c59c4",
+  "headlessOnly": true,
+  "guiMouseClicksVerified": false,
+  "exportedExecutableVerified": false,
+  "productionSourceModified": false,
+  "nativeLuaSha256": "7c9ca141742b1a38efd8b646c2a304c0375b4627ab9558fb3e067acb9face5f6",
+  "nativeLuaSetup": "LD_LIBRARY_PATH=$NATIVE_LUA_DIR",
+  "resourcesCopiedFromExistingRepository": [
+    "client/assets/ui",
+    "client/assets/fonts",
+    "client/assets/characters"
+  ],
+  "harnessIssuesResolved": [
+    "Initial per-process proc fd inspection raced with exited process; replaced by assigned-port kernel tcp/tcp6 table observation.",
+    "Observer compilation System.Environment alias fixed.",
+    "Godot external referenced assembly script metadata registration and orderly free/GC added.",
+    "Native Lua LD_LIBRARY_PATH supplied per existing project launch prerequisite.",
+    "Existing character preview assets copied; final logs have no missing-preview messages.",
+    "Missing-equipment prerequisite expected earlier multicorner rejection code corrected."
+  ],
+  "saveEnvelopeVersion": 1
+}

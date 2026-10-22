@@ -8,14 +8,18 @@ using Jianxia2.MobileMetric;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Shared;
-if(args.Length is not(4 or 5)||!int.TryParse(args[3],out int multiplier)||multiplier is <1 or >3||args.Length==5&&(args[4]!="legacy"||multiplier!=1))throw new ArgumentException("source-root original-maps fresh-output multiplier1|2|3 [legacy]");
-bool v2=args.Length==4;int maximum=144*multiplier;
+if(args.Length is not(4 or 5)||!int.TryParse(args[3],out int multiplier)||multiplier is <1 or >3||args.Length==5&&args[4] is not("legacy" or "lifecycle-default" or "lifecycle-third")||args.Length==5&&args[4]=="legacy"&&multiplier!=1)throw new ArgumentException("source-root original-maps fresh-output multiplier1|2|3 [legacy|lifecycle-default|lifecycle-third]");
+bool v2=args.Length==4||args[4]!="legacy",lifecycle=args.Length==5&&args[4].StartsWith("lifecycle-",StringComparison.Ordinal);int maximum=144*multiplier;
+int respawnFrames=lifecycle&&args[4]=="lifecycle-third"?180:540;
 string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]),save=Path.Combine(output,"save");
 if(Directory.Exists(output))throw new IOException("fresh output required");
 Directory.CreateDirectory(output);
 string configPath=Path.Combine(AppContext.BaseDirectory,"Adventure/Resources/ordinary-gs-health-domains-v2.json");
 var deployment=JsonSerializer.Deserialize<System.Text.Json.Nodes.JsonObject>(File.ReadAllText(configPath))!;
 deployment["current"]="ordinary-new-x"+multiplier;File.WriteAllText(configPath,deployment.ToJsonString());
+string lifecyclePath=Path.Combine(AppContext.BaseDirectory,"Adventure/Resources/ordinary-gs-lifecycle-v1.json");
+var lifecycleDeployment=JsonSerializer.Deserialize<System.Text.Json.Nodes.JsonObject>(File.ReadAllText(lifecyclePath))!;
+lifecycleDeployment["enabled"]=lifecycle;lifecycleDeployment["current"]=(respawnFrames==180?"new-fast-third-x":"gs-default-x")+multiplier;File.WriteAllText(lifecyclePath,lifecycleDeployment.ToJsonString());
 int checks=0;uint character=0;
 void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
 string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
@@ -32,10 +36,24 @@ object Gate()=>Field("_gate");
 MobileOrdinaryMapEntry Entry(){lock(Gate())return((MobileOrdinaryMapEntries)Field("_mobileOrdinaryMaps")).Find(8,28732)!;}
 (MetricState State,NewMobileMetricQueueInspection Queue,bool Ready) Actual(){lock(Gate()){var o=owners[character];return(o.Registry.CaptureMetric(o.Handle).State,o.Registry.InspectMetricQueue(o.Handle),o.Registry.IsMetricSpatialTransferReady(o.Handle));}}
 bool Idle(){var x=Actual();return !x.State.Moving&&x.Queue.PendingCount==0&&x.Queue.RouteToken is null&&x.Ready;}
+var observedDeaths=new Dictionary<object,(long Frame,int Deadline)>();
+int preciseFrameSamples=0;
+void Step()
+{
+ var previous=lifecycle?((MobileOrdinaryMapEntries)Field("_mobileOrdinaryMaps")).Find(8,28732):null;
+ var prior=previous?.Creature.InspectRuntime();
+ // Below one 18fps core frame: also assert actual increments instead of inferring them.
+ clock.Advance(50);host.PollMobileBootstrapOnce();client.Pump();client.AdvanceRepeated(.050);
+ if(lifecycle&&((MobileOrdinaryMapEntries)Field("_mobileOrdinaryMaps")).Find(8,28732) is {} current)
+ {var d=current.Creature.InspectRuntime();
+  if(prior is{Action:5 or 6}&&ReferenceEquals(previous!.CreationIdentity,current.CreationIdentity))
+  {long delta=d.LastFrame-prior.LastFrame;if(delta is <0 or >1)throw new Exception("native death-phase frame increment must be0or1: "+delta);preciseFrameSamples++;}
+  if(d.Action==6)observedDeaths.TryAdd(current.CreationIdentity,(d.LastFrame,d.Duration));}
+}
 void Until(Func<bool> done,string label,int seconds=60)
 {
  long deadline=Environment.TickCount64+seconds*1000;
- while(true){clock.Advance(56);host.PollMobileBootstrapOnce();client.Pump();client.AdvanceRepeated(.056);
+ while(true){Step();
   if(client.Phase==MobileBootstrapPhase.Failed||Environment.TickCount64>deadline)throw new Exception(label+":"+client.Phase+":"+client.Failure+":"+client.CombatPractice.Error+":"+host.MobileAdmissionDiagnostics);
   if(done())return;Thread.Sleep(1);}
 }
@@ -85,8 +103,10 @@ try
  Check(client.TryRequestManualLevelUp(),"real622");Until(()=>client.Presentation.CurrentLevel==2,"level2");Until(()=>host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single().Timer.Completed,"growth timer");
  var portal=MobileWalkPortal.ForMap(25);Walk((float)portal.X,(float)portal.Z,true);Enter();Check(client.EnteredMap!.InstanceGuid.MapId==8,"real map8");Walk(35.2f,53.2f);
  Check(client.TryRequestCombatPracticeState(),"actual combat state request");Until(()=>client.CombatPractice.State==MobileCombatPracticeLoadState.Ready,"combat ready");
- var entry=Entry();var creation=entry.CreationIdentity;var oldClientTarget=Target();var domain=entry.Creature.GsHealthDomain;
- Check(entry.Creature.ReadPracticeRespawnDelay()==540,"native unchanged GS corpse delay540");
+ int observedExpiryDeadline=0;
+ var entry=Entry();var retiredRuntime=typeof(New_CanonicalCreatureState).GetField("runtime",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(entry.Creature)!;var creation=entry.CreationIdentity;var oldClientTarget=Target();var domain=entry.Creature.GsHealthDomain;
+ Check(entry.Creature.ReadPracticeRespawnDelay()==respawnFrames,"native GS/core-frame delay "+respawnFrames);
+ Check(entry.Creature.GsLifecycleDomain==host.Store.State.NpcLifecycleDomain&&(!lifecycle||entry.Creature.GsLifecycleDomain is not null),"creation captures enrolled lifecycle identity");
  Check(entry.Creature.Capture().ResourceState.MaxHp==144*multiplier&&Target().Snapshot().Body.Values64[4]==144*multiplier,"actual native and decoded client max from config");
  int casts=0;
  while(!entry.Creature.Capture().IsDead)
@@ -96,12 +116,33 @@ try
   Until(()=>host.Store.State.MobileMetricRecords[character].BasicAttack is {} b&&b.Casts.Count==beforeCount+1&&b.Casts[^1].Status!="pending","real source impact/retirement");
   var stored=host.Store.State.MobileMetricRecords[character].BasicAttack!;var last=stored.Casts[^1];Check(last.Status=="resolved"&&last.Impact is not null,"actual source collision receipt");
   Check(stored.NpcHealthDomainV2==domain&&last.Target.MaxHp==maximum,"actual receipt domain and target max");
+  Check(stored.NpcLifecycleDomain==entry.Creature.GsLifecycleDomain,"actual receipt captures same lifecycle identity");
   long current=entry.Creature.Capture().ResourceState.Hp;Console.WriteLine($"HP before={hp} impactBefore={last.Impact!.TargetBefore.Hp} damage={last.Impact.Trace.Damage?.Damage} sourceAfter={last.Impact.Trace.Damage?.HpAfter} nativeAfter={current} live={entry.Creature.Capture().Live} status={last.Status}");Check(!entry.Creature.Capture().IsDead&&current==hp-(last.Impact!.Trace.Damage?.Damage??0)||last.Impact!.Trace.Damage?.HpAfter==0&&entry.Creature.Capture().IsDead&&current==1,"native source damage or original dead HP1 sentinel");
   if(++casts>30)throw new Exception("unexpected nonlethal source loop");
  }
  Until(()=>Target().Snapshot().Body.Unit.IsDead,"actual client death171");
  Check(entry.Creature.Capture().IsDead&&entry.Creature.Capture().ResourceState.Hp==1&&Target().Snapshot().Body.Unit.IsDead,"actual native/client death");
- Until(()=>!ReferenceEquals(Entry().CreationIdentity,creation)&&client.OrdinaryScope!.Registry.FindController(ObjGuid.Create(28732,10)) is {} current&&!ReferenceEquals(current,oldClientTarget),"real native540 retire83/recreate82");
+ if(lifecycle)
+ {
+  Until(()=>entry.Creature.InspectRuntime().Action==6,"source action5 to6 captures expiry deadline");
+  var death=entry.Creature.InspectRuntime();int deadline=death.Duration;observedExpiryDeadline=deadline;
+  Check(observedDeaths.TryGetValue(creation,out var transition)&&deadline==transition.Frame+respawnFrames&&transition.Deadline==deadline,"source deadline equals observed action6 transition frame plus captured GS delay");
+  while(entry.Creature.InspectRuntime().LastFrame<deadline)
+  {
+   Step();
+   Check(ReferenceEquals(Entry().CreationIdentity,creation),"not replaced before or at exact native deadline");
+  }
+  Check(entry.Creature.InspectRuntime().LastFrame==deadline&&entry.Creature.InspectRuntime().Action==6,"strict expiry comparison still refuses at deadline");
+ }
+ Until(()=>!ReferenceEquals(Entry().CreationIdentity,creation)&&client.OrdinaryScope!.Registry.FindController(ObjGuid.Create(28732,10)) is {} current&&!ReferenceEquals(current,oldClientTarget),"real native retire83/recreate82 after captured deadline");
+ if(lifecycle)
+ {
+  // Read managed lastFrame only, never dereference the disposed native lease.
+  long stoppedFrame=(long)typeof(NewOrdinaryNpcRuntime).GetField("lastFrame",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(retiredRuntime)!;
+  Check(preciseFrameSamples>0,"actual native death-phase increments all observed as0or1");
+  Check(stoppedFrame==observedExpiryDeadline+1,"native stopped on exact next frame after observed deadline equality");
+ }
+ Check(Entry().Creature.GsLifecycleDomain==host.Store.State.NpcLifecycleDomain&&Entry().Creature.ReadPracticeRespawnDelay()==respawnFrames,"replacement retains captured lifecycle rather than mutable current");
  Check(Entry().Creature.Capture().ResourceState.Hp==maximum&&Target().Snapshot().Body.Values64[3]==maximum&&Entry().Creature.GsHealthDomain==domain,"replacement full captured domain HP");
  // Establish nonlethal live damage before cold read. History is durable; world HP is not.
  do
@@ -116,6 +157,7 @@ try
  client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();host=NewHost();
  Check(JsonSerializer.Serialize(host.Store.State.MobileMetricRecords[character].BasicAttack,BusinessStore.Json)==history,"actual cold exact receipt/domain/RNG read without reinterpretation");
  Check(Entry().Creature.Capture().ResourceState.Hp==maximum&&Entry().Creature.Capture().ResourceState.MaxHp==maximum,"cold new creation full configured HP not persisted remainder");
+ Check(Entry().Creature.GsLifecycleDomain==host.Store.State.NpcLifecycleDomain&&Entry().Creature.ReadPracticeRespawnDelay()==respawnFrames,"cold fresh creation captures same enrolled lifecycle; prior corpse deadline not persisted");
  if(v2)
  {
  int otherMultiplier=multiplier==1?2:1;var other=domain! with{NewMultiplier=otherMultiplier,MaxHp=domain!.GsBaseHp*otherMultiplier};other=other with{DomainId=MobileNpcHealthDomainContract.Digest(other)};OrdinaryGsHealthDomains.Current.Require(other);

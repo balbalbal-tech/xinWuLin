@@ -26,8 +26,8 @@ public static class MobileBawangRootContract
         var h=MobileBladeRootEnduranceContract.TargetHealth;
         return Digest(FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={original}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8"));
     }
-    public static bool IsBawang(string? id)=>id==DefinitionId;
-    public static MobilePlayerRootSpec? Find(string? id)=>IsBawang(id)?Spec:null;
+    public static bool IsBawang(string? id)=>id==DefinitionId||MobileSkillCostDomains.LegacyDefinitionId(id)==DefinitionId;
+    public static MobilePlayerRootSpec? Find(string? id)=>id==DefinitionId?Spec:null;
     public static MobileBladeActionDefinition Definition(bool endurance=false)
     {
         if(!PlayerSkillCatalog.Matches(107,11793))throw new InvalidDataException("bawang_source_mapping");
@@ -40,7 +40,10 @@ public static class MobileBawangRootContract
         d.ChannelMilliseconds==566&&d.CastMilliseconds==333&&d.NormalStopMilliseconds==1000&&
         d.Requirement==Spec.Requirement&&d.Cooldown==Spec.Cooldown&&d.Followup is null&&d.AggregatedQiCost is null&&
         (d.ConfigurationDigest==Sha256||d.ConfigurationDigest==EnduranceSha256);
-    public static bool MatchesWorldDefinition(MobileBladeActionDefinition? d,string? runtimeMode)=>MatchesDefinition(d)&&
+    public static bool MatchesExecutionDefinition(MobileBladeActionDefinition? value)=>MatchesDefinition(value)||IsBawang(value?.DefinitionId)&&MobileSkillCostDomains.MatchesDefinition(value);
+    public static bool MatchesWorldDefinition(MobileBladeActionDefinition? d,string? runtimeMode)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?
+        (runtimeMode==MobileBladeRootCombatContract.RuntimeMode||runtimeMode==MobileBladeRootFieldContract.RuntimeMode||runtimeMode==MobileBladeRootEnduranceContract.RuntimeMode)&&MobileSkillCostDomains.MatchesWrappedDefinition(d,Definition(runtimeMode==MobileBladeRootEnduranceContract.RuntimeMode)):
+        MatchesDefinition(d)&&
         ((runtimeMode==MobileBladeRootCombatContract.RuntimeMode||runtimeMode==MobileBladeRootFieldContract.RuntimeMode)&&d!.ConfigurationDigest==Sha256||
          runtimeMode==MobileBladeRootEnduranceContract.RuntimeMode&&d!.ConfigurationDigest==EnduranceSha256);
 }

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel></PropertyGroup>
+<ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj"/><ProjectReference Include="../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj"/><Reference Include="Jianxia2.Client"><HintPath>$(Frozen261ClientBin)/Jianxia2.Client.dll</HintPath></Reference><Compile Include="../MobilePracticeAutoRebuild/TestClock.cs" Link="TestClock.cs"/></ItemGroup>
+<Target Name="RequireFrozen261Pairs" BeforeTargets="ResolveReferences">
+<Error Condition="'$(Frozen261ClientBin)' == '' Or !Exists('$(Frozen261ClientBin)/Jianxia2.Client.dll') Or !Exists('$(Frozen261ClientBin)/Jianxia2.Client.pdb') Or !Exists('$(Frozen261ClientBin)/Jianxia2.Shared.dll') Or !Exists('$(Frozen261ClientBin)/Jianxia2.Shared.pdb')" Text="Supply frozen261 Client and Shared DLL/PDB pairs."/>
+</Target>
+<Target Name="CopyFrozen261Pairs" AfterTargets="Build">
+<ItemGroup><Frozen261Pair Include="$(Frozen261ClientBin)/Jianxia2.Client.dll;$(Frozen261ClientBin)/Jianxia2.Client.pdb;$(Frozen261ClientBin)/Jianxia2.Shared.dll;$(Frozen261ClientBin)/Jianxia2.Shared.pdb"/></ItemGroup>
+<Copy SourceFiles="@(Frozen261Pair)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="false"/>
+</Target>
+</Project>

@@ -14,6 +14,14 @@ internal static class MobileBasicAttackPolicy
  internal static string ProfileFor(Jianxia2.Shared.MobileNpcHealthDomainV2? domain)=>domain is null?ProfileSha256:AdventureInitialPolicy.Digest(ProfileSha256+":npc-health-v2:"+domain.DomainId);
  internal static Jianxia2.Shared.MobileNpcHealthDomainV2? RequireDomain(StoredMobileBasicAttack value)
  {
+  if(value.Policy==Jianxia2.Shared.MobileNpcLifecycleDomainContract.BasicAttackPolicy)
+  {
+   var lifecycle=value.NpcLifecycleDomain??throw new InvalidDataException("basic_lifecycle_header_required");
+   Jianxia2.Shared.MobileNpcLifecycleDomainContract.RequireHealth(lifecycle,value.NpcHealthDomainV2);
+   OrdinaryGsLifecycleDomains.Current.Require(lifecycle,value.NpcHealthDomainV2);
+   return OrdinaryGsHealthDomains.Current.Require(value.NpcHealthDomainV2!);
+  }
+  if(value.NpcLifecycleDomain is not null)throw new InvalidDataException("basic_lifecycle_policy_required");
   if(value.Policy==Id&&value.NpcHealthDomainV2 is null)return null;
   if(value.Policy!=Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy||value.NpcHealthDomainV2 is not {} domain)throw new InvalidDataException("basic_health_version");
   return OrdinaryGsHealthDomains.Current.Require(domain);
@@ -43,6 +51,7 @@ internal static class MobileBasicAttackPolicy
    if(m.BasicAttack is not {} v)continue;
    RequireOwner(state,id,checked((int)m.CharacterGeneration));
    var domain=RequireDomain(v);
+   if(v.NpcLifecycleDomain!=state.NpcLifecycleDomain)throw new InvalidDataException("basic_lifecycle_save_binding");
    if(v.SourceSha256!=SourceSha256||v.ProfileSha256!=ProfileFor(domain)||v.Generation!=m.CharacterGeneration||
     v.InitialAttackSeed==0||v.Casts is null||v.Casts.Count is <1 or >MaximumCasts)
     throw new InvalidDataException("basic_store_header");

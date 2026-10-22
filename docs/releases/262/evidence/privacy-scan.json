@@ -1,0 +1,28 @@
+{
+  "files": 266,
+  "privateSources": [
+    {
+      "source": "isolated RootCurrent login file",
+      "fileSha256": "76967f72c3c1df82b1f9d6e5d65a5298e86a2a3c1d0d16c68d721ecae56bc2df",
+      "fieldNames": [
+        "Password",
+        "Username"
+      ]
+    },
+    {
+      "source": "isolated RootCurrent login file",
+      "fileSha256": "3caeed49a365938c8ef965da912650ed27f94470cefc62b47176c1187cbb4fee",
+      "fieldNames": [
+        "Password",
+        "Username"
+      ]
+    }
+  ],
+  "actualValuesCount": 4,
+  "privateValueHits": [],
+  "privatePathHits": [],
+  "binaryCacheEntities": [],
+  "status": "PASS",
+  "sourceScope": "Actual isolated RootCurrent A/B login fields, plus all candidate paths scanned for credential-assignment patterns and private runtime/cache/binary entities. Synthetic test literals were reviewed separately; no credential-bearing runtime file is included.",
+  "heuristicReview": "Five files contain synthetic test inputs or field-name parsers, not copied private login values."
+}

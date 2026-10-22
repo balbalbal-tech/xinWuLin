@@ -3,6 +3,7 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private MobileNpcHealthDomainV2? MobileGsNpcHealthDomain=>_mobileOptions?.EnableGsNpcHealthV2==true?OrdinaryGsHealthDomains.Current.Active:null;
+    private MobileNpcLifecycleDomainV1? MobileGsNpcLifecycleDomain=>MobileGsNpcHealthDomain is {} health?OrdinaryGsLifecycleDomains.Current.For(health):null;
     private sealed record MobileGsNpcHealthDecision(int Version,MobileNpcHealthDomainV2? Domain,string? Error);
     // Pure negotiation decision. Caller runs all feature preflights before publishing
     // Peer state or account/session mutations. No token/account writes here.

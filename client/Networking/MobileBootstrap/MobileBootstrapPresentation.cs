@@ -141,7 +141,7 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null,bool configuredSourceAccepted=false)
     {
         if(luohanRoot&&!tumoDemo)throw Invalid("luohan_equipment_requires_root_domain");
         if(tumoDemo&&(!allowEquipment||femaleProfile||femaleEquipment||allowIronSpear||allowWeaponSupply))throw Invalid("tumo_equipment_profile_required");
@@ -174,7 +174,7 @@ public static class MobileBootstrapPresentation
         if (body.Values32.Length != 38 || body.Values64.Length != 80 || body.Values32[4] < 1 ||
             body.Values64[4] <= 0 || body.Values64[3] < 0 || body.Values64[3] > body.Values64[4] || body.Values64[22] < 0)
             throw Invalid("hero_display_values");
-        if(allowEquipment)_=new MobileEquipmentState(message.Guid,body,inventoryBag,allowIronSpear:allowIronSpear,allowWeaponSupply:allowWeaponSupply,femaleEquipment:femaleEquipment,tumoDemo:tumoDemo,luohanRoot:luohanRoot,allowRootWeaponExtension:rootWeaponExtension,configuredEquipment:configuredEquipment);
+        if(allowEquipment)_=new MobileEquipmentState(message.Guid,body,inventoryBag,allowIronSpear:allowIronSpear,allowWeaponSupply:allowWeaponSupply,femaleEquipment:femaleEquipment,tumoDemo:tumoDemo,luohanRoot:luohanRoot,allowRootWeaponExtension:rootWeaponExtension,configuredEquipment:configuredEquipment,configuredSourceAccepted:configuredSourceAccepted);
         string name = BoundedName(player.Name);
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, body.Unit.CharPrototypeId,
             name, body.Values32[4], body.Values64[3], body.Values64[4], body.Values64[22], body.Unit.IsDead)

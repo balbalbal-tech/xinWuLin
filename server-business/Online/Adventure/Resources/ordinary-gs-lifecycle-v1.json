@@ -1,0 +1,50 @@
+{
+  "schema": "new-ordinary-gs-lifecycle-v1",
+  "sourceSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "enabled": false,
+  "current": "gs-default-x1",
+  "domains": [
+    {
+      "alias": "gs-default-x1",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 1,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 1
+    },
+    {
+      "alias": "new-fast-third-x1",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 1,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 3
+    },
+    {
+      "alias": "gs-default-x2",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 2,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 1
+    },
+    {
+      "alias": "new-fast-third-x2",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 2,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 3
+    },
+    {
+      "alias": "gs-default-x3",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 3,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 1
+    },
+    {
+      "alias": "new-fast-third-x3",
+      "gsTemplateKey": "无赖",
+      "healthMultiplier": 3,
+      "newScaleNumerator": 1,
+      "newScaleDenominator": 3
+    }
+  ]
+}

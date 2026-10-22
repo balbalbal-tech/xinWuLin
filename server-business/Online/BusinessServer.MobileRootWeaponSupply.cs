@@ -260,7 +260,7 @@ public sealed partial class BusinessServer
                             MobileRootWeaponExtensionPolicy.CommittedTimeHighWatermark(next,scope.Character));
                         var identities=MobileRootWeaponExtensionPolicy.CompleteIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(next),MobileRootWeaponExtensionPolicy.AllMedicineGrantIdentities(next));
                         var proposal=MobileRootWeaponExtensionPolicy.StageGrant(o,p.Inventory,r,identities,MobileRootMedicinePolicy.HasMedicine(next,scope.Character),
-                            MobileRootMedicinePolicy.Items(next,scope.Character).Select(i=>i.SourceInstanceId));
+                            MobileRootMedicinePolicy.Items(next,scope.Character).Select(i=>i.SourceInstanceId),MobileRootMedicinePolicy.ConfiguredGrant(next,scope.Character));
                         if(proposal.Replayed)throw new InvalidOperationException("root_weapon_supply_unexpected_stage_replay");
                         next.MobileTumoWeapons[scope.Character]=proposal.Owner;p.Inventory=proposal.Inventory;p.Revision=proposal.PlayerRevision;return proposal.Receipt;
                     },Authority);

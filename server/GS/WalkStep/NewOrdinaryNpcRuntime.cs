@@ -43,17 +43,17 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
     // Explicit NEW actual-source-point constructor; legacy numeric constructor retains its fixture domain.
     public static NewOrdinaryNpcRuntime CreateProjected(uint sourceId,int template,object regionOwner,
-        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false,bool enduranceTarget=false,bool rootEnemyChase=false,bool enduranceCamp=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null)
+        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry,int initialHp=100,int initialMaxHp=100,bool practiceWander=false,bool enduranceTarget=false,bool rootEnemyChase=false,bool enduranceCamp=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null,Jianxia2.Shared.MobileNpcLifecycleDomainV1? gsLifecycleDomain=null)
     {
         ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(playerRegistry);
         playerRegistry.ValidateOrdinarySourceWorld(projection.World);
         var point=projection.Classify(projection.World.Navigation,actualTemplateMetric)
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander,enduranceTarget:enduranceTarget,rootEnemyChase:rootEnemyChase,enduranceCamp:enduranceCamp,gsHealthDomain:gsHealthDomain);
+        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,initialHp,initialMaxHp,playerRegistry,null,null,null,point,practiceWander,enduranceTarget:enduranceTarget,rootEnemyChase:rootEnemyChase,enduranceCamp:enduranceCamp,gsHealthDomain:gsHealthDomain,gsLifecycleDomain:gsLifecycleDomain);
     }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
         :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}
-    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false,bool enduranceTarget=false,bool rootEnemyChase=false,bool enduranceCamp=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null)
+    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint,bool practiceWander=false, NewSourceTable5TemplateCapability? originalTable5=null, Recovered_Table5RegistryOwner? table5Registry=null,bool nativeSourcePair=false,bool enduranceTarget=false,bool rootEnemyChase=false,bool enduranceCamp=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null,Jianxia2.Shared.MobileNpcLifecycleDomainV1? gsLifecycleDomain=null)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
@@ -77,6 +77,11 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
         if(rootEnemyChase&&(practiceWander||sourcePoint is null||sourcePoint.Projection.World.Map.MobileMapId!=8||sourceId!=28732||template!=1183||hp!=maxHp||maxHp is not(144 or 1440)||walkNavigation is not null||originalTable5 is not null||nativeSourcePair))throw new ArgumentException("ordinary_root_enemy_chase_profile");
         if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
+        if(gsLifecycleDomain is not null)
+        {
+            Jianxia2.Shared.MobileNpcLifecycleDomainContract.RequireHealth(gsLifecycleDomain,gsHealthDomain);
+            practiceRespawnFrames=gsLifecycleDomain.RespawnFrames;
+        }
         practiceRespawn540=sourcePoint is not null&&sourceId is (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)&&template==1183;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
         if(stopAfterSteps is not null && (stopAfterSteps!=2 || !walkDemo))throw new ArgumentException("Controlled stop requires the walk demo and exactly two steps.");
@@ -93,7 +98,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
             if(originalTable5 is not null)root.NewInitializeUnpublishedTable5Identity(originalTable5);
             if(nativeSourcePair)root.NewInitializeUnpublishedTable5SearchD6(originalTable5!);
-            if(gsHealthDomain is not null)root.NewInitializeUnpublishedGsHealthRespawn540(gsHealthDomain.MaxHp);
+            if(gsHealthDomain is not null)root.NewInitializeUnpublishedGsHealthRespawn(gsHealthDomain.MaxHp,practiceRespawnFrames);
             else if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540(enduranceTarget,enduranceCamp);
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown

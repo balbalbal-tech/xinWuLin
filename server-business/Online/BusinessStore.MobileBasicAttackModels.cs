@@ -28,4 +28,5 @@ internal sealed record StoredMobileBasicAttack(
  [property:JsonRequired]IReadOnlyList<MobileBasicRootReceipt> Casts)
 {
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.MobileNpcHealthDomainV2? NpcHealthDomainV2 {get;init;}
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.MobileNpcLifecycleDomainV1? NpcLifecycleDomain {get;init;}
 }

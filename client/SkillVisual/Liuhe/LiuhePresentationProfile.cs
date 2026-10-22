@@ -14,7 +14,7 @@ public static class LiuhePresentationProfile
     public const string DamageSoundPath="SkillVisual/Liuhe/Source/lhqfC.ogg";
     public static ZhanmoSourceData Load(MobileBladeActionDefinition definition)
     {
-        if(!MobileLiuheRootContract.MatchesDefinition(definition))throw new InvalidDataException("liuhe_exact_receipt_definition");
+        if(!MobileLiuheRootContract.MatchesExecutionDefinition(definition))throw new InvalidDataException("liuhe_exact_receipt_definition");
         return ZhanmoSourceData.ParseLiuhe(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),"SkillVisual/Liuhe/Source/110-curves.json",default,2_000_000));
     }
     internal static string RequireSound(bool channel)

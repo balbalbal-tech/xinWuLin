@@ -16,7 +16,7 @@ public sealed partial class BusinessServer
         if(world.IsRetired||!scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity)||
             !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||entry.Instance!=scope.Instance||!snap.Live||snap.IsDead||
             !ReferenceEquals(snap.CreationIdentity,entry.CreationIdentity)||!actual.PoolResolvesSame||!actual.SameFifo||!actual.AttributeOwnerIsSelf||
-            actual.Kind!=0||(actual.Action!=0&&!moving)||snap.ResourceState.Hp<=0||snap.ResourceState.MaxHp!=(MobileGsNpcHealthDomain?.MaxHp??144)||entry.Creature.GsHealthDomain!=MobileGsNpcHealthDomain||
+            actual.Kind!=0||(actual.Action!=0&&!moving)||snap.ResourceState.Hp<=0||snap.ResourceState.MaxHp!=(MobileGsNpcHealthDomain?.MaxHp??144)||entry.Creature.GsHealthDomain!=MobileGsNpcHealthDomain||entry.Creature.GsLifecycleDomain!=MobileGsNpcLifecycleDomain||
             !ReferenceEquals(spatial.RootLifetime,actual.RootLifetime)||!ReferenceEquals(spatial.SourcePoint.Projection.World,world))
             throw new InvalidOperationException("basic_target_current_owner");
         var reader=scope.Registry.CreateSourcePointReader(scope.Runtime!,world);var caster=reader.Capture();

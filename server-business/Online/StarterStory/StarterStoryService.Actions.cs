@@ -6,7 +6,7 @@ internal sealed partial class StarterStoryService
 {
     // Complete rule lists are compiled at load; only private Execute proposals
     // are mutated here. Existing durable commit/publish remains all-or-nothing.
-    private void ApplySourceActions(StoredAdventurePlayer player, LearningActor actor, IReadOnlyList<StarterStoryAction> actions, List<StarterStoryEffect> effects)
+    private void ApplySourceActions(StoredAdventurePlayer player, LearningActor actor, IReadOnlyList<StarterStoryAction> actions, List<StarterStoryEffect> effects, StarterStoryMobileV2Catalog? mobileRules=null)
     {
         foreach (var action in actions)
         {
@@ -14,6 +14,11 @@ internal sealed partial class StarterStoryService
             switch (action.Kind)
             {
                 case StarterStoryActionKind.Experience:
+                    if(mobileRules?.ExperienceRulesVersion==StarterStoryMobileExperiencePolicy.PositiveInteger)
+                    {
+                        prior=player.Experience;player.Experience=mobileRules.AwardExperience(prior,action.Amount);
+                        effects.Add(new("experience",action.SourceId,prior,player.Experience,StarterStoryMobileExperiencePolicy.Policy));break;
+                    }
                     prior = player.Experience; player.Experience = awardExperience(prior, action.Amount);
                     if (player.Experience < prior || player.Experience > Math.Min(StarterStoryPolicy.ExperienceCap, checked(prior + action.Amount))) throw new InvalidDataException("starter_experience_adapter_domain");
                     effects.Add(new("experience", action.SourceId, prior, player.Experience, StarterStoryPolicy.ExperiencePolicy)); break;

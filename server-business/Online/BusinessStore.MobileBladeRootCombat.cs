@@ -46,6 +46,7 @@ internal static class MobileBladeRootCombatPolicy
 {
     internal const int Version=48,FieldVersion=49,EnduranceVersion=50;
     internal const int V2Version=51,V2FieldVersion=52,V2EnduranceVersion=53;
+    internal const int RegisteredCostVersion=54,RegisteredCostFieldVersion=55,RegisteredCostEnduranceVersion=56;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -169,7 +170,14 @@ internal static class MobileBladeRootCombatPolicy
         m.Version==V2Version&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==V2Hash||
         m.Version==V2FieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==V2FieldHash||
         m.Version==V2EnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==V2EnduranceHash);
-    internal static int CatalogVersion(OnlineState state)=>CostV2WorldEnabled(state)?45:44;
+    internal static readonly string RegisteredCostHash=AdventureInitialPolicy.Digest(V2Hash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
+    internal static readonly string RegisteredCostFieldHash=AdventureInitialPolicy.Digest(V2FieldHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
+    internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
+    internal static bool RegisteredCostWorldEnabled(OnlineState state)=>state.MobileTumoWorld is{} m&&(
+        m.Version==RegisteredCostVersion&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==RegisteredCostHash||
+        m.Version==RegisteredCostFieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==RegisteredCostFieldHash||
+        m.Version==RegisteredCostEnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==RegisteredCostEnduranceHash);
+    internal static int CatalogVersion(OnlineState state)=>RegisteredCostWorldEnabled(state)?46:CostV2WorldEnabled(state)?45:44;
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
         marker.Version==4&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyFieldHash||
@@ -217,11 +225,11 @@ internal static class MobileBladeRootCombatPolicy
         marker.Version==46&&marker.Policy==MobileBladeRootFieldContract.RuntimeMode&&marker.Sha256==LegacyCatalog17FieldHash||
         marker.Version==47&&marker.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&marker.Sha256==LegacyCatalog17EnduranceHash);
     internal static bool SingleWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
-        {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2Version;
+        {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2Version||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostVersion;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
-        {Version:FieldVersion,Policy:MobileBladeRootFieldContract.RuntimeMode} marker&&marker.Sha256==FieldHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2FieldVersion;
+        {Version:FieldVersion,Policy:MobileBladeRootFieldContract.RuntimeMode} marker&&marker.Sha256==FieldHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2FieldVersion||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostFieldVersion;
     internal static bool EnduranceWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
-        {Version:EnduranceVersion,Policy:MobileBladeRootEnduranceContract.RuntimeMode} marker&&marker.Sha256==EnduranceHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2EnduranceVersion;
+        {Version:EnduranceVersion,Policy:MobileBladeRootEnduranceContract.RuntimeMode} marker&&marker.Sha256==EnduranceHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2EnduranceVersion||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostEnduranceVersion;
     internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state)||EnduranceWorldEnabled(state);
     internal static int LedgerVersion(OnlineState state)=>WorldEnabled(state)?state.MobileTumoWorld!.Version:throw new InvalidDataException("blade_root_world_version");
     internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>EnduranceWorldEnabled(state)?
@@ -265,9 +273,9 @@ internal static class MobileBladeRootCombatPolicy
            state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||
            state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null||state.MobileDachengPassives is not null)
             throw new InvalidDataException(error);
-        state.MobileTumoWorld=new(){Version=endurance?V2EnduranceVersion:field?V2FieldVersion:V2Version,
+        state.MobileTumoWorld=new(){Version=endurance?RegisteredCostEnduranceVersion:field?RegisteredCostFieldVersion:RegisteredCostVersion,
             Policy=endurance?MobileBladeRootEnduranceContract.RuntimeMode:field?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,
-            Sha256=endurance?V2EnduranceHash:field?V2FieldHash:V2Hash};
+            Sha256=endurance?RegisteredCostEnduranceHash:field?RegisteredCostFieldHash:RegisteredCostHash};
         state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];state.MobileDachengPassives=[];
     }
 
@@ -390,7 +398,8 @@ internal static class MobileBladeRootCombatPolicy
                         throw new InvalidDataException("luohan_accepted_weapon_mismatch");
                 }
                 else if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
-                if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458 or 1056 or 116 or 722)
+                if(cast.ConfiguredAttack is not null)ConfiguredWeaponCombatPolicy.ValidateAccepted(state,id,cast);
+                else if(definition.SourceSkillId is 2 or 3 or 6 or 24 or 27 or 25 or 28 or 31 or 2458 or 1056 or 116 or 722)
                 {
                     if(definition.SourceSkillId is 116 or 722)RootWeaponLiveCombatAdapter.ValidateSnapshot(definition.SourceSkillId,state,id,cast.PhysicalAttack);
                     else if(definition.SourceSkillId==6)OrdinaryStaffRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
@@ -480,6 +489,7 @@ internal static class MobileBladeRootCombatPolicy
         if(cast.Sequence!=sequence||cast.Status!="pending"||now<cast.AcceptedMs||
            cast.TargetCreation!=targetCreation||cast.TargetSessionEpoch!=sessionEpoch||cast.TargetUid!=targetUid)
             throw new InvalidOperationException("blade_root_impact_stale_or_duplicate");
+        ConfiguredWeaponCombatPolicy.RequireCurrent(next,id,cast);
         DaxumiRootCombatArithmetic.ValidateAccepted(next,cast);
         if(cast.TargetDefense is{} targetDefense&&targetRevision<targetDefense.TargetRevision)
             throw new InvalidOperationException("daxumi_impact_revision_before_acceptance");
@@ -631,6 +641,8 @@ internal static class MobileBladeRootCombatPolicy
             }
             if(cast.SourceSkillId==3)
             {
+                if(cast.ConfiguredAttack is{} configured)
+                {ConfiguredWeaponCombatPolicy.ValidateAccepted(state,id,cast);return ZhanmoRootCombatArithmetic.ResolveConfiguredBlade(configured.Source,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);}
                 if(cast.OrdinaryAttack is not null)throw new InvalidDataException("ordinary_blade_empty_snapshot_forbidden");
                 ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
                 return OrdinaryBladeRootCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);

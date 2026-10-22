@@ -22,7 +22,7 @@ internal static class NegativeChecks
   // A later feature rejects. The shared dispatcher must discard every decision without committing.
   try{if(!auth.TaskValueNotificationsAccepted)throw new InvalidDataException("test_later_feature_reject");commit.Invoke(client,[decision]);}catch(InvalidDataException){}
   check(Unchanged(),"client later feature rejection without commit leaves medicine unchanged");
-  bool rejected=false;try{preflight.Invoke(client,[auth with{RootMedicineSelectedVersion=3}]);}catch(TargetInvocationException e)when(e.InnerException is InvalidDataException){rejected=true;}
+  bool rejected=false;try{preflight.Invoke(client,[auth with{RootMedicineSelectedVersion=4}]);}catch(TargetInvocationException e)when(e.InnerException is InvalidDataException){rejected=true;}
   check(rejected&&Unchanged(),"client invalid medicine decision leaves state unchanged");
   commit.Invoke(client,[decision]);check(Equals(version.GetValue(client),2)&&Equals(accepted.GetValue(client),true),"client explicit medicine commit publishes validated decision");
  }
@@ -72,8 +72,8 @@ internal static class NegativeChecks
   string Tickets()=>string.Join(";",tickets.Keys.Cast<string>().Select(k=>k+":"+ticketType.GetField("Expires",Private)!.GetValue(tickets[k])+":"+ticketType.GetField("Revoked",Private)!.GetValue(tickets[k])).Order());
   AuthRequest Login(int max,string user)=>new(){RequestId=Guid.NewGuid().ToString("N"),Username=user,Password=password,BladeRootEndurance=true,BladeRootMedicine=true,RootMedicineMaxVersion=max,PlayerRootCatalogVersion=MobileBladeRootCombatContract.ActionCatalogVersion,MultiCornerPath=true};
   void Reject(ushort op,Versioned request,string error,string label){string accounts=Json(host.Store.State.Accounts),ticketsBefore=Tickets();byte[] disk=File.ReadAllBytes(Path.Combine(save,"business-world.json"));var r=Raw(host,op,request);check(!r.Success&&r.Error==error&&r.RootMedicineSelectedVersion==0,label+" controlled failure");check(accounts==Json(host.Store.State.Accounts),label+" accounts unchanged");check(ticketsBefore==Tickets(),label+" tickets unchanged");check(disk.SequenceEqual(File.ReadAllBytes(Path.Combine(save,"business-world.json"))),label+" disk unchanged");}
-  Reject(Op.AuthRegister,Login(3,"new261reject"),"root_medicine_version","register unsupported version");
-  Reject(Op.AuthLogin,Login(3,username),"root_medicine_version","login unsupported version");
+  Reject(Op.AuthRegister,Login(4,"new261reject"),"root_medicine_version","register unsupported version");
+  Reject(Op.AuthLogin,Login(4,username),"root_medicine_version","login unsupported version");
   Reject(Op.AuthLogin,Login(0,username),"root_medicine_v2_required","old client migrated owner");
   Reject(Op.AuthResume,new ResumeRequest{RequestId=Guid.NewGuid().ToString("N"),Token=token,BladeRootEndurance=true,BladeRootMedicine=true,RootMedicineMaxVersion=0,PlayerRootCatalogVersion=MobileBladeRootCombatContract.ActionCatalogVersion,MultiCornerPath=true},"root_medicine_v2_required","old resume migrated owner");
   check(tickets.Contains("NEW-test-expired-ticket"),"version failure occurs before expired-ticket cleanup");tickets.Remove("NEW-test-expired-ticket");

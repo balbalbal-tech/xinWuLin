@@ -8,12 +8,15 @@ internal sealed record MobileRootMedicineQuickUseView(MobileRootMedicineItem? It
 
 internal static class MobileRootMedicineQuickUse
 {
+    internal static MobileMedicineExecution? Definition(MobileRootMedicineState? state,MobileRootMedicineItem item)=>state?.ExecutionDefinitions?.SingleOrDefault(d=>
+        state.PolicyVersion==3&&state.ExecutionPhase=="configured"?MobileRootMedicineV3Contract.Matches(d,item,state.CharacterId,state.ConfiguredGrant):MobileRootMedicineV2Contract.Matches(d,item));
+    internal static bool IsHp(MobileRootMedicineState? state,MobileRootMedicineItem item)=>Definition(state,item) is{} d?d.Effect=="life_percent":MobileRootMedicineContract.IsHp(item.SourceInstanceId);
     internal static MobileRootMedicineQuickUseView Project(MobileRootMedicineState? state, bool ready, bool pending,
         bool failed, bool hpMedicine, long? hp, long? maxHp, long? mp, long? maxMp,
         Func<MobileRootMedicineItem, bool> canUse)
     {
         bool known = MobileRootMedicineV2Contract.AnyState(state);
-        var items = known ? state!.Items.Where(i => MobileRootMedicineContract.IsHp(i.SourceInstanceId) == hpMedicine)
+        var items = known ? state!.Items.Where(i => IsHp(state,i) == hpMedicine)
             .OrderBy(i => i.SourceInstanceId).ToArray() : [];
         var item = items.FirstOrDefault();
         int? quantity = known ? checked((int)items.Sum(i => (long)i.Count)) : null;

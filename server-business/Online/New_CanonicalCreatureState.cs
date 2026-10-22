@@ -98,10 +98,11 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal object CreationIdentity => creation;
     internal OrdinaryGsAttributes? GsSourceAttributes {get;}
     internal Jianxia2.Shared.MobileNpcHealthDomainV2? GsHealthDomain {get;}
+    internal Jianxia2.Shared.MobileNpcLifecycleDomainV1? GsLifecycleDomain {get;}
     internal long CombatMaximumHp=>GsHealthDomain?.MaxHp??CombatTargetHealth?.MaxHp??throw new InvalidOperationException("combat_health_domain_missing");
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,OrdinaryGsTemplateAdapters? gsAdapters=null,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,OrdinaryGsTemplateAdapters? gsAdapters=null,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null,Jianxia2.Shared.MobileNpcLifecycleDomainV1? gsLifecycleDomain=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -123,6 +124,11 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
                 throw new InvalidDataException("ordinary_gs_health_binding");
             GsHealthDomain=gsHealthDomain;
         }
+        if(gsLifecycleDomain is not null)
+        {
+            Jianxia2.Shared.MobileNpcLifecycleDomainContract.RequireHealth(gsLifecycleDomain,GsHealthDomain);
+            GsLifecycleDomain=OrdinaryGsLifecycleDomains.Current.Require(gsLifecycleDomain,GsHealthDomain);
+        }
         int initialGsHp=GsHealthDomain?.MaxHp??OrdinaryGsTemplateAdapters.InitialHp(GsSourceAttributes,CombatTargetHealth);
         DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth);
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
@@ -133,18 +139,18 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,true)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander||rootEnemyChase?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:initialGsHp,initialMaxHp:initialGsHp,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp,gsHealthDomain:GsHealthDomain)
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:initialGsHp,initialMaxHp:initialGsHp,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp,gsHealthDomain:GsHealthDomain,gsLifecycleDomain:GsLifecycleDomain)
             :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),hp:initialGsHp,maxHp:initialGsHp,playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
     internal static New_CanonicalCreatureState CreateProjected(Template template,InstGuid instance,object regionOwner,
-        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null)
+        TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null,Jianxia2.Shared.MobileNpcLifecycleDomainV1? gsLifecycleDomain=null)
     {
         if(world.Map.MobileMapId!=instance.MapId)throw new InvalidOperationException("ordinary_projected_instance_world");
         var projection=New_MobileSourcePointProjection.CreateFiniteNewPolicy(world);
         var point=projection.Classify(world.Navigation,new(template.X,template.Z))
             ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
-        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection,practiceWander:practiceWander,targetHealth:targetHealth,rootEnemyChase:rootEnemyChase,gsHealthDomain:gsHealthDomain);
+        return new(template,instance,regionOwner,time,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,registry,sourceProjection:projection,practiceWander:practiceWander,targetHealth:targetHealth,rootEnemyChase:rootEnemyChase,gsHealthDomain:gsHealthDomain,gsLifecycleDomain:gsLifecycleDomain);
     }
     internal OrdinaryProjectedInspection InspectProjectedState()=>runtime.InspectProjectedState();
 

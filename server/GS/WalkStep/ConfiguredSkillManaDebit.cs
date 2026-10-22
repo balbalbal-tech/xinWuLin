@@ -25,9 +25,16 @@ public sealed partial class ConfiguredSkillManaDebit
         if(value is null||value.Cost!=definitionCost)throw new InvalidOperationException("configured_skill_mana_v2_definition_mismatch");
         return value;
     }
+    private sealed record DomainDebitEntry(string Domain,string SourceDigest,ConfiguredSkillManaDebit Debit);
+    public static ConfiguredSkillManaDebit RequireDomain(string domain,string sourceDigest,int source,int display,int level,int definitionCost)
+    {
+        var value=DomainEntries.SingleOrDefault(e=>e.Domain==domain&&e.SourceDigest==sourceDigest&&e.Debit.SourceSkillId==source&&e.Debit.DisplaySkillId==display&&e.Debit.Level==level)?.Debit;
+        if(value is null||value.Cost!=definitionCost)throw new InvalidOperationException("configured_skill_cost_definition");
+        return value;
+    }
     internal void Validate()
     {
-        if(Cost is <1 or >1000000||!Rows.Concat(V2Rows).Any(row=>ReferenceEquals(row,this)))
+        if(Cost is <1 or >1000000||!Rows.Concat(V2Rows).Concat(DomainEntries.Select(e=>e.Debit)).Any(row=>ReferenceEquals(row,this)))
             throw new InvalidOperationException("configured_skill_mana_capability");
     }
 }

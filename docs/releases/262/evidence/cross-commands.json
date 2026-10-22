@@ -1,0 +1,11 @@
+{
+  "entry-root-a-r1": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-root-a-r1/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-root-a-r1",
+  "entry-root-b-r1": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-root-b-r1/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-root-b-r1",
+  "entry-task-positive-r1": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-task-positive-r1/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-task-positive-r1 $SOURCE_ROOT/server-business/ModernLua/data/mobile-growth/growth $SOURCE_ROOT/server-business/ModernLua/data/mobile-growth/experience $SOURCE_ROOT/server-business/Online/StarterStory/Resources",
+  "entry-task-production-r1": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-task-production-r1/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-task-production-r1 $SOURCE_ROOT/server-business/ModernLua/data/mobile-growth/growth $SOURCE_ROOT/server-business/ModernLua/data/mobile-growth/experience $SOURCE_ROOT/server-business/Online/StarterStory/Resources production",
+  "entry-npc-default-r2": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-npc-default-r2/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-npc-default-r2 2 lifecycle-default",
+  "entry-npc-third-r2": "$DOTNET_ROOT/dotnet $CROSS_WORK/equipment262-deployment-entry-npc-third-r2/Jianxia2.BusinessHost.Tests.dll $SOURCE_ROOT $MAPS $CROSS_WORK/runs/entry-npc-third-r2 3 lifecycle-third",
+  "entry-root-r1-build": "$DOTNET_ROOT/dotnet build $CROSS_WORK/RootCurrent/RootCurrent.csproj -m:1 --disable-build-servers -p:UseSharedCompilation=false -p:BuildProjectReferences=false -p:FinalBin=$CROSS_WORK/final-base-r2",
+  "entry-task-r1-build": "$DOTNET_ROOT/dotnet build $CROSS_WORK/TaskCurrent/TaskCurrent.csproj -m:1 --disable-build-servers -p:UseSharedCompilation=false -p:BuildProjectReferences=false -p:FinalBin=$CROSS_WORK/final-base-r2",
+  "entry-npc-r2-build": "$DOTNET_ROOT/dotnet build $CROSS_WORK/NpcCurrent/NpcCurrent.csproj -m:1 --disable-build-servers -p:UseSharedCompilation=false -p:BuildProjectReferences=false -p:FinalBin=$CROSS_WORK/final-base-r2"
+}

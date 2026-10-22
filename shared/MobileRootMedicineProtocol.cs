@@ -35,6 +35,14 @@ public sealed record MobileRootMedicineRequest:Versioned
 }
 public sealed record MobileRootMedicineState:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? ExecutionPhase{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ExecutionOwnerVersion{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public long ExecutionEpoch{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineExecution? ConfiguredOffer{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public ConfiguredMedicineGrantV3? ConfiguredGrant{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ConfiguredUsed{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool CanSupplyConfigured{get;init;}
+
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineExecution[]? ExecutionDefinitions{get;init;}
     public string PolicyId{get;init;}=MobileRootMedicineContract.PolicyId;
     public int PolicyVersion{get;init;}=1;
@@ -61,6 +69,8 @@ public sealed record MobileRootMedicineState:Versioned
 }
 public sealed record MobileRootMedicineReply:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public ConfiguredMedicineGrantV3? ConfiguredGrant{get;init;}
+
     public string PolicyId{get;init;}=MobileRootMedicineContract.PolicyId;
     public int PolicyVersion{get;init;}=1;
     public string Action{get;init;}="";
@@ -102,7 +112,7 @@ public static class MobileRootMedicineContract
     public static bool IsItemValid(MobileRootMedicineItem? i,uint character)=>i is not null&&character is>0 and<=0x00ffffff&&
         i.SourceInstanceId is>=4 and<=7&&i.SourceGeneration==1&&i.WireGuid==WireGuid(character,i.SourceInstanceId)&&i.SerialNumber==i.WireGuid&&
         i.Storage==1&&i.Slot<64&&i.Count>=1&&i.Count<=InitialQuantity(i.SourceInstanceId)&&i.DisplayTypeId==(IsHp(i.SourceInstanceId)?34501u:34511u);
-    public static bool IsStateValid(MobileRootMedicineState? s)=>s is not null&&s.PolicyId==PolicyId&&s.PolicyVersion==1&&s.ExecutionDefinitions is null&&Scope(s.CharacterId,s.Generation,s.MovementSession,s.MapId)&&
+    public static bool IsStateValid(MobileRootMedicineState? s)=>s is not null&&s.PolicyId==PolicyId&&s.PolicyVersion==1&&s.ExecutionDefinitions is null&&s.ConfiguredGrant is null&&s.ConfiguredUsed==0&&!s.CanSupplyConfigured&&s.ExecutionPhase is null&&s.ExecutionOwnerVersion==0&&s.ExecutionEpoch==0&&s.ConfiguredOffer is null&&Scope(s.CharacterId,s.Generation,s.MovementSession,s.MapId)&&
         s.StateSequence>0&&s.PlayerRevision>0&&s.PositionRevision>0&&s.MaxHp==105&&s.Hp is>=0 and<=105&&s.MaxMp==110&&s.Mp is>=0 and<=110&&
         s.HpUsed is>=0 and<=100&&s.MpUsed is>=0 and<=100&&s.Items is{Length:<=4}&&s.Items.All(i=>IsItemValid(i,s.CharacterId))&&
         s.Items.Select(i=>i.SourceInstanceId).Distinct().Count()==s.Items.Length&&s.Items.Select(i=>i.Slot).Distinct().Count()==s.Items.Length&&

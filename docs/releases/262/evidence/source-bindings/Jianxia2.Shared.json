@@ -1,0 +1,528 @@
+{
+  "Dll": "$DEPLOYMENT/Jianxia2.Shared.dll",
+  "Sha256": "de121a20e69042bda68a44f8d7d1f393cd96da2a560f87ee2f76e3296c6425b8",
+  "Documents": 130,
+  "Sources": [
+    {
+      "Path": "$SOURCE_ROOT/shared/ActiveSkillProtocol.cs",
+      "Checksum": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/AdventureMovementProtocol.cs",
+      "Checksum": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/AdventureProtocol.cs",
+      "Checksum": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/BusinessProtocol.cs",
+      "Checksum": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatSkillProtocol.cs",
+      "Checksum": "1ee7c2c1afca1c83f03f9af337213e923619f1c0b381c8ee0d4a64e85972a32b"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestAreaPolicy.cs",
+      "Checksum": "3604fc3e501320b53c99af6146fc75c3a4025d91bd45262fba379202c061f2b0"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestCombatProtocol.cs",
+      "Checksum": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestItemProtocol.cs",
+      "Checksum": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestProtocol.cs",
+      "Checksum": "2db8010cb106aacacf4c4f14861d5f0aeb21c0b78de06c54bf8affb990cdc8d0"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestSkillSyncCodec.cs",
+      "Checksum": "ee4401dfa624fe1c5e7ed16a4d70a0b2223aa2d482fed6426d1811a0f040fb1d"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestSkillSyncProtocol.cs",
+      "Checksum": "02013689ae7bc1ea947ea026e21a2bd30c9e0e64a663a33ad0a8365a685ef2e7"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/CombatTestWorldSyncProtocol.cs",
+      "Checksum": "ccfb935b4f28def217c63fbf745dec27e52c0850d722d91d6e772d5f6cb8899e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredEquipmentManifest.Generated.cs",
+      "Checksum": "78e96859dad5863ca2f8b35f4e3ae9a736dc32f2bd87bad13e18098c8c774c88"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponAuthentication.cs",
+      "Checksum": "f172bbc435fc97ebf30f9296e9f08ffbbc2c8d29476edcf9d023e28a23dc0e6a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponCombatContract.cs",
+      "Checksum": "654d321a6a464d008bbc482ee3f9830e9187cc324c43c5d8001f92e77452ebac"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponCombatLaunch.cs",
+      "Checksum": "d52cffaa63e449af01ff3e7dc11329f9d3e5cf5e51fe1b6d5e8a2f17c286dfd0"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponProtocol.cs",
+      "Checksum": "fbf635fc32b7e1840ef54d0eaf3cb2baa9b38e788a0c32d387135eefb7b2d4bd"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponSelectionResult.cs",
+      "Checksum": "a8fa093045e97853799bcb4f1ed6c2ce81e64f9c80d075a78e347dd67f156bf3"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponSourceOffer.cs",
+      "Checksum": "0f1d83ab330a16ba4c0d8019652a3f52be2f6a2a1658522b58e1fe76e7e7f799"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ConfiguredWeaponViewValidation.cs",
+      "Checksum": "cd4c6c544093873f9ce1aeb90046b6096a588e8e69c5ed458ee769117a78ab11"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/FactionTravelProtocol.cs",
+      "Checksum": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/FrameCodec.cs",
+      "Checksum": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/LegacyCodec.cs",
+      "Checksum": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileAggregatedQiExtensionContract.cs",
+      "Checksum": "17f7784f0aa487a977f3b49998ec181250d9d7b34e34f9c5f7dd8efa74b8c837"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileAggregatedQiRecoveryContract.cs",
+      "Checksum": "6704e0dcd98654a8eaf894ebe39fe4940bca8c2b6bbbf46822879c77346fc963"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileAggregatedQiRecoveryWireContract.cs",
+      "Checksum": "5ed61e379b560d106e442b2463bb28dbec4e4618bf42cc53645fcb99401ee82e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileAggregatedQiRootContract.cs",
+      "Checksum": "a5f53eb74a610b343e3cc7cbce29d6b2233b9e0f7113acb01f281e20a50d9c7c"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBawangRootContract.cs",
+      "Checksum": "99cdbed167667a8452514f34d455561845a941553cdfd5c794f80e86fe32fbac"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeActionProtocol.cs",
+      "Checksum": "87b07a1f949569f2dfcb4dba04822604a92103666e48bb3aa3d0ce1cf86fe404"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeBasicAttackProtocol.cs",
+      "Checksum": "45fb39933fc023d9ce07a2a16386e4ea19409b7d6f610b8331685e0a479bb595"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeBladeBasicAttackProtocol.cs",
+      "Checksum": "b259d57619618011629fed0ddbc191e8a7eb96e71c38e1373c6e2f82af876d41"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeCooldownProtocol.cs",
+      "Checksum": "9021630c304fc2bbb435f107d9b3c2301ad705f1fbb666ffc43a03ad171aa9ef"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeEnduranceCampContract.cs",
+      "Checksum": "272aa311bf5a930ce850c5dde14d3391f5b7f53c1bb149e408a58d55f2e6db04"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeEnemyChaseContract.cs",
+      "Checksum": "05607026f6c6fa6c2035ad4eb01a3098ac73f2343e09dc3bdbe7379d9f405142"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeEnemyCombatProtocol.cs",
+      "Checksum": "7777f92950fa6e0bfadfe1e01961b2b13fffdef16a45940cdb419bb309fa92bb"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeEnemyReturnHomeContract.cs",
+      "Checksum": "b3b8cbf9aed72a78fdcd115d42422b8ac7e7bcf38e6aeb49feae4d56d2e218c2"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeGasSupplyProtocol.cs",
+      "Checksum": "d264f8e05ef3487dd13987d755dfdd831831fa72042c5f8dd87d488662e32410"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeGloveBasicAttackProtocol.cs",
+      "Checksum": "c964d8436e7492a8d5a8dd745923b80c19d617ff3a347952d9dd86f9c2c496fa"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeManaV2.Generated.cs",
+      "Checksum": "ba9e6f661b98f739ef097dbdcc4b246544ac97c4b810545c521a863b5d7870f2"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeManaV2Contract.cs",
+      "Checksum": "ee2cc829695b1c1ebe80b72d5df7503becbccb45cbb46ebce104e3e9043bfbe5"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeObserverProtocol.cs",
+      "Checksum": "083af4b24b4531a927fdc1a32889fd908e4e5d6deeb9828f492873da70804acb"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeRootAdmissionShapes.cs",
+      "Checksum": "fa4b811309e08f7975fbd523f49b0d17039270566a80ddcb9a7ff97baeec41fd"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeRootCombatProtocol.cs",
+      "Checksum": "63d992b831c7eacb6796424aa7d44a9a67330d0c79e4032868e3766a4f3add7f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeRootEnduranceProtocol.cs",
+      "Checksum": "adc5c1d2efbb31d67c27805b417e1e35bb10aac00312492486963c68de8c2cf9"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeRootFieldProtocol.cs",
+      "Checksum": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileBladeStaffBasicAttackProtocol.cs",
+      "Checksum": "6b1e29717a641d1fe5a997fedb8afb46a8960bfee551f32ad4b68e96904aed0a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileChanyuanContract.cs",
+      "Checksum": "4abc9a9a9a57624bf76a3585b9897f4cb1afc8449a4076bad6ceee5b857d8c6d"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileChanyuanLearningProtocol.cs",
+      "Checksum": "f0b3deeb2f7d0e6e12c5d6dc878d049043e26090a5e8fabc1885a5609aa3dae4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileDachengPassiveProtocol.cs",
+      "Checksum": "85c2d0c589804ee3cc11ca6347e5f96224bd352732984d5dcefe9677dc73dd66"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileDamoControlContract.cs",
+      "Checksum": "ec2864ed119acce63745ce351018d3e8b446ef7e5d981c995e3e9d114fc87104"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileDaxumiRootProtocol.cs",
+      "Checksum": "9a1f9f61f1af5d1dfbe15a904acb5709c667ad673a617acd54a3095124037493"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileEquipmentInspection.cs",
+      "Checksum": "088fe23e383b80ec0c3e5ac3b8c3c74986552ea58fba7413159255318131cf98"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileFemaleEquipmentProtocol.cs",
+      "Checksum": "4ae80542f50f0238b3aff9f516bbfdd5168c1a09ea129a03297d7ec49085beb2"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileFuhuRootProtocol.cs",
+      "Checksum": "6bc1a6cfadf97bb7cf19153d3b07bc8742ea8ec02e05ba7240fc510b289fe9da"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileGunsaoRootContract.cs",
+      "Checksum": "4b834ad4cccee7b02fe7982d8078b232eae4fc6e5660dc4f832a46a2673031ad"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileIronSpearProtocol.cs",
+      "Checksum": "b87c92ec9610c2eb1788758a9c434865e663c858ad31dda47c45eacc3e0e455a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileJiayeRootProtocol.cs",
+      "Checksum": "881aa2a6172c84b528de40cb01409171b802dcdd13c6ef341ddbfe2a57055634"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileLieyangSlowAuditContract.cs",
+      "Checksum": "3d8ce11cdf5fb309904cbbbc5fe5969eb156969e366b123ae8662723dea91720"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileLieyangSlowContract.cs",
+      "Checksum": "4f91431403f8b3c435102d3399579c01b87731558b85b1891fecd185d082295e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileLieyangSlowOwner.cs",
+      "Checksum": "f473d91a934bcfbb1da67d80982eb645025db995273acdc7335a8430297c1019"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileLiuheRootContract.cs",
+      "Checksum": "ace93a57be7885d96c87cc83d1c1db0a2abceaa7dd6eed0c73237a5764b34ebe"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileLuohanRootProtocol.cs",
+      "Checksum": "1abb8a2662790b430bbbf1aac715c7f6bd9806dff97affe1931cd6e55ea8479a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileMedicineProtocol.cs",
+      "Checksum": "7fe980502b92616f29d941bcf040e9722ac9de40f29469e09db725e5aa3e911e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileMeihuaRootContract.cs",
+      "Checksum": "dbf2b787c5f84fa3e46ad4beceaca1cd1f18119f49c181ddd19a37fa34cb1550"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileMingjingRootContract.cs",
+      "Checksum": "3cc39c99aa2c3d10259cd9dc80cd1f19cd6352695fddea9ca92b60e1c05275b5"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileNpcHealthDomainProtocol.cs",
+      "Checksum": "53c786b3623fa7bfe2d6c6ea4e3dbf857c7307c0953af25a239b2f1a1416e8c9"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileNpcLifecycleDomain.cs",
+      "Checksum": "fbb3a45599b64829c355890b3cc0731e14074d4e3651ee1e3a92cc29e461fd20"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobilePathTimingDiagnostics.cs",
+      "Checksum": "f04b5e911814b83c4bcc7637127f5fde315ab988b249e37c76bd38f18e998b9f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobilePlayerRootBatch2Contract.cs",
+      "Checksum": "bd49bdcecd92ed54f6d1a56cda376258ed012ef52208044d34ad600345dc4337"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobilePlayerRootExtensionContract.cs",
+      "Checksum": "9b43fb0ba00db33e3b02230956f1856d816076a6725f82df238ef76ec34fdfc4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobilePlayerRootWeaponContract.cs",
+      "Checksum": "d71fb5adcd54e0eb5a23fe4e905a983dafb6d5c66f220dbab64952be09c87743"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobilePlayerRootWeaponContract.Generated.cs",
+      "Checksum": "751a8f4972c355483b23c8df0de4edda5e61a368c8075dd03d60fa49db6a824c"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileQiongtuRootContract.cs",
+      "Checksum": "429678121e402f35a872c2738371bc888dd8ca8643cd2794dc27ea7e5157400d"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileRootMedicineProtocol.cs",
+      "Checksum": "583ed9f24f02bb7036efe780bc3b908ce7b011cda10f621b23d8d53dc6bf08a4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileRootMedicineV2Protocol.cs",
+      "Checksum": "1117504f6bdb093b8ea5e17af28998f015cb1f36e8337d11a6b71414412f097a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileRootMedicineV3Protocol.cs",
+      "Checksum": "adee9c472ab8df7a95bdbea3d08e8fd1bc3bed6243c9771e2a38132d3cff8966"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileRootWeaponInventoryCatalog.cs",
+      "Checksum": "d49edd4c87ef608e585146edb0c5d6b03aea150b299441fdc0e739811f942674"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileRootWeaponSupplyProtocol.cs",
+      "Checksum": "6d38d49b3411df68bd3ee0aacc8e8565ed49f0e33ba9b2a78a87068d0f8b5d82"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileSelfSupportProtocol.cs",
+      "Checksum": "9eca4e8c48b74e18e6233a8b4aaaa6f43628b36fb5d66ef2080afdcd890c5cb0"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileSkillCostDomains.cs",
+      "Checksum": "ad90d37f1d5cee2518f6160e548fbbd12d26900e40e6c67b2bfa53829b469bc8"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileSkillCostDomains.Generated.cs",
+      "Checksum": "b6c40039067a110fd11a70300e8248bedeb21b24af87cafda3847d3d92c28ad3"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileTaskFlowContract.cs",
+      "Checksum": "153eca87f9ebf74fa0d75f27a339d0d154bbddb85dbc36381dbc10435588ecea"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileTumoDemoProtocol.cs",
+      "Checksum": "2e5579186669d415449f226c3e887fd2523f8e8432e1bfdf5e57994587d14c99"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileTumoWeaponProtocol.cs",
+      "Checksum": "64d3005dd300b4c5cee838bf0d59e711fbaa96763de1fb4e428f0d1426acd815"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWeaponSupplyCatalog.cs",
+      "Checksum": "155913327eb1ec406080d0a1ebbc79b9cb2accf66ac5ff97844427562ad7ebc4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWeaponSupplyStatus.cs",
+      "Checksum": "b685e23059b23eceec1caee34db5af78b11e9447b634ec143dc3bcd6f0b40a71"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWeituoRootProtocol.cs",
+      "Checksum": "c98c140241161685bd3e43587485d2560a43db4cbfc60b95c7bb363a320b0c1a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWenshuRootProtocol.cs",
+      "Checksum": "0687356a50aecdde3754da85ad5693ebc923df5ee8cd211dda395ad6cb406f29"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWuxiangContract.cs",
+      "Checksum": "9b4c6b35101c14f089600fea4803edd600db396ea6f3baafa2828de50793f6b1"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWuxiangObserverProtocol.cs",
+      "Checksum": "d80912b4b366ac41f0aeaddc80fece04734f47eadb9aa559e45811cf5c29c26c"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/MobileWuxiangState.cs",
+      "Checksum": "05881f8229cda4c27cc9b42a818d5482f2cf4ef7d53a55c5e69b70d59836ef4a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/NativeCombatProtocol.cs",
+      "Checksum": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/NavigationMesh.cs",
+      "Checksum": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/NavigationSemantics.cs",
+      "Checksum": "cdedde3cbd4bdfee3d1a298dd464709fa0c68e3e978ae8fc9507e37fc1cf240a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/New_MobileMapDefinition.cs",
+      "Checksum": "6ec0b4ee34bc0779709d10f3d8f2358b8873e6af0e80acf9bfe99619de225660"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/New_MobileOrdinaryDefinitions.cs",
+      "Checksum": "ebf8bc53e7f1ae96aecb83ef4cc95f158eb0ce59a3234f83706518561931210f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/NoviceHuntingProtocol.cs",
+      "Checksum": "c085bf73cc4df5fbcbacc1e835052d9f8e22743e254961464882c77f5a6ff82c"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OrdinaryCombatProtocol.cs",
+      "Checksum": "88d4a1fa52f2fe93ea3dc92b64242d43f01cd3513cdf7fcd52eb826a232b795d"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OrdinaryCraftingProtocol.cs",
+      "Checksum": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OrdinaryGrowthProtocol.cs",
+      "Checksum": "fc0299ab4b9f60af0a66fa1fe0999ceeb75c3bf9f4d47e649b29e326416a5071"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OrdinaryStorageNpcIdentity.cs",
+      "Checksum": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OrdinaryStorageProtocol.cs",
+      "Checksum": "96cec8cb047ab11e4098ba595113911c1e51632982832c14c1dc94879fa66ba0"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/OriginalFragmentReceiver.cs",
+      "Checksum": "5a16ccabd4656b1b6d70c9227b4f759e48a4f8425a3db08bfb1d28d2164940c9"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PasswordCredentials.cs",
+      "Checksum": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PathMovementCodec.cs",
+      "Checksum": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PathMovementProtocol.cs",
+      "Checksum": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PathMovementSessionFence.cs",
+      "Checksum": "7893fd4b23d31e9443a2a7a13280599512401fa7593d18e0f5d21a60afac59dc"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PlayerGrowthProtocol.cs",
+      "Checksum": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PlayerSkillCatalog.cs",
+      "Checksum": "8075ebf39b4e7ec610d2dc41a1596f2c4e937309f71ac139fd959e71d6c40534"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/PlayerSkillCatalog.Generated.cs",
+      "Checksum": "815e37f44ab114a68d62568ee9011506978d021a30154673d4d89f676e4e7f16"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/ProgressionProtocol.cs",
+      "Checksum": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/Protocol.cs",
+      "Checksum": "4c343ee7f710ec30235901a40fd81e0d52732a1dd2bc4aed1020a21efbae56d4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/Quest283Protocol.cs",
+      "Checksum": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/Quest283StoryBridge.cs",
+      "Checksum": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/RuntimeConfigurationProtocol.cs",
+      "Checksum": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/SocialProtocol.cs",
+      "Checksum": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/StarterStoryProtocol.cs",
+      "Checksum": "08750bcef1738340b5538966af1fd671946686d4424ee6ab85b2b082a2792e06"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/StarterTrainingProtocol.cs",
+      "Checksum": "f25ebdff5116f81de8552b370deef2dfc9dc0b1355d872546ed447a15167ef66"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/TaskJournalProtocol.cs",
+      "Checksum": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/TaskValueNotificationProtocol.cs",
+      "Checksum": "34e2621088fe7d057defa179983e530d720fb38b3a586b4b140aa06259e8451e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/TrainingProtocol.cs",
+      "Checksum": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedCombatProtocol.cs",
+      "Checksum": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedLifecycleProtocol.cs",
+      "Checksum": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedProtocol.cs",
+      "Checksum": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedRecoveryProtocol.cs",
+      "Checksum": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedTurnInProtocol.cs",
+      "Checksum": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/WantedWarrantProtocol.cs",
+      "Checksum": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/obj/Debug/net8.0/Jianxia2.Shared.GlobalUsings.g.cs",
+      "Checksum": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "Checksum": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "Path": "$SOURCE_ROOT/shared/obj/Debug/net8.0/Jianxia2.Shared.AssemblyInfo.cs",
+      "Checksum": "2209df39e0e45a698cb76ce15efd71fd445f5ccac23918790473034c17b75367"
+    }
+  ],
+  "VirtualGeneratedDocuments": []
+}

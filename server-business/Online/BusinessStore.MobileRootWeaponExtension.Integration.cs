@@ -6,7 +6,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
     // enumeration intentionally excludes Root medicine; callers union once.
     internal static IEnumerable<MobileWeaponWireIdentity> AllMedicineGrantIdentities(OnlineState state)=>
         state.MobileMetricRecords.Values.Where(m=>m.RootMedicine is not null)
-            .SelectMany(m=>m.RootMedicine!.Grant.Items).Select(i=>new MobileWeaponWireIdentity(i.WireGuid,i.SerialNumber));
+            .SelectMany(m=>m.RootMedicine!.Grant.Items.Concat(m.RootMedicine.ConfiguredV3 is{} v?new[]{v.Grant.Item}:Array.Empty<MobileRootMedicineItem>())).Select(i=>new MobileWeaponWireIdentity(i.WireGuid,i.SerialNumber));
 
     internal static long CommittedTimeHighWatermark(OnlineState state,uint id)
     {
@@ -25,7 +25,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
         }
         foreach(var g in ledger.GasSupplies??[])Include(g.AcceptedMs);
         if(m.SelfSupport is{} support)foreach(var c in support.Casts){Include(c.AcceptedMs);Include(c.EndedMs);}
-        if(m.RootMedicine is{} medicine){Include(medicine.Grant.AcceptedMs);foreach(var u in MobileRootMedicinePolicy.AllUses(medicine))Include(u.AcceptedMs);}
+        if(m.RootMedicine is{} medicine){Include(medicine.Grant.AcceptedMs);Include(medicine.ConfiguredV3?.Grant.AcceptedMs);foreach(var u in MobileRootMedicinePolicy.AllUses(medicine))Include(u.AcceptedMs);}
         if(m.RootEnemyCombat is{} enemy)
         {foreach(var c in enemy.Counters)Include(c.AcceptedMs);foreach(var d in enemy.Deaths)Include(d.AcceptedMs);foreach(var r in enemy.Revives)Include(r.AcceptedMs);}
         return high;

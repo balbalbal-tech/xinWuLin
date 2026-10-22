@@ -1,0 +1,80 @@
+{
+  "cross": {
+    "build_test.sh": "021a603fa4b9d0269f88f2cfe9be6372b37f675815d87cfeada949191a1ea0d3",
+    "run_test.sh": "ce1dae8031f49ee772f87f6fc18f08e1eafdc6e2ef4be8a42610f74e35499105",
+    "create_source_variant.py": "c3ee1a1c9e44b60efb09e2cf09c1415df5f4902d916659d41c8a3d04db503db3",
+    "deploy_test.py": "5321e4e49d1813e5e32729eca1f4e68cd598c8d6f0e5ad8dafafaad18c3f170a",
+    "README.md": "5e33391199a9adc395f44e64743d51b76cf4399a0bf2f7d424b07c38b7d9b7c0",
+    "prepare_final.py": "cdfa861ba34f39fc2533bab9ffbe2acb9c7db323eb222e377948104643b88c76",
+    ".gitignore": "86455779d3a50dd28ceea0aa738e68d1c23c5bca60efa9810837fe5d2e62db75",
+    "RuntimeBindings.cs": "a69e7778803f9f47c785782822bc8f6c480606405140faacfb4173916d5c4076",
+    "RootCurrent/FixturePreparation.cs": "2ce90f08823690168a13310674c6180dd0884c05e25ddf60bd140fea9ab6f091",
+    "RootCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+    "RootCurrent/BladeRootWireProbe.cs": "347e8ea1cb98c299311ef92dacca9d790b009ead5156b4876007c970233c66af",
+    "RootCurrent/SourceOfferChecks.cs": "8b8ea03f1c162ae78d95582d4372986236c3c2b1be08930b4c6d87fe41b2407e",
+    "RootCurrent/Program.cs": "5da58f536e68e432793ee5a2b7b8ac81efa3ba338bc3dbb95988d71846173091",
+    "RootCurrent/RootCurrent.csproj": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+    "TaskCurrent/TestClock.cs": "126489ad11d0430e2267746eac111d48884be5d7ce8a4ef19814cf5579e88a36",
+    "TaskCurrent/TaskCurrent.csproj": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+    "TaskCurrent/TaskFlowSafety.cs": "d47cddc01d8d95a316a942540ed2a708f5f146fa0388fceed1989e2711bc52b4",
+    "TaskCurrent/Program.cs": "c77f928b9bdd0787b246f324c85d0a2ca3cab8bd970a095a7f6f867760e94d54",
+    "TaskCurrent/ExperienceCatalogSafety.cs": "0f3f3a06d499502464f6bdeabdf238293eb658e0ec442516aad2de202efaf81d",
+    "NpcCurrent/NpcCurrent.csproj": "7c3c7708928defb205c8522a5d586635d064f26c69f0cc9f75e6a292493abbf5",
+    "NpcCurrent/Program.cs": "9d6c3faa3a570ec24e739c0b275ed3364267a2851cf5757a9049fa25ec0a5ee1"
+  },
+  "normalEntry": {
+    "README.md": "e02335ce9f2970556af618da1659110a95a028df80bbe320180dfff0f1633b28",
+    "verify_entry.py": "5d764560bd5a61ad14237f5daa3d7301124274c476415764f194a3401d8faf86",
+    "observer-source/BusinessExport.tscn": "f154b307f3d70fd101e5b50865847bb8a356ca609b9abc3ee65993db001a7b5f",
+    "observer-source/NormalLaunchProbe.tscn": "ce06c8b60217080bfedd6c90003776423303411e1e32d124e4004b7db08574bf",
+    "observer-source/NormalLaunchProbe.cs": "19b3bec10c24d19103974447e15475b44e351d33939136f74cc4a505a8e10e0a",
+    "observer-source/NormalLaunchProbe.csproj": "98991790fe01c5f3015f81a0d23bb125278721216b1934aa0c5834492ea66d3e"
+  },
+  "note": "Cross C#/csproj and observer-source bytes match the tested originals. Portable cross wrapper builds passed for all three small projects with BuildProjectReferences=false. Shell/Python syntax passed; gameplay and normal-entry acceptance were not rerun for packaging.",
+  "portableWrapperValidation": {
+    "productionRebuilt": false,
+    "productionBinariesChanged": false,
+    "crossSmallProjectBuilds": [
+      {
+        "project": "root",
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0,
+        "originalLogSha256": "9dea3560e3f32c301549cea0300b0656713a85cf9c3f06e01ca2a7ffa6501fba",
+        "buildProjectReferences": false
+      },
+      {
+        "project": "task",
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0,
+        "originalLogSha256": "57ddd48bc8f38d429af33c0d464ee1be33fedb7a30d78700593b6864400d4d27",
+        "buildProjectReferences": false
+      },
+      {
+        "project": "npc",
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0,
+        "originalLogSha256": "0ef58328820aed38d43a090a24afe62743a66894691761d79bbca933f104cfd5",
+        "buildProjectReferences": false
+      }
+    ],
+    "normalEntryRunner": "Python syntax checked; unchanged observer project compiled successfully; no new headless acceptance run",
+    "gameplayRerun": false,
+    "normalEntryObserverBuild": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "buildProjectReferences": false,
+      "originalLogSha256": "d63743c093f3b3ae4bb148f8fdb5d69064d914bcdb0de979d13c19313d7de24c"
+    },
+    "retainedEarlierObserverBuild": {
+      "exit": 0,
+      "warnings": 2,
+      "errors": 0,
+      "reason": "NuGet vulnerability audit attempted a read-only user cache path. Retry used local XDG directories already required by the portable runner; no audit was disabled.",
+      "originalLogSha256": "045b882f3af2974d51a63dfc27551c85baeb50d137fb20bf9575c430713fc2bd"
+    }
+  }
+}

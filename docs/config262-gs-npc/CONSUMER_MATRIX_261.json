@@ -1,0 +1,1436 @@
+{
+  "schema": "NEW-gs-npc-consumer-inventory-262",
+  "baseline": "validated261, not yet formal publication",
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/npcs.txt",
+    "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "bytes": 699994,
+    "rows": 4952,
+    "columns": 54
+  },
+  "scope": "Named production Host/native consumers only; NOT proof that every recovered or unreachable symbol executes. No original binary run. Current source Spawn provenance stays UNKNOWN.",
+  "columns": [
+    {
+      "oneBasedColumn": 1,
+      "header": "模板名字",
+      "ordinary261": {
+        "status": "ACTIVE_GS",
+        "note": "explicit NEW display-key adapter",
+        "evidence": [
+          "ordinaryAdapter"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "template join / deployment identity",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 2,
+      "header": "Npc类型",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "must-be-combat type validation only",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 3,
+      "header": "防御的五行",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 4,
+      "header": "攻击的五行",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 5,
+      "header": "生命",
+      "ordinary261": {
+        "status": "ACTIVE_GS_BOUNDED",
+        "note": "native HP; v1 equality / health-v2 captured domain",
+        "evidence": [
+          "ordinaryNativeHp"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "native-independent CombatTest HP / maxHP",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 6,
+      "header": "移动速度",
+      "ordinary261": {
+        "status": "NEW_FIXED_NOT_GS",
+        "note": "stationary0 or supported walk/wander/chase4; GS8 not converted",
+        "evidence": [
+          "ordinaryNewMovement"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 7,
+      "header": "受伤动作持续时间(游戏桢数)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 8,
+      "header": "闪避动作持续时间(游戏桢数)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 9,
+      "header": "防御动作持续时间(游戏桢数)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 10,
+      "header": "重生时间(游戏桢数)",
+      "ordinary261": {
+        "status": "V1_AND_261_V2_FIXED",
+        "note": "540 literal; source-native frame semantics established but table not yet consumed",
+        "evidence": [
+          "ordinary540Construction",
+          "ordinary540Boundary",
+          "nativeDeadline"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 11,
+      "header": "NpcResType",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 12,
+      "header": "武器资源名称",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 13,
+      "header": "命中率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 14,
+      "header": "会心一击率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 15,
+      "header": "闪避率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 16,
+      "header": "物理攻击加成",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "NEW retaliation formula physical range",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 17,
+      "header": "内功攻击加成",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 18,
+      "header": "洞察",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 19,
+      "header": "物理防御",
+      "ordinary261": {
+        "status": "LEGACY_FIXED_NOT_GS",
+        "note": "Separate v1 defense snapshot4/3/3 is NOT a GS column reader; GS internal percent column22 is4, not3. Do not silently reinterpret historic policy.",
+        "evidence": [
+          "ordinaryFrozenDefense"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "NEW damage formula flat outer defense",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 20,
+      "header": "物理防御百分数",
+      "ordinary261": {
+        "status": "LEGACY_FIXED_NOT_GS",
+        "note": "Separate v1 defense snapshot4/3/3 is NOT a GS column reader; GS internal percent column22 is4, not3. Do not silently reinterpret historic policy.",
+        "evidence": [
+          "ordinaryFrozenDefense"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 21,
+      "header": "内功防御",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "stored/validated field; no inner damage formula found",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 22,
+      "header": "内功防御百分数",
+      "ordinary261": {
+        "status": "LEGACY_FIXED_NOT_GS",
+        "note": "Separate v1 defense snapshot4/3/3 is NOT a GS column reader; GS internal percent column22 is4, not3. Do not silently reinterpret historic policy.",
+        "evidence": [
+          "ordinaryFrozenDefense"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 23,
+      "header": "视野",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 24,
+      "header": "AI类型",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 25,
+      "header": "AI处理时间间隔(游戏祯数)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 26,
+      "header": "技能1编号",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 27,
+      "header": "技能1等级",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "PARSED_ONLY",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 28,
+      "header": "技能1几率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 29,
+      "header": "技能2编号",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 30,
+      "header": "技能2等级",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 31,
+      "header": "技能2几率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 32,
+      "header": "技能3编号",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 33,
+      "header": "技能3等级",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 34,
+      "header": "技能3几率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 35,
+      "header": "技能4编号",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 36,
+      "header": "技能4等级",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 37,
+      "header": "技能4几率",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 38,
+      "header": "掉落物设定文件",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 39,
+      "header": "掉落物数量",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 40,
+      "header": "等级",
+      "ordinary261": {
+        "status": "DISPLAY_EXTRACTED_COMBAT_FIXED_NOT_GS",
+        "note": "82 uses client-extracted SourceTemplateLevel; basic target-level9 is separately fixed. Matching GS9 is not a source link.",
+        "evidence": [
+          "ordinaryDisplayLevel",
+          "basicFrozenLevel"
+        ]
+      },
+      "combatTest": {
+        "status": "CONSUMED_OR_STORED",
+        "effect": "NEW retaliation formula level",
+        "evidence": [
+          "combatParser",
+          "combatSpawn",
+          "combatDamage",
+          "combatRetaliation"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 41,
+      "header": "经验值1",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 42,
+      "header": "经验值2",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 43,
+      "header": "攻击速度",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 44,
+      "header": "是否boss",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 45,
+      "header": "是否对话时转动(0:否;1:是;默认:是)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 46,
+      "header": "是否回血(0:否;1:是;默认:是)",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 47,
+      "header": "BossAISetting",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 48,
+      "header": "BodyRadius",
+      "ordinary261": {
+        "status": "UNKNOWN_SCHEMA_CONFLICT",
+        "note": "GS header BodyRadius; recovered older loader calls column48 script. Do not alias or activate.",
+        "evidence": [
+          "oldLoaderSchemaConflict"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 49,
+      "header": "天命值",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 50,
+      "header": "五行攻击",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 51,
+      "header": "五行防御",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 52,
+      "header": "经脉免疫值",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 53,
+      "header": "行为树脚本",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    },
+    {
+      "oneBasedColumn": 54,
+      "header": "",
+      "ordinary261": {
+        "status": "RETAINED_INERT_OR_OTHER_FROZEN_DOMAIN",
+        "note": "No read of this GS cell feeding ordinary runtime established in audited consumer chain",
+        "evidence": [
+          "fullSourceRetention"
+        ]
+      },
+      "combatTest": {
+        "status": "RETAINED_INERT",
+        "effect": "No runtime consumption proven; parsing is not activation",
+        "evidence": [
+          "combatParser"
+        ]
+      },
+      "originalCellsRetained": true
+    }
+  ],
+  "candidates": [
+    {
+      "gsTemplateKey": "无赖",
+      "physicalLineNotId": 48,
+      "hp": "144",
+      "respawnFrames": "540",
+      "level": "9",
+      "resourceType": "无赖",
+      "rawRowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+      "ordinaryVisualEvidence": "existing explicit NEW1183/4058 binding",
+      "rawCells": [
+        "无赖",
+        "0",
+        "0",
+        "0",
+        "144",
+        "8",
+        "17",
+        "10",
+        "10",
+        "540",
+        "无赖",
+        "空手",
+        "60",
+        "100",
+        "0",
+        "6;10",
+        "0;0",
+        "5",
+        "4",
+        "3",
+        "0",
+        "4",
+        "300",
+        "4",
+        "36",
+        "701",
+        "2",
+        "100",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\\settings\\droprate\\npcdroprate027.ini",
+        "1",
+        "9",
+        "13",
+        "13",
+        "33",
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "gsTemplateKey": "小白兔",
+      "physicalLineNotId": 329,
+      "hp": "50",
+      "respawnFrames": "540",
+      "level": "2",
+      "resourceType": "小白兔",
+      "rawRowSha256": "367e7021876eb55744d053fbf57aa5f62717ce6e80be482eb3d5aaba6706a389",
+      "ordinaryVisualEvidence": "NO approved ordinary mapping; no rabbit asset in candidate; offline fixture only",
+      "rawCells": [
+        "小白兔",
+        "0",
+        "0",
+        "0",
+        "50",
+        "5",
+        "17",
+        "10",
+        "10",
+        "540",
+        "小白兔",
+        "空手",
+        "10",
+        "100",
+        "0",
+        "2;3",
+        "0;0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "180",
+        "4",
+        "36",
+        "701",
+        "2",
+        "100",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\\settings\\droprate\\npcdroprate136.ini",
+        "1",
+        "2",
+        "2",
+        "2",
+        "36",
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "gsTemplateKey": "小灰兔",
+      "physicalLineNotId": 330,
+      "hp": "104",
+      "respawnFrames": "540",
+      "level": "5",
+      "resourceType": "小灰兔",
+      "rawRowSha256": "681f52f0713bf14da6ef8253c5045be4156491617e139d052305097d09b20017",
+      "ordinaryVisualEvidence": "NO approved ordinary mapping; no rabbit asset in candidate; offline fixture only",
+      "rawCells": [
+        "小灰兔",
+        "0",
+        "0",
+        "0",
+        "104",
+        "8",
+        "17",
+        "10",
+        "10",
+        "540",
+        "小灰兔",
+        "空手",
+        "30",
+        "100",
+        "6",
+        "4;8",
+        "0;0",
+        "0",
+        "4",
+        "0",
+        "3",
+        "0",
+        "200",
+        "2",
+        "36",
+        "701",
+        "2",
+        "100",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\\settings\\droprate\\npcdroprate137.ini",
+        "1",
+        "5",
+        "6",
+        "6",
+        "24",
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "evidence": {
+    "ordinaryAdapter": {
+      "path": "server-business/Online/OrdinaryGsTemplateAdapters.cs",
+      "lines": [
+        50
+      ],
+      "anchor": "var row=source.RequireUniqueSpawnTemplate(key)",
+      "sha256": "a852287f4b058ecd92009ed55d1d27cad1aaee4ca450064f83a702fe33e40845"
+    },
+    "ordinaryNativeHp": {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "lines": [
+        126
+      ],
+      "anchor": "int initialGsHp=",
+      "sha256": "b1e4aeb318cfb5e57a4602018a728303f25f2a6ab8fefa8fa19b7d6a33842a3a"
+    },
+    "ordinaryDisplayLevel": {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "lines": [
+        354
+      ],
+      "anchor": "I(4,s.Configuration.SourceTemplateLevel)",
+      "sha256": "b1e4aeb318cfb5e57a4602018a728303f25f2a6ab8fefa8fa19b7d6a33842a3a"
+    },
+    "ordinaryNewMovement": {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "lines": [
+        134
+      ],
+      "anchor": "movement=new(",
+      "sha256": "b1e4aeb318cfb5e57a4602018a728303f25f2a6ab8fefa8fa19b7d6a33842a3a"
+    },
+    "ordinaryFlags": {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "lines": [
+        70
+      ],
+      "anchor": "Pvp: 0, PkMode: 0",
+      "sha256": "b1e4aeb318cfb5e57a4602018a728303f25f2a6ab8fefa8fa19b7d6a33842a3a"
+    },
+    "fullSourceRetention": {
+      "path": "server-business/Online/CombatTestMap/GsNpcTemplateCatalog.cs",
+      "lines": [
+        59
+      ],
+      "anchor": "rows[i-1]=new(i+1,cells,rawLines[i])",
+      "sha256": "e05ce7190c450222eea449238cb38ddb41e9e3b9931f8dcfe0728961b1c6f17f"
+    },
+    "combatParser": {
+      "path": "server-business/Online/CombatTestMap/CombatTestMapCatalog.cs",
+      "lines": [
+        173
+      ],
+      "anchor": "definitions.Add(new(sort,template,name",
+      "sha256": "455ea05c261356cb37d26bf216a3188b072b79fa3f8b50e86c7ed04317fd5e82"
+    },
+    "combatSpawn": {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "lines": [
+        94
+      ],
+      "anchor": "Hp=s.Definition.MaxHp",
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43"
+    },
+    "combatDamage": {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "lines": [
+        146
+      ],
+      "anchor": "raw-Math.Max(0,target.OuterDefense)",
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43"
+    },
+    "combatRetaliation": {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "lines": [
+        158
+      ],
+      "anchor": "target.PhysicalMin+target.PhysicalMax",
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43"
+    },
+    "combatVisualNew": {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "lines": [
+        107
+      ],
+      "anchor": "private static string VisualResource",
+      "sha256": "ce1510463d647d6112dafe4c90306126ebf6e6900f0e76d2d8842b462dc5fe43"
+    },
+    "combatRespawnNew": {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
+      "lines": [
+        22
+      ],
+      "anchor": "CombatTestDeployment.FieldRespawnDelayMs",
+      "sha256": "e88a08e6a36b861167ed5c3d17b6529f66e10a66ebf76693ad189cc0bc184863"
+    },
+    "ordinary540Construction": {
+      "path": "server/GS/NpcFreshConstruction/New_OrdinaryGsHealthInitialization.cs",
+      "lines": [
+        15
+      ],
+      "anchor": "540u",
+      "sha256": "a290018599c7874a759c44498e2b80d77e04b72809701230b48920ec572b4af2"
+    },
+    "ordinary540Boundary": {
+      "path": "server/GS/WalkStep/NewOrdinaryNpcRuntime.PracticeRespawn.cs",
+      "lines": [
+        26
+      ],
+      "anchor": "delay!=540",
+      "sha256": "a4f8d21174c9fef8e76df172c2ba9a973478931eb5288415b5b62125a2ed4100"
+    },
+    "nativeDeadline": {
+      "path": "server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+      "lines": [
+        139
+      ],
+      "anchor": "int deadline=unchecked(delay+(int)frame)",
+      "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+    },
+    "nativeStrictBoundary": {
+      "path": "server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+      "lines": [
+        149
+      ],
+      "anchor": "if(unchecked((int)frame)<=expires)",
+      "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+    },
+    "sourceFrameRate": {
+      "path": "server/GS/Lifecycle/Lifecycle.cs",
+      "lines": [
+        52
+      ],
+      "anchor": "DefaultFramesPerSecond = 18",
+      "sha256": "cf8b942df51960b89fabf2456ef323314d3e050e9f0bd384221ca3fae1c59555"
+    },
+    "ordinaryFrozenDefense": {
+      "path": "server-business/Online/New_CanonicalCreatureState.DaxumiDefense.cs",
+      "lines": [
+        21
+      ],
+      "anchor": "template.PrototypeId,template.ModelId,4,3,3)",
+      "sha256": "2ddc9f330b1f92cb31de06a27db75b4933a63d7d53d1af99cdf864e07a4540ac"
+    },
+    "basicFrozenLevel": {
+      "path": "server-business/Online/MobileBasicAttackPolicy.cs",
+      "lines": [
+        26
+      ],
+      "anchor": "target.TargetLevel!=9",
+      "sha256": "7e02f02cc02c353bf0bdf40e5ffe2c6c34531bc149a97b32dc93d771682b2fd5"
+    },
+    "oldLoaderSchemaConflict": {
+      "path": "server/GS/Npcs/Recovered_NpcDefinitions.cs",
+      "lines": [
+        16
+      ],
+      "anchor": "_defaultScript = Cell(table, row, 48)",
+      "sha256": "64bcaae8e1b98cd0708940dea5574a156be2114820741267b88809fb48f74685"
+    }
+  },
+  "timing": {
+    "unit": "accepted GS core frame, not seconds",
+    "defaultFramesPerSecond": 18,
+    "540NominalSeconds": 30,
+    "deadlineStarts": "action5 to action6 command9 transition, NOT lethal hit time",
+    "dueComparison": "strict frame > deadline",
+    "recreation": "NEW Host retire83/create82 after source pause; NOT full original template-reset/script respawn"
+  }
+}

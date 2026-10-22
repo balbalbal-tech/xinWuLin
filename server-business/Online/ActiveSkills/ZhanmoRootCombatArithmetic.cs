@@ -113,6 +113,8 @@ internal static class ZhanmoRootCombatArithmetic
     internal static BladeRootCombatTrace ResolveOrdinaryBlade(BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
         ResolveCore(OrdinaryBladeSpec,s,hp,probabilitySeed,externalSeed,health,grant);
+    internal static BladeRootCombatTrace ResolveConfiguredBlade(BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
+        ResolveCore(new(3,11017,ConfiguredWeaponCombatContract.Sha256,true),s,hp,probabilitySeed,externalSeed,health,grant,true);
     private static readonly PhysicalRootSpec ZhanmoSpec = new(24, 11036, Contract, true);
     private static readonly PhysicalRootSpec RanmuSpec = new(27, 11037, RanmuRootCombatArithmetic.Contract, false);
     private static readonly PhysicalRootSpec FengmoSpec = new(25, 11040, FengmoRootCombatArithmetic.Contract, true);
@@ -129,14 +131,14 @@ internal static class ZhanmoRootCombatArithmetic
             _ => throw new NotSupportedException("blade_physical_root_source") },
             s, currentHp, probabilitySeed, externalSeed, health, dachengPassive);
     private static BladeRootCombatTrace ResolveCore(PhysicalRootSpec spec, BladePhysicalAttackSnapshot s, int currentHp,
-        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? dachengPassive)
+        uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? dachengPassive,bool configured=false)
     {
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || currentHp < 1 || currentHp > health.MaxHp ||
-            s.Version != 1 || s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != (spec.Source==2?0:spec.Source==6?8:3) || s.Durability == 0 ||
-            s.WeaponGuid == 0 || s.WeaponSerial == 0 || s.SourceInstanceId != (spec.Source==2?2:spec.Source==6?3:1) || s.SourceGeneration != 1 ||
+            s.Version != (configured?2:1) || configured&&(spec.Source!=3||!MobileDachengPassiveContract.IsGrantValid(dachengPassive)) || s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != (spec.Source==2?0:spec.Source==6?8:3) || s.Durability == 0 ||
+            s.WeaponGuid == 0 || s.WeaponSerial == 0 || (configured?s.SourceInstanceId is<10 or>int.MaxValue:s.SourceInstanceId != (spec.Source==2?2:spec.Source==6?3:1)) || s.SourceGeneration != 1 ||
             s.Attributes != BladeRootCombatArithmetic.ProjectTestAttributes(s.PlayerLevel, s.PlayerRoute))
             throw new NotSupportedException("zhanmo_actual_finite_attack_domain");
-        var projected = Project(s);
+        var projected = configured?SourceAttack.Project(new(5,s.PlayerRoute,s.Attributes,new(true,checked((int)s.SourceInstanceId),true,s.Detail,s.Durability,1,s.PhysicalPacked,s.MagicPacked),s.WeaponSeries),Domain()):Project(s);
         if (projected.Physical != s.Physical || projected.Magic != s.Magic)
             throw new InvalidDataException("zhanmo_projected_attack_mismatch");
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(dachengPassive);

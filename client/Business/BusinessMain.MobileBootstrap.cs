@@ -150,6 +150,7 @@ public partial class BusinessMain
             _mobileBladeRootCombatEnabled=MobileBladeRootCombatLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileBladeRootFieldEnabled=MobileBladeRootFieldLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
             _mobileBladeRootEnduranceEnabled=MobileBladeRootEnduranceLaunchOptions.Parse(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileRepeatedEnabled);
+            _configuredEquipmentCombatLaunchEnabled=Jianxia2.Shared.ConfiguredWeaponCombatLaunch.ClientEnabled(args,_worldProfile==BusinessWorldProfile.MobileDecompressedBootstrapV1,_mobileBladeRootEnduranceEnabled&&_mobileEquipmentCrossMapEnabled&&_mobileRepeatedEnabled&&_mobileMultiCornerPathEnabled,ConfiguredEquipmentCombatEnabled);
             _mobileTaskValueNotificationsEnabled = MobileTaskValueNotificationLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
@@ -221,6 +222,7 @@ public partial class BusinessMain
         catch (InvalidDataException error)
         {
             _worldProfileRejected = true;
+            SetPhysicsProcess(false); // Rejected startup has no world/presentation owner.
             _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true }; AddChild(_ui);
             _ui.ShowBusinessLogin("启动参数无效，未连接服务器：" + (error.Message == MobileBladeActionContract.LegacyReplacementError ? MobileTumoDemoView.LegacyNotice : error.Message));
             return false;

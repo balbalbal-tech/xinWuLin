@@ -18,6 +18,7 @@ public static class MobileLuohanRootContract
         "key-tail466.6667ms|NEW-cooldown2000ms|no-fetter177178-or-original-learning-claim";
     public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>MobileBladeManaV2Contract.IsV2(id)?MobileBladeManaV2Contract.RequirementFor(id):id==MobileBladeStaffBasicAttackContract.DefinitionId?MobileBladeStaffBasicAttackContract.Requirement:id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Requirement:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Requirement:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Requirement:MobileBladeRootAdmissionShapes.RequirementFor(id);
     public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>
+        MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?MobileSkillCostDomains.MatchesDefinition(d):
         MobileAggregatedQiRecoveryContract.MatchesDefinition(d)||MobileAggregatedQiExtensionContract.MatchesDefinition(d)||MobileAggregatedQiRootContract.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d)||d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&
         (expected.CostKind=="mp"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42&&d.ManaCost==0);
     public static bool IsGasStateValid(MobileBladeGasState? gas)=>MobileBladeGasSupplyContract.IsGasStateValid(gas);

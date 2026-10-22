@@ -260,6 +260,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareRootMedicineAuthentication(opcode,value);
         value = PrepareRootWeaponAuthentication(opcode,value);
         value = PrepareConfiguredEquipmentAuthentication(opcode,value);
+        value = PrepareConfiguredCombatAuthentication(opcode,value);
         value = PrepareChanyuanAuthentication(opcode,value);
         value = PrepareIronSpearAuthentication(opcode,value);
         value = PrepareWanderAuthentication(opcode,value);
@@ -623,8 +624,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractRootMedicineInventory(obj.Guid,heroBody) ?? ExtractMedicineInventory(obj.Guid,heroBody) : null;
                         if(!_configuredEquipmentAccepted&&(inventoryBag??heroBody.Hero.Inventory.Bag).Concat(heroBody.Hero.Inventory.Equipment).Any(x=>ConfiguredWeaponDefinitions.FindType(x.Item.TypeId) is not null))throw new InvalidDataException("configured_equipment_capability_required");
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView);
-                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView,configuredSourceAccepted:_configuredCombatAccepted);
+                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView,configuredSourceAccepted:_configuredCombatAccepted);
                         if(BladeRootMode && _rootMedicineAccepted)SyncRootMedicineSlots();
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
                             if(AcceptedTaskFlowVersion==MobileTaskFlowContract.Version&&TaskFlowDomain?.Contains(heroBody.Values64[22])!=true)throw new InvalidDataException("mobile_task_flow_creation_experience");
@@ -1235,16 +1236,16 @@ public sealed partial class MobileEquipmentState
     public bool? HasEquippedWeapon=>Active?items.Any(x=>x.Storage==0&&x.IsWeapon):null;
     private readonly bool reserveMedicineSlot,reserveHpMedicineSlot,allowIronSpear,allowWeaponSupply;
     private HashSet<uint> rootMedicineSlots=[];
-    internal void SetRootMedicineSlots(IEnumerable<uint> slots)
+    internal void SetRootMedicineSlots(IEnumerable<uint> slots,bool configuredMedicineV3=false)
     {
         Require(); if(!luohanRoot)throw new InvalidDataException("root_medicine_equipment_domain");
-        var next=slots.ToArray(); if(next.Length>4||next.Any(x=>x>=64)||next.Distinct().Count()!=next.Length||
+        var next=slots.ToArray(); if(next.Length>(configuredMedicineV3?5:4)||next.Any(x=>x>=64)||next.Distinct().Count()!=next.Length||
             items.Any(i=>i.Storage==1&&next.Contains(i.Slot)))throw new InvalidDataException("root_medicine_equipment_slot");
         rootMedicineSlots=next.ToHashSet();
     }
-    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false,bool allowRootWeaponExtension=false,ConfiguredWeaponViewV2? configuredEquipment=null)
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false,bool allowRootWeaponExtension=false,ConfiguredWeaponViewV2? configuredEquipment=null,bool configuredSourceAccepted=false)
     {
-        if(configuredEquipment is not null)ConfiguredWeaponViewValidation.Validate(configuredEquipment,hero.Uid);this.configuredView=configuredEquipment is null?null:configuredEquipment with{Items=Array.AsReadOnly(configuredEquipment.Items.ToArray())};
+        if(configuredEquipment is not null)ConfiguredWeaponViewValidation.Validate(configuredEquipment,hero.Uid,configuredSourceAccepted);this.configuredView=configuredEquipment is null?null:configuredEquipment with{Items=Array.AsReadOnly(configuredEquipment.Items.ToArray())};
         this.tumoDemo=tumoDemo;this.luohanRoot=luohanRoot;this.rootWeaponExtension=allowRootWeaponExtension;
         if(allowRootWeaponExtension&&!luohanRoot)throw new InvalidDataException("root_weapon_extension_requires_root_inventory");
         if(luohanRoot&&!tumoDemo)throw new InvalidDataException("luohan_equipment_requires_root_domain");

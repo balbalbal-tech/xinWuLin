@@ -62,6 +62,7 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("root_medicine_owner");
         RequireRootMedicineExecution(peer,request);
         if(MobileRootMedicinePolicy.Find(_store.State,scope.Character)?.Version==2&&!RootMedicineV2(peer))throw new InvalidOperationException("root_medicine_v2_required");
+        if(MobileRootMedicinePolicy.Find(_store.State,scope.Character)?.Version==3&&!RootMedicineV3(peer))throw new InvalidOperationException("root_medicine_v3_required");
         var player=_store.State.AdventurePlayers[scope.Character];
         if(!MobileRootMedicineContract.Scope(request.CharacterId,request.Generation,request.MovementSession,request.MapId)||
             request.CharacterId!=scope.Character||request.Generation!=player.CharacterGeneration||request.MapId!=scope.Map.MobileMapId||request.MovementSession!=TumoSessionFor(peer).Token)
@@ -80,8 +81,15 @@ public sealed partial class BusinessServer
         bool busy=(MobileSelfSupportBusy(peer)||MobileWuxiangPending(peer))||session.Permit is not null||!AllBusinessSaved||!TumoIdle(scope)||TumoSessionFor(peer).Cast is not null||
             _store.State.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"};
         var view=new MobileRootMedicineState{RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,MapId=checked((int)scope.Map.MobileMapId),
-            PolicyId=RootMedicineV2(peer)?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId,PolicyVersion=RootMedicineV2(peer)?2:1,
-            ExecutionDefinitions=RootMedicineV2(peer)?MobileMedicineDefinitionRegistry.Active():null,StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,
+            PolicyId=RootMedicineV3(peer)?MobileRootMedicineV3Contract.PolicyId:RootMedicineV2(peer)?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId,PolicyVersion=peer.RootMedicineVersion,
+            ExecutionDefinitions=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version==3?MobileRootMedicinePolicy.Definitions3(_store.State,id):RootMedicineV2(peer)?MobileMedicineDefinitionRegistry.Active():null,
+            ExecutionPhase=RootMedicineV3(peer)?MobileRootMedicinePolicy.Find(_store.State,id)?.Version==3?"configured":"legacy":null,
+            ExecutionOwnerVersion=RootMedicineV3(peer)?MobileRootMedicinePolicy.Find(_store.State,id)?.Version??0:0,
+            ExecutionEpoch=RootMedicineV3(peer)?MobileRootMedicinePolicy.ConfiguredGrant(_store.State,id)?.RevisionAfter??0:0,
+            ConfiguredGrant=RootMedicineV3(peer)?MobileRootMedicinePolicy.ConfiguredGrant(_store.State,id):null,
+            ConfiguredUsed=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id) is{} mo?MobileRootMedicinePolicy.ConfiguredUsed(mo):0,
+            ConfiguredOffer=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3?ConfiguredMedicineCatalog.Active().Execution:null,
+            CanSupplyConfigured=RootMedicineV3(peer)&&granted&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3&&ConfiguredMedicineCatalog.Enabled&&!busy&&AllBusinessSaved&&resources.Hp>0&&player.Inventory.BagSlots.Contains(0)&&MobileRootWeaponExtensionPolicy.HasExtension(MobileTumoEquipmentPolicy.Find(_store.State,id)!),StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,
             Granted=granted,Saved=AllBusinessSaved,CanSupply=!granted&&!busy&&resources.Hp>0&&player.Inventory.BagSlots.Count(v=>v==0)>=4,Busy=busy,
             Hp=resources.Hp,MaxHp=resources.MaxHp,Mp=resources.Mp,MaxMp=resources.MaxMp,HpUsed=MobileRootMedicinePolicy.HpUsed(_store.State,id),
             MpUsed=MobileRootMedicinePolicy.MpUsed(_store.State,id),Code=code,Items=MobileRootMedicinePolicy.Items(_store.State,id)};
@@ -89,12 +97,12 @@ public sealed partial class BusinessServer
         return view;
     }
     private MobileRootMedicineReply RootMedicineReply(Peer peer,MobileRootMedicineRequest request,string stage,bool accepted,string code="",
-        MobileRootMedicineAuthorization? authorization=null,MobileRootMedicineGrantReceipt? grant=null,MobileRootMedicineUseReceipt? use=null,bool replay=false)=>new()
+        MobileRootMedicineAuthorization? authorization=null,MobileRootMedicineGrantReceipt? grant=null,MobileRootMedicineUseReceipt? use=null,bool replay=false,ConfiguredMedicineGrantV3? configuredGrant=null)=>new()
     {
-        PolicyId=RootMedicineV2(peer)?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId,PolicyVersion=RootMedicineV2(peer)?2:1,
+        PolicyId=RootMedicineV3(peer)?MobileRootMedicineV3Contract.PolicyId:RootMedicineV2(peer)?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId,PolicyVersion=peer.RootMedicineVersion,
         RequestId=request.RequestId,Action=request.Action,Stage=stage,CharacterId=request.CharacterId,Generation=request.Generation,
         MovementSession=request.MovementSession,MapId=request.MapId,Accepted=accepted,Saved=AllBusinessSaved,WasReplay=replay,Code=code,
-        Authorization=authorization,Grant=grant,Use=use,State=peer.MobileWorld is not null&&peer.BladeRootMedicineAccepted?RootMedicineView(peer,request.RequestId,code):null
+        Authorization=authorization,Grant=grant,Use=use,ConfiguredGrant=configuredGrant,State=peer.MobileWorld is not null&&peer.BladeRootMedicineAccepted?RootMedicineView(peer,request.RequestId,code):null
     };
     private T CommitRootMedicine<T>(Peer peer,Func<OnlineState,T> stage,Action validate)
     {
@@ -123,7 +131,7 @@ public sealed partial class BusinessServer
             session=RootMedicineSessionFor(peer);_=RootMedicinePending(peer);
             if(request.Action=="state")
             {if(request.Item is not null)throw new InvalidOperationException("root_medicine_state_shape");Send(peer,MobileRootMedicineContract.State,RootMedicineView(peer,requestId));return;}
-            if(request.Action is not("supply" or "use"))throw new InvalidOperationException("root_medicine_action");
+            if(request.Action is not("supply" or "use" or "configured-supply"))throw new InvalidOperationException("root_medicine_action");
             hash=MobileRootMedicineContract.RequestHashFor(request);
             if(session.Requests.TryGetValue(requestId,out var cached))
             {
@@ -133,7 +141,12 @@ public sealed partial class BusinessServer
             if(session.Requests.Count>=512)throw new InvalidOperationException("root_medicine_request_limit");
             var id=scope.Character;var player=_store.State.AdventurePlayers[id];string operation=MobileRootMedicineContract.OperationIdFor(request);
             var owner=MobileRootMedicinePolicy.Find(_store.State,id);
-            if(owner is not null&&(request.Action=="supply"&&owner.Grant.OperationId==operation||request.Action=="use"&&MobileRootMedicinePolicy.AllUses(owner).Any(u=>u.OperationId==operation)))
+            if(request.Action=="configured-supply"&&owner?.ConfiguredV3?.Grant is{} configured&&configured.OperationId==operation)
+            {
+                if(configured.RequestHash!=hash)throw new InvalidOperationException("root_medicine_replay_conflict");
+                reply=RootMedicineReply(peer,request,"completed",true,configuredGrant:configured,replay:true);
+            }
+            else if(owner is not null&&(request.Action=="supply"&&owner.Grant.OperationId==operation||request.Action=="use"&&MobileRootMedicinePolicy.AllUses(owner).Any(u=>u.OperationId==operation)))
             {
                 var grant=request.Action=="supply"?owner.Grant:null;var used=request.Action=="use"?MobileRootMedicinePolicy.AllUses(owner).Single(u=>u.OperationId==operation):null;
                 if((grant?.RequestHash??used?.RequestHash)!=hash)throw new InvalidOperationException("root_medicine_replay_conflict");
@@ -153,7 +166,15 @@ public sealed partial class BusinessServer
                     if(actual.RootRevision!=metric.RootRevision||actual.Resources!=metric.Resources||actual.State.Position!=metric.State.Position)
                         throw new InvalidOperationException("root_medicine_metric_changed");
                 }
-                if(request.Action=="supply")
+                if(request.Action=="configured-supply")
+                {
+                    if(!RootMedicineV3(peer)||request.Item is not null||request.DefinitionSha256!=ConfiguredMedicineCatalog.Active().Execution.DefinitionSha256)throw new InvalidOperationException("configured_medicine_supply_definition");
+                    long supplyRevision=RequireRootMedicineSupplyView(peer,scope,session,request);
+                    var grant=CommitRootMedicine(peer,next=>MobileRootMedicinePolicy.StageConfiguredSupply(next,id,player.CharacterGeneration,operation,hash,Now,supplyRevision,request.ExpectedMedicineRevision,request.MovementSession,request.MapId),Validate);
+                    try{SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,RootMedicineWireItem(grant.Item,id))));}catch{EnterMobileGlobalRecovery();throw;}
+                    reply=RootMedicineReply(peer,request,"completed",true,configuredGrant:grant);
+                }
+                else if(request.Action=="supply")
                 {
                     if(owner is not null)throw new InvalidOperationException(MobileRootMedicineContract.SupplyError);
                     if(request.Item is not null||request.ExpectedMedicineRevision!=0)throw new InvalidOperationException(MobileRootMedicineContract.StaleError);
@@ -166,11 +187,11 @@ public sealed partial class BusinessServer
                 }
                 else
                 {
-                    if(request.Item is not{} item||!MobileRootMedicineContract.IsItemValid(item,id)||request.ExpectedMedicineRevision!=MobileRootMedicinePolicy.Revision(_store.State,id)||
+                    if(request.Item is not{} item||!(MobileRootMedicineContract.IsItemValid(item,id)||RootMedicineV3(peer)&&MobileRootMedicineV3Contract.DynamicItem(item,id))||request.ExpectedMedicineRevision!=MobileRootMedicinePolicy.Revision(_store.State,id)||
                         !MobileRootMedicinePolicy.Items(_store.State,id).Contains(item))throw new InvalidOperationException(MobileRootMedicineContract.StaleError);
-                    if(MobileRootMedicineContract.IsHp(item.SourceInstanceId)?metric.Resources.Hp>=metric.Resources.MaxHp:metric.Resources.Mp>=metric.Resources.MaxMp)
-                        throw new InvalidOperationException(MobileRootMedicineContract.FullError);
-                    MobileMedicineExecution? execution=RootMedicineV2(peer)?MobileMedicineDefinitionRegistry.For(item.SourceInstanceId):null;
+                    MobileMedicineExecution? execution=RootMedicineV3(peer)&&owner?.Version==3?MobileRootMedicinePolicy.Execution3(_store.State,id,item):RootMedicineV2(peer)?MobileMedicineDefinitionRegistry.For(item.SourceInstanceId):null;
+                    bool life=execution is not null?execution.Effect=="life_percent":MobileRootMedicineContract.IsHp(item.SourceInstanceId);
+                    if(life?metric.Resources.Hp>=metric.Resources.MaxHp:metric.Resources.Mp>=metric.Resources.MaxMp)throw new InvalidOperationException(MobileRootMedicineContract.FullError);
                     if(execution is not null&&execution.DefinitionSha256!=request.DefinitionSha256)throw new InvalidOperationException("root_medicine_execution_changed");
                     var authorization=new MobileRootMedicineAuthorization(operation,hash,request.ExpectedMedicineRevision,item,checked(Now+MobileRootMedicineContract.AuthorizationMilliseconds)){Execution=execution};
                     Validate();session.Permit=new(request,authorization,_time.GetTimestamp(),runtime,lease);
@@ -202,10 +223,10 @@ public sealed partial class BusinessServer
             if(RootMedicineBusy(peer,scope))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);
             var runtime=scope.Runtime!;var lease=scope.PlayerConnection!;var metric=scope.Registry.CaptureMetric(runtime);
             var execution=permit.Authorization.Execution;
-            if(RootMedicineV2(peer)?execution is null||execution.DefinitionSha256!=request.DefinitionSha256||MobileMedicineDefinitionRegistry.For(item.SourceInstanceId)!=execution:execution is not null)
+            if(RootMedicineV2(peer)?execution is null||execution.DefinitionSha256!=request.DefinitionSha256||(RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,scope.Character)?.Version==3?MobileRootMedicinePolicy.Execution3(_store.State,scope.Character,item):MobileMedicineDefinitionRegistry.For(item.SourceInstanceId))!=execution:execution is not null)
                 throw new InvalidOperationException("root_medicine_execution_changed");
-            var planned=execution is not null?MobileRootMedicineV2Contract.Apply(execution,metric.Resources.Hp,metric.Resources.Mp):(metric.Resources.Hp,metric.Resources.Mp);
-            bool hp=execution is not null?MobileRootMedicineV2Contract.IsHp(execution):MobileRootMedicineContract.IsHp(item.SourceInstanceId);Action validateRecovery,applyRecovery;
+            var planned=execution is not null?(execution.MechanismSignature is not null?MobileRootMedicineV3Contract.Apply(execution,metric.Resources.Hp,metric.Resources.Mp):MobileRootMedicineV2Contract.Apply(execution,metric.Resources.Hp,metric.Resources.Mp)):(metric.Resources.Hp,metric.Resources.Mp);
+            bool hp=execution is not null?execution.Effect=="life_percent":MobileRootMedicineContract.IsHp(item.SourceInstanceId);Action validateRecovery,applyRecovery;
             if(hp)
             {
                 var preparation=scope.Registry.PrepareRootMedicineHealthRecovery(runtime,metric.RootRevision,metric.Resources.Hp,metric.Resources.MaxHp,
@@ -227,7 +248,9 @@ public sealed partial class BusinessServer
                 var actual=scope.Registry.CaptureMetric(runtime);
                 if(actual.Resources!=metric.Resources||actual.State.Position!=metric.State.Position)throw new InvalidOperationException("root_medicine_use_metric_changed");
             }
-            var receipt=CommitRootMedicine(peer,next=>execution is not null?MobileRootMedicinePolicy.StageUseV2(next,scope.Character,request.Generation,permit.Authorization.OperationId,
+            var receipt=CommitRootMedicine(peer,next=>execution?.MechanismSignature is not null?MobileRootMedicinePolicy.StageUseV3(next,scope.Character,request.Generation,permit.Authorization.OperationId,
+                permit.Authorization.RequestHash,Now,permit.Authorization.MedicineRevision,item,metric.Resources.Hp,metric.Resources.MaxHp,metric.Resources.Mp,metric.Resources.MaxMp,
+                request.MovementSession,request.MapId,execution):execution is not null?MobileRootMedicinePolicy.StageUseV2(next,scope.Character,request.Generation,permit.Authorization.OperationId,
                 permit.Authorization.RequestHash,Now,permit.Authorization.MedicineRevision,item,metric.Resources.Hp,metric.Resources.MaxHp,metric.Resources.Mp,metric.Resources.MaxMp,
                 request.MovementSession,request.MapId,execution):MobileRootMedicinePolicy.StageUse(next,scope.Character,request.Generation,permit.Authorization.OperationId,
                 permit.Authorization.RequestHash,Now,permit.Authorization.MedicineRevision,item,metric.Resources.Hp,metric.Resources.MaxHp,metric.Resources.Mp,metric.Resources.MaxMp,

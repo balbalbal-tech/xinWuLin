@@ -118,7 +118,7 @@ internal static class MobileTaskFlowPolicy
                 long priorExp=experience;int statistics=0;
                 foreach(var a in r.Finish?d.Actions!.Finish:d.Actions!.Accept)
                     switch(a.Kind){
-                        case StarterStoryActionKind.Experience:experience=StarterStoryPolicy.AwardExperience(experience,a.Amount);break;
+                        case StarterStoryActionKind.Experience:experience=catalog.AwardExperience(experience,a.Amount);break;
                         case StarterStoryActionKind.AddTaskVariable:tasks[a.Key]=checked(tasks[a.Key]+a.Amount);break;
                         case StarterStoryActionKind.SetTaskVariable:tasks[a.Key]=a.Amount;break;
                         case StarterStoryActionKind.Statistic:statistics=checked(statistics+a.Amount);break;

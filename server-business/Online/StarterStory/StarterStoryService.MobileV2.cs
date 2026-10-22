@@ -26,7 +26,7 @@ internal sealed partial class StarterStoryService
             long exp=p.Experience;var variables=new Dictionary<int,long>(p.Tasks);
             foreach(var action in finish?d.Actions!.Finish:d.Actions!.Accept)
                 switch(action.Kind){
-                    case StarterStoryActionKind.Experience:exp=StarterStoryPolicy.AwardExperience(exp,action.Amount);break;
+                    case StarterStoryActionKind.Experience:exp=mobileTaskFlow.AwardExperience(exp,action.Amount);break;
                     case StarterStoryActionKind.AddTaskVariable:variables[action.Key]=checked(variables[action.Key]+action.Amount);break;
                     case StarterStoryActionKind.SetTaskVariable:variables[action.Key]=action.Amount;break;
                     case StarterStoryActionKind.Statistic:break;
@@ -45,7 +45,7 @@ internal sealed partial class StarterStoryService
             else{p.Tasks[slot]=id;p.Tasks[cell.Variable]&=~cell.Mask;}
             long before=p.Experience;
             var actions=finish?d.Actions!.Finish:d.Actions!.Accept;
-            ApplySourceActions(p,a,actions,effects);
+            ApplySourceActions(p,a,actions,effects,rules);
             var h=p.MobileTaskFlow!;
             h.Receipts.Add(new(h.Receipts.Count+1,id,finish,checked(p.Revision+1),a.Level,slot,p.Experience-before,
                 actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount)));

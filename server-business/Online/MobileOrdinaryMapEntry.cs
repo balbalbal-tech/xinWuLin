@@ -53,10 +53,10 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     }
 
     internal static MobileOrdinaryMapEntry CreateProjected(New_CanonicalCreatureState.Template template,
-        InstGuid instance,TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null)
+        InstGuid instance,TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,Jianxia2.Shared.MobileNpcHealthDomainV2? gsHealthDomain=null,Jianxia2.Shared.MobileNpcLifecycleDomainV1? gsLifecycleDomain=null)
     {
         var owner=new object();
-        var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world,practiceWander,targetHealth,rootEnemyChase,gsHealthDomain);
+        var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world,practiceWander,targetHealth,rootEnemyChase,gsHealthDomain,gsLifecycleDomain);
         try{return new(creature,instance,owner,registry,world);}catch{creature.Dispose();throw;}
     }
 
