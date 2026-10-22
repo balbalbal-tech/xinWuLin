@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <GsSpawnCatalogProject Condition="'$(GsSpawnCatalogProject)' == ''">../SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj</GsSpawnCatalogProject>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsSpawnCatalogProject)" /></ItemGroup>
+</Project>

@@ -1,0 +1,54 @@
+{
+  "status": "IMPLEMENTED_AND_TESTED_NOT_ACTIVATED",
+  "nativeEvidence": {
+    "selection-audit.md": "df56e92118583a8c3bd94a394945aff0609ea0ffbefac7b35e3beaa99641a032",
+    "selection-audit.json": "a0bce1ec9192f953a6c541b65ef7826b0119629a55c6da7198e7968e049cd2cc",
+    "pseudocode.txt": "b605004e8e46ab10a507bb44f7b580e04fb122610c40791be55ab344b15a2dff",
+    "direction-tables.json": "beb971b0da69a659980c85c51b8f87b87e6a48227f517a276c2ade44cb371495",
+    "initial-caller.asm": "8755b05a7b852bf80289d9a98676c2aca21a8d1705f90e73a05e0c10a2adfcfe",
+    "selection-helpers.asm": "10bbb8cc8a09c4efcb5c8b8b711a8fa13709b6966eb79d63b726fe1311efdd31",
+    "prng-direction.asm": "f6e4f6746078c2108e2e31ecf7c1beb4c13bb08d1845decd933e99b382b391c2",
+    "respawn-order.asm": "8e9a1a3f1428aa13616a2ecbce349c94120310f7619b47430b3384cfa8640dd1",
+    "creation-boundaries.asm": "e66a72a22f027c8e184ce88f661955df2d672fe9ae7321cf4f02c094be814de0",
+    "predicate-chain.asm": "a36a1b0cbf51338d3b3d4d9dd3ea999fa5f764b2c635ce3321ae83ece3a059b6"
+  },
+  "semantics": [
+    "last-full-name-DAT-match",
+    "outer-INI-attempt-Number-distinct-from-DAT-indexed-threshold",
+    "first-eligible-zero-ref-or-unfiltered-random-fallback",
+    "initial/ray-low-byte-vs-rebirth-full-int32",
+    "reference-increment-before-direction-and-creator",
+    "single-direction-ray-1-through-249-last-success",
+    "int32-wrap-and-signed-ASR",
+    "release-last-32-byte-match-before-full-name-reselection",
+    "same-anchor-rebirth-allowed",
+    "allocation-creator-return-membership-visibility-independent"
+  ],
+  "newSafetyBoundaries": [
+    "nonpositive-point-count-rejected-with-diagnostic-not-native-claim",
+    "out-of-range-DAT-to-INI-index-rejected",
+    "point-storage-count-mismatch-rejected",
+    "release-index-other-than-minus-one-bounded",
+    "unknown-query-explicit-stop-no-final-coordinate-no-rollback",
+    "explicit-replay-budget-not-native-cap",
+    "injected-RNG-bound-contract-validation"
+  ],
+  "unknown": [
+    "original-current-region-layers-and-writers",
+    "native-query-to-NEW-nav-equivalence",
+    "original-RNG-startup-and-shared-call-order",
+    "online-allocation-region-membership-live-population-visibility",
+    "full-initialization-and-movement-side-effects"
+  ],
+  "noChanges": [
+    "frozen-catalog-seven-files",
+    "integrated-source-tree",
+    "Host",
+    "Client",
+    "shared-coordinates",
+    "pool"
+  ],
+  "oldGsExecuted": false,
+  "onlineWorldActivated": false,
+  "fullIntegrationBuild": false
+}
