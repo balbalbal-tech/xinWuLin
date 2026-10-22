@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardened harness wrapper; canonical dependency source/project bytes remain unchanged. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><AssemblyName>Recovered.GsFiles</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps><UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../dependencies/server/GS/Files/Recovered_GsFileSource.cs" />
+    <ProjectReference Include="../Pak/Recovered.GsPak.csproj" />
+  </ItemGroup>
+</Project>

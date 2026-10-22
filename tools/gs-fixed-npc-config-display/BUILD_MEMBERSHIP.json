@@ -1,0 +1,120 @@
+{
+  "version": "NEW-fixed-npc-exact-build-membership-v1",
+  "note": "Trusted only when this manifest and verifier are in an independently approved input freeze. Generated SDK outputs are not authored compilation inputs.",
+  "scanScopes": [
+    {
+      "path": ".",
+      "excludePaths": [
+        "logs",
+        ".dotnet-home",
+        "tests/bin",
+        "tests/obj",
+        "build-projects/Pak/bin",
+        "build-projects/Pak/obj",
+        "build-projects/Files/bin",
+        "build-projects/Files/obj",
+        "build-projects/SourceSpawnCatalog/bin",
+        "build-projects/SourceSpawnCatalog/obj"
+      ]
+    },
+    {
+      "path": "../gs-fixed-npc-seeds/production",
+      "excludePaths": []
+    }
+  ],
+  "activeProjects": [
+    "tests/FixedNpcDisplay.Tests.csproj",
+    "build-projects/Pak/Recovered.GsPak.csproj",
+    "build-projects/Files/Recovered.GsFiles.csproj",
+    "build-projects/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj"
+  ],
+  "properties": {
+    "SeedCheckpointRoot": "../../../"
+  },
+  "files": [
+    {
+      "path": "build-projects/Files/Recovered.GsFiles.csproj",
+      "sha256": "ad19599025d396e1662b2eb159d270fead43e8558f9fd0385ff1d2a7b17220ae"
+    },
+    {
+      "path": "build-projects/Pak/Recovered.GsPak.csproj",
+      "sha256": "441baeacc3bce75632975e57a1fb64b5565ead152b7915d77a83bb1616b16cca"
+    },
+    {
+      "path": "build-projects/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj",
+      "sha256": "7ca6201005e680d8ffc52a2a346a837304267e8a05e8123480f68815161d2fb7"
+    },
+    {
+      "path": "dependencies/server/GS/Files/Recovered.GsFiles.csproj",
+      "sha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032"
+    },
+    {
+      "path": "dependencies/server/GS/Files/Recovered_GsFileSource.cs",
+      "sha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6"
+    },
+    {
+      "path": "dependencies/server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    {
+      "path": "dependencies/server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    {
+      "path": "dependencies/server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj",
+      "sha256": "63313e286913992f6f90fc7d9a29b58bae515503bd085b9bfe9fbd02221c3ff7"
+    },
+    {
+      "path": "dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogModels.cs",
+      "sha256": "c83a9d2ac19c42c5b80db5e1049425cf57b689e67e2740818bec9e8313f0769d"
+    },
+    {
+      "path": "dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogParser.cs",
+      "sha256": "cb36e4a195dfe71d437e6e3fe33b32f4fec64b7a02ff0b97aae9292eb58fb8b1"
+    },
+    {
+      "path": "dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogReader.cs",
+      "sha256": "865e8a7483a42930821315a55c45f420e90f6d4954cf384293e014674e149522"
+    },
+    {
+      "path": "source/FixedNpcDisplayContract.cs",
+      "sha256": "434c2f8f23667ad8a73bfadf4a3d2690511ed59665ff0672c898627c0657f220"
+    },
+    {
+      "path": "source/FixedNpcDisplayPlanner.cs",
+      "sha256": "5dc2fb0c4e3ac378ac8b97958cfd3059d5625e4e206bf7e53916ca3154e6639b"
+    },
+    {
+      "path": "source/ReviewedSelectedBodyProfile.cs",
+      "sha256": "71de52e9df12c769cfb3ba30897b527f6541860d530b84608226b5c3a4dae933"
+    },
+    {
+      "path": "tests/FixedNpcDisplay.Tests.csproj",
+      "sha256": "31de2ec374a6fa1177b3c4e14c74d140868bb8dbfd3060d8253238a3cc56d8d6"
+    },
+    {
+      "path": "tests/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "d26608ecb46ab26bd9bc021982d09aba5eee5c3254123072f8689af93ae71c1e"
+    },
+    {
+      "path": "../gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs",
+      "sha256": "dee1d99818f39cbd1d82b47416d82b62bf31eb0413f1411182e07e056409344b"
+    },
+    {
+      "path": "../gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs",
+      "sha256": "23f658eeaf923f57fcdc0f7a7186e6e98f91c1925db88f8deba2eae1502554fd"
+    },
+    {
+      "path": "../gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs",
+      "sha256": "749770bbc960e1dcee2524ac3678014ac1d4839a093cfeb0204a38efccd14e14"
+    },
+    {
+      "path": "../gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs",
+      "sha256": "06388010e0a4743cd8bde1df4a9338ef5ef4aa1260248560a15893b90e512209"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+    <SeedCheckpointRoot Condition="'$(SeedCheckpointRoot)' == ''">../../../</SeedCheckpointRoot>
+    <CatalogDllDir Condition="'$(CatalogDllDir)' == ''">../catalog-dependencies</CatalogDllDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../source/FixedNpcDisplayContract.cs" />
+    <Compile Include="../source/FixedNpcDisplayPlanner.cs" />
+    <Compile Include="../source/ReviewedSelectedBodyProfile.cs" />
+    <Compile Include="$(SeedCheckpointRoot)/tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs" />
+    <Compile Include="$(SeedCheckpointRoot)/tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs" />
+    <Compile Include="$(SeedCheckpointRoot)/tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs" />
+    <Compile Include="$(SeedCheckpointRoot)/tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs" />
+    <Reference Include="New.GsSourceSpawnCatalog"><HintPath>$(CatalogDllDir)/New.GsSourceSpawnCatalog.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsFiles"><HintPath>$(CatalogDllDir)/Recovered.GsFiles.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsPak"><HintPath>$(CatalogDllDir)/Recovered.GsPak.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

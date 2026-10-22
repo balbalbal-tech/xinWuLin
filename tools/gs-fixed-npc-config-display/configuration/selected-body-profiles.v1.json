@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "NEW-fixed-npc-selected-body-manifest-v1",
+  "scope": "SelectedBodyOnlyOffline",
+  "profiles": [
+    {
+      "id": "NEW-gs100-one-selected-real-body-v1",
+      "sourceCompleteness": {
+        "originalWorldDbReverified": false,
+        "fullPrefabAnimationCollectionComplete": false,
+        "historicalAttachmentsKnown": false
+      },
+      "sourcePins": [
+        {
+          "key": "unity/Assets/AssetUse/NPC/npc_10070.prefab",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/AssetUse/NPC/npc_10070.prefab",
+          "byteCount": 33372,
+          "gitBlob": "2a9e2c1e36fe02128b5bf3745d2d5fb83b62146d",
+          "sha256": "435fbe94da1a3ae1d8119ca6e6d066b55a509df335039c20f13c5ab6a3ef37f0"
+        },
+        {
+          "key": "unity/Assets/AssetUse/NPC/npc_10070.prefab.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/AssetUse/NPC/npc_10070.prefab.meta",
+          "byteCount": 321,
+          "gitBlob": "40ced48acf4e7812b3e7b3cdcf307e836e13abde",
+          "sha256": "2c6aa794bbb9191c563692fb1b3c61dca8059aae6b24e3d7cc394cd9c63bc716"
+        },
+        {
+          "key": "unity/Assets/Material/npc_10070.mat",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Material/npc_10070.mat",
+          "byteCount": 1220,
+          "gitBlob": "4577d2c7471275bc69f7ebff819b80b283f9b0bf",
+          "sha256": "bf22e5d65f83419e188d637b9cd9634ff6db013b50f23f3b5117483b9d1a0492"
+        },
+        {
+          "key": "unity/Assets/Material/npc_10070.mat.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Material/npc_10070.mat.meta",
+          "byteCount": 227,
+          "gitBlob": "9fe4cbab569008461f1366723a580b09c6fee4dc",
+          "sha256": "8521cc78989ea2a38c114c8b82d96282d2be5b75a9d833ca7c6333a622e693b1"
+        },
+        {
+          "key": "unity/Assets/Mesh/npc_10070_2.asset",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Mesh/npc_10070_2.asset",
+          "byteCount": 72246,
+          "gitBlob": "e0b91503354b5be24d84a5cbba098b2a625caaad",
+          "sha256": "adbac9bf146ff3cf48d16724d98456d7ec5f6a95208842a31d5b5b6c1b5cb5f3"
+        },
+        {
+          "key": "unity/Assets/Mesh/npc_10070_2.asset.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Mesh/npc_10070_2.asset.meta",
+          "byteCount": 227,
+          "gitBlob": "10c7eecbcf8cfd522d58d3849b5315acf8fb5eba",
+          "sha256": "9c8014b7f5d32a069e69e4c1bf20780357868d14e83f91acf28487574cc58718"
+        },
+        {
+          "key": "unity/Assets/Resources/stand_156.anim",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Resources/stand_156.anim",
+          "byteCount": 132129,
+          "gitBlob": "2fa80a510d0d8a3eda0eb1f8e956c8fe91b1e27a",
+          "sha256": "d60936d3755c479b595d61c07c469a268ff653f9a916abc1c1aa06c6854316ed"
+        },
+        {
+          "key": "unity/Assets/Resources/stand_156.anim.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Resources/stand_156.anim.meta",
+          "byteCount": 227,
+          "gitBlob": "18122b4f2956b609523becac0269166823c0574d",
+          "sha256": "f3809a7cc681f996c7e703082a86362866d07035281cd941de3507ecbe0301ca"
+        },
+        {
+          "key": "unity/Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs",
+          "byteCount": 10639,
+          "gitBlob": "7a01d62aff74e2439f63a45b93263b82f53f8f9e",
+          "sha256": "210fa93af4b135b2e888051d851a97ad55a9332615ae8e42e5a71b14697c98e3"
+        },
+        {
+          "key": "unity/Assets/Scripts/Assembly-CSharp/Data/DBMgr.cs",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Scripts/Assembly-CSharp/Data/DBMgr.cs",
+          "byteCount": 26941,
+          "gitBlob": "e8de88bc0e9432e03b8c425c5f8c4f4f3fe02847",
+          "sha256": "ddd2c36e2ad4dc41995f0cbb1ee18ef1e9f2850fbb365deb9674e536b5a2d4ee"
+        },
+        {
+          "key": "unity/Assets/Scripts/Assembly-CSharp/Data/ResourceModel.cs",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Scripts/Assembly-CSharp/Data/ResourceModel.cs",
+          "byteCount": 1643,
+          "gitBlob": "81ee5372f734c91b4829211c9b202eba88f9c822",
+          "sha256": "14d16c2ee129bceaf41d3cb4e833849a632dbe3046f37a8eed066a5fe6c08682"
+        },
+        {
+          "key": "unity/Assets/Shader/UnlitTransparent.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/UnlitTransparent.shader.meta",
+          "byteCount": 202,
+          "gitBlob": "cbe0ff5482f95748f1f0c9abeb968cc3e28dd627",
+          "sha256": "e131235bf8aba99e821f6ea576e8253208bf52639b741c648f695c9ace4876f8"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_AlphaShader.shader",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_AlphaShader.shader",
+          "byteCount": 1365,
+          "gitBlob": "1080c57208a450bef2d28ed0991b21a614a29a2a",
+          "sha256": "15c7c69e113d3f455840f47ffd6c3999ac341f7ca2a20b8dfec5b0dd97a4cc6b"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_AlphaShader.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_AlphaShader.shader.meta",
+          "byteCount": 227,
+          "gitBlob": "d79b3e7f3ff197812adbae105dd02f353e2d2ccc",
+          "sha256": "fcc8b96ed498e4abdd43311e691fa5eaf9a33e4c90812b5ed8465ad6dc64349b"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_Transparent Colored - 副本.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_Transparent Colored - 副本.shader.meta",
+          "byteCount": 230,
+          "gitBlob": "87b6995ee9decf3be13f37c4d85a837358e35c8d",
+          "sha256": "15a8c50ad49119664e126aa8b3b7eb9beaf742314d6eadf08702dbbaa7e4891a"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_Transparent Colored.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_Transparent Colored.shader.meta",
+          "byteCount": 227,
+          "gitBlob": "c346a8fba4d5d0ea9ec23c39f326e26139ffc5ec",
+          "sha256": "2f59bc5373f90a540d7cd75f25d98eb822f56e9f028e718021695877e58a5161"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_shader_eff_add - 副本.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_shader_eff_add - 副本.shader.meta",
+          "byteCount": 230,
+          "gitBlob": "f4e4484855185fddf311a29254de6a341e0c2f18",
+          "sha256": "9182263f96fad8025fd3323fe8139fef8897db72d319e54157db3c80a3d75c56"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_shader_eff_add.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_shader_eff_add.shader.meta",
+          "byteCount": 227,
+          "gitBlob": "97950218ea9bb13c1f25fba6426f75ed2462d967",
+          "sha256": "c5174c5c5718c131591a74a91967d6f58f3247de895079bc40a5923b3b6a3d1f"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_shader_eff_alpha - 副本.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_shader_eff_alpha - 副本.shader.meta",
+          "byteCount": 230,
+          "gitBlob": "a58c4b029196cd69f5e56795c071fdba41326913",
+          "sha256": "499701e622877e00516ef2f45aa927da8294fb0c518badec0a64236d8a10921f"
+        },
+        {
+          "key": "unity/Assets/Shader/Unlit_shader_eff_alpha.shader.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Shader/Unlit_shader_eff_alpha.shader.meta",
+          "byteCount": 227,
+          "gitBlob": "c04ed28792591dec9909441387cdd99e3302a0ac",
+          "sha256": "dfb8a34bd79bb31de63d574793c396b7d2dcb127cbcc96577bc051b1edf00c2c"
+        },
+        {
+          "key": "unity/Assets/Texture2D/npc_10070.png",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Texture2D/npc_10070.png",
+          "byteCount": 19891,
+          "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+          "sha256": "158eccdb9efa506bcd34fc6c773f4051e0b88143fa7ec797ec73e1eefcbaf3d8"
+        },
+        {
+          "key": "unity/Assets/Texture2D/npc_10070.png.meta",
+          "repository": "balbalbal-tech/jianxia2",
+          "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+          "path": "Assets/Texture2D/npc_10070.png.meta",
+          "byteCount": 2519,
+          "gitBlob": "8639ce26811c98fb10a9d79e47d6d50a11b9a8e5",
+          "sha256": "34920a5d450c359219812de033f0f33dd9b545474ed5dd3d250fad69f9ca35ba"
+        },
+        {
+          "key": "xin/client/assets/characters/manifest.json",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "client/assets/characters/manifest.json",
+          "byteCount": 1668151,
+          "gitBlob": "048f41359d6f356e250687a5ec260afea2e28e82",
+          "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+        },
+        {
+          "key": "xin/client/assets/characters/npc_10070.bin",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "client/assets/characters/npc_10070.bin",
+          "byteCount": 88016,
+          "gitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1",
+          "sha256": "6fc7e8d028f1b7ecc6aeabf5393b3d6f13aa720d2d7df6085f5dcfbe4e069d31"
+        },
+        {
+          "key": "xin/client/assets/characters/npc_10070.gltf",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "client/assets/characters/npc_10070.gltf",
+          "byteCount": 42169,
+          "gitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6",
+          "sha256": "ee5e927a59ce44dcfeaafbf51d83c69e347414ffcc84fcc78bbe45c612dea182"
+        },
+        {
+          "key": "xin/client/assets/characters/textures/158eccdb9efa506b.png",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "client/assets/characters/textures/158eccdb9efa506b.png",
+          "byteCount": 19891,
+          "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+          "sha256": "158eccdb9efa506bcd34fc6c773f4051e0b88143fa7ec797ec73e1eefcbaf3d8"
+        },
+        {
+          "key": "xin/server/data/unity_npcs.json",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "server/data/unity_npcs.json",
+          "byteCount": 283415,
+          "gitBlob": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+          "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686"
+        },
+        {
+          "key": "xin/tools/convert_characters.py",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "tools/convert_characters.py",
+          "byteCount": 24640,
+          "gitBlob": "bf25892d50cbf18230503a00fb1e1fc5caa3c671",
+          "sha256": "1d8001140154c677ea7f916c5907f244da476152835995aaa6d7c684ce2d7221"
+        },
+        {
+          "key": "xin/tools/decode_unity_worlddb.py",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "tools/decode_unity_worlddb.py",
+          "byteCount": 19451,
+          "gitBlob": "55d4d00c5d26bab549cc598d2a311576e3bec233",
+          "sha256": "e1b5e2d60ec96977abb032cb53bd9e3e2a8aace813fdde0d7418129f97d4faf5"
+        },
+        {
+          "key": "xin/tools/export_unity_native_data.py",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "tools/export_unity_native_data.py",
+          "byteCount": 18119,
+          "gitBlob": "fe6b418b553af247b70f8bd1844c35f7dbab6f8f",
+          "sha256": "59f14aec7ba1a5a2039c36754aa32981308833cc552d37344e5ccfe7f7fb65fb"
+        },
+        {
+          "key": "xin/tools/restore_unity_runtime_models.py",
+          "repository": "balbalbal-tech/xinWuLin",
+          "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+          "path": "tools/restore_unity_runtime_models.py",
+          "byteCount": 14473,
+          "gitBlob": "9bb49a21e443037be389c1516f8c4f251d9ff365",
+          "sha256": "504ac8669257dd3e466c167d7978757b18a09d59ae247005a976d1242307e5e3"
+        }
+      ],
+      "descriptors": [
+        {
+          "id": "NEW-original-npc_10070-body-idle-only-v1",
+          "prototypeId": 1439,
+          "modelId": 4116,
+          "resourceName": "npc_10070",
+          "scene": "res://assets/characters/npc_10070.gltf",
+          "meshCount": 1,
+          "materialCount": 1,
+          "skinCount": 1,
+          "animations": [
+            "idle"
+          ],
+          "attachmentPolicy": {
+            "id": "NEW-selected-original-body-only-v1",
+            "mode": "ExplicitNewNone"
+          },
+          "bodyFiles": [
+            {
+              "path": "res://assets/characters/npc_10070.gltf",
+              "sourceKey": "xin/client/assets/characters/npc_10070.gltf"
+            },
+            {
+              "path": "res://assets/characters/npc_10070.bin",
+              "sourceKey": "xin/client/assets/characters/npc_10070.bin"
+            },
+            {
+              "path": "res://assets/characters/textures/158eccdb9efa506b.png",
+              "sourceKey": "xin/client/assets/characters/textures/158eccdb9efa506b.png"
+            }
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "originIdentitySha256": "0ed148cda4b45b7b6f216d0b4500d902f2be09a1b3d0bb5fcfbf41a9ef856c1a",
+          "sourceTemplateIdentitySha256": "775256529ece4ae0bff712e1f8c95febec00ea129bf3fd94534038dd17cdc5dc",
+          "descriptorId": "NEW-original-npc_10070-body-idle-only-v1",
+          "policyId": "NEW-gs100-first-selected-body-mapping-v1",
+          "rationale": "NEW original body plus verified idle only; explicit no external attachments; not a historical foreign key",
+          "placement": {
+            "policyId": "NEW-isolated-body-fixture-identity-v1",
+            "rationale": "NEW isolated diagnostic slot and identity heading/scale, never recovered GS coordinates or facing",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "headingDegrees": 0,
+            "modelScale": 1
+          }
+        }
+      ]
+    }
+  ]
+}

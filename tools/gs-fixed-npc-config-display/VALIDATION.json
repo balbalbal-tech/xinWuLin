@@ -1,0 +1,261 @@
+{
+  "status": "PASS_CURRENT_REPOSITORY_LOCATION_WRAPPER",
+  "originalConfigured582": {
+    "scope": "EXACT_PRE_PORTABILITY_CANDIDATE_ONLY",
+    "status": "PASS_CONFIGURED_REAL_BODY_NO_RUNTIME_ADMISSION",
+    "managed": {
+      "totalChecks": 582,
+      "rejectionsIncludedInTotal": 183,
+      "blockerAssertionsIncludedInTotal": 55
+    },
+    "staticChecksSeparate": 230,
+    "builds": [
+      {
+        "target": "three pinned b761 libraries",
+        "warnings": 0,
+        "errors": 0,
+        "seconds": 6.38
+      },
+      {
+        "target": "configured selected-body tests",
+        "warnings": 0,
+        "errors": 0,
+        "seconds": 2.94
+      }
+    ],
+    "runnerExit": 0,
+    "beforeInputCheckExit": 0,
+    "afterInputCheckExit": 0,
+    "frozenInputCount": 122,
+    "frozenInputManifestSha256": "7553708951c6fa63d5a7970dc47853910049561e02d87d72ca58f6491340251e",
+    "runnerSha256": "b24ca7d4ba8313727594b83dc9bb4ffa88d9a4d19d5e3ddf2be5babac669b8e9",
+    "testResult": {
+      "status": "PASS_CONFIGURED_REAL_BODY_NO_RUNTIME_ADMISSION",
+      "checks": 582,
+      "rejections": 183,
+      "blockedChecks": 55,
+      "actualSeedInstances": 38,
+      "actualSeedTemplates": 20,
+      "realEvidence": "VerifiedSelectedBodyOnly",
+      "realBodyValidated": 1,
+      "realReady": 0,
+      "realBlocked": 37,
+      "originalWorldDbReverified": false,
+      "fullPrefabAnimationCollectionComplete": false,
+      "syntheticValidationComplete": 38,
+      "syntheticNeverGrantsRealAdmission": true,
+      "sourcePlanIdentity": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+      "runtimeActivated": false,
+      "scriptsExecuted": false,
+      "originalModelsReusedByReadOnlyPath": true,
+      "configurationDriven": true,
+      "manifestSha256": "dd30d4fa5d2e50cee8f735695619e189c8b92218ae7d8e5e78b6a8b7b4cc1493",
+      "profileId": "NEW-gs100-one-selected-real-body-v1",
+      "gitRun": false,
+      "godotRun": false
+    },
+    "failureHistory": {
+      "attempt": "attempt-001",
+      "dependencyBuildWarnings": 0,
+      "dependencyBuildErrors": 0,
+      "testBuildWarnings": 0,
+      "testBuildErrors": 3,
+      "managedTestsExecuted": false,
+      "cause": "One extra closing parenthesis in ReviewedSelectedBodyProfile.cs line 203",
+      "fix": "Only the extra parenthesis was removed before the new attempt-002 freeze"
+    },
+    "logs": [
+      {
+        "attempt": "attempt-001",
+        "rawLogSha256": "075389d8a058bd3ea11c1cdca3e58c30bd13794ec895b9970eef90c01435924e",
+        "normalizedLog": "evidence/attempt-001.normalized.log",
+        "normalization": "Exact replacement of the private absolute recovery root with ${RECOVERY_ROOT}; original raw log stays private and unchanged."
+      },
+      {
+        "attempt": "attempt-002",
+        "rawLogSha256": "029089d31cf0258fd16bc08ac6302e119041e504ed696284c5f7225f08f1e115",
+        "normalizedLog": "evidence/attempt-002.normalized.log",
+        "normalization": "Exact replacement of the private absolute recovery root with ${RECOVERY_ROOT}; original raw log stays private and unchanged."
+      }
+    ],
+    "portabilityRerunRequired": true,
+    "hardeningCandidateIncluded": false,
+    "runtimeOrGodotRun": false
+  },
+  "originalHardened592": {
+    "status": "PASS_IN_ORIGINAL_ISOLATED_GUI_HARNESS_NOT_PORTABLE_REVALIDATION",
+    "managed": {
+      "status": "PASS_CONFIGURED_REAL_BODY_NO_RUNTIME_ADMISSION",
+      "checks": 592,
+      "rejections": 187,
+      "blockedChecks": 55,
+      "actualSeedInstances": 38,
+      "actualSeedTemplates": 20,
+      "realEvidence": "VerifiedSelectedBodyOnly",
+      "realBodyValidated": 1,
+      "realReady": 0,
+      "realBlocked": 37,
+      "originalWorldDbReverified": false,
+      "fullPrefabAnimationCollectionComplete": false,
+      "syntheticValidationComplete": 38,
+      "syntheticNeverGrantsRealAdmission": true,
+      "sourcePlanIdentity": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+      "runtimeActivated": false,
+      "scriptsExecuted": false,
+      "originalModelsReusedByReadOnlyPath": true,
+      "configurationDriven": true,
+      "manifestSha256": "dd30d4fa5d2e50cee8f735695619e189c8b92218ae7d8e5e78b6a8b7b4cc1493",
+      "profileId": "NEW-gs100-one-selected-real-body-v1",
+      "gitRun": false,
+      "godotRun": false
+    },
+    "builds": [
+      {
+        "warnings": 0,
+        "errors": 0,
+        "seconds": 6.62
+      },
+      {
+        "warnings": 0,
+        "errors": 0,
+        "seconds": 3.01
+      }
+    ],
+    "static": {
+      "generalChecks": 232,
+      "buildMembershipAuthoredCs": 13,
+      "buildInputs": 21,
+      "projects": 4,
+      "membershipChecks": 18,
+      "membershipRejections": 15,
+      "membershipPositive": 3
+    },
+    "inputManifestSha256": "7e69ea52e52979d8223768f685f50bb89e626b451129007cbeabd19d1efb0faf",
+    "runnerSha256": "a88ac977ee246a6137e5f71edaa9d08ca3951864f409cfda9feb50216efd58b7",
+    "rawLogSha256": "f04b83f2f5addd6b48e6611d73c87bf951f80e3fdfd6fe861fce612f563ea789",
+    "normalizedLogSha256": "4582b0cda5881b9a10c19743d263136da80aff79e1141b9e7ad4c9608a9ca8ca",
+    "normalization": "Replace only recovery root with <RECOVERY_ROOT>; raw private original remains retained.",
+    "all129InputsBeforeAfterUnchanged": true,
+    "exitCodes": {
+      "runner.exit": 0,
+      "input-check.exit": 0,
+      "input-check-after.exit": 0,
+      "membership-after.exit": 0
+    }
+  },
+  "newPortableWrapperHasRun": true,
+  "historicalFailure": {
+    "case": "configured attempt-001 compiler failure before corrected attempt-002",
+    "normalizedLogSha256": "9f7b1c8baa2920b171f264be77a2d09523c9e31720c4257119f03dbfd5e96175"
+  },
+  "limits": {
+    "runtimeReady": 0,
+    "selectedRealBody": 1,
+    "otherRealBlocked": 37,
+    "syntheticDoesNotAuthorizeReal": true,
+    "fullClientOrGui": false,
+    "originalGsExecuted": false
+  },
+  "currentPortableExecution": {
+    "result": {
+      "status": "PASS",
+      "steps": [
+        {
+          "name": "membership-before",
+          "exit": 0,
+          "seconds": 0.06424090300060925
+        },
+        {
+          "name": "membership-adversaries-before",
+          "exit": 0,
+          "seconds": 0.06417219700051646
+        },
+        {
+          "name": "sdk-version",
+          "exit": 0,
+          "seconds": 0.1647436339990236
+        },
+        {
+          "name": "dependencies-build",
+          "exit": 0,
+          "seconds": 6.848078650000389
+        },
+        {
+          "name": "tests-build",
+          "exit": 0,
+          "seconds": 3.2297318349992565
+        },
+        {
+          "name": "managed-tests",
+          "exit": 0,
+          "seconds": 0.5157281110004988
+        },
+        {
+          "name": "membership-after",
+          "exit": 0,
+          "seconds": 0.11420719399939117
+        },
+        {
+          "name": "membership-adversaries-after",
+          "exit": 0,
+          "seconds": 0.0640577280009893
+        }
+      ],
+      "error": null,
+      "inputsUnchanged": true,
+      "runtimeAdmission": false,
+      "originalGsExecuted": false,
+      "guiTested": false
+    },
+    "testResult": {
+      "status": "PASS_CONFIGURED_REAL_BODY_NO_RUNTIME_ADMISSION",
+      "checks": 592,
+      "rejections": 187,
+      "blockedChecks": 55,
+      "actualSeedInstances": 38,
+      "actualSeedTemplates": 20,
+      "realEvidence": "VerifiedSelectedBodyOnly",
+      "realBodyValidated": 1,
+      "realReady": 0,
+      "realBlocked": 37,
+      "originalWorldDbReverified": false,
+      "fullPrefabAnimationCollectionComplete": false,
+      "syntheticValidationComplete": 38,
+      "syntheticNeverGrantsRealAdmission": true,
+      "sourcePlanIdentity": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+      "runtimeActivated": false,
+      "scriptsExecuted": false,
+      "originalModelsReusedByReadOnlyPath": true,
+      "configurationDriven": true,
+      "manifestSha256": "dd30d4fa5d2e50cee8f735695619e189c8b92218ae7d8e5e78b6a8b7b4cc1493",
+      "profileId": "NEW-gs100-one-selected-real-body-v1",
+      "gitRun": false,
+      "godotRun": false
+    },
+    "membership": {
+      "status": "PASS_MEMBERSHIP_ADVERSARIES_STATIC_ONLY",
+      "checks": 18,
+      "sdkInvoked": false,
+      "existingFrozenTreesModified": false
+    },
+    "independentInputs": {
+      "count": 65,
+      "beforeAfterEqual": true,
+      "manifestSha256": "bdb81945919e0308abd111e4b1a1a7881253655443fb73353ab099360d6ecc3d"
+    },
+    "builds": "2 builds zero warnings/errors, 4 actual projects",
+    "evidenceHashes": {
+      "runner-result": "b64e27adb2fcc940d7105a756000b1bf474b276da4cb26a214ffd1825413051c",
+      "test-result": "0e632a0b32258aa71b22e9d33d97caf31be2194c8ea36bcb03af7309356f48b6",
+      "membership-result": "df29e181ff608e904e7f143a95e4d379e7a0455ed7cc40ebf1f4212603b07ff7",
+      "dependencies-build-log": "f54896265e41f3ad0bfd6760e0a9cd86523c2c42d512480d031ea28204d38f97",
+      "tests-build-log": "7efabfeb8b2307f5d67ea3826ed510c86d9cecacc5c7a297d601e2af648aac3c",
+      "independent-before": "d6fe9fcce5768cc805afa2bf98761ebaac6ed9112211946520b9e3425617600a",
+      "independent-after": "e94bbb3f66d57a464c93338ba2c3fbe89935ec5e40d04ab36ce171f02e83126c"
+    },
+    "postValidationMetadataOnly": [
+      "README.md",
+      "VALIDATION.json"
+    ]
+  }
+}

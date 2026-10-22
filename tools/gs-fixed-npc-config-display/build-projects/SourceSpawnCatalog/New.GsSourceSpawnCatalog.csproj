@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardened harness wrapper; canonical dependency source/project bytes remain unchanged. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><AssemblyName>New.GsSourceSpawnCatalog</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps><UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogModels.cs" />
+    <Compile Include="../../dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogParser.cs" />
+    <Compile Include="../../dependencies/server/GS/SourceSpawnCatalog/New_GsSpawnCatalogReader.cs" />
+    <ProjectReference Include="../Files/Recovered.GsFiles.csproj" />
+  </ItemGroup>
+</Project>

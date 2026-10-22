@@ -860,3 +860,7 @@ tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs -text
 tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs -text
 tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs -text
 tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs -text
+
+# Preserve exact offline fixed-NPC profile and independent deployment-pin bytes.
+"/tools/gs-fixed-npc-config-display/configuration/selected-body-profiles.v1.json" -text
+"/tools/gs-fixed-npc-config-display/configuration/deployment-pin.json" -text
