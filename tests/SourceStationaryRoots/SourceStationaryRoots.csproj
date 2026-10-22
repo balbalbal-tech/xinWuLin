@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <SourceStationaryWalkStepProject Condition="'$(SourceStationaryWalkStepProject)' == ''">../../server/GS/WalkStep/GsFoundation.WalkStep.csproj</SourceStationaryWalkStepProject>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(SourceStationaryWalkStepProject)" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="source-rows.json" LogicalName="SourceRows.json" /></ItemGroup>
+  <Import Project="$(SourceStationaryFrozenReferences)" Condition="'$(SourceStationaryFrozenReferences)' != ''" />
+</Project>
