@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <PropertyGroup><OnlineRoot Condition="'$(OnlineRoot)' == ''">$(MSBuildProjectDirectory)/../../../server-business/Online</OnlineRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/*.cs" Link="%(Filename)%(Extension)"/>
+    <Compile Include="$(OnlineRoot)/CombatTestItems/CombatTestItemCatalog.cs" Link="Production/CombatTestItemCatalog.cs"/>
+    <Compile Include="$(OnlineRoot)/CombatTestItems/CombatTestItemPins.cs" Link="Production/CombatTestItemPins.cs"/>
+    <Compile Include="$(OnlineRoot)/CombatTestItems/CombatTestItemModels.cs" Link="Production/CombatTestItemModels.cs"/>
+    <Compile Include="$(GeneratedPolicyConstants)" Link="ProductionConstantsOnly.g.cs" Condition="'$(GeneratedPolicyConstants)' != ''"/>
+  </ItemGroup>
+  <Target Name="RequireActualPolicyConstants" BeforeTargets="CoreCompile"><Error Condition="'$(GeneratedPolicyConstants)' == ''" Text="Provide mechanically generated actual Policy constants through the reviewed runner; no fallback stub."/></Target>
+</Project>
