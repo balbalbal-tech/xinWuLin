@@ -1,0 +1,87 @@
+{
+  "0x13cfa6b": {
+    "fileOffset": "0xfcfa6b",
+    "hex": "2564",
+    "text": "%d"
+  },
+  "0x13cfa6e": {
+    "fileOffset": "0xfcfa6e",
+    "hex": "4c697374",
+    "text": "List"
+  },
+  "0x13cfac6": {
+    "fileOffset": "0xfcfac6",
+    "hex": "5c6d6170735c25732e696e69",
+    "text": "\\maps\\%s.ini"
+  },
+  "0x13cfad3": {
+    "fileOffset": "0xfcfad3",
+    "hex": "4e7063536f727473",
+    "text": "NpcSorts"
+  },
+  "0x13cfadc": {
+    "fileOffset": "0xfcfadc",
+    "hex": "4d61696e",
+    "text": "Main"
+  },
+  "0x13cfae1": {
+    "fileOffset": "0xfcfae1",
+    "hex": "4e7063536f72742564",
+    "text": "NpcSort%d"
+  },
+  "0x13cfaeb": {
+    "fileOffset": "0xfcfaeb",
+    "hex": "4e616d65",
+    "text": "Name"
+  },
+  "0x13cfaf0": {
+    "fileOffset": "0xfcfaf0",
+    "hex": "4c6576656c",
+    "text": "Level"
+  },
+  "0x13cfaf6": {
+    "fileOffset": "0xfcfaf6",
+    "hex": "4e756d626572",
+    "text": "Number"
+  },
+  "0x13cfafd": {
+    "fileOffset": "0xfcfafd",
+    "hex": "5c6d6170735c25734e70635f532e646174",
+    "text": "\\maps\\%sNpc_S.dat"
+  },
+  "0x13cfb30": {
+    "fileOffset": "0xfcfb30",
+    "hex": "5b4b537562576f726c643a3a44656352616e646f6d4e70635265665d206d5f737a52616e646f6d4e7063417474726962206973204e554c4c2021204e70634e616d655b25735d204d61704e616d655b25735d206d5f6e52616e646f6d4e70634e756d5b25645d206572724964785b25645d0a",
+    "text": "[KSubWorld::DecRandomNpcRef] m_szRandomNpcAttrib is NULL ! NpcName[%s] MapName[%s] m_nRandomNpcNum[%d] errIdx[%d]\n"
+  },
+  "0x13cfba8": {
+    "fileOffset": "0xfcfba8",
+    "hex": "5b4b537562576f726c643a3a44656352616e646f6d4e70635265665d206d5f737a52616e646f6d4e70634174747269625b695d2e737a4e616d65206973204e554c4c2021204e70634e616d655b25735d204d61704e616d655b25735d206d5f6e52616e646f6d4e70634e756d5b25645d206572724964785b25645d0a",
+    "text": "[KSubWorld::DecRandomNpcRef] m_szRandomNpcAttrib[i].szName is NULL ! NpcName[%s] MapName[%s] m_nRandomNpcNum[%d] errIdx[%d]\n"
+  },
+  "0x13614b9": {
+    "fileOffset": "0xf614b9",
+    "hex": "5c73657474696e67735c6e7063732e747874",
+    "text": "\\settings\\npcs.txt"
+  },
+  "0x13ada08": {
+    "fileOffset": "0xfada08",
+    "hex": "5b25735d20666f726365206e6577206672616d652066726f6d20636c6f636b2829207554696d65456c617073653d25752047616d654c6f6769634672616d6554696d653d25752047616d654c6f6769634672616d6554696d654265666f72654368616e676553706565643d25752047616d654c6f6769634670733d257520723d257520635f6375723d257520635f646966663d25756d7320655f646966663d2575206d73",
+    "text": "[%s] force new frame from clock() uTimeElapse=%u GameLogicFrameTime=%u GameLogicFrameTimeBeforeChangeSpeed=%u GameLogicFps=%u r=%u c_cur=%u c_diff=%ums e_diff=%u ms"
+  },
+  "0x13adaad": {
+    "fileOffset": "0xfadaad",
+    "hex": "5b4672616d652064656275675d204672616d65202575",
+    "text": "[Frame debug] Frame %u"
+  },
+  "0x138791f": {
+    "fileOffset": "0xf8791f",
+    "hex": "4f6e526576697665",
+    "text": "OnRevive"
+  },
+  "0x138792b": {
+    "fileOffset": "0xf8792b",
+    "hex": "4f6e4e7063526576697665",
+    "text": "OnNpcRevive"
+  }
+}

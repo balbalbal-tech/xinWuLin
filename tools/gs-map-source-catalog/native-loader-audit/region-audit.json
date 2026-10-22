@@ -1,0 +1,537 @@
+{
+  "scope": "Addendum only. Original AUDIT.md/audit.json unchanged. Static bounded disassembly and source-record decoding; no original code executed.",
+  "originalAuditJsonSha256": "96c5fad94ef316c9a3c65f9ef966caa14b50316957e8bf924370d5921e488d76",
+  "originalAuditMdSha256": "e3aa11b7c17658ce6753e739412106ed129f64e27a8d960749118b41bea526ed",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "regionLoader": "0x6cdf44",
+  "pathFormatRodata": {
+    "0x13ce147": {
+      "fileOffset": "0xfce147",
+      "text": "\\%sv_%03d",
+      "hex": "5c2573765f25303364"
+    },
+    "0x13ce151": {
+      "fileOffset": "0xfce151",
+      "text": "Region_S.dat",
+      "hex": "526567696f6e5f532e646174"
+    },
+    "0x13ce15e": {
+      "fileOffset": "0xfce15e",
+      "text": "%s\\%03d_%s",
+      "hex": "25735c253033645f2573"
+    }
+  },
+  "sectionDirectory": {
+    "sectionCountRead": "0x6ce087",
+    "directoryRead": "0x6ce0b2 or 0x6ce107",
+    "directoryEntryBytes": 8,
+    "dataBaseFormula": "4 + 8 * sectionCount",
+    "sectionIndexZeroBased": 2,
+    "offsetFieldStack": "rbp-0x50",
+    "lengthFieldStack": "rbp-0x4c",
+    "seek": "0x6ce1e3",
+    "loadCall": "0x6ce20d -> 0x6ce4aa"
+  },
+  "fixedRecordConsumer": {
+    "function": "0x6ce4aa",
+    "sectionHeaderBytes": 12,
+    "headerCountReadCall": "0x6ce510",
+    "loopCount": "first 32-bit value from 12-byte section header",
+    "recordBytes": 80,
+    "recordReadCall": "0x6ce544",
+    "fields": {
+      "0x00": "templateKey[32], hash at creation 0x4ca8b3",
+      "0x20": "displayName[32], copied at 0x4ca969",
+      "0x40": "int32 x, used at 0x4ca899",
+      "0x44": "int32 y, used at 0x4ca891",
+      "0x48": "raw72: meaning UNKNOWN; decoded as u16 for preservation, not read by 0x4ca85e",
+      "0x4a": "raw74: meaning UNKNOWN; decoded as u16 for preservation, not read by 0x4ca85e",
+      "0x4c": "raw76: meaning UNKNOWN; decoded as u16 for preservation, not read by 0x4ca85e",
+      "0x4e": "uint16 scriptLength"
+    },
+    "scriptReadCall": "0x6ce582",
+    "scriptValidationCall": "0x6ce5b0",
+    "scriptLengthLimit": 127,
+    "longScriptBehavior": "Clears script; unlike dynamic loader this branch does not seek over excess bytes. All audited fixed records <=45 bytes, so this branch is not used in cohort.",
+    "nameRemapCall": "0x6ce5fc -> 0x4ce256",
+    "createCall": "0x6ce626 -> 0x4ca85e",
+    "anchorIndexArgument": -1,
+    "postSuccessFlagSet": "0x6ce647 -> 0x5a9398, mask 0x80000000",
+    "recordCountMeaning": "One creation attempt per record, not guaranteed successful/live count"
+  },
+  "coordinateConsumer": {
+    "wrapperCall": "0x4cb2a5 -> 0x6d9ade",
+    "xRegionRange": "0x6d9afc..0x6d9b0d",
+    "yRegionRange": "0x6d9b10..0x6d9b21",
+    "regionFormula": "regionX=truncTowardZero(x/512); regionY=truncTowardZero(y/1024)",
+    "negativeCoordinates": "Bias 511/1023 before arithmetic shift, so not floor for negative values.",
+    "regionPackedIdRange": "0x6d9b9f..0x6d9bb8",
+    "regionPackedId": "uint16(regionX) | (regionY << 16)",
+    "localCellRanges": [
+      "0x6d9c3d..0x6d9c51",
+      "0x6d9c53..0x6d9c67"
+    ],
+    "localCellFormula": "Subtract loaded region origin at region+0x168/+0x16c; divide local coordinate by32 toward zero; residual shifted left10",
+    "fullCaller": "Fixed record -> 0x4ca85e -> 0x4cb242 -> 0x6d9ade -> 0x4ca9f6"
+  },
+  "verification": {
+    "source": "<CATALOG_ROOT>/priority-fixed-npcs.json",
+    "sourceSha256": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4",
+    "maps": {
+      "100": {
+        "regionFiles": 36,
+        "records": 38,
+        "recordFieldsMatch": true,
+        "sectionHeaderCountDistribution": {
+          "6": 36
+        },
+        "allXYMatchContainingRegion": true,
+        "xyRegionMismatches": [],
+        "scriptLengthMin": 33,
+        "scriptLengthMax": 41,
+        "allScriptLengthsLE127": true,
+        "sourceTemplateTypeCellCounts": {
+          "6": 38
+        },
+        "sectionHeadersDistinct": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "members": [
+          {
+            "path": "\\maps\\江南区\\泉州\\v_087\\088_Region_S.dat",
+            "rawFile": "raw/member_63c7d506",
+            "sha256": "8d744bdbc29b8561cbba0301435faa0ebdce199f840614a7512ad594b59d706a",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 125
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_087\\090_Region_S.dat",
+            "rawFile": "raw/member_1af19cd8",
+            "sha256": "99cdcf59f4742fc2e134ea620b301211508711118920285ff0a351570719918f",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 125
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_088\\087_Region_S.dat",
+            "rawFile": "raw/member_2b42dc37",
+            "sha256": "3c000dc29063c8f9a3d7eeb317ca1a289d97fc4f55d5f16cdebcfb924bb8c1e4",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 127
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_088\\091_Region_S.dat",
+            "rawFile": "raw/member_6203c375",
+            "sha256": "10a9618db9a96bb15f53402814b720610fedfa5c4d378059a69892120acec1c5",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_089\\083_Region_S.dat",
+            "rawFile": "raw/member_d53a7263",
+            "sha256": "9a8e72dc913d19789a3de8637d358c1fd884e5a0bab735cac7a1753a361dbc8e",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_089\\094_Region_S.dat",
+            "rawFile": "raw/member_212587d3",
+            "sha256": "681cd34d20af3b5ba71e4fc18abeae120a8f4bfed6de483b5bf2129454525e0a",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 133
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_089\\095_Region_S.dat",
+            "rawFile": "raw/member_b450e30f",
+            "sha256": "ed2619c86b61a631ac911880cebb3469fca1f3abf7209727b59f091ab32b8d16",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_089\\096_Region_S.dat",
+            "rawFile": "raw/member_f3fdecb9",
+            "sha256": "6d0420ba64c7b7fd752a76e900b76f00048a377c1fcdec1f743b5b93212a1d7c",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_090\\083_Region_S.dat",
+            "rawFile": "raw/member_b7491453",
+            "sha256": "57fadb4bd331c042a4f36cb15b60503eccb150c51c404cad5a838f0a2809122d",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_090\\085_Region_S.dat",
+            "rawFile": "raw/member_46761263",
+            "sha256": "120cfd672a110ae297b203c8d6228f38b23e1789fe3e48215454d60fbf562a07",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_090\\086_Region_S.dat",
+            "rawFile": "raw/member_ced524f9",
+            "sha256": "6562697c2350dc75eefd4d48ca993af25218f2b5c71f091cd4c4a4aea62c8365",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 133
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_090\\089_Region_S.dat",
+            "rawFile": "raw/member_afeffd99",
+            "sha256": "19c28806b4fbf0f878a3cfe3d5fe6b3d6be12f98bf91bb3f3f9d28fc68192158",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_090\\094_Region_S.dat",
+            "rawFile": "raw/member_63e47abe",
+            "sha256": "7491c8082264e2b3e9a996abd3a2190a285fe7067f9750a6885d840e0a912a8c",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_091\\083_Region_S.dat",
+            "rawFile": "raw/member_2c065884",
+            "sha256": "81f0dd20fe759ec85061f1ddef1e21310f599e628e3fddf2ec48c252ac38a425",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 125
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_091\\088_Region_S.dat",
+            "rawFile": "raw/member_15b8e9aa",
+            "sha256": "ee19452f27b2d55f6b54f01df682516c3d8ae87e416f59e92f1e86cd7b922764",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_091\\090_Region_S.dat",
+            "rawFile": "raw/member_45696959",
+            "sha256": "8e799f0ad8d8dbde2629ea21c9cf89cc8195c81c37bdc85b2e439c3cc165df28",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_091\\095_Region_S.dat",
+            "rawFile": "raw/member_ce3f32fb",
+            "sha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_091\\096_Region_S.dat",
+            "rawFile": "raw/member_23a04e97",
+            "sha256": "d1b7114f5959165a6c1ddaee4cd1d074f170f1686886deb5af61c0b5515aa1f9",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_092\\081_Region_S.dat",
+            "rawFile": "raw/member_d2d6ad0f",
+            "sha256": "067844c4a2b91d29516fcf249a34adadc3035050c8fc6e7cb02baca8c5c3ea96",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 127
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_092\\083_Region_S.dat",
+            "rawFile": "raw/member_925f3f8b",
+            "sha256": "9940da86433bed97c15262b41b9e3babcd251c580226b6100ef881b28300a3ed",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_092\\091_Region_S.dat",
+            "rawFile": "raw/member_5b359435",
+            "sha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+            "records": 2,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 250
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_092\\098_Region_S.dat",
+            "rawFile": "raw/member_51a797a9",
+            "sha256": "a5a0a20a22d8375734f196c068ab5b8ce4a9978418a640465df7a1cd011c9a61",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 127
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_093\\086_Region_S.dat",
+            "rawFile": "raw/member_536e7b53",
+            "sha256": "6fa53fb209289889c5ec679faa8bbebc8efa25adcf68a4f7220947c2dfb22630",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_093\\092_Region_S.dat",
+            "rawFile": "raw/member_65b5e3a2",
+            "sha256": "1adfa6b0a4155c90987863996cd62f7d037483667b5d394163f885062ccbb5c9",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_093\\095_Region_S.dat",
+            "rawFile": "raw/member_b2348c48",
+            "sha256": "3ee5d661ee68ee88d06c609677166c63646d3aab47095ac753bcab2cf0980151",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_094\\083_Region_S.dat",
+            "rawFile": "raw/member_a4faac44",
+            "sha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 133
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_094\\085_Region_S.dat",
+            "rawFile": "raw/member_4b4c3cda",
+            "sha256": "0ce66b97edb9a9a97ee00086c67677799be6aba21ac3813918d196140f147bf0",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 125
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_094\\093_Region_S.dat",
+            "rawFile": "raw/member_a5c998ba",
+            "sha256": "c0837ddab9f04a30b2924d18d4390aaee78448bf2d57d57548d3159bea659380",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_094\\094_Region_S.dat",
+            "rawFile": "raw/member_3f191fac",
+            "sha256": "ff08dad0ce3b3f40ddb2af9c3981add1b4687dd7507cb88204fd71135cd767ff",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_094\\097_Region_S.dat",
+            "rawFile": "raw/member_2af473f6",
+            "sha256": "62d84f2cd357bd698251e8d73bfea1735c5e9d746ed7c2a3adc9b742362fc998",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 125
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_095\\088_Region_S.dat",
+            "rawFile": "raw/member_363faa83",
+            "sha256": "f50c18935e356563f1a0b34a98aba75cad8504231671952acc65bac73d10f62a",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 127
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_095\\090_Region_S.dat",
+            "rawFile": "raw/member_59aba906",
+            "sha256": "c1ab01f05b175e27954a941ca170af649ffb6c3a5aebec88f203adb1ee643074",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 131
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_095\\096_Region_S.dat",
+            "rawFile": "raw/member_b7e1af73",
+            "sha256": "0003f96593840e6065de1baa32f0d6abcb16fb94c5ba6ee04f6f2a0b7fb21a7f",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_096\\097_Region_S.dat",
+            "rawFile": "raw/member_03ba834f",
+            "sha256": "25a82ecb65ce28360bb83698fa61302143d840f9ba271a2554828abc90248263",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 133
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_097\\098_Region_S.dat",
+            "rawFile": "raw/member_669f2d41",
+            "sha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+            "records": 2,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 246
+          },
+          {
+            "path": "\\maps\\江南区\\泉州\\v_098\\091_Region_S.dat",
+            "rawFile": "raw/member_7402029b",
+            "sha256": "b205742fe4d715b5f4854d3ee3a9b305be77961584e4a33c92852caf044c0a92",
+            "records": 1,
+            "section2AbsoluteOffset": 2100,
+            "section2Size": 129
+          }
+        ]
+      },
+      "105": {
+        "regionFiles": 9,
+        "records": 10,
+        "recordFieldsMatch": true,
+        "sectionHeaderCountDistribution": {
+          "6": 9
+        },
+        "allXYMatchContainingRegion": true,
+        "xyRegionMismatches": [],
+        "scriptLengthMin": 45,
+        "scriptLengthMax": 45,
+        "allScriptLengthsLE127": true,
+        "sourceTemplateTypeCellCounts": {
+          "3": 10
+        },
+        "sectionHeadersDistinct": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "members": [
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_092\\098_Region_S.dat",
+            "rawFile": "raw/member_02de04bf",
+            "sha256": "c7e899b2f9f8f0cab329e1a350e8740eecf9d4bda1aeb75ec00d5a6920df8956",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_093\\093_Region_S.dat",
+            "rawFile": "raw/member_a8735e90",
+            "sha256": "eafaf4a9c3917c8da2bc284bd555ff04880d8c58494dd5659bde57e2d621d675",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_093\\098_Region_S.dat",
+            "rawFile": "raw/member_81f88ddb",
+            "sha256": "4d7d8d1f217417d09b4b94511bfa351c32aeb9dc79b911ce645a803e46af52bb",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_094\\097_Region_S.dat",
+            "rawFile": "raw/member_89d5244c",
+            "sha256": "15bc32f498d2b339a0d19b16157be3c157dc9211196f4a2883ab183ebe4667db",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_096\\097_Region_S.dat",
+            "rawFile": "raw/member_10461b88",
+            "sha256": "8472d2b213d0b0ed4ef87767a604d0f34b9ffcd1f26600697dea9a38ab2bee01",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_097\\096_Region_S.dat",
+            "rawFile": "raw/member_d1c9e2d9",
+            "sha256": "bc36a5373ac433e611c6a3ec7326451c6e458103778036c2ba6e4550e940c0ae",
+            "records": 2,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 262
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_097\\097_Region_S.dat",
+            "rawFile": "raw/member_007c024d",
+            "sha256": "41a175af05e0e5f167e0de579f21be170ece0b1a44c8ff36391da018c403c56a",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_099\\093_Region_S.dat",
+            "rawFile": "raw/member_28ecb4c2",
+            "sha256": "cc75763145bc1b6631e90c6b6af2ae77516b4504fb75346892f0b905babf3205",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          },
+          {
+            "path": "\\maps\\江南区\\泉州府西\\v_099\\095_Region_S.dat",
+            "rawFile": "raw/member_890b3876",
+            "sha256": "63d3b56ed4ce630152cf76498eeb4a4557ac9328e978e9aff2f26f028114b58c",
+            "records": 1,
+            "section2AbsoluteOffset": 52,
+            "section2Size": 137
+          }
+        ]
+      }
+    },
+    "originalBinaryExecuted": false,
+    "allChecksPass": true
+  },
+  "evidenceRanges": [
+    {
+      "file": "region-loader.asm",
+      "startVA": "0x6cdf44",
+      "endVAExclusive": "0x6ce2e8",
+      "fileOffset": "0x2cdf44",
+      "bytes": 932,
+      "rawBytesSha256": "084803d9f68c69a22269a84fbf5e34da8b7fa213c13b37d8e991efc38c566638"
+    },
+    {
+      "file": "region-loader.asm",
+      "startVA": "0x6ce4aa",
+      "endVAExclusive": "0x6ce670",
+      "fileOffset": "0x2ce4aa",
+      "bytes": 454,
+      "rawBytesSha256": "2bf385d76d074187923358ccb53f98e11a10487d4630c5e48bc1375934cc8cd1"
+    },
+    {
+      "file": "region-coordinate.asm",
+      "startVA": "0x6d9ade",
+      "endVAExclusive": "0x6d9c9e",
+      "fileOffset": "0x2d9ade",
+      "bytes": 448,
+      "rawBytesSha256": "7b61ff252c44a6be0199980420a777000c1f4b064c76df018e74747ab430b3f8"
+    }
+  ],
+  "unknowns": [
+    "Semantic meaning and subdivision of raw bytes72..77",
+    "Runtime creation success/live population",
+    "Whether referenced Lua scripts load successfully or modify these NPCs",
+    "Semantic name of post-success bit0x80000000; not inferred"
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "scope": "Read-only static analysis of provenance-pinned original GS, never executed. Numeric hashes are an independent transcription calculation, not live observations.",
+  "provenance": {
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "packed": {
+      "path": "<STATIC_INPUT_ROOT>/SO2GameSvrD",
+      "size": 4940324,
+      "sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+      "gitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc"
+    },
+    "derived": {
+      "path": "<STATIC_INPUT_ROOT>/static/SO2GameSvrD.unpacked.elf",
+      "size": 26589960,
+      "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+    },
+    "addressMap": [
+      {
+        "fileOffset": "0x0",
+        "VA": "0x400000",
+        "fileSize": "0x161c72e"
+      },
+      {
+        "fileOffset": "0x161c740",
+        "VA": "0x1c1c740",
+        "fileSize": "0x33e800"
+      }
+    ],
+    "configurationEvidence": {
+      "file": "<CATALOG_ROOT>/priority-maps.json",
+      "sha256AtAudit": "f7e2e454523d1a38122ba039ab0c870dba5cb4236bdf90b1de35068695908744"
+    },
+    "independentByteVerification": {
+      "method": "Independent recipe-driven in-memory LZMA1 decompression using Python stdlib; archive code only read, not run; whole rebuilt byte array equals existing derived file.",
+      "sourceSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+      "sourceGitBlobCalculated": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+      "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "derivedSize": 26589960,
+      "allBytesMatch": true,
+      "sourceUnchanged": true,
+      "packedExecuted": false,
+      "derivedExecuted": false,
+      "additionalLargeElfWritten": false,
+      "archiveSha256": "a06235da3f69d74c51346897e18cc36f4d2efc12082badb24fc46dda9677c5b9",
+      "recipeArchiveMember": "static/static-unpack.json",
+      "recipeSha256": "5899c648317ddb0fcdbd9933284c0bf94f98ef7ea4292b89c033067f97f7d69c",
+      "referenceScriptArchiveMember": "static/recover_static.py",
+      "referenceScriptSha256": "d57c16b400b09fcfa9ba5a992ef1bb48e613b967446fd22f316ee60554151f5b",
+      "blocks": [
+        {
+          "packedHeaderOffset": "0x100",
+          "packedPayloadOffset": "0x10c",
+          "compressedBytes": 171,
+          "outputOffset": "0x0",
+          "uncompressedBytes": 568,
+          "sha256": "a23ad7d866b7b5eeb58ecd728ba388f5604327ba581982b90f4e3ed9efbb317b",
+          "recordedHashMatches": true,
+          "existingDerivedBytesMatch": true
+        },
+        {
+          "packedHeaderOffset": "0x1b7",
+          "packedPayloadOffset": "0x1c3",
+          "compressedBytes": 3992091,
+          "outputOffset": "0x238",
+          "uncompressedBytes": 23184630,
+          "sha256": "9d3103b444d8e957e45e09353e4ff73672cc47ebbc3401a559258d03e81fd53a",
+          "recordedHashMatches": true,
+          "existingDerivedBytesMatch": true
+        },
+        {
+          "packedHeaderOffset": "0x3cebde",
+          "packedPayloadOffset": "0x3cebea",
+          "compressedBytes": 941774,
+          "outputOffset": "0x161c740",
+          "uncompressedBytes": 3401728,
+          "sha256": "b0ff1f4a91fb2f13e26f242258a39d98bc9f6baa0f7980bc847ec66d9f39f589",
+          "recordedHashMatches": true,
+          "existingDerivedBytesMatch": true
+        },
+        {
+          "packedHeaderOffset": "0x4b5eb8",
+          "packedPayloadOffset": "0x4b5ec4",
+          "compressedBytes": 9,
+          "outputOffset": "0x161c72e",
+          "uncompressedBytes": 18,
+          "sha256": "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4",
+          "recordedHashMatches": true,
+          "existingDerivedBytesMatch": true
+        },
+        {
+          "packedHeaderOffset": "0x4b5ecd",
+          "packedPayloadOffset": "0x4b5ed9",
+          "compressedBytes": 793,
+          "outputOffset": "0x195af40",
+          "uncompressedBytes": 3016,
+          "sha256": "2dc13cab435b9de3e81145ad336866bfbd3ec7f0a265af93d07d7679431dc797",
+          "recordedHashMatches": true,
+          "existingDerivedBytesMatch": true
+        }
+      ]
+    }
+  },
+  "chain": [
+    {
+      "function": "0x6db5c2",
+      "meaning": "load map INI Main/NpcSorts and NpcSort%d Name/Level/Number; read variable-length Npc_S.dat records and candidate XY arrays"
+    },
+    {
+      "function": "0x6dc0ac",
+      "meaning": "match INI Name to DAT displayName via strcmp; last match wins; loop Number attempts"
+    },
+    {
+      "function": "0x6dca70",
+      "meaning": "initial anchor allocation and direction displacement"
+    },
+    {
+      "function": "0x4ca85e",
+      "meaning": "hash templateKey, call creation wrapper, save anchor index/displayName/script"
+    },
+    {
+      "function": "0x4cb242",
+      "meaning": "convert coordinates and call pool creation 0x4ca9f6"
+    },
+    {
+      "function": "0x4ca9f6",
+      "meaning": "pool allocation and NPC initialization, failure may return null"
+    },
+    {
+      "function": "0x5ad3f6",
+      "meaning": "lookup template via 0x5f816a using hash; initialize template stats"
+    },
+    {
+      "function": "0x5ba0e0",
+      "meaning": "set deadline=current game frame+NPC respawn delay; enter state6"
+    },
+    {
+      "function": "0x5bf1e6",
+      "meaning": "state6 callback: when deadline<currentFrame, conditional NPC revive branch releases/reselects anchor and reinitializes same object"
+    },
+    {
+      "function": "0x6dc41e",
+      "meaning": "decrement old anchor usage by display name and anchor index, clamp to zero"
+    },
+    {
+      "function": "0x6dc642",
+      "meaning": "name-based new anchor choice/displacement for respawn"
+    }
+  ],
+  "fields": {
+    "NpcSorts": {
+      "status": "PROVEN",
+      "readVA": "0x6db71b",
+      "destination": "world+0xad4"
+    },
+    "Name": {
+      "status": "PROVEN",
+      "readVA": "0x6db80b",
+      "destination": "sortConfig+0",
+      "matchVA": "0x6dc142",
+      "matchTarget": "DAT record+0x20"
+    },
+    "Level": {
+      "status": "READ_PROVEN_EFFECT_UNKNOWN",
+      "readVA": "0x6db8e5",
+      "destinationOffsets": [
+        "sortConfig+0x20",
+        "sortConfig+0x24"
+      ],
+      "note": "No use in the traced initial spawn consumer. Native NPC initialization uses table column40, template+0x5c -> NPC+0xd6 at 0x5ad5e7..0x5ad5f0; no proof INI pair randomizes level."
+    },
+    "Number": {
+      "status": "INITIAL_ATTEMPT_COUNT_PROVEN",
+      "readVA": "0x6db94d",
+      "destination": "sortConfig+0x28",
+      "loopBoundVA": "0x6dc3dc",
+      "createCallVA": "0x6dc3a7",
+      "note": "Loop increments even if creation fails. Not guaranteed alive count or periodic refill batch."
+    }
+  },
+  "datLayout": {
+    "headerBytes": 12,
+    "headerFirstU32": "record count",
+    "fixedRecordBytes": 72,
+    "record": {
+      "0x00": "templateKey[32]",
+      "0x20": "displayName[32]",
+      "0x40": "byte field64",
+      "0x41": "byte field65",
+      "0x42": "uint16 field66",
+      "0x44": "signed16 pointCount in native consumer",
+      "0x46": "uint16 scriptLength"
+    },
+    "tail": "scriptLength bytes, then pointCount pairs of int32 x/y (8 bytes each)",
+    "nativeInMemoryRecordBytes": 200,
+    "pointReadVA": "0x6dbeab"
+  },
+  "templateKey": {
+    "status": "PROVEN",
+    "loadPathLiteralVA": "0x13614b9",
+    "loadPath": "\\settings\\npcs.txt",
+    "loadCallVA": "0x4c7815",
+    "loader": "0x5f6eec",
+    "hashFunction": "0x4b306a",
+    "normalizationFunction": "0xf64d1c",
+    "normalization": "ASCII A-Z -> a-z; GBK high bytes unchanged",
+    "algorithm": "a=0; for each byte c at 1-based i: c=int8(c); u=uint32(a+c*i); if u>=0x8000000b: u-=0x8000000b; a=uint32(-17*u); return a XOR 0x12345678. null/empty -> 0.",
+    "tableNameHashCallVA": "0x5f70cd",
+    "rowOrdinalPayloadWriteVA": "0x5f70db",
+    "mapInsertRange": "0x5f7cc9..0x5f7d16",
+    "lookup": "0x5f816a",
+    "missingLookup": "returns default template this+0x60",
+    "caveat": "Physical row ordinal stored separately. These hashes are template lookup keys, not a claim that every client protocol field uses this numeric identifier. Name remapping before lookup must be considered.",
+    "nameRemapping": {
+      "DATCall": "0x6dc014 -> 0x4ce256",
+      "ININameCallFunction": "0x4ce422",
+      "oldAndNewSameGitBlob": "99cb3bf35cc0aa4940f6c5656689205aef2df708",
+      "fileSha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+      "evidence": "../evidence/extra-source-manifest.json and ../evidence/settings-tree.json"
+    }
+  },
+  "pointChoice": {
+    "status": "PROVEN_ALGORITHM_NOT_LIVE_DISTRIBUTION",
+    "initialFunction": "0x6dca70",
+    "respawnFunction": "0x6dc642",
+    "policy": "If pointCount<=Number, scan candidate anchors in order for first usage==0 with map predicate 0 or4; otherwise/failing scan use PRNG(pointCount). Increment anchor reference count. Initial helper indexes Number by DAT record index; matching sort order is assumed by this implementation.",
+    "displacement": "Choose direction=PRNG(64); advance r from1 through249 with dx=(2*cos[direction]*r)>>10 and dy=(2*sin[direction]*r)>>10. Keep last offset with map predicate0 and stop at first nonzero. Return anchor+offset, not necessarily raw anchor coordinates.",
+    "predicateFunctions": [
+      "0x6da50a initial anchor check and both directional walks",
+      "0x6da05e respawn anchor check"
+    ],
+    "predicateSemanticNames": "UNKNOWN (numeric checks proven; full terrain bit meaning not audited)",
+    "prngFunction": "0xf628c6",
+    "prng": "seed=uint32(seed*0xf25+0x7385); return seed%n; n==0 returns0",
+    "uniformWorldArea": "NOT_SUPPORTED; ordered anchor scan + modulo PRNG + directional walk"
+  },
+  "respawn": {
+    "status": "GAME_FRAME_UNIT_PROVEN",
+    "sourceColumn1Based": 10,
+    "templateColumnReadVA": "0x5f7318",
+    "templateOffset": "0x54",
+    "npcCopyVA": "0x5adb22",
+    "npcDelayOffset": "0x18c0",
+    "deadlineWriteRange": "0x5ba2c7..0x5ba2dd",
+    "deadlineOffset": "0x18ac",
+    "checkFunction": "0x5b55e4",
+    "comparison": "signed currentFrame > deadline (strict)",
+    "state": 6,
+    "stateCallbackPointerVA": "0x1c22620",
+    "callbackFunction": "0x5bf1e6",
+    "releaseOldAnchorCall": "0x5bf981",
+    "chooseNewAnchorCall": "0x5bf9d3",
+    "reinitializeSameNpcCall": "0x5bfb96",
+    "moveBackCall": "0x5bfbd9",
+    "globalFrame": "g_GlobalVariable+0x1c",
+    "frameIncrementRange": "0x67b4bf..0x67b4d3",
+    "defaultTargetFps": 18,
+    "defaultFpsWriteVA": "0x4b000c",
+    "fpsSetterFunction": "0x4b137a",
+    "wallClockInterval": "UNKNOWN exact. Default nominal delay/18 excludes preceding death-state duration, strict > extra tick, scheduling/lags and FPS changes. Not an unconditional map-wide periodic refill timer."
+  },
+  "gs105Examples": [
+    {
+      "sort": 0,
+      "templateKey": "小白兔",
+      "displayName": "野兔",
+      "templateKeyGbkHex": "d0a1b0d7cdc3",
+      "derivedTemplateHashUint32": 2832777657,
+      "derivedTemplateHashHex": "0xa8d8c1b9",
+      "sourcePhysicalLine": 329,
+      "sourceRowSha256": "372544d0462d9b60de84d739736551d1571dcf4cf25faac31627554bfce484a2",
+      "iniLevelRaw": "1,5",
+      "templateLevel": 2,
+      "initialCreateAttempts": 85,
+      "candidateAnchorCount": 29,
+      "respawnDelayFrames": 540,
+      "nominalDelaySecondsAtDefault18Fps": 30.0
+    },
+    {
+      "sort": 1,
+      "templateKey": "小灰兔",
+      "displayName": "灰兔",
+      "templateKeyGbkHex": "d0a1bbd2cdc3",
+      "derivedTemplateHashUint32": 2838262670,
+      "derivedTemplateHashHex": "0xa92c738e",
+      "sourcePhysicalLine": 330,
+      "sourceRowSha256": "cc3546939bb44ebebb1d490710966949bc0a4bcf47cc59facb104f9e1243cec7",
+      "iniLevelRaw": "8,10",
+      "templateLevel": 5,
+      "initialCreateAttempts": 100,
+      "candidateAnchorCount": 44,
+      "respawnDelayFrames": 540,
+      "nominalDelaySecondsAtDefault18Fps": 30.0
+    },
+    {
+      "sort": 2,
+      "templateKey": "小黑兔",
+      "displayName": "月亮兔",
+      "templateKeyGbkHex": "d0a1badacdc3",
+      "derivedTemplateHashUint32": 2837822315,
+      "derivedTemplateHashHex": "0xa925bb6b",
+      "sourcePhysicalLine": 331,
+      "sourceRowSha256": "86776ab80e98d32f92e9c03ce15814a285254c04180cb03d87edc6c1d076208f",
+      "iniLevelRaw": "8,10",
+      "templateLevel": 10,
+      "initialCreateAttempts": 1,
+      "candidateAnchorCount": 4,
+      "respawnDelayFrames": 3600,
+      "nominalDelaySecondsAtDefault18Fps": 200.0
+    },
+    {
+      "sort": 3,
+      "templateKey": "无赖",
+      "displayName": "无赖",
+      "templateKeyGbkHex": "cedec0b5",
+      "derivedTemplateHashUint32": 3984787558,
+      "derivedTemplateHashHex": "0xed830866",
+      "sourcePhysicalLine": 48,
+      "sourceRowSha256": "252f1e97010c2627d39fb472e18554d1cec24fbc212df6d81651bd9c2abd8810",
+      "iniLevelRaw": "20,20",
+      "templateLevel": 9,
+      "initialCreateAttempts": 85,
+      "candidateAnchorCount": 31,
+      "respawnDelayFrames": 540,
+      "nominalDelaySecondsAtDefault18Fps": 30.0
+    },
+    {
+      "sort": 4,
+      "templateKey": "小野猪",
+      "displayName": "野猪",
+      "templateKeyGbkHex": "d0a1d2b0d6ed",
+      "derivedTemplateHashUint32": 2840477676,
+      "derivedTemplateHashHex": "0xa94e3fec",
+      "sourcePhysicalLine": 335,
+      "sourceRowSha256": "aa2bfb1502c228f9fda33ccb3634b5356aa9e4595da85116d531d57d7b1aac68",
+      "iniLevelRaw": "20,20",
+      "templateLevel": 14,
+      "initialCreateAttempts": 80,
+      "candidateAnchorCount": 30,
+      "respawnDelayFrames": 540,
+      "nominalDelaySecondsAtDefault18Fps": 30.0
+    }
+  ],
+  "gs105InitialAttemptSum": 351,
+  "gs105CandidateAnchorSum": 138,
+  "unknowns": [
+    "Live NPC counts and successful allocations; no binary execution",
+    "Exact real-time respawn interval / actual runtime FPS and death-stage duration",
+    "INI Level effect outside traced initial creation chain",
+    "Full terrain predicate meaning and overall random spatial distribution",
+    "Collision behavior for duplicate template-name hashes; not audited",
+    "Scripts can add/remove/change NPCs; not audited here"
+  ],
+  "evidenceRanges": [
+    {
+      "file": "dynamic-map-loader.asm",
+      "startVA": "0x6db5c2",
+      "endVAExclusive": "0x6dc0ac",
+      "fileOffset": "0x2db5c2",
+      "byteLength": 2794,
+      "rawBytesSha256": "d02c8f9713a101338eb9afefc0c20db2eeeee8af2f54096f62ac7436608293d3"
+    },
+    {
+      "file": "initial-spawn.asm",
+      "startVA": "0x6dc0ac",
+      "endVAExclusive": "0x6dc41e",
+      "fileOffset": "0x2dc0ac",
+      "byteLength": 882,
+      "rawBytesSha256": "51e0cf87ed20f7c67ca1eebe44e05780b100bcfde33fb0e6dd67694c05ee42c5"
+    },
+    {
+      "file": "dynamic-points.asm",
+      "startVA": "0x6dc41e",
+      "endVAExclusive": "0x6dce54",
+      "fileOffset": "0x2dc41e",
+      "byteLength": 2614,
+      "rawBytesSha256": "af2a91716c7124d31b4c170273d8c442d2317dc4b7a38d91606afc5aa397d8c6"
+    },
+    {
+      "file": "create-dynamic-npc.asm",
+      "startVA": "0x4ca85e",
+      "endVAExclusive": "0x4cb23c",
+      "fileOffset": "0xca85e",
+      "byteLength": 2526,
+      "rawBytesSha256": "934cd4a1673cb6a0c8675582d1a7b8315d876c529871942bfde9fc6fdfa7fb53"
+    },
+    {
+      "file": "create-dynamic-npc.asm",
+      "startVA": "0x4cb242",
+      "endVAExclusive": "0x4cb2f2",
+      "fileOffset": "0xcb242",
+      "byteLength": 176,
+      "rawBytesSha256": "2153f871e02c95f960e4128026253668be19e929d454d451e61c24e33aa81613"
+    },
+    {
+      "file": "name-hash.asm",
+      "startVA": "0x4b306a",
+      "endVAExclusive": "0x4b31bc",
+      "fileOffset": "0xb306a",
+      "byteLength": 338,
+      "rawBytesSha256": "28ad14f9264559a612fc1c8ddb8b0fd8f45242531427fe51e3dce92a049bf439"
+    },
+    {
+      "file": "name-hash.asm",
+      "startVA": "0xf64d1c",
+      "endVAExclusive": "0xf64d74",
+      "fileOffset": "0xb64d1c",
+      "byteLength": 88,
+      "rawBytesSha256": "058b8dca84677c2ef46ca12d1270e667880e7937194d6b09bdce770f526a5185"
+    },
+    {
+      "file": "name-remapping.asm",
+      "startVA": "0x4ce256",
+      "endVAExclusive": "0x4ce544",
+      "fileOffset": "0xce256",
+      "byteLength": 750,
+      "rawBytesSha256": "e2c88753cc9ec6ab80576f1a70a5911533c643fc67e3bad0a10483e9d6b97c27"
+    },
+    {
+      "file": "prng-direction.asm",
+      "startVA": "0xf628c6",
+      "endVAExclusive": "0xf62903",
+      "fileOffset": "0xb628c6",
+      "byteLength": 61,
+      "rawBytesSha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26"
+    },
+    {
+      "file": "prng-direction.asm",
+      "startVA": "0x5d7854",
+      "endVAExclusive": "0x5d78a8",
+      "fileOffset": "0x1d7854",
+      "byteLength": 84,
+      "rawBytesSha256": "ff24b5a2929a63cc0f0ae0ecd2a5a62b8f32ba00d20721462658d42225d4669f"
+    },
+    {
+      "file": "prng-direction.asm",
+      "startVA": "0x4c16d0",
+      "endVAExclusive": "0x4c1715",
+      "fileOffset": "0xc16d0",
+      "byteLength": 69,
+      "rawBytesSha256": "e4e9e6d7ba99cdf03c0d673f469e98be77fd07b00e32ef671286c4f5d7fd7077"
+    },
+    {
+      "file": "npc-respawn.asm",
+      "startVA": "0x5bf1e6",
+      "endVAExclusive": "0x5bfcb6",
+      "fileOffset": "0x1bf1e6",
+      "byteLength": 2768,
+      "rawBytesSha256": "098525bff070dec7b412e57a3d816e6699535a67696c001cea8d0375b7ada11b"
+    },
+    {
+      "file": "npc-respawn.asm",
+      "startVA": "0x5b55e4",
+      "endVAExclusive": "0x5b5612",
+      "fileOffset": "0x1b55e4",
+      "byteLength": 46,
+      "rawBytesSha256": "d582950afe3e8219e7f5b49da9f2810ce940da14724cef86d0e868d979e82561"
+    },
+    {
+      "file": "death-timer.asm",
+      "startVA": "0x5ba0e0",
+      "endVAExclusive": "0x5ba33e",
+      "fileOffset": "0x1ba0e0",
+      "byteLength": 606,
+      "rawBytesSha256": "a20b4638583cc8f5dc6f091859dc327f398834e8839d6ba37839cb4916cd9454"
+    },
+    {
+      "file": "death-to-respawn.asm",
+      "startVA": "0x5bf086",
+      "endVAExclusive": "0x5bf1e6",
+      "fileOffset": "0x1bf086",
+      "byteLength": 352,
+      "rawBytesSha256": "d5809a1d64c01c8da4dc4397e7f4c14c844d70dd4d7bb0ab4dbc52b790786a27"
+    },
+    {
+      "file": "state-dispatch.asm",
+      "startVA": "0x5aaec6",
+      "endVAExclusive": "0x5ab1b0",
+      "fileOffset": "0x1aaec6",
+      "byteLength": 746,
+      "rawBytesSha256": "8631da0df7afdc1cf15ca6fa7126cbd770673cecc0b8d2209505394d5b1235d0"
+    },
+    {
+      "file": "game-frame.asm",
+      "startVA": "0x67b2e5",
+      "endVAExclusive": "0x67b834",
+      "fileOffset": "0x27b2e5",
+      "byteLength": 1359,
+      "rawBytesSha256": "9d4bc36745067562588bd30ad5a7fcd370505a6464b1e08117d5f4fe422e3d1e"
+    },
+    {
+      "file": "default-fps.asm",
+      "startVA": "0x4affe1",
+      "endVAExclusive": "0x4b0024",
+      "fileOffset": "0xaffe1",
+      "byteLength": 67,
+      "rawBytesSha256": "0d7fa8c2f641b4c5bf8a720f05c85f65f0d59bba49e9d01c508484beae968788"
+    },
+    {
+      "file": "default-fps.asm",
+      "startVA": "0x4b137a",
+      "endVAExclusive": "0x4b1400",
+      "fileOffset": "0xb137a",
+      "byteLength": 134,
+      "rawBytesSha256": "61e00acfb65edbbb6f1b02b7ac50f86e44930ed79be29e95c409e506f8d7a143"
+    },
+    {
+      "file": "global-template-init.asm",
+      "startVA": "0x4c77e8",
+      "endVAExclusive": "0x4c781a",
+      "fileOffset": "0xc77e8",
+      "byteLength": 50,
+      "rawBytesSha256": "1a2870d25e94cd4a6696126509765f0bd8eca60301ee4653dc5873dcf6e64e06"
+    },
+    {
+      "file": "template-load.asm",
+      "startVA": "0x5f6eec",
+      "endVAExclusive": "0x5f7db2",
+      "fileOffset": "0x1f6eec",
+      "byteLength": 3782,
+      "rawBytesSha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+    },
+    {
+      "file": "template-get.asm",
+      "startVA": "0x5f816a",
+      "endVAExclusive": "0x5f81df",
+      "fileOffset": "0x1f816a",
+      "byteLength": 117,
+      "rawBytesSha256": "f367d7c14a9e95ac952e7afe469d47b3cd37dbc266688e4c4239b75fddb5e33a"
+    },
+    {
+      "file": "npc-init.asm",
+      "startVA": "0x5ad3f6",
+      "endVAExclusive": "0x5ae3ee",
+      "fileOffset": "0x1ad3f6",
+      "byteLength": 4088,
+      "rawBytesSha256": "852d2b70a05a4f537e0fb69961e2d606b68b457f75fa43706d0e71bd555301a7"
+    }
+  ]
+}
