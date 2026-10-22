@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <GsSourceRoot Condition="'$(GsSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../server/GS</GsSourceRoot>
+    <GsCatalogSourceRoot Condition="'$(GsCatalogSourceRoot)' == ''">$(GsSourceRoot)/SourceSpawnCatalog</GsCatalogSourceRoot>
+  </PropertyGroup>
+  <!-- Exact production source links keep this a package-free, small test without modifying/building the baseline. -->
+  <ItemGroup>
+    <Compile Include="../../shared/SourceNativeSpawnDescriptor.cs" Link="Shared/SourceNativeSpawnDescriptor.cs" />
+    <Compile Include="../../shared/SourceNativeSpawnValidation.cs" Link="Shared/SourceNativeSpawnValidation.cs" />
+    <Compile Include="../../shared/NewSourceSpawnDisplayProjection.cs" Link="Shared/NewSourceSpawnDisplayProjection.cs" />
+    <Compile Include="$(GsCatalogSourceRoot)/New_GsSpawnCatalogModels.cs" Link="Catalog/New_GsSpawnCatalogModels.cs" />
+    <Compile Include="$(GsCatalogSourceRoot)/New_GsSpawnCatalogParser.cs" Link="Catalog/New_GsSpawnCatalogParser.cs" />
+    <Compile Include="$(GsCatalogSourceRoot)/New_GsSpawnCatalogReader.cs" Link="Catalog/New_GsSpawnCatalogReader.cs" />
+    <Compile Include="$(GsSourceRoot)/Files/Recovered_GsFileSource.cs" Link="Dependencies/Recovered_GsFileSource.cs" />
+    <Compile Include="$(GsSourceRoot)/Pak/Recovered_KapkArchive.cs" Link="Dependencies/Recovered_KapkArchive.cs" />
+  </ItemGroup>
+</Project>
