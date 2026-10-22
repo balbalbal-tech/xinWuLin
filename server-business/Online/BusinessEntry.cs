@@ -83,6 +83,8 @@ public static class BusinessEntry
             using BusinessStore store=OpenImportStore();var input=JsonSerializer.Deserialize<TrustedCharacterImport>(BoundedFile.Read(import,512*1024),BusinessStore.Json)??throw new InvalidDataException("empty_import");var ids=store.Import(input);Console.WriteLine(JsonSerializer.Serialize(new{imported=ids,mode="trusted-offline-import",kind=input.ProvenanceKind}));return 0;
         }
         string data=Value("--business-data")??throw new ArgumentException("explicit_business_script_data_required"),maps=Value("--maps")??throw new ArgumentException("explicit_maps_required");int port=int.Parse(Value("--port")??"9001",System.Globalization.CultureInfo.InvariantCulture);
+        // Root-only source preflight precedes profile markers; the constructor keeps its independent check.
+        if(mobile is { } skillOptions&&(skillOptions.EnableBladeRootCombat||skillOptions.EnableBladeRootField||skillOptions.EnableBladeRootEndurance))RuntimeSkillCostSource.ValidateStartup();
         if(mobile is not null)MobileBootstrapLaunch.PrepareSaveDirectory(save,mobile.Audience,mobile.MobileMapId,mobile.EnableTumoDemo,mobile.EnableBladeActionDemo,mobile.EnableBladeRootCombat,mobile.EnableBladeRootField,mobile.EnableBladeRootEndurance);
         using var stop=new CancellationTokenSource();Console.CancelKeyPress+=(_,e)=>{e.Cancel=true;stop.Cancel();};
         using var signal=OperatingSystem.IsWindows()?null:System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM,c=>{c.Cancel=true;stop.Cancel();});
