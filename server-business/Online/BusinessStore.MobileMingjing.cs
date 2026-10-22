@@ -95,7 +95,7 @@ internal static class MobileMingjingRootPolicy
             if(c.MingjingSnapshot is not null)throw new InvalidDataException("mingjing_snapshot_for_other_root");
             return;
         }
-        if(c.SourceSkillId!=2367||c.DisplaySkillId!=11049||c.SkillLevel!=1||c.ManaCost!=10||
+        if(c.SourceSkillId!=2367||c.DisplaySkillId!=11049||c.SkillLevel!=1||c.ManaCost!=MobileTumoDemoPolicy.DefinitionFor(s,c).ManaCost||
             c.MagicAttack is not null||c.PhysicalAttack is not null||c.OrdinaryAttack is not null||
             c.WuyingThree is not null||c.MeihuaSnapshot is not null||c.LieyangTwo is not null||
             c.QiongtuSnapshot is not null||c.JingangSnapshot is not null||c.GunsaoSnapshot is not null||c.OrdinaryMissile is not null)

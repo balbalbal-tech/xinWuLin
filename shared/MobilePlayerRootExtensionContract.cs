@@ -29,7 +29,7 @@ public static class MobilePlayerRootExtensionContract
     public static string Sha256 {get;}=Digest(PolicyId+"|"+CanonicalRules+"|"+string.Join("|",All.Select(s=>Canonical(s))));
     private static string Canonical(MobilePlayerRootSpec s)=>FormattableString.Invariant($"{s.GsSkillId}:{s.ClientSkillId}:{s.Kind}:{s.GsWeaponMask}:{s.ItemType}:{s.CostKind}:{s.Cost}:{s.ChantMs}:{s.ChannelMs}:{s.CastMs}:{s.StopMs}:{s.CooldownMs}:{s.PrimaryHitCount}:{s.SourceSha256}:{s.DefinitionId}");
     private static string Digest(string text)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-    public static MobilePlayerRootSpec? Find(string? id)=>All.SingleOrDefault(s=>s.DefinitionId==id);
+    public static MobilePlayerRootSpec? Find(string? id)=>All.SingleOrDefault(s=>s.DefinitionId==(MobileSkillCostDomains.BaseDefinitionId(id)??id));
     public static MobilePlayerRootSpec? FindClient(int id)=>All.SingleOrDefault(s=>s.ClientSkillId==id);
     public static bool MatchesIdentity(int gs,int client)=>PlayerSkillCatalog.Matches(gs,client)&&All.Any(s=>s.GsSkillId==gs&&s.ClientSkillId==client);
     public static MobileBladeActionDefinition Definition(MobilePlayerRootSpec s)
@@ -42,7 +42,8 @@ public static class MobilePlayerRootExtensionContract
     }
     // Endurance wraps the configuration digest; exact mode digest is verified by
     // the Host's definition resolver. The client verifies all executable fields.
-    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>d is not null&&Find(d.DefinitionId) is{} s&&
+    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?
+        Find(d!.DefinitionId) is not null&&MobileSkillCostDomains.MatchesDefinition(d):d is not null&&Find(d.DefinitionId) is{} s&&
         MatchesIdentity(d.SourceSkillId,d.DisplaySkillId)&&d.Level==1&&d.ManaCost==(s.CostKind=="mp"?s.Cost:0)&&
         d.ChantMilliseconds==s.ChantMs&&d.ChannelMilliseconds==s.ChannelMs&&d.CastMilliseconds==s.CastMs&&
         d.NormalStopMilliseconds==s.StopMs&&d.Requirement==s.Requirement&&d.Cooldown==s.Cooldown&&d.Followup is null&&

@@ -120,7 +120,7 @@ internal static class AggregatedQiRecoveryReducer
   bool cost=reason is AggregatedQiRecoveryReason.LieyangAcceptedCost or AggregatedQiRecoveryReason.JingangAcceptedCost;
   string? expected=reason switch{AggregatedQiRecoveryReason.LieyangAcceptedCost=>C.LieyangDefinitionId,AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain=>C.YangyanDefinitionId,
    AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain=>C.MeihuaDefinitionId,AggregatedQiRecoveryReason.JingangAcceptedCost=>C.JingangDefinitionId,_=>null};
-  if(expected is null||w.ParentDefinitionId!=expected||w.RootOrdinal!=(cost?0:1)||w.Phase!=(cost?AggregatedQiParentPhase.AcceptedProposal:AggregatedQiParentPhase.CommittedPrimary)||
+  if(expected is null||C.ExecutionFamilyId(w.ParentDefinitionId)!=expected||w.RootOrdinal!=(cost?0:1)||w.Phase!=(cost?AggregatedQiParentPhase.AcceptedProposal:AggregatedQiParentPhase.CommittedPrimary)||
    (cost?w.Outcome!=AggregatedQiPrimaryOutcome.NotApplicable:w.Outcome is not(AggregatedQiPrimaryOutcome.Hit or AggregatedQiPrimaryOutcome.Miss)))throw new InvalidOperationException("qi_recovery_parent_phase");
  }
  private static HashSet<string> PrefixOperations(AggregatedQiOwner? legacy,AggregatedQiExtensionOwner? extension)

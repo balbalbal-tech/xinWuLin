@@ -95,7 +95,7 @@ internal static class MobileGunsaoRootPolicy
             if(c.GunsaoSnapshot is not null)throw new InvalidDataException("gunsao_snapshot_for_other_root");
             return;
         }
-        if(c.SourceSkillId!=2337||c.DisplaySkillId!=11803||c.SkillLevel!=1||c.ManaCost!=1||
+        if(c.SourceSkillId!=2337||c.DisplaySkillId!=11803||c.SkillLevel!=1||c.ManaCost!=MobileTumoDemoPolicy.DefinitionFor(s,c).ManaCost||
             c.MagicAttack is not null||c.PhysicalAttack is not null||c.OrdinaryAttack is not null||
             c.WuyingThree is not null||c.MeihuaSnapshot is not null||c.LieyangTwo is not null||
             c.QiongtuSnapshot is not null||c.JingangSnapshot is not null||c.OrdinaryMissile is not null)

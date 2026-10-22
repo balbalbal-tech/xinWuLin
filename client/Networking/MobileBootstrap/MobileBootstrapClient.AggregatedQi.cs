@@ -16,7 +16,7 @@ public sealed partial class MobileBootstrapClient
             throw new InvalidDataException("aggregated_qi_public_parent_missing");
         bool accepted=state.PendingCastSerial==held.Serial&&state.PendingCastInstance==held.Instance&&
             state.PendingDefinitionId==held.Definition.DefinitionId&&state.NextCastSequence==before.NextCastSequence+1&&state.RootImpact is null;
-        bool gain=held.Definition.DefinitionId is MobileAggregatedQiRecoveryContract.YangyanDefinitionId or MobileAggregatedQiRecoveryContract.MeihuaDefinitionId&&
+        bool gain=MobileAggregatedQiRecoveryContract.IsGainDefinition(held.Definition.DefinitionId)&&
             state.NextCastSequence==before.NextCastSequence&&state.RootImpact is{Ordinal:1} hit&&hit.CastSerial==held.Serial&&
             hit.CastInstance==held.Instance&&hit.DefinitionId==held.Definition.DefinitionId;
         var old=before.AggregatedQi!;

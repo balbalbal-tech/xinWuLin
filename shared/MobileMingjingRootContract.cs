@@ -23,7 +23,7 @@ public static class MobileMingjingRootContract
         string value=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={standard}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8");
         return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(value)));
     }
-    public static bool IsMingjing(string? id)=>id==DefinitionId;
+    public static bool IsMingjing(string? id)=>id==DefinitionId||MobileSkillCostDomains.BaseDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>IsMingjing(id)?Spec:null;
     public static MobileBladeActionDefinition Definition()
     {
@@ -32,7 +32,8 @@ public static class MobileMingjingRootContract
             ChantMilliseconds=0,ChannelMilliseconds=501,CastMilliseconds=466,NormalStopMilliseconds=1334,
             Requirement=Spec.Requirement,Cooldown=Spec.Cooldown,ConfigurationDigest=Sha256};
     }
-    public static bool MatchesWorldDefinition(MobileBladeActionDefinition? d,bool endurance)=>d is not null&&
+    public static bool MatchesWorldDefinition(MobileBladeActionDefinition? d,bool endurance)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?
+        IsMingjing(d!.DefinitionId)&&MobileSkillCostDomains.MatchesWrappedDefinition(d,Definition() with{ConfigurationDigest=endurance?EnduranceSha256:Sha256}):d is not null&&
         d==(Definition() with{ConfigurationDigest=endurance?EnduranceSha256:Sha256});
     public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MatchesWorldDefinition(d,false)||MatchesWorldDefinition(d,true);
 }

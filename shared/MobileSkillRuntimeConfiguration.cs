@@ -13,7 +13,7 @@ public sealed class MobileSkillRuntimeConfiguration
 {
     public const string OriginalGsCommit="5988037fa7f800370581c30c23d3b12a37655a9c";
     public const string RelativePath="config/runtime-skill-costs.json";
-    private const string TemplateSha256="E8C7F7E2BAB281EB0E4161089BBCA94DCC40222458123C9939BE9DE9A1BCFA47";
+    private const string TemplateSha256="08BF326EFE368C7C6D7C1D4517BD2EBB495C0DEB7C281EDA3F86AE60109147B6";
     private static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=16};
     private static readonly Lazy<MobileSkillExecutionTemplates> Templates=new(ReadTemplates);
     private static readonly object StartupGate=new();

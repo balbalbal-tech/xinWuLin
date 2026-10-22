@@ -20,10 +20,11 @@ public static class MobileAggregatedQiRecoveryWireContract
         var d=MobileAggregatedQiRecoveryContract.Find(id);if(d is null)return null;
         // Field shares standard damage only under the explicit field mode. The
         // Host provider separately requires its exact world49 marker/hash.
-        if(mode is MobileBladeRootCombatContract.RuntimeMode or MobileBladeRootFieldContract.RuntimeMode)return d;
+        if(mode is MobileBladeRootCombatContract.RuntimeMode or MobileBladeRootFieldContract.RuntimeMode)return MobileSkillCostDomains.IsConfigured(id)?MobileSkillCostDomains.Upgrade(d):d;
         var h=MobileBladeRootEnduranceContract.TargetHealth;
         string recipe=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={d.ConfigurationDigest}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8");
-        return d with{ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+        var result=d with{ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+        return MobileSkillCostDomains.IsConfigured(id)?MobileSkillCostDomains.Upgrade(result):result;
     }
     public static bool MatchesDefinition(MobileBladeActionDefinition? d,string? mode)=>d is not null&&Expected(mode,d.DefinitionId) is{} expected&&d==expected;
     public static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? definitions,string? mode)
@@ -41,7 +42,7 @@ public static class MobileAggregatedQiRecoveryWireContract
     };
     public static bool MatchesState(MobileTumoDemoState? state,string? mode)=>state is not null&&KnownMode(mode)&&
         state.PolicyId==StatePolicy(mode)&&MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions)&&state.MapId is 25 or 8&&
-        MatchesCatalog(state.Definitions,mode)&&MobileAggregatedQiRecoveryContract.IsViewValid(state.AggregatedQi)&&
+        MatchesCatalog(state.Definitions,mode)&&MobileSkillCostDomains.MatchesWorldCatalog(state.Definitions,mode)&&MobileAggregatedQiRecoveryContract.IsViewValid(state.AggregatedQi)&&
         (mode==MobileBladeRootEnduranceContract.RuntimeMode?state.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth:state.TargetHealth is null)&&
         (!state.TargetKnown||state.MapId==8&&TargetAllowed(mode,state.TargetUid))&&
         (mode!=MobileBladeRootFieldContract.RuntimeMode||state.Targets is not null&&MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets));

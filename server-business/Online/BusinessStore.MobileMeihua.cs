@@ -35,7 +35,7 @@ internal static class MobileMeihuaRootPolicy
     }
     internal static StoredMobileTumoCasts Activated(StoredMobileTumoCasts owner,MobileBladeActionDefinition d)
     {
-        if(!(d.DefinitionId==MobileAggregatedQiRecoveryContract.MeihuaDefinitionId&&MobileAggregatedQiRecoveryContract.MatchesDefinition(d))&&!MobileMeihuaRootContract.MatchesDefinition(d)&&!(MobileAggregatedQiExtensionContract.IsMeihua(d.DefinitionId)&&MobileAggregatedQiExtensionContract.MatchesDefinition(d)))return owner;
+        if(!(MobileAggregatedQiRecoveryContract.ExecutionFamilyId(d.DefinitionId)==MobileAggregatedQiRecoveryContract.MeihuaDefinitionId&&MobileAggregatedQiRecoveryContract.MatchesDefinition(d))&&!MobileMeihuaRootContract.MatchesDefinition(d)&&!(MobileAggregatedQiExtensionContract.IsMeihua(d.DefinitionId)&&MobileAggregatedQiExtensionContract.MatchesDefinition(d)))return owner;
         var first=owner.Casts.FirstOrDefault(Matches)??throw new InvalidOperationException("meihua_accept_receipt_required");
         if(owner.MeihuaValuePolicyId is not null){ValidateMarker(owner);return owner;}
         if(owner.MeihuaValuePolicySha256 is not null||owner.MeihuaValuePolicyFirstSequence is not null)
@@ -61,7 +61,7 @@ internal static class MobileMeihuaRootPolicy
             if(c.MeihuaSnapshot is not null)throw new InvalidDataException("meihua_snapshot_for_other_root");
             return;
         }
-        if(c.SourceSkillId!=2374||c.DisplaySkillId!=11063||c.SkillLevel!=1||c.ManaCost!=1||
+        if(c.SourceSkillId!=2374||c.DisplaySkillId!=11063||c.SkillLevel!=1||c.ManaCost!=MobileTumoDemoPolicy.DefinitionFor(s,c).ManaCost||
             c.MagicAttack is not null||c.PhysicalAttack is not null||c.OrdinaryAttack is not null||c.WuyingThree is not null)
             throw new InvalidDataException("meihua_snapshot_or_source");
         MeihuaRootCombatArithmetic.ValidateSnapshot(s,id,c.MeihuaSnapshot);

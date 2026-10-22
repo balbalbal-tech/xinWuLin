@@ -11,7 +11,7 @@ void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);check
 void Reject(Action work,string label){try{work();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or TypeInitializationException){Check(true,label);return;}throw new Exception("accepted "+label);}
 var configuration=MobileSkillRuntimeConfiguration.Current;
 RuntimeSkillCostSource.ValidateStartup();
-Check(configuration.Rows.Count==9,"nine explicit source verified startup entries");
+Check(configuration.Rows.Count==18,"eighteen explicit source verified startup entries");
 foreach(var definition in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCostDomains.IsConfigured(d.DefinitionId)))
 {
  var row=configuration.Rows.Single(r=>r.SourceSkillId==definition.SourceSkillId);
@@ -27,6 +27,23 @@ foreach(var definition in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCos
  Reject(()=>ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.NewDomain,new string('A',64),definition.SourceSkillId,definition.DisplaySkillId,1,definition.ManaCost),"wrong content cannot mint token");
 }
 Check(MobileSkillCostDomains.MatchesCatalogVersion(46,BladeRootCombatDefinitions.All)&&MobileSkillCostDomains.MatchesCatalogVersion(46,BladeRootEnduranceDefinitions.All),"both full catalogs exact");
+foreach(var standard in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCostDomains.IsConfigured(d.DefinitionId)))
+{
+ var endurance=BladeRootEnduranceDefinitions.All.Single(d=>d.SourceSkillId==standard.SourceSkillId);
+ foreach(var (mode,d,other) in new[]{(MobileBladeRootCombatContract.RuntimeMode,standard,endurance),(MobileBladeRootFieldContract.RuntimeMode,standard,endurance),(MobileBladeRootEnduranceContract.RuntimeMode,endurance,standard)})
+ {
+  bool high=mode==MobileBladeRootEnduranceContract.RuntimeMode;
+  Check(MobileSkillCostDomains.MatchesWorldDefinition(d,mode)&&!MobileSkillCostDomains.MatchesWorldDefinition(other,mode),"exact configured world-mode definition "+d.SourceSkillId+" "+mode);
+  var start=new MobileBladeObserverStart{PolicyId=MobileBladeObserverContract.CompletePolicyId,PolicyVersion=3,PublicationId=new('a',32),ObserverCharacterId=2,ObserverGeneration=1,ObserverMovementSession=new('b',32),MapId=8,RuntimeMode=mode,CasterUid=1,CasterCharacterGeneration=1,CasterCreationGeneration=1,TargetSessionEpoch=new('c',32),TargetUid=28732,TargetCreationGeneration=1,CastSerial=1,CastInstance=(1UL<<32)|1,Definition=d,TargetHealth=high?MobileBladeRootEnduranceContract.TargetHealth:null,MaximumHp=high?1440:144};
+  Check(MobileBladeObserverContract.IsStartValid(start),"observer full configured parent "+d.SourceSkillId);
+  Check(!MobileBladeObserverContract.IsStartValid(start with{Definition=other})&&!MobileBladeObserverContract.IsStartValid(start with{Definition=d with{ManaCost=d.ManaCost+1}})&&!MobileBladeObserverContract.IsStartValid(start with{Definition=d with{DefinitionId=d.DefinitionId+"x"}}),"observer wrong mode amount identity rejected "+d.SourceSkillId);
+  if(MobileAggregatedQiRecoveryContract.IsGainDefinition(d.DefinitionId))
+  {
+   Check(MobileAggregatedQiRecoveryContract.MatchesDefinition(d)&&MobileAggregatedQiRecoveryWireContract.MatchesDefinition(d,mode)&&MobileAggregatedQiRecoveryWireContract.MatchesObserver(start),"MP-only configuration retains exact recovery gain-parent "+d.SourceSkillId);
+   Check(d.AggregatedQiCost is null&&!MobileAggregatedQiRecoveryWireContract.MatchesDefinition(d with{AggregatedQiCost=new(MobileAggregatedQiRecoveryContract.PolicyId,1,1)},mode),"MP configuration cannot mint Qi cost or child capability "+d.SourceSkillId);
+  }
+ }
+}
 var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,MobileSkillRuntimeConfiguration.RelativePath));
 void Invalid(Action<JsonObject> change,string label){var doc=JsonNode.Parse(bytes)!.AsObject();change(doc);Reject(()=>MobileSkillRuntimeConfiguration.Parse(JsonSerializer.SerializeToUtf8Bytes(doc)),label);}
 Invalid(d=>d["rows"]![0]!["sourceSkillId"]=999999,"unknown execution capability");

@@ -45,7 +45,7 @@ internal sealed record StoredAggregatedQiRecoveryCast(
 internal static class MobileAggregatedQiRecoveryDefinitions
 {
  internal static bool Is(string? id)=>C.IsResourceDefinition(id);
- internal static int Family(string? id)=>id switch
+ internal static int Family(string? id)=>C.ExecutionFamilyId(id) switch
  {
   C.YangyanDefinitionId=>2458,C.LieyangDefinitionId=>1056,C.MeihuaDefinitionId=>2374,C.JingangDefinitionId=>2376,
   _=>MobileAggregatedQiExtensionDefinitions.Family(id)
@@ -155,7 +155,7 @@ internal static class MobileAggregatedQiRecoveryStorePolicy
   }
  }
  private static AggregatedQiRecoveryReason? CostReason(StoredMobileTumoCast c)=>c.DefinitionId switch{C.LieyangDefinitionId=>AggregatedQiRecoveryReason.LieyangAcceptedCost,C.JingangDefinitionId=>AggregatedQiRecoveryReason.JingangAcceptedCost,_=>null};
- private static AggregatedQiRecoveryReason? GainReason(StoredMobileTumoCast c)=>c.DefinitionId switch{C.YangyanDefinitionId=>AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain,C.MeihuaDefinitionId=>AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain,_=>null};
+ private static AggregatedQiRecoveryReason? GainReason(StoredMobileTumoCast c)=>C.ExecutionFamilyId(c.DefinitionId) switch{C.YangyanDefinitionId=>AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain,C.MeihuaDefinitionId=>AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain,_=>null};
  private static AggregatedQiWitness Witness(uint id,int generation,StoredMobileTumoCast c,bool primary)
  {
   var stamp=c.AggregatedQiRecovery??throw new InvalidDataException("aggregated_qi_recovery_stamp_missing");

@@ -12,7 +12,9 @@ using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Shared;
 using PacketReader=Jianxia2.MobileWorldProtocol.PacketReader;
-if(args.Length!=3)throw new ArgumentException("root original-maps fresh-private-output");
+if(args.Length is not(3 or 4))throw new ArgumentException("root original-maps fresh-private-output [comma-separated-source-ids]");
+int[] requestedSources=args.Length==4?args[3].Split(',').Select(int.Parse).ToArray():[107,110,24,2359,2360,27,25,28,31];
+if(requestedSources.Length==0||requestedSources.Distinct().Count()!=requestedSources.Length||requestedSources.Any(i=>!MobileSkillRuntimeConfiguration.Current.Rows.Any(r=>r.SourceSkillId==i)))throw new ArgumentException("unknown or duplicate configured root selection");
 string root=Path.GetFullPath(args[0]),maps=Path.GetFullPath(args[1]),output=Path.GetFullPath(args[2]),save=Path.Combine(output,"save");
 if(Directory.Exists(output))throw new IOException("fresh-output-required");Directory.CreateDirectory(output);
 var options=FixturePreparation.Options(root,maps,save);MobileBootstrapLaunch.PrepareSaveDirectory(save,options.Audience,25,bladeRootEndurance:true);
@@ -23,6 +25,28 @@ var pendingFiles=new Dictionary<int,string>();
 var owners=new Dictionary<uint,(NewMobileRuntimeRegistry Registry,NewMobileRuntimeHandle Handle)>();
 BusinessServer Host(){var h=FixturePreparation.Host(root,maps,save,clock);h.BeforeMobilePlayerPublishForTest=(r,p)=>owners[uint.Parse(p.Input.CharacterId)]=(r,p);return h;}
 var host=Host();
+// Observe, never alter, the existing native SourceReturned heartbeat. MP may
+// naturally recover during a cast; account for that exact source delta rather
+// than weaken the no-second-debit check to a >= comparison.
+bool trackNativeMana=false,negativeNativeMana=false;int nativeManaDelta=0,nativeHeartbeatCount=0;
+NewMobileMetricSnapshot? nativeManaBefore=null;var nativeManaChanges=new List<object>();
+void FlushNativeMana()
+{
+ lock(Gate())
+ {
+  if(nativeManaBefore is not{} before)return;
+  var result=host.MobileLastMetricHeartbeatResult??throw new Exception("native heartbeat result absent");
+  if(result.Heartbeat.BoundaryPc!=0x5aaec4||result.Heartbeat.Disposition.ToString()!="SourceReturned")throw new Exception("only actual SourceReturned can account for native MP delta");
+  int delta=result.Snapshot.Resources.Mp-before.Resources.Mp;nativeManaDelta+=delta;nativeHeartbeatCount++;negativeNativeMana|=delta<0;
+  if(delta!=0)nativeManaChanges.Add(new{BoundaryPc=result.Heartbeat.BoundaryPc,Before=before.Resources,After=result.Snapshot.Resources,Delta=delta});
+  nativeManaBefore=null;
+ }
+}
+host.BeforeMobileMetricHeartbeatForTest=character=>
+{
+ if(!trackNativeMana)return;if(character!=id)throw new Exception("unexpected observed mana owner");
+ FlushNativeMana();var o=owners[id];nativeManaBefore=o.Registry.CaptureMetric(o.Handle);
+};
 if(legacy)
 {
  Check(host.Store.State.Characters.Count==0&&host.Store.State.MobileTumoCasts!.Count==0,"legacy fixture initial empty world only");
@@ -39,7 +63,7 @@ AppDomain.CurrentDomain.FirstChanceException+=observe;
 void Until(Func<bool> done,string label,int seconds=80)
 {
  long stop=Environment.TickCount64+seconds*1000;
- while(true){if(advance){clock.Advance(stepMilliseconds);ms+=stepMilliseconds;}host.PollMobileBootstrapOnce();client.Pump();if(advance)client.AdvanceRepeated(stepMilliseconds/1000.0);if(done())return;
+ while(true){if(advance){clock.Advance(stepMilliseconds);ms+=stepMilliseconds;}host.PollMobileBootstrapOnce();FlushNativeMana();client.Pump();if(advance)client.AdvanceRepeated(stepMilliseconds/1000.0);if(done())return;
  if(client.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected||Environment.TickCount64>stop){Console.WriteLine("SAFE_DIAGNOSTICS "+JsonSerializer.Serialize(new{Label=label,Phase=client.Phase.ToString(),client.Failure,Errors=errors.ToArray(),Events=wire?.Observations.TakeLast(20).Select(x=>(x.Upload?"C":"S")+x.Packet.Opcode)}));throw new Exception(label);}
  Thread.Sleep(1);}
 }
@@ -61,19 +85,31 @@ void Walk(float x,float z,bool portal=false)
  stepMilliseconds=56;Check(client.RequestRepeatedPath(new(x,0,z)),"actual47 path");try{Until(Arrived,"actual native route stop FIFO idle",90);}finally{stepMilliseconds=5;}if(portal)Enter(false);
 }
 New_OrdinaryObject Target()=>client.OrdinaryScope!.Registry.FindController(ObjGuid.Create(28732,10))??throw new Exception("target absent");
+bool SourceIdle(){lock(Gate()){var o=owners[id];var q=o.Registry.InspectMetricQueue(o.Handle);return q.PendingCount==0&&q.RouteToken is null&&!o.Registry.CaptureMetric(o.Handle).State.Moving&&o.Registry.IsMetricSpatialTransferReady(o.Handle);}}
 int Mp(){lock(Gate()){var o=owners[id];return o.Registry.CaptureMetric(o.Handle).Resources.Mp;}}
 StoredMobileTumoCast Cast(int display)
 {
+ if(Mp()<BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!.ManaCost)throw new InvalidOperationException("NATURAL_MISS_REQUIRES_FRESH_CHARACTER_NO_REFILL");
  Until(()=>client.CanCastBladeRootEndurance(Target(),display),"configured root ready");
  advance=false;int before=host.Store.State.MobileMetricRecords[id].Resources.Mp,count=host.Store.State.MobileTumoCasts![id].Casts.Count,start=wire!.Observations.Count;
  Check(client.TryCastBladeRootEndurance(Target(),display),"real187 configured root");
  Until(()=>host.Store.State.MobileTumoCasts![id].Casts.Count==count+1&&Mp()==host.Store.State.MobileTumoCasts[id].Casts[^1].MpAfter&&client.Presentation.CurrentMp==Mp(),"durable debit and85");
- var accepted=host.Store.State.MobileTumoCasts![id].Casts[^1];var d=BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!;
+ var accepted=host.Store.State.MobileTumoCasts![id].Casts[^1];var qiAccepted=MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id);var d=BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!;
  Check(accepted.ManaCost==d.Requirement!.Amount&&accepted.MpAfter==before-d.ManaCost,"startup source definition exact debit");
  Check(accepted.Status=="pending"&&accepted.RootImpact is null,"actual durable pre-impact crash window");
  pendingFiles[d.SourceSkillId]=Path.Combine(output,"pending-"+d.SourceSkillId+"-"+accepted.Serial+".json");File.WriteAllBytes(pendingFiles[d.SourceSkillId],File.ReadAllBytes(Path.Combine(save,"business-world.json")));
+ lock(Gate()){nativeManaDelta=0;nativeHeartbeatCount=0;negativeNativeMana=false;nativeManaBefore=null;nativeManaChanges.Clear();trackNativeMana=true;}
  advance=true;Until(()=>host.Store.State.MobileTumoCasts![id].Casts[^1].Status=="resolved"&&!client.BladeRootEndurancePending&&wire.Observations.Skip(start).Any(x=>!x.Upload&&x.Packet.Opcode==197&&MobileWorldCodec.DecodeSpellStop(new(x.Packet.Opcode,x.Packet.Payload)).SpellSerial==accepted.Serial),"resolved impact and stop");
- var c=host.Store.State.MobileTumoCasts![id].Casts[^1];var packets=wire.Observations.Skip(start).Where(x=>!x.Upload).Select(x=>x.Packet).ToArray();
+ var c=host.Store.State.MobileTumoCasts![id].Casts[^1];
+ lock(Gate()){FlushNativeMana();trackNativeMana=false;}
+ Check(!negativeNativeMana&&Mp()==accepted.MpAfter+nativeManaDelta&&host.Store.State.MobileMetricRecords[id].Resources.Mp==Mp()&&c.MpAfter==accepted.MpAfter,"primary and existing followups no second debit, exact native recovery accounted");
+ Console.WriteLine("SAFE_NATIVE_MANA "+JsonSerializer.Serialize(new{Source=d.SourceSkillId,AcceptedAfter=accepted.MpAfter,Final=Mp(),NativeDelta=nativeManaDelta,NativeHeartbeats=nativeHeartbeatCount,Changes=nativeManaChanges}));
+ if(MobileAggregatedQiRecoveryContract.IsGainDefinition(d.DefinitionId))
+ {
+  var qiAfter=MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id);
+  Check(c.AggregatedQiRecovery is{PrimaryPlayerRevisionBefore:not null,PrimaryGainSourceSkill:not null}&&qiAfter.Current==Math.Min(MobileAggregatedQiRecoveryContract.Capacity,qiAccepted.Current!.Value+1)&&qiAfter.Revision==qiAccepted.Revision+1,"existing MP parent's exact once primary Qi gain preserved");
+ }
+ var packets=wire.Observations.Skip(start).Where(x=>!x.Upload).Select(x=>x.Packet).ToArray();
  var phases=packets.Where(p=>p.Opcode is 188 or 193 or 194 or 195 or 176 or 197).Where(p=>p.Opcode!=176||MobileWorldCodec.DecodeUnitHurt(new(p.Opcode,p.Payload)) is var h&&h.Attacker==client.HeroGuid&&h.Target==ObjGuid.Create(28732,10)&&h.SpellId==display).Select(p=>p.Opcode).ToArray();
  Console.WriteLine("SAFE_PHASES "+JsonSerializer.Serialize(new{Source=d.SourceSkillId,Phases=phases,OtherHurt=packets.Count(p=>p.Opcode==176)-phases.Count(x=>x==176)}));
  int expectedImpacts=MobileBladeRootCombatContract.ExpectedImpactCount(d);
@@ -114,7 +150,11 @@ void RetirementReceiverChecks()
   auth.SetValue(client,catalog);prefix.SetValue(client,Copy(catalog));var state=For(catalog);
   Check(Drain(state),"receiver-only valid accepted catalog tail "+catalog);
   Check(!Drain(For(catalog==46?45:46)),"retired cross catalog denied "+catalog);
-  Check(!Drain(state with{Definitions=state.Definitions.Select(d=>d.SourceSkillId==107?d with{ManaCost=d.ManaCost+1}:d).ToArray()}),"retired full identity forgery denied "+catalog);
+  foreach(int source in requestedSources)
+  {
+   Check(!Drain(state with{Definitions=state.Definitions.Select(d=>d.SourceSkillId==source?d with{ManaCost=d.ManaCost+1}:d).ToArray()}),"retired cost forgery denied "+source);
+   Check(!Drain(state with{Definitions=state.Definitions.Select(d=>d.SourceSkillId==source?BladeRootCombatDefinitions.All.Single(other=>other.SourceSkillId==source):d).ToArray()}),"retired wrong-world definition denied "+source);
+  }
   Check(!Drain(state with{MovementSession=new('f',32)}),"retired other movement session denied "+catalog);
   prefix.SetValue(client,Copy(catalog,client.ConnectionGeneration-1));Check(!Drain(state),"retired old connection denied even same catalog "+catalog);
  }
@@ -140,12 +180,32 @@ try
  var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});Check(auth.Success&&auth.PlayerRootCatalogVersion==expectedCatalog&&host.Store.State.Characters.Count==0,"fresh register46 no imported history");
  var create=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="配置拳测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});Check(create.Accepted&&create.Saved,"actual normal creation2002");id=create.CharacterId;
  Check(host.Store.State.MobileTumoWorld!.Version==expectedWorld&&host.Store.State.MobileTumoCasts![id].Casts.Count==0,"fresh world56 no migration");Enter(true);
- var item=client.EquipmentState!.Items.Single(i=>i.TypeId==1005);Check(client.RequestEquipment(client.EquipmentState,item),"actual glove1005 equipment request");Until(()=>!client.EquipmentState!.Busy&&client.BladeRootEnduranceState?.Weapon?.Type==1005,"glove authoritative ownership");
+ var planned=requestedSources.Select(source=>BladeRootEnduranceDefinitions.All.Single(d=>d.SourceSkillId==source)).ToArray();
+ if(planned.Any(d=>d.Requirement!.WeaponType is 1009 or 1006))
+ {
+  var supplier=host.CaptureOrdinaryCreature(25,24849);Walk(supplier.Position.X-1,supplier.Position.Z);
+  Check(client.TryOpenRootWeaponSupply(24849),"actual existing NPC24849 contact for stick/spear");
+  Until(()=>!client.RootWeaponSupply.Pending&&client.RootWeaponSupply.Value is{CanGrant:true},"actual supplier permission");
+  Check(client.TryGrantRootWeapons(),"actual explicit atomic stick/spear grant");
+  Until(()=>!client.RootWeaponSupply.Pending&&client.EquipmentState!.Items.Count==5,"actual supplier inventory102 pair");
+ }
+ void Equip(uint type)
+ {
+  Until(()=>!client.BladeRootEndurancePending&&client.EquipmentState is{Active:true,Busy:false}&&client.MovementWritesCompleted&&SourceIdle(),"equipment idle after actual supplier state refresh");
+  if(client.BladeRootEnduranceState?.Weapon is{Approved:true,BagSlot:-1} equipped&&equipped.Type==type&&client.EquipmentState!.Items.Any(i=>i.TypeId==type&&i.Storage==0&&i.Slot==10))return;
+  var item=client.EquipmentState!.Items.Single(i=>i.TypeId==type);Check(client.RequestEquipment(client.EquipmentState,item),"actual equipment request "+type);
+  Until(()=>!client.EquipmentState!.Busy&&client.BladeRootEnduranceState?.Weapon?.Type==type,"authoritative equipment ownership "+type);
+ }
+ Equip(planned[0].Requirement!.WeaponType);
  var portal=MobileWalkPortal.ForMap(25);Walk((float)portal.X,(float)portal.Z,true);
  Until(()=>client.OrdinaryScope?.Registry.FindController(ObjGuid.Create(28732,10)) is not null,"target82");var target=host.CaptureOrdinaryCreature(8,28732);Walk(target.Position.X,target.Position.Z);
- _=PositiveCast(11793);_=PositiveCast(11798);File.WriteAllBytes(Path.Combine(output,"fists-resolved.json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));
- var blade=client.EquipmentState!.Items.Single(i=>i.TypeId==1001);Check(client.RequestEquipment(client.EquipmentState,blade),"actual blade1001 equipment request");Until(()=>!client.EquipmentState!.Busy&&client.BladeRootEnduranceState?.Weapon?.Type==1001,"blade authoritative ownership");
- foreach(int display in new[]{11036,1038,11027,11037,11040,11041,11038})_=PositiveCast(display);BusinessStore.Validate(host.Store.State);RetirementReceiverChecks();
+ foreach(var d in planned)
+ {
+  Equip(d.Requirement!.WeaponType);_=PositiveCast(d.DisplaySkillId);
+  if(d.SourceSkillId==110)File.WriteAllBytes(Path.Combine(output,"fists-resolved.json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));
+ }
+ File.WriteAllBytes(Path.Combine(output,"completed-resolved.json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));
+ BusinessStore.Validate(host.Store.State);RetirementReceiverChecks();
  string receipts=JsonSerializer.Serialize(host.Store.State.MobileTumoCasts![id],BusinessStore.Json),rng=JsonSerializer.Serialize(host.Store.State.MobileBladeRootCombats![id],BusinessStore.Json);
  byte[] beforeResume=File.ReadAllBytes(Path.Combine(save,"business-world.json"));
  using(var badResume=new GameConnection())
@@ -166,11 +226,12 @@ try
  host=Host();Check(receipts==JsonSerializer.Serialize(host.Store.State.MobileTumoCasts![id],BusinessStore.Json)&&rng==JsonSerializer.Serialize(host.Store.State.MobileBladeRootCombats![id],BusinessStore.Json),"independent cold Host validates exact receipts RNG snapshots");
  host.StartAsync().GetAwaiter().GetResult();wire=new(host.Port);Check(client.ConnectAsync("127.0.0.1",wire.Port).GetAwaiter().GetResult(),"cold TCP reconnect");Check(Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password}).Success,$"cold authenticate{expectedCatalog}");Enter(true);
  Check(receipts==JsonSerializer.Serialize(host.Store.State.MobileTumoCasts![id],BusinessStore.Json)&&!wire.Observations.Any(x=>x.Upload&&x.Packet.Opcode==187||!x.Upload&&x.Packet.Opcode==176),"cold login no replayed debit damage or hurt");
- foreach(int source in new[]{107,110,24,2359,2360,27,25,28,31})
+ foreach(int source in requestedSources)
  {
   client.Disconnect();wire.Dispose();wire=null;host.DisposeAsync().AsTask().GetAwaiter().GetResult();
   save=Path.Combine(output,"crash-"+source,"save");Directory.CreateDirectory(save);File.Copy(pendingFiles[source],Path.Combine(save,"business-world.json"));
   var crash=JsonSerializer.Deserialize<OnlineState>(File.ReadAllBytes(Path.Combine(save,"business-world.json")),BusinessStore.Json)!;
+  string qiBeforeCold=JsonSerializer.Serialize(crash.MobileAggregatedQiRecovery,BusinessStore.Json);
   var pending=crash.MobileTumoCasts![id].Casts[^1];var beforeRng=crash.MobileBladeRootCombats![id];int paidMp=crash.MobileMetricRecords[id].Resources.Mp;
   Check(pending.Status=="pending"&&pending.SourceSkillId==source&&pending.RootImpact is null&&paidMp==pending.MpAfter,"unmodified actual pre-impact persisted snapshot "+source);
   host=Host();Check(host.Store.State.MobileMetricRecords[id].Resources.Mp==paidMp,"pending cold construction no second debit or refund "+source);
@@ -179,6 +240,7 @@ try
   Until(()=>host.Store.State.MobileTumoCasts![id].Casts[^1].Status!="pending","cold orphan termination");
   var ended=host.Store.State.MobileTumoCasts![id].Casts[^1];var afterRng=host.Store.State.MobileBladeRootCombats![id];
   Check(ended.Status=="cancelled"&&ended.RootImpact is null&&ended.ManaCost==pending.ManaCost&&ended.MpAfter==pending.MpAfter&&host.Store.State.MobileMetricRecords[id].Resources.Mp==paidMp,"cold pending cancels without refund second charge or impact "+source);
+  Check(qiBeforeCold==JsonSerializer.Serialize(host.Store.State.MobileAggregatedQiRecovery,BusinessStore.Json),"cold pending preserves exact Qi owner without late gain "+source);
   Check(beforeRng.ProbabilitySeed==afterRng.ProbabilitySeed&&beforeRng.DrawCount==afterRng.DrawCount&&beforeRng.ExternalSeed==afterRng.ExternalSeed&&beforeRng.ExternalDrawCount==afterRng.ExternalDrawCount&&!wire.Observations.Any(x=>x.Upload&&x.Packet.Opcode==187||!x.Upload&&x.Packet.Opcode==176&&MobileWorldCodec.DecodeUnitHurt(new(x.Packet.Opcode,x.Packet.Payload)).Attacker.Uid==id),"cold pending no RNG damage or outgoing recast "+source);
  }
  Console.WriteLine("FINALPASS RuntimeSkillConfigurationTcp "+checks);

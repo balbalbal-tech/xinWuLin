@@ -43,6 +43,7 @@ public static class MobileBladeObserverContract
         IsDefinitionValid(value)&&id==PolicyIdFor(value!)&&version==VersionFor(value!);
     public static bool IsStartValid(MobileBladeObserverStart? value)=>value is not null&&
         IsPolicyValid(value.PolicyId,value.PolicyVersion,value.Definition)&&IsEpoch(value.PublicationId)&&
+        (!MobileSkillCostDomains.IsConfigured(value.Definition?.DefinitionId)||MobileSkillCostDomains.MatchesWorldDefinition(value.Definition,value.RuntimeMode))&&
         (!MobileBawangRootContract.IsBawang(value.Definition?.DefinitionId)||MobileBawangRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode))&&
         (!MobileLiuheRootContract.IsLiuhe(value.Definition?.DefinitionId)||MobileLiuheRootContract.MatchesWorldDefinition(value.Definition,value.RuntimeMode))&&
         value.ObserverCharacterId>0&&value.ObserverGeneration>0&&IsEpoch(value.ObserverMovementSession)&&value.MapId==8&&

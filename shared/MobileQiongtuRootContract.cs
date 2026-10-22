@@ -17,7 +17,7 @@ public static class MobileQiongtuRootContract
     public static readonly MobilePlayerRootSpec Spec=new(2336,11802,MobilePlayerSkillKind.DirectAttack,32,1009,"mp",1,0,166,166,834,1000,1,"db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",DefinitionId);
     private const string Canonical="2336:11802:32:1009:mp1:0,166,166:834:1000:primary1:db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11";
     private static string Digest(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
-    public static bool IsQiongtu(string? id)=>id==DefinitionId;
+    public static bool IsQiongtu(string? id)=>id==DefinitionId||MobileSkillCostDomains.BaseDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>IsQiongtu(id)?Spec:null;
     public static MobileBladeActionDefinition Definition()
     {
@@ -26,7 +26,8 @@ public static class MobileQiongtuRootContract
             ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=166,NormalStopMilliseconds=834,
             Requirement=Spec.Requirement,Cooldown=Spec.Cooldown,ConfigurationDigest=Sha256};
     }
-    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>d is not null&&d.DefinitionId==DefinitionId&&
+    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?
+        IsQiongtu(d!.DefinitionId)&&MobileSkillCostDomains.MatchesDefinition(d):d is not null&&d.DefinitionId==DefinitionId&&
         d.SourceSkillId==2336&&d.DisplaySkillId==11802&&d.Level==1&&d.ManaCost==1&&d.ChantMilliseconds==0&&
         d.ChannelMilliseconds==166&&d.CastMilliseconds==166&&d.NormalStopMilliseconds==834&&
         d.Requirement==Spec.Requirement&&d.Cooldown==Spec.Cooldown&&d.Followup is null&&d.AggregatedQiCost is null&&

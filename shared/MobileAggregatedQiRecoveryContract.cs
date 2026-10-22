@@ -36,9 +36,11 @@ public static class MobileAggregatedQiRecoveryContract
     private static string Hash(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s))).ToLowerInvariant();
     public static string PolicySha256{get;}=Hash(PolicyId+"|"+CanonicalRules+"|v4="+MobileAggregatedQiExtensionContract.PolicySha256+
         "|slow="+SlowRulesSha256+"|publication="+PendingPublicationSha256+"|ordinary-audit="+MobileLieyangSlowAuditContract.Sha256);
-    public static bool IsResourceDefinition(string? id)=>id is YangyanDefinitionId or LieyangDefinitionId or MeihuaDefinitionId or JingangDefinitionId;
+    public static string? ExecutionFamilyId(string? id)=>MobileSkillCostDomains.BaseDefinitionId(id)??id;
+    public static bool IsResourceDefinition(string? id)=>ExecutionFamilyId(id) is YangyanDefinitionId or LieyangDefinitionId or MeihuaDefinitionId or JingangDefinitionId;
+    public static bool IsGainDefinition(string? id)=>ExecutionFamilyId(id) is YangyanDefinitionId or MeihuaDefinitionId;
     public static bool IsLieyangFamily(string? id)=>id==LieyangDefinitionId||MobileAggregatedQiExtensionContract.IsLieyangFamily(id);
-    public static bool IsMeihuaFamily(string? id)=>id==MeihuaDefinitionId||MobileAggregatedQiExtensionContract.IsMeihuaFamily(id);
+    public static bool IsMeihuaFamily(string? id)=>ExecutionFamilyId(id)==MeihuaDefinitionId||MobileAggregatedQiExtensionContract.IsMeihuaFamily(id);
     public static bool IsJingang(string? id)=>id==JingangDefinitionId||MobileAggregatedQiExtensionContract.IsJingang(id);
     public static MobileAggregatedQiView Inactive()=>new(PolicyId,Version,PolicySha256,false,null,Capacity,null);
     public static bool IsViewValid(MobileAggregatedQiView? v)=>v is not null&&v.PolicyId==PolicyId&&v.Version==Version&&v.PolicySha256==PolicySha256&&v.Capacity==Capacity&&
@@ -58,7 +60,8 @@ public static class MobileAggregatedQiRecoveryContract
     public static MobileBladeActionDefinition Lieyang()=>Bind(MobileAggregatedQiExtensionContract.Lieyang(),LieyangDefinitionId,1);
     public static MobileBladeActionDefinition Meihua()=>Bind(MobileAggregatedQiExtensionContract.Meihua(),MeihuaDefinitionId,0);
     public static MobileBladeActionDefinition Jingang()=>Bind(MobileAggregatedQiExtensionContract.Jingang(),JingangDefinitionId,2);
-    public static MobileBladeActionDefinition? Find(string? id)=>id switch{YangyanDefinitionId=>Yangyan(),LieyangDefinitionId=>Lieyang(),MeihuaDefinitionId=>Meihua(),JingangDefinitionId=>Jingang(),_=>null};
+    public static MobileBladeActionDefinition? Find(string? id)=>ExecutionFamilyId(id) switch{YangyanDefinitionId=>Yangyan(),LieyangDefinitionId=>Lieyang(),MeihuaDefinitionId=>Meihua(),JingangDefinitionId=>Jingang(),_=>null};
     // Shape only. Host must independently check exact world-bound digest and receipt.
-    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>d is not null&&Find(d.DefinitionId) is{} e&&d.ConfigurationDigest is{Length:64}&&d.ConfigurationDigest.All(char.IsAsciiHexDigit)&&(d with{ConfigurationDigest=e.ConfigurationDigest})==e;
+    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?
+        IsResourceDefinition(d!.DefinitionId)&&MobileSkillCostDomains.MatchesDefinition(d):d is not null&&Find(d.DefinitionId) is{} e&&d.ConfigurationDigest is{Length:64}&&d.ConfigurationDigest.All(char.IsAsciiHexDigit)&&(d with{ConfigurationDigest=e.ConfigurationDigest})==e;
 }

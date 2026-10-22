@@ -11,6 +11,22 @@ public static partial class MobileSkillCostDomains
     private static string Id(MobileSkillRuntimeRow row)=>MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId+"-startup-mp-"+SourceDigest;
     private static MobileSkillRuntimeRow? Find(string? id)=>id is null?null:MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(e=>Id(e)==id);
     public static bool IsConfigured(string? id)=>Find(id) is not null;
+    // Routing only: exact registered current identity, never suffix stripping.
+    // A routing result is not authority; callers still validate complete definitions.
+    public static string? BaseDefinitionId(string? id)=>Find(id) is{} row?MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId:null;
+    public static bool MatchesWorldDefinition(MobileBladeActionDefinition? value,string? mode)
+    {
+        if(value is null||Find(value.DefinitionId) is not{} row)return false;
+        var template=MobileSkillRuntimeConfiguration.Template(row.SourceSkillId);
+        return mode switch
+        {
+            MobileBladeRootCombatContract.RuntimeMode or MobileBladeRootFieldContract.RuntimeMode=>value==Upgrade(template.Standard),
+            MobileBladeRootEnduranceContract.RuntimeMode=>value==Upgrade(template.Endurance),
+            _=>false
+        };
+    }
+    public static bool MatchesWorldCatalog(IReadOnlyList<MobileBladeActionDefinition>? values,string? mode)=>values is not null&&
+        values.Where(v=>IsConfigured(v.DefinitionId)).All(v=>MatchesWorldDefinition(v,mode));
     // Return original execution identity even for former cost-v2 blade wrappers.
     public static string? LegacyDefinitionId(string? id)=>Find(id) is{} row?MobileBladeManaV2Contract.LegacyDefinitionIdForV2(MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId)??MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId:null;
     public static string? DomainFor(string? id)=>Find(id) is not null?NewDomain:null;
