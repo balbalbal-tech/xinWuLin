@@ -2,21 +2,23 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 
 // NEW local UX only. These states describe the existing predictor, not server
 // transfer acknowledgments, original client behavior, or persistent travel intent.
-public enum MobilePortalWalkStatus { Ready, Walking, Arrived, Cancelled, Interrupted, Rejected, Unavailable }
+public enum MobilePortalWalkStatus { Ready, Walking, Arrived, Cancelled, Interrupted, Rejected, Unavailable, Unsupported }
 
 public sealed record MobilePortalWalkView(MobilePortalWalkStatus Status, MobilePathOperation? Operation = null)
 {
-    public bool CanStart => Status is not (MobilePortalWalkStatus.Walking or MobilePortalWalkStatus.Unavailable);
+    public bool CanStart => Status is not (MobilePortalWalkStatus.Walking or MobilePortalWalkStatus.Unavailable or MobilePortalWalkStatus.Unsupported);
     public string ActionText => Status switch
     {
         MobilePortalWalkStatus.Walking => "正在步行至本图门户",
         MobilePortalWalkStatus.Unavailable => "当前状态不可步行",
+        MobilePortalWalkStatus.Unsupported => "门户步行暂不可用",
         MobilePortalWalkStatus.Ready => "步行至本图门户",
         _ => "重新步行至本图门户"
     };
     public string Description => "门户步行状态（NEW）：" + (Status switch
     {
         MobilePortalWalkStatus.Ready => "尚未开始。只有明确点击才会寻路。",
+        MobilePortalWalkStatus.Unsupported => "此会话暂不支持自动步行至门户。",
         MobilePortalWalkStatus.Walking => "本次门户路线进行中（本机预测）；可取消，或关闭说明后点击地面改向。",
         MobilePortalWalkStatus.Arrived => "本机已走到门户；转图仍由服务器校验，不代表转图成功，也不会自动继续。",
         MobilePortalWalkStatus.Cancelled => "本次门户步行已取消。需要继续时请明确重试。",
@@ -48,6 +50,7 @@ public sealed class MobilePortalWalkControl
     public MobilePortalWalkView Read(MobileBootstrapClient? owner, MobileMapPresentation map)
     {
         if (!Current(owner, map)) return new(MobilePortalWalkStatus.Unavailable);
+        if (!owner!.MultiCornerPathAccepted) return new(MobilePortalWalkStatus.Unsupported);
         var attempt = _attempt;
         bool same = attempt is not null && ReferenceEquals(owner, attempt.Owner) && map == attempt.Map &&
             ReferenceEquals(owner!.RepeatedPath, attempt.Path);
@@ -65,7 +68,9 @@ public sealed class MobilePortalWalkControl
     {
         // A repeated start event while this exact route still owns movement is
         // idempotent. It must not replace the operation or queue another47.
-        if (Read(owner, map).Status == MobilePortalWalkStatus.Walking) return true;
+        var status = Read(owner, map).Status;
+        if (status == MobilePortalWalkStatus.Walking) return true;
+        if (status == MobilePortalWalkStatus.Unsupported) return false;
         if (!Current(owner, map) || !owner.RequestWalkToCurrentPortal(map))
         { _rejectedOwner = owner; _rejectedMap = map; return false; }
         var path = owner.RepeatedPath!;
