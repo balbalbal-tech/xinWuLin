@@ -6,6 +6,22 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 
 public sealed partial class MobileBootstrapClient
 {
+    public bool EnableGsNpcHealthV2 {get;}
+    private MobileNpcHealthDomainV2? _gsNpcHealthDomain;
+    private static void ValidateGsNpcHealthClientOptions(bool enabled,params (string Name,bool Value)[] values)
+    {
+        if(!enabled)return;
+        var allowed=new HashSet<string>(StringComparer.Ordinal){"requireGodotPresentation","enableRepeatedPath","enableNativeClock","enableOrdinaryCreature","enableEquipmentCrossMap","enableMultiCornerPath","enableManualLevelUp","enableStarter261","enableCombatPractice","enableCombatBasicAttack","enableGsNpcHealthV2"};
+        foreach(var option in values)if(option.Value!=allowed.Contains(option.Name))throw new ArgumentException("mobile_gs_npc_health_client_profile:"+option.Name);
+    }
+    private MobileNpcHealthDomainV2? ValidateGsNpcHealthAcceptance(AuthResult result)
+    {
+        if(result.GsNpcHealthAcceptedVersion!=(EnableGsNpcHealthV2?2:0)||EnableGsNpcHealthV2!=(result.GsNpcHealthDomainV2 is not null))throw new InvalidDataException("mobile_gs_npc_health_not_accepted");
+        if(result.GsNpcHealthDomainV2 is {} domain)MobileNpcHealthDomainContract.ValidateDescriptor(domain);
+        return result.GsNpcHealthDomainV2;
+    }
+    private bool BasicHealthTargetCurrent(New_OrdinaryObject target)=>!EnableGsNpcHealthV2||
+        _gsNpcHealthDomain is {} domain&&target.Guid.Uid==28732&&target.Snapshot().Body.Values64[4]==domain.MaxHp;
     public bool EnableCombatBasicAttack { get; }
     private bool _combatBasicAttackAccepted;
     public bool CanUseCombatBasicAttack => CanUseCombatPractice && EnableCombatBasicAttack && _combatBasicAttackAccepted;
@@ -30,7 +46,7 @@ public sealed partial class MobileBootstrapClient
         if (!EnableCombatBasicAttack || !_combatBasicAttackAccepted)
         { if (state.BasicAttack is not null) throw new InvalidDataException("mobile_basic_attack_unnegotiated_state"); return; }
         var b = state.BasicAttack;
-        if (b is null || b.PolicyId != "new-mobile-innate-unarmed-gs1-v1" || !b.Innate ||
+        if (b is null || b.PolicyId != (EnableGsNpcHealthV2?MobileNpcHealthDomainContract.BasicAttackPolicy:"new-mobile-innate-unarmed-gs1-v1") || b.NpcHealthDomainV2!=_gsNpcHealthDomain || !b.Innate ||
             b.Revision < 0 || b.ServerTimeMs < 0 || b.NextCastSequence <= 0 || b.CooldownUntilMs != 0 ||
             b.OccupiedUntilMs < 0 || b.PendingCastId is null || b.PendingCastId.Length > 128 ||
             b.Status is not ("ready" or "pending" or "skill_pending" or "weapon_equipped" or "appearance_unsupported" or "dead" or "not_ready") ||
@@ -59,7 +75,7 @@ public sealed partial class MobileBootstrapClient
         (_combatLesson.Combat is null || _combatLesson.Combat.PendingCastId == "") &&
         _combatPendingSerial == 0 && _combatHasSpeed && EnteredMap?.InstanceGuid.MapId == 8 &&
         RepeatedPath is { Motion.Moving: false } && _movementTail.IsCompletedSuccessfully &&
-        OrdinaryScope is { } scope && scope.Current(target) && IsCombatPracticeTarget(target.Guid) && !target.Snapshot().Body.Unit.IsDead;
+        OrdinaryScope is { } scope && scope.Current(target) && BasicHealthTargetCurrent(target) && IsCombatPracticeTarget(target.Guid) && !target.Snapshot().Body.Unit.IsDead;
     public string CombatBasicAttackUnavailableReason(New_OrdinaryObject target)
     {
         if (!CanUseCombatBasicAttack) return "本次连接未协商普通攻击。";
@@ -96,7 +112,7 @@ public sealed partial class MobileBootstrapClient
         var target = RequireCombatTarget(guid);
         if (!CanUseCombatBasicAttack || !BasicAttackHeroCurrent || _combatPendingRoot != 1 || _combatPendingDisplay != 11001 ||
             _combatPendingSerial == 0 || _combatInstance == 0 || !ReferenceEquals(_basicAttackScope, OrdinaryScope) ||
-            !ReferenceEquals(_basicAttackHeroCreation, Presentation.Hero) || !ReferenceEquals(_basicAttackTargetCreation, target.CreationIdentity))
+            !ReferenceEquals(_basicAttackHeroCreation, Presentation.Hero) || !ReferenceEquals(_basicAttackTargetCreation, target.CreationIdentity)||!BasicHealthTargetCurrent(target))
             throw new InvalidDataException("mobile_basic_attack_root_owner");
         return target; // Same-creation target death does not discard an already accepted root.
     }
@@ -141,7 +157,7 @@ public sealed partial class MobileBootstrapClient
         var item = batch.Items[0];
         if (item is null || item.MissileIdentity <= 0 || item.ActualFrame < 0 || item.Ordinal != _basicAttackImpactOrdinal + 1 ||
             item.TargetUid != target.Guid.Uid || item.TargetCreationGeneration <= 0 || item.AttackResult is not (1 or 2) ||
-            item.Damage < 0 || item.FinalHp is < 0 or > 144 || !_combatRebuildTargets.TryGetValue(item.TargetUid, out var bound) ||
+            item.Damage < 0 || item.FinalHp < 0 || item.FinalHp > (_gsNpcHealthDomain?.MaxHp??144) || !_combatRebuildTargets.TryGetValue(item.TargetUid, out var bound) ||
             bound.Generation != item.TargetCreationGeneration || !ReferenceEquals(bound.Target, target))
             throw new InvalidDataException("mobile_basic_attack_impact_target");
         _basicAttackImpact = item; _basicAttackImpactOrdinal = item.Ordinal;

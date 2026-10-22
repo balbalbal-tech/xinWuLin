@@ -44,6 +44,8 @@ internal static class CombatTestItemIconCatalog
     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
     {
+        // NEW configured identities explicitly reuse an original icon; no original item identity is claimed.
+        if(ConfiguredWeaponDefinitions.FindType(itemTypeId) is{} configured)return FindMobile(configured.VisualAlias);
         // Clothing remains its established independent presentation witness.
         if(itemTypeId==7595)return Items.SingleOrDefault(x=>x.IconId==32872);
         var weapon=CombatTestEquipmentAppearance.FindByUnity(itemTypeId);
@@ -55,6 +57,7 @@ internal static class CombatTestItemIconCatalog
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)
     {
         if(item is not {Genre:0,Quantity:1})return null;
+        if(ConfiguredWeaponDefinitions.FindSource(item.Genre,item.Detail,item.Particular) is{} configured&&item.Name==configured.Name&&item.SourceCatalogSha256==CombatTestEquipmentAppearance.WeaponSourceSha256&&item.AllowedEquipmentSlot==2)return FindMobile(configured.VisualAlias);
         return Items.FirstOrDefault(x=>x.Genre==item.Genre&&x.Detail==item.Detail&&x.Particular==item.Particular&&
             x.Name==item.Name&&x.SourceSha256==item.SourceCatalogSha256&&x.Slot==item.AllowedEquipmentSlot&&
             (x.Slot!=2||item.WeaponType==item.Detail));

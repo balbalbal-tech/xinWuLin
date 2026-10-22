@@ -30,13 +30,13 @@ public sealed partial class MobileBootstrapClient
         e.Caster.RefreshCount == e.Refresh && !e.Caster.Snapshot().Body.Unit.IsDead;
     public bool CurrentWuxiangObserverEvent(MobileWuxiangObserverEvent e) =>
         _wuxiangObserverEvents.Any(value => ReferenceEquals(value, e)) && CurrentWuxiangObservedIdentity(e);
-    private void AcceptWuxiangObserverAuthentication(AuthResult auth)
+    private bool PreflightWuxiangObserverAuthentication(AuthResult auth)
     {
         bool advertised = auth.WuxiangObserverAcceptedVersion != 0 || auth.WuxiangObserverSha256 is not null;
         bool exact = MobileWuxiangObserverContract.IsCapability(auth.WuxiangObserverAcceptedVersion, auth.WuxiangObserverSha256);
         if (advertised && (!exact || !BladeRootMode || !EnableWuxiangObserver || !auth.BladeRootObserverAccepted))
             throw new InvalidDataException("wuxiang_observer_unrequested_capability");
-        _wuxiangObserverAccepted = exact && BladeRootMode && EnableWuxiangObserver && auth.BladeRootObserverAccepted;
+        return exact && BladeRootMode && EnableWuxiangObserver && auth.BladeRootObserverAccepted;
     }
     private bool TryReceiveWuxiangObserverControl(Jianxia2.Shared.Packet packet)
     {

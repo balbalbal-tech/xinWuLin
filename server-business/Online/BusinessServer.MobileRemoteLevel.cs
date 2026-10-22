@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
         if(!ReadyRemoteRecipient(sourcePeer,out var source)||!ReferenceEquals(source.PlayerConnection,lease))return;
         var actor=_store.State.Gameplay.Actors[lease.Character];
         if(actor.Id!=lease.Character||actor.Generation!=lease.CharacterGeneration||actor.Level!=2||
-            !MobileMetricGrowthPolicy.Eligible(_store.State,lease.Character))
+            !(HasMobileTaskFlow(sourcePeer)?MobileTaskFlowPolicy.Eligible(_store.State,lease.Character):MobileMetricGrowthPolicy.Eligible(_store.State,lease.Character)))
             throw new InvalidOperationException("mobile_remote_level_publication_domain");
         var update=AttributeCodec.Encode(AttributeCodec.CreateMasked(84,source.Hero,ObjectPropertyType.Player,
             [new(4,checked((ulong)actor.Level))]));

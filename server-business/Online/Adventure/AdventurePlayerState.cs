@@ -56,6 +56,8 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public string MovementProfileId { get; set; } = "";
     [JsonRequired] public int MovementProfileRevision { get; set; }
     [JsonRequired] public StoredAdventureInventory Inventory { get; set; } = new();
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredMobileTaskFlow? MobileTaskFlow { get; set; }
     [JsonRequired] public Dictionary<int, long> Tasks { get; set; } = [];
     // NEW creation policy: version 1 represents the source constructor zero domain,
     // followed by explicit stored overrides. Missing/unknown versions are unsupported.

@@ -53,7 +53,7 @@ public sealed partial class BusinessServer
     }
     private void HandleStarterStory(Peer peer, Packet packet, string requestId)
     {
-        if(peer.MobileBootstrap){HandleMobileStarter261(peer,packet,requestId);return;}
+        if(peer.MobileBootstrap){if(_mobileTaskFlowV2Catalog is not null)HandleMobileTaskFlowV2(peer,packet,requestId);else HandleMobileStarter261(peer,packet,requestId);return;}
         // Decode the exact allowed intent before doing any work. No request carries
         // actor, HP, reward, item definition, position, task variables, EXP or cash.
         object request = packet.Opcode switch
@@ -227,7 +227,7 @@ public sealed partial class BusinessServer
     // or sending an old inventory after a newer successful action.
     private bool ReplayStarterStory(Peer peer, Cached cached)
     {
-        if(peer.MobileBootstrap)return ReplayMobileStarter261(peer,cached);
+        if(peer.MobileBootstrap)return _mobileTaskFlowV2Catalog is not null?ReplayMobileTaskFlowV2(peer,cached):ReplayMobileStarter261(peer,cached);
         if (!StarterStoryOpcode(cached.Op)) return false;
         var caller = StarterCaller(peer);
         foreach (byte[] frame in cached.Frames)

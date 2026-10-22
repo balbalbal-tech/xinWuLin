@@ -33,6 +33,7 @@ public partial class BusinessMain
     private bool _mobileCombatJiayeStopEnabled, _mobileCombatFuhuStopEnabled;
     private bool _mobileCombatJiayeTimingEnabled;
     private bool _mobileCombatBasicAttackEnabled;
+    private bool _mobileGsNpcHealthV2Enabled;
     private bool _mobileRemoteCombatPreviewEnabled;
     private bool _mobileRemoteCombatJiayePreviewEnabled;
     private bool _mobileRemoteCombatFuhuPreviewEnabled;
@@ -171,6 +172,7 @@ public partial class BusinessMain
             _mobileCombatJiayeStopEnabled = MobileCombatJiayeStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatJiayeTimingEnabled);
             _mobileCombatFuhuStopEnabled = MobileCombatFuhuStopLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled, _mobileCombatFuhuTimingEnabled);
             _mobileCombatBasicAttackEnabled = MobileCombatBasicAttackLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
+            _mobileGsNpcHealthV2Enabled = MobileGsNpcHealthLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatBasicAttackEnabled);
             _mobileRemoteCombatPreviewEnabled = MobileRemoteCombatPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileCombatPracticeEnabled);
             _mobileRemoteCombatJiayePreviewEnabled = MobileRemoteCombatJiayePreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileRemoteCombatPreviewEnabled);
             _mobileRemoteCombatFuhuPreviewEnabled = MobileRemoteCombatFuhuPreviewLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileRemoteCombatPreviewEnabled);
@@ -517,7 +519,7 @@ public partial class BusinessMain
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.HasOrdinaryNpcPresentation ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation, owner.ReadMapTravelGuide, owner.NextLevelExperienceCost, owner.ManualLevelUpAccepted,
                 presentationMotion, owner.Phase == MobileBootstrapPhase.InMap && owner.Connection.Connected && owner.TransitionMotion is null &&
                 (owner.RepeatedPath is { IsRetired: false } currentPath && currentPath.HeroGuid == snapshot.Hero?.Guid ||
-                 owner.OnePath is { Ready: true } currentOne && currentOne.HeroGuid == snapshot.Hero?.Guid));
+                 owner.OnePath is { Ready: true } currentOne && currentOne.HeroGuid == snapshot.Hero?.Guid), owner.TaskFlowDomain);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }

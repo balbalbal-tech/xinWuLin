@@ -5,11 +5,11 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
-    private void ObserveMobileExperience(MobileBootstrapSnapshot snapshot, long? nextCost, bool growthAccepted)
+    private void ObserveMobileExperience(MobileBootstrapSnapshot snapshot, long? nextCost, bool growthAccepted, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null)
     {
         if (_adventureHud is not { } hud) return;
         var view = MobileExperienceDisplay.Project(snapshot.Entered && snapshot.Hero is not null,
-            snapshot.CurrentLevel, snapshot.CurrentExperience, growthAccepted, nextCost);
+            snapshot.CurrentLevel, snapshot.CurrentExperience, growthAccepted, nextCost, taskFlowDomain);
         hud.SetText("$lblexp", view.Text);
         if (hud.Component<Label>("$lblexp") is { } label) label.TooltipText = view.Detail;
         // Unknown, capped and invalid ranges hide the whole retained bar, including its background.

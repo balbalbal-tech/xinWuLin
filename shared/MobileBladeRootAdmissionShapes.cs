@@ -27,10 +27,12 @@ internal static class MobileBladeRootAdmissionShapes
         new Shape(46,11046,MobileBladeRootCombatContract.FuhuDefinitionId,1,8,4500,633,0,433,1067)
     });
 
-    internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>
+    internal static bool MatchesDefinition(MobileBladeActionDefinition? value)=>MatchesLegacyDefinition(value)||MobileBladeManaV2Contract.MatchesDefinition(value);
+    internal static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)=>MatchesLegacyCatalog(values)||MobileBladeManaV2Contract.MatchesCatalog(values);
+    internal static bool MatchesLegacyDefinition(MobileBladeActionDefinition? value)=>
         HasDigestShape(value)&&(MobileAggregatedQiRecoveryContract.MatchesDefinition(value)||MobileAggregatedQiExtensionContract.MatchesDefinition(value)||MobileAggregatedQiRootContract.MatchesDefinition(value)||value!.AggregatedQiCost is null&&(Rows.Any(row=>Matches(row,value!))||MobilePlayerRootExtensionContract.MatchesDefinition(value)||MobilePlayerRootBatch2Contract.MatchesDefinition(value)||MobilePlayerRootWeaponContract.MatchesDefinition(value)||MobileMeihuaRootContract.MatchesDefinition(value)||MobileQiongtuRootContract.MatchesDefinition(value)||MobileGunsaoRootContract.MatchesDefinition(value)||MobileBawangRootContract.MatchesDefinition(value)||MobileMingjingRootContract.MatchesDefinition(value)||MobileLiuheRootContract.MatchesDefinition(value)));
 
-    internal static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)
+    internal static bool MatchesLegacyCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)
     {
         if(values is null||values.Count!=Rows.Count+MobilePlayerRootBatch2Contract.Current.Count+MobilePlayerRootWeaponContract.All.Count+8)return false;
         for(int i=0;i<Rows.Count;i++)
@@ -55,12 +57,13 @@ internal static class MobileBladeRootAdmissionShapes
         return MobileLiuheRootContract.MatchesDefinition(values[at]);
     }
 
-    internal static bool ContainsDefinitionId(string? id)=>MobileAggregatedQiRecoveryContract.IsResourceDefinition(id)||MobileAggregatedQiExtensionContract.IsResourceDefinition(id)||MobileAggregatedQiRootContract.IsResourceDefinition(id)||Rows.Any(row=>row.Id==id)||(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id)??MobileLiuheRootContract.Find(id)) is not null;
+    internal static bool ContainsDefinitionId(string? id)=>MobileBladeManaV2Contract.IsV2(id)||MobileAggregatedQiRecoveryContract.IsResourceDefinition(id)||MobileAggregatedQiExtensionContract.IsResourceDefinition(id)||MobileAggregatedQiRootContract.IsResourceDefinition(id)||Rows.Any(row=>row.Id==id)||(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id)??MobileLiuheRootContract.Find(id)) is not null;
 
-    internal static bool HasFollowup(string? id)=>Rows.Any(row=>row.Id==id&&row.Followup is not null);
+    internal static bool HasFollowup(string? id)=>Rows.Any(row=>row.Id==(MobileBladeManaV2Contract.LegacyDefinitionIdForV2(id)??id)&&row.Followup is not null);
 
     internal static MobileBladeCooldownPolicy? CooldownFor(string? id)
     {
+        id=MobileBladeManaV2Contract.LegacyDefinitionIdForV2(id)??id;
         foreach(var row in Rows)
             if(row.Id==id)return row.Source switch
             {
@@ -79,6 +82,7 @@ internal static class MobileBladeRootAdmissionShapes
 
     internal static MobileBladeCastRequirement? RequirementFor(string? id)
     {
+        if(MobileBladeManaV2Contract.RequirementFor(id) is{} current)return current;
         foreach(var row in Rows)
             if(row.Id==id)return new(MobileLuohanRootContract.RequirementPolicyId,1,
                 row.Source==46?1010u:row.Source is 35 or 36 or 38 or 39 or 41?1005u:1001u,row.Source is 35 or 36 or 38 or 39 or 41?"gas":"mp",row.Source is 38 or 39 or 41?2:row.Source is 35 or 36?1:row.Mana);

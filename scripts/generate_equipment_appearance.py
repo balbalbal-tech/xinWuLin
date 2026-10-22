@@ -57,11 +57,11 @@ def render(raw):
     lines+=['    ];',
       '    private static readonly IReadOnlyDictionary<uint, Definition> ByUnity = new ReadOnlyDictionary<uint, Definition>(Definitions.ToDictionary(d => d.Value.UnityItem));',
       '    private static readonly IReadOnlyDictionary<(int Genre, int Detail, int Particular), Definition> ByGs = new ReadOnlyDictionary<(int Genre, int Detail, int Particular), Definition>(Definitions.Where(d => d.CombatTest).ToDictionary(d => (d.Value.Genre, d.Value.Detail, d.Value.Particular)));',
-      '    internal static CombatTestWeaponAppearance? FindByUnity(uint itemType) => ByUnity.TryGetValue(itemType, out var d) ? d.Value : null;',
+      '    internal static CombatTestWeaponAppearance? FindByUnity(uint itemType) => ByUnity.TryGetValue(itemType, out var d) ? d.Value : ConfiguredWeaponAppearance.FindByUnity(itemType);',
       '    internal static bool RequiresFemaleBody(uint itemType) => ByUnity.TryGetValue(itemType, out var d) && d.FemaleBody;',
-      '    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value;',
+      '    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && (ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value || ConfiguredWeaponAppearance.Registered(value));',
       '    private static bool TestSuffix(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.TestSuffix;',
-      '    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel;',END]
+      '    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel || ConfiguredWeaponAppearance.Registered(value);',END]
     return '\n'.join(lines)
 
 def update(root,check=False):

@@ -98,8 +98,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false, bool enableGsNpcHealthV2 = false, int taskFlowVersion = 0)
     {
+        if(taskFlowVersion is not(0 or MobileTaskFlowContract.Version)||taskFlowVersion!=0&&(!enableStarter261||!enableManualLevelUp))throw new ArgumentException("mobile_task_flow_options");
+        TaskFlowVersion=taskFlowVersion;
         if (enableTumoDemo) throw new ArgumentException(MobileBladeActionContract.LegacyReplacementError);
         EnableBladeActionDemo = enableBladeActionDemo; EnableBladeRootCombat = enableBladeRootCombat; EnableBladeRootField = enableBladeRootField; EnableBladeRootEndurance = enableBladeRootEndurance;
         if ((enableBladeActionDemo ? 1 : 0) + (enableBladeRootCombat ? 1 : 0) + (enableBladeRootField ? 1 : 0) + (enableBladeRootEndurance ? 1 : 0) > 1) throw new ArgumentException("mobile_blade_modes_are_mutually_exclusive");
@@ -160,6 +162,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         EnableCombatFuhuStop=enableCombatFuhuStop;
         if(enableCombatBasicAttack&&!enableCombatPractice)throw new ArgumentException("mobile_combat_basic_attack_profile_conflict");
         EnableCombatBasicAttack=enableCombatBasicAttack;
+        EnableGsNpcHealthV2=enableGsNpcHealthV2;ValidateGsNpcHealthClientOptions(enableGsNpcHealthV2,(nameof(requireGodotPresentation),requireGodotPresentation),(nameof(enableOnePath),enableOnePath),(nameof(enableRepeatedPath),enableRepeatedPath),(nameof(enableNativeClock),enableNativeClock),(nameof(enableOwnerHpAdmission),enableOwnerHpAdmission),(nameof(enableOrdinaryCreature),enableOrdinaryCreature),(nameof(enableCrossMap),enableCrossMap),(nameof(enableNpcWalk),enableNpcWalk),(nameof(enableTwoPlayer),enableTwoPlayer),(nameof(enableTwoPlayerCrossMap),enableTwoPlayerCrossMap),(nameof(enableEquipmentPreview),enableEquipmentPreview),(nameof(enableEquipmentCrossMap),enableEquipmentCrossMap),(nameof(enableNpcDialogue),enableNpcDialogue),(nameof(enableTaskValueNotifications),enableTaskValueNotifications),(nameof(enableManualLevelUp),enableManualLevelUp),(nameof(enableStarter261),enableStarter261),(nameof(enableCombatPractice),enableCombatPractice),(nameof(enableCombatDensity),enableCombatDensity),(nameof(enableCombatSecond),enableCombatSecond),(nameof(enableCombatField),enableCombatField),(nameof(enableCombatRetaliation),enableCombatRetaliation),(nameof(enableCombatRevive),enableCombatRevive),(nameof(enableCombatRemoteLife),enableCombatRemoteLife),(nameof(enableCombatFuhu),enableCombatFuhu),(nameof(enableCombatWenshu),enableCombatWenshu),(nameof(enableCombatMedicine),enableCombatMedicine),(nameof(enableCombatWander),enableCombatWander),(nameof(enableCombatMedicineShortcut),enableCombatMedicineShortcut),(nameof(enableCombatDensityWander),enableCombatDensityWander),(nameof(enableCombatHpMedicine),enableCombatHpMedicine),(nameof(enableCombatChase),enableCombatChase),(nameof(enableCombatFieldWander),enableCombatFieldWander),(nameof(enableCombatHpMedicineShortcut),enableCombatHpMedicineShortcut),(nameof(enableCombatDensityChase),enableCombatDensityChase),(nameof(enableCombatWeituo),enableCombatWeituo),(nameof(enableIronSpear),enableIronSpear),(nameof(enableCombatDaxumi),enableCombatDaxumi),(nameof(enableWeaponSupply),enableWeaponSupply),(nameof(enableCombatFuhuTiming),enableCombatFuhuTiming),(nameof(enableCombatLuohanTiming),enableCombatLuohanTiming),(nameof(enableCombatJiayeTiming),enableCombatJiayeTiming),(nameof(enableWeaponInstance),enableWeaponInstance),(nameof(enableCombatBasicAttack),enableCombatBasicAttack),(nameof(enableEquipmentCombat),enableEquipmentCombat),(nameof(enableRemoteCombatPreview),enableRemoteCombatPreview),(nameof(enableRemoteCombatJiayePreview),enableRemoteCombatJiayePreview),(nameof(enableRemoteCombatFuhuPreview),enableRemoteCombatFuhuPreview),(nameof(enableCombatLuohanStop),enableCombatLuohanStop),(nameof(enableCombatJiayeStop),enableCombatJiayeStop),(nameof(enableCombatFuhuStop),enableCombatFuhuStop),(nameof(enableMultiCornerPath),enableMultiCornerPath),(nameof(femaleProfile),femaleProfile),(nameof(femaleEquipment),femaleEquipment),(nameof(femaleTwoPlayer),femaleTwoPlayer),(nameof(enableTumoDemo),enableTumoDemo),(nameof(enableBladeActionDemo),enableBladeActionDemo),(nameof(enableBladeRootCombat),enableBladeRootCombat),(nameof(enableBladeRootField),enableBladeRootField),(nameof(enableBladeRootEndurance),enableBladeRootEndurance),(nameof(enableGsNpcHealthV2),enableGsNpcHealthV2));
         if(enableIronSpear&&(!enableEquipmentCrossMap||!enableStarter261||!enableCombatPractice))throw new ArgumentException("mobile_iron_spear_profile_conflict");
         EnableIronSpear=enableIronSpear;
         if(enableWeaponSupply&&!enableIronSpear)throw new ArgumentException("mobile_weapon_supply_requires_iron_spear");
@@ -215,8 +218,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public async Task<bool> ConnectAsync(string host, int port)
     {
-        _multiCornerPathAccepted=false; _femaleProfileAccepted=false; _femaleEquipmentAccepted=false; _tumoDemoAccepted=false;
-        RetireTaskNotificationAuthentication();
+        ResetAuthenticationCapabilities();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         ResetNpcDialogueConnection(); ResetLifeSkillConnection();
         long generation = ++ConnectionGeneration; AuthenticationGeneration++;
@@ -257,6 +259,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareMedicineAuthentication(opcode,value);
         value = PrepareRootMedicineAuthentication(opcode,value);
         value = PrepareRootWeaponAuthentication(opcode,value);
+        value = PrepareConfiguredEquipmentAuthentication(opcode,value);
         value = PrepareChanyuanAuthentication(opcode,value);
         value = PrepareIronSpearAuthentication(opcode,value);
         value = PrepareWanderAuthentication(opcode,value);
@@ -279,7 +282,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             _rootMedicineRetired = rootMedicineLeavingPrefix;
             _rootWeaponRetired = rootWeaponLeavingPrefix;
             _chanyuanRetired = chanyuanLeavingPrefix;
-            if (opcode == Op.Logout) { AuthenticationGeneration++; RetireTaskNotificationAuthentication(); }
+            if (opcode == Op.Logout) { AuthenticationGeneration++; ResetAuthenticationCapabilities(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
         if(opcode==MobileTumoDemoOp.StateRequest || opcode==MobileBladeGasSupplyContract.Request)
@@ -425,90 +428,11 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (auth.RuntimeMode != (EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.RuntimeMode : EnableBladeRootField ? MobileBladeRootFieldContract.RuntimeMode : EnableBladeRootCombat ? MobileBladeRootCombatContract.RuntimeMode : EnableBladeActionDemo ? MobileBladeActionContract.RuntimeMode : FemaleTwoPlayer ? FemaleTwoPlayerRuntimeMode : EnableFemaleEquipment ? MobileFemaleEquipmentCatalog.RuntimeMode : FemaleProfile ? FemaleProfileRuntimeMode : EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
-                    if(auth.CombatMedicineShortcutAccepted!=EnableCombatMedicineShortcut)throw new InvalidDataException("mobile_medicine_shortcut_not_accepted");
-                    _medicineShortcutAccepted=auth.CombatMedicineShortcutAccepted;
-                    if(auth.CombatHpMedicineShortcutAccepted!=EnableCombatHpMedicineShortcut)throw new InvalidDataException("mobile_hp_medicine_shortcut_not_accepted");
-                    _hpMedicineShortcutAccepted=auth.CombatHpMedicineShortcutAccepted;
-                    if(auth.CombatWanderAccepted!=EnableCombatWander)throw new InvalidDataException("mobile_combat_wander_not_accepted");
-                    _combatWanderAccepted=auth.CombatWanderAccepted;
-                    if(auth.CombatDensityWanderAccepted!=EnableCombatDensityWander)throw new InvalidDataException("mobile_combat_density_wander_not_accepted");
-                    _combatDensityWanderAccepted=auth.CombatDensityWanderAccepted;
-                    if(auth.CombatFieldWanderAccepted!=EnableCombatFieldWander)throw new InvalidDataException("mobile_combat_field_wander_not_accepted");
-                    _combatFieldWanderAccepted=auth.CombatFieldWanderAccepted;
-                    if(auth.CombatChaseAccepted!=EnableCombatChase)throw new InvalidDataException("mobile_combat_chase_not_accepted");
-                    _combatChaseAccepted=auth.CombatChaseAccepted;
-                    if(auth.CombatDensityChaseAccepted!=EnableCombatDensityChase)throw new InvalidDataException("mobile_combat_density_chase_not_accepted");
-                    _combatDensityChaseAccepted=auth.CombatDensityChaseAccepted;
-                    if(auth.CombatMedicineAccepted!=EnableCombatMedicine)throw new InvalidDataException("mobile_medicine_capability_not_accepted");
-                    _medicineAccepted=auth.CombatMedicineAccepted;
-                    if(auth.CombatHpMedicineAccepted!=EnableCombatHpMedicine)throw new InvalidDataException("mobile_hp_medicine_capability_not_accepted");
-                    _hpMedicineAccepted=auth.CombatHpMedicineAccepted;
-                    if(auth.CombatPracticeAccepted!=EnableCombatPractice)throw new InvalidDataException("mobile_combat_capability_not_accepted");
-                    _combatPracticeAccepted=auth.CombatPracticeAccepted;
-                    if(auth.CombatDensityAccepted!=EnableCombatDensity)throw new InvalidDataException("mobile_combat_density_capability_not_accepted");
-                    _combatDensityAccepted=auth.CombatDensityAccepted;
-                    if(auth.CombatSecondAccepted!=EnableCombatSecond)throw new InvalidDataException("mobile_combat_second_capability_not_accepted");
-                    _combatSecondAccepted=auth.CombatSecondAccepted;
-                    if(auth.CombatFuhuAccepted!=EnableCombatFuhu)throw new InvalidDataException("mobile_combat_fuhu_capability_not_accepted");
-                    _combatFuhuAccepted=auth.CombatFuhuAccepted;
-                    if(auth.CombatFuhuTimingAccepted!=EnableCombatFuhuTiming)throw new InvalidDataException("mobile_combat_fuhu_timing_capability_not_accepted");
-                    _combatFuhuTimingAccepted=auth.CombatFuhuTimingAccepted;
-                    if(auth.CombatLuohanTimingAccepted!=EnableCombatLuohanTiming)throw new InvalidDataException("mobile_combat_luohan_timing_capability_not_accepted");
-                    _combatLuohanTimingAccepted=auth.CombatLuohanTimingAccepted;
-                    if(auth.MultiCornerPathAccepted!=EnableMultiCornerPath)throw new InvalidDataException("mobile_multicorner_path_capability_not_accepted");
-                    _multiCornerPathAccepted=auth.MultiCornerPathAccepted;
-                    AcceptTumoDemoAuthentication(auth);
-                    AcceptRootMedicineAuthentication(auth);
-                    AcceptRootWeaponAuthentication(auth);
-                    AcceptChanyuanAuthentication(auth);
-                    AcceptFemaleProfileAuthentication(auth);
-                    AcceptFemaleEquipmentAuthentication(auth);
-                    if(auth.CombatLuohanStopAccepted!=EnableCombatLuohanStop)throw new InvalidDataException("mobile_combat_luohan_stop_capability_not_accepted");
-                    _combatLuohanStopAccepted=auth.CombatLuohanStopAccepted;
-                    if(auth.CombatJiayeStopAccepted!=EnableCombatJiayeStop)throw new InvalidDataException("mobile_combat_jiaye_stop_capability_not_accepted");
-                    _combatJiayeStopAccepted=auth.CombatJiayeStopAccepted;
-                    if(auth.CombatFuhuStopAccepted!=EnableCombatFuhuStop)throw new InvalidDataException("mobile_combat_fuhu_stop_capability_not_accepted");
-                    _combatFuhuStopAccepted=auth.CombatFuhuStopAccepted;
-                    if(auth.CombatJiayeTimingAccepted!=EnableCombatJiayeTiming)throw new InvalidDataException("mobile_combat_jiaye_timing_capability_not_accepted");
-                    _combatJiayeTimingAccepted=auth.CombatJiayeTimingAccepted;
-                    if(auth.CombatBasicAttackAccepted!=EnableCombatBasicAttack)throw new InvalidDataException("mobile_combat_basic_attack_capability_not_accepted");
-                    _combatBasicAttackAccepted=auth.CombatBasicAttackAccepted;
-                    if(auth.CombatWenshuAccepted!=EnableCombatWenshu)throw new InvalidDataException("mobile_combat_wenshu_capability_not_accepted");
-                    _combatWenshuAccepted=auth.CombatWenshuAccepted;
-                    if(auth.CombatWeituoAccepted!=EnableCombatWeituo)throw new InvalidDataException("mobile_combat_weituo_capability_not_accepted");
-                    _combatWeituoAccepted=auth.CombatWeituoAccepted;
-                    if(auth.CombatDaxumiAccepted!=EnableCombatDaxumi)throw new InvalidDataException("mobile_combat_daxumi_capability_not_accepted");
-                    _combatDaxumiAccepted=auth.CombatDaxumiAccepted;
-                    if(auth.IronSpearAccepted!=EnableIronSpear)throw new InvalidDataException("mobile_iron_spear_capability_not_accepted");
-                    _ironSpearAccepted=auth.IronSpearAccepted;
-                    if(auth.WeaponSupplyAcceptedVersion!=(EnableWeaponSupply?MobileWeaponSupplyCatalog.Version:0))throw new InvalidDataException("mobile_weapon_supply_capability_not_accepted");
-                    _weaponSupplyAcceptedVersion=auth.WeaponSupplyAcceptedVersion;
-                    if(auth.WeaponInstanceAccepted!=EnableWeaponInstance)throw new InvalidDataException("mobile_weapon_instance_capability_not_accepted");
-                    if(auth.RemoteCombatPreviewAccepted!=EnableRemoteCombatPreview)throw new InvalidDataException("mobile_remote_combat_preview_capability_not_accepted");
-                    _remoteCombatPreviewAccepted=auth.RemoteCombatPreviewAccepted;
-                    if(auth.RemoteCombatJiayePreviewAccepted!=EnableRemoteCombatJiayePreview)throw new InvalidDataException("mobile_remote_combat_jiaye_preview_capability_not_accepted");
-                    _remoteCombatJiayePreviewAccepted=auth.RemoteCombatJiayePreviewAccepted;
-                    if(auth.RemoteCombatFuhuPreviewAccepted!=EnableRemoteCombatFuhuPreview)throw new InvalidDataException("mobile_remote_combat_fuhu_preview_capability_not_accepted");
-                    _remoteCombatFuhuPreviewAccepted=auth.RemoteCombatFuhuPreviewAccepted;
-                    if(auth.EquipmentCombatAccepted!=EnableEquipmentCombat)throw new InvalidDataException("mobile_equipment_combat_capability_not_accepted");
-                    if(auth.CombatFieldAccepted!=EnableCombatField)throw new InvalidDataException("mobile_combat_field_capability_not_accepted");
-                    _combatFieldAccepted=auth.CombatFieldAccepted;
-                    if(auth.CombatRetaliationAccepted!=EnableCombatRetaliation)throw new InvalidDataException("mobile_combat_retaliation_capability_not_accepted");
-                    _combatRetaliationAccepted=auth.CombatRetaliationAccepted;
-                    if(auth.CombatReviveAccepted!=EnableCombatRevive)throw new InvalidDataException("mobile_combat_revive_capability_not_accepted");
-                    _combatReviveAccepted=auth.CombatReviveAccepted;
-                    if(auth.CombatRemoteLifeAccepted!=EnableCombatRemoteLife)throw new InvalidDataException("mobile_combat_remote_life_capability_not_accepted");
-                    _combatRemoteLifeAccepted=auth.CombatRemoteLifeAccepted;
-                    if(auth.Starter261Accepted!=EnableStarter261)
-                    { Fail("mobile_starter261_capability_unsupported");return; }
-                    _starter261Accepted=auth.Starter261Accepted;
-                    if(auth.ManualLevelUpAccepted != EnableManualLevelUp)
-                    { Fail("mobile_manual_level_capability_unsupported"); return; }
-                    _manualLevelUpAccepted=auth.ManualLevelUpAccepted;
-                    if (auth.TaskValueNotificationsAccepted != EnableTaskValueNotifications)
-                    { Fail("mobile_task_notification_capability_unsupported"); return; }
-                    RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    var authenticationDecision = PreflightAuthentication(auth);
+                    RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies();
                     AcknowledgeNpcDialogueRetirementFence();
+                    CommitAuthentication(authenticationDecision);
+                    AuthenticationGeneration++;
                     AcceptTaskNotificationAuthentication(auth.TaskValueNotificationsAccepted);
                     Phase = MobileBootstrapPhase.Authenticated;
                 }
@@ -516,7 +440,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
             case Op.Result:
             case Op.Pong:
                 ControlDecodeCount++;
-                if (!ConnectionKeepalive.TryDecodeResult(packet, out var result) || !ValidRequestId(result.RequestId))
+                bool configuredResult=TryDecodeConfiguredEquipmentSelection(packet,out var result,out bool staleConfiguredResult);
+                if(configuredResult&&staleConfiguredResult)return;
+                if ((!configuredResult&&!ConnectionKeepalive.TryDecodeResult(packet,out result)) || !ValidRequestId(result.RequestId))
                     throw new InvalidDataException("mobile_control_metadata_invalid");
                 if (packet.Opcode == Op.Result && result.RequestId.Length == 0 && result.Error == "session_replaced")
                 { Fail("mobile_session_replaced"); return; }
@@ -536,6 +462,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                 if (requestOpcode == Op.CharacterSelect)
                 {
                     if (Phase != MobileBootstrapPhase.Selecting) return;
+                    if(result.Success) AcceptConfiguredEquipmentSelection(result.ConfiguredEquipment);
                     _selectionAccepted = result.Success;
                     if (result.Success) _phaseDeadline.Begin(_milliseconds());
                     if (!result.Success) { RetireScope(); Phase = MobileBootstrapPhase.Authenticated; }
@@ -695,10 +622,12 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     if (obj.Body is HeroCreateBody heroBody)
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractRootMedicineInventory(obj.Guid,heroBody) ?? ExtractMedicineInventory(obj.Guid,heroBody) : null;
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted);
-                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted);
+                        if(!_configuredEquipmentAccepted&&(inventoryBag??heroBody.Hero.Inventory.Bag).Concat(heroBody.Hero.Inventory.Equipment).Any(x=>ConfiguredWeaponDefinitions.FindType(x.Item.TypeId) is not null))throw new InvalidDataException("configured_equipment_capability_required");
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView);
+                        if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView);
                         if(BladeRootMode && _rootMedicineAccepted)SyncRootMedicineSlots();
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
+                            if(AcceptedTaskFlowVersion==MobileTaskFlowContract.Version&&TaskFlowDomain?.Contains(heroBody.Values64[22])!=true)throw new InvalidDataException("mobile_task_flow_creation_experience");
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes, _renamedObjects);
                         InstallHeroLife(heroBody.Unit.IsDead);
@@ -870,7 +799,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     selfAttributes.Scope.MapEpoch!=ScopeEpoch||!ReferenceEquals(selfAttributes.Scope.CreationIdentity,selfHero)||
                     !_objects.TryGetValue(HeroGuid,out var selfObject)||selfObject.Body is not HeroCreateBody)
                     throw new InvalidDataException("mobile_hero_attributes_creation");
-                selfAttributes.ApplyPlayerLimited(selfUpdate, auraOnly: !EnableTwoPlayer, allowGrowth: EnableManualLevelUp && _manualLevelUpAccepted, allowMana: EnableCombatFuhu && _combatFuhuAccepted || EnableCombatMedicine && _medicineAccepted || TumoDemoAdmitted);
+                selfAttributes.ApplyPlayerLimited(selfUpdate, auraOnly: !EnableTwoPlayer, allowGrowth: EnableManualLevelUp && _manualLevelUpAccepted, allowMana: EnableCombatFuhu && _combatFuhuAccepted || EnableCombatMedicine && _medicineAccepted || TumoDemoAdmitted, taskFlowDomain: TaskFlowDomain);
                 if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
                     Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes,_renamedObjects);
                 ObserveHeroLifeHealth(selfUpdate);
@@ -1120,8 +1049,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
-        _multiCornerPathAccepted=false; _femaleProfileAccepted=false; _femaleEquipmentAccepted=false; _tumoDemoAccepted=false;
-        RetireTaskNotificationAuthentication();
+        ResetAuthenticationCapabilities();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
         while (Connection.Notices.TryDequeue(out _)) { }
@@ -1147,12 +1075,13 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireScope()
     {
+        _configuredEquipmentView=null;
         ClearTaskNotifications(); RetireLifeSkills();
         RetireMapScope(); _worldOwner = null;
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; _multiCornerPathAccepted=false; _femaleProfileAccepted=false; _femaleEquipmentAccepted=false; _tumoDemoAccepted=false; RetireTaskNotificationAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; ResetAuthenticationCapabilities(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
         ushort opcode = _pending[keepId]; _pending.Clear(); _controlDeadline.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
@@ -1281,7 +1210,7 @@ internal sealed class MobilePhaseDeadline
 // NEW finite equipment-preview state. Original packets retain their complete item serialization.
 public sealed record MobileEquipmentItem(int Storage,uint Slot,uint SerialNumber,uint Guid,uint TypeId,uint Owner,uint Creator)
 {
-    public string Name => TypeId switch {1001=>"戒刀",1005=>"飞鱼手",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??MobileFemaleEquipmentCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
+    public string Name => TypeId switch {1001=>"戒刀",1005=>"飞鱼手",1010=>"锡杖",2249=>"无我道人之四象法剑",2171=>"伏魔金刚之战意刀",2177=>"传经法师之禅静杖",7595=>"蓝鲸皮甲",1006=>"铁枪",_=>ConfiguredWeaponDefinitions.FindType(TypeId) is{} configured?configured.Name+" [NEW 配置装备]":MobileWeaponSupplyCatalog.FindType(TypeId)?.Name??MobileFemaleEquipmentCatalog.FindType(TypeId)?.Name??throw new InvalidDataException("equipment_type")};
     // Finite admitted inventory:7595 is the sole armor; all other declared types are weapons.
     public bool IsWeapon => TypeId!=7595;
     public uint EquipmentSlot => IsWeapon?10u:2u;
@@ -1313,8 +1242,9 @@ public sealed partial class MobileEquipmentState
             items.Any(i=>i.Storage==1&&next.Contains(i.Slot)))throw new InvalidDataException("root_medicine_equipment_slot");
         rootMedicineSlots=next.ToHashSet();
     }
-    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false,bool allowRootWeaponExtension=false)
+    public MobileEquipmentState(ObjGuid hero,HeroCreateBody body,IReadOnlyList<ItemInSlot>? inventoryBag=null,bool reserveMedicineSlot=false,bool reserveHpMedicineSlot=false,bool allowIronSpear=false,bool allowWeaponSupply=false,bool femaleEquipment=false,bool tumoDemo=false,bool luohanRoot=false,bool allowRootWeaponExtension=false,ConfiguredWeaponViewV2? configuredEquipment=null)
     {
+        if(configuredEquipment is not null)ConfiguredWeaponViewValidation.Validate(configuredEquipment,hero.Uid);this.configuredView=configuredEquipment is null?null:configuredEquipment with{Items=Array.AsReadOnly(configuredEquipment.Items.ToArray())};
         this.tumoDemo=tumoDemo;this.luohanRoot=luohanRoot;this.rootWeaponExtension=allowRootWeaponExtension;
         if(allowRootWeaponExtension&&!luohanRoot)throw new InvalidDataException("root_weapon_extension_requires_root_inventory");
         if(luohanRoot&&!tumoDemo)throw new InvalidDataException("luohan_equipment_requires_root_domain");
@@ -1325,7 +1255,7 @@ public sealed partial class MobileEquipmentState
         Hero=hero;this.allowWeaponSupply=allowWeaponSupply;this.allowIronSpear=allowIronSpear;this.reserveMedicineSlot=reserveMedicineSlot||allowIronSpear;this.reserveHpMedicineSlot=reserveHpMedicineSlot||allowIronSpear;
         if(body.Hero.Inventory.BagCapacity!=64)throw new InvalidDataException("equipment_bag_capacity");
         var next=(inventoryBag??body.Hero.Inventory.Bag).Select(x=>Read(1,x)).Concat(body.Hero.Inventory.Equipment.Select(x=>Read(0,x))).ToList();
-        Validate(next);if(tumoDemo&&(luohanRoot?!MobileRootWeaponInventoryCatalog.CompleteInitialSet(next.Select(i=>i.TypeId),rootWeaponExtension):next.Count!=1))throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
+        ValidateConfiguredMembership(next);Validate(next);if(tumoDemo&&(luohanRoot?!MobileRootWeaponInventoryCatalog.CompleteInitialSet(LegacyTypes(next),rootWeaponExtension):next.Count!=1))throw new InvalidDataException("tumo_equipment_initial_count");if(!femaleEquipment&&!tumoDemo&&next.Count(x=>x.TypeId!=1006&&!(allowWeaponSupply&&MobileWeaponSupplyCatalog.FindType(x.TypeId) is not null))!=6)throw new InvalidDataException("equipment_initial_count");items=next;
         CheckVisible(body.Player.VisibleEquipment);
     }
     private MobileEquipmentItem Read(int storage,ItemInSlot v)

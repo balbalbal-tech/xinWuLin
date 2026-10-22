@@ -96,7 +96,7 @@ public sealed partial class MobileBootstrapClient
     private bool TumoWeaponEquipped(MobileBladeActionDefinition definition) =>
         _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&
         EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&
-        equipment.LuohanRootDomain == BladeRootMode && (BladeRootMode ? MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.Items.Select(i=>i.TypeId),_rootWeaponSupplyAccepted) : equipment.Items.Count==1) &&
+        equipment.LuohanRootDomain == BladeRootMode && (BladeRootMode ? MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.LegacyItemTypes,_rootWeaponSupplyAccepted) : equipment.Items.Count==1) &&
         equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10) is { } item &&
         item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&
         (BladeRootMode ? MobileLuohanRootContract.MatchesEquipment(definition, weapon) : item.TypeId == 1001);
@@ -149,7 +149,7 @@ public sealed partial class MobileBootstrapClient
         if (!TumoIdle || !_combatHasSpeed) return "moving";
         if (!IsTumoTarget(target)) return "target_unavailable";
         if (EquipmentState is not { Active: true, Busy: false, TumoDomain: true, LuohanRootDomain: true } equipment ||
-            equipment.Hero != HeroGuid || !MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.Items.Select(i=>i.TypeId),_rootWeaponSupplyAccepted) || equipment.HasEquippedWeapon is null)
+            equipment.Hero != HeroGuid || !MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.LegacyItemTypes,_rootWeaponSupplyAccepted) || equipment.HasEquippedWeapon is null)
             return "blade_root_basic_attack_waiting_for_state";
         var item = equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10);
         BladeCooldownProjection? projection;
@@ -287,34 +287,54 @@ public sealed partial class MobileBootstrapClient
         if (opcode == Op.Logout) { _bladeRootStaffBasicAttackAccepted = false; _bladeRootGloveBasicAttackAccepted = false; _bladeRootBladeBasicAttackAccepted = false; _bladeRootBasicAttackAccepted = false; _bladeRootEnemyChaseAccepted = false; _bladeRootEnemyCombatAccepted = false; RetireBladeEnemyCombat(); _wuxiangObserverAccepted = false; _bladeObserverAccepted = false; _bladeObserverGloveGroupAccepted = false; _bladeObserverCompleteAccepted = false; RetireBladeObserver(); _tumoDemoAccepted = false; _bladeRootCombatAccepted = false; _bladeRootFieldAccepted = false; _bladeRootEnduranceAccepted = false; _bladeRootEnduranceCampAccepted = false; }
         return value;
     }
-    private void AcceptTumoDemoAuthentication(AuthResult auth)
+    private sealed record TumoAuthenticationDecision(bool WuxiangObserverAccepted, bool BladeRootStaffBasicAttackAccepted, bool BladeRootGloveBasicAttackAccepted, bool BladeRootBladeBasicAttackAccepted, bool BladeRootBasicAttackAccepted, bool BladeRootEnemyChaseAccepted, bool BladeRootEnemyCombatAccepted, bool BladeObserverAccepted, bool BladeObserverGloveGroupAccepted, bool BladeObserverCompleteAccepted, bool BladeRootEnduranceCampAccepted, bool TumoDemoAccepted, bool BladeRootCombatAccepted, bool BladeRootFieldAccepted, bool BladeRootEnduranceAccepted);
+    private TumoAuthenticationDecision PreflightTumoAuthentication(AuthResult auth)
     {
-        AcceptWuxiangObserverAuthentication(auth);
-        if(!MobilePlayerRootExtensionContract.AcceptsClientCatalog(BladeRootMode,auth.PlayerRootCatalogVersion))throw new InvalidDataException(MobilePlayerRootExtensionContract.UpgradeError);
+        bool wuxiangObserverAccepted = PreflightWuxiangObserverAuthentication(auth);
+        if(!MobileBladeManaV2Contract.AcceptsServerCatalog(BladeRootMode,auth.PlayerRootCatalogVersion))throw new InvalidDataException(MobilePlayerRootExtensionContract.UpgradeError);
         if(auth.BladeRootStaffBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootBasicAttackAccepted))throw new InvalidDataException("blade_staff_basic_unrequested_capability");
-        _bladeRootStaffBasicAttackAccepted=BladeRootMode&&auth.BladeRootStaffBasicAttackAccepted;
+        bool bladeRootStaffBasicAttackAccepted=BladeRootMode&&auth.BladeRootStaffBasicAttackAccepted;
         if(auth.BladeRootGloveBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootBasicAttackAccepted))throw new InvalidDataException("blade_glove_basic_unrequested_capability");
-        _bladeRootGloveBasicAttackAccepted=BladeRootMode&&auth.BladeRootGloveBasicAttackAccepted;
+        bool bladeRootGloveBasicAttackAccepted=BladeRootMode&&auth.BladeRootGloveBasicAttackAccepted;
         if(auth.BladeRootBladeBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootBasicAttackAccepted))throw new InvalidDataException("blade_blade_basic_unrequested_capability");
-        _bladeRootBladeBasicAttackAccepted=BladeRootMode&&auth.BladeRootBladeBasicAttackAccepted;
+        bool bladeRootBladeBasicAttackAccepted=BladeRootMode&&auth.BladeRootBladeBasicAttackAccepted;
         if(auth.BladeRootBasicAttackAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_basic_unrequested_capability");
-        _bladeRootBasicAttackAccepted=BladeRootMode&&auth.BladeRootBasicAttackAccepted;
+        bool bladeRootBasicAttackAccepted=BladeRootMode&&auth.BladeRootBasicAttackAccepted;
         if(auth.BladeRootEnemyChaseAccepted&&(!BladeRootMode||!auth.BladeRootEnemyCombatAccepted||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_enemy_chase_unrequested_capability");
-        _bladeRootEnemyChaseAccepted=BladeRootMode&&auth.BladeRootEnemyChaseAccepted;
+        bool bladeRootEnemyChaseAccepted=BladeRootMode&&auth.BladeRootEnemyChaseAccepted;
         if(auth.BladeRootEnemyCombatAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_enemy_unrequested_capability");
-        _bladeRootEnemyCombatAccepted=BladeRootMode&&auth.BladeRootEnemyCombatAccepted;
+        bool bladeRootEnemyCombatAccepted=BladeRootMode&&auth.BladeRootEnemyCombatAccepted;
         if(auth.BladeRootObserverCompleteAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_observer_complete_unrequested_capability");
         if(auth.BladeRootObserverGloveGroupAccepted&&(!BladeRootMode||!auth.BladeRootObserverAccepted))throw new InvalidDataException("blade_observer_glove_group_unrequested_capability");
         if(auth.BladeRootObserverAccepted&&!BladeRootMode)throw new InvalidDataException("blade_observer_unrequested_capability");
-        _bladeObserverAccepted=BladeRootMode&&auth.BladeRootObserverAccepted;
-        _bladeObserverGloveGroupAccepted=_bladeObserverAccepted&&auth.BladeRootObserverGloveGroupAccepted;
-        _bladeObserverCompleteAccepted=_bladeObserverAccepted&&auth.BladeRootObserverCompleteAccepted;
+        bool bladeObserverAccepted=BladeRootMode&&auth.BladeRootObserverAccepted;
+        bool bladeObserverGloveGroupAccepted=bladeObserverAccepted&&auth.BladeRootObserverGloveGroupAccepted;
+        bool bladeObserverCompleteAccepted=bladeObserverAccepted&&auth.BladeRootObserverCompleteAccepted;
         if (auth.TumoDemoAccepted || auth.BladeActionDemoAccepted != EnableBladeActionDemo || auth.BladeRootCombatAccepted != EnableBladeRootCombat || auth.BladeRootFieldAccepted != EnableBladeRootField || auth.BladeRootEnduranceAccepted != EnableBladeRootEndurance)
             throw new InvalidDataException("mobile_blade_action_demo_capability_not_accepted");
         if (auth.BladeRootEnduranceCampAccepted && (!EnableBladeRootEndurance || !auth.BladeRootEnduranceAccepted)) throw new InvalidDataException("blade_endurance_camp_unrequested_capability");
         if (auth.BladeRootEnduranceCampVersion != (auth.BladeRootEnduranceCampAccepted ? MobileBladeEnduranceCampContract.CatalogVersion : 0)) throw new InvalidDataException("blade_endurance_camp_catalog_version");
-        _bladeRootEnduranceCampAccepted = EnableBladeRootEndurance && auth.BladeRootEnduranceCampAccepted;
-        _tumoDemoAccepted = auth.BladeActionDemoAccepted; _bladeRootCombatAccepted = auth.BladeRootCombatAccepted; _bladeRootFieldAccepted = auth.BladeRootFieldAccepted; _bladeRootEnduranceAccepted = auth.BladeRootEnduranceAccepted;
+        bool bladeRootEnduranceCampAccepted = EnableBladeRootEndurance && auth.BladeRootEnduranceCampAccepted;
+        bool tumoDemoAccepted = auth.BladeActionDemoAccepted; bool bladeRootCombatAccepted = auth.BladeRootCombatAccepted; bool bladeRootFieldAccepted = auth.BladeRootFieldAccepted; bool bladeRootEnduranceAccepted = auth.BladeRootEnduranceAccepted;
+        return new TumoAuthenticationDecision(wuxiangObserverAccepted, bladeRootStaffBasicAttackAccepted, bladeRootGloveBasicAttackAccepted, bladeRootBladeBasicAttackAccepted, bladeRootBasicAttackAccepted, bladeRootEnemyChaseAccepted, bladeRootEnemyCombatAccepted, bladeObserverAccepted, bladeObserverGloveGroupAccepted, bladeObserverCompleteAccepted, bladeRootEnduranceCampAccepted, tumoDemoAccepted, bladeRootCombatAccepted, bladeRootFieldAccepted, bladeRootEnduranceAccepted);
+    }
+    private void CommitTumoAuthentication(TumoAuthenticationDecision decision)
+    {
+        _wuxiangObserverAccepted = decision.WuxiangObserverAccepted;
+        _bladeRootStaffBasicAttackAccepted = decision.BladeRootStaffBasicAttackAccepted;
+        _bladeRootGloveBasicAttackAccepted = decision.BladeRootGloveBasicAttackAccepted;
+        _bladeRootBladeBasicAttackAccepted = decision.BladeRootBladeBasicAttackAccepted;
+        _bladeRootBasicAttackAccepted = decision.BladeRootBasicAttackAccepted;
+        _bladeRootEnemyChaseAccepted = decision.BladeRootEnemyChaseAccepted;
+        _bladeRootEnemyCombatAccepted = decision.BladeRootEnemyCombatAccepted;
+        _bladeObserverAccepted = decision.BladeObserverAccepted;
+        _bladeObserverGloveGroupAccepted = decision.BladeObserverGloveGroupAccepted;
+        _bladeObserverCompleteAccepted = decision.BladeObserverCompleteAccepted;
+        _bladeRootEnduranceCampAccepted = decision.BladeRootEnduranceCampAccepted;
+        _tumoDemoAccepted = decision.TumoDemoAccepted;
+        _bladeRootCombatAccepted = decision.BladeRootCombatAccepted;
+        _bladeRootFieldAccepted = decision.BladeRootFieldAccepted;
+        _bladeRootEnduranceAccepted = decision.BladeRootEnduranceAccepted;
     }
     private void ReceiveTumoDemoState(Jianxia2.Shared.Packet packet)
     {
@@ -327,6 +347,7 @@ public sealed partial class MobileBootstrapClient
             _tumoStateRequest = null;
         }
         ValidateTumoDemoState(state);
+        if(EquipmentState is{} configuredState&&!configuredState.MatchesConfiguredWeaponState(state.Weapon))return;
         if (_tumoState is { } previous)
         {
             if (state.Generation != previous.Generation || state.MovementSession != previous.MovementSession)
@@ -370,13 +391,12 @@ public sealed partial class MobileBootstrapClient
     private void ValidateTumoDemoState(MobileTumoDemoState s)
     {
         if(BladeRootMode&&!MobileAggregatedQiRecoveryWireContract.MatchesState(s,RecoveryQiRuntimeMode))throw new InvalidDataException("aggregated_qi_recovery_live_definition_pin");
-        if(BladeRootMode&&s.ActionCatalogVersion!=MobileBladeRootCombatContract.ActionCatalogVersion)throw new InvalidDataException(MobilePlayerRootExtensionContract.UpgradeError);
+        if(BladeRootMode&&!MobileBladeManaV2Contract.MatchesCatalogVersion(s.ActionCatalogVersion,s.Definitions))throw new InvalidDataException(MobilePlayerRootExtensionContract.UpgradeError);
         if (s.PolicyId != (EnableBladeRootEndurance ? MobileBladeRootEnduranceContract.PolicyId : EnableBladeRootField ? MobileBladeRootFieldContract.PolicyId : EnableBladeRootCombat ? MobileBladeRootCombatContract.PolicyId : MobileBladeActionContract.PolicyId) || !s.Enabled || s.CharacterId != HeroGuid.Uid ||
             s.Generation <= 0 || string.IsNullOrEmpty(s.MovementSession) || s.MovementSession.Length > 128 ||
             s.MapId != EnteredMap!.InstanceGuid.MapId || s.StateSequence <= 0 || s.PositionRevision < 0 || s.PlayerRevision < 0 ||
             s.Revision < 0 || s.ServerTimeMs < 0 || s.SourceSkillId != 0 || s.DisplaySkillId != 0 || s.Level != 0 || s.ManaCost != 0 ||
-            s.ActionCatalogVersion != (BladeRootMode ? MobileBladeRootCombatContract.ActionCatalogVersion : MobileBladeActionContract.ActionCatalogVersion) ||
-            !(BladeRootMode ? MobileBladeRootCombatContract.IsCatalogShapeValid(s.Definitions) : MobileBladeActionContract.IsCatalogShapeValid(s.Definitions)) ||
+            !(BladeRootMode ? MobileBladeManaV2Contract.MatchesCatalogVersion(s.ActionCatalogVersion,s.Definitions) : s.ActionCatalogVersion==MobileBladeActionContract.ActionCatalogVersion&&MobileBladeActionContract.IsCatalogShapeValid(s.Definitions)) ||
             BladeRootMode && s.Definitions!.Any(d=>MobileGunsaoRootContract.IsGunsao(d.DefinitionId)&&!MobileGunsaoRootContract.MatchesWorldDefinition(d,EnableBladeRootEndurance)) ||
             BladeRootMode && s.Definitions!.Any(d=>MobileMingjingRootContract.IsMingjing(d.DefinitionId)&&!MobileMingjingRootContract.MatchesWorldDefinition(d,EnableBladeRootEndurance)) ||
             BladeRootMode&&s.Definitions.Any(d=>MobileBawangRootContract.IsBawang(d.DefinitionId)&&!MobileBawangRootContract.MatchesWorldDefinition(d,EnableBladeRootEndurance?MobileBladeRootEnduranceContract.RuntimeMode:EnableBladeRootField?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode)) ||
@@ -394,6 +414,7 @@ public sealed partial class MobileBootstrapClient
             throw new InvalidDataException("mobile_tumo_demo_state_domain");
         uint expectedWire=MobileRootWeaponInventoryCatalog.KnownWire(HeroGuid.Uid,w.Type,BladeRootMode&&_rootWeaponSupplyAccepted);
         long expectedInstance=MobileRootWeaponInventoryCatalog.KnownInstance(w.Type,BladeRootMode&&_rootWeaponSupplyAccepted);
+        if(BladeRootMode&&_configuredEquipmentAccepted&&_configuredEquipmentView?.Items.Any(i=>i.Type==w.Type&&i.Guid==w.WireGuid&&i.Serial==w.Serial&&i.Instance==w.SourceInstanceId)==true){expectedWire=w.WireGuid;expectedInstance=w.SourceInstanceId;}
         if (w.Known && (expectedWire==0||w.WireGuid!=expectedWire||w.Serial!=w.WireGuid||w.SourceInstanceId!=expectedInstance||
             !BladeRootMode&&w.Type!=1001||w.SourceGeneration!=1||w.BagSlot is < -1 or >63)||w.Approved&&!w.Known||!w.Known&&w.BagSlot!=-2)
             throw new InvalidDataException("mobile_tumo_demo_weapon_qualification");

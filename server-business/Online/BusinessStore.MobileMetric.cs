@@ -105,6 +105,7 @@ internal static class MobileMetricStorePolicy
         if(p.XQ16<65536||p.YQ16<65536||p.XQ16>100000L*65536||p.YQ16>100000L*65536)throw new InvalidDataException("metric_business_position_domain");return p;
     }
     internal static bool Eligible(OnlineState s,uint id)=>
+        s.AdventurePlayers.TryGetValue(id,out var taskPlayer)&&taskPlayer.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Eligible(s,id) :
         s.MobileTumoWorld is not null ? MobileTumoDemoPolicy.Eligible(s,id) :
         s.MobileFemaleProfile is not null ? MobileFemaleProfilePolicy.Eligible(s,id) :
         s.MobileMetricRecords.TryGetValue(id,out var metric)&&metric?.GrowthPolicy is not null

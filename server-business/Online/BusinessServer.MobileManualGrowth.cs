@@ -23,7 +23,7 @@ public sealed partial class BusinessServer
             peer.MobileWorld is not{Ready:true,SpeedReady:true,Runtime:{} runtime,PlayerConnection:{} lease} scope||
             lease.Character!=caller.CharacterId||lease.CharacterGeneration!=caller.Generation||
             !ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||
-            !MobileMetricGrowthPolicy.Eligible(_store.State,caller.CharacterId))return "mobile_growth_owner_required";
+            !(peer.TaskFlowVersionAccepted==MobileTaskFlowContract.Version?MobileTaskFlowPolicy.Eligible(_store.State,caller.CharacterId):MobileMetricGrowthPolicy.Eligible(_store.State,caller.CharacterId)))return "mobile_growth_owner_required";
         if(!mutation)return null;
         if(!OtherBusinessSaved||_store.PendingWantedMapEntry is not null)return "ordinary_growth_save_pending";
         if(_npc.HasOwnedInteraction(new(caller.CharacterId,caller.Generation))||_mobileOriginalNpcMenus.ContainsKey(peer.Id))
@@ -141,7 +141,7 @@ public sealed partial class BusinessServer
         if(!ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||peer.MobileWorld is not{} scope)
             throw new InvalidOperationException("mobile_growth_publication_owner");
         var actor=_store.State.Gameplay.Actors[lease.Character];var player=_store.State.AdventurePlayers[lease.Character];
-        if(actor.Level is <1 or >2||player.Experience is <0 or >10)throw new InvalidOperationException("mobile_growth_publication_domain");
+        if(actor.Level is <1 or >2||(HasMobileTaskFlow(peer)?!_mobileTaskFlowV2Catalog!.ExperienceDomain.Contains(player.Experience):player.Experience is <0 or >10))throw new InvalidOperationException("mobile_growth_publication_domain");
         SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(84,scope.Hero,ObjectPropertyType.Hero,[new(4,checked((ulong)actor.Level))])));
         SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(85,scope.Hero,ObjectPropertyType.Hero,[new(22,checked((ulong)player.Experience))])));
     }

@@ -12,7 +12,7 @@ internal static class MobileRootMedicineQuickUse
         bool failed, bool hpMedicine, long? hp, long? maxHp, long? mp, long? maxMp,
         Func<MobileRootMedicineItem, bool> canUse)
     {
-        bool known = MobileRootMedicineContract.IsStateValid(state);
+        bool known = MobileRootMedicineV2Contract.AnyState(state);
         var items = known ? state!.Items.Where(i => MobileRootMedicineContract.IsHp(i.SourceInstanceId) == hpMedicine)
             .OrderBy(i => i.SourceInstanceId).ToArray() : [];
         var item = items.FirstOrDefault();

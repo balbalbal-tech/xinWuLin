@@ -11,6 +11,20 @@ internal static class MobileBasicAttackPolicy
  // Explicit NEW practice values, deliberately neither fresh native attributes nor mobile X40.
  internal static BasicAttackKnownInputs Inputs {get;}=new(true,new(60,101),0,100,0,4,3,10,0,0);
  internal static string ProfileSha256=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(Inputs,BusinessStore.Json)+":"+BasicAttackSource.FiniteContract+":NEW-xorshift32;selected-only-width1;source-Core-frames;mobile-action1067;cap128");
+ internal static string ProfileFor(Jianxia2.Shared.MobileNpcHealthDomainV2? domain)=>domain is null?ProfileSha256:AdventureInitialPolicy.Digest(ProfileSha256+":npc-health-v2:"+domain.DomainId);
+ internal static Jianxia2.Shared.MobileNpcHealthDomainV2? RequireDomain(StoredMobileBasicAttack value)
+ {
+  if(value.Policy==Id&&value.NpcHealthDomainV2 is null)return null;
+  if(value.Policy!=Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy||value.NpcHealthDomainV2 is not {} domain)throw new InvalidDataException("basic_health_version");
+  return OrdinaryGsHealthDomains.Current.Require(domain);
+ }
+ internal static void RequireTarget(MobilePracticeTargetStamp target,Jianxia2.Shared.MobileNpcHealthDomainV2? domain)
+ {
+  if(domain is null){MobilePracticeSkillPolicy.RequireTarget(target);return;}
+  Jianxia2.Shared.MobileNpcHealthDomainContract.ValidateDescriptor(domain);
+  if(target is null||!MobilePracticeSkillPolicy.ValidOperation(target.SessionEpoch)||target.TargetUid!=28732||target.CreationGeneration<=0||target.Revision<=0||
+   target.Hp<1||target.Hp>domain.MaxHp||target.MaxHp!=domain.MaxHp||target.TargetLevel!=9)throw new InvalidDataException("basic_health_v2_target");
+ }
  internal static string Hash<T>(T value)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(value,BusinessStore.Json));
  internal static int NextAttack(ref uint seed){unchecked{seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;}return (int)(seed&0x7fffffffu);}
  internal static void RequireOwner(OnlineState state,uint id,int generation)
@@ -28,7 +42,8 @@ internal static class MobileBasicAttackPolicy
   {
    if(m.BasicAttack is not {} v)continue;
    RequireOwner(state,id,checked((int)m.CharacterGeneration));
-   if(v.Policy!=Id||v.SourceSha256!=SourceSha256||v.ProfileSha256!=ProfileSha256||v.Generation!=m.CharacterGeneration||
+   var domain=RequireDomain(v);
+   if(v.SourceSha256!=SourceSha256||v.ProfileSha256!=ProfileFor(domain)||v.Generation!=m.CharacterGeneration||
     v.InitialAttackSeed==0||v.Casts is null||v.Casts.Count is <1 or >MaximumCasts)
     throw new InvalidDataException("basic_store_header");
    uint probability=v.InitialProbabilitySeed,attack=v.InitialAttackSeed;long sequence=0,lastTime=state.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds();
@@ -39,7 +54,7 @@ internal static class MobileBasicAttackPolicy
      c.AcceptedMs<lastTime||c.AcceptedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-MinimumActionMs||
      c.OccupiedUntilMs!=c.AcceptedMs+MinimumActionMs||c.DispatchFrame<0||c.Status is not("pending" or "resolved" or "cancelled"))
      throw new InvalidDataException("basic_root_order");
-    MobilePracticeSkillPolicy.RequireTarget(c.Target);RequireOrigin(c.Origin);
+    RequireTarget(c.Target,domain);RequireOrigin(c.Origin);
     long eventTime=c.AcceptedMs;
     if(c.ActivatedFrame is {} activation)
     {
@@ -51,7 +66,7 @@ internal static class MobileBasicAttackPolicy
     else if(c.ActivatedMs is not null||c.Impact is not null)throw new InvalidDataException("basic_missing_activation");
     if(c.Impact is {} impact)
     {
-     RequireOrigin(impact.TargetPoint);MobilePracticeSkillPolicy.RequireTarget(impact.TargetBefore);
+     RequireOrigin(impact.TargetPoint);RequireTarget(impact.TargetBefore,domain);
      var t=impact.TargetBefore;
      if(impact.ResolvedMs<eventTime||t.SessionEpoch!=c.Target.SessionEpoch||t.TargetUid!=c.Target.TargetUid||
       t.CreationGeneration!=c.Target.CreationGeneration||t.Revision<c.Target.Revision||

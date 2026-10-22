@@ -4,15 +4,18 @@ namespace Jianxia2.BusinessHost;
 internal sealed partial class BusinessStore
 {
  internal bool MobileBasicAttackEnabled {get;private set;}
- internal void ConfigureMobileBasicAttack(bool enabled)
- {if(enabled&&!MobileGrowthEnabled)throw new InvalidOperationException("basic_requires_growth_owner");MobileBasicAttackEnabled=enabled;}
+ internal Jianxia2.Shared.MobileNpcHealthDomainV2? MobileBasicNpcHealthDomain {get;private set;}
+ internal void ConfigureMobileBasicAttack(bool enabled,Jianxia2.Shared.MobileNpcHealthDomainV2? npcHealthDomain=null)
+ {if(enabled&&!MobileGrowthEnabled)throw new InvalidOperationException("basic_requires_growth_owner");if(npcHealthDomain is not null){if(!enabled)throw new InvalidOperationException("basic_health_requires_basic");OrdinaryGsHealthDomains.Current.Require(npcHealthDomain);}MobileBasicAttackEnabled=enabled;MobileBasicNpcHealthDomain=npcHealthDomain;}
  private StoredMobileMetric RequireBasicProposal(OnlineState next,uint id,int generation,long now)
  {
   if(!MobileBasicAttackEnabled||ReferenceEquals(next,State))throw new InvalidOperationException("basic_private_proposal_required");
   MobileBasicAttackPolicy.RequireOwner(next,id,generation);MobileBasicAttackPolicy.Validate(next);
   if(now<next.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-MobileBasicAttackPolicy.MinimumActionMs)
    throw new InvalidDataException("basic_clock_domain");
-  return next.MobileMetricRecords[id];
+  var metric=next.MobileMetricRecords[id];
+  if(metric.BasicAttack is {} old&&MobileBasicAttackPolicy.RequireDomain(old)!=MobileBasicNpcHealthDomain)throw new InvalidOperationException("basic_health_history_domain_mismatch_fresh_profile_required");
+  return metric;
  }
  private static void PutBasic(OnlineState next,uint id,StoredMobileMetric metric,StoredMobileBasicAttack value)
  {
@@ -33,12 +36,12 @@ internal sealed partial class BusinessStore
   if(m.PracticeSkill?.Casts.LastOrDefault()?.Status=="pending"||v?.Casts.LastOrDefault()?.Status=="pending")throw new InvalidOperationException("basic_shared_pending");
   if(!MobilePracticeSkillPolicy.ValidOperation(operation)||frame<0||(v?.Casts.Count??0)>=MobileBasicAttackPolicy.MaximumCasts)
    throw new InvalidDataException("basic_operation_frame_capacity");
-  MobilePracticeSkillPolicy.RequireTarget(target);MobileBasicAttackPolicy.RequireOrigin(origin);
+  MobileBasicAttackPolicy.RequireTarget(target,MobileBasicNpcHealthDomain);MobileBasicAttackPolicy.RequireOrigin(origin);
   if(v is null)
   {
    if(initialAttack==0)throw new InvalidDataException("basic_attack_seed_zero");
-   v=new(MobileBasicAttackPolicy.Id,MobileBasicAttackPolicy.SourceSha256,MobileBasicAttackPolicy.ProfileSha256,generation,
-    initialProbability,initialAttack,initialProbability,initialAttack,[]);
+   v=new(MobileBasicNpcHealthDomain is null?MobileBasicAttackPolicy.Id:Jianxia2.Shared.MobileNpcHealthDomainContract.BasicAttackPolicy,MobileBasicAttackPolicy.SourceSha256,MobileBasicAttackPolicy.ProfileFor(MobileBasicNpcHealthDomain),generation,
+    initialProbability,initialAttack,initialProbability,initialAttack,[]){NpcHealthDomainV2=MobileBasicNpcHealthDomain};
   }
   var root=new MobileBasicRootReceipt(v.Casts.Count+1L,operation,now,checked(now+MobileBasicAttackPolicy.MinimumActionMs),frame,origin,target,"pending");
   PutBasic(next,id,m,v with{Casts=v.Casts.Append(root).ToArray()});return root;
@@ -62,7 +65,7 @@ internal sealed partial class BusinessStore
   var(m,v,c)=RequireBasicRoot(next,id,generation,sequence,now);
   if(c.Impact is not null||c.RetiredFrame is not null||MobilePlayerDeathPolicy.IsDead(m)||MobileEquipmentExchangePolicy.CurrentWeapon(next,id) is not null)
    throw new InvalidOperationException("basic_duplicate_or_unavailable_impact");
-  MobilePracticeSkillPolicy.RequireTarget(target);MobileBasicAttackPolicy.RequireOrigin(point);
+  MobileBasicAttackPolicy.RequireTarget(target,MobileBasicNpcHealthDomain);MobileBasicAttackPolicy.RequireOrigin(point);
   uint attack=v.AttackSeed;
   var trace=BasicAttackSource.Resolve(1,1,BasicAttackSource.FiniteContract,MobileBasicAttackPolicy.Inputs,target.Hp,v.ProbabilitySeed,()=>MobileBasicAttackPolicy.NextAttack(ref attack));
   return PutBasicRoot(next,id,m,v,c with{Impact=new(frame,now,target,point,trace)},trace.SeedAfter,attack);

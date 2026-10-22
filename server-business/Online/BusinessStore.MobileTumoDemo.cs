@@ -144,9 +144,9 @@ internal static class MobileTumoDemoPolicy
             OrdinaryRootDefinitions.ForBlade(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeGloveBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.ForGlove(state):MobileBladeRootCombatPolicy.WorldEnabled(state)&&definition.DefinitionId==MobileBladeStaffBasicAttackContract.DefinitionId?
             OrdinaryRootDefinitions.ForStaff(state):MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?
-            (historical?BladeRootEnduranceDefinitions.Find(definition.DefinitionId):BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId)):MobileBladeRootCombatPolicy.WorldEnabled(state)?
-            (historical?BladeRootCombatDefinitions.Find(definition.DefinitionId):BladeRootCombatDefinitions.Find(definition.DisplaySkillId)):BladeActionDefinitions.Find(definition.DisplaySkillId);
-        if(definition is null||exact is null||definition!=exact||!historical&&MobileAggregatedQiRecoveryDefinitions.Family(definition.DefinitionId)>0&&!MobileAggregatedQiExtensionContract.IsResourceDefinition(definition.DefinitionId)&&!MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId))
+            (historical?BladeRootEnduranceDefinitions.Find(definition.DefinitionId):BladeRootEnduranceDefinitions.Find(definition.DisplaySkillId,MobileBladeRootCombatPolicy.CostV2WorldEnabled(state))):MobileBladeRootCombatPolicy.WorldEnabled(state)?
+            (historical?BladeRootCombatDefinitions.Find(definition.DefinitionId):BladeRootCombatDefinitions.Find(definition.DisplaySkillId,MobileBladeRootCombatPolicy.CostV2WorldEnabled(state))):BladeActionDefinitions.Find(definition.DisplaySkillId);
+        if(definition is null||exact is null||definition!=exact||MobileBladeManaV2Contract.IsV2(definition.DefinitionId)&&!MobileBladeRootCombatPolicy.CostV2WorldEnabled(state)||!historical&&MobileAggregatedQiRecoveryDefinitions.Family(definition.DefinitionId)>0&&!MobileAggregatedQiExtensionContract.IsResourceDefinition(definition.DefinitionId)&&!MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId))
             throw new InvalidDataException("blade_action_cast_definition");
         return exact;
     }
@@ -339,6 +339,7 @@ internal static class MobileTumoDemoPolicy
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.DachengPassive!=dachengPassive||
             ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+        ConfiguredWeaponPolicy.RequireLegacyCombat(next,id);
         if(next.MobileMetricRecords[id].Resources.Hp<=0||MobileRootEnemyCombatPolicy.IsDead(next.MobileMetricRecords[id]))
             throw new InvalidOperationException("root_enemy_player_dead");
         if(casts.GasSupplies?.Any(r=>r.OperationId==operation)==true)

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+<ItemGroup><Reference Include="$(OldHostBin)/*.dll" /></ItemGroup>
+<Target Name="RequireFrozenOldHost" BeforeTargets="ResolveReferences"><Error Condition="'$(OldHostBin)' == ''" Text="Supply frozen 260 OldHostBin; never compile against the v2 candidate." /></Target>
+</Project>

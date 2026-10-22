@@ -32,6 +32,7 @@ public sealed partial class BusinessServer
     {
         long generation=PracticeCreation(old.CreationIdentity);
         return !AllBusinessSaved||_unpublishedRecoveryRequired||_mobilePracticeCasts.Count!=0||MobileBladeRootReplacementBlocked(old,generation)||
+            _store.State.MobileMetricRecords.Values.Any(m=>m.BasicAttack?.Casts.LastOrDefault() is {Status:"pending"} basic&&basic.Target.SessionEpoch==_mobilePracticeWorldEpoch&&basic.Target.TargetUid==old.Subject.SourceNpcId&&basic.Target.CreationGeneration==generation)||
             _store.State.MobileMetricRecords.Values.Any(m=>m.PracticeSkill?.Casts.LastOrDefault() is {Status:"pending"} c&&
                 c.Target.SessionEpoch==_mobilePracticeWorldEpoch&&c.Target.TargetUid==old.Subject.SourceNpcId&&c.Target.CreationGeneration==generation);
     }
@@ -41,8 +42,9 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("combat_rebuild_common_admission");
         var maps=_mobileOrdinaryMaps??throw new InvalidOperationException("combat_rebuild_maps");
         var snap=old.Creature.Capture();
-        if(!snap.Live||!snap.IsDead||old.Creature.CombatTargetHealth is not{} health||snap.ResourceState.MaxHp!=health.MaxHp||
-            health!=(MobileBladeRootEnduranceEnabled&&Jianxia2.Shared.MobileBladeEnduranceCampContract.IsTarget(old.Subject.SourceNpcId)?Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth:Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth)||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
+        var health=old.Creature.CombatTargetHealth;var gsDomain=old.Creature.GsHealthDomain;
+        if(!snap.Live||!snap.IsDead||snap.ResourceState.MaxHp!=old.Creature.CombatMaximumHp||
+            (gsDomain is null?health!=(MobileBladeRootEnduranceEnabled&&Jianxia2.Shared.MobileBladeEnduranceCampContract.IsTarget(old.Subject.SourceNpcId)?Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth:Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth):gsDomain!=MobileGsNpcHealthDomain)||!ReferenceEquals(snap.CreationIdentity,old.CreationIdentity))
             throw new InvalidOperationException("combat_rebuild_common_dead_owner");
         maps.ValidateCombatReplacement(old);
         var world=old.LoadedWorld??throw new InvalidOperationException("combat_rebuild_world");
@@ -77,7 +79,7 @@ public sealed partial class BusinessServer
             // Exact release before allocation: the selected seven-slot pool can
             // be full, and two live roots may not share the source UID.
             old.Dispose();
-            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth,old.Creature.RootEnemyChaseEnabled);
+            fresh=MobileOrdinaryMapEntry.CreateProjected(snap.Configuration,old.Instance,_time,New_CanonicalCreatureState.CombatDirection(snap.Configuration),old.PlayerRegistry,world,old.Creature.PracticeWanderEnabled,old.Creature.CombatTargetHealth,old.Creature.RootEnemyChaseEnabled,old.Creature.GsHealthDomain);
             fresh.BindMapSampler(sampler);
             maps.ReplaceRetiredCombatEntry(old,fresh);
             foreach(var r in replacements)

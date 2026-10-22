@@ -68,17 +68,17 @@ internal static class CombatTestEquipmentAppearance
     ];
     private static readonly IReadOnlyDictionary<uint, Definition> ByUnity = new ReadOnlyDictionary<uint, Definition>(Definitions.ToDictionary(d => d.Value.UnityItem));
     private static readonly IReadOnlyDictionary<(int Genre, int Detail, int Particular), Definition> ByGs = new ReadOnlyDictionary<(int Genre, int Detail, int Particular), Definition>(Definitions.Where(d => d.CombatTest).ToDictionary(d => (d.Value.Genre, d.Value.Detail, d.Value.Particular)));
-    internal static CombatTestWeaponAppearance? FindByUnity(uint itemType) => ByUnity.TryGetValue(itemType, out var d) ? d.Value : null;
+    internal static CombatTestWeaponAppearance? FindByUnity(uint itemType) => ByUnity.TryGetValue(itemType, out var d) ? d.Value : ConfiguredWeaponAppearance.FindByUnity(itemType);
     internal static bool RequiresFemaleBody(uint itemType) => ByUnity.TryGetValue(itemType, out var d) && d.FemaleBody;
-    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value;
+    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && (ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value || ConfiguredWeaponAppearance.Registered(value));
     private static bool TestSuffix(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.TestSuffix;
-    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel;
+    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel || ConfiguredWeaponAppearance.Registered(value);
     // END GENERATED EQUIPMENT APPEARANCE
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
-        var binding = ByGs.TryGetValue((item.Genre, item.Detail, item.Particular), out var definition) ? definition.Value : null;
+        var binding = ByGs.TryGetValue((item.Genre, item.Detail, item.Particular), out var definition) ? definition.Value : ConfiguredWeaponAppearance.FindSource(item.Genre,item.Detail,item.Particular);
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && TestSuffix(found) ? item.Name + " [外观测试]" : item.Name;

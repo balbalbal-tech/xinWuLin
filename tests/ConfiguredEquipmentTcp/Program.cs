@@ -1,0 +1,47 @@
+using System.Collections;
+using System.Net.Sockets;
+using System.Reflection;
+using System.Text.Json;
+using Jianxia2.BusinessHost;
+using Jianxia2.Shared;
+using Jianxia2.Client.Networking.MobileBootstrap;
+if(args.Length is<4 or>5)throw new ArgumentException("lane-root maps synthetic-fixture-directory fresh-output");
+string root=Path.GetFullPath(args[0]),fixture=Path.GetFullPath(args[2]),output=Path.GetFullPath(args[3]);
+if(Directory.Exists(output))throw new IOException("fresh-output-required");Directory.CreateDirectory(output);
+int checks=0;void Check(bool b,string label){if(!b)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+byte[] original=File.ReadAllBytes(Path.Combine(fixture,"business-world.json"));var s=JsonSerializer.Deserialize<OnlineState>(original,BusinessStore.Json)!;
+uint id=s.MobileTumoWeapons!.First(x=>x.Value.Version==3).Key;string username=s.Characters[id].Account,password=Guid.NewGuid().ToString("N");var credentials=PasswordCredentials.Create(password);s.Accounts[username].Salt=credentials.Salt;s.Accounts[username].PasswordHash=credentials.Hash;
+string key="gs-0-3-10005-base-blade-v1";long now=MobileRootWeaponExtensionPolicy.CommittedTimeHighWatermark(s,id)+1;var permit=ConfiguredWeaponGrantApproval.Authorize(id,s.AdventurePlayers[id].CharacterGeneration,key,new HashSet<uint>{id},new HashSet<string>{key},1);
+var receipt=ConfiguredWeaponPolicy.StageGrant(s,permit,ConfiguredWeaponCatalog.Hash("tcp-explicit-server-grant"),ConfiguredWeaponCatalog.Hash("tcp-explicit-request"),now);
+MobileTumoEquipmentPolicy.StageSwap(s,id,(uint)receipt.InitialBagSlot,uint.MaxValue,true);BusinessStore.Validate(s);
+string save=Path.Combine(output,"save");Directory.CreateDirectory(save);File.WriteAllBytes(Path.Combine(save,"business-world.json"),JsonSerializer.SerializeToUtf8Bytes(s,BusinessStore.Json));File.Copy(Path.Combine(fixture,"mobile-bootstrap-save.json"),Path.Combine(save,"mobile-bootstrap-save.json"));
+var clock=new TestClock();clock.SetUtc(DateTimeOffset.FromUnixTimeMilliseconds(now+10000));string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath),business=Path.Combine(root,"server-business/ModernLua/data/npc-learning");
+var options=MobileBootstrapLaunch.Parse(["--mobile-bootstrap-profile",MobileBootstrapLaunch.EquipmentCrossMapProfile,"--mobile-bootstrap-projection",Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"),"--business-data",business,"--maps",args[1],"--data-dir",save,"--adventure-navigation",east,"--mobile-navigation",west,"--mobile-bounded-portal-lifetime","true","--mobile-multicorner-path","true","--mobile-blade-root-endurance","true"])!;
+var host=new BusinessServer(new(business,save,args[1],0,AdventureNavigationPath:east,MobileBootstrap:options),clock);
+AuthRequest Login(string? sha,string? user=null)=>new(){RequestId=Guid.NewGuid().ToString("N"),Username=user??username,Password=password,BladeRootEndurance=true,PlayerRootCatalogVersion=MobileBladeRootCombatContract.ActionCatalogVersion,MultiCornerPath=true,ConfiguredEquipmentSha256=sha};
+try
+{
+ host.StartAsync().GetAwaiter().GetResult();
+ using(var good=new RawSession(host)){var a=good.Call(Op.AuthLogin,Login(ConfiguredEquipmentManifest.Sha256),Op.AuthResult).Json<AuthResult>();Check(a.Success&&a.ConfiguredEquipmentSha256==ConfiguredEquipmentManifest.Sha256,"actual TCP equipment capability accepted");
+ const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;var tickets=(IDictionary)typeof(BusinessServer).GetField("_tickets",flags)!.GetValue(host)!;var ticketType=tickets.GetType().GetGenericArguments()[1];tickets.Add("NEW-equipment-expired",Activator.CreateInstance(ticketType,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,null,[username,0L],null)!);
+ string Tickets()=>string.Join(";",tickets.Keys.Cast<string>().Select(k=>k+":"+ticketType.GetField("Expires",flags)!.GetValue(tickets[k])+":"+ticketType.GetField("Revoked",flags)!.GetValue(tickets[k])).Order());
+ void RejectAuth(ushort op,Versioned request,string label){string accounts=JsonSerializer.Serialize(host.Store.State.Accounts,BusinessStore.Json),prior=Tickets();byte[] disk=File.ReadAllBytes(Path.Combine(save,"business-world.json"));using var peer=new RawSession(host);var r=peer.Call(op,request,Op.AuthResult).Json<AuthResult>();Check(!r.Success&&r.Error=="configured_equipment_capability_mismatch"&&r.ConfiguredEquipmentSha256 is null,label+" rejected");Check(accounts==JsonSerializer.Serialize(host.Store.State.Accounts,BusinessStore.Json)&&prior==Tickets()&&disk.SequenceEqual(File.ReadAllBytes(Path.Combine(save,"business-world.json"))),label+" accounts tickets disk unchanged");}
+ RejectAuth(Op.AuthRegister,Login(new string('0',64),"eq261reject"),"bad hash register");RejectAuth(Op.AuthLogin,Login(new string('0',64)),"bad hash login");RejectAuth(Op.AuthResume,new ResumeRequest{RequestId=Guid.NewGuid().ToString("N"),Token=a.Token!,BladeRootEndurance=true,PlayerRootCatalogVersion=MobileBladeRootCombatContract.ActionCatalogVersion,MultiCornerPath=true,ConfiguredEquipmentSha256=new string('0',64)},"bad hash resume");Check(tickets.Contains("NEW-equipment-expired"),"preflight precedes expired ticket cleanup");tickets.Remove("NEW-equipment-expired");
+ }
+ using(var legacy=new RawSession(host)){var a=legacy.Call(Op.AuthLogin,Login(null),Op.AuthResult).Json<AuthResult>();Check(a.Success&&a.ConfiguredEquipmentSha256 is null,"legacy login remains compatible");byte[] disk=File.ReadAllBytes(Path.Combine(save,"business-world.json"));string before=JsonSerializer.Serialize(host.Store.State,BusinessStore.Json);var r=legacy.Call(Op.CharacterSelect,new CharacterSelectRequest{RequestId=Guid.NewGuid().ToString("N"),CharacterId=id},Op.Result).Json<ActionResult>();Check(!r.Success&&r.Error=="configured_equipment_observer_capability_required","legacy selection cannot enter v2 owner");Check(before==JsonSerializer.Serialize(host.Store.State,BusinessStore.Json)&&disk.SequenceEqual(File.ReadAllBytes(Path.Combine(save,"business-world.json"))),"legacy rejection no live or disk mutation");}
+ if(args.Length==5&&args[4]=="--auth-only"){Console.WriteLine($"FINALPASS EquipmentTcpAuth {checks}; client creation pending");return;}
+ long ms=0;using var client=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableNativeClock:true,enableMultiCornerPath:true,enableBladeRootEndurance:true,monotonicMilliseconds:()=>ms);
+ void Until(Func<bool> done,string label){long deadline=Environment.TickCount64+25000;while(true){clock.Advance(5);ms+=5;host.PollMobileBootstrapOnce();client.Pump();if(done())return;if(client.Phase==MobileBootstrapPhase.Failed||Environment.TickCount64>deadline)throw new Exception(label+":"+client.Phase+":"+client.Failure+":"+host.MobileAdmissionDiagnostics.LastFailure);Thread.Sleep(1);}}
+ T Call<T>(ushort op,Versioned value)where T:Versioned{string rid=client.SendControl(op,value);T? result=null;Until(()=>{while(client.ControlReplies.TryDequeue(out var r))if(r.RequestId==rid)result=(T)r.Value;return result is not null;},"control");return result!;}
+ Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"client TCP connected");Until(()=>client.Phase==MobileBootstrapPhase.Connected,"connect");var auth=Call<AuthResult>(Op.AuthLogin,new AuthRequest{Username=username,Password=password});Check(auth.Success,"actual client auth");var selected=Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=id});Check(selected.Success&&selected.ConfiguredEquipment?.Items.Single().Type==900005,"actual selection returns validated ledger view");Until(()=>client.Phase==MobileBootstrapPhase.Loading,"map load request");Check(client.CompleteMapLoad(client.ScopeEpoch),"map load acknowledged by test harness");Until(()=>client.Phase==MobileBootstrapPhase.InMap&&client.EquipmentState is not null,"actual inventory creation");Check(client.EquipmentState?.Items.Single(x=>x.Storage==0).TypeId==900005,"actual TCP client equipped NEW item");Check(client.EquipmentState!.Items.Single(x=>x.Storage==0).Name.Contains("NEW"),"actual display label explicit NEW");
+ Check(original.SequenceEqual(File.ReadAllBytes(Path.Combine(fixture,"business-world.json"))),"original synthetic fixture unchanged");
+ Console.WriteLine($"FINALPASS EquipmentTcp {checks}; actual auth select ledger inventory display; no graphical gameplay claim");
+}
+finally{host.DisposeAsync().AsTask().GetAwaiter().GetResult();}
+internal sealed class RawSession:IDisposable
+{
+ readonly BusinessServer host;readonly TcpClient tcp=new();readonly CancellationTokenSource timeout=new(TimeSpan.FromSeconds(20));
+ internal RawSession(BusinessServer h){host=h;tcp.Connect("127.0.0.1",h.Port);}
+ internal Packet Call(ushort op,Versioned value,ushort expected){var stream=tcp.GetStream();FrameCodec.WriteAsync(stream,op,JsonSerializer.SerializeToUtf8Bytes(value,value.GetType(),new JsonSerializerOptions(JsonSerializerDefaults.Web)),timeout.Token).GetAwaiter().GetResult();while(true){var pending=FrameCodec.ReadAsync(stream,timeout.Token);while(!pending.IsCompleted){host.PollMobileBootstrapOnce();Thread.Sleep(1);}var packet=pending.GetAwaiter().GetResult()??throw new IOException("closed");if(packet.Opcode==expected)return packet;}}
+ public void Dispose(){tcp.Dispose();timeout.Dispose();}
+}

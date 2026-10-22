@@ -25,4 +25,7 @@ internal sealed record StoredMobileBasicAttack(
  [property:JsonRequired]string ProfileSha256,[property:JsonRequired]int Generation,
  [property:JsonRequired]uint InitialProbabilitySeed,[property:JsonRequired]uint InitialAttackSeed,
  [property:JsonRequired]uint ProbabilitySeed,[property:JsonRequired]uint AttackSeed,
- [property:JsonRequired]IReadOnlyList<MobileBasicRootReceipt> Casts);
+ [property:JsonRequired]IReadOnlyList<MobileBasicRootReceipt> Casts)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.MobileNpcHealthDomainV2? NpcHealthDomainV2 {get;init;}
+}

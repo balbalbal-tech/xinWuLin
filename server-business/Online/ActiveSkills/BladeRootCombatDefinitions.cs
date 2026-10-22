@@ -81,9 +81,12 @@ internal static class BladeRootCombatDefinitions
     // Candidate43 changes only the four named Qi families; all other current40 roots stay exact.
     internal static IReadOnlyList<MobileBladeActionDefinition> Catalog43All{get;}=Array.AsReadOnly(Catalog40All.Select(d=>d.DefinitionId switch{MobileAggregatedQiExtensionContract.YangyanDefinitionId=>MobileAggregatedQiRecoveryContract.Yangyan(),MobileAggregatedQiExtensionContract.LieyangDefinitionId=>MobileAggregatedQiRecoveryContract.Lieyang(),MobileAggregatedQiExtensionContract.MeihuaDefinitionId=>MobileAggregatedQiRecoveryContract.Meihua(),MobileAggregatedQiExtensionContract.JingangDefinitionId=>MobileAggregatedQiRecoveryContract.Jingang(),_=>d}).ToArray());
     // Candidate44 appends only source110; compiled candidate43 prefix stays byte-exact.
-    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog43All.Append(MobileLiuheRootContract.Definition()).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog44All{get;}=Array.AsReadOnly(Catalog43All.Append(MobileLiuheRootContract.Definition()).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog44All.Select(MobileBladeManaV2Contract.Upgrade).ToArray());
+    internal static IReadOnlyList<MobileBladeActionDefinition> For(bool v2)=>v2?All:Catalog44All;
+    internal static MobileBladeActionDefinition? Find(int display,bool v2)=>For(v2).FirstOrDefault(d=>d.DisplaySkillId==display);
     internal static MobileBladeActionDefinition? Find(int display)=>All.FirstOrDefault(d=>d.DisplaySkillId==display);
-    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog43All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog40All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog36All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog28All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
+    internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog44All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog43All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog40All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog36All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog28All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     internal static MobileBladeActionDefinition WithRequirement(MobileBladeActionDefinition original)
     {
         var requirement=MobileLuohanRootContract.RequirementForDefinitionId(original.DefinitionId)??throw new InvalidDataException("blade_root_requirement_definition");
@@ -246,7 +249,7 @@ internal static class BladeRootCombatDefinitions
     {
         // A stale build projection must fail before gameplay; source proof below
         // remains mandatory. Regenerate, never manually synchronize two cost tables.
-        foreach(var definition in All.Where(d=>d.ManaCost>0))
+        foreach(var definition in Catalog44All.Where(d=>d.ManaCost>0))
             _=Jianxia2.Server.GS.WalkStep.ConfiguredSkillManaDebit.Require(
                 definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost,true);
         PlayerRootExtensionDefinitions.ValidateOriginalSources(resourceRoot);

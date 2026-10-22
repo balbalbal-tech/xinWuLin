@@ -18,7 +18,7 @@ public partial class GameUi
     private long _rootMedicineTipEpoch;
     private string _rootMedicineLastError = "";
     private bool RootMedicineKnown => _rootMedicineOwner is not null && _rootMedicineHero is not null &&
-        MobileRootMedicineContract.IsStateValid(_rootMedicine?.Value);
+        MobileRootMedicineV2Contract.AnyState(_rootMedicine?.Value);
     private bool RootMedicineTipOpen => MobileEquipmentOpen && _rootMedicineTip is { } tip &&
         GodotObject.IsInstanceValid(tip) && !tip.IsQueuedForDeletion() && ReferenceEquals(tip, _sourceItemTip);
     private static bool RootMedicineHp(MobileRootMedicineItem item) => MobileRootMedicineContract.IsHp(item.SourceInstanceId);
@@ -166,7 +166,8 @@ public partial class GameUi
         tip.SetText("$itemName", RootMedicineName(item)); tip.SetText("$itemClass", "NEW测试供给 · 原药效果");
         tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", item.Count.ToString()); tip.SetText("$itemCount_Bank", "—");
         tip.SetText("$itemStack", item.Count + "/99"); tip.SetText("$itemFlagInfo", "不可装备 · 服务器背包slot" + item.Slot);
-        tip.SetText("$itemDes", "单次恢复最大" + resource + "的60%，不超过上限。\n" +
+        int percent=_rootMedicine!.Value!.PolicyVersion==2?_rootMedicine.Value.ExecutionDefinitions!.Single(d=>MobileRootMedicineV2Contract.Matches(d,item)).Percent:60;
+        tip.SetText("$itemDes", "单次恢复最大" + resource + "的" + percent + "%，不超过上限。\n" +
             (value is { } current && max is { } maximum ? $"实际{resource}：{current}/{maximum}\n" : $"实际{resource}：未同步\n") +
             "本角色各100个，仅领取一次；死亡时不能吃药。\n" + status);
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");

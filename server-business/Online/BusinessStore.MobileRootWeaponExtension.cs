@@ -97,11 +97,11 @@ internal static partial class MobileRootWeaponExtensionPolicy
         RequireShape(owner,extension);
         yield return extension.Stick;yield return extension.Spear;
     }
-    internal static long NextInstanceId(StoredTumoWeaponOwner owner,bool medicineGranted)=>HasExtension(owner)?10:medicineGranted?8:4;
+    internal static long NextInstanceId(StoredTumoWeaponOwner owner,bool medicineGranted)=>ConfiguredWeaponPolicy.NextInstance(owner,HasExtension(owner)?10:medicineGranted?8:4);
     private static bool Token(string? value)=>value is{Length:64}&&value.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c));
     private static void RequireRootOwner(StoredTumoWeaponOwner owner)
     {
-        if(owner is null||owner.Version!=MobileFuhuWeaponCatalog.StorageVersion||owner.Policy!=MobileFuhuWeaponCatalog.Policy||
+        if(owner is null||!ConfiguredWeaponPolicy.SupportedOwner(owner)||owner.Policy!=MobileFuhuWeaponCatalog.Policy||
            owner.Character is 0 or >=MobileTumoWeaponCatalog.CharacterLimitExclusive||owner.Generation<1||owner.Revision is<1 or>1_000_000_000||
            owner.Item is null||owner.Glove is null||owner.Staff is null||
            owner.Item.SourceInstanceId!=1||owner.Item.Type!=1001||owner.Item.Guid!=MobileTumoWeaponCatalog.WireGuid(owner.Character)||owner.Item.Serial!=owner.Item.Guid||
@@ -163,7 +163,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
         var medicine=heldMedicineInstances.ToArray();
         if(medicine.Any(i=>i is<4 or>7)||medicine.Distinct().Count()!=medicine.Length||!medicineGranted&&medicine.Length!=0)
             throw new InvalidDataException("root_weapon_extension_medicine_membership");
-        long[] weapons=HasExtension(owner)?[1,2,3,8,9]:[1,2,3];
+        long[] weapons=ConfiguredWeaponPolicy.UnionInstances(owner,HasExtension(owner)?new long[]{1,2,3,8,9}:new long[]{1,2,3});
         var expected=weapons.Concat(medicine).ToHashSet();
         if(inventory is null||inventory.Version!=1||inventory.NextInstanceId!=NextInstanceId(owner,medicineGranted)||inventory.Items is null||
            inventory.Items.Count!=expected.Count||!expected.SetEquals(inventory.Items.Keys)||inventory.StorageSlots is not null||
@@ -236,7 +236,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
             Character=owner.Character,Generation=owner.Generation,Stick=stick,Spear=spear,Grant=grant};
         var updated=owner with{Revision=grant.OwnerRevisionAfter,RootWeaponExtension=extension};
         var candidate=new StoredAdventureInventory{Version=inventory.Version,Width=inventory.Width,Height=inventory.Height,MaximumWeight=inventory.MaximumWeight,
-            NextInstanceId=10,BagSlots=[..inventory.BagSlots],Equipment=new(inventory.Equipment),Items=new(inventory.Items),StorageSlots=null};
+            NextInstanceId=NextInstanceId(updated,medicineGranted),BagSlots=[..inventory.BagSlots],Equipment=new(inventory.Equipment),Items=new(inventory.Items),StorageSlots=null};
         for(int index=0;index<Entries.Count;index++)
         {
             var d=Entries[index];candidate.Items.Add(d.SourceInstanceId,new StoredAdventureItem{InstanceId=d.SourceInstanceId,Generation=1,Genre=0,Detail=d.Detail,

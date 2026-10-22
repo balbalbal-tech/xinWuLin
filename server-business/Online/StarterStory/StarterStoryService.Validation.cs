@@ -26,6 +26,12 @@ internal sealed partial class StarterStoryService
     }
     private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor, bool allowMobileMedicine=false, bool allowRootMedicine=false)
     {
+        if(p.MobileTaskFlow is not null)
+        {
+            MobileTaskFlowPolicy.Structure(p);
+            if(p.Experience is <0 or >StarterStoryPolicy.ExperienceCap||actor.Economy?.Cash!=0)throw new InvalidDataException("mobile_task_v2_asset_shape");
+            AdventureCreationService.ValidateInventory(p.Inventory,actor.Level);return;
+        }
         if (p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p))
             throw new InvalidDataException("starter_tasks_incomplete");
         CityTourPolicy.ValidateAdoption(p);
@@ -95,13 +101,13 @@ internal sealed partial class StarterStoryService
             item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray();
         return new(player.CharacterId, player.CharacterGeneration, player.Revision, actor.Level, player.Experience, actor.Economy!.Cash!.Value,
             player.Inventory.FreeCells, player.Inventory.CurrentWeight, player.Inventory.MaximumWeight, player.Tasks[3359], player.Tasks[3378],
-            Array.AsReadOnly(tasks), Array.AsReadOnly(items), Complete(player, 261) ? 1 : 0,
-            catalog.CityTour is null ? StarterStoryCatalog.SourceSha256 : CityTourPolicy.SourceFor(player.Gender),
+            Array.AsReadOnly(tasks), Array.AsReadOnly(items), player.MobileTaskFlow is {} taskHistory ? taskHistory.Receipts.Sum(r=>r.Statistics) : Complete(player, 261) ? 1 : 0,
+            player.MobileTaskFlow?.CatalogIdentity ?? (catalog.CityTour is null ? StarterStoryCatalog.SourceSha256 : CityTourPolicy.SourceFor(player.Gender)),
             catalog.CityTour is null ? StarterStoryPolicy.Id : player.Gender == "female" ? CityTourPolicy.FemaleId : CityTourPolicy.Id,
             player.CityTour is not null && (Complete(player, 268) || ActiveSlot(player, 268) != 0) ? 1 : 0, player.Inventory.Version, catalog.Training is null ? null : new(StarterTrainingPolicy.Id, StarterTrainingCatalog.SourceSha256,
                 player.StarterTraining is not null, player.StarterTraining?.KillCount ?? 0, StarterTrainingPolicy.TargetCount,
                 player.StarterTraining?.TriggerCompleted ?? false, player.StarterTraining?.MainTaskNew11B ?? 0), ProjectTown(player), catalog.Novice is null ? null : new(NoviceHunting.NovicePolicy.Id,NoviceHunting.NoviceCatalog.Sha256,player.NoviceHunting is not null,player.NoviceHunting?.Completions.ContainsKey(279)==true))
-            { JournalRewards = ProjectJournalRewards(player) };
+            { JournalRewards = player.MobileTaskFlow is null ? ProjectJournalRewards(player) : null };
     }
 
     // Source gtask_head845–848 substitutes NpcName, GetSafeName and <sex>.

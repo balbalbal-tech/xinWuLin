@@ -25,7 +25,7 @@ internal static partial class MobileRootWeaponExtensionPolicy
         }
         foreach(var g in ledger.GasSupplies??[])Include(g.AcceptedMs);
         if(m.SelfSupport is{} support)foreach(var c in support.Casts){Include(c.AcceptedMs);Include(c.EndedMs);}
-        if(m.RootMedicine is{} medicine){Include(medicine.Grant.AcceptedMs);foreach(var u in medicine.Uses)Include(u.AcceptedMs);}
+        if(m.RootMedicine is{} medicine){Include(medicine.Grant.AcceptedMs);foreach(var u in MobileRootMedicinePolicy.AllUses(medicine))Include(u.AcceptedMs);}
         if(m.RootEnemyCombat is{} enemy)
         {foreach(var c in enemy.Counters)Include(c.AcceptedMs);foreach(var d in enemy.Deaths)Include(d.AcceptedMs);foreach(var r in enemy.Revives)Include(r.AcceptedMs);}
         return high;

@@ -28,13 +28,13 @@ public sealed partial class MobileBootstrapClient
         if(packet.Opcode==MobileRootMedicineContract.State)
         {
             var s=ReadControl<MobileRootMedicineState>(packet);
-            return s.RequestId==request.RequestId&&MobileRootMedicineContract.IsStateValid(s)&&s.CharacterId==request.CharacterId&&
+            return s.RequestId==request.RequestId&&MobileRootMedicineV2Contract.AnyState(s)&&s.PolicyVersion==_rootMedicineVersion&&s.CharacterId==request.CharacterId&&
                 s.Generation==request.Generation&&s.MovementSession==request.MovementSession&&s.MapId==request.MapId;
         }
         if(packet.Opcode==MobileRootMedicineContract.Reply)
         {
             var r=ReadControl<MobileRootMedicineReply>(packet);
-            return r.RequestId==request.RequestId&&r.Action==request.Action&&r.PolicyId==MobileRootMedicineContract.PolicyId&&r.PolicyVersion==1&&
+            return r.RequestId==request.RequestId&&r.Action==request.Action&&r.PolicyId==RootMedicinePolicyId&&r.PolicyVersion==_rootMedicineVersion&&
                 r.CharacterId==request.CharacterId&&r.Generation==request.Generation&&r.MovementSession==request.MovementSession&&r.MapId==request.MapId;
         }
         if(packet.Opcode==102&&request.Action=="supply")
@@ -51,6 +51,9 @@ public sealed partial class MobileBootstrapClient
         return false;
     }
     private bool _rootMedicineAccepted, _rootMedicineSending;
+    private int _rootMedicineVersion=1;
+    private string RootMedicinePolicyId=>_rootMedicineVersion==2?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId;
+    private MobileMedicineExecution? RootMedicineExecution(MobileRootMedicineItem item)=>_rootMedicineState?.ExecutionDefinitions?.SingleOrDefault(d=>MobileRootMedicineV2Contract.Matches(d,item));
     private RootMedicineOperation? _rootMedicineOperation;
     private MobileRootMedicineState? _rootMedicineState;
     private readonly Dictionary<long, MobileRootMedicineItem> _rootMedicineWire = [];
@@ -66,6 +69,7 @@ public sealed partial class MobileBootstrapClient
     public bool CanUseRootMedicine(MobileRootMedicineItem item) => RootMedicineIdle &&
         _rootMedicineState is { Granted: true, Saved: true, Busy: false } s && s.Items.Contains(item) &&
         _rootMedicineWire.GetValueOrDefault(item.SourceInstanceId) == item &&
+        (_rootMedicineVersion!=2||MobileRootMedicineV2Contract.Matches(RootMedicineExecution(item),item)) &&
         (MobileRootMedicineContract.IsHp(item.SourceInstanceId)
             ? Presentation.CurrentHp is > 0 and < 105 && Presentation.CurrentMaxHp == 105
             : Presentation.CurrentHp is > 0 && Presentation.CurrentMp is >= 0 and < 110 && Presentation.CurrentMaxMp == 110);
@@ -75,7 +79,7 @@ public sealed partial class MobileBootstrapClient
     private bool SubmitRootMedicine(string action, MobileRootMedicineItem? item)
     {
         if (!CanUseBladeRootMedicine || _rootMedicineOperation is not null || _tumoState is not { } owner || Presentation.Hero is not { } hero) return false;
-        var request = new MobileRootMedicineRequest { RequestId = Guid.NewGuid().ToString("N"), Action = action,
+        var request = new MobileRootMedicineRequest { ExecutionVersion=_rootMedicineVersion==2?2:0,DefinitionSha256=action=="use"&&item is not null&&_rootMedicineVersion==2?RootMedicineExecution(item)?.DefinitionSha256:null,RequestId = Guid.NewGuid().ToString("N"), Action = action,
             CharacterId = owner.CharacterId, Generation = owner.Generation, MovementSession = owner.MovementSession, MapId = owner.MapId,
             ExpectedMedicineRevision = _rootMedicineState?.Revision ?? 0,
             // Supply binds the exact issued medicine view, never a revision
@@ -97,20 +101,28 @@ public sealed partial class MobileBootstrapClient
         if (opcode is Op.AuthLogin or Op.AuthRegister && value is AuthRequest a)
         {
             if (a.BladeRootMedicine && !BladeRootMode) throw new InvalidOperationException("root_medicine_profile");
-            _rootMedicineAccepted = false; return a with { BladeRootMedicine = BladeRootMode };
+            _rootMedicineAccepted = false; return a with { BladeRootMedicine = BladeRootMode,RootMedicineMaxVersion=BladeRootMode?2:0 };
         }
         if (opcode == Op.AuthResume && value is ResumeRequest r)
         {
             if (r.BladeRootMedicine && !BladeRootMode) throw new InvalidOperationException("root_medicine_profile");
-            _rootMedicineAccepted = false; return r with { BladeRootMedicine = BladeRootMode };
+            _rootMedicineAccepted = false; return r with { BladeRootMedicine = BladeRootMode,RootMedicineMaxVersion=BladeRootMode?2:0 };
         }
         if (opcode == Op.Logout) _rootMedicineAccepted = false;
         return value;
     }
-    private void AcceptRootMedicineAuthentication(AuthResult auth)
+    private readonly record struct RootMedicineAuthenticationDecision(int Version, bool Accepted);
+    // Pure preflight. The caller commits only after every feature has passed authentication.
+    private RootMedicineAuthenticationDecision PreflightRootMedicineAuthentication(AuthResult auth)
     {
         if (auth.BladeRootMedicineAccepted && !BladeRootMode) throw new InvalidDataException("root_medicine_unrequested_capability");
-        _rootMedicineAccepted = BladeRootMode && auth.BladeRootMedicineAccepted;
+        if(auth.RootMedicineSelectedVersion is not(0 or 2)||!auth.BladeRootMedicineAccepted&&auth.RootMedicineSelectedVersion!=0)throw new InvalidDataException("root_medicine_unrequested_version");
+        return new(auth.RootMedicineSelectedVersion == 2 ? 2 : 1, BladeRootMode && auth.BladeRootMedicineAccepted);
+    }
+    private void CommitRootMedicineAuthentication(RootMedicineAuthenticationDecision decision)
+    {
+        _rootMedicineVersion = decision.Version;
+        _rootMedicineAccepted = decision.Accepted;
     }
     private bool RootMedicineScope(uint character, int generation, string session, int map) => CanUseBladeRootMedicine &&
         _tumoState is { } s && s.CharacterId == character && s.Generation == generation && s.MovementSession == session && s.MapId == map;
@@ -194,7 +206,7 @@ public sealed partial class MobileBootstrapClient
         bool operationCurrent = CurrentRootMedicineOperation(held);
         held.LastOwner85 = $"guid={update.Guid};current={operationCurrent};quantity={held.QuantitySeen};indices={string.Join(',', update.Values.Select(v => v.Index))}";
         if (!held.QuantitySeen || held.Resource85 is not null || !operationCurrent) return;
-        int index = MobileRootMedicineContract.IsHp(item.SourceInstanceId) ? 3 : 5;
+        int index = (held.Authorization?.Execution is{} effect?MobileRootMedicineV2Contract.IsHp(effect):MobileRootMedicineContract.IsHp(item.SourceInstanceId)) ? 3 : 5;
         var values = update.Values.ToArray();
         if (values.Length != 2 || values.Count(v => v.Index == index) != 1 || values.Count(v => v.Index == index + 1) != 1) return;
         long current = checked((long)values.Single(v => v.Index == index).RawBits);
@@ -204,7 +216,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void ValidateRootMedicineState(MobileRootMedicineState state, bool mutation)
     {
-        if (!MobileRootMedicineContract.IsStateValid(state) || !RootMedicineScope(state.CharacterId, state.Generation, state.MovementSession, state.MapId) ||
+        if (!MobileRootMedicineV2Contract.AnyState(state)||state.PolicyVersion!=_rootMedicineVersion || !RootMedicineScope(state.CharacterId, state.Generation, state.MovementSession, state.MapId) ||
             !state.Items.OrderBy(x => x.SourceInstanceId).SequenceEqual(_rootMedicineWire.Values.OrderBy(x => x.SourceInstanceId)))
             throw new InvalidDataException("root_medicine_state_shape_or_inventory");
         if (_rootMedicineState is { } old && (state.StateSequence <= old.StateSequence || state.Revision < old.Revision ||
@@ -231,7 +243,7 @@ public sealed partial class MobileBootstrapClient
         }
         var reply = ReadControl<MobileRootMedicineReply>(packet);
         if (reply.RequestId != held.Request.RequestId) return;
-        if (!CurrentRootMedicineOperation(held) || reply.PolicyId != MobileRootMedicineContract.PolicyId || reply.PolicyVersion != 1 ||
+        if (!CurrentRootMedicineOperation(held) || reply.PolicyId != RootMedicinePolicyId || reply.PolicyVersion != _rootMedicineVersion ||
             reply.Action != held.Request.Action || reply.CharacterId != held.Request.CharacterId || reply.Generation != held.Request.Generation ||
             reply.MovementSession != held.Request.MovementSession || reply.MapId != held.Request.MapId || reply.Code is null || reply.Code.Length > 256)
             throw new InvalidDataException("root_medicine_reply_identity");
@@ -241,7 +253,8 @@ public sealed partial class MobileBootstrapClient
             if (held.Authorization is not null) return;
             if (!reply.Accepted || !reply.Saved || reply.Code.Length != 0 || reply.Action != "use" || reply.Grant is not null || reply.Use is not null || reply.Authorization is not { } auth ||
                 auth.OperationId != operation || auth.RequestHash != hash || auth.MedicineRevision != held.Request.ExpectedMedicineRevision ||
-                auth.Item != held.Request.Item || auth.ExpiresUnixMs <= 0 || !CanMutateLivingHero)
+                auth.Item != held.Request.Item || auth.ExpiresUnixMs <= 0 || !CanMutateLivingHero ||
+                (_rootMedicineVersion==2? !MobileRootMedicineV2Contract.Matches(auth.Execution,auth.Item)||auth.Execution!.DefinitionSha256!=held.Request.DefinitionSha256||auth.Execution!=RootMedicineExecution(auth.Item):auth.Execution is not null))
                 throw new InvalidDataException("root_medicine_authorization");
             held.Authorization = auth; held.Sent88 = true;
             var use = MobileWorldCodec.EncodeItemUse(new(checked((uint)auth.Item.Storage), auth.Item.Slot, 1));
@@ -269,8 +282,8 @@ public sealed partial class MobileBootstrapClient
             }
             else if (reply.Action == "use")
             {
-                if (!MobileRootMedicineContract.IsUseValid(reply.Use) || reply.Use is not { } used || reply.Grant is not null ||
-                    held.Authorization is null || !held.QuantitySeen || !held.AckSeen || held.Resource85 is not { } observed ||
+                if (!MobileRootMedicineV2Contract.AnyUse(reply.Use) || reply.Use is not { } used || reply.Grant is not null ||
+                    held.Authorization is null || used.Execution!=held.Authorization.Execution || used.PolicyVersion!=_rootMedicineVersion || !held.QuantitySeen || !held.AckSeen || held.Resource85 is not { } observed ||
                     used.OperationId != operation || used.RequestHash != hash || used.CharacterId != reply.CharacterId || used.Generation != reply.Generation ||
                     used.MovementSession != reply.MovementSession || used.MapId != reply.MapId || used.ItemBefore != held.Request.Item ||
                     used.RevisionBefore != held.Request.ExpectedMedicineRevision || final.Revision != used.RevisionAfter || final.PlayerRevision != used.PlayerRevision || final.Hp != used.HpAfter || final.Mp != used.MpAfter ||

@@ -38,6 +38,7 @@ public sealed partial class BusinessServer
     }
     private string? MobilePracticeAdmission(Peer peer,bool idle)
     {
+        if(MobileGsNpcHealthDomain is not null)return "mobile_gs_npc_health_basic_only";
         if(!MobileCombatPracticeEnabled||!peer.CombatPracticeAccepted||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var player))return "mobile_practice_disabled_or_owner";
         if(MobileEquipmentCombatEnabled&&!peer.EquipmentCombatAccepted)return "mobile_equipment_combat_capability_required";

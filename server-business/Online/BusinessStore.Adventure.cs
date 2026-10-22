@@ -61,7 +61,8 @@ internal sealed partial class BusinessStore
             next.MobileMetricRecords.Add(id,metricRecord);
             State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
         }
-        if(MobileGrowthEnabled)MobileMetricGrowthPolicy.MarkFresh(next,id);
+        if(MobileTaskFlowEnabled)InitializeMobileTaskFlow(next,id);
+        else if(MobileGrowthEnabled)MobileMetricGrowthPolicy.MarkFresh(next,id);
         // Write() also removes resolved arrivals. Remove them from this private
         // proposal first so the exact old-owner deletions are prepared before the
         // durable write and can be mirrored without allocation after success.

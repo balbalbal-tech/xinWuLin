@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scriptTree": "5319ec7381b0392c9d400caf8fd8d064961db646",
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "rows": [
+    {
+      "skillId": 24,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "zhanmo/24.lua",
+        "upstreamPath": "script/skill/少林俗家/斩魔刀法.lua",
+        "gitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5",
+        "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "bytes": 1262
+      },
+      "displaySkillId": 11036,
+      "legacyDefinitionId": "gs24-mobile11036-l1-root-combat-v1"
+    },
+    {
+      "skillId": 25,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "fengmo/25.lua",
+        "upstreamPath": "script/skill/少林俗家/封魔棍法.lua",
+        "gitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+        "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "bytes": 1357
+      },
+      "displaySkillId": 11040,
+      "legacyDefinitionId": "gs25-mobile11040-l1-root-combat-v1"
+    },
+    {
+      "skillId": 27,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "ranmu/27.lua",
+        "upstreamPath": "script/skill/少林俗家/燃木刀法.lua",
+        "gitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86",
+        "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "bytes": 1293
+      },
+      "displaySkillId": 11037,
+      "legacyDefinitionId": "gs27-mobile11037-l1-root-combat-v1"
+    },
+    {
+      "skillId": 28,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "wuchang/28.lua",
+        "upstreamPath": "script/skill/少林俗家/无常棍法.lua",
+        "gitBlob": "eb97250735abc05ca0b82f857f439321adb97d36",
+        "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "bytes": 1375
+      },
+      "displaySkillId": 11041,
+      "legacyDefinitionId": "gs28-mobile11041-l1-root-combat-v1"
+    },
+    {
+      "skillId": 31,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "damo/31.lua",
+        "upstreamPath": "script/skill/少林俗家/达摩武经.lua",
+        "gitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5",
+        "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "bytes": 1052
+      },
+      "displaySkillId": 11038,
+      "legacyDefinitionId": "gs31-mobile11038-l1-root-combat-v1"
+    },
+    {
+      "skillId": 2359,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "tumo/2359.lua",
+        "upstreamPath": "script/skill/少林俗家/屠魔刀法.lua",
+        "gitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246",
+        "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "bytes": 1353
+      },
+      "displaySkillId": 1038,
+      "legacyDefinitionId": "gs2359-mobile1038-l1-root-combat-v1"
+    },
+    {
+      "skillId": 2360,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "wubu/2360.lua",
+        "upstreamPath": "script/skill/少林俗家/无怖刀法.lua",
+        "gitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917",
+        "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "bytes": 1352
+      },
+      "displaySkillId": 11027,
+      "legacyDefinitionId": "gs2360-mobile11027-l1-root-combat-v1"
+    }
+  ],
+  "domain": "seven-blade-root-cost-v2"
+}

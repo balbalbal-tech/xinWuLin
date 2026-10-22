@@ -51,7 +51,7 @@ public partial class GameUi
         SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false, MobileMotionPresentation? minimapMotion = null, bool minimapMotionCurrent = false)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false, MobileMotionPresentation? minimapMotion = null, bool minimapMotionCurrent = false, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null)
     {
         ObserveMobileHeroPortrait(snapshot);
         ObserveMobileMinimap(snapshot, minimapMotion, minimapMotionCurrent && geometryReady && heroReady);
@@ -68,7 +68,7 @@ public partial class GameUi
             hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
             hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0);
         }
-        ObserveMobileExperience(snapshot, nextLevelExperienceCost, manualLevelUpAccepted);
+        ObserveMobileExperience(snapshot, nextLevelExperienceCost, manualLevelUpAccepted, taskFlowDomain);
         // Original MainWindow.RefreshHPMP reads actual slots5/6. Null means the
         // current network owner has not supplied MP; zero is not an unknown marker.
         bool mpKnown = snapshot.Entered && snapshot.CurrentMp is not null && snapshot.CurrentMaxMp is not null;

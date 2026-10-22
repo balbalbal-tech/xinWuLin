@@ -11,11 +11,19 @@ public sealed record MobileRootMedicineGrantReceipt(string PolicyId,int PolicyVe
 public sealed record MobileRootMedicineUseReceipt(string PolicyId,int PolicyVersion,long Sequence,string OperationId,string RequestHash,
     uint CharacterId,int Generation,string MovementSession,int MapId,long AcceptedMs,long RevisionBefore,long RevisionAfter,
     MobileRootMedicineItem ItemBefore,MobileRootMedicineItem? ItemAfter,int HpBefore,int HpAfter,int MaxHp,
-    int MpBefore,int MpAfter,int MaxMp,long PlayerRevision,long ActorRevision,long MetricRevision);
+    int MpBefore,int MpAfter,int MaxMp,long PlayerRevision,long ActorRevision,long MetricRevision)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineExecution? Execution{get;init;}
+}
 public sealed record MobileRootMedicineAuthorization(string OperationId,string RequestHash,long MedicineRevision,
-    MobileRootMedicineItem Item,long ExpiresUnixMs);
+    MobileRootMedicineItem Item,long ExpiresUnixMs)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineExecution? Execution{get;init;}
+}
 public sealed record MobileRootMedicineRequest:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ExecutionVersion{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? DefinitionSha256{get;init;}
     public string Action{get;init;}="state"; // state / supply / use
     public uint CharacterId{get;init;}
     public int Generation{get;init;}
@@ -27,6 +35,7 @@ public sealed record MobileRootMedicineRequest:Versioned
 }
 public sealed record MobileRootMedicineState:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileMedicineExecution[]? ExecutionDefinitions{get;init;}
     public string PolicyId{get;init;}=MobileRootMedicineContract.PolicyId;
     public int PolicyVersion{get;init;}=1;
     public uint CharacterId{get;init;}
@@ -93,7 +102,7 @@ public static class MobileRootMedicineContract
     public static bool IsItemValid(MobileRootMedicineItem? i,uint character)=>i is not null&&character is>0 and<=0x00ffffff&&
         i.SourceInstanceId is>=4 and<=7&&i.SourceGeneration==1&&i.WireGuid==WireGuid(character,i.SourceInstanceId)&&i.SerialNumber==i.WireGuid&&
         i.Storage==1&&i.Slot<64&&i.Count>=1&&i.Count<=InitialQuantity(i.SourceInstanceId)&&i.DisplayTypeId==(IsHp(i.SourceInstanceId)?34501u:34511u);
-    public static bool IsStateValid(MobileRootMedicineState? s)=>s is not null&&s.PolicyId==PolicyId&&s.PolicyVersion==1&&Scope(s.CharacterId,s.Generation,s.MovementSession,s.MapId)&&
+    public static bool IsStateValid(MobileRootMedicineState? s)=>s is not null&&s.PolicyId==PolicyId&&s.PolicyVersion==1&&s.ExecutionDefinitions is null&&Scope(s.CharacterId,s.Generation,s.MovementSession,s.MapId)&&
         s.StateSequence>0&&s.PlayerRevision>0&&s.PositionRevision>0&&s.MaxHp==105&&s.Hp is>=0 and<=105&&s.MaxMp==110&&s.Mp is>=0 and<=110&&
         s.HpUsed is>=0 and<=100&&s.MpUsed is>=0 and<=100&&s.Items is{Length:<=4}&&s.Items.All(i=>IsItemValid(i,s.CharacterId))&&
         s.Items.Select(i=>i.SourceInstanceId).Distinct().Count()==s.Items.Length&&s.Items.Select(i=>i.Slot).Distinct().Count()==s.Items.Length&&
@@ -103,7 +112,7 @@ public static class MobileRootMedicineContract
         Scope(r.CharacterId,r.Generation,r.MovementSession,r.MapId)&&r.AcceptedMs>=0&&r.PlayerRevision>1&&r.ActorRevision>1&&r.MetricRevision>1&&
         r.Items is{Length:4}&&r.Items.All(i=>IsItemValid(i,r.CharacterId)&&i.Count==InitialQuantity(i.SourceInstanceId))&&
         r.Items.Select(i=>i.SourceInstanceId).Order().SequenceEqual(new long[]{4,5,6,7})&&r.Items.Select(i=>i.Slot).Distinct().Count()==4;
-    public static bool IsUseValid(MobileRootMedicineUseReceipt? r)=>r is not null&&r.PolicyId==PolicyId&&r.PolicyVersion==1&&Hash(r.OperationId)&&Hash(r.RequestHash)&&
+    public static bool IsUseValid(MobileRootMedicineUseReceipt? r)=>r is not null&&r.PolicyId==PolicyId&&r.PolicyVersion==1&&r.Execution is null&&Hash(r.OperationId)&&Hash(r.RequestHash)&&
         Scope(r.CharacterId,r.Generation,r.MovementSession,r.MapId)&&r.Sequence is>=1 and<=MaximumUses&&r.RevisionBefore==r.Sequence&&r.RevisionAfter==r.RevisionBefore+1&&
         r.AcceptedMs>=0&&r.PlayerRevision>1&&r.ActorRevision>1&&r.MetricRevision>1&&IsItemValid(r.ItemBefore,r.CharacterId)&&
         (r.ItemBefore.Count==1?r.ItemAfter is null:r.ItemAfter==(r.ItemBefore with{Count=r.ItemBefore.Count-1}))&&

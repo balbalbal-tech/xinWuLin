@@ -28,22 +28,22 @@ public sealed partial class MobileBootstrapClient
     {
         get { TickStarter261();return new(_starter261State,_starter261Reply,_starter261Opcode,_starter261Error); }
     }
-    public bool TryRequestStarter261State()=>SubmitStarter261(StarterStoryOp.StateRequest,new EmptyRequest());
+    public bool TryRequestStarter261State()=>SubmitStarter261(StarterStoryOp.StateRequest,TaskFlowVersion==0?new EmptyRequest():TaskFlowRequest());
     public bool TryOpenStarter261()
     { TickStarter261();return _starter261Reply?.State is {} state &&
-        SubmitStarter261(StarterStoryOp.Open,new StarterStoryOpenRequest{NpcKey="yesou",ExpectedRevision=state.Revision}); }
+        SubmitStarter261(StarterStoryOp.Open,TaskFlowVersion==0?new StarterStoryOpenRequest{NpcKey="yesou",ExpectedRevision=state.Revision}:TaskFlowRequest() with{NpcKey="yesou",ExpectedRevision=state.Revision}); }
     public bool TryAcceptStarter261()=>SubmitStarter261Task(StarterStoryOp.Accept);
     public bool TryFinishStarter261()=>SubmitStarter261Task(StarterStoryOp.Finish);
     private bool SubmitStarter261Task(ushort opcode)
     {
         TickStarter261();if(_starter261Reply?.Menu is not {} menu)return false;
-        var task=menu.Tasks.SingleOrDefault(t=>t.TaskId==261);
+        var task=TaskFlowVersion==0?menu.Tasks.SingleOrDefault(t=>t.TaskId==261):menu.Tasks.FirstOrDefault(t=>opcode==StarterStoryOp.Accept?t.CanAccept:t.CanFinish);
         if(task is null || (opcode==StarterStoryOp.Accept?!task.CanAccept:!task.CanFinish))return false;
-        return SubmitStarter261(opcode,new StarterStoryTaskRequest{TaskId=261,Session=menu.Session,ExpectedRevision=menu.Revision});
+        return SubmitStarter261(opcode,TaskFlowVersion==0?new StarterStoryTaskRequest{TaskId=261,Session=menu.Session,ExpectedRevision=menu.Revision}:TaskFlowRequest() with{TaskId=task.TaskId,Session=menu.Session,ExpectedRevision=menu.Revision});
     }
     public bool TryCloseStarter261()
     { TickStarter261();return _starter261Reply?.Menu is {} menu &&
-        SubmitStarter261(StarterStoryOp.Close,new StarterStoryCloseRequest{Session=menu.Session}); }
+        SubmitStarter261(StarterStoryOp.Close,TaskFlowVersion==0?new StarterStoryCloseRequest{Session=menu.Session}:TaskFlowRequest() with{Session=menu.Session}); }
     private bool SubmitStarter261(ushort opcode,Versioned request)
     {
         TickStarter261();if(!CanUseStarter261||_starter261Pending is not null)return false;
@@ -56,39 +56,40 @@ public sealed partial class MobileBootstrapClient
         }
         finally { _starter261Sending=false; }
     }
-    private bool AdmitStarter261Control(ushort opcode,Versioned value)=>_starter261Sending && CanUseStarter261 && (opcode switch
+    private bool AdmitStarter261Control(ushort opcode,Versioned value)=>_starter261Sending && CanUseStarter261 && (TaskFlowVersion!=0?AdmitTaskFlowControl(opcode,value):(opcode switch
     {
         StarterStoryOp.StateRequest=>value is EmptyRequest,
         StarterStoryOp.Open=>value is StarterStoryOpenRequest{NpcKey:"yesou",ExpectedRevision:>0},
         StarterStoryOp.Accept or StarterStoryOp.Finish=>value is StarterStoryTaskRequest{TaskId:261,Session.Length:>0,ExpectedRevision:>0},
         StarterStoryOp.Close=>value is StarterStoryCloseRequest{Session.Length:>0},
         _=>false
-    });
+    }));
     private static bool IsStarter261Request(ushort opcode)=>opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open or
         StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close;
     private Versioned PrepareStarter261Authentication(ushort opcode,Versioned value)
     {
         if(opcode is Op.AuthLogin or Op.AuthRegister && value is AuthRequest auth)
         { if(auth.Starter261&&!EnableStarter261)throw new InvalidOperationException("mobile_starter261_not_enabled");
-          _starter261Accepted=false;return auth with{Starter261=EnableStarter261}; }
+          _starter261Accepted=false;_taskFlowIdentity=null;return auth with{Starter261=EnableStarter261,TaskFlowVersion=TaskFlowVersion}; }
         if(opcode==Op.AuthResume && value is ResumeRequest resume)
         { if(resume.Starter261&&!EnableStarter261)throw new InvalidOperationException("mobile_starter261_not_enabled");
-          _starter261Accepted=false;return resume with{Starter261=EnableStarter261}; }
+          _starter261Accepted=false;_taskFlowIdentity=null;return resume with{Starter261=EnableStarter261,TaskFlowVersion=TaskFlowVersion}; }
         return value;
     }
     private void ReceiveStarter261(StarterStoryReply reply)
     {
+        ValidateTaskFlowReply(reply);
         if(!EnableStarter261||!_starter261Accepted)throw new InvalidDataException("mobile_starter261_capability");
         if(_starter261Pending!=reply.RequestId)return;
         if(_starter261Opcode!=reply.RequestOpcode||!IsStarter261Request(reply.RequestOpcode))
             throw new InvalidDataException("mobile_starter261_correlation");
         TickStarter261();if(_starter261Pending!=reply.RequestId)return;
         if(reply.State is {} state && (state.CharacterId!=_selectingCharacter||state.Generation<1||state.Revision<1||
-            state.Tasks is null||state.Tasks.Count!=1||state.Tasks[0].TaskId!=261))
+            !ValidTaskFlowTasks(state.Tasks)))
             throw new InvalidDataException("mobile_starter261_state_owner");
         if(reply.Menu is {} menu && (reply.State is not {} owner||menu.CharacterId!=owner.CharacterId||
             menu.Generation!=owner.Generation||menu.NpcKey!="yesou"||menu.SourceSpawnId!=24849||menu.Revision<1||
-            string.IsNullOrEmpty(menu.Session)||menu.Tasks is null||menu.Tasks.Count!=1||menu.Tasks[0].TaskId!=261))
+            string.IsNullOrEmpty(menu.Session)||!ValidTaskFlowTasks(menu.Tasks)))
             throw new InvalidDataException("mobile_starter261_menu_owner");
         if(reply.InventoryContext is not null||reply.Accepted&&reply.RequestOpcode!=StarterStoryOp.Close&&reply.State is null)
             throw new InvalidDataException("mobile_starter261_unsupported_reply");

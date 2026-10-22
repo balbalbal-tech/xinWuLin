@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission, GodotFemaleMap25Admission, GodotFemaleEquipmentMap25Admission, GodotFemaleEquipmentTwoPlayerMap25Admission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false,bool EnableMultiCornerPath=false,bool EnableTumoDemo=false,bool EnableBladeActionDemo=false,bool EnableBladeRootCombat=false,bool EnableBladeRootField=false,bool EnableBladeRootEndurance=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false,bool EnableTaskValueNotifications=false,bool EnableOriginalNpcDialogue=false,string? OriginalNpcRealmPath=null,bool EnableManualLevelUp=false,bool EnableStarter261=false,bool EnableCombatPractice=false,bool EnableCombatDensity=false,bool EnableCombatSecond=false,bool EnableCombatField=false,bool EnableCombatRetaliation=false,bool EnableCombatRevive=false,bool EnableCombatRemoteLife=false,bool EnableCombatFuhu=false,bool EnableCombatWenshu=false,bool EnableCombatMedicine=false,bool EnableCombatWander=false,bool EnableCombatMedicineShortcut=false,bool EnableCombatDensityWander=false,bool EnableCombatHpMedicine=false,bool EnableCombatChase=false,bool EnableCombatFieldWander=false,bool EnableCombatHpMedicineShortcut=false,bool EnableCombatDensityChase=false,bool EnableCombatWeituo=false,bool EnableIronSpear=false,bool EnableCombatDaxumi=false,bool EnableWeaponSupply=false,bool EnableCombatFuhuTiming=false,bool EnableCombatLuohanTiming=false,bool EnableCombatJiayeTiming=false,bool EnableWeaponInstance=false,bool EnableSourceLoop=false,bool EnableCombatBasicAttack=false,bool EnableEquipmentCombat=false,bool EnableRemoteCombatPreview=false,bool EnableRemoteCombatJiayePreview=false,bool EnableRemoteCombatFuhuPreview=false,bool EnableCombatLuohanStop=false,bool EnableCombatJiayeStop=false,bool EnableCombatFuhuStop=false,bool EnableSourceMovementBuffer=false,bool EnableMultiCornerPath=false,bool EnableTumoDemo=false,bool EnableBladeActionDemo=false,bool EnableBladeRootCombat=false,bool EnableBladeRootField=false,bool EnableBladeRootEndurance=false,bool EnableGsNpcHealthV2=false,int TaskFlowVersion=0);
 
 public sealed partial class BusinessServer
 {
@@ -243,6 +243,7 @@ public sealed partial class BusinessServer
     private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath,string mapsPackage)
     {
         _mobileOptions=options;if(options is null)return;
+        ValidateMobileGsNpcHealthOptions(options);
         InitializeMobileTumoDemo();
         if(options.EnableOwnerHpAdmission)Console.WriteLine("NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.");
         var projection=options.Projection;
@@ -316,7 +317,7 @@ public sealed partial class BusinessServer
                         foreach(var definition in MobileOrdinaryDefinitions.ForMap(8,true,true,true,MobileCombatPopulationDensityEnabled,MobileCombatPopulationFieldEnabled).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,MobileCombatPopulationDensityEnabled,MobileCombatPopulationFieldEnabled)))
                         {
                             var selected=New_CanonicalCreatureState.SelectCombatSpawn(combat,definition.SpawnId,MobileCombatPopulationDensityEnabled,MobileCombatPopulationFieldEnabled);
-                            entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World,MobileCombatWanderTarget(selected.SpawnId),MobileBladeRootEnduranceEnabled&&selected.SpawnId==28732?MobileBladeRootEnduranceContract.TargetHealth:null,MobileBladeRootCombatEnabled&&selected.SpawnId==28732));
+                            entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World,MobileCombatWanderTarget(selected.SpawnId),MobileBladeRootEnduranceEnabled&&selected.SpawnId==28732?MobileBladeRootEnduranceContract.TargetHealth:null,MobileBladeRootCombatEnabled&&selected.SpawnId==28732,gsHealthDomain:MobileGsNpcHealthDomain));
                         }
                     }
                     if(MobileBladeRootEnduranceEnabled)
@@ -602,6 +603,7 @@ public sealed partial class BusinessServer
     private bool MobileSelectionSupported(Peer peer,uint id,out string rejection)
     {
         rejection=MobileSelectionAdmission.Unsupported;
+        if(!ConfiguredEquipmentSelectionCompatible(peer,id)){rejection="configured_equipment_observer_capability_required";return false;}
         if(!peer.MobileBootstrap)return true;
         if(MobileFemaleProfileEnabled && (!peer.FemaleProfileAccepted||MobileFemaleEquipmentEnabled&&!peer.FemaleEquipmentAccepted||!MobileFemaleProfilePolicy.Eligible(_store.State,id)))return false;
         if((MobileEquipmentPreviewEnabled&&!MobileTumoDemoEnabled)!=_store.State.MobileEquipmentPreviews.ContainsKey(id))return false;
@@ -612,6 +614,8 @@ public sealed partial class BusinessServer
             {rejection="root_weapon_supply_capability_required";return false;}
             if(!RootWeaponSupplySelectionCompatible(peer,id)){rejection="root_weapon_supply_observer_capability_required";return false;}
 
+            if(MobileRootMedicinePolicy.Find(_store.State,id)?.Version==2&&!RootMedicineV2(peer))
+            {rejection="root_medicine_v2_required";return false;}
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var rootMedicineSaved)&&rootMedicineSaved.RootMedicine is not null&&!peer.BladeRootMedicineAccepted)
             {rejection="root_medicine_capability_required";return false;}
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var basicSaved)&&basicSaved.BasicAttack is not null&&(!MobileCombatBasicAttackEnabled||!peer.CombatBasicAttackAccepted))return false;

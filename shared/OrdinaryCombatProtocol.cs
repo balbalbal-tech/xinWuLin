@@ -47,6 +47,7 @@ public sealed record OrdinaryCombatMissileImpact(long MissileIdentity,long Actua
 public sealed record OrdinaryCombatMissileImpactBatch(uint CastSerial,ulong CastInstance,int Generation,string MovementSession,uint DisplaySkillId,IReadOnlyList<OrdinaryCombatMissileImpact> Items);
 public sealed record OrdinaryBasicAttackState
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileNpcHealthDomainV2? NpcHealthDomainV2{get;init;}
     public string PolicyId{get;init;}="";
     public bool Innate{get;init;}
     public bool Available{get;init;}

@@ -34,8 +34,9 @@ internal sealed partial class StarterStoryService
     internal StarterStoryService(OnlineState state, StarterStoryCatalog catalog, AdventureNavigation navigation,
         Func<StarterStoryCaller, string?> authorize, Action<OnlineState, Action> commit,
         Func<bool> isSaved,
-        Func<long, int, long>? awardExperience = null, TimeProvider? time = null, bool storageEnabled = false)
+        Func<long, int, long>? awardExperience = null, TimeProvider? time = null, bool storageEnabled = false, StarterStoryMobileV2Catalog? mobileTaskFlow=null)
     {
+        this.mobileTaskFlow=mobileTaskFlow;
         this.storageEnabled = storageEnabled;
         this.state = state ?? throw new ArgumentNullException(nameof(state));
         this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
@@ -45,7 +46,7 @@ internal sealed partial class StarterStoryService
         this.isSaved = isSaved ?? throw new ArgumentNullException(nameof(isSaved));
         this.awardExperience = awardExperience ?? StarterStoryPolicy.AwardExperience;
         this.time = time ?? TimeProvider.System;
-        Validate(state);
+        Validate(state);MobileTaskFlowPolicy.Validate(state,mobileTaskFlow);
         if (catalog.CityTour is null && state.AdventurePlayers.Values.Any(p => p.CityTour is not null))
             throw new InvalidDataException("city_catalog_required_for_existing_state");
         if (catalog.CityTour is not null) CityTourContacts.Validate(navigation);
@@ -111,6 +112,7 @@ internal sealed partial class StarterStoryService
         catalog.Novice is not null && NoviceContacts.CanContact(navigation, position, key) || CanContactNorthStorage(position, key) || CanContactEastStorage(position, key);
 
     internal StarterStoryReply Accept(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
+        IsMobileV2(caller) ? ExecuteMobileV2(caller,npcKey,taskId,expectedRevision,false) :
         Execute(caller, expectedRevision, (player, actor) => AcceptCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>
         {
             if (taskId == CityTourPolicy.FirstTask(player.Gender) && player.CityTour is null)
@@ -143,6 +145,7 @@ internal sealed partial class StarterStoryService
         });
 
     internal StarterStoryReply Finish(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
+        IsMobileV2(caller) ? ExecuteMobileV2(caller,npcKey,taskId,expectedRevision,true) :
         Execute(caller, expectedRevision, (player, actor) => FinishCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>
         {
             int slot = ActiveSlot(player, taskId);
@@ -209,13 +212,13 @@ internal sealed partial class StarterStoryService
         executing = true; int published = 0; bool handoff = false;
         try
         {
-            BusinessStore.Validate(state); Validate(state);
+            BusinessStore.Validate(state); Validate(state);MobileTaskFlowPolicy.Validate(state,mobileTaskFlow);
             var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json), BusinessStore.Json)!;
             var player = next.AdventurePlayers[caller.CharacterId]; var actor = next.Gameplay.Actors[caller.CharacterId];
             List<StarterStoryEffect> effects = [];
             stage(next, player, actor, effects);
             player.Revision = checked(player.Revision + 1); actor.Revision = checked(actor.Revision + 1);
-            BusinessStore.Validate(next); Validate(next);
+            BusinessStore.Validate(next); Validate(next);MobileTaskFlowPolicy.Validate(next,mobileTaskFlow);
             if (!OnlineSnapshotCapacity.CanCommitStaged(next, OnlineSnapshotCapacity.ProtectedBytes(state)) || !OnlineSnapshotCapacity.CanAdmitActor(next, 0))
                 return Rejected("starter_snapshot_capacity");
             // Complete allocations/projection before the write. Retain live
@@ -225,6 +228,7 @@ internal sealed partial class StarterStoryService
             {
                 if(++published != 1) { commitContractFailed = true; return; }
                 heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour; heldPlayer.StarterTraining = player.StarterTraining; heldPlayer.StarterTown = player.StarterTown; heldPlayer.NoviceHunting = player.NoviceHunting; heldPlayer.OrdinaryStorage = player.OrdinaryStorage; heldPlayer.HeadgearUse = player.HeadgearUse;
+                heldPlayer.MobileTaskFlow=player.MobileTaskFlow;
                 heldPlayer.Experience = player.Experience; heldPlayer.Revision = player.Revision;
                 heldActor.Economy!.Cash = actor.Economy!.Cash; heldActor.Revision = actor.Revision;
 
@@ -279,6 +283,7 @@ internal sealed partial class StarterStoryService
 
     private string AcceptCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
+        if(player.MobileTaskFlow is not null)return MobileV2Code(player,actor,npcKey,taskId,false);
         if (!catalog.Definitions.TryGetValue(taskId, out var task) || !TaskVisible(player, taskId)) return "starter_task_unsupported";
         if (taskId is >= 261 and <= 263 && task.Conditions is null) return "starter_condition_missing";
         string contact = ContactCode(player, npcKey, task.FromKey); if (contact.Length != 0) return contact;
@@ -298,6 +303,7 @@ internal sealed partial class StarterStoryService
     }
     private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
+        if(player.MobileTaskFlow is not null)return MobileV2Code(player,actor,npcKey,taskId,true);
         if (!catalog.Definitions.TryGetValue(taskId, out var task) || !TaskVisible(player, taskId)) return "starter_task_unsupported";
         if (taskId is >= 261 and <= 263 && task.Conditions is null) return "starter_condition_missing";
         string contact = ContactCode(player, npcKey, task.ToKey); if (contact.Length != 0) return contact;
@@ -321,7 +327,8 @@ internal sealed partial class StarterStoryService
         if ((taskId is 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
         return "";
     }
-    private static bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
+    private bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
+        player.MobileTaskFlow is not null ? catalog.Definitions.ContainsKey(taskId) :
         taskId is >= 261 and <= 263 || taskId is >= 273 and <= 282 || CityTourPolicy.CityTasks(player.Gender).Contains(taskId);
     private string ContactCode(StoredAdventurePlayer player, string actualKey, string expectedKey)
     {
@@ -374,8 +381,8 @@ internal sealed partial class StarterStoryService
         });
     private static bool HasRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells >= StarterStoryPolicy.RequiredFreeCells &&
         p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= StarterStoryPolicy.RequiredWeight;
-    private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);
-    private static bool Complete(StoredAdventurePlayer p, int taskId) => (p.Tasks.GetValueOrDefault(StarterStoryPolicy.CompletionVariable(taskId)) & StarterStoryPolicy.CompletionMask(taskId)) != 0;
+    private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => p.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Active(p,taskId) : Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);
+    private static bool Complete(StoredAdventurePlayer p, int taskId) => p.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Complete(p,taskId) : (p.Tasks.GetValueOrDefault(StarterStoryPolicy.CompletionVariable(taskId)) & StarterStoryPolicy.CompletionMask(taskId)) != 0;
     private static bool ObjectiveMet(StoredAdventurePlayer p, int taskId) => taskId is 279 or 282 ? NovicePolicy.ObjectiveMet(p,taskId) : taskId == 274 ? p.Tasks[3378] == 1 : taskId == 277 ? StarterTownPolicy.HasTeam(p) : taskId == 273 ? p.StarterTraining?.TriggerCompleted == true : taskId != 263 ||
         (p.Inventory.Equipment.TryGetValue(StarterStoryCatalog.RewardEquipmentSlot, out long id) &&
         p.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item));

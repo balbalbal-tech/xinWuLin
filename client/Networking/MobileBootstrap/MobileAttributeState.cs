@@ -36,8 +36,9 @@ public sealed class MobileAttributeState
     public ulong[] SnapshotRaw() => Active ? (ulong[])values.Clone() : throw new InvalidOperationException("attribute_scope_retired");
     public int ReadRaw32(ushort index)
     { if(!Active || values32 is null)throw new InvalidOperationException("attribute32_scope_retired");return values32[index]; }
-    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false, bool allowGrowth = false, bool allowMana = false)
+    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false, bool allowGrowth = false, bool allowMana = false, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null)
     {
+        if(taskFlowDomain is {ValidShape:false})throw new InvalidDataException("hero_task_flow_version");
         if (!Active || applying || values32 is null) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
         if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && !allowGrowth && !allowMana && update.Opcode != 84)
             throw new InvalidDataException("attribute_scope_or_schema");
@@ -64,7 +65,7 @@ public sealed class MobileAttributeState
             else if(allowMana && value.Index is 5 or 6)
             { if(value.RawBits>1_000_000 || value.Index==6&&value.RawBits==0)throw new InvalidDataException("hero_attribute_mana"); }
             else if(allowGrowth && value.Index==22)
-            { if(value.RawBits>10)throw new InvalidDataException("hero_growth_experience_domain"); }
+            { if(taskFlowDomain is not null?value.RawBits>long.MaxValue||!taskFlowDomain.Contains((long)value.RawBits):value.RawBits>10)throw new InvalidDataException("hero_growth_experience_domain"); }
             else if(value.Index is not (3 or 4)||value.RawBits>int.MaxValue)throw new InvalidDataException("hero_attribute_health");
         }
         if(allowMana && update.Opcode==85)

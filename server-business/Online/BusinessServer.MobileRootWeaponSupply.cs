@@ -149,7 +149,7 @@ public sealed partial class BusinessServer
         var owner=MobileTumoEquipmentPolicy.Find(_store.State,id)!;
         var menu=contact&&_mobileRootWeaponSupplyContacts.TryGetValue(peer.Id,out var held)&&RootWeaponSupplyContactCurrent(peer,held)?held:null;
         bool extension=MobileRootWeaponExtensionPolicy.HasExtension(owner),busy=RootMedicineBusy(peer,scope);
-        var items=MobileTumoEquipmentPolicy.Instances(owner).Select(i=>
+        var items=MobileTumoEquipmentPolicy.LegacyInstances(_store.State,id).Select(i=>
         {
             int bag=player.Inventory.BagSlots.IndexOf(i.SourceInstanceId);bool equipped=player.Inventory.Equipment.GetValueOrDefault(2)==i.SourceInstanceId;
             if((bag>=0)==equipped)throw new InvalidDataException("root_weapon_supply_item_placement");

@@ -6,7 +6,7 @@ namespace Jianxia2.Client.UI;
 public sealed record MobileExperienceDisplay(string Text, string Detail, double? Fraction)
 {
     public static MobileExperienceDisplay Project(bool heroKnown, int? level, long? experience,
-        bool growthAccepted, long? nextCost)
+        bool growthAccepted, long? nextCost, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null)
     {
         string Number(long? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "—";
         if (!heroKnown) return new("经验 — · 阈值未知", "等待当前角色的服务器等级和经验；旧角色数据不显示。", null);
@@ -18,6 +18,12 @@ public sealed record MobileExperienceDisplay(string Text, string Detail, double?
             return new(prefix + " · 阈值未知", actual + "当前会话未确认有限成长能力，下一等级阈值未知。", null);
         if (level is null || experience is null)
             return new(prefix + " · 等待同步", actual + "当前等级或经验未知，不计算百分比。", null);
+        if(taskFlowDomain is not null)
+        {
+            if(level is not(1 or 2)||!taskFlowDomain.Contains(experience.Value))
+                return new(prefix+" · 范围异常",actual+"超出本次服务器协商的任务奖励范围，不裁值。",null);
+            return new(prefix+(level==2?" · 当前2级上限":experience>=10?" · 可请求手动升级":" · 未满足1→2成本"),actual+"任务v2按实际奖励收据累计；1→2仍需10经验，不自动升级、不扣除多余经验。",null);
+        }
         if (level is not (1 or 2) || experience > 10)
             return new(prefix + " · 范围异常", actual + "超出已验证的本测试范围：等级1至2，经验0至10。不裁值、不计算百分比。", null);
         if (level == 2)

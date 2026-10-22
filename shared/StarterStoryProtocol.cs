@@ -83,6 +83,8 @@ public sealed record StarterStoryInventoryContext(string Session, uint Character
     long Revision, long ExpiresUnixMs);
 public sealed record StarterStoryReply : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int TaskFlowVersion {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? TaskFlowCatalogIdentity {get;init;}
     public ushort RequestOpcode { get; init; }
     public bool Enabled { get; init; }
     public bool Accepted { get; init; }

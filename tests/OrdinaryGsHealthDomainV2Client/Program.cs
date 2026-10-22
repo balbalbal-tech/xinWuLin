@@ -1,0 +1,140 @@
+using System.Reflection;
+using System.Text.Json;
+using Jianxia2.BusinessHost;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.MobileMetric;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Shared;
+if(args.Length is not(4 or 5)||!int.TryParse(args[3],out int multiplier)||multiplier is <1 or >3||args.Length==5&&(args[4]!="legacy"||multiplier!=1))throw new ArgumentException("source-root original-maps fresh-output multiplier1|2|3 [legacy]");
+bool v2=args.Length==4;int maximum=144*multiplier;
+string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]),save=Path.Combine(output,"save");
+if(Directory.Exists(output))throw new IOException("fresh output required");
+Directory.CreateDirectory(output);
+string configPath=Path.Combine(AppContext.BaseDirectory,"Adventure/Resources/ordinary-gs-health-domains-v2.json");
+var deployment=JsonSerializer.Deserialize<System.Text.Json.Nodes.JsonObject>(File.ReadAllText(configPath))!;
+deployment["current"]="ordinary-new-x"+multiplier;File.WriteAllText(configPath,deployment.ToJsonString());
+int checks=0;uint character=0;
+void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+string east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
+string business=Path.Combine(root,"server-business/ModernLua/data/npc-learning"),growth=Path.Combine(root,"server-business/ModernLua/data/mobile-growth/growth"),experience=Path.Combine(root,"server-business/ModernLua/data/mobile-growth/experience"),starter=Path.Combine(root,"server-business/Online/StarterStory/Resources");
+string[] cli=["--mobile-bootstrap-profile",MobileBootstrapLaunch.EquipmentCrossMapProfile,"--mobile-bootstrap-projection",Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"),"--business-data",business,"--maps",args[1],"--data-dir",save,"--adventure-navigation",east,"--mobile-navigation",west,"--mobile-bounded-portal-lifetime","true","--mobile-multicorner-path","true","--mobile-manual-level-up","true","--mobile-starter-261","true","--mobile-combat-practice","true","--mobile-combat-basic-attack","true","--mobile-gs-npc-health-v2",v2?"true":"false","--ordinary-growth-data",growth,"--ordinary-growth-experience-data",experience,"--starter-story-data",starter];
+var options=MobileBootstrapLaunch.Parse(cli)??throw new Exception("actual launch parser");
+MobileBootstrapLaunch.PrepareSaveDirectory(save,options.Audience);
+var clock=new TestClock();var owners=new Dictionary<uint,(NewMobileRuntimeRegistry Registry,NewMobileRuntimeHandle Handle)>();
+BusinessServer NewHost(){var h=new BusinessServer(new(business,save,args[1],0,AdventureNavigationPath:east,OrdinaryGrowthRoot:growth,OrdinaryGrowthExperienceRoot:experience,StarterStoryRoot:starter,MobileBootstrap:options),clock);h.BeforeMobilePlayerPublishForTest=(r,v)=>owners[uint.Parse(v.Input.CharacterId)]=(r,v);return h;}
+var host=NewHost();
+using var client=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatBasicAttack:true,enableGsNpcHealthV2:v2);
+object Field(string name)=>typeof(BusinessServer).GetField(name,BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(host)!;
+object Gate()=>Field("_gate");
+MobileOrdinaryMapEntry Entry(){lock(Gate())return((MobileOrdinaryMapEntries)Field("_mobileOrdinaryMaps")).Find(8,28732)!;}
+(MetricState State,NewMobileMetricQueueInspection Queue,bool Ready) Actual(){lock(Gate()){var o=owners[character];return(o.Registry.CaptureMetric(o.Handle).State,o.Registry.InspectMetricQueue(o.Handle),o.Registry.IsMetricSpatialTransferReady(o.Handle));}}
+bool Idle(){var x=Actual();return !x.State.Moving&&x.Queue.PendingCount==0&&x.Queue.RouteToken is null&&x.Ready;}
+void Until(Func<bool> done,string label,int seconds=60)
+{
+ long deadline=Environment.TickCount64+seconds*1000;
+ while(true){clock.Advance(56);host.PollMobileBootstrapOnce();client.Pump();client.AdvanceRepeated(.056);
+  if(client.Phase==MobileBootstrapPhase.Failed||Environment.TickCount64>deadline)throw new Exception(label+":"+client.Phase+":"+client.Failure+":"+client.CombatPractice.Error+":"+host.MobileAdmissionDiagnostics);
+  if(done())return;Thread.Sleep(1);}
+}
+T Call<T>(ushort op,Versioned request)where T:Versioned{string id=client.SendControl(op,request);T? value=null;Until(()=>{while(client.ControlReplies.TryDequeue(out var r))if(r.RequestId==id)value=(T)r.Value;return value is not null;},"control"+op);return value!;}
+void Enter(){Until(()=>client.Phase==MobileBootstrapPhase.Loading,"map44");Check(client.CompleteMapLoad(client.ScopeEpoch),"real45");Until(()=>client.Phase==MobileBootstrapPhase.InMap&&client.RepeatedPath is not null,"real82/56");client.RepeatedPath!.SetNavigation(NavigationMesh.Load(client.EnteredMap!.InstanceGuid.MapId==8?west:east));Until(()=>client.RepeatedPath.CanClick&&client.MovementWritesCompleted,"real57 ready");}
+void Walk(float x,float z,bool portal=false)
+{
+ var path=client.RepeatedPath!;var before=Actual();ulong token=checked(before.Queue.LastToken+1);
+ Check(client.RequestRepeatedPath(new(x,0,z)),"real47 route");
+ if(portal){Until(()=>client.Phase==MobileBootstrapPhase.Loading,"portal43/44");return;}
+ Until(()=>client.MovementWritesCompleted&&Actual().Queue.LastToken>=token,"route accepted");
+ Until(()=>!path.Motion.Moving&&client.MovementWritesCompleted&&Actual().Queue.LastToken>token&&Idle(),"real49 idle");
+}
+void Story(Func<bool> request){Check(request(),"actual261 request");Until(()=>client.Starter261.State is MobileStarter261LoadState.Ready or MobileStarter261LoadState.Error,"story reply");Check(client.Starter261.Reply is{Accepted:true,Saved:true},"story saved");}
+New_OrdinaryObject Target()=>client.OrdinaryScope!.Registry.FindController(ObjGuid.Create(28732,10))??throw new Exception("target not known");
+try
+{
+ host.StartAsync().GetAwaiter().GetResult();
+ if(v2)using(var oldClient=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatBasicAttack:true))
+ {
+  Check(oldClient.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"old client real TCP");
+  int accountCount=host.Store.State.Accounts.Count;
+  string id=oldClient.SendControl(Op.AuthRegister,new AuthRequest{Username="old"+Guid.NewGuid().ToString("N")[..10],Password=Guid.NewGuid().ToString("N")});AuthResult? refused=null;
+  Until(()=>{oldClient.Pump();while(oldClient.ControlReplies.TryDequeue(out var reply))if(reply.RequestId==id)refused=(AuthResult)reply.Value;return refused is not null;},"old client incompatible auth");
+  Check(refused is{Success:false,Error:"mobile_gs_npc_health_capability_mismatch"}&&host.Store.State.Accounts.Count==accountCount,"old client rejected before account creation");oldClient.Disconnect();
+ }
+
+ Check(client.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"real TCP");
+ string username="health"+Guid.NewGuid().ToString("N")[..10],password=Guid.NewGuid().ToString("N");
+ var auth=Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password});
+ Check(auth.Success&&auth.GsNpcHealthAcceptedVersion==(v2?2:0)&&(v2?auth.GsNpcHealthDomainV2?.MaxHp==maximum:auth.GsNpcHealthDomainV2 is null),"real health-v2 auth/domain");
+ var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="测试无赖",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
+ Check(created.Accepted&&created.Saved,"fresh real character");character=created.CharacterId;
+ Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character}).Success,"actual select");Enter();
+ if(v2)foreach(ushort opcode in new[]{Op.AuthLogin,Op.AuthResume})
+ {
+  using var oldClient=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableManualLevelUp:true,enableStarter261:true,enableCombatPractice:true,enableCombatBasicAttack:true);
+  Check(oldClient.ConnectAsync("127.0.0.1",host.Port).GetAwaiter().GetResult(),"legacy credential flow real TCP");
+  string ticketState=JsonSerializer.Serialize(Field("_tickets")),accountState=JsonSerializer.Serialize(host.Store.State.Accounts);object hero=client.Presentation.Hero!;long epoch=client.ScopeEpoch;
+  Versioned req=opcode==Op.AuthLogin?new AuthRequest{Username=username,Password=password}:new ResumeRequest{Token=auth.Token};string id=oldClient.SendControl(opcode,req);AuthResult? refused=null;
+  Until(()=>{oldClient.Pump();while(oldClient.ControlReplies.TryDequeue(out var reply))if(reply.RequestId==id)refused=(AuthResult)reply.Value;return refused is not null;},"legacy credential rejection");
+  Check(refused is{Success:false,Error:"mobile_gs_npc_health_capability_mismatch"}&&JsonSerializer.Serialize(Field("_tickets"))==ticketState&&JsonSerializer.Serialize(host.Store.State.Accounts)==accountState&&ReferenceEquals(client.Presentation.Hero,hero)&&client.ScopeEpoch==epoch&&client.Phase==MobileBootstrapPhase.InMap,"credential checked then v2 reject before ticket/owner/account mutation "+opcode);
+  oldClient.Disconnect();
+ }
+
+ Walk(74.4160003662f,79.4822998047f);Story(client.TryRequestStarter261State);Story(client.TryOpenStarter261);Story(client.TryAcceptStarter261);Story(client.TryFinishStarter261);Story(client.TryCloseStarter261);
+ Check(client.TryRequestManualLevelUp(),"real622");Until(()=>client.Presentation.CurrentLevel==2,"level2");Until(()=>host.Store.State.AdventurePlayers[character].OrdinaryGrowth!.Receipts.Single().Timer.Completed,"growth timer");
+ var portal=MobileWalkPortal.ForMap(25);Walk((float)portal.X,(float)portal.Z,true);Enter();Check(client.EnteredMap!.InstanceGuid.MapId==8,"real map8");Walk(35.2f,53.2f);
+ Check(client.TryRequestCombatPracticeState(),"actual combat state request");Until(()=>client.CombatPractice.State==MobileCombatPracticeLoadState.Ready,"combat ready");
+ var entry=Entry();var creation=entry.CreationIdentity;var oldClientTarget=Target();var domain=entry.Creature.GsHealthDomain;
+ Check(entry.Creature.ReadPracticeRespawnDelay()==540,"native unchanged GS corpse delay540");
+ Check(entry.Creature.Capture().ResourceState.MaxHp==144*multiplier&&Target().Snapshot().Body.Values64[4]==144*multiplier,"actual native and decoded client max from config");
+ int casts=0;
+ while(!entry.Creature.Capture().IsDead)
+ {
+  Until(()=>client.CanCastCombatBasicAttack(Target())&&Idle(),"basic ready");int beforeCount=host.Store.State.MobileMetricRecords[character].BasicAttack?.Casts.Count??0;long hp=entry.Creature.Capture().ResourceState.Hp;
+  Check(client.TryCastCombatBasicAttack(Target()),"real basic187");
+  Until(()=>host.Store.State.MobileMetricRecords[character].BasicAttack is {} b&&b.Casts.Count==beforeCount+1&&b.Casts[^1].Status!="pending","real source impact/retirement");
+  var stored=host.Store.State.MobileMetricRecords[character].BasicAttack!;var last=stored.Casts[^1];Check(last.Status=="resolved"&&last.Impact is not null,"actual source collision receipt");
+  Check(stored.NpcHealthDomainV2==domain&&last.Target.MaxHp==maximum,"actual receipt domain and target max");
+  long current=entry.Creature.Capture().ResourceState.Hp;Console.WriteLine($"HP before={hp} impactBefore={last.Impact!.TargetBefore.Hp} damage={last.Impact.Trace.Damage?.Damage} sourceAfter={last.Impact.Trace.Damage?.HpAfter} nativeAfter={current} live={entry.Creature.Capture().Live} status={last.Status}");Check(!entry.Creature.Capture().IsDead&&current==hp-(last.Impact!.Trace.Damage?.Damage??0)||last.Impact!.Trace.Damage?.HpAfter==0&&entry.Creature.Capture().IsDead&&current==1,"native source damage or original dead HP1 sentinel");
+  if(++casts>30)throw new Exception("unexpected nonlethal source loop");
+ }
+ Until(()=>Target().Snapshot().Body.Unit.IsDead,"actual client death171");
+ Check(entry.Creature.Capture().IsDead&&entry.Creature.Capture().ResourceState.Hp==1&&Target().Snapshot().Body.Unit.IsDead,"actual native/client death");
+ Until(()=>!ReferenceEquals(Entry().CreationIdentity,creation)&&client.OrdinaryScope!.Registry.FindController(ObjGuid.Create(28732,10)) is {} current&&!ReferenceEquals(current,oldClientTarget),"real native540 retire83/recreate82");
+ Check(Entry().Creature.Capture().ResourceState.Hp==maximum&&Target().Snapshot().Body.Values64[3]==maximum&&Entry().Creature.GsHealthDomain==domain,"replacement full captured domain HP");
+ // Establish nonlethal live damage before cold read. History is durable; world HP is not.
+ do
+ {
+  Until(()=>client.CanCastCombatBasicAttack(Target())&&Idle(),"post-rebuild basic ready");
+  int n=host.Store.State.MobileMetricRecords[character].BasicAttack!.Casts.Count;
+  Check(client.TryCastCombatBasicAttack(Target()),"post-rebuild actual187");
+  Until(()=>host.Store.State.MobileMetricRecords[character].BasicAttack is {} v&&v.Casts.Count==n+1&&v.Casts[^1].Status=="resolved","post-rebuild receipt");
+ }while(Entry().Creature.Capture().ResourceState.Hp==maximum);
+ Check(Entry().Creature.Capture().ResourceState.Hp is >0&&Entry().Creature.Capture().ResourceState.Hp<maximum,"nonlethal HP before cold start");
+ string history=JsonSerializer.Serialize(host.Store.State.MobileMetricRecords[character].BasicAttack,BusinessStore.Json);
+ client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();host=NewHost();
+ Check(JsonSerializer.Serialize(host.Store.State.MobileMetricRecords[character].BasicAttack,BusinessStore.Json)==history,"actual cold exact receipt/domain/RNG read without reinterpretation");
+ Check(Entry().Creature.Capture().ResourceState.Hp==maximum&&Entry().Creature.Capture().ResourceState.MaxHp==maximum,"cold new creation full configured HP not persisted remainder");
+ if(v2)
+ {
+ int otherMultiplier=multiplier==1?2:1;var other=domain! with{NewMultiplier=otherMultiplier,MaxHp=domain!.GsBaseHp*otherMultiplier};other=other with{DomainId=MobileNpcHealthDomainContract.Digest(other)};OrdinaryGsHealthDomains.Current.Require(other);
+ host.Store.ConfigureMobileBasicAttack(true,other);
+ var proposal=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.Serialize(host.Store.State,BusinessStore.Json),BusinessStore.Json)!;string proposalBefore=JsonSerializer.Serialize(proposal,BusinessStore.Json);
+ var prior=proposal.MobileMetricRecords[character].BasicAttack!.Casts[^1];bool denied=false;
+ try{host.Store.StageMobileBasicRoot(proposal,character,checked((int)proposal.MobileMetricRecords[character].CharacterGeneration),"cross_domain_rejected",clock.GetUtcNow().ToUnixTimeMilliseconds(),0,prior.Target,prior.Origin,1,1);}
+ catch(InvalidOperationException e)when(e.Message=="basic_health_history_domain_mismatch_fresh_profile_required"){denied=true;}
+ Check(denied&&JsonSerializer.Serialize(proposal,BusinessStore.Json)==proposalBefore,"retained archive cannot append in different current domain and proposal unchanged");host.Store.ConfigureMobileBasicAttack(true,domain);
+ }
+}
+finally{client.Disconnect();host.DisposeAsync().AsTask().GetAwaiter().GetResult();}
+Console.WriteLine("PASS actual ordinary basic "+(v2?"health-v2":"legacy-v1")+" checks="+checks);
+internal sealed class TestClock:TimeProvider
+{
+ long ticks;long utcMilliseconds=new DateTimeOffset(2026,10,15,23,58,0,TimeSpan.Zero).ToUnixTimeMilliseconds();
+ public override long TimestampFrequency=>TimeSpan.TicksPerSecond;public override long GetTimestamp()=>Interlocked.Read(ref ticks);
+ public override DateTimeOffset GetUtcNow()=>DateTimeOffset.FromUnixTimeMilliseconds(Interlocked.Read(ref utcMilliseconds));
+ internal void Advance(long milliseconds){Interlocked.Add(ref ticks,checked(milliseconds*TimeSpan.TicksPerMillisecond));Interlocked.Add(ref utcMilliseconds,milliseconds);}
+ public override ITimer CreateTimer(TimerCallback callback,object? state,TimeSpan dueTime,TimeSpan period)=>new InertTimer();
+ sealed class InertTimer:ITimer{public bool Change(TimeSpan dueTime,TimeSpan period)=>true;public void Dispose(){}public ValueTask DisposeAsync()=>ValueTask.CompletedTask;}
+}

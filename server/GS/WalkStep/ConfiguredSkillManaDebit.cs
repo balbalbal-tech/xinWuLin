@@ -19,9 +19,15 @@ public sealed partial class ConfiguredSkillManaDebit
             throw new InvalidOperationException("configured_skill_mana_definition_mismatch");
         return value;
     }
+    public static ConfiguredSkillManaDebit RequireV2(int source,int display,int level,int definitionCost)
+    {
+        var value=V2Rows.SingleOrDefault(r=>r.SourceSkillId==source&&r.DisplaySkillId==display&&r.Level==level);
+        if(value is null||value.Cost!=definitionCost)throw new InvalidOperationException("configured_skill_mana_v2_definition_mismatch");
+        return value;
+    }
     internal void Validate()
     {
-        if(Cost is <1 or >1000000||!Rows.Any(row=>ReferenceEquals(row,this)))
+        if(Cost is <1 or >1000000||!Rows.Concat(V2Rows).Any(row=>ReferenceEquals(row,this)))
             throw new InvalidOperationException("configured_skill_mana_capability");
     }
 }

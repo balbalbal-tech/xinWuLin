@@ -94,8 +94,9 @@ internal sealed partial class BusinessStore:IDisposable
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false,StarterStory.StarterStoryMobileV2Catalog? mobileTaskFlowCatalog=null)
     {
+        _mobileTaskFlowCatalog=mobileTaskFlowCatalog;
         MobileTumoDemoEnabled=tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled;MobileFemaleProfileEnabled=femaleProfileEnabled;MobileFemaleEquipmentEnabled=femaleEquipmentEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
         var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||(freshMobileNavigation?.Map.MobileMapId==8||portalNavigations is not null)?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
@@ -103,6 +104,7 @@ internal sealed partial class BusinessStore:IDisposable
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
         try{State=File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
+            MobileTaskFlowPolicy.Open(State,_mobileTaskFlowCatalog,File.Exists(_file));
             MobileFemaleProfilePolicy.Open(State,femaleProfileEnabled,File.Exists(_file),femaleEquipmentEnabled,femaleTwoPlayersEnabled);
             MobileTumoDemoPolicy.Open(State,tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,File.Exists(_file),bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,bladeRootFieldEnabled,bladeRootEnduranceEnabled);
             // NEW opt-in24-bit domain is read-validated before any save or service initialization.
@@ -117,7 +119,7 @@ internal sealed partial class BusinessStore:IDisposable
             if(State.CombatTestWorld is not null&&!combatTestEnabled)throw new InvalidDataException("combat_test_mode_required_for_existing_save");
             if(combatTestEnabled&&State.CombatTestWorld is null&&(State.Characters is {Count:>0}||State.AdventurePlayers is {Count:>0}||State.Gameplay?.Actors is {Count:>0}))
                 throw new InvalidDataException("combat_test_empty_save_required");
-            Validate(State);ValidateHeldDomain(State);if(!File.Exists(_file))Save();}catch{_lease.Dispose();throw;}
+            Validate(State);ValidateMobileTaskFlow(State);ValidateHeldDomain(State);if(!File.Exists(_file))Save();}catch{_lease.Dispose();throw;}
     }
     internal static string NormalizeAccount(string s)=>s.Trim().ToLowerInvariant();
     internal static bool AccountNameValid(string s)=>s.Length is >=3 and <=32&&s.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.')&&s==NormalizeAccount(s);
@@ -127,6 +129,7 @@ internal sealed partial class BusinessStore:IDisposable
     {
         ValidateMobileLoginHistories(s);
         MobileEquipmentCombatPolicy.ValidateWorld(s);
+        ConfiguredWeaponPolicy.ValidateWorld(s);
         if(s.Mode!=Mode||s.Version!=1||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
         NpcLearningService.Validate(s.Gameplay,true);
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
@@ -174,7 +177,7 @@ internal sealed partial class BusinessStore:IDisposable
         if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
         if(MobileWeaponSupplyEnabled)MobileWeaponSupplyCatalog.RequireCharacterDomain(state.Characters.Keys,state.NextCharacterId);
         MobileWeaponInstancePolicy.RequireCapability(state,MobileWeaponInstanceEnabled);
-        Validate(state);ValidateHeldDomain(state);ValidateCombatTestExtra?.Invoke(state);
+        Validate(state);ValidateMobileTaskFlow(state);ValidateHeldDomain(state);ValidateCombatTestExtra?.Invoke(state);
         var resolved=WantedMapEntryPersistence.RemoveResolved(state);
         try
         {

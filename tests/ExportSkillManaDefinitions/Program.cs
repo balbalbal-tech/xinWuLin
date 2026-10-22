@@ -6,7 +6,7 @@ using var document=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(AppContext.
 var manifest=document.RootElement;
 if(manifest.GetProperty("schemaVersion").GetInt32()!=1||manifest.GetProperty("repository").GetString()!="balbalbal-tech/gs"||manifest.GetProperty("commit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c")throw new InvalidDataException("mana_source_manifest");
 var helper=OriginalManaBatch.Pinned(root,manifest.GetProperty("helper"));
-var paid=BladeRootCombatDefinitions.All.Where(d=>d.ManaCost>0).OrderBy(d=>d.SourceSkillId).ThenBy(d=>d.DisplaySkillId).ToArray();
+var paid=BladeRootCombatDefinitions.Catalog44All.Where(d=>d.ManaCost>0).OrderBy(d=>d.SourceSkillId).ThenBy(d=>d.DisplaySkillId).ToArray();
 var entries=manifest.GetProperty("rows").EnumerateArray().ToArray();
 if(entries.Select(e=>(e.GetProperty("skillId").GetInt32(),e.GetProperty("level").GetInt32())).Distinct().Count()!=entries.Length)throw new InvalidDataException("mana_source_duplicate");
 if(paid.Select(d=>(d.SourceSkillId,d.Level)).Order().SequenceEqual(entries.Select(e=>(e.GetProperty("skillId").GetInt32(),e.GetProperty("level").GetInt32())).Order()) is false)throw new InvalidDataException("mana_source_coverage");

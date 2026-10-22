@@ -110,7 +110,7 @@ public sealed partial class BusinessServer
         int mp=scope.Registry.CaptureMetric(scope.Runtime!).Resources.Mp;
         if(MobileBladeRootCombatEnabled)
         {
-            var definitions=MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.All:BladeRootCombatDefinitions.All;
+            var definitions=MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.For(MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State)):BladeRootCombatDefinitions.For(MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State));
             var eligible=definitions.Where(d=>MobileLuohanRootContract.MatchesEquipment(d,weapon)).ToArray();
             if(eligible.Length==0)return "weapon_required";
         }
@@ -125,12 +125,12 @@ public sealed partial class BusinessServer
         var actor=_store.State.Gameplay.Actors[id];var ledger=_store.State.MobileTumoCasts![id];
         var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);var known=KnownTumoTargets(scope);var target=MobileBladeRootEnduranceEnabled?known.FirstOrDefault(t=>t.Subject.SourceNpcId==28732):known.FirstOrDefault();
         long now=Now; // One UTC snapshot for every definition deadline and state field.
-        var definitions=(MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.All:MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.All:BladeActionDefinitions.All).ToArray();
+        var definitions=(MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.For(MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State)):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.For(MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State)):BladeActionDefinitions.All).ToArray();
         string status=TumoStatus(peer,scope,weapon,MobileBladeRootEnduranceEnabled&&peer.BladeRootEnduranceCampAccepted?known.FirstOrDefault():target,now);var pending=ledger.Casts.LastOrDefault() is{Status:"pending"} held?held:null;
         var view=new MobileTumoDemoState{RequestId=requestId,PolicyId=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.PolicyId:MobileBladeRootFieldEnabled?MobileBladeRootFieldContract.PolicyId:MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.PolicyId:MobileBladeActionContract.PolicyId,Enabled=true,Saved=AllBusinessSaved,
             CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,PositionRevision=actor.Revision,PlayerRevision=player.Revision,
             Revision=ledger.Revision,StateSequence=checked(++session.StateSequence),ServerTimeMs=now,MapId=checked((int)scope.Map.MobileMapId),
-            ActionCatalogVersion=MobileBladeRootCombatEnabled?MobileBladeRootCombatContract.ActionCatalogVersion:MobileBladeActionContract.ActionCatalogVersion,Definitions=definitions,RootImpact=impactWitness,
+            ActionCatalogVersion=MobileBladeRootCombatEnabled?MobileBladeRootCombatPolicy.CatalogVersion(_store.State):MobileBladeActionContract.ActionCatalogVersion,Definitions=definitions,RootImpact=impactWitness,
             Cooldowns=MobileBladeRootCombatEnabled?definitions.Select(d=>new MobileBladeCooldownState(d.DefinitionId,MobileTumoDemoPolicy.ReadyAt(_store.State,id,d))).ToArray():null,
             CooldownClockValid=MobileBladeRootCombatEnabled?now>=MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,id):null,
             TargetHealth=MobileBladeRootEnduranceEnabled?MobileBladeRootEnduranceContract.TargetHealth:null,
@@ -198,7 +198,7 @@ public sealed partial class BusinessServer
             }
             if((MobileSelfSupportBusy(peer)||MobileWuxiangPending(peer)))throw new InvalidOperationException("support_busy");
             if(RootMedicinePending(peer))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);
-            var definition=peer.BladeRootStaffBasicAttackAccepted&&request.SpellId==11277?OrdinaryRootDefinitions.ForStaff(_store.State):peer.BladeRootBladeBasicAttackAccepted&&request.SpellId==11017?OrdinaryRootDefinitions.ForBlade(_store.State):peer.BladeRootGloveBasicAttackAccepted&&request.SpellId==11001&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id)?OrdinaryRootDefinitions.ForGlove(_store.State):peer.BladeRootBasicAttackAccepted&&request.SpellId==11001?OrdinaryRootDefinitions.For(_store.State):MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.Find(request.SpellId):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId):BladeActionDefinitions.Find(request.SpellId);
+            var definition=peer.BladeRootStaffBasicAttackAccepted&&request.SpellId==11277?OrdinaryRootDefinitions.ForStaff(_store.State):peer.BladeRootBladeBasicAttackAccepted&&request.SpellId==11017?OrdinaryRootDefinitions.ForBlade(_store.State):peer.BladeRootGloveBasicAttackAccepted&&request.SpellId==11001&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id)?OrdinaryRootDefinitions.ForGlove(_store.State):peer.BladeRootBasicAttackAccepted&&request.SpellId==11001?OrdinaryRootDefinitions.For(_store.State):MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.Find(request.SpellId,MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State)):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId,MobileBladeRootCombatPolicy.CostV2WorldEnabled(_store.State)):BladeActionDefinitions.Find(request.SpellId);
             if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!TumoTargetAllowed(request.Target.Uid)||MobileBladeRootEnduranceEnabled&&request.Target.Uid!=28732&&!peer.BladeRootEnduranceCampAccepted)
                 throw new InvalidOperationException("mobile_tumo_skill_or_target");
             var target=KnownTumoTarget(scope,request.Target.Uid)??throw new InvalidOperationException("mobile_tumo_target_unavailable");
@@ -244,7 +244,7 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("blade_action_named_mana_definition");
             NewMobileRuntimeRegistry.MetricManaPreparation? mana=gasCost||basic||qiOnly?null:
                 scope.Registry.PrepareConfiguredSkillMana(scope.Runtime!,metric.RootRevision,metric.Resources.Mp,metric.Resources.MaxMp,
-                    ConfiguredSkillManaDebit.Require(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost,MobileBladeRootCombatEnabled));
+                    MobileBladeManaV2Contract.IsV2(definition.DefinitionId)?ConfiguredSkillManaDebit.RequireV2(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost):ConfiguredSkillManaDebit.Require(definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost,MobileBladeRootCombatEnabled));
             if(mana is not null&&(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost))
                 throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
