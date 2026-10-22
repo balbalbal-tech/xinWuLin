@@ -13,6 +13,8 @@ var expected=new (uint Type,int? Ordinal,int Detail,int Particular,int Durabilit
 try{MobileWeaponSourceTemplates.Require(1001,new string('0',64));throw new Exception("accepted wrong source contract");}
 catch(InvalidDataException e)when(e.Message=="mobile_weapon_source_catalog_mismatch"){checks++;}
 bool probe=args.Contains("--source-probe");
+bool weightProbe=args.Contains("--weight-probe");
+foreach(var (id,w) in new (uint,int)[]{(1001,30),(1005,35),(1010,30)})Check(MobileWeaponSourceTemplates.Require(id,MobileWeaponSourceTemplates.SourceSha256).Weight==(weightProbe&&id==1001?31:w),"original GS weight");
 foreach(var e in expected){
 var d=MobileWeaponSourceTemplates.Require(e.Type,MobileWeaponSourceTemplates.SourceSha256);
 var pmin=probe&&e.Type==1001?21:e.Pmin;
@@ -30,6 +32,13 @@ Check(Source.RebuildOrdinaryWeapon(d.Fields,seed,time)==Source.RebuildOrdinaryWe
 Reject(()=>MobileWeaponSourceTemplates.Require(0,MobileWeaponSourceTemplates.SourceSha256),"unknown zero");Reject(()=>MobileWeaponSourceTemplates.Require(999999,MobileWeaponSourceTemplates.SourceSha256),"unknown type");
 Check(MobileWeaponSourceTemplates.Require(1015,MobileWeaponSourceTemplates.SourceSha256).Fields.MaximumDurability==50,"GS dagger durability not Unity70");
 #if HOST_TEMPLATE_CONSUMERS
+var definition=typeof(MobileTumoEquipmentPolicy).GetMethod("Definition",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)!;
+foreach(var (index,type,weight) in new (int,uint,int)[]{(1,1001,30),(2,1005,35),(3,1010,30)}){
+var d=definition.Invoke(null,new object[]{1u,index})!;
+Check((int)d.GetType().GetProperty("Weight")!.GetValue(d)! == weight,"actual ordinary definition weight");
+Check((uint)d.GetType().GetProperty("Type")!.GetValue(d)! == type,"actual ordinary identity unchanged");
+Check((int)d.GetType().GetProperty("Index")!.GetValue(d)! == index,"actual ordinary instance index unchanged");
+}
 Check(MobileTumoEquipmentPolicy.Template==MobileWeaponSourceTemplates.Require(1001,MobileWeaponSourceTemplates.SourceSha256).Fields,"ordinary blade consumer");
 Check(MobileTumoEquipmentPolicy.StaffTemplate==MobileWeaponSourceTemplates.Require(1010,MobileWeaponSourceTemplates.SourceSha256).Fields,"ordinary staff consumer");
 Check(MobileTumoEquipmentPolicy.GloveTemplate==MobileWeaponSourceTemplates.Require(1005,MobileWeaponSourceTemplates.SourceSha256).Fields,"ordinary glove consumer");

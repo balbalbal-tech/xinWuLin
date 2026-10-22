@@ -1,0 +1,410 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "authority": "SERVER_GS_NOT_CLIENT_WORLDDB",
+  "columns": [
+    {
+      "oneBased": 1,
+      "header": "模板名字",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 2,
+      "header": "Npc类型",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 3,
+      "header": "防御的五行",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 4,
+      "header": "攻击的五行",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 5,
+      "header": "生命",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 6,
+      "header": "移动速度",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 7,
+      "header": "受伤动作持续时间(游戏桢数)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 8,
+      "header": "闪避动作持续时间(游戏桢数)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 9,
+      "header": "防御动作持续时间(游戏桢数)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 10,
+      "header": "重生时间(游戏桢数)",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 11,
+      "header": "NpcResType",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 12,
+      "header": "武器资源名称",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 13,
+      "header": "命中率",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 14,
+      "header": "会心一击率",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 15,
+      "header": "闪避率",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 16,
+      "header": "物理攻击加成",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 17,
+      "header": "内功攻击加成",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 18,
+      "header": "洞察",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 19,
+      "header": "物理防御",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 20,
+      "header": "物理防御百分数",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 21,
+      "header": "内功防御",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 22,
+      "header": "内功防御百分数",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 23,
+      "header": "视野",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 24,
+      "header": "AI类型",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 25,
+      "header": "AI处理时间间隔(游戏祯数)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 26,
+      "header": "技能1编号",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 27,
+      "header": "技能1等级",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 28,
+      "header": "技能1几率",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 29,
+      "header": "技能2编号",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 30,
+      "header": "技能2等级",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 31,
+      "header": "技能2几率",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 32,
+      "header": "技能3编号",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 33,
+      "header": "技能3等级",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 34,
+      "header": "技能3几率",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 35,
+      "header": "技能4编号",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 36,
+      "header": "技能4等级",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 37,
+      "header": "技能4几率",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 38,
+      "header": "掉落物设定文件",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 39,
+      "header": "掉落物数量",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 40,
+      "header": "等级",
+      "currentCombatParser": "CONSUMED",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 41,
+      "header": "经验值1",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 42,
+      "header": "经验值2",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 43,
+      "header": "攻击速度",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 44,
+      "header": "是否boss",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 45,
+      "header": "是否对话时转动(0:否;1:是;默认:是)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 46,
+      "header": "是否回血(0:否;1:是;默认:是)",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 47,
+      "header": "BossAISetting",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 48,
+      "header": "BodyRadius",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 49,
+      "header": "天命值",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 50,
+      "header": "五行攻击",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 51,
+      "header": "五行防御",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 52,
+      "header": "经脉免疫值",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 53,
+      "header": "行为树脚本",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    },
+    {
+      "oneBased": 54,
+      "header": "",
+      "currentCombatParser": "RETAINED_INERT",
+      "ordinaryMode": "NOT_SWITCHED_TO_GS"
+    }
+  ],
+  "rows": 4952,
+  "duplicateNameGroups": 27,
+  "nativeNumericTemplateId": "UNKNOWN_NO_EXPLICIT_ID_COLUMN",
+  "unityIdMapping": "UNKNOWN_NOT_INFERRED_FROM_NAMES_OR_ROWS",
+  "sources": [
+    {
+      "repositoryPath": "settings/npcs.txt",
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+      "bytes": 699994,
+      "sourceStatus": "VERIFIED_FIXED_COMMIT_BLOB"
+    },
+    {
+      "repositoryPath": "settings/npc/npc_settings.ini",
+      "sha256": "2e48b8e8f66621dba050fa58997152b8e51d2ea578051b6833af0ecde0c947de",
+      "gitBlob": "aab0292605e0127286e49d405168e8de25d3f791",
+      "bytes": 517,
+      "sourceStatus": "VERIFIED_FIXED_COMMIT_BLOB"
+    },
+    {
+      "repositoryPath": "script/lib/npccmdhead.lua",
+      "sha256": "82e5d6cf3b3e9aa79091f3eabc54b93751098454c345596b43e0ff2cfdb872f3",
+      "gitBlob": "8e52b7f8cbf90c7f348c28902fd674fee638251e",
+      "bytes": 3111,
+      "sourceStatus": "VERIFIED_FIXED_COMMIT_BLOB"
+    },
+    {
+      "repositoryPath": "settings/map_list.ini",
+      "sha256": "2f07da7b1e5025a245dcb038d840998aabc49a17e9249d382022a673a6ebeb7b",
+      "gitBlob": "fef0257847470ba1cb6e20aabe7a321e2b6c1f30",
+      "bytes": 4690,
+      "sourceStatus": "VERIFIED_FIXED_COMMIT_BLOB"
+    },
+    {
+      "repositoryPath": "maps/map_list.ini",
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb",
+      "bytes": 44072,
+      "sourceStatus": "VERIFIED_FIXED_COMMIT_BLOB"
+    },
+    {
+      "repositoryPath": "UNKNOWN/quanzhou-west.ini",
+      "sha256": "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f",
+      "gitBlob": "bd5029067ed38ff1dcf5f859864d4f36a650af07",
+      "bytes": 477,
+      "sourceStatus": "EXISTING_PINNED_INPUT_NOT_FOUND_IN_FIXED_GS_MAPS_TREE"
+    },
+    {
+      "repositoryPath": "UNKNOWN/quanzhou-west-Npc_S.dat",
+      "sha256": "b0ac086554b0730bc5025d8f5a0090e3010bb5f18960b7e1bed401538e48e4bf",
+      "gitBlob": "ae856341616ae202d897aa2a9706a75446f161f4",
+      "bytes": 1709,
+      "sourceStatus": "EXISTING_PINNED_INPUT_NOT_FOUND_IN_FIXED_GS_MAPS_TREE"
+    }
+  ],
+  "sourceTreeChecks": {
+    "mapsTree": "1a55c01c09cf39966bd863d89cfa95caf68df003",
+    "mapsEntries": 9705,
+    "truncated": false,
+    "spawnBlobsAbsent": true,
+    "scriptTree": "5319ec7381b0392c9d400caf8fd8d064961db646",
+    "scriptEntries": 9864,
+    "referencedFiveMonsterLuaPaths": "ABSENT_FROM_THIS_FIXED_COMMIT_SCRIPT_TREE"
+  },
+  "movementSettings": {
+    "ChaseTime": "15",
+    "GiveUpChaseTime": "10",
+    "EscapeTime": "3",
+    "BeFightTimes": "6",
+    "runtimeActivationInThisBatch": false
+  },
+  "luaEvidence": {
+    "g_NpcAI.setAI": "AddUnitStates(npc,7,aiType)",
+    "g_NpcAI.setWayPoint": "ClearAiParam; PushAiParam(npc,0,x*32,y*32)",
+    "identityDomain": "runtime NPC handle; not evidence of Unity prototype or table ordinal mapping"
+  },
+  "runtimeScope": "CombatTestMap full catalog consumer only; original 5 definitions and NEW deployments preserved; ordinary mode unaffected",
+  "blankTemplateReservedRows": 7,
+  "duplicateNameGroupsIncludesBlank": true
+}

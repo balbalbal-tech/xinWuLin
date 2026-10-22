@@ -30,4 +30,20 @@ class Tests(unittest.TestCase):
   with self.assertRaises(UnicodeDecodeError):g.render(json.dumps(d).encode(),source)
  def test_changed_source_reaches_generated_fields(self):
   text=self.source.decode('gbk');lines=text.splitlines(keepends=True);c=lines[97].rstrip('\r\n').split('\t');self.assertEqual(c[0],'戒刀');c[9]='21;40';lines[97]='\t'.join(c)+'\r\n';source=''.join(lines).encode('gbk');d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest();_,rows=g.load(json.dumps(d).encode(),source);self.assertEqual(next(r for r in rows if r['unityType']==1001)['physical'],(40<<16)+21)
+ def test_weight_and_column_contract(self):
+  _,rows=g.load(self.raw,self.source)
+  self.assertEqual({r['unityType']:r['weight'] for r in rows if r['unityType'] in (1001,1005,1010)},{1001:30,1005:35,1010:30})
+  for weight in ('-1','2147483648','bad'):
+   lines=self.source.decode('gbk').splitlines();c=lines[97].split('\t');c[4]=weight;lines[97]='\t'.join(c);source=('\r\n'.join(lines)+'\r\n').encode('gbk');d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
+   with self.assertRaises(ValueError):g.load(json.dumps(d).encode(),source)
+  source=self.source.replace('重量'.encode('gbk'),'重亮'.encode('gbk'),1);d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
+  with self.assertRaisesRegex(ValueError,'source_columns'):g.load(json.dumps(d).encode(),source)
+ def test_provenance_check_and_bad_bytes(self):
+  import sys
+  sys.path.insert(0,str(R/'scripts'))
+  import verify_weapon_source_provenance as v
+  self.assertEqual(v.verify(R)['mappedRows'],11)
+  with tempfile.TemporaryDirectory() as temp:
+   p=pathlib.Path(temp)/'weapon.txt';p.write_bytes(self.source+b'\n')
+   with self.assertRaisesRegex(ValueError,'provenance_bytes'):v.verify(R,p)
 if __name__=='__main__':unittest.main(verbosity=2)

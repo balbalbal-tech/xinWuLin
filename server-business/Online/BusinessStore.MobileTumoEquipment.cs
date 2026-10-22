@@ -50,12 +50,13 @@ internal static class MobileTumoEquipmentPolicy
     internal static WeaponTemplate GloveTemplate=>MobileWeaponInstancePolicy.Resolve(MobileLuohanWeaponCatalog.Type).Fields;
     // Exact original weapon.txt line140: GS(0,8,86), durability70, physical13..27, magic22..44.
     internal static WeaponTemplate StaffTemplate=>MobileWeaponSourceTemplates.Require(MobileFuhuWeaponCatalog.Type,MobileTumoWeaponCatalog.SourceSha256).Fields;
+    private static int SourceWeight(uint type)=>MobileWeaponSourceTemplates.Require(type,MobileTumoWeaponCatalog.SourceSha256).Weight;
     private readonly record struct ItemDefinition(uint Type,uint Wire,int Index,int Detail,int Particular,int Weight,string Name,string Grant,WeaponTemplate Template);
     private static ItemDefinition Definition(uint id,int index)=>index switch
     {
-        1=>new(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,3,53,30,MobileTumoWeaponCatalog.Name,MobileTumoWeaponCatalog.InitialGrant,Template),
-        2=>new(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,0,3,35,MobileLuohanWeaponCatalog.Name,MobileLuohanWeaponCatalog.InitialGrant,GloveTemplate),
-        3=>new(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,8,86,30,MobileFuhuWeaponCatalog.Name,MobileFuhuWeaponCatalog.InitialGrant,StaffTemplate),
+        1=>new(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,3,53,SourceWeight(MobileTumoWeaponCatalog.Type),MobileTumoWeaponCatalog.Name,MobileTumoWeaponCatalog.InitialGrant,Template),
+        2=>new(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,0,3,SourceWeight(MobileLuohanWeaponCatalog.Type),MobileLuohanWeaponCatalog.Name,MobileLuohanWeaponCatalog.InitialGrant,GloveTemplate),
+        3=>new(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,8,86,SourceWeight(MobileFuhuWeaponCatalog.Type),MobileFuhuWeaponCatalog.Name,MobileFuhuWeaponCatalog.InitialGrant,StaffTemplate),
         8 or 9=>RootExtraDefinition(id,index),
         _=>throw new InvalidDataException("mobile_tumo_weapon_unproven_instance")
     };

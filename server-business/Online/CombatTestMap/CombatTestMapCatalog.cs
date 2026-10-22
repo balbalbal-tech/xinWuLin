@@ -14,7 +14,10 @@ internal sealed record CombatTestMonsterDefinition(int SortIndex, string Templat
     int PhysicalBonusMin, int PhysicalBonusMax, int InnerBonusMin, int InnerBonusMax,
     int PhysicalDefense, int PhysicalDefensePercent, int InnerDefense, int InnerDefensePercent,
     int Hit, int Dodge, int SourceRespawnFrames, int SourceAiType, int SourceSkillId, int SourceSkillLevel,
-    string ResourceType, string SourceScript, IReadOnlyList<CombatTestSourcePoint> SourceSpawnPoints);
+    string ResourceType, string SourceScript, IReadOnlyList<CombatTestSourcePoint> SourceSpawnPoints)
+{
+    internal GsNpcTemplateRow? FullGsSource { get; init; }
+}
 internal sealed record CombatTestMonsterSpawn(int Id, int Generation, CombatTestMonsterDefinition Definition,
     int SourcePointIndex, CombatTestSourcePoint SourcePoint, AdventurePosition Position, Vec3 PresentationPosition);
 
@@ -26,6 +29,8 @@ internal sealed record CombatTestMonsterSpawn(int Id, int Generation, CombatTest
 internal sealed class CombatTestMapCatalog
 {
     internal const string DeploymentId = "new-combat-test-gs105-five-original-models-v2";
+    // Verified authority for npcs.txt only. Existing spawn INI/dat hashes are pinned,
+    // but their membership in this GS commit is not established (see 259 provenance).
     internal const string SourceCommit = "5988037fa7f800370581c30c23d3b12a37655a9c";
     internal const string ResourceRelativePath = "CombatTestMap/Resources";
     internal const string SourceNpcSha256 = "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47";
@@ -121,9 +126,7 @@ internal sealed class CombatTestMapCatalog
     internal static CombatTestMonsterDefinition[] Parse(byte[] tableBytes, byte[] iniBytes, byte[] spawnBytes)
     {
         if (tableBytes.Length > 1_000_000 || iniBytes.Length > 4096 || spawnBytes.Length > 100_000) throw new InvalidDataException("combat_test_parse_budget");
-        var table = Gbk.GetString(tableBytes).Split(new[] { "\r\n" }, StringSplitOptions.None).Select(x => x.Split('\t')).ToArray();
-        if (table.Length < 335 || table[0].Length < 44 || table[0][0] != "模板名字" || table[0][4] != "生命" || table[0][15] != "物理攻击加成")
-            throw new InvalidDataException("combat_test_npc_columns");
+        var table = GsNpcTemplateCatalog.Parse(tableBytes);
         var sections = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal); Dictionary<string, string>? current = null;
         foreach (string raw in Gbk.GetString(iniBytes).Split(new[] { "\r\n" }, StringSplitOptions.None))
         {
@@ -162,15 +165,14 @@ internal sealed class CombatTestMapCatalog
                 throw new InvalidDataException("combat_test_sort_join");
             var levels = config.GetValueOrDefault("Level", "").Split(','); if (levels.Length != 2) throw new InvalidDataException("combat_test_sort_levels");
             int minLevel = Integer(levels[0],1,200), maxLevel = Integer(levels[1],minLevel,200), population = Integer(config.GetValueOrDefault("Number", ""),1,10000);
-            var matches = table.Select((cells,index)=>(cells,index)).Where(x=>x.cells[0]==template).ToArray();
-            if (matches.Length != 1 || matches[0].cells.Length < 44) throw new InvalidDataException("combat_test_template_not_unique");
-            var row = matches[0].cells;
+            var sourceRow = table.RequireUniqueSpawnTemplate(template);
+            var row = sourceRow.Cells;
             if (row[1] != "0") throw new InvalidDataException("combat_test_template_not_combat");
             (int Min,int Max) Range(int column) { var fields=row[column].Split(';'); if(fields.Length!=2) throw new InvalidDataException("combat_test_bonus_range"); int min=Integer(fields[0]);return(min,Integer(fields[1],min)); }
             var physical = Range(15); var inner = Range(16);
-            definitions.Add(new(sort,template,name,matches[0].index+1,Integer(row[39],1,200),minLevel,maxLevel,population,Integer(row[4],1),
+            definitions.Add(new(sort,template,name,sourceRow.PhysicalLine,Integer(row[39],1,200),minLevel,maxLevel,population,Integer(row[4],1),
                 physical.Min,physical.Max,inner.Min,inner.Max,Integer(row[18]),Integer(row[19],0,100),Integer(row[20]),Integer(row[21],0,100),
-                Integer(row[12]),Integer(row[14]),Integer(row[9],1),Integer(row[23]),Integer(row[25],1),Integer(row[26],1),row[10],script,positions.AsReadOnly()));
+                Integer(row[12]),Integer(row[14]),Integer(row[9],1),Integer(row[23]),Integer(row[25],1),Integer(row[26],1),row[10],script,positions.AsReadOnly()) { FullGsSource=sourceRow });
         }
         if (cursor != spawnBytes.Length) throw new InvalidDataException("combat_test_spawn_trailing");
         return definitions.ToArray();
