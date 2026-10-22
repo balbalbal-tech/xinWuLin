@@ -55,6 +55,8 @@ public sealed record StarterStoryState(uint CharacterId, int Generation, long Re
     IReadOnlyList<StarterStoryTaskState> Tasks, IReadOnlyList<StarterStoryItemState> Items,
     int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<SourceItemLocationReceipt>? TaskEquipmentReceipts {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<MobileTaskCashReceipt>? TaskCashReceipts {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<SourceItemGrantReceiptView>? TaskItemReceipts {get;init;}
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

@@ -1,4 +1,5 @@
 using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.SourceItems;
 
 // Installed in the independent config263 candidate; task transaction wiring remains task-owner controlled.
@@ -24,10 +25,10 @@ internal static class SourceItemInventoryHostAdapter
     }
     internal static SourceItemHostProposal StageTaskGrant(SourceItemCatalog catalog, StoredAdventurePlayer player,
         AuthorizedTaskItemGrant authority, IReadOnlyList<SourceItemGrantReceipt> verifiedTaskReceipts,
-        int requiredFreeCells, int requiredFreeWeight)
+        int requiredFreeCells, int requiredFreeWeight, IReadOnlyList<SourceItemLocationReceipt>? locations=null)
     {
         var proposal = TaskOnlySourceItemInventoryAdapter.Stage(catalog, authority, Observe(player), verifiedTaskReceipts,
-            requiredFreeCells, requiredFreeWeight);
+            requiredFreeCells, requiredFreeWeight,locations);
         if (proposal.Replayed) return new(player.Inventory, proposal.Receipt, player.Revision, true);
         var a = proposal.Append ?? throw new InvalidDataException("source_item_missing_append");
         var current = player.Inventory;
@@ -40,7 +41,7 @@ internal static class SourceItemInventoryHostAdapter
             InstanceId = a.InstanceId, Generation = a.InstanceGeneration,
             Genre = a.Key.Genre, Detail = a.Key.Detail, Particular = a.Key.Particular,
             Name = a.Name, Quantity = a.Quantity, Weight = a.Weight, RequiredLevel = a.RequiredLevelMetadata,
-            EquipmentSlot = 0, SourceCatalogSha256 = a.DefinitionIdentity
+            EquipmentSlot = authority.Definition.Equipment?.InventorySlot??0, SourceCatalogSha256 = a.DefinitionIdentity
         });
         inventory.BagSlots[a.BagCell] = a.InstanceId;
         return new(inventory, proposal.Receipt, authority.Context.PlayerRevisionAfter, false);
@@ -51,6 +52,6 @@ internal static class SourceItemInventoryHostAdapter
         RequiredLevel = item.RequiredLevel, EquipmentSlot = item.EquipmentSlot, SourceCatalogSha256 = item.SourceCatalogSha256
     };
     internal static void ValidateTaskOnly(SourceItemCatalog catalog, StoredAdventurePlayer player,
-        IReadOnlyList<SourceItemGrantReceipt> verifiedTaskReceipts) =>
-        TaskOnlySourceItemInventoryAdapter.Validate(catalog, Observe(player), verifiedTaskReceipts);
+        IReadOnlyList<SourceItemGrantReceipt> verifiedTaskReceipts,IReadOnlyList<SourceItemLocationReceipt>? locations=null) =>
+        TaskOnlySourceItemInventoryAdapter.Validate(catalog, Observe(player), verifiedTaskReceipts,locations);
 }

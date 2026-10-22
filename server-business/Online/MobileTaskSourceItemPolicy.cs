@@ -1,4 +1,5 @@
 using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
 using Jianxia2.BusinessHost.SourceItems;
 using Jianxia2.BusinessHost.StarterStory;
 namespace Jianxia2.BusinessHost;
@@ -21,23 +22,26 @@ internal static class MobileTaskSourceItemPolicy
     internal static bool InventoryShape(StoredAdventurePlayer p)
     {
         var i=p.Inventory;var grants=Receipts(p);
-        if(i is null||i.Version!=1||i.StorageSlots is not null||i.Items is null||i.Equipment is not{Count:0}||i.BagSlots is not{Count:64}||
+        if(i is null||i.Version!=1||i.StorageSlots is not null||i.Items is null||i.Equipment is null||i.BagSlots is not{Count:64}||
             i.Items.Count!=grants.Count||grants.Select(g=>g.InstanceId).Distinct().Count()!=grants.Count||
-            grants.Select(g=>g.InitialBagCell).Distinct().Count()!=grants.Count||i.BagSlots.Count(x=>x!=0)!=grants.Count)return false;
+            i.BagSlots.Count(x=>x!=0)+i.Equipment.Count!=grants.Count||i.Equipment.Keys.Any(k=>k!=2))return false;
+        var located=i.BagSlots.Where(x=>x!=0).Concat(i.Equipment.Values).ToArray();
+        if(located.Distinct().Count()!=located.Length||!located.ToHashSet().SetEquals(grants.Select(g=>g.InstanceId)))return false;
         foreach(var g in grants)
             if(g.InitialBagCell is <0 or >=64||g.Context.OwnerId!=p.CharacterId||g.Context.OwnerGeneration!=p.CharacterGeneration||
-                !i.Items.TryGetValue(g.InstanceId,out var item)||item is null||i.BagSlots[g.InitialBagCell]!=g.InstanceId||
-                item.InstanceId!=g.InstanceId||item.Generation!=g.InstanceGeneration||item.Quantity!=g.Quantity||item.EquipmentSlot!=0||
-                item.Genre!=g.Key.Genre||item.Detail!=g.Key.Detail||item.Particular!=g.Key.Particular||item.Name!=g.Name||
-                item.Weight!=g.Weight||item.RequiredLevel!=g.RequiredLevelMetadata||item.SourceCatalogSha256!=g.DefinitionIdentity)return false;
+                !i.Items.TryGetValue(g.InstanceId,out var item)||item is null||item.InstanceId!=g.InstanceId||item.Generation!=g.InstanceGeneration||
+                item.Quantity!=g.Quantity||item.EquipmentSlot is not(0 or 2)||item.Genre!=g.Key.Genre||item.Detail!=g.Key.Detail||
+                item.Particular!=g.Key.Particular||item.Name!=g.Name||item.Weight!=g.Weight||item.RequiredLevel!=g.RequiredLevelMetadata||
+                item.SourceCatalogSha256!=g.DefinitionIdentity||i.Equipment.Values.Contains(item.InstanceId)&&item.EquipmentSlot!=2)return false;
+        // The mandatory trusted catalog replay additionally proves every current location and equipment capability.
         return true;
     }
     internal static long CommittedTime(StoredAdventurePlayer p)=>
-        p.MobileTaskFlow!.Receipts.Select(r=>r.AcceptedMs).Concat(p.OrdinaryGrowth?.Receipts.SelectMany(r=>new[]{r.AcceptedUnixMs,r.Timer.CompletedUnixMs})??Array.Empty<long>())
+        p.MobileTaskFlow!.Receipts.Select(r=>r.AcceptedMs).Concat(p.MobileTaskFlow.EquipmentReceipts.Select(r=>r.AcceptedMs)).Concat(p.OrdinaryGrowth?.Receipts.SelectMany(r=>new[]{r.AcceptedUnixMs,r.Timer.CompletedUnixMs})??Array.Empty<long>())
             .Append(p.CreatedUtc.ToUnixTimeMilliseconds()).Max();
     internal static void ValidateTimes(StoredAdventurePlayer p)
     {
-        var events=p.MobileTaskFlow!.Receipts.Select(r=>(Revision:r.PlayerRevision,Time:r.AcceptedMs)).ToList();
+        var events=p.MobileTaskFlow!.Receipts.Select(r=>(Revision:r.PlayerRevision,Time:r.AcceptedMs)).Concat(p.MobileTaskFlow.EquipmentReceipts.Select(r=>(Revision:r.PlayerRevisionAfter,Time:r.AcceptedMs))).ToList();
         foreach(var g in p.OrdinaryGrowth?.Receipts??[]){events.Add((g.ExpectedPlayerRevision+1,g.AcceptedUnixMs));if(g.Timer.Completed)events.Add((g.Timer.CompletedPlayerRevision,g.Timer.CompletedUnixMs));}
         long priorRevision=0,priorTime=p.CreatedUtc.ToUnixTimeMilliseconds();
         foreach(var e in events.OrderBy(e=>e.Revision))

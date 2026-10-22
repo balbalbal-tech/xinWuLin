@@ -41,11 +41,12 @@ public partial class BusinessMain
         // facade but cannot reopen this panel or issue the chained Open request.
         var selected = _mobileStarter261Selection;
         _mobileStarter261Selection = null; _mobileStarter261Death = _mobileStarter261ViewToken = null;
-        _mobileStarter261OpenAfterState = false; _mobileStarter261ViewSignature = "";
+        _mobileTaskEquipmentRefresh=false;_mobileStarter261OpenAfterState = false; _mobileStarter261ViewSignature = "";
         _ui.CloseMobileStarter261();
         if (closeServer && selected is not null && ReferenceEquals(_mobile, selected.Owner)) selected.Owner.TryCloseStarter261();
     }
 
+    private bool _mobileTaskEquipmentRefresh;
     private void ProcessMobileStarter261()
     {
         ProcessMobileTestPreparation();
@@ -54,6 +55,8 @@ public partial class BusinessMain
         if (!MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Open)
         { CloseMobileStarter261(); return; }
         var snapshot = selected.Owner.Starter261;
+        if(_mobileTaskEquipmentRefresh&&snapshot.State==MobileStarter261LoadState.Ready&&snapshot.Reply is{Accepted:true,RequestOpcode:StarterStoryOp.Equip or StarterStoryOp.Unequip})
+        { _mobileTaskEquipmentRefresh=false;_mobileStarter261OpenAfterState=true;if(!selected.Owner.TryRequestStarter261State())_mobileStarter261OpenAfterState=false;return; }
         if (_mobileStarter261OpenAfterState && snapshot.State == MobileStarter261LoadState.Ready &&
             snapshot.Reply is { RequestOpcode: StarterStoryOp.StateRequest, Accepted: true, State: not null })
         {
@@ -143,6 +146,11 @@ public partial class BusinessMain
             // Read-only local navigation help: no task close, move or transfer request.
             CloseMobileStarter261(false);
             _ui.ShowMobileMapTravelGuide();
-        });
+        }, equipItem:selected.Owner.TaskEquipmentEnabled?(instance,equip)=>
+        {
+            if(!ReferenceEquals(_mobileStarter261ViewToken,token)||!ReferenceEquals(_mobileStarter261Selection,selected)||
+                !MobileStarter261OwnerCurrent(selected)||!_ui.MobileStarter261Current(token))return false;
+            bool queued=selected.Owner.TryEquipTaskItem(instance,equip);if(queued)_mobileTaskEquipmentRefresh=true;return queued;
+        }:null,taskItemCapabilities:selected.Owner.TaskItemCapabilities);
     }
 }

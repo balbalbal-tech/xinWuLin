@@ -15,6 +15,8 @@ internal sealed record StarterStoryView(uint CharacterId, int Generation, long R
     IReadOnlyList<StarterStoryTaskView> Tasks, IReadOnlyList<StarterStoryItemView> Items,
     int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1, Jianxia2.Shared.StarterTrainingStoryState? StarterTraining = null, Jianxia2.Shared.StarterTownStoryState? StarterTown = null, Jianxia2.Shared.NoviceHuntingStoryState? NoviceHunting=null)
 {
+    internal IReadOnlyList<Jianxia2.Shared.SourceItemLocationReceipt>? TaskEquipmentReceipts {get;init;}
+    internal IReadOnlyList<Jianxia2.Shared.MobileTaskCashReceipt>? TaskCashReceipts {get;init;}
     internal IReadOnlyList<Jianxia2.Shared.SourceItemGrantReceiptView>? TaskItemReceipts {get;init;}
     internal Jianxia2.Shared.TaskJournalRewardSnapshot? JournalRewards { get; init; }
 }

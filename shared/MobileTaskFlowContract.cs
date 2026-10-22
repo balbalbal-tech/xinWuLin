@@ -2,7 +2,7 @@ namespace Jianxia2.Shared;
 // Independent NEW task capability, not the skill/action or medicine catalog.
 public static class MobileTaskFlowContract
 {
-    public const int Version = 3;
+    public const int Version = 4;
     public const string LaunchOption = "--mobile-task-flow-version";
     // One explicit current schema for both Host and Godot. No old flag/version alias.
     // Pure preflight: does not load resources, create a save or construct networking.
@@ -17,11 +17,11 @@ public static class MobileTaskFlowContract
             if(seen)throw new InvalidDataException("mobile_task_flow_duplicate_option");
             seen=true;
             if(i+1>=args.Count||args[i+1].StartsWith("--",StringComparison.Ordinal))throw new InvalidDataException("mobile_task_flow_version_missing");
-            version=args[++i] switch {"0"=>0,"3"=>Version,_=>throw new InvalidDataException("mobile_task_flow_version")};
+            version=args[++i] switch {"0"=>0,"4"=>Version,_=>throw new InvalidDataException("mobile_task_flow_version")};
         }
         return version;
     }
-    public const string Policy = "new-source-mobile-task-inventory-v3";
+    public const string Policy = "new-source-mobile-task-equipment-cash-v4";
     public const int MaximumTasks = 64;
     public const long MaximumExperience = 2_000_000_000;
 

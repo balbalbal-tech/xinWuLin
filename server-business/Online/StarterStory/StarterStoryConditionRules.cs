@@ -1,10 +1,11 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
 internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment }
-internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0);
+internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null);
 
 // Bounded interpretation of verified gtask_condition rows, not general Lua execution.
 // Params are cells 3..8; cells 9..10 are original comments, not executable input.
@@ -41,8 +42,8 @@ internal sealed class StarterStoryConditionRules
                 case "ExTask":
                     Tail(2); condition=new(id,StarterStoryConditionKind.PreviousTaskComplete); break;
                 case "Equip":
-                    Tail(6); if(c[2]!="2" || c[3]!="0" || c[4]!="0" || c[5]!="10015") throw Invalid();
-                    condition=new(id,StarterStoryConditionKind.SourceEquipment,2); break;
+                    Tail(6); condition=new(id,StarterStoryConditionKind.SourceEquipment,Number(c[2],0,11),
+                        Item:new SourceItemKey(Number(c[3],0,1_000_000),Number(c[4],0,1_000_000),Number(c[5],0,1_000_000))); break;
                 default: throw Invalid();
             }
             if(!definitions.TryAdd(id,condition)) throw Invalid();
@@ -65,6 +66,6 @@ internal sealed class StarterStoryConditionRules
         return new(References(accept,true),References(finish,false));
     }
     private static int Number(string s,int min,int max) =>
-        s.Length>0 && s.All(char.IsAsciiDigit) && int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out int n) && n>=min && n<=max ? n : throw Invalid();
+        s.Length>0 && s.All(char.IsAsciiDigit) && int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out int n) && n>=min && n<=max && n.ToString(CultureInfo.InvariantCulture)==s ? n : throw Invalid();
     private static InvalidDataException Invalid()=>new("starter_condition_domain");
 }

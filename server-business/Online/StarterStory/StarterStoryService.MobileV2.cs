@@ -11,7 +11,8 @@ internal sealed partial class StarterStoryService
         StarterStoryConditionKind.MinimumLevel=>a.Level>=c.Value,
         StarterStoryConditionKind.TaskVariableEquals=>p.Tasks.GetValueOrDefault(c.Key)==c.Value,
         StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
-        StarterStoryConditionKind.PreviousTaskComplete=>Complete(p,id-1),_=>false});
+        StarterStoryConditionKind.PreviousTaskComplete=>Complete(p,id-1),
+        StarterStoryConditionKind.SourceEquipment=>mobileTaskFlow is not null&&MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow,p,c) is not null,_=>false});
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";
@@ -26,17 +27,18 @@ internal sealed partial class StarterStoryService
         if(p.Inventory.FreeCells<reserve.FreeCells||p.Inventory.MaximumWeight-p.Inventory.CurrentWeight<reserve.FreeWeight)return "starter_inventory_reserve";
         try
         {
-            long exp=p.Experience;var variables=new Dictionary<int,long>(p.Tasks);
+            long exp=p.Experience,cash=a.Economy!.Cash!.Value;var variables=new Dictionary<int,long>(p.Tasks);
             foreach(var action in finish?d.Actions!.Finish:d.Actions!.Accept)
                 switch(action.Kind){
                     case StarterStoryActionKind.Experience:exp=mobileTaskFlow.AwardExperience(exp,action.Amount);break;
+                    case StarterStoryActionKind.Cash:cash=mobileTaskFlow.AwardCash(cash,action.Amount);break;
                     case StarterStoryActionKind.AddTaskVariable:variables[action.Key]=checked(variables[action.Key]+action.Amount);break;
                     case StarterStoryActionKind.SetTaskVariable:variables[action.Key]=action.Amount;break;
                     case StarterStoryActionKind.Statistic:break;
                     case StarterStoryActionKind.SourceItem:
                         if(!finish)return "mobile_task_item_accept_unsupported";
                         var context=MobileTaskSourceItemPolicy.Context(mobileTaskFlow,p,d,action,p.MobileTaskFlow!.Receipts.Count+1,checked(p.Revision+1),time.GetUtcNow().ToUnixTimeMilliseconds());
-                        _=SourceItemInventoryHostAdapter.StageTaskGrant(mobileTaskFlow.SourceItems,p,AuthorizedTaskItemGrant.FromCompiledFinish(mobileTaskFlow.SourceItems,context,action.Text,action.SourceName),MobileTaskSourceItemPolicy.Receipts(p),reserve.FreeCells,reserve.FreeWeight);
+                        _=SourceItemInventoryHostAdapter.StageTaskGrant(mobileTaskFlow.SourceItems,p,AuthorizedTaskItemGrant.FromCompiledFinish(mobileTaskFlow.SourceItems,context,action.Text,action.SourceName),MobileTaskSourceItemPolicy.Receipts(p),reserve.FreeCells,reserve.FreeWeight,p.MobileTaskFlow!.EquipmentReceipts);
                         break;
                     default:return "mobile_task_v2_action_unsupported";}
             if(variables.Values.Any(x=>x<0))return "mobile_task_v2_variable_domain";
@@ -51,7 +53,8 @@ internal sealed partial class StarterStoryService
             int slot=finish?ActiveSlot(p,id):rules.ActiveSlots.First(s=>p.Tasks[s]==0);
             if(finish){foreach(int offset in new[]{0,10,20,30})p.Tasks[slot+offset]=0;p.Tasks[cell.Variable]|=cell.Mask;}
             else{p.Tasks[slot]=id;p.Tasks[cell.Variable]&=~cell.Mask;}
-            long before=p.Experience;
+            long before=p.Experience,cashBefore=a.Economy!.Cash!.Value;
+            var proofs=(finish?d.Conditions!.Finish:d.Conditions!.Accept).Where(c=>c.Kind==StarterStoryConditionKind.SourceEquipment).Select(c=>MobileTaskEquipmentPolicy.CurrentProof(rules,p,c)??throw new InvalidDataException("task_equipment_finish_proof")).ToArray();
             var actions=finish?d.Actions!.Finish:d.Actions!.Accept;
             var h=p.MobileTaskFlow!;long acceptedMs=time.GetUtcNow().ToUnixTimeMilliseconds();var grants=new List<SourceItemGrantReceipt>();
             foreach(var action in actions)
@@ -59,12 +62,12 @@ internal sealed partial class StarterStoryService
                 if(action.Kind!=StarterStoryActionKind.SourceItem){ApplySourceActions(p,a,new[]{action},effects,rules);continue;}
                 var context=MobileTaskSourceItemPolicy.Context(rules,p,d,action,h.Receipts.Count+1,checked(p.Revision+1),acceptedMs);
                 var authority=AuthorizedTaskItemGrant.FromCompiledFinish(rules.SourceItems,context,action.Text,action.SourceName);
-                var grant=SourceItemInventoryHostAdapter.StageTaskGrant(rules.SourceItems,p,authority,MobileTaskSourceItemPolicy.Receipts(p),d.FinishReserve.FreeCells,d.FinishReserve.FreeWeight);
+                var grant=SourceItemInventoryHostAdapter.StageTaskGrant(rules.SourceItems,p,authority,MobileTaskSourceItemPolicy.Receipts(p),d.FinishReserve.FreeCells,d.FinishReserve.FreeWeight,h.EquipmentReceipts);
                 if(grant.Replayed||grant.PlayerRevision!=p.Revision+1)throw new InvalidDataException("mobile_task_item_stage_contract");
                 p.Inventory=grant.Inventory;grants.Add(grant.Receipt);
                 effects.Add(new("source-item-grant-only",action.SourceId,0,grant.Receipt.InstanceId,action.SourceName));
             }
             h.Receipts.Add(new(h.Receipts.Count+1,id,finish,checked(p.Revision+1),a.Level,slot,p.Experience-before,
-                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly()));
+                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly(),cashBefore,a.Economy!.Cash!.Value-cashBefore,a.Economy.Cash.Value,Array.AsReadOnly(proofs)));
         });
 }

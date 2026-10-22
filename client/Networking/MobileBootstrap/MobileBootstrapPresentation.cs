@@ -70,7 +70,8 @@ public sealed record MobileBootstrapSnapshot
     public long? CurrentMaxMp { get; }
     public long? CurrentAp => Hero?.Ap;
     public long? CurrentMaxAp => Hero?.MaxAp;
-    public long? CurrentCash => Hero?.Cash;
+    public long? TaskCash {get;init;}
+    public long? CurrentCash => TaskCash??Hero?.Cash;
     public int? CurrentLevel { get; }
     public long? CurrentExperience { get; }
     public double? CurrentApRatio => CurrentAp is { } ap && CurrentMaxAp is > 0
@@ -141,7 +142,7 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null,bool configuredSourceAccepted=false)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null,bool configuredSourceAccepted=false,IReadOnlyList<MobileTaskCashCapability>? taskCashCapabilities=null)
     {
         if(luohanRoot&&!tumoDemo)throw Invalid("luohan_equipment_requires_root_domain");
         if(tumoDemo&&(!allowEquipment||femaleProfile||femaleEquipment||allowIronSpear||allowWeaponSupply))throw Invalid("tumo_equipment_profile_required");
@@ -193,7 +194,7 @@ public static class MobileBootstrapPresentation
                 body.Values64[11] >= 0 && body.Values64[11] <= body.Values64[12] ? body.Values64[12] : null,
             // NEW supported metric-owner cash domain is exactly zero copper.
             // Preserve signed I64; never reinterpret an unsupported negative as U64.
-            Cash = allowMetricMp && body.Values64[27] == 0 ? 0L : null
+            Cash = taskCashCapabilities is not null ? MobileTaskCashContract.IsPossibleBalance(taskCashCapabilities,body.Values64[27])?body.Values64[27]:throw Invalid("task_cash_creation_domain") : allowMetricMp && body.Values64[27] == 0 ? 0L : null
         };
     }
 

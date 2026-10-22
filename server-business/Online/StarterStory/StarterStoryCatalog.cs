@@ -117,7 +117,7 @@ internal sealed class StarterStoryCatalog
         sourceItems??=SourceItemCatalog.Shipping;
         if (ordinaryMobileProfile)
         {
-            // NEW configurable task content belongs exclusively to schema3.
+            // NEW configurable task content belongs exclusively to the current task schema.
             // Never silently present an ignored overlay as ordinary-profile support.
             string overlay = Path.Combine(resourceRoot, "task-content-overrides.json");
             if (File.Exists(overlay) || Directory.Exists(overlay))
@@ -134,7 +134,7 @@ internal sealed class StarterStoryCatalog
     {
         // All rows below have already passed the shared manifest, contract SHA,
         // original-file SHA/Git-blob and exact-row checks above. Keep that identity
-        // distinct from the configurable full-catalog identity used by schema3.
+        // distinct from the configurable full-catalog identity used by the current task schema.
         var definitions = new Dictionary<int, StarterStoryDefinition>();
         foreach (var row in root.GetProperty("tasks").EnumerateArray())
         {

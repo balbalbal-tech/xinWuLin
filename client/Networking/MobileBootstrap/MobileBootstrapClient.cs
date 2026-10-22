@@ -73,7 +73,8 @@ public sealed partial class MobileBootstrapClient : IDisposable
     public IReadOnlyDictionary<ObjGuid, CreateObjectMessage> Objects => _objects;
     public readonly ConcurrentQueue<MobileControlReply> ControlReplies = new();
     public IReadOnlyList<ushort> ObservedOpcodes => _observed;
-    public MobileBootstrapSnapshot Presentation { get; private set; } = MobileBootstrapSnapshot.Empty;
+    private MobileBootstrapSnapshot _presentation=MobileBootstrapSnapshot.Empty;
+    public MobileBootstrapSnapshot Presentation {get=>_taskCashHero is not null&&ReferenceEquals(_taskCashHero,_presentation.Hero)?_presentation with{TaskCash=_taskCurrentCash}:_presentation;private set=>_presentation=value;}
     public long CreateCount { get; private set; }
     public long RemoveCount { get; private set; }
     public long LoadCount { get; private set; }
@@ -626,7 +627,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     {
                         var inventoryBag = EnableEquipmentPreview ? ExtractRootMedicineInventory(obj.Guid,heroBody) ?? ExtractMedicineInventory(obj.Guid,heroBody) : null;
                         if(!_configuredEquipmentAccepted&&(inventoryBag??heroBody.Hero.Inventory.Bag).Concat(heroBody.Hero.Inventory.Equipment).Any(x=>ConfiguredWeaponDefinitions.FindType(x.Item.TypeId) is not null))throw new InvalidDataException("configured_equipment_capability_required");
-                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView,configuredSourceAccepted:_configuredCombatAccepted);
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EquipmentInventoryEnabled, MovementEnabled || EnableOrdinaryCreature,inventoryBag,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleProfileAccepted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView,configuredSourceAccepted:_configuredCombatAccepted,taskCashCapabilities:AcceptedTaskFlowVersion==MobileTaskFlowContract.Version?_taskCashCapabilities:null);
                         if(EquipmentInventoryEnabled)EquipmentState=new(obj.Guid,heroBody,inventoryBag,IronSpearAdmitted||EnableCombatMedicine&&_medicineAccepted,IronSpearAdmitted||EnableCombatHpMedicine&&_hpMedicineAccepted,IronSpearAdmitted,WeaponSupplyAdmitted,FemaleEquipmentAccepted,TumoDemoAdmitted,BladeRootMode && TumoDemoAdmitted,_rootWeaponSupplyAccepted,configuredEquipment:_configuredEquipmentView,configuredSourceAccepted:_configuredCombatAccepted);
                         if(BladeRootMode && _rootMedicineAccepted)SyncRootMedicineSlots();
                         if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)

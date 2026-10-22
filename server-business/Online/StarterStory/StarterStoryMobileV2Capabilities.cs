@@ -17,6 +17,11 @@ internal sealed class StarterStoryMobileV2Catalog
     internal IReadOnlyList<SourceItemGrantCapability> ItemCapabilities {get;}
     internal IReadOnlyList<SourceItemTaskGrantBinding> ItemBindings {get;}
     internal string SourceIdentity { get; }
+    internal bool EquipmentEnabled=>Story.SourceAdmission?.EquipmentLocationEnabled==true;
+    internal bool CashEnabled=>Story.SourceAdmission?.CashRewardsEnabled==true;
+    internal IReadOnlyList<MobileTaskCashCapability> CashCapabilities {get;}
+    internal long CashMaximum=>MobileTaskCashContract.Maximum(CashCapabilities);
+    internal long AwardCash(long before,int amount)=>before>=0&&amount>0&&before<=CashMaximum-amount?checked(before+amount):throw new InvalidDataException("mobile_task_cash_budget");
     internal IReadOnlyList<TaskNpcRole> MobileNpcRoles { get; }
     internal TaskNpcRole? Role(string key)=>MobileNpcRoles.SingleOrDefault(x=>x.Key==key);
     internal string Identity { get; }
@@ -62,9 +67,11 @@ internal sealed class StarterStoryMobileV2Catalog
         var grants=story.Definitions.Values.Where(d=>denied[d.Id]=="").SelectMany(d=>d.Actions!.Finish.Where(a=>a.Kind==StarterStoryActionKind.SourceItem).Select(a=>(Task:d,Action:a,Definition:SourceItems.ResolveGrantArguments(a.Text,a.SourceName)))).ToArray();
         ItemCapabilities=Array.AsReadOnly(grants.Select(g=>g.Definition).DistinctBy(d=>d.Identity).Select(SourceItemWireProjection.Capability).ToArray());
         ItemBindings=Array.AsReadOnly(grants.Select(g=>new SourceItemTaskGrantBinding(g.Task.Id,g.Action.SourceId,g.Task.SourceRuleIdentity!,g.Definition.Identity,g.Action.Text)).ToArray());
+        CashCapabilities=Array.AsReadOnly(story.Definitions.Values.Where(d=>denied[d.Id]=="").OrderBy(d=>d.Id).Select(d=>new MobileTaskCashCapability(d.Id,d.SourceRuleIdentity!,Array.AsReadOnly(d.Actions!.Accept.Where(a=>a.Kind==StarterStoryActionKind.Cash).Select(a=>new MobileTaskCashAction(a.SourceId,a.Amount)).ToArray()),Array.AsReadOnly(d.Actions.Finish.Where(a=>a.Kind==StarterStoryActionKind.Cash).Select(a=>new MobileTaskCashAction(a.SourceId,a.Amount)).ToArray()))).ToArray());
+        if(!MobileTaskCashContract.CapabilitiesValid(CashCapabilities)||!MobileTaskCashContract.IsPossibleBalance(CashCapabilities,0))throw new InvalidDataException("mobile_task_cash_bindings");
         ExperienceDomain=new(quantum,budget);
         if(!ExperienceDomain.ValidShape)throw new InvalidDataException("mobile_task_v2_experience_budget");
-        var canonical=new{Version=MobileTaskFlowContract.Version,SourceIdentity,ActiveSlots,ExperienceDomain,
+        var canonical=new{Version=MobileTaskFlowContract.Version,SourceIdentity,ActiveSlots,ExperienceDomain,CashCapabilities,EquipmentEnabled,CashEnabled,
             Tasks=story.Definitions.Values.OrderBy(d=>d.Id).Select(d=>new{d.Id,d.Name,d.FromKey,d.ToKey,d.SourceOrigin,d.AcceptReserve,d.FinishReserve,
                 Storage=Storage[d.Id],AcceptActions=d.Actions?.Accept,FinishActions=d.Actions?.Finish,
                 AcceptConditions=d.Conditions?.Accept,FinishConditions=d.Conditions?.Finish,Denied=denied[d.Id]}).ToArray()};
@@ -94,13 +101,15 @@ internal sealed class StarterStoryMobileV2Catalog
         if(d.SourceRuleIdentity!=source)return "mobile_task_v2_source_identity";
         if(Role(d.FromKey) is null||Role(d.ToKey) is null)return "mobile_task_v2_npc_unsupported";
         if(d.Actions is null||d.Conditions is null)return "mobile_task_v2_rules_missing";
-        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind==StarterStoryConditionKind.SourceEquipment))return "mobile_task_v2_equip_predicate_unavailable";
-        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete)))
+        foreach(var condition in d.Conditions.Accept.Concat(d.Conditions.Finish).Where(x=>x.Kind==StarterStoryConditionKind.SourceEquipment))
+            if(!EquipmentEnabled||condition.Item is not{} key||!SourceEquipmentCatalog.Admitted(SourceItems,condition.Key,key))return "mobile_task_equipment_capability_unavailable";
+        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SourceEquipment)))
             return "mobile_task_v2_condition_unsupported";
         foreach(var a in d.Actions.Accept.Concat(d.Actions.Finish))
         {
             if(a.Kind==StarterStoryActionKind.Experience)
             {try{if(experienceRulesVersion==StarterStoryMobileExperiencePolicy.Legacy)StarterStoryPolicy.AwardExperience(0,a.Amount);else StarterStoryMobileExperiencePolicy.Award(0,a.Amount,MobileTaskFlowContract.MaximumExperience);}catch(InvalidDataException){return "mobile_task_v2_experience_unsupported";}}
+            else if(a.Kind==StarterStoryActionKind.Cash){if(!CashEnabled||a.Amount<=0)return "mobile_task_cash_capability_unavailable";}
             else if(a.Kind==StarterStoryActionKind.Statistic){if(a.Text!="MainTask_New1B"||a.Amount!=1)return "mobile_task_v2_statistic_unsupported";}
             else if(a.Kind is StarterStoryActionKind.AddTaskVariable or StarterStoryActionKind.SetTaskVariable)
             {if(a.Key is not(3359 or 3378))return "mobile_task_v2_variable_unsupported";}
