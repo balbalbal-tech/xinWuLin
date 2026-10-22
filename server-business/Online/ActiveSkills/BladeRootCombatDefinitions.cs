@@ -258,7 +258,8 @@ internal static class BladeRootCombatDefinitions
         foreach(var definition in All.Where(d=>MobileSkillCostDomains.IsConfigured(d.DefinitionId)))
         {
             if(!MobileSkillCostDomains.MatchesDefinition(definition))throw new InvalidDataException("registered_cost_host_shape");
-            _=Jianxia2.Server.GS.WalkStep.ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.DomainFor(definition.DefinitionId)!,MobileSkillCostDomains.SourceDigest,definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost);
+            var cost=ConfiguredSkillResourceCost.Require(definition);
+            if(cost.Kind=="mp")_=Jianxia2.Server.GS.WalkStep.ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.DomainFor(definition.DefinitionId)!,MobileSkillCostDomains.SourceDigest,definition.SourceSkillId,definition.DisplaySkillId,definition.Level,definition.ManaCost);
         }
         PlayerRootExtensionDefinitions.ValidateOriginalSources(resourceRoot);
         LieyangSource.ValidateSource(resourceRoot);

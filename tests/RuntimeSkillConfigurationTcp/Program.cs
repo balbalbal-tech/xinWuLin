@@ -91,11 +91,16 @@ StoredMobileTumoCast Cast(int display)
 {
  if(Mp()<BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!.ManaCost)throw new InvalidOperationException("NATURAL_MISS_REQUIRES_FRESH_CHARACTER_NO_REFILL");
  Until(()=>client.CanCastBladeRootEndurance(Target(),display),"configured root ready");
- advance=false;int before=host.Store.State.MobileMetricRecords[id].Resources.Mp,count=host.Store.State.MobileTumoCasts![id].Casts.Count,start=wire!.Observations.Count;
+ advance=false;var qiBefore=MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id);int gasBefore=host.Store.State.MobileTumoCasts![id].Gas!.Value;int before=host.Store.State.MobileMetricRecords[id].Resources.Mp,count=host.Store.State.MobileTumoCasts![id].Casts.Count,start=wire!.Observations.Count;
+ File.WriteAllBytes(Path.Combine(output,"before-"+display+"-"+(count+1)+".json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));
  Check(client.TryCastBladeRootEndurance(Target(),display),"real187 configured root");
  Until(()=>host.Store.State.MobileTumoCasts![id].Casts.Count==count+1&&Mp()==host.Store.State.MobileTumoCasts[id].Casts[^1].MpAfter&&client.Presentation.CurrentMp==Mp(),"durable debit and85");
  var accepted=host.Store.State.MobileTumoCasts![id].Casts[^1];var qiAccepted=MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id);var d=BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!;
- Check(accepted.ManaCost==d.Requirement!.Amount&&accepted.MpAfter==before-d.ManaCost,"startup source definition exact debit");
+ Check(accepted.ManaCost==d.ManaCost&&accepted.MpAfter==before-d.ManaCost&&accepted.Requirement==d.Requirement,"startup source definition exact typed debit");
+ var cost=MobileSkillCostDomains.RequireCost(d);
+ Check(accepted.GasCost==(cost.ConsumerKind=="gas"?cost.Amount:0)&&host.Store.State.MobileTumoCasts[id].Gas==gasBefore-(cost.ConsumerKind=="gas"?cost.Amount:0),"exact independent gas debit or no gas change");
+ if(cost.ConsumerKind=="aggregated_qi")Check(qiAccepted.Current==(qiBefore.Current??MobileAggregatedQiRecoveryContract.Initial)-cost.Amount&&host.Store.State.MobileAggregatedQiRecovery![id].Receipts.Last().RequestedDelta==-cost.Amount,"exact configured Qi owner accepted debit");
+ if(cost.ConsumerKind!="mp")Check(accepted.MpAfter==before,"non-MP never charged MP");
  Check(accepted.Status=="pending"&&accepted.RootImpact is null,"actual durable pre-impact crash window");
  pendingFiles[d.SourceSkillId]=Path.Combine(output,"pending-"+d.SourceSkillId+"-"+accepted.Serial+".json");File.WriteAllBytes(pendingFiles[d.SourceSkillId],File.ReadAllBytes(Path.Combine(save,"business-world.json")));
  lock(Gate()){nativeManaDelta=0;nativeHeartbeatCount=0;negativeNativeMana=false;nativeManaBefore=null;nativeManaChanges.Clear();trackNativeMana=true;}
@@ -121,13 +126,44 @@ StoredMobileTumoCast Cast(int display)
  string prior=JsonSerializer.Serialize(clone,BusinessStore.Json);
  var replay=MobileTumoDemoPolicy.StageAccept(clone,id,clone.AdventurePlayers[id].CharacterGeneration,c.OperationId,c.RequestHash,c.Serial,c.AcceptedMs,c.MpBefore,c.MaxMp,c.TargetCreation,d,c.TargetSessionEpoch,c.TargetUid);
  Check(replay==clone.MobileTumoCasts![id].Casts[^1]&&prior==JsonSerializer.Serialize(clone,BusinessStore.Json),"exact durable replay no second debit");
- BusinessStore.Validate(clone);Console.WriteLine("SAFE_CAST "+JsonSerializer.Serialize(new{Source=c.SourceSkillId,Cost=c.ManaCost,Before=c.MpBefore,After=c.MpAfter,Damage=witnesses.Sum(w=>w.Damage),Impacts=witnesses.Length,World=expectedWorld,Catalog=expectedCatalog}));return c;
+ BusinessStore.Validate(clone);Console.WriteLine("SAFE_CAST "+JsonSerializer.Serialize(new{Source=c.SourceSkillId,Cost=cost.Amount,Owner=cost.ConsumerKind,GasBefore=gasBefore,GasAfter=host.Store.State.MobileTumoCasts![id].Gas,QiBefore=qiBefore.Current,QiAfter=MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id).Current,Before=c.MpBefore,After=c.MpAfter,Damage=witnesses.Sum(w=>w.Damage),Impacts=witnesses.Length,World=expectedWorld,Catalog=expectedCatalog}));return c;
+}
+ void Equip(uint type)
+ {
+  Until(()=>!client.BladeRootEndurancePending&&client.EquipmentState is{Active:true,Busy:false}&&client.MovementWritesCompleted&&SourceIdle(),"equipment idle after actual supplier state refresh");
+  if(client.BladeRootEnduranceState?.Weapon is{Approved:true,BagSlot:-1} equipped&&equipped.Type==type&&client.EquipmentState!.Items.Any(i=>i.TypeId==type&&i.Storage==0&&i.Slot==10))return;
+  var item=client.EquipmentState!.Items.Single(i=>i.TypeId==type);Check(client.RequestEquipment(client.EquipmentState,item),"actual equipment request "+type);
+  Until(()=>!client.EquipmentState!.Busy&&client.BladeRootEnduranceState?.Weapon?.Type==type,"authoritative equipment ownership "+type);
+ }
+void RefillGas()
+{
+ bool supplied=false;
+ for(int attempt=0;attempt<8&&!supplied;attempt++)
+ {
+  Until(()=>client.CanRefillBladeTestGas,"explicit existing K supply ready");int count=host.Store.State.MobileTumoCasts![id].GasSupplies?.Count??0;
+  Check(client.TryRefillBladeTestGas(),"actual2962 configured gas refill request");Until(()=>!client.BladeTestGasRefillPending,"K reply");
+  supplied=(host.Store.State.MobileTumoCasts![id].GasSupplies?.Count??0)==count+1;
+  if(!supplied)Check(client.BladeTestGasRefillError==MobileBladeGasSupplyContract.StaleError,"only explicit stale supply retried");
+ }
+ Check(supplied&&host.Store.State.MobileTumoCasts![id].Gas==10,"existing K refill supplies gas without balance injection");
+ var r=host.Store.State.MobileTumoCasts![id].GasSupplies!.Last();Check(r.GasAdded==10-r.GasBefore.Current&&r.GasAfter.Revision==r.GasBefore.Revision+1,"exact supplied gas amount and revision");
+ Console.WriteLine("SAFE_ACTUAL_GAS_SUPPLY "+JsonSerializer.Serialize(r));
+}
+void EnsureResources(MobileBladeActionDefinition d)
+{
+ if(d.Requirement!.CostKind=="gas"&&host.Store.State.MobileTumoCasts![id].Gas<d.Requirement.Amount)RefillGas();
+ if(d.Requirement.CostKind=="aggregated_qi")
+ {
+  while((MobileAggregatedQiRecoveryStorePolicy.View(host.Store.State,id).Current??MobileAggregatedQiRecoveryContract.Initial)<d.Requirement.Amount)
+  {Equip(1001);_=Cast(11926);}
+ }
+ Equip(d.Requirement.WeaponType);
 }
 StoredMobileTumoCast PositiveCast(int display)
 {
  for(int attempt=1;attempt<=5;attempt++)
  {
-  var cast=Cast(display);if(MobileBladeRootCombatPolicy.Impacts(cast).Sum(x=>x.Trace.Damage)>0){Check(true,"actual positive damage observed source "+cast.SourceSkillId+" attempt "+attempt);return cast;}
+  EnsureResources(BladeRootEnduranceDefinitions.Find(display,expectedCatalog)!);var cast=Cast(display);if(MobileBladeRootCombatPolicy.Impacts(cast).Sum(x=>x.Trace.Damage)>0){Check(true,"actual positive damage observed source "+cast.SourceSkillId+" attempt "+attempt);return cast;}
  }
  throw new Exception("five actual casts had no positive damage; preserve natural RNG evidence");
 }
@@ -189,19 +225,19 @@ try
   Check(client.TryGrantRootWeapons(),"actual explicit atomic stick/spear grant");
   Until(()=>!client.RootWeaponSupply.Pending&&client.EquipmentState!.Items.Count==5,"actual supplier inventory102 pair");
  }
- void Equip(uint type)
- {
-  Until(()=>!client.BladeRootEndurancePending&&client.EquipmentState is{Active:true,Busy:false}&&client.MovementWritesCompleted&&SourceIdle(),"equipment idle after actual supplier state refresh");
-  if(client.BladeRootEnduranceState?.Weapon is{Approved:true,BagSlot:-1} equipped&&equipped.Type==type&&client.EquipmentState!.Items.Any(i=>i.TypeId==type&&i.Storage==0&&i.Slot==10))return;
-  var item=client.EquipmentState!.Items.Single(i=>i.TypeId==type);Check(client.RequestEquipment(client.EquipmentState,item),"actual equipment request "+type);
-  Until(()=>!client.EquipmentState!.Busy&&client.BladeRootEnduranceState?.Weapon?.Type==type,"authoritative equipment ownership "+type);
- }
  Equip(planned[0].Requirement!.WeaponType);
  var portal=MobileWalkPortal.ForMap(25);Walk((float)portal.X,(float)portal.Z,true);
  Until(()=>client.OrdinaryScope?.Registry.FindController(ObjGuid.Create(28732,10)) is not null,"target82");var target=host.CaptureOrdinaryCreature(8,28732);Walk(target.Position.X,target.Position.Z);
  foreach(var d in planned)
  {
-  Equip(d.Requirement!.WeaponType);_=PositiveCast(d.DisplaySkillId);
+  if(d.Requirement!.CostKind=="aggregated_qi")
+  {
+   Equip(1001);var gain=Cast(11926);
+   Check(gain.SourceSkillId==2458&&gain.AggregatedQiRecovery is{PrimaryGainSourceSkill:2481},"actual existing Yangyan primary supplies Qi before configured consumer");
+   Console.WriteLine("SAFE_ACTUAL_QI_SUPPLY parent=2458 nativeGain=2481 consumer="+d.SourceSkillId);
+  }
+  Equip(d.Requirement.WeaponType);_=PositiveCast(d.DisplaySkillId);
+  if(d.Requirement.CostKind=="gas")RefillGas();
   if(d.SourceSkillId==110)File.WriteAllBytes(Path.Combine(output,"fists-resolved.json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));
  }
  File.WriteAllBytes(Path.Combine(output,"completed-resolved.json"),File.ReadAllBytes(Path.Combine(save,"business-world.json")));

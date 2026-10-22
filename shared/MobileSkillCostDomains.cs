@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
 using System.Text;
 namespace Jianxia2.Shared;
-// One code-owned bounded mechanism; changing startup data does not regenerate C#.
+// Two source readers and three closed resource owners. Configuration never grants a new execution family.
 public static partial class MobileSkillCostDomains
 {
     public const int CatalogVersion=46;
-    public const string NewDomain="startup-ordinary-mp-cost-v1",RequirementPolicy="NEW-startup-original-mp-cost-v1";
+    public const string NewDomain="startup-source-backed-cost-v2",RequirementPolicy="NEW-startup-source-backed-cost-v2";
     public static IReadOnlyList<string> SupportedDomains{get;}=Array.AsReadOnly(new[]{NewDomain});
     public static string SourceDigest=>MobileSkillRuntimeConfiguration.Current.Identity;
-    private static string Id(MobileSkillRuntimeRow row)=>MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId+"-startup-mp-"+SourceDigest;
+    private static string Id(MobileSkillRuntimeRow row)=>MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId+"-startup-cost-"+SourceDigest;
     private static MobileSkillRuntimeRow? Find(string? id)=>id is null?null:MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(e=>Id(e)==id);
     public static bool IsConfigured(string? id)=>Find(id) is not null;
     // Routing only: exact registered current identity, never suffix stripping.
@@ -30,15 +30,26 @@ public static partial class MobileSkillCostDomains
     // Return original execution identity even for former cost-v2 blade wrappers.
     public static string? LegacyDefinitionId(string? id)=>Find(id) is{} row?MobileBladeManaV2Contract.LegacyDefinitionIdForV2(MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId)??MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard.DefinitionId:null;
     public static string? DomainFor(string? id)=>Find(id) is not null?NewDomain:null;
-    public static MobileBladeCastRequirement? RequirementFor(string? id)=>Find(id) is{} e?new(RequirementPolicy,1,MobileSkillRuntimeConfiguration.Template(e.SourceSkillId).Standard.Requirement!.WeaponType,"mp",e.ManaCost):null;
+    public static MobileBladeCastRequirement? RequirementFor(string? id)=>Find(id) is{} e?new(RequirementPolicy,1,MobileSkillRuntimeConfiguration.Template(e.SourceSkillId).Standard.Requirement!.WeaponType,e.Cost.ConsumerKind,e.Cost.Amount):null;
     public static MobileBladeActionDefinition Upgrade(MobileBladeActionDefinition legacy)
     {
         var entry=MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(e=>MobileSkillRuntimeConfiguration.Template(e.SourceSkillId).Standard.DefinitionId==legacy.DefinitionId);
         if(entry is null)return legacy;
         var template=MobileSkillRuntimeConfiguration.Template(entry.SourceSkillId);
         if(legacy!=template.Standard&&legacy!=template.Endurance)throw new InvalidOperationException("cost_domain_legacy_shape");
-        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-mp-domain-v1|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|cost={entry.ManaCost}"))));
-        return legacy with{DefinitionId=Id(entry),ManaCost=entry.ManaCost,Requirement=RequirementFor(Id(entry)),ConfigurationDigest=digest};
+        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-resource-domain-v2|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|kind={entry.Cost.ConsumerKind}|field={entry.Cost.SourceField}|cost={entry.Cost.Amount}|effective-table={MobileSkillRuntimeConfiguration.Current.EffectiveGasTable.Sha256}"))));
+        return legacy with{DefinitionId=Id(entry),ManaCost=entry.ManaCost,Requirement=RequirementFor(Id(entry)),
+            AggregatedQiCost=entry.Cost.ConsumerKind=="aggregated_qi"?legacy.AggregatedQiCost! with{Amount=entry.Cost.Amount}:legacy.AggregatedQiCost,ConfigurationDigest=digest};
+    }
+    // Only complete registered definitions resolve; a source ID or caller amount is not authority.
+    public static MobileSkillRuntimeCost RequireCost(MobileBladeActionDefinition definition)
+    {
+        if(!MatchesDefinition(definition)||Find(definition.DefinitionId) is not{} row)throw new InvalidOperationException("configured_skill_resource_definition");
+        return row.Cost;
+    }
+    public static MobileBladeActionDefinition? ConfiguredDefinition(string? id)
+    {
+        var row=Find(id);return row is null?null:Upgrade(MobileSkillRuntimeConfiguration.Template(row.SourceSkillId).Standard);
     }
     public static bool MatchesWrappedDefinition(MobileBladeActionDefinition? value,MobileBladeActionDefinition legacy)=>value is not null&&Find(value.DefinitionId) is not null&&value==Upgrade(legacy);
     public static bool MatchesDefinition(MobileBladeActionDefinition? value)

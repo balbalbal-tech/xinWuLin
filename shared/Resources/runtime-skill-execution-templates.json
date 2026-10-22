@@ -75,6 +75,12 @@
           "costKind": "mp",
           "amount": 2
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 2
       }
     },
     {
@@ -138,6 +144,12 @@
           "costKind": "mp",
           "amount": 3
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
       }
     },
     {
@@ -201,6 +213,12 @@
           "costKind": "mp",
           "amount": 5
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 5
       }
     },
     {
@@ -276,6 +294,12 @@
           "costKind": "mp",
           "amount": 6
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 6
       }
     },
     {
@@ -351,6 +375,426 @@
           "costKind": "mp",
           "amount": 14
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 14
+      }
+    },
+    {
+      "sourceSkillId": 35,
+      "displaySkillId": 11069,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 35,
+      "tableLineSha256": "511932b598df73cbe062a26b31a39919cfe1057d0421c6f131e41bb28359cea6",
+      "originalSource": {
+        "localPath": "gas/35.lua",
+        "upstreamPath": "script/skill/少林武僧/罗汉拳.lua",
+        "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+        "bytes": 1319
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 1
+      },
+      "standard": {
+        "definitionId": "gs35-mobile11069-l1-root-combat-v1",
+        "configurationDigest": "A5422BB85CFF682F6E5D2AF2E472E3A43DE81736DA6725CEC8B50D61BC2B80D2",
+        "sourceSkillId": 35,
+        "displaySkillId": 11069,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-luohan35-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 2000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 1
+        }
+      },
+      "endurance": {
+        "definitionId": "gs35-mobile11069-l1-root-combat-v1",
+        "configurationDigest": "A2BB3453AB1135B60851CA9EFC3DB23D3D2F41F5D64FFF59BD3FFB1D7E8D979B",
+        "sourceSkillId": 35,
+        "displaySkillId": 11069,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-luohan35-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 2000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "sourceSkillId": 36,
+      "displaySkillId": 11070,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 36,
+      "tableLineSha256": "45509946fe83904c511ca1188cfed90f1505e6b4bba40be78db774c7659a9ddd",
+      "originalSource": {
+        "localPath": "gas/36.lua",
+        "upstreamPath": "script/skill/少林武僧/迦叶腿.lua",
+        "gitBlob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+        "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+        "bytes": 1317
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 1
+      },
+      "standard": {
+        "definitionId": "gs36-mobile11070-l1-root-combat-v1",
+        "configurationDigest": "A8FC22DF6B42FDD7D07C0CD0F207FDF6778552900D2F4817E73203D3192839F0",
+        "sourceSkillId": 36,
+        "displaySkillId": 11070,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-jiaye36-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 2500
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 1
+        }
+      },
+      "endurance": {
+        "definitionId": "gs36-mobile11070-l1-root-combat-v1",
+        "configurationDigest": "0BDCEE900CDA24F76D3269DFB1728ADD37ED0FD295EEBD5DD80A5FB65E61081D",
+        "sourceSkillId": 36,
+        "displaySkillId": 11070,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-jiaye36-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 2500
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "sourceSkillId": 38,
+      "displaySkillId": 11072,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 38,
+      "tableLineSha256": "99570d2057f321b1119f1b13eb1d146a8197c81decc67f9d6afe09ef8a3d21d8",
+      "originalSource": {
+        "localPath": "gas/38.lua",
+        "upstreamPath": "script/skill/少林武僧/韦陀拳.lua",
+        "gitBlob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+        "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+        "bytes": 1355
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      },
+      "standard": {
+        "definitionId": "gs38-mobile11072-l1-root-combat-v1",
+        "configurationDigest": "F8F2BF8E65ECE3CE111F3102F87E3964B6DF46223A413D38FC0B217267937503",
+        "sourceSkillId": 38,
+        "displaySkillId": 11072,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-weituo38-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 3000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      },
+      "endurance": {
+        "definitionId": "gs38-mobile11072-l1-root-combat-v1",
+        "configurationDigest": "14BD1B093D39095BD9B5489058C9FA1C5F8E0EAC89F22402F99F52570D914811",
+        "sourceSkillId": 38,
+        "displaySkillId": 11072,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-weituo38-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 3000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      }
+    },
+    {
+      "sourceSkillId": 39,
+      "displaySkillId": 11073,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 39,
+      "tableLineSha256": "8c946433933b3767b3170b75d7ceb020f7b660df9347115117f8b1604ac45738",
+      "originalSource": {
+        "localPath": "gas/39.lua",
+        "upstreamPath": "script/skill/少林武僧/文殊出云腿.lua",
+        "gitBlob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+        "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+        "bytes": 1355
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      },
+      "standard": {
+        "definitionId": "gs39-mobile11073-l1-root-combat-v1",
+        "configurationDigest": "3F855367DBFEB4EAC0D8D88E914FE1EBEF52FE6E2103032F5B9130DE3AC21F56",
+        "sourceSkillId": 39,
+        "displaySkillId": 11073,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-wenshu39-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 3500
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      },
+      "endurance": {
+        "definitionId": "gs39-mobile11073-l1-root-combat-v1",
+        "configurationDigest": "9839101BA8F89551823ABF7FA297F0882F7890F5541CAEE4E336EB093E1FA3C2",
+        "sourceSkillId": 39,
+        "displaySkillId": 11073,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 166,
+        "castMilliseconds": 300,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-wenshu39-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 3500
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      }
+    },
+    {
+      "sourceSkillId": 41,
+      "displaySkillId": 11075,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 41,
+      "tableLineSha256": "ef29edaf57c987294f371069fd587d9fb6727513512a7426de4f1155c009aac2",
+      "originalSource": {
+        "localPath": "gas/41.lua",
+        "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+        "gitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+        "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+        "bytes": 1387
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      },
+      "standard": {
+        "definitionId": "gs41-mobile11075-l1-root-combat-v1",
+        "configurationDigest": "FA8F33A8125F4CCA91DF3438DD521596CB7AD7FEC993719024CC521FD014336B",
+        "sourceSkillId": 41,
+        "displaySkillId": 11075,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 433,
+        "castMilliseconds": 266,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-daxumi41-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 4000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      },
+      "endurance": {
+        "definitionId": "gs41-mobile11075-l1-root-combat-v1",
+        "configurationDigest": "9BADB49FE3054045472068D7BDB05AA3012BA21CE7A4ED3D98925816D1AF4BED",
+        "sourceSkillId": 41,
+        "displaySkillId": 11075,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 433,
+        "castMilliseconds": 266,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-daxumi41-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 4000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 2
+        }
+      }
+    },
+    {
+      "sourceSkillId": 42,
+      "displaySkillId": 11076,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 42,
+      "tableLineSha256": "1d464ae4697e7515e56257f51b812bb49dbc8edc55093ff29041aecbeac0a328",
+      "originalSource": {
+        "localPath": "wuying/42.lua",
+        "upstreamPath": "script/skill/少林武僧/无影脚.lua",
+        "gitBlob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+        "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "bytes": 1248
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 3
+      },
+      "standard": {
+        "definitionId": "gs42-mobile11076-l1-three-impact-v2",
+        "configurationDigest": "0D3992D3910A011CC30D92799AF4E2D0D9F89B88E1487A10771BC7E2539F118B",
+        "sourceSkillId": 42,
+        "displaySkillId": 11076,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 0,
+        "castMilliseconds": 566,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 4000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 3
+        }
+      },
+      "endurance": {
+        "definitionId": "gs42-mobile11076-l1-three-impact-v2",
+        "configurationDigest": "164834299FED1C0965E5C236D4E6C54BECBCCD910FE350B58D2294369E3BD514",
+        "sourceSkillId": 42,
+        "displaySkillId": 11076,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 0,
+        "castMilliseconds": 566,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-player-root-42-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 4000
+        },
+        "requirement": {
+          "policyId": "NEW-root-defined-weapon-resource-v1",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "gas",
+          "amount": 3
+        }
       }
     },
     {
@@ -414,6 +858,12 @@
           "costKind": "mp",
           "amount": 8
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 8
       }
     },
     {
@@ -477,6 +927,12 @@
           "costKind": "mp",
           "amount": 65
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 65
       }
     },
     {
@@ -540,6 +996,12 @@
           "costKind": "mp",
           "amount": 4
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 4
       }
     },
     {
@@ -603,6 +1065,12 @@
           "costKind": "mp",
           "amount": 5
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 5
       }
     },
     {
@@ -666,6 +1134,12 @@
           "costKind": "mp",
           "amount": 3
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
       }
     },
     {
@@ -728,6 +1202,91 @@
           "weaponType": 1006,
           "costKind": "mp",
           "amount": 3
+        }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
+      }
+    },
+    {
+      "sourceSkillId": 1056,
+      "displaySkillId": 11931,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 958,
+      "tableLineSha256": "b2412082bcff9be24ea642ce0934cf6ec41b8dfd8fdc9bbd87b6853a36038a02",
+      "originalSource": {
+        "localPath": "lieyang/1056.lua",
+        "upstreamPath": "script/skill/明教圣战/烈炀斩.lua",
+        "gitBlob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+        "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+        "bytes": 1013
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "aggregated_qi",
+        "amount": 1
+      },
+      "standard": {
+        "definitionId": "gs1056-mobile11931-l1-two-impact-aggregated-slow-recovery-v1",
+        "configurationDigest": "ec7f4e9534ea3f7e98a8ca453eec7f56e2217340a9e4ccab6055572c89456e89",
+        "sourceSkillId": 1056,
+        "displaySkillId": 11931,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 333,
+        "castMilliseconds": 266,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-lieyang1056-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 1000
+        },
+        "requirement": {
+          "policyId": "NEW-aggregated-qi-four-root-source-cost-recovery-v5",
+          "version": 1,
+          "weaponType": 1001,
+          "costKind": "aggregated_qi",
+          "amount": 1
+        },
+        "aggregatedQiCost": {
+          "policyId": "NEW-player-aggregated-qi-four-root-slow-suffix-recovery-v5",
+          "version": 1,
+          "amount": 1
+        }
+      },
+      "endurance": {
+        "definitionId": "gs1056-mobile11931-l1-two-impact-aggregated-slow-recovery-v1",
+        "configurationDigest": "A0D83C34FD49CA5104B6773F6C90C9A05C2B048568C390B014E2823FDD836E3F",
+        "sourceSkillId": 1056,
+        "displaySkillId": 11931,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 333,
+        "castMilliseconds": 266,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-lieyang1056-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 1000
+        },
+        "requirement": {
+          "policyId": "NEW-aggregated-qi-four-root-source-cost-recovery-v5",
+          "version": 1,
+          "weaponType": 1001,
+          "costKind": "aggregated_qi",
+          "amount": 1
+        },
+        "aggregatedQiCost": {
+          "policyId": "NEW-player-aggregated-qi-four-root-slow-suffix-recovery-v5",
+          "version": 1,
+          "amount": 1
         }
       }
     },
@@ -792,6 +1351,12 @@
           "costKind": "mp",
           "amount": 1
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
       }
     },
     {
@@ -855,6 +1420,12 @@
           "costKind": "mp",
           "amount": 1
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
       }
     },
     {
@@ -918,6 +1489,12 @@
           "costKind": "mp",
           "amount": 1
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
       }
     },
     {
@@ -981,6 +1558,12 @@
           "costKind": "mp",
           "amount": 1
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
       }
     },
     {
@@ -1044,6 +1627,12 @@
           "costKind": "mp",
           "amount": 10
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 10
       }
     },
     {
@@ -1106,6 +1695,91 @@
           "weaponType": 1005,
           "costKind": "mp",
           "amount": 1
+        }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
+    },
+    {
+      "sourceSkillId": 2376,
+      "displaySkillId": 11065,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 2071,
+      "tableLineSha256": "8bf0c6ebd1159ea3dfdda3a796872043d77d3f310f42daadcefd844a4183a8cf",
+      "originalSource": {
+        "localPath": "jingang/2376.lua",
+        "upstreamPath": "script/skill/少林武僧/金刚怒目.lua",
+        "gitBlob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+        "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+        "bytes": 1412
+      },
+      "originalCost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "aggregated_qi",
+        "amount": 2
+      },
+      "standard": {
+        "definitionId": "gs2376-mobile11065-l1-cleanup-primary-recovery-v1",
+        "configurationDigest": "a146c2c7686884f761f61e14999ac0ea7c99a2aaf1776a06ef9038a763eb3eed",
+        "sourceSkillId": 2376,
+        "displaySkillId": 11065,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 266,
+        "castMilliseconds": 600,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-jingang2376-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 1000
+        },
+        "requirement": {
+          "policyId": "NEW-aggregated-qi-four-root-source-cost-recovery-v5",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "aggregated_qi",
+          "amount": 2
+        },
+        "aggregatedQiCost": {
+          "policyId": "NEW-player-aggregated-qi-four-root-slow-suffix-recovery-v5",
+          "version": 1,
+          "amount": 2
+        }
+      },
+      "endurance": {
+        "definitionId": "gs2376-mobile11065-l1-cleanup-primary-recovery-v1",
+        "configurationDigest": "33BA09143A4236CFDE913C681159640B2DCFF25073E1D04F4B0E3D760B61C742",
+        "sourceSkillId": 2376,
+        "displaySkillId": 11065,
+        "level": 1,
+        "manaCost": 0,
+        "chantMilliseconds": 0,
+        "channelMilliseconds": 266,
+        "castMilliseconds": 600,
+        "normalStopMilliseconds": 1000,
+        "cooldown": {
+          "policyId": "NEW-jingang2376-cooldown-utc-ms-v1",
+          "version": 1,
+          "durationMs": 1000
+        },
+        "requirement": {
+          "policyId": "NEW-aggregated-qi-four-root-source-cost-recovery-v5",
+          "version": 1,
+          "weaponType": 1005,
+          "costKind": "aggregated_qi",
+          "amount": 2
+        },
+        "aggregatedQiCost": {
+          "policyId": "NEW-player-aggregated-qi-four-root-slow-suffix-recovery-v5",
+          "version": 1,
+          "amount": 2
         }
       }
     },
@@ -1170,6 +1844,12 @@
           "costKind": "mp",
           "amount": 1
         }
+      },
+      "originalCost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
       }
     }
   ]

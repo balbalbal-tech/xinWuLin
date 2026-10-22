@@ -5,15 +5,19 @@ namespace Jianxia2.Shared;
 
 // Immutable startup data. No network setter, reload API, Lua or execution constructor.
 public sealed record MobileSkillSourcePin(string LocalPath,string UpstreamPath,string GitBlob,string Sha256,int Bytes);
-public sealed record MobileSkillRuntimeRow(int SourceSkillId,int DisplaySkillId,int Level,string Mechanism,int TableLine,string TableLineSha256,MobileSkillSourcePin Source,int ManaCost);
-internal sealed record MobileSkillExecutionTemplate(int SourceSkillId,int DisplaySkillId,int Level,string Mechanism,int TableLine,string TableLineSha256,MobileSkillSourcePin OriginalSource,MobileBladeActionDefinition Standard,MobileBladeActionDefinition Endurance);
+public sealed record MobileSkillRuntimeCost(string SourceKind,string SourceField,string ConsumerKind,int Amount);
+public sealed record MobileSkillRuntimeRow(int SourceSkillId,int DisplaySkillId,int Level,string Mechanism,int TableLine,string TableLineSha256,MobileSkillSourcePin Source,MobileSkillRuntimeCost Cost)
+{
+    [JsonIgnore] public int ManaCost=>Cost.ConsumerKind=="mp"?Cost.Amount:0;
+}
+internal sealed record MobileSkillExecutionTemplate(int SourceSkillId,int DisplaySkillId,int Level,string Mechanism,int TableLine,string TableLineSha256,MobileSkillSourcePin OriginalSource,MobileSkillRuntimeCost OriginalCost,MobileBladeActionDefinition Standard,MobileBladeActionDefinition Endurance);
 internal sealed record MobileSkillExecutionTemplates(MobileSkillSourcePin Table,MobileSkillSourcePin Helper,MobileSkillExecutionTemplate[] Rows);
-internal sealed record MobileSkillCostManifest(int SchemaVersion,string Repository,string OriginalGsCommit,string SourceProfile,string Description,MobileSkillSourcePin Table,MobileSkillSourcePin Helper,MobileSkillRuntimeRow[] Rows);
+internal sealed record MobileSkillCostManifest(int SchemaVersion,string Repository,string OriginalGsCommit,string SourceProfile,string Description,MobileSkillSourcePin Table,MobileSkillSourcePin Helper,MobileSkillSourcePin EffectiveGasTable,MobileSkillRuntimeRow[] Rows);
 public sealed class MobileSkillRuntimeConfiguration
 {
     public const string OriginalGsCommit="5988037fa7f800370581c30c23d3b12a37655a9c";
     public const string RelativePath="config/runtime-skill-costs.json";
-    private const string TemplateSha256="08BF326EFE368C7C6D7C1D4517BD2EBB495C0DEB7C281EDA3F86AE60109147B6";
+    private const string TemplateSha256="8C4F6FBBCEFBDBFC9F029FB4DE738DA006C754BF72DA1A48FC44C8D5D5346AAD";
     private static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=16};
     private static readonly Lazy<MobileSkillExecutionTemplates> Templates=new(ReadTemplates);
     private static readonly object StartupGate=new();
@@ -33,9 +37,10 @@ public sealed class MobileSkillRuntimeConfiguration
     public string ConfigurationPath{get;}
     public MobileSkillSourcePin Table{get;}
     public MobileSkillSourcePin Helper{get;}
+    public MobileSkillSourcePin EffectiveGasTable{get;}
     public IReadOnlyList<MobileSkillRuntimeRow> Rows{get;}
     private MobileSkillRuntimeConfiguration(MobileSkillCostManifest value,string identity,string path)
-    {Identity=identity;SourceProfile=value.SourceProfile;Description=value.Description;Table=value.Table;Helper=value.Helper;Rows=Array.AsReadOnly(value.Rows.ToArray());ConfigurationPath=path;}
+    {Identity=identity;SourceProfile=value.SourceProfile;Description=value.Description;Table=value.Table;Helper=value.Helper;EffectiveGasTable=value.EffectiveGasTable;Rows=Array.AsReadOnly(value.Rows.ToArray());ConfigurationPath=path;}
     public static MobileSkillRuntimeConfiguration Load(string path)
     {
         path=Path.GetFullPath(path);
@@ -51,20 +56,25 @@ public sealed class MobileSkillRuntimeConfiguration
             using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});Unique(document.RootElement);
             var value=JsonSerializer.Deserialize<MobileSkillCostManifest>(bytes,Json)??throw new InvalidDataException("skill_cost_configuration_shape");
             var owned=Templates.Value;
-            if(value.SchemaVersion!=1||value.Repository!="balbalbal-tech/gs"||value.OriginalGsCommit!=OriginalGsCommit||value.SourceProfile is not("original-gs" or "NEW-test-variant")||value.Description is not{Length:>0 and <=256}||value.Table!=owned.Table||value.Helper!=owned.Helper||value.Rows is null||value.Rows.Length!=owned.Rows.Length)throw new InvalidDataException("skill_cost_configuration_header");
+            if(value.SchemaVersion!=2||value.Repository!="balbalbal-tech/gs"||value.OriginalGsCommit!=OriginalGsCommit||value.SourceProfile is not("original-gs" or "NEW-test-variant")||value.Description is not{Length:>0 and <=256}||value.Table!=owned.Table||value.Helper!=owned.Helper||value.Rows is null||value.Rows.Length!=owned.Rows.Length)throw new InvalidDataException("skill_cost_configuration_header");
+            var effective=value.EffectiveGasTable;
+            if(effective is null||effective.LocalPath!="native/effective-gas-skills.txt"||effective.UpstreamPath!=owned.Table.UpstreamPath||effective.Bytes is <1 or >2097152||!Hex(effective.Sha256,64)||!Hex(effective.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_effective_table");
+            if(value.SourceProfile=="original-gs"&&(effective with{LocalPath=owned.Table.LocalPath})!=owned.Table)throw new InvalidDataException("skill_cost_configuration_original_table_claim");
             if(value.Rows.Any(r=>r is null)||value.Rows.Select(r=>r.SourceSkillId).Distinct().Count()!=value.Rows.Length)throw new InvalidDataException("skill_cost_configuration_duplicate");
             foreach(var row in value.Rows)
             {
                 var basis=owned.Rows.SingleOrDefault(x=>x.SourceSkillId==row.SourceSkillId);
-                if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.TableLineSha256!=basis.TableLineSha256||row.ManaCost is <1 or >1000000)throw new InvalidDataException("skill_cost_configuration_capability");
+                if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.TableLineSha256!=basis.TableLineSha256||row.Cost is null||row.Cost.SourceKind!=basis.OriginalCost.SourceKind||row.Cost.SourceField!=basis.OriginalCost.SourceField||row.Cost.ConsumerKind!=basis.OriginalCost.ConsumerKind||row.Cost.Amount<1||row.Cost.Amount>MaximumCost(basis.OriginalCost.ConsumerKind))throw new InvalidDataException("skill_cost_configuration_capability");
                 var pin=row.Source;
                 if(pin is null||pin.LocalPath!=basis.OriginalSource.LocalPath||pin.UpstreamPath!=basis.OriginalSource.UpstreamPath||pin.Bytes is <=0 or >262144||!Hex(pin.Sha256,64)||!Hex(pin.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_source");
-                if(value.SourceProfile=="original-gs"&&(pin!=basis.OriginalSource||row.ManaCost!=basis.Standard.ManaCost))throw new InvalidDataException("skill_cost_configuration_original_claim");
+                if(row.Cost.SourceKind=="server-table-default"&&pin!=basis.OriginalSource)throw new InvalidDataException("skill_cost_configuration_gas_original_source");
+                if(value.SourceProfile=="original-gs"&&(pin!=basis.OriginalSource||row.Cost!=basis.OriginalCost))throw new InvalidDataException("skill_cost_configuration_original_claim");
             }
             return new(value,Convert.ToHexString(SHA256.HashData(bytes)),sourceLabel);
         }
         catch(JsonException e){throw new InvalidDataException("skill_cost_configuration_json",e);}
     }
+    private static int MaximumCost(string kind)=>kind switch{"mp"=>1000000,"gas"=>10,"aggregated_qi"=>3,_=>throw new InvalidDataException("skill_cost_configuration_consumer")};
     internal static MobileSkillExecutionTemplate Template(int source)=>Templates.Value.Rows.Single(x=>x.SourceSkillId==source);
     private static MobileSkillExecutionTemplates ReadTemplates()
     {

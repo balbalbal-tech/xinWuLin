@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repository": "balbalbal-tech/gs",
   "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
   "sourceProfile": "original-gs",
-  "description": "Pinned original GS L1 costs; existing execution mechanisms only.",
+  "description": "Pinned original GS L1 MP/table-gas costs. Existing six gas and two NEW aggregated_qi owners remain distinct.",
   "table": {
     "localPath": "native/skills.txt",
     "upstreamPath": "settings/skill/skills.txt",
@@ -33,7 +33,12 @@
         "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
         "bytes": 1262
       },
-      "manaCost": 2
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 2
+      }
     },
     {
       "sourceSkillId": 25,
@@ -49,7 +54,12 @@
         "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
         "bytes": 1357
       },
-      "manaCost": 3
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
+      }
     },
     {
       "sourceSkillId": 27,
@@ -65,7 +75,12 @@
         "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
         "bytes": 1293
       },
-      "manaCost": 5
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 5
+      }
     },
     {
       "sourceSkillId": 28,
@@ -81,7 +96,12 @@
         "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
         "bytes": 1375
       },
-      "manaCost": 6
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 6
+      }
     },
     {
       "sourceSkillId": 31,
@@ -97,7 +117,138 @@
         "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
         "bytes": 1052
       },
-      "manaCost": 14
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 14
+      }
+    },
+    {
+      "sourceSkillId": 35,
+      "displaySkillId": 11069,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 35,
+      "tableLineSha256": "511932b598df73cbe062a26b31a39919cfe1057d0421c6f131e41bb28359cea6",
+      "source": {
+        "localPath": "gas/35.lua",
+        "upstreamPath": "script/skill/少林武僧/罗汉拳.lua",
+        "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+        "bytes": 1319
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 1
+      }
+    },
+    {
+      "sourceSkillId": 36,
+      "displaySkillId": 11070,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 36,
+      "tableLineSha256": "45509946fe83904c511ca1188cfed90f1505e6b4bba40be78db774c7659a9ddd",
+      "source": {
+        "localPath": "gas/36.lua",
+        "upstreamPath": "script/skill/少林武僧/迦叶腿.lua",
+        "gitBlob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+        "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+        "bytes": 1317
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 1
+      }
+    },
+    {
+      "sourceSkillId": 38,
+      "displaySkillId": 11072,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 38,
+      "tableLineSha256": "99570d2057f321b1119f1b13eb1d146a8197c81decc67f9d6afe09ef8a3d21d8",
+      "source": {
+        "localPath": "gas/38.lua",
+        "upstreamPath": "script/skill/少林武僧/韦陀拳.lua",
+        "gitBlob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+        "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+        "bytes": 1355
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      }
+    },
+    {
+      "sourceSkillId": 39,
+      "displaySkillId": 11073,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 39,
+      "tableLineSha256": "8c946433933b3767b3170b75d7ceb020f7b660df9347115117f8b1604ac45738",
+      "source": {
+        "localPath": "gas/39.lua",
+        "upstreamPath": "script/skill/少林武僧/文殊出云腿.lua",
+        "gitBlob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+        "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+        "bytes": 1355
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      }
+    },
+    {
+      "sourceSkillId": 41,
+      "displaySkillId": 11075,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 41,
+      "tableLineSha256": "ef29edaf57c987294f371069fd587d9fb6727513512a7426de4f1155c009aac2",
+      "source": {
+        "localPath": "gas/41.lua",
+        "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+        "gitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+        "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+        "bytes": 1387
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 2
+      }
+    },
+    {
+      "sourceSkillId": 42,
+      "displaySkillId": 11076,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 42,
+      "tableLineSha256": "1d464ae4697e7515e56257f51b812bb49dbc8edc55093ff29041aecbeac0a328",
+      "source": {
+        "localPath": "wuying/42.lua",
+        "upstreamPath": "script/skill/少林武僧/无影脚.lua",
+        "gitBlob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+        "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "bytes": 1248
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "gas",
+        "amount": 3
+      }
     },
     {
       "sourceSkillId": 46,
@@ -113,7 +264,12 @@
         "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
         "bytes": 1559
       },
-      "manaCost": 8
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 8
+      }
     },
     {
       "sourceSkillId": 51,
@@ -129,7 +285,12 @@
         "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
         "bytes": 1246
       },
-      "manaCost": 65
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 65
+      }
     },
     {
       "sourceSkillId": 107,
@@ -145,7 +306,12 @@
         "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
         "bytes": 1308
       },
-      "manaCost": 4
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 4
+      }
     },
     {
       "sourceSkillId": 110,
@@ -161,7 +327,12 @@
         "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
         "bytes": 1322
       },
-      "manaCost": 5
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 5
+      }
     },
     {
       "sourceSkillId": 116,
@@ -177,7 +348,12 @@
         "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
         "bytes": 1502
       },
-      "manaCost": 3
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
+      }
     },
     {
       "sourceSkillId": 722,
@@ -193,7 +369,33 @@
         "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
         "bytes": 1173
       },
-      "manaCost": 3
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 3
+      }
+    },
+    {
+      "sourceSkillId": 1056,
+      "displaySkillId": 11931,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 958,
+      "tableLineSha256": "b2412082bcff9be24ea642ce0934cf6ec41b8dfd8fdc9bbd87b6853a36038a02",
+      "source": {
+        "localPath": "lieyang/1056.lua",
+        "upstreamPath": "script/skill/明教圣战/烈炀斩.lua",
+        "gitBlob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+        "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+        "bytes": 1013
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "aggregated_qi",
+        "amount": 1
+      }
     },
     {
       "sourceSkillId": 2336,
@@ -209,7 +411,12 @@
         "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
         "bytes": 1354
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
     },
     {
       "sourceSkillId": 2337,
@@ -225,7 +432,12 @@
         "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
         "bytes": 1354
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
     },
     {
       "sourceSkillId": 2359,
@@ -241,7 +453,12 @@
         "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
         "bytes": 1353
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
     },
     {
       "sourceSkillId": 2360,
@@ -257,7 +474,12 @@
         "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
         "bytes": 1352
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
     },
     {
       "sourceSkillId": 2367,
@@ -273,7 +495,12 @@
         "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
         "bytes": 1523
       },
-      "manaCost": 10
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 10
+      }
     },
     {
       "sourceSkillId": 2374,
@@ -289,7 +516,33 @@
         "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
         "bytes": 1386
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
+    },
+    {
+      "sourceSkillId": 2376,
+      "displaySkillId": 11065,
+      "level": 1,
+      "mechanism": "table-default-gas-l1-v1",
+      "tableLine": 2071,
+      "tableLineSha256": "8bf0c6ebd1159ea3dfdda3a796872043d77d3f310f42daadcefd844a4183a8cf",
+      "source": {
+        "localPath": "jingang/2376.lua",
+        "upstreamPath": "script/skill/少林武僧/金刚怒目.lua",
+        "gitBlob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+        "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+        "bytes": 1412
+      },
+      "cost": {
+        "sourceKind": "server-table-default",
+        "sourceField": "cost_gas_point",
+        "consumerKind": "aggregated_qi",
+        "amount": 2
+      }
     },
     {
       "sourceSkillId": 2458,
@@ -305,7 +558,19 @@
         "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
         "bytes": 1486
       },
-      "manaCost": 1
+      "cost": {
+        "sourceKind": "lua-level-cost",
+        "sourceField": "cost_mana_point",
+        "consumerKind": "mp",
+        "amount": 1
+      }
     }
-  ]
+  ],
+  "effectiveGasTable": {
+    "localPath": "native/effective-gas-skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  }
 }

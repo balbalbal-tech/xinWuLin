@@ -30,7 +30,7 @@ internal static class MobileLieyangSlowStorePolicy
     private static string Hash(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s))).ToLowerInvariant();
     internal static StoredMobileTumoCast StageAccepted(OnlineState next,uint id,StoredMobileTumoCast c,bool chase)
     {
-        if(c.DefinitionId!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId)return c;
+        if(MobileAggregatedQiRecoveryContract.ExecutionFamilyId(c.DefinitionId)!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId)return c;
         if(c.LieyangSlowPlan is not null||c.LieyangSlowAudit is not null||c.Status!="pending"||c.AggregatedQiRecovery is null||
             (c.TargetUid??28732)==28732&&!chase)throw new InvalidOperationException("lieyang_slow_ordinary_acceptance");
         var after=c with{LieyangSlowPlan=new(1,PolicyId,Sha256,chase)};
@@ -39,7 +39,7 @@ internal static class MobileLieyangSlowStorePolicy
         next.MobileTumoCasts[id]=ledger with{Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),after]};return after;
     }
     internal static bool Eligible(StoredMobileTumoCast c,StoredMobileBladeRootImpact impact,int ordinal)=>
-        c.DefinitionId==MobileAggregatedQiRecoveryContract.LieyangDefinitionId&&c.LieyangSlowPlan is{ChaseEnabledAtAcceptance:true}&&
+        MobileAggregatedQiRecoveryContract.ExecutionFamilyId(c.DefinitionId)==MobileAggregatedQiRecoveryContract.LieyangDefinitionId&&c.LieyangSlowPlan is{ChaseEnabledAtAcceptance:true}&&
         ordinal==2&&impact.TargetUid==28732&&impact.Trace.SourceSkillId==1069&&impact.Trace.Damage>0&&impact.Trace.HpAfter>0;
     internal static MobileLieyangSlowParent Parent(uint id,int generation,StoredMobileTumoCast c,StoredMobileBladeRootImpact impact,
         long playerRevisionBefore,MobileLieyangSlowTarget target)
@@ -69,8 +69,8 @@ internal static class MobileLieyangSlowStorePolicy
     private static void ValidateCast(OnlineState s,uint id,StoredMobileTumoCast c)
     {
         if(c.LieyangSlowPlan is not{} plan)
-        {if(c.DefinitionId==MobileAggregatedQiRecoveryContract.LieyangDefinitionId)throw new InvalidDataException("lieyang_slow_plan_required");if(c.LieyangSlowAudit is not null)throw new InvalidDataException("lieyang_slow_audit_without_plan");return;}
-        if(c.DefinitionId!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId||c.AggregatedQiRecovery is null||plan.Version!=1||plan.PolicyId!=PolicyId||plan.Sha256!=Sha256||
+        {if(MobileAggregatedQiRecoveryContract.ExecutionFamilyId(c.DefinitionId)==MobileAggregatedQiRecoveryContract.LieyangDefinitionId)throw new InvalidDataException("lieyang_slow_plan_required");if(c.LieyangSlowAudit is not null)throw new InvalidDataException("lieyang_slow_audit_without_plan");return;}
+        if(MobileAggregatedQiRecoveryContract.ExecutionFamilyId(c.DefinitionId)!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId||c.AggregatedQiRecovery is null||plan.Version!=1||plan.PolicyId!=PolicyId||plan.Sha256!=Sha256||
             ((c.TargetUid??28732)==28732)!=plan.ChaseEnabledAtAcceptance)throw new InvalidDataException("lieyang_slow_plan_identity");
         var impact=c.LieyangTwo?.Impacts.FirstOrDefault(x=>x.Ordinal==2)?.Impact;
         bool eligible=impact is not null&&Eligible(c,impact,2);

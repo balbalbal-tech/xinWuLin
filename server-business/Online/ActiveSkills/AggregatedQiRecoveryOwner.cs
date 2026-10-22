@@ -73,7 +73,7 @@ internal static class AggregatedQiRecoveryReducer
   if(witness.ParentSequence<=(last?.Parent.ParentSequence??prefix.HighestParentSequence)||
    witness.CommittedAtMilliseconds<(last?.Parent.CommittedAtMilliseconds??prefix.LastCommittedMilliseconds)||
    witness.WholeOwnerRevisionBefore<(last?.WholeOwnerRevisionAfter??prefix.LastWholeRevision))throw new InvalidOperationException("qi_recovery_parent_order");
-  int delta=Delta(reason),after=Math.Min(C.Capacity,owner.Current+delta);if(after<0)throw new InvalidOperationException("aggregated_qi_insufficient");
+  int delta=Delta(reason,witness),after=Math.Min(C.Capacity,owner.Current+delta);if(after<0)throw new InvalidOperationException("aggregated_qi_insufficient");
   var receipt=new AggregatedQiRecoveryReceipt(C.Version,C.PolicyId,C.PolicySha256,owner.Receipts.Length+1,checked(owner.Revision+1),reason,witness,
    Digest(owner.Upgrade,reason,witness),owner.Current,owner.Revision,delta,after-owner.Current,after,checked(owner.Revision+1),checked(witness.WholeOwnerRevisionBefore+1));
   var next=owner with{Current=after,Revision=receipt.RevisionAfter,Receipts=owner.Receipts.Add(receipt)};Validate(next,legacy,extension);return new(next,receipt,false);
@@ -92,7 +92,7 @@ internal static class AggregatedQiRecoveryReducer
   {
    if(r is null)throw new InvalidDataException("qi_recovery_receipt_shape");
    try{ValidateWitness(owner.Upgrade,r.Reason,r.Parent);}catch(Exception e)when(e is InvalidOperationException or ArgumentException){throw new InvalidDataException("qi_recovery_parent_shape",e);}
-   int delta=Delta(r.Reason),after=Math.Min(C.Capacity,current+delta);
+   int delta=Delta(r.Reason,r.Parent),after=Math.Min(C.Capacity,current+delta);
    if(r.Version!=C.Version||r.PolicyId!=C.PolicyId||r.PolicySha256!=C.PolicySha256||r.SuffixSequence!=index+1||r.ResourceSequence!=revision+1||
     r.CurrentBefore!=current||r.RevisionBefore!=revision||r.RequestedDelta!=delta||after<0||r.AppliedDelta!=after-current||r.CurrentAfter!=after||r.RevisionAfter!=revision+1||
     r.WholeOwnerRevisionAfter!=r.Parent.WholeOwnerRevisionBefore+1||r.ChangeDigest!=Digest(owner.Upgrade,r.Reason,r.Parent)||!operations.Add(r.Parent.OperationId)||
@@ -129,9 +129,15 @@ internal static class AggregatedQiRecoveryReducer
   if(legacy is not null){set.Add(legacy.Activation.ActivationOperationId);foreach(var r in legacy.Receipts)set.Add(r.Parent.OperationId);}
   if(extension is not null){set.Add(extension.Upgrade.Operation);foreach(var r in extension.Receipts)set.Add(r.Parent.OperationId);}return set;
  }
- private static int Delta(AggregatedQiRecoveryReason r)=>r switch{AggregatedQiRecoveryReason.LieyangAcceptedCost=>-1,AggregatedQiRecoveryReason.JingangAcceptedCost=>-2,
-  AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain or AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain=>1,_=>throw new InvalidDataException("qi_recovery_reason")};
+ private static int Delta(AggregatedQiRecoveryReason reason,AggregatedQiWitness witness)
+ {
+  if(reason is AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain or AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain)return 1;
+  if(reason is not(AggregatedQiRecoveryReason.LieyangAcceptedCost or AggregatedQiRecoveryReason.JingangAcceptedCost))throw new InvalidDataException("qi_recovery_reason");
+  var cost=ConfiguredSkillResourceCost.RequireDefinitionId(witness.ParentDefinitionId);
+  if(cost.Kind!="aggregated_qi")throw new InvalidDataException("qi_recovery_cost_capability");
+  return -cost.Amount;
+ }
  private static bool Hex(string? s,int n)=>s is not null&&s.Length==n&&s.All(char.IsAsciiHexDigit);
- private static string Digest(AggregatedQiRecoveryUpgrade u,AggregatedQiRecoveryReason r,AggregatedQiWitness w)=>Hash(JsonSerializer.Serialize(new{C.PolicyId,C.PolicySha256,Upgrade=u,Reason=r,Parent=w}));
+ private static string Digest(AggregatedQiRecoveryUpgrade u,AggregatedQiRecoveryReason r,AggregatedQiWitness w)=>Hash(JsonSerializer.Serialize(new{C.PolicyId,C.PolicySha256,Upgrade=u,Reason=r,Parent=w,RequestedDelta=Delta(r,w)}));
  private static string Hash(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s))).ToLowerInvariant();
 }

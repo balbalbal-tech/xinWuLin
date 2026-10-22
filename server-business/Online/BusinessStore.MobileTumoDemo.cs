@@ -254,14 +254,15 @@ internal static class MobileTumoDemoPolicy
                     MobileBladeGasSupplyStorePolicy.ConsumeAfter(c,id,p.CharacterGeneration,i,ref supplyIndex,ref gasValue,ref gasRevision,ref gasPolicy);
                     if(!(MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition)||MobileLuohanRootContract.IsRequirementValid(definition)||MobileAggregatedQiDefinitions.IsExactShape(definition))||v.Requirement!=definition.Requirement)
                         throw new InvalidDataException("luohan_cast_requirement");
-                    int cost=definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0;
+                    var resourceCost=MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition)?null:ConfiguredSkillResourceCost.Require(definition);
+                    int cost=resourceCost is{Kind:"gas"}?resourceCost.Amount:0;
                     var before=new MobileBladeGasState(gasPolicy,1,gasValue,10,gasRevision);
                     if(cost>gasValue)throw new InvalidDataException("luohan_gas_history_underflow");
                     if(cost!=0){gasValue-=cost;gasRevision=checked(gasRevision+1);}
                     var after=before with{Current=gasValue,Revision=gasRevision};
                     if(v.GasCost!=cost||v.GasBefore!=before||v.GasAfter!=after)
                         throw new InvalidDataException("luohan_gas_receipt");
-                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.SourceSkillId==2367?MobileMingjingRootPolicy.WireGuid(id):definition.SourceSkillId==2337?MobileGunsaoRootPolicy.WireGuid(id):definition.SourceSkillId==2336?MobileQiongtuRootPolicy.WireGuid(id):definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.WireGuid(definition.SourceSkillId,id):definition.Requirement.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
+                    expectedWeapon=MobileBladeBasicAttackContract.IsDefinitionShapeValid(definition)?0:definition.SourceSkillId==2367?MobileMingjingRootPolicy.WireGuid(id):definition.SourceSkillId==2337?MobileGunsaoRootPolicy.WireGuid(id):definition.SourceSkillId==2336?MobileQiongtuRootPolicy.WireGuid(id):definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.WireGuid(definition.SourceSkillId,id):definition.Requirement!.WeaponType==MobileFuhuWeaponCatalog.Type?MobileFuhuWeaponCatalog.WireGuid(id):
                         definition.Requirement.WeaponType==MobileLuohanWeaponCatalog.Type?
                         MobileLuohanWeaponCatalog.WireGuid(id):MobileTumoWeaponCatalog.WireGuid(id);
                 }
@@ -404,7 +405,8 @@ internal static class MobileTumoDemoPolicy
         {
             if(!ordinary&&!(MobileLuohanRootContract.MatchesEquipment(definition,weapon)||MobileAggregatedQiDefinitions.IsExactShape(definition)&&weapon is{Known:true,Approved:true,Type:1001}))
                 throw new InvalidOperationException(MobileLuohanRootContract.WeaponRequiredError);
-            gasCost=definition.Requirement!.CostKind=="gas"?definition.Requirement.Amount:0;
+            var resourceCost=ordinary?null:ConfiguredSkillResourceCost.Require(definition);
+            gasCost=resourceCost is{Kind:"gas"}?resourceCost.Amount:0;
             if(gasBefore is null||gasBefore.Current<gasCost.Value)throw new InvalidOperationException(MobileLuohanRootContract.GasInsufficientError);
             if(gasCost.Value!=0)gasAfter=gasBefore with{Current=gasBefore.Current-gasCost.Value,Revision=checked(gasBefore.Revision+1)};
         }

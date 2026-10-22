@@ -234,10 +234,9 @@ public sealed partial class BusinessServer
             // Gas is a separate persisted test resource. Its accepted proposal
             // uses the same whole-commit and exact live metric compare, without
             // inventing a zero-mana lease or charging either MP/AP.
-            bool gasCost=MobileBladeRootCombatEnabled&&definition is{Level:1,ManaCost:0}&&
-                ((definition.SourceSkillId==35&&definition.DisplaySkillId==11069)||(definition.SourceSkillId==36&&definition.DisplaySkillId==11070)||(definition.SourceSkillId==38&&definition.DisplaySkillId==11072)||(definition.SourceSkillId==39&&definition.DisplaySkillId==11073)||(definition.SourceSkillId==41&&definition.DisplaySkillId==11075)||(definition.SourceSkillId==42&&definition.DisplaySkillId==11076))&&
-                definition.Requirement==MobileLuohanRootContract.RequirementForDefinitionId(definition.DefinitionId);
-            bool qiOnly=MobileBladeRootCombatEnabled&&definition.ManaCost==0&&definition.AggregatedQiCost is not null&&MobileAggregatedQiRecoveryContract.MatchesDefinition(definition);
+            var resourceCost=MobileBladeRootCombatEnabled&&!basic?ConfiguredSkillResourceCost.Require(definition):null;
+            bool gasCost=resourceCost is{Kind:"gas"};
+            bool qiOnly=resourceCost is{Kind:"aggregated_qi"}&&definition.AggregatedQiCost is not null&&MobileAggregatedQiRecoveryContract.MatchesDefinition(definition);
             var qiOwner=_store.State.MobileAggregatedQi?.GetValueOrDefault(id);
             var qiExtensionOwner=_store.State.MobileAggregatedQiExtensions?.GetValueOrDefault(id);
             var qiRecoveryOwner=_store.State.MobileAggregatedQiRecovery?.GetValueOrDefault(id);

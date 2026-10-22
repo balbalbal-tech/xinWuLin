@@ -9,7 +9,7 @@ public sealed partial class BusinessServer
     private MobileOrdinaryMapEntry? _lieyangSlowBoundEntry;
     private bool PrepareOrdinaryLieyangSlow(Peer peer,MobileSelection scope,MobileBladeActionDefinition definition,MobileOrdinaryMapEntry target)
     {
-        if(definition.DefinitionId!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId)return false;
+        if(MobileAggregatedQiRecoveryContract.ExecutionFamilyId(definition.DefinitionId)!=MobileAggregatedQiRecoveryContract.LieyangDefinitionId)return false;
         if(target.Subject.SourceNpcId!=28732)return false;
         if(!peer.BladeRootEnemyChaseAccepted||!target.Creature.RootEnemyChaseEnabled||!BladeRootPeerAccepted(peer)||
             !ReferenceEquals(peer.MobileWorld,scope))throw new InvalidOperationException("lieyang_slow_chase_required_before_cost");

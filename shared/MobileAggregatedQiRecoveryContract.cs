@@ -39,9 +39,9 @@ public static class MobileAggregatedQiRecoveryContract
     public static string? ExecutionFamilyId(string? id)=>MobileSkillCostDomains.BaseDefinitionId(id)??id;
     public static bool IsResourceDefinition(string? id)=>ExecutionFamilyId(id) is YangyanDefinitionId or LieyangDefinitionId or MeihuaDefinitionId or JingangDefinitionId;
     public static bool IsGainDefinition(string? id)=>ExecutionFamilyId(id) is YangyanDefinitionId or MeihuaDefinitionId;
-    public static bool IsLieyangFamily(string? id)=>id==LieyangDefinitionId||MobileAggregatedQiExtensionContract.IsLieyangFamily(id);
+    public static bool IsLieyangFamily(string? id)=>ExecutionFamilyId(id)==LieyangDefinitionId||MobileAggregatedQiExtensionContract.IsLieyangFamily(id);
     public static bool IsMeihuaFamily(string? id)=>ExecutionFamilyId(id)==MeihuaDefinitionId||MobileAggregatedQiExtensionContract.IsMeihuaFamily(id);
-    public static bool IsJingang(string? id)=>id==JingangDefinitionId||MobileAggregatedQiExtensionContract.IsJingang(id);
+    public static bool IsJingang(string? id)=>ExecutionFamilyId(id)==JingangDefinitionId||MobileAggregatedQiExtensionContract.IsJingang(id);
     public static MobileAggregatedQiView Inactive()=>new(PolicyId,Version,PolicySha256,false,null,Capacity,null);
     public static bool IsViewValid(MobileAggregatedQiView? v)=>v is not null&&v.PolicyId==PolicyId&&v.Version==Version&&v.PolicySha256==PolicySha256&&v.Capacity==Capacity&&
         (v.Activated?v.Current is >=0 and <=Capacity&&v.Revision is >=0:v.Current is null&&v.Revision is null);
