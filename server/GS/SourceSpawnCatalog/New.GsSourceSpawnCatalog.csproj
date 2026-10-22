@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GsFilesSourceRoot)' == ''">
+    <ProjectReference Include="../Files/Recovered.GsFiles.csproj" />
+  </ItemGroup>
+  <!-- Isolated verification reuses these exact existing sources without building/writing their projects. -->
+  <ItemGroup Condition="'$(GsFilesSourceRoot)' != ''">
+    <Compile Include="$(GsFilesSourceRoot)/Files/Recovered_GsFileSource.cs" Link="Dependencies/Recovered_GsFileSource.cs" />
+    <Compile Include="$(GsFilesSourceRoot)/Pak/Recovered_KapkArchive.cs" Link="Dependencies/Recovered_KapkArchive.cs" />
+  </ItemGroup>
+</Project>
