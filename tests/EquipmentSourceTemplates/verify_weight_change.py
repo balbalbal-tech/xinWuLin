@@ -8,7 +8,7 @@ def main():
  with tempfile.TemporaryDirectory(prefix='weapon-source-probe-') as tmp:
   root=pathlib.Path(tmp)
   for relative in ('server/GS/EquipmentAttackSource','tests/EquipmentSourceTemplates'):shutil.copytree(R/relative,root/relative,ignore=shutil.ignore_patterns('bin','obj','__pycache__'))
-  for relative in (CONFIG,SOURCE,GENERATED,'scripts/generate_weapon_source_templates.py'):
+  for relative in (CONFIG,SOURCE,GENERATED,'server-business/Online/GsWeaponSourceCatalog.cs','scripts/generate_weapon_source_templates.py'):
    (root/relative).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(R/relative,root/relative)
   source=(root/SOURCE).read_bytes();lines=source.decode('gbk').splitlines(keepends=True);c=lines[97].rstrip('\r\n').split('\t');assert c[0]=='戒刀' and c[4]=='30';c[4]='31';lines[97]='\t'.join(c)+'\r\n';changed=''.join(lines).encode('gbk');(root/SOURCE).write_bytes(changed)
   data=json.loads((root/CONFIG).read_bytes());data['sourceSha256']=hashlib.sha256(changed).hexdigest();(root/CONFIG).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

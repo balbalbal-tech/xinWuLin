@@ -50,16 +50,20 @@ internal static class MobileTumoEquipmentPolicy
     internal static WeaponTemplate GloveTemplate=>MobileWeaponInstancePolicy.Resolve(MobileLuohanWeaponCatalog.Type).Fields;
     // Exact original weapon.txt line140: GS(0,8,86), durability70, physical13..27, magic22..44.
     internal static WeaponTemplate StaffTemplate=>MobileWeaponSourceTemplates.Require(MobileFuhuWeaponCatalog.Type,MobileTumoWeaponCatalog.SourceSha256).Fields;
-    private static int SourceWeight(uint type)=>MobileWeaponSourceTemplates.Require(type,MobileTumoWeaponCatalog.SourceSha256).Weight;
-    private readonly record struct ItemDefinition(uint Type,uint Wire,int Index,int Detail,int Particular,int Weight,string Name,string Grant,WeaponTemplate Template);
+    private readonly record struct ItemDefinition(uint Type,uint Wire,int Index,int Detail,int Particular,int Weight,string Name,string Grant,WeaponTemplate Template,int RequiredLevel=1);
     private static ItemDefinition Definition(uint id,int index)=>index switch
     {
-        1=>new(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,3,53,SourceWeight(MobileTumoWeaponCatalog.Type),MobileTumoWeaponCatalog.Name,MobileTumoWeaponCatalog.InitialGrant,Template),
-        2=>new(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,0,3,SourceWeight(MobileLuohanWeaponCatalog.Type),MobileLuohanWeaponCatalog.Name,MobileLuohanWeaponCatalog.InitialGrant,GloveTemplate),
-        3=>new(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,8,86,SourceWeight(MobileFuhuWeaponCatalog.Type),MobileFuhuWeaponCatalog.Name,MobileFuhuWeaponCatalog.InitialGrant,StaffTemplate),
+        1=>SourceDefinition(MobileTumoWeaponCatalog.Type,MobileTumoWeaponCatalog.WireGuid(id),1,MobileTumoWeaponCatalog.InitialGrant),
+        2=>SourceDefinition(MobileLuohanWeaponCatalog.Type,MobileLuohanWeaponCatalog.WireGuid(id),2,MobileLuohanWeaponCatalog.InitialGrant),
+        3=>SourceDefinition(MobileFuhuWeaponCatalog.Type,MobileFuhuWeaponCatalog.WireGuid(id),3,MobileFuhuWeaponCatalog.InitialGrant),
         8 or 9=>RootExtraDefinition(id,index),
         _=>throw new InvalidDataException("mobile_tumo_weapon_unproven_instance")
     };
+    private static ItemDefinition SourceDefinition(uint type,uint wire,int index,string grant)
+    {
+        var d=MobileWeaponSourceTemplates.Require(type,MobileTumoWeaponCatalog.SourceSha256).Ordinary;
+        return new(type,wire,index,d.Detail,d.Particular,d.Weight,d.Name,grant,d.Template,d.RequiredLevel);
+    }
     private static ItemDefinition RootExtraDefinition(uint id,int index)
     {
         var d=MobileRootWeaponExtensionPolicy.Definition(index);
@@ -134,7 +138,7 @@ internal static class MobileTumoEquipmentPolicy
                item.PhysicalPacked!=rebuilt.PhysicalPacked||item.MagicPacked!=rebuilt.MagicPacked||item.Series!=rebuilt.Series||
                !inventory.Items.TryGetValue(instance,out var source)||source.InstanceId!=instance||source.Generation!=1||
                source.Genre!=0||source.Detail!=detail||source.Particular!=particular||source.Name!=name||source.Quantity!=1||
-               source.Weight!=weight||source.RequiredLevel!=1||source.EquipmentSlot!=2||source.SourceCatalogSha256!=MobileTumoWeaponCatalog.SourceSha256)
+               source.Weight!=weight||source.RequiredLevel!=d.RequiredLevel||source.EquipmentSlot!=2||source.SourceCatalogSha256!=MobileTumoWeaponCatalog.SourceSha256)
                 throw new InvalidDataException("mobile_tumo_weapon_source_instance");
         }
     }
@@ -171,7 +175,7 @@ internal static class MobileTumoEquipmentPolicy
                 MagicPacked=built.MagicPacked,Series=built.Series,SourceSha256=MobileTumoWeaponCatalog.SourceSha256,RebuildSha256=MobileWeaponInstancePolicy.RebuildSha256,
                 Grant=new(){Kind=d.Grant,AcceptedMs=acceptedMs,PlayerRevision=player.Revision,ActorRevision=actor.Revision}};
             inventory.Items.Add(index,new(){InstanceId=index,Generation=1,Genre=0,Detail=d.Detail,Particular=d.Particular,
-                Name=d.Name,Quantity=1,Weight=d.Weight,RequiredLevel=1,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
+                Name=d.Name,Quantity=1,Weight=d.Weight,RequiredLevel=d.RequiredLevel,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
             inventory.BagSlots[index-1]=index;return item;
         }
     }

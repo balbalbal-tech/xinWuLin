@@ -17,7 +17,7 @@ class Tests(unittest.TestCase):
  def test_duplicate_json_key(self):
   with self.assertRaisesRegex(ValueError,'duplicate_json_key'):g.render(self.raw.replace(b'"schemaVersion": 1',b'"schemaVersion": 2, "schemaVersion": 1'),self.source)
  def test_duplicate_original_identity(self):
-  source=self.source+b'\n'+self.source.splitlines()[26]+b'\n';d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
+  source=self.source.rstrip(b'\r\n')+b'\r\n'+self.source.splitlines()[26]+b'\r\n';d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
   with self.assertRaisesRegex(ValueError,'duplicate_source_identity'):g.render(json.dumps(d).encode(),source)
  def test_range_encoding_inclusive_and_rejected(self):
   self.assertEqual(g.pair('20;40'),(40<<16)+20);self.assertEqual(g.pair('0;29700'),29700<<16);self.assertEqual(g.pair(''),0)
@@ -46,4 +46,11 @@ class Tests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as temp:
    p=pathlib.Path(temp)/'weapon.txt';p.write_bytes(self.source+b'\n')
    with self.assertRaisesRegex(ValueError,'provenance_bytes'):v.verify(R,p)
+ def test_full_schema_and_unsupported(self):
+  for col,value,error in [(13,'1','unsupported'),(23,'script.lua','unsupported'),(14,'201','requirement'),(14,'0','requirement')]:
+   lines=self.source.decode('gbk').splitlines();cells=lines[97].split('\t');cells[col]=value;lines[97]='\t'.join(cells);source=('\r\n'.join(lines)+'\r\n').encode('gbk');d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
+   with self.assertRaisesRegex(ValueError,error):g.render(json.dumps(d).encode(),source)
+  for source in (self.source.replace(b'\r\n',b'\n'),self.source+b'\r\n'):
+   d=copy.deepcopy(self.doc);d['sourceSha256']=hashlib.sha256(source).hexdigest()
+   with self.assertRaises(ValueError):g.render(json.dumps(d).encode(),source)
 if __name__=='__main__':unittest.main(verbosity=2)

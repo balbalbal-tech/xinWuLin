@@ -9,6 +9,24 @@ internal sealed record ImmediateMedicineDefinition(int Genre,int Detail,int Part
     int Weight,int Price,int MaximumStack,int SourceGrade,int SourceCooldown,int SourceEffect,
     ImmediateMedicineEffect Effect,int Percent,string SourceSha256)
 {
+    // Effect dispatch is definition-driven. Inventory/instance admission is not part of this pure mechanism.
+    internal bool IsFull(int hp,int maxHp,int mp,int maxMp)=>Effect switch
+    {
+        ImmediateMedicineEffect.LifePercent=>hp>=maxHp,
+        ImmediateMedicineEffect.ManaPercent=>mp>=maxMp,
+        _=>throw new InvalidOperationException("immediate_medicine_effect_domain_or_full")
+    };
+    internal (int Hp,int Mp) Apply(int hp,int maxHp,int mp,int maxMp)
+    {
+        if(maxHp is <1 or >10000||maxMp is <1 or >10000||hp<1||hp>maxHp||mp<0||mp>maxMp)
+            throw new InvalidOperationException("immediate_medicine_resource_domain");
+        return Effect switch
+        {
+            ImmediateMedicineEffect.LifePercent=>(Restore(hp,maxHp),mp),
+            ImmediateMedicineEffect.ManaPercent=>(hp,Restore(mp,maxMp)),
+            _=>throw new InvalidOperationException("immediate_medicine_effect_domain_or_full")
+        };
+    }
     internal int Restore(int before,int maximum)
     {
         // Recovered <=10000 HP and MP branches multiply before signed division.

@@ -24,12 +24,20 @@ public sealed partial class BusinessServer
         return MobileManualGrowthAdmission(peer,new OrdinaryGrowthCaller(caller.CharacterId,caller.Generation,caller.Account,caller.OwnerToken),true);
     }
 
-    private SourceReply ExecuteMobileStarter261Mutation(Peer peer,Func<SourceReply> execute)
+    private SourceReply ExecuteMobileStarter261Mutation(Peer peer,StarterStoryMobileCapability capability,bool finishing,Func<SourceReply> execute)
     {
         ArgumentNullException.ThrowIfNull(execute);
         if(!Monitor.IsEntered(_gate)||_mobileGrowthLease is not null||peer.MobileWorld?.PlayerConnection is not{} lease||
             !ReferenceEquals(ValidateMobilePlayerSender(lease),peer))throw new InvalidOperationException("mobile_starter_execution_owner");
         long before=_store.State.AdventurePlayers[lease.Character].Experience;
+        // Validate the complete compatibility reward BEFORE service cloning,
+        // action application, durable commit or publication. Post-commit checks
+        // remain contract assertions, never the first reward admission gate.
+        if(_mobileStarter261!.MobileTaskCapability(capability.TaskId,out var current)!="" || current!=capability)
+            return new(false,AllBusinessSaved,"mobile_starter_capability_stale",null,[]);
+        if(finishing && (before!=0 || capability.FinishExperience!=StarterStoryMobileLegacyProfile.FinishExperience))
+            return new(false,AllBusinessSaved,"mobile_starter_reward_domain",null,[]);
+        long expected=finishing?checked(before+capability.FinishExperience):before;
         _mobileGrowthLease=lease;
         try
         {
@@ -41,9 +49,9 @@ public sealed partial class BusinessServer
                 if(!result.Saved||!AllBusinessSaved||!ReferenceEquals(ValidateMobilePlayerSender(lease),peer)||peer.MobileWorld is not{} scope)
                     throw new InvalidOperationException("mobile_starter_publication_owner");
                 long after=_store.State.AdventurePlayers[lease.Character].Experience;
+                if(after!=expected)throw new InvalidOperationException("mobile_starter_reward_contract");
                 if(after!=before)
                 {
-                    if(before!=0||after!=10)throw new InvalidOperationException("mobile_starter_reward_domain");
                     // NEW cross-version mapping of this actual original reward;
                     // no QuestLog instance or original mobile quest completion is implied.
                     SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(85,scope.Hero,ObjectPropertyType.Hero,[new(22,checked((ulong)after))])));

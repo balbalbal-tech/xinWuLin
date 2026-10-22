@@ -79,7 +79,7 @@ public sealed partial class BusinessServer
         var npc=_mobileStarter261.NpcBindings.Single(n=>n.Key=="yesou");
         return view is null?null:new(menu.Token,caller.CharacterId,caller.Generation,menu.IssuedRevision,
             npc.Key,npc.Name,npc.UnitySpawnId,npc.UnityEntryId,menu.Expires,
-            view.Tasks.Where(t=>t.TaskId==261).Select(ProjectStarterTask).ToArray());
+            _mobileStarter261!.ProjectMobileTasks(view.Tasks).Select(ProjectStarterTask).ToArray());
     }
     private void SendMobileStarter261(Peer peer,ushort opcode,string requestId,bool accepted,string code,
         StarterStoryCaller? caller,bool saved=true,IReadOnlyList<StoryEffect>? effects=null,bool replay=false)
@@ -88,7 +88,7 @@ public sealed partial class BusinessServer
         Send(peer,StarterStoryOp.Reply,new StoryReply{RequestId=requestId,RequestOpcode=opcode,
             Enabled=_mobileStarter261 is not null,SwitchPolicy="new-mobile-task261-earned10-v1",
             Accepted=accepted,Code=code,Saved=saved&&AllBusinessSaved,WasReplay=replay,
-            State=view is null?null:ProjectStarterState(view with{Tasks=view.Tasks.Where(t=>t.TaskId==261).ToArray()}),
+            State=view is null?null:ProjectStarterState(view with{Tasks=_mobileStarter261!.ProjectMobileTasks(view.Tasks).ToArray()}),
             Menu=caller is null?null:CurrentMobileStarter261Menu(peer,caller),Effects=effects??[]});
     }
     private void IssueMobileStarter261StateReceipt(Peer peer,StarterStoryCaller caller)
@@ -126,15 +126,16 @@ public sealed partial class BusinessServer
             SendMobileStarter261(peer,packet.Opcode,requestId,code is null,code??"",caller);return;
         }
         var task=(StarterStoryTaskRequest)request;
-        if(task.TaskId!=261)code="starter_task_unsupported";
-        else if(!_mobileStarter261Menus.TryGetValue(peer.Id,out var menu)||task.Session!=menu.Token||
-            task.ExpectedRevision!=menu.IssuedRevision||!ValidateMobileStarter261Menu(peer,menu))code="starter_session_stale";
+        code=_mobileStarter261!.MobileTaskCapability(task.TaskId,out var capability);
+        if(code.Length==0)code=null;
+        if(code is null && (!_mobileStarter261Menus.TryGetValue(peer.Id,out var menu)||task.Session!=menu.Token||
+            task.ExpectedRevision!=menu.IssuedRevision||!ValidateMobileStarter261Menu(peer,menu)))code="starter_session_stale";
         if(code is not null){_mobileStarter261Menus.Remove(peer.Id);_mobileStarter261StateReceipts.Remove(peer.Id);SendMobileStarter261(peer,packet.Opcode,requestId,false,code,caller);return;}
         // Receipt revision is client-facing. Only unchanged exact lease, NPC creation,
         // canonical position, actor revision and complete tasks permit fresh bookkeeping revision.
         long revision=_store.State.AdventurePlayers[caller!.CharacterId].Revision;
-        var result=ExecuteMobileStarter261Mutation(peer,()=>packet.Opcode==StarterStoryOp.Accept?
-            _mobileStarter261!.Accept(caller,"yesou",261,revision):_mobileStarter261!.Finish(caller,"yesou",261,revision));
+        var result=ExecuteMobileStarter261Mutation(peer,capability!,packet.Opcode==StarterStoryOp.Finish,()=>packet.Opcode==StarterStoryOp.Accept?
+            _mobileStarter261!.Accept(caller,capability!.NpcKey,task.TaskId,revision):_mobileStarter261!.Finish(caller,capability!.NpcKey,task.TaskId,revision));
         if(result.Accepted){_mobileStarter261Menus.Remove(peer.Id);CreateMobileStarter261Menu(peer,caller);}
         SendMobileStarter261(peer,packet.Opcode,requestId,result.Accepted,result.Code,caller,result.Saved,
             result.Effects.Select(e=>new StoryEffect(e.Kind,e.SourceId,e.Before,e.After,e.Detail)).ToArray());

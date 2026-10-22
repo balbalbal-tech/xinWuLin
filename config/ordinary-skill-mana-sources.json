@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scriptTree": "5319ec7381b0392c9d400caf8fd8d064961db646",
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "rows": [
+    {
+      "skillId": 24,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "zhanmo/24.lua",
+        "upstreamPath": "script/skill/少林俗家/斩魔刀法.lua",
+        "gitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5",
+        "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "bytes": 1262
+      }
+    },
+    {
+      "skillId": 25,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "fengmo/25.lua",
+        "upstreamPath": "script/skill/少林俗家/封魔棍法.lua",
+        "gitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+        "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "bytes": 1357
+      }
+    },
+    {
+      "skillId": 27,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "ranmu/27.lua",
+        "upstreamPath": "script/skill/少林俗家/燃木刀法.lua",
+        "gitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86",
+        "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "bytes": 1293
+      }
+    },
+    {
+      "skillId": 28,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "wuchang/28.lua",
+        "upstreamPath": "script/skill/少林俗家/无常棍法.lua",
+        "gitBlob": "eb97250735abc05ca0b82f857f439321adb97d36",
+        "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "bytes": 1375
+      }
+    },
+    {
+      "skillId": 31,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "damo/31.lua",
+        "upstreamPath": "script/skill/少林俗家/达摩武经.lua",
+        "gitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5",
+        "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "bytes": 1052
+      }
+    },
+    {
+      "skillId": 46,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "local-source-path-not-yet-mapped",
+      "source": null
+    },
+    {
+      "skillId": 51,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "indra/51.lua",
+        "upstreamPath": "script/skill/少林禅僧/因陀罗雷印破.lua",
+        "gitBlob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+        "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+        "bytes": 1246
+      }
+    },
+    {
+      "skillId": 107,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "bawang/107.lua",
+        "upstreamPath": "script/skill/丐帮净衣/霸王拳.lua",
+        "gitBlob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+        "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+        "bytes": 1308
+      }
+    },
+    {
+      "skillId": 110,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "liuhe/110.lua",
+        "upstreamPath": "script/skill/丐帮净衣/六合拳法.lua",
+        "gitBlob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+        "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+        "bytes": 1322
+      }
+    },
+    {
+      "skillId": 116,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "root-weapons/116.lua",
+        "upstreamPath": "script/skill/丐帮污衣/驱蛇棍法.lua",
+        "gitBlob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+        "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+        "bytes": 1502
+      }
+    },
+    {
+      "skillId": 722,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "root-weapons/722.lua",
+        "upstreamPath": "script/skill/杨门枪骑/杨家破风枪.lua",
+        "gitBlob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+        "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+        "bytes": 1173
+      }
+    },
+    {
+      "skillId": 2336,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "qiongtu/2336.lua",
+        "upstreamPath": "script/skill/丐帮污衣/穷途棍法.lua",
+        "gitBlob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+        "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+        "bytes": 1354
+      }
+    },
+    {
+      "skillId": 2337,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "gunsao/2337.lua",
+        "upstreamPath": "script/skill/丐帮污衣/棍扫六合.lua",
+        "gitBlob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+        "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+        "bytes": 1354
+      }
+    },
+    {
+      "skillId": 2359,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "tumo/2359.lua",
+        "upstreamPath": "script/skill/少林俗家/屠魔刀法.lua",
+        "gitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246",
+        "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "bytes": 1353
+      }
+    },
+    {
+      "skillId": 2360,
+      "level": 1,
+      "mechanism": "bounded-mp-l1-v1",
+      "reason": "",
+      "source": {
+        "localPath": "wubu/2360.lua",
+        "upstreamPath": "script/skill/少林俗家/无怖刀法.lua",
+        "gitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917",
+        "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "bytes": 1352
+      }
+    },
+    {
+      "skillId": 2367,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "mingjing/2367.lua",
+        "upstreamPath": "script/skill/少林禅僧/明镜非台.lua",
+        "gitBlob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+        "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
+        "bytes": 1523
+      }
+    },
+    {
+      "skillId": 2374,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "meihua/2374.lua",
+        "upstreamPath": "script/skill/少林武僧/梅花.lua",
+        "gitBlob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+        "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+        "bytes": 1386
+      }
+    },
+    {
+      "skillId": 2458,
+      "level": 1,
+      "mechanism": "unsupported",
+      "reason": "current-batch-not-validated",
+      "source": {
+        "localPath": "yangyan/2458.lua",
+        "upstreamPath": "script/skill/明教圣战/阳炎刀.lua",
+        "gitBlob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+        "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+        "bytes": 1486
+      }
+    }
+  ]
+}

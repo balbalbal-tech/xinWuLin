@@ -4,6 +4,21 @@ using Source=GsFoundation.EquipmentAttackSource.EquipmentAttackSource;
 int checks=0;
 void Check(bool v,string label){checks++;if(!v)throw new Exception(label);}
 void Reject(Action a,string label){try{a();}catch(InvalidDataException e)when(e.Message=="mobile_weapon_instance_unproven_type"){checks++;return;}throw new Exception("accepted:"+label);}
+if(args.Contains("--config-extension"))
+{
+    var added=MobileWeaponSourceTemplates.Require(900001,MobileWeaponSourceTemplates.SourceSha256).Ordinary;
+    Check(added.Name=="折铁刀" && added.Detail==3 && added.Particular==54 && added.Weight==45 && added.RequiredLevel==16,"new config-only real GS row");
+    Check(Source.DecodePair(added.Template.PhysicalPacked)==new AttackPair(30,60),"new config-only construction");
+#if HOST_TEMPLATE_CONSUMERS
+    var probePolicy=typeof(MobileTumoEquipmentPolicy);
+    var probeDefinition=probePolicy.GetMethod("SourceDefinition",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)!;
+    var probeResult=probeDefinition.Invoke(null,new object[]{900001u,123u,1,"probe-only"})!;
+    Check((string)probeResult.GetType().GetProperty("Name")!.GetValue(probeResult)! =="折铁刀","actual production Definition consumes config-only mapping");
+    try{probePolicy.GetMethod("Definition",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)!.Invoke(null,new object[]{123u,999});throw new Exception("expanded grant domain");}
+    catch(System.Reflection.TargetInvocationException e)when(e.InnerException is InvalidDataException){checks++;}
+#endif
+    Console.WriteLine($"Config-only new source mapping checks: {checks}");return;
+}
 // Frozen pre-refactor formal256 construction inputs, independently handwritten regression oracle.
 var expected=new (uint Type,int? Ordinal,int Detail,int Particular,int Durability,int Pmin,int Pmax,int Mmin,int Mmax)[]{
 (1006,0,6,97,70,10,30,0,0),(1008,1,4,108,50,10,24,0,0),(1009,2,5,29,70,18,36,0,0),
@@ -45,3 +60,31 @@ Check(MobileTumoEquipmentPolicy.GloveTemplate==MobileWeaponSourceTemplates.Requi
 foreach(var d in MobileRootWeaponExtensionPolicy.Entries)Check(d.Template==MobileWeaponSourceTemplates.Require(d.Type,MobileWeaponSourceTemplates.SourceSha256).Fields,"extension historical contract remains");
 #endif
 Console.WriteLine($"PASS source template configuration: {checks} checks; sourceProbe={probe}");
+
+// Actual production loader and ordinary projection, not a second test implementation.
+var full=GsWeaponSourceCatalog.Shipping;
+Check(full.Headers.Count==30 && full.Rows.Count==2772,"complete GS row/column retention");
+var raw=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,GsWeaponSourceCatalog.ResourcePath));
+var gbk=System.Text.Encoding.GetEncoding(936);var lines=gbk.GetString(raw).Split("\r\n");
+foreach(var row in full.Rows)Check(row.Cells.SequenceEqual(lines[row.PhysicalLine-1].Split('\t')),"all original cells exact");
+var byteRows=new List<byte[]>();int from=0;for(int at=0;at<raw.Length;at++)if(raw[at]==10){byteRows.Add(raw.AsSpan(from,at-from-1).ToArray());from=at+1;}if(from<raw.Length)byteRows.Add(raw.AsSpan(from).ToArray());
+foreach(var row in full.Rows)Check(row.RawRowSha256==Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(byteRows[row.PhysicalLine-1])).ToLowerInvariant(),"raw byte row hash");
+var modified=(string[])lines.Clone();var cells=modified[97].Split('\t');cells[0]="配置验证戒刀";cells[4]="31";cells[14]="2";cells[9]="21;40";modified[97]=string.Join('\t',cells);
+var changed=GsWeaponSourceCatalog.Parse(gbk.GetBytes(string.Join("\r\n",modified))).Require(0,3,53).Ordinary();
+Check(changed.Name=="配置验证戒刀"&&changed.Weight==31&&changed.RequiredLevel==2,"real ordinary source projection changes name weight requirement");
+Check(Source.DecodePair(changed.Template.PhysicalPacked).Minimum==21,"real construction physical source change");
+void SourceReject(Action action,string label){try{action();}catch(InvalidDataException){checks++;return;}throw new Exception("accepted:"+label);}
+SourceReject(()=>full.Require(0,99,999),"unknown GS tuple");
+SourceReject(()=>GsWeaponSourceCatalog.Parse(gbk.GetBytes(string.Join("\r\n",lines)+lines[97]+"\r\n")).Require(0,3,53),"duplicate tuple");
+SourceReject(()=>GsWeaponSourceCatalog.Parse(raw.Where(b=>b!=13).ToArray()),"LF-only");
+SourceReject(()=>GsWeaponSourceCatalog.Load(Path.Combine(AppContext.BaseDirectory,GsWeaponSourceCatalog.ResourcePath),new string('0',64)),"wrong raw SHA");
+foreach(int col in new[]{13,23}){var unsupported=(string[])modified.Clone();var c=unsupported[97].Split('\t');c[col]="1";unsupported[97]=string.Join('\t',c);SourceReject(()=>GsWeaponSourceCatalog.Parse(gbk.GetBytes(string.Join("\r\n",unsupported))).Require(0,3,53).Ordinary(),"unsupported mechanism");}
+Console.WriteLine($"Full GS ordinary source checks: {checks}");
+Check(GsWeaponSourceCatalog.Parse(raw.AsSpan(0,raw.Length-2).ToArray()).Rows.Count==2772,"optional last CRLF");
+SourceReject(()=>GsWeaponSourceCatalog.Parse(raw.Concat(new byte[]{13,10}).ToArray()),"empty row");
+var invalidGbk=(byte[])raw.Clone();invalidGbk[^3]=0x81;
+SourceReject(()=>GsWeaponSourceCatalog.Parse(invalidGbk),"trailing invalid GBK");
+var wrongHeader=(byte[])raw.Clone();wrongHeader[0]=65;
+SourceReject(()=>GsWeaponSourceCatalog.Parse(wrongHeader),"header changed");
+try{((IList<string>)full.Rows[96].Cells)[0]="mutate";throw new Exception("mutable row");}catch(NotSupportedException){checks++;}
+Console.WriteLine($"FINAL full-source checks: {checks}");

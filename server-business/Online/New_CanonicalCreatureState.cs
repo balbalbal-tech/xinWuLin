@@ -96,9 +96,10 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal bool Live => live;
     internal Jianxia2.Shared.MobileBladeTargetHealthPolicy? CombatTargetHealth {get;}
     internal object CreationIdentity => creation;
+    internal OrdinaryGsAttributes? GsSourceAttributes {get;}
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,int? stopAfterSteps=null,New_MobileSourcePointProjection? sourceProjection=null,bool practiceWander=false,Jianxia2.Shared.MobileBladeTargetHealthPolicy? targetHealth=null,bool rootEnemyChase=false,OrdinaryGsTemplateAdapters? gsAdapters=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -110,6 +111,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
             throw new InvalidDataException("ordinary_target_health_policy");
         if(template.EnduranceCamp&&(targetHealth!=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth||practiceWander||rootEnemyChase))throw new InvalidDataException("endurance_camp_passive_health_domain");
         CombatTargetHealth=template.PrototypeId==1183?targetHealth??Jianxia2.Shared.MobileBladeRootEnduranceContract.StandardHealth:null;
+        GsSourceAttributes=(gsAdapters??OrdinaryGsTemplateAdapters.Current).Resolve(template);
+        int initialGsHp=OrdinaryGsTemplateAdapters.InitialHp(GsSourceAttributes,CombatTargetHealth);
         DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth);
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
@@ -119,8 +122,8 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
         if(practiceWander&&(!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,template.SpawnId,true,true)||template.PrototypeId!=1183||template.ModelId!=4058||sourceProjection is null))throw new InvalidDataException("ordinary_wander_profile");
         movement=new(0,walkDemo||practiceWander||rootEnemyChase?4:0,0,0,0);
         runtime=sourceProjection is not null
-            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:CombatTargetHealth?.MaxHp??100,initialMaxHp:CombatTargetHealth?.MaxHp??100,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp)
-            :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
+            ?NewOrdinaryNpcRuntime.CreateProjected(template.SpawnId,checked((int)template.PrototypeId),regionOwner,sourceProjection,new(template.X,template.Z),checked((sbyte)nativeDirection),playerRegistry??throw new InvalidOperationException("ordinary_projected_registry_required"),initialHp:initialGsHp,initialMaxHp:initialGsHp,practiceWander:practiceWander,enduranceTarget:CombatTargetHealth==Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth,rootEnemyChase:rootEnemyChase,enduranceCamp:template.EnduranceCamp)
+            :new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),hp:initialGsHp,maxHp:initialGsHp,playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
     internal static New_CanonicalCreatureState CreateProjected(Template template,InstGuid instance,object regionOwner,

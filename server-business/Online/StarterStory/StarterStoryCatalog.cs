@@ -11,6 +11,7 @@ internal sealed record StarterStoryDefinition(int Id, string Name, string FromNp
     string AcceptTip, string FinishTip, int SourceLine)
 {
     // Other mode-specific catalogs retain their existing bounded handlers.
+    internal string? SourceRuleIdentity { get; init; }
     internal StarterStoryActionRules? Actions { get; init; }
     internal StarterStoryConditionRules? Conditions { get; init; }
 }
@@ -120,7 +121,7 @@ internal sealed class StarterStoryCatalog
                 Array.AsReadOnly(accept.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
                 Array.AsReadOnly(finish.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
                 accept[23], finish[23], row.GetProperty("line").GetInt32())
-                { Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards")),
+                { SourceRuleIdentity = SourceSha256, Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards")),
                   Conditions = StarterStoryConditionRules.Compile(cells[5], cells[6], root.GetProperty("conditions")) });
         }
         if (definitions.Count != 3) throw new InvalidDataException("starter_task_count");

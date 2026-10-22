@@ -129,9 +129,9 @@ internal static class MobileRootMedicinePolicy
                    u.PlayerRevision<=pr||u.ActorRevision<=ar||u.MetricRevision<=mr)
                     throw new InvalidDataException("root_medicine_use_receipt");
                 var initial=g.Items.Single(i=>i.SourceInstanceId==u.ItemBefore.SourceInstanceId);
+                var restored=DefinitionFor(initial.SourceInstanceId).Apply(u.HpBefore,u.MaxHp,u.MpBefore,u.MaxMp);
                 if(counts[initial.SourceInstanceId]==0||u.ItemBefore!=(initial with{Count=counts[initial.SourceInstanceId]})||
-                   u.HpAfter!=(MobileRootMedicineContract.IsHp(initial.SourceInstanceId)?RestoreLife(u.HpBefore,u.MaxHp):u.HpBefore)||
-                   u.MpAfter!=(!MobileRootMedicineContract.IsHp(initial.SourceInstanceId)?RestoreMana(u.MpBefore,u.MaxMp):u.MpBefore))
+                   u.HpAfter!=restored.Hp||u.MpAfter!=restored.Mp)
                     throw new InvalidDataException("root_medicine_source_effect_or_quantity");
                 counts[initial.SourceInstanceId]--;CheckRevisions(u.PlayerRevision,u.ActorRevision,u.MetricRevision,p.Revision,actor.Revision,metric.Revision);
                 time=u.AcceptedMs;pr=u.PlayerRevision;ar=u.ActorRevision;mr=u.MetricRevision;
@@ -234,10 +234,10 @@ internal static class MobileRootMedicinePolicy
            Items(next,id).SingleOrDefault(i=>i.SourceInstanceId==expectedItem.SourceInstanceId)!=expectedItem||
            m.Resources.Hp!=expectedHp||m.Resources.MaxHp!=maxHp||m.Resources.Mp!=expectedMp||m.Resources.MaxMp!=maxMp)
             throw new InvalidOperationException(MobileRootMedicineContract.StaleError);
-        bool hp=MobileRootMedicineContract.IsHp(expectedItem.SourceInstanceId);
-        if(hp?expectedHp>=maxHp:expectedMp>=maxMp)throw new InvalidOperationException(MobileRootMedicineContract.FullError);
+        var definition=DefinitionFor(expectedItem.SourceInstanceId);
+        if(definition.IsFull(expectedHp,maxHp,expectedMp,maxMp))throw new InvalidOperationException(MobileRootMedicineContract.FullError);
         if(owner.Uses.Count>=MobileRootMedicineContract.MaximumUses)throw new InvalidOperationException("root_medicine_exhausted");
-        int afterHp=hp?RestoreLife(expectedHp,maxHp):expectedHp,afterMp=hp?expectedMp:RestoreMana(expectedMp,maxMp);
+        var (afterHp,afterMp)=definition.Apply(expectedHp,maxHp,expectedMp,maxMp);
         var r=NextRevisions(next,id,m);MobileRootMedicineItem? after=expectedItem.Count==1?null:expectedItem with{Count=expectedItem.Count-1};
         var use=new MobileRootMedicineUseReceipt(MobileRootMedicineContract.PolicyId,1,owner.Uses.Count+1L,operation,requestHash,id,generation,movementSession,mapId,now,
             owner.Revision,checked(owner.Revision+1),expectedItem,after,expectedHp,afterHp,maxHp,expectedMp,afterMp,maxMp,r.Player,r.Actor,r.Metric);

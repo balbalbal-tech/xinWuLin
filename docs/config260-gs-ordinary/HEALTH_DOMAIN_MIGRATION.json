@@ -1,0 +1,696 @@
+{
+  "scope": "80 contextual findings: original 42 search hits, broader HP/Health literal scan, and two reviewed native attribute/respawn guards. Categories distinguish production guards from model constants and tests/historical digests. This is not 80 mandatory production edits, and is not an exhaustive semantic dependency proof.",
+  "entries": [
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileAggregatedQiRecoveryWireContract.cs",
+      "line": 50,
+      "text": "(start.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode?start.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&start.MaximumHp==1440:start.TargetHealth is null&&start.MaximumHp==144)&&",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeObserverProtocol.cs",
+      "line": 58,
+      "text": "MobileBladeRootCombatContract.RuntimeMode=>value.TargetUid==28732&&value.TargetHealth is null&&value.MaximumHp==144,",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeObserverProtocol.cs",
+      "line": 59,
+      "text": "MobileBladeRootFieldContract.RuntimeMode=>MobileBladeRootFieldContract.IsTarget(value.TargetUid)&&value.TargetHealth is null&&value.MaximumHp==144,",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeObserverProtocol.cs",
+      "line": 60,
+      "text": "MobileBladeRootEnduranceContract.RuntimeMode=>MobileBladeEnduranceCampContract.IsTarget(value.TargetUid)&&value.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&value.MaximumHp==1440,",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "line": 65,
+      "text": "w.TargetHealth is null&&w.MaximumHp==144&&w.HpBefore is >0 and <=144&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeEnduranceCampContract.cs",
+      "line": 47,
+      "text": "w.TargetCreationGeneration>0&&MobileBladeRootEnduranceContract.IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==1440&&",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/MobileWenshuCollision.cs",
+      "line": 63,
+      "text": "!identities.Add(target.TargetUid)||!allIdentities.Add(target.TargetUid)||target.CreationGeneration<=0||target.Hp<=0||target.Hp>144||target.MaxHp!=144||target.TargetLevel!=9)",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessStore.MobileRetaliation.cs",
+      "line": 47,
+      "text": "attacker.Revision<cause.Revision||attacker.Hp is <1 or >144||attacker.MaxHp!=144||attacker.TargetLevel!=9||",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "line": 59,
+      "text": "\"|cast-owner-v4|exact-target-uid-epoch-creation|hp144|\"+MobileBladeRootFieldContract.DirectoryDigest+\"|\"+LegacyHash);",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileWenshuWorld.cs",
+      "line": 82,
+      "text": "!ReferenceEquals(spatial.SourcePoint.Projection.World,world)||actual.Kind!=0||snap.ResourceState.MaxHp!=144)",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+      "line": 42,
+      "text": "!npc.Live||npc.IsDead||npc.ResourceState.Hp<=0||npc.ResourceState.MaxHp!=144)",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+      "line": 49,
+      "text": "new(_mobilePracticeWorldEpoch,proof.Guid.Uid,PracticeCreation(proof.CreationIdentity),proof.Revision,checked((int)proof.Hp),144,9);",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "line": 55,
+      "text": "SubRecordSigned16=0,SubByteBonus=0,Child178Available=true,FetterImmunity=0,TargetMaxHp=144,",
+      "classification": "source-model-or-policy-constant",
+      "nextAction": "Determine whether a new source-derived version can replace the producer; retain historical policy identity."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "line": 67,
+      "text": "t.Hp is <1 or >144||t.MaxHp!=144||t.TargetLevel!=9)throw new InvalidDataException(\"mobile_practice_target\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileWenshuCast.cs",
+      "line": 92,
+      "text": "aimSnapshot.Revision,checked((int)aimSnapshot.ResourceState.Hp),144,9);",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileCombatRebuild.cs",
+      "line": 25,
+      "text": "_store.State.MobileMetricRecords[scope.Character].PracticeSkill is null||!snap.Live||!snap.IsDead||snap.ResourceState.MaxHp!=144||",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/BusinessServer.MobileBasicTarget.cs",
+      "line": 19,
+      "text": "actual.Kind!=0||(actual.Action!=0&&!moving)||snap.ResourceState.Hp<=0||snap.ResourceState.MaxHp!=144||",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "line": 6,
+      "text": "// The old definition digest includes maximum-hp=144 and remains unchanged.",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 98,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-luohan-config-v1|{MobileBladeRootCombatContract.LuohanDefinitionId}|gs=35|mobile=11069|level=1|mp=0|gas=1|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=466.6667|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.SourceSha256}|rules={LuohanRootCombatArithmetic.CanonicalRules}|no-fetter177178\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 109,
+      "text": "string recipe=FormattableString.Invariant($\"jiaye-root-config-v1|{MobileBladeRootCombatContract.JiayeDefinitionId}|gs=36|mobile=11070|level=1|mp=0|gas=1|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=600|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.SecondSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={JiayeRootCombatArithmetic.CanonicalRules}|admission={MobileJiayeRootContract.CanonicalRules}|no-fetter179180\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 120,
+      "text": "string recipe=FormattableString.Invariant($\"weituo-root-config-v1|{MobileBladeRootCombatContract.WeituoDefinitionId}|gs=38|mobile=11072|level=1|mp=0|gas=2|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=600|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.WeituoSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={WeituoRootCombatArithmetic.CanonicalRules}|admission={MobileWeituoRootContract.CanonicalRules}|source-former35876-NEW-direct-selection|no-fetter182183-or-two-missiles\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 132,
+      "text": "string recipe=FormattableString.Invariant($\"wenshu-root-config-v1|{MobileBladeRootCombatContract.WenshuDefinitionId}|gs=39|mobile=11073|level=1|mp=0|gas=2|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=433.33337|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.WenshuSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={WenshuRootCombatArithmetic.CanonicalRules}|admission={MobileWenshuRootContract.CanonicalRules}|source-LuaBurst8-tableBurst27-former35876-NEW-direct-selection|no-fetter184185-or-two-missiles\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 141,
+      "text": "string recipe=FormattableString.Invariant($\"daxumi-root-config-v1|{MobileBladeRootCombatContract.DaxumiDefinitionId}|gs=41|mobile=11075|level=1|mp=0|gas=2|source-stages=0,433,266,0|new-impact=195|new-stop=1000|original-key-extent=700.00005|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.DaxumiSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={DaxumiRootCombatArithmetic.CanonicalRules}|admission={MobileDaxumiRootContract.CanonicalRules}|current-target-owned-NEW-defense-policy-accepted-snapshot|source-Former38-NEW-direct-selection|no186187-missile-or-native-defense-restoration\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 150,
+      "text": "string recipe=FormattableString.Invariant($\"fuhu-root-config-v1|{MobileBladeRootCombatContract.FuhuDefinitionId}|gs=46|mobile=11046|level=1|mp=8|gas=0|source-stages=633,0,433,0|new-impact=195-after-chant633|new-stop=1067|original-key-extent=1066.6667|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,8,86|source={MobilePracticeSkillPolicy.FuhuSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={FuhuRootCombatArithmetic.CanonicalRules}|admission={MobileFuhuRootContract.CanonicalRules}|NEW-real-staff-third-instance-direct-selection-knownEnemy-95cap-Series0neutral100|no195196-missile4-native-learning\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 163,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-combat-config-v1|{id}|gs={source}|mobile={display}|level=1|mp=1|stages=0,{channel},{cast},0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={luaSha}|rules={BladeRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 172,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-zhanmo-config-v1|{MobileBladeRootCombatContract.ZhanmoDefinitionId}|gs=24|mobile=11036|level=1|mp=2|new-stages=0,666,333,0|new-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={ZhanmoSha}|rules={ZhanmoRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 183,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-ranmu-config-v1|{MobileBladeRootCombatContract.RanmuDefinitionId}|gs=27|mobile=11037|level=1|mp=5|new-stages=0,666,333,0|new-stop=1034|original-ready=1033|original-clip-stop=1000|original-key-extent=1033.3334|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={RanmuSha}|rules={RanmuRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 194,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-fengmo-config-v1|{MobileBladeRootCombatContract.FengmoDefinitionId}|gs=25|mobile=11040|level=1|mp=3|new-stages=0,600,433,0|new-stop=1034|original-ready=900|original-key-extent=1033.3334|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={FengmoSha}|rules={FengmoRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 206,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-wuchang-config-v1|{MobileBladeRootCombatContract.WuchangDefinitionId}|gs=28|mobile=11041|level=1|mp=6|new-stages=0,600,266,0|new-stop=1000|original-ready=700|original-ready-scale=null|original-clip-stop=1000|original-key-extent=866.66673|original-use-ar=0|original-target-type=1|new-hit=existing95-percent|new-target=single-known-enemy|excluded=knockbackZ1,Next1910,Sub168,Missile58|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={WuchangSha}|rules={WuchangRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "line": 218,
+      "text": "string recipe=FormattableString.Invariant($\"blade-root-damo-config-v1|{MobileBladeRootCombatContract.DamoDefinitionId}|gs=31|mobile=11038|level=1|mp=14|original-stages=0,466,400,433|new-stages=0,466,400|new-stop=1301|original-ready=1300|original-ready-scale=0.8|original-clip-stop=1000|original-key-extent=1300.0001|original-weapon-limit=40|new-weapon-admission=only-real-source-detail3|excluded=Next172-damage-and-vertigo,Sub173,Sub174,Missile59|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,3,53|helper={HelperSha}|lua={DamoSha}|rules={DamoRootCombatArithmetic.CanonicalRules}\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "historical-contract-digest-or-comment",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "line": 56,
+      "text": "p.FetterImmunity != 0 || p.TargetMaxHp != 144)",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "line": 99,
+      "text": "p.FetterImmunity != 0 || p.TargetMaxHp != 144)",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 620,
+      "text": "Check(new[]{hpPolicy with {Id=\"unknown\"},hpPolicy with {Version=2},hpPolicy with {BaseHp=1},hpPolicy with {Multiplier=100},hpPolicy with {MaxHp=144}}.All(p=>!(endurance with {TargetHealthPolicy=p}).Ready), \"endurance_each_wrong_policy_field_rejects_without_clamp\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/OriginalTargetSelectionProbe.cs",
+      "line": 28,
+      "text": "ModelResource=model,Level=9,Hp=144,MaxHp=144,Position=new(40+(i%8)*1.6f,0,48+(i/8)*1.6f)};",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/CombatRespawnProbe.cs",
+      "line": 34,
+      "text": "ModelResource=model,Level=9,Hp=144,MaxHp=144,Position=new(40+(i%8)*1.6f,0,48+(i/8)*1.6f)};",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/BladeLuohanPresentationProbe.cs",
+      "line": 479,
+      "text": "Check(actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},\"chase_actor_preserves_actual_current_hp_bar\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/BladeLuohanPresentationProbe.cs",
+      "line": 503,
+      "text": "Check(ReferenceEquals(creation,entry.CreationIdentity)&&ReferenceEquals(actor,adapter.Actor(guid))&&actor.OverheadHealth?.State is{Hp:1440,MaxHp:1440},\"path_keeps_actor_creation_and_health_without_damage\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs",
+      "line": 94,
+      "text": "if(_deadCombatTarget is not {} t||OrdinaryScope is not {} scope||!scope.Current(t)||h.Target!=t.Guid||h.Attacker!=HeroGuid||h.SpellId!=_deadCombatDisplay||h.AttackResult is not (1 or 2)||h.Damage<0||h.FinalHp<0||h.FinalHp>144)throw new InvalidDataException(\"hero_dead_old_hurt\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "line": 243,
+      "text": "var actor=RequireCombatTarget(hurt.Target);if(hurt.Attacker!=HeroGuid||hurt.SpellId!=_combatPendingDisplay||!OwnsCombatSkill(_combatPendingRoot)||hurt.AttackResult is not (1 or 2)||hurt.Damage<0||hurt.FinalHp<0||hurt.FinalHp>144||_combatInstance==0)throw new InvalidDataException(\"mobile_combat_hurt_domain\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.RemoteCombatPreview.cs",
+      "line": 167,
+      "text": "hurt.FinalHp < 0 || hurt.FinalHp > 144) return;",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/WalkStep/NewOrdinaryNpcRuntime.cs",
+      "line": 66,
+      "text": "if(enduranceTarget&&(sourcePoint is null||(!enduranceCamp&&sourceId!=28732)||template!=1183||practiceWander||walkNavigation is not null||hp!=1440||maxHp!=1440||originalTable5 is not null||nativeSourcePair))",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/WalkStep/FiniteOrdinaryWander.cs",
+      "line": 124,
+      "text": "(rootChase?(expected.CurrentIdentityAt08!=28732||maxHp is not(144 or 1440)):maxHp!=144))",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "line": 12,
+      "text": "public static readonly MobileBladeTargetHealthPolicy StandardHealth=new(\"NEW-single28732-test144-v1\",1,144,1,144);",
+      "classification": "source-model-or-policy-constant",
+      "nextAction": "Determine whether a new source-derived version can replace the producer; retain historical policy identity."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "line": 13,
+      "text": "public static readonly MobileBladeTargetHealthPolicy TargetHealth=new(\"NEW-single28732-test144x10-v1\",1,144,10,1440);",
+      "classification": "source-model-or-policy-constant",
+      "nextAction": "Determine whether a new source-derived version can replace the producer; retain historical policy identity."
+    },
+    {
+      "group": "shared-wire-contract",
+      "path": "shared/MobileBladeEnduranceCampContract.cs",
+      "line": 48,
+      "text": "w.HpBefore>0&&w.HpBefore<=1440&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "line": 43,
+      "text": "if (hp is < 1 or > 144) throw new InvalidDataException(\"weituo_live_finite_hp\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "server-spell-health-policy",
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "line": 67,
+      "text": "if (hp is < 1 or > 144) throw new InvalidDataException(\"daxumi_live_finite_hp\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 530,
+      "text": "var combat = WithReadyCooldown(known with { Definitions=combatDefinitions, RootCombat=true, TargetHealth=100, TargetMaximumHealth=144, Gas=new(MobileLuohanRootContract.GasPolicyId,1,10,10,1) });",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 538,
+      "text": "Check(known.Details.Contains(\"不造成伤害\") && !known.Details.Contains(\"100/144\") && known.OpenLabel==\"动作演示 K\", \"old_demo_text_and_no_health_math_unchanged\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 539,
+      "text": "Check(combat.TargetHealthText.Contains(\"100/144\") && combat.MpText.Contains(\"6\"), \"root_displays_supplied_current_hp_and_mp\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 542,
+      "text": "Check((combat with { TargetSelected=false }).TargetHealthText.Contains(\"已失效\") && !(combat with { TargetSelected=false }).TargetHealthText.Contains(\"100/144\"), \"old_target_values_revoked_with_selection\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 555,
+      "text": "Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains(\"单主根试验\") && l.Text.Contains(\"100/144\")), \"actual_root_detail_shows_rules_and_current_health\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 575,
+      "text": "Check(current.Reason.Contains(\"屠魔\") && current.TargetHealthText.Contains(\"97/144\") && ui.HandleMobileTumoDemoShortcut() && _requests==beforeRequests+1, \"pending_definition_stays_frozen_health_comes_from_new_projection\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 584,
+      "text": "var field = combat with { RootField=true, TargetName=\"地痞\", TargetHealth=121, TargetMaximumHealth=144 };",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 589,
+      "text": "Check((field with { TargetKnown=false }).Reason.Contains(\"若仍在泉州\") && !(field with { TargetKnown=false }).Ready && !(field with { TargetKnown=false }).TargetHealthText.Contains(\"121/144\"), \"field_unknown_directory_preserves_conditional_guide_and_unknown_hp\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 598,
+      "text": "Check(_requests==beforeRequests && current.TargetHealthText.Contains(\"流氓\") && current.TargetHealthText.Contains(\"109/144\") && !current.TargetHealthText.Contains(\"121/144\"), \"field_target_projection_change_is_not_cast_or_stale_health\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 611,
+      "text": "TargetName=\"无赖\", TargetHealth=1249, TargetMaximumHealth=1440 };",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 614,
+      "text": "Check(endurance.TargetHealthText.Contains(\"1249/1440\") && !endurance.TargetHealthText.Contains(\"1440/1440\"), \"endurance_current_hp_not_filled_from_policy_max\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 617,
+      "text": "Check(!unknownEndurance.Ready && !unknownEndurance.EndurancePolicyKnown && unknownEndurance.Reason.Contains(\"等待服务器确认\") && !unknownEndurance.Details.Contains(\"144×10\") && !unknownEndurance.TargetHealthText.Contains(\"1249/1440\"), \"endurance_no_policy_cannot_infer_from_real1440\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 621,
+      "text": "Check(!(endurance with {TargetMaximumHealth=144}).Ready && !(endurance with {TargetMaximumHealth=144}).TargetHealthText.Contains(\"1249/144\"), \"endurance_actual_max_mismatch_remains_unknown\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 623,
+      "text": "Check(!(endurance with {TargetSelected=false}).Ready && !(endurance with {TargetSelected=false}).TargetHealthText.Contains(\"1249/1440\"), \"endurance_no_selection_does_not_retain_health\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 629,
+      "text": "Check(Walk(panel).OfType<RichTextLabel>().Any(l=>l.Text.Contains(\"NEW测试基准144×10\") && l.Text.Contains(\"1249/1440\")), \"endurance_original_detail_shows_policy_and_actual_hp\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 631,
+      "text": "Check(_requests==beforeRequests && current.TargetHealthText.Contains(\"1096/1440\") && !current.TargetHealthText.Contains(\"1249/1440\"), \"endurance_only_new_supplied_hp_updates_readout\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MobileTumoDemoUiProbe.cs",
+      "line": 639,
+      "text": "Check(!Field<MobileTumoDemoView>(ui,\"_mobileTumoView\").Ready && !Field<MobileTumoDemoView>(ui,\"_mobileTumoView\").ModeSummary.Contains(\"144×10\"), \"endurance_new_scope_revokes_policy_and_old_health\");",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/ChanyuanRetainedMenuProbe.cs",
+      "line": 89,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiExtensionContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/QiExtensionRootMenuProbe.cs",
+      "line": 80,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiExtensionContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/WuxiangRetainedMenuProbe.cs",
+      "line": 89,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",110,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:105,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRootContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/GunsaoCombinedMenuProbe.cs",
+      "line": 89,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",110,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:105,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRootContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/MingjingCombinedMenuProbe.cs",
+      "line": 89,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",110,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:105,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRootContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/QiongtuCombinedMenuProbe.cs",
+      "line": 89,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",110,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:105,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRootContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/CombinedRootMenuProbe.cs",
+      "line": 80,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRootContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/Joint44LiuheRootMenuProbe.cs",
+      "line": 82,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRecoveryContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/Joint43RecoveryFourRootMenuProbe.cs",
+      "line": 80,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiRecoveryContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/QA/BawangRootMenuProbe.cs",
+      "line": 81,
+      "text": "var view=new MobileTumoDemoView(true,definitions,11063,\"\",100,true,true,true,true,\"无赖\",false,true,\"ready\",RootCombat:true,TargetHealth:144,TargetMaximumHealth:144,CurrentHp:100,CurrentMaxHp:105,CurrentMaxMp:110,TargetLocallyInRange:true,Gas:new(MobileLuohanRootContract.GasPolicyId,1,10,10,1),AggregatedQi:MobileAggregatedQiExtensionContract.Inactive());",
+      "classification": "test-expectation-or-historical-witness",
+      "subtype": "test-fixture-or-assertion",
+      "nextAction": "Preserve old version expectations/digests; add new version coverage if a new health domain is introduced. Not a blanket replacement target."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.BasicAttack.cs",
+      "line": 144,
+      "text": "item.Damage < 0 || item.FinalHp is < 0 or > 144 || !_combatRebuildTargets.TryGetValue(item.TargetUid, out var bound) ||",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "client-witness",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "line": 150,
+      "text": "if(item is null||item.MissileIdentity<=0||item.ActualFrame<0||item.Ordinal!=checked(ordinal+1)||item.TargetCreationGeneration<=0||item.AttackResult is not (1 or 2)||item.Damage<0||item.FinalHp is <0 or >144||!IsCombatPracticeTarget(ObjGuid.Create(item.TargetUid,10))||!_combatRebuildTargets.TryGetValue(item.TargetUid,out var bound)||bound.Generation!=item.TargetCreationGeneration||!scope.Current(bound.Target))",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/WalkStep/NewOrdinaryNpcRuntime.cs",
+      "line": 69,
+      "text": "if(rootEnemyChase&&(practiceWander||sourcePoint is null||sourcePoint.Projection.World.Map.MobileMapId!=8||sourceId!=28732||template!=1183||hp!=maxHp||maxHp is not(144 or 1440)||walkNavigation is not null||originalTable5 is not null||nativeSourcePair))throw new ArgumentException(\"ordinary_root_enemy_chase_profile\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/WalkStep/FiniteOrdinaryWander.cs",
+      "line": 47,
+      "text": "if(rootChase&&(expected.CurrentIdentityAt08!=28732||state.Data.Attributes[1] is not(144 or 1440)))throw new InvalidOperationException(\"root_enemy_motion_health_domain\");",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/NpcFreshConstruction/New_PracticeRespawnInitialization.cs",
+      "line": 11,
+      "text": "uint expectedHealth=enduranceTarget?1440u:144u;",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    },
+    {
+      "group": "native-lifecycle-movement",
+      "path": "server/GS/WalkStep/FiniteLieyangSlow.cs",
+      "line": 60,
+      "text": "state.Data.Attributes[0x99]!=1 || state.Data.Attributes[2]<=0 || state.Data.Attributes[1] is not(144 or 1440))",
+      "classification": "production-domain-constraint",
+      "nextAction": "Review the enclosing legacy profile and owner/lifetime/health proof; only generalize under a new coherent versioned domain, not a literal substitution."
+    }
+  ],
+  "classificationCounts": {
+    "production-domain-constraint": 31,
+    "test-expectation-or-historical-witness": 46,
+    "source-model-or-policy-constant": 3
+  }
+}

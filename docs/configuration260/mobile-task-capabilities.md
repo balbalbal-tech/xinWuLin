@@ -1,0 +1,27 @@
+# 260：原任务动作到有界 Mobile 能力
+
+权威仍为 balbalbal-tech/gs 固定提交 5988037fa7f800370581c30c23d3b12a37655a9c 的完整服务端任务表和 Lua。原10文件、全部字段、manifest、259可重复提取器均未修改。261–263只是当前执行slice，不是完整任务表的替代，worlddb不作为任务规则权威。
+
+## 本轮实际变更
+
+Mobile适配器不再在菜单/状态/请求/调用分别写死TaskId261，改为消费已验证原定义的端点、条件和动作能力。已核加载器赋予SourceRuleIdentity，其他来源不会因动作恰好相似而混入。来源身份并不等同于运行能力：另有独立显式LegacyProfile261/10兼容门，不因动作形状相同就放开其他ID；请求先拒绝，菜单/状态不下发旧客户端无法表示的ID。当前已核NPC接触能力仍为野叟，两端必须相同；接受动作只支持原3359计数加一，完成动作只支持一个经验奖励与既有MainTask_New1B统计动作。条件/动作缺失、未核NPC、前置/装备条件、装备/现金或重置动作、奖励量超出兼容域分别明确拒绝。对仍在已核来源和旧profile域内但条件/动作能力不足的任务，保留禁用视图及拒绝原因，避免旧客户端收到不合法空任务列表；来源不符或超域ID不下发。
+
+奖励域在执行事务前完整核验，阻止先落盘再以协议检查发现不支持。提交后仍验证实际奖励与前置预期完全一致，保留原子存储、持有者/寿命/菜单proof、幂等、未知动作拒绝及冷读校验，没有替换或弱化底层事务。
+
+这仍是NEW兼容适配，并非原版GS全任务限制。普通源动作Exp20合法，Mobile旧成长/回包域仍只允许261及原10EXP，不能宣称Mobile支持任意任务或任意奖励。
+
+## 真实执行验证分工
+
+StarterStoryMobileCapabilities：从独立ordinary-same-mechanism.json测试配置消费NPC、文案、条件/动作引用，结合实际已核catalog构造隔离fixture，把已有存档域内262改为同野叟交互、10EXP动作，并保留原ExTask前置。通过真实普通Host TCP注册/创建/移动/菜单/请求/条件/动作、BeforeReplace失败回滚、重复领奖和冷Host读取证明同机制不需新增ID代码分支。此fixture不是正式GS262奖励；正式262仍是原武器店/装备任务。
+
+MobileStarterCapabilities：同源同动作的262在请求能力层返回mobile_starter_legacy_task_domain，真实TCP菜单和状态不下发262。真实Mobile261通过隔离Exp20 fixture证明在接受动作之前拒绝且任务变量/EXP不变，随后恢复原catalog并完成原261/10EXP与冷Host。不能把普通Host的fixture262通过结果说成Mobile262通过。
+
+## 尚须版本化迁移的核心缺口
+
+BusinessStore.MobileGrowthPolicy仍绑定active261、完成bit4096及earned10收据，客户端MobileBootstrapClient.Starter261仍只接受单261任务。下一步要让其他任务真正经Mobile持久化，需要版本化通用任务存档/成长收据与客户端多任务能力协商，保持旧存档读取与新域明确隔离。本批不以测试反射绕过这些门，也不把它们视为永远不配置化的理由。
+
+## 验证可信性
+
+本轮发现第一次增量构建受并发编译及保留旧mtime影响，旧二进制未包含最新SourceRuleIdentity/legacy双层边界。旧23/38成功只代表旧版本，不作为本次验收；CS0117编译失败日志与退出1保留在stale-incremental。之后刷新overlay mtime并对Host执行--no-incremental完整重编，最新普通Host25与Mobile44检查退出0。最终验收以evidence的强制构建起止、源码SHA、产物SHA和各项exit为准。
+
+最终本轮实测：强制Host完整编译0警告0错误；普通Host新25、真实Mobile新44、完整旧普通Host304、条件46、动作44、旧任务108、提取器20、原Lua11均退出0。源码没有在这些测试过程中变更；最终说明文档在测试后更新，不影响编译产物。
