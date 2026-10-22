@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation><UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <Target Name="RequireBaselineBinaries" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(BaselineBinaryRoot)' == ''" Text="Pass BaselineBinaryRoot containing the four pinned prebuilt parent assemblies; this project does not rebuild product projects." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="../../shared/SourceWorld/SourceCombatDataBinding.cs" Link="Production/SourceCombatDataBinding.cs" />
+    <Reference Include="Jianxia2.Shared"><HintPath>$(BaselineBinaryRoot)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="New.GsSourceSpawnCatalog"><HintPath>$(BaselineBinaryRoot)/New.GsSourceSpawnCatalog.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsFiles"><HintPath>$(BaselineBinaryRoot)/Recovered.GsFiles.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Recovered.GsPak"><HintPath>$(BaselineBinaryRoot)/Recovered.GsPak.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

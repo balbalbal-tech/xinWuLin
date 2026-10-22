@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "parentCommit": "bcbdc4c84ab1f262e07f5d823cc4302f752a4a0f",
+  "frozenArchiveSha256": "596ab98929a7fa625bded573fc026adcc1e3c4b551e4d86eebd49ddf45e3cbff",
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalTable": {
+    "path": "settings/npcs.txt",
+    "bytes": 699994,
+    "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57"
+  },
+  "repositoryInputs": {
+    "shared/SourceWorld/SourceCombatDataBinding.cs": "b8dbc38080a7c4e964c9c31475fa551495400740ae48715fb64fec3f969ec91d",
+    "tests/SourceCombatDataBinding/Program.cs": "3b7fa16b15969a6079b21af47e8e3feb5d30871ed7f6a78001737f00ea0d6a7b",
+    "tests/SourceCombatDataBinding/fixtures/npcs.original.txt.gz": "cc982533870845c9dc06afc758cbbb3fa98184d11ef6024f69f307205d4faae7",
+    "config/source-monster-visual-adapter-v1.json": "8ae77e65f7405f6056fbf731c9593367548cc60bcd6579e622b56b988fcce095",
+    "config/source-monster-visual-evidence-v1.json": "35e0cfcee5c975dff03616a6cea4d8456f2093fa880ab1ab7853dc6c2185f9c0"
+  },
+  "baselineAssemblies": {
+    "Jianxia2.Shared.dll": {
+      "bytes": 2004480,
+      "sha256": "fbf64f3b6153f38bf0ae0f7388d6b93d315a695659ebfed001012261b7ba9d3d"
+    },
+    "New.GsSourceSpawnCatalog.dll": {
+      "bytes": 41984,
+      "sha256": "476416d11576db2f158456af3d582f157fa6cc2164105d2242593025d4672826"
+    },
+    "Recovered.GsFiles.dll": {
+      "bytes": 15872,
+      "sha256": "114cda354033c01404f8dc1ac4e23057501f279fec99679db2bc9f4193e4233d"
+    },
+    "Recovered.GsPak.dll": {
+      "bytes": 17408,
+      "sha256": "35e66577e1922400fcbbf44c148b0cbcbb9fad19216c0d230b5ff880a98cc983"
+    }
+  },
+  "assembliesIncluded": false,
+  "routingFixture": "Synthetic catalog routing envelope, not a real GS105 map or runtime identity."
+}

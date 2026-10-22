@@ -845,3 +845,7 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 # Preserve exact source visual adapter evidence and configuration bytes on checkout.
 "/config/source-monster-visual-adapter-v1.json" -text
 "/config/source-monster-visual-evidence-v1.json" -text
+
+# Exact-source identity inputs for the A0 pinned-baseline checks.
+/shared/SourceWorld/SourceCombatDataBinding.cs -text
+/tests/SourceCombatDataBinding/Program.cs -text
