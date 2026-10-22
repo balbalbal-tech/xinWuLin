@@ -10,6 +10,9 @@ public sealed partial class NewMobileRuntimeRegistry
     {
         private readonly PlayerPoolState state;
         public SharedPlayerPool(int capacity=2,int ordinaryNpcCapacity=0)=>state=new(capacity,true,ordinaryNpcCapacity);
+        // Capacity-only opt-in. Existing Host/profile constructors still use Legacy.
+        public SharedPlayerPool(NewMobilePopulationBudget populationBudget)=>state=new(populationBudget,true);
+        public NewMobilePopulationBudget PopulationBudget=>state.PopulationBudget;
         public NewMobileRuntimeRegistry CreateRegistry(MetricNavigation navigation,int rootCapacity=2,Func<uint>? readSaveOwnerFrame=null)
         {
             lock(state.Gate)
@@ -46,14 +49,24 @@ public sealed partial class NewMobileRuntimeRegistry
         internal int Registries;
         internal bool Disposed;
         internal readonly int OrdinaryNpcCapacity;
+        internal readonly NewMobilePopulationBudget PopulationBudget;
         internal PlayerPoolState(int capacity,bool shared,int ordinaryNpcCapacity=0)
+            :this(LegacyBudget(capacity,ordinaryNpcCapacity),shared) { }
+        private static NewMobilePopulationBudget LegacyBudget(int capacity,int ordinaryNpcCapacity)
         {
-            if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
-            if(ordinaryNpcCapacity is <0 or >33 || (!shared && ordinaryNpcCapacity!=0))throw new ArgumentOutOfRangeException(nameof(ordinaryNpcCapacity));
-            OrdinaryNpcCapacity=ordinaryNpcCapacity;AvatarNpcs=new(Gate,capacity+ordinaryNpcCapacity);Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
-            var addresses=new ulong[capacity+1];
+            if(capacity is <1 or >NewMobilePopulationBudget.MaximumPlayers)throw new ArgumentOutOfRangeException(nameof(capacity));
+            return NewMobilePopulationBudget.Legacy(capacity,ordinaryNpcCapacity);
+        }
+        internal PlayerPoolState(NewMobilePopulationBudget populationBudget,bool shared)
+        {
+            PopulationBudget=populationBudget??throw new ArgumentNullException(nameof(populationBudget));
+            if(!shared&&populationBudget.OrdinaryNpcCapacity!=0)throw new ArgumentOutOfRangeException("ordinaryNpcCapacity");
+            int capacity=populationBudget.PlayerCapacity,count=populationBudget.PlayerSlotArrayLength;
+            OrdinaryNpcCapacity=populationBudget.OrdinaryNpcCapacity;AvatarNpcs=new(Gate,populationBudget);Shared=shared;
+            Slots=new OwnedPlayerSlot?[count];Players=new Player?[count];Reservations=new PlayerReservation?[count];
+            var addresses=new ulong[count];
             for(int i=1;i<=capacity;i++){Slots[i]=new();addresses[i]=Slots[i]!.Address;}
-            Pool=new(capacity+1,capacity+1,addresses);
+            Pool=new(count,count,addresses);
         }
         internal void RequireLive(){ObjectDisposedException.ThrowIf(Disposed,this);}
         internal PlayerReservation Acquire(NewMobileRuntimeRegistry registry)

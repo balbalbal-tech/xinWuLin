@@ -23,11 +23,11 @@ public sealed partial class NewMobileRuntimeRegistry
         internal int OrdinaryCount {get {RequireGate();return members.Count(x=>x?.Ordinary==true);}}
         internal int Count=>members.Length; // source-style exclusive upper bound, slot0 invalid
         internal bool HasReservations {get {RequireGate();return members.Any(x=>x is not null);}}
-        internal AvatarNpcPoolState(object gate,int capacity)
+        internal AvatarNpcPoolState(object gate,NewMobilePopulationBudget populationBudget)
         {
             this.gate=gate??throw new ArgumentNullException(nameof(gate));
-            if(capacity is <1 or >35)throw new ArgumentOutOfRangeException(nameof(capacity));
-            members=new AvatarNpcReservation?[checked(capacity+1)];
+            ArgumentNullException.ThrowIfNull(populationBudget);
+            members=new AvatarNpcReservation?[populationBudget.NpcSlotArrayLength];
         }
         internal AvatarNpcReservation Acquire(NewMobileRuntimeRegistry registry,int? preferredIndex=null)
         {

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Capacity accounting only; not activation, placement or script execution authority.",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "mapId": 105,
+  "archiveSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "iniSource": {
+    "path": "\\maps\\江南区\\泉州府西.ini",
+    "sha256": "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f",
+    "gitBlob": "bd5029067ed38ff1dcf5f859864d4f36a650af07"
+  },
+  "dynamicSorts": [
+    {
+      "section": "NpcSort0",
+      "name": "野兔",
+      "attemptCount": 85,
+      "numberSourceLine": 13
+    },
+    {
+      "section": "NpcSort1",
+      "name": "灰兔",
+      "attemptCount": 100,
+      "numberSourceLine": 18
+    },
+    {
+      "section": "NpcSort2",
+      "name": "月亮兔",
+      "attemptCount": 1,
+      "numberSourceLine": 23
+    },
+    {
+      "section": "NpcSort3",
+      "name": "无赖",
+      "attemptCount": 85,
+      "numberSourceLine": 28
+    },
+    {
+      "section": "NpcSort4",
+      "name": "野猪",
+      "attemptCount": 80,
+      "numberSourceLine": 34
+    }
+  ],
+  "fixedRecords": [
+    {
+      "regionX": 98,
+      "regionY": 92,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_092\\098_Region_S.dat",
+      "sourceSha256": "c7e899b2f9f8f0cab329e1a350e8740eecf9d4bda1aeb75ec00d5a6920df8956",
+      "recordIndex": 0,
+      "recordSha256": "4a5e4f84f9bb0a585ac2c946fedc151f2fe58058589b71987406ecd01481ee5c",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 93,
+      "regionY": 93,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_093\\093_Region_S.dat",
+      "sourceSha256": "eafaf4a9c3917c8da2bc284bd555ff04880d8c58494dd5659bde57e2d621d675",
+      "recordIndex": 0,
+      "recordSha256": "ea435018942bbc3d776b9b30505f584f6ddf0e89b5ca62f49d785154f6607347",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 98,
+      "regionY": 93,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_093\\098_Region_S.dat",
+      "sourceSha256": "4d7d8d1f217417d09b4b94511bfa351c32aeb9dc79b911ce645a803e46af52bb",
+      "recordIndex": 0,
+      "recordSha256": "d20595559d48fe550e2b46813cfb4ceb6accc8e53b4ee9ee784940e20fd2169b",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 97,
+      "regionY": 94,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_094\\097_Region_S.dat",
+      "sourceSha256": "15bc32f498d2b339a0d19b16157be3c157dc9211196f4a2883ab183ebe4667db",
+      "recordIndex": 0,
+      "recordSha256": "5010df67c88a2e7cfec80628c7cd2fd6abdd53f0670382b45a9e907066352ef2",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 97,
+      "regionY": 96,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_096\\097_Region_S.dat",
+      "sourceSha256": "8472d2b213d0b0ed4ef87767a604d0f34b9ffcd1f26600697dea9a38ab2bee01",
+      "recordIndex": 0,
+      "recordSha256": "f3ef152dd665bf68788f05e2eefb474e406da1fa55f639a3dd55cc7edc626d53",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 96,
+      "regionY": 97,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_097\\096_Region_S.dat",
+      "sourceSha256": "bc36a5373ac433e611c6a3ec7326451c6e458103778036c2ba6e4550e940c0ae",
+      "recordIndex": 0,
+      "recordSha256": "16649a59369da5e5fd7ecb72de2661951a814159d4d9c5f212fa131d278ecb85",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 96,
+      "regionY": 97,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_097\\096_Region_S.dat",
+      "sourceSha256": "bc36a5373ac433e611c6a3ec7326451c6e458103778036c2ba6e4550e940c0ae",
+      "recordIndex": 1,
+      "recordSha256": "c1fc93259c088188f978af2e36ee85962ad9460a1bfd66a1e55f490002cb4fa0",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 97,
+      "regionY": 97,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_097\\097_Region_S.dat",
+      "sourceSha256": "41a175af05e0e5f167e0de579f21be170ece0b1a44c8ff36391da018c403c56a",
+      "recordIndex": 0,
+      "recordSha256": "c6b311c673a4a5ab0193ee781cb49e0d91429eb0d3483f943e7395934141236b",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 93,
+      "regionY": 99,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_099\\093_Region_S.dat",
+      "sourceSha256": "cc75763145bc1b6631e90c6b6af2ae77516b4504fb75346892f0b905babf3205",
+      "recordIndex": 0,
+      "recordSha256": "0322ece9d40165adb708b1e276acf201072f6e366436d6558d63371d0a850cab",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    },
+    {
+      "regionX": 95,
+      "regionY": 99,
+      "sourcePath": "\\maps\\江南区\\泉州府西\\v_099\\095_Region_S.dat",
+      "sourceSha256": "63d3b56ed4ce630152cf76498eeb4a4557ac9328e978e9aff2f26f028114b58c",
+      "recordIndex": 0,
+      "recordSha256": "044bfea5405dce54936f957c70b4e069579136ed2362fff83d450e73d9331551",
+      "templateKey": "藏红花",
+      "displayName": "草药"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "priority-maps.json",
+      "sha256": "f7e2e454523d1a38122ba039ab0c870dba5cb4236bdf90b1de35068695908744"
+    },
+    {
+      "path": "priority-fixed-npcs.json",
+      "sha256": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4"
+    },
+    {
+      "path": "native-loader-audit/region-audit.json",
+      "sha256": "bce960ef15329fc23401f10705417d710c0c9712c1ede5f5f276dfde83ccd00d"
+    }
+  ],
+  "dynamicCountSemantics": "Number gives attempted creations; failed attempts also advance.",
+  "fixedCountSemantics": "One attempt per static record; these ten herb entries are not ten additional combat monsters.",
+  "activatable": false
+}
