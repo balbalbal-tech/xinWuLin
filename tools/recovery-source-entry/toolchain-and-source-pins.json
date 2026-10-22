@@ -1,0 +1,157 @@
+{
+  "schema": "source-entry-recovery-toolchain-v1",
+  "repository": "balbalbal-tech/xinWuLin",
+  "sourceBaseCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "client": {
+    "commit": "396c837a5926f49cb82ed77743f273ebe89916b5",
+    "project": "client/Jianxia2.Client.csproj",
+    "projects": [
+      "client/Jianxia2.Client.csproj",
+      "shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+      "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "shared/Jianxia2.Shared.csproj"
+    ],
+    "productionChanges": [
+      {
+        "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+        "afterGitBlob": "83301cd0142389ce6d06cd48f99dec70d6f72139",
+        "afterSha256": "13fe72d7419c55e07dd5c7fbeaf120183535902c240bb2625fac5a3be67a9b20",
+        "bytes": 60843
+      },
+      {
+        "path": "client/Business/BusinessMain.MobileScopeAttachments.cs",
+        "afterGitBlob": "e200e73d3e89c7cec5a25ca010e195486ceff263",
+        "afterSha256": "f490d48b0237efa39caaf793f659e1088e92e4387eec81155ecd74d840104567",
+        "bytes": 3544
+      }
+    ],
+    "observedSourceIdentity": {
+      "algorithm": "SHA256 over sorted UTF-8 path NUL decimal bytes NUL SHA256 LF records",
+      "sha256": "23d7bca9bef5fdf4687b565905a2ab74505688ee6af2a24d9e165cd62422632f",
+      "files": 1261
+    },
+    "observedCSharpFiles": 1253,
+    "observedBuild": "0 warnings, 0 errors on known restored source set",
+    "remainingUnknown": "client/assets/maps/textures was not completely enumerated; no whole-repository source-completeness claim"
+  },
+  "host": {
+    "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "project": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "projects": [
+      "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj",
+      "server/GS/Files/Recovered.GsFiles.csproj",
+      "server/GS/Pak/Recovered.GsPak.csproj",
+      "runtime/MobileSourceMovementOrder/Jianxia2.MobileSourceMovementOrder.csproj",
+      "server/GS/SendBuffer/GsFoundation.SendBuffer.csproj",
+      "server/GS/SourceLoop/GsFoundation.SourceLoop.csproj",
+      "server/GS/Lifecycle/GsFoundation.Lifecycle.csproj",
+      "server/GS/SourceFrameClock/GsFoundation.SourceFrameClock.csproj",
+      "server/GS/PlayerBaseRecordSource/GsFoundation.PlayerBaseRecordSource.csproj",
+      "server/GS/PlayerBaseAttributes/GsFoundation.PlayerBaseAttributes.csproj",
+      "server/GS/PlayerZeroAttackSource/GsFoundation.PlayerZeroAttackSource.csproj",
+      "server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj",
+      "server/GS/SystemTimeTask/Recovered.SystemTimeTask.csproj",
+      "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "server/GS/WorldSetTime24/GsFoundation.WorldSetTime24.csproj",
+      "server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+      "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "server/GS/PlayerPreCheckerLeaves/GsFoundation.PlayerPreCheckerLeaves.csproj",
+      "server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj",
+      "server/GS/PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj",
+      "shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+      "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+      "server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj",
+      "server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+      "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+      "server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+      "server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+      "server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+      "server/GS/CheckerRouting/GsFoundation.CheckerRouting.csproj",
+      "server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+      "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+      "runtime/MobileMetric/Jianxia2.MobileMetric.csproj",
+      "shared/Jianxia2.Shared.csproj",
+      "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "runtime/MobileWorldRegions/Jianxia2.MobileWorldRegions.csproj",
+      "server/GS/WorldSlotAllocation/Recovered.GsWorldSlotAllocation.csproj",
+      "server/GS/Maps/Recovered.GsMaps.csproj",
+      "server/GS/RegionTopology/GsFoundation.RegionTopology.csproj",
+      "server/GS/RegionReceivers/GsFoundation.RegionReceivers.csproj",
+      "server/GS/RegionGrid/Recovered.GsRegionGrid.csproj",
+      "server/GS/PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj",
+      "server/GS/PlayerCallbackBinding/GsFoundation.PlayerCallbackBinding.csproj",
+      "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj",
+      "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj",
+      "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj",
+      "server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj",
+      "server/GS/ActorCommands/GsFoundation.ActorCommands.csproj",
+      "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+      "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+      "server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj",
+      "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj",
+      "server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj",
+      "server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj",
+      "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+      "server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj",
+      "server/GS/AllocationArithmetic/GsFoundation.AllocationArithmetic.csproj",
+      "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+      "server/GS/ActiveAiOwnership/GsFoundation.ActiveAiOwnership.csproj",
+      "server/GS/ActiveEnemySearch/GsFoundation.ActiveEnemySearch.csproj",
+      "server/GS/NativeSkill701/GsFoundation.NativeSkill701.csproj",
+      "server/GS/PassiveAdmission1228/Admission1228.csproj",
+      "server/GS/PassiveRegeneration1228/GsFoundation.PassiveRegeneration1228.csproj",
+      "server-business/ModernLua/Jianxia2.BusinessScripts.csproj",
+      "server/GS/EventCenterStatistics/GsFoundation.EventCenterStatistics.csproj"
+    ],
+    "observedSourceIdentity": {
+      "algorithm": "SHA256 over sorted UTF-8 path NUL decimal bytes NUL SHA256 LF records",
+      "sha256": "225be35ac36223c68094ee25bcb2a010d641633310b52630657c35b8dba27086",
+      "files": 1416
+    },
+    "observedCSharpFiles": 1165,
+    "observedBuild": "0 warnings, 0 errors; unmodified source baseline"
+  },
+  "nativeBridge": {
+    "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "path": "server-business/ModernLua/native/business_lua.c",
+    "bytes": 13971,
+    "sha256": "a6489c988fb988e649354e6e11437c1f731aa59f092d167d0814499f56c14b67",
+    "gitBlob": "da791dcdada206d86b43454d9133060e76c4c449",
+    "observedBuild": "official Lua static PIC archive and original bridge shared library; no original GS execution"
+  },
+  "toolchain": {
+    "dotnet": {
+      "version": "8.0.426",
+      "platform": "linux-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.426/dotnet-sdk-8.0.426-linux-x64.tar.gz",
+      "bytes": 216970509,
+      "sha512": "8141d01bdc53f604aed3bb661b604707a64209f8a947cd81bf95b4f518951593d77864069191f54ea5e84362a409da6b0f69074bf893b283d7e0cf93e2bf20a8"
+    },
+    "godot": {
+      "version": "4.6.3-stable",
+      "edition": "mono_linux_x86_64",
+      "file": "Godot_v4.6.3-stable_mono_linux_x86_64.zip",
+      "bytes": 100887313,
+      "sha512": "962c4f5fd3a704de36c9dedcb2f5f6c973065ac8ed8fd6e12c7ebf7e48c3852d774bcef2ccf76b50b206c0c564ceea54315e2943e76e397529923e7de680508e",
+      "packageSource": "Official Godot distribution, GodotSharp/Tools/nupkgs"
+    },
+    "lua": {
+      "version": "5.5.1",
+      "url": "https://www.lua.org/ftp/lua-5.5.1.tar.gz",
+      "bytes": 398643,
+      "sha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+    },
+    "converterObservedEnvironment": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "runtimeAcceptance": "Separate from compilation and byte identity. No account, save, server admission or session material is part of this recipe."
+}
