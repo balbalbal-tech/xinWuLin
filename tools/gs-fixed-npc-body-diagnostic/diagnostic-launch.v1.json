@@ -1,0 +1,24 @@
+{
+  "schema": "NEW-isolated-fixed-body-launch-v1",
+  "profilePath": "dependencies/planner/configuration/selected-body-profiles.v1.json",
+  "profileSha256": "dd30d4fa5d2e50cee8f735695619e189c8b92218ae7d8e5e78b6a8b7b4cc1493",
+  "profileId": "NEW-gs100-one-selected-real-body-v1",
+  "seedFixtureRoot": "../evidence-source/seed",
+  "sourcePlanIdentity": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+  "originIdentity": "0ed148cda4b45b7b6f216d0b4500d902f2be09a1b3d0bb5fcfbf41a9ef856c1a",
+  "sourceRoots": {
+    "unity": "../evidence-source/witnesses/unity-source",
+    "xin": "../evidence-source/witnesses/xin-source"
+  },
+  "assetDirectory": "../evidence-source/witnesses/xin-source/client/assets/characters",
+  "assetManifestWitnessKey": "xin/client/assets/characters/manifest.json",
+  "camera": {
+    "x": 2.0,
+    "y": 1.4,
+    "z": 3.0,
+    "targetX": 0.0,
+    "targetY": 0.5,
+    "targetZ": 0.0,
+    "orthographicSize": 1.65
+  }
+}

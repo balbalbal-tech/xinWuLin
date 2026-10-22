@@ -1,0 +1,58 @@
+{
+  "schema": "NEW-isolated-body-result-contract-v1",
+  "managed": {
+    "file": "logs/gui-managed-attempt-NNN/result.json",
+    "status": "PASS_MANAGED_DIAGNOSTIC_BOUNDARY_ONLY",
+    "checks": 41,
+    "rejects": 25,
+    "runtimeReady": 0,
+    "godotRun": false
+  },
+  "engine": {
+    "file": "logs/gui-engine-attempt-NNN/result.json",
+    "status": "PASS_ENGINE_BODY_DIAGNOSTIC_NOT_WORLD_NPC",
+    "checks": 18,
+    "runtimeReady": 0,
+    "runtimeUid": null,
+    "selectedClientEntry": null,
+    "naturalPlayback": {
+      "minimumSamples": 8,
+      "fields": [
+        "EngineFrame",
+        "ElapsedSeconds",
+        "AnimationPositionSeconds",
+        "CompletedWraps",
+        "MaximumPoseDelta",
+        "LocalBoneTransforms"
+      ],
+      "poseComponentsPerBone": 12,
+      "finiteNumbersOnly": true,
+      "minimumCompletedWraps": 2,
+      "threshold": 1e-06,
+      "noSeekAdvanceOrManualPoseChanges": true,
+      "maximumSamples": 512,
+      "historicalObservedSamples": 64
+    },
+    "captures": {
+      "count": 3,
+      "fields": [
+        "FileName",
+        "ElapsedSeconds",
+        "AnimationPositionSeconds",
+        "Bytes",
+        "Sha256"
+      ],
+      "visualReviewRequired": true
+    },
+    "falseFields": [
+      "worldRosterAllocated",
+      "originalWorldDbReverified",
+      "fullPrefabAnimationCollectionComplete",
+      "historicalAttachmentCompletenessKnown",
+      "fullSourceHistoricalRestored",
+      "sourceProjectionApplied",
+      "scriptExecuted"
+    ]
+  },
+  "retention": "Full natural pose traces and PNGs are locally generated evidence. Git stores this schema and a small results/hash summary, not original assets, traces, or images."
+}

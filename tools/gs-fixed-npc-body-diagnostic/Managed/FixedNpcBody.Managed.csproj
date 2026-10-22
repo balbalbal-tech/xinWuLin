@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems><ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets><ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps><AssemblyName>FixedNpcBody.Managed</AssemblyName></PropertyGroup>
+<ItemGroup>
+  <Compile Include="DiagnosticBodyRequest.cs" />
+  <Compile Include="DiagnosticInputs.cs" />
+  <Compile Include="DiagnosticPaths.cs" />
+  <Compile Include="../dependencies/planner/source/FixedNpcDisplayContract.cs" />
+  <Compile Include="../dependencies/planner/source/FixedNpcDisplayPlanner.cs" />
+  <Compile Include="../dependencies/planner/source/ReviewedSelectedBodyProfile.cs" />
+  <Compile Include="../dependencies/seed/production/Gs100FixedNpcEvidence.g.cs" />
+  <Compile Include="../dependencies/seed/production/SourceFixedNpcBytes.cs" />
+  <Compile Include="../dependencies/seed/production/SourceFixedNpcPlanner.cs" />
+  <Compile Include="../dependencies/seed/production/SourceFixedNpcSeeds.cs" />
+  <ProjectReference Include="../build-projects/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj" />
+</ItemGroup>
+</Project>

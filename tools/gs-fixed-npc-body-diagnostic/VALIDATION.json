@@ -1,0 +1,161 @@
+{
+  "historicalExecutedCandidate": {
+    "managedChecks": 41,
+    "rejectionSubset": 25,
+    "engineChecks": 18,
+    "naturalSamples": 64,
+    "loopWraps": 2,
+    "managedBuildWarnings": 0,
+    "managedBuildErrors": 0,
+    "engineBuildWarnings": 0,
+    "engineBuildErrors": 0,
+    "fullTraceSha256": "2992606cf501e3cbf73882930e18796c1acdf9984362f2dcb722ef199ad15132",
+    "captures": [
+      {
+        "FileName": "body-natural-a.png",
+        "ElapsedSeconds": 0.2769999999999999,
+        "AnimationPositionSeconds": 0.20207933333333333,
+        "Bytes": 92570,
+        "Sha256": "3ff09e849593bd0d452127825f4577be6aae63db756c317da95a933fceb8dc2a"
+      },
+      {
+        "FileName": "body-natural-b.png",
+        "ElapsedSeconds": 0.972,
+        "AnimationPositionSeconds": 0.9325072222222213,
+        "Bytes": 92232,
+        "Sha256": "a32ef8dc1f43e8e248ad45c1e3c55d9745ab2df9ea44d73ec6479d81efcede8d"
+      },
+      {
+        "FileName": "body-diagnostic.png",
+        "ElapsedSeconds": 2.845,
+        "AnimationPositionSeconds": 0.27440646003722924,
+        "Bytes": 92573,
+        "Sha256": "d19ae5d3f6c0d45079a69933b93ce810c1529a90c238cc6bcb6df89c6bcfdaf0"
+      }
+    ],
+    "visualReview": "Rear-oblique body, hat, robe, sleeves and texture reviewed. Front face, feet and world grounding were not validated.",
+    "sourceRecord": {
+      "sourcePlanIdentity": "0c19614f13832d91661d0608b4c7dc33a294e471e41ed3100d34d8ce35f11c4b",
+      "originIdentity": "0ed148cda4b45b7b6f216d0b4500d902f2be09a1b3d0bb5fcfbf41a9ef856c1a",
+      "runtimeReady": 0
+    },
+    "scope": "Original non-portable candidate only; not validation of this relocated wrapper."
+  },
+  "portableValidation": {
+    "status": "PASS_LIMITED_ISOLATED_BODY_DIAGNOSTIC_REVISION_2_ATTEMPT_002",
+    "managedChecks": 41,
+    "rejectionSubset": 25,
+    "engineChecks": 18,
+    "managedSteps": 6,
+    "engineSteps": 7,
+    "allStepExitCodesZero": true,
+    "managedBuildWarnings": 0,
+    "managedBuildErrors": 0,
+    "engineBuildWarnings": 0,
+    "engineBuildErrors": 0,
+    "managedBuildSeconds": 10.650798884998949,
+    "engineBuildSeconds": 11.553121898999962,
+    "allManagedAndEngineLogsErrorCount": 0,
+    "allManagedAndEngineLogsScriptErrorCount": 0,
+    "engineVsyncWarningRetained": false,
+    "independentManagedInputPins": 206,
+    "independentEngineInputPins": 208,
+    "inputErrors": [],
+    "naturalSamples": 66,
+    "recomputedWraps": 2,
+    "poseDeltaRecomputedAsFloat32": true,
+    "maximumPoseDeltaPerNaturalCycle": {
+      "0": 0.016299106180667877,
+      "1": 0.00812626350671053,
+      "2": 0.007881364785134792
+    },
+    "captures": [
+      {
+        "FileName": "body-natural-a.png",
+        "ElapsedSeconds": 0.28,
+        "AnimationPositionSeconds": 0.22752099999999995,
+        "Bytes": 92584,
+        "Sha256": "d288e2a3a145c73d66996c795a63c0dccb0f8a40e988c481289ba917065412b8"
+      },
+      {
+        "FileName": "body-natural-b.png",
+        "ElapsedSeconds": 0.9550000000000001,
+        "AnimationPositionSeconds": 0.9136276666666633,
+        "Bytes": 92182,
+        "Sha256": "877e19565981beffc7b5db2676a90019ef78ccafecd2c80dea386d8dbfd74b39"
+      },
+      {
+        "FileName": "body-diagnostic.png",
+        "ElapsedSeconds": 2.8369999999999997,
+        "AnimationPositionSeconds": 0.2752497933705657,
+        "Bytes": 92615,
+        "Sha256": "f0ab268a8b8bdeb7eca241017479f37c2bf4cb19867f01ebbe5b213e184cb85a"
+      }
+    ],
+    "captureDimensions": [
+      960,
+      720
+    ],
+    "visualReview": {
+      "personallyViewedAllThree": true,
+      "bodyTextureAndBoundSkin": "LIMITED_OBSERVED_PASS",
+      "edgeClippingObserved": false,
+      "missingTextureOrExplodedSkinObserved": false,
+      "idle": "Subtle sleeve and robe silhouette changes visible, supported by independently recomputed pose trace.",
+      "limitations": [
+        "Rear three-quarter view only; front/face unverified.",
+        "Feet covered by robe; no ground, grounding, name/HP, UID, roster or interaction.",
+        "Opaque neutral background, not transparent-world compositing.",
+        "Prior engine attempt had 956 MIT-SHM BadValue errors and is retained. This clean run does not establish a platform fix."
+      ]
+    },
+    "runtimeReady": 0,
+    "platformRootCause": "UNKNOWN; one clean reproduction does not establish a fix",
+    "sha256": {
+      "prepared": "5de695b1e7c7386baa5388c3207ca56839529fa0589ce356bb18089a60878e61",
+      "managedResult": "4ede229fef5680a7b379b0f1e001bfba53f4f94f3ce26cdf4917148553c3c1f7",
+      "engineResult": "f716cf5f5de85c4130321eb4b29e7a4a5fc7ad6cf14943a28e377550d35e478f",
+      "fullTrace": "6b14df2599c1ac5e9127429f92d71d28f0774cee128d4536a66979d901e74edd",
+      "engineLog": "8243f08c50d8d4d24884222b7f82f6e3a0246014659fc407ebc7b496569d8bd3",
+      "independentVisualAndTraceReview": "10bc4c911a07d384a9cfdca8fc6771fd98fa1970335275e6974f9de5b6794df0",
+      "independentEngineAfter": "22809b46c0180205f4cc3b2a0161533ce774fc841ac05b66352bf67bb0e78d8c",
+      "testedProposal": "acb6378afd89115dfd730480923173766e920bd23e634779fe748dc973122e7d",
+      "testedRunner": "ffa703fd91ecc38e7b3818481717351264820da7bd3370e1d40a55da893f8e8a"
+    }
+  },
+  "notCovered": [
+    "Authenticated world roster",
+    "Full prefab animation collection",
+    "Original worlddb reconstruction",
+    "AI, collision, interaction, damage, or any gameplay capability",
+    "Parent Client integration"
+  ],
+  "portableAttempt1": {
+    "managedChecks": 41,
+    "managedRejects": 25,
+    "managedBuildWarnings": 0,
+    "managedBuildErrors": 0,
+    "engineOverallStatus": "FAIL_ENGINE_ERROR_LOG",
+    "automaticWrapperReportedStatus": "PASS_INCORRECT_HEALTH_ACCEPTANCE",
+    "engineErrorCount": 956,
+    "scriptErrorCount": 0,
+    "engineAssertions": 18,
+    "naturalSamples": 67,
+    "wraps": 2,
+    "captureCount": 3,
+    "runtimeReady": 0,
+    "engineLogSha256": "31ce6f3c81fd002084a19908496e2edb593b7d7481d39db62db00f8267175304",
+    "automaticResultSha256": "6af6dfb7c619a83a6f33cd6cb918b8a75361dceaa5245f2e2be12dbee68b742a",
+    "rawOutputResultSha256": "4b6234fff1d57a3d062c9e8ad08046b6c869f92f86adedd49e8245b2cd57ab14",
+    "rootCause": "UNKNOWN",
+    "oldResultsPreserved": true,
+    "xExtension": "MIT-SHM (existing GUI xdpyinfo major opcode 130)",
+    "xauthorityWasPresent": true
+  },
+  "portableGateRevision2": {
+    "status": "EXECUTED_ONE_FRESH_MANAGED_AND_ENGINE_REPRODUCTION",
+    "changes": "Runner log health gate and limited invocation observations only; original five C# files, scene, projects and data unchanged. Explicit empty XAUTHORITY when absent restores old launcher semantics without claiming causality.",
+    "pythonGateCasesPassed": 12,
+    "purpose": "This independently observed run was clean. The earlier MIT-SHM failure remains valid and its root cause is unknown; no platform fix is claimed."
+  }
+}
