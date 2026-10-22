@@ -1,0 +1,192 @@
+{
+  "schema": "fixed-npc-display-reproduction-pins-v1",
+  "parentCommit": "011fd6402e3c8a33cbac5ded3e726277b2eced6e",
+  "dependencyObservedCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "dependencyOidsAlsoVerifiedInParent": true,
+  "candidateInputs": [
+    {
+      "path": "source/FixedNpcDisplayContract.cs",
+      "bytes": 11138,
+      "sha256": "97ecc0f0d78c2687defbcf245685a98f90145f11574e98b461380ee71726dd9b",
+      "originalExecutedBytesUnchanged": true
+    },
+    {
+      "path": "source/FixedNpcDisplayPlanner.cs",
+      "bytes": 14619,
+      "sha256": "73f070d36f96d6e4bdb253e05d3f42493faf9777575d8cf545783223a4144631",
+      "originalExecutedBytesUnchanged": true
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 21800,
+      "sha256": "d744a83fe2ff4df7761d8b20bb47f5f27a24077cba6d3e20e54da34fdff20aa0",
+      "originalExecutedBytesUnchanged": true
+    },
+    {
+      "path": "tests/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "originalExecutedBytesUnchanged": true
+    },
+    {
+      "path": "verify-static.py",
+      "bytes": 3400,
+      "sha256": "5824d275dc33a3ab8a624fdbe5cb5f9461be054cfe3d475a2b1046890eaf0a31",
+      "originalExecutedBytesUnchanged": true
+    }
+  ],
+  "seedFiles": [
+    {
+      "bytes": 58442,
+      "sha256": "46a364d5263fa44e3580c2ca977878cb8089c03294247125a21083ee3f8beced",
+      "gitBlob": "cda4c10e352b6af027bc90054d2205d6f147c946",
+      "path": ".gitattributes"
+    },
+    {
+      "bytes": 11733,
+      "sha256": "52400c125b3f3f8f1540344fc64b8639862c362448b468a444e5afbf2a354f29",
+      "gitBlob": "6b3bf13f7f776aed89491aeb5fe342728ad8ea8d",
+      "path": "tests/SourceFixedNpcSeeds/evidence/VALIDATION.json"
+    },
+    {
+      "bytes": 140205,
+      "sha256": "cfa2c945f6ce9dfc6fa07722b47fbe6924d937933d7834ca00b546f67a5c77a4",
+      "gitBlob": "48ca66038defb70b2f65ce767a5849b7cd21af9c",
+      "path": "tests/SourceFixedNpcSeeds/evidence/defaults-fixed-npc-facts.json"
+    },
+    {
+      "bytes": 809,
+      "sha256": "31dd24916c20a19e74f64a3b4defbf1a03d95be138efafdd63684cf520326551",
+      "gitBlob": "590c554293eac10c8c6b3b9ea88ddea637bf3b1a",
+      "path": "tests/SourceFixedNpcSeeds/evidence/measured-catalog-assemblies.json"
+    },
+    {
+      "bytes": 124677,
+      "sha256": "cd42b0eb1962c419b219ea7c40c408cb847a7082c41a4a6df372311bb10e9437",
+      "gitBlob": "5366fadc7ff1e29f9304d88e2141251414667d33",
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-fixtures.zip"
+    },
+    {
+      "bytes": 17936,
+      "sha256": "be6419ba15e2efe75356541686897e2cf1a87b30c7255574f3331851e783ecee",
+      "gitBlob": "125e7fe60b9da52bb5e44eab622d3a0026ab94d9",
+      "path": "tests/SourceFixedNpcSeeds/fixtures/source-inputs.json"
+    },
+    {
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "gitBlob": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "path": "tests/SourceFixedNpcSeeds/original/NuGet.Config"
+    },
+    {
+      "bytes": 24971,
+      "sha256": "aaa0f456eb5af2b3d00a0e667b0e830801196705498386bc3cef590e51693a16",
+      "gitBlob": "ce9bdf892a849f479f7a0bbe97dd21e4efb73c4c",
+      "path": "tests/SourceFixedNpcSeeds/original/Program.cs"
+    },
+    {
+      "bytes": 958,
+      "sha256": "65b9050fa2b5804a704f70cd5b9b86cb73df2ca62ed55dd377ff761dfa662c38",
+      "gitBlob": "a44124004803784b1ba02612fd66443342211615",
+      "path": "tests/SourceFixedNpcSeeds/original/SourceFixedNpcSeeds.Tests.csproj"
+    },
+    {
+      "bytes": 37710,
+      "sha256": "bd68e0313f605c6b4216bdd88057a1a1004a106cfcb50dc61591e00f06a2029e",
+      "gitBlob": "c4cd6998c5d1e76ac0f6f23b42720c63655538cc",
+      "path": "tests/SourceFixedNpcSeeds/review/Program.cs"
+    },
+    {
+      "bytes": 7371,
+      "sha256": "06a87ba055cf39adb6dd6184ea4d88e485a52a9e24f7f99573fb2c42699b1c11",
+      "gitBlob": "33073ac9ae258c3a2658bc05a6520738391049d1",
+      "path": "tests/SourceFixedNpcSeeds/run.py"
+    },
+    {
+      "bytes": 6509,
+      "sha256": "2011b87bb47a0b1685179081d556164e43ad4abc0aad8ea33a047c1a7f0643da",
+      "gitBlob": "84b47eb666ab20a897b0c593a63b54188fb64aa8",
+      "path": "tools/gs-fixed-npc-seeds/README.md"
+    },
+    {
+      "bytes": 7991,
+      "sha256": "dee1d99818f39cbd1d82b47416d82b62bf31eb0413f1411182e07e056409344b",
+      "gitBlob": "0c40c803b44668205c61ec6e69a472f2cebf2bea",
+      "path": "tools/gs-fixed-npc-seeds/production/Gs100FixedNpcEvidence.g.cs"
+    },
+    {
+      "bytes": 7921,
+      "sha256": "23f658eeaf923f57fcdc0f7a7186e6e98f91c1925db88f8deba2eae1502554fd",
+      "gitBlob": "ee64279a996a0935c83f854a0461e468a9a18e9c",
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcBytes.cs"
+    },
+    {
+      "bytes": 8307,
+      "sha256": "749770bbc960e1dcee2524ac3678014ac1d4839a093cfeb0204a38efccd14e14",
+      "gitBlob": "bfd4b1949b8c2918dd0b5644af6608ee659c8669",
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcPlanner.cs"
+    },
+    {
+      "bytes": 13115,
+      "sha256": "06388010e0a4743cd8bde1df4a9338ef5ef4aa1260248560a15893b90e512209",
+      "gitBlob": "b419a81713afa5c18ed65a8b5baa4fa23ac39bdb",
+      "path": "tools/gs-fixed-npc-seeds/production/SourceFixedNpcSeeds.cs"
+    }
+  ],
+  "dependencyFiles": [
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "bytes": 699,
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "gitBlob": "3aa107ada9dc2f8c3552d75a0cbbe2621d5aaa99"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "bytes": 14984,
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "gitBlob": "c208f41585c5227213c6dfcbb609254a192684b2"
+    },
+    {
+      "path": "server/GS/Files/Recovered.GsFiles.csproj",
+      "bytes": 917,
+      "sha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032",
+      "gitBlob": "80f4507e026c462e196ca7237b182d0fdd820ace"
+    },
+    {
+      "path": "server/GS/Files/Recovered_GsFileSource.cs",
+      "bytes": 7764,
+      "sha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6",
+      "gitBlob": "a08071b66a59ed81fd8cfa6131ba7b26abb4065b"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj",
+      "bytes": 874,
+      "sha256": "63313e286913992f6f90fc7d9a29b58bae515503bd085b9bfe9fbd02221c3ff7",
+      "gitBlob": "98211b6c1b07611ebdeb7082f165cd4f82c64e28"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogModels.cs",
+      "bytes": 8391,
+      "sha256": "c83a9d2ac19c42c5b80db5e1049425cf57b689e67e2740818bec9e8313f0769d",
+      "gitBlob": "6a69f3a3b7ca759dfc9f999a94e449ef975204cd"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogParser.cs",
+      "bytes": 11715,
+      "sha256": "cb36e4a195dfe71d437e6e3fe33b32f4fec64b7a02ff0b97aae9292eb58fb8b1",
+      "gitBlob": "a4ba3e0c411c9ef0ad334d18bb97c912188e26a5"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogReader.cs",
+      "bytes": 8062,
+      "sha256": "865e8a7483a42930821315a55c45f420e90f6d4954cf384293e014674e149522",
+      "gitBlob": "6818d979d58aa46b5e8528ced442ffec530f6447"
+    }
+  ],
+  "fixtures": {
+    "archivePath": "tests/SourceFixedNpcSeeds/fixtures/source-fixtures.zip",
+    "manifestPath": "tests/SourceFixedNpcSeeds/fixtures/source-inputs.json",
+    "uniqueFiles": 41,
+    "pins": 42
+  }
+}
