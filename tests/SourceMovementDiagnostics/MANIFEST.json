@@ -1,0 +1,150 @@
+{
+  "status": "FROZEN_PRODUCTION_AND_PORTABLE_INPUTS_NOT_YET_PORTABLE_RERUN",
+  "production": [
+    {
+      "path": "client/Business/BusinessMain.MobileReconnect.cs",
+      "beforeSha256": "1e64f714e1b8bb7d255cbaad8000011bf63e3800179a54e5cef2a507073d274f",
+      "afterSha256": "d1b7cefa3e48ee73a1ff0d2fb3ac1a1711d04d9b2817b886a03ed4780ec7e73d",
+      "bytes": 6939
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "beforeSha256": "1aaa7a8357b4b6413713966428fc12af040a83d735eefb32c69f452462a69ab1",
+      "afterSha256": "5f2ce37cc0b8b53b5c8a0804119738bb1519df0d108cd35fdfed559bdecbdc7d",
+      "bytes": 14903
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs",
+      "beforeSha256": null,
+      "afterSha256": "0a453c9a0da59792413cb9df13728f260b9a94da0c3eba36585493af583d999b",
+      "bytes": 4172
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs",
+      "beforeSha256": "02e4852fd79164a09aeb9ef8efbf47a088c04ddb1246107c795964d24f0ccc01",
+      "afterSha256": "d65bf965bc5597454f66c3cfee1c43457ca4bd295d762f9f58853514fdfc9243",
+      "bytes": 6473
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "beforeSha256": "1ba659e65df2080fc3ef78c8b1de0efe451fed45d4429520c3fc23abc50dff14",
+      "afterSha256": "b1ef26772e4aafca8a63731bc3bd23d28d70b3c2445569d4732e73cc08c8e37c",
+      "bytes": 119267
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "beforeSha256": "144489eb08e1ebc8dc0cf5dd657d499a4ee151bf817289c1a2a2f6b961db91c3",
+      "afterSha256": "f007d202cc465d722b960938a9c92a8c013dcb9f5933710229518d6cb607ac62",
+      "bytes": 13536
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceMovementDiagnostics.cs",
+      "beforeSha256": null,
+      "afterSha256": "0c1db0df06c89e250292011859c0fa8dbdaecc6e570f726bd99e91cd59425457",
+      "bytes": 4549
+    },
+    {
+      "path": "shared/SourceWorld/SourceMovementDiagnostics.cs",
+      "beforeSha256": null,
+      "afterSha256": "365f0598fac1bf4451a481b229cd7f746ef3699f16baf1bb55b0b4d46bbaabe0",
+      "bytes": 6206
+    }
+  ],
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileReconnect.cs",
+      "bytes": 6939,
+      "sha256": "d1b7cefa3e48ee73a1ff0d2fb3ac1a1711d04d9b2817b886a03ed4780ec7e73d"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 14903,
+      "sha256": "5f2ce37cc0b8b53b5c8a0804119738bb1519df0d108cd35fdfed559bdecbdc7d"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs",
+      "bytes": 4172,
+      "sha256": "0a453c9a0da59792413cb9df13728f260b9a94da0c3eba36585493af583d999b"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs",
+      "bytes": 6473,
+      "sha256": "d65bf965bc5597454f66c3cfee1c43457ca4bd295d762f9f58853514fdfc9243"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 119267,
+      "sha256": "b1ef26772e4aafca8a63731bc3bd23d28d70b3c2445569d4732e73cc08c8e37c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "bytes": 13536,
+      "sha256": "f007d202cc465d722b960938a9c92a8c013dcb9f5933710229518d6cb607ac62"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceMovementDiagnostics.cs",
+      "bytes": 4549,
+      "sha256": "0c1db0df06c89e250292011859c0fa8dbdaecc6e570f726bd99e91cd59425457"
+    },
+    {
+      "path": "shared/SourceWorld/SourceMovementDiagnostics.cs",
+      "bytes": 6206,
+      "sha256": "365f0598fac1bf4451a481b229cd7f746ef3699f16baf1bb55b0b4d46bbaabe0"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/BaselineGameConnection.cs.fixture",
+      "bytes": 13391,
+      "sha256": "1aaa7a8357b4b6413713966428fc12af040a83d735eefb32c69f452462a69ab1"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/DiagnosticTests.csproj",
+      "bytes": 1879,
+      "sha256": "1ae29d982c85c7407ebf832c4bd4503053c366782c13ae0aead345ff4e0df9d0"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/EVIDENCE.json",
+      "bytes": 6876,
+      "sha256": "7df0cb2da7ea0eb1608a5ce8766809a0d11486c57e32dcd19aef000b748bdbd7"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/EXTRACTION.json",
+      "bytes": 343,
+      "sha256": "5d6110ad14c9ea2d64d7f5c71b4776924f25632e717ebbbf66ae335985443c58"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/ExtractedMovementMethods.cs",
+      "bytes": 944,
+      "sha256": "8d108133dd055ee46a9e2039d93862f99959c88734b2bf21e4a0348eef61b053"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/FacadeBoundaryFixture.cs",
+      "bytes": 1046,
+      "sha256": "1ef5daf4d52c5e783cef12e329bcbb959b5e22744a59a0d0b5ce784412ffe35f"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/Program.cs",
+      "bytes": 19466,
+      "sha256": "9bc33a1806e5ce57a726b9e8e22575cee321f358f89348edc566f8343a4e1a82"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/README.md",
+      "bytes": 6178,
+      "sha256": "0fc06f245a1e4eca39032c46e3730107fc7e92cd290b201f91587ae26129317d"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/run.py",
+      "bytes": 7268,
+      "sha256": "575a3a243ba49aa54778a76cfa677585fda52f6917bd5d05336f85215846103d"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/verify-extraction.py",
+      "bytes": 1255,
+      "sha256": "8d0fe1eaa02a98a55fb48ed0c80300a4f4fe2cb4b5535239068c948c70fb3333"
+    }
+  ]
+}

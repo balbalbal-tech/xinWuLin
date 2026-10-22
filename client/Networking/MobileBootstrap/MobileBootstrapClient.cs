@@ -1044,13 +1044,15 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private void QueueMovement(MobilePacket packet)
     {
         var stop = _movementScope.Token;
-        _movementTail = SendMovementAfter(_movementTail, packet, stop);
+        _movementTail = SendMovementAfter(_movementTail, packet, stop, CaptureSourceMovementQueued(packet));
     }
-    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop)
+    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop, Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticEvent? observation)
     {
         await prior;
-        if (stop.IsCancellationRequested) return;
-        await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+        if (stop.IsCancellationRequested)
+        { ObserveSourceMovementWrite(observation, GameConnection.BinaryWriteOutcome.CancelledBeforeWrite); return; }
+        if (observation is null) await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+        else await SendSourceMovementObserved(packet, stop, observation);
     }
     public void FailPresentation(string reason)
     {

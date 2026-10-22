@@ -152,16 +152,33 @@ public sealed class GameConnection : IDisposable
         return client is null||cancel is null||cancel.IsCancellationRequested?Task.CompletedTask:
             SendPacketCoreAsync(client,cancel,generation,frame,scopeCancellation);
     }
-    private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame,CancellationToken scopeCancellation)
+    // Optional internal observation. Completion means local socket write only,
+    // never peer receipt/admission. The old public entry allocates no observer.
+    internal enum BinaryWriteOutcome { SocketWriteCompleted, NotConnected, CancelledBeforeWrite, WriteFailed }
+    internal Task SendPacketObservedAsync(Packet packet,CancellationToken scopeCancellation,Action<BinaryWriteOutcome> observer)
+    {
+        ArgumentNullException.ThrowIfNull(packet);
+        byte[] frame=FrameCodec.Encode(packet.Opcode,packet.Payload);
+        TcpClient? client;CancellationTokenSource? cancel;int generation;
+        lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
+        if(client is null||cancel is null||cancel.IsCancellationRequested)
+        { ObserveBinaryWrite(observer,BinaryWriteOutcome.NotConnected);return Task.CompletedTask; }
+        return SendPacketCoreAsync(client,cancel,generation,frame,scopeCancellation,observer);
+    }
+    private static void ObserveBinaryWrite(Action<BinaryWriteOutcome>? observer,BinaryWriteOutcome outcome)
+    { if(observer is not null)try{observer(outcome);}catch(Exception){} }
+    private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame,CancellationToken scopeCancellation,Action<BinaryWriteOutcome>? observer=null)
     {
         bool writerHeld=false,writeStarted=false;
         try
         {
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, scopeCancellation);
             await _sendLock.WaitAsync(linked.Token);writerHeld=true;
-            if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)return;
+            if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)
+            {ObserveBinaryWrite(observer,BinaryWriteOutcome.CancelledBeforeWrite);return;}
             writeStarted=true;
             await client.GetStream().WriteAsync(frame,cancel.Token);MarkSent(generation);
+            ObserveBinaryWrite(observer,BinaryWriteOutcome.SocketWriteCompleted);
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {
@@ -173,6 +190,7 @@ public sealed class GameConnection : IDisposable
             if(!cancel.IsCancellationRequested &&
                 (writeStarted || e is not OperationCanceledException || !scopeCancellation.IsCancellationRequested))
                 CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");
+            ObserveBinaryWrite(observer,!writeStarted&&e is OperationCanceledException?BinaryWriteOutcome.CancelledBeforeWrite:BinaryWriteOutcome.WriteFailed);
         }
         finally {if(writerHeld)_sendLock.Release();}
     }

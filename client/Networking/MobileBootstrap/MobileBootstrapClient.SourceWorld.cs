@@ -44,13 +44,14 @@ public sealed partial class MobileBootstrapClient
     {
         if (!EnableSourceWorld) return;
         if (!SourceWorldAccepted || SourceWorldConfiguration is null) throw new InvalidDataException("source_world_unnegotiated_map");
+        ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapBegin, load.InstanceGuid.MapId);
         var facade = InstanceId; long connection = ConnectionGeneration, authentication = AuthenticationGeneration, epoch = ScopeEpoch;
         SourceWorldRoster = new(SourceWorldConfiguration, load.InstanceGuid,
             () => SourceWorldAccepted && WorldOwnerCurrent && InstanceId == facade && ConnectionGeneration == connection &&
                   AuthenticationGeneration == authentication && ScopeEpoch == epoch && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected or MobileBootstrapPhase.Leaving),
             AcceptSourceEpoch);
     }
-    private void RetireSourceWorldMap() { _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; }
+    private void RetireSourceWorldMap() { ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapRetired, SourceWorldRoster?.Instance.MapId ?? 0); _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; }
     private void TickSourceWorldRoster()
     { if (_sourceRosterStartedAt is { } start && _milliseconds() - start >= 120_000) Fail("source_world_roster_timeout"); }
     private bool TryReceiveSourceWorldControl(LegacyPacket packet)

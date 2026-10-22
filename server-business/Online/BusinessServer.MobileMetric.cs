@@ -1,3 +1,4 @@
+using Jianxia2.Shared.SourceWorld;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkDispatch;
 using Jianxia2.MobileMetric;
@@ -25,8 +26,9 @@ public sealed partial class BusinessServer
         try
         {
             if(TryDiscardPortalRetiredInput(peer,packet))return true;
+            BeginSourceMovementInput(peer,packet.Opcode);
             if(!MobileAuthority(peer)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||!scope.Registry.IsLive(runtime))
-            {RefuseMetricInput(peer,"metric_input_invalid");return true;}
+            {RefuseMetricInput(peer,"metric_input_invalid",SourceMovementDiagnosticReason.ScopeInvalid);return true;}
             if(packet.Opcode==57)
             {
                 var ack=MobileWorldCodec.DecodeSpeedAcknowledgment(new(57,packet.Payload));
@@ -45,6 +47,7 @@ public sealed partial class BusinessServer
                 // The original opt-in onepath latch remains isolated; repeated preserves every admitted command.
                 if(!MobileRepeatedEnabled&&scope.PathAccepted)return true;
                 var origin=scope.Registry.CaptureMetric(runtime).State.Position;
+                ObserveSourceWalkInput(peer,walk,origin);
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
                 NewMobileQueueResult result;
                 bool isolatedTimingStart=false;
@@ -64,28 +67,31 @@ public sealed partial class BusinessServer
                 }
                 else
                 {
-                    if(MetricPoint.Distance(origin,target)>256||!scope.Navigation.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
+                    if(MetricPoint.Distance(origin,target)>256){RefuseMetricInput(peer,"metric_input_invalid",SourceMovementDiagnosticReason.DistanceLimit);return true;}
+                    if(!scope.Navigation.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid",SourceMovementDiagnosticReason.SegmentInvalid);return true;}
                     result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
                 }
                 if(result.Accepted&&!result.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
-                if(result.Accepted){ObserveMobilePath47(peer,scope,origin,target,isolatedTimingStart);scope.PathAccepted=true;MarkMobilePracticeMovement(peer);MarkMobileTumoMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
+                if(result.Accepted){ObserveSourceMovementDecision(peer,true);ObserveMobilePath47(peer,scope,origin,target,isolatedTimingStart);scope.PathAccepted=true;MarkMobilePracticeMovement(peer);MarkMobileTumoMovement(peer);}else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code,SourceMovementDiagnosticReason.WalkAdmission);
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
             if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.IsKeepServerMoving||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
+            ObserveSourceStopInput(peer,scope,stop);
             ObserveMobilePath49(scope); // diagnostic consumption boundary; never socket arrival or authority position
             var stopResult=scope.Registry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
             if(stopResult.Accepted&&!stopResult.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
-            if(stopResult.Accepted)scope.StopQueued=true;
-            else if(MobileRepeatedEnabled)RefuseMetricInput(peer,"metric_stop_admission:"+stopResult.Code);
+            if(stopResult.Accepted){ObserveSourceMovementDecision(peer,true);scope.StopQueued=true;}
+            else if(MobileRepeatedEnabled)RefuseMetricInput(peer,"metric_stop_admission:"+stopResult.Code,SourceMovementDiagnosticReason.StopAdmission);
         }
         catch(Exception error) when(error is ProtocolException || ((MobileRepeatedEnabled || peer.MobileWorld?.Registry.HasQueuedSourceSuffixProvider==true) && (error is InvalidOperationException or ArgumentException or OverflowException))){RefuseMetricInput(peer,"metric_input_invalid:"+error.Message);}
         return true;
     }
-    private void RefuseMetricInput(Peer peer,string reason)
+    private void RefuseMetricInput(Peer peer,string reason,SourceMovementDiagnosticReason diagnosticReason=SourceMovementDiagnosticReason.None)
     {
+        ObserveSourceMovementDecision(peer,false,diagnosticReason==SourceMovementDiagnosticReason.None?SourceMovementRefusal(reason):diagnosticReason);
         peer.RecordCloseReason(peer.MobileWorld is not {Ready:true}?MobileCloseReason.ScopeExpired:MobileCloseReason.InputRejected);
         if(MobileRepeatedEnabled)
         {
@@ -133,6 +139,7 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
+            foreach(var terminal in terminals)ObserveSourceMovementStopped(peer,scope,beforeMetric.State.Position,terminal.Position,sourceFrame);
             AdvanceChanyuanIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,chanyuanIdleProof);
             AdvanceRootWeaponIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootWeaponIdleProof);
             AdvanceRootMedicineIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootMedicineIdleProof);
