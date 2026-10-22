@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "41743e22b0b226ed9ad2a06ee239d5a608006ad2",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "sourceTemplates": [
+    {
+      "sourceGsMapId": 105,
+      "sourceTemplateKey": "小白兔",
+      "sourceTemplateLookupHash": 2832777657,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "367e7021876eb55744d053fbf57aa5f62717ce6e80be482eb3d5aaba6706a389",
+      "templatePhysicalLine": 329,
+      "rawRowIncludingNewlineSha256": "372544d0462d9b60de84d739736551d1571dcf4cf25faac31627554bfce484a2",
+      "npcResType": "小白兔"
+    },
+    {
+      "sourceGsMapId": 105,
+      "sourceTemplateKey": "小灰兔",
+      "sourceTemplateLookupHash": 2838262670,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "681f52f0713bf14da6ef8253c5045be4156491617e139d052305097d09b20017",
+      "templatePhysicalLine": 330,
+      "rawRowIncludingNewlineSha256": "cc3546939bb44ebebb1d490710966949bc0a4bcf47cc59facb104f9e1243cec7",
+      "npcResType": "小灰兔"
+    },
+    {
+      "sourceGsMapId": 105,
+      "sourceTemplateKey": "小黑兔",
+      "sourceTemplateLookupHash": 2837822315,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "796e76864842a92cb51d7778f21b5ff876e23e651ec03d2b674f934631be018e",
+      "templatePhysicalLine": 331,
+      "rawRowIncludingNewlineSha256": "86776ab80e98d32f92e9c03ce15814a285254c04180cb03d87edc6c1d076208f",
+      "npcResType": "小黑兔"
+    },
+    {
+      "sourceGsMapId": 105,
+      "sourceTemplateKey": "无赖",
+      "sourceTemplateLookupHash": 3984787558,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+      "templatePhysicalLine": 48,
+      "rawRowIncludingNewlineSha256": "252f1e97010c2627d39fb472e18554d1cec24fbc212df6d81651bd9c2abd8810",
+      "npcResType": "无赖"
+    },
+    {
+      "sourceGsMapId": 105,
+      "sourceTemplateKey": "小野猪",
+      "sourceTemplateLookupHash": 2840477676,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "ef74eab571e330ec78124e1c0774a99b919f7a75ba9825ba60137c6b41362e30",
+      "templatePhysicalLine": 335,
+      "rawRowIncludingNewlineSha256": "aa2bfb1502c228f9fda33ccb3634b5356aa9e4595da85116d531d57d7b1aac68",
+      "npcResType": "小野猪"
+    }
+  ],
+  "clientDescriptors": [
+    {
+      "descriptorId": "mobile-map8-prototype1180",
+      "mobileMapId": 8,
+      "prototypeId": 1180,
+      "modelId": 4099,
+      "clientName": "野兔",
+      "prototypeRowSha256": "b4743e09d23a0a877dd2d454038e20c94c4861e775375c0adca0b683c4922a2f",
+      "modelRowSha256": "655c2019f20c31d67407e34f62c3337fc1df1d7c15ba62c1e2f6e3147548dce1",
+      "resourceName": "monster_10025",
+      "modelScale": 1.0,
+      "scene": "res://assets/characters/monster_10025.gltf",
+      "sceneGitBlob": "bc1c33b7a0e6f63a6983e2403bc3ca77a986eba2",
+      "bufferPath": "res://assets/characters/monster_10025.bin",
+      "bufferGitBlob": "e6a3760ed05def69b918231426e16a41b83fe2d0",
+      "bufferByteLength": 297392,
+      "texturePath": "res://assets/characters/textures/9e62509d28bf11aa.png",
+      "textureGitBlob": "3a3c14873f68357625b306a01f84006f025805fa",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/Monster/monster_10025.prefab",
+          "gitBlob": "e25d9609099f23a923184e95b91f977e85d1a8c9"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/monster_10025.mat",
+          "gitBlob": "5a6d457c19d31a9d10cc5bed789e161d83ca6bd6"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/monster_10025_1.asset",
+          "gitBlob": "daa3d3b49fa29418d81132149cdbbc36c03888cb"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/monster_10025.png",
+          "gitBlob": "3a3c14873f68357625b306a01f84006f025805fa"
+        },
+        {
+          "role": "animation:run",
+          "path": "Assets/Resources/walk_315.anim",
+          "gitBlob": "d2ee6951ee110f98f485638877192756e0f8d77d"
+        },
+        {
+          "role": "animation:hurt",
+          "path": "Assets/Resources/hit_176.anim",
+          "gitBlob": "d87951d406901c5175c2b755cb44c6d86129d16c"
+        },
+        {
+          "role": "animation:death",
+          "path": "Assets/Resources/die_261.anim",
+          "gitBlob": "6885184edf4230b47bc58a39bbf84fd2eef991ff"
+        },
+        {
+          "role": "animation:attack",
+          "path": "Assets/Resources/act_268.anim",
+          "gitBlob": "72a7322f9d77ddcf279df114ac5e953a83835d3e"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_509.anim",
+          "gitBlob": "38e756bef14e93edbf7a38e3e7c9ba385745d71d"
+        }
+      ],
+      "animations": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "descriptorId": "mobile-map8-prototype1181",
+      "mobileMapId": 8,
+      "prototypeId": 1181,
+      "modelId": 4100,
+      "clientName": "灰兔",
+      "prototypeRowSha256": "6a7f18a28313d1a5fe9fa93a57cf911a25d6b1b97d89159e2a427c389e0b29c6",
+      "modelRowSha256": "5691581a3f54b5405328e8ffcdd61f2228dca204798e2fb787df434e71d556ca",
+      "resourceName": "monster_10026",
+      "modelScale": 1.0,
+      "scene": "res://assets/characters/monster_10026.gltf",
+      "sceneGitBlob": "593220c0cbe9e0cb9d75bb181abb1b8ce8988813",
+      "bufferPath": "res://assets/characters/monster_10026.bin",
+      "bufferGitBlob": "e1574bf2ac3e4de4341c070146adf63c975d9955",
+      "bufferByteLength": 297392,
+      "texturePath": "res://assets/characters/textures/3391c4584a09842c.png",
+      "textureGitBlob": "0284d2048683b1977f0d8f308bee0f02ae14bce8",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/Monster/monster_10026.prefab",
+          "gitBlob": "92423e947a0e5177f794344432d90c728a94f726"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/monster_10026.mat",
+          "gitBlob": "24c0396b557eb83e452cfd3946e1146314c18525"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/monster_10025_0.asset",
+          "gitBlob": "a64f9492c3d16183c77b9b85659002a9c0d58045"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/monster_10026.png",
+          "gitBlob": "0284d2048683b1977f0d8f308bee0f02ae14bce8"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_508.anim",
+          "gitBlob": "cf39dea09d8df6bcb1677bd7751c44891c00bc3e"
+        },
+        {
+          "role": "animation:run",
+          "path": "Assets/Resources/walk_314.anim",
+          "gitBlob": "0560e857666c793d4117715d3821add01d370cb0"
+        },
+        {
+          "role": "animation:hurt",
+          "path": "Assets/Resources/hit_175.anim",
+          "gitBlob": "4f8210e685561f70315e148fbbe3a6a182091770"
+        },
+        {
+          "role": "animation:attack",
+          "path": "Assets/Resources/act_267.anim",
+          "gitBlob": "dee43db273c7248900ea0a59a4673d8265c0dfa1"
+        },
+        {
+          "role": "animation:death",
+          "path": "Assets/Resources/die_260.anim",
+          "gitBlob": "b0cd8cd23de376cfd81490b1a169a7dee24fcad0"
+        }
+      ],
+      "animations": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "descriptorId": "mobile-map8-prototype1187",
+      "mobileMapId": 8,
+      "prototypeId": 1187,
+      "modelId": 4101,
+      "clientName": "月亮兔",
+      "prototypeRowSha256": "c270bb3ee2c7f75224cc7d04a266a9f2a74ce3bf2571dd27b6aa58752053c414",
+      "modelRowSha256": "7fe61c9d1f96577e8361047ef46321b8fff9afa69c36b777324d00db0c66e4e3",
+      "resourceName": "monster_10027",
+      "modelScale": 1.0,
+      "scene": "res://assets/characters/monster_10027.gltf",
+      "sceneGitBlob": "31d45ace6964f59346aa257b3b2cc4afb0abfd6b",
+      "bufferPath": "res://assets/characters/monster_10027.bin",
+      "bufferGitBlob": "7439c80f7e7363e87b1821841ff5b12939c94a13",
+      "bufferByteLength": 297392,
+      "texturePath": "res://assets/characters/textures/040f00166e4ebeb1.png",
+      "textureGitBlob": "31a22d5bc5c025d82f19ecf3ef9fb15e895afd34",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/Monster/monster_10027.prefab",
+          "gitBlob": "34881ec637997b39826838feb2478811593a5750"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/monster_10027.mat",
+          "gitBlob": "43fe3f252cd61d4480086cec6371b7a8dcbfe0f5"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/monster_10025.asset",
+          "gitBlob": "7eb9e65eb72411b52e5b55b7bbec297bbd6aa511"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/monster_10027.png",
+          "gitBlob": "31a22d5bc5c025d82f19ecf3ef9fb15e895afd34"
+        },
+        {
+          "role": "animation:run",
+          "path": "Assets/Resources/walk_313.anim",
+          "gitBlob": "f38caab2f33c95b863fd5fc2cf1588c0dc95b959"
+        },
+        {
+          "role": "animation:attack",
+          "path": "Assets/Resources/act_266.anim",
+          "gitBlob": "2c6a5d5e8a0824e85f06b186be6cb9b171a84abe"
+        },
+        {
+          "role": "animation:hurt",
+          "path": "Assets/Resources/hit_174.anim",
+          "gitBlob": "b488329a85b2ff3f942dcffea5bb697c8a29aad5"
+        },
+        {
+          "role": "animation:death",
+          "path": "Assets/Resources/die_259.anim",
+          "gitBlob": "226d7143eff1e5e52c39c4e83422839833bfb6b0"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_507.anim",
+          "gitBlob": "126dc36423af385c4e337214968fa6c3c440e8eb"
+        }
+      ],
+      "animations": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "descriptorId": "mobile-map8-prototype1183",
+      "mobileMapId": 8,
+      "prototypeId": 1183,
+      "modelId": 4058,
+      "clientName": "无赖",
+      "prototypeRowSha256": "76f57d01404e24fada14fdb13d315d0c962dd6419311642575918efc530f8a7f",
+      "modelRowSha256": "0d3f40552ba6f801c2f9e188c6018171f68f6c50235fa8b02ac1f73658d47410",
+      "resourceName": "monster_10019",
+      "modelScale": 1.0,
+      "scene": "res://assets/characters/monster_10019.gltf",
+      "sceneGitBlob": "2bd09ade9fa181e6cef96ebe289116dc10545b10",
+      "bufferPath": "res://assets/characters/monster_10019.bin",
+      "bufferGitBlob": "29a2408245d1da02d75f1bb3d48f85a4e0403b18",
+      "bufferByteLength": 301512,
+      "texturePath": "res://assets/characters/textures/8de1104bbce1fa20.png",
+      "textureGitBlob": "aae8d2c894284c75989a7bbc9ca8f125c8d0cd6f",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/Monster/monster_10019.prefab",
+          "gitBlob": "9db952a883a45bbca9fbe316a07ba5bbff818210"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/monster_10019.mat",
+          "gitBlob": "58e7cb244e56fecf24b92a64948afe32c333cd81"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/monster_10019_0.asset",
+          "gitBlob": "c5ce6cb941c546c3c5be841b911c831ce9b4cda1"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/monster_10019.png",
+          "gitBlob": "aae8d2c894284c75989a7bbc9ca8f125c8d0cd6f"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_515.anim",
+          "gitBlob": "a7f8871e7b795799f63b3b274317e16ca8055891"
+        },
+        {
+          "role": "animation:run",
+          "path": "Assets/Resources/walk_321.anim",
+          "gitBlob": "469da06b7ab6d7f1353b9f7110db43c10455f02a"
+        },
+        {
+          "role": "animation:attack",
+          "path": "Assets/Resources/act_274.anim",
+          "gitBlob": "effaee2a2c99cb2b7c5f828b2eae82e9f3dad11f"
+        },
+        {
+          "role": "animation:hurt",
+          "path": "Assets/Resources/hit_181.anim",
+          "gitBlob": "b909b349442bac6d564148cbc49272ebd0aa7c50"
+        },
+        {
+          "role": "animation:death",
+          "path": "Assets/Resources/die_267.anim",
+          "gitBlob": "574fdfbb350a8b0d11165035654855442dfee66a"
+        }
+      ],
+      "animations": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "descriptorId": "mobile-map8-prototype1236",
+      "mobileMapId": 8,
+      "prototypeId": 1236,
+      "modelId": 4062,
+      "clientName": "野猪",
+      "prototypeRowSha256": "abae887d886728c90f151e4ad11ac6c28b5e9a1008e72735add653c17645a80d",
+      "modelRowSha256": "214b5bfde7b8805dbba035de6dda746c036b175d163921b985231c95c706ea66",
+      "resourceName": "monster_10023",
+      "modelScale": 1.0,
+      "scene": "res://assets/characters/monster_10023.gltf",
+      "sceneGitBlob": "070670e6b3ae82b9c71453a2101efc9b1bdc16e6",
+      "bufferPath": "res://assets/characters/monster_10023.bin",
+      "bufferGitBlob": "19b18cb42561f2cae707d30a08e674578937ef6c",
+      "bufferByteLength": 427552,
+      "texturePath": "res://assets/characters/textures/eaf828e5a75264c2.png",
+      "textureGitBlob": "cf915e86f720b59006a55166166ff99967c503c6",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/Monster/monster_10023.prefab",
+          "gitBlob": "604ef19ad07077cf5dcb0b65611408fc656f0f82"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/monster_10023.mat",
+          "gitBlob": "57600cb2cb10d65ead215da6b1b38eec27c7838e"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/monster_10023.asset",
+          "gitBlob": "4ad2766a96865b297e1ab5953352a17571b7f438"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/monster_10023.png",
+          "gitBlob": "cf915e86f720b59006a55166166ff99967c503c6"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_511.anim",
+          "gitBlob": "10f41b7ff5e8ca27e75bc6cdddbe19bd32b22213"
+        },
+        {
+          "role": "animation:run",
+          "path": "Assets/Resources/walk_317.anim",
+          "gitBlob": "5717b9c7335d1cae9793ece6e4400d490661cb7e"
+        },
+        {
+          "role": "animation:attack",
+          "path": "Assets/Resources/act_270.anim",
+          "gitBlob": "01b68931d297950da72851f5c443e6d0a4173139"
+        },
+        {
+          "role": "animation:hurt",
+          "path": "Assets/Resources/hit_177.anim",
+          "gitBlob": "853d2795422ebaba6dd46908108d7f198a0ab14d"
+        },
+        {
+          "role": "animation:death",
+          "path": "Assets/Resources/die_263.anim",
+          "gitBlob": "a55d8bce4fcd857aa9837599d1915fe61418e368"
+        }
+      ],
+      "animations": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "adapterPolicy": "NEW",
+  "adapterId": "NEW-gs105-client8-visual-v1",
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "ordinaryWorldActivation": false,
+  "matchingPolicy": "explicit-source-identity-only",
+  "missingMappingPolicy": "fail-closed",
+  "evidenceSha256": "35e0cfcee5c975dff03616a6cea4d8456f2093fa880ab1ab7853dc6c2185f9c0",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "41743e22b0b226ed9ad2a06ee239d5a608006ad2",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "mappings": [
+    {
+      "source": {
+        "sourceGsMapId": 105,
+        "sourceTemplateKey": "小白兔",
+        "sourceTemplateLookupHash": 2832777657,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "367e7021876eb55744d053fbf57aa5f62717ce6e80be482eb3d5aaba6706a389",
+        "templatePhysicalLine": 329,
+        "rawRowIncludingNewlineSha256": "372544d0462d9b60de84d739736551d1571dcf4cf25faac31627554bfce484a2",
+        "npcResType": "小白兔"
+      },
+      "client": {
+        "descriptorId": "mobile-map8-prototype1180",
+        "mobileMapId": 8,
+        "prototypeId": 1180,
+        "modelId": 4099,
+        "resourceName": "monster_10025"
+      }
+    },
+    {
+      "source": {
+        "sourceGsMapId": 105,
+        "sourceTemplateKey": "小灰兔",
+        "sourceTemplateLookupHash": 2838262670,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "681f52f0713bf14da6ef8253c5045be4156491617e139d052305097d09b20017",
+        "templatePhysicalLine": 330,
+        "rawRowIncludingNewlineSha256": "cc3546939bb44ebebb1d490710966949bc0a4bcf47cc59facb104f9e1243cec7",
+        "npcResType": "小灰兔"
+      },
+      "client": {
+        "descriptorId": "mobile-map8-prototype1181",
+        "mobileMapId": 8,
+        "prototypeId": 1181,
+        "modelId": 4100,
+        "resourceName": "monster_10026"
+      }
+    },
+    {
+      "source": {
+        "sourceGsMapId": 105,
+        "sourceTemplateKey": "小黑兔",
+        "sourceTemplateLookupHash": 2837822315,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "796e76864842a92cb51d7778f21b5ff876e23e651ec03d2b674f934631be018e",
+        "templatePhysicalLine": 331,
+        "rawRowIncludingNewlineSha256": "86776ab80e98d32f92e9c03ce15814a285254c04180cb03d87edc6c1d076208f",
+        "npcResType": "小黑兔"
+      },
+      "client": {
+        "descriptorId": "mobile-map8-prototype1187",
+        "mobileMapId": 8,
+        "prototypeId": 1187,
+        "modelId": 4101,
+        "resourceName": "monster_10027"
+      }
+    },
+    {
+      "source": {
+        "sourceGsMapId": 105,
+        "sourceTemplateKey": "无赖",
+        "sourceTemplateLookupHash": 3984787558,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+        "templatePhysicalLine": 48,
+        "rawRowIncludingNewlineSha256": "252f1e97010c2627d39fb472e18554d1cec24fbc212df6d81651bd9c2abd8810",
+        "npcResType": "无赖"
+      },
+      "client": {
+        "descriptorId": "mobile-map8-prototype1183",
+        "mobileMapId": 8,
+        "prototypeId": 1183,
+        "modelId": 4058,
+        "resourceName": "monster_10019"
+      }
+    },
+    {
+      "source": {
+        "sourceGsMapId": 105,
+        "sourceTemplateKey": "小野猪",
+        "sourceTemplateLookupHash": 2840477676,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "ef74eab571e330ec78124e1c0774a99b919f7a75ba9825ba60137c6b41362e30",
+        "templatePhysicalLine": 335,
+        "rawRowIncludingNewlineSha256": "aa2bfb1502c228f9fda33ccb3634b5356aa9e4595da85116d531d57d7b1aac68",
+        "npcResType": "小野猪"
+      },
+      "client": {
+        "descriptorId": "mobile-map8-prototype1236",
+        "mobileMapId": 8,
+        "prototypeId": 1236,
+        "modelId": 4062,
+        "resourceName": "monster_10023"
+      }
+    }
+  ]
+}
