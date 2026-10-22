@@ -94,7 +94,7 @@ public sealed partial class FiniteWalkAuthority
             // A Host must call this only for a source-eligible surviving positive impact.
             // Miss/lethal/other targets retain their original damage path without this API.
             if(parent.HpBefore!=state.Data.Attributes[2] || parent.Damage<=0 || parent.HpAfter<=0 ||
-                parent.HpAfter>=parent.HpBefore || parent.DefinitionId!=MobileLieyangSlowContract.DefinitionId ||
+                parent.HpAfter>=parent.HpBefore || MobileAggregatedQiRecoveryContract.ExecutionFamilyId(parent.DefinitionId)!=MobileLieyangSlowContract.DefinitionId ||
                 parent.RootSource!=1056 || parent.ImpactSource!=1069 || parent.Level!=1 || parent.Ordinal!=2)
                 throw new InvalidOperationException("lieyang_slow_actual_hp_or_source");
             if(o.Revision>long.MaxValue-3 || o.SpeedVersion>long.MaxValue-3 || revision>long.MaxValue-2)

@@ -154,14 +154,15 @@ internal static class MobileAggregatedQiRecoveryStorePolicy
    if(JsonSerializer.Serialize(FromPure(expected),BusinessStore.Json)!=JsonSerializer.Serialize(stored,BusinessStore.Json))throw new InvalidDataException("aggregated_qi_recovery_actual_journal");
   }
  }
- private static AggregatedQiRecoveryReason? CostReason(StoredMobileTumoCast c)=>c.DefinitionId switch{C.LieyangDefinitionId=>AggregatedQiRecoveryReason.LieyangAcceptedCost,C.JingangDefinitionId=>AggregatedQiRecoveryReason.JingangAcceptedCost,_=>null};
+ private static AggregatedQiRecoveryReason? CostReason(StoredMobileTumoCast c)=>C.ExecutionFamilyId(c.DefinitionId) switch{C.LieyangDefinitionId=>AggregatedQiRecoveryReason.LieyangAcceptedCost,C.JingangDefinitionId=>AggregatedQiRecoveryReason.JingangAcceptedCost,_=>null};
  private static AggregatedQiRecoveryReason? GainReason(StoredMobileTumoCast c)=>C.ExecutionFamilyId(c.DefinitionId) switch{C.YangyanDefinitionId=>AggregatedQiRecoveryReason.YangyanPrimaryCommittedGain,C.MeihuaDefinitionId=>AggregatedQiRecoveryReason.MeihuaPrimaryCommittedGain,_=>null};
  private static AggregatedQiWitness Witness(uint id,int generation,StoredMobileTumoCast c,bool primary)
  {
   var stamp=c.AggregatedQiRecovery??throw new InvalidDataException("aggregated_qi_recovery_stamp_missing");
   var impact=primary?c.RootImpact??throw new InvalidDataException("aggregated_qi_recovery_primary_missing"):null;
+  var cost=ConfiguredSkillResourceCost.RequireDefinitionId(c.DefinitionId!);
   string accepted=Hash(JsonSerializer.Serialize(new{C.PolicyId,C.PolicySha256,c.Sequence,c.OperationId,c.RequestHash,c.DefinitionId,c.ConfigurationDigest,c.Serial,c.AcceptedMs,
-   c.SourceSkillId,c.DisplaySkillId,c.SkillLevel,c.WeaponGuid,c.WeaponSerial,c.TargetUid,c.TargetCreation,c.TargetSessionEpoch,
+   cost.Identity,cost.Kind,cost.Amount,c.SourceSkillId,c.DisplaySkillId,c.SkillLevel,c.WeaponGuid,c.WeaponSerial,c.TargetUid,c.TargetCreation,c.TargetSessionEpoch,
    c.MpBefore,c.MpAfter,c.CooldownReadyAtMs,c.PhysicalAttack,c.MeihuaSnapshot,c.JingangSnapshot,stamp.MovementSession,stamp.AcceptedPlayerRevisionBefore},BusinessStore.Json));
   string digest=primary?Hash(accepted+"|"+JsonSerializer.Serialize(impact,BusinessStore.Json)+"|gainSource="+stamp.PrimaryGainSourceSkill):accepted;
   return new(c.OperationId,c.DefinitionId!,c.Sequence,primary?1:0,id,generation,stamp.MovementSession,c.TargetUid??MobileBladeRootCombatContract.TargetUid,c.TargetCreation,c.TargetSessionEpoch!,

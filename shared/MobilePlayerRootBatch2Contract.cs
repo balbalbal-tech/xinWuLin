@@ -33,10 +33,10 @@ public static class MobilePlayerRootBatch2Contract
     private static string Canonical(MobilePlayerRootSpec s)=>FormattableString.Invariant(
         $"{s.GsSkillId}:{s.ClientSkillId}:{s.Kind}:{s.GsWeaponMask}:{s.ItemType}:{s.CostKind}:{s.Cost}:{s.ChantMs}:{s.ChannelMs}:{s.CastMs}:{s.StopMs}:{s.CooldownMs}:{s.PrimaryHitCount}:{s.SourceSha256}:{s.DefinitionId}");
     private static string Digest(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
-    public static MobilePlayerRootSpec? Find(string? id)=>NewSlots.SingleOrDefault(s=>s.DefinitionId==id);
+    public static MobilePlayerRootSpec? Find(string? id)=>NewSlots.SingleOrDefault(s=>s.DefinitionId==(MobileSkillCostDomains.BaseDefinitionId(id)??id));
     public static MobilePlayerRootSpec? FindClient(int client)=>Current.SingleOrDefault(s=>s.ClientSkillId==client);
-    public static bool IsWuyingThree(string? id)=>id==WuyingDefinitionId;
-    public static bool IsWuyingFamily(string? id)=>id==WuyingDefinitionId||id==MobilePlayerRootExtensionContract.WuyingDefinitionId;
+    public static bool IsWuyingThree(string? id)=>(MobileSkillCostDomains.BaseDefinitionId(id)??id)==WuyingDefinitionId;
+    public static bool IsWuyingFamily(string? id)=>(MobileSkillCostDomains.BaseDefinitionId(id)??id)==WuyingDefinitionId||id==MobilePlayerRootExtensionContract.WuyingDefinitionId;
     public static MobileBladeActionDefinition Definition(MobilePlayerRootSpec s)
     {
         if(MobilePlayerRootExtensionContract.All.Contains(s))return MobilePlayerRootExtensionContract.Definition(s);
@@ -47,12 +47,12 @@ public static class MobilePlayerRootBatch2Contract
             CastMilliseconds=s.CastMs,NormalStopMilliseconds=s.StopMs,Cooldown=s.Cooldown,Requirement=s.Requirement,
             ConfigurationDigest=Digest(PolicyId+"|"+CanonicalRules+"|"+Canonical(s))};
     }
-    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>d is not null&&Find(d.DefinitionId) is{} s&&
+    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?Find(d!.DefinitionId) is not null&&MobileSkillCostDomains.MatchesDefinition(d):d is not null&&Find(d.DefinitionId) is{} s&&
         PlayerSkillCatalog.Matches(d.SourceSkillId,d.DisplaySkillId)&&d.SourceSkillId==s.GsSkillId&&d.DisplaySkillId==s.ClientSkillId&&
         d.Level==1&&d.ManaCost==(s.CostKind=="mp"?s.Cost:0)&&d.ChantMilliseconds==s.ChantMs&&
         d.ChannelMilliseconds==s.ChannelMs&&d.CastMilliseconds==s.CastMs&&d.NormalStopMilliseconds==s.StopMs&&
         d.Requirement==s.Requirement&&d.Cooldown==s.Cooldown&&d.Followup is null&&
         d.ConfigurationDigest is{Length:64}&&d.ConfigurationDigest.All(char.IsAsciiHexDigit);
-    public static bool MatchesCurrent(MobileBladeActionDefinition? d)=>d is not null&&Current.Any(s=>s.DefinitionId==d.DefinitionId)&&
+    public static bool MatchesCurrent(MobileBladeActionDefinition? d)=>d is not null&&Current.Any(s=>s.DefinitionId==(MobileSkillCostDomains.BaseDefinitionId(d.DefinitionId)??d.DefinitionId))&&
         (MatchesDefinition(d)||MobilePlayerRootExtensionContract.MatchesDefinition(d));
 }

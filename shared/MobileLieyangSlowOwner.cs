@@ -82,7 +82,7 @@ public static class MobileLieyangSlowReducer
             throw new InvalidOperationException("lieyang_slow_expiry_must_publish_first");
         if (owner.Receipts.Length >= MobileLieyangSlowContract.MaximumProcessReceipts)
             return new(owner, owner, MobileLieyangSlowDisposition.CapacityReached);
-        bool eligible = enabled && chaseEnabled && parent.DefinitionId == MobileLieyangSlowContract.DefinitionId &&
+        bool eligible = enabled && chaseEnabled && MobileAggregatedQiRecoveryContract.ExecutionFamilyId(parent.DefinitionId) == MobileLieyangSlowContract.DefinitionId &&
             parent.RootSource == 1056 && parent.ImpactSource == 1069 && parent.Level == 1 && parent.Ordinal == 2 &&
             parent.Damage > 0 && parent.HpAfter > 0;
         var disposition = !eligible ? MobileLieyangSlowDisposition.Ineligible :

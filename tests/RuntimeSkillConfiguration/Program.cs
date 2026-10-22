@@ -11,19 +11,27 @@ void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);check
 void Reject(Action work,string label){try{work();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or TypeInitializationException){Check(true,label);return;}throw new Exception("accepted "+label);}
 var configuration=MobileSkillRuntimeConfiguration.Current;
 RuntimeSkillCostSource.ValidateStartup();
-Check(configuration.Rows.Count==18,"eighteen explicit source verified startup entries");
+BladeRootCombatDefinitions.ValidateOriginalSources(Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources"));
+Check(true,"startup validates all original sources with three closed resource owners");
+Check(configuration.Rows.Count==26,"26 explicit source verified startup entries");
 foreach(var definition in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCostDomains.IsConfigured(d.DefinitionId)))
 {
  var row=configuration.Rows.Single(r=>r.SourceSkillId==definition.SourceSkillId);
  var old=BladeRootCombatDefinitions.Catalog45All.Single(d=>d.SourceSkillId==definition.SourceSkillId);
- Check((definition with{DefinitionId=old.DefinitionId,ConfigurationDigest=old.ConfigurationDigest,ManaCost=old.ManaCost,Requirement=old.Requirement})==old,"all non cost fields exact "+row.SourceSkillId);
- Check(definition.ManaCost==row.ManaCost&&definition.Requirement!.Amount==row.ManaCost&&definition.DefinitionId.EndsWith(configuration.Identity),"full content identity cost "+row.SourceSkillId);
+ Check((definition with{DefinitionId=old.DefinitionId,ConfigurationDigest=old.ConfigurationDigest,ManaCost=old.ManaCost,Requirement=old.Requirement,AggregatedQiCost=old.AggregatedQiCost})==old,"all non cost fields exact "+row.SourceSkillId);
+ Check(definition.ManaCost==row.ManaCost&&definition.Requirement!.Amount==row.Cost.Amount&&definition.DefinitionId.EndsWith(configuration.Identity),"full content identity cost "+row.SourceSkillId);
  Check(MobileSkillCostDomains.MatchesDefinition(definition)&&MobileBladeRootCombatContract.IsDefinitionShapeValid(definition),"complete definition accepted "+row.SourceSkillId);
- var debit=ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.NewDomain,configuration.Identity,definition.SourceSkillId,definition.DisplaySkillId,1,definition.ManaCost);
- Check(debit.Cost==row.ManaCost,"sealed runtime cost "+row.SourceSkillId);
+ var resource=ConfiguredSkillResourceCost.Require(definition);
+ Check(resource.Amount==row.Cost.Amount&&resource.Kind==row.Cost.ConsumerKind,"closed exact resource owner "+row.SourceSkillId);
+ if(row.Cost.ConsumerKind=="mp")
+ {
+  var debit=ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.NewDomain,configuration.Identity,definition.SourceSkillId,definition.DisplaySkillId,1,definition.ManaCost);
+  Check(debit.Cost==row.Cost.Amount,"sealed runtime MP cost "+row.SourceSkillId);
+ }
+ else Reject(()=>ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.NewDomain,configuration.Identity,definition.SourceSkillId,definition.DisplaySkillId,1,0),"no zero-MP capability "+row.SourceSkillId);
  foreach(var bad in new[]{definition with{ManaCost=definition.ManaCost+1},definition with{ConfigurationDigest=new string('A',64)},definition with{DefinitionId=definition.DefinitionId+"x"},definition with{CastMilliseconds=definition.CastMilliseconds+1},definition with{Followup=new(236,1,1,"unauthorized")}})
   Check(!MobileSkillCostDomains.MatchesDefinition(bad),"forged shape denied "+row.SourceSkillId);
- Check(MobileBladeRootCombatContract.ExpectedImpactCount(definition)==(row.SourceSkillId is 28 or 31?2:1),"unchanged impact plan "+row.SourceSkillId);
+ Check(MobileBladeRootCombatContract.ExpectedImpactCount(definition)==(row.SourceSkillId==42?3:row.SourceSkillId is 28 or 31 or 1056?2:1),"unchanged impact plan "+row.SourceSkillId);
  Reject(()=>ConfiguredSkillManaDebit.RequireDomain(MobileSkillCostDomains.NewDomain,new string('A',64),definition.SourceSkillId,definition.DisplaySkillId,1,definition.ManaCost),"wrong content cannot mint token");
 }
 Check(MobileSkillCostDomains.MatchesCatalogVersion(46,BladeRootCombatDefinitions.All)&&MobileSkillCostDomains.MatchesCatalogVersion(46,BladeRootEnduranceDefinitions.All),"both full catalogs exact");
@@ -34,7 +42,7 @@ foreach(var standard in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCostD
  {
   bool high=mode==MobileBladeRootEnduranceContract.RuntimeMode;
   Check(MobileSkillCostDomains.MatchesWorldDefinition(d,mode)&&!MobileSkillCostDomains.MatchesWorldDefinition(other,mode),"exact configured world-mode definition "+d.SourceSkillId+" "+mode);
-  var start=new MobileBladeObserverStart{PolicyId=MobileBladeObserverContract.CompletePolicyId,PolicyVersion=3,PublicationId=new('a',32),ObserverCharacterId=2,ObserverGeneration=1,ObserverMovementSession=new('b',32),MapId=8,RuntimeMode=mode,CasterUid=1,CasterCharacterGeneration=1,CasterCreationGeneration=1,TargetSessionEpoch=new('c',32),TargetUid=28732,TargetCreationGeneration=1,CastSerial=1,CastInstance=(1UL<<32)|1,Definition=d,TargetHealth=high?MobileBladeRootEnduranceContract.TargetHealth:null,MaximumHp=high?1440:144};
+  var start=new MobileBladeObserverStart{PolicyId=MobileBladeObserverContract.PolicyIdFor(d),PolicyVersion=MobileBladeObserverContract.VersionFor(d),PublicationId=new('a',32),ObserverCharacterId=2,ObserverGeneration=1,ObserverMovementSession=new('b',32),MapId=8,RuntimeMode=mode,CasterUid=1,CasterCharacterGeneration=1,CasterCreationGeneration=1,TargetSessionEpoch=new('c',32),TargetUid=28732,TargetCreationGeneration=1,CastSerial=1,CastInstance=(1UL<<32)|1,Definition=d,TargetHealth=high?MobileBladeRootEnduranceContract.TargetHealth:null,MaximumHp=high?1440:144};
   Check(MobileBladeObserverContract.IsStartValid(start),"observer full configured parent "+d.SourceSkillId);
   Check(!MobileBladeObserverContract.IsStartValid(start with{Definition=other})&&!MobileBladeObserverContract.IsStartValid(start with{Definition=d with{ManaCost=d.ManaCost+1}})&&!MobileBladeObserverContract.IsStartValid(start with{Definition=d with{DefinitionId=d.DefinitionId+"x"}}),"observer wrong mode amount identity rejected "+d.SourceSkillId);
   if(MobileAggregatedQiRecoveryContract.IsGainDefinition(d.DefinitionId))
@@ -44,21 +52,30 @@ foreach(var standard in BladeRootCombatDefinitions.All.Where(d=>MobileSkillCostD
   }
  }
 }
+var wuying=BladeRootCombatDefinitions.All.Single(d=>d.SourceSkillId==42);
+var wf=new WuyingThreeScheduleFence(wuying.DefinitionId,wuying.ConfigurationDigest,"op",1,1,1,1,"scope",8,28732,1,"epoch");
+var wc=new WuyingThreeScheduleCurrent(wf,true,true,100);
+Check(WuyingThreeSchedulePolicy.Decide(wf,2,299,wc,null).Kind==WuyingThreeScheduleDecisionKind.Wait,"configured Wuying keeps 300ms wait gate");
+Check(WuyingThreeSchedulePolicy.Decide(wf,2,300,wc,null) is{Kind:WuyingThreeScheduleDecisionKind.DueOrdinal,Ordinal:2,SourceSkillId:188},"configured Wuying exact second ordinal");
+Check(WuyingThreeSchedulePolicy.Decide(wf,3,600,wc,null) is{Kind:WuyingThreeScheduleDecisionKind.DueOrdinal,Ordinal:3,SourceSkillId:189},"configured Wuying exact third ordinal");
+Check(WuyingThreeSchedulePolicy.Decide(wf,2,300,wc,wf).Kind==WuyingThreeScheduleDecisionKind.Stop&&WuyingThreeSchedulePolicy.Decide(wf,2,300,wc with{TargetAlive=false},null).Kind==WuyingThreeScheduleDecisionKind.Stop,"Wuying cancellation and death gates remain");
+Check(WuyingThreeSchedulePolicy.Decide(wf,2,300,wc with{Fence=wf with{ScopeEpoch="other"}},null).Kind==WuyingThreeScheduleDecisionKind.Stop,"Wuying ownership fence remains");
+Reject(()=>WuyingThreeSchedulePolicy.Decide(wf with{DefinitionId=wf.DefinitionId+"x"},2,300,wc,null),"Wuying fake configuration identity rejected");
 var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,MobileSkillRuntimeConfiguration.RelativePath));
 void Invalid(Action<JsonObject> change,string label){var doc=JsonNode.Parse(bytes)!.AsObject();change(doc);Reject(()=>MobileSkillRuntimeConfiguration.Parse(JsonSerializer.SerializeToUtf8Bytes(doc)),label);}
 Invalid(d=>d["rows"]![0]!["sourceSkillId"]=999999,"unknown execution capability");
 Invalid(d=>d["rows"]![0]!["mechanism"]="arbitrary-lua","unknown mechanism");
 Invalid(d=>d["rows"]![0]!["source"]!["localPath"]="../../bad","path escape");
 Invalid(d=>d["rows"]![0]!["tableLineSha256"]=new string('a',64),"table row mismatch");
-Invalid(d=>d["rows"]![0]!["manaCost"]=0,"zero cost");
-Invalid(d=>d["rows"]![0]!["manaCost"]=1000001,"cost upper bound");
+Invalid(d=>d["rows"]![0]!["cost"]!["amount"]=0,"zero cost");
+Invalid(d=>d["rows"]![0]!["cost"]!["amount"]=1000001,"cost upper bound");
 Invalid(d=>{d["sourceProfile"]="original-gs";d["rows"]![0]!["source"]!["sha256"]=new string('a',64);},"original provenance misclaim");
 Invalid(d=>d["rows"]!.AsArray().Add(d["rows"]![0]!.DeepClone()),"duplicate capability");
 Invalid(d=>d["damage"]=123,"unknown config field");
 Reject(()=>MobileSkillRuntimeConfiguration.Parse("{\"schemaVersion\":1,\"schemaVersion\":1}"u8.ToArray()),"duplicate JSON key");
 Reject(()=>MobileSkillRuntimeConfiguration.Parse(new byte[65537]),"bounded JSON bytes");
 Reject(()=>MobileSkillRuntimeConfiguration.Load(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"))),"no compiled fallback");
-var altered=JsonNode.Parse(bytes)!.AsObject();altered["sourceProfile"]="NEW-test-variant";altered["description"]="NEW negative mismatched data only";altered["rows"]![0]!["manaCost"]=999;
+var altered=JsonNode.Parse(bytes)!.AsObject();altered["sourceProfile"]="NEW-test-variant";altered["description"]="NEW negative mismatched data only";altered["rows"]![0]!["cost"]!["amount"]=999;
 var mismatched=MobileSkillRuntimeConfiguration.Parse(JsonSerializer.SerializeToUtf8Bytes(altered));Reject(()=>RuntimeSkillCostSource.Validate(mismatched,Path.Combine(AppContext.BaseDirectory,"config/runtime-skill-sources")),"source cost mismatch");
 
 using(var client=new MobileBootstrapClient(requireGodotPresentation:true,monotonicMilliseconds:()=>0,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootCombat:true))

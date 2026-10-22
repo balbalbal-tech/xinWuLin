@@ -25,7 +25,7 @@ internal static class WuyingThreeSchedulePolicy
     private static bool Text(string value)=>!string.IsNullOrWhiteSpace(value)&&value.Length<=128;
     private static void ValidateAccepted(WuyingThreeScheduleFence fence)
     {
-        if(fence is null||fence.DefinitionId!=DefinitionId||fence.DefinitionDigest is not{Length:64}||!fence.DefinitionDigest.All(char.IsAsciiHexDigit)||
+        if(fence is null||!Jianxia2.Shared.MobilePlayerRootBatch2Contract.IsWuyingThree(fence.DefinitionId)||fence.DefinitionDigest is not{Length:64}||!fence.DefinitionDigest.All(char.IsAsciiHexDigit)||
             !Text(fence.OperationId)||fence.CastSequence<1||fence.CastSerial==0||fence.CasterUid==0||fence.CasterCreation<1||
             !Text(fence.ScopeEpoch)||fence.MapId==0||fence.TargetUid==0||fence.TargetCreation<1||!Text(fence.TargetSessionEpoch))
             throw new InvalidDataException("wuying_three_schedule_accepted_fence");
