@@ -1,0 +1,30 @@
+{
+  "kind": "GS100-preparation-input-candidate",
+  "csharpExecuted": false,
+  "worldReady": false,
+  "sourceFilesVerified": 308,
+  "sourceFixedRecords": 38,
+  "visualTemplates": 1,
+  "readyCount": null,
+  "sourceInventoryIdentityAuthority": "Python exact BinaryWriter-format mirror; production recomputation mandatory",
+  "affineIdentityAuthority": "Python exact BinaryWriter-format mirror; production recomputation mandatory",
+  "sourceInventoryCandidateSha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+  "projectionCandidateSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+  "inventoryEvidenceSha256": "95beeb1bfa06c5498e455486bea42a5d1f4206349675e8c41cb08e268e1ff3c4",
+  "fixedCatalogSha256": "4f0917413ed3bffe76841deffeb68170fd4da7f55fbcea19adcbd794c5bf4b52",
+  "fixedEvidenceSha256": "021cf57347dea3732d40286243ae0d9b869173ac53e50af480083c21a411e90b",
+  "outputSha256": {
+    "runtime-bindings.v2.json": "61ca5c32b12e47899bf43b81e7b835d941901cd33e722256a5982867f0615ad6",
+    "empty-dynamic-evidence.v2.json": "2807b75087fe1455298c4e9c26c49e4370ca80dcee0cb8464a93e596b86ef141",
+    "empty-dynamic-catalog.v2.json": "8aa760d3fa1b428fcc45975b03e4bfa64b9e9b849067094727b6eb5037ebef4f",
+    "prepare-envelope.json": "e595a9fa9d358193dafd7203dc7313263a0e9cfaaf5527007362e93384270160"
+  },
+  "limitations": [
+    "Not a runnable launch. Run the real .NET preparation CLI then normal Startup.Load revalidation.",
+    "GS100 to Unity model is explicitly NEW, not a historical foreign key.",
+    "Unmapped source records remain individually blocked; capacity 38 does not imply 38 ready.",
+    "Definition input pins and C# resource/nav loader admission remain for the production preparation pass.",
+    "Legacy dynamic wire profile name is unchanged for compatibility; map identity is explicit in source and binding."
+  ],
+  "generatedArtifactScope": "Local research output; absolute input paths omitted from this publication receipt; regenerate in target environment."
+}
