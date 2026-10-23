@@ -8,7 +8,7 @@ namespace Jianxia2.BusinessHost;
 public sealed record SourceWorldPreparationEnvelope(int Version,string Kind,SourceWorldLaunchConfiguration Inputs);
 internal sealed record SourceWorldPreparedContracts(SourceWorldLaunchConfiguration Launch,SourceWorldPublicContract Dynamic,
     SourceFixedPublicContract? Fixed,string InputEnvelopeSha256,string BindingIdentitySha256,
-    SourceFixedShopPreviewPublicContract? ShopPreview=null,SourceFixedOriginPreparation? FixedOrigins=null);
+    SourceFixedShopPreviewPublicContract? ShopPreview=null,SourceFixedOriginPreparation? FixedOrigins=null,SourceJoinExclusionPolicy? JoinExclusions=null);
 
 public sealed record SourceFixedOriginPreparation(string Kind,SourceFixedIdentity Identity,
     SourceFixedOriginPreparationRow[] Records,string[] MissingRegions);
@@ -38,7 +38,7 @@ public sealed partial class SourceWorldStartup
                 population.MissingRegions.ToArray());
         }
         return new(launch,prepared.PublicContract,prepared.FixedPublicContract,prepared.configurationInputSha256,
-            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract,origins);
+            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract,origins,prepared.PlanV2?.JoinExclusions);
     }
 }
 
@@ -83,6 +83,12 @@ public static class SourceWorldContractPreparation
                 sourceCapabilities=prepared.ShopPreview.Capabilities.Length,
                 canTransact=false,liveTargetsResolved=false,hostHandshakeRun=false,gameRun=false},json));
         }
+        if(prepared.JoinExclusions is {} exclusions)
+            files.Add("join-exclusions-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
+                kind=SourceJoinExclusionPolicy.Profile,policyIdentitySha256=exclusions.IdentitySha256,
+                exclusions.SourceGsMapId,exclusions.SourceInventorySha256,exclusions.IniSourceSha256,exclusions.DatSourceSha256,
+                exclusions.ExcludedIni,exclusions.ExcludedDat,dynamicIdentity=prepared.Dynamic.Identity,
+                originalGsEquivalent=false,gameRun=false,nativeRootsAllocated=false,listenerOpened=false},json));
         files.Add("preparation-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
             kind=Kind,generatorModuleVersionId=typeof(SourceWorldContractPreparation).Assembly.ManifestModule.ModuleVersionId,
             inputEnvelopeSha256=prepared.InputEnvelopeSha256,sourceInventorySha256=prepared.Launch.SourceInventorySha256,

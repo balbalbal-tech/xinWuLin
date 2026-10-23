@@ -92,6 +92,9 @@ internal sealed partial class SourceWorldPopulation
         {
             var fixedPart=v2.FixedPart;
             return new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+                joinExclusions=v2.JoinExclusions is {} exclusions?new {profile=SourceJoinExclusionPolicy.Profile,exclusions.IdentitySha256,
+                    exclusions.SourceGsMapId,exclusions.SourceInventorySha256,exclusions.IniSourceSha256,exclusions.DatSourceSha256,
+                    exclusions.ExcludedIni,exclusions.ExcludedDat}:null,
                 planVersion=2,attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,
                 live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
                 fixedRecords=fixedPart.SourceRecordCount,fixedReady=fixedPart.ReadyCount,

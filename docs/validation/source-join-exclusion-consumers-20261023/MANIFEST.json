@@ -1,0 +1,55 @@
+{
+  "batch": "source-join-exclusion-consumers-20261023",
+  "status": "frozen-candidate",
+  "requiresCoreCommit": "f562580ccac69ed717985259247f5a77a5c9d7e0",
+  "files": [
+    {
+      "path": "docs/SourceWorld/join-exclusions-integration.md",
+      "bytes": 4698,
+      "sha256": "09cb3763e2ce498c113bc5b69c3632039994ffdaa968750e798a032ed89d1602"
+    },
+    {
+      "path": "server-business/Online/SourceWorldContractPreparation.cs",
+      "bytes": 9183,
+      "sha256": "33988efffe65a88c75b6daef9c9bb031c78c27692c5df8ff3474c6a665ea50ce",
+      "baselineGitBlob": "06b7701825ee584853002f2f41b066703b865f36"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "bytes": 8899,
+      "sha256": "78200a2180dd3e05642b8522af47c45418cc6ebbc0d57a16cc7f77700425ee44",
+      "baselineGitBlob": "c7b29be8809b621e379668aeaeb7b7f4b806f726"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 20876,
+      "sha256": "ef978f04b64d8c51c51de639493437bf58623d6bf4a6c06012b65ecaa58c7c4f",
+      "baselineGitBlob": "a6d08aa4542389b2312df0898a188857a39469ac"
+    },
+    {
+      "path": "tests/SourceJoinExclusionIntegration/Program.cs",
+      "bytes": 10506,
+      "sha256": "5bbfc0ccabfbb757ce71add5de3c12beebd0de908a48c0465271f2dc3657fc6d"
+    },
+    {
+      "path": "tests/SourceJoinExclusionIntegration/SourceJoinExclusionIntegration.csproj",
+      "bytes": 431,
+      "sha256": "d7f209106ada987053cca0061d20c46d7591f70a4521787f6631d19bfa9cfa6e"
+    }
+  ],
+  "validation": {
+    "csharpExecuted": false,
+    "gameExecuted": false,
+    "rawSourcesIncluded": false,
+    "deploymentCasesIncluded": false,
+    "mapsActivated": false,
+    "realApiTestProject": "tests/SourceJoinExclusionIntegration/SourceJoinExclusionIntegration.csproj",
+    "existingFriendAssembly": "Jianxia2.BusinessHost.Tests"
+  },
+  "compatibility": {
+    "defaultNullIdentitySequenceUnchanged": true,
+    "defaultNullPreparationFilesUnchanged": true,
+    "v1DiagnosticsUnchanged": true,
+    "v2DiagnosticsAddsNullableJoinExclusions": true
+  }
+}
