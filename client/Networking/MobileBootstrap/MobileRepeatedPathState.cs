@@ -46,6 +46,8 @@ public sealed class MobileRepeatedPathState
     private SourceOwnerMotionClient? _ownerMotion;
     private SourceOwnerMotionScope _ownerScope;
     private ulong _ownerOperation;
+    private object? _ownerGoalIdentity, _ownerStartGoal, _ownerStopGoal;
+    private bool _ownerGoalLive, _ownerGoalEnded, _ownerGoalSettled;
     private readonly ObjGuid _hero;
     private readonly MobileMovementProofCollector? _proof;
     private NavigationMesh? _navigation;
@@ -74,6 +76,12 @@ public sealed class MobileRepeatedPathState
         _hero = hero; _x = position.X; _z = position.Z; _direction = direction;
         if (enableMoveProofCollection) _proof = new(); // NEW opt-in; no live facade enables it.
     }
+    // Local goal identity spans short server-owned segments. Prediction never settles it.
+    public bool SourceOwnerMotionEnabled { get { AssertThread(); return _ownerMotion is not null; } }
+    public object? SourceOwnerGoalIdentity { get { AssertThread(); return _ownerGoalIdentity; } }
+    public bool SourceOwnerGoalEnded { get { AssertThread(); return _ownerGoalEnded; } }
+    /// <summary>Matching command terminated, not proof of destination arrival. Initial accepted idle is also settled.</summary>
+    public bool SourceOwnerGoalSettled { get { AssertThread(); return _ownerGoalSettled; } }
     public ObjGuid HeroGuid { get { AssertThread(); return _hero; } }
     public MobilePathOperation? ActiveOperation { get { AssertThread(); return _active; } }
     /// <summary>Local proof of exact natural endpoint completion; never a server ACK.</summary>
@@ -183,7 +191,7 @@ public sealed class MobileRepeatedPathState
         {
             EnsureRoom(2);
             if(_ownerMotion.Stop() is not { } intent)return false;
-            AppendOwnerIntent(intent);ClearActive();return true;
+            BeginOwnerGoal();AppendOwnerIntent(intent);ClearActive();return true;
         }
         if (_retired || _active is null) return false;
         Finish(); return true;
@@ -251,12 +259,12 @@ public sealed class MobileRepeatedPathState
         AssertThread();if(_retired)return;
         if(_proof is not null)throw new InvalidOperationException("death_stop_proof_domain");
         if(_active is {} timingOperation)_timing?.Retire(timingOperation);
-        _ownerMotion?.Retire();ReachedOperation=null;ClearActive();_outbox.Clear();
+        _ownerMotion?.Retire();RetireOwnerGoal();ReachedOperation=null;ClearActive();_outbox.Clear();
     }
     public void Retire()
     {
         AssertThread();if(_active is {} timingOperation)_timing?.Retire(timingOperation);
-        _ownerMotion?.Retire();
+        _ownerMotion?.Retire();RetireOwnerGoal();
         _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;
         _settings = null; _proof?.Retire(); _outbox.Clear(); // old scope's untransferred packets must never reach new selection
     }
@@ -279,6 +287,7 @@ public sealed class MobileRepeatedPathState
         if(_retired||_hasStarted||_settings is not null||_ownerMotion is not null||_multiCornerPath||_proof is not null||scope.Hero!=_hero.Raw)
             throw new InvalidDataException("owner_motion_predictor_scope");
         _ownerScope=scope;_ownerMotion=new(scope,new(_x,_z),segmentMetres);
+        _ownerGoalLive=true;_ownerGoalEnded=true;_ownerGoalSettled=true;
     }
     public bool ApplySourceOwnerTerminal(SourceOwnerMotionTerminal terminal)
     {
@@ -290,19 +299,26 @@ public sealed class MobileRepeatedPathState
             return Math.Sqrt(dx*dx+dz*dz)<=256&&_navigation is not null&&
                 _navigation.ContainsSegment(new((float)origin.X,0,(float)origin.Z),new((float)target.X,0,(float)target.Z));
         }
+        // Stop ACK belongs to the Stop goal; a natural terminal still belongs to
+        // the old Start goal, even when a newer Click/Stop was accepted meanwhile.
+        object? commandGoal=terminal.Reason==SourceOwnerTerminalReason.ExplicitStopCommandConsumed?_ownerStopGoal:_ownerStartGoal;
         if(!_ownerMotion.ApplyTerminal(terminal,out var next,CanStart))return false;
         _x=terminal.Position.X;_z=terminal.Position.Z;ClearActive();ReachedOperation=null;
+        _ownerGoalEnded=next is null;
+        _ownerGoalSettled=_ownerGoalEnded&&_ownerGoalIdentity is not null&&ReferenceEquals(commandGoal,_ownerGoalIdentity);
+        _ownerStartGoal=_ownerStopGoal=null;
         if(next is { } intent)AppendOwnerIntent(intent);
         return true;
     }
     private MobilePathOperation? TryOwnerWalk(Vector3f target)
     {
-        if(_navigation is null||!_navigation.Contains(target.X,target.Z))return null;
+        if(!_ownerGoalLive||_navigation is null||!_navigation.Contains(target.X,target.Z))return null;
         var authority=_ownerMotion!.Position;
         if(Math.Sqrt(Math.Pow(target.X-authority.X,2)+Math.Pow(target.Z-authority.Z,2))>256 ||
             !_navigation.ContainsSegment(new((float)authority.X,0,(float)authority.Z),new(target.X,0,target.Z)))return null;
         EnsureRoom(2);
         var intent=_ownerMotion!.Click(new(target.X,target.Z));
+        BeginOwnerGoal();
         if(intent is { } action)AppendOwnerIntent(action);
         return _active??new MobilePathOperation(); // accepted pending target; no fake movement packet
     }
@@ -311,16 +327,21 @@ public sealed class MobileRepeatedPathState
         Packet packet;
         if(intent.Kind==SourceOwnerMotionKind.Start && intent.Target is { } target)
         {
+            _ownerStartGoal=_ownerGoalIdentity??throw new InvalidOperationException("owner_start_without_goal");_ownerStopGoal=null;
             _ownerOperation=intent.Operation;_target=new((float)target.X,0,(float)target.Z);
             packet=MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch,Position,_direction,_target,0,0,new[]{_target}));
             _active=new MobilePathOperation();ReachedOperation=null;_hasStarted=true;
             double dx=_target.X-_x,dz=_target.Z-_z,distance=Math.Sqrt(dx*dx+dz*dz);
             if(distance>0)_direction=new((float)(dx/distance),0,(float)(dz/distance));
         }
-        else packet=EncodeStop();
+        else { _ownerStopGoal=_ownerGoalIdentity??throw new InvalidOperationException("owner_stop_without_goal");packet=EncodeStop(); }
         _outbox.Enqueue(new(null));
         _outbox.Enqueue(new(packet,new SourceOwnerMotionCommand(_ownerScope,intent.Operation,intent.Kind,packet.Payload)));
     }
+    private void BeginOwnerGoal()
+    { _ownerGoalIdentity=new object();_ownerGoalEnded=false;_ownerGoalSettled=false; }
+    private void RetireOwnerGoal()
+    { _ownerGoalLive=false;_ownerGoalIdentity=_ownerStartGoal=_ownerStopGoal=null;_ownerGoalEnded=false;_ownerGoalSettled=false; }
     private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));
     private void ClearActive() { _active = null; _target = default; _route=null; _routeIndex=0; }
     private void AppendMovement(Packet packet) { FlushCollectedProof(); _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }

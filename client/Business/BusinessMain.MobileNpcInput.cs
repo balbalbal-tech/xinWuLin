@@ -12,14 +12,37 @@ public partial class BusinessMain
         New_OrdinaryObject Entry, object Creation);
     private MobileNpcSelection? _mobileNpcPressed, _mobileNpcReleased;
     private Vector2 _mobileNpcReleasePosition;
-    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && (_mobileNpcDialogueEnabled || _mobileStarter261Enabled || _mobileFemaleEquipmentEnabled || _mobile?.CanUseRootWeaponSupply==true) &&
+    private bool MobileNpcInputReady => MobileBootstrapEnabled && !_worldProfileRejected && (_mobileNpcDialogueEnabled || _mobileStarter261Enabled || _mobileFemaleEquipmentEnabled || _mobile?.CanUseRootWeaponSupply==true || MobileFixedNpcSelectionReady(_mobile)) &&
         !_mobileExiting && !_leaving && !_logoutPending && !_ui.ModalOpen && _ui.Page == "adventure" &&
-        _mobile is { Phase: MobileBootstrapPhase.InMap } owner && (owner.EnableNpcDialogue || owner.CanUseStarter261 || owner.CanChooseTaskFlowNpc || owner.CanUseFemaleEquipment || owner.CanUseRootWeaponSupply) && _adventure.HeroReady;
+        _mobile is { Phase: MobileBootstrapPhase.InMap } owner && (owner.EnableNpcDialogue || owner.CanUseStarter261 || owner.CanChooseTaskFlowNpc || owner.CanUseFemaleEquipment || owner.CanUseRootWeaponSupply || MobileFixedNpcSelectionReady(owner)) && _adventure.HeroReady;
 
-    private static bool MobileNpcTargetSupported(MobileBootstrapClient owner, New_OrdinaryObject target) =>
-        owner.IsTaskFlowNpc(target) ||
-        target.Guid == ObjGuid.Create(24860, 10) && owner.EnableNpcDialogue ||
-        target.Guid == ObjGuid.Create(24849, 10) && (owner.CanUseStarter261 || owner.CanUseFemaleEquipment || owner.CanUseRootWeaponSupply);
+    // Selection is a local presentation capability, never dialogue/shop permission.
+    private static bool MobileFixedNpcSelectionReady(MobileBootstrapClient? owner) =>
+        owner is { SourceFixedAccepted:true, SourceWorldAccepted:true, Phase:MobileBootstrapPhase.InMap, CanMutateLivingHero:true } &&
+        owner.Connection.Connected && owner.SourceFixedRoster is { OwnerCurrent:true, IsCommitted:true } roster &&
+        owner.OrdinaryScope is { Active:true } scope && ReferenceEquals(scope.FixedRoster,roster) &&
+        owner.EnteredMap?.InstanceGuid == roster.Instance && scope.Instance == roster.Instance;
+
+    private static bool MobileFixedNpcTargetCurrent(MobileBootstrapClient owner, New_OrdinaryObject target)
+    {
+        if (!MobileFixedNpcSelectionReady(owner) || owner.OrdinaryScope is not { } scope ||
+            !scope.Current(target) || !target.Alive || owner.SourceFixedRoster!.Find(target.Guid) is not { Current:true } source ||
+            !ReferenceEquals(scope.FindSourcePresentation(target.Guid),source) || source.OwnerInstance != scope.Instance ||
+            source.Visual.Client.PresentationKind != Jianxia2.Shared.SourceVisuals.SourceVisualPresentationKind.FixedIdleOnly) return false;
+        var unit = target.Snapshot().Body.Unit;
+        return !unit.IsDead && !unit.Move.IsMoving;
+    }
+
+    private static bool MobileNpcTargetSupported(MobileBootstrapClient owner, New_OrdinaryObject target)
+    {
+        // A typed fixed entry cannot borrow the old fixture or SourceSpawnId permissions,
+        // even if a future runtime UID happens to have the same numeric value.
+        if (owner.OrdinaryScope?.FindSourcePresentation(target.Guid) is SourceFixedPresentation)
+            return MobileFixedNpcTargetCurrent(owner,target);
+        return owner.IsTaskFlowNpc(target) ||
+            target.Guid == ObjGuid.Create(24860, 10) && owner.EnableNpcDialogue ||
+            target.Guid == ObjGuid.Create(24849, 10) && (owner.CanUseStarter261 || owner.CanUseFemaleEquipment || owner.CanUseRootWeaponSupply);
+    }
 
     private bool MobileNpcSelectionCurrent(MobileNpcSelection value) => MobileNpcInputReady &&
         MobileNpcTargetSupported(value.Owner, value.Entry) &&
@@ -34,6 +57,14 @@ public partial class BusinessMain
         ObserveMobileTumoDemoInput(e);
         ObserveMobileCombatInput(e);
         ObserveMobileRemotePlayerInput(e);
+        if (e is InputEventKey { Pressed:true, Keycode:Key.Escape } && _mobileNpcChosen is { } fixedSelected &&
+            fixedSelected.Scope.FindSourcePresentation(fixedSelected.Entry.Guid) is SourceFixedPresentation)
+        {
+            // Cancel only this local selection/arrival callback. Do not issue an
+            // unowned Stop that could cancel a newer movement goal.
+            CancelMobileNpcApproach(); _mobileNpcChosen=null; _mobileNpcChosenDeath=null;
+            _adventure?.ClearMobileNpcVisualSelection();
+        }
         if (!MobileNpcInputReady || e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         { CancelMobileNpcInput(); return; }
         _mobileNpcClick.Observe(e, GetViewport().GetScreenTransform());

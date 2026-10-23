@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.MobileWorldProtocol;
 namespace Jianxia2.Client.Business;
 
@@ -12,7 +13,7 @@ public partial class BusinessMain
     private const float MobileNpcKeepDistance = 1f;
     private const float MobileNpcArrivalTolerance = .4f;
     private sealed record MobileNpcApproach(MobileNpcSelection Selection, object Death,
-        MobileRepeatedPathState Path, MobilePathOperation? Operation);
+        MobileRepeatedPathState Path, MobilePathOperation? Operation, bool OwnerMotion=false, object? OwnerGoal=null, ulong OwnerStartedAt=0);
     private MobileNpcApproach? _mobileNpcApproach;
     private void CancelMobileNpcApproach() => _mobileNpcApproach = null;
 
@@ -37,9 +38,31 @@ public partial class BusinessMain
     {
         CancelMobileNpcApproach();
         var death = selected.Entry.DeathIdentity;
-        if (!MobileNpcApproachTargetCurrent(selected, death) || selected.Owner.RepeatedPath is not { CanClick: true } path) return;
+        if (!MobileNpcApproachTargetCurrent(selected, death)) return;
+        if (selected.Owner.RepeatedPath is not { CanClick: true } path)
+        {
+            if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
+                _ui.SetAdventureNotice("已选中固定NPC；当前无法自动靠近，交互尚未接入。", prominent:true);
+            return;
+        }
         var hero = path.Motion.Position;
         var target = selected.Entry.Snapshot().Body.Locatable.Position;
+        if (path.SourceOwnerMotionEnabled)
+        {
+            if (MobileNpcDistance(hero,target) <= MobileNpcKeepDistance)
+            {
+                // Stop even if prediction already cleared ActiveOperation: the
+                // current owner command may still be awaiting its authority ACK.
+                if (!path.SourceOwnerGoalEnded && !selected.Owner.RequestRepeatedStop()) return;
+                // A discarded pending goal is not a completed goal. Re-clicking
+                // from its authoritative endpoint needs its own zero-length command.
+                if (path.SourceOwnerGoalEnded && !path.SourceOwnerGoalSettled && !selected.Owner.RequestRepeatedPath(hero)) return;
+            }
+            else if (!selected.Owner.RequestRepeatedPath(MobileNpcApproachEndpoint(hero,target))) return;
+            _mobileNpcApproach = new(selected,death,path,null,true,path.SourceOwnerGoalIdentity,Time.GetTicksMsec());
+            ProcessMobileNpcApproach();
+            return;
+        }
         if (MobileNpcDistance(hero, target) <= MobileNpcKeepDistance)
         {
             // NEW near-click replacement: retire an existing walk via its normal49,
@@ -62,15 +85,41 @@ public partial class BusinessMain
         if (!MobileNpcApproachTargetCurrent(selected, approach.Death) ||
             !ReferenceEquals(selected.Owner.RepeatedPath, approach.Path) || approach.Path.IsRetired || selected.Owner.MovementWritesFailed)
         { CancelMobileNpcApproach(); return; }
-        if (approach.Path.ActiveOperation is { } active)
+        if (approach.OwnerMotion)
         {
-            if (!ReferenceEquals(active, approach.Operation)) CancelMobileNpcApproach();
-            return;
+            if (!approach.Path.SourceOwnerMotionEnabled || !ReferenceEquals(approach.Path.SourceOwnerGoalIdentity,approach.OwnerGoal))
+            { CancelMobileNpcApproach(); return; }
+            // NEW bounded callback lifetime only. Never stop a newer goal or fail
+            // the session when an authority terminal has not arrived.
+            if (unchecked(Time.GetTicksMsec()-approach.OwnerStartedAt) >= 30000UL)
+            {
+                CancelMobileNpcApproach();
+                if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
+                    _ui.SetAdventureNotice("靠近等待超时，请重新点选；未发送交互请求。", prominent:true);
+                return;
+            }
+            if (!approach.Path.SourceOwnerGoalEnded) return;
+            if (!approach.Path.SourceOwnerGoalSettled)
+            {
+                CancelMobileNpcApproach();
+                if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
+                    _ui.SetAdventureNotice("本次靠近未获得对应的权威完成，请重新点选；未发送交互请求。", prominent:true);
+                return;
+            }
         }
-        if (!ReferenceEquals(approach.Path.ReachedOperation, approach.Operation))
-        { CancelMobileNpcApproach(); return; }
-        //49 is first queued behind all earlier movement writes. Wait for that
-        // actual asynchronous write tail, not elapsed time or a fabricated ACK.
+        else
+        {
+            if (approach.Path.ActiveOperation is { } active)
+            {
+                if (!ReferenceEquals(active, approach.Operation)) CancelMobileNpcApproach();
+                return;
+            }
+            if (!ReferenceEquals(approach.Path.ReachedOperation, approach.Operation))
+            { CancelMobileNpcApproach(); return; }
+        }
+        // Legacy49 or scoped owner2974 is queued behind prior movement writes.
+        // Owner mode additionally required its matching terminal above; a writer
+        // completion or local predicted ReachedOperation is never that authority ACK.
         if (!selected.Owner.MovementWritesCompleted) return;
         CancelMobileNpcApproach(); // One shot even when distance/state or RPC admission rejects.
         var current = selected.Entry.Snapshot().Body.Locatable.Position;
@@ -79,6 +128,15 @@ public partial class BusinessMain
     }
     private void RequestApproachedNpc(MobileNpcSelection selected)
     {
+        if (!MobileNpcSelectionCurrent(selected)) return;
+        if (selected.Scope.FindSourcePresentation(selected.Entry.Guid) is SourceFixedPresentation)
+        {
+            // No fixed interaction capability is negotiated yet. Never route this
+            // target into the legacy no-target RPC that always addresses fixture24860.
+            if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
+                _ui.SetAdventureNotice("已靠近固定NPC；交互尚未接入，未发送对话或商店请求。", prominent:true);
+            return;
+        }
         if(selected.Owner.IsTaskFlowNpc(selected.Entry))
         { if(selected.Owner.TrySelectTaskFlowNpc(selected.Entry))OpenMobileStarter261(selected); return; }
         if (selected.Entry.Guid == ObjGuid.Create(24849, 10))

@@ -1,0 +1,47 @@
+{
+  "baseline": "5444030 (Program.cs refreshed exact blob 1c18598b564f415c9d385a4059f718d1d9985688; production baselines unchanged from d8d1fc)",
+  "status": "frozen_for_independent_review",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileNpcApproach.cs",
+      "candidate": "fixed-npc-safe-selection-v2-20261023/candidate/client/Business/BusinessMain.MobileNpcApproach.cs",
+      "sha256": "6b70fbce8aa95e205f3b4a3334f816def3d9992f6764ed79b951459f504b1221",
+      "bytes": 8512,
+      "baselineSha256": "c2c5be96779276e56f91e3a339c4a6d829bf0c8f2ab99dd7462acd2c8b230ffb",
+      "baselineGitBlob": "5ab9098c998787e484d4872e4a90c527e03ddb1f"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileNpcInput.cs",
+      "candidate": "fixed-npc-safe-selection-v2-20261023/candidate/client/Business/BusinessMain.MobileNpcInput.cs",
+      "sha256": "02c8dede283b814ffda5ef8861ae9e8805799fe04a26b181c8ee1ae4616cc1d8",
+      "bytes": 8329,
+      "baselineSha256": "d8c5511646e87097aba0a21c77fc37909914f5f7f7eefe70875c578c402d5774",
+      "baselineGitBlob": "7013815693e3e4547f24ed3c8524a4f9e492ee47"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "candidate": "fixed-npc-safe-selection-v2-20261023/candidate/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "sha256": "0ba39fae4d4e36bd8c99c8f51e376d0025cd214b4ad5c52af43f74bde8e55f95",
+      "bytes": 22691,
+      "baselineSha256": "174fdcff993b1f6ff101f8316ab101da028f7ddd46e8e1248d54c65b9bb30ded",
+      "baselineGitBlob": "24b2555ec073b95bd80b92905b06769f5dedf349"
+    },
+    {
+      "path": "tests/MobileRepeatedClient/OwnerGoalCases.cs",
+      "candidate": "fixed-npc-safe-selection-v2-20261023/candidate/tests/MobileRepeatedClient/OwnerGoalCases.cs",
+      "sha256": "b506ab76ac2edb12023e8f020e1d95631350e5b5b0ec7f8a700d12da42ac7cc8",
+      "bytes": 6167,
+      "baselineSha256": null,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/MobileRepeatedClient/Program.cs",
+      "candidate": "fixed-npc-safe-selection-v2-20261023/candidate/tests/MobileRepeatedClient/Program.cs",
+      "sha256": "978dc326224f63aacb4bbba004d72594e02bd03b2e8bccdab9dcc14f75d67687",
+      "bytes": 12049,
+      "baselineSha256": "38e90ecb9ef1292ec841bb997651689f896b2e3e62b3e6b27bde292a5f7e436d",
+      "baselineGitBlob": "1c18598b564f415c9d385a4059f718d1d9985688"
+    }
+  ],
+  "verification": "Static source invariants and 8 synthetic arrival model cases passed; real C# test source written, not compiled/run; no game run."
+}
