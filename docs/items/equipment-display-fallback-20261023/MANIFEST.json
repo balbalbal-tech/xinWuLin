@@ -1,0 +1,138 @@
+{
+  "revision": "r2",
+  "supersedesManifest": "52d6799d3a40b51e173bc9bb4a8e67d11a7c311de94f513a8fdbcea04684ba0c",
+  "baseCommit": "0a078c221de032ae8fbe600d7e5f70e1a5c3fb33",
+  "files": [
+    {
+      "path": "client/Business/AdventureView.CombatTestEquipment.cs",
+      "bytes": 2909,
+      "sha256": "c158c28bc99424016b97ce8775b6deb85616a5be52274b226718621622507dbb",
+      "baselineGitBlob": "5726eb8c8f13a8d3cfd014c8a3b7baacbc5a040f"
+    },
+    {
+      "path": "client/Business/CombatTestEquipmentAppearance.cs",
+      "bytes": 27166,
+      "sha256": "f2ab8dd645c980bf82b57cc6cc2f4ff7e3a56af7ad73868698082f199bd54870",
+      "baselineGitBlob": "50ebd56050ef23b75bb305388e5e0ca091404584"
+    },
+    {
+      "path": "client/World/ActorView.EquipmentAppearance.cs",
+      "bytes": 9662,
+      "sha256": "914284cf086a860ee5fc8980056a1ba1c5b74a17ed74911a340ebf051215a2aa",
+      "baselineGitBlob": "f9cb094dbcb8f2a8564b4c527ad1afd675d57572"
+    },
+    {
+      "path": "client/World/ActorView.EquippedLocomotion.cs",
+      "bytes": 4058,
+      "sha256": "1f2a5e99eafc0e1ce35ebd92a90504e72e7ed24c081221d6dc0e6317dfc98056",
+      "baselineGitBlob": "0123aabadeec5ba1d89b742b3a73a5a1ce76fcd1"
+    },
+    {
+      "path": "config/combat-test/equipment-display-fallbacks.v1.json",
+      "bytes": 997,
+      "sha256": "94862b866ed5284ee1ca93d1bf7493c467d537b310dcf02c98b5c77847e42da9",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/equipment/NEW_UNMAPPED_EQUIPMENT_DISPLAY_FALLBACK.md",
+      "bytes": 5440,
+      "sha256": "75adea2bfd405045d5f88edde3c583531abac2dfa49f0d7e3af7d66cd3edde28",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "shared/CombatTestEquipmentDisplayFallbacks.cs",
+      "bytes": 5628,
+      "sha256": "c4b2e1a3183d95ec0c8fff7895cf7801c9cb2008b33a0ced64bad8f1ec289c05",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "bytes": 1594,
+      "sha256": "aa846b8cbf137d13b37c3ce6f5dc189e1b9abbe7360812267b823df4406ac7fd",
+      "baselineGitBlob": "f6cda5527e13d21d68a24c59434ec37e08d84569"
+    },
+    {
+      "path": "tests/CombatTestAreaClient/CombatTestAreaClient.csproj",
+      "bytes": 1410,
+      "sha256": "84325f079c323c82e0209d19993c4c98b4e942d9575144ab4e8b796440dc58e0",
+      "baselineGitBlob": "9c4889d738dbdc87fd25c8ec3e3c9ab583dc90f9"
+    },
+    {
+      "path": "tests/CombatTestAreaSingleRegression/CombatTestAreaSingleRegression.csproj",
+      "bytes": 1410,
+      "sha256": "84325f079c323c82e0209d19993c4c98b4e942d9575144ab4e8b796440dc58e0",
+      "baselineGitBlob": "9c4889d738dbdc87fd25c8ec3e3c9ab583dc90f9"
+    },
+    {
+      "path": "tests/EquipmentAppearance/Program.cs",
+      "bytes": 12896,
+      "sha256": "9ab2ee1187e94b6182c68fe1a91b9c53d5656aa51fcbdcbc8c7d62eade2d544a",
+      "baselineGitBlob": "de2cb64ea131def5e6a03473380c5703a66f46d1"
+    },
+    {
+      "path": "tests/EquipmentAppearanceBinding/Program.cs",
+      "bytes": 13885,
+      "sha256": "d6b313a930ce8c5fdb8ff198164fc54a7739d51576d2239f4508fea8db38714c",
+      "baselineGitBlob": "fbfc9e7952df9c259941567f1b96e75475fc09ba"
+    },
+    {
+      "path": "tests/EquipmentFallbackMissingResource/EquipmentFallbackMissingResource.csproj",
+      "bytes": 476,
+      "sha256": "766fb3757113368f5a9ddf2216dfca591c5c9a97559061b53bc6550456772276",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/EquipmentFallbackMissingResource/Program.cs",
+      "bytes": 321,
+      "sha256": "730e34b4545070d8e699c250bb18523fb29800fd8a31f8ac20695c6f2afad6dd",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/Task273Navigation/Task273Navigation.Tests.csproj",
+      "bytes": 2816,
+      "sha256": "e026353b0ed1ac8267d1bc3f86529a91c9afd35d93373429bb65b4500921eb00",
+      "baselineGitBlob": "67fb5a211ef22da83fdf6a7427ff2e22c13c61fa"
+    }
+  ],
+  "productionFiles": 7,
+  "sourceVisualMapping": null,
+  "newTupleAliases": 0,
+  "sourceWeaponTypes": [
+    5,
+    14
+  ],
+  "supportedBodies": [
+    1
+  ],
+  "newPresentationClasses": [
+    6,
+    15
+  ],
+  "validation": {
+    "fullClientReleaseBuild": "passed-zero-warnings-errors",
+    "pureProjectionAndConfig": 92,
+    "actorMethodHarnessFakeEngine": 33,
+    "missingResourceLoader": 1,
+    "directSharedConsumers": {
+      "CombatTestAreaClient": 43,
+      "CombatTestAreaSingleRegression": 119,
+      "Task273Navigation": 173
+    },
+    "threeDirectConsumerResourceInitialization": "all passed same immutable digest",
+    "existingServiceStoreWithCandidateShared": 288,
+    "fullHostRebuilt": false,
+    "engineGameGuiOriginalGSExecuted": false
+  },
+  "testsXmlAudit": {
+    "entries": 1204,
+    "missing": 0,
+    "rootSharedGlobConsumers": 3
+  },
+  "sourceCheck": {
+    "fixedBase": "0a078c221de032ae8fbe600d7e5f70e1a5c3fb33",
+    "matchedFiles": 1463,
+    "matchedCs": 1291,
+    "mismatches": []
+  },
+  "frozen": true
+}

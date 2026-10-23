@@ -42,6 +42,13 @@ public partial class ActorView
     private void SetLocomotionEquipment(uint unityItem)
     {
         int thirdClass = SourceEquippedLocomotion.ThirdClass(unityItem);
+        SetLocomotionSourceClass(thirdClass);
+    }
+
+    // Explicit presentation class only. Never changes source equipped type or skill eligibility.
+    private void SetLocomotionSourceClass(int thirdClass)
+    {
+        if(thirdClass is < -1 or >15)throw new InvalidDataException("equipment_presentation_class");
         if (_sourceEquipmentThirdClass == thirdClass) return;
         _sourceEquipmentThirdClass = thirdClass;
         // Skill leases compare _playing with the owned clip. Never invalidate

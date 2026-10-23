@@ -2,4 +2,5 @@
 <ItemGroup><Compile Include="$(SourceRoot)/shared/SourceWorld/SourceWorldWire.cs" /><Compile Include="$(SourceRoot)/shared/SourceWorld/SourceFixedRosterV1.cs" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="$(SourceRoot)/shared/Resources/source-target-health.v2.json" LogicalName="Jianxia2.SourceTargetHealth.v2" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="$(SourceRoot)/shared/Resources/source-target-defense.v2.json" LogicalName="Jianxia2.SourceTargetDefense.v2" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="$(SourceRoot)/config/combat-test/equipment-display-fallbacks.v1.json" LogicalName="CombatTestEquipment.DisplayFallbacks" /></ItemGroup>
 </Project>

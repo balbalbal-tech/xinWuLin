@@ -21,6 +21,14 @@ internal sealed record CombatTestWeaponAppearance(int Genre, int Detail, int Par
     internal string SourceSocket => SourceSockets.Count==1?SourceSockets[0]:throw new InvalidDataException(SourceSockets.Count==0?"weapon_has_no_source_socket":"weapon_has_two_source_sockets");
     internal string Identity => $"gs:{Genre}/{Detail}/{Particular}:unity:{UnityItem}:model:{Model}:hand:{HandType}";
 }
+// Separate NEW display descriptor: never an original item/Unity mapping.
+internal sealed record CombatTestWeaponFallbackDisplay(EquipmentFallbackDisplay Profile,int SourceWeaponType,string SourceSha256)
+{
+    internal string Path=>"res://assets/characters/"+Profile.Resource+".gltf";
+    internal string Identity=>"NEW-fallback:"+Profile.Key+":"+SourceWeaponType+":"+CombatTestEquipmentDisplayFallbacks.Catalog.Sha256;
+    internal IReadOnlyList<string> SourceSockets=>Profile.HandType switch
+    {1=>Array.AsReadOnly(new[]{"$zuoshou"}),2=>Array.AsReadOnly(new[]{"$youshou"}),3=>Array.AsReadOnly(new[]{"$youshou","$zuoshou"}),_=>throw new InvalidDataException("equipment_fallback_hand")};
+}
 internal static class CombatTestEquipmentAppearance
 {
     // Runtime configuration, not inventory or skill admission. Legacy named
@@ -178,6 +186,52 @@ internal static class CombatTestEquipmentAppearance
         var binding = ByGs.TryGetValue((item.Genre, item.Detail, item.Particular), out var definition) ? definition.Value : ConfiguredWeaponAppearance.FindSource(item.Genre,item.Detail,item.Particular) ?? FindCosmeticSource(item.Genre,item.Detail,item.Particular);
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
+    private static readonly Lazy<IReadOnlyDictionary<int,CombatTestWeaponFallbackDisplay>> DisplayFallbacks=new(LoadDisplayFallbacks);
+    private static IReadOnlyDictionary<int,CombatTestWeaponFallbackDisplay> LoadDisplayFallbacks()=>ValidateDisplayFallbacks(CombatTestEquipmentDisplayFallbacks.Catalog);
+    internal static IReadOnlyDictionary<int,CombatTestWeaponFallbackDisplay> ValidateDisplayFallbacks(EquipmentFallbackCatalog catalog)
+    {
+        var result=new Dictionary<int,CombatTestWeaponFallbackDisplay>();
+        foreach(var profile in catalog.Displays)
+        {
+            // Evidence is a registered resource, not a new association to any source tuple.
+            if(!ByUnity.TryGetValue(profile.ResourceEvidenceUnityItem,out var evidence)||!evidence.CombatTest||
+                evidence.Value.Detail!=profile.SourceWeaponType||evidence.Value.Model!=profile.Model||evidence.Value.HandType!=profile.HandType||
+                evidence.Value.Resource!=profile.Resource||evidence.FemaleBody&&profile.SupportedBodies.Any(b=>b!=2))
+                throw new InvalidDataException("equipment_fallback_resource_evidence");
+            foreach(int body in profile.SupportedBodies)
+            {
+                var motion=catalog.Motions.Single(m=>m.SourceWeaponType==profile.SourceWeaponType&&m.Body==body);
+                // Separate explicit NEW type policy. Never derive class from a model, hand or detail+1.
+                if(!ByUnity.TryGetValue(motion.ActionEvidenceUnityItem,out var action)||!action.CombatTest||
+                    action.Value.Detail!=motion.SourceWeaponType||action.FemaleBody&&body!=2||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.ThirdClass(motion.ActionEvidenceUnityItem)!=motion.ThirdClass||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,motion.ThirdClass,false).SourceClip.Length==0||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,motion.ThirdClass,true).SourceClip.Length==0||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,motion.ThirdClass,true,true).SourceClip.Length==0)
+                    throw new InvalidDataException("equipment_fallback_motion_evidence");
+            }
+            result.Add(profile.SourceWeaponType,new(profile,profile.SourceWeaponType,catalog.SourceSha256));
+        }
+        return new ReadOnlyDictionary<int,CombatTestWeaponFallbackDisplay>(result);
+    }
+    internal static CombatTestWeaponFallbackDisplay? FallbackDisplay(CombatTestItemSnapshot? item)
+    {
+        if(item is not{Genre:0,AllowedEquipmentSlot:2,Quantity:1}||item.SourceCatalogSha256!=WeaponSourceSha256||
+            item.WeaponType!=item.Detail)return null;
+        // A malformed or unloadable known mapping must never silently become a fallback.
+        if(ByGs.ContainsKey((item.Genre,item.Detail,item.Particular))||
+            ConfiguredWeaponDefinitions.FindSource(item.Genre,item.Detail,item.Particular) is not null||
+            CombatTestEquipmentVisualAliases.FindSource(item.Genre,item.Detail,item.Particular) is not null)return null;
+        return DisplayFallbacks.Value.GetValueOrDefault(item.WeaponType);
+    }
+    internal static bool RegisteredFallback(CombatTestWeaponFallbackDisplay value,int sourceWeaponType)=>
+        value.SourceWeaponType==sourceWeaponType&&value.SourceSha256==WeaponSourceSha256&&
+        DisplayFallbacks.Value.TryGetValue(sourceWeaponType,out var registered)&&registered==value;
+    internal static int FallbackMotionClass(CombatTestWeaponFallbackDisplay value,int sourceWeaponType,int body)
+    {
+        if(!RegisteredFallback(value,sourceWeaponType)||!value.Profile.SupportedBodies.Contains(body))throw new InvalidDataException("equipment_fallback_body_or_type");
+        return CombatTestEquipmentDisplayFallbacks.Catalog.Motions.Single(m=>m.SourceWeaponType==sourceWeaponType&&m.Body==body).ThirdClass;
+    }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && TestSuffix(found) ? item.Name + " [外观测试]" : item.Name;
     internal static string Description(CombatTestItemSnapshot item)
     {
@@ -185,6 +239,8 @@ internal static class CombatTestEquipmentAppearance
             return "原配置无手持模型，仍占武器槽；服务器确认装备后清除旧手持模型，空手普通攻击仍需先卸下武器";
         if(Find(item) is { } exact)
             return $"{(NewDisplayLabel(exact)?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原{(exact.HandType==3?"双":exact.HandType==1?"左":"右")}手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+        if(FallbackDisplay(item) is{} fallback)
+            return $"原武器外观未知；NEW 临时同类展示 {fallback.Profile.Resource}，仅已支持体型。源装备类型与数值不变；不代表原配模型或原版动作";
         if(CombatTestClothingAppearance.Find(item) is not null)
             return "原蓝鲸皮甲：男体型原衣片 mod_m1_1030_2；服务器确认后刷新，女性保留基础衣片";
         if(item.Genre != 0) return "";
@@ -200,7 +256,7 @@ internal sealed record CombatTestEquipmentBinding(long Authentication, long View
 internal sealed record CombatTestEquipmentFrame(CombatTestEquipmentBinding Binding, long Revision,
     long ActorRevision, long PlayerRevision, IReadOnlyList<CombatTestItemSnapshot> Equipped,
     CombatTestWeaponAppearance? Weapon, string Diagnostic)
-{ internal CombatTestClothingBinding? UpperBody {get;init;} }
+{ internal CombatTestClothingBinding? UpperBody {get;init;} internal CombatTestWeaponFallbackDisplay? FallbackDisplay {get;init;} }
 
 // Holds an immutable admitted equipment projection even while map geometry is
 // loading. Requests carry captured context; a late reply cannot bind a new view.
@@ -240,11 +296,13 @@ internal sealed class CombatTestEquipmentProjection
                 return Reject("equipment_same_revision_conflict");
         }
         var exact=CombatTestEquipmentAppearance.Find(weapon);
+        var fallback=exact is null?CombatTestEquipmentAppearance.FallbackDisplay(weapon):null;
         string diagnostic=weapon is null?"unarmed":exact is null?"unmapped_weapon:"+$"{weapon.Genre}/{weapon.Detail}/{weapon.Particular}":exact.HasNoHandheldModel?"exact_weapon_without_hand_model:"+exact.UnityItem:"exact_weapon:"+exact.Resource;
+        if(fallback is not null)diagnostic+=";NEW_temporary_display:"+fallback.Profile.Key;
         if(equipped.Any(i=>i.EquipmentSlot is 1 or 3 or 4 && CombatTestClothingAppearance.Find(i) is null))diagnostic+=";unmapped_clothing_using_base";
         Frame = new(_binding,state.Revision,state.ActorRevision,state.PlayerRevision,
             new ReadOnlyCollection<CombatTestItemSnapshot>(equipped),exact,diagnostic)
-        {UpperBody=CombatTestClothingAppearance.Find(equipped.SingleOrDefault(i=>i.EquipmentSlot==1))};
+        {FallbackDisplay=fallback,UpperBody=CombatTestClothingAppearance.Find(equipped.SingleOrDefault(i=>i.EquipmentSlot==1))};
         Diagnostic=diagnostic;return true;
     }
 }

@@ -21,4 +21,5 @@
 <ItemGroup><Compile Include="$(BaselineRoot)/client/Business/AdventureMapProfiles.cs" /><Compile Include="$(BaselineRoot)/client/Business/CombatTestWorldContract.cs" /><Compile Include="$(BaselineRoot)/client/Business/FactionTravelAssets.cs" /><Compile Include="$(BaselineRoot)/client/Business/StationAssets.cs" /><Compile Include="$(BaselineRoot)/client/Business/CombatTestMapAssets.cs" /><Compile Include="$(BaselineRoot)/client/World/SourceGroundSampler.cs" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="../../shared/Resources/source-target-health.v2.json" LogicalName="Jianxia2.SourceTargetHealth.v2" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="../../shared/Resources/source-target-defense.v2.json" LogicalName="Jianxia2.SourceTargetDefense.v2" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="$(BaselineRoot)/config/combat-test/equipment-display-fallbacks.v1.json" LogicalName="CombatTestEquipment.DisplayFallbacks" /></ItemGroup>
 </Project>

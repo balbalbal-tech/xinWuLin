@@ -81,4 +81,38 @@ foreach(var tuple in new[]{(5,10003,"水火棍"),(14,10002,"匕首02")})
  Check(CombatTestEquipmentAppearance.LocomotionItem(projection.Frame.Weapon)==0,"NEW presentation degrades to unarmed animation, not gameplay");
  Check(projection.TryApply(binding,State(null,3),true)&&projection.Frame.Equipped.Count==0,"source-only unequip remains separate state");
 }
+// Independent fallback metadata never becomes an original GS/Unity mapping.
+var fallback=CombatTestEquipmentAppearance.FallbackDisplay(Item(5,10003,"水火棍"))!;
+Check(fallback is not null&&fallback.Profile.Resource=="wea_stick_4"&&fallback.SourceWeaponType==5,"NEW stick descriptor");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(14,10002,"匕首02")) is{Profile.HandType:3},"NEW dagger two hands");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(5,29,"水火棍")) is null,"mapped original wins");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(5,29,"伪造名字")) is null,"known tuple malformed name cannot bypass mapping as fallback");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(5,27,"侠少棍")) is null,"existing explicit alias wins");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(3,99999,"unknown")) is null,"unconfigured type has no invented display");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(5,10003,"水火棍") with{WeaponType=14}) is null,"wear type mismatch");
+Check(CombatTestEquipmentAppearance.FallbackDisplay(Item(5,10003,"水火棍") with{SourceCatalogSha256=new string('0',64)}) is null,"wrong source hash no display");
+Check(CombatTestEquipmentAppearance.Find(Item(5,10003,"水火棍")) is null,"fallback never changes source visual lookup");
+Check(CombatTestEquipmentAppearance.FallbackMotionClass(fallback!,5,1)==6,"NEW motion selected by source type policy");
+Check(!CombatTestEquipmentAppearance.RegisteredFallback(fallback! with{Profile=fallback.Profile with{Resource="../bad"}},5),"forged descriptor cannot load arbitrary resource");
+Check(!CombatTestEquipmentAppearance.RegisteredFallback(fallback!,14),"descriptor cannot change source wear type");
+void RejectFallback(Action action,string label){try{action();}catch(Exception e)when(e is InvalidDataException or System.Text.Json.JsonException or InvalidOperationException){checks++;return;}throw new Exception("NOT REJECTED "+label);}
+RejectFallback(()=>CombatTestEquipmentAppearance.FallbackMotionClass(fallback!,5,2),"female has no male fallback");
+using var fallbackResource=typeof(CombatTestEquipmentDisplayFallbacks).Assembly.GetManifestResourceStream("CombatTestEquipment.DisplayFallbacks")!;using var fallbackBytes=new MemoryStream();fallbackResource.CopyTo(fallbackBytes);byte[] original=fallbackBytes.ToArray();
+byte[] ChangeFallback(Action<System.Text.Json.Nodes.JsonObject> action){var root=System.Text.Json.Nodes.JsonNode.Parse(original)!.AsObject();action(root);return JsonSerializer.SerializeToUtf8Bytes(root);}
+var parsed=CombatTestEquipmentDisplayFallbacks.Parse(original,CombatTestEquipmentDisplayFallbacks.Catalog.Sha256);
+Check(parsed.Displays.Count==2&&parsed.Motions.Count==2,"actual immutable configuration");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(original,new string('0',64)),"hash mismatch");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["extra"]=1)),"unknown config field");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j.Remove("sourceVisualMapping"))),"required null mapping field");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["sourceVisualMapping"]=1009)),"cannot claim original visual mapping");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["displays"]!.AsArray().Add(j["displays"]![0]!.DeepClone()))),"duplicate type");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["motions"]!.AsArray().RemoveAt(0))),"missing motion policy");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["displays"]![0]!["resource"]="../wea_stick_4")),"arbitrary resource path");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Parse(System.Text.Encoding.UTF8.GetBytes("{\"schemaVersion\":1,\"schemaVersion\":1}")),"duplicate property");
+RejectFallback(()=>CombatTestEquipmentDisplayFallbacks.Read(new MemoryStream(new byte[65537])),"bounded resource read");
+RejectFallback(()=>CombatTestEquipmentAppearance.ValidateDisplayFallbacks(CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["displays"]![0]!["resource"]="wea_unknown"))),"wrong resource evidence not another fallback");
+RejectFallback(()=>CombatTestEquipmentAppearance.ValidateDisplayFallbacks(CombatTestEquipmentDisplayFallbacks.Parse(ChangeFallback(j=>j["motions"]![0]!["thirdClass"]=15))),"motion cannot borrow wrong weapon class");
+Check(CombatTestEquipmentAppearance.Description(Item(5,10003,"水火棍")).Contains("NEW")&&CombatTestEquipmentAppearance.Description(Item(5,10003,"水火棍")).Contains("未知"),"honest fallback description");
+var fp=new CombatTestEquipmentProjection();fp.Bind(binding);Check(fp.TryApply(binding,State(Item(14,10002,"匕首02")),true)&&fp.Frame!.Weapon is null&&fp.Frame.FallbackDisplay is not null&&fp.Frame.Equipped.Single().WeaponType==14,"separate frame fallback preserves source equipped type");
+Check(fp.TryApply(binding,State(null,2),true)&&fp.Frame!.FallbackDisplay is null,"none clears fallback descriptor");
 Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks,scope="Actual production pure projection; no engine claim"}));

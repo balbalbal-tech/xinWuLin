@@ -30,9 +30,9 @@ internal partial class AdventureView
         if(!IsReady || _player is null || _equipmentProjection.Frame is not { } frame || frame.Binding!=CurrentEquipmentBinding())return;
         try
         {
-            _player.SetCombatTestEquipmentAppearance(frame.Weapon);
+            _player.SetCombatTestEquipmentDisplay(frame.Weapon,frame.FallbackDisplay,frame.Equipped.SingleOrDefault(i=>i.EquipmentSlot==2)?.WeaponType??-1);
             _player.SetCombatTestClothingAppearance(frame.UpperBody);
-            CombatTestEquipmentDiagnostic=frame.Diagnostic+";"+_player.EquippedClothingDiagnostic;
+            CombatTestEquipmentDiagnostic=frame.Diagnostic+";"+_player.EquipmentFallbackDiagnostic+";"+_player.EquippedClothingDiagnostic;
         }
         catch(Exception error)
         {

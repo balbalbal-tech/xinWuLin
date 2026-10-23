@@ -14,9 +14,10 @@ public partial class ActorView
     // A matching count is not proof of binding: a detached, retiring or
     // wrong-hand part can still contain its model until the deferred free runs.
     // Duplicate snapshots must preserve only live parts on their exact sockets.
-    private bool HasCurrentWeaponAttachments(CombatTestWeaponAppearance? exact)
+    private bool HasCurrentWeaponAttachments(CombatTestWeaponAppearance? exact)=>HasWeaponSocketAttachments(exact?.SourceSockets);
+
+    private bool HasWeaponSocketAttachments(IReadOnlyList<string>? sockets)
     {
-        var sockets=exact?.SourceSockets;
         int count=sockets?.Count??0;
         return Current(_weaponAttachment, count>0?sockets![0]:null) &&
             Current(_weaponSecondAttachment, count>1?sockets![1]:null);
@@ -41,10 +42,68 @@ public partial class ActorView
         _weaponDefinition="__unset";EquippedAppearanceIdentity="";EquippedAppearanceResource="";
     }
 
+    internal string EquipmentFallbackDiagnostic {get;private set;}="none";
+    internal void SetCombatTestEquipmentDisplay(CombatTestWeaponAppearance? exact,CombatTestWeaponFallbackDisplay? fallback,int sourceWeaponType)
+    {
+        if(fallback is null)
+        {
+            // The legacy exact-to-exact rejection contract preserves the old binding.
+            // A temporary display must not survive a rejected transition to mapped equipment.
+            bool leavingTemporary=EquippedAppearanceIdentity.StartsWith("NEW-fallback:",StringComparison.Ordinal);
+            try{SetCombatTestEquipmentAppearance(exact);}
+            catch
+            {
+                if(leavingTemporary)
+                {ClearWeaponAttachments();SetLocomotionSourceClass(0);EquipmentFallbackDiagnostic="fallback_to_mapped_rejected";}
+                throw;
+            }
+            return;
+        }
+        if(!NativePresentation)throw new InvalidOperationException("Equipment appearance requires original actor");
+        int body=SourceEquippedLocomotion.Body(ModelPath);
+        // Clear on every rejected fallback request, including body changes on the same actor.
+        try
+        {
+            if(exact is not null||!CombatTestEquipmentAppearance.RegisteredFallback(fallback,sourceWeaponType))
+                throw new InvalidDataException("equipment_fallback_type_or_identity");
+        }
+        catch{ClearWeaponAttachments();SetLocomotionSourceClass(0);EquipmentFallbackDiagnostic="fallback_rejected_type_or_identity";throw;}
+        if(!fallback.Profile.SupportedBodies.Contains(body))
+        {ClearWeaponAttachments();SetLocomotionSourceClass(0);EquipmentFallbackDiagnostic="fallback_body_unsupported:"+body;return;}
+        int motionClass;
+        try{motionClass=CombatTestEquipmentAppearance.FallbackMotionClass(fallback,sourceWeaponType,body);}
+        catch{ClearWeaponAttachments();SetLocomotionSourceClass(0);EquipmentFallbackDiagnostic="fallback_motion_invalid";throw;}
+        string identity=fallback.Identity+":body:"+body;
+        if(EquippedAppearanceIdentity==identity&&HasWeaponSocketAttachments(fallback.SourceSockets))return;
+        ClearWeaponAttachments();SetLocomotionSourceClass(motionClass);
+        Node3D? candidate=null;
+        try
+        {
+            if(_model is null)throw new InvalidDataException("Equipment avatar is not loaded");
+            foreach(string sourceSocket in fallback.SourceSockets)
+            {
+                var socket=ResolveSourceSocket(sourceSocket)??throw new InvalidDataException("Fallback weapon socket missing: "+sourceSocket);
+                if(socket.IsQueuedForDeletion())throw new InvalidDataException("Fallback weapon socket retiring: "+sourceSocket);
+                candidate=SourceModelLoader.Instantiate(fallback.Path)??throw new InvalidDataException("Fallback weapon load failed: "+SourceModelLoader.LastError);
+                var attachment=new Node3D{Name="NewTemporaryWeaponDisplay"};socket.AddChild(attachment);
+                if(_weaponAttachment is null)_weaponAttachment=attachment;else _weaponSecondAttachment=attachment;
+                attachment.AddChild(candidate);candidate=null;RegisterSourceModel(attachment);
+            }
+            _weaponDefinition=identity+"|"+fallback.Path;EquippedAppearanceIdentity=identity;EquippedAppearanceResource=fallback.Profile.Resource;
+            EquipmentFallbackDiagnostic="NEW_temporary_display:unknown_original_mapping:"+fallback.Profile.Key+":source_type:"+sourceWeaponType+":new_motion_class:"+motionClass;
+        }
+        catch
+        {
+            if(candidate is not null){candidate.GetParent()?.RemoveChild(candidate);candidate.QueueFree();}
+            ClearWeaponAttachments();SetLocomotionSourceClass(0);EquipmentFallbackDiagnostic="fallback_resource_or_socket_failed";throw;
+        }
+    }
+
     // Current server-owned equipment projection only. Original handType3 sets two
     // independent PartInfo instances to the same model, on the two source sockets.
     internal void SetCombatTestEquipmentAppearance(CombatTestWeaponAppearance? exact)
     {
+        EquipmentFallbackDiagnostic="none";
         if(!NativePresentation)throw new InvalidOperationException("Equipment appearance requires original actor");
         if(exact is not null && !CombatTestEquipmentAppearance.Registered(exact))
             throw new InvalidDataException("Unregistered exact equipment binding");

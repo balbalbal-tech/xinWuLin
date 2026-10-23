@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW-type-scoped-display-and-motion-not-original-item-mapping",
+  "sourceVisualMapping": null,
+  "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+  "displays": [
+    {
+      "key": "new-unmapped-weapon-type-5",
+      "sourceWeaponType": 5,
+      "resourceEvidenceUnityItem": 1009,
+      "model": 4226,
+      "handType": 2,
+      "resource": "wea_stick_4",
+      "supportedBodies": [
+        1
+      ]
+    },
+    {
+      "key": "new-unmapped-weapon-type-14",
+      "sourceWeaponType": 14,
+      "resourceEvidenceUnityItem": 1015,
+      "model": 4542,
+      "handType": 3,
+      "resource": "wea_sword_23",
+      "supportedBodies": [
+        1
+      ]
+    }
+  ],
+  "motions": [
+    {
+      "sourceWeaponType": 5,
+      "body": 1,
+      "actionEvidenceUnityItem": 1009,
+      "thirdClass": 6
+    },
+    {
+      "sourceWeaponType": 14,
+      "body": 1,
+      "actionEvidenceUnityItem": 1015,
+      "thirdClass": 15
+    }
+  ]
+}
