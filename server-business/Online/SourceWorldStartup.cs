@@ -23,7 +23,8 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null,SourceWorldPopulationLimitsConfiguration? PopulationLimits=null,string? DynamicCatalogMode=null,string? InputPinMode=null,
     [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedShopPreviewConfiguration? ShopPreview=null,
     [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceWorldLooseInput[]? MapSourceOverlays=null,
-    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceJoinExclusionConfiguration? JoinExclusions=null);
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceJoinExclusionConfiguration? JoinExclusions=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ReaderCompatibilityMode=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed partial class SourceWorldStartup
@@ -36,6 +37,7 @@ public sealed partial class SourceWorldStartup
     public SourceWorldPlanV2? PlanV2 {get;}
     public bool FixedWorldV2Mode {get;}
     public bool ExplicitSourcePins {get;}
+    public string? ReaderCompatibilityMode=>resolvedConfiguration.ReaderCompatibilityMode;
     public SourceWorldBudgetRequirements RuntimeBudgetRequirements=>PlanV2?.CombinedBudget??Plan.Budget;
     public SourceRuntimeMapBindingPlan RuntimeMapBindings {get;}
     public SourcePopulationCatalog? PopulationCatalog {get;}
@@ -75,7 +77,7 @@ public sealed partial class SourceWorldStartup
     {
         if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
         var current=Load(ConfigurationPath,maps,nav);
-        if(current.PlanV2?.JoinExclusions?.IdentitySha256!=PlanV2?.JoinExclusions?.IdentitySha256||current.ShopPreview?.Identity!=ShopPreview?.Identity||current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
+        if(current.ReaderCompatibilityMode!=ReaderCompatibilityMode||current.Plan.Map.ReadCompatibilityProfile!=Plan.Map.ReadCompatibilityProfile||current.PlanV2?.JoinExclusions?.IdentitySha256!=PlanV2?.JoinExclusions?.IdentitySha256||current.ShopPreview?.Identity!=ShopPreview?.Identity||current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
         return current;
     }
     public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)
@@ -104,6 +106,10 @@ public sealed partial class SourceWorldStartup
         else c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configBytes,json)??throw new InvalidDataException("source_world_configuration");
         if(c.InputPinMode is not (null or "explicit-source-v2"))throw new InvalidDataException("source_world_input_pin_mode");
         bool explicitSourcePins=c.InputPinMode=="explicit-source-v2";
+        if(c.ReaderCompatibilityMode is not (null or SourceSpawnMapIdentity.MissingNpcSortsZeroProfile))
+            throw new InvalidDataException("source_world_reader_compatibility_mode");
+        if(c.ReaderCompatibilityMode is not null&&(c.PlanVersion!=2||!explicitSourcePins))
+            throw new InvalidDataException("source_world_reader_compatibility_explicit_v2_required");
         if(c.JoinExclusions is not null&&(c.PlanVersion!=2||!explicitSourcePins))
             throw new InvalidDataException("source_join_exclusion_explicit_v2_required");
         if(explicitSourcePins&&(c.PlanVersion!=2||c.LaunchSchemaVersion!=2||c.RuntimeMapBinding is null))
@@ -146,7 +152,8 @@ public sealed partial class SourceWorldStartup
         }
         var declaredOverlays=AddMapSourceOverlays(c.MapSourceOverlays,explicitSourcePins,loose);
         var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
-        var catalog=New_GsSpawnCatalogReader.Read(source,binding.SourceGsMapId,c.SourceRevisionSha1);
+        var catalog=c.ReaderCompatibilityMode is null?New_GsSpawnCatalogReader.Read(source,binding.SourceGsMapId,c.SourceRevisionSha1):
+            New_GsSpawnCatalogReader.ReadWithMissingNpcSortsZero(source,binding.SourceGsMapId,c.SourceRevisionSha1);
         var configuredPopulation=population?.RequireMap(binding.SourceGsMapId);
         configuredPopulation?.RequireOriginalCatalog(catalog);
         var consumedOverlays=new HashSet<string>(StringComparer.Ordinal);
@@ -158,7 +165,7 @@ public sealed partial class SourceWorldStartup
         }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
         if(consumedOverlays.Count!=declaredOverlays.Count)
             throw new InvalidDataException("source_map_overlay_not_consumed:"+string.Join("|",declaredOverlays.Where(p=>!consumedOverlays.Contains(p.Key)).Select(p=>p.Value).Order(StringComparer.Ordinal)));
-        var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,binding.SourceGsMapId,catalog.MapStem,files);
+        var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,binding.SourceGsMapId,catalog.MapStem,files,catalog.ReadCompatibilityProfile);
         binding.RequireSourceInventory(map);
         if(map.IdentitySha256!=c.SourceInventorySha256)throw new InvalidDataException("source_world_inventory_pin");
         if(!Path.IsPathFullyQualified(c.VisualCatalogPath)||!Path.IsPathFullyQualified(c.VisualEvidencePath))throw new InvalidDataException("source_world_visual_path");
@@ -173,7 +180,7 @@ public sealed partial class SourceWorldStartup
         var exclusions=c.JoinExclusions is null?null:SourceJoinExclusionPolicy.Compile(c.JoinExclusions,catalog,map);
         var options=limits.Options;
         var placement=new SourceAnchorCyclePreviewV1(map.IdentitySha256,limits.Options.MaximumDynamicAttempts,limits.NonDefaultIdentitySha256);
-        var plan=c.PlanVersion==2?SourceWorldPlanner.CompileDynamicPartV2(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy,exclusions):
+        var plan=c.PlanVersion==2?SourceWorldPlanner.CompileDynamicPartV2(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy,exclusions,c.ReaderCompatibilityMode):
             SourceWorldPlanner.Compile(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy);
         if(fixedWorldV2&&visuals.Bindings.Count==0&&(plan.Sorts.Count!=0||plan.Templates.Count!=0||plan.Attempts.Count!=0))
             throw new InvalidDataException("fixed_world_v2_empty_catalog_with_dynamic_source");
@@ -191,9 +198,9 @@ public sealed partial class SourceWorldStartup
                 throw new InvalidDataException("fixed_population_catalog_capability");
             fixedPopulation=preparationOnly?
                 SourceFixedPopulationPlan.CompileForContractPreparation(fixedConfig,catalog,map,fixedVisuals,source,
-                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity):
+                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode):
                 SourceFixedPopulationPlan.Compile(fixedConfig,catalog,map,fixedVisuals,source,
-                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity);
+                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode);
         }
         var planV2=c.PlanVersion==2?new SourceWorldPlanV2(plan,fixedPopulation!,sourceFixedCount,exclusions):null;
         string expectedIdentity=planV2?.IdentitySha256??plan.IdentitySha256;

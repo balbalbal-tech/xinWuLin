@@ -177,6 +177,7 @@ public sealed class SourceWorldPlan
     {
         ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(budget);
         IsDynamicPartV2=dynamicPartV2;
+        if(map.ReadCompatibilityProfile is not null&&!dynamicPartV2)throw Bad("reader_compatibility_requires_dynamic_v2");
         if(joinExclusionPolicyIdentitySha256 is not null&&!dynamicPartV2)throw Bad("exclusions_require_dynamic_v2");
         JoinExclusionPolicyIdentitySha256=joinExclusionPolicyIdentitySha256 is null?null:SourceSpawnIdentity.Hex(joinExclusionPolicyIdentitySha256,64,"join_exclusion_policy_sha");
         if(dynamicPartV2&&budget.FixedRecordCapacity!=0)throw Bad("dynamic_part_fixed_capacity");

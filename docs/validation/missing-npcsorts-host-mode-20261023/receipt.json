@@ -1,0 +1,88 @@
+{
+  "checks": 1741,
+  "unchanged": 585,
+  "restored": 35,
+  "stillRejected": 4,
+  "restoredFixed": 0,
+  "restoredRegions": 3141,
+  "remainingErrors": [
+    {
+      "id": 306,
+      "error": "ini_duplicate_section"
+    },
+    {
+      "id": 308,
+      "error": "ini_missing:NpcSort4/Name"
+    },
+    {
+      "id": 508,
+      "error": "ini_missing:NpcSort2/Name"
+    },
+    {
+      "id": 5308,
+      "error": "ini_missing:NpcSort4/Name"
+    }
+  ],
+  "syntheticGs100MissingKeyFullPlannerPassed": true,
+  "syntheticIdentity": {
+    "version": 1,
+    "profile": "NEW-GS105-source-display-v1",
+    "sourceInventorySha256": "1537a5fa201bd2b049681fe7630c20981c63a0982434737fa2642a51fd0e7db6",
+    "planSha256": "6f8a04db51452fdfdbf64abb54fc9597ed2345712ada72d3c2dffd441a1cb1d3",
+    "visualCatalogSha256": "8aa760d3fa1b428fcc45975b03e4bfa64b9e9b849067094727b6eb5037ebef4f",
+    "placementPolicySha256": "6c0b78079c3edc9761343c607f5dd96e0f0f863bfc9b67e1cfd9d4c73ff293e6",
+    "displayPolicySha256": "4f36423c82823243e9712536cd4ec2f5aecddb00d5aaa3666fc95da18a8da4dc"
+  },
+  "syntheticFixedIdentity": {
+    "version": 1,
+    "profile": "NEW-fixed-region-display-v1",
+    "sourceInventorySha256": "1537a5fa201bd2b049681fe7630c20981c63a0982434737fa2642a51fd0e7db6",
+    "fixedPlanSha256": "2f7530f255eb082bbe269731dc2847446208fb9489977781ff7efac6bd45923f",
+    "visualCatalogSha256": "4f0917413ed3bffe76841deffeb68170fd4da7f55fbcea19adcbd794c5bf4b52",
+    "initializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+    "projectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+    "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+  },
+  "gs100Identity": {
+    "version": 1,
+    "profile": "NEW-GS105-source-display-v1",
+    "sourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "planSha256": "16df82149ac14b0ac8740939f02bab7b9945357df05662fffd49775dabfb8372",
+    "visualCatalogSha256": "8aa760d3fa1b428fcc45975b03e4bfa64b9e9b849067094727b6eb5037ebef4f",
+    "placementPolicySha256": "7f9c17f28b1571d7c822cefeecde55333772104652ca2db880c6cf52e7cdde7e",
+    "displayPolicySha256": "4f36423c82823243e9712536cd4ec2f5aecddb00d5aaa3666fc95da18a8da4dc"
+  },
+  "gs100FixedIdentity": {
+    "version": 1,
+    "profile": "NEW-fixed-region-display-v1",
+    "sourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "fixedPlanSha256": "547bb0b6680db14f9e28c9fe2401d4f4c7d254ed89dcb50ee5c75b0c47d76444",
+    "visualCatalogSha256": "4f0917413ed3bffe76841deffeb68170fd4da7f55fbcea19adcbd794c5bf4b52",
+    "initializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+    "projectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+    "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+  },
+  "gs100ModeDeclaredButNotApplied": true,
+  "restoredMapsVisualNavigationNotInvented": true,
+  "restoredMapsRuntimeReadyNotComputed": true,
+  "legacyDefaultChanged": false,
+  "runtimeEnabled": false,
+  "originalBinaryExecuted": false,
+  "kind": "missing-npcsorts-host-mode-code-validation-v2",
+  "baseline": "d6b9453c43406610e74b147b89549ddae695b732",
+  "productionFiles": 5,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "identityPairsVerified": 35,
+  "evidenceSha256": {
+    "build-test.log": "b9f82f74eb1a1f4906c21f967f84979b37c9150f2136c87ebc6e901dab0cad74",
+    "result.json": "11ef20b44bf89e0a77b07d4fbb3269b559abec801178fd0f2cfe5c7269eedc65",
+    "test-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidenceIncludesOriginalBinaryBytes": false,
+  "actual35MapsFullPlanningExecuted": false,
+  "syntheticGs100IsOriginalSourceClaim": false,
+  "productionConfigurationActivated": false
+}

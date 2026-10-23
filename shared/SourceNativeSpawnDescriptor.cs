@@ -26,14 +26,20 @@ public sealed class SourceSpawnFileDigest
 /// <summary>Immutable map-scoped source manifest. No runtime map/UID, population or activation is implied.</summary>
 public sealed class SourceSpawnMapIdentity
 {
+    public const string MissingNpcSortsZeroProfile="GS-native-existing-main-missing-npcsorts-zero-v1";
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReadCompatibilityProfile { get; }
     public string RevisionSha1 { get; }
     public int SourceGsMapId { get; }
     public string MapStem { get; }
     public IReadOnlyList<SourceSpawnFileDigest> Files { get; }
     public string IdentitySha256 { get; }
     public SourceSpawnMapIdentity(string revisionSha1, int sourceGsMapId, string mapStem,
-        IEnumerable<SourceSpawnFileDigest> files)
+        IEnumerable<SourceSpawnFileDigest> files,string? readCompatibilityProfile=null)
     {
+        if(readCompatibilityProfile is not (null or MissingNpcSortsZeroProfile))
+            throw new SourceSpawnDescriptorException("source_reader_compatibility_profile");
+        ReadCompatibilityProfile=readCompatibilityProfile;
         RevisionSha1 = SourceSpawnIdentity.Hex(revisionSha1, 40, "revision_sha1");
         if (sourceGsMapId < 0) throw new SourceSpawnDescriptorException("source_map_id");
         SourceSpawnIdentity.RequireText(mapStem, "map_stem");
@@ -46,7 +52,9 @@ public sealed class SourceSpawnMapIdentity
         Array.Sort(copy, (a, b) => StringComparer.Ordinal.Compare(a.VirtualPath, b.VirtualPath));
         SourceGsMapId = sourceGsMapId; MapStem = mapStem; Files = Array.AsReadOnly(copy);
         IdentitySha256 = SourceSpawnIdentity.Digest(w => {
-            w.Write("source-map-v1"); w.Write(RevisionSha1); w.Write(SourceGsMapId); w.Write(MapStem);
+            if(ReadCompatibilityProfile is null)w.Write("source-map-v1");
+            else {w.Write("source-map-reader-v2");w.Write(ReadCompatibilityProfile);}
+            w.Write(RevisionSha1); w.Write(SourceGsMapId); w.Write(MapStem);
             w.Write(copy.Length);
             foreach (var file in copy) { w.Write(file.VirtualPath); w.Write(file.Sha256); w.Write(file.ByteCount); }
         });

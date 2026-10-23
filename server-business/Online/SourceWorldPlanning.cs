@@ -79,15 +79,26 @@ public static class SourceWorldPlanner
 {
     public static SourceWorldPlan Compile(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
         SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
-        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,false,null);
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,false,null,null);
     public static SourceWorldPlan CompileDynamicPartV2(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
-        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null,SourceJoinExclusionPolicy? exclusions=null)
-        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,true,exclusions);
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null,SourceJoinExclusionPolicy? exclusions=null,string? readerCompatibilityMode=null)
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,true,exclusions,readerCompatibilityMode);
+    internal static void RequireReaderCompatibility(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,string? mode,bool explicitV2)
+    {
+        if(mode is not (null or SourceSpawnMapIdentity.MissingNpcSortsZeroProfile)||mode is not null&&!explicitV2)
+            throw Bad("reader_compatibility_mode");
+        if(catalog.ReadCompatibilityProfile is not null&&
+            (catalog.ReadCompatibilityProfile!=SourceSpawnMapIdentity.MissingNpcSortsZeroProfile||mode!=catalog.ReadCompatibilityProfile||!explicitV2))
+            throw Bad("reader_compatibility_requires_identity");
+        ArgumentNullException.ThrowIfNull(map);
+        if(map.ReadCompatibilityProfile!=catalog.ReadCompatibilityProfile)
+            throw Bad("reader_compatibility_identity");
+    }
     private static SourceWorldPlan CompileCore(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
-        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2,SourceJoinExclusionPolicy? exclusions)
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2,SourceJoinExclusionPolicy? exclusions,string? readerCompatibilityMode)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        if(catalog.ReadCompatibilityProfile is not null)throw Bad("reader_compatibility_requires_identity");
+        RequireReaderCompatibility(catalog,map,readerCompatibilityMode,dynamicPartV2);
         ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
         if(options.MaximumDynamicAttempts is <0 or >SourceWorldPlan.MaximumAttempts||options.MaximumFixedRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||

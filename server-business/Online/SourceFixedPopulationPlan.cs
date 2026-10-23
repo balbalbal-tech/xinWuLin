@@ -47,20 +47,22 @@ public sealed class SourceFixedPopulationPlan
     }
     internal static SourceFixedPopulationPlan Compile(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
-        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity)
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,string? readerCompatibilityMode=null)
     {
-        return CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,true);
+        return CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,true,readerCompatibilityMode);
     }
     internal static SourceFixedPopulationPlan CompileForContractPreparation(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
-        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity)
-        =>CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,false);
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,string? readerCompatibilityMode=null)
+        =>CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,false,readerCompatibilityMode);
     private static SourceFixedPopulationPlan CompileCore(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
-        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,bool validateExpected)
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,bool validateExpected,string? readerCompatibilityMode)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        if(catalog.ReadCompatibilityProfile is not null)throw new InvalidDataException("fixed_population_reader_compatibility_requires_identity");
+        if(readerCompatibilityMode is null&&catalog.ReadCompatibilityProfile is not null)
+            throw new InvalidDataException("fixed_population_reader_compatibility_requires_identity");
+        SourceWorldPlanner.RequireReaderCompatibility(catalog,map,readerCompatibilityMode,readerCompatibilityMode is not null);
         ArgumentNullException.ThrowIfNull(config);
         if(config.Version!=1||config.MaximumRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             catalog.MapId!=map.SourceGsMapId||catalog.MapStem!=map.MapStem||catalog.RevisionLabel!=map.RevisionSha1)
