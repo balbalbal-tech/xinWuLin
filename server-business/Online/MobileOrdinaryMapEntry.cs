@@ -103,6 +103,8 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
 {
     private readonly Dictionary<(uint Map,uint Spawn), MobileOrdinaryMapEntry> entries;
     private bool disposed;
+    private Dictionary<StableSourceSubject,MobileOrdinaryMapEntry> bySubject = new(ReferenceEqualityComparer.Instance);
+    private HashSet<StableSourceSubject> repeatedSubjects = new(ReferenceEqualityComparer.Instance);
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
     internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null,SourceRuntimeMapBinding? sourceBinding=null)
@@ -141,6 +143,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
             foreach(var entry in group)entry.BindMapSampler(sampler);
         }
         InMapOrder = Array.AsReadOnly(entries.Values.GroupBy(e=>e.MapId).Select(g=>g.First()).OrderBy(entry => entry.MapId == 25 ? 0 : 1).ToArray());
+        (bySubject,repeatedSubjects)=BuildSubjectIndex(entries.Values);
         // Ownership transfers only when construction completes; the caller owns
         // cleanup of its already-created entries if construction throws.
     }
@@ -170,7 +173,20 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal MobileOrdinaryMapEntry? Find(StableSourceSubject subject)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
-        return entries.Values.FirstOrDefault(entry => ReferenceEquals(entry.Subject, subject));
+        // Preserve the original first-entry semantics even for repeated subject references.
+        if(subject is null)return null;
+        return repeatedSubjects.Contains(subject)
+            ? entries.Values.FirstOrDefault(entry => ReferenceEquals(entry.Subject,subject))
+            : bySubject.GetValueOrDefault(subject);
+    }
+
+    private static (Dictionary<StableSourceSubject,MobileOrdinaryMapEntry>,HashSet<StableSourceSubject>) BuildSubjectIndex(IEnumerable<MobileOrdinaryMapEntry> values)
+    {
+        var index=new Dictionary<StableSourceSubject,MobileOrdinaryMapEntry>(ReferenceEqualityComparer.Instance);
+        var repeated=new HashSet<StableSourceSubject>(ReferenceEqualityComparer.Instance);
+        foreach(var entry in values)
+            if(!index.TryAdd(entry.Subject,entry))repeated.Add(entry.Subject);
+        return (index,repeated);
     }
 
     internal MobileOrdinaryMapEntry? Find(New_CanonicalCreatureState.DeathNotice notice)
@@ -197,7 +213,11 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
             !ReferenceEquals(replacement.PlayerRegistry,expected.PlayerRegistry)||!ReferenceEquals(replacement.Sampler,expected.Sampler)||
             ReferenceEquals(replacement.CreationIdentity,expected.CreationIdentity)||ReferenceEquals(replacement.RegionOwner,expected.RegionOwner))
             throw new InvalidOperationException("combat_rebuild_replacement_identity");
+        // Build before mutation, preserving the primary dictionary's existing order.
+        // Replacement is rare; rebuilding avoids stale references and duplicate-bucket drift.
+        var nextIndex=BuildSubjectIndex(entries.Values.Select(entry=>ReferenceEquals(entry,expected)?replacement:entry));
         entries[(8u,expected.Subject.SourceNpcId)]=replacement;
+        (bySubject,repeatedSubjects)=nextIndex;
     }
 
     public void Dispose()
