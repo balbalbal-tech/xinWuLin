@@ -34,12 +34,13 @@ public sealed class SourceAnchorCyclePreviewV1 : ISourceWorldPlacementPolicy
     public string IdentitySha256 { get; }
     public string ExpectedMapIdentitySha256 { get; }
     public int MaximumAttemptsPerSort { get; }
-    public SourceAnchorCyclePreviewV1(string expectedMapIdentitySha256,int maximumAttemptsPerSort)
+    public SourceAnchorCyclePreviewV1(string expectedMapIdentitySha256,int maximumAttemptsPerSort,string? populationLimitsIdentitySha256=null)
     {
         ExpectedMapIdentitySha256=SourceWorldPlanningIdentity.Hex(expectedMapIdentitySha256);
+        if(populationLimitsIdentitySha256 is not null)populationLimitsIdentitySha256=SourceWorldPlanningIdentity.Hex(populationLimitsIdentitySha256);
         if(maximumAttemptsPerSort is <0 or >SourceWorldPlan.MaximumAttempts)throw new SourceSpawnDescriptorException("source_world_cycle_attempt_bound");
         MaximumAttemptsPerSort=maximumAttemptsPerSort;
-        IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{w.Write(PolicyId);w.Write(ExpectedMapIdentitySha256);w.Write(maximumAttemptsPerSort);w.Write("anchor=attempt%count;no-offset;no-clamp;no-backfill;original=NotReplayed");});
+        IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{w.Write(PolicyId);w.Write(ExpectedMapIdentitySha256);w.Write(maximumAttemptsPerSort);w.Write("anchor=attempt%count;no-offset;no-clamp;no-backfill;original=NotReplayed");if(populationLimitsIdentitySha256 is not null){w.Write("NEW-source-population-limits-v1");w.Write(populationLimitsIdentitySha256);}});
     }
     public SourcePlacementDecision Select(SourcePlacementRequest request)
     {

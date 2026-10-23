@@ -1,0 +1,11 @@
+# Optional population limits
+
+Launch configuration accepts populationLimits with four required integer fields: maximumDynamicAttempts, maximumFixedRecords, maximumAnchors, poolAdmissionBudgetBytes. Missing object retains 400,20,200,536870912. An explicit object with exactly these values also preserves the old identity. Omitted fields are rejected, not silently defaulted; explicit zero count ceilings are valid only where the actual input fits.
+
+For a fixed-record ceiling of 38, use maximumDynamicAttempts=400, maximumFixedRecords=38, maximumAnchors=200, poolAdmissionBudgetBytes=536870912. This is only a capacity rule, not a ready launch file. The current independent fixedPopulation.maximumRecords must also cover source records, and source, visual, policy, projection, navigation and expected plan pins still must pass. GS100 泉州 has 38 recovered fixed records; GS105 泉州府西 has 10 kind3 草药 records. Capacity38 does not activate GS100 or supply dialogue/collection behavior.
+
+All count ranges retain existing SourceWorldPlan hard bounds. Declared dynamic+fixed ceilings including retained4 and players2 pass the real NewMobilePopulationBudget checked arithmetic and <=512MiB admission bound before any backing allocations. This is engineering admission accounting, not an RSS guarantee. Anchor/resource/runtime/JIT allocations are not claimed covered by pool memory accounting. Actual combined allocation remains derived from actual source counts.
+
+Every nondefault combination hashes the four normalized numbers under NEW-source-population-limits-v1; that identity is appended to SourceAnchorCyclePreviewV1 placement-policy identity and therefore propagates to attempts, plan, v2 combined plan and public contract. maximumDynamicAttempts is also the per-sort anchor-cycle ceiling. A null limits identity writes no new bytes, retaining old default placement/plan hashes. Revalidate reloads configuration and compares the resulting identity. Re-export contracts for any nondefault limits; never reuse an old expectedPlanSha256.
+
+Validation: four Python synthetic test methods with range/overflow/missing-field/real-pool-accounting models. Model hash only checks distinct inputs, not C# binary hash parity. Source checks verify the default hash writer has no extra writes. No C# compilation, allocation, native run or game acceptance.

@@ -20,7 +20,7 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     string SourceInventorySha256,string MapsPackageSha256,string NavigationSha256,string ExpectedPlanSha256,
     string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles,
     int? LaunchSchemaVersion=null,SourceRuntimeMapBindingReference? RuntimeMapBinding=null,
-    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null);
+    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null,SourceWorldPopulationLimitsConfiguration? PopulationLimits=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed partial class SourceWorldStartup
@@ -72,6 +72,7 @@ public sealed partial class SourceWorldStartup
         if(c.Version!=SourceWorldWire.Version||c.Profile!=SourceWorldWire.Profile||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
             c.SourceInventorySha256!=VerifiedInventorySha256||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||c.NavigationSha256!=VerifiedNavigationSha256||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null))throw new InvalidDataException("source_world_configuration_pin");
+        var limits=SourceWorldPopulationLimits.Resolve(c.PopulationLimits);
         var bindings=SourceRuntimeMapBindingLoader.Load(c.LaunchSchemaVersion,c.RuntimeMapBinding);
         var binding=bindings.ActiveSourceDisplayBinding;
         // Original GS files remain the authoritative generic source. Optional portable shards
@@ -112,8 +113,8 @@ public sealed partial class SourceWorldStartup
         var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
         if(c.PlanVersion is not (null or 1 or 2)||c.PlanVersion==2&&c.FixedPopulation is null)
             throw new InvalidDataException("source_world_explicit_v2_fixed_configuration_required");
-        var options=new SourceWorldPlannerOptions(400,20,200,RetainedFixtureCount,2,512L*1024*1024);
-        var placement=new SourceAnchorCyclePreviewV1(map.IdentitySha256,400);
+        var options=limits.Options;
+        var placement=new SourceAnchorCyclePreviewV1(map.IdentitySha256,limits.Options.MaximumDynamicAttempts,limits.NonDefaultIdentitySha256);
         var plan=c.PlanVersion==2?SourceWorldPlanner.CompileDynamicPartV2(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy):
             SourceWorldPlanner.Compile(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy);
         int sourceFixedCount=checked(catalog.Regions.Sum(r=>r.FixedNpcs.Count));
