@@ -12,17 +12,7 @@ internal static class RuntimeSkillCostSource
     }
     internal static void Validate(MobileSkillRuntimeConfiguration configuration,string sourceRoot)
     {
-        byte[] Pinned(MobileSkillSourcePin pin)
-        {
-            var root=Path.GetFullPath(sourceRoot)+Path.DirectorySeparatorChar;
-            var path=Path.GetFullPath(Path.Combine(root,pin.LocalPath));
-            if(!path.StartsWith(root,StringComparison.Ordinal)||pin.LocalPath.Split('/').Any(p=>p is ".." or ".")||Path.IsPathRooted(pin.LocalPath))throw new InvalidDataException("skill_cost_source_path");
-            if(!File.Exists(path)||new FileInfo(path).Length!=pin.Bytes)throw new InvalidDataException("skill_cost_source_missing_or_size");
-            // Reject symlink escape, including a symlinked parent directory.
-            for(FileSystemInfo? item=new FileInfo(path);item is not null;item=item is FileInfo f?f.Directory:((DirectoryInfo)item).Parent)
-                if(item.LinkTarget is not null)throw new InvalidDataException("skill_cost_source_link");
-            return OriginalManaBatch.Pinned(sourceRoot,JsonSerializer.SerializeToElement(pin,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
-        }
+        byte[] Pinned(MobileSkillSourcePin pin)=>ReadPinned(sourceRoot,pin);
         var table=Pinned(configuration.Table);var helper=Pinned(configuration.Helper);
         var tableCosts=RuntimeSkillGasTable.Read(table,Pinned(configuration.EffectiveGasTable),configuration.Rows);
         var lines=new List<byte[]>();int start=0;
@@ -41,5 +31,31 @@ internal static class RuntimeSkillCostSource
             };
             if(actual!=row.Cost.Amount)throw new InvalidDataException("skill_cost_source_amount_mismatch");
         }
+    }
+    // Source records only. This does not register a handler or admit a cast.
+    internal static IReadOnlyList<(string Category,int Index,string Value)> ReadConfiguredLevel(int sourceSkillId,int level)
+    {
+        var configuration=MobileSkillRuntimeConfiguration.Current;
+        var row=configuration.Rows.SingleOrDefault(r=>r.SourceSkillId==sourceSkillId&&r.Level==level)
+            ??throw new NotSupportedException("skill_level_source_not_configured");
+        var source=ActiveSkills.SourceSkillConfiguration.Current.Require(sourceSkillId);
+        if(!source.MaxLevel.HasValue||level<1||level>source.MaxLevel.Value||source.SourceLine!=row.TableLine||source.RawRowSha256!=row.TableLineSha256||
+            source.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))
+            throw new InvalidDataException("skill_level_source_catalog_identity");
+        string root=Path.Combine(AppContext.BaseDirectory,"config/runtime-skill-sources");
+        _=ReadPinned(root,configuration.Table);
+        byte[] helper=ReadPinned(root,configuration.Helper),script=ReadPinned(root,row.Source);
+        return OriginalManaBatch.ReadLevel(helper,script,level,source.MaxLevel.Value);
+    }
+    private static byte[] ReadPinned(string sourceRoot,MobileSkillSourcePin pin)
+    {
+            var root=Path.GetFullPath(sourceRoot)+Path.DirectorySeparatorChar;
+            var path=Path.GetFullPath(Path.Combine(root,pin.LocalPath));
+            if(!path.StartsWith(root,StringComparison.Ordinal)||pin.LocalPath.Split('/').Any(p=>p is ".." or ".")||Path.IsPathRooted(pin.LocalPath))throw new InvalidDataException("skill_cost_source_path");
+            if(!File.Exists(path)||new FileInfo(path).Length!=pin.Bytes)throw new InvalidDataException("skill_cost_source_missing_or_size");
+            // Reject symlink escape, including a symlinked parent directory.
+            for(FileSystemInfo? item=new FileInfo(path);item is not null;item=item is FileInfo f?f.Directory:((DirectoryInfo)item).Parent)
+                if(item.LinkTarget is not null)throw new InvalidDataException("skill_cost_source_link");
+            return OriginalManaBatch.Pinned(sourceRoot,JsonSerializer.SerializeToElement(pin,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
     }
 }
