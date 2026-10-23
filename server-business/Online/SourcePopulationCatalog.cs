@@ -154,14 +154,16 @@ public sealed class SourcePopulationCatalog
         {
             using var manifest = JsonDocument.Parse(manifestBytes, new JsonDocumentOptions { MaxDepth = 32 });
             RequireUnique(manifest.RootElement); var root = manifest.RootElement;
-            if (root.GetProperty("schemaVersion").GetInt32() != 1 || root.GetProperty("format").GetString() != "NEW-source-population-text-shards-v1")
+            int manifestVersion = root.GetProperty("schemaVersion").GetInt32();
+            bool v2 = manifestVersion == 2 && root.GetProperty("format").GetString() == "NEW-source-population-text-shards-v2";
+            if (!v2 && (manifestVersion != 1 || root.GetProperty("format").GetString() != "NEW-source-population-text-shards-v1"))
                 throw Bad("manifest_version");
             string directory = Path.GetDirectoryName(Path.GetFullPath(reference.ConfigurationPath))!;
             var seen = new HashSet<string>(StringComparer.Ordinal); long total = 0;
             JsonElement[] ReadShards(string group, string prefix)
             {
                 var references = root.GetProperty(group);
-                if (references.GetArrayLength() is < 1 or > 1024) throw Bad("shard_count_budget");
+                if (references.GetArrayLength() > 1024 || references.GetArrayLength() == 0 && !(v2 && group == "mapShards")) throw Bad("shard_count_budget");
                 var result = new List<JsonElement>();
                 foreach (var row in references.EnumerateArray())
                 {
@@ -180,8 +182,65 @@ public sealed class SourcePopulationCatalog
                 }
                 return result.ToArray();
             }
-            var mapRows = ReadShards("mapShards", "maps"); var templateRows = ReadShards("templateShards", "templates");
-            using var output = new MemoryStream();
+            var mapRows = ReadShards("mapShards", "maps").ToList(); var templateRows = ReadShards("templateShards", "templates");
+            if (v2)
+            {
+                JsonElement ReadFragment(JsonElement reference, string pattern)
+                {
+                    string name = reference.GetProperty("path").GetString() ?? throw Bad("fragment_path");
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(name, pattern) || !seen.Add(name)) throw Bad("fragment_path");
+                    string path = Path.Combine(directory, name);
+                    if (new FileInfo(path).LinkTarget is not null) throw Bad("fragment_symlink");
+                    byte[] bytes = SourceWorldStartup.ReadBounded(path, 128 * 1024);
+                    total += bytes.Length; if (total > MaximumDecodedBytes) throw Bad("decoded_budget");
+                    if (bytes.Length != reference.GetProperty("bytes").GetInt32() ||
+                        Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != reference.GetProperty("sha256").GetString()) throw Bad("fragment_bytes");
+                    using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+                    RequireUnique(doc.RootElement); return doc.RootElement.Clone();
+                }
+                var largeMaps = root.GetProperty("largeMaps");
+                if (mapRows.Count + largeMaps.GetArrayLength() > 10000) throw Bad("map_budget");
+                var ids = new HashSet<int>();
+                foreach (var row in mapRows) if (!ids.Add(row.GetProperty("gsMapId").GetInt32())) throw Bad("duplicate_map");
+                foreach (var entry in largeMaps.EnumerateArray())
+                {
+                    int mid = entry.GetProperty("gsMapId").GetInt32(), count = entry.GetProperty("fixedRecordCount").GetInt32();
+                    var parts = entry.GetProperty("parts");
+                    if (mid <= 0 || !ids.Add(mid) || count < 1 || count > MaximumDecodedBytes || parts.GetArrayLength() is < 1 or > 1024) throw Bad("large_map_identity");
+                    string mapId = mid.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    var headerReference = entry.GetProperty("header");
+                    var header = ReadFragment(headerReference, @"\Amap-" + mapId + @"-header\.json\z");
+                    if (header.GetProperty("gsMapId").GetInt32() != mid || header.TryGetProperty("fixedRecords", out _)) throw Bad("large_map_header");
+                    var digest = new System.Text.StringBuilder("NEW-population-map-fragments-v2\n").Append(mapId).Append('\n')
+                        .Append(headerReference.GetProperty("sha256").GetString()).Append('\n')
+                        .Append(count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+                    var records = new List<JsonElement>(); int index = 0;
+                    foreach (var reference in parts.EnumerateArray())
+                    {
+                        var part = ReadFragment(reference, @"\Amap-" + mapId + "-fixed-" + index.ToString("D4", System.Globalization.CultureInfo.InvariantCulture) + @"\.json\z");
+                        var values = part.GetProperty("records");
+                        if (part.GetProperty("gsMapId").GetInt32() != mid || part.GetProperty("partIndex").GetInt32() != index ||
+                            part.GetProperty("partCount").GetInt32() != parts.GetArrayLength() || part.GetProperty("recordOffset").GetInt32() != records.Count ||
+                            part.GetProperty("totalRecords").GetInt32() != count || values.GetArrayLength() == 0 || values.GetArrayLength() > count - records.Count)
+                            throw Bad("large_map_sequence");
+                        records.AddRange(values.EnumerateArray().Select(x => x.Clone())); index++;
+                        digest.Append(reference.GetProperty("sha256").GetString()).Append('\n');
+                    }
+                    string mapHash = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(digest.ToString()))).ToLowerInvariant();
+                    if (records.Count != count || mapHash != entry.GetProperty("mapSha256").GetString()) throw Bad("large_map_digest_or_count");
+                    using var mapOutput = new BoundedPopulationStream();
+                    using (var writer = new Utf8JsonWriter(mapOutput))
+                    {
+                        writer.WriteStartObject(); foreach (var property in header.EnumerateObject()) property.WriteTo(writer);
+                        writer.WritePropertyName("fixedRecords"); writer.WriteStartArray(); foreach (var record in records) record.WriteTo(writer);
+                        writer.WriteEndArray(); writer.WriteEndObject();
+                    }
+                    using var mapDocument = JsonDocument.Parse(mapOutput.ToArray(), new JsonDocumentOptions { MaxDepth = 32 });
+                    mapRows.Add(mapDocument.RootElement.Clone());
+                }
+                mapRows.Sort((a,b) => a.GetProperty("gsMapId").GetInt32().CompareTo(b.GetProperty("gsMapId").GetInt32()));
+            }
+            using var output = new BoundedPopulationStream();
             using (var writer = new Utf8JsonWriter(output))
             {
                 writer.WriteStartObject();
@@ -199,6 +258,13 @@ public sealed class SourcePopulationCatalog
         }
         catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException)
         { throw new InvalidDataException("source_population_configuration_shape", error); }
+    }
+    private sealed class BoundedPopulationStream : MemoryStream
+    {
+        public override void Write(ReadOnlySpan<byte> buffer)
+        { if (Length + buffer.Length > MaximumDecodedBytes) throw Bad("decoded_budget"); base.Write(buffer); }
+        public override void Write(byte[] buffer, int offset, int count)
+        { if (Length + count > MaximumDecodedBytes) throw Bad("decoded_budget"); base.Write(buffer, offset, count); }
     }
     private static void RequireUnique(JsonElement value)
     {

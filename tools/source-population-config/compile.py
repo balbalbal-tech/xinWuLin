@@ -155,6 +155,8 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
                      'fixedRecordsInputStatus': fixed_status, 'ambiguousTemplateKeys': ambiguous,
                      'importedFixedInput': imported[mid]['summary'] if imported is not None else None, 'missingFixedTemplateKeys': missing_keys,
                      'activationBlockers': blockers, 'activatesWorld': False})
+        if imported is None:
+            maps[-1].pop('importedFixedInput'); maps[-1].pop('missingFixedTemplateKeys')
     counts = {'mapsConfigured': len(maps), 'server1SelectedMaps': sum(m['sourceEntry']['selectedByServer1'] for m in maps),
               'dynamicDeclarations': sum(len(m['dynamicDeclarations']) for m in maps),
               'dynamicRecords': sum(len(m['dynamicRecords']) for m in maps),
@@ -174,6 +176,10 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
     return apply_runtime_policies(result, runtime_policies) if runtime_policies is not None else result
 
 def write_catalog(catalog, output):
+    # Keep the original v1 path byte-for-byte for maps fitting its existing threshold.
+    if any(len(json.dumps(m, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()) + 1 > 128 * 1024 for m in catalog['maps']):
+        from map_fragments import write_large_catalog
+        return write_large_catalog(catalog, output)
     # A fresh directory protects previously generated manifests and test evidence.
     output.mkdir(parents=True, exist_ok=False)
     encode = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()

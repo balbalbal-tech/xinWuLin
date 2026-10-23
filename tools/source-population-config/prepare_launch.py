@@ -16,7 +16,11 @@ def prepare(original_path, manifest_path, output_path, expected_plan_sha256=None
     if 'populationCatalog' in original: raise ValueError('population reference already present; no silent replacement')
     manifest_path = manifest_path.resolve()
     raw = manifest_path.read_bytes(); manifest = json.loads(raw, object_pairs_hook=unique)
-    if manifest.get('format') != 'NEW-source-population-text-shards-v1': raise ValueError('unexpected population format')
+    v2 = manifest.get('schemaVersion') == 2 and manifest.get('format') == 'NEW-source-population-text-shards-v2'
+    if v2:
+        from map_fragments import read_v2
+        read_v2(manifest_path)
+    elif manifest.get('format') != 'NEW-source-population-text-shards-v1': raise ValueError('unexpected population format')
     if manifest['metadata']['runtimeBindingConfigurationSha256'] != original['runtimeMapBinding']['configurationSha256']:
         raise ValueError('population catalog was compiled for a different runtime binding')
     seen = set()

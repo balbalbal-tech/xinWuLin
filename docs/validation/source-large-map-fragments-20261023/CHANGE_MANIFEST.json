@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "path": "server-business/Online/SourcePopulationCatalog.cs",
+      "bytes": 21871,
+      "sha256": "9dfab72df0507b745d5463ffa7b621f1f828863c44c5500f07861da4c4b905a3",
+      "baseSha256": "073534a9b6a5f7e1a3753995241c191314f5b49c653b496c4593b9e3d2802569"
+    },
+    {
+      "path": "tools/source-population-config/LARGE_MAP_FORMAT.md",
+      "bytes": 3026,
+      "sha256": "a185c556e158de34f397229ce4a4edf1daf00c014b825a7dc1e5f63f43bb6d79"
+    },
+    {
+      "path": "tools/source-population-config/compile.py",
+      "bytes": 15444,
+      "sha256": "134603abfe6d171d7f20be0c847d8c23e2dd57d72b29d4fd3387f88e32bd91be",
+      "baseSha256": "2ff75b1897cb6efa1cca7d242132a24e43851e74f6a6b3f289f5bb7ce9b5e5a2"
+    },
+    {
+      "path": "tools/source-population-config/map_fragments.py",
+      "bytes": 6707,
+      "sha256": "58669c33ba1b1d241265e7a324cf1dc109ba257397813c25ea14657e52b522fc"
+    },
+    {
+      "path": "tools/source-population-config/prepare_launch.py",
+      "bytes": 3064,
+      "sha256": "e337eda9fd0b73a2dc9de252f07f51aef9a19795fb495f088c04889e784f6991",
+      "baseSha256": "b042cab9438e2617b2b6aa04bdda0acd1fa7454d8767ac1e562314cb96fe6fac"
+    },
+    {
+      "path": "tools/source-population-config/test_map_fragments.py",
+      "bytes": 6787,
+      "sha256": "36398e319bc4499a5ecbda93d2d0f690452d052aeaab2aeef8397c9d612b06a0"
+    }
+  ],
+  "requiresPreviousBatch": "fixed-region-input-20261023/CHANGE_MANIFEST.json",
+  "validation": {
+    "fragmentTestsPassed": 14,
+    "configurationRegressionTestsPassed": 20,
+    "fixedCompilerRegressionTestsPassed": 3,
+    "v1FilesByteIdentical": 43,
+    "csharpCompiled": false,
+    "gameAcceptanceRun": false,
+    "gitWritten": false
+  },
+  "notInUnifiedCutoff": "b8b434"
+}
