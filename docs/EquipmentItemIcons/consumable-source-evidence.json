@@ -1,0 +1,91 @@
+{
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "unityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "sourceTableRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "readerBlobs": {
+    "ItemPrototype.cs": "5a77ba1c7cb0896c70dafd71ebac6dd3658ae5c3",
+    "ResourceTexture.cs": "5d8401544fd7e8a4815cd6e424d952fdcff8ff61"
+  },
+  "decodedItemRows": 14802,
+  "decodedResourceRows": 3476,
+  "itemTupleMatches": 1,
+  "unityItem": {
+    "itemTypeID": 34643,
+    "itemCatalog": [
+      1,
+      0,
+      32
+    ],
+    "itemIconId": 31965
+  },
+  "resourceTexture": {
+    "Id": 31965,
+    "strFile": "heal_032a0"
+  },
+  "gsSource": {
+    "genre": 1,
+    "detail": 0,
+    "particular": 32,
+    "name": "九转回魂丹",
+    "sourcePath": "settings/item/usable.txt",
+    "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+    "sourceLine": 84,
+    "rawRowSha256": "9c427ce62192c89d3c4402eefbd197b9e8222bf4e85614da65c152333ed3a26a",
+    "sourceSprite": "\\image\\item\\usable\\heal_032a0.spr"
+  },
+  "atlas": {
+    "atlasName": "UI_Item_3",
+    "atlasGitBlob": "31a9a2dfd80bb5b4cee639f1df6d1ce8349df9fe",
+    "texturePath": "res://assets/ui/source/UI_Item_3_b3c11bbe84.png",
+    "textureSha256": "b3c11bbe8483735944a54cd3020569d38ed65d28e845d715ad237978dcc594f7",
+    "rect": [
+      1124,
+      1791,
+      80,
+      72
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      8
+    ]
+  },
+  "existingTextureGitBlob": "2b030340729f65fd11bde92e968643be86bfcf82",
+  "existingRuntimeSkillUiGitBlob": "aff15be48efb6bd134a47e801d55c5b85c07f1b2",
+  "missing": [
+    {
+      "tuple": [
+        1,
+        0,
+        42
+      ],
+      "reason": "no exact itemCatalog row; source sprite basename absent from ResourceTexture"
+    },
+    {
+      "tuple": [
+        1,
+        0,
+        45
+      ],
+      "reason": "no exact itemCatalog row; source sprite basename absent from ResourceTexture"
+    },
+    {
+      "tuple": [
+        1,
+        0,
+        48
+      ],
+      "reason": "no exact itemCatalog row; source sprite basename absent from ResourceTexture"
+    },
+    {
+      "tuple": [
+        1,
+        0,
+        422
+      ],
+      "reason": "no exact itemCatalog row; source sprite basename absent from ResourceTexture"
+    }
+  ],
+  "scope": "Exact source presentation witness only, not importing Unity gameplay behavior; no original whole tables or PNG added."
+}

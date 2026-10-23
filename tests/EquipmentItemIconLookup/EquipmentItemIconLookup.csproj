@@ -9,4 +9,5 @@
     <Compile Include="../../client/Business/CombatTestItemIconCatalog.cs" Link="CombatTestItemIconCatalog.cs" />
     <Compile Include="../../shared/CombatTestItemProtocol.cs" Link="CombatTestItemProtocol.cs" />
   </ItemGroup>
+  <Import Project="../ConsumableIconResources.targets" />
 </Project>

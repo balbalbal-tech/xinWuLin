@@ -1,0 +1,8 @@
+<Project>
+  <!-- Explicit test imports only; SourceRoot follows the same code checkout. -->
+  <PropertyGroup>
+    <ConsumableIconSourceRoot Condition="'$(ConsumableIconSourceRoot)' == '' and '$(SourceRoot)' != ''">$(SourceRoot)</ConsumableIconSourceRoot>
+    <ConsumableIconSourceRoot Condition="'$(ConsumableIconSourceRoot)' == ''">$(MSBuildThisFileDirectory)..</ConsumableIconSourceRoot>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="$(ConsumableIconSourceRoot)/client/Business/Data/ConsumableIcons.v1.json" LogicalName="Jianxia2.Client.ConsumableIcons.v1.json" /></ItemGroup>
+</Project>

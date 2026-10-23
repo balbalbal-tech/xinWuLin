@@ -28,16 +28,20 @@ internal static class CombatTestItemIcons
     {
         diagnostic="缺图：原物品图标未闭合";
         if(identity is null)return null;
-        string key=identity.IconKey;
+        string key=identity.IconKey+"|"+identity.TexturePath+"|"+identity.TextureSha256+"|"+
+            $"{identity.X},{identity.Y},{identity.Width},{identity.Height},{identity.Left},{identity.Top},{identity.Right},{identity.Bottom}";
         if(Sprites.TryGetValue(key,out var cached))
-        {diagnostic="原图标 "+key;return cached;}
+        {diagnostic="原图标 "+identity.IconKey;return cached;}
         string path=identity.TexturePath;
-        if(!Textures.TryGetValue(path,out var texture))
+        string textureKey=path+"|"+identity.TextureSha256;
+        if(!Textures.TryGetValue(textureKey,out var texture))
         {
             diagnostic="缺图：原纹理 "+path;
             try
             {
                 var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),path[6..],CancellationToken.None,8*1024*1024);
+                if(identity.TextureSha256 is{} expected&&Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant()!=expected)
+                {diagnostic="缺图：原纹理校验失败 "+path;return null;}
                 using var image=new Image();
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)
                 {diagnostic="缺图：原纹理解码失败 "+path;return null;}
@@ -45,7 +49,7 @@ internal static class CombatTestItemIcons
             }
             catch(InvalidDataException e)
             {diagnostic="缺图：原纹理不可读 "+path+" ("+e.Message+")";return null;}
-            Textures[path]=texture;
+            Textures[textureKey]=texture;
         }
         if(identity.X<0||identity.Y<0||identity.Width<=0||identity.Height<=0||
             identity.X+identity.Width>texture.GetWidth()||identity.Y+identity.Height>texture.GetHeight())
@@ -55,6 +59,6 @@ internal static class CombatTestItemIcons
             Region=new Rect2(identity.X,identity.Y,identity.Width,identity.Height),
             Margin=new Rect2(identity.Left,identity.Top,identity.Left+identity.Right,identity.Top+identity.Bottom),
             FilterClip=true};
-        Sprites[key]=sprite;diagnostic="原图标 "+key;return sprite;
+        Sprites[key]=sprite;diagnostic="原图标 "+identity.IconKey;return sprite;
     }
 }

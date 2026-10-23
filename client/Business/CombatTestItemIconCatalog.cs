@@ -5,7 +5,8 @@ namespace Jianxia2.Client.Business;
 // Presentation witnesses do not replace GS item identities or server authority.
 internal sealed record CombatTestItemIconIdentity(int Genre,int Detail,int Particular,string Name,int Slot,
     string SourceSha256,int IconId,string IconKey,string TexturePath,int X,int Y,int Width,int Height,
-    int Left,int Top,int Right,int Bottom);
+    int Left,int Top,int Right,int Bottom)
+{ internal string? TextureSha256 { get; init; } }
 
 internal static class CombatTestItemIconCatalog
 {
@@ -56,10 +57,81 @@ internal static class CombatTestItemIconCatalog
     }
     internal static CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)
     {
+        if(item is {Genre:1})return CombatTestConsumableIconCatalog.Current.Find(item);
         if(item is not {Genre:0,Quantity:1})return null;
         if(ConfiguredWeaponDefinitions.FindSource(item.Genre,item.Detail,item.Particular) is{} configured&&item.Name==configured.Name&&item.SourceCatalogSha256==CombatTestEquipmentAppearance.WeaponSourceSha256&&item.AllowedEquipmentSlot==2)return FindMobile(configured.VisualAlias);
         return Items.FirstOrDefault(x=>x.Genre==item.Genre&&x.Detail==item.Detail&&x.Particular==item.Particular&&
             x.Name==item.Name&&x.SourceSha256==item.SourceCatalogSha256&&x.Slot==item.AllowedEquipmentSlot&&
             (x.Slot!=2||item.WeaponType==item.Detail));
     }
+}
+
+// Presentation evidence only; never admits an item or changes its effects.
+internal sealed class CombatTestConsumableIconCatalog
+{
+    internal const string ResourceName="Jianxia2.Client.ConsumableIcons.v1.json";
+    private static readonly Lazy<CombatTestConsumableIconCatalog> Loaded=new(Load);
+    internal static CombatTestConsumableIconCatalog Current=>Loaded.Value;
+    private readonly IReadOnlyList<CombatTestItemIconIdentity> _items;
+    private CombatTestConsumableIconCatalog(List<CombatTestItemIconIdentity> items)=>_items=items.AsReadOnly();
+    internal CombatTestItemIconIdentity? Find(CombatTestItemSnapshot? item)=>
+        item is not {Genre:1,Quantity:>0,AllowedEquipmentSlot:0,EquipmentSlot:0}?null:
+        _items.SingleOrDefault(x=>x.Genre==item.Genre&&x.Detail==item.Detail&&x.Particular==item.Particular&&
+            x.Name==item.Name&&x.SourceSha256==item.SourceCatalogSha256);
+    private static CombatTestConsumableIconCatalog Load()
+    {
+        using var stream=typeof(CombatTestConsumableIconCatalog).Assembly.GetManifestResourceStream(ResourceName)
+            ??throw Bad("resource_missing");
+        if(stream.Length is <1 or >262144)throw Bad("budget");
+        var bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1)throw Bad("budget");
+        return Parse(bytes);
+    }
+    internal static CombatTestConsumableIconCatalog Parse(byte[] bytes)
+    {
+        if(bytes.Length is <1 or >262144)throw Bad("budget");
+        using var document=System.Text.Json.JsonDocument.Parse(bytes,new(){MaxDepth=8});
+        var root=document.RootElement;
+        Fields(root,"schemaVersion","profile","sourceCommit","worlddbSha256","entries");
+        if(N(root,"schemaVersion")!=1||S(root,"profile")!="gs-spr-itemcatalog-icon-v1")throw Bad("schema");
+        Hex(S(root,"sourceCommit"),40);Hex(S(root,"worlddbSha256"),64);
+        var entries=root.GetProperty("entries");
+        if(entries.ValueKind!=System.Text.Json.JsonValueKind.Array||entries.GetArrayLength() is <1 or >256)throw Bad("count");
+        var result=new List<CombatTestItemIconIdentity>();var tuples=new HashSet<(int,int,int)>();
+        foreach(var e in entries.EnumerateArray())
+        {
+            Fields(e,"genre","detail","particular","name","sourcePath","sourceSha256","sourceLine","rawRowSha256","sourceSprite","unityItemTypeId","itemCatalog","iconId","resourceName","atlasName","atlasGitBlob","texturePath","textureSha256","rect","padding");
+            int g=N(e,"genre"),d=N(e,"detail"),p=N(e,"particular");
+            if(g!=1||d<0||p<=0||!tuples.Add((g,d,p))||N(e,"sourceLine")<1||N(e,"unityItemTypeId")<1||N(e,"iconId")<1)throw Bad("identity");
+            string name=S(e,"name"),sourceHash=S(e,"sourceSha256"),resource=S(e,"resourceName"),atlas=S(e,"atlasName"),texture=S(e,"texturePath"),textureHash=S(e,"textureSha256");
+            if(string.IsNullOrWhiteSpace(name)||name.Length>256||name.Any(char.IsControl)||S(e,"sourcePath")!="settings/item/usable.txt")throw Bad("source");
+            Hex(sourceHash,64);Hex(S(e,"rawRowSha256"),64);Hex(S(e,"atlasGitBlob"),40);Hex(textureHash,64);
+            // No file access from sourceSprite. It must witness the exact configured resource basename.
+            if(!Token(resource)||!Token(atlas)||!atlas.StartsWith("UI_Item",StringComparison.Ordinal)||
+                S(e,"sourceSprite")!="\\image\\item\\usable\\"+resource+".spr"||
+                !System.Text.RegularExpressions.Regex.IsMatch(texture,@"\Ares://assets/ui/source/[A-Za-z0-9_]+\.png\z"))throw Bad("resource_path");
+            var catalog=Ints(e,"itemCatalog",3);if(!catalog.SequenceEqual(new[]{g,d,p}))throw Bad("item_catalog");
+            var rect=Ints(e,"rect",4);var pad=Ints(e,"padding",4);
+            if(rect.Any(x=>x<0||x>16384)||rect[2]==0||rect[3]==0||pad.Any(x=>x<0||x>16384)||
+                (long)rect[0]+rect[2]>16384||(long)rect[1]+rect[3]>16384)throw Bad("region");
+            result.Add(new(g,d,p,name,0,sourceHash,N(e,"iconId"),atlas+":"+resource,texture,
+                rect[0],rect[1],rect[2],rect[3],pad[0],pad[1],pad[2],pad[3]){TextureSha256=textureHash});
+        }
+        return new(result);
+    }
+    private static bool Token(string value)=>value.Length is >0 and <=128&&value.All(c=>char.IsLetterOrDigit(c)||c=='_');
+    private static string S(System.Text.Json.JsonElement e,string name)=>e.GetProperty(name).GetString()??throw Bad("null");
+    private static int N(System.Text.Json.JsonElement e,string name)=>e.GetProperty(name).GetInt32();
+    private static int[] Ints(System.Text.Json.JsonElement e,string name,int count)
+    {var a=e.GetProperty(name);if(a.ValueKind!=System.Text.Json.JsonValueKind.Array||a.GetArrayLength()!=count)throw Bad("array");return a.EnumerateArray().Select(x=>x.GetInt32()).ToArray();}
+    private static void Hex(string value,int count)
+    {if(value.Length!=count||value.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')))throw Bad("hash");}
+    private static void Fields(System.Text.Json.JsonElement e,params string[] names)
+    {
+        if(e.ValueKind!=System.Text.Json.JsonValueKind.Object)throw Bad("object");
+        var actual=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var p in e.EnumerateObject())if(!actual.Add(p.Name)||!names.Contains(p.Name,StringComparer.Ordinal))throw Bad("field");
+        if(actual.Count!=names.Length)throw Bad("missing_field");
+    }
+    private static InvalidDataException Bad(string code)=>new("consumable_icon_"+code);
 }

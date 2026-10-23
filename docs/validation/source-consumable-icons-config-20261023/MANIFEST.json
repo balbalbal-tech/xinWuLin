@@ -1,0 +1,129 @@
+{
+  "baseCommit": "727c16287d16d3d7dfea002caced013f1a47e626",
+  "baselineContentVerifiedAt": "2e8f9e5db772317e9d76303364093e6daf5cdb0e",
+  "unchangedCurrentBaselinesIndependentlyVerifiedByPublisher": true,
+  "supersedesUnpublishedManifests": [
+    "9e988da3b24aacb865a40fe32e1d09b0d7a7665798a10f9d33626cf4ffdf33fb",
+    "606909d7dc6e2213749273c98a44304b7001a91b8a7c474071660c41a830863c"
+  ],
+  "files": [
+    {
+      "path": "client/Business/CombatTestItemIconCatalog.cs",
+      "baselineGitBlob": "6afdb38d236f31bb6cb9950b2af0b81e394f3943",
+      "sha256": "3ab8aed9d56284eb77f0c44b18dbf39e91f73567c5e19b34ecdc5f9d739c8b91",
+      "bytes": 14240
+    },
+    {
+      "path": "client/Business/Data/ConsumableIcons.v1.json",
+      "baselineGitBlob": null,
+      "sha256": "db28bf6365a9e71bb72fe7cdda4208f9f12e88a9319670831ae983cf0c3a58c2",
+      "bytes": 1221
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "baselineGitBlob": "de8d321740a4d8905ae3a9bf931f0f072fbf8774",
+      "sha256": "fd7081701b2213975c0c3e9f5ec04f755f92991ec9659c0a82fd639c387ad229",
+      "bytes": 2021
+    },
+    {
+      "path": "client/UI/CombatTestItemIcons.cs",
+      "baselineGitBlob": "ae7777364661faf0445be6bf4880acd42046b6aa",
+      "sha256": "38b189041584ea8982178756d56c6f48aa77d8fc4b8333e41130d973fc9107af",
+      "bytes": 3413
+    },
+    {
+      "path": "docs/EquipmentItemIcons/consumable-build-receipt.json",
+      "baselineGitBlob": null,
+      "sha256": "48d51719189da2a9fa35dc24668c906a948742929ec179ecd0539c46456906b9",
+      "bytes": 1019
+    },
+    {
+      "path": "docs/EquipmentItemIcons/consumable-icons.md",
+      "baselineGitBlob": null,
+      "sha256": "96c7538617349e917d7701b9d833d4b57d09e37fa313a08f4327de1ccc7817c3",
+      "bytes": 2357
+    },
+    {
+      "path": "docs/EquipmentItemIcons/consumable-source-evidence.json",
+      "baselineGitBlob": null,
+      "sha256": "18793fd0ae7b0c83c5f10330d3a2d53ac5dea8132abd5494094c41c9282394ea",
+      "bytes": 2439
+    },
+    {
+      "path": "tests/ConsumableIconResources.targets",
+      "baselineGitBlob": null,
+      "sha256": "8df4c476f09991586b8dc18a93bd19e1162c7c7364ca5b68f0165910218fa0e6",
+      "bytes": 603
+    },
+    {
+      "path": "tests/EquipmentIconDefinitions/ConsumableIconCases.cs",
+      "baselineGitBlob": null,
+      "sha256": "dcde034ffee547a1df4270bf3b00a42c3a25feb25121c20245bfb756497ec66d",
+      "bytes": 3873
+    },
+    {
+      "path": "tests/EquipmentIconDefinitions/EquipmentIconDefinitions.csproj",
+      "baselineGitBlob": "da63e5a5359c4af76d4285cc200662258d300aac",
+      "sha256": "858ba7bbe92452312fca6578076a027c471a304f6ed6ec7ea5d26a9d70c15802",
+      "bytes": 1723
+    },
+    {
+      "path": "tests/EquipmentIconDefinitions/Program.cs",
+      "baselineGitBlob": "93374a2f23d06ae4711a30fa1ab782cedfcd9343",
+      "sha256": "352a89d531b74d8a0a5e6c655b3b5bd4501718bff9da8e7dfa8372ed6f5006a3",
+      "bytes": 1526
+    },
+    {
+      "path": "tests/EquipmentItemIconLookup/EquipmentItemIconLookup.csproj",
+      "baselineGitBlob": "78862f76ff00dbe72d1d027886d2b88a60468757",
+      "sha256": "8b39ba2f68deca9214375e938cd6374a761fcd374847715ca5de0aa161a2e0d4",
+      "bytes": 627
+    },
+    {
+      "path": "tests/MobileBowAppearance/MobileBowAppearance.csproj",
+      "baselineGitBlob": "6aaa0e6a20cd0cc2ca8977f317845d4fa776ded2",
+      "sha256": "0db9e18a69bc0351ff8e5d62b19bdad8e4839f600f868d58b65802a71f98b3da",
+      "bytes": 1489
+    },
+    {
+      "path": "tests/MobileClawDagger/MobileClawDagger.csproj",
+      "baselineGitBlob": "728ad5921adbf461437f885eddac3311071cf991",
+      "sha256": "f865c0637b2ccf018065507244370c409b6afa79503d88a3fc25c3c385cf8278",
+      "bytes": 1682
+    },
+    {
+      "path": "tests/MobileDualBlade/MobileDualBlade.csproj",
+      "baselineGitBlob": "728ad5921adbf461437f885eddac3311071cf991",
+      "sha256": "f865c0637b2ccf018065507244370c409b6afa79503d88a3fc25c3c385cf8278",
+      "bytes": 1682
+    },
+    {
+      "path": "tests/MobileJudgePen/MobileJudgePen.csproj",
+      "baselineGitBlob": "728ad5921adbf461437f885eddac3311071cf991",
+      "sha256": "f865c0637b2ccf018065507244370c409b6afa79503d88a3fc25c3c385cf8278",
+      "bytes": 1682
+    },
+    {
+      "path": "tests/MobileNoHandModel/MobileNoHandModel.csproj",
+      "baselineGitBlob": "728ad5921adbf461437f885eddac3311071cf991",
+      "sha256": "f865c0637b2ccf018065507244370c409b6afa79503d88a3fc25c3c385cf8278",
+      "bytes": 1682
+    },
+    {
+      "path": "tests/MobileSpearAppearance/MobileSpearAppearance.csproj",
+      "baselineGitBlob": "6aaa0e6a20cd0cc2ca8977f317845d4fa776ded2",
+      "sha256": "0db9e18a69bc0351ff8e5d62b19bdad8e4839f600f868d58b65802a71f98b3da",
+      "bytes": 1489
+    },
+    {
+      "path": "tests/MobileWaterFireStick/MobileWaterFireStick.csproj",
+      "baselineGitBlob": "728ad5921adbf461437f885eddac3311071cf991",
+      "sha256": "f865c0637b2ccf018065507244370c409b6afa79503d88a3fc25c3c385cf8278",
+      "bytes": 1682
+    }
+  ],
+  "compiledProjects": [
+    "tests/EquipmentIconDefinitions/EquipmentIconDefinitions.csproj"
+  ],
+  "gameplayTested": false
+}

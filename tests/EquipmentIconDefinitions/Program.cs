@@ -15,4 +15,5 @@ Check(CombatTestItemIconCatalog.Items.Contains(x!),"existing immutable witness")
 foreach(uint id in new uint[]{0,1,1000,1003,10003,999999,uint.MaxValue})Check(CombatTestItemIconCatalog.FindMobile(id)==null,"unknown rejected");
 Check(CombatTestItemIconCatalog.Find(null)==null,"null snapshot");
 if(probe)Check(CombatTestItemIconCatalog.FindMobile(1001)==null,"old mapping removed by config");
+ConsumableIconCases.Run();
 Console.WriteLine($"PASS equipment icons {checks}; configProbe={probe}");

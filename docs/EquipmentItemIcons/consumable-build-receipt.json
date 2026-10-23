@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sdk": "8.0.426",
+  "project": "tests/EquipmentIconDefinitions/EquipmentIconDefinitions.csproj",
+  "sourceSnapshot": "33c856e",
+  "productionCandidate": "9e988da3b24aacb865a40fe32e1d09b0d7a7665798a10f9d33626cf4ffdf33fb",
+  "testDependencyCorrection": "ConfiguredWeaponAppearance.cs original provider blob bda226dacb7f82b780b002f8aa4f4702c3c5d55a",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "runExitCode": 0,
+  "output": "PASS equipment icons 44; configProbe=False",
+  "additionalChecks": "ConsumableIconCases.Run actually invoked and completed; those assertions are not included in printed 44",
+  "coverage": "Only EquipmentIconDefinitions production resolver/parser code-level tests. Other eight projects not yet compiled. Godot renderer/game not run. No new texture/original whole table uploaded.",
+  "logSha256": {
+    "build.log": "1029d80a2cc93d40e4efa31c06bc2b6756b9f7bf24322036d46d63a6edb467fa",
+    "run.log": "6abc6300017cbd9f65de08c7a536617c8ba02a7d21e750a5f6dd30683e14fa60"
+  }
+}
