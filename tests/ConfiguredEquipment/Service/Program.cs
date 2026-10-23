@@ -94,7 +94,7 @@ using(var f=new Fixture(Path.Combine(runDirectory,"configured-consumable-save"),
  Check(CombatTestService.KnownAction(consumableAction)&&CombatTestService.RequiresNpc(consumableAction),"new source action uses existing NPC authority");
  Check(!f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==consumableAction).Enabled,"new item not claimable without lease");
  Denied(f.Request(consumableAction,++nonce),"combat_test_menu_stale","new item lease gate");
- f.Authenticated=false;Denied(f.Request(consumableAction,++nonce),"revoked","new item auth gate");f.Authenticated=true;
+ var unauthenticatedGrant=f.Request(consumableAction,++nonce);f.Authenticated=false;Denied(unauthenticatedGrant,"revoked","new item auth gate");f.Authenticated=true;
  f.RoleAllowed=false;Denied(f.Request(consumableAction,++nonce),"test_role_denied","new item role gate");f.RoleAllowed=true;
  Check(f.Service.Open(f.Caller).Accepted,"new item menu open");
  Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==consumableAction).Enabled,"new item reachable in actual menu");

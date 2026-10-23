@@ -1,0 +1,26 @@
+{
+  "baseCommit": "33c856e9999b960bbd437238292e8d8e6b68c57f",
+  "files": [
+    {
+      "path": "docs/items/CONFIGURED_ITEMS_CODE_VALIDATION_20261023.md",
+      "baselineGitBlob": null,
+      "sha256": "cbec4ccbab35e9ae5b438d29e946ac30e191be4295ad3fd34d06ede8d6446ba4",
+      "bytes": 4840
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "baselineGitBlob": "1096db982eb11bf464062d9e4ef7bad8d87cc08c",
+      "sha256": "9b05eaca56f04eeafd26d4470f3f6cb006f48825fb4622b165007b5023c4456e",
+      "bytes": 26899
+    }
+  ],
+  "scope": "One test-only request/auth ordering fix plus actual code-test validation note; no production permission change",
+  "validationReport": "configured-items-codecheck-20261023/VALIDATION_REPORT.json",
+  "validationReportSha256": "869d832b7d371d5d657725d085d36d5c70e2f0c3bb5ba554728610d146c5252d",
+  "testCounts": {
+    "source": 23,
+    "policy": 143,
+    "serviceAfterFix": 215
+  },
+  "originalGsOrGameExecuted": false
+}
