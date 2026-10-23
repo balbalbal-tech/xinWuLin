@@ -1,0 +1,32 @@
+{
+  "commit": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "rootTree": "5079dee39c16449186c48dcd55781c77a4e3173b",
+  "overlays": [],
+  "verifiedInputs": 1455,
+  "clientCSharpFiles": 1097,
+  "sourceDrift": [],
+  "changedSincePriorClientR2": [
+    {
+      "path": "shared/SourceNativeSpawnDescriptor.cs",
+      "newBlob": "1eb4dda44a2cb65cb7bc7e0aa6e56e8e3288183f"
+    },
+    {
+      "path": "shared/SourceWorld/SourceWorldPlan.cs",
+      "newBlob": "19e3e32677a0d2758ebb3150e0525050105218c7"
+    }
+  ],
+  "sdk": "8.0.426",
+  "godotDotnetSdk": "4.6.3",
+  "targetFramework": "net8.0",
+  "command": "dotnet build client/Jianxia2.Client.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false",
+  "buildExitCode": 0,
+  "warnings": 0,
+  "errors": 0,
+  "elapsed": "00:01:52.25",
+  "buildLogSha256": "7fdb369ff78b2c5871a4412efd799733b19f2c2e7a32e6becc1ef057ae7c8ede",
+  "embeddedResourcesVerified": 7,
+  "resourcesUnchangedFromPriorClientR2": true,
+  "assemblyLoadedForResourceAudit": false,
+  "godotOrProbeOrGameRun": false,
+  "scope": "Exact client compile closure at stated commit, not whole-repository or gameplay validation."
+}
