@@ -657,26 +657,21 @@ internal static class MobileBladeRootCombatPolicy
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
             return ZhanmoRootCombatArithmetic.ResolveSource(plan.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
-        if(definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42 or 46 or 51)
+        if(Type1PrimaryExecutionPlan.Find(definition.SourceSkillId) is {} primary)
         {
             if(followup||cast.PhysicalAttack is not null)throw new InvalidDataException("luohan_primary_only");
-            if(definition.SourceSkillId is 46 or 51)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
+            primary.ValidateSnapshot(state,id,cast.MagicAttack);
+            return primary.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive,cast.TargetDefense);
+        }
+        // These distinct mechanisms are deliberately NOT interpreted as Type1 primary plans.
+        if(definition.SourceSkillId is 42 or 51)
+        {
+            if(followup||cast.PhysicalAttack is not null)throw new InvalidDataException("luohan_primary_only");
+            if(definition.SourceSkillId==51)LuohanRootCombatArithmetic.ValidateFuhuSnapshot(state,id,cast.MagicAttack);
             else LuohanRootCombatArithmetic.ValidateSnapshot(state,id,cast.MagicAttack);
-            return definition.SourceSkillId==42?
-                WuyingRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                definition.SourceSkillId==51?
-                IndraRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                definition.SourceSkillId==46?
-                FuhuRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                definition.SourceSkillId==41?
-                DaxumiRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive,cast.TargetDefense!):
-                definition.SourceSkillId==39?
-                WenshuRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                definition.SourceSkillId==38?
-                WeituoRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                definition.SourceSkillId==36?
-                JiayeRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive):
-                LuohanRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+            return definition.SourceSkillId==42
+                ?WuyingRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive)
+                :IndraRootCombatArithmetic.Resolve(cast.MagicAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }
         if(cast.MagicAttack is not null)throw new InvalidDataException("luohan_magic_snapshot_source");
         if(definition.SourceSkillId is 116 or 722)

@@ -97,31 +97,32 @@ internal static class LuohanRootCombatArithmetic
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Luohan);
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(35,1),s,hp,probabilitySeed,externalSeed,health,grant);
     // A second named entry, not an open source-X/skill registration path.
     internal static BladeRootCombatTrace ResolveJiaye(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Jiaye);
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(36,1),s,hp,probabilitySeed,externalSeed,health,grant);
     internal static BladeRootCombatTrace ResolveWeituo(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Weituo);
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(38,1),s,hp,probabilitySeed,externalSeed,health,grant);
     internal static BladeRootCombatTrace ResolveWenshu(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Wenshu);
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(39,1),s,hp,probabilitySeed,externalSeed,health,grant);
     internal static BladeRootCombatTrace ResolveDaxumi(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,DaxumiTargetDefenseSnapshot targetDefense)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Daxumi,targetDefense);
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(41,1),s,hp,probabilitySeed,externalSeed,health,grant,targetDefense);
     internal static BladeRootCombatTrace ResolveFuhu(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
-        =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Fuhu);
-    private enum Primary { Luohan=35, Jiaye=36, Weituo=38, Wenshu=39, Daxumi=41, Fuhu=46 }
-    private static BladeRootCombatTrace ResolveClosed(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
-        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,Primary source,DaxumiTargetDefenseSnapshot? targetDefense=null)
+        =>ResolvePlan(Type1PrimaryExecutionPlan.Require(46,1),s,hp,probabilitySeed,externalSeed,health,grant);
+    internal static BladeRootCombatTrace ResolvePlan(Type1PrimaryExecutionPlan plan,LuohanMagicAttackSnapshot s,int hp,
+        uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,
+        DaxumiTargetDefenseSnapshot? targetDefense=null)
     {
-        bool jiaye=source==Primary.Jiaye,weituo=source==Primary.Weituo,wenshu=source==Primary.Wenshu,daxumi=source==Primary.Daxumi,fuhu=source==Primary.Fuhu;
-        if(fuhu)FuhuRootCombatArithmetic.ValidateSource();
-        else if(daxumi){DaxumiRootCombatArithmetic.ValidateSource();DaxumiRootCombatArithmetic.ValidateDefense(targetDefense);}
-        else if(wenshu)WenshuRootCombatArithmetic.ValidateSource();else if(weituo)WeituoRootCombatArithmetic.ValidateSource();else if(jiaye)JiayeRootCombatArithmetic.ValidateSource();else ValidateSource();
+        ArgumentNullException.ThrowIfNull(plan);
+        bool daxumi=plan.Defense==Type1PrimaryExecutionPlan.DefenseKind.ExistingDaxumiWitness;
+        bool fuhu=plan.Snapshot==Type1PrimaryExecutionPlan.SnapshotKind.Staff;
+        plan.ValidateSource();
+        if(daxumi)DaxumiRootCombatArithmetic.ValidateDefense(targetDefense);
         if(!daxumi&&targetDefense is not null)throw new InvalidDataException("daxumi_defense_forbidden_for_other_root");
         if(!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health)||hp<1||hp>health.MaxHp||s.Version!=1||
            s.PlayerLevel!=1||s.PlayerRoute!=0||s.Detail!=(fuhu?8:0)||s.Durability!=70||s.WeaponGuid==0||s.WeaponSerial!=s.WeaponGuid||
@@ -138,7 +139,7 @@ internal static class LuohanRootCombatArithmetic
         uint probability=hit.NextSeed,external=externalSeed;int draws=1,externalDraws=0;
         int? actorDraw=null,weaponDraw=null,attack=null,weapon=null,raw=null;
         ProbabilityDraw? factor=null,maximum=null,midpoint=null;ActiveDamageTrace? type1=null;BladeRootCombatSettlement? settlement=null;
-        var parameters=SourceType1PrimaryParameters.Current.Require((int)source,1);
+        var parameters=SourceType1PrimaryParameters.Current.Require(plan.SourceId,1);
         int factorProbability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
         ProbabilityDraw? amplifier=null;int groupPercent=0;
         if(!hit.Passed)return Trace("miss");
@@ -174,7 +175,7 @@ internal static class LuohanRootCombatArithmetic
         settlement=new(type1.PreDefense,type1.Defense.Fixed,type1.Defense.Percent,type1.Defense.Applied,checked((int)type1.Defense.Residual),
             type1.SeriesFactor,type1.CriticalChance,critical,type1.CriticalBonus,type1.Destiny,type1.Damage,type1.HpBefore,type1.HpAfter);
         return Trace("hit");
-        BladeRootCombatTrace Trace(string outcome)=>new(fuhu?FuhuRootCombatArithmetic.Contract:daxumi?DaxumiRootCombatArithmetic.Contract:wenshu?WenshuRootCombatArithmetic.Contract:weituo?WeituoRootCombatArithmetic.Contract:jiaye?JiayeRootCombatArithmetic.Contract:Contract,fuhu?46:daxumi?41:wenshu?39:weituo?38:jiaye?36:35,fuhu?11046:daxumi?11075:wenshu?11073:weituo?11072:jiaye?11070:11069,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
+        BladeRootCombatTrace Trace(string outcome)=>new(plan.Contract,plan.SourceId,plan.DisplayId,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
             probabilitySeed,probability,draws,hit,factor,settlement,hp,settlement?.HpAfter??hp,settlement?.Damage??0,outcome)
             {DachengPassive=grant,MagicAttack=new(s,externalSeed,external,externalDraws,actorDraw,weaponDraw,maximum,midpoint,attack,weapon,type1){DaxumiAmplifier=daxumi?new(targetDefense!,4,2,amplifier,groupPercent):null}};
     }

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <Content Include="../../config/runtime-skill-costs.json" Link="config/runtime-skill-costs.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../config/runtime-skill-sources/native/skills.txt" Link="config/runtime-skill-sources/native/skills.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../config/runtime-skill-sources/native/skillfunctions.lua" Link="config/runtime-skill-sources/native/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../config/runtime-skill-sources/gas/35.lua;../../config/runtime-skill-sources/gas/36.lua;../../config/runtime-skill-sources/gas/38.lua;../../config/runtime-skill-sources/gas/39.lua;../../config/runtime-skill-sources/gas/41.lua" Link="config/runtime-skill-sources/gas/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../config/runtime-skill-sources/fuhu/46.lua" Link="config/runtime-skill-sources/fuhu/46.lua" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

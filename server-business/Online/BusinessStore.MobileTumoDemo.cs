@@ -419,7 +419,10 @@ internal static class MobileTumoDemoPolicy
             definition.SourceSkillId==2458?YangyanRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId==1056?LieyangRootCombatArithmetic.Capture(next,id):
             definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;
-        var magic=definition.SourceSkillId is 46 or 51?LuohanRootCombatArithmetic.CaptureFuhu(next,id):definition.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42?LuohanRootCombatArithmetic.Capture(next,id):null;
+        var magic=Type1PrimaryExecutionPlan.Find(definition.SourceSkillId) is {} primary
+            ?primary.Capture(next,id)
+            :definition.SourceSkillId==51?LuohanRootCombatArithmetic.CaptureFuhu(next,id)
+            :definition.SourceSkillId==42?LuohanRootCombatArithmetic.Capture(next,id):null;
         var meihua=MobileAggregatedQiRecoveryContract.IsMeihuaFamily(definition.DefinitionId)?MobileMeihuaRootPolicy.Capture(next,id):null;
         var jingang=MobileAggregatedQiRecoveryContract.IsJingang(definition.DefinitionId)?MobileJingangRootPolicy.Capture(next,id):null;
         var bawang=MobileBawangRootContract.IsBawang(definition.DefinitionId)?MobileBawangRootPolicy.Capture(next,id):null;
