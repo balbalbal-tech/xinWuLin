@@ -49,6 +49,7 @@ public readonly record struct Vec3(float X=0,float Y=0,float Z=0)
 public sealed record AuthRequest : Versioned {
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int SourceOwnerMotionVersion {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceWorldIdentity? SourceWorld {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceFixedIdentity? SourceFixed {get;init;}
 
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? RegisteredSkillTargetsSha256 {get;init;} [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? SkillCostConfigurationSha256{get;init;} [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? ConfiguredEquipmentSha256{get;init;}
  [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? ConfiguredCombatSha256{get;init;}
@@ -59,6 +60,7 @@ public sealed record AuthRequest : Versioned {
 public sealed record ResumeRequest : Versioned {
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int SourceOwnerMotionVersion {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceWorldIdentity? SourceWorld {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceFixedIdentity? SourceFixed {get;init;}
 
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? RegisteredSkillTargetsSha256 {get;init;} [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? SkillCostConfigurationSha256{get;init;} [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? ConfiguredEquipmentSha256{get;init;}
  [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? ConfiguredCombatSha256{get;init;}
@@ -69,6 +71,7 @@ public sealed record ResumeRequest : Versioned {
 public sealed record AuthResult : Versioned {
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int SourceOwnerMotionVersionAccepted {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceWorldIdentity? SourceWorldAccepted {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Jianxia2.Shared.SourceWorld.SourceFixedIdentity? SourceFixedAccepted {get;init;}
  [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? SkillCostConfigurationSha256{get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public MobileNpcHealthDomainV2? RegisteredTargetHealthDomain {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? RegisteredSkillTargetsSha256 {get;init;}
