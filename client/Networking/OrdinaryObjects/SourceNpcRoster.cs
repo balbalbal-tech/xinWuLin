@@ -55,7 +55,7 @@ public sealed class SourceNpcClientConfiguration
 
 // Immutable identity carried through the pending and shown actor records. It
 // keeps GS key/hash, Unity appearance, and actual runtime UID/generation distinct.
-public sealed class SourceNpcPresentation
+public sealed class SourceNpcPresentation : ISourceNpcPresentation
 {
     internal SourceNpcPresentation(SourceNpcRoster owner, SourceNpcWireTemplate template, SourceNpcWireInstance instance, SourceVisualBinding visual)
     { Owner = owner; Template = template; Instance = instance; Visual = visual; }
@@ -65,6 +65,8 @@ public sealed class SourceNpcPresentation
     public SourceVisualBinding Visual { get; }
     public ObjGuid Guid => ObjGuid.Create(Instance.RuntimeUid, 10);
     public bool Current => Owner.Current(this);
+    public InstGuid OwnerInstance => Owner.Instance;
+    public string OriginKind => "DynamicSpawnAttempt";
 }
 
 // Atomic bounded assembler. Invalid, duplicate, replayed, out-of-order or
