@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "originalBinaryExecuted": false,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "role": "initialCreation",
+      "address": "0x6dc0ac",
+      "length": 882,
+      "sha256": "51e0cf87ed20f7c67ca1eebe44e05780b100bcfde33fb0e6dd67694c05ee42c5"
+    },
+    {
+      "role": "initialSelector",
+      "address": "0x6dca70",
+      "length": 995,
+      "sha256": "b32146e136cb8b06f0766ad9207bb4c01cf28a8161205d3f5c873b78e0ac56be"
+    },
+    {
+      "role": "lcg",
+      "address": "0xf628c6",
+      "length": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26"
+    },
+    {
+      "role": "terrainBridge",
+      "address": "0x6da50a",
+      "length": 156,
+      "sha256": "9b8c3da4599d6981712c361d2206b6c8f687fd41b1086360fda39bebb693aa60"
+    },
+    {
+      "role": "regionTerrain",
+      "address": "0x6cf71c",
+      "length": 312,
+      "sha256": "9221bf46734313740024ff288a39511d273139cda8b798b9ab69420878d852c2"
+    },
+    {
+      "role": "directionLookup",
+      "address": "0x4c16d0",
+      "length": 69,
+      "sha256": "e4e9e6d7ba99cdf03c0d673f469e98be77fd07b00e32ef671286c4f5d7fd7077"
+    }
+  ],
+  "directionTables": {
+    "cos": {
+      "pointer": "0x1e94dc8",
+      "target": "0x1e94cc0",
+      "sha256": "b0adf8feaa4796cd6a98e2086a1080b604c4f7d43781481c7ef58b6f33d2befc"
+    },
+    "sin": {
+      "pointer": "0x1e94dc0",
+      "target": "0x1e94bc0",
+      "sha256": "25847432cef7b298d7ca158abf6f64d3efc227498b106e6afca060f29ca258d8"
+    }
+  },
+  "sourceBytesIncluded": false,
+  "runtimeEnabled": false
+}
