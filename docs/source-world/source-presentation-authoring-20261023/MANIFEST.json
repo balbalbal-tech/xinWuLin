@@ -1,0 +1,69 @@
+{
+  "baseCommit": "80ea61daf9d7a791f362fa9c4f44b42fc7dd7d64",
+  "scope": "Offline authoring/preflight only; all new paths; no defaults or runtime production modified.",
+  "noRawInputsOrAssets": true,
+  "files": [
+    {
+      "path": "docs/source-world/source-presentation-authoring/README.md",
+      "bytes": 8387,
+      "sha256": "94431edc76828112c1e533f5c59afa731231a27537e8ec0e1d0af9f3ee040ec9",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/source-presentation-authoring/RESULT.json",
+      "bytes": 4014,
+      "sha256": "aa9f1a3319371c923708888e88ccdf70fb3d83d3ffc69f5f420a0fc5791f298c",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourcePresentationAuthoring/Program.cs",
+      "bytes": 9885,
+      "sha256": "12c3234ee524ee64f4294660a5f2b44774a13be9f9e35d3aac582e49207aebd4",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourcePresentationAuthoring/SourcePresentationAuthoring.Tests.csproj",
+      "bytes": 694,
+      "sha256": "0c2b4dc76c8ca11451ae2b54c0b0e4a4083e18b4a47a95e90445eff0f3cd789f",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/AuthoringRequest.cs",
+      "bytes": 3797,
+      "sha256": "729da048b99ac0ed12a8edf269be7378bba3787b6a25f2ab25e737f2348ead3f",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/PresentationBundlePreflight.cs",
+      "bytes": 4797,
+      "sha256": "b7d9fa6b70f1eebc674795530f14442a1b0f10608dd6e2d9b11d31a995f9b9bc",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/Program.cs",
+      "bytes": 647,
+      "sha256": "be8d44fc717ec3993edeaf13d7a2be3c0c4dfc206e3982555d6ce65eec99aa29",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/SourcePresentationAuthor.cs",
+      "bytes": 14294,
+      "sha256": "cb7563ea9bfc39fee3b65337cc0dd07631dd30d663c8441b3cd1550886a85fd5",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/SourcePresentationAuthoring.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/source-presentation-authoring/request.template.json",
+      "bytes": 1174,
+      "sha256": "9de599f6736f3d6182ef7d6bb0d9fa63fd39b45f690ece17cbc2db61457c9ae1",
+      "baselineBlob": null
+    }
+  ],
+  "supersedesManifestSha256": "5393f839e93cee7ae119922ee1a067030a18090187e243739df078fea27e5f9e",
+  "revision": "README-only clarification; code and RESULT unchanged"
+}

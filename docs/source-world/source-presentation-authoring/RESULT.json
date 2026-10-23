@@ -1,0 +1,80 @@
+{
+  "baseCommitForPublishedDependencies": "80ea61daf9d7a791f362fa9c4f44b42fc7dd7d64",
+  "sourceScope": "Audited dynamic-placeholder build dependency snapshot plus this new tool/tests. Not a full repository checkout. All 16 published dynamic production files match final atomic manifest.",
+  "publishedDynamicManifestSha256": "fbd3c2e69676be789b9e2339c1b471b704ec8fdf872f08eea147fc810dd81eb8",
+  "codeManifestSha256": "23db52d1c992f1537ac8d6a1fe3434057baa4fc90c6b10ee82cd5c0ea1ac7305",
+  "buildInputsManifestSha256": "087c05e82e9b68b74e264a559e4ce8fb84454a4a1700a0ffe0431db10373876d",
+  "buildInputFiles": 2878,
+  "dotnetSdk": "8.0.426",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildArguments": [
+    "dotnet",
+    "build",
+    "tests/SourcePresentationAuthoring/SourcePresentationAuthoring.Tests.csproj",
+    "-c",
+    "Release",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:ClientOutput=ABS_PREVIOUSLY_VERIFIED_CLIENT_RELEASE_DIRECTORY"
+  ],
+  "checks": 158,
+  "clientDllSha256": "1f01a7c090c92e379fa4f73c32dc06cc5affcc8fde65152297154a8fd7a934c2",
+  "clientUsage": "Previously compiled actual client launcher/configuration parser, no client rebuild or BusinessMain/Godot UI initialization.",
+  "toolDllSha256": "05844905470fe121eb5527c418e12249b5f43dedd668e513090d6caa7251157f",
+  "testDllSha256": "916e6eee53e4ee3934001398f6f054a117a8fe68bf03cc58a7dcbd853bd11809",
+  "hostDllSha256": "192ccd2c42b6962a15e5a9ceac6862426effd54de9ebd526410c1f2d814cd163",
+  "inputs": {
+    "fixed": {
+      "requestSha256": "e0907684f543652421de2a73d3f9e1f3574ce516f344c2cd62b6624722f34cde",
+      "baseEnvelopeSha256": "2de918c16f1dd78674c6b3348cc9058958d45ac09f87897c82748a91855b23bd"
+    },
+    "dynamic": {
+      "requestSha256": "fdd03dfdad39a3aa71a0c79c08e6eeeb19b1c2c527be6fb1a21a044344dab89d",
+      "baseEnvelopeSha256": "7a8301d16f578d36a1e7a3df9e79f0a7b07ec90d26df7cd0b3b416474c70ede7"
+    }
+  },
+  "logHashes": {
+    "build-pinstrict.log": "48a3e8258903b4d5459c0895c3a17d33a16f73d2bfe3d90aa28dbbc1a3dc39eb",
+    "test-pinstrict.log": "e41812a97c8a317d225aa1ecdaece2f505cb8c31548b526c6816e9a45cff010b",
+    "cli-final.log": "b63e17f8d48455969134bd364381814fd64e13eb1697c93bb4da1c4ee1c13487"
+  },
+  "outputs": {
+    "fixed": {
+      "sourceGsMapId": 100,
+      "mobileMapId": 25,
+      "configuredDynamicAttempts": 0,
+      "fixedSourceRecords": 38,
+      "fixedPreallocationReady": 38,
+      "readySha256": "749e68d295022ac5857d80cdddbb9fb710d8a42f84d6deafb74d7ae610406814",
+      "outputManifestSha256": "7cea7e32b4f0e6ce083b6afe6b6f3bda744674030f71d1d32f386181a928bbd0",
+      "dynamicContractSha256": "6cfab58c16ece147249d8fc0a6db98d7af5a56fd688841ca53fdb885f617acce",
+      "fixedContractSha256": "a14a4ad244494811ed73bb5e8bce5406617553f07a88d6d7437cdb9001544534"
+    },
+    "dynamic": {
+      "sourceGsMapId": 105,
+      "mobileMapId": 8,
+      "configuredDynamicAttempts": 351,
+      "fixedSourceRecords": 10,
+      "fixedPreallocationReady": 0,
+      "readySha256": "1ebbb5a5896075ac08fb7842112ef13b7552f165993117c449819ac215addcc9",
+      "outputManifestSha256": "925aae8b01d9dba85966e35b487e172a0d5528e34f62afb4c786dd0b06f1cf65",
+      "dynamicContractSha256": "d8865d68cea7e51d49a812054cc241506afdb11e6f42b38ec422fac3b6e980f1",
+      "fixedContractSha256": "7b0c6c867bca317ac554314805dc5973e3f3cee744ba3d091e75a3e2c212e059"
+    }
+  },
+  "gameRun": false,
+  "listenerOpened": false,
+  "originalDistributionReplayed": false,
+  "oldDefaultChanged": false,
+  "rawInputsOrAssetsCommitted": false,
+  "limitations": [
+    "Mobile maps 8/25 and existing trusted runtime bindings only.",
+    "Only empty mappings; existing nonempty mappings rejected.",
+    "No descriptor remapping across mobile maps.",
+    "Unsupported overlays, exclusions, reader overrides, population catalogs and shop policies are rejected, not removed.",
+    "READY is offline preparation only; imported rendering and existing business-data contents are not certified."
+  ]
+}
