@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "NEW-source-population-reader-audit-v1",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "mapsPath": "/absolute/authorized/GS/data/maps_s.pak",
+  "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "looseFiles": [
+    {
+      "virtualPath": "\\maps\\map_list.ini",
+      "path": "/absolute/authorized/GS/maps/map_list.ini",
+      "gzip": false,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+    },
+    {
+      "virtualPath": "\\settings\\npcs.txt",
+      "path": "/absolute/authorized/GS/settings/npcs.txt",
+      "gzip": false,
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    },
+    {
+      "virtualPath": "\\settings\\npc\\npc_replace_name_old.txt",
+      "path": "/absolute/authorized/GS/settings/npc/npc_replace_name_old.txt",
+      "gzip": false,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+    },
+    {
+      "virtualPath": "\\settings\\npc\\npc_replace_name_new.txt",
+      "path": "/absolute/authorized/GS/settings/npc/npc_replace_name_new.txt",
+      "gzip": false,
+      "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+    }
+  ],
+  "populationCatalog": {
+    "configurationPath": "/absolute/project/tools/source-population-config/config/source-populations-v2.manifest.json",
+    "configurationSha256": "9a3ce5cbb02e4ec8593475581c3e3c763f7ce86c24a536133f1ae63aaf022071"
+  },
+  "mapOverlays": []
+}

@@ -1,0 +1,269 @@
+{
+  "kind": "source-population-reader-actual-validation-v1",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "populationConfigurationSha256": "9a3ce5cbb02e4ec8593475581c3e3c763f7ce86c24a536133f1ae63aaf022071",
+  "actualCSharp": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "strictExit": 2,
+  "reportOnlyExit": 0,
+  "actualCliChecks": 9,
+  "mapsChecked": 624,
+  "readerMatched": 585,
+  "readerRejected": 39,
+  "originalCatalogClaim": "source bytes closed only; no previous runtime-ready claim",
+  "failureGroups": {
+    "ini_duplicate_section": 1,
+    "ini_missing:NpcSort4/Name": 2,
+    "ini_missing:NpcSort2/Name": 1,
+    "ini_missing:Main/NpcSorts": 35
+  },
+  "failures": [
+    {
+      "mapId": 306,
+      "sourceStem": "中原二区\\江津村",
+      "failureCode": "ini_duplicate_section",
+      "iniSha256": "d541b984de0e3175dc0121dd81aa27c4e777013d31b40da44fed6324b64b97dd"
+    },
+    {
+      "mapId": 308,
+      "sourceStem": "中原二区\\成都府北",
+      "failureCode": "ini_missing:NpcSort4/Name",
+      "iniSha256": "c91ef71f5bf868455f0ff2bdf6e4ba2f39e937d33ba78d587bdcef794ea1af63"
+    },
+    {
+      "mapId": 508,
+      "sourceStem": "西北区\\光明顶",
+      "failureCode": "ini_missing:NpcSort2/Name",
+      "iniSha256": "7f735b95c0f5b400be38447e7e3719237757b73ac3439862957c91f12258f2d7"
+    },
+    {
+      "mapId": 909,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 919,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 1019,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 1029,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 1039,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 1049,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 1059,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 2019,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 2029,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 2039,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 2049,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 2059,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 3019,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 3029,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 3039,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 3049,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 3059,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 4019,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 4029,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 4039,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 4049,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 4059,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5019,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5029,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5039,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5049,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5059,
+      "sourceStem": "世界地图\\剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c451106345d7a50c7a4fe6b283c5940c4c688d3b82da47fc1f69f1d2d26ce294"
+    },
+    {
+      "mapId": 5065,
+      "sourceStem": "西北区\\通天顶",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c7ad5250d90b1d8ee1c87a644b9abce52745c5c87d382de3519511a1aa54e01d"
+    },
+    {
+      "mapId": 5066,
+      "sourceStem": "世界地图\\戈壁荒城",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "d8a525e6b26b7bebd1c63358acfe7f0c45e1ecde81425998ab77eb0d5d2b15c7"
+    },
+    {
+      "mapId": 5067,
+      "sourceStem": "世界地图\\华山之巅",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "8827aff5f540b26ba26bbb53ad93c15f9fd9a83c634b0841cc0b51a852bf7e59"
+    },
+    {
+      "mapId": 5068,
+      "sourceStem": "世界地图\\皇宫校场",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "1447eacbefa21b6081c6b20b3fa729b79d4fe9b7e59ff7a88b5855556bda0233"
+    },
+    {
+      "mapId": 5073,
+      "sourceStem": "世界地图\\藏剑剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c752dde7a767b0455cbef53fbf11293fabb7128967cf1e5b6ec058fc9b944f36"
+    },
+    {
+      "mapId": 5095,
+      "sourceStem": "世界地图\\华山之巅",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "8827aff5f540b26ba26bbb53ad93c15f9fd9a83c634b0841cc0b51a852bf7e59"
+    },
+    {
+      "mapId": 5308,
+      "sourceStem": "中原二区\\成都府北",
+      "failureCode": "ini_missing:NpcSort4/Name",
+      "iniSha256": "c91ef71f5bf868455f0ff2bdf6e4ba2f39e937d33ba78d587bdcef794ea1af63"
+    },
+    {
+      "mapId": 6400,
+      "sourceStem": "三国势力\\天阴圣地",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "118e095931b28df3a340b4d2428d20e1e7c2a442146da694af3b9fc7c466f5d5"
+    },
+    {
+      "mapId": 9803,
+      "sourceStem": "世界地图\\藏剑剑冢",
+      "failureCode": "ini_missing:Main/NpcSorts",
+      "iniSha256": "c752dde7a767b0455cbef53fbf11293fabb7128967cf1e5b6ec058fc9b944f36"
+    }
+  ],
+  "allConfiguredSourceInputHashesMatchObservedSnapshots": true,
+  "evidenceSha256": {
+    "build-final.log": "43b055bf9ad9e295b36a9e9f1c0d653a408b476263f47391e4a68fa5411816b5",
+    "cli-checks/strict/source-reader-audit.json": "2868050c96f21ea8e364806bf5eb94a444d345eddc6128b96122ac5a20287dfc",
+    "check-result.json": "fb70d411030b610bca81a1faa47fe966a6386df14a309d5dab6c8f7b39c0517e"
+  },
+  "runtimeReadyClaimed": false,
+  "productionEnabled": false,
+  "rawSourcesIncluded": false,
+  "allNineChecksSingleCommittedDriverRun": true,
+  "fatalIoAndUnusedOverlayTestedWithReportOnly": true
+}

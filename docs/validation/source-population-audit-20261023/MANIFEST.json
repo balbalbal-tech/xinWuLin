@@ -1,0 +1,45 @@
+{
+  "batch": "source-population-audit-v2-20261023",
+  "files": [
+    {
+      "path": "docs/validation/source-population-reader-audit-20261023/receipt.json",
+      "bytes": 9782,
+      "sha256": "67c5f6d86f2b425dca9a530a3522128710206b4cbd4f9face6732bf96af54147"
+    },
+    {
+      "path": "server-business/Online/SourcePopulationAudit.cs",
+      "bytes": 9215,
+      "sha256": "a0106e068e2972c73b6d491b73c9a496cd2f2592d39ff88fde621848805933a5"
+    },
+    {
+      "path": "tools/source-population-audit/Program.cs",
+      "bytes": 430,
+      "sha256": "dbe2652ced25fb5c28007d748ad10d84243b92c207c7aab5c64278098a6d399d"
+    },
+    {
+      "path": "tools/source-population-audit/README.md",
+      "bytes": 4324,
+      "sha256": "7ad20e49f011548953d03514552e38298e442cc8fbc050c70d19e72dd39a4492"
+    },
+    {
+      "path": "tools/source-population-audit/SourcePopulationAudit.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c"
+    },
+    {
+      "path": "tools/source-population-audit/check_real_inputs.py",
+      "bytes": 3250,
+      "sha256": "4eabe2ad72a8888bd41bffb6c3a26b1d2a1d935a4b1113bd961a8d1f47f43ecc"
+    },
+    {
+      "path": "tools/source-population-audit/source-spec.template.json",
+      "bytes": 1539,
+      "sha256": "03d77a216ef085d7f91bb5e33452553ea453970e683fed1eea9c595f59030835"
+    }
+  ],
+  "requiresHostCompileFixManifest": "f25ad5649432bfadebef5699de93cca1f2755623a9d6e46c9b3005bde308cf14",
+  "allPathsNew": true,
+  "runtimeBehaviorChanged": false,
+  "actualCSharpCliChecks": 9,
+  "supersedesFrozenManifest": "e910a62c3bceb5725b9516f3e7758f5fb4fe304a94433234e4b1c8b9a075c3cb"
+}
