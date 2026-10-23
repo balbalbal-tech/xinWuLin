@@ -48,7 +48,7 @@ internal sealed class SourceWorldPopulation
                 if(!used.Add(uid)){outcomes[ordinal]=Result("allocation","runtime_uid_conflict",uid);continue;}
                 try
                 {
-                    var entry=MobileOrdinaryMapEntry.CreateSource(a,uid,InstGuid.Create(1,8,1),time,registry,world);
+                    var entry=MobileOrdinaryMapEntry.CreateSource(a,uid,InstGuid.Create(1,checked((ushort)startup.RuntimeMapBinding.MobileMapId),startup.RuntimeMapBinding.MobileMap.InstanceType),time,registry,world);
                     entries.Add(entry);outcomes[ordinal]=Result("allocated-unattached","",uid,true);
                 }
                 catch(Exception error)when(error is ArgumentException or InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException)
@@ -66,7 +66,7 @@ internal sealed class SourceWorldPopulation
             var a=entry.Creature.SourceAttempt!;var root=entry.Creature.InspectSourceRuntime();var state=entry.Creature.Capture();
             if(!entry.Sampler.ContainsSubject(entry.Subject)||!root.PoolResolvesSame||!root.SameFifo||!root.AttributeOwnerIsSelf||
                 !state.Live||!ReferenceEquals(root.PrivateShimOwner,entry.RegionOwner)||!ReferenceEquals(state.CreationIdentity,entry.CreationIdentity)||
-                state.Instance!=entry.Instance||entry.LoadedWorld is not{IsRetired:false} world||world.Descriptor.MapId!=105)
+                state.Instance!=entry.Instance||entry.Instance.MapId!=Startup.RuntimeMapBinding.MobileMapId||entry.LoadedWorld is not{IsRetired:false} world||world.Descriptor.MapId!=Startup.RuntimeMapBinding.SourceGsMapId)
                 throw new InvalidOperationException("source_population_actual_membership");
             receipts.Add(new(a,entry,root.RootLifetime,root.FifoLifetime,entry.CreationIdentity,entry.Creature.SourceGeneration,root.PoolIndex,
                 entry.RegionOwner,world,WorldEpoch,entry.Instance,MembershipPolicy));

@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "mode": "pure b761 Host plus explicit binding and four-consumer overlay",
+  "startupChecks": 29,
+  "startupRequiredRejections": 9,
+  "actualProductAssembliesIdentityAudited": 71,
+  "actualTestAssembliesIdentityAudited": 2,
+  "tcpChecks": 376,
+  "actualLive": 303,
+  "templates": 5,
+  "portalSegments": [
+    {
+      "from": 8,
+      "to": 25,
+      "opcode47": 1,
+      "opcode49": 1
+    },
+    {
+      "from": 25,
+      "to": 8,
+      "opcode47": 1,
+      "opcode49": 1
+    },
+    {
+      "from": 8,
+      "to": 25,
+      "opcode47": 1,
+      "opcode49": 1
+    }
+  ],
+  "publicContractByteIdenticalToCleanBaseline": true,
+  "publicContractSha256": "c81e487bd5351c97dd48fa756100a91c861175fa9117262932a0487c95248fea",
+  "sourceDefinitionCountsAreNotLiveMaps": true,
+  "otherMapsActivated": false,
+  "originalGsExecuted": false,
+  "godotUiOrPrediction": "UNRUN",
+  "clientBusinessFix": "UNRUN",
+  "privateOutputsExcluded": [
+    "Auth payloads",
+    "raw captures",
+    "save state"
+  ],
+  "compilerTests": {
+    "checks": 2862,
+    "rejections": 758,
+    "status": "PASS in prior isolated compiler build"
+  },
+  "build": {
+    "hostWarnings": 0,
+    "hostErrors": 0,
+    "hostSeconds": 138.84,
+    "smallBuilds": 3,
+    "smallBuildWarnings": 0,
+    "smallBuildErrors": 0
+  },
+  "frozenInputsUnchanged": 1559,
+  "exactSourceInventory": 1426,
+  "portablePackageRelocationExecution": {
+    "status": "PASS",
+    "steps": 7,
+    "exitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "smallBuilds": 3,
+    "warnings": 0,
+    "errors": 0,
+    "definitionChecks": 5231,
+    "definitionRequiredRejections": 46,
+    "bindingChecks": 2862,
+    "bindingRejections": 758,
+    "startupChecks": 29,
+    "startupRejections": 9,
+    "pythonMigrationChecks": 11,
+    "runnerTrackedInputsUnchanged": 360,
+    "independentlyCheckedInputPinsUnchanged": 397,
+    "privateRepositoryFiles": 30,
+    "privateRepositoryNewDeletedOrChangedFiles": 0,
+    "hostRebuilt": false,
+    "actualAuditedProductAssembliesReused": 71,
+    "tcpRepeated": false,
+    "godotUiRun": false,
+    "resultSha256": "6906b5ee54d2ecdf194b8d19060915c1fa451a2bce01b72a554f21d5f92bc99d",
+    "independentInputAuditSha256": "1409d10b097043b2a4d6b049e47acc969e9195e362df929e63f8657cad159ca0",
+    "note": "Rejection counts are subsets of their respective check totals. Historical full-Host and TCP observations above are separate, not new execution."
+  },
+  "definitionTests": {
+    "checks": 5231,
+    "requiredRejections": 46,
+    "status": "PASS in prior independent definition build, separate from binding tests"
+  },
+  "newPythonMigrationChecks": {
+    "status": "PASS",
+    "cases": 11,
+    "inputBytesUnchanged": true,
+    "managedBuildOrStartup": "not performed by these Python checks"
+  }
+}

@@ -1,0 +1,308 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Fixture.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="RuntimeProvenance.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Admission1228">
+      <HintPath>$(HostRuntimeRoot)/Admission1228.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveAiOwnership">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ActiveAiOwnership.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveEnemySearch">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ActiveEnemySearch.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorCommands">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ActorCommands.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorInitialization">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ActorInitialization.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorSubobjects">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ActorSubobjects.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AllocationArithmetic">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.AllocationArithmetic.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeConstruction">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.AttributeConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeFreshReset">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.AttributeFreshReset.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributePackets">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.AttributePackets.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CharacterConstruction">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.CharacterConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerComposition">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.CheckerComposition.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerDrain">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.CheckerDrain.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerRouting">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.CheckerRouting.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Ef8ManagedStorage">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.Ef8ManagedStorage.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EquipmentAttackSource">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.EquipmentAttackSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EventCenterStatistics">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.EventCenterStatistics.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.HeartbeatMaintenance">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.HeartbeatMaintenance.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IndexedAttributeHelpers">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.IndexedAttributeHelpers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.InplaceAttributeCallers">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.InplaceAttributeCallers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IntrusiveLists">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.IntrusiveLists.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Lifecycle">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.Lifecycle.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MobileRegionSampling">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.MobileRegionSampling.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementOccupancy">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.MovementOccupancy.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementProbe">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.MovementProbe.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NativeSkill701">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NativeSkill701.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1240">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcChild1240.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1388">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcChild1388.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild14d8">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcChild14d8.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcConstructionPrerequisites">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcConstructionPrerequisites.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcFreshConstruction">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcFreshConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcLateChildren">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.NpcLateChildren.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PassiveRegeneration1228.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseAttributes">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerBaseAttributes.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseRecordSource">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerBaseRecordSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerCallbackBinding">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerCallbackBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerLocalQueueConsumer">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerLocalQueueConsumer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerCallbacks">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerPreCheckerCallbacks.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerLeaves">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerPreCheckerLeaves.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskSetter">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerTaskSetter.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskStateBinding">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerTaskStateBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerZeroAttackSource">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.PlayerZeroAttackSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionReceivers">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.RegionReceivers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionTopology">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.RegionTopology.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RelationVectorBinding">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.RelationVectorBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ScalarPairAttributeHelpers">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.ScalarPairAttributeHelpers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SendBuffer">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.SendBuffer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot0AttributeCaller">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.Slot0AttributeCaller.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot9AttributeCaller">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.Slot9AttributeCaller.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceFrameClock">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.SourceFrameClock.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceLoop">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.SourceLoop.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkDispatch">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.WalkDispatch.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkStep">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.WalkStep.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WorldSetTime24">
+      <HintPath>$(HostRuntimeRoot)/GsFoundation.WorldSetTime24.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.BusinessHost">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.BusinessHost.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.BusinessScripts">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.BusinessScripts.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileMetric">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.MobileMetric.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileSourceMovementOrder">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.MobileSourceMovementOrder.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileWorldRegions">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.MobileWorldRegions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.Shared">
+      <HintPath>$(HostRuntimeRoot)/Jianxia2.Shared.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MobileAttributeProtocol">
+      <HintPath>$(HostRuntimeRoot)/MobileAttributeProtocol.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MobileWorldProtocol">
+      <HintPath>$(HostRuntimeRoot)/MobileWorldProtocol.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="New.GsSourceSpawnCatalog">
+      <HintPath>$(HostRuntimeRoot)/New.GsSourceSpawnCatalog.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsConfiguration">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsConfiguration.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsFiles">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsFiles.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsMaps">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsMaps.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsPak">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsPak.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsRegionGrid">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsRegionGrid.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsWorldSlotAllocation">
+      <HintPath>$(HostRuntimeRoot)/Recovered.GsWorldSlotAllocation.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.SystemTimeTask">
+      <HintPath>$(HostRuntimeRoot)/Recovered.SystemTimeTask.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ObservedRuntimeDll Include="$(HostRuntimeRoot)/*.dll" Condition="'$(HostRuntimeRoot)' != ''" />
+  </ItemGroup>
+  <Target Name="RequireReviewedActualHost" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(HostRuntimeRoot)' == ''" Text="HostRuntimeRoot must be an absolute path to the complete independently source/PDB-audited, prebuilt Host runtime. This project never builds Host." />
+    <Error Condition="'@(ObservedRuntimeDll-&gt;Count())' != '70'" Text="The reviewed b761 runtime must contain exactly the 70 explicitly referenced production DLLs." />
+    <Error Condition="!Exists('$(HostRuntimeRoot)/Adventure/Resources/quanzhou-navigation.json.gz') Or !Exists('$(HostRuntimeRoot)/SourceItems/Resources/source-item-capabilities.sha256')" Text="The matching navigation and SourceItems resource closure is required." />
+  </Target>
+</Project>

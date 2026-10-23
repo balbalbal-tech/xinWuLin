@@ -401,8 +401,7 @@ public sealed partial class ZhanmoSourceData
         SourceSingle.SourceSingleBodyVariant body)
     {
         profile.Validate(root, body);
-        if (!double.IsFinite(body.KeyExtent) || body.KeyExtent is <= 0 or > 60 ||
-            body.PlaybackDurationSeconds != body.KeyExtent ||
+        if (!profile.SupportsPlayback(body) ||
             body.SourcePaths.Count is < 1 or > 256 || body.SourcePaths.Distinct(StringComparer.Ordinal).Count() != body.SourcePaths.Count ||
             body.SourcePaths.Select(p => p.Split('/')[^1]).Distinct(StringComparer.Ordinal).Count() != body.SourcePaths.Count)
             throw new InvalidDataException("source_single_curve_descriptor_bounds");

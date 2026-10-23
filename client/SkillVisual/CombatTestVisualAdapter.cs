@@ -162,8 +162,12 @@ internal partial class CombatTestVisualAdapter : Node
         admitted = true; // common identity/once gates passed before any skill-specific capability
         FlushPendingZhanmo(); FlushWeituo();
         if (SourceSingle.SourceSinglePresentationRegistry.TryGet(batch.SkillId, batch.SourceClientSkillId, out _)) return PlaySourceSingle(batch, caster, target, targetGeneration);
-        if (batch.SkillId == 38) return PlayWeituo(batch, caster, target, targetGeneration);
-        if (batch.SkillId is 24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452 or 2429 or 2438 or 2440 or 2360 or 2328) return PlayZhanmo(batch, caster, target, targetGeneration);
+        // Routing is configuration; each backend still validates its own mechanism and source identity.
+        switch (SourceSkillVisualRouting.BackendFor(batch.SkillId))
+        {
+            case SourceSkillVisualBackend.Weituo: return PlayWeituo(batch, caster, target, targetGeneration);
+            case SourceSkillVisualBackend.Zhanmo: return PlayZhanmo(batch, caster, target, targetGeneration);
+        }
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
         if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))

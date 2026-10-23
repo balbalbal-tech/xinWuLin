@@ -1,0 +1,1863 @@
+{
+  "baseline": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "branch": "checkpoint/unified-config-development-20261023",
+  "sourceRefs": {
+    "client": "7b2c443ed83ad2389ad24d9872b4c9905d814c97",
+    "server": "fab5c4c8e5bc1d45958a92c4553c6fdcc5f8607b",
+    "movement": "986b27cc335744c1b70bd1cd9a326a3958cb2a42",
+    "map": "b8b4349b3185818f80bbfdb989290fdacb6bbb1a",
+    "keyboard": "cdd431466387a5739febed699c4ef6fb16909be9",
+    "cost": "50524ff173ae32acf9f3b5aa2e0873cc426bdc52",
+    "portal": "9d8638094df2a7c772292b4fb64de9be22764f6c",
+    "reserve": "ab162a51e610707a7ef36e7e553cc2fbc0fe67c3"
+  },
+  "staticOnly": true,
+  "compiled": false,
+  "gameplayAccepted": false,
+  "existingPaths": 201,
+  "reusedBlobs": 197,
+  "semanticMerges": 4,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "6429b385c8828e9ff4919d2364a5e57b2787e284e698a8764bde6c8d9fe603c0",
+      "gitBlob": "59c9899790907e63304638434dc8e17466b45b40",
+      "bytes": 58066,
+      "primary": "server",
+      "secondary": "map",
+      "sources": [
+        "server",
+        "map"
+      ],
+      "kind": "semantic_merge"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "gitBlob": "83301cd0142389ce6d06cd48f99dec70d6f72139",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileReconnect.cs",
+      "gitBlob": "c8095beeae921d55c75bf793a609ffa8572f6bff",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileScopeAttachments.cs",
+      "gitBlob": "e200e73d3e89c7cec5a25ca010e195486ceff263",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileTumoDemo.cs",
+      "gitBlob": "e7804dc73f9b7f5f99cd524d66e2cdbc5b9ec1a8",
+      "sha256": null,
+      "sources": [
+        "keyboard",
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileTumoKeyboardInput.cs",
+      "gitBlob": "10623f841ac9995cb9abf25c2d12edbd47ac12f0",
+      "sha256": null,
+      "sources": [
+        "keyboard",
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/CombatTestSkillIconCatalog.cs",
+      "gitBlob": "0e00c7be8391065e33e3d9abf7621068beafa400",
+      "sha256": "90cff5b0d13ad6264017584e8b44c7dcc567e15b4ef202bfd498e0aad15f9fe8",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/MobileTumoDemoView.cs",
+      "gitBlob": "1989eb3bdea90d821342244d6edb335675424f87",
+      "sha256": null,
+      "sources": [
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/OriginalSkillUiCatalog.cs",
+      "gitBlob": "c5c7c6576c57d19c17619a71d4a84260d06a7179",
+      "sha256": "ba8db58621a87c3a4d8b680ce387aaca83e3abd4b0ee60bbae03e5bb29e1e620",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Business/SourceSkillPresentationCatalog.cs",
+      "gitBlob": "fdf7ac7daa164f5b2878e992a637e43c45c5d923",
+      "sha256": "ea4bb980d9ca9038af84c7ab55c930ebb32abec862e5345b3b5e9748abd299de",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "gitBlob": "3e9e0dde6cef16c6a9f2deee6054bc79f0b0e6b1",
+      "sha256": "82c013fb09974eecdd30df5c1cef305774d835511842c8ecfc64e16dff112400",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "gitBlob": "d763f39758e617fab9e3822a5f3946de4877c2a6",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs",
+      "gitBlob": "52a99895cb23dc2fc614440a32695225c58edfad",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceOwnerMotion.cs",
+      "gitBlob": "04e4fc862f665eb94f27580452c93e6c79dbf8a9",
+      "sha256": "82d029267d134d640be1b34887b2321322ae3df6fae02cedff0822e93bdede5a",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs",
+      "gitBlob": "4a11a92a18c09b778c96730af11ce3e515e8e994",
+      "sha256": "4fff6166aafbb97ff0e9ce78e633b0e9f3937a9fc1ed0fb13cad5a57069f838b",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "gitBlob": "77b2308802814215433d6ffed2a067c0fc884854",
+      "sha256": "81efff2dffb24f70b8a34b3ca40db050084640abd9a6e5bd25cda97414c141ff",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobilePortalWalkControl.cs",
+      "gitBlob": "a960a3887649e11e16edabe0f1c77c0b814c817d",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "gitBlob": "24b2555ec073b95bd80b92905b06769f5dedf349",
+      "sha256": "174fdcff993b1f6ff101f8316ab101da028f7ddd46e8e1248d54c65b9bb30ded",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "gitBlob": "c7ea89269f3cc14f9bcc2d8c47fe4ece2b22f7a0",
+      "sha256": "b997c5a97718f8050c6c9f702787308a3a696753c0782a97556a7a107c387180",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/SkillVisual/SourceSingle/SourceSinglePresentationConfiguration.cs",
+      "gitBlob": "96713b4263e2fdeec79e212998d1285de8fa6661",
+      "sha256": "46fd9b17b4874abb1152e90a00f1779e9163d3287e23489bacd979a42454d23d",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/SkillVisual/SourceSingle/SourceSinglePresentationRegistry.cs",
+      "gitBlob": "995ad60f4e3d46503c020a1b5f8feb23f39c85b2",
+      "sha256": "94e07baffa138a1e9c9250cc26cd4cd4db063d43d523b81e2c215b888be23c6b",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/SkillVisual/SourceSkillVisualRouting.cs",
+      "gitBlob": "935643056da3a2db0f2dcba942512214f90a886d",
+      "sha256": "68889e83de10ee4512d190c7b905f24c6ab04ae56f20ca9f7ee858627fdce30b",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs",
+      "gitBlob": "0ffcbff04fbee937c2375db96e9d4d5847fba065",
+      "sha256": "14e7db42c21f12c493a032006a0f45f54c3b9309b8cb1e27d3999b3c509e9ba8",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "gitBlob": "6c36d8ba8ab1d3c4d30a364a114c0c025b3be4c5",
+      "sha256": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/assets/config/source-single-presentation-v1.json",
+      "gitBlob": "d50e0eaf583f95279cadc71e1cb9839e762b7dfb",
+      "sha256": "4108f85b0dda2159c9d47ce43be178a182460a972917a2adf887a209567314f5",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/assets/config/source-skill-presentation-v1.json",
+      "gitBlob": "4dd7e613b02484fd4f5dcbf2298fa9c5cae84e1b",
+      "sha256": "b6d65d2998a6a2d8f9887af3e2e8cfea6faf9c62ef8b506e38dbdab3ebf928d3",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "client/assets/config/source-skill-visual-routes-v1.json",
+      "gitBlob": "c2af46981c351015851a174f9c42910f7260789a",
+      "sha256": "97e0413884fa3b5128d0b67ee86b8483c6adb12c1d2e5069878956b233dbfb5e",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/new-source-runtime-map-bindings-v1.json",
+      "gitBlob": "187fd17ad27cb7596da783000c17c2a431720474",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-000.json",
+      "gitBlob": "a83787a36ba83118ed84972d3258df8f0a864807",
+      "sha256": "b3e88ae92429df24f073985e870d4b9496cc1f71e38edad4ec05d0847a0e2965",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-001.json",
+      "gitBlob": "40a5b694447634c152e8d1618818251833820daf",
+      "sha256": "accfec95c2780c1d3820c91ca277c5dccf8f4145c68d94614715cb3024792833",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-002.json",
+      "gitBlob": "626bab0793f875dc20fa67ac0fc583628698ba22",
+      "sha256": "242224e92547635fc8a80afb0fe11ea16967cec9e354628cf0e11cfab5636a81",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-003.json",
+      "gitBlob": "9a40fade66520e7bd1cf61af6959bc0a01d5dd54",
+      "sha256": "7b79c586f9b65891b2024d5ae14ae16120656d28f14f475e5755a31af0598241",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-004.json",
+      "gitBlob": "9d69f6253a0d9effa5bab6c40d43f0d162b8a155",
+      "sha256": "a917e893e21b8decd9ab7801eaff1d665d819484817c637e8da22e76d7e74ed9",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-005.json",
+      "gitBlob": "7936117fa92c7147d14bb7924bf89b8401cae480",
+      "sha256": "3192837434b4f4a9534066d148f461aa95db71fa6cd153b10d0766beb8ee9b46",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-006.json",
+      "gitBlob": "bc20f196153839aa585b15ad473c22e45b9643f4",
+      "sha256": "2c0638d97a49d575a69e4b2eabb8e34296322c3ff8ff2f2fd739dc07e81090fe",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-007.json",
+      "gitBlob": "156dc89cefcc5e45e6596e11fd25ecf13538c307",
+      "sha256": "39f5f196639ed167462fa2a8e3d9c0acd5d6e233b92429ed7a599e08ee9f5f91",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-008.json",
+      "gitBlob": "ef4cf56a8954c3e744e680b508c5ea1ba1941ce8",
+      "sha256": "1b8919a2d1098227d4c275659dc6ed75cbc87b32fdaa0903dbec4939721d994d",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-009.json",
+      "gitBlob": "7d02ec17b61354d27535525fbcc616f8335958ca",
+      "sha256": "9e31a9554ddcf27744159e18898b69eff9917f7922482d1b320df82e8146c198",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-010.json",
+      "gitBlob": "0b348bbc42cafe35f10ae735af34ad2f1e832745",
+      "sha256": "3ce08a12ed7563e336a363b91f9efe82265c8f93b55ac19c34402d74841e3325",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-011.json",
+      "gitBlob": "05ed72965b045b54576b862a8421d502b342bacd",
+      "sha256": "20818e451a2237c6847fd40d7b7f375b9b9e306a4ce7f856cac957a76d364ab1",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-012.json",
+      "gitBlob": "dcd1e77d98df51429290f24b6ecbbd63ea8b706e",
+      "sha256": "2396f9291ea202bea88950bb3cf7052a71ba0602e92367f231dc74754eeedc43",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-013.json",
+      "gitBlob": "2db9135acf4c35ca0768abb8f9c2dd4caa4dc33e",
+      "sha256": "39c8c2c0489efc906a661dad3f25152ca98f5b2de9f02285eaf0dd181d96a3e0",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-014.json",
+      "gitBlob": "710e774197f2e43e22b64d49c6c7f7ac175270b3",
+      "sha256": "764a4548736c16f3eddb1ef772ed36fbf484890a5531743ecfc92316d1d861fa",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-015.json",
+      "gitBlob": "db73cfa9f98601fc868f19e2185d44ec94ff12f3",
+      "sha256": "bf0ab2a5a680965994d735384f4446cd1c403df00183b5c740431314f98ebd4c",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-016.json",
+      "gitBlob": "3419ce272ff3f798783acc2c6de2f099ded7a001",
+      "sha256": "888322b5bce1fc5569c2ce056922ff686444903063c1b3edfee2ab3cdf982a46",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-017.json",
+      "gitBlob": "06ecd1be7b8ef787f3b76aab99f35a7fa92680c0",
+      "sha256": "dece45cff347c8912d163920c0faeb2bec3f155bdddc1e0ec74851d8be3d1c6a",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-018.json",
+      "gitBlob": "20f6b64cdbf7ccc3e95bba5578f0d9a64118a7a2",
+      "sha256": "7509c9ab72a69dd386604fdf5afded42a4d5de05bfa6752ecf456b0f468d05e3",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-019.json",
+      "gitBlob": "0e4d52b31e089e5dc5e40ab958eb7a0367be3ca6",
+      "sha256": "3869ac141962580ec3ca8b1b117238d12b5e4209687e78a99763d3e3630b87ef",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-020.json",
+      "gitBlob": "e7f5deed51df905ae46915eb4e6c73679d41a8a1",
+      "sha256": "928c0f318ec69d8134170b73c78c4ec7747e7b963779f38d0afad3ffa696ba60",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-021.json",
+      "gitBlob": "d0090abe40eba45c2534793f04d5420ca5e59280",
+      "sha256": "043d5bb2e0ed6bf7d4bc3de4d3b7186a46972f80a629cc00f9b0b1e98038de0b",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-022.json",
+      "gitBlob": "51af0e5d0c902698da9d2a43952268d62e56bfa3",
+      "sha256": "28437a02eb152d13f771ccb75afa54dbb195bcce7107501f389de13dc52075cf",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-023.json",
+      "gitBlob": "1ce30b4df7f8e73d08265122f3fb219b42a4a08b",
+      "sha256": "249ddcf494db4c35d7bd53827d5e5deb22ae22c06ca49614223da0e77f3cf1c2",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-024.json",
+      "gitBlob": "e76b94d8f685ec1b5e08012bc78d3f268f6e6979",
+      "sha256": "13189fb83833afad5eef7cc4cd8f59e65357ceae94ae9f315f0c6ab06cefe85c",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-025.json",
+      "gitBlob": "c2537362ac8cb5c22da48dc3dafd882435fc0ad1",
+      "sha256": "363c8aa62c2d4a0cb4f3f6a9bc0ba3309e45fd50ded1906611052f38ed3ec01c",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-026.json",
+      "gitBlob": "da7dd91153b9cc4e908237771c7605f74366e45e",
+      "sha256": "d618fac87ef2f0000d50fde093785920313f75ee41c5258ae114f1029078f346",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-027.json",
+      "gitBlob": "d15cc7d58001fe7243e99efe65c2ee04ba100ac0",
+      "sha256": "f81a0458c037978920e0eda6020d8fec87b5675c4d664dbeee1126a12c94977a",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-028.json",
+      "gitBlob": "3b09b54d935358e675dc7131095f5e88c0c6a2f1",
+      "sha256": "50a354f0d2a32c991d56c22616d478a1412e0453fa35698930d1f6db02c5ae81",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-029.json",
+      "gitBlob": "8b9d374d664b433884dc3b3af5d6b21a3a8d9f86",
+      "sha256": "30f56aec659327451f85e6d999f7961a5d68d186ac23e21f834fac3466dc6e5c",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-030.json",
+      "gitBlob": "d7879da8de8e7cac4f3089d6f030d6a25af1ce05",
+      "sha256": "93a0b85378cab44d7976eaf973adc307b19fcd70440169a9d7f2c5f0fd6ef59c",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-031.json",
+      "gitBlob": "8fe290b04f1d6c297540c4f6136b64ae60d0be5d",
+      "sha256": "bb8ba58815023da56f93fa5e8f51ff0ba0b46d63a404117c4552b04f5b53e796",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-032.json",
+      "gitBlob": "1ff847457dff3ce4fbfa4ed7b5d54235654c0326",
+      "sha256": "50ae9ae04bc35ffd063ebeb5ab1db2a650c3e139c5453e292ed99f8be79778bb",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-033.json",
+      "gitBlob": "eed11f65e30263b981e89f4e167a2ee943d6467e",
+      "sha256": "adc387e89e2d0c40ec12cc27c7b7b6f87a39e2b2826e707d3c817c8b541e6f20",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-034.json",
+      "gitBlob": "928733fe9a1ca8cca10ca947af1de758d5cc2818",
+      "sha256": "7f3b5686723b2665ed176ee7cce52590cf706891bcd8434e80b2471499c15b3d",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-035.json",
+      "gitBlob": "de674a4f2bee46db4af043724a29931754f77035",
+      "sha256": "5429707f623ac2e14b6eb0f607f594338936df5f210cb12f871612a665841f70",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-036.json",
+      "gitBlob": "7f90cc6084b02bfe4b245a3416c40c9ff57305ce",
+      "sha256": "b9a51e1818d3ba5a27aa8871e4b3305112c012084798c1d7401767d7cddcec14",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-037.json",
+      "gitBlob": "d7a4e0af01978f2de56070206c0697074a683f8a",
+      "sha256": "7d68932729112e13e0b32a257fe89d36aa0e104289204b3ac23d9bc57ddc0dd2",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/maps-038.json",
+      "gitBlob": "7b80a90c4a0aa0ccdc27479d511edcb999eb9c82",
+      "sha256": "19f7cea989ee84de2de38cb670a8d61140cb2a19f5822d5bf07a47eb8cb3b65d",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/source-populations-v1.manifest.json",
+      "gitBlob": "f0aa296fbe56e851640bbbf627590d51170c47c0",
+      "sha256": "4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/templates-000.json",
+      "gitBlob": "0e93c8ef7e03ee8267397724f34980dba3448df4",
+      "sha256": "f6cd80a34d4f7b998113c5aecf6649ad94c3c873021df8a4b910b4a0f880943d",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/templates-001.json",
+      "gitBlob": "47c0496c6ec10d1c1c3fa1eae13498dba3df7bb9",
+      "sha256": "ffcfb74631047375e96d96a36fabf9ac435b0708297c70f0be0616bbfeef08fe",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "config/source-populations-v1/templates-002.json",
+      "gitBlob": "d367df5e4996f57e7a7d00db5a30b19c14d0814e",
+      "sha256": "b9ed1167abd808737f735df76eef2732e5240757fe0492d009dc5ebf97564a4a",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/combat-review/mobile-blade-keyboard-admission.md",
+      "gitBlob": "d7e2bb82449b13f7f0ee25258da984b17f3ce199",
+      "sha256": null,
+      "sources": [
+        "keyboard",
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/combat-review/skill-cost-presentation.md",
+      "gitBlob": "4f9707b4808a0abef7301636f9b398debab2ca15",
+      "sha256": null,
+      "sources": [
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/movement/source-owner-motion-wiring-20261023.md",
+      "gitBlob": "b94e2927efcbb070994b7d96b28516ef60857b20",
+      "sha256": "9444f9ca1797b587fc7f7b1b0f87f9452d9c1dafed9fc0705252f488488db549",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/server-behavior/ORDINARY_STARTER_RESERVE_VALIDATION.md",
+      "gitBlob": "a54dcf44592c17e11a53f59f36ccf814bc080956",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/GENERIC_LEVEL_READER.md",
+      "gitBlob": "748de1f6a7b92dd168e9ef6426c3797a8fe82b0d",
+      "sha256": "4935b8654480240ab975ff4ccbd926b11d5776c081fad438086db82b20f85406",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/ROOT_LEVEL_CONFIGURATION.md",
+      "gitBlob": "a60f247951177476b8fa05c55a1f9ec6a6fe4fce",
+      "sha256": "a2d21f972aa47167c585ad4d6d6f71ac7a98bb2236938e1530bd5793a796e656",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/SOURCE_SKILL_CONFIGURATION.md",
+      "gitBlob": "815641ac015fd5b2f613c442d79430ff9e47c393",
+      "sha256": "9687431d105c422a604d311b5a54640bcb580a594232a2a86cde9f9d0049e47e",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/level-script-reference-gaps.json",
+      "gitBlob": "a1af8ac415fc2f1533fd0f06d7c1352ff9c9da68",
+      "sha256": "7fd9688b16a08a1c5c9d8d4c2b76768f7d51e184bd3f36731ef6be125002eb64",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-single-configuration-v1-manifest.json",
+      "gitBlob": "3aca0c20689854cb76f943579c883fb304a2ddae",
+      "sha256": "d6aa9b586ebe901e51e212455ebd776ce94cd52b32c201bef58dc48c06879932",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-single-configuration-v1.md",
+      "gitBlob": "ece27828024518a09088089fdbe1dd9f5b49a32d",
+      "sha256": "c1f2a450051c42993c73021ac557dce35006bc852d487771f4d56982646a7003",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-single-playback-policy-v1-manifest.json",
+      "gitBlob": "fc417b18e17f8b44364e820ac1db327065ac2641",
+      "sha256": "0e3b29481ec98063991018210c94c6e3cc506fb24cdb52f01e7fe63ba7a1e392",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-single-playback-policy-v1.md",
+      "gitBlob": "75e455899cc0add1509f8465d7bc3fd6642cdfac",
+      "sha256": "729fc6f136a536174c85b592b59c13d349fcd8d1d1db90a0ace68874c0d50bd8",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-skill-capabilities-v1.json",
+      "gitBlob": "d79a0ab3abef41869df075ad6b79aca36da4216f",
+      "sha256": "acdae1185ba19c865acfab74d91a215b6ff44f274bd42acf639cde46d1063b0c",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-skill-visual-routing-v1-manifest.json",
+      "gitBlob": "2be705ead08a47ea20170dbd2952fefd90f6279b",
+      "sha256": "fd009c129b112890bb0910348c20575fc4f5a3a7fcb2ca5055f5a1f8f57476d8",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/skills/source-skill-visual-routing-v1.md",
+      "gitBlob": "e49a76f2adfdb981ad4ab950c531de2b9d588ae7",
+      "sha256": "61c63bc1813120c19821a396fc2c80dec805de093e4074c1df2633784647032f",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/configured-equipment-dagger-20261023/README.md",
+      "gitBlob": "41788868d4abf59193e6d2bd050234aade79f969",
+      "sha256": "7d63bd1487af04b57c2c8ed1029c7d3f30a3c091ee1428eb71f42fa53647f894",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/configured-equipment-dagger-20261023/STATIC_RESULT.json",
+      "gitBlob": "d09bb255729efb6ef9cac88a527d8b933691a6b0",
+      "sha256": "ef1082065cddcdd1daacb9cc0cc773ef56390a807487ae930bc29dfb61651073",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/configured-equipment-v2/README.md",
+      "gitBlob": "f99615d0d2debcd693576cc999e29ed60bf23cfb",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/configured-equipment-v2/VALIDATION.json",
+      "gitBlob": "801e922d822c6b633bacd7ef758e70f312f0386f",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/source-icons-lazy-20261023/README.md",
+      "gitBlob": "b782267e2a902f726efa5580c6a468d4b429e02d",
+      "sha256": "17133905e4479370ea14df44e6f2fe346c1d05e394bedf49458baa3e9d37de70",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/source-icons-lazy-20261023/STATIC_CHECKS.json",
+      "gitBlob": "201137b8fb67295ccfd2137558495920582423b4",
+      "sha256": "b22eb842ace3be8247490e837e7edb916f4194bc360ccc3f841e02acd022ce09",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/source-skill-catalog-20261023/STATIC_MANIFEST.json",
+      "gitBlob": "9124ab2b51aeab041f9e05aa0520c868807a7974",
+      "sha256": "b3bbc5a24245d8cd4435b93cdcab1358feb6dd6610a45132b7a09702c62e87e8",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/source-skill-presentation-20261023/README.md",
+      "gitBlob": "133d436abe018905d101e5b3c01e27fdbe0a127c",
+      "sha256": "06ad0e1c91127cea7dfc32a1ada9de8b099dd64cd3e3996ac2fcd20c1f2e5756",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "docs/validation/source-skill-presentation-20261023/STATIC_MANIFEST.json",
+      "gitBlob": "d06c4db92af95c029c9a14aa41a19d5db6bf6b43",
+      "sha256": "ecb85846adb66b411dbb7e22b41ee20f184f53a80390be481c7ab2032a988970",
+      "sources": [
+        "client"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs",
+      "gitBlob": "bf9fbf5c64b23454ea509a1de6968bb4cee0928d",
+      "sha256": "6538a1f7a5567edc323c3038abb6cd6a75309c74f4d4c1dfe200daeb9f6c44b6",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json",
+      "gitBlob": "625905bc1c5d537643c7749d3fc1c95428ec0f75",
+      "sha256": "500bf4019dc2dc8783d72b8ea2cbe0d3cf8c72684e020284eda6ebdd942353be",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+      "gitBlob": "7973a99bf3c497a52fd45884a60c0b82af6bf432",
+      "sha256": "25dbaec6b52bd6bd6c48f4f9d318d1b1751004d4a031efad35242b5414161d50",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "gitBlob": "1173168422f091fc23537839f95bce662a181c34",
+      "sha256": "d727dc87304e2b8cef8dd12908df994de8ceb79c029573c069828ab0f8b39a4a",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "2f9dfc1acd5d70bd1c6b84621b30d81fc706ebdd4a29236f2f2155561c970505",
+      "gitBlob": "490816644050ad40b2f0a097c0af98553c6a6c6b",
+      "bytes": 94739,
+      "primary": "movement",
+      "secondary": "map",
+      "sources": [
+        "movement",
+        "map"
+      ],
+      "kind": "semantic_merge"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "gitBlob": "78c0ae1261b733530b5f068d609f11f75aa55f06",
+      "sha256": "9f5666b54af2bb2809e2d281ebddc879344a631f0afc3727fc8d8f4860ba26ef",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SkillCatalog.cs",
+      "gitBlob": "7a034d51fc46164eb71a93ac206c269bc84dd93f",
+      "sha256": "bc8e2d2dc768fcf7aa950e7c20ae50cc1c0554f7199efbe8b1ad3e8726678536",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceMovementDiagnostics.cs",
+      "gitBlob": "ba7469a151637accf91158ed5b4cb4dc04dc95c5",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceOwnerMotion.cs",
+      "gitBlob": "0223c6616a00c6cb4c34f6e4f6738ce2479ceebe",
+      "sha256": "b095e2b20f721bb21fc67e3bd06164259e07ffdf704e6d20747521f54870a841",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "858c0bef5c4b3d28a16e78376eab7799525127c69fd224f67c7cb24b65f4ed01",
+      "gitBlob": "97a19b9df396c4b9ee7aa5a258512a77a78766e7",
+      "bytes": 125675,
+      "primary": "movement",
+      "secondary": "server",
+      "sources": [
+        "server",
+        "movement"
+      ],
+      "kind": "semantic_merge"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+      "gitBlob": "67032fab5ba785d30277ad01b0cab6301d94de39",
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+      "gitBlob": "e21edc1577a0003827e7c561b2d6d2dffd33e46e",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "gitBlob": "a86be00659d4c8a7411e20c49cf07ca443ae3982",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "gitBlob": "855b90e9255b450af9ecc80ad1c6558d51bb34d3",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs",
+      "gitBlob": "f250102fcd6f42f1a17f005f042631b0e443f133",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/GsFullItemCatalog.cs",
+      "gitBlob": "517e50e4d50dfb6974dffa16029e956e46573d61",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/GsPinnedItemSourceVerifier.cs",
+      "gitBlob": "b8370654138e07e5921b8786722eee3d512a4fc8",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-equipment-appearance-contract.json",
+      "gitBlob": "83a2e60192962ab70dbcc093e20c9d026f48f057",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-equipment.v1.json",
+      "gitBlob": "715bbd74530c762e9b268880e61a27253f45f84e",
+      "sha256": "565e78625ce88ec11d4b035ce7a9548cbf4a04657a2dbb29603a05d3dfdd62aa",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/full-source-tables.json",
+      "gitBlob": "85bf2693260af13dcc4d4345414e0080547f8a9e",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "sha256": "0f6d7df3d0b8d37385bebdd71d994081952915400f7794a436dc45c622a256e0",
+      "gitBlob": "9b39d0e10148eeadc35f86901964906189935535",
+      "bytes": 5851,
+      "primary": "server",
+      "secondary": "map",
+      "sources": [
+        "server",
+        "map"
+      ],
+      "kind": "semantic_merge"
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryMapEntry.cs",
+      "gitBlob": "36e672c95282af1aead84a6b84160950bdeeb546",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/SourcePopulationCatalog.cs",
+      "gitBlob": "545d8369e35e4f0b93c534af139357d9780f47bc",
+      "sha256": "e3a1c3029f88f4005d869a0896fbbda9eba25ba2257be60942aee727993ddbfb",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/SourceRuntimeMapBindings.cs",
+      "gitBlob": "c00c00bdffa4a43b09b3ae8abe6457948a2541ad",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "gitBlob": "c224938b62415a7a6ce5e158474c923241854f8b",
+      "sha256": "07f07346e8c15ed37c0b3697019f121366c4e47a1376cd4820912356c288a4ef",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "gitBlob": "2ee1c2ca45d6a20486412fafebac08d749c49e21",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "gitBlob": "b39888ab4c271277866447e2e3bbbfe910e8ffc3",
+      "sha256": "76362eafa45dfa90d53ba43498e397023991a440aad9603c28e24ee2787a91cd",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "gitBlob": "a03ef5356155ad3caed05d19c21f83fd34c5f584",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "gitBlob": "96e21751d85a3112e1587820160e6fd69719a2dd",
+      "sha256": "e15adf7489230c8e590c2f3fd543756d537e4e76e54c8932d18a947e1931f6b9",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "shared/SourceWorld/SourceMovementDiagnostics.cs",
+      "gitBlob": "a6739177e565ac16e5c9d334f38c50d34535fe08",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionClient.cs",
+      "gitBlob": "6ebf184928f53c905aeb97154bb41017b43a1a19",
+      "sha256": "69748d834bdd2dc22b492904b12a1375334ca379cf1ce376583f7085a906da15",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionContract.cs",
+      "gitBlob": "32e7fcfe5d292c2535098119f30aae0ce19edf7d",
+      "sha256": "bfc2957616f6d7aa4629081f3cddd3f939685192a150481ab8b454ba12fa56aa",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionLedger.cs",
+      "gitBlob": "5c99adc22aa0c1b300f6df1f04ba50d6ae6f4317",
+      "sha256": "3a9d99ab732e0dbf257dbac711fbe63bc48df4b6ecf434acfb20b8847007bbcb",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/ConfiguredEquipment.Catalog.Tests.csproj",
+      "gitBlob": "f8f442d2d045a5f3f0ddc4d9c895eaba8b53a87f",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/Program.cs",
+      "gitBlob": "6b35ff552b87f615626c6006ed3ceebb8f9fa242",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/NuGet.Config",
+      "gitBlob": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/ConfiguredEquipment.Policy.Tests.csproj",
+      "gitBlob": "eea1cda78f206edab37ff74dd1759bb46bcd8f5e",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "gitBlob": "d6987fc37c91b492d2f6139850428a26ec1f014f",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/ConfiguredEquipment.Service.Tests.csproj",
+      "gitBlob": "eea1cda78f206edab37ff74dd1759bb46bcd8f5e",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Fixture.cs",
+      "gitBlob": "f20b38ab3d2d09c50b3345a6aa2901fb0738b841",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "gitBlob": "1fd813c302b812f4213c4a66f27b3fb3d8457d5b",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/QaEnvironment.cs",
+      "gitBlob": "b773fbb2899ed331fb2930c966965c66520696d5",
+      "sha256": null,
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "gitBlob": "d8d6825803da08a0c04e9a5c55f0d88af03f9020",
+      "sha256": "7e1750e629aeab94134a95cd11ea6ef00effafe68e938ba1fcf0228e182faf76",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileBladeKeyboardInput/MobileBladeKeyboardInput.csproj",
+      "gitBlob": "b920f0a99866c3614af2502f2fcbd4eb1a342818",
+      "sha256": null,
+      "sources": [
+        "keyboard",
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileBladeKeyboardInput/Program.cs",
+      "gitBlob": "ef75dfec25749703c4b6da9caadbce298e94ee39",
+      "sha256": null,
+      "sources": [
+        "keyboard",
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/ActualCompleteMapLoad.cs",
+      "gitBlob": "78e926abf276c82b3fb966f3c75488ac141fd569",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/BoundaryDoubles.cs",
+      "gitBlob": "43b3e6eda9c8e9745f179ea44016e9a8bbd01514",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/LegacyGeometry.cs",
+      "gitBlob": "49167843a1cc9f3e4aedf4148f2f6feef4a47594",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/NuGet.Config",
+      "gitBlob": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/Program.cs",
+      "gitBlob": "7e801c3e82533fc1f0714348bdf3bc5324a4e333",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/README.md",
+      "gitBlob": "cf1be490c5a628d0d11d9a6fcec5622babec275e",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/ScopeAttachments.csproj",
+      "gitBlob": "dc4479cf52b2f2f2abac71590e7fc59697a0cbc4",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/extract-production-methods.py",
+      "gitBlob": "60a8a6eeab486452c2d6e66c7a6c70b7fe58c067",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileScopeAttachments/run.py",
+      "gitBlob": "050e3a1f2eb0c55afc576916746127a3612cfc3c",
+      "sha256": null,
+      "sources": [
+        "movement",
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileSkillCostPresentation/MobileSkillCostPresentation.csproj",
+      "gitBlob": "4881bd1f0d2ca1eca52036fe79a3888465472d73",
+      "sha256": null,
+      "sources": [
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/MobileSkillCostPresentation/Program.cs",
+      "gitBlob": "a752b2a46647e771eed5ee23d34cb3eba98e9c8a",
+      "sha256": null,
+      "sources": [
+        "cost"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/OrdinaryStarterReserve.Tests/Fixture.cs",
+      "gitBlob": "f0c405aa6de0b394ffc275e2f75b343808406d43",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/OrdinaryStarterReserve.Tests/NuGet.Config",
+      "gitBlob": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/OrdinaryStarterReserve.Tests/OrdinaryStarterReserve.Tests.csproj",
+      "gitBlob": "8f77fa1f5abfa1c5556a2bf27eccaf76d402db3d",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/OrdinaryStarterReserve.Tests/Program.cs",
+      "gitBlob": "ecc60983056c44a8938172e1c80bf0e595cdfd95",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/OrdinaryStarterReserve.Tests/RuntimeProvenance.cs",
+      "gitBlob": "4ac497b4e7636ee398f44e8a999ce86d8ca97111",
+      "sha256": null,
+      "sources": [
+        "reserve"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/FacadeTestDouble.cs",
+      "gitBlob": "e2b390012b2a83464c84ac553590827a66ccac91",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/NuGet.Config",
+      "gitBlob": "512d3d0baf121404b479e8a762d9a20cd68519fc",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/PortalUnsupported.csproj",
+      "gitBlob": "c58c5fa1f58b92d58043127b98edaa0dd2c0986d",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/Program.cs",
+      "gitBlob": "949c01abb9900950681d4806e7e8797029cada6e",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/VALIDATION.md",
+      "gitBlob": "9968b6710aef3f4ee3f8369c8f1bc14d784039cd",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/PortalWalkUnsupported/run.py",
+      "gitBlob": "efb6485760d86eabc5628369f9f4057615d9b35c",
+      "sha256": null,
+      "sources": [
+        "portal"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMapDefinitions/Program.cs",
+      "gitBlob": "76fb367eebea91035366a9ce231e4171eb006508",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMapDefinitions/SourceMapDefinitions.Tests.csproj",
+      "gitBlob": "983a24efcd379987aef1771f28cd69cc1ce423db",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/BaselineGameConnection.cs.fixture",
+      "gitBlob": "3f89827ab84e67c9e97b86bf5bc3f137728eb969",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/DiagnosticTests.csproj",
+      "gitBlob": "3466ad61a01c2cea05e566c71c7585782215a745",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/EVIDENCE.json",
+      "gitBlob": "4395bd87bbc63208573c6b0ca10355ca0847d5ac",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/EXTRACTION.json",
+      "gitBlob": "da7574f1a1cc5b2606187b9ddf9dd7e75f7e1421",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/ExtractedMovementMethods.cs",
+      "gitBlob": "2f934741eaa2c5eab1235112f5ac8262c4c6098c",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/FacadeBoundaryFixture.cs",
+      "gitBlob": "d41bc8578a1da2341e778e6ac2043329a8dce147",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/MANIFEST.json",
+      "gitBlob": "d46d8b322512f73b817f0ccd19f5b1226b041fb5",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/NuGet.Config",
+      "gitBlob": "512d3d0baf121404b479e8a762d9a20cd68519fc",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/Program.cs",
+      "gitBlob": "39c3be97200989188049f0f547e5364571d86b4c",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/README.md",
+      "gitBlob": "66a016c45790b339580e8a0e19249ab968241c92",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/run.py",
+      "gitBlob": "4d4654b40002511b489b17ded3890b08f5532f4c",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceMovementDiagnostics/verify-extraction.py",
+      "gitBlob": "e4b2fc07b7774ba5be1980d281ec0b45a5540a57",
+      "sha256": null,
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceOwnerMotion/Program.cs",
+      "gitBlob": "d7401c195bd07d6219e6c93d87052443b9842292",
+      "sha256": "de7e99b32e2d2d7901b1ed876b4c5b5061897ee2ef33e635c117af52d01afaf7",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceOwnerMotion/SourceOwnerMotion.Tests.csproj",
+      "gitBlob": "e4cd17fe3ccc06406e27a339676037a0f180539c",
+      "sha256": "bac3225ce8b9d6d60cd1676ef9f2c6340b4201d44020b8db43a1e749cd6f1f73",
+      "sources": [
+        "movement"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceRuntimeBindingStartup/Program.cs",
+      "gitBlob": "b1fadc5b1f75a6bef8e3f145959ca07258bab336",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceRuntimeBindingStartup/SourceRuntimeBindingStartup.csproj",
+      "gitBlob": "90bad490c32b340b354f84fc6a3ae293d4d0b690",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/Program.cs",
+      "gitBlob": "e1eb16e52157b8c1ad74c7edb201b290214aa2de",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/RuntimeMapBindings.Tests.csproj",
+      "gitBlob": "3475f8f4bdd2a47d53698d9e7fa41155e2d9b409",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/SkillConfiguration/import_gs_skills.py",
+      "gitBlob": "6bdff26963c444cf641d12871032042b5e07103a",
+      "sha256": "a6fca50f61225728349b88653dcb9fca8a582a15507e5ffd19fa2d82bac5d8cb",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/SkillConfiguration/source-manifest.json",
+      "gitBlob": "3ddcb4c8ec146fdabbe13ebef75f9dc0746eee39",
+      "sha256": "cb73d132506aa1b61633cc3ed99f5df71104075da209f42c40d772410ceb5682",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/SkillConfiguration/test_import_gs_skills.py",
+      "gitBlob": "406176f152273d6535585c4371856680f2d4fc96",
+      "sha256": "ca0e1d3eced4462f584b14164f9e2b81b353fbdd3e051c9f29b17b98f32f9c6a",
+      "sources": [
+        "server"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj",
+      "gitBlob": "693be0d1cef17ac20bc46d90a74ee8951bf01a77",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/SourceMapDefinitionCompiler.cs",
+      "gitBlob": "b97bc8d77b936e156a8b1ae2ae4066b24a3b41ed",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-definition-plan/production/SourceMapDefinitionModels.cs",
+      "gitBlob": "fc4d5ed485eb0651954d9d73cdca9fa9536f47d2",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/INPUT-REQUIREMENTS.json",
+      "gitBlob": "36e24392a9977dacd08f4756550b48179d9e8d8e",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/NuGet.Config",
+      "gitBlob": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/PACKAGE_FILES.json",
+      "gitBlob": "02b005b6bba4e05ba505d57ae09ce183c509bc55",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/README.md",
+      "gitBlob": "2218ef133b065d4ac0ff9a181158048946c6e531",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/REPOSITORY-REQUIREMENTS.json",
+      "gitBlob": "4e334d7f99085170643935d532e79b5a62fbf20f",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/VERIFIED-RESULTS.json",
+      "gitBlob": "b5e6bd6aaffc53929057b78bbe1ce43134dd8117",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/global.json",
+      "gitBlob": "86708f7c5b5b3fd9c426450fe3687072b17c5928",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/prepare_launch.py",
+      "gitBlob": "be281aa0c1cf85061bd2c1883b3317dbda1718ee",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-map-runtime-bindings/verify_package.py",
+      "gitBlob": "a0979296266b7a74bdf523224eaf4f9678fabff7",
+      "sha256": null,
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-population-config/README.md",
+      "gitBlob": "81d078cbf2d46be5c87ff86a8535b6406d13231a",
+      "sha256": "ebf651c612305776cea07abaa5ef805d4539ad1de350017878e4c20e3f9c997a",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-population-config/compile.py",
+      "gitBlob": "c4f066243ac283d4fdeeb857ea45a640911e7ab9",
+      "sha256": "1af91ea26dce373884d078965703fb53c67746bf49eea1dc9cf9228359c9a499",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-population-config/prepare_launch.py",
+      "gitBlob": "60353a398d80a9105a5ff4682e0534565c3c112e",
+      "sha256": "b042cab9438e2617b2b6aa04bdda0acd1fa7454d8767ac1e562314cb96fe6fac",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    },
+    {
+      "path": "tools/source-population-config/test_compile.py",
+      "gitBlob": "14ed6d6e817f03257102dcd9e68b16bf46262417",
+      "sha256": "20d8ca5214045d1d89e1bdf9615b5f6e6dc26d403afa28379372f8d3baf7ed62",
+      "sources": [
+        "map"
+      ],
+      "kind": "reuse_published_blob"
+    }
+  ]
+}

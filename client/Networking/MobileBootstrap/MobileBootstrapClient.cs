@@ -1,3 +1,4 @@
+using Jianxia2.Shared.SourceWorld;
 using System.Collections.Concurrent;
 using System.Globalization;
 using System.Collections.ObjectModel;
@@ -358,6 +359,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
+                if (TryReceiveSourceOwnerMotion(packet)) continue;
                 if (TryReceiveSourceWorldControl(packet)) continue;
                 if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
                 if (packet.Opcode == 75) { ReceiveSystemAnnouncement(new(packet.Opcode, packet.Payload)); continue; }
@@ -1036,7 +1038,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         foreach (var action in RepeatedPath!.DrainActions())
         {
             if (action.FlushProof) { NoPendingProofBarriers++; continue; }
-            QueueMovement(action.Packet!);
+            QueueMovement(action.OwnerCommand is { } owner ? new MobilePacket(SourceOwnerMotionWire.Command,SourceOwnerMotionCodec.Encode(owner)) : action.Packet!);
         }
         // This profile has no proof collector and no pending proof. Barriers are
         // explicitly satisfied by that invariant, not by fabricating54 or a send.
@@ -1044,13 +1046,15 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private void QueueMovement(MobilePacket packet)
     {
         var stop = _movementScope.Token;
-        _movementTail = SendMovementAfter(_movementTail, packet, stop);
+        _movementTail = SendMovementAfter(_movementTail, packet, stop, CaptureSourceMovementQueued(packet));
     }
-    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop)
+    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop, Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticEvent? observation)
     {
         await prior;
-        if (stop.IsCancellationRequested) return;
-        await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+        if (stop.IsCancellationRequested)
+        { ObserveSourceMovementWrite(observation, GameConnection.BinaryWriteOutcome.CancelledBeforeWrite); return; }
+        if (observation is null) await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+        else await SendSourceMovementObserved(packet, stop, observation);
     }
     public void FailPresentation(string reason)
     {

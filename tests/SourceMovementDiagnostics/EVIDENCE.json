@@ -1,0 +1,206 @@
+{
+  "scope": "Observation checkpoint only, not a movement repair. New portable runner pending its own execution.",
+  "baselineCommit": "396c837a5926f49cb82ed77743f273ebe89916b5",
+  "hostPredecessorCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "historicalPins": [
+    {
+      "sourceLabel": "source-movement-diagnostics/PRODUCTION-v1.json",
+      "sha256": "9ae25e8cb62664f83cc95c7deabe5e2181442133bc2b51ccafde75263e33156f",
+      "bytes": 2025
+    },
+    {
+      "sourceLabel": "source-movement-diagnostics/PRODUCTION-v2.json",
+      "sha256": "43d8ebffc826871e8c9c1391acf2ada32c52324e2e2792f2f55613e9b5c90f36",
+      "bytes": 2025
+    },
+    {
+      "sourceLabel": "source-movement-diagnostics/evidence-gui-run1/result.json",
+      "sha256": "9bb815ef818f0018993a24ee4025aea8436d5f26833423d28bd7e9e4d4970aff",
+      "bytes": 374
+    },
+    {
+      "sourceLabel": "source-movement-diagnostics/evidence-gui-run1/baseline-off.log",
+      "sha256": "0a3641c6d614684563fc1ae9c53faa6951a9d88bc8c0291af73224b3090ac6c2",
+      "bytes": 809
+    },
+    {
+      "sourceLabel": "source-movement-diagnostics/evidence-gui-run2/result.json",
+      "sha256": "161278490741e0949f38c361690a8527ab64efadd61b49aedc803e31c09a4fc4",
+      "bytes": 7391
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-composition-v1/evidence-full-run1/result.json",
+      "sha256": "d0586e23565454331d50de0339dc036f4d9ec726aedf025e264b57879e97194d",
+      "bytes": 935
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-composition-v1/evidence-full-run2/result.json",
+      "sha256": "2e0c38e9a6761c6d6f936597570db07347859d8ca1f2bede7f48f90f7ec98931",
+      "bytes": 3443
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-identity-v1/evidence-audit-run1/result.json",
+      "sha256": "c4f6fccda4100620a223c2d9cec283b42cd5a92f317f8d458267f71a3964d801",
+      "bytes": 1292
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-identity-v1/evidence-audit-run1/client-result.json",
+      "sha256": "b7bcf4e612c6d88ee1e901bcf2aebd826e7b7704ba71d6d0722f887443fbd901",
+      "bytes": 2010569
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-identity-v1/evidence-audit-run1/host-result.json",
+      "sha256": "fc8e83a1342b55ec84ebe11b2798c9f53f33bf0ab47b1f37dc5c97601cf73c81",
+      "bytes": 929517
+    },
+    {
+      "sourceLabel": "source-movement-diagnostic-identity-v1/evidence-audit-run1/shared-result.json",
+      "sha256": "093c6c648105b9a1ee49c880e8bd5312e79f53088db0660867079bd1b77a5347",
+      "bytes": 3050348
+    }
+  ],
+  "historicalFailures": [
+    {
+      "label": "small-tests-run1",
+      "finding": "Artificial Shutdown caused the original uncaught GetStream InvalidOperationException. Candidate was not built/run. Test fixture corrected later; production exception unchanged."
+    },
+    {
+      "label": "full-build-run1",
+      "finding": "Godot SDK resolution failed before Csc. Resolved by restoring ancestor offline NuGet.Config. No production source changed."
+    }
+  ],
+  "originalSmallTests": [
+    {
+      "flavor": "baseline",
+      "mode": "off",
+      "checks": 67,
+      "diagnosticLines": 0
+    },
+    {
+      "flavor": "baseline",
+      "mode": "on",
+      "checks": 66,
+      "diagnosticLines": 2
+    },
+    {
+      "flavor": "candidate",
+      "mode": "off",
+      "checks": 98,
+      "diagnosticLines": 0
+    },
+    {
+      "flavor": "candidate",
+      "mode": "on",
+      "checks": 97,
+      "diagnosticLines": 16
+    }
+  ],
+  "testedPredecessorReferences": [
+    {
+      "sourceLabel": "full-client-remote-attach/source/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "sha256": "26c8ad87999519038803c2d40b709e9de8341fda8a6b1fe1dd15fa42b5b2b7df",
+      "bytes": 2004480
+    },
+    {
+      "sourceLabel": "full-client-remote-attach/source/client/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "sha256": "7fe3606028447a673c5bceb8888aac636e11b6005f6ac8232706789748b13348",
+      "bytes": 246784
+    }
+  ],
+  "actualRuntime": {
+    "clientDllSha256": "f7b4293456f62ca6bdbde973aa09e797f3a2ca8c1c6f8966113c94ccc7226dd0",
+    "hostDllSha256": "27590fc4949412bbfa253d033740f249aa82a821b3c5085f6988bfe4789c6fa3",
+    "clientAssemblies": 4,
+    "clientCsCscPdb": 1255,
+    "hostAssemblies": 70,
+    "hostCsCscPdb": 1167,
+    "sharedSemanticSectionCounts": [
+      13013,
+      2143,
+      117
+    ]
+  },
+  "safeGuiObservation": {
+    "clientSafeEventSha256": "b0b632e20e422e9b2488c033e05f6dec479e862dd7034dbfd8433d55c2103f68",
+    "hostSafeEventSha256": "91f5ec0916efaeaaf0a2b14d7a0d646fce7603f894288b71f9b506f10c8fc1aa",
+    "clientEvents": 51,
+    "hostEvents": 42,
+    "schemaRejectedEvents": 0,
+    "hostRejections": {
+      "SegmentInvalid": 1
+    },
+    "clientReconnectReason": "PeerClosed",
+    "finalHostAuthority": {
+      "X": 53.2,
+      "Z": 45.408
+    },
+    "knownUiEngineErrors": 3,
+    "inputPinErrors": 0,
+    "movementFixed": false,
+    "rawLogAuthSaveIncluded": false
+  },
+  "portableIndependentRun": {
+    "status": "PASS",
+    "resultSha256": "9f3114bca41a32c5d887f58a5085fdb45329503d047064b9421f706463bd3ace",
+    "stepExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "builds": [
+      {
+        "flavor": "baseline",
+        "warnings": 0,
+        "errors": 0,
+        "actualCscCandidateDefine": false,
+        "logSha256": "29efc82fbb3b42bbd3f2947a3585ef0fdc8144ee69006b057fa1adb7bc922b1b",
+        "cscDefinesSha256": "e7def9bf05ff462eff9867329a3ecb936135d356a3e7398eb82305bf2e7f9b59"
+      },
+      {
+        "flavor": "candidate",
+        "warnings": 0,
+        "errors": 0,
+        "actualCscCandidateDefine": true,
+        "logSha256": "f3b4b491a514ac84b2ea94fb84ecdf6ae1e823b097530b1708c8b26bbc6def56",
+        "cscDefinesSha256": "59b59412ad4cfe1bd0d349a36c5fc4b3698aef3025036c89d82937385a2f0708"
+      }
+    ],
+    "processes": [
+      {
+        "flavor": "baseline",
+        "mode": "off",
+        "checks": 67,
+        "diagnosticLines": 0
+      },
+      {
+        "flavor": "baseline",
+        "mode": "on",
+        "checks": 66,
+        "diagnosticLines": 2
+      },
+      {
+        "flavor": "candidate",
+        "mode": "off",
+        "checks": 98,
+        "diagnosticLines": 0
+      },
+      {
+        "flavor": "candidate",
+        "mode": "on",
+        "checks": 97,
+        "diagnosticLines": 16
+      }
+    ],
+    "allFourTransportOutcomeArraysEqual": true,
+    "inputPins": 24,
+    "beforeSha256": "b56e0d81ef7637b1f08afbc38d4f825c9c9d9f2b2fc879dde389854a604057d2",
+    "afterSha256": "b56e0d81ef7637b1f08afbc38d4f825c9c9d9f2b2fc879dde389854a604057d2",
+    "inputErrors": [],
+    "elapsedSeconds": 7.1186776849972375,
+    "scope": "Small source-linked real loopback transport tests and explicit facade boundary, not a new complete Client/Host/GUI run. Original diagnostics are default off and do not fix movement."
+  }
+}

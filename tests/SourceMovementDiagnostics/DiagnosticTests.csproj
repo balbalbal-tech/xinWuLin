@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><SourceFlavor Condition="'$(SourceFlavor)' == ''">candidate</SourceFlavor><DefineConstants Condition="'$(SourceFlavor)' == 'candidate'">$(DefineConstants);CANDIDATE</DefineConstants><RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../..</RepositoryRoot></PropertyGroup>
+<Target Name="ValidateInputs" BeforeTargets="ResolveReferences"><Error Condition="'$(SourceFlavor)' != 'baseline' and '$(SourceFlavor)' != 'candidate'" Text="SourceFlavor must be baseline or candidate"/><Error Condition="'$(ReferenceDirectory)' == ''" Text="ReferenceDirectory must identify predecessor Shared and MobileWorldProtocol outputs, without the new diagnostic types"/></Target>
+<ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>$(ReferenceDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+<Reference Include="MobileWorldProtocol"><HintPath>$(ReferenceDirectory)/MobileWorldProtocol.dll</HintPath></Reference>
+<Compile Include="BaselineGameConnection.cs.fixture" Link="Production/GameConnection.cs" Condition="'$(SourceFlavor)' == 'baseline'"/>
+<Compile Include="$(RepositoryRoot)/client/Networking/GameConnection.cs" Link="Production/GameConnection.cs" Condition="'$(SourceFlavor)' == 'candidate'"/>
+<Compile Include="$(RepositoryRoot)/shared/SourceWorld/SourceMovementDiagnostics.cs" Link="Production/SourceMovementDiagnostics.cs"/>
+</ItemGroup>
+<ItemGroup Condition="'$(SourceFlavor)' == 'candidate'"><Compile Include="$(RepositoryRoot)/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs" Link="Production/MobileBootstrapClient.SourceMovementDiagnostics.cs"/></ItemGroup>
+</Project>

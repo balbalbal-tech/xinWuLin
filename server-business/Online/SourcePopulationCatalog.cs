@@ -1,0 +1,209 @@
+using System.Collections.ObjectModel;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.Server.GS.SourceSpawnCatalog;
+
+namespace Jianxia2.BusinessHost;
+
+public sealed record SourcePopulationCatalogReference(string ConfigurationPath, string ConfigurationSha256);
+
+/// <summary>One configured GS map. Source records and blockers are not runtime object identities.</summary>
+public sealed class SourcePopulationMap
+{
+    private readonly JsonElement data;
+    public int SourceGsMapId => data.GetProperty("gsMapId").GetInt32();
+    public string SourceStem => Source.GetProperty("stem").GetString()!;
+    public bool SelectedByServer1 => Source.GetProperty("selectedByServer1").GetBoolean();
+    public int ReportedFixedRecords => Source.GetProperty("fixedRecordsDecoded").GetInt32();
+    public int MaterializedFixedRecords => data.GetProperty("fixedRecords").GetArrayLength();
+    public string FixedRecordsInputStatus => data.GetProperty("fixedRecordsInputStatus").GetString()!;
+    public bool ActivatesWorld => false;
+    public SourcePopulationRuntimePolicy RuntimePolicy { get; }
+    internal JsonElement Source => data.GetProperty("sourceEntry");
+    public IReadOnlyList<string> ActivationBlockers { get; }
+    public IReadOnlyList<JsonElement> DynamicDeclarations { get; }
+    public IReadOnlyList<JsonElement> DynamicRecords { get; }
+    public IReadOnlyList<JsonElement> FixedRecords { get; }
+    internal SourcePopulationMap(JsonElement value)
+    {
+        data = value.Clone();
+        if (SourceGsMapId <= 0 || Source.GetProperty("mapId").GetInt32() != SourceGsMapId ||
+            string.IsNullOrWhiteSpace(SourceStem) || data.GetProperty("activatesWorld").GetBoolean()) throw Bad("map_identity");
+        DynamicDeclarations = Array.AsReadOnly(data.GetProperty("dynamicDeclarations").EnumerateArray().ToArray());
+        DynamicRecords = Array.AsReadOnly(data.GetProperty("dynamicRecords").EnumerateArray().ToArray());
+        FixedRecords = Array.AsReadOnly(data.GetProperty("fixedRecords").EnumerateArray().ToArray());
+        ActivationBlockers = Array.AsReadOnly(data.GetProperty("activationBlockers").EnumerateArray().Select(x => x.GetString() ?? throw Bad("blocker_null")).ToArray());
+        if (DynamicRecords.Count != Source.GetProperty("dynamicSortRecords").GetInt32() ||
+            FixedRecords.Count > ReportedFixedRecords || ActivationBlockers.Count == 0) throw Bad("map_coverage");
+        var sorts = new HashSet<int>();
+        foreach (var record in DynamicRecords)
+            if (!sorts.Add(record.GetProperty("sort").GetInt32()) ||
+                record.GetProperty("pointCount").GetInt32() != record.GetProperty("points").GetArrayLength()) throw Bad("dat_shape");
+        var declarations = new HashSet<int>();
+        foreach (var row in DynamicDeclarations)
+            if (row.GetProperty("mapId").GetInt32() != SourceGsMapId || !declarations.Add(row.GetProperty("iniSort").GetInt32()))
+                throw Bad("declaration_identity");
+        RuntimePolicy = SourcePopulationRuntimePolicy.Read(data.GetProperty("runtimePolicy"), declarations);
+    }
+    internal void RequireBinding(SourceRuntimeMapBinding binding)
+    {
+        var row = data.GetProperty("runtimeBinding");
+        if (row.ValueKind != JsonValueKind.Object || binding.SourceGsMapId != SourceGsMapId ||
+            row.GetProperty("key").GetString() != binding.Key || row.GetProperty("mobileMapId").GetUInt32() != binding.MobileMapId ||
+            row.GetProperty("resourceMapId").GetUInt32() != binding.ResourceMapId ||
+            row.GetProperty("sourceDefinitionIdentitySha256").GetString() != binding.SourceDefinition.IdentitySha256 ||
+            row.GetProperty("admission").GetString() != binding.Admission.ToString()) throw Bad("runtime_binding_mismatch");
+    }
+    /// <summary>The real startup reader must agree with every configured record, not only an aggregate count.</summary>
+    internal void RequireOriginalCatalog(New_GsSpawnCatalog original)
+    {
+        if (original.MapId != SourceGsMapId || original.MapStem != SourceStem ||
+            original.Sorts.Count != DynamicDeclarations.Count || original.DynamicRecords.Count != DynamicRecords.Count)
+            throw Bad("original_catalog_identity");
+        foreach (var source in Source.GetProperty("sources").EnumerateObject())
+        {
+            if (source.Value.ValueKind == JsonValueKind.Null) continue;
+            string path = source.Value.GetProperty("path").GetString()!;
+            var actual = original.Sources.SingleOrDefault(s => s.VirtualPath == path);
+            if (actual is null || actual.ContentSha256 != source.Value.GetProperty("sha256").GetString()) throw Bad("original_source_bytes");
+        }
+        foreach (var configured in DynamicDeclarations)
+        {
+            int index = configured.GetProperty("iniSort").GetInt32();
+            var row = original.Sorts.SingleOrDefault(s => s.IniIndex == index) ?? throw Bad("original_sort_missing");
+            int? joined = configured.GetProperty("selectedDatSort").ValueKind == JsonValueKind.Null ? null : configured.GetProperty("selectedDatSort").GetInt32();
+            if (row.Name != configured.GetProperty("name").GetString() || row.InitialCreationAttempts != configured.GetProperty("initialAttemptLimit").GetInt32() ||
+                row.NativeJoinedDatIndex != joined || !row.MatchingDatIndices.SequenceEqual(configured.GetProperty("matchingDatSorts").EnumerateArray().Select(x => x.GetInt32())))
+                throw Bad("original_sort_mismatch");
+        }
+        foreach (var configured in DynamicRecords)
+        {
+            var row = original.DynamicRecords.SingleOrDefault(r => r.Index == configured.GetProperty("sort").GetInt32()) ?? throw Bad("original_dat_missing");
+            if (row.FileOffset != configured.GetProperty("offset").GetInt32() || row.RecordSha256 != configured.GetProperty("recordSha256").GetString() ||
+                row.Template.RawKey != configured.GetProperty("templateKey").GetString() || row.DisplayName != configured.GetProperty("name").GetString() ||
+                row.Script != configured.GetProperty("script").GetString() || row.CandidateAnchors.Count != configured.GetProperty("points").GetArrayLength())
+                throw Bad("original_dat_mismatch");
+            int i = 0;
+            foreach (var point in configured.GetProperty("points").EnumerateArray())
+            {
+                var actual = row.CandidateAnchors[i++];
+                if (actual.Index != point.GetProperty("index").GetInt32() || actual.FileOffset != point.GetProperty("offset").GetInt32() ||
+                    actual.X != point.GetProperty("x").GetInt32() || actual.Y != point.GetProperty("y").GetInt32()) throw Bad("original_anchor_mismatch");
+            }
+        }
+        foreach (var configured in FixedRecords)
+        {
+            var pin = configured.GetProperty("regionSource"); var record = configured.GetProperty("record");
+            var region = original.Regions.SingleOrDefault(r => r.VirtualPath == pin.GetProperty("path").GetString()) ?? throw Bad("original_region_missing");
+            if (region.Source?.ContentSha256 != pin.GetProperty("sha256").GetString()) throw Bad("original_region_bytes");
+            var actual = region.FixedNpcs.SingleOrDefault(r => r.Index == record.GetProperty("index").GetInt32()) ?? throw Bad("original_fixed_missing");
+            if (actual.FileOffset != record.GetProperty("offset").GetInt32() || actual.RecordSha256 != record.GetProperty("recordSha256").GetString() ||
+                actual.Template.RawKey != record.GetProperty("templateKey").GetString() || actual.DisplayName != record.GetProperty("name").GetString() ||
+                actual.X != record.GetProperty("x").GetInt32() || actual.Y != record.GetProperty("y").GetInt32() || actual.Script != record.GetProperty("script").GetString())
+                throw Bad("original_fixed_mismatch");
+        }
+    }
+    private static InvalidDataException Bad(string code) => SourcePopulationCatalog.Bad(code);
+}
+
+/// <summary>Bounded configuration ingress used by SourceWorldStartup. Does not allocate a UID, execute Lua or bypass map admission.</summary>
+public sealed class SourcePopulationCatalog
+{
+    public const int MaximumManifestBytes = 256 * 1024;
+    public const int MaximumDecodedBytes = 64 * 1024 * 1024;
+    private readonly IReadOnlyDictionary<int, SourcePopulationMap> maps;
+    public string ConfigurationSha256 { get; }
+    public string RuntimeBindingConfigurationSha256 { get; }
+    public IReadOnlyCollection<int> SourceMapIds => Array.AsReadOnly(maps.Keys.Order().ToArray());
+    public JsonElement Coverage { get; }
+    public JsonElement TemplateCatalog { get; }
+    private SourcePopulationCatalog(string hash, JsonElement root)
+    {
+        if (root.GetProperty("schemaVersion").GetInt32() != 1 || root.GetProperty("sourceRevisionSha1").GetString() != New_GsSpawnCatalogReader.EvidenceRevision ||
+            root.GetProperty("policyId").GetString() != "NEW-all-map-source-population-config-v1") throw Bad("version");
+        var rows = root.GetProperty("maps");
+        if (rows.GetArrayLength() is < 1 or > 10000) throw Bad("map_budget");
+        var index = new Dictionary<int, SourcePopulationMap>();
+        foreach (var row in rows.EnumerateArray())
+        {
+            var map = new SourcePopulationMap(row);
+            if (!index.TryAdd(map.SourceGsMapId, map)) throw Bad("duplicate_map");
+        }
+        maps = new ReadOnlyDictionary<int, SourcePopulationMap>(index); ConfigurationSha256 = hash;
+        RuntimeBindingConfigurationSha256 = root.GetProperty("runtimeBindingConfigurationSha256").GetString() ?? throw Bad("binding_digest");
+        Coverage = root.GetProperty("coverage").Clone(); TemplateCatalog = root.GetProperty("sourceTemplateCatalog").Clone();
+        if (Coverage.GetProperty("mapsConfigured").GetInt32() != maps.Count || Coverage.GetProperty("runtimeMapsActivatedByCompiler").GetInt32() != 0 ||
+            Coverage.GetProperty("fixedRecordsMaterialized").GetInt32() != maps.Values.Sum(m => m.MaterializedFixedRecords) ||
+            Coverage.GetProperty("dynamicDeclarations").GetInt32() != maps.Values.Sum(m => m.DynamicDeclarations.Count) ||
+            Coverage.GetProperty("dynamicRecords").GetInt32() != maps.Values.Sum(m => m.DynamicRecords.Count)) throw Bad("coverage");
+    }
+    public SourcePopulationMap RequireMap(int sourceGsMapId) => maps.GetValueOrDefault(sourceGsMapId) ?? throw Bad("map_not_configured:" + sourceGsMapId);
+    public static SourcePopulationCatalog Load(SourcePopulationCatalogReference? reference)
+    {
+        if (reference is null) throw Bad("launch_reference_required");
+        if (!Path.IsPathFullyQualified(reference.ConfigurationPath)) throw Bad("absolute_path_required");
+        byte[] manifestBytes = SourceWorldStartup.ReadBounded(reference.ConfigurationPath, MaximumManifestBytes);
+        string hash = Convert.ToHexString(SHA256.HashData(manifestBytes)).ToLowerInvariant();
+        if (hash != reference.ConfigurationSha256) throw Bad("configuration_sha256");
+        try
+        {
+            using var manifest = JsonDocument.Parse(manifestBytes, new JsonDocumentOptions { MaxDepth = 32 });
+            RequireUnique(manifest.RootElement); var root = manifest.RootElement;
+            if (root.GetProperty("schemaVersion").GetInt32() != 1 || root.GetProperty("format").GetString() != "NEW-source-population-text-shards-v1")
+                throw Bad("manifest_version");
+            string directory = Path.GetDirectoryName(Path.GetFullPath(reference.ConfigurationPath))!;
+            var seen = new HashSet<string>(StringComparer.Ordinal); long total = 0;
+            JsonElement[] ReadShards(string group, string prefix)
+            {
+                var references = root.GetProperty(group);
+                if (references.GetArrayLength() is < 1 or > 1024) throw Bad("shard_count_budget");
+                var result = new List<JsonElement>();
+                foreach (var row in references.EnumerateArray())
+                {
+                    string name = row.GetProperty("path").GetString() ?? throw Bad("shard_path");
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(name, "\\A" + prefix + "-[0-9]{3}\\.json\\z") || !seen.Add(name)) throw Bad("shard_path");
+                    string path = Path.Combine(directory, name);
+                    if (new FileInfo(path).LinkTarget is not null) throw Bad("shard_symlink");
+                    byte[] bytes = SourceWorldStartup.ReadBounded(path, 128 * 1024);
+                    total += bytes.Length; if (total > MaximumDecodedBytes) throw Bad("decoded_budget");
+                    if (bytes.Length != row.GetProperty("bytes").GetInt32() ||
+                        Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != row.GetProperty("sha256").GetString()) throw Bad("shard_bytes");
+                    using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+                    RequireUnique(doc.RootElement);
+                    if (doc.RootElement.GetArrayLength() != row.GetProperty("records").GetInt32()) throw Bad("shard_records");
+                    result.AddRange(doc.RootElement.EnumerateArray().Select(value => value.Clone()));
+                }
+                return result.ToArray();
+            }
+            var mapRows = ReadShards("mapShards", "maps"); var templateRows = ReadShards("templateShards", "templates");
+            using var output = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(output))
+            {
+                writer.WriteStartObject();
+                foreach (var property in root.GetProperty("metadata").EnumerateObject())
+                { if (property.Name is "maps" or "sourceTemplateCatalog") throw Bad("reserved_metadata_key"); property.WriteTo(writer); }
+                writer.WritePropertyName("maps"); writer.WriteStartArray(); foreach (var row in mapRows) row.WriteTo(writer); writer.WriteEndArray();
+                writer.WritePropertyName("sourceTemplateCatalog"); writer.WriteStartObject();
+                foreach (var property in root.GetProperty("templateMetadata").EnumerateObject())
+                { if (property.Name == "templates") throw Bad("reserved_template_key"); property.WriteTo(writer); }
+                writer.WritePropertyName("templates"); writer.WriteStartArray(); foreach (var row in templateRows) row.WriteTo(writer); writer.WriteEndArray();
+                writer.WriteEndObject(); writer.WriteEndObject();
+            }
+            using var document = JsonDocument.Parse(output.ToArray(), new JsonDocumentOptions { MaxDepth = 32 });
+            return new(hash, document.RootElement);
+        }
+        catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException)
+        { throw new InvalidDataException("source_population_configuration_shape", error); }
+    }
+    private static void RequireUnique(JsonElement value)
+    {
+        if (value.ValueKind == JsonValueKind.Object)
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var property in value.EnumerateObject())
+            { if (!seen.Add(property.Name)) throw Bad("duplicate_json_property"); RequireUnique(property.Value); }
+        }
+        else if (value.ValueKind == JsonValueKind.Array) foreach (var item in value.EnumerateArray()) RequireUnique(item);
+    }
+    internal static InvalidDataException Bad(string code) => new("source_population_" + code);
+}

@@ -21,6 +21,7 @@ public partial class BusinessMain
         if (!NewMobileReconnectState.Recoverable(owner.Failure)) return false;
         if (_mobileReconnect.Active) { FailMobileReconnect(); return true; }
         if (!_mobileReconnect.Begin(MobileReconnectNow, owner.Failure)) return false;
+        owner.ObserveSourceReconnect(connected: false);
         MobileRetireConnection(preserveReconnect: true);
         _ui.ShowMobileReconnect(failed: false); return true;
     }
@@ -44,6 +45,7 @@ public partial class BusinessMain
         if (_mobileExiting || !ReferenceEquals(owner, _mobile) || generation != _connectionGeneration) return;
         _mobileConnecting = false;
         if (!connected || _mobileReconnect.Expired(MobileReconnectNow)) { FailMobileReconnect(); return; }
+        owner.ObserveSourceReconnect(connected: true);
         // Existing NEW control ticket only; never substitute an original GS or map token.
         _mobileAuthIntent = MobileSend(Op.AuthResume, new ResumeRequest { Token = _mobileReconnect.TicketForAuthentication });
     }

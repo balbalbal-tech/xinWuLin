@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.Text.Json;
 using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.Server.GS.SourceSpawnCatalog;
@@ -75,7 +77,7 @@ public sealed class SourceWorldDisplayAdmission
 public static class SourceWorldPlanner
 {
     public static SourceWorldPlan Compile(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
-        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display)
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
     {
         ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
@@ -87,8 +89,10 @@ public static class SourceWorldPlanner
         foreach(var file in catalog.Sources)
             if(!proofs.TryGetValue(file.VirtualPath,out var proof)||proof.Sha256!=file.ContentSha256||proof.ByteCount!=file.ByteCount)throw Bad("source_manifest_pin");
         // Validate bounded checked totals before expanding attempts, binding rows or preparing root capacity.
+        populationPolicy?.RequireSorts(catalog.Sorts.Select(s=>s.IniIndex));
+        int Requested(New_GsSpawnSort sort)=>populationPolicy?.RequestedAttempts(sort.IniIndex,sort.InitialCreationAttempts)??sort.InitialCreationAttempts;
         int attempts=0,fixedCount=0,anchorCount=0;
-        checked {foreach(var s in catalog.Sorts)attempts+=s.InitialCreationAttempts;foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in catalog.DynamicRecords)anchorCount+=d.CandidateAnchors.Count;}
+        checked {foreach(var s in catalog.Sorts)attempts+=Requested(s);foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in catalog.DynamicRecords)anchorCount+=d.CandidateAnchors.Count;}
         if(attempts>options.MaximumDynamicAttempts||fixedCount>options.MaximumFixedRecords||anchorCount>options.MaximumAnchors)throw Bad("population_bound");
         var budget=NewMobilePopulationBudget.CreateExplicit(attempts,checked(fixedCount+options.RetainedOrdinaryCount),options.PlayerCount,options.PoolAdmissionBudgetBytes);
         var requirements=new SourceWorldBudgetRequirements(attempts,fixedCount,options.RetainedOrdinaryCount,options.PlayerCount,
@@ -122,7 +126,7 @@ public static class SourceWorldPlanner
                 table,template.TemplatePhysicalLine,template.TemplateRowSha256,dat!,sort.IniIndex,record.Index,record.FileOffset,record.RecordSha256,
                 p.Index,p.FileOffset,new(p.X,p.Y),SourceSpawnPointKind.CandidateAnchor,null,new(p.X,p.Y))).ToArray();
             foreach(var a in anchors)if(SourceNativeSpawnValidation.Locate(a.Native,rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("anchor_outside_source_map");
-            sorts.Add(new(sort.IniIndex,sort.IniNameLine,record.DisplayName,sort.LevelOperand1,sort.LevelOperand2,sort.InitialCreationAttempts,joined,threshold,
+            sorts.Add(new(sort.IniIndex,sort.IniNameLine,record.DisplayName,sort.LevelOperand1,sort.LevelOperand2,Requested(sort),joined,threshold,
                 sort.MatchingDatIndices,template,record.Raw64,record.Raw65,record.Raw66,record.Script,record.ScriptRawHex,anchors));
         }
         var fixedPlans=new List<SourceWorldFixedPlan>();var regionPlans=new List<SourceWorldRegionPlan>();
@@ -164,4 +168,37 @@ internal static class SourceWorldPlanningIdentity
     {if(value is null||value.Length!=64||value.Any(c=>!Uri.IsHexDigit(c)))throw new SourceSpawnDescriptorException("source_world_policy_sha");return value.ToLowerInvariant();}
     internal static string Digest(Action<BinaryWriter> write)
     {using var stream=new MemoryStream();using(var writer=new BinaryWriter(stream,new UTF8Encoding(false,true),true))write(writer);return Convert.ToHexString(SHA256.HashData(stream.ToArray())).ToLowerInvariant();}
+}
+
+/// <summary>Explicit NEW gameplay counts. Immutable GS rows, coordinates, joins and scripts remain source facts.</summary>
+public sealed class SourcePopulationRuntimePolicy
+{
+    public const string PolicyId = "NEW-source-population-attempt-overrides-v1";
+    private readonly IReadOnlyDictionary<int, int> overrides;
+    public IReadOnlyDictionary<int, int> InitialAttemptOverrides => overrides;
+    private SourcePopulationRuntimePolicy(Dictionary<int, int> values) => overrides = new ReadOnlyDictionary<int, int>(values);
+    internal static SourcePopulationRuntimePolicy Read(JsonElement value, IEnumerable<int> knownSorts)
+    {
+        if (value.GetProperty("policyId").GetString() != PolicyId) throw Bad("version");
+        var entries = value.GetProperty("initialAttemptOverrides");
+        if (entries.GetArrayLength() > SourceWorldPlan.MaximumAttempts) throw Bad("count");
+        var values = new Dictionary<int, int>();
+        foreach (var row in entries.EnumerateArray())
+        {
+            int sort = row.GetProperty("iniSort").GetInt32(), count = row.GetProperty("requestedAttempts").GetInt32();
+            string? reason = row.GetProperty("reason").GetString();
+            if (sort < 0 || count < 0 || count > SourceWorldPlan.MaximumAttempts ||
+                string.IsNullOrWhiteSpace(reason) || reason.Length > 512 || !values.TryAdd(sort, count)) throw Bad("entry");
+        }
+        var policy = new SourcePopulationRuntimePolicy(values);
+        policy.RequireSorts(knownSorts);
+        return policy;
+    }
+    internal void RequireSorts(IEnumerable<int> knownSorts)
+    {
+        var known = knownSorts.ToHashSet();
+        if (overrides.Keys.Any(key => !known.Contains(key))) throw Bad("unknown_sort");
+    }
+    public int RequestedAttempts(int iniSort, int sourceAttempts) => overrides.TryGetValue(iniSort, out var count) ? count : sourceAttempts;
+    private static InvalidDataException Bad(string code) => new("source_population_runtime_policy_" + code);
 }

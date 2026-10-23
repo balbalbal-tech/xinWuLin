@@ -1,3 +1,4 @@
+using Jianxia2.Shared.SourceWorld;
 using Jianxia2.MobileMetric;
 using Jianxia2.MobileAttributeProtocol;
 using Jianxia2.BusinessHost.Adventure;
@@ -320,7 +321,8 @@ public sealed partial class BusinessServer
                     if(SourceWorldEnabled)
                     {
                         if(entries.Count!=SourceWorldStartup.RetainedFixtureCount)throw new InvalidOperationException("source_retained_fixture_count");
-                        _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup!,_time,_mobilePortalRegistries[8],_mobileTypedMembers[8].World,
+                        uint sourceMapId=_sourceWorldStartup!.RuntimeMapBinding.MobileMapId;
+                        _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup,_time,_mobilePortalRegistries[sourceMapId],_mobileTypedMembers[sourceMapId].World,
                             entries.Select(e=>e.Subject.SourceNpcId).Concat(_store.State.Characters.Keys));
                         entries.AddRange(_sourceWorldPopulation.Entries);
                     }
@@ -350,7 +352,7 @@ public sealed partial class BusinessServer
                             entries.Add(MobileOrdinaryMapEntry.CreateProjected(selected,InstGuid.Create(1,8,1),_time,New_CanonicalCreatureState.CombatDirection(selected),_mobilePortalRegistries[8],_mobileTypedMembers[8].World,targetHealth:MobileBladeRootEnduranceContract.TargetHealth));
                         }
                     }
-                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null,sourcePlan:_sourceWorldStartup?.Plan);
+                    _mobileOrdinaryMaps=new(entries,includeCombatNpc:MobileCombatPracticeEnabled||MobileTumoDemoEnabled,includeCombatDensity:MobileCombatPopulationDensityEnabled,includeCombatField:MobileCombatPopulationFieldEnabled,includeEnduranceCamp:MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled,configuredSpawns:_mobileConfiguredSpawns.Count>0?_mobileConfiguredSpawns:null,sourcePlan:_sourceWorldStartup?.Plan,sourceBinding:_sourceWorldStartup?.RuntimeMapBinding);
                     _sourceWorldPopulation?.CommitMembership();
                     if(_sourceWorldPopulation is not null)Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(_sourceWorldPopulation.Diagnostics()));
                 }
@@ -556,6 +558,8 @@ public sealed partial class BusinessServer
             return true;
         }
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
+        if(packet.Opcode==SourceOwnerMotionWire.Command)return HandleSourceOwnerMotionPacket(peer,packet);
+        if(peer.SourceOwnerMotionAccepted&&packet.Opcode is 47 or 49){peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileMovementEnabled&&packet.Opcode is 47 or 49 or 51 or 57)return HandleMobileMetricInput(peer,packet);
         if(packet.Opcode!=45){peer.Close(MobileCloseReason.ProtocolInvalid);return true;} // No alternate parser or unsupported gameplay.
         try
@@ -613,6 +617,11 @@ public sealed partial class BusinessServer
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildOwnMobileHero(selected)),selected.Hero));
             PublishMobileMedicineShortcut(peer);
+            if(peer.SourceOwnerMotionAccepted)
+            {
+                var ownerScope=BeginSourceOwnerMotion(peer,selected);
+                SendSourceOwnerControl(peer,selected,SourceOwnerMotionWire.Scope,SourceOwnerMotionCodec.EncodeScope(ownerScope));
+            }
             if(MobileMovementEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             if(MobileTwoPlayersEnabled)PublishReadyRemotePlayers(peer,selected);
             BeginSourceWorldRoster(peer,selected);
@@ -764,7 +773,7 @@ public sealed partial class BusinessServer
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
         peer.MobileWorld?.InitialSnapshots?.Retire();
-        if(peer.MobileWorld is{} retiringSource)retiringSource.SourceRoster=null;
+        if(peer.MobileWorld is{} retiringSource){RetireSourceOwnerMotion(retiringSource);retiringSource.SourceRoster=null;}
         RetireMobileRootEnemyCombat(peer);
         RetireMobileNpcDialogue(peer);
         RetireMobilePortalIntent(peer);

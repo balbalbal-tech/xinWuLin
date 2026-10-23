@@ -268,22 +268,7 @@ public partial class BusinessMain
     private bool MobileTumoDemoInput(InputEvent input)
     {
         if (!MobileBladeUiEnabled) return false;
-        if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
-        {
-            if ((key.Keycode == Key.K || key.Keycode == Key.Escape) && _ui.MobileTumoDemoOpen)
-            { CancelMobileTumoGesture(); _ui.CloseMobileTumoDemo(); GetViewport().SetInputAsHandled(); return true; }
-            if (_ui.MobileTumoDemoOpen && MobileBladeDamageUiEnabled && key.Keycode >= Key.Key1 && key.Keycode <= Key.Key6)
-            {
-                SelectMobileRootHotbarSlot((int)(key.Keycode - Key.Key1));
-                GetViewport().SetInputAsHandled(); return true;
-            }
-            // Opening or closing K retires a world click even before the next physics tick.
-            if (key.Keycode == Key.K) CancelMobileTumoGesture();
-            if (MobileTumoInputReady && (key.Keycode == Key.K ? _ui.ToggleMobileTumoDemo() :
-                key.Keycode >= Key.Key1 && key.Keycode <= (MobileBladeDamageUiEnabled ? Key.Key6 : Key.Key1) &&
-                _ui.HandleMobileTumoDemoShortcut((int)(key.Keycode - Key.Key1))))
-            { GetViewport().SetInputAsHandled(); return true; }
-        }
+        if (MobileTumoDemoKeyboardInput(input)) return true;
         if (!MobileTumoInputReady) { CancelMobileTumoGesture(); return false; }
         if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse) return false;
         if (SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position)) { CancelMobileTumoGesture(); return false; }

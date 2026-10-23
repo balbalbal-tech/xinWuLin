@@ -13,16 +13,21 @@ internal sealed class CombatTestItemPolicy
     internal const string CatalogSha256 = CombatTestItemPins.CatalogSha256;
     private readonly CombatTestItemCatalog catalog;
     private readonly CombatTestAppearanceWeaponCatalog appearanceCatalog;
+    private readonly ConfiguredCombatTestItemCatalog configuredCatalog;
     internal CombatTestItemPolicy(string sourceRoot)
     {
         catalog = new(sourceRoot);
         appearanceCatalog = new(sourceRoot);
+        configuredCatalog = new(sourceRoot);
     }
-    // The two catalogs share source item structure, never a persistence hash or grant group.
-    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins);
-    private static IEnumerable<CombatTestItemDefinition> GrantDefinitions(string action) => action == CombatTestAppearanceWeaponCatalog.Action
+    // The independent catalogs share source item structure, never a persistence hash or grant group.
+    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredCombatTestItemCatalog.Registry.Definitions);
+    private static IEnumerable<CombatTestItemDefinition> GrantDefinitions(string action) => action == ConfiguredCombatTestItemCatalog.Action
+        ? ConfiguredCombatTestItemCatalog.Registry.GrantDefinitions(action) : action == CombatTestAppearanceWeaponCatalog.Action
         ? CombatTestAppearanceWeaponCatalog.Pins : CombatTestItemPins.Items.Where(d => action == "grant-equipment" ? !d.IsPotion : d.IsPotion);
-    internal static bool Handles(string action) => action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "equip" or "unequip" or "use-potion";
+    private static string? GrantIdentity(string action)=>action==ConfiguredCombatTestItemCatalog.Action?ConfiguredCombatTestItemCatalog.Registry.Identity:action==CombatTestAppearanceWeaponCatalog.Action?CombatTestAppearanceWeaponCatalog.CatalogSha256:null;
+    internal static bool IsGrantAction(string action)=>action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or ConfiguredCombatTestItemCatalog.Action;
+    internal static bool Handles(string action) => IsGrantAction(action)||action is "equip" or "unequip" or "use-potion";
     internal static CombatTestItemDefinition? Definition(int genre,int detail,int particular) => AllDefinitions.SingleOrDefault(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular);
     private static CombatTestItemDefinition? Definition(StoredAdventureItem item) => Definition(item.Genre,item.Detail,item.Particular);
     internal static CombatTestItemDefinition? Definition(string key) => AllDefinitions.SingleOrDefault(d=>d.Key==key);
@@ -39,14 +44,14 @@ internal sealed class CombatTestItemPolicy
         if(nowUnixMs<p.CreatedUtc.ToUnixTimeMilliseconds()||test.Receipts.Any(r=>r.AcceptedUnixMs>nowUnixMs))return "combat_test_item_clock_reversed";
         if(p.Hp<=0)return "combat_test_item_actor_dead";
         if(test.Items?.Grants.Any(x=>x.OperationId==operationId)==true || test.Items?.Uses.Any(x=>x.OperationId==operationId)==true) return "combat_test_item_operation_already_recorded";
-        if(action.StartsWith("grant-",StringComparison.Ordinal) ? instanceId!=0||generation!=0||slot!=0 : instanceId<=0||generation<=0) return "combat_test_item_target_invalid";
+        if(IsGrantAction(action) ? instanceId!=0||generation!=0||slot!=0 : instanceId<=0||generation<=0) return "combat_test_item_target_invalid";
         if(action=="use-potion"&&slot!=0) return "combat_test_item_target_invalid";
         var inventory=Clone(p.Inventory); var ledger=test.Items is null?new StoredCombatTestItems():Clone(test.Items);
         if(ledger.Grants.Count+ledger.Uses.Count>=MaximumLedgerEntries) return "combat_test_item_history_full";
         int hp=p.Hp,mana=test.Resources.Mana; string? code;
         switch(action)
         {
-            case "grant-equipment": case "grant-potions": case "grant-appearance-weapons": code=Grant(inventory,ledger,action,operationId,nowUnixMs);break;
+            case "grant-equipment": case "grant-potions": case "grant-appearance-weapons": case "grant-configured-equipment": code=Grant(inventory,ledger,action,operationId,nowUnixMs);break;
             case "equip": code=Equip(inventory,a.Level,p.Hp,instanceId,generation,slot);break;
             case "unequip": code=Unequip(inventory,p.Hp,instanceId,generation,slot);break;
             default: code=Use(inventory,ledger,instanceId,generation,operationId,nowUnixMs,p.MaxHp,test.Resources.MaxMana,ref hp,ref mana);break;
@@ -81,9 +86,11 @@ internal sealed class CombatTestItemPolicy
     private string? Grant(StoredAdventureInventory i,StoredCombatTestItems t,string action,string op,long now)
     {
         bool appearance=action==CombatTestAppearanceWeaponCatalog.Action;
+        bool configured=action==ConfiguredCombatTestItemCatalog.Action;
         bool equipment=action!="grant-potions";
+        if(configured&&t.Grants.Any(g=>g.Action==action))return "combat_test_configured_equipment_already_owned";
         if(appearance&&t.Grants.Any(g=>g.Action==action))return "combat_test_appearance_weapons_already_owned";
-        var definitions=(appearance?appearanceCatalog.Items:catalog.Items.Where(d=>equipment?!d.IsPotion:d.IsPotion)).ToArray();
+        var definitions=(configured?configuredCatalog.Items:appearance?appearanceCatalog.Items:catalog.Items.Where(d=>equipment?!d.IsPotion:d.IsPotion)).ToArray();
         Dictionary<string,int> missing=[];
         foreach(var d in definitions)
         {
@@ -104,7 +111,7 @@ internal sealed class CombatTestItemPolicy
         long addedWeight=definitions.Sum(d=>checked((long)d.Weight*missing[d.Key]));
         if(i.CurrentWeight+addedWeight>MaximumWeight)return "combat_test_item_weight_full";
         if(i.NextInstanceId+cells>(long)int.MaxValue+1||t.Issued.Count+cells>MaximumLedgerEntries)return "combat_test_item_instance_capacity";
-        var grant=new StoredCombatTestItemGrant{OperationId=op,Action=action,AcceptedUnixMs=now,CatalogSha256=appearance?CombatTestAppearanceWeaponCatalog.CatalogSha256:null};
+        var grant=new StoredCombatTestItemGrant{OperationId=op,Action=action,AcceptedUnixMs=now,CatalogSha256=GrantIdentity(action)};
         foreach(var d in definitions)
         {
             int count=missing[d.Key];
@@ -171,7 +178,7 @@ internal sealed class CombatTestItemPolicy
         if(i is null||i.Width!=8||i.Height!=8||i.BagSlots is not{Count:64}||i.StorageSlots is not null||i.Items is null||i.Equipment is null||i.Equipment.Count>5||i.NextInstanceId is <1 or >((long)int.MaxValue+1))throw new InvalidDataException("combat_test_item_inventory_shape");
         if(t is null)
         {
-            if(i.Items.Count!=0||i.Equipment.Count!=0||i.NextInstanceId!=1||i.BagSlots.Any(x=>x!=0)||i.MaximumWeight!=AdventureInitialPolicy.MaximumWeight||i.Version!=1||test.Receipts.Any(r=>r.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "use-potion"))throw new InvalidDataException("combat_test_item_unrecorded_inventory");
+            if(i.Items.Count!=0||i.Equipment.Count!=0||i.NextInstanceId!=1||i.BagSlots.Any(x=>x!=0)||i.MaximumWeight!=AdventureInitialPolicy.MaximumWeight||i.Version!=1||test.Receipts.Any(r=>r.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "grant-configured-equipment" or "use-potion"))throw new InvalidDataException("combat_test_item_unrecorded_inventory");
             return;
         }
         if(t.PolicyId!=Id||t.CatalogSha256!=CatalogSha256||t.MaximumWeight!=MaximumWeight||i.MaximumWeight!=MaximumWeight||i.Version!=2||t.Issued is null||t.Grants is null||t.Uses is null||t.CooldownUntilUnixMs is null||t.Grants.Count+t.Uses.Count>MaximumLedgerEntries||t.Grants.Count==0||t.Issued.Count>MaximumLedgerEntries||t.Issued.Count+1!=i.NextInstanceId)throw new InvalidDataException("combat_test_item_ledger_shape");
@@ -185,19 +192,18 @@ internal sealed class CombatTestItemPolicy
         foreach(var (id,item) in i.Items)
             if(item is null||item.InstanceId!=id||Definition(item) is not{} d||!Matches(item,d)||!t.Issued.TryGetValue(id,out var issue)||issue.ItemKey!=d.Key)throw new InvalidDataException("combat_test_item_source_binding");
         Dictionary<string,StoredCombatTestItemGrant> grants=[];Dictionary<string,StoredCombatTestItemUse> uses=[];
-        foreach(var g in t.Grants)if(g is null||!ValidOperation(g.OperationId)||g.Action is not("grant-equipment" or "grant-potions" or "grant-appearance-weapons")||g.AcceptedUnixMs<0||g.Deltas is not{Count:>0 and <=64}||!grants.TryAdd(g.OperationId,g))throw new InvalidDataException("combat_test_item_grant_shape");
+        foreach(var g in t.Grants)if(g is null||!ValidOperation(g.OperationId)||g.Action is not("grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "grant-configured-equipment")||g.AcceptedUnixMs<0||g.Deltas is not{Count:>0 and <=64}||!grants.TryAdd(g.OperationId,g))throw new InvalidDataException("combat_test_item_grant_shape");
         foreach(var u in t.Uses)if(u is null||!ValidOperation(u.OperationId)||u.AcceptedUnixMs<0||u.AcceptedUnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-PotionCooldownMs||grants.ContainsKey(u.OperationId)||!uses.TryAdd(u.OperationId,u))throw new InvalidDataException("combat_test_item_use_shape");
         Dictionary<long,int> quantities=[],granted=[],consumed=[];Dictionary<int,long> cooldowns=[];
-        HashSet<string> seen=[];long nextId=1;bool equipmentGranted=false,appearanceGranted=false;
+        HashSet<string> seen=[];long nextId=1;bool equipmentGranted=false;HashSet<string> equipmentGroups=[];
         foreach(var receipt in test.Receipts)
         {
             if(grants.TryGetValue(receipt.OperationId,out var g))
             {
                 if(receipt.Action!=g.Action||receipt.AcceptedUnixMs!=g.AcceptedUnixMs||!seen.Add(g.OperationId))throw new InvalidDataException("combat_test_item_grant_receipt");
-                bool appearance=g.Action==CombatTestAppearanceWeaponCatalog.Action;
                 bool equipment=g.Action!="grant-potions";
-                if(appearance?appearanceGranted:equipment&&equipmentGranted)throw new InvalidDataException("combat_test_item_equipment_reissue");
-                if(g.CatalogSha256!=(appearance?CombatTestAppearanceWeaponCatalog.CatalogSha256:null))throw new InvalidDataException("combat_test_item_grant_catalog");
+                if(equipment&&!equipmentGroups.Add(g.Action))throw new InvalidDataException("combat_test_item_equipment_reissue");
+                if(g.CatalogSha256!=GrantIdentity(g.Action))throw new InvalidDataException("combat_test_item_grant_catalog");
                 var definitions=GrantDefinitions(g.Action).ToArray();
                 var allowedKeys=definitions.Select(d=>d.Key).ToHashSet(StringComparer.Ordinal);
                 HashSet<long> deltaIds=[];
@@ -211,7 +217,7 @@ internal sealed class CombatTestItemPolicy
                 }
                 foreach(var d in definitions)
                     if(quantities.Where(x=>t.Issued[x.Key].ItemKey==d.Key).Sum(x=>x.Value)!=(equipment?1:PotionStock))throw new InvalidDataException("combat_test_item_grant_stock");
-                if(appearance)appearanceGranted=true;else if(equipment)equipmentGranted=true;
+                if(g.Action=="grant-equipment")equipmentGranted=true;
             }
             else if(uses.TryGetValue(receipt.OperationId,out var u))
             {
@@ -219,7 +225,7 @@ internal sealed class CombatTestItemPolicy
                 if(u.MaxHp is <1 or >1000000||u.HpBefore is <=0||u.HpBefore>u.MaxHp||u.MaxMana is <0 or >1000000||u.ManaBefore<0||u.ManaBefore>u.MaxMana||u.HpAfter!=Restore(u.HpBefore,u.MaxHp,d.HpPercent)||u.ManaAfter!=Restore(u.ManaBefore,u.MaxMana,d.ManaPercent)||(u.HpAfter==u.HpBefore&&u.ManaAfter==u.ManaBefore)||u.AcceptedUnixMs<cooldowns.GetValueOrDefault(d.SourceEffectId))throw new InvalidDataException("combat_test_item_use_recovery");
                 quantities[u.InstanceId]--;consumed[u.InstanceId]++;cooldowns[d.SourceEffectId]=checked(u.AcceptedUnixMs+PotionCooldownMs);
             }
-            else if(receipt.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "use-potion")throw new InvalidDataException("combat_test_item_mutation_receipt_missing");
+            else if(receipt.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "grant-configured-equipment" or "use-potion")throw new InvalidDataException("combat_test_item_mutation_receipt_missing");
         }
         if(t.DefaultLoadoutApplied&&(!equipmentGranted||level<60))throw new InvalidDataException("combat_test_default_loadout_receipt");
         if(seen.Count!=grants.Count+uses.Count||nextId!=i.NextInstanceId||cooldowns.Count!=t.CooldownUntilUnixMs.Count||cooldowns.Any(x=>t.CooldownUntilUnixMs.GetValueOrDefault(x.Key)!=x.Value))throw new InvalidDataException("combat_test_item_history_closure");

@@ -11,4 +11,13 @@
   <Target Name="CopySkillCostConfigurationForGodot" BeforeTargets="BeforeBuild">
     <Copy SourceFiles="../config/runtime-skill-costs.json" DestinationFiles="config/runtime-skill-costs.json" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/config/source-skill-presentation-v1.json" LogicalName="Jianxia2.Client.SourceSkillPresentation.v1.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/config/source-single-presentation-v1.json" LogicalName="Jianxia2.Client.SourceSinglePresentation.v1.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/config/source-skill-visual-routes-v1.json" LogicalName="Jianxia2.Client.SourceSkillVisualRoutes.v1.json" />
+  </ItemGroup>
 </Project>

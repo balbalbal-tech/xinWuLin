@@ -1,0 +1,52 @@
+{
+  "baselineCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "checksKind": "python_static_migration_not_csharp_runtime",
+  "checks": {
+    "careers_all_values_order_equal": true,
+    "careers_unique": true,
+    "studies_all_values_order_equal": true,
+    "studies_unique": true,
+    "icons_all_values_order_equal": true,
+    "icons_unique": true,
+    "old_icon_resolution_body_unchanged": true,
+    "no_inline_menu_rows": true,
+    "no_inline_icon_rows": true,
+    "all_rows_pass_equivalent_parse_validation": true,
+    "original_public_fields_same_declared_type": true,
+    "target_net8": true
+  },
+  "counts": {
+    "careers": 22,
+    "studies": 395,
+    "icons": 743
+  },
+  "compiled": false,
+  "gameAcceptance": false,
+  "files": [
+    {
+      "path": "client/Business/CombatTestSkillIconCatalog.cs",
+      "sha256": "90cff5b0d13ad6264017584e8b44c7dcc567e15b4ef202bfd498e0aad15f9fe8",
+      "bytes": 1786
+    },
+    {
+      "path": "client/Business/OriginalSkillUiCatalog.cs",
+      "sha256": "ba8db58621a87c3a4d8b680ce387aaca83e3abd4b0ee60bbae03e5bb29e1e620",
+      "bytes": 837
+    },
+    {
+      "path": "client/Business/SourceSkillPresentationCatalog.cs",
+      "sha256": "ea4bb980d9ca9038af84c7ab55c930ebb32abec862e5345b3b5e9748abd299de",
+      "bytes": 5056
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "sha256": "880076683a412accba7b5a350fc25f949f9f3a4422193d9dc1bcbdfed4289286",
+      "bytes": 1014
+    },
+    {
+      "path": "client/assets/config/source-skill-presentation-v1.json",
+      "sha256": "b6d65d2998a6a2d8f9887af3e2e8cfea6faf9c62ef8b506e38dbdab3ebf928d3",
+      "bytes": 336961
+    }
+  ]
+}

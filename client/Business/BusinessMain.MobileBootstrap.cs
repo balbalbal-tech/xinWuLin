@@ -527,6 +527,11 @@ public partial class BusinessMain
             if(owner.EquipmentInventoryEnabled && owner.EquipmentState is {} equipment && _adventure.MobileBinding is {} equipmentBinding)
                 _adventure.ApplyMobileEquipment(equipmentBinding,equipment);
             _adventure.ApplyMobileWalkPortal(owner.EnableCrossMap);
+            // Source admission is published only after the server roster commit,
+            // which follows geometry45. Attach that exact late scope before any
+            // reconcile; never synthesize an early roster to unblock loading.
+            if (owner.EnableSourceWorld && _adventure.GeometryReady &&
+                (_adventure.MobileBinding is not { } sourceBinding || !TryAttachMobileMapScopes(sourceBinding))) return;
             if (owner.HasOrdinaryNpcPresentation && owner.OrdinaryScope is { } ordinary && _adventure.GeometryReady)
             {
                 try
@@ -537,7 +542,7 @@ public partial class BusinessMain
                 catch (Exception error) when (error is InvalidOperationException or InvalidDataException)
                 {
                     if (ReferenceEquals(owner, _mobile) && ReferenceEquals(owner.OrdinaryScope, ordinary))
-                    { owner.FailPresentation("mobile_ordinary_presentation_failure"); MobileConnectionLost("普通场景对象载入失败，请重新登录后重试"); }
+                    { GD.Print("MOBILE_SCOPE_PRESENTATION_FAILED scope=ordinary reason=" + MobileScopeFailureReason(error)); owner.FailPresentation("mobile_ordinary_presentation_failure"); MobileConnectionLost("普通场景对象载入失败，请重新登录后重试"); }
                     return;
                 }
             }
@@ -547,7 +552,7 @@ public partial class BusinessMain
             if(owner.RemotePlayerScope is { } remote && _adventure.GeometryReady)
             {
                 try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
-                catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
+                catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ GD.Print("MOBILE_SCOPE_PRESENTATION_FAILED scope=remote reason=" + MobileScopeFailureReason(error)); owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
             }
             ProcessRemoteCombatPreview(owner);
             ProcessMobileTumoDemoUi();
@@ -666,26 +671,6 @@ public partial class BusinessMain
         { _mobileAuthIntent = null; _authPending = false; _ui.SetStatus("认证未完成：" + BoundedMobileReason(action.Error), true); }
     }
 
-    private void MobileGeometryLoaded(MobileBootstrapViewBinding binding)
-    {
-        if (_mobileExiting || _leaving || _logoutPending || _mobile is not { } owner ||
-            owner.InstanceId != binding.FacadeId || owner.ConnectionGeneration != binding.ConnectionGeneration ||
-            owner.ScopeEpoch != binding.ScopeEpoch || owner.Presentation.Map is not { } map ||
-            map.HeroGuid != binding.HeroGuid || map.InstanceGuid != binding.InstanceGuid ||
-            _adventure.MobileBinding != binding || !_adventure.MobileReadyFor(binding)) return;
-        if (owner.HasOrdinaryNpcPresentation && map.Definition.AllowsOrdinaryCreature)
-        {
-            if (owner.OrdinaryScope is not { } scope || !scope.Registry.Active) return;
-            long authentication = owner.AuthenticationGeneration;
-            _adventure.AttachOrdinaryObjects(scope, () => ReferenceEquals(_mobile, owner) &&
-                owner.Connection.Connected && owner.ConnectionGeneration == binding.ConnectionGeneration &&
-                owner.AuthenticationGeneration == authentication && owner.ScopeEpoch == binding.ScopeEpoch &&
-                ReferenceEquals(owner.OrdinaryScope, scope));
-        }
-        if(owner.RemotePlayerScope is { } remote)
-            _adventure.AttachRemotePlayers(remote,()=>ReferenceEquals(_mobile,owner)&&owner.Connection.Connected&&ReferenceEquals(owner.RemotePlayerScope,remote)&&owner.Presentation.Map==map);
-        owner.CompleteMapLoad(binding.ScopeEpoch); // Idempotent; empty45 on this exact owner only.
-    }
     private void MobilePresentationChanged(string phase, string message)
     {
         if (!MobileBootstrapEnabled || _mobile is null || _mobileExiting) return;

@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.BusinessHost.CombatTestItems;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.CombatTest;
@@ -191,11 +192,11 @@ internal sealed partial class CombatTestService
         }
         finally { executing = false; }
     }
-    internal static bool RequiresNpc(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "travel-out";
-    internal static bool KnownAction(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
+    internal static bool RequiresNpc(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "travel-out";
+    internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
-        if (request.Action == "grant-appearance-weapons" && (request.TargetMap != 0 || request.SkillId != 0 ||
+        if (request.Action is ("grant-appearance-weapons" or "grant-configured-equipment") && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
         if (request.Action is not ("level-60" or "learn-all-skills")) return null;

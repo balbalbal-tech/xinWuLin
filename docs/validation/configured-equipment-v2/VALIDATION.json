@@ -1,0 +1,118 @@
+{
+  "baselineCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "scope": "One immutable configured weapon capability; no network or GUI acceptance claim",
+  "originalValidation": {
+    "baselineCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "productionFiles": 10,
+    "productionBytes": 90134,
+    "frozenInputs": 2886,
+    "authorPostRunRecheck": "all 2886 current SHA match frozen manifest",
+    "gates": {
+      "HostBuild": "0 warnings, 0 errors; MSBuild 135.72 seconds, wrapper 136.450140612 seconds",
+      "Catalog": 36,
+      "Policy": 30,
+      "ServiceStore": 72,
+      "allBuilds": "0 warnings, 0 errors",
+      "allEightStepExits": 0,
+      "runnerExit": 0
+    },
+    "sampledPeakTreeRssKiB": 1770824,
+    "activeConfigured": 1,
+    "selectedName": "水火棍",
+    "snapshotSha256": "fa354e74db72dcb285f530213985352027a5ffb9e328936400e4d61579181f53",
+    "staticReviewAssertions": 331,
+    "staticReviewSeparateFromRuntime": true,
+    "realNetworkAuthNpcGeometryMovementGuiCovered": false,
+    "existingSaveUsed": false,
+    "originalGsExecuted": false,
+    "evidenceHashes": {
+      "result.json": "e7bbf3270a6741bd3c37d1ad9a1b5a31eda572837ffd25415437a9ac95839565",
+      "runner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "host-build.log": "6b33db0f056f046c0b050bd8db01273b0d974b2793bb8e30015b93b824963601",
+      "catalog-build.log": "f9efff35e3b30f1f209654721541f93268313bbe4a16013209ad8b05bef5e04e",
+      "policy-build.log": "ac5ced5a02c7c0885de51e5c84e7b3155b5710f47604ad4011487ba39ae407a9",
+      "service-build.log": "507a181c33954a7db911bab0fadc7d8e83b14730b52e145826f9139cc39cf309",
+      "catalog-tests.log": "2158bc4887c2e60b0340fdd9a8c7c02d087d2ba8b59dd40df617600bba83383f",
+      "policy-tests.log": "91dcd411a8df40bab380d766e74596a04823e04361d2dc02ecb2b000151f438a",
+      "service-tests.log": "e77dac7158b5f806654aaa1c55c546affe226043afe0b6bf1d356b589dcc18ff",
+      "inputs-before.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "inputs-after.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "inputManifestSha256": "1138c4b19df017f3a1007c502b481d32876183423435e12c349489784dd58b78",
+    "runnerPythonSha256": "5b3f8e4c4829140bf85977011c865770eb70ecbfc6ad53520919e1183c8a8e00",
+    "runnerShellSha256": "a2fd0c00d721a8165f76a0b63a31e93575265801c9b047be1f5b8e6f92fe69b2",
+    "independentReviewSha256": "bf3bf99aec5771f27754be01b668a2e398722e5e46a1344ce63d5e4de70b441d"
+  },
+  "firstRelocatedRun": {
+    "overall": "FAIL",
+    "exit": 81,
+    "builds": "4 builds zero warnings/errors",
+    "testCounts": {
+      "Catalog": 36,
+      "Policy": 30,
+      "ServiceStore": 72
+    },
+    "frozenInputsUnchanged": 1463,
+    "newWorkingCopyOutputLeaves": 1105,
+    "failureRetained": true,
+    "resultSha256": "08938a777aa4b8a495eb1ecfcf84e4e00359c18d4f24b8b7983db623250726e5",
+    "identifiedOutputDirectoriesAfterFailure": 82
+  },
+  "freshRepositoryRelativeRun": {
+    "status": "PASS",
+    "failure": null,
+    "inputErrorsBefore": [],
+    "inputErrorsAfter": [],
+    "sampledMaxTreeRssKiB": 1761984,
+    "kernelMaxChildRssKiB": 1360812,
+    "baseline": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "overlayProductionFiles": 10,
+    "candidateFiles": 22,
+    "repositoryDefaultProjectPathsUsed": true,
+    "frozenInputBytesUnchangedWithPredeclaredIsolatedOutputs": true,
+    "realNetworkAuthNpcGeometryMovementGuiCovered": false,
+    "existingSaveUsed": false,
+    "originalGsExecuted": false,
+    "stepExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fourBuilds": "zero warnings and errors",
+    "testCounts": {
+      "Catalog": 36,
+      "Policy": 30,
+      "ServiceStore": 72
+    },
+    "frozenInputPins": 1465,
+    "isolatedSourceInputs": 1434,
+    "predeclaredOutputDirectories": 82,
+    "actualCsc": {
+      "status": "PASS_ACTUAL_CSC_SOURCE_AUDIT",
+      "compilerInvocations": 73,
+      "projects": 73,
+      "uniqueAuthoredSources": 1173,
+      "uniqueGeneratedSources": 219
+    },
+    "evidenceHashes": {
+      "result.json": "25a373c7f6125641646c8093028306d5c14f7805e5e9f3348583cd18a4e52466",
+      "csc-sources.json": "25ce108189d71125670f715b0a4c47b2c1d54d99373199aef41ac05481da450c",
+      "host-build.log": "ef5b714c9dc4597af84a888839448aca633c08a1fec0f405c466c7b61041d33c",
+      "catalog-build.log": "2ee6bac2bc069d54eb680ff5ebba37d950fcf4de83ce09639ebc78533bb17106",
+      "policy-build.log": "81f2d4f92d907ba3c654e7963d2b77806e8ad446fbecc26504c38d3029eccf19",
+      "service-build.log": "aac70249c268b076f4a8ce3d706cc9cd7e38ca962afa3e546b992b75000cbfc8",
+      "catalog-tests.log": "2158bc4887c2e60b0340fdd9a8c7c02d087d2ba8b59dd40df617600bba83383f",
+      "policy-tests.log": "91dcd411a8df40bab380d766e74596a04823e04361d2dc02ecb2b000151f438a",
+      "service-tests.log": "e77dac7158b5f806654aaa1c55c546affe226043afe0b6bf1d356b589dcc18ff",
+      "inputs-before.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "inputs-after.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "postValidationMetadata": "Only README.md and VALIDATION.json updated to describe the actual second run; the other 20 checkpoint files remain byte-identical to validation."
+}

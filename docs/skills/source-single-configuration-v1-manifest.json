@@ -1,0 +1,38 @@
+{
+  "baselineCommit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+  "dependsOn": "skill-client-config-20261023/client/Jianxia2.Client.csproj resource item",
+  "checksKind": "Python static configuration comparison; not CSharp compilation",
+  "profileCount": 3,
+  "bodyCount": 3,
+  "allConfiguredProfilesPassEquivalentLoaderConstraints": true,
+  "existingProfileValidationAndLookupBodiesUnchanged": true,
+  "compiled": false,
+  "gameAcceptance": false,
+  "files": [
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "sha256": "311e9e5a6ec1be2bfb57c3ae96033992467c2556287fc17e25dc3e18971b9fc5",
+      "bytes": 1190
+    },
+    {
+      "path": "client/SkillVisual/SourceSingle/SourceSinglePresentationConfiguration.cs",
+      "sha256": "45e7d152d68d2a4c88dc35cc29f05c415048ea5ba1a6a3fbbaf1dfaee221f1d8",
+      "bytes": 9259
+    },
+    {
+      "path": "client/SkillVisual/SourceSingle/SourceSinglePresentationRegistry.cs",
+      "sha256": "f1f0e16b0c410fd70cf1043023bf30d46a4f98135787f292b5bb8b8fa3368f76",
+      "bytes": 11295
+    },
+    {
+      "path": "client/assets/config/source-single-presentation-v1.json",
+      "sha256": "4108f85b0dda2159c9d47ce43be178a182460a972917a2adf887a209567314f5",
+      "bytes": 19418
+    }
+  ],
+  "explicitScalarAndArrayValuesCompared": 242,
+  "decimalLiteralValuesExact": true,
+  "arrayOrderPreserved": true,
+  "defaultChannelFieldsPreserved": true,
+  "noFixedThreeIdGateInExistingGenericCallChain": true
+}

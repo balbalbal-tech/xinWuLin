@@ -11,10 +11,18 @@ internal sealed class ConfiguredSkillResourceCost
     internal string Identity{get;}
     private readonly int source,display,level;
     private ConfiguredSkillResourceCost(MobileSkillRuntimeRow row)
-    {source=row.SourceSkillId;display=row.DisplaySkillId;level=row.Level;Kind=row.Cost.ConsumerKind;Amount=row.Cost.Amount;Identity=MobileSkillRuntimeConfiguration.Current.Identity;}
+    {
+        var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);
+        if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256)
+            throw new InvalidOperationException("configured_skill_source_row_identity");
+        source=row.SourceSkillId;display=row.DisplaySkillId;level=row.Level;Kind=row.Cost.ConsumerKind;Amount=row.Cost.Amount;Identity=MobileSkillRuntimeConfiguration.Current.Identity;
+    }
     private static readonly IReadOnlyDictionary<int,ConfiguredSkillResourceCost> Entries=MobileSkillRuntimeConfiguration.Current.Rows.ToDictionary(r=>r.SourceSkillId,r=>new ConfiguredSkillResourceCost(r));
     internal static ConfiguredSkillResourceCost Require(MobileBladeActionDefinition definition)
     {
+        var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(definition.SourceSkillId);
+        if(!sourceRow.MaxLevel.HasValue||definition.Level<1||definition.Level>sourceRow.MaxLevel.Value)
+            throw new InvalidOperationException("configured_skill_source_level_domain");
         var cost=MobileSkillCostDomains.RequireCost(definition);
         if(!Entries.TryGetValue(definition.SourceSkillId,out var token)||token.source!=definition.SourceSkillId||token.display!=definition.DisplaySkillId||token.level!=definition.Level||token.Identity!=MobileSkillRuntimeConfiguration.Current.Identity||token.Kind!=cost.ConsumerKind||token.Amount!=cost.Amount)throw new InvalidOperationException("configured_skill_resource_capability");
         return token;

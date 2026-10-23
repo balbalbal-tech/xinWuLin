@@ -159,7 +159,8 @@ internal sealed record MobileTumoDemoView(
         "当前目标：" + TargetName + "；生命未知，等待当前服务器状态。";
     // One short, selected-skill scope hint. Technical source differences belong
     // in the coverage document; this text does not grant any capability.
-    internal string SupportText => Selected?.DisplaySkillId switch
+    internal string SupportText => RootCombat && Selected is not null ? CostText + "；" + SupportScopeText : SupportScopeText;
+    private string SupportScopeText => Selected?.DisplaySkillId switch
     {
         1038 => "已接原动作与声音；原配置没有起手、施放和命中特效。",
         11027 => "已接原动作与声音；命中特效尚未接入。",
@@ -180,14 +181,14 @@ internal sealed record MobileTumoDemoView(
         11931 when Jianxia2.Shared.MobileAggregatedQiRecoveryContract.ExecutionFamilyId(Selected.DefinitionId) == Jianxia2.Shared.MobileAggregatedQiRecoveryContract.LieyangDefinitionId => "本重建聚气成本见当前技能要求；原1056/1069双段。NEW第二段正伤且存活的追击靶28732移速85%持续3秒，不刷新；原概率、1070/1201及飞行未接。",
         11931 => "本重建聚气成本见当前技能要求；原1056/1069伤害双段与动作声音；NEW 333/599毫秒结算，首击致死跳过。缓速、1070/1201及飞行未接。",
         11065 => "本重建独立聚气成本见当前技能要求；原金刚动作，NEW Cleanup第3阶段866毫秒单NPC结算，非266毫秒出招点；无原命中声效。2380概率子招未接。",
-        11063 => "NEW单NPC主击；显式世界五属性、真实拳套、MP1、1秒冷却；原动作命中特效声音；NEW主击提交触发2377聚气+1，不执行Recovery或原Wait3时序。",
-        11798 => "NEW单NPC主击；真实拳套1005、显式五属性、源MP5/X200、NEW2秒冷却；原完整动作与lhqfA/C声音。Go/Hit特效、眩晕、子239、弹道与群攻未执行。",
-        11793 => "NEW单NPC主击；真实拳套normal-attack与显式五属性，源MP4/X180，1秒冷却；原完整动作、Sphere一层命中与bwqC。双手Ready及三null-Sprite层禁用；未执行眩晕、子236、弹道与群攻。",
-        11802 => "NEW单NPC主击；真实水火棍、显式五属性、MP1、1秒冷却；原动作和命中声，194无声。导弹69、2340/2341、扇形群攻与命中特效未恢复。",
-        11803 => "NEW单NPC主击；真实水火棍、显式五属性、MP1、1秒冷却；原动作和命中声，194无声。NEW停步可取消，与原可移不可取消不同；群攻、596/2342与原Go特效未恢复。",
-        11049 => "NEW单NPC主击；真实锡杖、显式五属性、MP10、2秒冷却；原动作与194原声，176无声。NEW停步可47取消/1.2米，与原可移不可取消/6米不同；群攻与603/2372未恢复。",
-        11806 => "NEW单次主击；真实水火棍、MP3、2秒冷却；原动作声音，242/243派生及棍影未恢复。",
-        11026 => "NEW单次主击；真实铁枪、MP3、4秒冷却；原动作声音，746及原三飞行段未恢复。",
+        11063 => "NEW单NPC主击；显式世界五属性、真实拳套、1秒冷却；原动作命中特效声音；NEW主击提交触发2377聚气+1，不执行Recovery或原Wait3时序。",
+        11798 => "NEW单NPC主击；真实拳套1005、显式五属性、源伤害X200、NEW2秒冷却；原完整动作与lhqfA/C声音。Go/Hit特效、眩晕、子239、弹道与群攻未执行。",
+        11793 => "NEW单NPC主击；真实拳套normal-attack与显式五属性，源伤害X180，1秒冷却；原完整动作、Sphere一层命中与bwqC。双手Ready及三null-Sprite层禁用；未执行眩晕、子236、弹道与群攻。",
+        11802 => "NEW单NPC主击；真实水火棍、显式五属性、1秒冷却；原动作和命中声，194无声。导弹69、2340/2341、扇形群攻与命中特效未恢复。",
+        11803 => "NEW单NPC主击；真实水火棍、显式五属性、1秒冷却；原动作和命中声，194无声。NEW停步可取消，与原可移不可取消不同；群攻、596/2342与原Go特效未恢复。",
+        11049 => "NEW单NPC主击；真实锡杖、显式五属性、2秒冷却；原动作与194原声，176无声。NEW停步可47取消/1.2米，与原可移不可取消/6米不同；群攻与603/2372未恢复。",
+        11806 => "NEW单次主击；真实水火棍、2秒冷却；原动作声音，242/243派生及棍影未恢复。",
+        11026 => "NEW单次主击；真实铁枪、4秒冷却；原动作声音，746及原三飞行段未恢复。",
         _ => "先选择服务器已确认的技能，查看当前可用内容。"
     };
     // Display only a current, exactly admitted continuation descriptor. Neither

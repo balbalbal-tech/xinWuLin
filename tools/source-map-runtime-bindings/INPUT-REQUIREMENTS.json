@@ -1,0 +1,131 @@
+{
+  "definitionWitnesses": [
+    {
+      "path": "raw/maps__map_list.ini",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "provenance": "original GS input",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb"
+    },
+    {
+      "path": "raw/servercfg.ini",
+      "bytes": 424,
+      "sha256": "8546c40e0c831407ad6cf0cb3d680c33ddce038189a0898d936160b12f34a40e",
+      "provenance": "original GS input",
+      "gitBlob": "a8507773f55d0ee9de33b3a6931e5787b150df3e"
+    },
+    {
+      "path": "raw/maps__worldset_1.ini",
+      "bytes": 4216,
+      "sha256": "85273441da2d1a156de82d7869e1a054258ae4831d8163df25ba8c0c7850435d",
+      "provenance": "original GS input",
+      "gitBlob": "aa59b5ebd5c501ebdef643bef57364d8aabe4fed"
+    },
+    {
+      "path": "effective-map-catalog.json",
+      "bytes": 1374099,
+      "sha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+      "provenance": "derived effective catalog",
+      "gitBlob": "855188d2b61a589a285cfaacd7e800d10fdcd07a"
+    }
+  ],
+  "tcpFixtureFiles": [
+    {
+      "bytes": 178181,
+      "sha256": "899b7048ccd7798ebe9c6864f6ead1ab279c4a63309a0db36c483d27d6492d71",
+      "gitBlob": "94ab3c9bb1ad9cba6300397830797ac15c8159d2",
+      "path": "server-business/ModernLua/data/npc-learning/autoexec.source.base64"
+    },
+    {
+      "bytes": 1525,
+      "sha256": "9c2d4b0d4bd7e4c68304f06d2b1c26c57f06d913730959fc7d3bec3ffb0b06fe",
+      "gitBlob": "a5ea2d0956c5b464794878729c41f77dead25458",
+      "path": "server-business/ModernLua/data/npc-learning/functions.source.base64"
+    },
+    {
+      "bytes": 2437,
+      "sha256": "367611bfbad6770c774ab742bfb88a153ade4af962a938ed7d0a2041004dc2d9",
+      "gitBlob": "484a54d428ec193ba3f49e3ca725f0292463f517",
+      "path": "server-business/ModernLua/data/npc-learning/gather-skills.source.base64"
+    },
+    {
+      "bytes": 10421,
+      "sha256": "9c8510e251831181c47f04a556da0f4d5a54dd5220d480d2534978b490eea4d9",
+      "gitBlob": "6854dd6e4bf0a760e183f283e25c47eaa86bb524",
+      "path": "server-business/ModernLua/data/npc-learning/learning.module.base64"
+    },
+    {
+      "bytes": 10229,
+      "sha256": "e39243e84070f1ef073178d5f6cff32dfc571dad365a28b17ea539a0c6c57404",
+      "gitBlob": "e1cdde82cf025d3484c599da46ce849141d82bb7",
+      "path": "server-business/ModernLua/data/npc-learning/learning.source.base64"
+    },
+    {
+      "bytes": 5769,
+      "sha256": "b7cbfab4a2653d39bca5714dbc14b36f46c2b443430248375e1c2b0f3bb83642",
+      "gitBlob": "9fb9fe1a34cd829b24d977c0a3bf7de10e3957c8",
+      "path": "server-business/ModernLua/data/npc-learning/old-system.source.base64"
+    },
+    {
+      "bytes": 1757,
+      "sha256": "e3e4b799b392522b32272cac88a06ba11c1f52552c5704315a0ab05e2382dee9",
+      "gitBlob": "63a65fa6ae98e20f476b01217be0ca2f737dbfc7",
+      "path": "server-business/ModernLua/data/npc-learning/sources.json"
+    },
+    {
+      "bytes": 9321,
+      "sha256": "1001712efe34aa59dc494797d7e6039318aabd86ee36a814c4f8da4cd61a25fe",
+      "gitBlob": "3392336a3f59cebe6018aba9d34c7366729d8ea8",
+      "path": "server-business/ModernLua/data/npc-learning/switch.source.base64"
+    },
+    {
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "gitBlob": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"
+    },
+    {
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "gitBlob": "659a24e356cd5d15a1c1ca29884da38781f14921",
+      "path": "server-business/Online/CombatTestMap/Resources/quanzhou-west-navigation.json.gz"
+    },
+    {
+      "bytes": 1463,
+      "sha256": "5a3b3c75042a3bd50d4f49266b0c3d86fb93912a43b8fdc6bbd0c0b9fdbd5551",
+      "gitBlob": "900a56d93f6208e24042d7d597a4fbf716669ed1",
+      "path": "docs/mobile-bootstrap-godot/godot-static-projection.json"
+    },
+    {
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "gitBlob": "659a24e356cd5d15a1c1ca29884da38781f14921",
+      "path": "client/assets/maps/10008_quanzhoufuxi/navigation.json.gz"
+    },
+    {
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "gitBlob": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+      "path": "client/assets/maps/10025_quanzhou/navigation.json.gz"
+    }
+  ],
+  "mapsPackage": {
+    "bytes": 27162910,
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+  },
+  "linuxX64NativeBridge": {
+    "filename": "libbusiness_lua.so",
+    "bytes": 266888,
+    "sha256": "7030d6cf500ed57a997499c9dc7e42276a754ab1400ee431880ec5efadf7f0e2",
+    "source": "fixed b761 bridge plus official Lua 5.5.1",
+    "otherPlatformBuildIdentity": "not evaluated",
+    "scope": "Historical TCP build identity only, not a universal binary pin for future rebuilds; not required by the three-layer startup-only runner."
+  },
+  "sourceLaunchPayloads": "Use an independently valid original source launch configuration. This package does not include or relocate its original loose-table and visual catalog payloads.",
+  "definitionWitnessRepository": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "commit": "2dfd68d3f3bca035baff9d801ee1ea66f6d53f3a",
+    "root": "tools/gs-map-source-catalog",
+    "upstreamGsRevision": "5988037fa7f800370581c30c23d3b12a37655a9c"
+  }
+}
