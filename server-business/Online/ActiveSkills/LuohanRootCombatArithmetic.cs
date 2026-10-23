@@ -42,9 +42,7 @@ internal static class LuohanRootCombatArithmetic
         "source-Type1-ActiveSkillArithmetic-defense-NEW-fixed4-percent3-penetration10;"+
         "NEW-effectiveLevelDiff0-dodge0-Dacheng-accuracy120-source-hitcap95;"+
         "source-Series7-table-NEW-indices0,0-critical0-destiny0;no-fetter-draw-application177178-missile-dispatch";
-    private static readonly Lazy<SourceDamageLifeParameters> SourceParameters=new(ReadSourceParameters);
-    internal static void ValidateSource(){_=SourceParameters.Value;}
-    private static SourceDamageLifeParameters ReadSourceParameters()
+    internal static void ValidateSource()
     {
         var row=LuohanSource.Row(35,1);
         if(row.SkillId!=35||row.Level!=1||row.DamageX!=95||row.DamageProbabilityB!=20||row.DamageProbabilityX!=100||
@@ -52,13 +50,7 @@ internal static class LuohanRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,95,0,0,0,20,0,100,100"||
            row.StateVector!="state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25")
             throw new InvalidDataException("luohan_root_exact_source35_L1");
-        var records=RuntimeSkillCostSource.ReadConfiguredLevel(35,1);
-        var damage=records.Where(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB").ToArray();
-        if(damage.Length!=1||damage[0].Index!=1||damage[0].Value!=row.DamageVector)
-            throw new InvalidDataException("luohan_root_lua_damage_identity");
-        var parameters=SourceDamageLifeParameters.Parse(new(damage[0].Category,damage[0].Index,damage[0].Value));
-        if(parameters.Maximum!=0)throw new NotSupportedException("luohan_root_factor_cap_not_admitted");
-        return parameters;
+        _=SourceType1PrimaryParameters.Current.Require(35,1);
     }
     private static ExplicitZeroAttackDomain Domain()=>ExplicitZeroAttackDomain.Require(
         ExplicitZeroAttackDomain.RequiredOwnerByteOffsets.ToArray().ToDictionary(x=>x,_=>0),true);
@@ -122,7 +114,7 @@ internal static class LuohanRootCombatArithmetic
     internal static BladeRootCombatTrace ResolveFuhu(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
         =>ResolveClosed(s,hp,probabilitySeed,externalSeed,health,grant,Primary.Fuhu);
-    private enum Primary { Luohan, Jiaye, Weituo, Wenshu, Daxumi, Fuhu }
+    private enum Primary { Luohan=35, Jiaye=36, Weituo=38, Wenshu=39, Daxumi=41, Fuhu=46 }
     private static BladeRootCombatTrace ResolveClosed(LuohanMagicAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,Primary source,DaxumiTargetDefenseSnapshot? targetDefense=null)
     {
@@ -146,9 +138,8 @@ internal static class LuohanRootCombatArithmetic
         uint probability=hit.NextSeed,external=externalSeed;int draws=1,externalDraws=0;
         int? actorDraw=null,weaponDraw=null,attack=null,weapon=null,raw=null;
         ProbabilityDraw? factor=null,maximum=null,midpoint=null;ActiveDamageTrace? type1=null;BladeRootCombatSettlement? settlement=null;
-        var parameters=source==Primary.Luohan?SourceParameters.Value:jiaye?JiayeRootCombatArithmetic.Parameters:null;
-        int factorProbability=parameters is null?TrainingArithmetic.Probability(new(0,20,0,100,100,0,0,1)):
-            TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
+        var parameters=SourceType1PrimaryParameters.Current.Require((int)source,1);
+        int factorProbability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
         ProbabilityDraw? amplifier=null;int groupPercent=0;
         if(!hit.Passed)return Trace("miss");
         if(daxumi)
@@ -175,7 +166,7 @@ internal static class LuohanRootCombatArithmetic
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;
         uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,fuhu?70:daxumi?200:wenshu?70:weituo?80:parameters!.Coefficients.X,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sourceZ:fuhu?90:0,sampledWeapon:weapon);
+        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,parameters.Coefficients.X,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sourceZ:parameters.Coefficients.Z,sampledWeapon:weapon);
         var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
         if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
             throw new InvalidDataException("luohan_type1_critical_series");

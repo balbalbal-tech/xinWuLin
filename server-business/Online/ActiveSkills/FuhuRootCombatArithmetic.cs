@@ -25,6 +25,7 @@ internal static class FuhuRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100"||row.StateVector!=""||
            MobileFuhuWeaponCatalog.Detail!=8||MobileFuhuWeaponCatalog.Particular!=86)
             throw new InvalidDataException("fuhu_root_exact_source46_L1");
+        _=SourceType1PrimaryParameters.Current.Require(46,1);
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>

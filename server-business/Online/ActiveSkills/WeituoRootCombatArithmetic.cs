@@ -25,6 +25,7 @@ internal static class WeituoRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,80,0,0,0,20,0,100,100"||
            row.StateVector!="state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,10")
             throw new InvalidDataException("weituo_root_exact_source38_L1");
+        _=SourceType1PrimaryParameters.Current.Require(38,1);
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>

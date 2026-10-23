@@ -25,6 +25,7 @@ internal static class WenshuRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,70,0,0,0,20,0,100,100"||
            row.StateVector!="state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,20")
             throw new InvalidDataException("wenshu_root_exact_source39_L1");
+        _=SourceType1PrimaryParameters.Current.Require(39,1);
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>

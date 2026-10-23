@@ -40,6 +40,7 @@ internal static class DaxumiRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"||
            row.AmplifierVector!="damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100")
             throw new InvalidDataException("daxumi_root_exact_source41_L1");
+        _=SourceType1PrimaryParameters.Current.Require(41,1);
     }
     internal static void ValidateDefense(DaxumiTargetDefenseSnapshot? target)
     {
