@@ -1,0 +1,125 @@
+{
+  "baseCommit": "00261e3cd2f57425df72541472e6f3cb538fc2a7",
+  "scope": "Thirteen production files, two actual bounded tests and two validation documents. Explicit fixed-only shared Population profile; old null/default preserved. No deployment or listener.",
+  "files": [
+    {
+      "path": "docs/source-world/fixed-population-shared-profile-20261023/README.md",
+      "bytes": 6152,
+      "sha256": "4932dd1beb02a19f66887dc820b396303349b335c81b3be47c5fdf68f19bd328",
+      "gitBlob": "439deac7a789c645e57f0752adc1c81ad55b397c",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/fixed-population-shared-profile-20261023/RESULT.json",
+      "bytes": 4730,
+      "sha256": "f64d9e01092f5c474b895804fccce6cf321e66b91a6a52cf46bcb6213c22d631",
+      "gitBlob": "9349ca753324cff3273ca9beaaaf979413021fb9",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "bytes": 20185,
+      "sha256": "3d887ad0d73f55234508fe018544487d63162d4ee6d0a512626a788148a36a49",
+      "gitBlob": "d1ea0e1bf8e44d76d18f14f15b3453d1d7ea837c",
+      "baselineBlob": "d76d7850ca7d3d4e7d156256bbaddfc8d819e051"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 95431,
+      "sha256": "081d06b3bfd8966a6383ad37d7c528f9baddc68d412ef803ea267868d7c1a3da",
+      "gitBlob": "f8c64a88c9842215ddb286376d49313a37578357",
+      "baselineBlob": "9ea4d9132038dc98bcf96befa85ac148f9b700d4"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileTaskConfiguration.cs",
+      "bytes": 2358,
+      "sha256": "74b66a67ec4476d6fdca1fc844409ef9a731b50644e2b31a091705d1feaa7aa1",
+      "gitBlob": "c2875cec4ac302a606e324b2efc9ec6ec4690e45",
+      "baselineBlob": "077e840c586fa123a9d3dbfac59d4b8cfe5f91bc"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 132440,
+      "sha256": "077e52f8cd5f346779d65b93079ef83e5bac83089989f28a90f64d7e900d0949",
+      "gitBlob": "e59dd3bbc844692780c3e62bca435095f06e9fde",
+      "baselineBlob": "4a0b99d7b522ce20a84520e0a5cf8354ce11fa96"
+    },
+    {
+      "path": "server-business/Online/MobileBootstrapLaunch.SourceWorld.cs",
+      "bytes": 3518,
+      "sha256": "eb5d939135e822d81bc35a7e31ed723976c5230e1d851a4da5320f4c7a213243",
+      "gitBlob": "03902b84fe3244c5f29cdcd48bcbbbda9063e906",
+      "baselineBlob": "729ad32014bb34284b73cef7646055aa03ab948e"
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryMapEntry.cs",
+      "bytes": 17831,
+      "sha256": "e14c7fcdfb4bf194b687eaba40d9cda6feda0073c6b131c59f426a37f43cf8ce",
+      "gitBlob": "3daac837d36cff8a4b05dda75df2187761c95aeb",
+      "baselineBlob": "ae5f0b1c60b50dbcd5e463d15a4c48510fcdc3d1"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.Fixed.cs",
+      "bytes": 4249,
+      "sha256": "27d371231b497b6692fb837c741e2d7a0903cc47fc5838d2b5eef55fe27b5afd",
+      "gitBlob": "3bd0735805cd75451b7cd8bec151933c3720e3a9",
+      "baselineBlob": "756e872cf54a8199a8fc20f6917be6b16dcbd93d"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "bytes": 34986,
+      "sha256": "6503efbef5e7312000fb17c4888acb00bfe71bee75bdf53de68013c8b86909b5",
+      "gitBlob": "1eadd69154473be72132f6927d47c5af6fb89ebd",
+      "baselineBlob": "42febe846000c935641d3b2c4fd25304db27d9a1"
+    },
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 11818,
+      "sha256": "3f93b3c3edd90f359d76595e93c0c2d1f056f501dfae20fcad299f3ea75f3af7",
+      "gitBlob": "bb91bc61b885ef0856855dea306170f240b5280e",
+      "baselineBlob": "e42ea304f15b7e7c0145b683b4ba6b03c978559d"
+    },
+    {
+      "path": "server-business/Online/SourceFixedSharedRegionSession.cs",
+      "bytes": 5190,
+      "sha256": "05879292c68c760ff693416c20dbf04bba86cf6bb8f4f739fc30736374d402d5",
+      "gitBlob": "2ad5343de836b251c65f546dfb4509c29fb26a25",
+      "baselineBlob": "84a6b1f78d5072b38c290416d1e281d1178509c3"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.Fixed.cs",
+      "bytes": 7632,
+      "sha256": "c6f899eb9c55b70eb4a9e3c3abf3665c1e198ad675c79ef16ff0e2ff48430601",
+      "gitBlob": "51ab6ba9b76a4bbf6089f97bb20d75af8099a0b3",
+      "baselineBlob": "b2b7b2aad93e7ec46739402982ec24c623c8c9d9"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "bytes": 11029,
+      "sha256": "cf70584ac74dea88812244b6ff2be8b9533e88aa0559c1461172225815020e0a",
+      "gitBlob": "3eb22c3d932c503f7c8cdae806049246bcee3a9f",
+      "baselineBlob": "82e3574cd008388b3beab0784a80d88be03e0d76"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 22860,
+      "sha256": "e531f47686a669dd24733b61a14cab3f7aa533d36bceeb8cdf5d06ba2273faec",
+      "gitBlob": "25cf3bdec8356d26807d0733fdcfdfc08e13691a",
+      "baselineBlob": "ff67ea18f4eae9f90f86e513ffa9f92523ccdfac"
+    },
+    {
+      "path": "tests/SourceFixedPopulationShared/Program.cs",
+      "bytes": 15853,
+      "sha256": "4a0437a3ac0303b5fefca3f3ac4254872e227db30a516533cb79c64b162eb081",
+      "gitBlob": "0850701f078b860bc7ddcd53b4f6e34cb5e755e1",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceFixedPopulationShared/SourceFixedPopulationShared.csproj",
+      "bytes": 487,
+      "sha256": "de5159687d584696fc0deae83fa0c4ef2eeb1d5aabd40a0886c55156e37ae05f",
+      "gitBlob": "fc73249b7275f39478816efd8696773164784c83",
+      "baselineBlob": null
+    }
+  ]
+}

@@ -17,22 +17,49 @@ internal sealed partial class SourceWorldPopulation
     internal const string MembershipPolicy="NEW-map-level-region0-sampler/private-single-root-shim/native-direction0-v1";
     internal SourceWorldStartup Startup {get;}
     internal string WorldEpoch {get;}=System.Guid.NewGuid().ToString("N");
+    private readonly List<MobileOrdinaryMapEntry> ownedEntries=[];
     internal IReadOnlyList<MobileOrdinaryMapEntry> Entries {get;}
+    private readonly object fixedLifecycleGate=new();
+    private SourceFixedSharedRegionSession? fixedSession;
+    internal bool UsesSharedFixed=>Startup.FixedPopulation?.MembershipProfile is not null;
+    internal bool SharedFixedClosed=>fixedSession is null||fixedSession.IsClosed;
+    internal void CloseSharedFixed() {lock(fixedLifecycleGate)fixedSession?.Dispose();}
+    internal void RetrySharedFixedCleanup()
+    {
+        lock(fixedLifecycleGate)
+        {
+        List<Exception> failures=[];
+        foreach(var entry in Entries){try{entry.Dispose();}catch(Exception ex){failures.Add(ex);}}
+        if(failures.Count==0){try{fixedSession?.RetireRemaining();CloseSharedFixed();}catch(Exception ex){failures.Add(ex);}}
+        if(failures.Count>0)throw new AggregateException("fixed_shared_cleanup_pending",failures);
+        }
+    }
     internal IReadOnlyList<SourceWorldAttemptOutcome> Outcomes=>Array.AsReadOnly(outcomes);
     internal IReadOnlyList<SourceNpcAdmissionReceipt> Receipts=>receipts.AsReadOnly();
     private readonly SourceWorldAttemptOutcome[] outcomes;
     private readonly List<SourceNpcAdmissionReceipt> receipts=[];
     private readonly Dictionary<MobileOrdinaryMapEntry,SourceNpcAdmissionReceipt> byEntry=new(ReferenceEqualityComparer.Instance);
+    internal Action<string>? SharedProfileFaultForTest {get;set;}
     private bool committed;
     internal long Queued82 {get;private set;}
     internal static SourceWorldPopulation Create(SourceWorldStartup startup,TimeProvider time,
-        NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,IEnumerable<uint> occupied)
-        =>new(startup,time,registry,world,occupied);
-    private SourceWorldPopulation(SourceWorldStartup startup,TimeProvider time,NewMobileRuntimeRegistry registry,
-        New_MobileWorldRegionOwner world,IEnumerable<uint> occupied)
+        NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,IEnumerable<uint> occupied,
+        Action<SourceWorldPopulation>? retainOwnership=null)
     {
-        Startup=startup;var plan=startup.Plan;var used=occupied.ToHashSet();var entries=new List<MobileOrdinaryMapEntry>();
-        outcomes=new SourceWorldAttemptOutcome[plan.Attempts.Count];
+        if(startup.FixedPopulation?.MembershipProfile is not null&&retainOwnership is null)
+            throw new InvalidOperationException("fixed_shared_retained_owner_required");
+        var population=new SourceWorldPopulation(startup);
+        lock(population.fixedLifecycleGate)
+        {
+            retainOwnership?.Invoke(population); // Before any root or session allocation.
+            population.Initialize(time,registry,world,occupied);return population;
+        }
+    }
+    private SourceWorldPopulation(SourceWorldStartup startup)
+    {Startup=startup;outcomes=new SourceWorldAttemptOutcome[startup.Plan.Attempts.Count];Entries=ownedEntries.AsReadOnly();}
+    private void Initialize(TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,IEnumerable<uint> occupied)
+    {
+        var startup=Startup;var plan=startup.Plan;var used=occupied.ToHashSet();var entries=ownedEntries;
         try
         {
             for(int ordinal=0;ordinal<plan.Attempts.Count;ordinal++)
@@ -55,9 +82,15 @@ internal sealed partial class SourceWorldPopulation
                 {outcomes[ordinal]=Result("allocation",error.Message,uid);}
             }
             CreateFixedEntries(time,registry,world,used,entries);
-            Entries=entries.AsReadOnly();
+
         }
-        catch(Exception error){CleanupAfterStartupFailure(entries,error);throw;}
+        catch(Exception error)
+        {
+            if(UsesSharedFixed)
+            {try{RetrySharedFixedCleanup();}catch(Exception cleanup){throw new AggregateException("fixed_shared_initialization_cleanup",error,cleanup);}}
+            else CleanupAfterStartupFailure(entries,error);
+            throw;
+        }
     }
     internal void CommitMembership()
     {
@@ -91,7 +124,7 @@ internal sealed partial class SourceWorldPopulation
         if(Startup.PlanV2 is {} v2)
         {
             var fixedPart=v2.FixedPart;
-            return new{profile=Startup.Identity.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+            var result=new{profile=Startup.Identity.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
                 joinExclusions=v2.JoinExclusions is {} exclusions?new {profile=SourceJoinExclusionPolicy.Profile,exclusions.IdentitySha256,
                     exclusions.SourceGsMapId,exclusions.SourceInventorySha256,exclusions.IniSourceSha256,exclusions.DatSourceSha256,
                     exclusions.ExcludedIni,exclusions.ExcludedDat}:null,
@@ -105,6 +138,11 @@ internal sealed partial class SourceWorldPopulation
                     e.RegionPath,e.RecordIndex,e.SourceTemplateKey,IdentitySha256=e.Plan?.IdentitySha256,e.Blocker}),
                 perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),
                 failures=outcomes.Where(o=>!o.Attached).GroupBy(o=>new{o.Phase,o.Reason}).Select(g=>new{g.Key.Phase,g.Key.Reason,count=g.Count()})};
+            if(fixedPart.MembershipProfile is null)return result;
+            var shared=System.Text.Json.JsonSerializer.SerializeToNode(result)!.AsObject();
+            shared["fixedMembershipProfile"]=fixedPart.MembershipProfile;
+            shared["fixedOccupancyScope"]="fixed-only; excludes players, dynamic and retained fixtures; not whole-world terrain evidence";
+            return shared;
         }
         return new{profile=Startup.Identity.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
         attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,

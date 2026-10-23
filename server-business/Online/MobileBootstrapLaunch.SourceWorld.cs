@@ -20,7 +20,7 @@ public static partial class MobileBootstrapLaunch
         uint map=values.GetValueOrDefault("--mobile-map","25") switch{"25"=>25u,"8"=>8u,_=>throw new ArgumentException("source_world_mobile_map")};
         var contractOutput=values.GetValueOrDefault("--mobile-source-world-contract-out");
         if(contractOutput is not null&&!Path.IsPathFullyQualified(contractOutput))throw new ArgumentException("source_world_absolute_contract_required");
-        var source=SourceWorldStartup.Load(Required("--mobile-source-world-config"),Required("--maps"),Required("--mobile-navigation"));
+        var source=SourceWorldStartup.Load(Required("--mobile-source-world-config"),Required("--maps"),Required(map==25?"--adventure-navigation":"--mobile-navigation"));
         var projection=ReadProjection(Required("--mobile-bootstrap-projection"));ValidateGodotProjection(projection);
         if(projection.HeroPrototypeId!=900)throw new InvalidDataException("source_world_hero_prototype");
         return new(projection,Audience:MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,MobileMapId:map,

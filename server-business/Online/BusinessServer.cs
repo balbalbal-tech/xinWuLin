@@ -64,9 +64,13 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null):this(options,time,null) {}
     internal BusinessServer(BusinessServerOptions options,TimeProvider? time,StarterStory.StarterStoryMobileV2Catalog? taskFlowFixture)
+        :this(options,time,taskFlowFixture,false) {}
+    private BusinessServer(BusinessServerOptions options,TimeProvider? time,StarterStory.StarterStoryMobileV2Catalog? taskFlowFixture,bool deferred)
     {
+        if(!deferred&&options.MobileBootstrap?.SourceWorld?.FixedPopulation?.MembershipProfile is not null)
+            throw new InvalidOperationException("fixed_shared_startup_scope_required");
         _sourceSkills = global::Jianxia2.BusinessHost.ActiveSkills.SourceSkillConfiguration.Current;
-        _sourceWorldStartup=options.MobileBootstrap?.SourceWorld?.Revalidate(options.MapsPackage,options.MobileBootstrap.MobileNavigationPath??throw new InvalidDataException("source_world_navigation_required"));
+        _sourceWorldStartup=options.MobileBootstrap?.SourceWorld?.Revalidate(options.MapsPackage,(options.MobileBootstrap.MobileMapId==25?options.AdventureNavigationPath:options.MobileBootstrap.MobileNavigationPath)??throw new InvalidDataException("source_world_navigation_required"));
         _configuredCombatAdmission=ConfiguredWeaponCombatAdmission.Prepare(options.ConfiguredWeaponCombatAdmissionPath,options.SaveDirectory);
         ValidateMobileBootstrapOptions(options);
         if(_sourceWorldStartup is not null)MobileBootstrapLaunch.PrepareSourceWorldSave(options.SaveDirectory,_sourceWorldStartup);
@@ -254,7 +258,16 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _factionTravel=new(_store,_npc,_adventureMaps,(caller,request)=>
                 _peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
+        _listener=new TcpListener(IPAddress.Loopback,options.Port);
+        if(!deferred)InitializeDeferredMobile(options);
+    }
+    private bool _initializationComplete;
+    internal Action<string>? SharedProfileFaultForTest {get;set;}
+    private bool UsesSharedFixedProfile=>_sourceWorldStartup?.FixedPopulation?.MembershipProfile is not null;
+    private void InitializeDeferredMobile(BusinessServerOptions options)
+    {
         InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath,options.MapsPackage);
+        if(UsesSharedFixedProfile)SharedProfileFaultForTest?.Invoke("after-bootstrap");
         _store.ConfigureMobileGrowth(options.MobileBootstrap?.EnableManualLevelUp==true);
         _store.ConfigureMobilePractice(options.MobileBootstrap?.EnableCombatPractice==true);
         _store.ConfigureMobileBasicAttack(options.MobileBootstrap?.EnableCombatBasicAttack==true,options.MobileBootstrap?.EnableGsNpcHealthV2==true?OrdinaryGsHealthDomains.Current.Active:null);
@@ -263,11 +276,82 @@ public sealed partial class BusinessServer:IAsyncDisposable
             options.MobileBootstrap?.EnableCombatHpMedicine==true?MobileHpMedicineSource.Load(Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")):null);
         _store.ConfigureMobileMedicineShortcut(options.MobileBootstrap?.EnableCombatMedicineShortcut==true);
         _store.ConfigureMobileHpMedicineShortcut(options.MobileBootstrap?.EnableCombatHpMedicineShortcut==true);
-        _listener=new TcpListener(IPAddress.Loopback,options.Port);
         InitializeMobileTaskConfiguration();
         InitializeOriginalNpcDialogueStartup(options);
+        _initializationComplete=true;
     }
-    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(!_initializationComplete)throw new InvalidOperationException("business_initialization_incomplete");if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    public sealed class StartupCleanupFailure : AggregateException
+    {
+        public StartupScope Scope {get;}
+        internal StartupCleanupFailure(StartupScope scope,IEnumerable<Exception> errors):base("business_startup_cleanup_pending",errors){Scope=scope;}
+        public void RetryCleanup()=>Scope.RetryCleanup();
+    }
+    public sealed class StartupScope : IDisposable
+    {
+        private readonly object gate=new();
+        private BusinessServer? server;
+        private readonly BusinessServerOptions options;
+        private bool attempted,transferred,closed;
+        private StartupScope(BusinessServer server,BusinessServerOptions options){this.server=server;this.options=options;}
+        internal static StartupScope Create(BusinessServerOptions options,TimeProvider? time)
+        {
+            if(options.MobileBootstrap?.SourceWorld?.FixedPopulation?.MembershipProfile!=SourceFixedPopulationPlan.SharedStationaryMembershipProfile)
+                throw new InvalidOperationException("shared_profile_scope_required");
+            return new(new BusinessServer(options,time,null,true),options);
+        }
+        public BusinessServer Initialize()
+        {
+            lock(gate)
+            {
+                if(attempted||closed||transferred)throw new InvalidOperationException("business_startup_scope_state");
+                attempted=true;server!.InitializeDeferredMobile(options);
+                var result=server;transferred=true;server=null;return result;
+            }
+        }
+        public void RetryCleanup()
+        {
+            lock(gate)
+            {
+                if(closed||transferred)return;
+                attempted=true;server!.CloseSharedProfileResources();closed=true;server=null;
+            }
+        }
+        public void Dispose()=>RetryCleanup();
+    }
+    public static StartupScope CreateUninitialized(BusinessServerOptions options,TimeProvider? time=null)=>StartupScope.Create(options,time);
+    private List<MobileOrdinaryMapEntry>? _sharedStartupEntries;
+    private readonly HashSet<string> _sharedCleanupCompleted=[];
+    // Successful steps are never repeated; failed dependency steps keep backing reachable.
+    private void CloseSharedProfileResources()
+    {
+        lock(_gate)
+        {
+            void Once(string key,Action action){if(_sharedCleanupCompleted.Contains(key))return;SharedProfileFaultForTest?.Invoke("cleanup:"+key);action();_sharedCleanupCompleted.Add(key);}
+            Once("observations",()=>_mobileSourceObservations?.Dispose());
+            Once("timechain",()=>_mobileOriginalTimeChain?.Dispose());
+            Once("entries",()=>
+            {
+                List<Exception> errors=[];
+                if(_mobileOrdinaryMaps is not null){try{_mobileOrdinaryMaps.Dispose();}catch(Exception e){errors.Add(e);}}
+                else if(_sharedStartupEntries is not null)foreach(var entry in _sharedStartupEntries){try{entry.Dispose();}catch(Exception e){errors.Add(e);}}
+                else {try{_mobileOrdinaryCreature?.Dispose();}catch(Exception e){errors.Add(e);}}
+                // A partially initialized Population may not yet have joined the entry list.
+                try{_sourceWorldPopulation?.RetrySharedFixedCleanup();}catch(Exception e){errors.Add(e);}
+                if(errors.Count>0)throw new AggregateException("shared_population_entries_cleanup",errors);
+            });
+            Once("session",()=>_sourceWorldPopulation?.CloseSharedFixed());
+            Once("worlds",DisposeMobileTypedRegions);
+            Once("registries",()=>{if(_mobilePortalRegistries.Count>0){foreach(var registry in _mobilePortalRegistries.Values)registry.Dispose();}else _mobileRegistry?.Dispose();});
+            Once("playerpool",()=>_mobilePortalPlayerPool?.Dispose());
+            Once("talkswitch",()=>_mobileNpcTalkSubsystemSwitch?.Dispose());
+            Once("originalnpc",()=>_mobileOriginalNpcRuntime?.Dispose());
+            Once("taskconfig",()=>_mobileTaskConfiguration?.Dispose());
+            Once("wantedwarrant",()=>_wantedWarrant?.Dispose());Once("wantedlifecycle",()=>_wantedLifecycle?.Dispose());
+            Once("wantedturnin",()=>_wantedTurnIn?.Dispose());Once("wanted",()=>_wanted?.Dispose());
+            Once("npc",_npc.Dispose);Once("store",_store.Dispose);Once("catalog",_worlds.Dispose);Once("stop",_stop.Dispose);
+        }
+    }
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
     private async Task AcceptLoop()
     {
@@ -1127,9 +1211,16 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void Close(MobileCloseReason? reason=null){if(reason is {} value)RecordCloseReason(value);CloseSourceOrder();_close.TrySetResult();}
         internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
     }
+    private readonly SemaphoreSlim _sharedDisposeGate=new(1,1);
     public async ValueTask DisposeAsync()
     {
-        Peer[] peers;lock(_gate){if(_disposed)return;_disposed=true;peers=_peers.Values.ToArray();foreach(var peer in peers)peer.RecordCloseReason(MobileCloseReason.ServiceStop);}
+        if(!UsesSharedFixedProfile){await DisposeCoreAsync();return;}
+        await _sharedDisposeGate.WaitAsync();
+        try{await DisposeCoreAsync();}finally{_sharedDisposeGate.Release();}
+    }
+    private async ValueTask DisposeCoreAsync()
+    {
+        Peer[] peers;lock(_gate){if(_disposed){if(UsesSharedFixedProfile)CloseSharedProfileResources();return;}_disposed=true;peers=_peers.Values.ToArray();foreach(var peer in peers)peer.RecordCloseReason(MobileCloseReason.ServiceStop);}
         List<ExceptionDispatchInfo> errors=[];
         try
         {
@@ -1164,13 +1255,20 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 }
                 if(_unpublishedRecoveryRequired&&!errors.Any(e=>e.SourceException.Message=="ordinary_unpublished_snapshot_shutdown"))
                     errors.Add(ExceptionDispatchInfo.Capture(new InvalidOperationException("ordinary_unpublished_snapshot_shutdown")));
+                if(!UsesSharedFixedProfile)
+                {
                 try{_mobileSourceObservations?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_mobileOriginalTimeChain?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedWarrant?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                }
                 RevokeMobilePlayerConnectionsForShutdown();
+                if(UsesSharedFixedProfile)
+                {try{CloseSharedProfileResources();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}}
+                else
+                {
                 try{if(_mobileOrdinaryMaps is not null)_mobileOrdinaryMaps.Dispose();else _mobileOrdinaryCreature?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{DisposeMobileTypedRegions();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{if(_mobilePortalRegistries.Count>0){foreach(var registry in _mobilePortalRegistries.Values)registry.Dispose();}else _mobileRegistry?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
@@ -1182,6 +1280,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_stop.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                }
             }
         }
         if(errors.Count==1)errors[0].Throw();

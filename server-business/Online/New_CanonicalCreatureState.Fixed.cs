@@ -8,14 +8,25 @@ namespace Jianxia2.BusinessHost;
 internal sealed partial class New_CanonicalCreatureState
 {
     private readonly SourceFixedRootLease? sourceFixedRuntime;
+    private readonly SourceFixedSharedRegionSession? sourceFixedSession;
+    internal void RequireFixedSharedMembership(SourceFixedSharedRegionSession session,New_MobileWorldRegionOwner world,string epoch)
+    {
+        if(!ReferenceEquals(sourceFixedSession,session)||sourceFixedRuntime is null||!Live)throw new InvalidOperationException("fixed_shared_canonical_identity");
+        session.RequireMembership(Guid.Uid,sourceFixedRuntime,world,epoch);
+    }
+    private void RetireFixedRuntime()
+    {
+        if(sourceFixedSession is not null)sourceFixedSession.Retire(Guid.Uid,sourceFixedRuntime!);
+        else sourceFixedRuntime!.Dispose();
+    }
     internal SourceFixedAdmission? SourceFixed {get;}
     internal SourceStationaryRootInspection InspectFixedRuntime()=>sourceFixedRuntime?.InspectEngine()
         ??throw new InvalidOperationException("fixed_root_required");
     internal static New_CanonicalCreatureState CreateFixed(SourceFixedAdmission admission,uint uid,InstGuid instance,
-        object regionOwner,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
-        =>new(admission,uid,instance,regionOwner,time,registry,world);
+        object regionOwner,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,SourceFixedSharedRegionSession? session=null)
+        =>new(admission,uid,instance,regionOwner,time,registry,world,session);
     private New_CanonicalCreatureState(SourceFixedAdmission admission,uint uid,InstGuid instance,object regionOwner,
-        TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+        TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,SourceFixedSharedRegionSession? session)
     {
         ArgumentNullException.ThrowIfNull(admission);ArgumentNullException.ThrowIfNull(regionOwner);
         ArgumentNullException.ThrowIfNull(time);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(world);
@@ -35,8 +46,10 @@ internal sealed partial class New_CanonicalCreatureState
             visual.PrototypeId,visual.ModelId,admission.Plan.DisplayName,admission.Display.X,0,admission.Display.Z,
             0,0,admission.Policy.InternalLevel,0,0,0,0,0,0,0,0,0);
         movement=new(0,0,0,0,0);runtime=null!;
-        sourceFixedRuntime=SourceFixedRootLease.Create(admission,uid,regionOwner,registry,
-            point=>!world.IsRetired&&world.Navigation.Contains(new(point.X,point.Z)));
+        sourceFixedSession=session;
+        sourceFixedRuntime=session is null?SourceFixedRootLease.Create(admission,uid,regionOwner,registry,
+            point=>!world.IsRetired&&world.Navigation.Contains(new(point.X,point.Z))):
+            session.Register(admission,uid,point=>!world.IsRetired&&world.Navigation.Contains(new(point.X,point.Z)),Dispose);
         // No additional fallible work follows lease acquisition; this owner now owns cleanup.
     }
     private Snapshot CaptureFixed()

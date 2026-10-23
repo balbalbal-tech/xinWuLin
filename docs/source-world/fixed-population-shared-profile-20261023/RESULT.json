@@ -1,0 +1,132 @@
+{
+  "baseCommit": "00261e3cd2f57425df72541472e6f3cb538fc2a7",
+  "productionCodePinSha256": "8f6f4d6ff23b0080dfdb28d9653a0e9031b3052d58059229ea7aba9b0ca27d3c",
+  "productionFiles": 13,
+  "compiledCandidateSources": [
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha256": "3d887ad0d73f55234508fe018544487d63162d4ee6d0a512626a788148a36a49"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "081d06b3bfd8966a6383ad37d7c528f9baddc68d412ef803ea267868d7c1a3da"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileTaskConfiguration.cs",
+      "sha256": "74b66a67ec4476d6fdca1fc844409ef9a731b50644e2b31a091705d1feaa7aa1"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "077e52f8cd5f346779d65b93079ef83e5bac83089989f28a90f64d7e900d0949"
+    },
+    {
+      "path": "server-business/Online/MobileBootstrapLaunch.SourceWorld.cs",
+      "sha256": "eb5d939135e822d81bc35a7e31ed723976c5230e1d851a4da5320f4c7a213243"
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryMapEntry.cs",
+      "sha256": "e14c7fcdfb4bf194b687eaba40d9cda6feda0073c6b131c59f426a37f43cf8ce"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.Fixed.cs",
+      "sha256": "27d371231b497b6692fb837c741e2d7a0903cc47fc5838d2b5eef55fe27b5afd"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "sha256": "6503efbef5e7312000fb17c4888acb00bfe71bee75bdf53de68013c8b86909b5"
+    },
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "sha256": "3f93b3c3edd90f359d76595e93c0c2d1f056f501dfae20fcad299f3ea75f3af7"
+    },
+    {
+      "path": "server-business/Online/SourceFixedSharedRegionSession.cs",
+      "sha256": "05879292c68c760ff693416c20dbf04bba86cf6bb8f4f739fc30736374d402d5"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.Fixed.cs",
+      "sha256": "c6f899eb9c55b70eb4a9e3c3abf3665c1e198ad675c79ef16ff0e2ff48430601"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "sha256": "cf70584ac74dea88812244b6ff2be8b9533e88aa0559c1461172225815020e0a"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "sha256": "e531f47686a669dd24733b61a14cab3f7aa533d36bceeb8cdf5d06ba2273faec"
+    },
+    {
+      "path": "tests/SourceFixedPopulationShared/Program.cs",
+      "sha256": "4a0437a3ac0303b5fefca3f3ac4254872e227db30a516533cb79c64b162eb081"
+    }
+  ],
+  "actualChecks": 174,
+  "legacyPrivateChecks": 199,
+  "independentAuthoringEntryChecks": 183,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "logs": {
+    "build-final-tests-05.log": {
+      "bytes": 15000,
+      "sha256": "966059d6cd2d099e931abf1f15523e45873ac0188786dc01d491768256bed05b"
+    },
+    "run-final-05.log": {
+      "bytes": 106908,
+      "sha256": "db0e2129cc845692d7e2b38fafe0163a754309066ab414944c4fc1a1be503c6d"
+    },
+    "build-legacy199.log": {
+      "bytes": 15283,
+      "sha256": "6f8b07b32e2500b0e5df6f46824e0fad89f1e2af826ac244bd2781b4e2381514"
+    },
+    "run-legacy199.log": {
+      "bytes": 902,
+      "sha256": "b8509f326768f975662407483c215029f73d22083d3c2d8e28d7405117d3ee01"
+    },
+    "navigation-authoring/build-integrated-pin02.log": {
+      "bytes": 15507,
+      "sha256": "b46c151b1679ca8a4c081d971464c1eeb66d374b9749b3e4002f35edb456fd1b"
+    },
+    "navigation-authoring/run-integrated-pin02.log": {
+      "bytes": 32845,
+      "sha256": "8ac422f4734ddcab6bcc348d59c26d81a2cf17a7f4902afad4d452eb89bb8ef8"
+    }
+  },
+  "oldNullCompleteBytes": [
+    {
+      "file": "launch.json",
+      "bytes": 3618,
+      "sha256": "41adb487516625a5a251657d16ff15cd9d7c09c4b8f45880b5b241b457fb5ce5",
+      "equal": true
+    },
+    {
+      "file": "public-contract.json",
+      "bytes": 521,
+      "sha256": "1aeee8f7690a00725e0c4e75848149a4da5b5bfada2139df194c8e55752c7259",
+      "equal": true
+    },
+    {
+      "file": "public-contract.json.fixed.json",
+      "bytes": 11945,
+      "sha256": "4d6ca4cd15cd35901590ab851ff06bdf0d75a45c5e775f93844325ddf53ffa1f",
+      "equal": true
+    },
+    {
+      "file": "fixed-source-origins.json",
+      "bytes": 48424,
+      "sha256": "2bbec29737335884df48bb07ae61f6ffd707e936310d1cba8b97f1082d1873b8",
+      "equal": true
+    },
+    {
+      "file": "fixed-source-origins-receipt.json",
+      "bytes": 1016,
+      "sha256": "bb22faef8ff98a4969ac2a8d171312806faa8d2a711f8904884565e65b6bafe9",
+      "equal": true
+    }
+  ],
+  "oldReceiptOnlyDifference": "generatorModuleVersionId",
+  "gameRun": false,
+  "listenerOpened": false,
+  "defaultProfileChanged": false,
+  "fixedOnlyOccupancy": true,
+  "originalInitialDistributionReplayed": false
+}

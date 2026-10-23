@@ -84,23 +84,25 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     }
 
     internal static MobileOrdinaryMapEntry CreateFixed(Jianxia2.Shared.SourceWorld.SourceFixedAdmission admission,uint uid,
-        InstGuid instance,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,ISet<uint> occupiedUids)
+        InstGuid instance,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,ISet<uint> occupiedUids,SourceFixedSharedRegionSession? session=null)
     {
         ArgumentNullException.ThrowIfNull(occupiedUids);
         if(uid==0||!occupiedUids.Add(uid))throw new InvalidOperationException("fixed_runtime_uid_not_reserved");
         New_CanonicalCreatureState? creature=null;
         try
         {
-            var owner=new object();creature=New_CanonicalCreatureState.CreateFixed(admission,uid,instance,owner,time,registry,world);
+            var owner=new object();creature=New_CanonicalCreatureState.CreateFixed(admission,uid,instance,owner,time,registry,world,session);
+            session?.BeforeEntryConstructionForTest?.Invoke();
             var entry=new MobileOrdinaryMapEntry(creature,instance,owner,registry,world);
             entry.releaseFixedUid=()=>occupiedUids.Remove(uid);
             return entry;
         }
-        catch
+        catch(Exception original)
         {
-            // Failed creation keeps its UID gap, like dynamic attempts. In particular,
-            // never reuse an ID after an uncertain native-cleanup failure.
-            creature?.Dispose();throw;
+            // Failed creation keeps its UID gap. The session retains the canonical
+            // cleanup callback even when this MapEntry never returned.
+            try{creature?.Dispose();}catch(Exception cleanup){throw new AggregateException("fixed_entry_creation_cleanup",original,cleanup);}
+            throw;
         }
     }
 
@@ -255,7 +257,6 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     public void Dispose()
     {
         if (disposed) return;
-        disposed = true;
         List<Exception>? failures = null;
         foreach (var entry in entries.Values)
         {
@@ -263,5 +264,6 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
             catch (Exception error) { (failures ??= new()).Add(error); }
         }
         if (failures is not null) throw new AggregateException("ordinary_map_entries_disposal", failures);
+        disposed = true;
     }
 }

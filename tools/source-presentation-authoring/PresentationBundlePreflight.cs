@@ -15,12 +15,12 @@ internal static class PresentationBundlePreflight
   // Whole-byte pins are inherited from the externally pinned reviewed descriptor evidence.
   // This is not a replacement for the client's structural/imported animation checks.
  }
- internal static void Finish(AuthoringRequest r,string output,string prepared,string maps,string nav,string projection,string adventure,
+ internal static void Finish(AuthoringRequest r,string output,string prepared,string maps,string hostMobileNav,string projection,string adventure,
   SourceWorldLaunchConfiguration c,SourceWorldStartup startup,string requestSha)
  {
   string[] host=["--mobile-bootstrap-profile",SourceWorldWire.Profile,"--mobile-bootstrap-projection",projection,
    "--mobile-source-world-config",Path.Combine(prepared,"launch.json"),"--business-data",r.BusinessDataPath,"--maps",maps,
-   "--data-dir",r.SaveDirectory,"--adventure-navigation",adventure,"--mobile-navigation",nav,"--mobile-map",r.MobileMapId.ToString(System.Globalization.CultureInfo.InvariantCulture),"--port",r.Port.ToString(System.Globalization.CultureInfo.InvariantCulture)];
+   "--data-dir",r.SaveDirectory,"--adventure-navigation",adventure,"--mobile-navigation",hostMobileNav,"--mobile-map",r.MobileMapId.ToString(System.Globalization.CultureInfo.InvariantCulture),"--port",r.Port.ToString(System.Globalization.CultureInfo.InvariantCulture)];
   // Parse is a read-only production option validator. It does not invoke Program/Main or prepare a save.
   var parsed=MobileBootstrapLaunch.Parse(host);Input.Require(parsed?.SourceWorld?.Identity==startup.Identity,"host_argument_identity");
   var client=new List<string>{"--business-world-profile","mobile-decompressed-bootstrap-v1","--mobile-bootstrap-profile",SourceWorldWire.Profile,

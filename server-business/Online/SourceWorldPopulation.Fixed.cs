@@ -52,6 +52,7 @@ internal sealed partial class SourceWorldPopulation
         var fixedPlan=combined.FixedPart;
         if(fixedPlan.SourceRecordCount>combined.CombinedBudget.FixedRecordCapacity)
             throw new InvalidOperationException("fixed_population_budget");
+        if(fixedPlan.MembershipProfile is not null)fixedSession=new(registry,world,WorldEpoch);
         fixedOutcomes=new SourceFixedOutcome[fixedPlan.SourceRecordCount];
         for(int ordinal=0;ordinal<fixedOutcomes.Length;ordinal++)
         {
@@ -67,7 +68,8 @@ internal sealed partial class SourceWorldPopulation
             try
             {
                 var instance=InstGuid.Create(1,checked((ushort)Startup.RuntimeMapBinding.MobileMapId),Startup.RuntimeMapBinding.MobileMap.InstanceType);
-                var entry=MobileOrdinaryMapEntry.CreateFixed(admitted,uid,instance,time,registry,world,used);
+                if(fixedSession is not null)SharedProfileFaultForTest?.Invoke("before-fixed:"+ordinal);
+                var entry=MobileOrdinaryMapEntry.CreateFixed(admitted,uid,instance,time,registry,world,used,fixedSession);
                 entries.Add(entry);fixedOutcomes[ordinal]=Result("fixed-allocated-unattached","",uid,true);
             }
             catch(Exception error)when(error is ArgumentException or InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException)
@@ -76,6 +78,7 @@ internal sealed partial class SourceWorldPopulation
     }
     private void CommitFixedMembership()
     {
+        if(fixedSession is not null)SharedProfileFaultForTest?.Invoke("before-fixed-commit");
         var pending=new List<SourceFixedReceipt>();
         foreach(var entry in Entries.Where(e=>e.Creature.SourceFixed is not null))
         {
@@ -83,13 +86,14 @@ internal sealed partial class SourceWorldPopulation
             var loc=root.PrivateShimLocation;
             int actualX=checked(loc.BaseX+(loc.OffsetX>>10)),actualY=checked(loc.BaseY+(loc.OffsetY>>10));
             if(!entry.Sampler.ContainsSubject(entry.Subject)||!root.PoolResolvesSame||!root.SameFifo||!root.AttributeOwnerIsSelf||
-                root.RuntimeUid!=state.Guid.Uid||!ReferenceEquals(root.PrivateShimOwner,entry.RegionOwner)||
+                root.RuntimeUid!=state.Guid.Uid||(fixedSession is null&&!ReferenceEquals(root.PrivateShimOwner,entry.RegionOwner))||
                 !ReferenceEquals(state.CreationIdentity,entry.CreationIdentity)||!state.Live||state.Instance!=entry.Instance||
                 entry.Instance.MapId!=Startup.RuntimeMapBinding.MobileMapId||entry.LoadedWorld is not{IsRetired:false} world||
                 world.Descriptor.MapId!=Startup.RuntimeMapBinding.SourceGsMapId||
                 actualX!=admission.Plan.Native.X||actualY!=admission.Plan.Native.Y||loc.Direction!=0||
                 world.LocateNativePoint(actualX,actualY) is null||!world.Navigation.Contains(new(admission.Display.X,admission.Display.Z)))
                 throw new InvalidOperationException("fixed_population_actual_membership");
+            if(fixedSession is not null)entry.Creature.RequireFixedSharedMembership(fixedSession,world,WorldEpoch);
             pending.Add(new(admission,entry,root.RootLifetime,root.FifoLifetime,entry.CreationIdentity,
                 entry.Creature.SourceGeneration,root.PoolIndex,world,WorldEpoch,entry.Instance));
         }

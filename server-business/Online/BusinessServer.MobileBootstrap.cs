@@ -297,6 +297,7 @@ public sealed partial class BusinessServer
             else if(MobileCrossMapEnabled)
             {
                 var entries=new List<MobileOrdinaryMapEntry>();
+                if(UsesSharedFixedProfile)_sharedStartupEntries=entries;
                 try
                 {
                     entries.Add(MobileBoundedPortalLifetimeEnabled?MobileOrdinaryMapEntry.CreateProjected(template,InstGuid.Create(1,25,1),_time,projection.NativeDirection64,_mobilePortalRegistries[25],_mobileTypedMembers[25].World):MobileOrdinaryMapEntry.Create(template,InstGuid.Create(1,25,1),_time,projection.NativeX,projection.NativeY,projection.NativeDirection64,_mobilePortalRegistries[25]));
@@ -323,7 +324,7 @@ public sealed partial class BusinessServer
                         if(entries.Count!=SourceWorldStartup.RetainedFixtureCount)throw new InvalidOperationException("source_retained_fixture_count");
                         uint sourceMapId=_sourceWorldStartup!.RuntimeMapBinding.MobileMapId;
                         _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup,_time,_mobilePortalRegistries[sourceMapId],_mobileTypedMembers[sourceMapId].World,
-                            entries.Select(e=>e.Subject.SourceNpcId).Concat(_store.State.Characters.Keys));
+                            entries.Select(e=>e.Subject.SourceNpcId).Concat(_store.State.Characters.Keys),population=>_sourceWorldPopulation=population);
                         entries.AddRange(_sourceWorldPopulation.Entries);
                     }
                     if(MobileConfiguredPoolEnabled)
@@ -356,7 +357,7 @@ public sealed partial class BusinessServer
                     _sourceWorldPopulation?.CommitMembership();
                     if(_sourceWorldPopulation is not null)Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(_sourceWorldPopulation.Diagnostics()));
                 }
-                catch(Exception error) {SourceWorldPopulation.CleanupAfterStartupFailure(entries,error);throw;}
+                catch(Exception error) {if(!UsesSharedFixedProfile)SourceWorldPopulation.CleanupAfterStartupFailure(entries,error);throw;}
                 var east=_mobileOrdinaryMaps.Find(25)!;
                 _mobileOrdinaryCreature=east.Creature;_mobileOrdinaryRegionOwner=east.RegionOwner;_mobileOrdinarySubject=east.Subject;
                 subject=_mobileOrdinaryMaps.Find(MobileMap.MobileMapId)!.Subject;

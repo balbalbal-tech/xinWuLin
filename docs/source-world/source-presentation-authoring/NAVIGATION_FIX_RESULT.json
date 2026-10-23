@@ -1,0 +1,88 @@
+{
+  "scope": "Independent source dependency snapshot, not full current-main checkout. Published authoring 77a961 source plus three tool edits; original audited dynamic Host closure plus published HP r2 four runtime files, published shared-owner ten files, and entry-code-pin-02 thirteen files (27 overlays, 26 distinct).",
+  "toolBaselineCommit": "77a961a0ede9ef0032c590ecf612e52d6f5ea0ca",
+  "entryIntegrationCodePinSha256": "8f6f4d6ff23b0080dfdb28d9653a0e9031b3052d58059229ea7aba9b0ca27d3c",
+  "entryIntegrationStatus": "Immutable integration pin, not a publication claim",
+  "buildInputsSha256": "bd6b3b9c9cc91d6e5b7ac77d3680942de1b34a6baaccf394daf57a82532adf67",
+  "buildInputFiles": 2882,
+  "sdk": "8.0.426",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "command": "dotnet build tests/SourcePresentationAuthoring/SourcePresentationAuthoring.Tests.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false -p:ClientOutput=ABS_VERIFIED_CLIENT_OUTPUT"
+  },
+  "run": {
+    "checks": 183,
+    "entryFactory": "BusinessEntry.CreateServer(BusinessServerOptions)",
+    "actualArgumentsFromGeneratedOutput": true,
+    "map25Fixed": {
+      "sourceMapId": 100,
+      "membershipProfile": "NEW-fixed-shared-stationary-v1",
+      "fixedRecords": 38,
+      "fixedAllocated": 38,
+      "fixedAttached": 38
+    },
+    "map8Dynamic": {
+      "sourceMapId": 105,
+      "attempted": 351,
+      "allocated": 303,
+      "attached": 303,
+      "outsideNavigation": 48,
+      "fixedRecords": 10,
+      "fixedReady": 0,
+      "fixedKindPolicy": [
+        6
+      ]
+    },
+    "bothServersDisposed": true,
+    "bothPortsZero": true,
+    "startAsyncCalled": false,
+    "listenerOpened": false,
+    "gameRun": false,
+    "uiRun": false,
+    "originalDistributionReplayed": false,
+    "isolatedWorldInitialized": true,
+    "testOwnedSaveCreated": true
+  },
+  "navigation": {
+    "hostMobileMap8Sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+    "adventureMap25Sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "sourceUsesCurrentMap": true,
+    "sameSnapshotStructuralValidation": true
+  },
+  "negativeCoverage": [
+    "missing/null/malformed external host navigation pin",
+    "wrong pin",
+    "repinned map25 in mobile8 slot",
+    "repinned map8 in adventure25 slot",
+    "same valid scene but different source snapshot bytes",
+    "existing output preserved",
+    "existing separate save preserved",
+    "original authoring source/resource/path/symlink/schema rejection suite"
+  ],
+  "businessData": "Actual pinned npc-learning six source blobs and derived module, not Online source directory. Bounded factory uses test-owned new saves; authoring itself does not construct a server.",
+  "nativeEnvironment": "Test process environment included the previously audited bridge path; no claim that setting it proves actual loading.",
+  "logs": [
+    {
+      "path": "build-integrated-pin02.log",
+      "bytes": 15507,
+      "sha256": "b46c151b1679ca8a4c081d971464c1eeb66d374b9749b3e4002f35edb456fd1b"
+    },
+    {
+      "path": "run-integrated-pin02.log",
+      "bytes": 32845,
+      "sha256": "8ac422f4734ddcab6bcc348d59c26d81a2cf17a7f4902afad4d452eb89bb8ef8"
+    }
+  ],
+  "cliCommand": "dotnet Jianxia2.BusinessHost.Tests.dll ABS_FIXED_REQUEST ABS_DYNAMIC_REQUEST ABS_NEW_TEST_OUTPUT",
+  "limitations": [
+    "No sockets, user sessions, GUI or gameplay acceptance.",
+    "READY remains offline preparation only; no constructor execution during authoring.",
+    "New Host map-specific source-navigation selection is required together with this tool fix.",
+    "No raw source package, assets, saves or prepared bundles included in candidate."
+  ],
+  "supersedesManifestSha256": "def8cac986116e0f178eb49cd0a367377a8a37ef6a7772a16f0ce4ceca60acf3",
+  "hostDllSha256": "436840a6eba082b91cb289f9ad0dd062d9610bff041b20bfd7c00b3da5535372",
+  "testDllSha256": "34b6c79e6a3edd25e72c7d6dadd87e113cd6af67e9a71b65deff1f85d84ca688"
+}

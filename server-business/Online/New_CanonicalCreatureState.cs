@@ -329,7 +329,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     {
         if (!live) return;
         long next = checked(revision + 1);
-        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=SourceDisplayOnly?false:runtime.CaptureHealth().IsDead;if(sourceFixedRuntime is not null)sourceFixedRuntime.Dispose();else if(sourceRuntime is not null)sourceRuntime.Dispose();else runtime.Dispose();live = false; revision = next;
+        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=SourceDisplayOnly?false:runtime.CaptureHealth().IsDead;if(sourceFixedRuntime is not null)RetireFixedRuntime();else if(sourceRuntime is not null)sourceRuntime.Dispose();else runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.

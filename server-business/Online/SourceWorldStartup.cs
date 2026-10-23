@@ -178,6 +178,8 @@ public sealed partial class SourceWorldStartup
             SourceVisualCatalog.Load(visualConfig,visualEvidence,c.VisualEvidenceSha256);
         var nav=MetricNavigation.LoadSnapshot(navBytes,navigationPath.EndsWith(".gz",StringComparison.OrdinalIgnoreCase),binding.MobileMap);
         var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
+        if(c.FixedPopulation?.MembershipProfile is not null&&c.PlanVersion!=2)
+            throw new InvalidDataException("fixed_membership_requires_plan_v2");
         if(c.PlanVersion is not (null or 1 or 2)||c.PlanVersion==2&&c.FixedPopulation is null)
             throw new InvalidDataException("source_world_explicit_v2_fixed_configuration_required");
         var exclusions=c.JoinExclusions is null?null:SourceJoinExclusionPolicy.Compile(c.JoinExclusions,catalog,map);

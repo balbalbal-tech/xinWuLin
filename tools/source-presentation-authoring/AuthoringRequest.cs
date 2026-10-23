@@ -5,7 +5,7 @@ namespace Jianxia2.SourcePresentationAuthoring;
 public sealed record AuthoringRequest(int Version,string Mode,int SourceGsMapId,uint MobileMapId,string EnvelopePath,string EnvelopeSha256,
  string DynamicCatalogSha256,string? FixedCatalogSha256,string DescriptorCatalogPath,string DescriptorCatalogSha256,string DescriptorEvidencePath,string DescriptorEvidenceSha256,string DescriptorId,string MapsPath,string NavigationPath,
  string AssetRoot,string HostProjectionPath,string HostProjectionSha256,string BusinessDataPath,
- string AdventureNavigationPath,string AdventureNavigationSha256,string SaveDirectory,int Port);
+ string AdventureNavigationPath,string AdventureNavigationSha256,string HostMobileNavigationPath,string HostMobileNavigationSha256,string SaveDirectory,int Port);
 internal static class Input
 {
  internal static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=32,WriteIndented=true};

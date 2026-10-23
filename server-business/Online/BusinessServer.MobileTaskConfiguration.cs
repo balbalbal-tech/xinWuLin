@@ -21,6 +21,7 @@ public sealed partial class BusinessServer
         }
         catch(Exception failure)
         {
+            if(UsesSharedFixedProfile)throw; // The externally held startup scope owns all cleanup/retry.
             // NEW constructor failure cleanup, before any listener/timer starts.
             // Load itself releases its table and partial configuration on error.
             // Keep the original failure and continue cleanup after any other fault.

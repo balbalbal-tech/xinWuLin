@@ -16,7 +16,7 @@ public static class SourcePresentationAuthor
  {
   Input.Hex(requestSha256,64);
   var requestBytes=Input.Read(requestPath,65536,requestSha256);var r=Input.Parse<AuthoringRequest>(requestBytes);
-  foreach(string pin in new[]{r.EnvelopeSha256,r.DynamicCatalogSha256,r.DescriptorCatalogSha256,r.DescriptorEvidenceSha256,r.HostProjectionSha256,r.AdventureNavigationSha256})Input.Hex(pin,64);
+  foreach(string pin in new[]{r.EnvelopeSha256,r.DynamicCatalogSha256,r.DescriptorCatalogSha256,r.DescriptorEvidenceSha256,r.HostProjectionSha256,r.AdventureNavigationSha256,r.HostMobileNavigationSha256})Input.Hex(pin,64);
   Input.Require(r.Version==1&&r.Mode is "fixed-placeholder" or "dynamic-placeholder"&&r.SourceGsMapId>0&&r.MobileMapId is 8 or 25&&r.Port is >0 and <=65535,"request_policy");
   output=Input.PathCheck(output,false).TrimEnd(Path.DirectorySeparatorChar);Input.Require(!Directory.Exists(output)&&!File.Exists(output)&&Directory.Exists(Path.GetDirectoryName(output)),"new_output_required");
   r=r with{SaveDirectory=Input.PathCheck(r.SaveDirectory,false).TrimEnd(Path.DirectorySeparatorChar)};Input.Require(!Directory.Exists(r.SaveDirectory)&&!File.Exists(r.SaveDirectory)&&!r.SaveDirectory.StartsWith(output+Path.DirectorySeparatorChar,StringComparison.Ordinal),"separate_fresh_save_required");
@@ -45,6 +45,12 @@ public static class SourcePresentationAuthor
   PresentationBundlePreflight.Resources(r.AssetRoot,descriptor!,vetted.Pins.AssetManifestGitBlob);
   var pak=Input.Read(r.MapsPath,128*1024*1024,c.MapsPackageSha256);var nav=Input.Read(r.NavigationPath,16*1024*1024,c.NavigationSha256);
   var projection=Input.Read(r.HostProjectionPath,65536,r.HostProjectionSha256);var adventureNav=Input.Read(r.AdventureNavigationPath,16*1024*1024,r.AdventureNavigationSha256);
+  var hostMobileNav=Input.Read(r.HostMobileNavigationPath,16*1024*1024,r.HostMobileNavigationSha256);
+  // Validate the same pinned snapshots that are copied below, not a second path read.
+  // Host cross-map initialization always consumes map8 through mobile and map25 through adventure.
+  _=Jianxia2.MobileMetric.MetricNavigation.LoadSnapshot(hostMobileNav,true,MobileMapDefinition.Resolve(8,true));
+  _=Jianxia2.MobileMetric.MetricNavigation.LoadSnapshot(adventureNav,true,MobileMapDefinition.Resolve(25,true));
+  Input.Require(nav.AsSpan().SequenceEqual(r.MobileMapId==8?hostMobileNav:adventureNav),"source_and_host_navigation_mismatch");
   var bindingBytes=Input.Read(c.RuntimeMapBinding!.ConfigurationPath,65536,c.RuntimeMapBinding.ConfigurationSha256);
   string[] definitionNames=["raw/maps__map_list.ini","raw/servercfg.ini","raw/maps__worldset_1.ini","effective-map-catalog.json"];
   var definitionBytes=definitionNames.Select(n=>Input.Read(Path.Combine(c.RuntimeMapBinding.DefinitionInputsRoot,n),16*1024*1024)).ToArray();
@@ -75,7 +81,7 @@ public static class SourcePresentationAuthor
   // All input files above were read once into bounded byte snapshots. Never modify the caller's files.
   string reservation=Path.Combine(Path.GetDirectoryName(output)!,".presentation-authoring-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(reservation);Directory.Move(reservation,output);Directory.CreateDirectory(Path.Combine(output,"inputs"));
   string Save(string name,byte[] b){string path=Path.Combine(output,"inputs",name);Directory.CreateDirectory(Path.GetDirectoryName(path)!);Input.Write(path,b);return path;}
-  string maps=Save("maps_s.pak",pak),navigation=Save("navigation.json.gz",nav),projectionPath=Save("projection.json",projection),adventurePath=Save("adventure-navigation.json.gz",adventureNav);
+  string maps=Save("maps_s.pak",pak),navigation=Save("navigation.json.gz",nav),projectionPath=Save("projection.json",projection),adventurePath=Save("adventure-navigation.json.gz",adventureNav),hostMobilePath=Save("host-mobile-navigation.json.gz",hostMobileNav);
   var copiedLoose=loose.Select((x,i)=>x.Input with {Path=Save("source-"+i+".dat",x.Bytes)}).ToArray();
   for(int i=0;i<definitionNames.Length;i++)Save("definitions/"+definitionNames[i],definitionBytes[i]);
   var binding=c.RuntimeMapBinding with{ConfigurationPath=Save("runtime-binding.json",bindingBytes),DefinitionInputsRoot=Path.Combine(output,"inputs/definitions")};
@@ -95,7 +101,7 @@ public static class SourcePresentationAuthor
   string envelopeOut=Path.Combine(output,"prepare-envelope.json");Input.WriteJson(envelopeOut,envelope with{Inputs=c});string prepared=Path.Combine(output,"prepared");
   SourceWorldContractPreparation.PrepareBundle(envelopeOut,maps,navigation,prepared,fixedInput is not null);
   var startup=SourceWorldStartup.Load(Path.Combine(prepared,"launch.json"),maps,navigation);Input.Require(startup.Revalidate(maps,navigation).Identity==startup.Identity,"revalidate_identity");
-  PresentationBundlePreflight.Finish(r,output,prepared,maps,navigation,projectionPath,adventurePath,c,startup,requestSha256);
+  PresentationBundlePreflight.Finish(r,output,prepared,maps,hostMobilePath,projectionPath,adventurePath,c,startup,requestSha256);
  }
  private static void ValidateEmpty(byte[] config,byte[] evidence,string pin)
  {

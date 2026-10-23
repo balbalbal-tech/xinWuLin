@@ -1,0 +1,71 @@
+{
+  "baseCommit": "77a961a0ede9ef0032c590ecf612e52d6f5ea0ca",
+  "supersedesManifestSha256": "def8cac986116e0f178eb49cd0a367377a8a37ef6a7772a16f0ce4ceca60acf3",
+  "files": [
+    {
+      "path": "docs/source-world/source-presentation-authoring/NAVIGATION_FIX_RESULT.json",
+      "bytes": 4009,
+      "sha256": "8e2b24219b525f3f6ffe819cf8a6bc768adf20769567cf48cb1979eeeaf257c4",
+      "gitBlob": "603d614799e2af78ae3f07dadbc6a05c0ad6b1f1",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/source-presentation-authoring/README.md",
+      "bytes": 11020,
+      "sha256": "ea379e1df8f7faf5b1ad6d3b44af8ffaabcf14ec6c46ccb1d39624f3963189d0",
+      "gitBlob": "cf0df5cc95dfb1072548eb1f247230e589cae3bc",
+      "baselineBlob": "56a137b1974fa33e71948b47099769ac6bbfba87"
+    },
+    {
+      "path": "tests/SourcePresentationAuthoring/Program.cs",
+      "bytes": 13550,
+      "sha256": "4a2ec7dcd7ad73c13e962afbf26023126ce688d25806b4e48577390682f140bd",
+      "gitBlob": "ab17b0622b4b4472906bdb3d952a46abfd1a8f51",
+      "baselineBlob": "959134a7849ef156df4c6869a74d0ddb80a88f88"
+    },
+    {
+      "path": "tests/SourcePresentationAuthoring/SourcePresentationAuthoring.Tests.csproj",
+      "bytes": 750,
+      "sha256": "4a4c142d3b08f8f0a448df0c0c9a373c80fa9d578627eee96d57935784803116",
+      "gitBlob": "10f8f4ef319eec537c17b53341b28b5fa7166ed3",
+      "baselineBlob": "2747e84929308ab484467fd8a4385fda0ec0b3b6"
+    },
+    {
+      "path": "tools/source-presentation-authoring/AuthoringRequest.cs",
+      "bytes": 3863,
+      "sha256": "3c71d8fa8e615acb65b7234f5f177aafc950d26c6af041b6a46e9805a30fcb23",
+      "gitBlob": "eb14816c77e299ad9fc9feb6c2a23e12313d720e",
+      "baselineBlob": "6351172d9a567dbea892d3170df1e9b5fecc2601"
+    },
+    {
+      "path": "tools/source-presentation-authoring/PresentationBundlePreflight.cs",
+      "bytes": 4817,
+      "sha256": "dcb1dc9c9e9e086848c2fa5cd0eca440df2bc7c2d981927a9724e7ba4ac7c529",
+      "gitBlob": "b1b017764c61dd381aeef446f7e5420bbd89104c",
+      "baselineBlob": "98d083191e74280058a59ff1c023cd23ce2e40b7"
+    },
+    {
+      "path": "tools/source-presentation-authoring/SourcePresentationAuthor.cs",
+      "bytes": 15038,
+      "sha256": "4eef3c0669da0e2576a3a0163494ae39f923f20b57bf1f9b5ed04ece09aa58c6",
+      "gitBlob": "03121f14a8da36aed392292b4dcfd42d6cc53d17",
+      "baselineBlob": "6c1401afd332c0e56786d78b2d09663b102c0471"
+    },
+    {
+      "path": "tools/source-presentation-authoring/request.template.json",
+      "bytes": 1326,
+      "sha256": "f6419e8a6a61eeeb947cb26caaff7a281d64005cd8d7520319b7467b43144a3f",
+      "gitBlob": "be2d2e9cb5880fe40b687f39e214c25e24028d6c",
+      "baselineBlob": "f38456fc1d39311ee4404e2176cb40cb1ee6a90c"
+    }
+  ],
+  "fileCount": 8,
+  "productionCodeFiles": 3,
+  "testFiles": 2,
+  "templateFiles": 1,
+  "documentationFiles": 2,
+  "codeManifestSha256": "4cc794437d2c7a4f419cbffb9b3eac2a610d05786dea5524587fe96f5302ad89",
+  "entryIntegrationCodePinSha256": "8f6f4d6ff23b0080dfdb28d9653a0e9031b3052d58059229ea7aba9b0ca27d3c",
+  "frozen": true,
+  "publication": "Requires independent review; not Git-written by author"
+}

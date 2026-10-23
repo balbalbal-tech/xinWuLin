@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using Jianxia2.Server.GS.Files;
 using Jianxia2.Server.GS.SourceSpawnCatalog;
 using Jianxia2.Shared;
@@ -9,7 +10,8 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record SourceFixedInitializationConfiguration(string Profile,int InternalLevel,int InternalHp,int[] AcceptedSourceKinds,string Reason);
 public sealed record SourceFixedPopulationConfiguration(int Version,int MaximumRecords,string ExpectedPlanSha256,
-    string VisualCatalogPath,string VisualEvidencePath,string VisualEvidenceSha256,SourceFixedInitializationConfiguration? Initialization);
+    string VisualCatalogPath,string VisualEvidencePath,string VisualEvidenceSha256,SourceFixedInitializationConfiguration? Initialization,
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? MembershipProfile=null);
 public sealed record SourceFixedPopulationEntry(string RegionPath,int RecordIndex,string SourceTemplateKey,
     SourceTypedFixedPlan? Plan,SourceFixedAdmission? Preallocation,string Blocker)
 {
@@ -20,6 +22,8 @@ public sealed record SourceFixedPopulationEntry(string RegionPath,int RecordInde
 /// <summary>Actual launch-config consumption, but not allocation, membership or wire publication.</summary>
 public sealed class SourceFixedPopulationPlan
 {
+    public const string SharedStationaryMembershipProfile="NEW-fixed-shared-stationary-v1";
+    public string? MembershipProfile {get;}
     public IReadOnlyList<SourceFixedPopulationEntry> Entries { get; }
     public IReadOnlyList<string> MissingRegions { get; }
     public string IdentitySha256 { get; }
@@ -33,10 +37,10 @@ public sealed class SourceFixedPopulationPlan
     public int ReadyCount=>Entries.Count(e=>e.ReadyForAllocation);
     public int AllocatedCount=>0; // This prerequisite intentionally performs no allocation.
     private SourceFixedPopulationPlan(SourceSpawnMapIdentity map,SourceVisualCatalog visuals,NewFixedNoncombatPolicy? policy,
-        SourceFixedPopulationEntry[] entries,string[] missing,string projection,string navigation)
+        SourceFixedPopulationEntry[] entries,string[] missing,string projection,string navigation,string? membershipProfile)
     {
         SourceInventorySha256=map.IdentitySha256;VisualCatalogSha256=visuals.ConfigurationSha256;UsesPresentationContractV2=visuals.IsFixedOriginsV3;
-        InitializationPolicy=policy;ProjectionSha256=projection;NavigationSha256=navigation;
+        InitializationPolicy=policy;ProjectionSha256=projection;NavigationSha256=navigation;MembershipProfile=membershipProfile;
         Entries=Array.AsReadOnly(entries);MissingRegions=Array.AsReadOnly(missing);
         IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{
             w.Write("NEW-fixed-population-preallocation-v1");w.Write(map.IdentitySha256);w.Write(visuals.ConfigurationSha256);
@@ -44,6 +48,8 @@ public sealed class SourceFixedPopulationPlan
             foreach(var e in entries){w.Write(e.RegionPath);w.Write(e.RecordIndex);w.Write(e.SourceTemplateKey);
                 w.Write(e.Plan?.IdentitySha256??"");w.Write(e.Preallocation?.IdentitySha256??"");w.Write(e.Blocker);}
             w.Write(missing.Length);foreach(string p in missing)w.Write(p);
+            // Null preserves the complete legacy byte stream, not merely equivalent fields.
+            if(membershipProfile is not null){w.Write("NEW-fixed-membership-profile-v1");w.Write(membershipProfile);}
         });
     }
     internal static SourceFixedPopulationPlan Compile(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
@@ -65,6 +71,10 @@ public sealed class SourceFixedPopulationPlan
             throw new InvalidDataException("fixed_population_reader_compatibility_requires_identity");
         SourceWorldPlanner.RequireReaderCompatibility(catalog,map,readerCompatibilityMode,readerCompatibilityMode is not null);
         ArgumentNullException.ThrowIfNull(config);
+        if(config.MembershipProfile is not (null or SharedStationaryMembershipProfile))
+            throw new InvalidDataException("fixed_membership_profile");
+        if(config.MembershipProfile is not null&&config.Initialization is null)
+            throw new InvalidDataException("fixed_membership_initialization_required");
         if(config.Version!=1||config.MaximumRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             catalog.MapId!=map.SourceGsMapId||catalog.MapStem!=map.MapStem||catalog.RevisionLabel!=map.RevisionSha1)
             throw new InvalidDataException("fixed_population_configuration");
@@ -128,7 +138,7 @@ public sealed class SourceFixedPopulationPlan
             }
         }
         if(visuals.IsFixedOriginsV3)visuals.RequireFixedOriginsConsumed(map.SourceGsMapId,map.IdentitySha256,consumedVisualOrigins);
-        var result=new SourceFixedPopulationPlan(map,visuals,policy,entries.ToArray(),missing.ToArray(),projection.IdentitySha256,navigation);
+        var result=new SourceFixedPopulationPlan(map,visuals,policy,entries.ToArray(),missing.ToArray(),projection.IdentitySha256,navigation,config.MembershipProfile);
         if(validateExpected&&result.IdentitySha256!=config.ExpectedPlanSha256)
             throw new InvalidDataException("fixed_population_plan_pin:expected="+config.ExpectedPlanSha256+":actual="+result.IdentitySha256);
         return result;
