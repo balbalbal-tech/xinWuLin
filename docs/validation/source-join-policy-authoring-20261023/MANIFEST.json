@@ -1,0 +1,48 @@
+{
+  "batch": "source-join-policy-authoring-v3-20261023",
+  "files": [
+    {
+      "path": "server-business/Online/SourceJoinExclusionPreparation.cs",
+      "bytes": 11516,
+      "sha256": "fdf92336720760dbb4bfe686dc253d74f3427c27b2ebeb201d88ef241d0a8236"
+    },
+    {
+      "path": "tools/source-join-policy-authoring/Program.cs",
+      "bytes": 359,
+      "sha256": "32ac249332ebebb99fbbecdba87901db71213952508321c4e2a0e96a5eac462f"
+    },
+    {
+      "path": "tools/source-join-policy-authoring/README.md",
+      "bytes": 4562,
+      "sha256": "8de44aee77628d9ec87cb434739b99d94de6e85c778c94f298d81d4b97e9cfa3"
+    },
+    {
+      "path": "tools/source-join-policy-authoring/SourceJoinPolicyAuthoring.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c"
+    },
+    {
+      "path": "tools/source-join-policy-authoring/check_real_inputs.py",
+      "bytes": 3766,
+      "sha256": "63a940c7efb87a8a6277cd052046d2a73f40ccb16bad3a1911a8343572a3d160"
+    },
+    {
+      "path": "tools/source-join-policy-authoring/source-spec.template.json",
+      "bytes": 4535,
+      "sha256": "6a1d7d17feadfe10ca937c8dbccaf702823eb39b36988a43c6c1737dda6079cc"
+    }
+  ],
+  "requiresHostCompileFixManifest": "f25ad5649432bfadebef5699de93cca1f2755623a9d6e46c9b3005bde308cf14",
+  "actualValidation": {
+    "buildExit": 0,
+    "warnings": 0,
+    "errors": 0,
+    "cliChecks": 11,
+    "generatedMapCount": 4,
+    "fourMapsOutputsByteIdenticalToPrevious": true,
+    "emptyOverlayTest": "actual reader then stale inventory pin rejection; no successful pak-only fixture claimed"
+  },
+  "defaultMapActivation": false,
+  "rawSourcesIncluded": false,
+  "supersedesFrozenManifest": "1561a2dfe8bb933adb3f9bf614490eed47a30e8266af31c203787922cb72cd67"
+}
