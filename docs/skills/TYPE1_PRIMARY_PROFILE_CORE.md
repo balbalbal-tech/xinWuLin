@@ -1,0 +1,11 @@
+# Shared Type1 parameter profile core
+
+This core registers only parameter proofs for the six existing level-one primary handlers 35/36/38/39/41/46. It does not yet replace the runtime consumers; that wiring is a separate batch. The 26-entry cost capability set and 2895-entry source master catalog are unchanged. Adding a JSON row cannot register a new cast handler.
+
+The embedded profile has an exact six-entry domain, strict fields/schema, duplicate rejection, original table/helper/source identity linked to the immutable current runtime configuration, and complete expected DAMAGE category records. Each immutable entry owns one Lazy parameter load. Missing or mismatched input and native reader failure are cached failures, not constant fallbacks; repair needs process restart. No file is read per frame/cast after successful load.
+
+ReadConfiguredLevel remains the actual bounded source reader. On demand it verifies the actual deployed table/helper/script bytes and source master identity before obtaining all six original Lua categories. This registry verifies the whole DAMAGE category count, ascending index and complete value sequence. Exactly one damage_life at index1 is parsed by the existing SourceDamageLifeParameters parser; only the X/Z primary domain and zero cap are supported. Daxumi41 must also contain the exact existing index2 damage_attack_enemy_def_add Z2 record. That companion is proof data only: this loader has no RNG, damage or effect dispatcher. Existing Daxumi-specific execution remains elsewhere.
+
+The registry never calls a skill validator. Actual runtime consumers must retain their complete legacy source validations and finite owner/handler gates before calling Require, avoiding validator/loader recursion. Unsupported levels, children, IDs or profile kinds are rejected; loading a parameter profile does not authorize executing its contents.
+
+Production project resource embedding is included. The focused parser test references real BusinessHost and its embedded resource, rather than test stubs. It exercises positive six-entry loading and malformed schema, duplicate/missing entries, source pins, unsupported coefficients/cap and Daxumi companion shapes. C# and MSBuild were not run. Static source/JSON/XML checks are not Lua or gameplay acceptance.

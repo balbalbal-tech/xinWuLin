@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "purpose": "parameters-only-existing-type1-primary-no-execution-authority",
+  "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "table": {
+    "localPath": "native/skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "entries": [
+    {
+      "sourceSkillId": 35,
+      "level": 1,
+      "displaySkillId": 11069,
+      "profileKind": "type1-xz-primary-v1",
+      "tableLine": 35,
+      "tableLineSha256": "511932b598df73cbe062a26b31a39919cfe1057d0421c6f131e41bb28359cea6",
+      "source": {
+        "localPath": "gas/35.lua",
+        "upstreamPath": "script/skill/少林武僧/罗汉拳.lua",
+        "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+        "bytes": 1319
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,95,0,0,0,20,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 36,
+      "level": 1,
+      "displaySkillId": 11070,
+      "profileKind": "type1-xz-primary-v1",
+      "tableLine": 36,
+      "tableLineSha256": "45509946fe83904c511ca1188cfed90f1505e6b4bba40be78db774c7659a9ddd",
+      "source": {
+        "localPath": "gas/36.lua",
+        "upstreamPath": "script/skill/少林武僧/迦叶腿.lua",
+        "gitBlob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+        "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+        "bytes": 1317
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,75,0,0,0,20,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 38,
+      "level": 1,
+      "displaySkillId": 11072,
+      "profileKind": "type1-xz-primary-v1",
+      "tableLine": 38,
+      "tableLineSha256": "99570d2057f321b1119f1b13eb1d146a8197c81decc67f9d6afe09ef8a3d21d8",
+      "source": {
+        "localPath": "gas/38.lua",
+        "upstreamPath": "script/skill/少林武僧/韦陀拳.lua",
+        "gitBlob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+        "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+        "bytes": 1355
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,80,0,0,0,20,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 39,
+      "level": 1,
+      "displaySkillId": 11073,
+      "profileKind": "type1-xz-primary-v1",
+      "tableLine": 39,
+      "tableLineSha256": "8c946433933b3767b3170b75d7ceb020f7b660df9347115117f8b1604ac45738",
+      "source": {
+        "localPath": "gas/39.lua",
+        "upstreamPath": "script/skill/少林武僧/文殊出云腿.lua",
+        "gitBlob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+        "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+        "bytes": 1355
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,70,0,0,0,20,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 41,
+      "level": 1,
+      "displaySkillId": 11075,
+      "profileKind": "type1-xz-existing-defense-proof-v1",
+      "tableLine": 41,
+      "tableLineSha256": "ef29edaf57c987294f371069fd587d9fb6727513512a7426de4f1155c009aac2",
+      "source": {
+        "localPath": "gas/41.lua",
+        "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+        "gitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+        "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+        "bytes": 1387
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+        },
+        {
+          "index": 2,
+          "value": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 46,
+      "level": 1,
+      "displaySkillId": 11046,
+      "profileKind": "type1-xz-primary-v1",
+      "tableLine": 45,
+      "tableLineSha256": "70d3f723b881592e5dea94761ce719d5c34045f537133cab51f9d9d596c7aca7",
+      "source": {
+        "localPath": "fuhu/46.lua",
+        "upstreamPath": "script/skill/少林禅僧/伏虎气功.lua",
+        "gitBlob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+        "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+        "bytes": 1559
+      },
+      "damageRecords": [
+        {
+          "index": 1,
+          "value": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100"
+        }
+      ]
+    }
+  ]
+}

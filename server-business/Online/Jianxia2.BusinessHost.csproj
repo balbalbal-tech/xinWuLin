@@ -54,5 +54,6 @@
 <ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/appearance-weapons.catalog.json" LogicalName="CombatTestItems.AppearanceSelection" /></ItemGroup>
 <ItemGroup><Content Update="CombatTestItems/Resources/configured-consumables.v1.json" CopyToPublishDirectory="PreserveNewest" /><EmbeddedResource Include="CombatTestItems/Resources/configured-consumables.v1.json" LogicalName="ConfiguredConsumables.Selection" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/type1-primary-parameters.v1.json" LogicalName="SourceType1Primary.Parameters" /></ItemGroup>
 </Project>
 
