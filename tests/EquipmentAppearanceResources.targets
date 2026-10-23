@@ -1,0 +1,9 @@
+<Project>
+  <!-- Explicitly imported only by tests directly compiling the production appearance reader. -->
+  <PropertyGroup>
+    <EquipmentAppearanceSourceRoot Condition="'$(EquipmentAppearanceSourceRoot)' == ''">$(MSBuildThisFileDirectory)..</EquipmentAppearanceSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(EquipmentAppearanceSourceRoot)/client/Business/Data/EquipmentAppearance.v1.json" LogicalName="Jianxia2.Client.EquipmentAppearance.v1.json" />
+  </ItemGroup>
+</Project>

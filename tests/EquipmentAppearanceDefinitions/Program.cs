@@ -1,6 +1,7 @@
 using Jianxia2.Client.Business;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+RuntimeConfigurationCases.Run(!args.Contains("--configuration-probe"));
 int checks=0;
 void Check(bool value,string reason){checks++;if(!value)throw new Exception(reason);}
 void Reject(Action action,string reason){try{action();}catch(InvalidDataException){checks++;return;}throw new Exception("accepted:"+reason);}

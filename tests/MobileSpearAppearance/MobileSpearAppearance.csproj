@@ -10,4 +10,5 @@
     <Compile Include="../../client/Business/OrdinaryPlayerEquipmentAppearance.cs" Link="Production/OrdinaryPlayerEquipmentAppearance.cs" />
     <Compile Include="../../client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" />
   </ItemGroup>
+  <Import Project="../EquipmentAppearanceResources.targets" />
 </Project>

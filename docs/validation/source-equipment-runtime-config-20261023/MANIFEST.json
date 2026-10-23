@@ -1,0 +1,129 @@
+{
+  "baseCommit": "0ef7fc06e448f48f24968a82a771d7d8651a79af",
+  "files": [
+    {
+      "path": "client/Business/CombatTestEquipmentAppearance.cs",
+      "bytes": 17961,
+      "sha256": "e53ea9af39371da9b55a5843199564f75b9e2558b75e96a30caf8c77e5638b31",
+      "baseSha256": "6f250082dc7b116425298ff265235ed2b8beec925aef2eba997583502707e67b"
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "bytes": 1717,
+      "sha256": "bef2a6796cc93dd07d5d64b8495181cb70948450c90ee177ff107c1cd43bcd7e",
+      "baseSha256": "010aa983f53a0019a0b816964451808fa31beb6147e9d2d5bbb0d3b41336f6d0"
+    },
+    {
+      "path": "scripts/generate_equipment_appearance.py",
+      "bytes": 3866,
+      "sha256": "f2cb5fc72c650e984b17ac15f8379125bf72520f8b51a279ba7d99ca6c2161d7",
+      "baseSha256": "653ea54622221cd7ea3ee495084d707ab55851aea6408c5a5018fe29c0d811a9"
+    },
+    {
+      "path": "tests/CombatTestWorldSyncClient/CombatTestWorldSyncClient.csproj",
+      "bytes": 2318,
+      "sha256": "af199f69a787a9cb81f33a76c7e8e58e1100ea394543abcbe24e0074d3af3147",
+      "baseSha256": "d25474ffff2c2f471a9add946b1821ed2305eba56b689108938dd8b1550c37aa"
+    },
+    {
+      "path": "tests/EquipmentAppearance/EquipmentAppearance.csproj",
+      "bytes": 890,
+      "sha256": "8ad9055f4764e8d8ac001c481cbd5c0c8a4a0d19003f8090d75c42d6a60fd51f",
+      "baseSha256": "e11eddfce08d4730866d97fec353189ad7d83c627318fe0f6ce6c44aae888d1e"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/EquipmentAppearanceDefinitions.csproj",
+      "bytes": 1101,
+      "sha256": "a0d214f2dd856f58fac52b0c46e27aed29928ae6a9fdb88f2dea0cf9135bc378",
+      "baseSha256": "d2d6e39555027841d58a957eb06e531b9092c8dc4adc6dd28d32401c44e2d584"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/Program.cs",
+      "bytes": 5064,
+      "sha256": "f274f7d3265fd5551b8c95245ac460daa6f142a7a870de57f5f48731cda4cefb",
+      "baseSha256": "42ca203385eaf008c99f1295e085eeb76d9aa62e5c4e22d518a13a9f7145a4e7"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/RuntimeConfigurationCases.cs",
+      "bytes": 3350,
+      "sha256": "8e5738a0b64b0ca4cb4b54367c2b3aebd44816eb83ceac863b3909d9b7beb2cc",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/test_generator.py",
+      "bytes": 3982,
+      "sha256": "e455bb232831ea4577ea1f48d4dc409b75380d5b742bf585c5156b7f27a0d156",
+      "baseSha256": "8e1212218c62fe250eeda239ecf4e5e4fa8777f45c0acb59ceb80ccdca0632fc"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/verify_config_change.py",
+      "bytes": 2957,
+      "sha256": "365f5e0494983c00dde55de97e4e4d473e48476b411916a39250ac66c4a20064",
+      "baseSha256": "6d47ca6ee9d68343054b3bb0cc0e7c80fbfbf2f307b9faa4e5dc115cfd03581b"
+    },
+    {
+      "path": "tests/EquipmentAppearanceResources.targets",
+      "bytes": 510,
+      "sha256": "fcab35d4c386d055b724c5d87a7d545fdcf713fbd10845985ece7427df5b4cb5",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/EquipmentIconDefinitions/EquipmentIconDefinitions.csproj",
+      "bytes": 1317,
+      "sha256": "10b521729143da9104858767c664ce7e911ce8c2e5a0b0ddb8d525a1d6cc7946",
+      "baseSha256": "4a78691295c6515337118dd2a301b797dc86ce89f65954c299aa4cb35f7028b4"
+    },
+    {
+      "path": "tests/MobileBowAppearance/MobileBowAppearance.csproj",
+      "bytes": 1368,
+      "sha256": "88d3f1e3921b08f6f343002f0852bb0db9f96c2b3f25492b8ee24977e59f33e4",
+      "baseSha256": "1d64e0df3f9aba7f73fbb4a7b025361102c1bf8813102304334cf37379baeed0"
+    },
+    {
+      "path": "tests/MobileClawDagger/MobileClawDagger.csproj",
+      "bytes": 1561,
+      "sha256": "0c75a9a65f7bf12ccf1e794288cf63c0e00109690becdc8ab4eba5f84ce8cd3a",
+      "baseSha256": "7bb554ab2e71d4234f47972eb7444074b5a220f6a21606c5e653dd79dc98f11c"
+    },
+    {
+      "path": "tests/MobileDualBlade/MobileDualBlade.csproj",
+      "bytes": 1561,
+      "sha256": "0c75a9a65f7bf12ccf1e794288cf63c0e00109690becdc8ab4eba5f84ce8cd3a",
+      "baseSha256": "7bb554ab2e71d4234f47972eb7444074b5a220f6a21606c5e653dd79dc98f11c"
+    },
+    {
+      "path": "tests/MobileEquippedWalk/MobileEquippedWalk.csproj",
+      "bytes": 1244,
+      "sha256": "067bbd4674d816b92a7b10e25ed6022b9ce2aadd7c1c42293ea881e1a9505a55",
+      "baseSha256": "14ac0712d3d54c860d22535350fc4821d36cb2da6d11f34f3b280349940624db"
+    },
+    {
+      "path": "tests/MobileJudgePen/MobileJudgePen.csproj",
+      "bytes": 1561,
+      "sha256": "0c75a9a65f7bf12ccf1e794288cf63c0e00109690becdc8ab4eba5f84ce8cd3a",
+      "baseSha256": "7bb554ab2e71d4234f47972eb7444074b5a220f6a21606c5e653dd79dc98f11c"
+    },
+    {
+      "path": "tests/MobileNoHandModel/MobileNoHandModel.csproj",
+      "bytes": 1561,
+      "sha256": "0c75a9a65f7bf12ccf1e794288cf63c0e00109690becdc8ab4eba5f84ce8cd3a",
+      "baseSha256": "7bb554ab2e71d4234f47972eb7444074b5a220f6a21606c5e653dd79dc98f11c"
+    },
+    {
+      "path": "tests/MobileSpearAppearance/MobileSpearAppearance.csproj",
+      "bytes": 1368,
+      "sha256": "88d3f1e3921b08f6f343002f0852bb0db9f96c2b3f25492b8ee24977e59f33e4",
+      "baseSha256": "1d64e0df3f9aba7f73fbb4a7b025361102c1bf8813102304334cf37379baeed0"
+    },
+    {
+      "path": "tests/MobileWaterFireStick/MobileWaterFireStick.csproj",
+      "bytes": 1561,
+      "sha256": "0c75a9a65f7bf12ccf1e794288cf63c0e00109690becdc8ab4eba5f84ce8cd3a",
+      "baseSha256": "7bb554ab2e71d4234f47972eb7444074b5a220f6a21606c5e653dd79dc98f11c"
+    }
+  ],
+  "unchangedConfigurationSha256": "9cbbf51137b482dd6b2370831b7755440975b4a208a3657e2a8dad30ea392878",
+  "staticChecks": "17 row equivalence;12 explicit direct-link resource imports;1150 project files and1090 client C# scanned;7 Python tests passed",
+  "compiled": false,
+  "gameRun": false
+}

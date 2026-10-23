@@ -8,13 +8,13 @@ def main():
  with tempfile.TemporaryDirectory(prefix='equipment-config-probe-') as tmp:
   root=pathlib.Path(tmp)
   for relative in ('shared','client/Business','scripts','tests/EquipmentAppearanceDefinitions'):shutil.copytree(ROOT/relative,root/relative,ignore=shutil.ignore_patterns('bin','obj','__pycache__'))
+  shutil.copy2(ROOT/'tests/EquipmentAppearanceResources.targets',root/'tests/EquipmentAppearanceResources.targets')
   d=json.loads((root/DATA).read_text());r=copy.deepcopy(d['weapons'][0]);r.update(symbol='ConfigurationOnlyProbe',unityItem=900001,particular=900001,name='Synthetic presentation fixture',combatTestLookup=False);d['weapons'].append(r);(root/DATA).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
   env=dict(os.environ,DOTNET_CLI_HOME=str(root/'dotnet-home'),DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1',DOTNET_CLI_TELEMETRY_OPTOUT='1')
   subprocess.run([sys.executable,str(root/'scripts/generate_equipment_appearance.py')],check=True,env=env)
-  old=(ROOT/GENERATED).read_text();new=(root/GENERATED).read_text();begin='    // BEGIN GENERATED EQUIPMENT APPEARANCE';end='    // END GENERATED EQUIPMENT APPEARANCE'
-  assert old.split(begin)[0]==new.split(begin)[0] and old.split(end)[1]==new.split(end)[1] and sha(root/ORDINARY)==before
+  assert (ROOT/GENERATED).read_bytes()==(root/GENERATED).read_bytes() and sha(root/ORDINARY)==before
   project=root/'tests/EquipmentAppearanceDefinitions/EquipmentAppearanceDefinitions.csproj'
   build=subprocess.run([dotnet,'build',str(project),'-c','Release','-m:1','--disable-build-servers','-p:UseSharedCompilation=false'],env=env,capture_output=True,text=True);(a.evidence/'configuration-change-build.log').write_text(build.stdout+build.stderr);build.check_returncode()
   run=subprocess.run([dotnet,str(project.parent/'bin/Release/net8.0/EquipmentAppearanceDefinitions.dll'),'--configuration-probe'],env=env,capture_output=True,text=True);(a.evidence/'configuration-change-run.log').write_text(run.stdout+run.stderr);run.check_returncode()
-  (a.evidence/'configuration-change-proof.json').write_text(json.dumps(dict(result='PASS',syntheticUnityType=900001,shipped=False,changedInputs=[str(DATA)],generatedOutput=str(GENERATED),ordinarySelectorSha256=before,handwrittenConsumerUnchanged=True,output=run.stdout.strip(),scope='Presentation only; no server admission or GPU claim.'),indent=2)+'\n');print(run.stdout.strip())
+  (a.evidence/'configuration-change-proof.json').write_text(json.dumps(dict(result='PASS',syntheticUnityType=900001,shipped=False,changedInputs=[str(DATA)],unchangedRuntimeReader=str(GENERATED),ordinarySelectorSha256=before,handwrittenConsumerUnchanged=True,output=run.stdout.strip(),scope='Presentation only; no server admission or GPU claim.'),indent=2)+'\n');print(run.stdout.strip())
 if __name__=='__main__':main()

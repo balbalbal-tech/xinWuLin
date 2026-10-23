@@ -18,4 +18,6 @@
 <Compile Include="$(SourceRoot)/client/Business/StationAssets.cs" Link="StationAssets.cs"/>
 <Compile Include="$(SourceRoot)/client/World/SourceGroundSampler.cs" Link="SourceGroundSampler.cs"/>
 <Compile Include="$(SourceRoot)/client/World/AssetFile.cs" Link="AssetFile.cs"/>
-</ItemGroup></Project>
+</ItemGroup>  <PropertyGroup><EquipmentAppearanceSourceRoot>$(SourceRoot)</EquipmentAppearanceSourceRoot></PropertyGroup>
+  <Import Project="../EquipmentAppearanceResources.targets" />
+</Project>
