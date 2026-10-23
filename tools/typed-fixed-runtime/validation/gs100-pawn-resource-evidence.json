@@ -1,0 +1,248 @@
+{
+  "assignment": "NEW explicit cross-version visual choice, not historical foreign key",
+  "source": {
+    "sourceGsMapId": 100,
+    "sourceTemplateKey": "中原当铺老板",
+    "sourceTemplateLookupHash": 3644431387,
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateRowSha256": "02d84fac8e24ff008d9b6a2febb271904ec28594f10b403d187c2b6149fad5e0",
+    "templatePhysicalLine": 235,
+    "rawRowIncludingNewlineSha256": "a127cee813f13372d4e10ee41c99d7491401298653f58b5011c04f81bd8afb99",
+    "npcResType": "中原当铺老板"
+  },
+  "sourceKind": 6,
+  "sourceHp": null,
+  "sourceLevel": null,
+  "prototypeChoice": 1444,
+  "alternativePrototypes": [
+    1447,
+    1456,
+    1458,
+    1461
+  ],
+  "prototypeDifferences": [
+    "charTypeId"
+  ],
+  "prototypeRowHashes": {
+    "1444": "75531278da3d5ee87d2fbeedc03b69e58fe8efd54e62575f1fe880e10e7ea5a7",
+    "1447": "0ad547a9e0e62e7936d8db07371c9d0195636f99c02c5e3bd4795f0e9021ecce",
+    "1456": "925b2c42493e911947d6917ad9d8189248755e21892f69bd31ad82a792938481",
+    "1458": "d9ceaa5c66cf7407907bb25d961ad04b29b4adb6de818cbe0c113cfc8279f705",
+    "1461": "2d5e53cf0e9d65b28fc9fb01739837201b3085c018ddda5593bc42fe5ae22713"
+  },
+  "modelRowHash": "5ffc5b5bc387d59b5860d3efac12f28614e566b5525e60da78ecb171eb78b8ca",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "tables": {
+    "char_prototype": {
+      "validation": {
+        "compression": "deflate",
+        "decodedBytes": 647365,
+        "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+        "declaredRows": 3376,
+        "decodedRows": 3376,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "storedSha256": "edc1361e2f2884df4ab47ac21e81aaf87bef125053877504a80af1422eecd611"
+    },
+    "auto_resource_model": {
+      "validation": {
+        "compression": "deflate",
+        "decodedBytes": 58645,
+        "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+        "declaredRows": 1679,
+        "decodedRows": 1679,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "storedSha256": "092d16f1cd8cc275ac6ba9473e4020416335e37b992e749e73feff64870eeb7e"
+    }
+  },
+  "manifestRow": {
+    "id": "npc_10075",
+    "scene": "res://assets/characters/npc_10075.gltf",
+    "vertices": 422,
+    "triangles": 560,
+    "skin_count": 1,
+    "animations": {
+      "idle": {
+        "source": "Assets/Resources/stand_150.anim",
+        "duration": 1.0,
+        "tracks": 114,
+        "unmatched_paths": [],
+        "loop": true
+      }
+    },
+    "warnings": [],
+    "source_files": [
+      "Assets/AssetUse/NPC/npc_10075.prefab",
+      "Assets/Material/npc_10075.mat",
+      "Assets/Mesh/npc_10075_1.asset",
+      "Assets/Resources/stand_150.anim",
+      "Assets/Texture2D/npc_10075.png"
+    ],
+    "buffer_bytes": 115200,
+    "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
+    "kind": "skinned_prefab"
+  },
+  "verifiedFiles": [
+    {
+      "path": "Assets/AssetUse/NPC/npc_10075.prefab",
+      "byteCount": 41423,
+      "sha256": "430a7181032904954f8d9cbc333f75eef454f8014111817fde51d2673047f940",
+      "gitBlob": "b5f47c333a8d4d109fabe20504b09c661e82d223"
+    },
+    {
+      "path": "Assets/Material/npc_10075.mat",
+      "byteCount": 1220,
+      "sha256": "0fe81af1549c847034bfcfe5500d116be7af050903b61162fea7b325cbe50fde",
+      "gitBlob": "970e8c915328fb264680ec489f9043905453a5b8"
+    },
+    {
+      "path": "Assets/Material/npc_10075.mat.meta",
+      "byteCount": 227,
+      "sha256": "8a7d40d86d850a79b88a8c91bb600257aadbf24d1bd5eaad832d9926453513de",
+      "gitBlob": "fd91a7602edc373cf21aed2c0103f26e0bfb414f"
+    },
+    {
+      "path": "Assets/Mesh/npc_10075_1.asset",
+      "byteCount": 89451,
+      "sha256": "f55cdfdc6b0a95062d091bd79dc572ed70385dd895cb3831a88029f3ddf0da4c",
+      "gitBlob": "b316cb83ae689813a6d829526a3d4fd954627ccf"
+    },
+    {
+      "path": "Assets/Mesh/npc_10075_1.asset.meta",
+      "byteCount": 227,
+      "sha256": "634a0a9339fdae0383d7548f7f537d92fe1d3f44bb40ce5ea8032eb030239427",
+      "gitBlob": "9514390d68f2344710044082ec037579c317f859"
+    },
+    {
+      "path": "Assets/Resources/stand_150.anim",
+      "byteCount": 181269,
+      "sha256": "92282a51e61c65c2a01fb63ab20345651e69f0bf901b58eb974dfa349b115bb7",
+      "gitBlob": "57d083a042a87381d41a07b23226e9fefaffebf8"
+    },
+    {
+      "path": "Assets/Resources/stand_150.anim.meta",
+      "byteCount": 227,
+      "sha256": "0cd09e8c58187638cc66594825bc77e91048384e35b8b17bca8ae1009992503f",
+      "gitBlob": "2c55d42e8b4ff43e72fca2f38c71ea91b74cd808"
+    },
+    {
+      "path": "Assets/Texture2D/npc_10075.png",
+      "byteCount": 22175,
+      "sha256": "25d9d52de7956283ffc384d0ffede08a6848e380c84783963966ef0b837c9edb",
+      "gitBlob": "b69b33bffdb358f3bd8c5cd9b65188130fc3a4b7"
+    },
+    {
+      "path": "Assets/Texture2D/npc_10075.png.meta",
+      "byteCount": 2519,
+      "sha256": "62096edca6496cb75024ca7217f7cf4ff28e405c7043a2157efa99d0ae939cf1",
+      "gitBlob": "28cac00b8bd1c95f91499ec0b5c7079e5c3ee725"
+    },
+    {
+      "path": "client/assets/characters/npc_10075.bin",
+      "byteCount": 115200,
+      "sha256": "bb511c66de4d3460209e692dd3fc55e7d56486f93817725adb7683ae8c3e852a",
+      "gitBlob": "449124761e44ce4e13df6b2a28db5f184f12a257"
+    },
+    {
+      "path": "client/assets/characters/npc_10075.gltf",
+      "byteCount": 52977,
+      "sha256": "b85075a434f5e481f194055996ec2d21a44e266768604c292c7d7313d1074e93",
+      "gitBlob": "ac87698021c8683576bd41970086cf80171230b3"
+    },
+    {
+      "path": "client/assets/characters/textures/25d9d52de7956283.png",
+      "byteCount": 22175,
+      "sha256": "25d9d52de7956283ffc384d0ffede08a6848e380c84783963966ef0b837c9edb",
+      "gitBlob": "b69b33bffdb358f3bd8c5cd9b65188130fc3a4b7"
+    }
+  ],
+  "transportGranted": false,
+  "nativeEntitiesAllocated": false,
+  "gameRun": false,
+  "deployed": false,
+  "readerPins": {
+    "Data/CharPrototype.cs": {
+      "gitBlob": "7a01d62aff74e2439f63a45b93263b82f53f8f9e",
+      "sha256": "210fa93af4b135b2e888051d851a97ad55a9332615ae8e42e5a71b14697c98e3"
+    },
+    "Data/ResourceModel.cs": {
+      "gitBlob": "81ee5372f734c91b4829211c9b202eba88f9c822",
+      "sha256": "14d16c2ee129bceaf41d3cb4e833849a632dbe3046f37a8eed066a5fe6c08682"
+    },
+    "Data/DBMgr.cs": {
+      "gitBlob": "e8de88bc0e9432e03b8c425c5f8c4f4f3fe02847",
+      "sha256": "ddd2c36e2ad4dc41995f0cbb1ee18ef1e9f2850fbb365deb9674e536b5a2d4ee"
+    },
+    "Core/GameTime.cs": {
+      "gitBlob": "bcd505767b225961ea42928eace2cdd0a2ded9cf",
+      "sha256": "c592772461989d497c7cac5a9a3d6782814490880b94cdc9c14d66a20b8834dc"
+    }
+  },
+  "decoderSha256": "e1b5e2d60ec96977abb032cb53bd9e3e2a8aace813fdde0d7418129f97d4faf5",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "descriptor": {
+    "descriptorId": "NEW-gs100-pawn-npc_10075-idle-v2",
+    "mobileMapId": 25,
+    "prototypeId": 1444,
+    "modelId": 4121,
+    "clientName": "钱庄老板",
+    "prototypeRowSha256": "75531278da3d5ee87d2fbeedc03b69e58fe8efd54e62575f1fe880e10e7ea5a7",
+    "modelRowSha256": "5ffc5b5bc387d59b5860d3efac12f28614e566b5525e60da78ecb171eb78b8ca",
+    "resourceName": "npc_10075",
+    "modelScale": 1,
+    "scene": "res://assets/characters/npc_10075.gltf",
+    "sceneGitBlob": "ac87698021c8683576bd41970086cf80171230b3",
+    "bufferPath": "res://assets/characters/npc_10075.bin",
+    "bufferGitBlob": "449124761e44ce4e13df6b2a28db5f184f12a257",
+    "bufferByteLength": 115200,
+    "texturePath": "res://assets/characters/textures/25d9d52de7956283.png",
+    "textureGitBlob": "b69b33bffdb358f3bd8c5cd9b65188130fc3a4b7",
+    "originalResources": [
+      {
+        "role": "prefab",
+        "path": "Assets/AssetUse/NPC/npc_10075.prefab",
+        "gitBlob": "b5f47c333a8d4d109fabe20504b09c661e82d223"
+      },
+      {
+        "role": "material",
+        "path": "Assets/Material/npc_10075.mat",
+        "gitBlob": "970e8c915328fb264680ec489f9043905453a5b8"
+      },
+      {
+        "role": "mesh",
+        "path": "Assets/Mesh/npc_10075_1.asset",
+        "gitBlob": "b316cb83ae689813a6d829526a3d4fd954627ccf"
+      },
+      {
+        "role": "texture",
+        "path": "Assets/Texture2D/npc_10075.png",
+        "gitBlob": "b69b33bffdb358f3bd8c5cd9b65188130fc3a4b7"
+      },
+      {
+        "role": "animation:idle",
+        "path": "Assets/Resources/stand_150.anim",
+        "gitBlob": "57d083a042a87381d41a07b23226e9fefaffebf8"
+      }
+    ],
+    "animations": [
+      "idle"
+    ],
+    "presentationKind": "FixedIdleOnly"
+  }
+}

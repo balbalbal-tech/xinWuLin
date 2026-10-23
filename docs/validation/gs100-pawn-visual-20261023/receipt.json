@@ -1,0 +1,91 @@
+{
+  "checks": 94,
+  "sourceRecords": 38,
+  "preallocationReady": 11,
+  "blocked": 27,
+  "blockers": {
+    "missing_visual_binding": 27
+  },
+  "fixedTemplates": 4,
+  "sharedDescriptors": 3,
+  "originalSourceCoordinatesAndNamesUnchanged": true,
+  "originalScriptsAndRecordEvidenceUnchanged": true,
+  "newSelectionIsExplicitVisualAssignment": true,
+  "historicalGsForeignKeyVerified": false,
+  "transportGranted": false,
+  "bankOrPawnshopGranted": false,
+  "contractCodecRoundtrip": true,
+  "identity": {
+    "Version": 1,
+    "Profile": "NEW-fixed-region-display-v1",
+    "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "FixedPlanSha256": "26f6dd898f9e61840c18b190605f24f6482f1b6a7543c05cb4140df7a3f7c16f",
+    "VisualCatalogSha256": "fc3bb0ed6ced6b8a56db87750ee1d9a09b559d2ba1a7a4123d776629faa63baa",
+    "InitializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+    "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+    "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+  },
+  "contractSha256": "1de18984c250ca653c62a9b2efb51ff3523163313d790c9d5f6752bd281c820e",
+  "sourceHpAndLevelRemainUnknown": true,
+  "teachingGranted": false,
+  "shopGranted": false,
+  "combatGranted": false,
+  "nativeRootsAllocated": false,
+  "listenerOpened": false,
+  "gameRun": false,
+  "deployed": false,
+  "kind": "GS100-NEW-pawn-source-visual-extension-pure-code-validation",
+  "resourceVerification": {
+    "checks": 729,
+    "originalClientChainVerified": true,
+    "gsHistoricalForeignKeyVerified": false,
+    "gameRun": false
+  },
+  "genericBodyCoachRegression": {
+    "checks": 603,
+    "originalClientChainVerified": true,
+    "gsHistoricalForeignKeyVerified": false,
+    "gameRun": false
+  },
+  "genericCsharpCoachRegressionChecks": 91,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "productionCodeChanged": false,
+  "defaultSelectionChanged": false,
+  "rawInputsIncluded": false,
+  "originalPreparationEvidenceSha256": {
+    "author-result.json": "f70aeebdd608fd8bc3fbb8f56a8553f1bc65a1ac72cc704535b269b3c1cb895b",
+    "prepare-result.log": "72dd581a9afa476dcd59eba2d7c1478f078c2d8c63e6bc580d4ef5ece941f222",
+    "load-result.json": "db1c16212fd6edaef17b18331fead6c8988c02d5fcdbc71ba529b504c1c51804",
+    "resource-test.json": "30aaed3489ff91b2ee755753e86685cba0024e5225fc5652f7ef079cf40a9e8f",
+    "resource-coach-regression.json": "5730154ae689e2a88cc3f271ef54b69f1f68ec0d2dd2daf6425c49a4251032d1",
+    "test-result.json": "5e7d94657029f152726557a90d87ac2891d5eb19808f976bb06b7a27c8dce2b4",
+    "test-coach-regression.json": "5906ac9f338da5178ac933f0e21f5ac65123f217d0d1e31f82cab8676539c276",
+    "build.log": "b22b3e0a6de4ace61d7d00281f8d21ce1e221a11b98967f6fc4eafc9ee7a47d4",
+    "prepared-bundle/preparation-receipt.json": "aa0ca6f1691676b7a8fca4fdbb22343e664ab2b957706cf962d23d3df231ca8a",
+    "prepared-bundle/fixed-source-origins.json": "83319d5c953846591cae42d8f085682430e3c3141da691d3f656747fa7fe25ca"
+  },
+  "evidenceEntryNegativeTests": {
+    "negativeChecks": 20,
+    "untrustedDecoderExecuted": false,
+    "gameRun": false
+  },
+  "fixtureNegativeTests": {
+    "negativeFixtureChecks": 7,
+    "rejectedBeforeStartup": true,
+    "fixtureIsOnlyTestOracle": true
+  },
+  "supersedesUnapprovedCandidate": "23d43e8676099d5f95717434f028bfb44489ea70b5682736fcb14f111af1f8c9",
+  "expectedEvidenceSha256": "7de50646c9f8944a30ab36f45f82c03c097c58adba8d14e47be4374ff4b0f7e1",
+  "fixedDecoderAnchor": true,
+  "actualInputSnapshotsConsumed": true,
+  "evidenceSha256": {
+    "resource-test.json": "30aaed3489ff91b2ee755753e86685cba0024e5225fc5652f7ef079cf40a9e8f",
+    "resource-coach-regression.json": "5730154ae689e2a88cc3f271ef54b69f1f68ec0d2dd2daf6425c49a4251032d1",
+    "test-result.json": "5e7d94657029f152726557a90d87ac2891d5eb19808f976bb06b7a27c8dce2b4",
+    "test-coach-regression.json": "5906ac9f338da5178ac933f0e21f5ac65123f217d0d1e31f82cab8676539c276",
+    "negative-result.json": "19e43a66f6b93116a57ad822c05ea8246a9207cbad29c7fd14a563e3b537f7d2",
+    "fixture-negative-result.json": "5d8e3e20dc05f1bf88017732510303e105c0ea92d6ca054d308bcb6cedca71a9",
+    "build.log": "0dec9d0700234124e9fe5347ff13f489e262b6e721c582434201120f52022b06"
+  }
+}

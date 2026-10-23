@@ -1,0 +1,95 @@
+{
+  "kind": "GS100-NEW-pawn-visual-configuration-extension",
+  "files": [
+    {
+      "path": "docs/validation/gs100-pawn-visual-20261023/receipt.json",
+      "bytes": 4303,
+      "sha256": "ffd263ecd0cc20ed36a4bb5d165f0e2faeb3f809366746aa666b3de1e412ef56",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedVisualExtensionPreparation/FixedVisualExtensionPreparation.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedVisualExtensionPreparation/Program.cs",
+      "bytes": 6977,
+      "sha256": "e1e98a8ca91aa80cf47cf9d00883bf2e5af6b911d130d4b5116084a9da24f475",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedVisualExtensionPreparation/check_fixture_rejections.py",
+      "bytes": 1458,
+      "sha256": "ce33d675582f1629e76c3f0ff648b00aca1bf8b606a4ca16eeaeddf54eb7e6b0",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedVisualExtensionPreparation/gs100-pawn-extension.expected.json",
+      "bytes": 317,
+      "sha256": "d63ad0a3d9a4dec656cdbe5b13b24702a60740ce5367de645d3c87c488bff9a1",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/GS100_PAWN_VISUAL.md",
+      "bytes": 6943,
+      "sha256": "f2206d86a440bcb9c4aef67b0a5e5e114e5f0aa8299ec0ee5a96f5af94d614cf",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-pawn-coach-and-shared-selection.v1.json",
+      "bytes": 2927,
+      "sha256": "d867a19fbcd1eb486460f9fc4fa99cc10d31d4110e969a25f825f69779917219",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-pawn-coach-and-shared-visual-catalog.v2.json",
+      "bytes": 4462,
+      "sha256": "fc3bb0ed6ced6b8a56db87750ee1d9a09b559d2ba1a7a4123d776629faa63baa",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-pawn-coach-and-shared-visual-evidence.v2.json",
+      "bytes": 8668,
+      "sha256": "1baab4ed09c4ef708160ad119240420ec8dcab3c2191d99ac4e4cda6ee64bbec",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/check_fixed_body_inputs.py",
+      "bytes": 5494,
+      "sha256": "6c7b3c58eb0adbb2519acf9fdfecdfa5dcb41af8d8917276b3a751b87e94eab5",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/fixed_body_input_contract.py",
+      "bytes": 9147,
+      "sha256": "115dac1b76e55f1220a96d2b5faf159f493a390dd19241c9d8720850bc3e2f41",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/gs100-pawn-resource-evidence.json",
+      "bytes": 9497,
+      "sha256": "7de50646c9f8944a30ab36f45f82c03c097c58adba8d14e47be4374ff4b0f7e1",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/test_fixed_body_rejections.py",
+      "bytes": 3306,
+      "sha256": "9a4b19ea95c5388a89b7ccce02059483c2b66bbd284ce75f7addc2a8421610f9",
+      "action": "add"
+    }
+  ],
+  "totalBytes": 63871,
+  "productionCodeChanged": false,
+  "defaultSelectionChanged": false,
+  "rawSourceOrAssetsIncluded": false,
+  "dependencies": {
+    "authoringCommit": "f5eacfe7a0b8fc47b461990c59b7f92b789d4b47",
+    "coachCandidateManifestSha256": "8e94d1bcb47b4752cbac7769bc552ac6d3172c895056e20d7c8625e8620117bb",
+    "coachCatalogSha256": "72e1c4aa170588671ed874fcd4cc85191844b0c40bc22cef83abd720074b0133",
+    "coachEvidenceSha256": "41a1e36c821090da29cb58ff54185689eb637e2b13a45383e6292c94eadd3658"
+  },
+  "revision": "r2-strict-evidence-entry",
+  "supersedesCandidateSha256": "23d43e8676099d5f95717434f028bfb44489ea70b5682736fcb14f111af1f8c9"
+}
