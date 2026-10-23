@@ -1,0 +1,73 @@
+{
+  "actualBaseCommit": "1b0a05474ef9d769818a9c8d9a771f233af3fd21",
+  "overlayManifestSha256": "892391be3a462c64cf78fbfef3e2bf79063e96244e0d5ee732347ae45d433657",
+  "overlayProductionFiles": 2,
+  "verifiedEquivalentPublishedProductionCommit": "040814a7aee35b538ccad0860a207e13345f29d2",
+  "sdk": "8.0.426",
+  "hostBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:02:23.99"
+  },
+  "closure": {
+    "actualHostRestoreProjects": 71,
+    "hostAndSelectedToolTestsProjects": 76,
+    "exactVerifiedSourceAndResourceInputs": 1526,
+    "missing": 0,
+    "postBuildDrift": 0
+  },
+  "tests": [
+    {
+      "project": "MonsterSourceParameters",
+      "warnings": 0,
+      "errors": 0,
+      "checks": 9951,
+      "runExitCode": 0,
+      "lastLine": "PASS 9951 checks; 3084 complete production traces; traceSha256=851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff; no world/network/game execution"
+    },
+    {
+      "project": "BawangSourceParameters",
+      "warnings": 0,
+      "errors": 0,
+      "checks": 14092,
+      "runExitCode": 0,
+      "lastLine": "PASS 14092 checks; 4644 complete production traces; traceSha256=e2f254945545067808e09e44aea7769c70c010c6372dae97d20cf280a735c163; no world/network/game execution"
+    },
+    {
+      "project": "Type1ProfileConfiguration",
+      "warnings": 0,
+      "errors": 0,
+      "checks": 25,
+      "runExitCode": 0,
+      "lastLine": "PASS 25 strict Type1 profile parser checks; no Lua or world execution requested."
+    },
+    {
+      "project": "Type1ConfiguredSources",
+      "warnings": 0,
+      "errors": 0,
+      "checks": 360,
+      "runExitCode": 0,
+      "lastLine": "PASS 360 six-source configured parameter checks; no world or game cast created."
+    },
+    {
+      "project": "WuyingRootArithmetic",
+      "warnings": 0,
+      "errors": 0,
+      "checks": 23,
+      "runExitCode": 0,
+      "lastLine": "WUYING_ARITHMETIC_PASS 23"
+    }
+  ],
+  "totalChecks": 24451,
+  "authorCli": {
+    "project": "tools/source-join-policy-authoring/SourceJoinPolicyAuthoring.csproj",
+    "buildOnly": true,
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "gameplayAcceptance": false,
+  "networkListenerOrNativeActorOrGodotStarted": false,
+  "gitWritten": false
+}

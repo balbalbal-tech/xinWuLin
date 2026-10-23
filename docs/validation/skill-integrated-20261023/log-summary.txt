@@ -1,0 +1,63 @@
+host-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:23.99
+
+BawangSourceParameters-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.09
+
+MonsterSourceParameters-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.77
+
+Type1ConfiguredSources-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.23
+
+Type1ProfileConfiguration-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.88
+
+WuyingRootArithmetic-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.58
+
+authoring-build.log
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.61
+
+BawangSourceParameters-run.log
+PASS 14092 checks; 4644 complete production traces; traceSha256=e2f254945545067808e09e44aea7769c70c010c6372dae97d20cf280a735c163; no world/network/game execution
+
+MonsterSourceParameters-run.log
+PASS 9951 checks; 3084 complete production traces; traceSha256=851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff; no world/network/game execution
+
+Type1ConfiguredSources-run.log
+PASS 360 six-source configured parameter checks; no world or game cast created.
+
+Type1ProfileConfiguration-run.log
+PASS 25 strict Type1 profile parser checks; no Lua or world execution requested.
+
+WuyingRootArithmetic-run.log
+WUYING_ARITHMETIC_PASS 23
