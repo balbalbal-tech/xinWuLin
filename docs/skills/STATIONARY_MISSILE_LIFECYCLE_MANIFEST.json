@@ -1,0 +1,72 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "99d8c53df06bcdd25628e46bc6be6d03085c148f",
+  "files": [
+    {
+      "path": "docs/skills/STATIONARY_MISSILE_LIFECYCLE.md",
+      "bytes": 3268,
+      "sha256": "42a00039f0dafbc3043341e0aece1e67f28d46f342cab5ca534cb40894553507",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/skills/STATIONARY_MISSILE_LIFECYCLE_VALIDATION.json",
+      "bytes": 1122,
+      "sha256": "00f8f7a50c398b7d62070a4b2cfdf1bfcd1284bb0dad4ee7a4ede0517c499c0e",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiMissileSource.cs",
+      "bytes": 2248,
+      "sha256": "45aac50b9db5ffa5fd8a58448c4cfb4182a25efa7af962f1ad7a75f2f32c181d",
+      "baselineBlob": "045f882dc615e7c742d90638e377aa188cb1c68a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs",
+      "bytes": 1366,
+      "sha256": "d83ffc11c08cf540c79891b8f38f8132a5f6ccbeaca7969b83e54711a8aaf5e1",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoMissileSource.cs",
+      "bytes": 3217,
+      "sha256": "31302a8b2557fffd37f67b009094e6799ca6a137b626a91b90eb3b4190897154",
+      "baselineBlob": "3f4c293a496425bd1357134d4bbecf085eb9696f"
+    },
+    {
+      "path": "server-business/Online/MobileWenshuCollision.cs",
+      "bytes": 5065,
+      "sha256": "d2daca5b8a7ba1af779893dc28c73347174425c9a261a495d4360b3338fbe78c",
+      "baselineBlob": "592f166d97dc654853d954da188b3d5b450e13f4"
+    },
+    {
+      "path": "tests/StationaryMissileLifecycle/LegacyLifecycleOracle.cs",
+      "bytes": 3676,
+      "sha256": "34d47a5f43378cf7f75570b90d35f16408d5503aaa32765be54dec61b1d0c372",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/StationaryMissileLifecycle/Program.cs",
+      "bytes": 5022,
+      "sha256": "53dbedb91506b1ce8efac49e402d89d073fb312d5bbd71cca0f7c1a6e1084b6e",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/StationaryMissileLifecycle/StationaryMissileLifecycle.csproj",
+      "bytes": 487,
+      "sha256": "7ba25fcd32d835a52c1d1fe9799b88533df20c2ac95571e7300667064d4c71fb",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/StationaryMissileLifecycleGolden/Program.cs",
+      "bytes": 1550,
+      "sha256": "75a9b8fe140f8d2ea4a191d413ea979411a918eebbdd635bbcd35d66ea406aaa",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/StationaryMissileLifecycleGolden/StationaryMissileLifecycleGolden.csproj",
+      "bytes": 210,
+      "sha256": "da2d65915c599ead09a16aebbb6c8dd1f3a2a83e26b6b552c53ef1d3151518ad",
+      "baselineBlob": null
+    }
+  ]
+}

@@ -30,16 +30,17 @@ internal static class MobileWenshuCollision
     internal static TickAction InspectTick(int stageOrdinal,int missileOrdinal,long dispatchFrame,long frame,
         long? activationFrame,long? collisionFrame)
     {
-        var allocation=Allocation(stageOrdinal,missileOrdinal);
-        if(dispatchFrame<0||frame<dispatchFrame||activationFrame is {} a&&(a<dispatchFrame||a>frame)||
-            collisionFrame is {} c&&(activationFrame is not {} active||c<=active||c>frame))
-            throw new InvalidDataException("wenshu_missile_frame_order");
-        long elapsed=checked(frame-dispatchFrame);
-        if(collisionFrame is {} collision)return frame>collision?TickAction.Retire:TickAction.Wait;
-        if(activationFrame is not {} activated)
-            return elapsed>=allocation.DelayFrames?TickAction.Activate:TickAction.Wait;
-        if(frame==activated)return TickAction.Wait;
-        return elapsed>=allocation.LifeFrames?TickAction.Retire:TickAction.ProbeCollision;
+        var allocation = Allocation(stageOrdinal, missileOrdinal);
+        return Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Inspect(
+            allocation.DelayFrames, allocation.LifeFrames, dispatchFrame, frame, activationFrame, collisionFrame,
+            "wenshu_missile_frame_order") switch
+        {
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Wait => TickAction.Wait,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Activate => TickAction.Activate,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.ProbeCollision => TickAction.ProbeCollision,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Retire => TickAction.Retire,
+            _ => throw new InvalidDataException("stationary_missile_unknown_action")
+        };
     }
 
     // Input order is actual source X-outer/Y-inner order. No UID sorting and no

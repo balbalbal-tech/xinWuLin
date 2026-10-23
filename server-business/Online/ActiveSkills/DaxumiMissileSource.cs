@@ -23,15 +23,15 @@ internal static class DaxumiMissileSource
         long frame, long? activationFrame, long? collisionFrame)
     {
         var allocation = Allocation(stageOrdinal, missileOrdinal);
-        if (dispatchFrame < 0 || frame < dispatchFrame ||
-            activationFrame is {} a && (a < dispatchFrame || a > frame) ||
-            collisionFrame is {} c && (activationFrame is not {} active || c <= active || c > frame))
-            throw new InvalidDataException("daxumi_missile_frame_order");
-        long elapsed = checked(frame - dispatchFrame);
-        if (collisionFrame is {} collision) return frame > collision ? TickAction.Retire : TickAction.Wait;
-        if (activationFrame is not {} activated)
-            return elapsed >= allocation.DelayFrames ? TickAction.Activate : TickAction.Wait;
-        if (frame == activated) return TickAction.Wait;
-        return elapsed >= allocation.LifeFrames ? TickAction.Retire : TickAction.ProbeCollision;
+        return Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Inspect(
+            allocation.DelayFrames, allocation.LifeFrames, dispatchFrame, frame, activationFrame, collisionFrame,
+            "daxumi_missile_frame_order") switch
+        {
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Wait => TickAction.Wait,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Activate => TickAction.Activate,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.ProbeCollision => TickAction.ProbeCollision,
+            Jianxia2.BusinessHost.ActiveSkills.StationaryMissileLifecycle.Action.Retire => TickAction.Retire,
+            _ => throw new InvalidDataException("stationary_missile_unknown_action")
+        };
     }
 }
