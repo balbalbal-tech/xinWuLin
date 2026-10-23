@@ -1,0 +1,49 @@
+{
+  "dependency": "SourceFixedShopPreviewWire published 26fbaab; all paths new",
+  "files": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs",
+      "sha256": "c2a5b94e016d3806f5c359f96d72ca844103656249c04ea5132fe4aee417b77d",
+      "bytes": 1724,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewLaunchOptions.cs",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/client/Networking/MobileBootstrap/MobileFixedShopPreviewLaunchOptions.cs",
+      "sha256": "11e9a5fd7da1e2db2ef9f81216867eb19930e2737629b9f6aaa22f65bfd126fd",
+      "bytes": 2097,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs",
+      "sha256": "80909316e738d8964e84c870b7ac9fc06eddf94603040ec0f90cce07615bff3c",
+      "bytes": 6784,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "client/UI/FixedShopPreviewView.cs",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/client/UI/FixedShopPreviewView.cs",
+      "sha256": "a9d30c3c9cea8c45f2ece2cb23c749382de564fc70fd2d8aa956c5800fb2499a",
+      "bytes": 2911,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/FixedShopPreviewClient/FixedShopPreviewClient.Tests.csproj",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/tests/FixedShopPreviewClient/FixedShopPreviewClient.Tests.csproj",
+      "sha256": "5a1adb2ce7def5c6fbceca6fb3a9d0e9a823d3e87b996f0c450a78d0b4d7ff25",
+      "bytes": 629,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/FixedShopPreviewClient/Program.cs",
+      "candidate": "fixed-shop-preview-client-20261023/candidate/tests/FixedShopPreviewClient/Program.cs",
+      "sha256": "5a95a1d0a89e286eef6e4b49c62b1c06ba4425699ce6f68168b5776711e1eec4",
+      "bytes": 5142,
+      "baselineGitBlob": null
+    }
+  ],
+  "status": "frozen_for_review",
+  "verification": "Static invariants and XML passed; C# and Godot not run; runtime wiring next batch"
+}
