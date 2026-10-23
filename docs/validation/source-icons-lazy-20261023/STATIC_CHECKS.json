@@ -1,0 +1,18 @@
+{
+  "kind": "static_source_checks_not_runtime_tests",
+  "passed": true,
+  "checks": {
+    "baseline_sha_matches_b761": true,
+    "legacy_regions_byte_identical": true,
+    "legacy_region_count_174": true,
+    "descriptor_load_has_no_texture_io": true,
+    "old_premature_loaded_flag_removed": true,
+    "native_requested_before_legacy": true,
+    "native_texture_success_cached_after_validation": true,
+    "descriptor_published_after_enumeration": true
+  },
+  "production_sha256": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+  "compiled": false,
+  "godot_run": false,
+  "gui_acceptance": false
+}
