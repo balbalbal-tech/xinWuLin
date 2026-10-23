@@ -24,13 +24,18 @@ public sealed class SourceFixedPopulationPlan
     public IReadOnlyList<string> MissingRegions { get; }
     public string IdentitySha256 { get; }
     public string SourceInventorySha256 { get; }
+    public string VisualCatalogSha256 {get;}
+    public NewFixedNoncombatPolicy? InitializationPolicy {get;}
+    public string ProjectionSha256 {get;}
+    public string NavigationSha256 {get;}
     public int SourceRecordCount=>Entries.Count;
     public int ReadyCount=>Entries.Count(e=>e.ReadyForAllocation);
     public int AllocatedCount=>0; // This prerequisite intentionally performs no allocation.
     private SourceFixedPopulationPlan(SourceSpawnMapIdentity map,SourceVisualCatalog visuals,NewFixedNoncombatPolicy? policy,
         SourceFixedPopulationEntry[] entries,string[] missing,string projection,string navigation)
     {
-        SourceInventorySha256=map.IdentitySha256;
+        SourceInventorySha256=map.IdentitySha256;VisualCatalogSha256=visuals.ConfigurationSha256;
+        InitializationPolicy=policy;ProjectionSha256=projection;NavigationSha256=navigation;
         Entries=Array.AsReadOnly(entries);MissingRegions=Array.AsReadOnly(missing);
         IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{
             w.Write("NEW-fixed-population-preallocation-v1");w.Write(map.IdentitySha256);w.Write(visuals.ConfigurationSha256);

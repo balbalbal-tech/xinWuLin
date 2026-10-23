@@ -23,7 +23,7 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
-public sealed class SourceWorldStartup
+public sealed partial class SourceWorldStartup
 {
     public const string VerifiedInventorySha256="3b2f7785a5bc0128106f7131504ebae17786645d3c7b52634e03f6645eced4bd";
     public const string VerifiedNavigationSha256="554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47";
@@ -48,6 +48,7 @@ public sealed class SourceWorldStartup
         Identity=new(SourceWorldWire.Version,SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,planV2?.IdentitySha256??plan.IdentitySha256,
             visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
         SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
+        FixedPublicContract=CreateFixedPublicContract();
     }
     public NewMobilePopulationBudget Budget()
     {
@@ -59,7 +60,7 @@ public sealed class SourceWorldStartup
     {
         if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
         var current=Load(ConfigurationPath,maps,nav);
-        if(current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
+        if(current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
         return current;
     }
     public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)
@@ -140,8 +141,10 @@ public sealed class SourceWorldStartup
         if(!Path.IsPathFullyQualified(path))throw new InvalidDataException("source_world_absolute_contract_required");
         byte[] bytes=WireJson.Encode(PublicContract);
         if(File.Exists(path))
-        {if(!ReadBounded(path,SourceWorldWire.MaximumFramePayloadBytes).AsSpan().SequenceEqual(bytes))throw new InvalidDataException("source_world_contract_output_exists");return;}
-        using var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);output.Write(bytes);output.Flush(true);
+        {if(!ReadBounded(path,SourceWorldWire.MaximumFramePayloadBytes).AsSpan().SequenceEqual(bytes))throw new InvalidDataException("source_world_contract_output_exists");}
+        else
+        {using var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);output.Write(bytes);output.Flush(true);}
+        if(FixedPublicContract is not null)ExportFixedPublicContract(path+".fixed.json");
     }
     private static void RequireUnique(JsonElement value)
     {
