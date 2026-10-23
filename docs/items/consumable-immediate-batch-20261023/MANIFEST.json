@@ -1,0 +1,51 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "files": [
+    {
+      "path": "docs/items/CONFIGURED_INSTANT_NO_STATE.md",
+      "baselineGitBlob": null,
+      "sha256": "65bd8ad27a8367a7b49d1cd82dc6a778ac3b4402ee877d78b1b051a281a58c55",
+      "bytes": 3754
+    },
+    {
+      "path": "docs/items/CONFIGURED_INSTANT_NO_STATE_RESULT.json",
+      "baselineGitBlob": null,
+      "sha256": "c5677b903446fe1d6071c0a5888bfd999394b47edb833651f82a0fd415a7b69e",
+      "bytes": 1475
+    },
+    {
+      "path": "docs/items/CONFIGURED_INSTANT_NO_STATE_SCAN.json",
+      "baselineGitBlob": null,
+      "sha256": "3a80ab4bd18a9615fa8d9daf605d241243c8b3bd2b583fb27fb7c30a9688032d",
+      "bytes": 1737
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredConsumableCatalog.cs",
+      "baselineGitBlob": "27f46f97a097f6ac83688402a3671a7bd7117032",
+      "sha256": "815cb69f07cfcdc93ad46864d00203497893eca5ba59a890afcfb3b0f7ad29f8",
+      "bytes": 7463
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json",
+      "baselineGitBlob": "9bb5956778184cdea151b078a1f95c647108d3cb",
+      "sha256": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837",
+      "bytes": 5729
+    },
+    {
+      "path": "tests/ConfiguredConsumableBatch/ConfiguredConsumableBatch.csproj",
+      "baselineGitBlob": null,
+      "sha256": "4a1460b34594a6eb439c514638181eb91b453cca89564f28e9f8399ab76e390d",
+      "bytes": 664
+    },
+    {
+      "path": "tests/ConfiguredConsumableBatch/Program.cs",
+      "baselineGitBlob": null,
+      "sha256": "80491870a10ed0ba05b7deff3ca9d74f70ee862747b1f6719d07bbff7bcefd7c",
+      "bytes": 8345
+    }
+  ],
+  "scope": "Two production leaves only. NEW temporary zero-duration/no-state instant profile and three source-bound selections. No equipment/shared consumer edits.",
+  "actualChecks": 307,
+  "productionConsumer": "existing generic CombatTestItemPolicy use-potion and BusinessStore",
+  "frozen": true
+}

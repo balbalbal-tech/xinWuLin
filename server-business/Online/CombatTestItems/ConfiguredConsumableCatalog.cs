@@ -11,6 +11,9 @@ namespace Jianxia2.BusinessHost.CombatTestItems;
 internal sealed class ConfiguredConsumableCatalog
 {
     internal const string Profile="static-immediate-percent-consumable-v1";
+    // NEW temporary rule: zero-duration instant effects create no replaceable state.
+    // Blank source replacement is preserved, not normalized to source value 1.
+    internal const string NoStateProfile="new-zero-duration-immediate-percent-no-state-v1";
     internal const string ManifestFile="configured-consumables.v1.json";
     private static readonly Lazy<Snapshot> snapshot=new(()=>ParseSelection(ConfiguredCombatTestItemCatalog.Embedded("ConfiguredConsumables.Selection")));
     internal static Snapshot Registry=>snapshot.Value;
@@ -45,7 +48,7 @@ internal sealed class ConfiguredConsumableCatalog
         List<Entry> entries=[];List<CombatTestItemDefinition> definitions=[];
         foreach(var e in selection.Entries)
         {
-            if(e is null||e.Profile!=Profile||e.SourcePath!="settings/item/usable.txt"||e.PhysicalLine<2||!Hex(e.SourceSha256)||!Hex(e.RawRowSha256)||
+            if(e is null||(e.Profile!=Profile&&e.Profile!=NoStateProfile)||e.SourcePath!="settings/item/usable.txt"||e.PhysicalLine<2||!Hex(e.SourceSha256)||!Hex(e.RawRowSha256)||
                 e.SourceCells is not{Count:30}||e.SourceCells.Any(c=>c is null||c.IndexOfAny(['\0','\r','\n','\t'])>=0))throw Bad("entry_identity");
             var d=Derive(e,e.SourceCells);
             if(definitions.Any(x=>x.Key==d.Key)||CombatTestItemPins.Items.Any(x=>x.Key==d.Key)||CombatTestAppearanceWeaponCatalog.Pins.Any(x=>x.Key==d.Key)||ConfiguredCombatTestItemCatalog.Registry.Definitions.Any(x=>x.Key==d.Key))throw Bad("tuple_ambiguous");
@@ -57,7 +60,7 @@ internal sealed class ConfiguredConsumableCatalog
     {
         int N(int i)=>int.TryParse(c[i],NumberStyles.None,CultureInfo.InvariantCulture,out int n)&&n>=0?n:throw Bad("numeric");
         if(N(1)!=e.Genre||N(2)!=e.Detail||N(3)!=e.Particular||e.Genre!=1||e.Detail!=0||string.IsNullOrWhiteSpace(c[0])||c[0].Length>256)throw Bad("tuple_identity");
-        if(c[11]!=c[7]||c[12]!=c[8]||c[13]!=c[9]||c[14]!=c[10]||c[15]!=""||c[16]!="1"||c[17]!="-1"||c[21]!=""||c[23]!="")throw Bad("conditions_or_tick_unsupported");
+        if(c[11]!=c[7]||c[12]!=c[8]||c[13]!=c[9]||c[14]!=c[10]||c[15]!=""||(e.Profile==Profile?c[16]!="1":c[16]!="")||c[17]!="-1"||c[21]!=""||c[23]!="")throw Bad("conditions_or_tick_unsupported");
         int hp=0,mana=0;HashSet<string> effects=[];
         foreach(int i in new[]{7,9})
         {

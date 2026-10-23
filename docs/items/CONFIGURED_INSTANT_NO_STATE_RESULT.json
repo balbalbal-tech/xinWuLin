@@ -1,0 +1,40 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "sdk": "8.0.426",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "actualChecks": 307,
+  "actualSourceItems": 8,
+  "productionFiles": 2,
+  "firstBuild": "default parallel restore failed without compiler diagnostic; serial clean build succeeded",
+  "cleanBuildLog": "build-02.log",
+  "finalBuildLog": "build-final.log",
+  "runLog": "run-01.log",
+  "freshSaveRoot": "new-stores/instant-consumables-5037f61edf114015be23a215f9040a71",
+  "oldSaveTouched": false,
+  "originalGsExecuted": false,
+  "listenerStarted": false,
+  "gameStarted": false,
+  "deployment": false,
+  "gitWrite": false,
+  "clientRenderingTested": false,
+  "logs": {
+    "build-02.log": {
+      "sha256": "33ccc931f98bee09388f2516db97ac6e2af1a78b6577dc7d694eb38b9f15fe45",
+      "bytes": 2765217
+    },
+    "build-final.log": {
+      "sha256": "552aa2a194138d0017d29d337ec665ba672fddbc064ab4e0c4ff72d6490ab780",
+      "bytes": 14716
+    },
+    "run-01.log": {
+      "sha256": "b45bc38694935b117b062922c9238e71ed3593b9d3730a491ede55e097a96fb9",
+      "bytes": 202
+    }
+  },
+  "compiledOutputs": {
+    "buildsrc/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll": "ec84fc18175c173ee196d9202001fe2542b30be457d0257ef3b701562d5d7969",
+    "buildsrc/tests/ConfiguredConsumableBatch/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll": "7bf6a5de583e3c1ca2aebe908b7c50af664ef355d6077cbf8e97ab1797bd017b"
+  }
+}
