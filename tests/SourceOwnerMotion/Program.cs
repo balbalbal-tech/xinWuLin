@@ -65,4 +65,19 @@ Check(redirected!.Value.Target is { } redir && redir.Z>0 && redir.X<1, "redirect
 Check(segments.ApplyTerminal(terminal with {Operation=2,Position=new(1,0)},out var noProgress) && noProgress is null, "no-progress terminal cannot loop forever");
 var stopped = new SourceOwnerMotionClient(scope,new(0,0));stopped.Click(new(10,0));stopped.Stop();
 Check(stopped.ApplyTerminal(terminal with {Reason=SourceOwnerTerminalReason.ExplicitStopCommandConsumed,Position=new(.5,0)},out var noNext) && noNext is null, "explicit stop clears continuation");
+// New explicit clicks may survive old-command collision, but never auto-loop.
+var replaced = new SourceOwnerMotionClient(scope,new(0,0));replaced.Click(new(10,0));replaced.Click(new(0,8));
+Check(replaced.ApplyTerminal(terminal with {Position=new(0,0)},out var afterCollision)&&afterCollision is {Operation:2,Target:{X:0,Z:2}}, "new B gets independent command after A collision");
+Check(!replaced.ApplyTerminal(terminal with {Position=new(0,0)},out _), "old A terminal cannot terminate B");
+Check(replaced.ApplyTerminal(terminal with {Operation=2,Position=new(0,0)},out var retry)&&retry is null, "B collision without new click never retries");
+var displaced=new SourceOwnerMotionClient(scope,new(0,0));displaced.Click(new(10,0));displaced.Click(new(8,0));
+Check(displaced.ApplyTerminal(terminal with {Position=new(.5,0)},out var fromAuthority)&&fromAuthority is {Operation:2,Target:{X:2.5,Z:0}}, "new B starts from actual early terminal, not old predicted endpoint");
+var sameEndpoint=new SourceOwnerMotionClient(scope,new(0,0));sameEndpoint.Click(new(10,0));sameEndpoint.Click(new(2,0));
+Check(sameEndpoint.ApplyTerminal(terminal with {Position=new(2,0)},out var sameNext)&&sameNext is null, "same-position B stays safely cancelled until native zero-length completion is proven");
+var afterStop=new SourceOwnerMotionClient(scope,new(0,0));afterStop.Click(new(10,0));afterStop.Stop();afterStop.Click(new(0,8));
+Check(afterStop.ApplyTerminal(terminal with {Reason=SourceOwnerTerminalReason.ExplicitStopCommandConsumed,Position=new(.5,0)},out var stopNext)&&stopNext is {Operation:2}, "new Click after Stop survives matching Stop receipt");
+var refused=new SourceOwnerMotionClient(scope,new(0,0));refused.Click(new(10,0));refused.Click(new(0,8));
+Check(refused.ApplyTerminal(terminal with {Position=new(0,0)},out var refusedNext,(_,_)=>false)&&refusedNext is null, "new replacement cannot bypass CanStart path admission");
+var cancelled=new SourceOwnerMotionClient(scope,new(0,0));cancelled.Click(new(10,0));cancelled.Click(new(0,8));cancelled.Stop();
+Check(cancelled.ApplyTerminal(terminal with {Reason=SourceOwnerTerminalReason.ExplicitStopCommandConsumed,Position=new(.5,0)},out var cancelledNext)&&cancelledNext is null, "Stop after Click cancels pending replacement");
 Console.WriteLine($"PASS {checks} pure checks; no native FIFO, persistence, networking or game acceptance claim.");

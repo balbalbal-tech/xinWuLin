@@ -44,7 +44,7 @@ internal static class OwnerGoalCases
 
         s=New();s.TryWalk(new(18,0,10));Command(s);s.TryWalk(new(12,0,10));goal=s.SourceOwnerGoalIdentity;
         s.ApplySourceOwnerTerminal(Terminal(1,12));
-        Check(s.SourceOwnerGoalEnded&&!s.SourceOwnerGoalSettled&&s.DrainActions().Count==0,"old terminal exactly pending target safely cancels, not success");
+        Check(s.SourceOwnerGoalEnded&&!s.SourceOwnerGoalSettled&&s.DrainActions().Count==0,"same-position replacement remains a documented safe cancellation, not zero-length completion");
         s.TryWalk(new(12,0,10));Check(!ReferenceEquals(goal,s.SourceOwnerGoalIdentity)&&!s.SourceOwnerGoalEnded,"reclick zero target starts fresh goal");
         Check(Command(s).Operation==2,"zero target has its own command");s.ApplySourceOwnerTerminal(Terminal(2,12));Check(s.SourceOwnerGoalSettled,"zero goal waits its own terminal");
 
@@ -59,7 +59,8 @@ internal static class OwnerGoalCases
         s=New();s.TryWalk(new(18,0,10));Command(s);goal=s.SourceOwnerGoalIdentity;
         Check(!s.ApplySourceOwnerTerminal(Terminal(1,12) with {Scope=scope with {Selection=2}})&&!s.SourceOwnerGoalEnded&&ReferenceEquals(goal,s.SourceOwnerGoalIdentity),"wrong scope unchanged");
         s.ApplySourceOwnerTerminal(Terminal(1,10));Check(s.SourceOwnerGoalSettled&&s.Motion.Position.X==10,"same-goal collision terminates but does not prove distance arrival");
-        s=New();s.TryWalk(new(18,0,10));Command(s);s.TryWalk(new(16,0,10));s.ApplySourceOwnerTerminal(Terminal(1,10));Check(s.SourceOwnerGoalEnded&&!s.SourceOwnerGoalSettled,"collision discards pending replacement without false success");
+        s=New();s.TryWalk(new(18,0,10));Command(s);s.TryWalk(new(16,0,10));s.ApplySourceOwnerTerminal(Terminal(1,10));Check(!s.SourceOwnerGoalEnded&&!s.SourceOwnerGoalSettled&&Command(s).Operation==2,"collision permits a new explicit replacement command, never old ACK success");
+        s.ApplySourceOwnerTerminal(Terminal(2,10));Check(s.SourceOwnerGoalEnded&&s.SourceOwnerGoalSettled&&s.DrainActions().Count==0,"replacement collision ends after one independent attempt; distance still rejects arrival");
         s=New();s.TryWalk(new(18,0,10));Command(s);s.Retire();Check(s.SourceOwnerGoalIdentity is null&&!s.SourceOwnerGoalSettled&&!s.ApplySourceOwnerTerminal(Terminal(1,12)),"retirement fences late terminal");
         s=New();s.TryWalk(new(18,0,10));Command(s);s.StopForDeath();Check(s.SourceOwnerGoalIdentity is null&&!s.SourceOwnerGoalSettled&&s.TryWalk(new(12,0,10)) is null&&!s.ApplySourceOwnerTerminal(Terminal(1,12)),"death never revives owner goal");
         return checks;
