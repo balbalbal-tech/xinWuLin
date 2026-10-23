@@ -1,0 +1,57 @@
+{
+  "baseCommit": "0258f914b8cf6e5060aa68e0228ee8f6fa5209f9",
+  "scope": "Only aggregate snapshot to pre-attribute mutation raw deltas; no production consumer/tick/item activation",
+  "files": [
+    {
+      "path": "docs/items/SOURCE_RECOVERY_RAW_DELTA.md",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "40d307ead2b0c65fcb1151a5727762cec526f1c27f6baf5a14a1fb7372cd48ab",
+      "bytes": 4449
+    },
+    {
+      "path": "shared/SourceRecoveryRawDelta.cs",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "c0f2ba01ff80b2e6992ca09b240e0c3f368e35ccccadde79f287cedf44ebe7ad",
+      "bytes": 1680
+    },
+    {
+      "path": "tests/SourceRecoveryRawDelta/Program.cs",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "1e148f188de99dabe986d99d1505fcd951b9ebde544440e3ac05d876f99c6c15",
+      "bytes": 1133
+    },
+    {
+      "path": "tests/SourceRecoveryRawDelta/SourceRecoveryRawDelta.csproj",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "29ae68e2088fe479bcc5a3f607bd03c50c918983db7b9ad6a94c3a76e502e2f1",
+      "bytes": 502
+    },
+    {
+      "path": "tests/SourceRecoveryRawDelta/instruction_model.py",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "754d78eb7916ca1085e4e46a2be3e6e079c7f40530a74115abd59dd22d04fdd9",
+      "bytes": 3624
+    },
+    {
+      "path": "tests/SourceRecoveryRawDelta/vectors.json",
+      "action": "add",
+      "baselineGitBlob": null,
+      "sha256": "2b6fc5eb93e8bf6ac94a94acc390400aede9c1fd794a5f68b4aa149abd0afd4b",
+      "bytes": 64718
+    }
+  ],
+  "checks": {
+    "pythonInstructionModel": "303 fixed vectors + 100000 seeded int32 samples passed; not exhaustive proof",
+    "projectXmlAndCompilePath": "passed",
+    "dotnetBuild": "not run",
+    "csharpTests": "not run",
+    "originalGsExecuted": false,
+    "gameValidation": "not run"
+  },
+  "pathCollisionCheck": "publisher verified shared/tests paths absent at exact base; docs path requires publication preflight"
+}
