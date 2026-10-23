@@ -5,8 +5,67 @@ namespace Jianxia2.Client.World;
 internal static class SourceEquippedLocomotion
 {
     internal readonly record struct Selection(int Index, string SourceClip, string FallbackAlias, string Diagnostic);
-    internal static int ThirdClass(uint unityItem) => unityItem switch
-    { 0 => 0, 1001 or 2171 => 4, 2249 => 3, 1010 or 2177 => 9, 1006 => 7, 1008 => 5, 1009 => 6, 1011 => 10, 1002 => 8, 1005 => 1, 1007 => 2, 1013 => 12, 1015 => 15, 1012 => 11, 1014 => 13, 1004 => 14, _ => -1 };
+    private const string ClassResource = "Jianxia2.Client.EquipmentLocomotion.v1.json";
+    private static readonly Lazy<IReadOnlyDictionary<uint, int>> Classes = new(LoadClasses);
+    internal static int ThirdClass(uint unityItem)
+    {
+        if (unityItem == 0) return 0;
+        var classes = Classes.Value;
+        if (classes.TryGetValue(unityItem, out int sourceClass)) return sourceClass;
+        // Only an explicitly registered NEW identity can reuse a direct source donor.
+        // Never follow recursive alias chains or infer class from GS detail/hand/model.
+        var configured = Jianxia2.Shared.ConfiguredWeaponDefinitions.FindType(unityItem);
+        return configured is not null && configured.VisualAlias != unityItem &&
+            classes.TryGetValue(configured.VisualAlias, out sourceClass) ? sourceClass : -1;
+    }
+    private static IReadOnlyDictionary<uint, int> LoadClasses()
+    {
+        using var stream = typeof(SourceEquippedLocomotion).Assembly.GetManifestResourceStream(ClassResource)
+            ?? throw new InvalidDataException("equipment_locomotion_resource_missing");
+        using var bytes = new MemoryStream(); var buffer = new byte[4096]; int count;
+        while ((count = stream.Read(buffer, 0, buffer.Length)) != 0)
+        {
+            if (bytes.Length + count > 1048576) throw new InvalidDataException("equipment_locomotion_budget");
+            bytes.Write(buffer, 0, count);
+        }
+        return ParseClasses(bytes.ToArray());
+    }
+    private static IReadOnlyDictionary<uint, int> ParseClasses(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1048576) throw new InvalidDataException("equipment_locomotion_budget");
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse((byte[])bytes.Clone(), new System.Text.Json.JsonDocumentOptions { MaxDepth = 8 });
+            var root = doc.RootElement; ClassShape(root, "schemaVersion", "source", "items");
+            if (root.GetProperty("schemaVersion").GetInt32() != 1) throw ClassError("schema");
+            var source = root.GetProperty("source"); ClassShape(source, "baselineCommit", "path", "gitBlob", "attribution");
+            static bool Hex(string? s) => s is { Length: 40 } && s.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
+            if (!Hex(source.GetProperty("baselineCommit").GetString()) || !Hex(source.GetProperty("gitBlob").GetString()) ||
+                source.GetProperty("path").GetString() != "client/World/SourceEquippedLocomotion.cs" ||
+                string.IsNullOrWhiteSpace(source.GetProperty("attribution").GetString())) throw ClassError("source");
+            var rows = root.GetProperty("items");
+            if (rows.ValueKind != System.Text.Json.JsonValueKind.Array || rows.GetArrayLength() is < 1 or > 4096) throw ClassError("rows");
+            var result = new Dictionary<uint, int>();
+            foreach (var row in rows.EnumerateArray())
+            {
+                ClassShape(row, "unityItem", "thirdClass");
+                uint item = row.GetProperty("unityItem").GetUInt32(); int value = row.GetProperty("thirdClass").GetInt32();
+                if (item == 0 || Jianxia2.Shared.ConfiguredWeaponDefinitions.FindType(item) is not null ||
+                    value is < 1 or > 15 || !result.TryAdd(item, value)) throw ClassError("row_identity");
+            }
+            return new System.Collections.ObjectModel.ReadOnlyDictionary<uint, int>(result);
+        }
+        catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or FormatException or OverflowException)
+        { throw new InvalidDataException("equipment_locomotion_structure", e); }
+    }
+    private static void ClassShape(System.Text.Json.JsonElement value, params string[] names)
+    {
+        if (value.ValueKind != System.Text.Json.JsonValueKind.Object) throw ClassError("object");
+        var expected = names.ToHashSet(StringComparer.Ordinal);
+        foreach (var property in value.EnumerateObject()) if (!expected.Remove(property.Name)) throw ClassError("unknown_or_duplicate_field");
+        if (expected.Count != 0) throw ClassError("missing_field");
+    }
+    private static InvalidDataException ClassError(string reason) => new("equipment_locomotion_" + reason);
     internal static int Body(string model) => model switch
     {
         "res://assets/characters/player_unity_1011.gltf" => 1,

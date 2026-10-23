@@ -7,4 +7,6 @@
   <Compile Include="$(SourceRoot)/client/Networking/**/*.cs" LinkBase="ProductionClient" />
   <Compile Include="$(SourceRoot)/client/World/SourceEquippedLocomotion.cs" Link="ProductionSourceEquippedLocomotion.cs" />
  </ItemGroup>
+  <PropertyGroup><EquipmentLocomotionSourceRoot>$(SourceRoot)</EquipmentLocomotionSourceRoot></PropertyGroup>
+  <Import Project="../EquipmentLocomotionResources.targets" />
 </Project>
