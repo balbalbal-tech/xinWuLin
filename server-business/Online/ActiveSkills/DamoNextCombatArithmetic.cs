@@ -16,20 +16,24 @@ internal static class DamoNextCombatArithmetic
         "NEW-Type0-fixeddef4-percentdef3-penetration10-identity-adjustment;source-Series7-table-NEW-indices0,0;NEW-critical0-destiny0;"+
         "source-factor-X140-M0-PB20-PD100-PX100;first-lethal-skip;cancel-cold-no-replay;"+
         "no-vertigo15-child173-child174-missile59-area-or-independent172-cast";
-    private static readonly Lazy<bool> Source=new(()=>
+    private static readonly Lazy<SourceDamageLifeParameters> Source=new(()=>
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        ValidateSource(TumoSourceConfig.ReadDamo(172,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"damo","172.lua"))));return true;
+        var configuration=TumoSourceConfig.ReadDamo(172,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"damo","172.lua")));
+        ValidateSource(configuration);
+        var parameters=SourceDamageLifeParameters.Parse(configuration.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"&&r.Value.StartsWith("damage_life,",StringComparison.Ordinal)));
+        if(parameters.Maximum!=0)throw new NotSupportedException("damo_next_factor_cap_not_admitted");
+        return parameters;
     });
     internal static void ValidateSource(TumoSourceConfiguration configuration)=>DamoRootFactor.ValidateNextConfiguration(configuration);
     internal static DamoFactorResult Evaluate(int attack,int weapon)
     {
-        _=Source.Value;
+        var parameters=Source.Value;
         if(attack is <0 or >1000000||weapon is <0 or >1000000)throw new NotSupportedException("damo_next_known_attack_domain");
         // Exact pinned15-field source vector, not a constant140 damage result.
-        int raw=TrainingArithmetic.Factor(new(new(0,0,0,0,0),new(0,0,0,0,0,0,140,0,0),attack,weapon,1));
-        int probability=TrainingArithmetic.Probability(new(0,20,0,100,100,attack,0,1));
+        int raw=TrainingArithmetic.Factor(new(new(0,0,0,0,0),parameters.Coefficients,attack,weapon,1));
+        int probability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,attack,0,1));
         return new(172,11038,1,raw,probability);
     }
     internal static BladeRootCombatTrace Resolve(BladePhysicalAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health)=>
