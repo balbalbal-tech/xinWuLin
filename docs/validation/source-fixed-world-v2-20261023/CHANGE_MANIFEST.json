@@ -1,0 +1,73 @@
+{
+  "baseRef": "31947dfd5a195e5df5105c0d04bb3feacff0fc6a",
+  "phaseAManifestSha256": "1ac6e667857b97e0713b290ba2d06f32becb11da31e8ced16be83ae14af6ce4d",
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.SourceWorld.cs",
+      "bytes": 10809,
+      "sha256": "91820b9ba0edb94efb8511e5bd4ad15063bb1a946f325eda3c954b3ced557cc1",
+      "baseGitBlob": "fc46f16cc4fdc4c4a4dcc1fec4d9b33497c1a3f3"
+    },
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 8137,
+      "sha256": "a2045298482f9f1b5e651094a4e0a262b56c1c8374f3d7656daaeeac15a333ff",
+      "baseGitBlob": "e7e3ce022262e7434534d8c0b4697dc33611b5f5"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanV2.cs",
+      "bytes": 2165,
+      "sha256": "f05a22765c2874b1e9b63924fd43cdd29e50e803bbd211f5ee67767a004f1213",
+      "newFile": true
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "bytes": 16998,
+      "sha256": "e2507a15f6be501c577fa78a4becb92b5e0440fb7ba639c046f0fa3ab2ce3bbd",
+      "baseGitBlob": "c224938b62415a7a6ce5e158474c923241854f8b"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "bytes": 8236,
+      "sha256": "bd56d5c9b2c0fb4c3d368f799abd09b2043b6d591dfd67a4e05cc564840dab1e",
+      "baseGitBlob": "2ee1c2ca45d6a20486412fafebac08d749c49e21"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 14375,
+      "sha256": "d9b87261f38cdbb030e74059d97bb717abf51dabaf824697223adb15e9e3ba07",
+      "baseGitBlob": "34b0c503b5ec768e3f3f07842aa4f9078ec2b9f4"
+    },
+    {
+      "path": "shared/SourceWorld/SourceWorldPlan.cs",
+      "bytes": 17199,
+      "sha256": "72071720e8c52d1c2275f1635d82f0bc278d08e63b5c69542637aaef8ed18a4c",
+      "baseGitBlob": "a8f1eb56e85d43bd61e31acbd7bb7dcfa85efcf2"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/WORLD_PLAN_V2.md",
+      "bytes": 3150,
+      "sha256": "af28fb8226fc8b8472c2d2d33800f4298f0aa116e881b5c5c48aefd34f69f61a",
+      "newFile": true
+    }
+  ],
+  "staticAssertionsPassed": 11,
+  "oldSharedHashRecipeReverseIdentity": true,
+  "compiled": false,
+  "gameAcceptance": false,
+  "fixedAllocation": false,
+  "wireChanged": false,
+  "budgetConsumersVerified": [
+    "BusinessServer.MobileBootstrap SharedPlayerPool -> Startup.Budget -> RuntimeBudgetRequirements",
+    "BusinessServer.SourceWorld InitialSnapshots -> RuntimeBudgetRequirements"
+  ],
+  "scope": "Explicit v2 dynamic/fixed composition with combined real pool capacity; no fixed membership or wire yet",
+  "supersedesManifestSha256": "1111e7b4dea3b29c6b9ef74f8bd18fb3252ae31588a72647bea2320ded4941fd",
+  "diagnosticsChecks": [
+    "v1 legacy object unchanged",
+    "v2 source count from FixedPart",
+    "ready plus blocked equals source records",
+    "zero fixed allocation explicit",
+    "missing regions independent of recovered record count"
+  ]
+}

@@ -84,9 +84,26 @@ internal sealed class SourceWorldPopulation
         return new SourceNpcWireInstance(s.Guid.Uid,t.Ordinal,r.Generation,r.Attempt.IdentitySha256,n.NativeX,n.NativeY,s.Position.X,s.Position.Y,s.Position.Z,0);
     }).ToArray():throw new InvalidOperationException("source_population_not_committed");
     internal void RecordQueued82()=>Queued82++;
-    internal object Diagnostics()=>new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+    internal object Diagnostics()
+    {
+        if(Startup.PlanV2 is {} v2)
+        {
+            var fixedPart=v2.FixedPart;
+            return new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+                planVersion=2,attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,
+                live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
+                fixedRecords=fixedPart.SourceRecordCount,fixedReady=fixedPart.ReadyCount,
+                fixedBlocked=fixedPart.Entries.Count(e=>!e.ReadyForAllocation),fixedAllocated=0,fixedAttached=0,
+                missingFixedRegions=fixedPart.MissingRegions,
+                unsupportedFixed=fixedPart.Entries.Where(e=>!e.ReadyForAllocation).Select(e=>new{
+                    e.RegionPath,e.RecordIndex,e.SourceTemplateKey,IdentitySha256=e.Plan?.IdentitySha256,e.Blocker}),
+                perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),
+                failures=outcomes.Where(o=>!o.Attached).GroupBy(o=>new{o.Phase,o.Reason}).Select(g=>new{g.Key.Phase,g.Key.Reason,count=g.Count()})};
+        }
+        return new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
         attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
         fixedRecords=Startup.Plan.FixedRecords.Count,unsupportedFixed=Startup.Plan.FixedRecords.Select(f=>new{f.IdentitySha256,f.UnsupportedReasons}),
         perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),
         failures=outcomes.Where(o=>!o.Attached).GroupBy(o=>new{o.Phase,o.Reason}).Select(g=>new{g.Key.Phase,g.Key.Reason,count=g.Count()})};
+    }
 }

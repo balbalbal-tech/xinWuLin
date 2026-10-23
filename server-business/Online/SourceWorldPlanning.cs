@@ -78,6 +78,12 @@ public static class SourceWorldPlanner
 {
     public static SourceWorldPlan Compile(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
         SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,false);
+    public static SourceWorldPlan CompileDynamicPartV2(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,true);
+    private static SourceWorldPlan CompileCore(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2)
     {
         ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
@@ -94,8 +100,9 @@ public static class SourceWorldPlanner
         int attempts=0,fixedCount=0,anchorCount=0;
         checked {foreach(var s in catalog.Sorts)attempts+=Requested(s);foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in catalog.DynamicRecords)anchorCount+=d.CandidateAnchors.Count;}
         if(attempts>options.MaximumDynamicAttempts||fixedCount>options.MaximumFixedRecords||anchorCount>options.MaximumAnchors)throw Bad("population_bound");
-        var budget=NewMobilePopulationBudget.CreateExplicit(attempts,checked(fixedCount+options.RetainedOrdinaryCount),options.PlayerCount,options.PoolAdmissionBudgetBytes);
-        var requirements=new SourceWorldBudgetRequirements(attempts,fixedCount,options.RetainedOrdinaryCount,options.PlayerCount,
+        int partFixedCount=dynamicPartV2?0:fixedCount;
+        var budget=NewMobilePopulationBudget.CreateExplicit(attempts,checked(partFixedCount+options.RetainedOrdinaryCount),options.PlayerCount,options.PoolAdmissionBudgetBytes);
+        var requirements=new SourceWorldBudgetRequirements(attempts,partFixedCount,options.RetainedOrdinaryCount,options.PlayerCount,
             budget.OrdinaryNpcCapacity,budget.AvatarNpcCapacity,budget.NpcSlotArrayLength,budget.RequiredAdmissionBytes,budget.MemoryBudgetBytes);
         var rect=new SourceNativeRegionRect(catalog.RegionRect.Left,catalog.RegionRect.Top,catalog.RegionRect.Right,catalog.RegionRect.Bottom);
         if(SourceNativeSpawnValidation.Locate(new(checked(rect.Left*512),checked(rect.Top*1024)),rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("region_rectangle");
@@ -134,7 +141,7 @@ public static class SourceWorldPlanner
         {
             var proof=region.Source is null?null:proofs[region.VirtualPath];
             regionPlans.Add(new(region.X,region.Y,region.VirtualPath,proof,region.DirectoryWords,region.NpcHeaderWords));
-            foreach(var npc in region.FixedNpcs)
+            if(!dynamicPartV2)foreach(var npc in region.FixedNpcs)
             {
                 var point=new SourceNativePoint(npc.X,npc.Y);var location=SourceNativeSpawnValidation.Locate(point,rect);
                 if(proof is null||location.Status!=SourceNativeLocationStatus.InRange||location.Grid.RegionX!=region.X||location.Grid.RegionY!=region.Y)throw Bad("fixed_region_conflict");
@@ -158,7 +165,7 @@ public static class SourceWorldPlanner
             result.Add(new(sort,n,policyId,policySha,decision.OriginalStatus,a,decision.OriginalSelectedPoint,candidate,location,display.Assess(candidate)));
         }
         if(placement.PolicyId!=policyId||placement.IdentitySha256!=policySha)throw Bad("policy_identity_changed");
-        return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256);
+        return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256,dynamicPartV2);
     }
     private static SourceSpawnDescriptorException Bad(string code)=>new("source_world_"+code);
 }

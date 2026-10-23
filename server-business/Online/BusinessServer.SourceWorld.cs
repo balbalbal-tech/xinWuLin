@@ -43,7 +43,7 @@ public sealed partial class BusinessServer
         SourceWorldWire.ValidateCommit(commit,begin,chunks,instances);Add(SourceWorldWire.RosterCommit,commit);
         selection.SourceRoster=new(scope,frames.ToArray(),selection.OrdinaryEntries);
         var references=selection.OrdinaryEntries.Where(e=>e.Creature.Live).Select(SourceSnapshotReference).ToArray();
-        selection.InitialSnapshots=new(scope,references,pop.Startup.Plan.Budget.OrdinaryCapacity);
+        selection.InitialSnapshots=new(scope,references,pop.Startup.RuntimeBudgetRequirements.OrdinaryCapacity);
         // Control prefix already queued. Roster is independently bounded and never authorizes a partial prefix.
         DrainSourceRoster(peer,selection);
     }
@@ -146,3 +146,4 @@ public sealed partial class BusinessServer
                 throw new InvalidDataException("source_world_incompatible_option:"+p.Name);
     }
 }
+

@@ -20,7 +20,7 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     string SourceInventorySha256,string MapsPackageSha256,string NavigationSha256,string ExpectedPlanSha256,
     string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles,
     int? LaunchSchemaVersion=null,SourceRuntimeMapBindingReference? RuntimeMapBinding=null,
-    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null);
+    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed class SourceWorldStartup
@@ -30,6 +30,8 @@ public sealed class SourceWorldStartup
     public const int RetainedFixtureCount=4;
     public string ConfigurationPath {get;}
     public SourceWorldPlan Plan {get;}
+    public SourceWorldPlanV2? PlanV2 {get;}
+    public SourceWorldBudgetRequirements RuntimeBudgetRequirements=>PlanV2?.CombinedBudget??Plan.Budget;
     public SourceRuntimeMapBindingPlan RuntimeMapBindings {get;}
     public SourcePopulationCatalog? PopulationCatalog {get;}
     public SourceFixedPopulationPlan? FixedPopulation {get;}
@@ -37,18 +39,22 @@ public sealed class SourceWorldStartup
     public SourceWorldIdentity Identity {get;}
     public SourceWorldPublicContract PublicContract {get;}
     private readonly string mapsPath,navigationPath;
-    private SourceWorldStartup(string config,string maps,string nav,SourceWorldPlan plan,SourceRuntimeMapBindingPlan bindings,SourcePopulationCatalog? population,SourceFixedPopulationPlan? fixedPopulation)
+    private SourceWorldStartup(string config,string maps,string nav,SourceWorldPlan plan,SourceRuntimeMapBindingPlan bindings,SourcePopulationCatalog? population,SourceFixedPopulationPlan? fixedPopulation,SourceWorldPlanV2? planV2)
     {
-        ConfigurationPath=config;mapsPath=maps;navigationPath=nav;Plan=plan;RuntimeMapBindings=bindings;PopulationCatalog=population;FixedPopulation=fixedPopulation;
+        ConfigurationPath=config;mapsPath=maps;navigationPath=nav;Plan=plan;RuntimeMapBindings=bindings;PopulationCatalog=population;FixedPopulation=fixedPopulation;PlanV2=planV2;
         var visuals=plan.Templates.Where(t=>t.VisualBinding is not null&&t.Capabilities.StationaryDisplayPlan).ToArray();
         var templates=visuals.Select((t,i)=>{var v=t.VisualBinding!.Client;return new SourceNpcWireTemplate(i,t.SourceIdentitySha256,t.IdentitySha256,
             t.SourceTemplateLookupHash,v.DescriptorId,v.PrototypeId,v.ModelId,plan.Sorts.First(s=>ReferenceEquals(s.Template,t)).DisplayName,t.NativeTemplateInitialLevel,t.InitialHp);}).ToArray();
-        Identity=new(SourceWorldWire.Version,SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,plan.IdentitySha256,
+        Identity=new(SourceWorldWire.Version,SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,planV2?.IdentitySha256??plan.IdentitySha256,
             visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
         SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
     }
-    public NewMobilePopulationBudget Budget()=>NewMobilePopulationBudget.CreateExplicit(Plan.Budget.DynamicAttemptCapacity,
-        checked(Plan.Budget.FixedRecordCapacity+Plan.Budget.RetainedOrdinaryCapacity),Plan.Budget.PlayerCapacity,Plan.Budget.ApprovedAdmissionBytes);
+    public NewMobilePopulationBudget Budget()
+    {
+        var budget=RuntimeBudgetRequirements;
+        return NewMobilePopulationBudget.CreateExplicit(budget.DynamicAttemptCapacity,
+            checked(budget.FixedRecordCapacity+budget.RetainedOrdinaryCapacity),budget.PlayerCapacity,budget.ApprovedAdmissionBytes);
+    }
     public SourceWorldStartup Revalidate(string maps,string nav)
     {
         if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
@@ -103,8 +109,13 @@ public sealed class SourceWorldStartup
             SourceVisualCatalog.Load(visualConfig,visualEvidence,c.VisualEvidenceSha256);
         var nav=MetricNavigation.Load(navigationPath,binding.MobileMap);
         var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
-        var plan=SourceWorldPlanner.Compile(catalog,map,visuals,new(400,20,200,RetainedFixtureCount,2,512L*1024*1024),new SourceAnchorCyclePreviewV1(map.IdentitySha256,400),display,configuredPopulation?.RuntimePolicy);
-        if(plan.IdentitySha256!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin:expected="+c.ExpectedPlanSha256+":actual="+plan.IdentitySha256);
+        if(c.PlanVersion is not (null or 1 or 2)||c.PlanVersion==2&&c.FixedPopulation is null)
+            throw new InvalidDataException("source_world_explicit_v2_fixed_configuration_required");
+        var options=new SourceWorldPlannerOptions(400,20,200,RetainedFixtureCount,2,512L*1024*1024);
+        var placement=new SourceAnchorCyclePreviewV1(map.IdentitySha256,400);
+        var plan=c.PlanVersion==2?SourceWorldPlanner.CompileDynamicPartV2(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy):
+            SourceWorldPlanner.Compile(catalog,map,visuals,options,placement,display,configuredPopulation?.RuntimePolicy);
+        int sourceFixedCount=checked(catalog.Regions.Sum(r=>r.FixedNpcs.Count));
         SourceFixedPopulationPlan? fixedPopulation=null;
         if(c.FixedPopulation is {} fixedConfig)
         {
@@ -117,9 +128,12 @@ public sealed class SourceWorldStartup
             if(fixedVisuals.Bindings.Any(b=>b.Client.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly))
                 throw new InvalidDataException("fixed_population_catalog_capability");
             fixedPopulation=SourceFixedPopulationPlan.Compile(fixedConfig,catalog,map,fixedVisuals,source,
-                binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),plan.Budget.FixedRecordCapacity);
+                binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity);
         }
-        return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan,bindings,population,fixedPopulation);
+        var planV2=c.PlanVersion==2?new SourceWorldPlanV2(plan,fixedPopulation!,sourceFixedCount):null;
+        string expectedIdentity=planV2?.IdentitySha256??plan.IdentitySha256;
+        if(expectedIdentity!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin:expected="+c.ExpectedPlanSha256+":actual="+expectedIdentity);
+        return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan,bindings,population,fixedPopulation,planV2);
     }
     public void ExportPublicContract(string path)
     {

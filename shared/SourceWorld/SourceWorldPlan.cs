@@ -155,6 +155,7 @@ public sealed record SourceWorldBudgetRequirements(int DynamicAttemptCapacity,in
 
 public sealed class SourceWorldPlan
 {
+    public bool IsDynamicPartV2 { get; }
     public const int MaximumAttempts=10000, MaximumAnchors=100000, MaximumFixedRecords=10000;
     public SourceSpawnMapIdentity Map { get; }
     public SourceNativeRegionRect RegionRect { get; }
@@ -171,9 +172,11 @@ public sealed class SourceWorldPlan
     public bool Activatable=>false;
     public SourceWorldPlan(SourceSpawnMapIdentity map,SourceNativeRegionRect rect,IEnumerable<SourceBoundTemplate> templates,
         IEnumerable<SourceWorldSortPlan> sorts,IEnumerable<SourceWorldAttempt> attempts,IEnumerable<SourceWorldFixedPlan> fixedRecords,
-        IEnumerable<SourceWorldRegionPlan> regions,SourceWorldBudgetRequirements budget,string placementId,string placementSha,string displaySha)
+        IEnumerable<SourceWorldRegionPlan> regions,SourceWorldBudgetRequirements budget,string placementId,string placementSha,string displaySha,bool dynamicPartV2=false)
     {
         ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(budget);
+        IsDynamicPartV2=dynamicPartV2;
+        if(dynamicPartV2&&budget.FixedRecordCapacity!=0)throw Bad("dynamic_part_fixed_capacity");
         var ss=sorts.Take(10001).ToArray();var aa=attempts.Take(MaximumAttempts+1).ToArray();
         var ff=fixedRecords.Take(MaximumFixedRecords+1).ToArray();var tt=templates.Take(10001).ToArray();var rr=regions.Take(10001).ToArray();
         if(ss.Length>10000||aa.Length>MaximumAttempts||ff.Length>MaximumFixedRecords||tt.Length>10000||rr.Length>10000||
@@ -205,7 +208,7 @@ public sealed class SourceWorldPlan
         Map=map;RegionRect=rect;Templates=Array.AsReadOnly(tt);Sorts=Array.AsReadOnly(ss);Anchors=Array.AsReadOnly(anchors);
         Attempts=Array.AsReadOnly(aa);FixedRecords=Array.AsReadOnly(ff);Regions=Array.AsReadOnly(rr);Budget=budget;
         IdentitySha256=SourceSpawnIdentity.Digest(w=>{
-            w.Write("source-world-plan-v1");w.Write(map.IdentitySha256);w.Write(placementId);w.Write(placementSha);w.Write(displaySha);
+            w.Write(dynamicPartV2?"source-world-dynamic-part-v2":"source-world-plan-v1");w.Write(map.IdentitySha256);w.Write(placementId);w.Write(placementSha);w.Write(displaySha);
             w.Write(budget.DynamicAttemptCapacity);w.Write(budget.FixedRecordCapacity);w.Write(budget.RetainedOrdinaryCapacity);w.Write(budget.PlayerCapacity);w.Write(budget.RequiredAdmissionBytes);w.Write(budget.ApprovedAdmissionBytes);
             foreach(var t in tt)w.Write(t.IdentitySha256);
             foreach(var a in aa){w.Write(a.IdentitySha256);w.Write(a.Candidate.IdentitySha256);w.Write((int)a.OriginalSelectionStatus);w.Write(a.OriginalSelectedPoint?.X??0);w.Write(a.OriginalSelectedPoint?.Y??0);w.Write((int)a.Display.Status);}
