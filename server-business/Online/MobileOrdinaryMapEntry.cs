@@ -133,7 +133,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     private HashSet<StableSourceSubject> repeatedSubjects = new(ReferenceEqualityComparer.Instance);
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
-    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null,SourceRuntimeMapBinding? sourceBinding=null)
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values,bool includeCombatNpc=false,bool includeCombatDensity=false,bool includeCombatField=false,bool includeEnduranceCamp=false,IReadOnlyList<Jianxia2.Shared.MobileConfiguredSpawnDescriptor>? configuredSpawns=null,Jianxia2.Shared.SourceWorld.SourceWorldPlan? sourcePlan=null,SourceRuntimeMapBinding? sourceBinding=null,SourceFixedPopulationPlan? fixedPlan=null)
     {
         ArgumentNullException.ThrowIfNull(values);
         entries = new();
@@ -147,7 +147,13 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         if((sourcePlan is null)!=(sourceBinding is null))throw new InvalidOperationException("source_entry_binding_required");
         if(sourceBinding is not null)sourceBinding.RequireSourceInventory(sourcePlan!.Map);
-        if(entries.Values.Any(e=>e.SourceDisplayOnly)&&(sourcePlan is null||entries.Values.Count(e=>e.SourceDisplayOnly)>sourcePlan.Attempts.Count||entries.Values.Any(e=>e.SourceDisplayOnly&&(e.MapId!=sourceBinding!.MobileMapId||!sourcePlan.Attempts.Any(a=>ReferenceEquals(a,e.Creature.SourceAttempt))))))throw new InvalidOperationException("source_entry_plan_membership");
+        if(entries.Values.Any(e=>e.SourceDisplayOnly&&e.Creature.SourceFixed is null)&&(sourcePlan is null||entries.Values.Count(e=>e.SourceDisplayOnly&&e.Creature.SourceFixed is null)>sourcePlan.Attempts.Count||entries.Values.Any(e=>e.SourceDisplayOnly&&e.Creature.SourceFixed is null&&(e.MapId!=sourceBinding!.MobileMapId||!sourcePlan.Attempts.Any(a=>ReferenceEquals(a,e.Creature.SourceAttempt))))))throw new InvalidOperationException("source_entry_plan_membership");
+        var fixedEntries=entries.Values.Where(e=>e.Creature.SourceFixed is not null).ToArray();
+        if(fixedEntries.Length>0&&(fixedPlan is null||sourceBinding is null||
+            fixedPlan.SourceInventorySha256!=sourcePlan!.SourceInventoryIdentitySha256||
+            fixedEntries.Length>fixedPlan.ReadyCount||fixedEntries.Any(e=>e.MapId!=sourceBinding.MobileMapId||
+                !fixedPlan.Entries.Any(p=>ReferenceEquals(p.Preallocation,e.Creature.SourceFixed)))))
+            throw new InvalidOperationException("fixed_entry_plan_membership");
         if(configuredSpawns is not null)
         {
             foreach(var d in configuredSpawns){Jianxia2.Shared.MobileConfiguredSpawnCatalog.RequireCanonical(d);if(!entries.TryGetValue((d.MapId,d.RuntimeUid),out var e)||!ReferenceEquals(e.ConfiguredSpawn,d))throw new InvalidOperationException("configured_entry_roster");}

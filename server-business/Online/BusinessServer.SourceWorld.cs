@@ -106,6 +106,7 @@ public sealed partial class BusinessServer
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(peer?.MobileWorld is not{Ready:true} scope||scope.SourceRoster is not{Committed:true}||
             _mobileOrdinaryMaps?.Find(scope.Instance.MapId,sample.SourceNpcId) is not{} entry)return true;
+        if(entry.Creature.SourceFixed is not null)return true; // No fixed wire until independent identity negotiation.
         if(scope.Knows(sample.SourceNpcId,entry.CreationIdentity))return true; // Stationary source profile has no mutable health/path sidecars.
         var reference=SourceSnapshotReference(entry);var queue=scope.InitialSnapshots;
         if(queue is null)return true;

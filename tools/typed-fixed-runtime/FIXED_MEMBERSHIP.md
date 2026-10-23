@@ -1,0 +1,11 @@
+# Fixed population world membership
+
+Depends on corrected PlanV2 batch and fixed canonical owner batch. Only explicit PlanVersion=2 consumes FixedPart records into native allocations. Original v1 remains unchanged. Missing mapping, source template, explicit NEW initialization policy or validated navigation stays an individual blocked outcome and allocates nothing.
+
+The real shared registry uses CombinedBudget. Fixed allocation count and receipts are separate from dynamic attempts. NEW UID namespace 920000 + original configured record ordinal is collision checked in the same population set as dynamic 910000 ordinals and retained/player IDs. No source UID recovery is claimed. Blocked ordinals remain gaps. Native factory exceptions abort startup rather than treating uncertain native cleanup as a recoverable per-record result; prior entries use the new all-entry cleanup helper. Both population construction and the outer Host membership constructor call it: each owned entry is attempted even if an earlier disposal throws, and an AggregateException retains the original error plus every cleanup failure. This guarantees attempts, not that an uncertain native release succeeded.
+
+MapEntries requires each fixed admission to be the exact ready admission object from the configured fixed plan, correct map/source inventory, shared registry and world, and remaining fixed budget. The actual common map sampler includes these fixed subjects. Commit verifies subject membership, actual native pool/FIFO/attribute ownership, root coordinates and direction, world and creation identity, and navigation again before publishing a fixed receipt. Original display name remains on the typed record; no dynamic sort supplies fixed names.
+
+No fixed wire is enabled. Selection ordinary lists exclude fixed entries; source sample dispatch explicitly swallows fixed samples until separate negotiation is integrated. Old 2970 roster remains dynamic only and generic create82 remains denied by the canonical owner. This batch can allocate server-side fixed owners only when all proven inputs exist; it does not claim any current missing model mapping has been supplied or any NPC was rendered.
+
+Static checks cover changed consumer paths and exact baselines. No C# build, native execution or game acceptance was performed. Actual game acceptance remains with the user.

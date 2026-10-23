@@ -12,7 +12,7 @@ internal sealed record SourceNpcAdmissionReceipt(SourceWorldAttempt Attempt,Mobi
     string WorldEpoch,InstGuid Instance,string MembershipPolicy);
 
 /// <summary>Actual startup ownership, not another proposed-spawn planner. Map entries own root disposal.</summary>
-internal sealed class SourceWorldPopulation
+internal sealed partial class SourceWorldPopulation
 {
     internal const string MembershipPolicy="NEW-map-level-region0-sampler/private-single-root-shim/native-direction0-v1";
     internal SourceWorldStartup Startup {get;}
@@ -54,14 +54,15 @@ internal sealed class SourceWorldPopulation
                 catch(Exception error)when(error is ArgumentException or InvalidDataException or InvalidOperationException or NotSupportedException or OverflowException)
                 {outcomes[ordinal]=Result("allocation",error.Message,uid);}
             }
+            CreateFixedEntries(time,registry,world,used,entries);
             Entries=entries.AsReadOnly();
         }
-        catch{foreach(var e in entries)e.Dispose();throw;}
+        catch(Exception error){CleanupAfterStartupFailure(entries,error);throw;}
     }
     internal void CommitMembership()
     {
         if(committed)throw new InvalidOperationException("source_population_duplicate_commit");
-        foreach(var entry in Entries)
+        foreach(var entry in Entries.Where(e=>e.Creature.SourceFixed is null))
         {
             var a=entry.Creature.SourceAttempt!;var root=entry.Creature.InspectSourceRuntime();var state=entry.Creature.Capture();
             if(!entry.Sampler.ContainsSubject(entry.Subject)||!root.PoolResolvesSame||!root.SameFifo||!root.AttributeOwnerIsSelf||
@@ -73,6 +74,7 @@ internal sealed class SourceWorldPopulation
             int index=Array.FindIndex(outcomes,x=>x.AttemptIdentitySha256==a.IdentitySha256);
             outcomes[index]=outcomes[index] with{Phase="NEW-membership",Attached=true};
         }
+        CommitFixedMembership();
         foreach(var receipt in receipts)byEntry.Add(receipt.Entry,receipt);
         committed=true;
     }
@@ -93,7 +95,8 @@ internal sealed class SourceWorldPopulation
                 planVersion=2,attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,
                 live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
                 fixedRecords=fixedPart.SourceRecordCount,fixedReady=fixedPart.ReadyCount,
-                fixedBlocked=fixedPart.Entries.Count(e=>!e.ReadyForAllocation),fixedAllocated=0,fixedAttached=0,
+                fixedBlocked=fixedPart.Entries.Count(e=>!e.ReadyForAllocation),fixedAllocated=fixedOutcomes.Count(o=>o.Allocated),fixedAttached=fixedReceipts.Count,
+                fixedFailures=fixedOutcomes.Where(o=>!o.Attached),
                 missingFixedRegions=fixedPart.MissingRegions,
                 unsupportedFixed=fixedPart.Entries.Where(e=>!e.ReadyForAllocation).Select(e=>new{
                     e.RegionPath,e.RecordIndex,e.SourceTemplateKey,IdentitySha256=e.Plan?.IdentitySha256,e.Blocker}),
