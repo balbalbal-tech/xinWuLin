@@ -1,0 +1,68 @@
+{
+  "kind": "GS100-explicit-coach-visual-configuration-candidate",
+  "files": [
+    {
+      "path": "docs/validation/gs100-coach-visual-20261023/receipt.json",
+      "bytes": 2730,
+      "sha256": "ba36ffff37f5be453a4411ebfb109e5457a7be0ffc9835868bb5340e3bb1b5d2",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedCoachVisualPreparation/FixedCoachVisualPreparation.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c",
+      "action": "add"
+    },
+    {
+      "path": "tests/FixedCoachVisualPreparation/Program.cs",
+      "bytes": 4804,
+      "sha256": "5ae9ac60eb1baddd1acb3d3f5e9ffeb0decf1fed2212c86b7a575d6d72f496e7",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/GS100_COACH_VISUAL.md",
+      "bytes": 5197,
+      "sha256": "2ac1424c303dff57b0e350ce46bea67275078ae512e232e61247ed9272ad43d9",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-coach-and-shared-selection.v1.json",
+      "bytes": 2331,
+      "sha256": "23c1568380b357fccb09ac43d2e449dfce6d4914c786262955e22c844386fffc",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-coach-and-shared-visual-catalog.v2.json",
+      "bytes": 3628,
+      "sha256": "72e1c4aa170588671ed874fcd4cc85191844b0c40bc22cef83abd720074b0133",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-coach-and-shared-visual-evidence.v2.json",
+      "bytes": 6263,
+      "sha256": "41a1e36c821090da29cb58ff54185689eb637e2b13a45383e6292c94eadd3658",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/check_coach_inputs.py",
+      "bytes": 4608,
+      "sha256": "cde1dad216ab44c0043ee91eb027c0622caed1500b553a6956b6cef16a18e494",
+      "action": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/validation/gs100-coach-resource-evidence.json",
+      "bytes": 7476,
+      "sha256": "6bc2d10d700d0a119490f3d4b3453bc7f33147210bcb8633cd0e3db618069666",
+      "action": "add"
+    }
+  ],
+  "productionCodeChanged": false,
+  "defaultSelectionChanged": false,
+  "rawSourceOrAssetsIncluded": false,
+  "dependencies": [
+    "optional GS100 visual-policy authoring main f5eacfe7a0b8fc47b461990c59b7f92b789d4b47; prepare_gs100_input.py blob 11bc67261b9ffcdbc6df3f08975f73d6baf3cd80",
+    "existing shared-placeholder catalog 1446cd52d0fa0827d7394ecca312207c75891012",
+    "existing shared-placeholder evidence 94690312480e468589bf1db923724e13bfa117a2"
+  ],
+  "totalBytes": 37409
+}

@@ -1,0 +1,61 @@
+{
+  "checks": 91,
+  "sourceRecords": 38,
+  "preallocationReady": 6,
+  "blocked": 32,
+  "blockers": {
+    "missing_visual_binding": 32
+  },
+  "fixedTemplates": 3,
+  "sharedDescriptors": 2,
+  "originalSourceCoordinatesAndNamesUnchanged": true,
+  "originalScriptsAndRecordEvidenceUnchanged": true,
+  "newSelectionIsExplicitCoachBodyAssignment": true,
+  "historicalGsForeignKeyVerified": false,
+  "transportGranted": false,
+  "contractCodecRoundtrip": true,
+  "identity": {
+    "Version": 1,
+    "Profile": "NEW-fixed-region-display-v1",
+    "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "FixedPlanSha256": "8a59ad9a8073744292e99cc95d45d81d7f4da198862ba530666138a6a3ce9d71",
+    "VisualCatalogSha256": "72e1c4aa170588671ed874fcd4cc85191844b0c40bc22cef83abd720074b0133",
+    "InitializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+    "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+    "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+  },
+  "contractSha256": "a654e1f2abe4137f494414cc1d9b60d983dd227b81c7bf9569eb20056f4d7abc",
+  "sourceHpAndLevelRemainUnknown": true,
+  "teachingGranted": false,
+  "shopGranted": false,
+  "combatGranted": false,
+  "nativeRootsAllocated": false,
+  "listenerOpened": false,
+  "gameRun": false,
+  "deployed": false,
+  "kind": "GS100-explicit-NEW-coach-body-pure-preparation-validation",
+  "resourceVerification": {
+    "checks": 603,
+    "originalClientChainVerified": true,
+    "gsHistoricalForeignKeyVerified": false,
+    "gameRun": false
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "existingProductionConsumerUsed": true,
+  "productionCodeChanged": false,
+  "defaultConfigurationChanged": false,
+  "originalRawFilesPublished": false,
+  "existingTwoSourceCatalogPreserved": true,
+  "preparationOnly": true,
+  "evidenceSha256": {
+    "author-result.json": "c82a6d6d760720eef95c7da43e73d782037f177752d6a4e4d0e9adebd570b83f",
+    "prepare-result.json": "72dd581a9afa476dcd59eba2d7c1478f078c2d8c63e6bc580d4ef5ece941f222",
+    "load-result.json": "b8d2686146783c8d7523a3ec18a91afdcd5fa3057ad91bd2298518f776c23617",
+    "build-final.log": "782b533142d8f366ab19744f12b17d3e8444401a64460e01b175d7bf977c3688",
+    "test-final.json": "0300bd353781df47eae474a884086f76c733b5423081c4c5040c153cbfbfd8a8",
+    "resource-test.json": "5730154ae689e2a88cc3f271ef54b69f1f68ec0d2dd2daf6425c49a4251032d1",
+    "prepared-bundle/preparation-receipt.json": "6dda60edeee5b24f36ef64a7c3fbc73104fdb9e88ee45a45f7e378f88a70eb50",
+    "prepared-bundle/fixed-source-origins.json": "72c5c31b798d3a01a0a24adbc9bcb558e838da877239ecc9333ae51e068754da"
+  }
+}
