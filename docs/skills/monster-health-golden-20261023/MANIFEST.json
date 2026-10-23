@@ -1,0 +1,81 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "0f0b4d22d08f11379b1f6bd3e0e6cb63b03bc6e3",
+  "scope": "Test-only versioned source-health-v2 fixture; no production changes",
+  "files": [
+    {
+      "path": "docs/skills/MONSTER_TRACE_HEALTH_V2.md",
+      "bytes": 2621,
+      "sha256": "ebd0e080626c095461b67e4c5bcde42f1caf454ff9050391f4006f5a65af69ca",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/skills/MONSTER_TRACE_HEALTH_V2_VALIDATION.json",
+      "bytes": 1210,
+      "sha256": "0c9f0222f9be7b51c84fd08695bed4d8940d38ea861880621dc0a314efbbef28",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/MonsterSourceParameters/Program.cs",
+      "bytes": 10537,
+      "sha256": "17d1b0d0217563d255b05a73d77a6dc64c908a368a49e7e63a93645a6f552087",
+      "baselineBlob": "7e9df835928034a447beef4c30fbe8191f82de0d"
+    }
+  ],
+  "baselineFetch": "BASELINE_FETCH.json",
+  "sourceEvidence": "../monster-digest-rootcause-20261023/SOURCE_VERIFICATION.json",
+  "rootCauseEvidence": "../monster-digest-rootcause-20261023/RESULT.json",
+  "buildClosure": "Independent Meihua closure copy excluding all bin/obj; 2872 source files compared; only target test leaf changed",
+  "sourceClosureDiff": "CLOSURE_DIFF.json",
+  "sdk": "source /workspace/scratch/82170c2f696a/toolchains/use-dotnet8.sh; .NET8.0.426/Lua5.5.1",
+  "buildLog": "build.log",
+  "defaultRunLog": "run-default-command.log",
+  "customExpectedLog": "run-customexpected.log",
+  "negativeLogs": [
+    "run-oldexpected-rejected.log",
+    "negative-identity-run.log",
+    "negative-hp-run.log"
+  ],
+  "testResult": {
+    "baseCommit": "0f0b4d22d08f11379b1f6bd3e0e6cb63b03bc6e3",
+    "sourceHealthCorrectionCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+    "defaultPass": true,
+    "checks": 9973,
+    "completeTraces": 3084,
+    "traceSha256": "7ead00b5e945c923cffd45bed4696c6aaabdd5fc0f61caed8e5db94b7d91f7a0",
+    "historicalDefaultSha256": "851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff",
+    "sameExplicitHpOldCurrentByteEqual": true,
+    "firstHistoricalDefaultMismatchIndex": 1028,
+    "onlyChangedTracePaths": {
+      "/HpBefore": 1028,
+      "/Damage": 488,
+      "/HpAfter": 1028,
+      "/Settlement/HpAfter": 976,
+      "/Settlement/HpBefore": 976,
+      "/Settlement/Damage": 488
+    },
+    "originalInputHp": [
+      1,
+      20,
+      1440
+    ],
+    "fixedInputHp": [
+      1,
+      20,
+      144
+    ],
+    "sourceProvenanceMutationCases": 21,
+    "customExpectedPass": true,
+    "historicalExpectedRejected": true,
+    "customExpectedCannotOverrideMutatedIdentity": true,
+    "customExpectedCannotOverrideMutatedMaxHp": true,
+    "productionFilesChanged": 0,
+    "originalLoaderAndArithmeticCoverageRetained": true,
+    "endToEndCast": false,
+    "fullStoreTransaction": false,
+    "gameRun": false,
+    "listenerStarted": false,
+    "userSaveTouched": false
+  },
+  "frozen": true
+}

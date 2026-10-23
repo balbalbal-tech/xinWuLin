@@ -60,8 +60,39 @@ var domain=ExplicitZeroAttackDomain.Require(ExplicitZeroAttackDomain.RequiredOwn
 var projected=SourceAttack.Project(new(5,0,attributes,new(true,1,true,5,70,1,item.PhysicalPacked,item.MagicPacked),item.Series),domain);
 var snapshot=new BladePhysicalAttackSnapshot(1,1,0x6B000001,0x6B000001,8,1,123456,1000,5,70,item.PhysicalPacked,item.MagicPacked,item.Series,1,0,attributes,projected.Physical,projected.Magic);
 var health=MobileBladeRootEnduranceContract.TargetHealth;
+// Versioned source-health-v2 fixture. Commit315c144 corrected synthetic144x10 to GS144.
+// Validate provenance independently of any optional caller-supplied trace digest.
+const string healthConfigurationSha="6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40";
+var expectedHealthSource=new SourceTargetHealthDescriptor(
+    "5988037fa7f800370581c30c23d3b12a37655a9c","settings/npcs.txt",
+    "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",699994,
+    "无赖",48,"755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",5,"生命","144",1183,4058);
+var expectedHealth=new MobileBladeTargetHealthPolicy("gs-source-health-v2:"+healthConfigurationSha,2,144,1,144);
+void RequireHealthFixture(SourceTargetHealthDescriptor descriptor,MobileBladeTargetHealthPolicy policy,string configSha,string resourceName,string runtimeMode,string policyId)
+{
+    if(descriptor!=expectedHealthSource||policy!=expectedHealth||configSha!=healthConfigurationSha||
+        resourceName!="Jianxia2.SourceTargetHealth.v2"||runtimeMode!="gs-mobile-root-source-health-25-8-v2"||policyId!="gs-root-source-health-v2")
+        throw new InvalidDataException("Monster trace fixture requires exact GS source-health-v2 identity and HP144; custom trace digest cannot override this gate");
+}
+void GuardHealth(SourceTargetHealthDescriptor d,MobileBladeTargetHealthPolicy h,string sha=healthConfigurationSha,
+    string resource="Jianxia2.SourceTargetHealth.v2",string mode="gs-mobile-root-source-health-25-8-v2",string id="gs-root-source-health-v2")=>RequireHealthFixture(d,h,sha,resource,mode,id);
+GuardHealth(SourceTargetHealth.Descriptor,health,SourceTargetHealth.ConfigurationSha256,SourceTargetHealth.ResourceName,
+    MobileBladeRootEnduranceContract.RuntimeMode,MobileBladeRootEnduranceContract.PolicyId);
+Check(true,"complete source-health-v2 provenance and policy");
+void RejectHealth(Action action){try{action();}catch(InvalidDataException){checks++;return;}throw new Exception("mutated source-health identity accepted");}
+foreach(var bad in new[]{expectedHealthSource with{SourceRevision="bad"},expectedHealthSource with{SourcePath="bad"},
+    expectedHealthSource with{SourceSha256="bad"},expectedHealthSource with{SourceBytes=1},expectedHealthSource with{TemplateKey="bad"},
+    expectedHealthSource with{PhysicalLine=49},expectedHealthSource with{RowSha256="bad"},expectedHealthSource with{Column=6},
+    expectedHealthSource with{Header="bad"},expectedHealthSource with{Value="1440"},expectedHealthSource with{DisplayPrototypeId=1},
+    expectedHealthSource with{DisplayModelId=1}})RejectHealth(()=>GuardHealth(bad,expectedHealth));
+foreach(var bad in new[]{expectedHealth with{Id="bad"},expectedHealth with{Version=1},expectedHealth with{BaseHp=1440},
+    expectedHealth with{Multiplier=10},expectedHealth with{MaxHp=1440}})RejectHealth(()=>GuardHealth(expectedHealthSource,bad));
+RejectHealth(()=>GuardHealth(expectedHealthSource,expectedHealth,sha:"bad"));
+RejectHealth(()=>GuardHealth(expectedHealthSource,expectedHealth,resource:"bad"));
+RejectHealth(()=>GuardHealth(expectedHealthSource,expectedHealth,mode:"bad"));
+RejectHealth(()=>GuardHealth(expectedHealthSource,expectedHealth,id:"bad"));
 using var digest=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);int traces=0;
-foreach(int id in new[]{2336,2337})foreach(int hp in new[]{1,20,health.MaxHp})foreach(uint seed in Enumerable.Range(0,512).Select(i=>(uint)i).Concat([uint.MaxValue,0x80000000u]))
+foreach(int id in new[]{2336,2337})foreach(int hp in new[]{1,20,144})foreach(uint seed in Enumerable.Range(0,512).Select(i=>(uint)i).Concat([uint.MaxValue,0x80000000u]))
 {
     var t=id==2336?QiongtuRootCombatArithmetic.Resolve(snapshot,hp,seed,99,health,null):GunsaoRootCombatArithmetic.Resolve(snapshot,hp,seed,99,health,null);
     Check(t.PhysicalAttack is {ExternalDrawCount:0,ExternalSeedBefore:99,ExternalSeedAfter:99},"zero external draws retained");
@@ -74,8 +105,10 @@ foreach(int id in new[]{2336,2337})foreach(int hp in new[]{1,20,health.MaxHp})fo
 string traceSha=Convert.ToHexString(digest.GetHashAndReset()).ToLowerInvariant();
 if(args.Length>1)throw new ArgumentException("optional exact pre-change trace SHA256 only");
 #if !BASELINE_ONLY
-// Frozen from separately executed pre-change production DLL, not this parser.
-string expectedTrace=args.Length==1?args[0]:"851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff";
+// Historical851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff used HP1440.
+// Identical old/current Host probes with fixed[1,20,144] independently reproduce this v2 golden.
+const string sourceHealthV2Trace="7ead00b5e945c923cffd45bed4696c6aaabdd5fc0f61caed8e5db94b7d91f7a0";
+string expectedTrace=args.Length==1?args[0]:sourceHealthV2Trace;
 Check(traceSha==expectedTrace,"full trace digest differs from separately executed pre-change Host");
 #endif
 Console.WriteLine($"PASS {checks} checks; {traces} complete production traces; traceSha256={traceSha}; no world/network/game execution");

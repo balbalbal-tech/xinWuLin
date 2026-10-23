@@ -1,0 +1,41 @@
+{
+  "baseCommit": "0f0b4d22d08f11379b1f6bd3e0e6cb63b03bc6e3",
+  "sourceHealthCorrectionCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+  "defaultPass": true,
+  "checks": 9973,
+  "completeTraces": 3084,
+  "traceSha256": "7ead00b5e945c923cffd45bed4696c6aaabdd5fc0f61caed8e5db94b7d91f7a0",
+  "historicalDefaultSha256": "851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff",
+  "sameExplicitHpOldCurrentByteEqual": true,
+  "firstHistoricalDefaultMismatchIndex": 1028,
+  "onlyChangedTracePaths": {
+    "/HpBefore": 1028,
+    "/Damage": 488,
+    "/HpAfter": 1028,
+    "/Settlement/HpAfter": 976,
+    "/Settlement/HpBefore": 976,
+    "/Settlement/Damage": 488
+  },
+  "originalInputHp": [
+    1,
+    20,
+    1440
+  ],
+  "fixedInputHp": [
+    1,
+    20,
+    144
+  ],
+  "sourceProvenanceMutationCases": 21,
+  "customExpectedPass": true,
+  "historicalExpectedRejected": true,
+  "customExpectedCannotOverrideMutatedIdentity": true,
+  "customExpectedCannotOverrideMutatedMaxHp": true,
+  "productionFilesChanged": 0,
+  "originalLoaderAndArithmeticCoverageRetained": true,
+  "endToEndCast": false,
+  "fullStoreTransaction": false,
+  "gameRun": false,
+  "listenerStarted": false,
+  "userSaveTouched": false
+}
