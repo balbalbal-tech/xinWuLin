@@ -1,0 +1,62 @@
+{
+  "batch": "source-join-exclusion-core-20261023",
+  "status": "frozen-candidate",
+  "files": [
+    {
+      "path": "docs/SourceWorld/join-exclusions-core.md",
+      "bytes": 4181,
+      "sha256": "cf46b1e3123574c516c58f7195aa3f24fad0acffcb80a14c2f55b75b245fbb54"
+    },
+    {
+      "path": "server-business/Online/SourceJoinExclusionPolicy.cs",
+      "bytes": 6177,
+      "sha256": "9d4012f5f529476eb95b92790a5c4639245c9c5f995d6cecb083976336656151"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanV2.cs",
+      "bytes": 3010,
+      "sha256": "899511064bca07b5e5d39cb1ed857a37b26c5a4a883b7be98e4dabc3ff57faa1",
+      "baselineGitBlob": "256fe5e7119a224e768efd5cd6460e1b3b1277fe"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "bytes": 21493,
+      "sha256": "41f21788cd07c7b5ade9a7dc6927afd047bcc351767bcaf9226a37aaa7c13b0d",
+      "baselineGitBlob": "40997da628444132ca46d9f7f78dc4f1afba399e"
+    },
+    {
+      "path": "shared/SourceWorld/SourceWorldPlan.cs",
+      "bytes": 17753,
+      "sha256": "96c2676d01e5b5be0aafd2949e55df62d85dcabffe271ecbc3fe70bd8929aed8",
+      "baselineGitBlob": "6699d50acf0692195a7023e93a16b74a279f2168"
+    },
+    {
+      "path": "tests/SourceJoinExclusions/source-mismatch-fixtures.json",
+      "bytes": 7026,
+      "sha256": "a2cb9172172d7680939114f76e0e33db32e76eece3e3aa8671a36f76c816e874"
+    },
+    {
+      "path": "tests/SourceJoinExclusions/test_exclusion_model.py",
+      "bytes": 3958,
+      "sha256": "cb1d69584286c2cb9533c7edc986f2e75b5e615d9014a5fa88253aa45b79c0a3"
+    }
+  ],
+  "validation": {
+    "pythonModelTests": 6,
+    "csharpExecuted": false,
+    "mapsActivated": false,
+    "startupConfigurationExposed": false
+  },
+  "defaultHashStaticCheck": [
+    {
+      "path": "shared/SourceWorld/SourceWorldPlan.cs",
+      "defaultWriterBodyTokenIdentical": true,
+      "csharpExecuted": false
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanV2.cs",
+      "defaultWriterBodyTokenIdentical": true,
+      "csharpExecuted": false
+    }
+  ]
+}

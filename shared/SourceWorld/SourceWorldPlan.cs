@@ -156,6 +156,7 @@ public sealed record SourceWorldBudgetRequirements(int DynamicAttemptCapacity,in
 public sealed class SourceWorldPlan
 {
     public bool IsDynamicPartV2 { get; }
+    public string? JoinExclusionPolicyIdentitySha256 { get; }
     public const int MaximumAttempts=10000, MaximumAnchors=100000, MaximumFixedRecords=10000;
     public SourceSpawnMapIdentity Map { get; }
     public SourceNativeRegionRect RegionRect { get; }
@@ -172,10 +173,12 @@ public sealed class SourceWorldPlan
     public bool Activatable=>false;
     public SourceWorldPlan(SourceSpawnMapIdentity map,SourceNativeRegionRect rect,IEnumerable<SourceBoundTemplate> templates,
         IEnumerable<SourceWorldSortPlan> sorts,IEnumerable<SourceWorldAttempt> attempts,IEnumerable<SourceWorldFixedPlan> fixedRecords,
-        IEnumerable<SourceWorldRegionPlan> regions,SourceWorldBudgetRequirements budget,string placementId,string placementSha,string displaySha,bool dynamicPartV2=false)
+        IEnumerable<SourceWorldRegionPlan> regions,SourceWorldBudgetRequirements budget,string placementId,string placementSha,string displaySha,bool dynamicPartV2=false,string? joinExclusionPolicyIdentitySha256=null)
     {
         ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(budget);
         IsDynamicPartV2=dynamicPartV2;
+        if(joinExclusionPolicyIdentitySha256 is not null&&!dynamicPartV2)throw Bad("exclusions_require_dynamic_v2");
+        JoinExclusionPolicyIdentitySha256=joinExclusionPolicyIdentitySha256 is null?null:SourceSpawnIdentity.Hex(joinExclusionPolicyIdentitySha256,64,"join_exclusion_policy_sha");
         if(dynamicPartV2&&budget.FixedRecordCapacity!=0)throw Bad("dynamic_part_fixed_capacity");
         var ss=sorts.Take(10001).ToArray();var aa=attempts.Take(MaximumAttempts+1).ToArray();
         var ff=fixedRecords.Take(MaximumFixedRecords+1).ToArray();var tt=templates.Take(10001).ToArray();var rr=regions.Take(10001).ToArray();
@@ -213,6 +216,7 @@ public sealed class SourceWorldPlan
             foreach(var t in tt)w.Write(t.IdentitySha256);
             foreach(var a in aa){w.Write(a.IdentitySha256);w.Write(a.Candidate.IdentitySha256);w.Write((int)a.OriginalSelectionStatus);w.Write(a.OriginalSelectedPoint?.X??0);w.Write(a.OriginalSelectedPoint?.Y??0);w.Write((int)a.Display.Status);}
             foreach(var f in ff)w.Write(f.IdentitySha256);
+            if(JoinExclusionPolicyIdentitySha256 is not null){w.Write("NEW-source-join-exclusions-v1");w.Write(JoinExclusionPolicyIdentitySha256);}
         });
     }
     private static SourceSpawnDescriptorException Bad(string code)=>new("source_world_"+code);

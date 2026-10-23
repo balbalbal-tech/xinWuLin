@@ -1,0 +1,271 @@
+{
+  "authority": "Derived original-source evidence, not runtime identities or fabricated catalog inputs",
+  "maps": [
+    {
+      "mapId": 106,
+      "iniSha256": "f63f9e9872409be63b42cae8052a3370a2769489f88a83a0cd49efeb08acc560",
+      "iniCount": 2,
+      "records": [
+        {
+          "index": 0,
+          "templateKey": "狐狸",
+          "displayName": "狐狸",
+          "pointCount": 56,
+          "offset": 12,
+          "recordSha256": "3b36876f759e95caf1b2826e5419731bd02af9d650671293609ec6ffba0f2a03"
+        },
+        {
+          "index": 1,
+          "templateKey": "草寇",
+          "displayName": "草寇",
+          "pointCount": 45,
+          "offset": 573,
+          "recordSha256": "bb5847826a5756ebfb2e40e31248af18a045a3fd56f357e66aa6e7e658e78361"
+        },
+        {
+          "index": 2,
+          "templateKey": "白雕",
+          "displayName": "白雕",
+          "pointCount": 20,
+          "offset": 1046,
+          "recordSha256": "59fcf1cf1943316439ab2818d68be479f8b09b72dfe1c61aef0db4321805f277"
+        }
+      ],
+      "sorts": [
+        {
+          "index": 0,
+          "name": "狐狸",
+          "number": 80,
+          "matchingDatIndices": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "name": "草寇",
+          "number": 70,
+          "matchingDatIndices": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "mapId": 328,
+      "iniSha256": "528019251ac9bf19c5ce89fbc930474e2c8b981acc58b609ef270d26036713b8",
+      "iniCount": 4,
+      "records": [
+        {
+          "index": 0,
+          "templateKey": "蓝小刀鬼",
+          "displayName": "小蓝刀鬼",
+          "pointCount": 244,
+          "recordSha256": "31bfa928701e81446dee3c9c986da5f501b48d010decd3693b738c5192a83d46"
+        },
+        {
+          "index": 1,
+          "templateKey": "蓝小叉鬼",
+          "displayName": "小蓝叉鬼",
+          "pointCount": 237,
+          "recordSha256": "248703a794522cfcb22b05ef78fadb65c5bb5a342ef63f56ba58035222e237bb"
+        }
+      ],
+      "sorts": [
+        {
+          "index": 0,
+          "name": "小红刀鬼",
+          "level": "1,10",
+          "number": 260,
+          "matchingDatIndices": [],
+          "diagnostics": [
+            "ini_name_without_dat_match"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "小红叉鬼",
+          "level": "10,20",
+          "number": 250,
+          "matchingDatIndices": [],
+          "diagnostics": [
+            "ini_name_without_dat_match"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "小蓝叉鬼",
+          "level": "10,20",
+          "number": 250,
+          "matchingDatIndices": [
+            1
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        },
+        {
+          "index": 3,
+          "name": "小蓝刀鬼",
+          "level": "10,20",
+          "number": 250,
+          "matchingDatIndices": [
+            0
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "mapId": 600,
+      "iniSha256": "d53f45d652854a73457742035fb2114e58a229663f9bbebace059c68ac723d5b",
+      "iniCount": 5,
+      "records": [
+        {
+          "index": 0,
+          "templateKey": "外族杀手",
+          "displayName": "外族杀手",
+          "pointCount": 93,
+          "recordSha256": "79cb42fec3dd58a2b026e413feeea37c150279a0e5bf73d118307555ce0b4362"
+        },
+        {
+          "index": 1,
+          "templateKey": "外族弓手",
+          "displayName": "外族弓手",
+          "pointCount": 72,
+          "recordSha256": "075ce3c85a83bce907e835c4fcd9d840937b06d2fcec3be8471c7d4a637ee849"
+        }
+      ],
+      "sorts": [
+        {
+          "index": 0,
+          "name": "异族武士",
+          "level": "50,50",
+          "number": 100,
+          "matchingDatIndices": [],
+          "diagnostics": [
+            "ini_name_without_dat_match"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "异族箭手",
+          "level": "50,50",
+          "number": 100,
+          "matchingDatIndices": [],
+          "diagnostics": [
+            "ini_name_without_dat_match"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "外族杀手",
+          "level": "60,60",
+          "number": 100,
+          "matchingDatIndices": [
+            0
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        },
+        {
+          "index": 3,
+          "name": "外族弓手",
+          "level": "60,60",
+          "number": 100,
+          "matchingDatIndices": [
+            1
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        },
+        {
+          "index": 4,
+          "name": "外族术士",
+          "level": "70,70",
+          "number": 0,
+          "matchingDatIndices": [],
+          "diagnostics": [
+            "ini_name_without_dat_match"
+          ]
+        }
+      ]
+    },
+    {
+      "mapId": 207,
+      "iniSha256": "ea762f4246678e399fbf5d127e61101ca8e6d7b49d3faa12202c8a6f7999a10c",
+      "iniCount": 3,
+      "records": [
+        {
+          "index": 0,
+          "templateKey": "持叉猎户",
+          "displayName": "持叉猎户",
+          "pointCount": 124,
+          "recordSha256": "f701fa6e34f42a065af81c4666ea960de7436cfc69b67bee815d676de2049d42"
+        },
+        {
+          "index": 1,
+          "templateKey": "持弓猎户",
+          "displayName": "持弓猎户",
+          "pointCount": 92,
+          "recordSha256": "7cac70521e73c887ac198ea9548c18f8ecd7e2237b2b3e9613df378598b5abc1"
+        },
+        {
+          "index": 2,
+          "templateKey": "黄虎王",
+          "displayName": "黄虎王",
+          "pointCount": 3,
+          "recordSha256": "7a6c53a4f22499c5a90220a10fec25ade11b02cc5355db0484b82dafe48141fc"
+        },
+        {
+          "index": 3,
+          "templateKey": "鲁智深",
+          "displayName": "鲁智深",
+          "pointCount": 1,
+          "recordSha256": "ebe8141c66f72aabb8b329283bc4f7dc41a9e9257084e81d80fa642cb48374e2"
+        }
+      ],
+      "sorts": [
+        {
+          "index": 0,
+          "name": "黄虎王",
+          "level": "40,40",
+          "number": 1,
+          "matchingDatIndices": [
+            2
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "持叉猎户",
+          "level": "40,40",
+          "number": 150,
+          "matchingDatIndices": [
+            0
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "持弓猎户",
+          "level": "40,40",
+          "number": 100,
+          "matchingDatIndices": [
+            1
+          ],
+          "diagnostics": [
+            "ini_dat_index_mismatch"
+          ]
+        }
+      ]
+    }
+  ]
+}

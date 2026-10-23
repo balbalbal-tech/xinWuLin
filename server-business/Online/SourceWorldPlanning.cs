@@ -79,12 +79,12 @@ public static class SourceWorldPlanner
 {
     public static SourceWorldPlan Compile(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
         SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
-        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,false);
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,false,null);
     public static SourceWorldPlan CompileDynamicPartV2(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
-        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null)
-        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,true);
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy=null,SourceJoinExclusionPolicy? exclusions=null)
+        =>CompileCore(catalog,map,visuals,options,placement,display,populationPolicy,true,exclusions);
     private static SourceWorldPlan CompileCore(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
-        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2)
+        SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2,SourceJoinExclusionPolicy? exclusions)
     {
         ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
@@ -95,11 +95,20 @@ public static class SourceWorldPlanner
         var proofs=map.Files.ToDictionary(x=>x.VirtualPath,StringComparer.Ordinal);
         foreach(var file in catalog.Sources)
             if(!proofs.TryGetValue(file.VirtualPath,out var proof)||proof.Sha256!=file.ContentSha256||proof.ByteCount!=file.ByteCount)throw Bad("source_manifest_pin");
+        if(exclusions is not null)
+        {
+            if(!dynamicPartV2)throw Bad("exclusions_require_v2");
+            exclusions.RequireCatalog(catalog,map);
+            if(populationPolicy is not null&&populationPolicy.InitialAttemptOverrides.Keys.Any(exclusions.ExcludesIni))
+                throw Bad("override_targets_excluded_ini");
+        }
+        IReadOnlyList<New_GsSpawnSort> selectedSorts=exclusions is null?catalog.Sorts:catalog.Sorts.Where(s=>!exclusions.ExcludesIni(s.IniIndex)).ToArray();
+        IReadOnlyList<New_GsDynamicRecord> selectedRecords=exclusions is null?catalog.DynamicRecords:catalog.DynamicRecords.Where(r=>!exclusions.ExcludesDat(r.Index)).ToArray();
         // Validate bounded checked totals before expanding attempts, binding rows or preparing root capacity.
         populationPolicy?.RequireSorts(catalog.Sorts.Select(s=>s.IniIndex));
         int Requested(New_GsSpawnSort sort)=>populationPolicy?.RequestedAttempts(sort.IniIndex,sort.InitialCreationAttempts)??sort.InitialCreationAttempts;
         int attempts=0,fixedCount=0,anchorCount=0;
-        checked {foreach(var s in catalog.Sorts)attempts+=Requested(s);foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in catalog.DynamicRecords)anchorCount+=d.CandidateAnchors.Count;}
+        checked {foreach(var s in selectedSorts)attempts+=Requested(s);foreach(var r in catalog.Regions)fixedCount+=r.FixedNpcs.Count;foreach(var d in selectedRecords)anchorCount+=d.CandidateAnchors.Count;}
         if(attempts>options.MaximumDynamicAttempts||fixedCount>options.MaximumFixedRecords||anchorCount>options.MaximumAnchors)throw Bad("population_bound");
         int partFixedCount=dynamicPartV2?0:fixedCount;
         var budget=NewMobilePopulationBudget.CreateExplicit(attempts,checked(partFixedCount+options.RetainedOrdinaryCount),options.PlayerCount,options.PoolAdmissionBudgetBytes);
@@ -108,7 +117,7 @@ public static class SourceWorldPlanner
         var rect=new SourceNativeRegionRect(catalog.RegionRect.Left,catalog.RegionRect.Top,catalog.RegionRect.Right,catalog.RegionRect.Bottom);
         if(SourceNativeSpawnValidation.Locate(new(checked(rect.Left*512),checked(rect.Top*1024)),rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("region_rectangle");
         if(catalog.Sorts.Select(x=>x.IniIndex).Distinct().Count()!=catalog.Sorts.Count||catalog.DynamicRecords.Select(x=>x.Index).Distinct().Count()!=catalog.DynamicRecords.Count)throw Bad("duplicate_sort_or_dat");
-        if(catalog.DynamicRecords.Any(x=>!catalog.Sorts.Any(s=>s.NativeJoinedDatIndex==x.Index)))throw JoinFailure("unjoined_dat_record_unsupported",catalog,map);
+        if(selectedRecords.Any(x=>!selectedSorts.Any(s=>s.NativeJoinedDatIndex==x.Index)))throw JoinFailure("unjoined_dat_record_unsupported",catalog,map,exclusions);
         var table=proofs["\\settings\\npcs.txt"];var templates=new Dictionary<string,SourceBoundTemplate>(StringComparer.Ordinal);
         var keyHashes=new Dictionary<uint,string>();
         SourceBoundTemplate Bind(New_GsTemplateReference reference)
@@ -124,11 +133,11 @@ public static class SourceWorldPlanner
             templates.Add(row.TemplateKey,bound);return bound;
         }
         var sorts=new List<SourceWorldSortPlan>();
-        var dat= catalog.Sorts.Count==0?null:proofs["\\maps\\"+catalog.MapStem+"Npc_S.dat"];
-        foreach(var sort in catalog.Sorts)
+        var dat= selectedSorts.Count==0?null:proofs["\\maps\\"+catalog.MapStem+"Npc_S.dat"];
+        foreach(var sort in selectedSorts)
         {
-            if(sort.NativeJoinedDatIndex is not int joined||sort.NativeAnchorNumberOperand is not int threshold)throw JoinFailure("unresolved_sort_join",catalog,map);
-            var record=catalog.DynamicRecords.SingleOrDefault(x=>x.Index==joined)??throw Bad("missing_dat_record");
+            if(sort.NativeJoinedDatIndex is not int joined||sort.NativeAnchorNumberOperand is not int threshold)throw JoinFailure("unresolved_sort_join",catalog,map,exclusions);
+            var record=selectedRecords.SingleOrDefault(x=>x.Index==joined)??throw Bad("missing_dat_record");
             var template=Bind(record.Template);
             var anchors=record.CandidateAnchors.Select(p=>new SourceNativeSpawnDescriptor(map,template.SourceTemplateKey,template.SourceTemplateLookupHash,
                 table,template.TemplatePhysicalLine,template.TemplateRowSha256,dat!,sort.IniIndex,record.Index,record.FileOffset,record.RecordSha256,
@@ -166,20 +175,20 @@ public static class SourceWorldPlanner
             result.Add(new(sort,n,policyId,policySha,decision.OriginalStatus,a,decision.OriginalSelectedPoint,candidate,location,display.Assess(candidate)));
         }
         if(placement.PolicyId!=policyId||placement.IdentitySha256!=policySha)throw Bad("policy_identity_changed");
-        return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256,dynamicPartV2);
+        return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256,dynamicPartV2,exclusions?.IdentitySha256);
     }
     private sealed record JoinDiagnosticRow(string Kind,int? IniSortIndex,int? DatRecordIndex,string SourceName,
         bool SourceNameTruncated,string? SourceFileSha256,string? RecordSha256,int? IniNameLine,int MatchingDatCount);
-    private static SourceSpawnDescriptorException JoinFailure(string code,New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map)
+    private static SourceSpawnDescriptorException JoinFailure(string code,New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceJoinExclusionPolicy? exclusions=null)
     {
         const int maximumRows=32,maximumNameCharacters=64,maximumPayloadBytes=32768;
         string Name(string value)=>value.Length<=maximumNameCharacters?value:value[..maximumNameCharacters];
         string prefix="\\maps\\"+catalog.MapStem;
         string? iniSha=catalog.Sources.FirstOrDefault(s=>s.VirtualPath==prefix+".ini")?.ContentSha256;
         string? datSha=catalog.Sources.FirstOrDefault(s=>s.VirtualPath==prefix+"Npc_S.dat")?.ContentSha256;
-        var joined=catalog.Sorts.Where(s=>s.NativeJoinedDatIndex.HasValue).Select(s=>s.NativeJoinedDatIndex!.Value).ToHashSet();
-        var unjoined=catalog.DynamicRecords.Where(r=>!joined.Contains(r.Index)).OrderBy(r=>r.Index).ToArray();
-        var unresolved=catalog.Sorts.Where(s=>s.NativeJoinedDatIndex is null||s.NativeAnchorNumberOperand is null).OrderBy(s=>s.IniIndex).ToArray();
+        var joined=catalog.Sorts.Where(s=>exclusions?.ExcludesIni(s.IniIndex)!=true&&s.NativeJoinedDatIndex.HasValue).Select(s=>s.NativeJoinedDatIndex!.Value).ToHashSet();
+        var unjoined=catalog.DynamicRecords.Where(r=>exclusions?.ExcludesDat(r.Index)!=true&&!joined.Contains(r.Index)).OrderBy(r=>r.Index).ToArray();
+        var unresolved=catalog.Sorts.Where(s=>exclusions?.ExcludesIni(s.IniIndex)!=true&&(s.NativeJoinedDatIndex is null||s.NativeAnchorNumberOperand is null)).OrderBy(s=>s.IniIndex).ToArray();
         var records=catalog.DynamicRecords.ToDictionary(r=>r.Index);
         var rows=unjoined.Select(r=>new JoinDiagnosticRow("unjoined_dat",null,r.Index,Name(r.DisplayName),
             r.DisplayName.Length>maximumNameCharacters,datSha,r.RecordSha256,null,0))
@@ -193,6 +202,7 @@ public static class SourceWorldPlanner
         {
             payload=JsonSerializer.SerializeToUtf8Bytes(new {
                 kind="source-join-failure-v1",mapId=catalog.MapId,sourceInventorySha256=map.IdentitySha256,
+                exclusionPolicySha256=exclusions?.IdentitySha256,excludedIniCount=exclusions?.ExcludedIni.Count??0,excludedDatCount=exclusions?.ExcludedDat.Count??0,
                 iniSourceSha256=iniSha,datSourceSha256=datSha,
                 declaredIniSortCount=catalog.Sorts.Count,datRecordCount=catalog.DynamicRecords.Count,
                 datHeaderDeclaredCount=catalog.DatHeaderWords.Count>0?(uint?)catalog.DatHeaderWords[0]:null,
