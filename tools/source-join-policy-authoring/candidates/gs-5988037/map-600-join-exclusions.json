@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "profile": "NEW-source-join-exclusions-v1",
+  "sourceGsMapId": 600,
+  "sourceInventorySha256": "fd86d6f3571cf6aa8ba21ef92d92dacb2c25abf7393df2bfc3b3e309789c3a5b",
+  "iniSourceSha256": "d53f45d652854a73457742035fb2114e58a229663f9bbebace059c68ac723d5b",
+  "datSourceSha256": "2257587722f4b517720f901cc5c9f7421a38bdc44d1632e4fcfb6acb5bfa370a",
+  "excludedIni": [
+    {
+      "iniSortIndex": 0,
+      "iniNameLine": 9,
+      "sourceName": "\u5F02\u65CF\u6B66\u58EB",
+      "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+    },
+    {
+      "iniSortIndex": 1,
+      "iniNameLine": 16,
+      "sourceName": "\u5F02\u65CF\u7BAD\u624B",
+      "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+    },
+    {
+      "iniSortIndex": 4,
+      "iniNameLine": 31,
+      "sourceName": "\u5916\u65CF\u672F\u58EB",
+      "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+    }
+  ],
+  "excludedDat": []
+}

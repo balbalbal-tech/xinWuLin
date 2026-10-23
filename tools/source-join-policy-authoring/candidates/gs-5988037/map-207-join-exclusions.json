@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "profile": "NEW-source-join-exclusions-v1",
+  "sourceGsMapId": 207,
+  "sourceInventorySha256": "d438207ce89dd1fdbbb37d5f2f40195b7addb98a7d5cb6e6c1498979bea90e8a",
+  "iniSourceSha256": "ea762f4246678e399fbf5d127e61101ca8e6d7b49d3faa12202c8a6f7999a10c",
+  "datSourceSha256": "7196bf61c8089960f026bf9e0ab8be03aeb4700ff8fd9fe7a21ec48640526a3b",
+  "excludedIni": [],
+  "excludedDat": [
+    {
+      "datRecordIndex": 3,
+      "recordSha256": "ebe8141c66f72aabb8b329283bc4f7dc41a9e9257084e81d80fa642cb48374e2",
+      "reason": "NEW explicit omission: extra original DAT record is not referenced by any retained declared INI sort; do not silently enable it."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "kind": "NEW-source-join-exclusion-preparation-v1",
+  "inputSha256": "ce57f61a048f057cb385a871355520fa8778c0dc4e514cef572a07690a4b7624",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "maps": [
+    {
+      "mapId": 106,
+      "mapStem": "\u6C5F\u5357\u533A\\\u9F99\u6CC9\u6751",
+      "sourceInventorySha256": "5f9b35dafca16d67376681044dfaae3dac833e21c1070a16d82047be35a56561",
+      "policyIdentitySha256": "621f25f656a78546b30656efbb28ee3852d7e3b3ad44578db23faceace0b811d",
+      "file": "map-106-join-exclusions.json",
+      "sha256": "0e44e30608ba431c114be5feef32f2d67be3535f0f8f5bcc519a640afb5297e6",
+      "sourceIni": 2,
+      "sourceDat": 3,
+      "ini": [
+        {
+          "index": 0,
+          "iniNameLine": 9,
+          "name": "\u72D0\u72F8",
+          "nativeJoinedDatIndex": 0,
+          "nativeAnchorNumberOperand": 80,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 1,
+          "iniNameLine": 16,
+          "name": "\u8349\u5BC7",
+          "nativeJoinedDatIndex": 1,
+          "nativeAnchorNumberOperand": 70,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        }
+      ],
+      "dat": [
+        {
+          "index": 0,
+          "displayName": "\u72D0\u72F8",
+          "recordSha256": "3b36876f759e95caf1b2826e5419731bd02af9d650671293609ec6ffba0f2a03",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 1,
+          "displayName": "\u8349\u5BC7",
+          "recordSha256": "bb5847826a5756ebfb2e40e31248af18a045a3fd56f357e66aa6e7e658e78361",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 2,
+          "displayName": "\u767D\u96D5",
+          "recordSha256": "59fcf1cf1943316439ab2818d68be479f8b09b72dfe1c61aef0db4321805f277",
+          "excluded": true,
+          "reason": "NEW explicit omission: extra original DAT record is not referenced by any retained declared INI sort; do not silently enable it."
+        }
+      ],
+      "productionEnabled": false
+    },
+    {
+      "mapId": 207,
+      "mapStem": "\u4E2D\u539F\u4E00\u533A\\\u4E8C\u9F99\u5C71",
+      "sourceInventorySha256": "d438207ce89dd1fdbbb37d5f2f40195b7addb98a7d5cb6e6c1498979bea90e8a",
+      "policyIdentitySha256": "87d39bc859819d3640aa582377ebb69643854642d6bb5250189ae187d7511645",
+      "file": "map-207-join-exclusions.json",
+      "sha256": "d4eaca3f4db8373b30fb75c53413c0d7297788c6ddb15be980e7032241786bf9",
+      "sourceIni": 3,
+      "sourceDat": 4,
+      "ini": [
+        {
+          "index": 0,
+          "iniNameLine": 21,
+          "name": "\u9EC4\u864E\u738B",
+          "nativeJoinedDatIndex": 2,
+          "nativeAnchorNumberOperand": 100,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 1,
+          "iniNameLine": 26,
+          "name": "\u6301\u53C9\u730E\u6237",
+          "nativeJoinedDatIndex": 0,
+          "nativeAnchorNumberOperand": 1,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 2,
+          "iniNameLine": 31,
+          "name": "\u6301\u5F13\u730E\u6237",
+          "nativeJoinedDatIndex": 1,
+          "nativeAnchorNumberOperand": 150,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        }
+      ],
+      "dat": [
+        {
+          "index": 0,
+          "displayName": "\u6301\u53C9\u730E\u6237",
+          "recordSha256": "f701fa6e34f42a065af81c4666ea960de7436cfc69b67bee815d676de2049d42",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 1,
+          "displayName": "\u6301\u5F13\u730E\u6237",
+          "recordSha256": "7cac70521e73c887ac198ea9548c18f8ecd7e2237b2b3e9613df378598b5abc1",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 2,
+          "displayName": "\u9EC4\u864E\u738B",
+          "recordSha256": "7a6c53a4f22499c5a90220a10fec25ade11b02cc5355db0484b82dafe48141fc",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 3,
+          "displayName": "\u9C81\u667A\u6DF1",
+          "recordSha256": "ebe8141c66f72aabb8b329283bc4f7dc41a9e9257084e81d80fa642cb48374e2",
+          "excluded": true,
+          "reason": "NEW explicit omission: extra original DAT record is not referenced by any retained declared INI sort; do not silently enable it."
+        }
+      ],
+      "productionEnabled": false
+    },
+    {
+      "mapId": 328,
+      "mapStem": "\u4E2D\u539F\u4E8C\u533A\\\u9B3C\u95E8\u56DE\u5ECA",
+      "sourceInventorySha256": "72078718c06607f4a6ce404554dca938bba27ebaf6ec4869620253dc2655962b",
+      "policyIdentitySha256": "50e01046b35a8e574db28fe66816bdf4f9521f7904d57f635f3acafd4c0ad7e9",
+      "file": "map-328-join-exclusions.json",
+      "sha256": "124a2034bc7d9b25114adf2b44bf1698d96d8642aef770b397ab8dece7a0b121",
+      "sourceIni": 4,
+      "sourceDat": 2,
+      "ini": [
+        {
+          "index": 0,
+          "iniNameLine": 9,
+          "name": "\u5C0F\u7EA2\u5200\u9B3C",
+          "nativeJoinedDatIndex": null,
+          "nativeAnchorNumberOperand": null,
+          "excluded": true,
+          "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+        },
+        {
+          "index": 1,
+          "iniNameLine": 16,
+          "name": "\u5C0F\u7EA2\u53C9\u9B3C",
+          "nativeJoinedDatIndex": null,
+          "nativeAnchorNumberOperand": null,
+          "excluded": true,
+          "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+        },
+        {
+          "index": 2,
+          "iniNameLine": 21,
+          "name": "\u5C0F\u84DD\u53C9\u9B3C",
+          "nativeJoinedDatIndex": 1,
+          "nativeAnchorNumberOperand": 250,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 3,
+          "iniNameLine": 25,
+          "name": "\u5C0F\u84DD\u5200\u9B3C",
+          "nativeJoinedDatIndex": 0,
+          "nativeAnchorNumberOperand": 260,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        }
+      ],
+      "dat": [
+        {
+          "index": 0,
+          "displayName": "\u5C0F\u84DD\u5200\u9B3C",
+          "recordSha256": "31bfa928701e81446dee3c9c986da5f501b48d010decd3693b738c5192a83d46",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 1,
+          "displayName": "\u5C0F\u84DD\u53C9\u9B3C",
+          "recordSha256": "248703a794522cfcb22b05ef78fadb65c5bb5a342ef63f56ba58035222e237bb",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        }
+      ],
+      "productionEnabled": false
+    },
+    {
+      "mapId": 600,
+      "mapStem": "\u5317\u533A\\\u738B\u65D7\u90E8\u843D",
+      "sourceInventorySha256": "fd86d6f3571cf6aa8ba21ef92d92dacb2c25abf7393df2bfc3b3e309789c3a5b",
+      "policyIdentitySha256": "1e7460f5335688620fa4f0c999f200f8d49aa50af5d8d97e525cdc9ebade3a39",
+      "file": "map-600-join-exclusions.json",
+      "sha256": "fa21ef7c4eac0f1d138ae585656ba2f3b0e33eddd253230b9a9f03415417f698",
+      "sourceIni": 5,
+      "sourceDat": 2,
+      "ini": [
+        {
+          "index": 0,
+          "iniNameLine": 9,
+          "name": "\u5F02\u65CF\u6B66\u58EB",
+          "nativeJoinedDatIndex": null,
+          "nativeAnchorNumberOperand": null,
+          "excluded": true,
+          "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+        },
+        {
+          "index": 1,
+          "iniNameLine": 16,
+          "name": "\u5F02\u65CF\u7BAD\u624B",
+          "nativeJoinedDatIndex": null,
+          "nativeAnchorNumberOperand": null,
+          "excluded": true,
+          "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+        },
+        {
+          "index": 2,
+          "iniNameLine": 21,
+          "name": "\u5916\u65CF\u6740\u624B",
+          "nativeJoinedDatIndex": 0,
+          "nativeAnchorNumberOperand": 100,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 3,
+          "iniNameLine": 26,
+          "name": "\u5916\u65CF\u5F13\u624B",
+          "nativeJoinedDatIndex": 1,
+          "nativeAnchorNumberOperand": 100,
+          "excluded": false,
+          "reason": "retained: original reader resolved join and anchor operand"
+        },
+        {
+          "index": 4,
+          "iniNameLine": 31,
+          "name": "\u5916\u65CF\u672F\u58EB",
+          "nativeJoinedDatIndex": null,
+          "nativeAnchorNumberOperand": null,
+          "excluded": true,
+          "reason": "NEW explicit omission: original INI name has no resolved DAT join; do not rename or invent a corresponding source record."
+        }
+      ],
+      "dat": [
+        {
+          "index": 0,
+          "displayName": "\u5916\u65CF\u6740\u624B",
+          "recordSha256": "79cb42fec3dd58a2b026e413feeea37c150279a0e5bf73d118307555ce0b4362",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        },
+        {
+          "index": 1,
+          "displayName": "\u5916\u65CF\u5F13\u624B",
+          "recordSha256": "075ce3c85a83bce907e835c4fcd9d840937b06d2fcec3be8471c7d4a637ee849",
+          "excluded": false,
+          "reason": "retained: referenced by retained original INI sort"
+        }
+      ],
+      "productionEnabled": false
+    }
+  ],
+  "originalGsEquivalent": false,
+  "productionEnabled": false,
+  "nativeRootsAllocated": false,
+  "listenerOpened": false,
+  "gameRun": false
+}
