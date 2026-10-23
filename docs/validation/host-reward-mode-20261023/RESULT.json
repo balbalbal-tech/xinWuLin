@@ -1,0 +1,65 @@
+{
+  "schema": "host-integrated-code-regression-v1",
+  "baselineCommit": "dd80a8a8dc8609b06d8ca8588d06c3ef328875e9",
+  "rootTree": "83b34995c9eb1fbfb55906a2a1180179c3e7078f",
+  "candidateManifests": [
+    "d4e5a3b513fabd8846012fa9358c115a3877cd20a40735d959e6027ffa6eb17f",
+    "2ec3e02eb32826a5fc926d374dfcb4bba3296d65623640fd2b4db2db9f2914d4"
+  ],
+  "productionOverlayFiles": 4,
+  "staticClosureInputsVerifiedBeforeOverlay": 1527,
+  "allPresentTrackedAndOverlayInputsVerifiedAfterRun": 3322,
+  "actualHostRestoreProjects": 71,
+  "sdk": "8.0.426",
+  "hostBuild": {
+    "configuration": "Release",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:02:12.83",
+    "logSha256": "e08011e743cb31da6c5e2ded6580c189ec401566779ca81fb60f2e33e7346155",
+    "dllSha256": "9a168f4fbc9a119391e035bd86c4850443dcafd5f5f427decf825ca9b5739986"
+  },
+  "tests": [
+    {
+      "project": "tests/StarterTrainingRewardPlan/StarterTrainingRewardPlan.csproj",
+      "checks": 71,
+      "exitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "buildLogSha256": "9272cb9402c2344748f28705cfdef14b40379f11a528e153b7ccb53ad238c755",
+      "runLogSha256": "786a79e963e4904af622555112a8a1045d7f4194c103f312c4a7addd4367b7b3"
+    },
+    {
+      "project": "tests/StarterTownRewardPlan/StarterTownRewardPlan.csproj",
+      "checks": 95,
+      "exitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "buildLogSha256": "4377b7e7a0cc27beb34819f20d896d53b3227a5a820214d1f8477138b8c3de38",
+      "runLogSha256": "f75676ecc36e119d58bb0f567f1a752870d52f781c86b0244bffea1689fc0769"
+    },
+    {
+      "project": "tests/MissingNpcSortsHostIdentity/MissingNpcSortsHostIdentity.csproj",
+      "checks": 1741,
+      "exitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "buildLogSha256": "9da1e85e3bdf001ab976ac4cd16f15829739886bf42b3c8efc4990bad3525510",
+      "runLogSha256": "11ef20b44bf89e0a77b07d4fbb3269b559abec801178fd0f2cfe5c7269eedc65"
+    }
+  ],
+  "totalChecks": 1907,
+  "npcResultIdenticalToIndependentR2": true,
+  "postRunSourceDrift": [],
+  "testOnlyLuaBridgeSha256": "b85d8e2898743fb2125ca3919f85660ac37c26c10040e96f7afb9263217d1426",
+  "constraints": {
+    "networkListener": false,
+    "gameOrGodotRun": false,
+    "originalGsBinaryExecuted": false,
+    "originalNativeEntityAllocation": false,
+    "deployment": false,
+    "oldSaveTouched": false
+  },
+  "scopeNote": "Exact pinned Host production closure with four declared training reward production overrides, not an assertion that later main or entire repository was built. NPC restored maps runtime readiness remains uncomputed."
+}

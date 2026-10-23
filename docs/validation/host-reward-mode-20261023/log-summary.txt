@@ -1,0 +1,39 @@
+host
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:12.83
+
+StarterTrainingRewardPlan
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.24
+
+StarterTownRewardPlan
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.51
+
+MissingNpcSortsHostIdentity
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.18
+
+PASS cold no-completion: missing directory is not required
+PASS cold missing: rejected, same exception cached after repair, save unchanged
+PASS cold tampered: rejected, same exception cached after repair, save unchanged
+PASS cold hash-tampered: rejected, same exception cached after repair, save unchanged
+PASS 71 pure parser/Service/Store checks; no listener or game
+PASS cold no-town: missing directory is not required
+PASS cold missing: rejected, same exception cached after repair, save unchanged
+PASS cold tampered: rejected, same exception cached after repair, save unchanged
+PASS cold hash-tampered: rejected, same exception cached after repair, save unchanged
+PASS 95 pure parser/Service/Store checks; no listener or game
+MissingNpcSortsHostIdentity: checks=1741; complete JSON equals independent r2 result.
