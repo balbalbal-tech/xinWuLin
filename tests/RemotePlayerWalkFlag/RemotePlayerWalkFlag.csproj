@@ -19,4 +19,6 @@
 <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
 <ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup><ItemGroup><Compile Include="$(SourceRoot)/client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" /></ItemGroup>  <PropertyGroup><EquipmentLocomotionSourceRoot>$(SourceRoot)</EquipmentLocomotionSourceRoot></PropertyGroup>
   <Import Project="../EquipmentLocomotionResources.targets" />
+  <PropertyGroup><FixedShopPreviewSourceRoot>$(SourceRoot)</FixedShopPreviewSourceRoot></PropertyGroup>
+  <Import Project="../FixedShopPreviewClient.Dependencies.targets" />
 </Project>

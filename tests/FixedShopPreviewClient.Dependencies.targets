@@ -1,0 +1,16 @@
+<Project>
+  <!-- Explicit opt-in imports only. Match actual production facade, not isolated snapshots. -->
+  <PropertyGroup>
+    <FixedShopPreviewSourceRoot Condition="'$(FixedShopPreviewSourceRoot)' == ''">$(MSBuildThisFileDirectory)..</FixedShopPreviewSourceRoot>
+    <_FixedShopPreviewFacadePath>$([System.IO.Path]::GetFullPath('$(FixedShopPreviewSourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapClient.cs'))</_FixedShopPreviewFacadePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <_FixedShopPreviewFacade Include="@(Compile)" Condition="'%(Compile.FullPath)' == '$(_FixedShopPreviewFacadePath)'" />
+    <_FixedShopPreviewExisting Include="@(Compile->'%(FullPath)')" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_FixedShopPreviewFacade)' != ''">
+    <Compile Include="$([System.IO.Path]::GetFullPath('$(FixedShopPreviewSourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapClient.FixedShopPreview.cs'))" Exclude="@(_FixedShopPreviewExisting)" Link="Production/MobileBootstrapClient.FixedShopPreview.cs" />
+    <Compile Include="$([System.IO.Path]::GetFullPath('$(FixedShopPreviewSourceRoot)/client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs'))" Exclude="@(_FixedShopPreviewExisting)" Link="Production/MobileFixedShopPreviewConfiguration.cs" />
+    <Compile Include="$([System.IO.Path]::GetFullPath('$(FixedShopPreviewSourceRoot)/client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs'))" Exclude="@(_FixedShopPreviewExisting)" Link="Production/MobileFixedShopPreviewState.cs" />
+  </ItemGroup>
+</Project>
