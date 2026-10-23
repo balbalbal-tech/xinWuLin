@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -8,7 +9,10 @@ public sealed record SourceWorldIdentity(int Version, string Profile, string Sou
     string PlanSha256, string VisualCatalogSha256, string PlacementPolicySha256, string DisplayPolicySha256);
 public sealed record SourceNpcWireTemplate(int Ordinal, string SourceIdentitySha256, string BoundTemplateSha256,
     uint NativeTemplateLookupHash, string VisualDescriptorId, uint PrototypeId, uint ModelId,
-    string DisplayName, int Level, int InitialHp);
+    string DisplayName, int Level, int InitialHp,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? VisualBindingKind=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? MappedVisualIdentitySha256=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? FallbackPolicySha256=null);
 public sealed record SourceNpcWireInstance(uint RuntimeUid, int TemplateOrdinal, long Generation,
     string AttemptIdentitySha256, int NativeX, int NativeY, float X, float Y, float Z, byte NativeDirection64);
 public sealed record SourceWorldPublicContract(SourceWorldIdentity Identity, SourceNpcWireTemplate[] Templates);
@@ -24,6 +28,8 @@ public sealed record SourceNpcRosterCommit(int Version, string WorldEpoch, long 
 public static class SourceWorldWire
 {
     public const int Version = 1;
+    public const int PresentationVersion = 2;
+    public const string PresentationProfile = "NEW-source-stationary-presentation-v2";
     public const string Profile = "NEW-GS105-source-display-v1";
     public const ushort RosterBegin = 2970, RosterChunk = 2971, RosterCommit = 2972;
     public const int MaximumTemplates = 32, MaximumInstances = 1800, InstancesPerChunk = 16;
@@ -33,9 +39,16 @@ public static class SourceWorldWire
 
     public static void ValidateIdentity(SourceWorldIdentity value)
     {
-        if(value is null || value.Version != Version || value.Profile != Profile) throw Bad("profile");
+        if(value is null || !((value.Version==Version&&value.Profile==Profile)||(value.Version==PresentationVersion&&value.Profile==PresentationProfile))) throw Bad("profile");
         Hash(value.SourceInventorySha256); Hash(value.PlanSha256); Hash(value.VisualCatalogSha256);
         Hash(value.PlacementPolicySha256); Hash(value.DisplayPolicySha256);
+    }
+    private static void ValidatePresentation(SourceWorldIdentity identity,SourceNpcWireTemplate t)
+    {
+        if(identity.Version==Version){if(t.VisualBindingKind is not null||t.MappedVisualIdentitySha256 is not null||t.FallbackPolicySha256 is not null)throw Bad("legacy_presentation_fields");return;}
+        if(t.VisualBindingKind=="SourceMapped"&&t.FallbackPolicySha256 is null)Hash(t.MappedVisualIdentitySha256!);
+        else if(t.VisualBindingKind=="UnmappedClientPlaceholder"&&t.MappedVisualIdentitySha256 is null)Hash(t.FallbackPolicySha256!);
+        else throw Bad("presentation_kind");
     }
     public static void ValidateBegin(SourceNpcRosterBegin value, SourceWorldIdentity expected, ulong instanceRaw)
     {
@@ -52,6 +65,7 @@ public static class SourceWorldWire
             if(t is null || t.Ordinal!=i || t.NativeTemplateLookupHash==0 || t.PrototypeId==0 || t.ModelId==0 ||
                 t.Level is <1 or >65535 || t.InitialHp is <1 or >1000000 ||
                 !sources.Add(t.SourceIdentitySha256) || !bindings.Add(t.BoundTemplateSha256)) throw Bad("template");
+            ValidatePresentation(value.Identity,t);
             Hash(t.SourceIdentitySha256); Hash(t.BoundTemplateSha256); Text(t.VisualDescriptorId,160); Text(t.DisplayName,32);
         }
         PayloadBudget(value);
@@ -94,6 +108,9 @@ public static class SourceWorldWire
         w.Write(identity.PlacementPolicySha256);w.Write(identity.DisplayPolicySha256);
         w.Write(worldEpoch);w.Write(selectionEpoch);w.Write(instanceRaw);w.Write(templates.Count);w.Write(instances.Count);
         foreach(var t in templates){w.Write(t.Ordinal);w.Write(t.SourceIdentitySha256);w.Write(t.BoundTemplateSha256);w.Write(t.NativeTemplateLookupHash);w.Write(t.VisualDescriptorId);w.Write(t.PrototypeId);w.Write(t.ModelId);w.Write(t.DisplayName);w.Write(t.Level);w.Write(t.InitialHp);}
+        if(identity.Version==PresentationVersion){w.Write("NEW-source-npc-roster-presentation-v2");foreach(var t in templates){ValidatePresentation(identity,t);
+            w.Write(t.VisualBindingKind!);w.Write(t.MappedVisualIdentitySha256??"");w.Write(t.FallbackPolicySha256??"");}}
+        else foreach(var t in templates)ValidatePresentation(identity,t);
         foreach(var v in instances){w.Write(v.RuntimeUid);w.Write(v.TemplateOrdinal);w.Write(v.Generation);w.Write(v.AttemptIdentitySha256);w.Write(v.NativeX);w.Write(v.NativeY);w.Write(v.X);w.Write(v.Y);w.Write(v.Z);w.Write(v.NativeDirection64);}
         w.Flush();if(stream.Length>MaximumRosterPayloadBytes)throw Bad("digest_bytes");
         return Convert.ToHexString(SHA256.HashData(stream.GetBuffer().AsSpan(0,checked((int)stream.Length)))).ToLowerInvariant();

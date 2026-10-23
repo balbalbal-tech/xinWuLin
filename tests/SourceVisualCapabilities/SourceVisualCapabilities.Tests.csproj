@@ -2,4 +2,4 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
   <ItemGroup><Compile Include="../../shared/SourceVisuals/SourceFixedOriginVisualCatalog.cs" Link="SourceFixedOriginVisualCatalog.cs" />
     <Compile Include="../../shared/SourceVisuals/SourceVisualCatalog.cs" Link="SourceVisualCatalog.cs" /></ItemGroup>
-</Project>
+<ItemGroup><Compile Include="../../shared/SourceVisuals/SourceDynamicPresentationCatalog.cs" Link="SourceDynamicPresentationCatalog.cs" /></ItemGroup></Project>

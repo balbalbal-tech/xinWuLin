@@ -1,0 +1,121 @@
+{
+  "codeManifestSha256": "97d5926dfdf64497e541ec9b45778dcdd7676e9725381ecea6dacaf039475f3f",
+  "baselineCommitForModifiedPaths": "fe8960990c5e42ed1ac4089a61d9fcf989737455",
+  "sourceInputsVerified": 2871,
+  "sourceInputManifestSha256": "9e340c18e0192e140ce58722d6c966b96ed89d9a31e15b9a591702b6d055ad95",
+  "baseBuildReceipt": "type1-defense-client-integration-20261023/RESULT.json",
+  "fixedOverlayManifestSha256": "dfa180476759d6d4611a2aa98ce060d4ee4952638c0f2a89e60070195dca3106",
+  "dynamicSharedSnapshot": [
+    {
+      "path": "shared/SourceVisuals/SourceDynamicPresentationCatalog.cs",
+      "sha256": "dd3527fdf5d4c836515563c73d68f0bf10c20c1f9e57cf5733c9ab8bc1161b58"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+      "sha256": "36482d529816fc170cbc42967e9e585fa4d9414249bcbf3abd93cb74ff5ee491"
+    },
+    {
+      "path": "shared/SourceWorld/SourceWorldWire.cs",
+      "sha256": "b97e18fa71ef20050f5641861128ee1b4287479d1492611c08974b183f7ff06b"
+    },
+    {
+      "path": "shared/SourceWorld/SourceBoundTemplate.cs",
+      "sha256": "f63c5488a18581a64b220f23e3578b11059b113bbeece4d0d21498ff34416921"
+    }
+  ],
+  "builds": {
+    "fullClient": {
+      "log": "client-build-r3.log",
+      "sha256": "b53466386cbe03154af6b09242b172a82b980664aca5f3ceee91e381e1adf83b",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:43.28"
+    },
+    "pureDynamic": {
+      "log": "test-build-r8.log",
+      "sha256": "438326815eccd3675c90fdad1be3e0e26c3199bc9be4324bf1494a160560402e",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:03.31"
+    },
+    "legacySourceWorldBuildOnly": {
+      "log": "legacy-sourceworld-build.log",
+      "sha256": "c6215a55edf2d6772ae8c7eaa848fe43eec14949c32df16f8bce85ad75f59d9d",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:06.07"
+    },
+    "pureFixed": {
+      "log": "fixed-build.log",
+      "sha256": "e54d5a3a51f8f84d1774f010a3e211347fabca27fb9d2cb8ab74c4bb289fbb10",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:02.78"
+    },
+    "pureFixedLegacy": {
+      "log": "fixed-legacy-build.log",
+      "sha256": "25f4c287084c5aee0b9053eafd46f16baf41ec1800dfeb72969bc92ea7d897f0",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:02.77"
+    }
+  },
+  "dynamicPureResult": {
+    "checks": 1027,
+    "actualPreparedAttempts": 303,
+    "sourceTemplates": 5,
+    "syntheticTransportUids": true,
+    "realClientDllSha256": "1f01a7c090c92e379fa4f73c32dc06cc5affcc8fde65152297154a8fd7a934c2",
+    "gameRun": false,
+    "nativeAllocated": false,
+    "networkOpened": false
+  },
+  "fixedPureResult": {
+    "checks": 149,
+    "actualSourceRecords": 38,
+    "placeholderRecords": 38,
+    "syntheticTransportUids": true,
+    "realClientDllSha256": "1f01a7c090c92e379fa4f73c32dc06cc5affcc8fde65152297154a8fd7a934c2",
+    "gameRun": false,
+    "nativeAllocated": false,
+    "realClientAssetVerifierExecuted": true
+  },
+  "fixedLegacyResult": "PASS 13 synthetic real-parser/client configuration checks; no mapping additions or game run",
+  "clientDllSha256": "1f01a7c090c92e379fa4f73c32dc06cc5affcc8fde65152297154a8fd7a934c2",
+  "inputFixtureRoot": "real-gs105-run4",
+  "inputFixtures": [
+    {
+      "path": "dynamic-catalog.v4.json",
+      "sha256": "f9f29519a5d130049f0ac4eb5969c4b9fdc26a8b7b91dbf5e6bdd83de97f064c"
+    },
+    {
+      "path": "dynamic-evidence.v4.json",
+      "sha256": "a389897a0ba6810096fcaa3623be70b1fa1c667a1c64290c8d5be7e5cbaa63b1"
+    },
+    {
+      "path": "prepared/public-contract.json",
+      "sha256": "301ab99f7d6671b0ea2a748101e09ed8611a6dd11d5edc73bcc579e828eea9f1"
+    },
+    {
+      "path": "synthetic-wire-instances.json",
+      "sha256": "e148ec02033c25cf92a444e020028488081290e7a0ca8cd9b3cbd7d7812ff565"
+    },
+    {
+      "path": "canonical82-collision-fixtures.json",
+      "sha256": "c41289f0ebdcbebd2e350add7ad74bb4a3484c7ead7d15ed463c8f4709b4bfd0"
+    },
+    {
+      "path": "fixed-catalog.v3.json",
+      "sha256": "40a553ed6fd6360d4c2c17db6092bb4350eace16ba3999c6ff4deb7a9dcd204b"
+    },
+    {
+      "path": "fixed-evidence.v3.json",
+      "sha256": "2a1a16ff7feec0ff50232370cd1f37691d36f7e4a917894efcb216cfb6be2a24"
+    },
+    {
+      "path": "prepared/public-contract.json.fixed.json",
+      "sha256": "437f232a296fb1207f06f703b33170c92a88b5cc4ace5f8ea5c61bee26ab612a"
+    }
+  ],
+  "scope": "Author integration verification; not independent logic review. Actual compiled client pure managed codec/projection/catalog/asset verifier and provenance predicate; BusinessMain IL inspected only. No Godot initializer/object, network, native allocation, original GS execution or game acceptance. GS projected candidates are existing NEW diagnostic projection, not original selector recovery; transport UIDs synthetic."
+}

@@ -14,7 +14,8 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public sealed class SourceNpcClientConfiguration
 {
     private readonly SourceNpcWireTemplate[] templates;
-    private readonly SourceVisualBinding[] visuals;
+    private readonly SourceVisualBinding?[] visuals;
+    private readonly SourceVisualClientDescriptor[] presentationDescriptors;
     public SourceWorldIdentity Identity { get; }
     public SourceFixedIdentity? RequiredFixedIdentity { get; }
     public SourceVisualCatalog VisualCatalog { get; }
@@ -24,6 +25,8 @@ public sealed class SourceNpcClientConfiguration
     {
         ArgumentNullException.ThrowIfNull(contract); ArgumentNullException.ThrowIfNull(catalog);
         SourceWorldWire.ValidateIdentity(contract.Identity);
+        if ((contract.Identity.Version == SourceWorldWire.PresentationVersion) != catalog.IsDynamicPresentationV2)
+            throw Bad("presentation_mode");
         if (fixedWorldV2 is not null)
         {
             SourceFixedWire.ValidateIdentity(fixedWorldV2.Identity);
@@ -40,24 +43,66 @@ public sealed class SourceNpcClientConfiguration
         SourceWorldWire.ValidateBegin(new(SourceWorldWire.Version, Identity, Guid.Empty.ToString("N"), 0,
             InstGuid.Create(1, 8, 1).Raw, 0, 0, new string('0', 64), templates), Identity, InstGuid.Create(1, 8, 1).Raw);
         var hashes = new HashSet<uint>(); var descriptors = new HashSet<string>(StringComparer.Ordinal);
-        visuals = templates.Select(t => {
-            var matches = catalog.Bindings.Where(b => b.Source.Identity.SourceTemplateLookupHash == t.NativeTemplateLookupHash &&
-                b.Client.DescriptorId == t.VisualDescriptorId && b.Client.PrototypeId == t.PrototypeId && b.Client.ModelId == t.ModelId).ToArray();
-            if (matches.Length != 1 || !hashes.Add(t.NativeTemplateLookupHash) || !descriptors.Add(t.VisualDescriptorId)) throw Bad("visual_binding");
-            return matches[0];
-        }).ToArray();
-        if (templates.Length != catalog.Bindings.Count) throw Bad("template_coverage");
+        visuals = new SourceVisualBinding?[templates.Length];
+        presentationDescriptors = new SourceVisualClientDescriptor[templates.Length];
+        for (int i = 0; i < templates.Length; i++)
+        {
+            var t = templates[i];
+            if (!hashes.Add(t.NativeTemplateLookupHash)) throw Bad("duplicate_source_hash");
+            if (catalog.IsDynamicPresentationV2)
+            {
+                var sources = catalog.DynamicSourceEvidence.Where(s =>
+                    s.Identity.SourceTemplateLookupHash == t.NativeTemplateLookupHash &&
+                    catalog.DynamicSourceIdentity(s.Identity, Identity.SourceInventorySha256) == t.SourceIdentitySha256).ToArray();
+                if (sources.Length != 1) throw Bad("source_identity");
+                var source = sources[0];
+                catalog.TryResolve(source.Identity, out var actual);
+                SourceVisualClientDescriptor descriptor;
+                if (actual is not null)
+                {
+                    if (t.VisualBindingKind != "SourceMapped" || t.FallbackPolicySha256 is not null ||
+                        t.MappedVisualIdentitySha256 != catalog.DynamicMappedIdentity(source.Identity, Identity.SourceInventorySha256))
+                        throw Bad("mapped_presentation_identity");
+                    descriptor = actual.Client;
+                }
+                else
+                {
+                    var policy = catalog.DynamicPlaceholderPolicy ?? throw Bad("placeholder_policy");
+                    if (t.VisualBindingKind != "UnmappedClientPlaceholder" || t.MappedVisualIdentitySha256 is not null ||
+                        t.FallbackPolicySha256 != policy.IdentitySha256 || policy.SourceInventorySha256 != Identity.SourceInventorySha256 ||
+                        policy.SourceGsMapId != source.Identity.SourceGsMapId || policy.Descriptor.PresentationKind != SourceVisualPresentationKind.FixedIdleOnly)
+                        throw Bad("placeholder_identity");
+                    descriptor = policy.Descriptor;
+                }
+                if (descriptor.DescriptorId != t.VisualDescriptorId || descriptor.PrototypeId != t.PrototypeId || descriptor.ModelId != t.ModelId)
+                    throw Bad("presentation_descriptor");
+                visuals[i] = actual; presentationDescriptors[i] = descriptor;
+            }
+            else
+            {
+                var matches = catalog.Bindings.Where(b => b.Source.Identity.SourceTemplateLookupHash == t.NativeTemplateLookupHash &&
+                    b.Client.DescriptorId == t.VisualDescriptorId && b.Client.PrototypeId == t.PrototypeId && b.Client.ModelId == t.ModelId).ToArray();
+                if (matches.Length != 1 || !descriptors.Add(t.VisualDescriptorId)) throw Bad("visual_binding");
+                visuals[i] = matches[0]; presentationDescriptors[i] = matches[0].Client;
+            }
+        }
+        if (!catalog.IsDynamicPresentationV2 && templates.Length != catalog.Bindings.Count) throw Bad("template_coverage");
         Templates = Array.AsReadOnly(templates);
     }
-    internal SourceVisualBinding Visual(int ordinal) => visuals[ordinal];
-    // Only descriptors bound to this exact public contract, never unrelated catalog entries.
-    internal bool HasVisualForMap(InstGuid instance) => visuals.Any(visual => visual.Client.MobileMapId == instance.MapId);
+    internal SourceVisualBinding? Visual(int ordinal) => visuals[ordinal];
+    // Only descriptors validated for this exact contract, never unrelated evidence entries.
+    internal bool HasVisualForMap(InstGuid instance) => presentationDescriptors.Any(d => d.MobileMapId == instance.MapId);
+    internal SourceVisualClientDescriptor DescriptorForMap(int ordinal, InstGuid instance)
+    {
+        if (ordinal < 0 || ordinal >= presentationDescriptors.Length) throw Bad("visual_ordinal");
+        var descriptor = presentationDescriptors[ordinal];
+        if (descriptor.MobileMapId != instance.MapId) throw Bad("visual_map");
+        return descriptor;
+    }
     internal SourceVisualBinding VisualForMap(int ordinal, InstGuid instance)
     {
-        if (ordinal < 0 || ordinal >= visuals.Length) throw Bad("visual_ordinal");
-        var visual = visuals[ordinal];
-        if (visual.Client.MobileMapId != instance.MapId) throw Bad("visual_map");
-        return visual;
+        _ = DescriptorForMap(ordinal, instance);
+        return visuals[ordinal] ?? throw Bad("placeholder_has_no_source_binding");
     }
     internal bool Matches(SourceNpcWireTemplate[] value) => value is not null && templates.SequenceEqual(value);
     internal static InvalidDataException Bad(string reason) => new("source_npc_" + reason);
@@ -67,12 +112,15 @@ public sealed class SourceNpcClientConfiguration
 // keeps GS key/hash, Unity appearance, and actual runtime UID/generation distinct.
 public sealed class SourceNpcPresentation : ISourceNpcPresentation
 {
-    internal SourceNpcPresentation(SourceNpcRoster owner, SourceNpcWireTemplate template, SourceNpcWireInstance instance, SourceVisualBinding visual)
-    { Owner = owner; Template = template; Instance = instance; Visual = visual; }
+    // Provenance, never prototype/model/UID, controls legacy interaction exclusion.
+    public static bool BlocksLegacyInteraction(ISourceNpcPresentation? source) => source is SourceNpcPresentation;
+    internal SourceNpcPresentation(SourceNpcRoster owner, SourceNpcWireTemplate template, SourceNpcWireInstance instance, SourceVisualBinding? visual, SourceVisualClientDescriptor descriptor)
+    { Owner = owner; Template = template; Instance = instance; Visual = visual; PresentationDescriptor = descriptor; }
     public SourceNpcRoster Owner { get; }
     public SourceNpcWireTemplate Template { get; }
     public SourceNpcWireInstance Instance { get; }
-    public SourceVisualBinding Visual { get; }
+    public SourceVisualBinding? Visual { get; }
+    public SourceVisualClientDescriptor PresentationDescriptor { get; }
     public ObjGuid Guid => ObjGuid.Create(Instance.RuntimeUid, 10);
     public bool Current => Owner.Current(this);
     public InstGuid OwnerInstance => Owner.Instance;
@@ -130,7 +178,7 @@ public sealed class SourceNpcRoster
                     SourceWorldWire.ValidateChunk(chunk, begin, chunks);
                     foreach (var row in chunk.Instances)
                     {
-                        _ = configuration.VisualForMap(row.TemplateOrdinal, Instance);
+                        _ = configuration.DescriptorForMap(row.TemplateOrdinal, Instance);
                         // First display policy fixes native direction0. Never treat
                         // native0 as +X or derive a GS identity from displayed floats.
                         if (row.NativeDirection64 != 0 || !pendingUids.Add(row.RuntimeUid) || !pendingAttempts.Add(row.AttemptIdentitySha256)) throw Bad("duplicate_or_direction");
@@ -145,8 +193,8 @@ public sealed class SourceNpcRoster
                     var result = new Dictionary<ObjGuid, SourceNpcPresentation>();
                     foreach (var row in pending)
                     {
-                        var visual = configuration.VisualForMap(row.TemplateOrdinal, Instance);
-                        var item = new SourceNpcPresentation(this, begin.Templates[row.TemplateOrdinal], row, visual);
+                        var descriptor = configuration.DescriptorForMap(row.TemplateOrdinal, Instance);
+                        var item = new SourceNpcPresentation(this, begin.Templates[row.TemplateOrdinal], row, configuration.Visual(row.TemplateOrdinal), descriptor);
                         result.Add(item.Guid, item);
                     }
                     committed = new ReadOnlyDictionary<ObjGuid, SourceNpcPresentation>(result);

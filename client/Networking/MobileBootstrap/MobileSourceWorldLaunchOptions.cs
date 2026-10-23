@@ -13,20 +13,28 @@ public static class MobileSourceWorldLaunchOptions
     public const string EvidencePinFlag = "--mobile-source-visual-pin";
     public const string DynamicCatalogModeFlag = "--mobile-dynamic-catalog-mode";
     public const string FixedWorldV2Mode = "fixed-world-v2";
+    public const string SourcePresentationV2Mode = "source-presentation-v2";
     private static string? ReadDynamicCatalogMode(string[] args)
     {
         var hits = args.Select((value, index) => (value, index)).Where(x => x.value.StartsWith(DynamicCatalogModeFlag, StringComparison.Ordinal)).ToArray();
         if (hits.Length == 0) return null;
-        if (hits.Length != 1 || hits[0].value != DynamicCatalogModeFlag || hits[0].index + 1 >= args.Length || args[hits[0].index + 1] != FixedWorldV2Mode)
+        if (hits.Length != 1 || hits[0].value != DynamicCatalogModeFlag || hits[0].index + 1 >= args.Length || args[hits[0].index + 1] is not (FixedWorldV2Mode or SourcePresentationV2Mode))
             throw new InvalidDataException("source_world_dynamic_catalog_mode");
-        return FixedWorldV2Mode;
+        return args[hits[0].index + 1];
     }
     public static (SourceNpcClientConfiguration? Dynamic, SourceFixedClientConfiguration? Fixed) ParseConfigurations(string[] args, bool mobileWorld)
     {
-        if (ReadDynamicCatalogMode(args) is not null)
+        if (ReadDynamicCatalogMode(args) == FixedWorldV2Mode)
         {
             var fixedConfiguration = MobileSourceFixedLaunchOptions.ParseIndependent(args)
                 ?? throw new InvalidDataException("source_world_fixed_configuration_required");
+            var dynamicConfiguration = Parse(args, mobileWorld, fixedConfiguration)
+                ?? throw new InvalidDataException("source_world_configuration_required");
+            return (dynamicConfiguration, fixedConfiguration);
+        }
+        if (ReadDynamicCatalogMode(args) == SourcePresentationV2Mode)
+        {
+            var fixedConfiguration = MobileSourceFixedLaunchOptions.ParseIndependent(args);
             var dynamicConfiguration = Parse(args, mobileWorld, fixedConfiguration)
                 ?? throw new InvalidDataException("source_world_configuration_required");
             return (dynamicConfiguration, fixedConfiguration);
@@ -47,7 +55,7 @@ public static class MobileSourceWorldLaunchOptions
             return args[hits[0].index + 1];
         }
         var mode = ReadDynamicCatalogMode(args);
-        if ((mode is not null) != (fixedWorldV2 is not null))
+        if (mode != SourcePresentationV2Mode && (mode == FixedWorldV2Mode) != (fixedWorldV2 is not null))
             throw new InvalidDataException("source_world_fixed_configuration_required");
         var profile = Read(ProfileFlag); var contract = Read(ContractFlag); var catalog = Read(CatalogFlag); var evidence = Read(EvidenceFlag); var evidencePin = Read(EvidencePinFlag);
         if (profile is null && contract is null && catalog is null && evidence is null && evidencePin is null && mode is null) return null;
@@ -72,7 +80,8 @@ public static class MobileSourceWorldLaunchOptions
         var publicContract = SourceNpcRoster.Decode<SourceWorldPublicContract>(FileBytes(contract, SourceWorldWire.MaximumFramePayloadBytes));
         var catalogBytes = FileBytes(catalog, SourceVisualCatalog.MaximumJsonBytes);
         var evidenceBytes = FileBytes(evidence, SourceVisualCatalog.MaximumJsonBytes);
-        var visuals = mode is not null ? SourceVisualCatalog.LoadForFixedWorldV2(catalogBytes, evidenceBytes, evidencePin!) :
+        var visuals = mode == SourcePresentationV2Mode ? SourceVisualCatalog.LoadForDynamicPresentation(catalogBytes, evidenceBytes, evidencePin!) :
+            mode == FixedWorldV2Mode ? SourceVisualCatalog.LoadForFixedWorldV2(catalogBytes, evidenceBytes, evidencePin!) :
             evidencePin is null ? SourceVisualCatalog.Load(catalogBytes, evidenceBytes) :
             SourceVisualCatalog.Load(catalogBytes, evidenceBytes, evidencePin);
         return new(publicContract, visuals, fixedWorldV2);

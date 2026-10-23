@@ -91,7 +91,7 @@ internal sealed partial class SourceWorldPopulation
         if(Startup.PlanV2 is {} v2)
         {
             var fixedPart=v2.FixedPart;
-            return new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+            return new{profile=Startup.Identity.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
                 joinExclusions=v2.JoinExclusions is {} exclusions?new {profile=SourceJoinExclusionPolicy.Profile,exclusions.IdentitySha256,
                     exclusions.SourceGsMapId,exclusions.SourceInventorySha256,exclusions.IniSourceSha256,exclusions.DatSourceSha256,
                     exclusions.ExcludedIni,exclusions.ExcludedDat}:null,
@@ -106,7 +106,7 @@ internal sealed partial class SourceWorldPopulation
                 perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),
                 failures=outcomes.Where(o=>!o.Attached).GroupBy(o=>new{o.Phase,o.Reason}).Select(g=>new{g.Key.Phase,g.Key.Reason,count=g.Count()})};
         }
-        return new{profile=SourceWorldWire.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
+        return new{profile=Startup.Identity.Profile,WorldEpoch,MembershipPolicy,Startup.Identity,
         attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
         fixedRecords=Startup.Plan.FixedRecords.Count,unsupportedFixed=Startup.Plan.FixedRecords.Select(f=>new{f.IdentitySha256,f.UnsupportedReasons}),
         perTemplate=outcomes.GroupBy(o=>o.SortIndex).Select(g=>new{sort=g.Key,attempted=g.Count(),allocated=g.Count(o=>o.Allocated),attached=g.Count(o=>o.Attached)}),

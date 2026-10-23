@@ -1,0 +1,143 @@
+{
+  "baseCommit": "fe8960990c5e42ed1ac4089a61d9fcf989737455",
+  "hostResult": {
+    "passed": true,
+    "checks": 248,
+    "sourceMap": 105,
+    "sourceSorts": 5,
+    "sourceAttempts": 351,
+    "templates": 5,
+    "navEligibleAttempts": 303,
+    "managedRootsCreated": 5,
+    "managedRootsRetired": 5,
+    "canonicalOwnersCreated": 4,
+    "canonicalOwnersRetired": 4,
+    "fixedSourceRecords": 10,
+    "fixedReady": 0,
+    "gameRun": false,
+    "listenerOpened": false,
+    "worldMembershipActivated": false,
+    "originalDistributionReplayed": false,
+    "syntheticTransportUids": true,
+    "identity": {
+      "version": 2,
+      "profile": "NEW-source-stationary-presentation-v2",
+      "sourceInventorySha256": "3b2f7785a5bc0128106f7131504ebae17786645d3c7b52634e03f6645eced4bd",
+      "planSha256": "73e7e8c5f5387c16de685c6b19ed77359ad617cbdd53f0c330a72fb5e3243aa2",
+      "visualCatalogSha256": "f9f29519a5d130049f0ac4eb5969c4b9fdc26a8b7b91dbf5e6bdd83de97f064c",
+      "placementPolicySha256": "c482fc9d687f286c8d276ba99a4c9890ee8f2102136e8db962f869a42bb7c235",
+      "displayPolicySha256": "1394e9bac5b2c10670c10b6bc11626048394187f0df9b4860077890ff0a66bed"
+    }
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "legacyTypedFixedChecks": 14,
+  "legacyVisualCapabilityChecks": 12,
+  "sourceSnapshot": [
+    {
+      "path": "client/Business/BusinessMain.MobileNpcApproach.cs",
+      "sha256": "96789214e1934c871507b0eda77433406cbac2b2a500ff4fc3ffaad7f9feec88"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileNpcInput.cs",
+      "sha256": "5834e1f55c05b9bcf885860c69d7a775bb94235fd8875b96fef6da9129f67dbd"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileSourceWorldLaunchOptions.cs",
+      "sha256": "79d34df02a3c9b166741d9501618d64332b8ba9f1567de526aca28b0f8879a47"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "335456e162dd841097317f952f40907584088ce765d0c480a396dc859242fd6f"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceNpcRoster.cs",
+      "sha256": "178d8a773501cf3f4b5148f431d1331611e96665b5d9bb6cd02b8938a2d6ee76"
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryMapEntry.cs",
+      "sha256": "ede63ded8776f5a52164dc7f0b67133b1923c3687a2e9fa7738a46ed593263a8"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.PracticeRespawn.cs",
+      "sha256": "3c0fc04744d8a4e2f8bcb20bb1ce041141f80e6d29def30193ed9249d1e0008a"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.Source.cs",
+      "sha256": "f6eea2ba15942099be336aa459693d0953f57bcb3575ae75d1653b72b3027a82"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "sha256": "3bc18e646005143e00ba28e5f35689d5e7dac2a64c718961be900df9b22d81a3"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "sha256": "06f27d891325b61564e18a994cc6462170f3abae0d359a9f9af1e034d80dfcb6"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "sha256": "4b260820e5731848f301f54a7cd53237fb250f3cc601edb15ffb7f5014c515f3"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "sha256": "c814c696bb2ecf56daa9452ee5c49b98ed136478e4bb47c1700b6f878ca99aa7"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceDynamicPresentationCatalog.cs",
+      "sha256": "dd3527fdf5d4c836515563c73d68f0bf10c20c1f9e57cf5733c9ab8bc1161b58"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+      "sha256": "36482d529816fc170cbc42967e9e585fa4d9414249bcbf3abd93cb74ff5ee491"
+    },
+    {
+      "path": "shared/SourceWorld/SourceBoundTemplate.cs",
+      "sha256": "f63c5488a18581a64b220f23e3578b11059b113bbeece4d0d21498ff34416921"
+    },
+    {
+      "path": "shared/SourceWorld/SourceWorldWire.cs",
+      "sha256": "b97e18fa71ef20050f5641861128ee1b4287479d1492611c08974b183f7ff06b"
+    },
+    {
+      "path": "tests/SourceDynamicClientPlaceholder/Program.cs",
+      "sha256": "7a351a22278f3fcf7c429272c55018171d3832bd302cd16a91d16ddb064b6748"
+    },
+    {
+      "path": "tests/SourceDynamicPlaceholder/Program.cs",
+      "sha256": "07f692b61bc111bcf9af78bc89cbd266a4ae7af0f32e219079b87ce01926174d"
+    },
+    {
+      "path": "tests/SourceWorldClient/Program.cs",
+      "sha256": "4aed8dbe6b9d2c5825c0293196cd139a0cda2277419a61d96eb15ffbcb3794c8"
+    }
+  ],
+  "localEvidence": [
+    {
+      "path": "test-build-final.log",
+      "sha256": "eaabb62e9c185305ebf485e76b24fd5c442cc60f06ffcbad8215a3af7fa2a224"
+    },
+    {
+      "path": "real-gs105-run4.log",
+      "sha256": "c0362b3c953f21d2a0cc81348bd2e1d4a5781ea4cff79f9e1255feee54281bde"
+    },
+    {
+      "path": "legacy-SourceTypedFixed-build.log",
+      "sha256": "b843957fa799da0a16885054ffa369e127a6319cb10e2d697e6d590019e6fe1f"
+    },
+    {
+      "path": "legacy-SourceTypedFixed-run.log",
+      "sha256": "c0c38d5199f234e399ece34e05fd38606fc2a9fea1159a62509872a74e4d3443"
+    },
+    {
+      "path": "legacy-SourceVisualCapabilities-build.log",
+      "sha256": "2f4fa050b32c850a40f7464de65183fe13549552aa3722417f363466ba0848c8"
+    },
+    {
+      "path": "legacy-SourceVisualCapabilities-run.log",
+      "sha256": "60b1d55997a7d1e4f1b8f9e9c9b9681c0f851a3991ae1ca5ed52f9e47b8b82cc"
+    }
+  ],
+  "scope": "Pure planning and recovered managed root/canonical lifecycle tests only. No listener, game, original executable or world membership activation. Existing NEW diagnostic projection is not original selector replay."
+}

@@ -128,6 +128,8 @@ public partial class BusinessMain
     }
     private void RequestApproachedNpc(MobileNpcSelection selected)
     {
+        // Never let dynamic source display records enter legacy task/dialogue routes.
+        if (SourceNpcPresentation.BlocksLegacyInteraction(selected.Scope.FindSourcePresentation(selected.Entry.Guid))) return;
         if (!MobileNpcSelectionCurrent(selected)) return;
         if (selected.Scope.FindSourcePresentation(selected.Entry.Guid) is SourceFixedPresentation)
         {

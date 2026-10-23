@@ -53,11 +53,12 @@ public sealed partial class SourceWorldStartup
     {
         resolvedConfiguration=configuration;configurationInputSha256=inputSha256;
         ExplicitSourcePins=explicitSourcePins;FixedWorldV2Mode=fixedWorldV2;ConfigurationPath=config;mapsPath=maps;navigationPath=nav;Plan=plan;RuntimeMapBindings=bindings;PopulationCatalog=population;FixedPopulation=fixedPopulation;PlanV2=planV2;
-        var visuals=plan.Templates.Where(t=>t.VisualBinding is not null&&t.Capabilities.StationaryDisplayPlan).ToArray();
-        var templates=visuals.Select((t,i)=>{var v=t.VisualBinding!.Client;return new SourceNpcWireTemplate(i,t.SourceIdentitySha256,t.IdentitySha256,
-            t.SourceTemplateLookupHash,v.DescriptorId,v.PrototypeId,v.ModelId,plan.Sorts.First(s=>ReferenceEquals(s.Template,t)).DisplayName,t.NativeTemplateInitialLevel,t.InitialHp);}).ToArray();
-        Identity=new(SourceWorldWire.Version,SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,planV2?.IdentitySha256??plan.IdentitySha256,
-            fixedWorldV2?dynamicVisuals.ConfigurationSha256:visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
+        bool presentationV2=dynamicVisuals.IsDynamicPresentationV2;
+        var visuals=plan.Templates.Where(t=>t.PresentationDescriptor is not null&&t.Capabilities.StationaryDisplayPlan).ToArray();
+        var templates=visuals.Select((t,i)=>{var v=t.PresentationDescriptor!;return new SourceNpcWireTemplate(i,t.SourceIdentitySha256,t.IdentitySha256,
+            t.SourceTemplateLookupHash,v.DescriptorId,v.PrototypeId,v.ModelId,plan.Sorts.First(s=>ReferenceEquals(s.Template,t)).DisplayName,t.NativeTemplateInitialLevel,t.InitialHp,t.VisualBindingKind,t.MappedVisualIdentitySha256,t.FallbackPolicySha256);}).ToArray();
+        Identity=new(presentationV2?SourceWorldWire.PresentationVersion:SourceWorldWire.Version,presentationV2?SourceWorldWire.PresentationProfile:SourceWorldWire.Profile,plan.SourceInventoryIdentitySha256,planV2?.IdentitySha256??plan.IdentitySha256,
+            fixedWorldV2||presentationV2?dynamicVisuals.ConfigurationSha256:visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
         SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
         FixedPublicContract=CreateFixedPublicContract();
         if(fixedWorldV2&&FixedPublicContract is null)throw new InvalidDataException("fixed_world_v2_contract_required");
@@ -118,11 +119,13 @@ public sealed partial class SourceWorldStartup
         // package + loose inputs, rebuild the exact source inventory, and hash the actual nav bytes.
         _=SourceWorldPlanningIdentity.Hex(c.SourceInventorySha256,64,"configured_inventory_sha");
         _=SourceWorldPlanningIdentity.Hex(c.NavigationSha256,64,"configured_navigation_sha");
-        if(c.Version!=SourceWorldWire.Version||c.Profile!=SourceWorldWire.Profile||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
+        bool dynamicPresentationV2=c.DynamicCatalogMode=="source-presentation-v2";
+        if(c.Version!=(dynamicPresentationV2?SourceWorldWire.PresentationVersion:SourceWorldWire.Version)||c.Profile!=(dynamicPresentationV2?SourceWorldWire.PresentationProfile:SourceWorldWire.Profile)||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
             (!explicitSourcePins&&(c.SourceInventorySha256!=VerifiedInventorySha256||c.NavigationSha256!=VerifiedNavigationSha256))||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null))throw new InvalidDataException("source_world_configuration_pin");
-        if(c.DynamicCatalogMode is not (null or "fixed-world-v2"))throw new InvalidDataException("source_dynamic_catalog_mode");
+        if(c.DynamicCatalogMode is not (null or "fixed-world-v2" or "source-presentation-v2"))throw new InvalidDataException("source_dynamic_catalog_mode");
         bool fixedWorldV2=c.DynamicCatalogMode=="fixed-world-v2";
+        if(dynamicPresentationV2&&(c.PlanVersion!=2||!explicitSourcePins||c.VisualEvidenceSha256 is null))throw new InvalidDataException("dynamic_presentation_explicit_v2_required");
         if(fixedWorldV2&&(c.PlanVersion!=2||c.FixedPopulation?.Initialization is null||c.VisualEvidenceSha256 is null))
             throw new InvalidDataException("fixed_world_v2_explicit_inputs_required");
         var limits=SourceWorldPopulationLimits.Resolve(c.PopulationLimits);
@@ -171,7 +174,7 @@ public sealed partial class SourceWorldStartup
         if(!Path.IsPathFullyQualified(c.VisualCatalogPath)||!Path.IsPathFullyQualified(c.VisualEvidencePath))throw new InvalidDataException("source_world_visual_path");
         var visualConfig=ReadBounded(c.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes);
         var visualEvidence=ReadBounded(c.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes);
-        var visuals=fixedWorldV2?SourceVisualCatalog.LoadForFixedWorldV2(visualConfig,visualEvidence,c.VisualEvidenceSha256!):c.VisualEvidenceSha256 is null?SourceVisualCatalog.Load(visualConfig,visualEvidence):
+        var visuals=dynamicPresentationV2?SourceVisualCatalog.LoadForDynamicPresentation(visualConfig,visualEvidence,c.VisualEvidenceSha256!):fixedWorldV2?SourceVisualCatalog.LoadForFixedWorldV2(visualConfig,visualEvidence,c.VisualEvidenceSha256!):c.VisualEvidenceSha256 is null?SourceVisualCatalog.Load(visualConfig,visualEvidence):
             SourceVisualCatalog.Load(visualConfig,visualEvidence,c.VisualEvidenceSha256);
         var nav=MetricNavigation.LoadSnapshot(navBytes,navigationPath.EndsWith(".gz",StringComparison.OrdinalIgnoreCase),binding.MobileMap);
         var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));

@@ -1,11 +1,11 @@
 namespace Jianxia2.BusinessHost;
 internal sealed partial class New_CanonicalCreatureState
 {
-    internal int ReadPracticeRespawnDelay()=>runtime.ReadPracticeRespawnDelay();
+    internal int ReadPracticeRespawnDelay()=>SourceDisplayOnly?throw new InvalidOperationException("source_display_respawn_disabled"):runtime.ReadPracticeRespawnDelay();
     internal sealed record PracticeRespawnDue(New_CanonicalCreatureState Owner,object Creation,object Root,uint Frame,int Deadline);
     internal PracticeRespawnDue? CapturePracticeRespawnDue()
     {
-        if(!live||(ConfiguredSpawn is null?!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true,true):Role!=Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)||configuration.PrototypeId!=1183)return null;
+        if(SourceDisplayOnly||!live||(ConfiguredSpawn is null?!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,configuration.SpawnId,true,true):Role!=Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)||configuration.PrototypeId!=1183)return null;
         var due=runtime.CapturePracticeRespawnDue();
         return due is null?null:new(this,creation,due.RootLifetime,due.Frame,due.Deadline);
     }

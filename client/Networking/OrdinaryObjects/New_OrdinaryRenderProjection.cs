@@ -109,7 +109,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         if (source is null || !source.Current || source.Owner.Instance != instance || message.Guid != source.Guid ||
             message.Guid.ServerId != 0 || message.Body is not CreatureCreateBody body) throw Invalid("source_identity");
         var row = source.Instance; var template = source.Template; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
-        bool fixedIdle = source.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
+        bool fixedIdle = source.PresentationDescriptor.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
         bool quarantineMoving = fixedIdle && move.IsMoving;
         // Validate real path shape without enabling path simulation. Only the adapter decides
         // local per-creation quarantine; malformed state and identity still fail strictly.

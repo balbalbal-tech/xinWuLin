@@ -32,7 +32,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         if(loadedWorld is not null && (loadedWorld.IsRetired || loadedWorld.Map.MobileMapId!=instance.MapId))
             throw new InvalidOperationException("ordinary_map_entry_loaded_world_identity");
         LoadedWorld=loadedWorld;
-        sourceScript=creature.SourceFixed is null?New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld):null;
+        sourceScript=!creature.SourceDisplayOnly?New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld):null;
         Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
         var snapshot = creature.Capture();
         if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||
@@ -232,7 +232,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal void ValidateCombatReplacement(MobileOrdinaryMapEntry expected)
     {
         ObjectDisposedException.ThrowIf(disposed,this);
-        if((expected.ConfiguredSpawn is null?!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(expected.MapId,expected.Subject.SourceNpcId,true,true):expected.Role!=Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)||
+        if(expected.SourceDisplayOnly||(expected.ConfiguredSpawn is null?!Jianxia2.Shared.MobileOrdinaryDefinitions.IsCombatPracticeTarget(expected.MapId,expected.Subject.SourceNpcId,true,true):expected.Role!=Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)||
             !ReferenceEquals(entries.GetValueOrDefault((8u,expected.Subject.SourceNpcId)),expected)||
             InMapOrder.Any(e=>ReferenceEquals(e,expected))||expected.LoadedWorld is not {IsRetired:false})
             throw new InvalidOperationException("combat_rebuild_entry_owner");
@@ -240,7 +240,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal void ReplaceRetiredCombatEntry(MobileOrdinaryMapEntry expected,MobileOrdinaryMapEntry replacement)
     {
         ValidateCombatReplacement(expected);
-        if(expected.Creature.Live||!replacement.Creature.Live||replacement.MapId!=8||replacement.Subject.SourceNpcId!=expected.Subject.SourceNpcId||
+        if(replacement.SourceDisplayOnly||expected.Creature.Live||!replacement.Creature.Live||replacement.MapId!=8||replacement.Subject.SourceNpcId!=expected.Subject.SourceNpcId||
             replacement.ConfiguredSpawn!=expected.ConfiguredSpawn||replacement.Instance!=expected.Instance||!ReferenceEquals(replacement.LoadedWorld,expected.LoadedWorld)||
             !ReferenceEquals(replacement.PlayerRegistry,expected.PlayerRegistry)||!ReferenceEquals(replacement.Sampler,expected.Sampler)||
             ReferenceEquals(replacement.CreationIdentity,expected.CreationIdentity)||ReferenceEquals(replacement.RegionOwner,expected.RegionOwner))

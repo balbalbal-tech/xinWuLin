@@ -54,7 +54,7 @@ foreach (var row in actual)
     Check(projection.Health64 == templates[row.TemplateOrdinal].InitialHp && projection.Level == templates[row.TemplateOrdinal].Level && projection.SourceNpc!.Instance.NativeX == row.NativeX, "wire HP level and native identity retained");
 }
 Check(scope.Entries.Count() == actual.Length, "all actual roots admitted");
-Check(scope.Entries.Select(x => scope.Project(x).SourceNpc!.Visual.Client.DescriptorId).Distinct().Count() == 5, "five bridges not five enums");
+Check(scope.Entries.Select(x => scope.Project(x).SourceNpc!.PresentationDescriptor.DescriptorId).Distinct().Count() == 5, "five bridges not five enums");
 Reject(() => scope.Receive(Create(actual[0])), "duplicate82");
 var other = actual[0] with { RuntimeUid = 999999 }; Reject(() => scope.Receive(Create(other)), "uncommitted_uid");
 var cases = new (string, Action<CreatureCreateBody>)[] {

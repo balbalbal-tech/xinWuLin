@@ -100,6 +100,7 @@ public static class SourceWorldPlanner
         ArgumentNullException.ThrowIfNull(catalog);
         RequireReaderCompatibility(catalog,map,readerCompatibilityMode,dynamicPartV2);
         ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
+        if(visuals.IsDynamicPresentationV2&&!dynamicPartV2)throw Bad("dynamic_presentation_requires_v2");
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
         if(options.MaximumDynamicAttempts is <0 or >SourceWorldPlan.MaximumAttempts||options.MaximumFixedRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             options.MaximumAnchors is <0 or >SourceWorldPlan.MaximumAnchors||options.RetainedOrdinaryCount<0)throw Bad("configured_bounds");
@@ -142,7 +143,7 @@ public static class SourceWorldPlanner
             if(templates.TryGetValue(row.TemplateKey,out var prior))
             {if(prior.TemplateRowSha256!=row.RawRowSha256||prior.TemplatePhysicalLine!=row.PhysicalLine)throw Bad("template_row_conflict");return prior;}
             var bound=SourceBoundTemplate.Create(map,table,row.PhysicalLine,row.RawRowSha256,row.NativeLookupHash,catalog.TemplateHeaders,row.Cells,visuals);
-            if(bound.VisualBinding is not null&&bound.VisualBinding.Client.MobileMapId!=display.Projection.MobileMapId)throw Bad("visual_display_map_mismatch");
+            if(bound.PresentationDescriptor is not null&&bound.PresentationDescriptor.MobileMapId!=display.Projection.MobileMapId)throw Bad("visual_display_map_mismatch");
             templates.Add(row.TemplateKey,bound);return bound;
         }
         var sorts=new List<SourceWorldSortPlan>();

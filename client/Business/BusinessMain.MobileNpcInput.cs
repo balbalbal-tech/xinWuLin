@@ -35,6 +35,8 @@ public partial class BusinessMain
 
     private static bool MobileNpcTargetSupported(MobileBootstrapClient owner, New_OrdinaryObject target)
     {
+        // Source dynamic records are display-only, regardless of presentation IDs or runtime UID collisions.
+        if (SourceNpcPresentation.BlocksLegacyInteraction(owner.OrdinaryScope?.FindSourcePresentation(target.Guid))) return false;
         // A typed fixed entry cannot borrow the old fixture or SourceSpawnId permissions,
         // even if a future runtime UID happens to have the same numeric value.
         if (owner.OrdinaryScope?.FindSourcePresentation(target.Guid) is SourceFixedPresentation)

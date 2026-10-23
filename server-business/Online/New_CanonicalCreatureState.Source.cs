@@ -22,7 +22,7 @@ internal sealed partial class New_CanonicalCreatureState
         TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
     {
         ArgumentNullException.ThrowIfNull(attempt);ArgumentNullException.ThrowIfNull(regionOwner);ArgumentNullException.ThrowIfNull(time);
-        var t=attempt.Sort.Template;var v=t.VisualBinding?.Client;
+        var t=attempt.Sort.Template;var v=t.PresentationDescriptor;
         if(!t.Capabilities.StationaryDisplayPlan||v is null||world.IsRetired||world.Descriptor.MapId!=t.Map.SourceGsMapId||
             world.Map.MobileMapId!=instance.MapId||v.MobileMapId!=instance.MapId||uid==0||
             attempt.Display.Status!=SourceNewDisplayAdmissionStatus.WithinNewNavigation||attempt.Display.Projection.Display is not {} point||
@@ -44,7 +44,7 @@ internal sealed partial class New_CanonicalCreatureState
             var actual=sourceRuntime.Inspect();
             if(!actual.PoolResolvesSame||!actual.SameFifo||!actual.AttributeOwnerIsSelf||actual.SourceTemplateLookupHash!=t.SourceTemplateLookupHash||
                 actual.NativeTemplateInitialLevel!=t.NativeTemplateInitialLevel||actual.BaseHp!=t.InitialHp||actual.Hp!=t.InitialHp||actual.MaxHp!=t.InitialHp||
-                actual.HpRecoveryGate!=t.HpRecoveryGate||actual.Kind!=t.SourceKind||actual.NativeX!=nativeX||actual.NativeY!=nativeY)
+                actual.HpRecoveryGate!=t.HpRecoveryGate||actual.Kind!=t.SourceKind||checked(actual.PrivateShimLocation.BaseX+(actual.PrivateShimLocation.OffsetX>>10))!=nativeX||checked(actual.PrivateShimLocation.BaseY+(actual.PrivateShimLocation.OffsetY>>10))!=nativeY)
                 throw new InvalidOperationException("source_root_readback");
         }
         catch{sourceRuntime.Dispose();throw;}

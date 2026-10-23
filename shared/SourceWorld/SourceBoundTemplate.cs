@@ -55,6 +55,10 @@ public sealed class SourceBoundTemplate
     public int SourceRespawnFrames => RespawnFramesBinding.Value;
     public SourceVisualBinding? VisualBinding { get; }
     public string VisualCatalogIdentitySha256 { get; }
+    public SourceVisualClientDescriptor? PresentationDescriptor {get;}
+    public string? VisualBindingKind {get;}
+    public string? MappedVisualIdentitySha256 {get;}
+    public string? FallbackPolicySha256 {get;}
     public SourceWorldCapabilities Capabilities { get; }
     public IReadOnlyList<string> UnsupportedReasons { get; }
     public IReadOnlyList<SourcePolicyField> NewPolicyFields { get; }
@@ -80,10 +84,19 @@ public sealed class SourceBoundTemplate
         visuals.TryResolve(identity, out var visual);
         if (visual is not null && visual.Source.TemplatePhysicalLine != line) throw Bad("visual_line_mismatch");
         VisualBinding = visual; VisualCatalogIdentitySha256 = visuals.ConfigurationSha256;
+        PresentationDescriptor=visual?.Client;
+        if(visuals.IsDynamicPresentationV2)
+        {
+            var verified=visuals.RequireDynamicSource(identity);visuals.RequireDynamicInventory(identity,map.IdentitySha256);
+            if(verified.TemplatePhysicalLine!=line||verified.NpcResType!=cells[10])throw Bad("dynamic_source_evidence");
+            VisualBindingKind=visual is null?"UnmappedClientPlaceholder":"SourceMapped";
+            if(visual is null){PresentationDescriptor=visuals.DynamicPlaceholderPolicy!.Descriptor;FallbackPolicySha256=visuals.DynamicPlaceholderPolicy.IdentitySha256;}
+            else MappedVisualIdentitySha256=visuals.DynamicMappedIdentity(identity,map.IdentitySha256);
+        }
         var reasons = new List<string>();
         if (SourceKind != 0) reasons.Add("unsupported_stationary_source_kind");
         if (InitialHp > 1_000_000) reasons.Add("unsupported_new_stationary_hp_bound");
-        if (visual is null) reasons.Add("missing_visual_binding");
+        if (PresentationDescriptor is null) reasons.Add("missing_visual_binding");
         UnsupportedReasons = Array.AsReadOnly(reasons.ToArray());
         Capabilities = new(reasons.Count == 0);
         NewPolicyFields = Array.AsReadOnly(new[] {
@@ -97,6 +110,8 @@ public sealed class SourceBoundTemplate
             w.Write(ContractVersion); w.Write(SourceIdentitySha256); w.Write(VisualCatalogIdentitySha256);
             w.Write(visual?.Client.DescriptorId ?? ""); w.Write(SourceKind); w.Write(NativeTemplateInitialLevel);
             w.Write(InitialHp); w.Write(HpRecoveryGate); w.Write(SourceRespawnFrames);
+            if(VisualBindingKind is not null){w.Write("NEW-source-template-presentation-v2");w.Write(VisualBindingKind);
+                w.Write(MappedVisualIdentitySha256??"");w.Write(FallbackPolicySha256??"");}
         });
     }
 
@@ -109,6 +124,7 @@ public sealed class SourceBoundTemplate
     {
         ArgumentNullException.ThrowIfNull(map); ArgumentNullException.ThrowIfNull(table); ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(headers); ArgumentNullException.ThrowIfNull(cells); map.RequireFile(table);
+        if(visuals.IsFixedOriginsV3)throw Bad("fixed_catalog_in_dynamic_template");
         var hs = headers.Take(55).ToArray(); var cs = cells.Take(55).ToArray();
         if (hs.Length != 54 || cs.Length != 54 || hs.Any(x => x is null) || cs.Any(x => x is null || x.Contains('\t') || x.Contains('\r') || x.Contains('\n') || x.Contains('\0')))
             throw Bad("raw_54_columns");

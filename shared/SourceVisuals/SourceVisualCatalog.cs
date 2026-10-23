@@ -72,8 +72,9 @@ public sealed partial class SourceVisualCatalog
     public const string VerifiedEvidenceSha256="35e0cfcee5c975dff03616a6cea4d8456f2093fa880ab1ab7853dc6c2185f9c0";
     public const int MaximumJsonBytes=262144;
     private readonly IReadOnlyDictionary<SourceVisualIdentity,SourceVisualBinding> bindings;
-    private SourceVisualCatalog(string adapterId, string configDigest, SourceVisualPins pins, SourceVisualBinding[] values, bool fixedOriginsV3=false, SourceFixedPlaceholderPolicy? placeholder=null, SourceVisualTemplateEvidence[]? fixedSources=null)
+    private SourceVisualCatalog(string adapterId, string configDigest, SourceVisualPins pins, SourceVisualBinding[] values, bool fixedOriginsV3=false, SourceFixedPlaceholderPolicy? placeholder=null, SourceVisualTemplateEvidence[]? fixedSources=null, bool dynamicPresentationV2=false, SourceFixedPlaceholderPolicy? dynamicPlaceholder=null, SourceVisualTemplateEvidence[]? dynamicSources=null)
     {
+        IsDynamicPresentationV2=dynamicPresentationV2; DynamicPlaceholderPolicy=dynamicPlaceholder; DynamicSourceEvidence=System.Array.AsReadOnly(dynamicSources??System.Array.Empty<SourceVisualTemplateEvidence>());
         AdapterId=adapterId; ConfigurationSha256=configDigest; Pins=pins; IsFixedOriginsV3=fixedOriginsV3; FixedPlaceholderPolicy=placeholder;
         FixedSourceEvidence=System.Array.AsReadOnly(fixedSources??System.Array.Empty<SourceVisualTemplateEvidence>());
         Bindings=System.Array.AsReadOnly(values);

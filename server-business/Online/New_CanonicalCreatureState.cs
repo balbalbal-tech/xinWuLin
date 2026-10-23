@@ -103,7 +103,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
     internal bool Live => live;
     internal Jianxia2.Shared.MobileConfiguredSpawnDescriptor? ConfiguredSpawn=>configuration.ConfiguredSpawn;
-    internal Jianxia2.Shared.MobileConfiguredSpawnRole Role=>SourceFixed is not null?Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc:ConfiguredSpawn?.Role??(configuration.PrototypeId==1183?Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster:Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc);
+    internal Jianxia2.Shared.MobileConfiguredSpawnRole Role=>SourceDisplayOnly?Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc:ConfiguredSpawn?.Role??(configuration.PrototypeId==1183?Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster:Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc);
     internal Jianxia2.Shared.MobileBladeTargetHealthPolicy? CombatTargetHealth {get;}
     internal object CreationIdentity => creation;
     internal OrdinaryGsAttributes? GsSourceAttributes {get;}
