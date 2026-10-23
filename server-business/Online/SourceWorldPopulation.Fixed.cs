@@ -29,6 +29,22 @@ internal sealed partial class SourceWorldPopulation
         if(failures is not null)throw new AggregateException("source_population_startup_cleanup_failed",failures);
         // Caller rethrows the original failure preserving its stack when cleanup succeeded.
     }
+    internal long FixedQueued82 {get;private set;}
+    internal void RecordQueuedFixed82()=>FixedQueued82++;
+    internal SourceFixedWireInstance[] FixedRoster(uint mapId)
+    {
+        if(!committed)throw new InvalidOperationException("fixed_population_not_committed");
+        var contract=Startup.FixedPublicContract??throw new InvalidDataException("fixed_public_contract_required");
+        return fixedReceipts.Where(r=>r.Instance.MapId==mapId).Select((r,ordinal)=>
+        {
+            var plan=r.Admission.Plan;var state=r.Entry.Creature.Capture();
+            var template=contract.Templates.Single(t=>t.FixedTemplateIdentitySha256==plan.Template.IdentitySha256);
+            return new SourceFixedWireInstance(ordinal,state.Guid.Uid,template.Ordinal,r.Generation,
+                SourceFixedWire.FixedOriginKind,plan.OriginIdentitySha256,plan.Region.VirtualPath,plan.Region.Sha256,
+                plan.RecordIndex,plan.RecordOffset,plan.RecordSha256,plan.DisplayName,plan.Native.X,plan.Native.Y,
+                state.Position.X,state.Position.Y,state.Position.Z,0);
+        }).ToArray();
+    }
     private void CreateFixedEntries(TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,
         ISet<uint> used,List<MobileOrdinaryMapEntry> entries)
     {

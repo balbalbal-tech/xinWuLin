@@ -343,9 +343,17 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     }
 
     internal bool TryBuildCreate(object expectedRegion, InstGuid expectedInstance, out CreatureCreateBody? body, out string? refusal)
+        =>TryBuildCreateCore(expectedRegion,expectedInstance,false,out body,out refusal);
+    // Host calls this only for an exact committed FixedOrigin receipt and negotiated identity.
+    internal bool TryBuildFixedCreate(object expectedRegion,InstGuid expectedInstance,out CreatureCreateBody? body,out string? refusal)
+    {
+        if(SourceFixed is null){body=null;refusal="fixed_origin_required";return false;}
+        return TryBuildCreateCore(expectedRegion,expectedInstance,true,out body,out refusal);
+    }
+    private bool TryBuildCreateCore(object expectedRegion,InstGuid expectedInstance,bool fixedOriginAuthorized,out CreatureCreateBody? body,out string? refusal)
     {
         body = null; refusal = null;
-        if(SourceFixed is not null){refusal="fixed_wire_not_negotiated";return false;}
+        if(SourceFixed is not null&&!fixedOriginAuthorized){refusal="fixed_wire_not_negotiated";return false;}
         if (!live || !ReferenceEquals(expectedRegion, regionOwner) || expectedInstance != instance)
         { refusal = "ordinary_creature_not_current_region"; return false; }
         // No age reset on rediscovery, TTL, wrap or saturation. A bounded-wire

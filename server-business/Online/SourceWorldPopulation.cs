@@ -95,7 +95,7 @@ internal sealed partial class SourceWorldPopulation
                 planVersion=2,attempted=outcomes.Length,allocated=outcomes.Count(x=>x.Allocated),attached=receipts.Count,
                 live=receipts.Count(x=>x.Entry.Creature.Live),Queued82,
                 fixedRecords=fixedPart.SourceRecordCount,fixedReady=fixedPart.ReadyCount,
-                fixedBlocked=fixedPart.Entries.Count(e=>!e.ReadyForAllocation),fixedAllocated=fixedOutcomes.Count(o=>o.Allocated),fixedAttached=fixedReceipts.Count,
+                fixedBlocked=fixedPart.Entries.Count(e=>!e.ReadyForAllocation),fixedAllocated=fixedOutcomes.Count(o=>o.Allocated),fixedAttached=fixedReceipts.Count,fixedQueued82=FixedQueued82,
                 fixedFailures=fixedOutcomes.Where(o=>!o.Attached),
                 missingFixedRegions=fixedPart.MissingRegions,
                 unsupportedFixed=fixedPart.Entries.Where(e=>!e.ReadyForAllocation).Select(e=>new{

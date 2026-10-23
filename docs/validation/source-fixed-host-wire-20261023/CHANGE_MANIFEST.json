@@ -1,0 +1,65 @@
+{
+  "base": "31947df + C1261f1 + Dv2 9c9b294",
+  "dependencies": [
+    "Auth 29008020",
+    "E 65502c1e",
+    "SourceFixedRosterV1 6fbbc188",
+    "client runtime and fixed subset"
+  ],
+  "productionFiles": 7,
+  "documentationFiles": 1,
+  "sourceAssertions": 21,
+  "sequenceModels": 4,
+  "compiled": false,
+  "networkExecuted": false,
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 94896,
+      "sha256": "e83743add22ea3dc4b5cd5e9b329d6f1527bfc61ed50c258a4df9393c89111ae",
+      "baselineGitBlob": "188bc55f05661e4ab25b181cebbd28b376911095"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceFixedWorld.cs",
+      "bytes": 3759,
+      "sha256": "4f5196abf90bd1882bab07dc90ad33fc6c194b81004af8e8d20e13b1366dc588",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceWorld.cs",
+      "bytes": 11847,
+      "sha256": "5c616db42cdee81698b32d348d04c9859da825d9739f43b00acfdc08055d6d64",
+      "baselineGitBlob": "1180ca019becb4665539871c39790cab1628c26a"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 126210,
+      "sha256": "56170f603a81eaf03686d1bc2e35209b7a9a591fcdb4691c53fa824611903937",
+      "baselineGitBlob": "97a19b9df396c4b9ee7aa5a258512a77a78766e7"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "bytes": 34981,
+      "sha256": "483099dd04a503391ad7ca6ff39deaaf09a424dae0dba5d6f67840b2756a34f1",
+      "baselineGitBlob": "54ce2fe1855695bff193ce49f9f4c35f870965cb"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.Fixed.cs",
+      "bytes": 7185,
+      "sha256": "bd146a7ced2e176df325de6422f4de03dfb27f5f78c3f5d49d8d680f7110e860",
+      "baselineGitBlob": "0ac3da4e00e7715fd23dd6ad362c74280c0e18f3"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "bytes": 8553,
+      "sha256": "7a57cb62786cd68ab633dc4b324cee79ba053d26377e1588305c6f69b0780d5a",
+      "baselineGitBlob": "6e664b339c3fea3cb1d72c242050097697bd1743"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/FIXED_HOST_WIRE.md",
+      "bytes": 2237,
+      "sha256": "39cf7a7d5f8dcd182730f41c35259ab47eea2bc739ea6f068a5fa9aacab2944f",
+      "baselineGitBlob": null
+    }
+  ]
+}

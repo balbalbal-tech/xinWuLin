@@ -41,6 +41,7 @@ public sealed partial class BusinessServer
         }
         var commit=new SourceNpcRosterCommit(1,pop.WorldEpoch,peer.WholeSelectionEpoch,selection.Instance.Raw,instances.Length,chunks,digest);
         SourceWorldWire.ValidateCommit(commit,begin,chunks,instances);Add(SourceWorldWire.RosterCommit,commit);
+        AppendFixedRosterFrames(peer,selection,pop,frames);
         selection.SourceRoster=new(scope,frames.ToArray(),selection.OrdinaryEntries);
         var references=selection.OrdinaryEntries.Where(e=>e.Creature.Live).Select(SourceSnapshotReference).ToArray();
         selection.InitialSnapshots=new(scope,references,pop.Startup.RuntimeBudgetRequirements.OrdinaryCapacity);
@@ -49,13 +50,13 @@ public sealed partial class BusinessServer
     }
     private static MobileInitialNpcSnapshotReference SourceSnapshotReference(MobileOrdinaryMapEntry entry)
     {
-        var creature=entry.Creature;object root=creature.SourceDisplayOnly?creature.InspectSourceRuntime().RootLifetime:creature.InspectRuntime().RootLifetime;
+        var creature=entry.Creature;object root=creature.SourceFixed is not null?creature.InspectFixedRuntime().RootLifetime:creature.SourceDisplayOnly?creature.InspectSourceRuntime().RootLifetime:creature.InspectRuntime().RootLifetime;
         return new(entry,root,entry.CreationIdentity,creature.SourceDisplayOnly?creature.SourceGeneration:1,entry.RegionOwner,creature.Guid,entry.Instance);
     }
     private bool SourceScopeCurrent(Peer peer,MobileSelection selected,MobileInitialNpcSnapshotScope scope)
         =>SourceWorldEnabled&&ReferenceEquals(peer.MobileWorld,selected)&&selected.Ready&&peer.WholeSelectionEpoch==scope.SelectionEpoch&&
           ReferenceEquals(scope.Selection,selected)&&scope.WorldEpoch==_sourceWorldPopulation?.WorldEpoch&&scope.Instance==selected.Instance&&
-          peer.SourceWorldAccepted==_sourceWorldStartup!.Identity&&!peer.IsClosing&&MobileAuthority(peer);
+          peer.SourceWorldAccepted==_sourceWorldStartup!.Identity&&SourceFixedAuthentication(peer.SourceFixedAccepted)&&!peer.IsClosing&&MobileAuthority(peer);
     private bool DrainSourceRoster(Peer peer,MobileSelection selected)
     {
         var delivery=selected.SourceRoster;
@@ -74,7 +75,9 @@ public sealed partial class BusinessServer
         if(scope.InitialSnapshots is not{} queue||scope.SourceRoster is not{Committed:true}||!SourceScopeCurrent(peer,scope,queue.Scope)||reference.Entry is not MobileOrdinaryMapEntry entry||
             !scope.SourceRoster.Entries.Contains(entry)||!ReferenceEquals(_mobileOrdinaryMaps?.Find(entry.MapId,entry.Subject.SourceNpcId),entry)||entry.LoadedWorld is not{IsRetired:false}||
             !entry.Creature.Live||entry.Instance!=scope.Instance||!ReferenceEquals(entry.Sampler,scope.Sampler))return null;
-        if(entry.SourceDisplayOnly&&_sourceWorldPopulation?.Find(entry) is not {} )return null;
+        if(entry.Creature.SourceFixed is not null)
+        {if(peer.SourceFixedAccepted is null||_sourceWorldPopulation?.FindFixed(entry) is null)return null;}
+        else if(entry.SourceDisplayOnly&&_sourceWorldPopulation?.Find(entry) is null)return null;
         var lease=scope.PlayerConnection;
         if(lease is null||!TryValidateMobilePlayerSender(lease,out var currentPeer)||!ReferenceEquals(peer,currentPeer))return null;
         var snap=entry.Creature.Capture();
@@ -86,9 +89,15 @@ public sealed partial class BusinessServer
         =>peer.TryAdmitInitialNpcSnapshot(inspect,()=>
         {
             var entry=(MobileOrdinaryMapEntry)reference.Entry;
-            if(!entry.Creature.TryBuildCreate(entry.RegionOwner,scope.Instance,out var body,out var error))throw new InvalidDataException(error);
+            CreatureCreateBody? body;string? error;
+            bool built=entry.Creature.SourceFixed is not null
+                ?peer.SourceFixedAccepted is not null&&_sourceWorldPopulation?.FindFixed(entry) is not null
+                    ?entry.Creature.TryBuildFixedCreate(entry.RegionOwner,scope.Instance,out body,out error)
+                    :RefuseFixedSnapshot(out body,out error)
+                :entry.Creature.TryBuildCreate(entry.RegionOwner,scope.Instance,out body,out error);
+            if(!built)throw new InvalidDataException(error);
             return MobileInitialNpcSnapshotPayload.Encode(reference,body!,scope.Hero);
-        },()=>{scope.MarkKnown(reference.Guid.Uid,reference.Creation);if(((MobileOrdinaryMapEntry)reference.Entry).SourceDisplayOnly)_sourceWorldPopulation!.RecordQueued82();});
+        },()=>{scope.MarkKnown(reference.Guid.Uid,reference.Creation);if(((MobileOrdinaryMapEntry)reference.Entry).Creature.SourceFixed is not null)_sourceWorldPopulation!.RecordQueuedFixed82();else if(((MobileOrdinaryMapEntry)reference.Entry).SourceDisplayOnly)_sourceWorldPopulation!.RecordQueued82();});
     private void DrainSourceWorldSnapshots(long frame)
     {
         if(!SourceWorldEnabled)return;
@@ -106,7 +115,7 @@ public sealed partial class BusinessServer
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(peer?.MobileWorld is not{Ready:true} scope||scope.SourceRoster is not{Committed:true}||
             _mobileOrdinaryMaps?.Find(scope.Instance.MapId,sample.SourceNpcId) is not{} entry)return true;
-        if(entry.Creature.SourceFixed is not null)return true; // No fixed wire until independent identity negotiation.
+        if(entry.Creature.SourceFixed is not null&&(peer.SourceFixedAccepted is null||_sourceWorldPopulation?.FindFixed(entry) is null))return true;
         if(scope.Knows(sample.SourceNpcId,entry.CreationIdentity))return true; // Stationary source profile has no mutable health/path sidecars.
         var reference=SourceSnapshotReference(entry);var queue=scope.InitialSnapshots;
         if(queue is null)return true;
