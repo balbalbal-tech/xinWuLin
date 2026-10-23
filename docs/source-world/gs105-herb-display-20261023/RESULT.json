@@ -1,0 +1,63 @@
+{
+  "baseCommit": "80ea61daf9d7a791f362fa9c4f44b42fc7dd7d64",
+  "productionCodeChanged": false,
+  "defaultLaunchChanged": false,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "realSourceResult": {
+    "passed": true,
+    "checks": 206,
+    "sourceMap": 105,
+    "sourceRecords": 10,
+    "preallocationReady": 10,
+    "blocked": [],
+    "managedRootsCreated": 10,
+    "managedRootsRetired": 10,
+    "canonicalOwnersCreated": 10,
+    "canonicalOwnersRetired": 10,
+    "sourceKind": 3,
+    "sourceHp": 5,
+    "sourceLevel": 1,
+    "internalKind": 0,
+    "internalHp": 1,
+    "internalLevel": 1,
+    "sourceInventory": "3b2f7785a5bc0128106f7131504ebae17786645d3c7b52634e03f6645eced4bd",
+    "policySha256": "800c1ad1b5f0f72464fe3bfa0d2fee744766d0974a97e03c3ed9c9c55f9242b4",
+    "fixedPlanSha256": "b10c630c163ecee939c344e5c2fde0f1b87b9cb9066c8b05243023994a635b50",
+    "gameRun": false,
+    "listenerOpened": false,
+    "worldMembershipActivated": false,
+    "harvestingEnabled": false,
+    "dropsEnabled": false,
+    "questsEnabled": false,
+    "aiEnabled": false,
+    "combatEnabled": false,
+    "originalKind3BehaviorImplemented": false
+  },
+  "negativeResult": {
+    "passed": true,
+    "realCliNegativeCases": 10,
+    "noOutputDirectoriesCreated": true
+  },
+  "localEvidence": [
+    {
+      "path": "build5.log",
+      "sha256": "b3ac16b4ec95669dfcd718bf4c0bd7649d4b480e7967360b8452c943a226a3ef"
+    },
+    {
+      "path": "run2.log",
+      "sha256": "f99659f78ae4cdd7991265fb5f7ec0973a0e2ac3393c3f10942fe53ed5c48c3b"
+    },
+    {
+      "path": "negative.log",
+      "sha256": "8588f2f3fc7b69226a5dab39bb8d0d455bcf8b58285e4388742f9b3c8cdd6007"
+    },
+    {
+      "path": "run2/herb-bundle/preparation-receipt.json",
+      "sha256": "bb35a921cc7f6fabe2a44833bfb2b384d2bf50b44be9bc3b4119b8564b9b9a24"
+    }
+  ],
+  "testDllSha256": "be248bf256cd731659c1fab933f42f0a97d82bd4d237817f41d4cdc36d945a12"
+}

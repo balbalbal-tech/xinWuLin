@@ -1,0 +1,48 @@
+{
+  "baseCommit": "80ea61daf9d7a791f362fa9c4f44b42fc7dd7d64",
+  "scope": "Independent GS105 kind3 display-only policy example and bounded real preparation/managed lifecycle tests; no default or production code changes.",
+  "files": [
+    {
+      "path": "config/source-world-examples/gs105-herb-display-initialization.json",
+      "bytes": 373,
+      "sha256": "68952767dcf45a2a34d4ecc2856534ad965292fabad448d4eb12d210abd9077b",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/gs105-herb-display-20261023/DISPLAY_CHAIN.json",
+      "bytes": 4062,
+      "sha256": "ef055e9fa1d6cea6c0c2713ac21a86eaf8f1cb2e657dc7bce5392a7f870cbd87",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/gs105-herb-display-20261023/README.md",
+      "bytes": 5575,
+      "sha256": "0b66a34627ac588ceda0beaa3613f2426cc5f451a99034f1727213a64a6adf31",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/gs105-herb-display-20261023/RESULT.json",
+      "bytes": 1909,
+      "sha256": "0c7af285e10a31c592e883c572eff59e232552226a782eae983aaf7a8e26b6fa",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceFixedHerbDisplay/Program.cs",
+      "bytes": 12570,
+      "sha256": "d7ff2963a4335611749f2460f652de304a279abdda776cd60a036c0171fc4489",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceFixedHerbDisplay/SourceFixedHerbDisplay.csproj",
+      "bytes": 428,
+      "sha256": "078f0268f9d8499a4aeda288e7138a63afe5062b9ca71180672f37d5cd4dcce3",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceFixedHerbDisplay/check_negative_inputs.py",
+      "bytes": 1740,
+      "sha256": "9767ad7a8762d86f65fa1742060cc403594894bfecc269f77c5286765ce2925a",
+      "baselineBlob": null
+    }
+  ]
+}
