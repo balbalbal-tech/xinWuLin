@@ -234,6 +234,20 @@ public static class SourceRuntimeMapBindingCompiler
         return new(configSha,source,map,projection,c.NavigationSha256);
     }
 
+    /// <summary>Phase-A domain plan only. Legacy Compile/Load still cannot launch this profile.</summary>
+    public static Jianxia2.Shared.SourceWorld.SourceSingleMapDisplayPlan CompileSingleMapPlan(
+        ReadOnlyMemory<byte> configuration,string expectedConfigurationSha256,SourceMapDefinitionPlan definitions,
+        ReadOnlyMemory<byte> navigation)
+    {
+        ArgumentNullException.ThrowIfNull(definitions);
+        var plan=Jianxia2.Shared.SourceWorld.SourceSingleMapDisplayProfile.Compile(configuration,expectedConfigurationSha256,navigation);
+        var source=definitions.Find(plan.Definition.SourceGsMapId)??throw Bad("single_map_source_missing");
+        if(plan.DefinitionPlanIdentitySha256!=definitions.IdentitySha256||plan.SourceDefinitionIdentitySha256!=source.IdentitySha256||
+            plan.SourceRevisionSha1!=source.SourceRevisionSha1||!source.WorldsetSelection.SelectedCandidate)
+            throw Bad("single_map_source_identity");
+        return plan;
+    }
+
     private static string Key(string? key)
     {
         if (string.IsNullOrEmpty(key) || key.Length > 80 || key.Any(c => !(c is >= 'a' and <= 'z' or >= '0' and <= '9' or '-')))

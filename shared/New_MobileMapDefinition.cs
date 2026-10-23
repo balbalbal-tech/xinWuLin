@@ -21,7 +21,7 @@ public sealed class MobileMapDefinition
     public int BusinessAnchorGsX { get; }
     public int BusinessAnchorGsY { get; }
     private MobileMapDefinition(uint id, int gs, uint resource, string name,
-        string worldPolicy, bool ordinary, double x, double z, int gsX, int gsY)
+        string worldPolicy, bool ordinary, double x, double z, int gsX, int gsY, bool existingSpawnOffsets=true)
     {
         MobileMapId=id; SourceGsMapId=gs; ResourceMapId=resource;
         SceneIdentity=$"Assets/AssetUse/Scene/{resource}_{name}.unity";
@@ -29,10 +29,14 @@ public sealed class MobileMapDefinition
         NavigationRelativePath=$"client/assets/maps/{resource}_{name}/navigation.json.gz";
         WorldPolicy=worldPolicy; AllowsOrdinaryCreature=ordinary;
         BusinessAnchorX=x; BusinessAnchorZ=z;
-        SpawnX=id==25 ? (float)(x+.32*(1450-1607)) : x;
-        SpawnZ=id==25 ? (float)(z-.16*(2805-2970)) : z;
+        SpawnX=existingSpawnOffsets&&id==25 ? (float)(x+.32*(1450-1607)) : x;
+        SpawnZ=existingSpawnOffsets&&id==25 ? (float)(z-.16*(2805-2970)) : z;
         BusinessAnchorGsX=gsX; BusinessAnchorGsY=gsY;
     }
+    // Only the shared strict domain compiler calls this; no global map registry/default admission changes.
+    internal static MobileMapDefinition CreateSingleMapDomain(uint id,int gs,uint resource,string resourceName,
+        string worldPolicy,double entryX,double entryZ,int gsX,int gsY)
+        => new(id,gs,resource,resourceName,worldPolicy,false,entryX,entryZ,gsX,gsY,existingSpawnOffsets:false);
     public static MobileMapDefinition Default { get; } = new(25,100,10025,"quanzhou",
         "new-mobile-owned-navmesh10025-no-gameplay-triggers-v1",true,
         125.55599975585938,52.40060043334961,1607,2970);

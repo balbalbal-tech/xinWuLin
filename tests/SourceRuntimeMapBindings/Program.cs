@@ -33,6 +33,7 @@ internal static class Program
     {
         try
         {
+            if(args.Length>0 && args[0]=="--single-map-domain")return SingleMapDomainChecks.Run(args);
             if(args.Length>0 && args[0]=="--candidate")return CandidateChecks.Run(args);
             if (args.Length != 4) throw new ArgumentException("inputsRoot bindingJson scratch resultJson");
             string input = Path.GetFullPath(args[0]), configPath = Path.GetFullPath(args[1]), scratch = Path.GetFullPath(args[2]);

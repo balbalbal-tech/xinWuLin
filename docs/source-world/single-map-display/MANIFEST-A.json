@@ -1,0 +1,101 @@
+{
+  "batch": "generic-single-map-domain-phase-a-r2",
+  "baseCommit": "1461c85a8953fc2cf5c4830ad17083da5bc6bbea",
+  "files": [
+    {
+      "path": "config/source-single-map/gs108-map9-domain-v1.json",
+      "bytes": 2286,
+      "sha256": "04b91e5f67629cf6521fef5fa6cef93d761a4a20525c27d9c323750ab7b01590",
+      "gitBlob": "a99dbe7f34beebfc939af5972fd9438af37bf74d",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/source-world/single-map-display/README.md",
+      "bytes": 6455,
+      "sha256": "da02c1fb9c540246c257ec048cc770a39be0a2be5ade7a5bcec76b7cc053b9a1",
+      "gitBlob": "fc432d39aa6fe6ee89dbd9fd80a35a0a69bcf3c3",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/SourceRuntimeMapBindings.cs",
+      "bytes": 22039,
+      "sha256": "f88c86024ceddd8d3de14b4cdbe8eb78c19cae4697a96cac04f5e2a3b71c4f05",
+      "gitBlob": "558ea71c693d4249e93f94d21cdf0f63d7353820",
+      "baselineGitBlob": "587a4f60bdff76be23ed06e63599692fe5b7c6f9"
+    },
+    {
+      "path": "shared/New_MobileMapDefinition.cs",
+      "bytes": 5022,
+      "sha256": "12a1cb25ffd4ef2fb1905305b384ea9aad5e12ea6a4d4ffcf0e9af6a7746ce9a",
+      "gitBlob": "b0a92846defe62a9bfa8a535c0ccf8e6f7cc4a37",
+      "baselineGitBlob": "49a0d16927ed82d23fbe8ed3cd7a5de03fe42f11"
+    },
+    {
+      "path": "shared/SourceWorld/SourceSingleMapDisplayProfile.cs",
+      "bytes": 11162,
+      "sha256": "8a5aceb61b89cc40d5c521620f5e5b04385b3740d70abef99c0c84f4461a16f3",
+      "gitBlob": "02640d3340e8194e498088ae690f4373e69d27c3",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/Program.cs",
+      "bytes": 15994,
+      "sha256": "289aea70119ca1799a9baafbccc2f6b57a51d20e236d599fdc9705e55094918e",
+      "gitBlob": "a25f1da0daab1f1869d94622b720ea2e09186bff",
+      "baselineGitBlob": "22ae89b60284dafe2cec6eafdde0783cd63ef7c9"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/SingleMapDomainChecks.cs",
+      "bytes": 10322,
+      "sha256": "394f9aea219053562d14c307410f928673ce632cf42641c1a903780a76bfbe51",
+      "gitBlob": "383c31f404382931d0fc9bbb50db3d949e08fbb7",
+      "baselineGitBlob": null
+    }
+  ],
+  "evidence": [
+    {
+      "path": "build-r2.log",
+      "sha256": "9b483b7f93fe63df0bee4024510f62959da35ca9b81737133bdb60b7b1906c53"
+    },
+    {
+      "path": "domain-result-r2.json",
+      "sha256": "497d8fd80ed95ed815725a77b7abc839dc77f451f20c5899c9f1cc250b942866"
+    },
+    {
+      "path": "domain-test-r2.log",
+      "sha256": "1d9894a6bd3ec07e6aba3dd7dd09bc0256f514580f0ab44326214f15a29035a3"
+    },
+    {
+      "path": "legacy-result-r2.json",
+      "sha256": "c490301d37187b57aab0c611c1e1562ab9ef91e39a4809a6494634006d63ace0"
+    },
+    {
+      "path": "legacy-test-r2.log",
+      "sha256": "b809f6de35da7edb920e936de410e6a23b460fd6300518e0b70eb5c794349d59"
+    },
+    {
+      "path": "schema3-result-r2.json",
+      "sha256": "87bd16c7d029bfdb26e5eb8cac2ee440692d5e08e768a9b589431c60997e518a"
+    },
+    {
+      "path": "schema3-test-r2.log",
+      "sha256": "99cceaa6abd98dc95ab1c849bfc643882dab639aa239287f7ba88a60a735c88e"
+    }
+  ],
+  "productionFiles": 3,
+  "domainChecks": 14,
+  "domainRejections": 158,
+  "legacyChecks": 2862,
+  "legacyRejections": 758,
+  "schema3Checks": 140,
+  "schema3Rejections": 76,
+  "legacyBytesIdentical": true,
+  "schema3BytesIdentical": true,
+  "runtimeActivationSupported": false,
+  "hostInitialized": false,
+  "clientActivated": false,
+  "sourceAssetsIncluded": false,
+  "buildClosure": "preceding reviewed candidate build snapshot; exact new-main edited leaves; original-table/projection/nav relevant leaves verified against preceding pinned main, not full main checkout",
+  "supersedesManifestSha256": "209052d86ffb4bba966ea2b45f7f8fc7b8e2b93d561a5dd64e7fcbeae6610e5b",
+  "fix": "Entry native projection and metric arrival must match bit-exact binary32 display semantics on both axes; non-anchor consistent arrivals remain accepted."
+}
