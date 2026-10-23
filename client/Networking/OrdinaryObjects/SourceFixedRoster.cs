@@ -71,6 +71,7 @@ public sealed class SourceFixedRoster
     private long bytes;
     public InstGuid Instance { get; }
     public bool Active { get; private set; } = true;
+    public bool OwnerCurrent => Active && ownerCurrent();
     public bool IsCommitted { get; private set; }
     public int Count => Active && IsCommitted ? committed.Count : 0;
     public string? WorldEpoch => begin?.WorldEpoch;

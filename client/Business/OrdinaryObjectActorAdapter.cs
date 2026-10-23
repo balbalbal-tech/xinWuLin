@@ -12,8 +12,8 @@ namespace Jianxia2.Client.Business;
 // Real reusable Godot adapter. No socket, replacement registry or AOI policy.
 internal partial class OrdinaryObjectActorAdapter : Node3D
 {
-    private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, CancellationTokenSource Stop);
-    private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, ActorView Actor, Label3D Label);
+    private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, ISourceNpcPresentation? Source, CancellationTokenSource Stop);
+    private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, ISourceNpcPresentation? Source, ActorView Actor, Label3D Label);
     private sealed record UnsupportedPresentation(New_OrdinaryObject Entry, object Creation, string Reason);
     private readonly Dictionary<ObjGuid, UnsupportedPresentation> unsupportedPresentations = [];
     private readonly Dictionary<ObjGuid, Pending> pending = [];
@@ -62,10 +62,10 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         if (!Current()) throw new InvalidOperationException("ordinary_adapter_inactive");
         scope.Receive(packet); Reconcile();
     }
-    private bool Current() => active && IsInsideTree() && bindingCurrent() && scope.Registry.Active;
+    private bool Current() => active && IsInsideTree() && bindingCurrent() && scope.Active;
     private bool Current(Pending load) => Current() && scope.Current(load.Entry) &&
         ReferenceEquals(load.Entry.CreationIdentity, load.Creation) &&
-        (load.Source is null || load.Source.Current && ReferenceEquals(scope.SourceRoster?.Find(load.Entry.Guid), load.Source)) &&
+        (load.Source is null || load.Source.Current && ReferenceEquals(scope.FindSourcePresentation(load.Entry.Guid), load.Source)) &&
         pending.TryGetValue(load.Entry.Guid, out var found) && ReferenceEquals(found, load);
     internal void Reconcile()
     {
@@ -83,12 +83,12 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             if (QuarantineUnsupportedPresentation(entry, projection)) continue;
             if (shown.TryGetValue(entry.Guid, out var existing))
             {
-                if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset || !ReferenceEquals(existing.Source, projection.SourceNpc))
+                if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset || !ReferenceEquals(existing.Source, projection.SourcePresentation))
                     throw new InvalidOperationException("ordinary_actor_contract_changed");
                 Apply(existing.Actor, existing.Label, projection); continue;
             }
             if (pending.ContainsKey(entry.Guid)) continue;
-            var load = new Pending(entry, entry.CreationIdentity, projection.Asset, projection.SourceNpc, new());
+            var load = new Pending(entry, entry.CreationIdentity, projection.Asset, projection.SourcePresentation, new());
             pending.Add(entry.Guid, load); ActiveLoads++; _ = Load(load);
         }
     }
@@ -135,7 +135,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             // Never publish the snapshot captured before asynchronous asset work.
             projection = scope.Project(load.Entry);
-            if (projection.Asset != load.Asset || !ReferenceEquals(projection.SourceNpc, load.Source)) throw new InvalidDataException("ordinary_asset_changed_during_load");
+            if (projection.Asset != load.Asset || !ReferenceEquals(projection.SourcePresentation, load.Source)) throw new InvalidDataException("ordinary_asset_changed_during_load");
             if (QuarantineUnsupportedPresentation(load.Entry, projection)) return;
             Apply(candidate, label, projection);
             shown.Add(load.Entry.Guid, new(load.Entry, load.Creation, load.Asset, load.Source, candidate, label));
@@ -158,8 +158,9 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         bool fixedIdle = IsFixedIdleSource(value);
-        var visualOverride=value.SourceNpc is not null ? null : visualCatalog.Resolve(value.Guid.Uid,value.Asset);
-        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, (!fixedIdle && (value.SourceNpc is not null || OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true)))+(value.SourceNpc is not null ? "（原GS地图展示验证，战斗未启用）" : visualOverride is null?"":"（"+visualOverride.Notice+"）");
+        var visualOverride=value.SourcePresentation is not null ? null : visualCatalog.Resolve(value.Guid.Uid,value.Asset);
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, (!fixedIdle && (value.SourcePresentation is not null || OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true)))+(value.SourcePresentation is not null ? "（原GS地图展示验证，战斗未启用）" : visualOverride is null?"":"（"+visualOverride.Notice+"）");
+        if (value.SourceFixed is not null && value.Name.Length == 0) label.Text = string.Empty;
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
@@ -185,7 +186,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
         actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : OrdinaryNpcPresentations.Require(value.Asset).FallbackHeading));
-        actor.SetSourceScale((float)(value.SourceNpc?.Visual.Client.ModelScale ?? 1));
+        actor.SetSourceScale((float)(value.SourcePresentation?.Visual.Client.ModelScale ?? 1));
     }
     private bool QuarantineUnsupportedPresentation(New_OrdinaryObject entry, New_OrdinaryRenderProjection value)
     {
@@ -206,7 +207,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
 
     private static bool IsFixedIdleSource(New_OrdinaryRenderProjection value) =>
-        value.SourceNpc?.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
+        value.SourcePresentation?.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
 
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {
@@ -215,7 +216,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             if (actor.OverheadHealth is { } fixedBar) { fixedBar.Visible = false; fixedBar.SetProcess(false); }
             return;
         }
-        if (value.SourceNpc is null && scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
+        if (value.SourcePresentation is null && scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
             OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats != true) return;
         // Exact admitted82/85 values. The combat creature uses its own received
         // absolute HP; remote players retain the existing proportional contract.

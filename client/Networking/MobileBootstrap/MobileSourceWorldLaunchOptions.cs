@@ -27,7 +27,7 @@ public static class MobileSourceWorldLaunchOptions
         if (!mobileWorld || profile != SourceWorldWire.Profile || contract is null || catalog is null || evidence is null)
             throw new InvalidDataException("source_world_launch_requires_isolated_profile");
         var allowed = new HashSet<string>(StringComparer.Ordinal) { ProfileFlag, ContractFlag, CatalogFlag, EvidenceFlag, EvidencePinFlag };
-        if (args.Any(x => x.StartsWith("--mobile-", StringComparison.Ordinal) && !allowed.Contains(x)))
+        if (args.Any(x => x.StartsWith("--mobile-", StringComparison.Ordinal) && !allowed.Contains(x) && !MobileSourceFixedLaunchOptions.IsFlag(x)))
             throw new InvalidDataException("source_world_launch_mixed_profile");
         static byte[] FileBytes(string path, int budget)
         {

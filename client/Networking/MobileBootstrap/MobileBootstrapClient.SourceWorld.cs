@@ -10,6 +10,12 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public sealed partial class MobileBootstrapClient
 {
     public SourceNpcClientConfiguration? SourceWorldConfiguration { get; }
+    public SourceFixedClientConfiguration? SourceFixedConfiguration { get; }
+    public bool EnableSourceFixed => SourceFixedConfiguration is not null;
+    public bool SourceFixedAccepted { get; private set; }
+    public SourceFixedRoster? SourceFixedRoster { get; private set; }
+    private string? _fixedWorldEpoch;
+    private long _fixedSelectionHighWater = -1;
     public bool EnableSourceWorld => SourceWorldConfiguration is not null;
     public bool SourceWorldAccepted { get; private set; }
     public SourceNpcRoster? SourceWorldRoster { get; private set; }
@@ -23,13 +29,15 @@ public sealed partial class MobileBootstrapClient
     {
         if (opcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return value;
         return value switch {
-            AuthRequest auth when auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity => auth with { SourceWorld = SourceWorldConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
-            ResumeRequest resume when resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity => resume with { SourceWorld = SourceWorldConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
+            AuthRequest auth when (auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity) && (auth.SourceFixed is null || auth.SourceFixed == SourceFixedConfiguration?.Identity) => auth with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
+            ResumeRequest resume when (resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity) && (resume.SourceFixed is null || resume.SourceFixed == SourceFixedConfiguration?.Identity) => resume with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
             _ => throw new InvalidDataException("source_world_auth_request")
         };
     }
     private void ValidateSourceWorldAuthentication(AuthResult result)
     {
+        if (result.SourceFixedAccepted != SourceFixedConfiguration?.Identity) throw new InvalidDataException("source_fixed_not_accepted");
+        if (result.SourceFixedAccepted is { } fixedIdentity) SourceFixedWire.ValidateIdentity(fixedIdentity);
         if (result.SourceWorldAccepted != SourceWorldConfiguration?.Identity) throw new InvalidDataException("source_world_not_accepted");
         if (result.SourceWorldAccepted is { } identity) SourceWorldWire.ValidateIdentity(identity);
         if(result.SourceOwnerMotionVersionAccepted is not (0 or 1)||result.SourceOwnerMotionVersionAccepted==1&&!RequestSourceOwnerMotion)
@@ -37,11 +45,16 @@ public sealed partial class MobileBootstrapClient
         _sourceOwnerMotionAccepted=result.SourceOwnerMotionVersionAccepted==1;
     }
     private void ResetSourceWorldAuthentication()
-    { _sourceOwnerMotionAccepted=false; SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
+    { SourceFixedAccepted = false; _fixedWorldEpoch = null; _fixedSelectionHighWater = -1; _sourceOwnerMotionAccepted=false; SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
     private bool AcceptSourceEpoch(string world, long selection)
     {
         if ((_sourceWorldEpoch is not null && _sourceWorldEpoch != world) || selection <= _sourceSelectionHighWater) return false;
         _sourceWorldEpoch = world; _sourceSelectionHighWater = selection; return true;
+    }
+    private bool AcceptFixedEpoch(string world, long selection)
+    {
+        if ((_fixedWorldEpoch is not null && _fixedWorldEpoch != world) || selection <= _fixedSelectionHighWater) return false;
+        _fixedWorldEpoch = world; _fixedSelectionHighWater = selection; return true;
     }
     private void BeginSourceWorldMap(PlayerLoadMap load)
     {
@@ -53,41 +66,72 @@ public sealed partial class MobileBootstrapClient
             () => SourceWorldAccepted && WorldOwnerCurrent && InstanceId == facade && ConnectionGeneration == connection &&
                   AuthenticationGeneration == authentication && ScopeEpoch == epoch && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected or MobileBootstrapPhase.Leaving),
             AcceptSourceEpoch);
+        if (EnableSourceFixed)
+        {
+            if (!SourceFixedAccepted || SourceFixedConfiguration is null) throw new InvalidDataException("source_fixed_unnegotiated_map");
+            SourceFixedRoster = new(SourceFixedConfiguration, load.InstanceGuid,
+                () => SourceFixedAccepted && SourceWorldAccepted && WorldOwnerCurrent && InstanceId == facade && ConnectionGeneration == connection &&
+                      AuthenticationGeneration == authentication && ScopeEpoch == epoch && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected or MobileBootstrapPhase.Leaving),
+                AcceptFixedEpoch);
+        }
     }
-    private void RetireSourceWorldMap() { ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapRetired, SourceWorldRoster?.Instance.MapId ?? 0); _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; }
+    private void RetireSourceWorldMap() { ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapRetired, SourceWorldRoster?.Instance.MapId ?? 0); _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; SourceFixedRoster?.Retire(); SourceFixedRoster = null; }
     private void TickSourceWorldRoster()
     { if (_sourceRosterStartedAt is { } start && _milliseconds() - start >= 120_000) Fail("source_world_roster_timeout"); }
     private bool TryReceiveSourceWorldControl(LegacyPacket packet)
     {
-        if (!SourceNpcRoster.IsControl(packet.Opcode)) return false;
-        // Leave/Logout retires ownership synchronously, but a finite old roster
-        // prefix may already be on this TCP stream. Drain, never deserialize or
-        // commit it. The pending leave deadline still bounds elapsed time.
+        bool isFixed = Jianxia2.Client.Networking.OrdinaryObjects.SourceFixedRoster.IsControl(packet.Opcode);
+        if (!isFixed && !SourceNpcRoster.IsControl(packet.Opcode)) return false;
+        if (isFixed && !EnableSourceFixed) throw new InvalidDataException("source_fixed_unnegotiated_control");
         if (EnableSourceWorld && Phase == MobileBootstrapPhase.Leaving)
         {
             if (packet.Payload.Length is < 1 or > SourceWorldWire.MaximumFramePayloadBytes) throw new InvalidDataException("source_world_retired_frame_budget");
             _sourceRetiredDrainBytes = checked(_sourceRetiredDrainBytes + packet.Payload.Length);
-            if (_sourceRetiredDrainBytes > SourceWorldWire.MaximumRosterPayloadBytes) throw new InvalidDataException("source_world_retired_budget");
+            int budget = SourceWorldWire.MaximumRosterPayloadBytes + (EnableSourceFixed ? SourceFixedWire.MaximumRosterPayloadBytes : 0);
+            if (_sourceRetiredDrainBytes > budget) throw new InvalidDataException("source_world_retired_budget");
             return true;
         }
-        if (!EnableSourceWorld || !SourceWorldAccepted || !WorldOwnerCurrent || Phase != MobileBootstrapPhase.InMap ||
+        if (!EnableSourceWorld || !SourceWorldAccepted || isFixed && !SourceFixedAccepted || !WorldOwnerCurrent || Phase != MobileBootstrapPhase.InMap ||
             EnteredMap is null || SourceWorldRoster is not { } roster || roster.Instance != EnteredMap.InstanceGuid ||
             !_objects.TryGetValue(HeroGuid, out var hero) || hero.Body is not HeroCreateBody)
             throw new InvalidDataException("source_world_control_scope");
-        if (roster.Receive(new MobilePacket(packet.Opcode, packet.Payload)))
+        try
         {
-            // Check all generations before publishing even an empty scope. A
-            // later re-entry may retain a generation, never regress or replace
-            // a live UID within this immutable map roster.
-            foreach (var row in roster.Entries)
-                if (_sourceGenerationHighWater.TryGetValue(row.Instance.RuntimeUid, out var old) && row.Instance.Generation < old)
-                { roster.Retire(); throw new InvalidDataException("source_world_generation_replay"); }
-            foreach (var row in roster.Entries) _sourceGenerationHighWater[row.Instance.RuntimeUid] = row.Instance.Generation;
-            OrdinaryScope?.Retire();
-            OrdinaryScope = new(HeroGuid, roster.Instance, roster.Count, OrdinaryAdmissionPolicy.SourceNpcDisplayV1, sourceRoster: roster);
-            _sourceRosterStartedAt = null;
+            bool committed;
+            if (isFixed)
+            {
+                if (SourceFixedRoster is not { } fixedRoster || fixedRoster.Instance != roster.Instance) throw new InvalidDataException("source_fixed_control_scope");
+                committed = fixedRoster.Receive(new MobilePacket(packet.Opcode, packet.Payload));
+            }
+            else committed = roster.Receive(new MobilePacket(packet.Opcode, packet.Payload));
+            if (committed) TryCommitCombinedSourceScope();
+        }
+        catch
+        {
+            SourceWorldRoster?.Retire(); SourceFixedRoster?.Retire(); OrdinaryScope?.Retire(); throw;
         }
         return true;
+    }
+    private void TryCommitCombinedSourceScope()
+    {
+        if (SourceWorldRoster is not { OwnerCurrent: true, IsCommitted: true } roster) return;
+        var fixedRoster = SourceFixedRoster;
+        if (EnableSourceFixed && fixedRoster is not { OwnerCurrent: true, IsCommitted: true }) return;
+        if (fixedRoster is not null && (fixedRoster.Instance != roster.Instance || fixedRoster.WorldEpoch != roster.WorldEpoch || fixedRoster.SelectionEpoch != roster.SelectionEpoch))
+            throw new InvalidDataException("source_roster_barrier_scope");
+        var generations = roster.Entries.Select(row => (row.Instance.RuntimeUid, row.Instance.Generation)).ToList();
+        if (fixedRoster is not null) generations.AddRange(fixedRoster.Entries.Select(row => (row.Instance.RuntimeUid, row.Instance.Generation)));
+        if (generations.Count > SourceWorldWire.MaximumInstances || generations.Select(row => row.RuntimeUid).Distinct().Count() != generations.Count)
+            throw new InvalidDataException("source_roster_combined_budget_or_uid");
+        foreach (var row in generations)
+            if (_sourceGenerationHighWater.TryGetValue(row.RuntimeUid, out var old) && row.Generation < old)
+                throw new InvalidDataException("source_world_generation_replay");
+        // Both immutable current rosters are complete before a single actor scope exists.
+        // An already committed scope cannot be replaced by a second independent commit.
+        if (OrdinaryScope is not null) throw new InvalidDataException("source_roster_scope_already_committed");
+        OrdinaryScope = new(HeroGuid, roster.Instance, generations.Count, OrdinaryAdmissionPolicy.SourceNpcDisplayV1, sourceRoster: roster, fixedRoster: fixedRoster);
+        foreach (var row in generations) _sourceGenerationHighWater[row.RuntimeUid] = row.Generation;
+        _sourceRosterStartedAt = null;
     }
     private void ValidateSourceWorldImmutablePacket(MobilePacket packet)
     {

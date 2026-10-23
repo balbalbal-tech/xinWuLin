@@ -1,0 +1,72 @@
+{
+  "baselineRef": "e3b27a475595843d5e6532990895d3fc55905725",
+  "dependencies": [
+    "fixed-client-roster-20261023",
+    "SourceFixedRosterV1.cs:6fbbc18844c6193f51d7263dc69169590a17c50aca772655d070d8843c06bf7c",
+    "Protocol.AuthRequest/ResumeRequest.SourceFixed and AuthResult.SourceFixedAccepted (map owner)"
+  ],
+  "compiled": false,
+  "gameAcceptance": false,
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "sha256": "69555af1387b7fd84e2b2fcf2f042dc334e394164cc2daade79e173dd2db1b5e",
+      "bytes": 61086,
+      "baselineSha256": "13fe72d7419c55e07dd5c7fbeaf120183535902c240bb2625fac5a3be67a9b20"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileReconnect.cs",
+      "sha256": "4197492694b5176d80e05b31a2b2b7c2bb6af79c38b8be7efc6ba01d469496f5",
+      "bytes": 6998,
+      "baselineSha256": "d1b7cefa3e48ee73a1ff0d2fb3ac1a1711d04d9b2817b886a03ed4780ec7e73d"
+    },
+    {
+      "path": "client/Business/OrdinaryObjectActorAdapter.cs",
+      "sha256": "0e6ab2561abc70c72aa2401662807fe8a27b28203ba810022164cd6b020043a8",
+      "bytes": 17126,
+      "baselineSha256": "8d0a7f37228713fa2138f21df406e6b16cc10e0bea09b1e033630132561c618c"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs",
+      "sha256": "400d2127afd5cbe2183eee2ae64ab50919afa212c2f9626ee4294973343ffd50",
+      "bytes": 10665,
+      "baselineSha256": "4fff6166aafbb97ff0e9ce78e633b0e9f3937a9fc1ed0fb13cad5a57069f838b"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "cd3a5d3039c506203cb1cd532bb18e2efdb9ffd7df6e122b78396ea9189aa600",
+      "bytes": 119978,
+      "baselineSha256": "81efff2dffb24f70b8a34b3ca40db050084640abd9a6e5bd25cda97414c141ff"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileSourceFixedLaunchOptions.cs",
+      "sha256": "b3be0a35d3ede477a94a9e029348df7e5141fd94e0c7a51dc199eb84d5629745",
+      "bytes": 2875,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileSourceWorldLaunchOptions.cs",
+      "sha256": "e0fa01cdbdb844b3c7f6e70c3b14a6da721de9b00ff1e41f76f2b2fa538a2710",
+      "bytes": 3498,
+      "baselineSha256": "9da08ace8bf963d1e09ac5d8c739af6a43a848954232827f04e940021087aec4"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "dfe526fe45ec20b11abe4ca743479de3c37f57e6e586a292c99c561e79a7577e",
+      "bytes": 43236,
+      "baselineSha256": "4155e25add409944f24caa1e973824e77874b035e33fe84778870e69ea8949c8"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceFixedRoster.cs",
+      "sha256": "9e31621ec651a4966c8557f0a118370b53d15a2c994c6fa006e69bcaa8806a4b",
+      "bytes": 8799,
+      "baselineSha256": "f7c0f563bd9f10751ba466c039d6e251c90b0daf7428ee09e43c67631908693a"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceNpcRoster.cs",
+      "sha256": "5c3e9b872144ec0a394ef76ddbd826fda7b385fb42e21d36b99d9bb1f823243b",
+      "bytes": 12801,
+      "baselineSha256": "81ec259538256c2bbddfd48510b4d84eb211bf75e09729e346795b07ea3f15a0"
+    }
+  ]
+}

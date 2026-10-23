@@ -86,6 +86,7 @@ public sealed class SourceNpcRoster
     public InstGuid Instance { get; }
     public object ScopeIdentity { get; } = new();
     public bool Active { get; private set; } = true;
+    public bool OwnerCurrent => Active && ownerCurrent();
     public bool IsCommitted { get; private set; }
     public int Count => IsCommitted && Active ? committed.Count : 0;
     public string? WorldEpoch => begin?.WorldEpoch;

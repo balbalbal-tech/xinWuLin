@@ -37,6 +37,7 @@ public partial class BusinessMain
     private bool _mobileCombatBasicAttackEnabled;
     private bool _mobileGsNpcHealthV2Enabled;
     private Jianxia2.Client.Networking.OrdinaryObjects.SourceNpcClientConfiguration? _mobileSourceWorldConfiguration;
+    private Jianxia2.Client.Networking.OrdinaryObjects.SourceFixedClientConfiguration? _mobileSourceFixedConfiguration;
     private bool _mobileRemoteCombatPreviewEnabled;
     private bool _mobileRemoteCombatJiayePreviewEnabled;
     private bool _mobileRemoteCombatFuhuPreviewEnabled;
@@ -116,6 +117,7 @@ public partial class BusinessMain
             _mobileRegisteredSkillTargetsEnabled=RegisteredSkillTargetsLaunch.ParseArguments(args);
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
             _mobileSourceWorldConfiguration = MobileSourceWorldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
+            _mobileSourceFixedConfiguration = MobileSourceFixedLaunchOptions.Parse(args, _mobileSourceWorldConfiguration);
             _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
             if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
                 throw new InvalidDataException("mobile_repeated_profile_conflict");
