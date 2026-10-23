@@ -1,0 +1,25 @@
+{
+  "schema": "town-cash-preflight-validation-v1",
+  "baseCommit": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "snapshot": "verified dd80a8 integration + published d4e5 training4 and2ec3cold tests + current2files; not entire latestmain",
+  "originalIntegrationReceiptSha256": "57da5ae73fa8bc289ab2284588d6946577198e1051dc3ba235dd5be0f09b3a1e",
+  "checks": 104,
+  "previousChecks": 95,
+  "newOverflowAssertions": 9,
+  "warnings": 0,
+  "errors": 0,
+  "HostSha256": "1d82078178a7b44b0147d4a208a6fed1b3dae80cc3a65984aab64654206bbc31",
+  "logs": {
+    "build-final.log": "bc1bbd387a225214476e276dd6de34b2fb0d7913199fd02a05b5f127a9ced904",
+    "run-final.log": "454d03e8afe912bd2c8e7a18e2b02376c453a76d536669ea64873455f195af77"
+  },
+  "retainedFailedLogs": [
+    "run.log",
+    "run-diagnostic.log"
+  ],
+  "testBoundary": "Explicit temporary economy negative probe, normal Store.Save, exact rejection and unchanged state/disk then balance restored; not earned cash history",
+  "noGame": true,
+  "noListener": true,
+  "sourceDataChanged": false,
+  "rawSourceIncluded": false
+}

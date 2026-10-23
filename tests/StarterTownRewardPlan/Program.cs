@@ -55,7 +55,22 @@ try
    f.At(s.Item2);Good(f.Accept(s.Item1,s.Item2),"accept"+s.Item1);
    if(s.Item1==274)Good(f.Service.TeacherOther(f.Caller,s.Item2,f.Player.Revision),"teacher visit");
    if(s.Item1==277)Good(f.Service.ChangeSoloTeam(f.Caller,true,f.Player.Revision+":"+Guid.NewGuid().ToString("N"),f.Player.Revision),"team create");
-   f.At(s.Item3);long xp=f.Player.Experience,cash=f.Actor.Economy!.Cash!.Value;var result=f.Finish(s.Item1,s.Item3);Good(result,"finish"+s.Item1);
+   f.At(s.Item3);
+   if(s.Item1 is 275 or 276 or 278)
+   {
+    // Explicit negative economy probe on this newly generated fixture only.
+    // Quest history and source reward plans remain real and unchanged.
+    long actualCash=f.Actor.Economy!.Cash!.Value;
+    f.Actor.Economy.Cash=long.MaxValue-49;f.Store.Save();
+    var stateBefore=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);byte[] diskBefore=File.ReadAllBytes(Path.Combine(temp,"business-world.json"));
+    var overflow=f.Finish(s.Item1,s.Item3);
+    // Saved describes the existing persistent state, not whether rejection wrote.
+    Check(!overflow.Accepted&&overflow.Saved&&overflow.Code=="starter_cash_overflow","town cash overflow rejected "+s.Item1+":"+overflow.Code+":"+overflow.Accepted+":"+overflow.Saved);
+    Check(stateBefore==JsonSerializer.Serialize(f.Store.State,BusinessStore.Json),"overflow state unchanged "+s.Item1);
+    Check(diskBefore.SequenceEqual(File.ReadAllBytes(Path.Combine(temp,"business-world.json"))),"overflow disk unchanged "+s.Item1);
+    f.Actor.Economy.Cash=actualCash;f.Store.Save();
+   }
+   long xp=f.Player.Experience,cash=f.Actor.Economy!.Cash!.Value;var result=f.Finish(s.Item1,s.Item3);Good(result,"finish"+s.Item1);
    var g=golden.Single(g=>g.Id==s.Item1);Check(f.Player.Experience==xp+g.Exp&&f.Actor.Economy.Cash==cash+g.Cash,"real awarded values");Check(result.Effects.TakeLast(g.Order.Length).Select(e=>e.SourceId).SequenceEqual(g.Order),"real effect order");
    var before=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);Check(!f.Finish(s.Item1,s.Item3).Accepted,"duplicate finish rejected");Check(before==JsonSerializer.Serialize(f.Store.State,BusinessStore.Json),"duplicate unchanged");
   }

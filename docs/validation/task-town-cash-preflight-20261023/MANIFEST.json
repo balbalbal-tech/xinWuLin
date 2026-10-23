@@ -1,0 +1,36 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "files": [
+    {
+      "path": "docs/tasks/TOWN_CASH_PREFLIGHT.md",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "abc72a9d79bb6600718dcc89200ceb5c3f6694059633319096f3543b5d7b4c7a",
+      "bytes": 1972
+    },
+    {
+      "path": "docs/tasks/TOWN_CASH_PREFLIGHT_VALIDATION.json",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "5026b94fa421f94d4f6962b46bfb2702a552322707fd94c492b8185a11e3723f",
+      "bytes": 1072
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "status": "modified",
+      "baselineBlob": "05cb1bad32570eacf3d8a5cf064ec38dc83f7ec0",
+      "sha256": "eb69afd7572316068544b54cb5450e914dcaeecadaf6bbd7dd8bcacdff2a6b1b",
+      "bytes": 34964
+    },
+    {
+      "path": "tests/StarterTownRewardPlan/Program.cs",
+      "status": "modified",
+      "baselineBlob": "c43a099aa0be26e0fe9b5de0c9b774399841cee5",
+      "sha256": "d8d5504fa18587fb6f16c454a213db58515dbfa100e0e715a47fff37e8ddc6cb",
+      "bytes": 9776
+    }
+  ],
+  "scope": "Town275/276/278 cash preflight consumes same strict source reward plan;city269-271 unchanged",
+  "validation": "Actual Release0/0;104checks including9 overflow state/disk rejection assertions"
+}

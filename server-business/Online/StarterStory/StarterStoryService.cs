@@ -329,7 +329,12 @@ internal sealed partial class StarterStoryService
             var plan = catalog.Training?.RewardPlan ?? throw new InvalidDataException("starter_training_reward_scope");
             if (actor.Economy!.Cash > long.MaxValue - plan.Cash) return "starter_cash_overflow";
         }
-        if ((taskId is 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
+        if (taskId is 275 or 276 or 278)
+        {
+            var plan = catalog.Town?.RewardPlans[taskId] ?? throw new InvalidDataException("starter_town_reward_scope");
+            if (actor.Economy!.Cash > long.MaxValue - plan.Cash) return "starter_cash_overflow";
+        }
+        if ((taskId is 269 or 270 or 271) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
         return OrdinarySourceGrantCapacityCode(player, task.Actions?.Finish);
     }
     private bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
