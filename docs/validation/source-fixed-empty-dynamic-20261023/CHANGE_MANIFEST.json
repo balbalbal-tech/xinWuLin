@@ -1,0 +1,40 @@
+{
+  "base": "PopulationLimits96ff6753 + F0ee5b3d1 + NPCvisualcapability",
+  "clientDependency": "explicit fixed-world-v2 launch and validated SourceFixedClientConfiguration",
+  "productionFiles": 3,
+  "testFiles": 1,
+  "documentationFiles": 1,
+  "compiled": false,
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.SourceFixedWorld.cs",
+      "bytes": 3811,
+      "sha256": "96502cdb32b6197ae401419ba024fdd41da7b930f19cb36a07957afaabf876bc",
+      "baselineGitBlob": "85ac066e74209e0243d8d340238be564f057b020"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 15866,
+      "sha256": "4958842ecf772d2863ba49cbfeac01a344afb53b2bb88592f521a10c9ff14ba6",
+      "baselineGitBlob": "45f372220de325ea079f1dcf9e8c066bfb05c381"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+      "bytes": 19590,
+      "sha256": "39f39e31b865d7d8f20eb78d6514b1419ee24efb07d0ff0d53769b1ecdf55838",
+      "baselineGitBlob": "432cec6f9a89ff88d53ac2206ddd73587566cc70"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/EMPTY_DYNAMIC_FIXED_V2.md",
+      "bytes": 2124,
+      "sha256": "70cbeccaf82db05f681a9e3fdf22ec894f2608996dfb097571f0ec83e434a4cc",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tools/typed-fixed-runtime/test_empty_dynamic_mode.py",
+      "bytes": 1390,
+      "sha256": "861d3bfb9cc285798e69ff8cefc64715058aa423f871a92e635016b446cbcc45",
+      "baselineGitBlob": null
+    }
+  ]
+}

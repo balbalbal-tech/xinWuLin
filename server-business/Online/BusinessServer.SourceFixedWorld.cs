@@ -7,8 +7,9 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     // Null means legacy dynamic-only client, never implicit fixed opt-in.
-    private bool SourceFixedAuthentication(SourceFixedIdentity? identity)=>identity is null||
-        SourceWorldEnabled&&_sourceWorldStartup?.FixedPublicContract?.Identity==identity;
+    private bool SourceFixedAuthentication(SourceFixedIdentity? identity)=>identity is null
+        ?_sourceWorldStartup?.FixedWorldV2Mode!=true
+        :SourceWorldEnabled&&_sourceWorldStartup?.FixedPublicContract?.Identity==identity;
     private static bool RefuseFixedSnapshot(out CreatureCreateBody? body,out string? refusal)
     {body=null;refusal="fixed_snapshot_not_negotiated";return false;}
     private void AppendFixedRosterFrames(Peer peer,MobileSelection selection,SourceWorldPopulation population,List<byte[]> frames)

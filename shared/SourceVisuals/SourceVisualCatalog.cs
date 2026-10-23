@@ -95,7 +95,11 @@ public sealed class SourceVisualCatalog
     public static SourceVisualCatalog Load(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256)
         => LoadCore(configurationJson, verifiedEvidenceJson, expectedEvidenceSha256, allowVersion2: true);
 
-    private static SourceVisualCatalog LoadCore(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256, bool allowVersion2)
+    // Only an explicitly negotiated fixed-world-v2 launch may use an empty dynamic catalog.
+    public static SourceVisualCatalog LoadForFixedWorldV2(byte[] configurationJson,byte[] verifiedEvidenceJson,string expectedEvidenceSha256)
+        =>LoadCore(configurationJson,verifiedEvidenceJson,expectedEvidenceSha256,allowVersion2:true,allowEmpty:true);
+
+    private static SourceVisualCatalog LoadCore(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256, bool allowVersion2,bool allowEmpty=false)
     {
         ArgumentNullException.ThrowIfNull(configurationJson); ArgumentNullException.ThrowIfNull(verifiedEvidenceJson);
         // Snapshot caller-owned buffers: later caller mutations cannot change a validated catalog.
@@ -103,28 +107,30 @@ public sealed class SourceVisualCatalog
         var config=(byte[])configurationJson.Clone(); var evidence=(byte[])verifiedEvidenceJson.Clone();
         if(expectedEvidenceSha256 is not {Length:64} || expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')) ||
             Sha(evidence)!=expectedEvidenceSha256)throw Bad("evidence_digest");
-        try { return Read(config,evidence,expectedEvidenceSha256,allowVersion2); }
+        try { return Read(config,evidence,expectedEvidenceSha256,allowVersion2,allowEmpty); }
         catch(JsonException ex) { throw new InvalidDataException("source_visual_json",ex); }
         catch(FormatException ex) { throw new InvalidDataException("source_visual_value",ex); }
         catch(InvalidOperationException ex) { throw new InvalidDataException("source_visual_type",ex); }
         catch(OverflowException ex) { throw new InvalidDataException("source_visual_range",ex); }
     }
 
-    private static SourceVisualCatalog Read(byte[] config, byte[] evidence, string expectedEvidenceSha256, bool allowVersion2)
+    private static SourceVisualCatalog Read(byte[] config, byte[] evidence, string expectedEvidenceSha256, bool allowVersion2,bool allowEmpty=false)
     {
         using var ed=Document(evidence); var e=ed.RootElement;
         Shape(e,"schemaVersion","historicalForeignKeyStatus","pins","sourceTemplates","clientDescriptors");
         int version=Int(e,"schemaVersion");
         if(version is not (1 or 2) || version==2&&!allowVersion2 || version==1&&expectedEvidenceSha256!=VerifiedEvidenceSha256 ||
             Str(e,"historicalForeignKeyStatus")!="UNKNOWN")throw Bad("evidence_header");
+        if(allowEmpty&&version!=2)throw Bad("empty_mode_requires_v2");
+        int minimum=allowEmpty?0:1;
         var pins=ReadPins(e.GetProperty("pins"));
-        var sources=Array(e,"sourceTemplates",1,32).Select(x=>ReadSource(x,pins)).ToArray();
+        var sources=Array(e,"sourceTemplates",minimum,32).Select(x=>ReadSource(x,pins)).ToArray();
         var sourceMap=new Dictionary<SourceVisualIdentity,SourceVisualTemplateEvidence>();
         var sourceKeys=new HashSet<(int,string)>(); var nativeHashes=new HashSet<(int,uint)>();
         foreach(var s in sources)
             if(!sourceMap.TryAdd(s.Identity,s)||!sourceKeys.Add((s.Identity.SourceGsMapId,s.Identity.SourceTemplateKey))||
                 !nativeHashes.Add((s.Identity.SourceGsMapId,s.Identity.SourceTemplateLookupHash)))throw Bad("duplicate_source_evidence");
-        var clients=Array(e,"clientDescriptors",1,32).Select(x=>ReadClient(x,version)).ToArray();
+        var clients=Array(e,"clientDescriptors",minimum,32).Select(x=>ReadClient(x,version)).ToArray();
         var clientMap=new Dictionary<string,SourceVisualClientDescriptor>(StringComparer.Ordinal);
         var clientIds=new HashSet<(uint,uint)>();
         foreach(var c in clients)
@@ -139,7 +145,9 @@ public sealed class SourceVisualCatalog
             Str(r,"evidenceSha256")!=expectedEvidenceSha256)throw Bad("adapter_policy");
         var adapterId=Str(r,"adapterId"); if(!adapterId.StartsWith("NEW-",StringComparison.Ordinal))throw Bad("adapter_id");
         if(ReadPins(r.GetProperty("pins"))!=pins)throw Bad("provenance_pin");
-        var rows=Array(r,"mappings",1,32);
+        var rows=Array(r,"mappings",minimum,32);
+        if((rows.Length==0||sources.Length==0||clients.Length==0)&&
+            !(allowEmpty&&version==2&&rows.Length==0&&sources.Length==0&&clients.Length==0))throw Bad("empty_catalog_consistency");
         if(rows.Length!=sources.Length)throw Bad("mapping_coverage");
         var used=new HashSet<SourceVisualIdentity>(); var result=new List<SourceVisualBinding>();
         foreach(var row in rows)
