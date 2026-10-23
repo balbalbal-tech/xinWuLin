@@ -1,6 +1,6 @@
 # Reverify original client rows for the selected fixed NPC body
 
-Status: **blocked on original table bytes; zero new production mappings**. This is resource provenance only. `worlddb.bin` is a truncated client table export, not the GS server's authoritative NPC/skill/item configuration.
+Status: **original client rows reverified from the user-provided archive on 2026-10-23; zero new production mappings**. This is resource provenance only. `worlddb.bin` is a truncated client table export, not the GS server's authoritative NPC/skill/item configuration.
 
 ## Existing evidence and non-equivalence
 
@@ -8,7 +8,7 @@ At original Unity commit `10997606fbcb870f23762487239e6a5fa9f7db72`, the C# tabl
 
 The earlier `tools/gs-fixed-npc-config-display/configuration/selected-body-profiles.v1.json` at commit `93e56125a4088f49cde1eb4aa1a8dbbba1da6b58` explicitly selected this body for GS100 origin `0ed148cda4b45b7b6f216d0b4500d902f2be09a1b3d0bb5fcfbf41a9ef856c1a`, template identity `775256529ece4ae0bff712e1f8c95febec00ea129bf3fd94534038dd17cdc5dc`. It is `SelectedBodyOnlyOffline`, `originalWorldDbReverified=false`, explicitly **NEW**, not a historical cross-version foreign key. Successful row verification below must not change that distinction or automatically activate the offline profile.
 
-## Exact missing bytes
+## Exact verified bytes
 
 Full `worlddb.bin`: 3,607,550 bytes; SHA256 `53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7`.
 
@@ -68,8 +68,16 @@ print(json.dumps(result, ensure_ascii=False, indent=2))
 
 Verify the listed decoder/reader pins before running. Save this output with verified input hash, source pins, decoded block hashes/counts and the exact two rows. With block-only inputs, use the same `decode_table` on each hash-verified block and explicitly report **full worlddb not supplied/reverified**. Do not claim that full-file provenance was reproduced from isolated blocks.
 
-## Current search result
+## Historical search result before the user supplied the archive
 
-No matching original file or block cache was found in the accessible cloud workspace, shared workspace or temporary directory. The original Unity root tree does not contain `persistent/`; its `.gitignore` explicitly excludes that directory as downloaded worlddb/hotfiles. Inspected resource/data directory metadata did not expose an alternate file. Full recursive Assets metadata failed with a transport error, so this is not a whole-repository absence proof. There is no permission-denied read to retry. Wait for the exact original file or blocks; do not guess download URLs or replace the bytes with the derived JSON.
+No matching original file or block cache was found in the accessible cloud workspace, shared workspace or temporary directory. The original Unity root tree does not contain `persistent/`; its `.gitignore` explicitly excludes that directory as downloaded worlddb/hotfiles. Inspected resource/data directory metadata did not expose an alternate file. Full recursive Assets metadata failed with a transport error, so this is not a whole-repository absence proof. There is no permission-denied read to retry. That search blocker was resolved by the subsequent user-supplied archive; the earlier missing-input report remains historical only.
 
-The recipe was inspected but cannot be run on missing input. No C# build, game run or runtime mapping activation was performed.
+## Completed original-byte verification
+
+The user supplied `db(1).zip` (3,554,972 bytes; SHA256 `90963a9039399008ec0b5871cb729d64b747465ae602d81db20b6ae9fbca7f0f`). Its five-entry directory expands to 3,670,484 bytes and contained no symbolic links or traversal paths. Only `db/worlddb.bin` was extracted into a dedicated local input directory. No other archive member was executed or extracted.
+
+The full worlddb length/hash, both compressed block offsets/lengths/hashes, all four original reader Git blobs, both primary reader SHA256 values, and the decoder SHA256 above were verified. The existing decoder then parsed both original blocks. Their decoded lengths/hashes and row counts matched; each target row occurred exactly once, with zero duplicate keys and zero unread bytes. The actual client chain is `charTypeId=1439 -> modelId=4116 -> strFile=npc_10070`.
+
+The exact two decoded rows and verification metadata are preserved in `fixed-visual-original-row-evidence.json`. The prototype's client level 80 is not a GS source level and must not become fixed-NPC UI/source attributes. This result does not verify the entire prefab animation collection, rendering resources, or attachments, and does not prove an original GS-to-Unity foreign key. The earlier GS100 choice remains an explicit NEW visual assignment, not an original mapping. Runtime activation requires a separately reviewed complete fixed visual catalog/evidence closure.
+
+The archive and worlddb are local inputs only and are not repository deliverables. No C# build, game run or runtime mapping activation was performed.

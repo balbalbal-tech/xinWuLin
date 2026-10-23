@@ -1,0 +1,140 @@
+{
+  "source": "user supplied db(1).zip",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "readerPins": {
+    "Data/CharPrototype.cs": {
+      "gitBlob": "7a01d62aff74e2439f63a45b93263b82f53f8f9e",
+      "sha256": "210fa93af4b135b2e888051d851a97ad55a9332615ae8e42e5a71b14697c98e3"
+    },
+    "Data/ResourceModel.cs": {
+      "gitBlob": "81ee5372f734c91b4829211c9b202eba88f9c822",
+      "sha256": "14d16c2ee129bceaf41d3cb4e833849a632dbe3046f37a8eed066a5fe6c08682"
+    },
+    "Data/DBMgr.cs": {
+      "gitBlob": "e8de88bc0e9432e03b8c425c5f8c4f4f3fe02847",
+      "sha256": "ddd2c36e2ad4dc41995f0cbb1ee18ef1e9f2850fbb365deb9674e536b5a2d4ee"
+    },
+    "Core/GameTime.cs": {
+      "gitBlob": "bcd505767b225961ea42928eace2cdd0a2ded9cf",
+      "sha256": "c592772461989d497c7cac5a9a3d6782814490880b94cdc9c14d66a20b8834dc"
+    }
+  },
+  "tables": {
+    "char_prototype": {
+      "row": {
+        "charTypeId": 1439,
+        "charFlags": {
+          "isUndead": true,
+          "isLossless": false,
+          "isJoinCombat": false,
+          "isFastTurn": false,
+          "isKeepDir": false,
+          "isActivity": false,
+          "isDeadEffect": false,
+          "isClientInvisible": false,
+          "isIgnoreInvisible": false,
+          "isOutCombatRevive": false,
+          "isShowUIAlways": true,
+          "isShowMinimap": true,
+          "isSenseCreature": false,
+          "isSensePlayer": false,
+          "isTeamLoot": false,
+          "isNoLootExp": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isHideHPBar": true,
+          "isTransfer": false,
+          "isSuperArmor": false,
+          "isGanJinShaJue": false
+        },
+        "charRace": 1,
+        "charCamp": 0,
+        "charElite": 1,
+        "charForce": 1001,
+        "charLoot": 0,
+        "charSpecial": 0,
+        "level": 80,
+        "elemType": 0,
+        "idleType": 1,
+        "favorType": 0,
+        "modelId": 4116,
+        "weaponLModelId": 0,
+        "weaponRModelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "iconId": 0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "speedWalk": 0.0,
+        "speedRun": 0.0,
+        "speedWalkTurn": 0.0,
+        "speedRunTurn": 0.0,
+        "patrolRange": 0.0,
+        "boundRadius": 0.0,
+        "senseRadius": 0.0,
+        "combatRadius": 0.0,
+        "interactiveBestDist": 1.0,
+        "combatBestDist": 0.800000011920929,
+        "combatRangeMin": 0.10000000149011612,
+        "combatRangeMax": 1.0,
+        "minPatrolTime": 0,
+        "maxPatrolTime": 0,
+        "minRespawnTime": 60000,
+        "maxRespawnTime": 60000,
+        "deadDisappearTime": 60000,
+        "lootSetIDs": null,
+        "defeatFactor": 0.0,
+        "aiScriptId": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "deadScriptIds": null,
+        "deadScriptArgs": null,
+        "playScriptIds": null,
+        "playScriptArgs": null,
+        "charRemark": null,
+        "spellElemType": 0,
+        "NameOffsetVar": 0.0
+      },
+      "validation": {
+        "compression": "deflate",
+        "decodedBytes": 647365,
+        "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+        "declaredRows": 3376,
+        "decodedRows": 3376,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "storedSha256": "edc1361e2f2884df4ab47ac21e81aaf87bef125053877504a80af1422eecd611"
+    },
+    "auto_resource_model": {
+      "row": {
+        "Id": 4116,
+        "strFile": "npc_10070",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 1.0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "validation": {
+        "compression": "deflate",
+        "decodedBytes": 58645,
+        "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+        "declaredRows": 1679,
+        "decodedRows": 1679,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      "storedSha256": "092d16f1cd8cc275ac6ba9473e4020416335e37b992e749e73feff64870eeb7e"
+    }
+  },
+  "schemaVersion": 1,
+  "purpose": "Original client resource rows only; not GS authority or a historical cross-version foreign key",
+  "unityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "decoderSha256": "e1b5e2d60ec96977abb032cb53bd9e3e2a8aace813fdde0d7418129f97d4faf5",
+  "archiveSha256": "90963a9039399008ec0b5871cb729d64b747465ae602d81db20b6ae9fbca7f0f",
+  "runtimeMappingActivated": false
+}
