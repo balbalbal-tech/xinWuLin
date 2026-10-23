@@ -16,7 +16,10 @@ internal static class JiayeRootCombatArithmetic
         "original-L1-Burst8-Next179-wait6-Missile75-wait3-count1-range160-persist2-no-unit-conversion;"+
         "source-fetter-Z1-P25-179-180-missile-all-unexecuted-no-extra-draw-or-damage";
 
-    internal static void ValidateSource()
+    private static readonly Lazy<SourceDamageLifeParameters> SourceParameters=new(ReadSourceParameters);
+    internal static SourceDamageLifeParameters Parameters=>SourceParameters.Value;
+    internal static void ValidateSource(){_=Parameters;}
+    private static SourceDamageLifeParameters ReadSourceParameters()
     {
         var row=JiayeSource.Row(36,1);
         if(row.SkillId!=36||row.Level!=1||row.DamageX!=75||row.DamageProbabilityB!=20||row.DamageProbabilityX!=100||
@@ -26,6 +29,13 @@ internal static class JiayeRootCombatArithmetic
            row.DamageVector!="damage_life,0,0,0,0,0,0,0,75,0,0,0,20,0,100,100"||
            row.StateVector!="state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25")
             throw new InvalidDataException("jiaye_root_exact_source36_L1");
+        var records=RuntimeSkillCostSource.ReadConfiguredLevel(36,1);
+        var damage=records.Where(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB").ToArray();
+        if(damage.Length!=1||damage[0].Index!=1||damage[0].Value!=row.DamageVector)
+            throw new InvalidDataException("jiaye_root_lua_damage_identity");
+        var parameters=SourceDamageLifeParameters.Parse(new(damage[0].Category,damage[0].Index,damage[0].Value));
+        if(parameters.Maximum!=0)throw new NotSupportedException("jiaye_root_factor_cap_not_admitted");
+        return parameters;
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>

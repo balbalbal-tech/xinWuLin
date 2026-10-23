@@ -146,7 +146,7 @@ internal static class LuohanRootCombatArithmetic
         uint probability=hit.NextSeed,external=externalSeed;int draws=1,externalDraws=0;
         int? actorDraw=null,weaponDraw=null,attack=null,weapon=null,raw=null;
         ProbabilityDraw? factor=null,maximum=null,midpoint=null;ActiveDamageTrace? type1=null;BladeRootCombatSettlement? settlement=null;
-        var parameters=source==Primary.Luohan?SourceParameters.Value:null;
+        var parameters=source==Primary.Luohan?SourceParameters.Value:jiaye?JiayeRootCombatArithmetic.Parameters:null;
         int factorProbability=parameters is null?TrainingArithmetic.Probability(new(0,20,0,100,100,0,0,1)):
             TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
         ProbabilityDraw? amplifier=null;int groupPercent=0;
@@ -175,7 +175,7 @@ internal static class LuohanRootCombatArithmetic
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;
         uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,fuhu?70:daxumi?200:wenshu?70:weituo?80:jiaye?75:parameters!.Coefficients.X,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sourceZ:fuhu?90:0,sampledWeapon:weapon);
+        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,fuhu?70:daxumi?200:wenshu?70:weituo?80:parameters!.Coefficients.X,daxumi?targetDefense!.FixedDefense1a:4,daxumi?targetDefense!.InternalPercent9d:3,10,groupPercent:groupPercent,sourceZ:fuhu?90:0,sampledWeapon:weapon);
         var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
         if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
             throw new InvalidDataException("luohan_type1_critical_series");
