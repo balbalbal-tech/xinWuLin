@@ -1,0 +1,45 @@
+{
+  "kind": "single-map-source-closure-evidence-v1",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "gsMapId": 8013,
+  "sourceStem": "世界地图\\栈道战场",
+  "sourceName": "栈道战场",
+  "selection": "Minimum unresolved loose file count, then total bytes, then map ID among maps with complete mandatory inputs",
+  "mapsTreeSha": "1a55c01c09cf39966bd863d89cfa95caf68df003",
+  "mapsTreeMetadataSha256": "b6663f05a7026ee41481ffed15f2a8e9c2ac0a3613b77401f43443b9c23463b2",
+  "catalogEvidenceSha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+  "packageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "retrievedLoose": {
+    "path": "\\maps\\世界地图\\栈道战场.ini",
+    "bytes": 135,
+    "gitBlob": "c8aeb705687cd17f71ba89115f0513023610d7d6",
+    "sha256": "08bc10ae62f37055b4cf367123f8861ffdbfcd6b98c9552fa0ed01c616edd90d",
+    "transport": "connector base64 UTF8 text; strict UTF8 decode/GBK encode recovers exact original blob and byte length"
+  },
+  "sourceFileCount": 423,
+  "sourceAuthorityCounts": {
+    "retrieved-loose": 1,
+    "loose-byte-equivalent-package": 422
+  },
+  "regionFilesPresent": 421,
+  "regionFilesAbsent": 2259,
+  "regionDecodeFailures": 0,
+  "fixedRecords": 0,
+  "dynamicSorts": 0,
+  "mandatoryAbsent": [],
+  "remainingLooseBlockers": 0,
+  "sourceInputsClosed": true,
+  "runtimeReadyComputed": false,
+  "csharpExecuted": false,
+  "productionCatalogChanged": false,
+  "worldSetAssignment": "",
+  "selectedByServer1": false,
+  "sourceFileEvidenceDigest": "c3b53c9b5add8cc7a8caf5a66d4b058709423526e84b39d3f0833e39bf60ae30",
+  "digestAuthority": "Evidence-list digest only, not C# SourceInventorySha256 or plan identity",
+  "limits": [
+    "Original .wor and remaining region bytes reused only after exact tree Gitblob/size or proven no-loose path verification.",
+    "Absent optional regions are not decode errors.",
+    "No runtime map binding, visual, nav, policy, native allocation or gameplay readiness proven.",
+    "Not added to the previously approved624-map configuration dataset."
+  ]
+}
