@@ -10,6 +10,7 @@ namespace Jianxia2.BusinessHost;
 internal sealed class MobileOrdinaryMapEntry : IDisposable
 {
     private readonly New_SourceNpcScriptIdentity? sourceScript;
+    private Action? releaseFixedUid;
     internal New_SourceNpcScriptIdentity? SourceScript
     {get{sourceScript?.ValidateCurrentBinding();return sourceScript;}}
     internal uint MapId => Instance.MapId;
@@ -31,7 +32,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         if(loadedWorld is not null && (loadedWorld.IsRetired || loadedWorld.Map.MobileMapId!=instance.MapId))
             throw new InvalidOperationException("ordinary_map_entry_loaded_world_identity");
         LoadedWorld=loadedWorld;
-        sourceScript=New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld);
+        sourceScript=creature.SourceFixed is null?New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld):null;
         Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
         var snapshot = creature.Capture();
         if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||
@@ -82,6 +83,27 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         try{return new(creature,instance,owner,registry,world);}catch{creature.Dispose();throw;}
     }
 
+    internal static MobileOrdinaryMapEntry CreateFixed(Jianxia2.Shared.SourceWorld.SourceFixedAdmission admission,uint uid,
+        InstGuid instance,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,ISet<uint> occupiedUids)
+    {
+        ArgumentNullException.ThrowIfNull(occupiedUids);
+        if(uid==0||!occupiedUids.Add(uid))throw new InvalidOperationException("fixed_runtime_uid_not_reserved");
+        New_CanonicalCreatureState? creature=null;
+        try
+        {
+            var owner=new object();creature=New_CanonicalCreatureState.CreateFixed(admission,uid,instance,owner,time,registry,world);
+            var entry=new MobileOrdinaryMapEntry(creature,instance,owner,registry,world);
+            entry.releaseFixedUid=()=>occupiedUids.Remove(uid);
+            return entry;
+        }
+        catch
+        {
+            // Failed creation keeps its UID gap, like dynamic attempts. In particular,
+            // never reuse an ID after an uncertain native-cleanup failure.
+            creature?.Dispose();throw;
+        }
+    }
+
     internal void BindMapSampler(StableCurrentRegionSampler sampler)
     {
         ArgumentNullException.ThrowIfNull(sampler);
@@ -94,7 +116,11 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         ReferenceEquals(notice.RegionOwner, RegionOwner) && notice.Instance == Instance &&
         notice.Guid == Creature.Guid && notice.Source.SourceId == Subject.SourceNpcId;
 
-    public void Dispose() => Creature.Dispose(); // Registries belong to the Host, not to an NPC.
+    public void Dispose()
+    {
+        Creature.Dispose(); // Registries belong to the Host, not to an NPC.
+        Interlocked.Exchange(ref releaseFixedUid,null)?.Invoke();
+    }
 }
 
 // Entries remain present while their map is inactive. Switching maps changes

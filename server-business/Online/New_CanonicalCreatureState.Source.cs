@@ -11,7 +11,7 @@ internal sealed partial class New_CanonicalCreatureState
 {
     private readonly NewSourceStationaryNpcRuntime? sourceRuntime;
     internal SourceWorldAttempt? SourceAttempt {get;}
-    internal bool SourceDisplayOnly => sourceRuntime is not null;
+    internal bool SourceDisplayOnly => sourceRuntime is not null || sourceFixedRuntime is not null;
     internal long SourceGeneration {get;}
     private static long sourceGeneration;
     internal SourceStationaryRootInspection InspectSourceRuntime()=>sourceRuntime?.Inspect()??throw new InvalidOperationException("source_root_required");

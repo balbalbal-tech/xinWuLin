@@ -20,6 +20,8 @@ internal sealed class SourceFixedRootLease : IDisposable
     internal string InitializationAuthority=>NewFixedNoncombatPolicy.Profile;
     // This is engine-state readback, explicitly NOT source HP/level/kind evidence.
     internal SourceStationaryRootInspection InspectEngine()=>root.Inspect();
+    internal Jianxia2.Server.GS.MobileRegionSampling.SourceSubjectState ReadSamplingState()=>root.ReadSamplingState();
+    internal FiniteHeartbeatResult Continue(AcceptedCoreFrame frame)=>root.Continue(frame);
     private SourceFixedRootLease(SourceFixedAdmission admission,NewSourceStationaryNpcRuntime runtime)
     {Admission=admission;root=runtime;}
     internal static SourceFixedRootLease Create(SourceFixedAdmission admission,uint reservedRuntimeUid,

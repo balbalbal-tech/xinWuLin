@@ -73,12 +73,19 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     private Vector3f? retiredPosition,retiredDirection;
     private readonly Potentials potentials = new(Strength: 0, Energy: 0, Vitality: 0, Dexterity: 0, Observe: 0);
     private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
-    private readonly NewOrdinaryNpcRuntime runtime;
+    private readonly NewOrdinaryNpcRuntime? ordinaryRuntime;
+    // Fixed/source display owners never expose ordinary combat/movement runtime APIs.
+    private NewOrdinaryNpcRuntime runtime
+    {
+        get=>ordinaryRuntime??throw new InvalidOperationException("source_display_ordinary_runtime_disabled");
+        init=>ordinaryRuntime=value;
+    }
     private Resources? retiredResources;
     private bool retiredDead;
     private Resources ReadResources()
     {
         if(retiredResources is {} retired)return retired;
+        if(sourceFixedRuntime is not null){var sh=sourceFixedRuntime.InspectEngine();return new(sh.Hp,sh.MaxHp,0,0,0,0,0,0,0,0,0,0);}
         if(sourceRuntime is not null){var sh=sourceRuntime.Inspect();return new(sh.Hp,sh.MaxHp,0,0,0,0,0,0,0,0,0,0);}
         var h=runtime.CaptureHealth();
         return new(h.Hp,h.MaxHp,h.Mp,h.MaxMp,0,0,0,0,0,0,0,0);
@@ -96,7 +103,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
     internal bool Live => live;
     internal Jianxia2.Shared.MobileConfiguredSpawnDescriptor? ConfiguredSpawn=>configuration.ConfiguredSpawn;
-    internal Jianxia2.Shared.MobileConfiguredSpawnRole Role=>ConfiguredSpawn?.Role??(configuration.PrototypeId==1183?Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster:Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc);
+    internal Jianxia2.Shared.MobileConfiguredSpawnRole Role=>SourceFixed is not null?Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc:ConfiguredSpawn?.Role??(configuration.PrototypeId==1183?Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster:Jianxia2.Shared.MobileConfiguredSpawnRole.NonCombatNpc);
     internal Jianxia2.Shared.MobileBladeTargetHealthPolicy? CombatTargetHealth {get;}
     internal object CreationIdentity => creation;
     internal OrdinaryGsAttributes? GsSourceAttributes {get;}
@@ -242,6 +249,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     }
     internal Snapshot Capture()
     {
+        if(SourceFixed is not null)return CaptureFixed();
         if(SourceDisplayOnly)return CaptureSource();
         var resources=ReadResources();var motion=live?runtime.CaptureMotion():null;
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
@@ -274,6 +282,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal void ContinueHeartbeat(AcceptedCoreFrame frame,Action<DeathNotice>? onDeath=null,Action<WalkNotice>? onWalk=null)
     {
         if(!live)return;
+        if(sourceFixedRuntime is not null){var result=sourceFixedRuntime.Continue(frame);if(!result.FullHeartbeatCompleted)throw new InvalidOperationException("fixed_stationary_heartbeat_incomplete");return;}
         if(sourceRuntime is not null){var result=sourceRuntime.Continue(frame);if(!result.FullHeartbeatCompleted)throw new InvalidOperationException("source_stationary_heartbeat_incomplete");return;}
         var before=ReadResources();var motionRevision=runtime.CaptureMotion()?.State.Revision;
         if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
@@ -320,14 +329,14 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     {
         if (!live) return;
         long next = checked(revision + 1);
-        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=SourceDisplayOnly?false:runtime.CaptureHealth().IsDead;if(sourceRuntime is not null)sourceRuntime.Dispose();else runtime.Dispose();live = false; revision = next;
+        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=SourceDisplayOnly?false:runtime.CaptureHealth().IsDead;if(sourceFixedRuntime is not null)sourceFixedRuntime.Dispose();else if(sourceRuntime is not null)sourceRuntime.Dispose();else runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
     // These stored resources are immutable and restricted to 0<=HP<=max<=1e6.
     internal SourceSubjectState ReadSamplingState()
     {
-        if(live)return sourceRuntime?.ReadSamplingState()??runtime.ReadSamplingState();
+        if(live)return sourceFixedRuntime?.ReadSamplingState()??sourceRuntime?.ReadSamplingState()??runtime.ReadSamplingState();
         var resources=ReadResources();
         return new(0,live?0:2,0,0,0,new(nativeX,nativeY,nativeDirection,0,
             checked((byte)(resources.MaxHp>10000?resources.Hp/(resources.MaxHp/100):resources.Hp*100/resources.MaxHp))));
@@ -336,6 +345,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
     internal bool TryBuildCreate(object expectedRegion, InstGuid expectedInstance, out CreatureCreateBody? body, out string? refusal)
     {
         body = null; refusal = null;
+        if(SourceFixed is not null){refusal="fixed_wire_not_negotiated";return false;}
         if (!live || !ReferenceEquals(expectedRegion, regionOwner) || expectedInstance != instance)
         { refusal = "ordinary_creature_not_current_region"; return false; }
         // No age reset on rediscovery, TTL, wrap or saturation. A bounded-wire
