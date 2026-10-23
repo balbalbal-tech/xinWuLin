@@ -1,0 +1,84 @@
+{
+  "kind": "actual-cloud-dotnet-code-validation-v1",
+  "baseCommit": "33c856e9999b960bbd437238292e8d8e6b68c57f",
+  "overlayManifestSha256": [
+    "5a9f5161e3ab51ba321eca031ff6ddd47d560b58ebd0f1ddd04c67144123e3f7",
+    "78fb157738e0054416c41c2635eba0efa222d11e76ee6a6f9c6fc9ade3e2de95",
+    "618065f21edef2130218b516269cf3ccb83c8c31f9a7c0f4efb454440ae17eb2"
+  ],
+  "sdk": "8.0.426",
+  "runtime": "8.0.32",
+  "hostBuild": {
+    "project": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "configuration": "Release",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "ebd7521d7a83aef963b594dabece51b7ebeb2fcbdcae072b14d8888c45773948"
+  },
+  "regressionTests": [
+    {
+      "test": "Type1ProfileConfiguration",
+      "warnings": 0,
+      "errors": 0,
+      "checksPassed": 25,
+      "actualBoundedLuaReaderUsed": false,
+      "buildLog": "parser-build-allfix.log",
+      "buildLogSha256": "d8e344698296597b67cb96128bf5c041279fe299796ca8b8cefae6d14554273f",
+      "runLog": "parser-run.log",
+      "runLogSha256": "ee04008d5d57d737a6e74d84e97a7fca3ca00fcfffab04248d5e973fad0e6512",
+      "assemblySha256": "c39c7ef295c7fea6bc57f1d783e6e4cb29e27612434914647dce7f117bc268fd"
+    },
+    {
+      "test": "Type1ConfiguredSources",
+      "warnings": 0,
+      "errors": 0,
+      "checksPassed": 360,
+      "actualBoundedLuaReaderUsed": true,
+      "buildLog": "Type1ConfiguredSources-build.log",
+      "buildLogSha256": "11897a1e3a1cd85bde5ba2e648e44b2b5ea9142fe913643aacf964a23c8f46f6",
+      "runLog": "Type1ConfiguredSources-run.log",
+      "runLogSha256": "f795a28dd6b2a076d9b780dca60ac5e70ecfe01eb13683666dc4526796f02a02",
+      "assemblySha256": "06d72fadcb2bee1c3dc16dd2b5e1f971fb9462e07c67f340931b70cb1ba33724"
+    },
+    {
+      "test": "JiayeConfiguredSource",
+      "warnings": 0,
+      "errors": 0,
+      "checksPassed": 50,
+      "actualBoundedLuaReaderUsed": true,
+      "buildLog": "JiayeConfiguredSource-build.log",
+      "buildLogSha256": "7612a29880ce305d1e08462fa1f7c8d54a515992269d48c02c9630a6a962a24b",
+      "runLog": "JiayeConfiguredSource-run.log",
+      "runLogSha256": "94d01dc28daa4b54eb4398b97aa1a48a9051bff112399a569262e614eedbf4f1",
+      "assemblySha256": "e63d1064c66b2b08f1e0e74741e311eb8fd4880b0d82b822c4ec1c15a012e491"
+    }
+  ],
+  "totalRegressionChecksPassed": 435,
+  "modernLua": {
+    "version": "5.5.1",
+    "officialArchiveSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+    "projectBridgeUsed": true,
+    "buildReceiptSha256": "fa824a676ebad5ceae616951b86ab89e7238b34720697f99f8cb977f1590f9aa"
+  },
+  "gs100PurePreparation": {
+    "prepareSucceeded": true,
+    "normalLoadSucceeded": true,
+    "revalidateSucceeded": true,
+    "sourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "combinedPlanSha256": "16df82149ac14b0ac8740939f02bab7b9945357df05662fffd49775dabfb8372",
+    "fixedPlanSha256": "547bb0b6680db14f9e28c9fe2401d4f4c7d254ed89dcb50ee5c75b0c47d76444",
+    "fixedSourceRecords": 38,
+    "preallocationReady": 2,
+    "blockedFixedSourceRecords": 36,
+    "dynamicAttempts": 0,
+    "nativeEntitiesAllocated": false
+  },
+  "scope": [
+    "Original three missing-type errors and subsequent seven errors were reproduced before these minimal fixes.",
+    "This result is from exact base sources plus the seven listed source fixes; it is not a claim that an unpatched remote checkout built.",
+    "C# parser, bounded source-parameter extraction and arithmetic tests ran. No game, server listener, original GS program, production save or deployment ran.",
+    "GS100 readiness here is pure planning, not in-game appearance. Thirty-six fixed records remain blocked.",
+    "No Godot UI or complete gameplay acceptance is asserted."
+  ]
+}

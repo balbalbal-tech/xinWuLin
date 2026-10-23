@@ -110,8 +110,8 @@ public sealed partial class SourceWorldStartup
             throw new InvalidDataException("source_world_explicit_pin_inputs_required");
         // New values are expected fingerprints, never trust-on-existence. Below we still read/hash
         // package + loose inputs, rebuild the exact source inventory, and hash the actual nav bytes.
-        _=SourceSpawnIdentity.Hex(c.SourceInventorySha256,64,"configured_inventory_sha");
-        _=SourceSpawnIdentity.Hex(c.NavigationSha256,64,"configured_navigation_sha");
+        _=SourceWorldPlanningIdentity.Hex(c.SourceInventorySha256,64,"configured_inventory_sha");
+        _=SourceWorldPlanningIdentity.Hex(c.NavigationSha256,64,"configured_navigation_sha");
         if(c.Version!=SourceWorldWire.Version||c.Profile!=SourceWorldWire.Profile||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
             (!explicitSourcePins&&(c.SourceInventorySha256!=VerifiedInventorySha256||c.NavigationSha256!=VerifiedNavigationSha256))||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null))throw new InvalidDataException("source_world_configuration_pin");

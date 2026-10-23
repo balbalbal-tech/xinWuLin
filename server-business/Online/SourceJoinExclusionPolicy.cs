@@ -1,3 +1,4 @@
+using Jianxia2.Shared;
 using System.Text.Json.Serialization;
 using Jianxia2.Server.GS.SourceSpawnCatalog;
 using Jianxia2.Shared.SourceWorld;

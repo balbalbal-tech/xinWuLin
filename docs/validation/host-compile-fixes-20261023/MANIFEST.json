@@ -1,0 +1,61 @@
+{
+  "baseCommit": "33c856e9999b960bbd437238292e8d8e6b68c57f",
+  "composesManifests": [
+    "5a9f5161e3ab51ba321eca031ff6ddd47d560b58ebd0f1ddd04c67144123e3f7",
+    "78fb157738e0054416c41c2635eba0efa222d11e76ee6a6f9c6fc9ade3e2de95",
+    "618065f21edef2130218b516269cf3ccb83c8c31f9a7c0f4efb454440ae17eb2"
+  ],
+  "files": [
+    {
+      "path": "docs/validation/host-compile-fixes-20261023/RESULTS.json",
+      "baselineGitBlob": null,
+      "bytes": 3772,
+      "sha256": "470e9d84a99bee13758c31136aa0d32b6914182cc87964f70d9c28203bab889f"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "baselineGitBlob": "c2e967bd49cd81a1ce8870b1a1364677e07f7130",
+      "bytes": 126348,
+      "sha256": "a0d195d3acd83a4c21a2c87b90eded6bfb580ab98e71119152d490213b1dac09"
+    },
+    {
+      "path": "server-business/Online/SourceFixedRuntimeFactory.cs",
+      "baselineGitBlob": "f9f22b9b019ee5a0c89021f0f0f84b7a11a0b2c5",
+      "bytes": 4116,
+      "sha256": "1f1c219d8a1d717bbcd90e19d52571432f8a88f431d618a5ad8e7b8c730f0805"
+    },
+    {
+      "path": "server-business/Online/SourceFixedShopPreviewCatalog.cs",
+      "baselineGitBlob": "1f0b3b051a463bc939a31f304c4dc060b51138b4",
+      "bytes": 12189,
+      "sha256": "fc7a91948d0255e2c9c122dae69569cb00263be0013171f2cc126ea1a82f1a1d"
+    },
+    {
+      "path": "server-business/Online/SourceJoinExclusionPolicy.cs",
+      "baselineGitBlob": "e6dc896e14e9191945375d7fac310b83bde42530",
+      "bytes": 6200,
+      "sha256": "1016ba30d0c8ded3ace5d8691750145c9146200ebef0120608fc8e056c1df725"
+    },
+    {
+      "path": "server-business/Online/SourcePopulationCatalog.cs",
+      "baselineGitBlob": "c64d5ecfec1ba15e3fbc7caaf900a497ab5af5a8",
+      "bytes": 21883,
+      "sha256": "5b362d03976e295fe8c15d66f7b7aafb5d1469169d81c19234b52969bd3e72c7"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "baselineGitBlob": "6351e954fc529f8ef0a21f1491ba52e11b9560b9",
+      "bytes": 21587,
+      "sha256": "0fc8660c489a6e54d148ef5929a8a307fba4ebd587be36247b5e00ff948df5c0"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "baselineGitBlob": "042efb2c5797ea34506892357cc67c842f5f53cd",
+      "bytes": 20892,
+      "sha256": "721ac794da1a9b81a718e17875a02d7f39149e9ef3aa0eef2bb41bd6e7146b92"
+    }
+  ],
+  "actualHostBuildPassed": true,
+  "actualCodeRegressionChecksPassed": 435,
+  "gameplayAcceptancePerformed": false
+}

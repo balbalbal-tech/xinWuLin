@@ -78,14 +78,14 @@ public sealed class SourceFixedShopPreviewCatalog
                 selected.Add(new(slot,reference,Sha(row),Integer(fields[0]),Integer(fields[1]),Integer(fields[2]),Integer(fields[3]),
                     fields[4].Length==0?null:Integer(fields[4]),quantity,fields[6].Length==0,fields[10],null,null));
             }
-            string stock=SourceSpawnIdentity.Digest(w=>{w.Write(Semantics);w.Write(BuySellSha);w.Write(GoodsSha);w.Write(actualSale);
+            string stock=SourceWorldPlanningIdentity.Digest(w=>{w.Write(Semantics);w.Write(BuySellSha);w.Write(GoodsSha);w.Write(actualSale);
                 w.Write(Sha(stockRow));w.Write(selected.Count);foreach(var item in selected){w.Write(item.SourceSlot);w.Write(item.GoodsReference);w.Write(item.GoodsRowSha256);}});
             sourceEvidence.Add((binding.OriginIdentitySha256,Sha(script),stock));
             if(source.Preallocation is null){blocked.Add(new(binding.OriginIdentitySha256,source.Blocker));continue;}
             if(!fixedContract.Templates.Any(t=>t.FixedTemplateIdentitySha256==plan.Template.IdentitySha256))throw Bad("fixed_template_contract");
             caps.Add(new(binding.OriginIdentitySha256,Sha(script),stock,actualSale));values.Add(binding.OriginIdentitySha256,selected.ToArray());
         }
-        string digest=SourceSpawnIdentity.Digest(w=>{
+        string digest=SourceWorldPlanningIdentity.Digest(w=>{
             w.Write(SourceFixedShopPreviewWire.Profile);w.Write(Revision);w.Write(Semantics);w.Write(BuySellSha);w.Write(GoodsSha);
             w.Write(fixedContract.Identity.FixedPlanSha256);w.Write(sourceEvidence.Count);
             foreach(var item in sourceEvidence.OrderBy(e=>e.Origin,StringComparer.Ordinal)){w.Write(item.Origin);w.Write(item.Script);w.Write(item.Stock);}
@@ -138,7 +138,7 @@ public sealed class SourceFixedShopPreviewCatalog
         var match=Regex.Match(retained.ToString(),@"\A[ \t\r\n\f\v]*function[ \t\r\n\f\v]+main[ \t\r\n\f\v]*\([ \t\r\n\f\v]*\)[ \t\r\n\f\v]*Sale[ \t\r\n\f\v]*\([ \t\r\n\f\v]*([1-9][0-9]*)[ \t\r\n\f\v]*\)[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*end[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*\z",RegexOptions.CultureInvariant|RegexOptions.NonBacktracking,TimeSpan.FromMilliseconds(100));
         if(!match.Success||!int.TryParse(match.Groups[1].Value,NumberStyles.None,CultureInfo.InvariantCulture,out int sale))throw Bad("unsupported_script_shape");return sale;
     }
-    private static void Hash(string value)=>_=SourceSpawnIdentity.Hex(value,64,"preview_sha");
+    private static void Hash(string value)=>_=SourceWorldPlanningIdentity.Hex(value,64,"preview_sha");
     private static string Sha(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private static InvalidDataException Bad(string code)=>new("fixed_shop_preview_source_"+code);
 }

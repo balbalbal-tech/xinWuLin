@@ -219,8 +219,9 @@ public static class SourceWorldPlanner
 }
 internal static class SourceWorldPlanningIdentity
 {
-    internal static string Hex(string value)
-    {if(value is null||value.Length!=64||value.Any(c=>!Uri.IsHexDigit(c)))throw new SourceSpawnDescriptorException("source_world_policy_sha");return value.ToLowerInvariant();}
+    internal static string Hex(string value)=>Hex(value,64,"source_world_policy_sha");
+    internal static string Hex(string? value,int length,string code)
+    {if(value is null||value.Length!=length||value.Any(c=>!Uri.IsHexDigit(c)))throw new SourceSpawnDescriptorException(code);return value.ToLowerInvariant();}
     internal static string Digest(Action<BinaryWriter> write)
     {using var stream=new MemoryStream();using(var writer=new BinaryWriter(stream,new UTF8Encoding(false,true),true))write(writer);return Convert.ToHexString(SHA256.HashData(stream.ToArray())).ToLowerInvariant();}
 }

@@ -215,16 +215,16 @@ public sealed class SourcePopulationCatalog
                         .Append(headerReference.GetProperty("sha256").GetString()).Append('\n')
                         .Append(count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
                     var records = new List<JsonElement>(); int index = 0;
-                    foreach (var reference in parts.EnumerateArray())
+                    foreach (var partReference in parts.EnumerateArray())
                     {
-                        var part = ReadFragment(reference, @"\Amap-" + mapId + "-fixed-" + index.ToString("D4", System.Globalization.CultureInfo.InvariantCulture) + @"\.json\z");
+                        var part = ReadFragment(partReference, @"\Amap-" + mapId + "-fixed-" + index.ToString("D4", System.Globalization.CultureInfo.InvariantCulture) + @"\.json\z");
                         var values = part.GetProperty("records");
                         if (part.GetProperty("gsMapId").GetInt32() != mid || part.GetProperty("partIndex").GetInt32() != index ||
                             part.GetProperty("partCount").GetInt32() != parts.GetArrayLength() || part.GetProperty("recordOffset").GetInt32() != records.Count ||
                             part.GetProperty("totalRecords").GetInt32() != count || values.GetArrayLength() == 0 || values.GetArrayLength() > count - records.Count)
                             throw Bad("large_map_sequence");
                         records.AddRange(values.EnumerateArray().Select(x => x.Clone())); index++;
-                        digest.Append(reference.GetProperty("sha256").GetString()).Append('\n');
+                        digest.Append(partReference.GetProperty("sha256").GetString()).Append('\n');
                     }
                     string mapHash = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(digest.ToString()))).ToLowerInvariant();
                     if (records.Count != count || mapHash != entry.GetProperty("mapSha256").GetString()) throw Bad("large_map_digest_or_count");

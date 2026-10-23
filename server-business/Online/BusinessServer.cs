@@ -65,7 +65,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null):this(options,time,null) {}
     internal BusinessServer(BusinessServerOptions options,TimeProvider? time,StarterStory.StarterStoryMobileV2Catalog? taskFlowFixture)
     {
-        _sourceSkills = ActiveSkills.SourceSkillConfiguration.Current;
+        _sourceSkills = global::Jianxia2.BusinessHost.ActiveSkills.SourceSkillConfiguration.Current;
         _sourceWorldStartup=options.MobileBootstrap?.SourceWorld?.Revalidate(options.MapsPackage,options.MobileBootstrap.MobileNavigationPath??throw new InvalidDataException("source_world_navigation_required"));
         _configuredCombatAdmission=ConfiguredWeaponCombatAdmission.Prepare(options.ConfiguredWeaponCombatAdmissionPath,options.SaveDirectory);
         ValidateMobileBootstrapOptions(options);

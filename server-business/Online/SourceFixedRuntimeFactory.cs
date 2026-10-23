@@ -1,3 +1,4 @@
+using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.Actors;
 using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Shared;
