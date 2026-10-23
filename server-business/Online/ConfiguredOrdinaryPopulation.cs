@@ -22,7 +22,7 @@ internal static class ConfiguredOrdinaryPopulation
             var point=new MetricPoint(d.X,d.Z);var source=projection.Classify(world.Navigation,point);
             if(source is null||source.ClassifiedNativeX!=d.NativeX||source.ClassifiedNativeY!=d.NativeY||source.Location.RegionArrayIndex!=d.SourceRegion||source.Location.CellX!=d.CellX||source.Location.CellY!=d.CellY||!cells.Add((d.SourceRegion,d.CellX,d.CellY)))throw new InvalidDataException("configured_population_projection_or_cell");
             if(!world.Navigation.ContainsDisk(point,.42)||!world.Navigation.TryPlan(entry,point,out _,out _))throw new InvalidDataException("configured_population_navigation_clearance");
-            foreach(var other in descriptors){if(ReferenceEquals(d,other))continue;if(MetricPoint.Distance(point,new(other.X,other.Z))<5)throw new InvalidDataException("configured_population_spacing");}
+            // No artificial inter-monster distance: retain identity, source-cell and navigation admission above.
         }
     }
     internal static IReadOnlyList<MobileOrdinaryMapEntry> Create(IReadOnlyList<MobileConfiguredSpawnDescriptor> descriptors,InstGuid instance,TimeProvider time,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,MobileNpcHealthDomainV2 health,MobileNpcLifecycleDomainV1 lifecycle,IEnumerable<uint> reserved,Action<int>? beforeAllocation=null)

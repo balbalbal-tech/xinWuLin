@@ -28,7 +28,7 @@ public static class MobileConfiguredSpawnCatalog
     public const uint UidRangeBase=630100;
     public const string ProjectionPolicy="NEW-map8-portal115-selected-gs105-arrival-pair-v1";
     internal sealed record Row(string SlotKey,uint RuntimeUid,string Role,uint MapId,uint ResourceMapId,int GsMapId,uint PrototypeId,uint ModelId,string Name,string SourceTemplateKey,float X,float Y,float Z,float Heading,int SourceRegion,int CellX,int CellY,int NativeX,int NativeY,string SourceSha256,string DisplaySha256);
-    private sealed record Config(string Schema,string ProfileId,int Revision,string ProjectionPolicy,string UnitPolicy,string LayoutDigest,int Population,uint UidRangeBase,double MinimumSpacing,double MaximumNearestNeighbor,double FootprintRadius,double ClearanceMargin,Row[] Spawns);
+    private sealed record Config(string Schema,string ProfileId,int Revision,string ProjectionPolicy,string UnitPolicy,string LayoutDigest,int Population,uint UidRangeBase,double? MinimumSpacing,double? MaximumNearestNeighbor,double FootprintRadius,double ClearanceMargin,Row[] Spawns);
     private static readonly IReadOnlyList<MobileConfiguredSpawnDescriptor> all=Read();
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> Monsters {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.CombatMonster).ToArray());
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> NonCombatNpcs {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.NonCombatNpc).ToArray());
@@ -45,7 +45,7 @@ public static class MobileConfiguredSpawnCatalog
         void Unique(JsonElement node) {if(node.ValueKind==JsonValueKind.Object){var names=new HashSet<string>(StringComparer.Ordinal);foreach(var p in node.EnumerateObject()){if(!names.Add(p.Name))throw new InvalidDataException("configured_spawn_duplicate_field");Unique(p.Value);}}else if(node.ValueKind==JsonValueKind.Array)foreach(var item in node.EnumerateArray())Unique(item);}
         Unique(document.RootElement);
         var c=JsonSerializer.Deserialize<Config>(bytes,new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,PropertyNameCaseInsensitive=false,NumberHandling=JsonNumberHandling.Strict,MaxDepth=5})??throw new InvalidDataException("configured_spawn_missing");
-        if(c.Schema!="NEW-configured-ordinary-spawns-v1"||c.ProfileId!=Profile||c.Revision!=1||c.ProjectionPolicy!=ProjectionPolicy||c.UnitPolicy!="NEW-one-unity-xz-unit-per-test-meter-v1"||c.LayoutDigest!="8a001715ff0adfc5b65a97324e9f04e229bd0ea89b49e0bbc749d12a71506848"||c.Population!=Population||c.UidRangeBase!=UidRangeBase||c.MinimumSpacing!=5||c.MaximumNearestNeighbor!=6||c.FootprintRadius!=0.4||c.ClearanceMargin!=0.02||c.Spawns is null||c.Spawns.Length!=Population+1)throw new InvalidDataException("configured_spawn_header");
+        if(c.Schema!="NEW-configured-ordinary-spawns-v1"||c.ProfileId!=Profile||c.Revision!=1||c.ProjectionPolicy!=ProjectionPolicy||c.UnitPolicy!="NEW-one-unity-xz-unit-per-test-meter-v1"||c.LayoutDigest!="8a001715ff0adfc5b65a97324e9f04e229bd0ea89b49e0bbc749d12a71506848"||c.Population!=Population||c.UidRangeBase!=UidRangeBase||c.FootprintRadius!=0.4||c.ClearanceMargin!=0.02||c.Spawns is null||c.Spawns.Length!=Population+1)throw new InvalidDataException("configured_spawn_header");
         var ids=new HashSet<uint>();var slots=new HashSet<string>();var cells=new HashSet<(int,int,int)>();int ordinal=0;
         foreach(var r in c.Spawns)
         {
@@ -55,8 +55,8 @@ public static class MobileConfiguredSpawnCatalog
             else if(r.Role!="NonCombatNpc"||r.RuntimeUid!=24834||r.MapId!=25||r.ResourceMapId!=10025||r.GsMapId!=100||r.PrototypeId!=1438||r.ModelId!=4115||r.SourceTemplateKey!=""||r.Name!="武器店老板")throw new InvalidDataException("configured_noncombat_binding");
         }
         if(ordinal!=Population)throw new InvalidDataException("configured_monster_count");
-        var monsters=c.Spawns.Where(x=>x.Role=="CombatMonster").ToArray();
-        foreach(var a in monsters){double nearest=double.PositiveInfinity;foreach(var b in monsters){if(ReferenceEquals(a,b))continue;double dx=(double)a.X-b.X,dz=(double)a.Z-b.Z;nearest=Math.Min(nearest,Math.Sqrt(dx*dx+dz*dz));}if(nearest<5||nearest>6)throw new InvalidDataException("configured_monster_spacing");}
+        // Legacy optional spacing metadata is not a gameplay constraint.
+        // The source-world population path uses its own original source descriptors.
         if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=Digest)throw new InvalidDataException("configured_spawn_digest");
         return Array.AsReadOnly(c.Spawns.Select(r=>new MobileConfiguredSpawnDescriptor(r)).ToArray());
     }

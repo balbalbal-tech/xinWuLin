@@ -1,0 +1,51 @@
+{
+  "baseCommit": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+  "codeManifestSha256": "047154aee70dba1ec176fd8d8bfda6536c1eb68186d480e6449ae1662b653dfe",
+  "independentResultSha256": "daf22b26cda7f14f74d85f9df885a7174c7999aca2a02fca5a627d3b0b1ec8ee",
+  "independentResult": {
+    "baseCommit": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+    "overlayManifestSha256": "047154aee70dba1ec176fd8d8bfda6536c1eb68186d480e6449ae1662b653dfe",
+    "baselineVerifiedFiles": 2822,
+    "combinedInputs": 2824,
+    "sourceDrift": [],
+    "actualHostRestoreProjects": 71,
+    "staticClosureIncludingActualRestore": 2626,
+    "missingClosureInputs": 0,
+    "sdk": "8.0.426",
+    "GodotSdk": "4.6.3",
+    "builds": {
+      "client": {
+        "warnings": 0,
+        "errors": 0
+      },
+      "Host": {
+        "warnings": 0,
+        "errors": 0
+      },
+      "LegacyPoolSpacingRemoval": {
+        "warnings": 0,
+        "errors": 0
+      }
+    },
+    "pureChecks": 15,
+    "resourceVerification": {
+      "client": 7,
+      "shared": 4,
+      "unchangedFromCamp": true,
+      "loadedTargetAssemblies": false
+    },
+    "scope": "Removes two artificial spacing admission loops and makes legacy spacing metadata optional. Source identity, deployment digest, navigation and unique cells gates retained. Existing 24 positions/population/resource bytes unchanged. Does not connect original source distribution. No Host/server, game, Godot or network execution.",
+    "commands": [
+      "source /workspace/shared/toolchains/use-dotnet8.sh",
+      "dotnet build <project> -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false",
+      "dotnet <LegacyPoolSpacingRemoval.dll>"
+    ],
+    "logs": {
+      "client-build.log": "0c5e915cad0f5be279094281646c06b4838506afef2b114074eb3b79b29e5784",
+      "host-build.log": "281f1e710062af34bd03f9934954c701138f2fdaadff0c51f3e4363b80a43fc3",
+      "pure-build.log": "587da494e51c50f143598eeace3d1e7deb485f551ff6727a2bebeb275e41ddf8",
+      "pure-run.log": "fa8cecf20c6686e39b62188e02877086650a2924b480c6f39f05dc4cbc06134c"
+    }
+  },
+  "scope": "Compile plus pure parser rejection tests only. Modified spacing/position payloads remain rejected by exact deployment digest. Existing24 coordinates untouched; source-mode separate; original selector not integrated by this change."
+}
