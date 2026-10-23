@@ -21,11 +21,7 @@ public static class MobileBawangRootContract
     private const string Canonical="107:11793:1:1005:mp4:0,566,333:1000:1000:primary1:db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1";
     public static readonly MobilePlayerRootSpec Spec=new(107,11793,MobilePlayerSkillKind.DirectAttack,1,1005,"mp",4,0,566,333,1000,1000,1,"db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",DefinitionId);
     private static string Digest(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
-    private static string EnduranceDigest(string original)
-    {
-        var h=MobileBladeRootEnduranceContract.TargetHealth;
-        return Digest(FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={original}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8"));
-    }
+    private static string EnduranceDigest(string original)=>MobileSkillCostDomains.HistoricalEnduranceDigest(original);
     public static bool IsBawang(string? id)=>id==DefinitionId||MobileSkillCostDomains.LegacyDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>id==DefinitionId?Spec:null;
     public static MobileBladeActionDefinition Definition(bool endurance=false)

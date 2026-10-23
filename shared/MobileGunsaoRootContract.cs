@@ -18,12 +18,7 @@ public static class MobileGunsaoRootContract
     public static readonly MobilePlayerRootSpec Spec=new(2337,11803,MobilePlayerSkillKind.DirectAttack,32,1009,"mp",1,0,233,700,934,1000,1,"fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",DefinitionId);
     private const string Canonical="2337:11803:32:1009:mp1:0,233,700:934:1000:primary1:fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0";
     private static string Digest(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
-    private static string EnduranceDigest(string standard)
-    {
-        var h=MobileBladeRootEnduranceContract.TargetHealth;
-        string value=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={standard}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8");
-        return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(value)));
-    }
+    private static string EnduranceDigest(string standard)=>MobileSkillCostDomains.HistoricalEnduranceDigest(standard);
     public static bool IsGunsao(string? id)=>id==DefinitionId||MobileSkillCostDomains.BaseDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>IsGunsao(id)?Spec:null;
     public static MobileBladeActionDefinition Definition()

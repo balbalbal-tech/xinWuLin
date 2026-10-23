@@ -21,11 +21,7 @@ public static class MobileLiuheRootContract
     private const string Canonical="110:11798:1:1005:mp5:0,566,300:1000:2000:primary1:a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7";
     public static readonly MobilePlayerRootSpec Spec=new(110,11798,MobilePlayerSkillKind.DirectAttack,1,1005,"mp",5,0,566,300,1000,2000,1,"a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",DefinitionId);
     private static string Digest(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
-    private static string EnduranceDigest(string original)
-    {
-        var h=MobileBladeRootEnduranceContract.TargetHealth;
-        return Digest(FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={original}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8"));
-    }
+    private static string EnduranceDigest(string original)=>MobileSkillCostDomains.HistoricalEnduranceDigest(original);
     public static bool IsLiuhe(string? id)=>id==DefinitionId||MobileSkillCostDomains.LegacyDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>id==DefinitionId?Spec:null;
     public static MobileBladeActionDefinition Definition(bool endurance=false)

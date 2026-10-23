@@ -1,0 +1,184 @@
+{
+  "baseCommit": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+  "supersedesCodeManifest": "7153166594bcfb3aadbda4ef24b3b0a3c4d967aba9126609c13d01a35f90d77b",
+  "scope": "Source-pinned GS health without Endurance x10; no new display mapping; new source health mode/save identity; historical templates remain proof-only; actual projected runtime and immutable source maximum",
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs",
+      "bytes": 14034,
+      "sha256": "a9d41f506a66f57b65ac3dc325c5009c7106213b37d2e824b4d5f67034273d05",
+      "baselineBlob": "82dc1e6d471f148794da20c6538407a12eb69613"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryRootDefinitions.cs",
+      "bytes": 5441,
+      "sha256": "16807dc07ad6ffeba8bc7cffe6043a925870e6983d638814504200a5b181e09e",
+      "baselineBlob": "2b7123366b74cc730ad453a19b8659043d58e456"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 95285,
+      "sha256": "dfc461e157e4de67345b703ae4b79aafb8f99f397a914a250676d1233fa75322",
+      "baselineBlob": "d291fbf58fb340f597a4e552c46d589e2b978e99"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65613,
+      "sha256": "b271c152a5595eaea91d6c01f27e89ff52d0924ebba76e7ecee4ce93b735b1b9",
+      "baselineBlob": "fd20adefde29ceb3ae313f0bf4dd2d3e0e5aebc6"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGsTemplateAdapters.cs",
+      "bytes": 5838,
+      "sha256": "bec1f3e011cec2eb68bcb489f1c03d9956d7a9b4675967047360c963e85ee23f",
+      "baselineBlob": "cdf7008c192e4668c1e84af0919e66074b7ee5ec"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_PracticeRespawnInitialization.cs",
+      "bytes": 2225,
+      "sha256": "8b47c1a4d00981a694e4b2263784ae28215b97bf71002a1d7316da6d0ac6cc3a",
+      "baselineBlob": "1cdbd94399158f9947d584adc37222b3dcc9c353"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteLieyangSlow.cs",
+      "bytes": 10250,
+      "sha256": "48e4cf6a4adfebb5079195849a5bb9ae2d4c531ba71aec78bf3d9c0f09e97a1f",
+      "baselineBlob": "7ec8f73c14d092abc0a20dc8e460dc55e34a3219"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteOrdinaryWander.cs",
+      "bytes": 10819,
+      "sha256": "fda89126ff394e8f11ce990f3973d326df72bc0a875b05fa6b3770ebc646faf3",
+      "baselineBlob": "87116983f727dbbb6d0976d5757f05f940035e6e"
+    },
+    {
+      "path": "server/GS/WalkStep/NewOrdinaryNpcRuntime.cs",
+      "bytes": 30344,
+      "sha256": "220a5ecbf3f01623280e08cc200ade74c341acc4cdb49dd11202bbb0251eb899",
+      "baselineBlob": "026197e62458ed571e57bad9fdc1d24c96d21aea"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "bytes": 1291,
+      "sha256": "5c3e60c364c0b355c56289d992a08edb5b216328ff95235ee5d0956f2661ecec",
+      "baselineBlob": "7a20516a4fa311738588c9e39db685d1e612f5b8"
+    },
+    {
+      "path": "shared/MobileAggregatedQiRecoveryWireContract.cs",
+      "bytes": 4115,
+      "sha256": "110d33e63b6316a356e84cfc0ceb1bec6b920ed5134c6ccbad5224dd4f642c31",
+      "baselineBlob": "c0aded378f44178752ee8225b0636d778bf476af"
+    },
+    {
+      "path": "shared/MobileBawangRootContract.cs",
+      "bytes": 5872,
+      "sha256": "1be8e6ae8a0d4247a2f29045a1b1eae0573cbb860921ad75f97dd22f39296dda",
+      "baselineBlob": "61aa5c01b03e58f538930f39bd3bb1d57101c28d"
+    },
+    {
+      "path": "shared/MobileBladeEnduranceCampContract.cs",
+      "bytes": 6402,
+      "sha256": "c6de9103f6e540b4014f1e883b8f74823cf7511709ed5df1b1765b44da4b1ff2",
+      "baselineBlob": "dd364d1480893eda8b88a2cd16cbb96a825f43e5"
+    },
+    {
+      "path": "shared/MobileBladeObserverProtocol.cs",
+      "bytes": 10553,
+      "sha256": "ff4f2c840489ecbc153953a6fdb19d4d966b057eb63d41f3c8f4c5047ca98b50",
+      "baselineBlob": "67cb1d39b5ea5c690ca544d64de804faa5c0aeb3"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "bytes": 5380,
+      "sha256": "bc9bd6308a61f93370697e8e73574a1a62c7d512bffa2468211f460f54d1f077",
+      "baselineBlob": "ac0b960cba32131a12ec2f9b90440cd7818d4117"
+    },
+    {
+      "path": "shared/MobileGunsaoRootContract.cs",
+      "bytes": 4497,
+      "sha256": "db2cee549abf4f96f771cdb586007db1d1157c52b38783ff0e28324a9ba275e6",
+      "baselineBlob": "8b66a44800479d21029661baeb4d3429fd637df8"
+    },
+    {
+      "path": "shared/MobileLiuheRootContract.cs",
+      "bytes": 5962,
+      "sha256": "0730b3ffd3f27b4edfe9e8182d04f5f1248b09b4ac42247f3d9291964980666f",
+      "baselineBlob": "aabe3e62f8813fd457773573d530dfd697b6694c"
+    },
+    {
+      "path": "shared/MobileMingjingRootContract.cs",
+      "bytes": 4822,
+      "sha256": "f6088f4a572f51b07f49b4cd0aa286a65fa9b4710808b6b4a42287c4b538320c",
+      "baselineBlob": "e1c5c02975a1ff825735e9cbd842e09f19f36d85"
+    },
+    {
+      "path": "shared/MobileSkillCostDomains.cs",
+      "bytes": 7298,
+      "sha256": "b0ad2cacb906ab9b641d80f5e5360e832b927aef51c14a01bf3236ba0c1f3a77",
+      "baselineBlob": "0c4a5f239e7cad2a771b4138bfc827fd71819ef1"
+    },
+    {
+      "path": "shared/Resources/source-target-health.v2.json",
+      "bytes": 500,
+      "sha256": "6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/CombatTestAreaClient/CombatTestAreaClient.csproj",
+      "bytes": 1075,
+      "sha256": "f2610edf8fd8ed5fb9a4c73b93787084cf25c95368f7d7464e927b240853186b",
+      "baselineBlob": "0d7f4671a76d871e5b94cce13ca91442868a512e"
+    },
+    {
+      "path": "tests/CombatTestAreaSingleRegression/CombatTestAreaSingleRegression.csproj",
+      "bytes": 1075,
+      "sha256": "f2610edf8fd8ed5fb9a4c73b93787084cf25c95368f7d7464e927b240853186b",
+      "baselineBlob": "0d7f4671a76d871e5b94cce13ca91442868a512e"
+    },
+    {
+      "path": "tests/SourceEnduranceHealth/Program.cs",
+      "bytes": 7948,
+      "sha256": "22fcaa8546ee8ef73730a1cdd45e56cdd42e497d174486d46ca0fe7712600423",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceEnduranceHealth/ProjectedRuntimeCases.cs",
+      "bytes": 4760,
+      "sha256": "d4333a9820bf302a646555e2ef52aa89b8b583830d0a8d076703e5cb5ec58986",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceEnduranceHealth/SourceEnduranceHealth.csproj",
+      "bytes": 433,
+      "sha256": "34ca23a85cc5d3e3074c425db7dd021e13b631cd0d5e00185fa840b5058e19c2",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/Task273Navigation/Task273Navigation.Tests.csproj",
+      "bytes": 2487,
+      "sha256": "0803c3b2bd5c1e3e0c38ae6b00c1fab776238ac0cc6d9f52356f15d0fc086a03",
+      "baselineBlob": "50634aa24663ab53d6620632845c38a19284a503"
+    },
+    {
+      "path": "docs/combat/SOURCE_ENDURANCE_HEALTH.md",
+      "bytes": 7844,
+      "sha256": "feaf7e57d67ef1d78cd8ed919d2cd9613414cf3873cbafb9bd6a95e8bcf6ab2b",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/SOURCE_ENDURANCE_HEALTH_VALIDATION.json",
+      "bytes": 3531,
+      "sha256": "25d07ae44c98e78da677310032fe553266a85c9188d093d7473ee9334e6f543a",
+      "baselineBlob": null
+    }
+  ],
+  "codeManifestSha256": "ef3a713dc489659ff1ea3eb5618f37d73c96f99c0e5d68bbafcc7b66813cd0d7",
+  "validation": {
+    "actualChecks": 579,
+    "hostAndPureBuild": "0 warnings, 0 errors",
+    "clientAndThreeDirectConsumers": "0 warnings, 0 errors; unchanged client/shared candidate bytes from715316",
+    "gameRun": false,
+    "oldSaveRead": false,
+    "originalGsExecuted": false
+  }
+}

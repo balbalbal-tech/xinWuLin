@@ -17,12 +17,7 @@ public static class MobileMingjingRootContract
     public static readonly MobilePlayerRootSpec Spec=new(2367,11049,MobilePlayerSkillKind.DirectAttack,256,1010,"mp",10,0,501,466,1334,2000,1,"4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",DefinitionId);
     private const string Canonical="2367:11049:256:1010:mp10:0,501,466,366:1334:2000:primary1:4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04";
     private static string Digest(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
-    private static string EnduranceDigest(string standard)
-    {
-        var h=MobileBladeRootEnduranceContract.TargetHealth;
-        string value=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={standard}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8");
-        return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(value)));
-    }
+    private static string EnduranceDigest(string standard)=>MobileSkillCostDomains.HistoricalEnduranceDigest(standard);
     public static bool IsMingjing(string? id)=>id==DefinitionId||MobileSkillCostDomains.BaseDefinitionId(id)==DefinitionId;
     public static MobilePlayerRootSpec? Find(string? id)=>IsMingjing(id)?Spec:null;
     public static MobileBladeActionDefinition Definition()

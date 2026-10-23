@@ -21,9 +21,8 @@ public static class MobileAggregatedQiRecoveryWireContract
         // Field shares standard damage only under the explicit field mode. The
         // Host provider separately requires its exact world49 marker/hash.
         if(mode is MobileBladeRootCombatContract.RuntimeMode or MobileBladeRootFieldContract.RuntimeMode)return MobileSkillCostDomains.IsConfigured(id)?MobileSkillCostDomains.Upgrade(d):d;
-        var h=MobileBladeRootEnduranceContract.TargetHealth;
-        string recipe=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={d.ConfigurationDigest}|health-policy={h.Id}|version={h.Version}|base-hp={h.BaseHp}|multiplier={h.Multiplier}|maximum-hp={h.MaxHp}|target=28732|map=8");
-        var result=d with{ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
+        // Immutable historical producer identity, then mandatory current-domain upgrade.
+        var result=d with{ConfigurationDigest=MobileSkillCostDomains.HistoricalEnduranceDigest(d.ConfigurationDigest)};
         return MobileSkillCostDomains.IsConfigured(id)?MobileSkillCostDomains.Upgrade(result):result;
     }
     public static bool MatchesDefinition(MobileBladeActionDefinition? d,string? mode)=>d is not null&&Expected(mode,d.DefinitionId) is{} expected&&d==expected;
@@ -48,6 +47,6 @@ public static class MobileAggregatedQiRecoveryWireContract
         (mode!=MobileBladeRootFieldContract.RuntimeMode||state.Targets is not null&&MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets));
     public static bool MatchesObserver(MobileBladeObserverStart? start)=>start is not null&&KnownMode(start.RuntimeMode)&&
         start.MapId==8&&TargetAllowed(start.RuntimeMode,start.TargetUid)&&
-        (start.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode?start.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&start.MaximumHp==1440:start.TargetHealth is null&&start.MaximumHp==144)&&
+        (start.RuntimeMode==MobileBladeRootEnduranceContract.RuntimeMode?start.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&start.MaximumHp==MobileBladeRootEnduranceContract.TargetHealth.MaxHp:start.TargetHealth is null&&start.MaximumHp==144)&&
         MatchesDefinition(start.Definition,start.RuntimeMode);
 }

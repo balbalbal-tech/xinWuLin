@@ -31,13 +31,18 @@ public static partial class MobileSkillCostDomains
     public static string? LegacyDefinitionId(string? id)=>Find(id) is{} row?MobileBladeManaV2Contract.LegacyDefinitionIdForV2(MobileSkillRuntimeConfiguration.Template(row.SourceSkillId,row.Level).Standard.DefinitionId)??MobileSkillRuntimeConfiguration.Template(row.SourceSkillId,row.Level).Standard.DefinitionId:null;
     public static string? DomainFor(string? id)=>Find(id) is not null?NewDomain:null;
     public static MobileBladeCastRequirement? RequirementFor(string? id)=>Find(id) is{} e?new(RequirementPolicy,1,MobileSkillRuntimeConfiguration.Template(e.SourceSkillId,e.Level).Standard.Requirement!.WeaponType,e.Cost.ConsumerKind,e.Cost.Amount):null;
+    // Sealed intermediate recipe only: never produces an accepted health policy.
+    // Current consumers must still validate the complete Upgrade result.
+    internal static string HistoricalEnduranceDigest(string original)=>Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(
+        "blade-root-endurance-config-v1|base-definition="+original+"|health-policy=NEW-single28732-test144x10-v1|version=1|base-hp=144|multiplier=10|maximum-hp=1440|target=28732|map=8")));
     public static MobileBladeActionDefinition Upgrade(MobileBladeActionDefinition legacy)
     {
         var entry=MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(e=>MobileSkillRuntimeConfiguration.Template(e.SourceSkillId,e.Level).Standard.DefinitionId==legacy.DefinitionId);
         if(entry is null)return legacy;
         var template=MobileSkillRuntimeConfiguration.Template(entry.SourceSkillId,entry.Level);
         if(legacy!=template.Standard&&legacy!=template.Endurance)throw new InvalidOperationException("cost_domain_legacy_shape");
-        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-resource-domain-v2|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|kind={entry.Cost.ConsumerKind}|field={entry.Cost.SourceField}|cost={entry.Cost.Amount}|effective-table={MobileSkillRuntimeConfiguration.Current.EffectiveGasTable.Sha256}"))));
+        string sourceHealth=legacy==template.Endurance?"|source-health="+SourceTargetHealth.ConfigurationSha256:"";
+        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-resource-domain-v2|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|kind={entry.Cost.ConsumerKind}|field={entry.Cost.SourceField}|cost={entry.Cost.Amount}|effective-table={MobileSkillRuntimeConfiguration.Current.EffectiveGasTable.Sha256}{sourceHealth}"))));
         return legacy with{DefinitionId=Id(entry),ManaCost=entry.ManaCost,Requirement=RequirementFor(Id(entry)),
             AggregatedQiCost=entry.Cost.ConsumerKind=="aggregated_qi"?legacy.AggregatedQiCost! with{Amount=entry.Cost.Amount}:legacy.AggregatedQiCost,ConfigurationDigest=digest};
     }

@@ -55,6 +55,13 @@ internal sealed class OrdinaryGsTemplateAdapters
     }
     internal static int InitialHp(OrdinaryGsAttributes? source,MobileBladeTargetHealthPolicy? legacyHealth)
     {
+        if(legacyHealth==MobileBladeRootEnduranceContract.TargetHealth)
+        {
+            var d=SourceTargetHealth.Descriptor;
+            if(d.SourceSha256!=CombatTestMapCatalog.SourceNpcSha256||d.SourceBytes!=699994||d.SourcePath!="settings/npcs.txt"||d.SourceRevision!="5988037fa7f800370581c30c23d3b12a37655a9c"||source is null||source.TemplateKey!=d.TemplateKey||source.PrototypeId!=d.DisplayPrototypeId||source.ModelId!=d.DisplayModelId||source.Source.PhysicalLine!=d.PhysicalLine||source.Source.RawRowSha256!=d.RowSha256||source.Source.Cells[d.Column-1]!=d.Value||source.BaseHp!=legacyHealth.BaseHp||legacyHealth.Multiplier!=1||legacyHealth.MaxHp!=source.BaseHp)
+                throw new InvalidDataException("source_health_adapter_mismatch");
+            return source.BaseHp;
+        }
         if(legacyHealth is null)return source?.BaseHp??100; // Explicit unchanged NEW fallback for unbound displays.
         // Old versioned combat health, witnesses and native movement remain sealed.
         // Do not pretend this domain admits arbitrary replacement template HP.

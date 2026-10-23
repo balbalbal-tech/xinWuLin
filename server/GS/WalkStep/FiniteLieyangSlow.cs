@@ -57,7 +57,7 @@ public sealed partial class FiniteWalkAuthority
             !ordinaryDeathEnabled || metricPracticeDead || state.Visiting || pending is not null || metricFrame is not null ||
             state.Data.Flags138!=Known<int>.Of(0) || state.Data.Kind15C!=Known<int>.Of(0) ||
             state.Data.Action140.Value is not(0 or 1) || !state.Data.Action140.IsKnown ||
-            state.Data.Attributes[0x99]!=1 || state.Data.Attributes[2]<=0 || state.Data.Attributes[1] is not(144 or 1440))
+            state.Data.Attributes[0x99]!=1 || state.Data.Attributes[2]<=0 || state.Data.Attributes[1] !=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth.MaxHp)
             throw new InvalidOperationException("lieyang_slow_actual_runtime_boundary");
         ReadCurrentMetricWorld(); ValidateMetricLedger();
     }

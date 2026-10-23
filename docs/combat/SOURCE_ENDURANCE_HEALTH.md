@@ -1,0 +1,39 @@
+# Source-backed health for the existing selected target set
+
+The current Endurance target domain no longer multiplies the GS life value by ten. Its HP is derived from the pinned complete original `settings/npcs.txt` table, unique template `无赖`, physical line 48, one-based column 5 (`生命`). The source value is 144. Column 10 is the respawn duration 540, not HP. The source scalar is generated into a small provenance descriptor; no raw source row is added by this batch.
+
+## Authority and scope
+
+The shared descriptor carries the GS revision, full table SHA-256 and byte count, exact row SHA-256, template key, physical line, column and header. Its immutable configuration digest binds the health policy ID and each current Endurance skill definition. The Host independently reads the existing fully pinned original table through `OrdinaryGsTemplateAdapters.Load`, and a creature's actual adapter must match the descriptor's row/column/value and actual parsed BaseHp before initial HP is returned. The client validates the pinned protocol policy and does not derive server HP from worlddb.
+
+The existing root 28732 and all 28 camp clones have the same explicitly configured display prototype/model 1183/4058 and GS adapter `无赖`. Clone selection changes instance position/UID only. This is not a global 144 HP override for other GS templates. The already-existing cross-version display adapter remains an explicit association, not proof of a historical GS-to-world.bin foreign key. This batch neither adds a display mapping nor certifies or changes the camp's artificial spawn placement.
+
+The runtime mode is now `gs-mobile-root-source-health-25-8-v2`, the health policy version is 2, and new Endurance saves use marker version 57. Old 1440 health objects, old definitions, old mode strings and old save markers are rejected. No existing user save is read, migrated, rewritten or deleted by the validation procedure.
+
+## Historical definitions are not current HP authority
+
+The sealed Catalog45 execution templates remain byte-identical. They are only intermediate identity inputs to the existing exact `MobileSkillCostDomains.Upgrade` function, which now additionally binds the complete source-health configuration digest for Endurance definitions. All 26 configured definitions are checked against both the actual Host producer and the complete client observer validation. Their MP/gas/Qi cost configuration and original skill pins remain unchanged.
+
+Five shared historical digest builders and the Host's private Catalog45 builder retain the old recipe solely to reproduce the pinned intermediate identity. The internal shared helper returns a hash, not an accepted health policy. Current worlds do not accept Catalog45/old health definitions as a substitute for the upgraded definition. Four innate basic attack producers, which are not part of the 26 configured entries, separately bind the new source-health digest. Witness, observer and Qi-recovery bounds use the current policy's MaxHp instead of a literal 1440. The registered-target domain and Standard/Field policies remain separate.
+
+## Validation boundaries
+
+The new pure `SourceEnduranceHealth` test directly references the real Host project. It reads the complete deployed original table, verifies the actual row/header/HP, resolves all 28 clone adapters, rejects changed source HP/row and old health objects, compares all 26 Host/current client definitions and observer starts, checks all four Qi catalog entries, and exercises witness limits. It creates one unique temporary empty BusinessStore, reopens that newly generated save, and verifies reopening does not rewrite its bytes. No pre-existing user save, listener, game process or original GS executable is used. The second fixture constructs real managed projected NPC roots through the production runtime and registry.
+
+The three existing direct-source test projects embed the new descriptor explicitly; no stub or global build hook is introduced. Whole-client compilation and bounded direct-project build evidence are recorded separately in the validation receipt. A successful build/test is not live gameplay, visual or network acceptance.
+
+Run `dotnet build tests/SourceEnduranceHealth/SourceEnduranceHealth.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false`, then run its produced `Jianxia2.BusinessHost.Tests.dll <original-maps_s.pak> <actual-map8-navigation.json.gz>`. The original source and existing deployment resources must be present through the real Host project references. Missing or changed source/configuration fails closed; there is no constant HP fallback for the new source-health domain.
+
+## Remaining independent test policies
+
+The pre-existing chase canonical string still contains historical text `target-health144-or1440-exact-policy-original540`. It is not a current HP calculation or authority: actual current health admission is the source-bound 144 policy. In that older text, 540 refers to the original respawn duration, never the source life field. Existing pursuit attack 8, hit 95, distance and clock adaptations are not restored to original GS behavior by this batch. Their policy identity and semantics require a separate source-AI review; this HP correction does not claim that all combat parameters are original.
+
+## Actual projected runtime regression and r2 correction
+
+The initial code-only candidate was not approved. Independent review found the runtime constructor and fresh respawn initializer still required 1440. This revision updates both gates, the existing chase/slow gates, and the exact caller-to-initializer admitted health parameter. The Fresh layer has no new Shared dependency; its one production caller supplies the health only after the current source-policy/UID/prototype/projected-owner gates. Non-endurance fixtures retain their prior independent 144 constraint. All original identity, unpublished-root, frame and respawn-540 checks remain.
+
+The first actual runtime regression then proved that the generic stationary SetHealth API could replace MaxHp with 1440. Only an admitted Endurance runtime now captures an immutable source maximum during construction and rejects a different maximum before any health mutation. Ordinary unrelated instances retain their previous behavior. Negative and over-maximum HP keep the original checks. Source health is rebuilt for each newly constructed root, not copied from an external health snapshot.
+
+The final run passes 579 checks: the original 283 source/definition/witness/new-empty-Store checks plus 296 actual projected-runtime checks. It uses the fully pinned original package, original map-list and worldset selected entry 105, the production exact WOR hash guard, and the actual map8 navigation through the real loaders. No synthetic topology, stub registry or reflection bypass is used. Root 28732 and each of the 28 camp clones are individually constructed, read, updated, checked for respawn delay 540 and real pool membership, disposed and newly constructed again. Every one rejects a legacy 1440 construction, a 1440 maximum change, negative HP and over-source HP. Rejected writes leave health unchanged. The root additionally exercises the real chase constructor/health update and slow-owner gate using its actual captured metric lifetime. A separate non-endurance construction confirms the old independent fixture remains valid.
+
+This proves managed construction and explicit new-root reinitialization, not a complete timed death-to-respawn simulation or a live map/network session. The retained first compile failure was a test list-type mismatch, corrected to the real canonical Template. The retained first runtime failure is the MaxHp mutation defect described above; neither failed attempt is represented as passing. Final build and run logs are identified in the receipt.

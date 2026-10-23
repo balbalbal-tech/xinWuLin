@@ -1,7 +1,7 @@
 namespace Jianxia2.Shared;
 
 // NEW menu25 convenience placement, not original spawn coordinates or AI.
-// The old save marker, definition digests and exact1440 health policy are retained.
+// Health is independently source-bound; this file does not authorize a multiplier.
 public static class MobileBladeEnduranceCampContract
 {
     public const string PolicyId="NEW-menu25-near-portal-passive-camp-v2";
@@ -69,7 +69,7 @@ public static class MobileBladeEnduranceCampContract
         values.Select(t=>t.Uid).SequenceEqual(values.Select(t=>t.Uid).Distinct().OrderBy(uid=>uid));
     public static bool IsWitnessShapeValid(MobileBladeRootImpactWitness? w)=>w is not null&&IsTarget(w.TargetUid)&&
         w.CastSerial>0&&w.CastInstance>0&&MobileBladeRootCombatContract.HasImpactOrdinalAndSkip(w)&&
-        w.TargetCreationGeneration>0&&MobileBladeRootEnduranceContract.IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==1440&&
-        w.HpBefore>0&&w.HpBefore<=1440&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
+        w.TargetCreationGeneration>0&&MobileBladeRootEnduranceContract.IsTargetHealthValid(w.TargetHealth)&&w.MaximumHp==MobileBladeRootEnduranceContract.TargetHealth.MaxHp&&
+        w.HpBefore>0&&w.HpBefore<=MobileBladeRootEnduranceContract.TargetHealth.MaxHp&&w.HpAfter>=0&&w.HpAfter<=w.HpBefore&&
         w.Damage==w.HpBefore-w.HpAfter&&w.AttackResult is 1 or 2&&(w.AttackResult!=1||w.Damage==0);
 }

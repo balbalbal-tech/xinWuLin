@@ -77,7 +77,9 @@ internal static class BladeRootEnduranceDefinitions
     internal static MobileBladeActionDefinition? Find(string id)=>All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog45All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog44All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog43All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog40All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog36All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog28All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog23All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog22All.FirstOrDefault(d=>d.DefinitionId==id)??Catalog19All.FirstOrDefault(d=>d.DefinitionId==id);
     private static MobileBladeActionDefinition Create(MobileBladeActionDefinition original)
     {
-        var health=MobileBladeRootEnduranceContract.TargetHealth;
+        // Private historical producer identity only. Current All is always upgraded
+        // with the source-health digest; this old descriptor is never a health policy.
+        var health=new MobileBladeTargetHealthPolicy("NEW-single28732-test144x10-v1",1,144,10,1440);
         string recipe=FormattableString.Invariant($"blade-root-endurance-config-v1|base-definition={original.ConfigurationDigest}|health-policy={health.Id}|version={health.Version}|base-hp={health.BaseHp}|multiplier={health.Multiplier}|maximum-hp={health.MaxHp}|target=28732|map=8");
         return original with{ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe)))};
     }

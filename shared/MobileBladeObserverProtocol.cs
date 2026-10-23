@@ -58,7 +58,7 @@ public static class MobileBladeObserverContract
         {
             MobileBladeRootCombatContract.RuntimeMode=>value.TargetUid==28732&&value.TargetHealth is null&&value.MaximumHp==144,
             MobileBladeRootFieldContract.RuntimeMode=>MobileBladeRootFieldContract.IsTarget(value.TargetUid)&&value.TargetHealth is null&&value.MaximumHp==144,
-            MobileBladeRootEnduranceContract.RuntimeMode=>MobileBladeEnduranceCampContract.IsTarget(value.TargetUid)&&value.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&value.MaximumHp==1440,
+            MobileBladeRootEnduranceContract.RuntimeMode=>MobileBladeEnduranceCampContract.IsTarget(value.TargetUid)&&value.TargetHealth==MobileBladeRootEnduranceContract.TargetHealth&&value.MaximumHp==MobileBladeRootEnduranceContract.TargetHealth.MaxHp,
             _=>false
         });
     public static bool IsImpactValid(MobileBladeObserverImpact? value,MobileBladeObserverStart? start)=>

@@ -25,6 +25,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     private New_MobileSourcePointSample? projectedSource;
     private readonly Jianxia2.Shared.MobileConfiguredSpawnDescriptor? configuredDescriptor;
     private readonly object gate;
+    private readonly int? sourceHealthMaximum;
     private readonly NewMobileRuntimeRegistry.OrdinaryNpcMembership? poolMembership;
     private readonly object regionOwner;
     private readonly Recovered_NpcFreshConstruction?[] slots=new Recovered_NpcFreshConstruction?[2];
@@ -76,7 +77,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             throw new ArgumentException("table5_capability_requires_explicit_isolated_native_profile");
         if(nativeSourcePair&&(originalTable5 is null||playerRegistry is null||regionOwner is not NewMobileRuntimeRegistry.NativeTable5PairWorld))throw new ArgumentException("exact_private_native_pair_required");
         if(enduranceCamp&&(!enduranceTarget||rootEnemyChase||sourceId is not (28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)))throw new ArgumentException("ordinary_endurance_camp_exact_stationary_target");
-        if(enduranceTarget&&(sourcePoint is null||(!enduranceCamp&&sourceId!=28732)||template!=1183||practiceWander||walkNavigation is not null||hp!=1440||maxHp!=1440||originalTable5 is not null||nativeSourcePair))
+        if(enduranceTarget&&(sourcePoint is null||(!enduranceCamp&&sourceId!=28732)||template!=1183||practiceWander||walkNavigation is not null||hp!=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth.MaxHp||maxHp!=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth.MaxHp||originalTable5 is not null||nativeSourcePair))
             throw new ArgumentException("ordinary_endurance_requires_exact_projected_stationary28732");
         if(gsHealthDomain is not null)
         {
@@ -86,9 +87,10 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
                 hp!=gsHealthDomain.MaxHp||maxHp!=gsHealthDomain.MaxHp)
                 throw new ArgumentException("ordinary_gs_health_exact_projected_stationary_target");
         }
+        sourceHealthMaximum=enduranceTarget?hp:null;
         configuredDescriptor=configuredSpawn;
         this.practiceWander=practiceWander;this.rootEnemyChase=rootEnemyChase;
-        if(rootEnemyChase&&(practiceWander||sourcePoint is null||sourcePoint.Projection.World.Map.MobileMapId!=8||sourceId!=28732||template!=1183||hp!=maxHp||maxHp is not(144 or 1440)||walkNavigation is not null||originalTable5 is not null||nativeSourcePair))throw new ArgumentException("ordinary_root_enemy_chase_profile");
+        if(rootEnemyChase&&(practiceWander||sourcePoint is null||sourcePoint.Projection.World.Map.MobileMapId!=8||sourceId!=28732||template!=1183||hp!=maxHp||maxHp!=Jianxia2.Shared.MobileBladeRootEnduranceContract.TargetHealth.MaxHp||walkNavigation is not null||originalTable5 is not null||nativeSourcePair))throw new ArgumentException("ordinary_root_enemy_chase_profile");
         if(practiceWander&&(sourcePoint is null||sourceId is not (28732 or 28733 or 28734 or 28735 or 28736 or 28742 or 28743 or 28744 or 28745 or 28746 or 28747 or 28748 or 28782 or 28783 or 28784 or 28785 or 28787 or 28788 or 28789 or 28790 or 28791 or 28817 or 28818 or 28819 or 28820 or 28821 or 28824 or 28825 or 28826)||template!=1183||walkNavigation is not null))throw new ArgumentException("ordinary_wander_profile");
         projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
         if(gsLifecycleDomain is not null)
@@ -113,7 +115,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
             if(originalTable5 is not null)root.NewInitializeUnpublishedTable5Identity(originalTable5);
             if(nativeSourcePair)root.NewInitializeUnpublishedTable5SearchD6(originalTable5!);
             if(gsHealthDomain is not null)root.NewInitializeUnpublishedGsHealthRespawn(gsHealthDomain.MaxHp,practiceRespawnFrames,configuredSpawn?.RuntimeUid??28732);
-            else if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540(enduranceTarget,enduranceCamp);
+            else if(practiceRespawn540)root.NewInitializeUnpublishedPracticeRespawn540(enduranceTarget?hp:144,enduranceTarget,enduranceCamp);
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
             // terrain never becomes passable; no navigation or native occupancy claim.
@@ -193,7 +195,7 @@ public sealed partial class NewOrdinaryNpcRuntime : IDisposable
     {
         lock(gate)
         {
-            RequireLive();if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
+            RequireLive();if(sourceHealthMaximum is {} admittedMax&&maxHp!=admittedMax)throw new InvalidOperationException("ordinary_source_health_max_immutable");if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
             if((practiceWander||rootEnemyChase)&&authority.NewPracticeWanderHasMotion)
             {
                 retiredWanderMotion=rootEnemyChase?authority.NewSetRootEnemyChaseHealth(root,hp,maxHp,controlledLastHitDirection):authority.NewSetPracticeWanderHealth(root,hp,maxHp,controlledLastHitDirection);

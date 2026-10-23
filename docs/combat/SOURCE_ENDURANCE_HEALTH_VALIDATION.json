@@ -1,0 +1,92 @@
+{
+  "baseCommit": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+  "codeManifestSha256": "ef3a713dc489659ff1ea3eb5618f37d73c96f99c0e5d68bbafcc7b66813cd0d7",
+  "sourceHealthDescriptorSha256": "6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40",
+  "source": "Complete pinned GS npcs.txt; template 无赖; physical line48; column5 life144. Column10 respawn540 is separate.",
+  "testChecks": 579,
+  "configuredDefinitions": 26,
+  "campClonesVerifiedAgainstActualSource": 28,
+  "hostBuildWarnings": 0,
+  "hostBuildErrors": 0,
+  "pureTestBuildWarnings": 0,
+  "pureTestBuildErrors": 0,
+  "newIsolatedStoreSaveAndReopen": true,
+  "userOldSaveRead": false,
+  "nativeNpcAllocated": false,
+  "listenerOpened": false,
+  "gameRun": false,
+  "logs": {
+    "build.log": {
+      "bytes": 29882,
+      "sha256": "0a11e7bc4ce35ed6e55d190bf2813bbffac5f93646b5854ac0cdac881248e595"
+    },
+    "build-final.log": {
+      "bytes": 14708,
+      "sha256": "ccfab31b54db3c7e646faf8d5eac83372fa11927a2fa4d83e3f24f7099012bea"
+    },
+    "run.log": {
+      "bytes": 681,
+      "sha256": "f303ce5b9d229d93415da929f542dac3ec69b62bd415c8275db36e89c8704585"
+    },
+    "build-r3.log": {
+      "bytes": 14708,
+      "sha256": "f25464fd7a4f26913402c1595120039db7ec3c1d54fccc1fed1ac2b3ae42af78"
+    },
+    "run-r3.log": {
+      "bytes": 122,
+      "sha256": "8de9be74453189dc806117f2b5ab408685cd38eceea61bbb1295ee0a153e3d3a"
+    },
+    "build-r4.log": {
+      "bytes": 14708,
+      "sha256": "fcad66100e6e19182c12f9743b10cdd8b16b678381a7836484a91e7c3429a4e2"
+    },
+    "run-r4.log": {
+      "bytes": 122,
+      "sha256": "10c88676646e464a3821d1c716c64b3031feaed3401a0d660251e337979fbc7d"
+    }
+  },
+  "buildSnapshot": "Exact1915 production closure with independently frozen spacing047154 overlay and this batch. Existing source table/deployment resources reused; no original source executed.",
+  "actualManagedProjectedRuntimeChecks": 296,
+  "actualProjectedTargetCount": 29,
+  "actualCampCloneCount": 28,
+  "eachTargetDisposedAndReconstructed": true,
+  "actualChaseAndSlowOwnerGate": true,
+  "originalGsExecuted": false,
+  "timedDeathRespawnSimulation": false,
+  "fullGameplay": false,
+  "failedAttempts": [
+    "build.log: four test-only list Template type errors; actual production compiled",
+    "run.log: actual SetHealth allowed MaxHp1440, fixed by admitted immutable source maximum"
+  ],
+  "passingFinal": {
+    "buildLog": "build-r4.log",
+    "runLog": "run-r4.log",
+    "checks": 579,
+    "warnings": 0,
+    "errors": 0
+  },
+  "projectedInputs": {
+    "pak": {
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "bytes": 27162910
+    },
+    "map8Navigation": {
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "bytes": 48208
+    }
+  },
+  "clientValidation": {
+    "resultSha256": "80f4c60fe0f07244188a9b8c86e103c79ce77170d8345b8c5f3c9397581b1160",
+    "codeManifest": "7153166594bcfb3aadbda4ef24b3b0a3c4d967aba9126609c13d01a35f90d77b",
+    "scope": "Complete client and three direct-source consumer builds; no game/network. All client/shared/resource/project candidate bytes identical in r2; four server fixes and pure test changes do not alter client source.",
+    "warnings": 0,
+    "errors": 0
+  },
+  "dependencies": {
+    "exactTestsMetadataPaths": 1183,
+    "serverNewDirectCompileConsumers": 0,
+    "directSourceProjects": 3,
+    "scanSha256": "ac784fb38962ec00773c2d0f1eb751a83cdeea6c893b9db8dffab89079b15ba0"
+  },
+  "historicalAiCanonicalRetained": true
+}

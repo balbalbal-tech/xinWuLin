@@ -46,7 +46,7 @@ internal static class MobileBladeRootCombatPolicy
 {
     internal const int Version=48,FieldVersion=49,EnduranceVersion=50;
     internal const int V2Version=51,V2FieldVersion=52,V2EnduranceVersion=53;
-    internal const int RegisteredCostVersion=54,RegisteredCostFieldVersion=55,RegisteredCostEnduranceVersion=56;
+    internal const int RegisteredCostVersion=54,RegisteredCostFieldVersion=55,RegisteredCostEnduranceVersion=57;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -172,7 +172,7 @@ internal static class MobileBladeRootCombatPolicy
         m.Version==V2EnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==V2EnduranceHash);
     internal static readonly string RegisteredCostHash=AdventureInitialPolicy.Digest(V2Hash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
     internal static readonly string RegisteredCostFieldHash=AdventureInitialPolicy.Digest(V2FieldHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
-    internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest);
+    internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|source-health="+SourceTargetHealth.ConfigurationSha256);
     internal static bool RegisteredCostWorldEnabled(OnlineState state)=>state.MobileTumoWorld is{} m&&(
         m.Version==RegisteredCostVersion&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==RegisteredCostHash||
         m.Version==RegisteredCostFieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==RegisteredCostFieldHash||
@@ -228,8 +228,8 @@ internal static class MobileBladeRootCombatPolicy
         {Version:Version,Policy:MobileBladeRootCombatContract.RuntimeMode} marker&&marker.Sha256==Hash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2Version||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostVersion;
     internal static bool FieldWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
         {Version:FieldVersion,Policy:MobileBladeRootFieldContract.RuntimeMode} marker&&marker.Sha256==FieldHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2FieldVersion||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostFieldVersion;
-    internal static bool EnduranceWorldEnabled(OnlineState state)=>state.MobileTumoWorld is
-        {Version:EnduranceVersion,Policy:MobileBladeRootEnduranceContract.RuntimeMode} marker&&marker.Sha256==EnduranceHash||CostV2WorldEnabled(state)&&state.MobileTumoWorld!.Version==V2EnduranceVersion||RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostEnduranceVersion;
+    // No old health/save domain is reinterpreted as source-health. Fresh v57 only.
+    internal static bool EnduranceWorldEnabled(OnlineState state)=>RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostEnduranceVersion;
     internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state)||EnduranceWorldEnabled(state);
     internal static int LedgerVersion(OnlineState state)=>WorldEnabled(state)?state.MobileTumoWorld!.Version:throw new InvalidDataException("blade_root_world_version");
     internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>RegisteredSkillTargetStore.Enabled(state)?RegisteredSkillTargets.Health:EnduranceWorldEnabled(state)?
