@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "policyId": "NEW-offline-source-map-candidate-v3",
+  "offlineOnly": true,
+  "associationPolicy": "NEW-manual-cross-version-semantic-arrival-pair",
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "definitionPlanIdentitySha256": "f2495470ad8562181f91a73e151835ddf6d5c55a4e37509405dc586b4d5768e0",
+  "binding": {
+    "key": "gs108-map9-manual-arrival-candidate",
+    "sourceGsMapId": 108,
+    "mobileMapId": 9,
+    "resourceMapId": 10009,
+    "sourceDefinitionIdentitySha256": "84013a9eef33493e1585745facf1d3edccd2481ff8cac99f2f549e57f1dedc79",
+    "admission": "DiagnosticOnly",
+    "projectionState": "ApprovedNewPolicy",
+    "projectionPolicyId": "NEW-gs108-map9-portal119-selected-arrival-display-v1",
+    "projectionIdentitySha256": "694ad8828406aaed7e912aa55d6907b924af16d01ff0584eaf1682ea83bae0ee",
+    "affine": {
+      "nativeAnchorX": 44672,
+      "nativeAnchorY": 102464,
+      "metricAnchorX": 16.059999465942383,
+      "metricAnchorZ": 10.289999961853027,
+      "metricUnitsPerScriptX": 0.32,
+      "metricUnitsPerScriptY": -0.16
+    }
+  },
+  "navigationSha256": "ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d",
+  "nativeNavigationSha256": "961fa2943d0291e8580383d0d2f53735c3f52069e47158aa9a9c3cf9c6cef440",
+  "sceneSha256": "2778d082fc112c112347d329f093c838d82fcd3f3f29cb5763c62a797b1f269b",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "gsArrivalScriptGitBlob": "742d0556be083cdd82868fc62f5c0a7523596934",
+  "teleportPointId": 119
+}

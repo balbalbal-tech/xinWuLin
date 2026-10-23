@@ -181,6 +181,59 @@ public static class SourceRuntimeMapBindingCompiler
         return new(configurationSha, definitions.IdentitySha256, bindings, activeKey,c.Version==2);
     }
 
+    public const string CandidatePolicyId = "NEW-offline-source-map-candidate-v3";
+    public const string NorthProjectionPolicyId = "NEW-gs108-map9-portal119-selected-arrival-display-v1";
+    private sealed record CandidateConfiguration(int Version,string? PolicyId,bool? OfflineOnly,
+        string? AssociationPolicy,string? HistoricalForeignKeyStatus,string? DefinitionPlanIdentitySha256,
+        BindingRow? Binding,string? NavigationSha256,string? NativeNavigationSha256,string? SceneSha256,
+        string? WorlddbSha256,string? GsArrivalScriptGitBlob,int? TeleportPointId);
+
+    /// <summary>Explicit diagnostic consumer. The distinct result cannot be passed to runtime startup.
+    /// Both caller pins are checked against bounded immutable snapshots before use. No file is reopened.</summary>
+    public static SourceMapCandidateDiagnostic CompileCandidateDiagnostic(ReadOnlyMemory<byte> json,string expectedConfigurationSha256,
+        SourceMapDefinitionPlan definitions,ReadOnlyMemory<byte> navigation)
+    {
+        ArgumentNullException.ThrowIfNull(definitions);
+        if(json.Length is <1 or >MaximumConfigurationBytes || navigation.Length is <1 or >64*1024*1024)
+            throw Bad("candidate_budget");
+        byte[] snapshot=json.ToArray(),navSnapshot=navigation.ToArray();
+        string configSha=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
+        if(expectedConfigurationSha256!=configSha)throw Bad("candidate_configuration_pin");
+        CandidateConfiguration c;
+        try
+        {
+            using var doc=JsonDocument.Parse(snapshot,new JsonDocumentOptions{MaxDepth=8});RequireUnique(doc.RootElement);
+            c=JsonSerializer.Deserialize<CandidateConfiguration>(snapshot,new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=8})??throw Bad("candidate_null");
+        }
+        catch(JsonException e){throw new InvalidDataException("source_binding_candidate_json",e);}
+        if(c.Version!=3||c.PolicyId!=CandidatePolicyId||c.OfflineOnly!=true||
+            c.AssociationPolicy!="NEW-manual-cross-version-semantic-arrival-pair"||c.HistoricalForeignKeyStatus!="UNKNOWN")throw Bad("candidate_policy");
+        if(c.DefinitionPlanIdentitySha256!=definitions.IdentitySha256)throw Bad("candidate_definition_plan");
+        // This bounded candidate is tied to the existing reviewed map9 export, not arbitrary scene bytes.
+        if(c.NavigationSha256!="ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d"||
+            Convert.ToHexString(SHA256.HashData(navSnapshot)).ToLowerInvariant()!=c.NavigationSha256||
+            c.NativeNavigationSha256!="961fa2943d0291e8580383d0d2f53735c3f52069e47158aa9a9c3cf9c6cef440"||
+            c.SceneSha256!="2778d082fc112c112347d329f093c838d82fcd3f3f29cb5763c62a797b1f269b"||
+            c.WorlddbSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
+            c.GsArrivalScriptGitBlob!="742d0556be083cdd82868fc62f5c0a7523596934"||c.TeleportPointId!=119)throw Bad("candidate_evidence");
+        var row=c.Binding??throw Bad("candidate_binding_missing");
+        var map=MobileMapDefinition.ResolveOfflineCandidate(9);
+        var source=definitions.Find(108)??throw Bad("candidate_source_missing");
+        if(row.Key!="gs108-map9-manual-arrival-candidate"||row.SourceGsMapId!=108||row.MobileMapId!=9||row.ResourceMapId!=10009||
+            row.SourceDefinitionIdentitySha256!=source.IdentitySha256||!source.WorldsetSelection.SelectedCandidate||
+            row.Admission!="DiagnosticOnly"||row.ProjectionState!="ApprovedNewPolicy"||row.ProjectionPolicyId!=NorthProjectionPolicyId)
+            throw Bad("candidate_binding_identity");
+        var a=row.Affine;
+        if(a is null||a.NativeAnchorX!=44672||a.NativeAnchorY!=102464||a.MetricAnchorX!=map.BusinessAnchorX||
+            a.MetricAnchorZ!=map.BusinessAnchorZ||a.MetricUnitsPerScriptX!=.32||a.MetricUnitsPerScriptY!=-.16)
+            throw Bad("candidate_projection_policy");
+        var projection=NewSourceSpawnDisplayProjection.ExplicitAffine(NorthProjectionPolicyId,108,9,new(44672,102464),
+            map.BusinessAnchorX,map.BusinessAnchorZ,.32,-.16);
+        if(row.ProjectionIdentitySha256!=projection.IdentitySha256)throw Bad("candidate_projection_identity");
+        return new(configSha,source,map,projection,c.NavigationSha256);
+    }
+
     private static string Key(string? key)
     {
         if (string.IsNullOrEmpty(key) || key.Length > 80 || key.Any(c => !(c is >= 'a' and <= 'z' or >= '0' and <= '9' or '-')))
@@ -244,4 +297,21 @@ public static class SourceRuntimeMapBindingLoader
         if (input.ReadByte() != -1 || input.Length != length) throw new InvalidDataException("source_binding_file_changed");
         return bytes;
     }
+}
+
+/// <summary>Offline candidate only: deliberately not a SourceRuntimeMapBindingPlan and not launch-loadable.</summary>
+public sealed class SourceMapCandidateDiagnostic
+{
+    public string ConfigurationSha256 { get; }
+    public SourceMapDefinition SourceDefinition { get; }
+    public MobileMapDefinition MobileMap { get; }
+    public NewSourceSpawnDisplayProjection Projection { get; }
+    public string NavigationSha256 { get; }
+    public bool ActivatesMaps => false;
+    public bool RuntimeReady => false;
+    public SourceMapKnowledge HistoricalForeignKey => SourceMapKnowledge.Unknown;
+    public SourceMapKnowledge OriginalCoordinateProjection => SourceMapKnowledge.Unknown;
+    internal SourceMapCandidateDiagnostic(string hash,SourceMapDefinition source,MobileMapDefinition map,
+        NewSourceSpawnDisplayProjection projection,string navigationHash)
+    {ConfigurationSha256=hash;SourceDefinition=source;MobileMap=map;Projection=projection;NavigationSha256=navigationHash;}
 }

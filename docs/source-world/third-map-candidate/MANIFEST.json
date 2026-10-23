@@ -1,0 +1,90 @@
+{
+  "batch": "gs108-map9-offline-candidate-v3",
+  "baseCommit": "9fbfbd68421b1fef0dd87eff38b7fd37557dfbce",
+  "files": [
+    {
+      "path": "config/source-map-candidates/gs108-map9-portal119-v3.json",
+      "bytes": 1525,
+      "sha256": "d7253bbe5c2c2acfdd5a15f3c5edaa347a008c1022885a87799e44aaf5fbe7ae",
+      "gitBlob": "b46d59a488cd03de7836d324b03a41465e7b9b41",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/source-world/third-map-candidate/README.md",
+      "bytes": 6004,
+      "sha256": "4a7e41a0f06986cda7d8693237a8814cefcdbb2368d2a3fbf982e123e5f2cc52",
+      "gitBlob": "e2766e68de6524c2ab20237fe01456714692ccc1",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/SourceRuntimeMapBindings.cs",
+      "bytes": 21048,
+      "sha256": "271fcca0658edf7e7de3ab20ce4989eed8b00b6573f82dfd8b40018cb1392643",
+      "gitBlob": "587a4f60bdff76be23ed06e63599692fe5b7c6f9",
+      "baselineGitBlob": "8dfa9d4a279489bc520cb397a1f6bcd8422ea12b"
+    },
+    {
+      "path": "shared/New_MobileMapDefinition.cs",
+      "bytes": 4542,
+      "sha256": "ff391b4935b5111c99eed60a29a55a2e7eb1aee20f8b0b9f463f46c954fde8e3",
+      "gitBlob": "49a0d16927ed82d23fbe8ed3cd7a5de03fe42f11",
+      "baselineGitBlob": "7e322ad9274b43daa73d165274607c72f740a41b"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/CandidateChecks.cs",
+      "bytes": 8036,
+      "sha256": "1ed6111ee70b3c1e8c2fe609ab891b9cac9061f9d964cb1442a82760a5d5a3f5",
+      "gitBlob": "d10db52a0fa3aa7494a0cbf0ced77114d807a78d",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/Program.cs",
+      "bytes": 15891,
+      "sha256": "238cbedf1d247c8a6696a16c4f0dce218f3e1e76a57160b8faf04376d6ec3286",
+      "gitBlob": "22ae89b60284dafe2cec6eafdde0783cd63ef7c9",
+      "baselineGitBlob": "e1eb16e52157b8c1ad74c7edb201b290214aa2de"
+    },
+    {
+      "path": "tests/SourceRuntimeMapBindings/RuntimeMapBindings.Tests.csproj",
+      "bytes": 743,
+      "sha256": "97c3990965c5b41e5b1c83dc0c9ee4628aec2a49f78f4758bdf97f3c409d4271",
+      "gitBlob": "32557174b8efbb2c14aa31be07bd86efa7ddb22d",
+      "baselineGitBlob": "3475f8f4bdd2a47d53698d9e7fa41155e2d9b409"
+    }
+  ],
+  "evidence": [
+    {
+      "localPath": "build-final.log",
+      "sha256": "87460260de6ce7ff6b4515d11b340bf6ba52dea43b2ae94752ea02eedcecede3"
+    },
+    {
+      "localPath": "baseline-build.log",
+      "sha256": "877f1db8bd546071f5d0f675ae7dc7d692ab8a6ada26fd1a2e979cccb9573f40"
+    },
+    {
+      "localPath": "baseline-result.json",
+      "sha256": "c490301d37187b57aab0c611c1e1562ab9ef91e39a4809a6494634006d63ace0"
+    },
+    {
+      "localPath": "regression-result.json",
+      "sha256": "c490301d37187b57aab0c611c1e1562ab9ef91e39a4809a6494634006d63ace0"
+    },
+    {
+      "localPath": "candidate-result.json",
+      "sha256": "87bd16c7d029bfdb26e5eb8cac2ee440692d5e08e768a9b589431c60997e518a"
+    },
+    {
+      "localPath": "dependency-pins.json",
+      "sha256": "32b5be8ccad0632653e15edea4db305eade00c4b160de275ec6b7ea2bc18ee02"
+    }
+  ],
+  "productionFiles": 2,
+  "runtimeReady": false,
+  "sourceAssetsIncluded": false,
+  "candidateChecks": 140,
+  "candidateRejections": 76,
+  "legacyChecks": 2862,
+  "legacyRejections": 758,
+  "legacyResultByteIdentical": true,
+  "buildClosure": "fixed-population-shared-profile snapshot with exact main9fbfbd pins for edited production leaves and relevant projection/native/nav/definition consumers; not a full main checkout"
+}

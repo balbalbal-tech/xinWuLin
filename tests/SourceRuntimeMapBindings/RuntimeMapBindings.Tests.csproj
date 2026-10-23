@@ -6,9 +6,6 @@
   <ItemGroup>
     <ProjectReference Include="../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj" />
     <Compile Include="../../server-business/Online/SourceRuntimeMapBindings.cs" Link="Production/SourceRuntimeMapBindings.cs" />
-    <Compile Include="../../shared/New_MobileMapDefinition.cs" Link="Production/New_MobileMapDefinition.cs" />
-    <Compile Include="../../shared/NewSourceSpawnDisplayProjection.cs" Link="Production/NewSourceSpawnDisplayProjection.cs" />
-    <Compile Include="../../shared/SourceNativeSpawnDescriptor.cs" Link="Production/SourceNativeSpawnDescriptor.cs" />
-    <Compile Include="../../shared/SourceNativeSpawnValidation.cs" Link="Production/SourceNativeSpawnValidation.cs" />
+    <ProjectReference Include="../../runtime/MobileMetric/Jianxia2.MobileMetric.csproj" />
   </ItemGroup>
 </Project>

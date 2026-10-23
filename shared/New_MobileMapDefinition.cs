@@ -39,6 +39,13 @@ public sealed class MobileMapDefinition
     private static MobileMapDefinition West { get; } = new(8,105,10008,"quanzhoufuxi",
         "new-mobile-owned-navmesh10008-no-gameplay-triggers-v1",false,
         43.047934,50.666993,1000,1000);
+    // Diagnostic-only manual cross-version pairing, not a historical foreign key.
+    // Resolve remains unchanged: neither default startup nor portal travel accepts map9.
+    private static MobileMapDefinition NorthCandidate { get; } = new(9,108,10009,"quanzhoufubei",
+        "NEW-gs108-map9-portal119-offline-candidate-v1",false,
+        16.059999465942383,10.289999961853027,1396,3202);
+    public static MobileMapDefinition ResolveOfflineCandidate(uint mobileMapId) => mobileMapId==9
+        ? NorthCandidate : throw new System.ArgumentOutOfRangeException(nameof(mobileMapId),"Unsupported offline candidate.");
     private static MobileMapDefinition Portal(MobileMapDefinition map) => new(map.MobileMapId,map.SourceGsMapId,map.ResourceMapId,map.MobileMapId==25?"quanzhou":"quanzhoufuxi",map.WorldPolicy.Replace("no-gameplay-triggers","portal25-8-radius2",System.StringComparison.Ordinal),true,map.BusinessAnchorX,map.BusinessAnchorZ,map.BusinessAnchorGsX,map.BusinessAnchorGsY){AllowsPortalTravel=true};
     private static MobileMapDefinition PortalEast { get; }=Portal(Default);
     private static MobileMapDefinition PortalWest { get; }=Portal(West);
