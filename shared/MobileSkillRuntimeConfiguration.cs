@@ -20,6 +20,7 @@ public sealed class MobileSkillRuntimeConfiguration
     private const string TemplateSha256="8C4F6FBBCEFBDBFC9F029FB4DE738DA006C754BF72DA1A48FC44C8D5D5346AAD";
     private static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=16};
     private static readonly Lazy<MobileSkillExecutionTemplates> Templates=new(ReadTemplates);
+    private static readonly Lazy<IReadOnlyDictionary<(int SourceSkillId,int Level),MobileSkillExecutionTemplate>> TemplateIndex=new(()=>Templates.Value.Rows.ToDictionary(r=>(r.SourceSkillId,r.Level)));
     private static readonly object StartupGate=new();
     private static MobileSkillRuntimeConfiguration? startup;
     public static bool IsInitialized{get{lock(StartupGate)return startup is not null;}}
@@ -60,10 +61,10 @@ public sealed class MobileSkillRuntimeConfiguration
             var effective=value.EffectiveGasTable;
             if(effective is null||effective.LocalPath!="native/effective-gas-skills.txt"||effective.UpstreamPath!=owned.Table.UpstreamPath||effective.Bytes is <1 or >2097152||!Hex(effective.Sha256,64)||!Hex(effective.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_effective_table");
             if(value.SourceProfile=="original-gs"&&(effective with{LocalPath=owned.Table.LocalPath})!=owned.Table)throw new InvalidDataException("skill_cost_configuration_original_table_claim");
-            if(value.Rows.Any(r=>r is null)||value.Rows.Select(r=>r.SourceSkillId).Distinct().Count()!=value.Rows.Length)throw new InvalidDataException("skill_cost_configuration_duplicate");
+            if(value.Rows.Any(r=>r is null)||value.Rows.Select(r=>(r.SourceSkillId,r.Level)).Distinct().Count()!=value.Rows.Length)throw new InvalidDataException("skill_cost_configuration_duplicate");
             foreach(var row in value.Rows)
             {
-                var basis=owned.Rows.SingleOrDefault(x=>x.SourceSkillId==row.SourceSkillId);
+                TemplateIndex.Value.TryGetValue((row.SourceSkillId,row.Level),out var basis);
                 if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.TableLineSha256!=basis.TableLineSha256||row.Cost is null||row.Cost.SourceKind!=basis.OriginalCost.SourceKind||row.Cost.SourceField!=basis.OriginalCost.SourceField||row.Cost.ConsumerKind!=basis.OriginalCost.ConsumerKind||row.Cost.Amount<1||row.Cost.Amount>MaximumCost(basis.OriginalCost.ConsumerKind))throw new InvalidDataException("skill_cost_configuration_capability");
                 var pin=row.Source;
                 if(pin is null||pin.LocalPath!=basis.OriginalSource.LocalPath||pin.UpstreamPath!=basis.OriginalSource.UpstreamPath||pin.Bytes is <=0 or >262144||!Hex(pin.Sha256,64)||!Hex(pin.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_source");
@@ -75,7 +76,9 @@ public sealed class MobileSkillRuntimeConfiguration
         catch(JsonException e){throw new InvalidDataException("skill_cost_configuration_json",e);}
     }
     private static int MaximumCost(string kind)=>kind switch{"mp"=>1000000,"gas"=>10,"aggregated_qi"=>3,_=>throw new InvalidDataException("skill_cost_configuration_consumer")};
-    internal static MobileSkillExecutionTemplate Template(int source)=>Templates.Value.Rows.Single(x=>x.SourceSkillId==source);
+    // Legacy callers explicitly request the existing level-one execution template.
+    internal static MobileSkillExecutionTemplate Template(int source)=>Template(source,1);
+    internal static MobileSkillExecutionTemplate Template(int source,int level)=>TemplateIndex.Value.TryGetValue((source,level),out var value)?value:throw new InvalidOperationException("skill_cost_execution_template_missing");
     private static MobileSkillExecutionTemplates ReadTemplates()
     {
         using var stream=typeof(MobileSkillRuntimeConfiguration).Assembly.GetManifestResourceStream("MobileSkillRuntime.ExecutionTemplates")??throw new InvalidDataException("skill_cost_execution_templates_missing");

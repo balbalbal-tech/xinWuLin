@@ -19,10 +19,12 @@ internal static class OriginalManaBatch
  }
  private static readonly string[] Categories = ["SKILL_LEVEL_BASE_ATTRIB", "SKILL_LEVEL_COST_ATTRIB", "SKILL_LEVEL_MISSLE_ATTRIB", "SKILL_MAGIC_DAMAGE_ATTRIB", "SKILL_MAGIC_STATE_ATTRIB", "SKILL_MAGIC_IMME_ATTRIB"];
  // Retain the existing strict L1 MP consumer. Reading more data grants no skill capability.
- internal static int Query(byte[] helper,byte[] script)
+ internal static int Query(byte[] helper,byte[] script)=>Query(helper,script,1,1);
+ // Legal source levels only; identical strict MP shape and 16-query budget.
+ internal static int Query(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
  {
   int? amount=null;
-  foreach(string record in EnumerateCategory(helper,script,"SKILL_LEVEL_COST_ATTRIB",1,1,16))
+  foreach(string record in EnumerateCategory(helper,script,"SKILL_LEVEL_COST_ATTRIB",level,sourceMaximumLevel,16))
   {
    var fields=record.Split(',');
    if(amount is not null||fields.Length!=2||fields[0]!="cost_mana_point"||!int.TryParse(fields[1],NumberStyles.None,CultureInfo.InvariantCulture,out int cost)||cost is <=0 or >1000000)throw new InvalidDataException("mana_source_cost_shape");

@@ -143,8 +143,9 @@ internal static class MobileTumoDemoPolicy
     {
         if(MobileBladeRootCombatPolicy.CatalogVersion(state)!=46)return true;
         var catalog=MobileBladeRootCombatPolicy.EnduranceWorldEnabled(state)?BladeRootEnduranceDefinitions.For(46):BladeRootCombatDefinitions.For(46);
-        var current=catalog.SingleOrDefault(d=>d.SourceSkillId==definition.SourceSkillId);
-        return current is null||current==definition;
+        var current=catalog.Where(d=>d.SourceSkillId==definition.SourceSkillId).ToArray();
+        // A deployed source cannot import an undeployed level or former identity.
+        return current.Length==0||current.Any(d=>d.Level==definition.Level&&d==definition);
     }
     private static MobileBladeActionDefinition RequireDefinition(OnlineState state,MobileBladeActionDefinition? definition,bool historical=false)
     {
