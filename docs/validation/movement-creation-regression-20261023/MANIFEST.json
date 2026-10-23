@@ -1,0 +1,34 @@
+{
+  "baseCommit": "265f4c617508acda49d1e7df8186d82285dbf675",
+  "files": [
+    {
+      "path": "docs/validation/OWNER_CREATION_REGRESSION_20261023.md",
+      "bytes": 3653,
+      "sha256": "4d939192df80390c8cc8066a76c3b238a011bea9d3d8db1e5c57151089ca02ae",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/MobileRepeatedClient/OwnerCreationCases.cs",
+      "bytes": 5762,
+      "sha256": "769f5ce7adc68816f04c78744218d638ca6d93a958176fd6b36049e17b953958",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/MobileRepeatedClient/Program.cs",
+      "bytes": 12084,
+      "sha256": "1fb071191e69e7aa73751d1021e401b730dc9e4461f6dbbf7e5eb82509018069",
+      "baselineGitBlob": "6b42388e912d38427a84cb69289a63a60fa76c6b"
+    }
+  ],
+  "productionChanges": false,
+  "addedChecks": 45,
+  "actualTotalChecks": 622,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "gameRun": false,
+  "networkRun": false,
+  "logs": {
+    "build.log": "3c4b800165d03ebf1c0e03bf6aa716c6b3cc203860668d2d417ffef0b8cf5de0",
+    "run.log": "ce051dd3364971eb464be2d71e6ddf4909209870e26c06b760e7c3727b880465"
+  }
+}

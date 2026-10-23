@@ -167,4 +167,5 @@ var capped=New();var cappedOp=Walk(capped,new(20,0,10));capped.DrainActions();ca
 Check(capped.Motion.Position.X==10.5f,"source Hero125ms cap limits speed4 to0.5");capped.Advance(cappedOp,0);
 Check(capped.Motion.Position.X==10.5f,"large delta leaves no catchup budget");
 count += OwnerGoalCases.Run();
+count += OwnerCreationCases.Run();
 Console.WriteLine($"PASS MobileRepeatedClient {count} checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim");
