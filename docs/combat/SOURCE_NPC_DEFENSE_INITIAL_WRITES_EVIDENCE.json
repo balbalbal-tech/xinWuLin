@@ -1,0 +1,128 @@
+{
+  "baseCommit": "474563af11449dfdfb380f63542bf03070418478",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "ranges": [
+    {
+      "start": "0x5f74da",
+      "endExclusive": "0x5f75e2",
+      "sha256": "b424f1398e0016780389c9f896bf7be946b2b1e039ea95ef90b9f57a682c8622",
+      "meaning": "one-based columns19..22 -> WORD template+72,+74,+76,+78"
+    },
+    {
+      "start": "0x5f7cc9",
+      "endExclusive": "0x5f7d1b",
+      "sha256": "e89e98be901da17491209876f7f1e0531db19e5a6affab7b98c5b6db975316a0",
+      "meaning": "template map insertion input"
+    },
+    {
+      "start": "0x5fe23c",
+      "endExclusive": "0x5fe2e4",
+      "sha256": "8b404eacc959cb1fc579f5c7015229d8a35e9f9108f2d8d7d648e0960c3a9c4e",
+      "meaning": "copy template bytes into map value after key"
+    },
+    {
+      "start": "0x5f816a",
+      "endExclusive": "0x5f81df",
+      "sha256": "f367d7c14a9e95ac952e7afe469d47b3cd37dbc266688e4c4239b75fddb5e33a",
+      "meaning": "lookup returns stored template value after key, or fallback"
+    },
+    {
+      "start": "0x5ad463",
+      "endExclusive": "0x5ad488",
+      "sha256": "5b352e08f85aa9406625ac9ed803afe0cebe4a932811d068bb65bbfcdc07efc0",
+      "meaning": "NPC initializer lookup"
+    },
+    {
+      "start": "0x5ad7cb",
+      "endExclusive": "0x5ad8b8",
+      "sha256": "9e8b3bacc5085ab46e618c4c18657b11dcffb21a575258cd53c46caf70a73eed",
+      "meaning": "signed words -> mode0 attribute writes and ancillary caches"
+    },
+    {
+      "start": "0x60abe0",
+      "endExclusive": "0x60ac05",
+      "sha256": "428c31a1b36ab0a6e548461fb623598fd7078f85c2552d4e9ce0bbbf27c3c973",
+      "meaning": "setter mode dispatch"
+    },
+    {
+      "start": "0x60ace1",
+      "endExclusive": "0x60acf7",
+      "sha256": "6f35c6a622e4239e29164eb2243c305e8b30ec3a4a337fa9c9ae67bfdddec6e9",
+      "meaning": "mode0 direct indexed assignment"
+    },
+    {
+      "start": "0x5c68bc",
+      "endExclusive": "0x5c6929",
+      "sha256": "4d84059c1f1561da35f516553a2454d2438be9c14449703d24a86f7e5ccc19ba",
+      "meaning": "Daxumi amplifier selects external9e for positiveZ/internal9d for negativeZ"
+    }
+  ],
+  "mapping": [
+    {
+      "oneBasedColumn": 19,
+      "zeroBasedColumn": 18,
+      "header": "物理防御",
+      "templateOffset": "0x72",
+      "attributeIndex": "0x1b"
+    },
+    {
+      "oneBasedColumn": 20,
+      "zeroBasedColumn": 19,
+      "header": "物理防御百分数",
+      "templateOffset": "0x74",
+      "attributeIndex": "0x9e"
+    },
+    {
+      "oneBasedColumn": 21,
+      "zeroBasedColumn": 20,
+      "header": "内功防御",
+      "templateOffset": "0x76",
+      "attributeIndex": "0x1a"
+    },
+    {
+      "oneBasedColumn": 22,
+      "zeroBasedColumn": 21,
+      "header": "内功防御百分数",
+      "templateOffset": "0x78",
+      "attributeIndex": "0x9d"
+    }
+  ],
+  "scope": "Parsed integer inputs only; low16 truncation then sign extension; mode0 overwrite initial writes. No NPC owner, source parser, live state, final defense, snapshot policy or capability activation.",
+  "sourceExample": {
+    "templateKey": "无赖",
+    "input": [
+      4,
+      3,
+      0,
+      4
+    ],
+    "initial1a9e9d": [
+      0,
+      3,
+      4
+    ]
+  },
+  "currentNewProfile": {
+    "file": "server-business/Online/New_CanonicalCreatureState.DaxumiDefense.cs",
+    "blob": "a996823fbeb322056fd4b9abe356d3f105234393",
+    "values1a9e9d": [
+      4,
+      3,
+      3
+    ],
+    "changed": false
+  },
+  "validation": {
+    "csharpChecks": 327766,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "pythonSyntheticVectors": 262160,
+    "fullSharedOrHostOrClientBuild": false
+  },
+  "logSha256": {
+    "build.log": "d3767a8da020b0139ded8e9c07cdf59efea8ba232bb0b6d67887fe13f3d019fc",
+    "run.log": "73ec3ac4545e5625d4ddddbbb5dabcaa5486419b8dfb311ba257d843234b21e9",
+    "python.log": "adacf416e66e0f18ae612f67b9f5d6f444da4c9f3b676b6d04482dd4f25746ed"
+  }
+}

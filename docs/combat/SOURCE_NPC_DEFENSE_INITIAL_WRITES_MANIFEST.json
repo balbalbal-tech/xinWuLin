@@ -1,0 +1,44 @@
+{
+  "baseCommit": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+  "sourceAuditCommit": "474563af11449dfdfb380f63542bf03070418478",
+  "scope": "Disconnected original defense initial mode0 writes; existing NEW4/3/3 untouched",
+  "files": [
+    {
+      "path": "shared/SourceNpcDefenseInitialWrites.cs",
+      "bytes": 1003,
+      "sha256": "d980433d1a64231bbe5e56c7f328aa7f02f7a75b020854bb3f3bd414c38f5bfa",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceNpcDefenseInitialWrites/SourceNpcDefenseInitialWrites.csproj",
+      "bytes": 475,
+      "sha256": "9b83dfb035098e0f93597836308b67f011708e50029d3be2606c96aa67209148",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceNpcDefenseInitialWrites/Program.cs",
+      "bytes": 1757,
+      "sha256": "e6a883d45b29c6f1fa6aeef59a1ea4f42b5affb866b90f030e6a2f2ea0e572f5",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceNpcDefenseInitialWrites/check_instruction_model.py",
+      "bytes": 921,
+      "sha256": "17f27140482cdc9968a842b8aeca0a6c3588dab47caac109acdff5da8a5e3fd6",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/SOURCE_NPC_DEFENSE_INITIAL_WRITES_EVIDENCE.json",
+      "bytes": 3956,
+      "sha256": "62ce103b585e7ca83b3dea099a4c7fa1c8aa94f19f6d66ed0db06d98999d71ea",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/SOURCE_NPC_DEFENSE_INITIAL_WRITES.md",
+      "bytes": 3858,
+      "sha256": "4a142e2fcfddae61f492ca0862bb1aeecc1c120fd230c0d50aa3c752433166a9",
+      "baselineBlob": null
+    }
+  ],
+  "supersedesManifestSha256": "113cc2751770e466974d76a8c560635d4b1b0cc1a7a90bfbf1035a03928b85b3"
+}
