@@ -1,0 +1,45 @@
+{
+  "requiredPriorManifestSha256": "e9082932bd490f455d333f1d5c0ed53239aa97e2349866769e72615351c0810b",
+  "files": [
+    {
+      "path": "tests/MobileBowAppearance/MobileBowAppearance.csproj",
+      "baselineGitBlob": "9c83f1c91892d6cb8cf029811c68000f373b9e82",
+      "sha256": "b27c240e8dceaca42e53c0eb5909b5e302d5f3b7875903b76dc903293ce965ee",
+      "bytes": 1634
+    },
+    {
+      "path": "tests/MobileSpearAppearance/MobileSpearAppearance.csproj",
+      "baselineGitBlob": "9c83f1c91892d6cb8cf029811c68000f373b9e82",
+      "sha256": "b27c240e8dceaca42e53c0eb5909b5e302d5f3b7875903b76dc903293ce965ee",
+      "bytes": 1634
+    },
+    {
+      "path": "tests/EquipmentItemIconLookup/EquipmentItemIconLookup.csproj",
+      "baselineGitBlob": "ee117e63f31fcf3ea0f1827ce4daa985103cdcb1",
+      "sha256": "879e6c9c15b4a3590620709fef378cb60b9e26c4a00367633999103cf69a4086",
+      "bytes": 1568
+    },
+    {
+      "path": "tests/EquipmentItemIconLookup/Program.cs",
+      "baselineGitBlob": "f362e0d54005ee796440828d87f74b9b11bf8b61",
+      "sha256": "7927b02ef3d5c0ed47cb74586cb41dd44ca630b6247e58996ab67272ba14a4ef",
+      "bytes": 2419
+    }
+  ],
+  "scope": "Test Compile dependencies and stale26-to29 equipment catalog count only; production unchanged",
+  "build": {
+    "projects": [
+      "MobileBowAppearance",
+      "MobileSpearAppearance",
+      "EquipmentItemIconLookup"
+    ],
+    "warnings": 0,
+    "errors": 0
+  },
+  "run": {
+    "EquipmentItemIconLookup": "326 assertions passed",
+    "MobileBowAppearance": "not run: needs full resource root",
+    "MobileSpearAppearance": "not run: needs full resource root"
+  },
+  "gameRun": false
+}

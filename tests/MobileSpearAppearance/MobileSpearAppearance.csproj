@@ -13,4 +13,5 @@
   <Import Project="../EquipmentAppearanceResources.targets" />
   <Import Project="../EquipmentLocomotionResources.targets" />
   <Import Project="../ConsumableIconResources.targets" />
+<ItemGroup><Compile Include="../../client/Business/ConfiguredWeaponAppearance.cs" Link="Production/ConfiguredWeaponAppearance.cs" /></ItemGroup>
 </Project>
