@@ -33,8 +33,13 @@ public sealed class SourcePopulationMap
         DynamicRecords = Array.AsReadOnly(data.GetProperty("dynamicRecords").EnumerateArray().ToArray());
         FixedRecords = Array.AsReadOnly(data.GetProperty("fixedRecords").EnumerateArray().ToArray());
         ActivationBlockers = Array.AsReadOnly(data.GetProperty("activationBlockers").EnumerateArray().Select(x => x.GetString() ?? throw Bad("blocker_null")).ToArray());
+        data.TryGetProperty("importedFixedInput", out var imported);
         if (DynamicRecords.Count != Source.GetProperty("dynamicSortRecords").GetInt32() ||
-            FixedRecords.Count > ReportedFixedRecords || ActivationBlockers.Count == 0) throw Bad("map_coverage");
+            (imported.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ?
+                FixedRecords.Count > ReportedFixedRecords : imported.GetProperty("fixedRecords").GetInt32() != FixedRecords.Count) || ActivationBlockers.Count == 0) throw Bad("map_coverage");
+        if (imported.ValueKind == JsonValueKind.Object &&
+            (imported.GetProperty("gsMapId").GetInt32() != SourceGsMapId || imported.GetProperty("sourceStem").GetString() != SourceStem))
+            throw Bad("imported_fixed_identity");
         var sorts = new HashSet<int>();
         foreach (var record in DynamicRecords)
             if (!sorts.Add(record.GetProperty("sort").GetInt32()) ||

@@ -58,7 +58,7 @@ def apply_runtime_policies(catalog, policies):
         maps[mid]['runtimePolicy'] = {'policyId': POLICY_ID, 'initialAttemptOverrides': sorted(entries, key=lambda x: x['iniSort'])}
     return catalog
 
-def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=None):
+def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=None, fixed_input=None):
     receipts = []
     source = read_pinned(root, 'effective-map-catalog.json', receipts)
     declarations = read_pinned(root, 'configured-dynamic-spawns.json.gz', receipts)
@@ -88,6 +88,13 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
             # Match the exact directory before v_###, not a partial map-name prefix.
             stem = path.rsplit('\\v_', 1)[0]
             indexed_regions[stem.casefold()].append(region)
+    imported = None; fixed_receipt = None
+    if fixed_input is not None:
+        if full_regions: raise ValueError('fixed_input_conflicting_modes')
+        from read_fixed_input import read_input
+        source_hash = next(r['sha256'] for r in receipts if r['name'] == 'effective-map-catalog.json')
+        imported, fixed_receipt = read_input(fixed_input, REVISION, source_hash)
+        if set(imported) != set(ids): raise ValueError('fixed_input_map_coverage')
     maps = []
     for m in sorted(source['maps'], key=lambda x: x['mapId']):
         mid = m['mapId']; records = dynamic.get(str(mid), []); sorts = by_map.get(mid, [])
@@ -106,7 +113,11 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
                 if (row['templateKey'], row['datRecordSha256'], row['candidatePointCount']) != (r['templateKey'], r['recordSha256'], r['pointCount']):
                     raise ValueError('declaration_dat_join')
         fixed = []
-        if regions is not None:
+        if imported is not None:
+            fixed = imported[mid]['records']
+            fixed_status = 'VerifiedCheckoutTextInput'
+            if imported[mid]['summary']['sourceStem'] != m['stem']: raise ValueError('fixed_input_stem')
+        elif regions is not None:
             for reg in indexed_regions.get(('\\maps\\' + m['stem']).casefold(), []):
                 if reg.get('effectiveResolved') is True and reg.get('fixedRecords') is not None:
                     for rec in reg['fixedRecords']:
@@ -118,7 +129,7 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
                     fixed.append({'regionSource': reg['source'], 'record': rec})
             fixed_status = 'PrioritySourceRecordsImported'
         else: fixed_status = 'RecordsNotMaterialized' if m['fixedRecordsDecoded'] else 'NoDecodedRecordsInSourceCatalog'
-        if len(fixed) > m['fixedRecordsDecoded'] or (regions is not None and len(fixed) != m['fixedRecordsDecoded']):
+        if imported is None and (len(fixed) > m['fixedRecordsDecoded'] or (regions is not None and len(fixed) != m['fixedRecordsDecoded'])):
             raise ValueError('fixed_coverage:' + str(mid))
         binding = bindings.get(mid)
         blockers = []
@@ -127,12 +138,14 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
         if m['sources']['ini'] is None: blockers.append('source_ini_missing')
         if any(s['selectedDatSort'] is None for s in sorts): blockers.append('dynamic_name_join_unresolved')
         if any(s['selectedDatSort'] is not None and s['selectedDatSort'] != s['iniSort'] for s in sorts): blockers.append('dynamic_ini_dat_index_difference')
-        if m['regionFilesUnresolved']: blockers.append('source_regions_unresolved')
-        if len(fixed) != m['fixedRecordsDecoded']: blockers.append('decoded_fixed_records_not_materialized')
+        unresolved = imported[mid]['summary']['unresolvedRegions'] if imported is not None else m['regionFilesUnresolved']
+        if unresolved: blockers.append('source_regions_unresolved')
+        if imported is None and len(fixed) != m['fixedRecordsDecoded']: blockers.append('decoded_fixed_records_not_materialized')
         if binding is None: blockers.append('client_map_binding_missing')
         elif binding['projectionState'] == 'Unknown': blockers.append('coordinate_projection_unknown')
         keys = {r['templateKey'] for r in records} | {r['record']['templateKey'] for r in fixed}
-        if keys - template_keys: raise ValueError('fixed_template_key_missing')
+        missing_keys = sorted(keys - template_keys)
+        if missing_keys: blockers.append('fixed_template_rows_not_materialized')
         ambiguous = [t['templateKey'] for t in templates['templates'] if t['templateKey'] in keys and t['joinStatus'] != 'unique raw key and unique native hash']
         if ambiguous: blockers.append('template_duplicate_or_hash_ambiguous')
         # These categories are intentionally not inferred from a GS key or model name.
@@ -140,6 +153,7 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
         maps.append({'runtimePolicy': {'policyId': POLICY_ID, 'initialAttemptOverrides': []}, 'gsMapId': mid, 'sourceEntry': m, 'runtimeBinding': binding,
                      'dynamicDeclarations': sorts, 'dynamicRecords': records, 'fixedRecords': fixed,
                      'fixedRecordsInputStatus': fixed_status, 'ambiguousTemplateKeys': ambiguous,
+                     'importedFixedInput': imported[mid]['summary'] if imported is not None else None, 'missingFixedTemplateKeys': missing_keys,
                      'activationBlockers': blockers, 'activatesWorld': False})
     counts = {'mapsConfigured': len(maps), 'server1SelectedMaps': sum(m['sourceEntry']['selectedByServer1'] for m in maps),
               'dynamicDeclarations': sum(len(m['dynamicDeclarations']) for m in maps),
@@ -156,6 +170,7 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
             'limitations': ['Configuration loading is not world activation.', 'Source counts are not live populations.',
                             'Native XY and anchors are retained; no generic map8 coordinate fallback.',
                             'Unknown scripts, native direction, original projection and resource bindings are not invented.']}
+    if fixed_receipt is not None: result['fixedInputReceipt'] = fixed_receipt
     return apply_runtime_policies(result, runtime_policies) if runtime_policies is not None else result
 
 def write_catalog(catalog, output):
@@ -195,7 +210,8 @@ if __name__ == '__main__':
     p.add_argument('--source-catalog', required=True, type=Path)
     p.add_argument('--runtime-bindings', required=True, type=Path)
     p.add_argument('--full-regions', action='store_true')
+    p.add_argument('--fixed-input', type=Path, help='Verified text input produced by import_fixed_regions.py')
     p.add_argument('--runtime-policies', type=Path, help='Explicit NEW count overrides; source facts remain unchanged')
     p.add_argument('--output', required=True, type=Path)
     a = p.parse_args()
-    print(json.dumps(write_catalog(compile_catalog(a.source_catalog, a.runtime_bindings, a.full_regions, decode(a.runtime_policies.read_bytes()) if a.runtime_policies else None), a.output), ensure_ascii=False))
+    print(json.dumps(write_catalog(compile_catalog(a.source_catalog, a.runtime_bindings, a.full_regions, decode(a.runtime_policies.read_bytes()) if a.runtime_policies else None, a.fixed_input), a.output), ensure_ascii=False))

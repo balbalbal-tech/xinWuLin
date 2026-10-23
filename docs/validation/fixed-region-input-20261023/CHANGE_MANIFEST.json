@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "path": "server-business/Online/SourcePopulationCatalog.cs",
+      "bytes": 16115,
+      "sha256": "073534a9b6a5f7e1a3753995241c191314f5b49c653b496c4593b9e3d2802569",
+      "baseSha256": "e3a1c3029f88f4005d869a0896fbbda9eba25ba2257be60942aee727993ddbfb"
+    },
+    {
+      "path": "tools/source-population-config/FIXED_INPUT.md",
+      "bytes": 4446,
+      "sha256": "08dced7921301ac24e5a9e564c2a7b18f5b77228dec9666f424d834a0699d8bc"
+    },
+    {
+      "path": "tools/source-population-config/compile.py",
+      "bytes": 14990,
+      "sha256": "2ff75b1897cb6efa1cca7d242132a24e43851e74f6a6b3f289f5bb7ce9b5e5a2",
+      "baseSha256": "1af91ea26dce373884d078965703fb53c67746bf49eea1dc9cf9228359c9a499"
+    },
+    {
+      "path": "tools/source-population-config/import_fixed_regions.py",
+      "bytes": 14159,
+      "sha256": "32896710dcbce7145ce3e999d9ebc6f75015bc68c9a81cecbf14ae80ddb0d9db"
+    },
+    {
+      "path": "tools/source-population-config/prepare_fixed_source_manifest.py",
+      "bytes": 1874,
+      "sha256": "86ddde8ef745574e885dbff6bb1ffa8618ecba3a4509efd9c7ae577e1464dc2d"
+    },
+    {
+      "path": "tools/source-population-config/read_fixed_input.py",
+      "bytes": 3588,
+      "sha256": "3b55b674d4194156f0095591d172238edbf6cd21c11337b6afbc36285b935da8"
+    },
+    {
+      "path": "tools/source-population-config/test_fixed_compile.py",
+      "bytes": 2544,
+      "sha256": "e09e230a8e5d7e4cd2c958808144d5bb64f141e334484cfdd7eaff12e96dab6a"
+    },
+    {
+      "path": "tools/source-population-config/test_fixed_regions.py",
+      "bytes": 7360,
+      "sha256": "e2cc97437e2457dc7bfa91542288341e7786fd0a8510f1c6b59dd22b62d947e2"
+    }
+  ],
+  "requiresPreviousBatch": "map-population-config-20261023/CHANGE_MANIFEST.json",
+  "validation": {
+    "syntheticFormatPriorityTestsPassed": 20,
+    "compilerInputTestsPassed": 3,
+    "previousConfigurationRegressionTestsPassed": 20,
+    "fullSourceRegionsExecuted": false,
+    "csharpCompiled": false,
+    "gameAcceptanceRun": false,
+    "gitWritten": false
+  },
+  "actualRecoveredFixedRecordsStill": 48
+}
