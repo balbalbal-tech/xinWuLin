@@ -59,6 +59,9 @@ public sealed partial class ZhanmoSourceData
     public string ModelPath { get; }
     public string SkeletonName { get; }
     public IReadOnlyList<Track> Tracks { get; }
+    // Explicit unsupported mesh channels remain available with their untouched source keys.
+    public IReadOnlyList<SourceSingle.SourceSingleChannelBinding> BasePoseChannels { get; } = Array.Empty<SourceSingle.SourceSingleChannelBinding>();
+    public IReadOnlyList<Track> ExcludedSourceTracks { get; } = Array.Empty<Track>();
     public JsonElement OriginalClipSettings { get; }
 
     public static bool SupportsAppearance(int appearanceId) => appearanceId is 1011 or 10212;
@@ -413,16 +416,33 @@ public sealed partial class ZhanmoSourceData
         var serializedTracks = root.GetProperty("Tracks");
         if (serializedTracks.GetArrayLength() is < 3 or > 768)
             throw new InvalidDataException("source_single_track_budget");
-        Tracks = serializedTracks.EnumerateArray().Select(t => ReadSourceSingleTrack(t, body.KeyExtent)).ToArray();
-        var paths = Tracks.Select(t => t.Path).Distinct(StringComparer.Ordinal).ToArray();
-        if (Tracks.Count != body.SourcePaths.Count * 3 ||
-            Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != Tracks.Count ||
-            Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != Tracks.Count ||
-            !paths.OrderBy(p => p, StringComparer.Ordinal).SequenceEqual(body.SourcePaths.OrderBy(p => p, StringComparer.Ordinal), StringComparer.Ordinal) ||
-            Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k, StringComparer.Ordinal)
-                .SequenceEqual(new[] { "Position", "Rotation", "Scale" }, StringComparer.Ordinal)))
-            throw new InvalidDataException("source_single_complete_unique_original_paths");
-        var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
+        var allTracks = serializedTracks.EnumerateArray().Select(t => ReadSourceSingleTrack(t, body.KeyExtent)).ToArray();
+        if (allTracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != allTracks.Length)
+            throw new InvalidDataException("source_single_duplicate_source_channel");
+        body.ValidateChannelBindings();
+        if (body.ChannelBindings.Count == 0)
+        {
+            Tracks = allTracks;
+            if (Tracks.Count != body.SourcePaths.Count * 3 ||
+                Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k, StringComparer.Ordinal)
+                    .SequenceEqual(new[] { "Position", "Rotation", "Scale" }, StringComparer.Ordinal)))
+                throw new InvalidDataException("source_single_complete_original_channels");
+        }
+        else
+        {
+            BasePoseChannels = body.ChannelBindings.Where(x => x.Disposition == SourceSingle.SourceSingleChannelDisposition.UseBasePose).ToArray();
+            var bindings = body.ChannelBindings.Where(x => x.Disposition != SourceSingle.SourceSingleChannelDisposition.UseBasePose).ToDictionary(x => (x.Path, x.Kind));
+            if (bindings.Count != allTracks.Length || allTracks.Any(t => !bindings.ContainsKey((t.Path, t.Kind))))
+                throw new InvalidDataException("source_single_unaccounted_source_channel");
+            Tracks = allTracks.Where(t => bindings[(t.Path, t.Kind)].Disposition == SourceSingle.SourceSingleChannelDisposition.Bind).ToArray();
+            ExcludedSourceTracks = allTracks.Where(t => bindings[(t.Path, t.Kind)].Disposition == SourceSingle.SourceSingleChannelDisposition.ExcludeUnsupportedMesh).ToArray();
+        }
+        var paths = Tracks.Select(t => t.Path).Concat(BasePoseChannels.Select(x => x.Path)).Distinct(StringComparer.Ordinal).ToArray();
+        if (Tracks.Count == 0 || Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != Tracks.Count ||
+            !paths.OrderBy(p => p, StringComparer.Ordinal).SequenceEqual(body.SourcePaths.OrderBy(p => p, StringComparer.Ordinal), StringComparer.Ordinal))
+            throw new InvalidDataException("source_single_unique_bound_paths");
+        // Validate every source key, including explicit exclusions, before exposing any track.
+        var times = allTracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
         if (times.Length > 32768 || times.Min() != 0 || times.Max() != SourceKeyExtent)
             throw new InvalidDataException("source_single_key_extent_or_budget");
     }

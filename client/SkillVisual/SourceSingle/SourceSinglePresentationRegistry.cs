@@ -7,6 +7,9 @@ namespace Jianxia2.Client.SkillVisual.SourceSingle;
 
 public enum SourceSingleLayerStatus { Empty, Supported, Unresolved }
 public enum SourceSingleEffectStage { Chant, Channel, Cast, Cleanup }
+public enum SourceSingleChannelDisposition { Bind, ExcludeUnsupportedMesh, UseBasePose }
+public sealed record SourceSingleChannelBinding(string Path, string Kind,
+    SourceSingleChannelDisposition Disposition, string Evidence);
 public enum SourceSinglePlaybackEndPolicy { ReleaseAtLastSourceKey, HoldLastKeyUntilPlaybackEnd }
 
 /// <summary>A reviewed body/curve identity. Paths are original source skeleton paths,
@@ -28,7 +31,30 @@ public sealed class SourceSingleBodyVariant
     public string ChannelSoundPath { get; internal init; } = "";
     public int ChannelLocalDelayMilliseconds { get; internal init; }
     public IReadOnlyList<string> SourcePaths { get; internal init; } = Array.Empty<string>();
+    // Omitted means the original complete Position/Rotation/Scale layout.
+    public IReadOnlyList<SourceSingleChannelBinding> ChannelBindings { get; internal init; } = Array.Empty<SourceSingleChannelBinding>();
     internal SourceSingleBodyVariant() { }
+
+    internal void ValidateChannelBindings()
+    {
+        if (ChannelBindings.Count == 0) return;
+        if (SourcePaths.Select(p => p.Split('/')[^1]).Distinct(StringComparer.Ordinal).Count() != SourcePaths.Count ||
+            ChannelBindings.Any(x => x.Disposition != SourceSingleChannelDisposition.ExcludeUnsupportedMesh && !SourcePaths.Contains(x.Path, StringComparer.Ordinal)) ||
+            ChannelBindings.Count > 768 ||
+            ChannelBindings.Select(x => (x.Path, x.Kind)).Distinct().Count() != ChannelBindings.Count ||
+            ChannelBindings.Any(x => x.Path.Length is < 1 or > 2048 ||
+                x.Path.Split('/').Any(p => string.IsNullOrWhiteSpace(p) || p is "." or "..") ||
+                x.Kind is not ("Position" or "Rotation" or "Scale") ||
+                !Enum.IsDefined(x.Disposition) || string.IsNullOrWhiteSpace(x.Evidence)) ||
+            SourcePaths.Any(path => !ChannelBindings
+                .Where(x => x.Path == path && x.Disposition != SourceSingleChannelDisposition.ExcludeUnsupportedMesh)
+                .Select(x => x.Kind).OrderBy(x => x, StringComparer.Ordinal)
+                .SequenceEqual(new[] { "Position", "Rotation", "Scale" }, StringComparer.Ordinal)) ||
+            !ChannelBindings.Where(x => x.Disposition != SourceSingleChannelDisposition.ExcludeUnsupportedMesh)
+                .Select(x => x.Path).Distinct(StringComparer.Ordinal).OrderBy(x => x, StringComparer.Ordinal)
+                .SequenceEqual(SourcePaths.OrderBy(x => x, StringComparer.Ordinal), StringComparer.Ordinal))
+            throw new InvalidDataException("source_single_channel_bindings_invalid");
+    }
 }
 
 /// <summary>Presentation capability only: it cannot authorize a learned skill, execute

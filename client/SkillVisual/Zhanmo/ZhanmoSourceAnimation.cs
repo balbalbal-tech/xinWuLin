@@ -10,6 +10,8 @@ public partial class ZhanmoSourceAnimation : Node
 {
     public sealed record Pose(Vector3 Position, Quaternion Rotation, Vector3 Scale);
     private sealed record Binding(ZhanmoSourceData.Track Track, Node3D Node, int Bone);
+    private sealed record BaseBinding(string Kind, Node3D Node, int Bone, Vector3 Vector, Quaternion Rotation);
+    private readonly List<BaseBinding> _baseBindings = new();
     private readonly List<Binding> _bindings = new();
     private ActorView? _actor;
     private long _owner;
@@ -50,6 +52,8 @@ public partial class ZhanmoSourceAnimation : Node
         // Build the entire binding transaction first. A missing or ambiguous original
         // path must not take the actor away from its currently playing animation.
         var pending = new List<Binding>();
+        var pendingBase = new List<BaseBinding>();
+        var baseChannels = data.BasePoseChannels.ToDictionary(x => (x.Path.Split('/')[^1], x.Kind));
         string idle = animation.GetAnimationList().FirstOrDefault(n => n == "idle" || n.EndsWith("/idle", StringComparison.Ordinal))
             ?? throw new InvalidDataException("zhanmo_template_idle_missing");
         var template = animation.GetAnimation(idle); var root = animation.GetNode(animation.RootNode);
@@ -62,9 +66,32 @@ public partial class ZhanmoSourceAnimation : Node
             var node = root.GetNodeOrNull<Node3D>(new NodePath(path.GetConcatenatedNames()));
             if (node is null) throw new InvalidDataException("zhanmo_template_node_missing_" + path);
             string name = path.GetSubNameCount() > 0 ? path.GetSubName(0).ToString() : node.Name.ToString();
-            if (!source.Remove((name, kind), out var track)) throw new InvalidDataException("zhanmo_template_ambiguous_track_" + name + "_" + kind);
             int bone = node is Skeleton3D skeleton ? skeleton.FindBone(name) : -1;
             if (path.GetSubNameCount() > 0 && bone < 0) throw new InvalidDataException("zhanmo_template_bone_missing_" + name);
+            if (!source.Remove((name, kind), out var track))
+            {
+                if (data.Tracks.Any(t => t.BoneName == name && t.Kind == kind) || !baseChannels.Remove((name, kind)))
+                    throw new InvalidDataException("zhanmo_template_ambiguous_track_" + name + "_" + kind);
+                if (template.TrackGetKeyCount(i) < 1 || template.TrackGetKeyTime(i, 0) != 0)
+                    throw new InvalidDataException("zhanmo_base_pose_zero_key_missing");
+                var value = template.TrackGetKeyValue(i, 0);
+                Vector3 vector = default; Quaternion rotation = Quaternion.Identity;
+                if (kind == "Rotation")
+                {
+                    if (value.VariantType != Variant.Type.Quaternion) throw new InvalidDataException("zhanmo_base_pose_rotation_type");
+                    rotation = value.AsQuaternion();
+                    if (!rotation.IsFinite() || rotation.LengthSquared() < 1e-12f) throw new InvalidDataException("zhanmo_base_pose_rotation");
+                    rotation = rotation.Normalized();
+                }
+                else
+                {
+                    if (value.VariantType != Variant.Type.Vector3) throw new InvalidDataException("zhanmo_base_pose_vector_type");
+                    vector = value.AsVector3();
+                    if (!vector.IsFinite()) throw new InvalidDataException("zhanmo_base_pose_vector");
+                }
+                pendingBase.Add(new BaseBinding(kind, node, bone, vector, rotation));
+                continue;
+            }
             pending.Add(new Binding(track, node, bone));
         }
         // Runtime glTF import removes constant channels from idle. Their original skill curves
@@ -80,9 +107,12 @@ public partial class ZhanmoSourceAnimation : Node
             if (bones.Length != 0 || matches.Length != 1) throw new InvalidDataException("zhanmo_original_path_missing_or_ambiguous_" + track.Path);
             pending.Add(new Binding(track, matches[0], -1));
         }
-        if (pending.Count != data.Tracks.Count || pending.Select(b => (b.Node.GetInstanceId(), b.Bone, b.Track.Kind)).Distinct().Count() != data.Tracks.Count)
+        if (baseChannels.Count != 0 || pendingBase.Count != data.BasePoseChannels.Count ||
+            pendingBase.Select(b => (b.Node.GetInstanceId(), b.Bone, b.Kind)).Distinct().Count() != pendingBase.Count ||
+            pendingBase.Any(b => pending.Any(t => ReferenceEquals(t.Node, b.Node) && t.Bone == b.Bone && t.Track.Kind == b.Kind)) ||
+            pending.Count != data.Tracks.Count || pending.Select(b => (b.Node.GetInstanceId(), b.Bone, b.Track.Kind)).Distinct().Count() != data.Tracks.Count)
             throw new InvalidDataException("zhanmo_template_track_coverage");
-        _bindings.AddRange(pending);
+        _bindings.AddRange(pending); _baseBindings.AddRange(pendingBase);
     }
     private static IEnumerable<Node> Descendants(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (var descendant in Descendants(child)) yield return descendant; }
@@ -107,6 +137,28 @@ public partial class ZhanmoSourceAnimation : Node
         if (_exited || Finished || _actor is null || !GodotObject.IsInstanceValid(_actor) || !_actor.OwnsZhanmoAnimation(this, _owner)) return;
         if (_bindings.Any(b => !GodotObject.IsInstanceValid(b.Node) || b.Node.IsQueuedForDeletion() || !b.Node.IsInsideTree() ||
             !_actor.IsAncestorOf(b.Node) || b.Node is Skeleton3D skeleton && b.Bone >= skeleton.GetBoneCount())) { Stop(); return; }
+        if (_baseBindings.Any(b => !GodotObject.IsInstanceValid(b.Node) || b.Node.IsQueuedForDeletion() || !b.Node.IsInsideTree() ||
+            !_actor.IsAncestorOf(b.Node) || b.Node is Skeleton3D skeleton && b.Bone >= skeleton.GetBoneCount())) { Stop(); return; }
+        // These are already Godot-local values from the trusted idle clip, not Unity curves.
+        // Apply on every sample, including the initial one, never inherit a previous skill pose.
+        foreach (var b in _baseBindings)
+        {
+            if (b.Node is Skeleton3D skeleton && b.Bone >= 0)
+            {
+                switch (b.Kind)
+                {
+                    case "Position": skeleton.SetBonePosePosition(b.Bone, b.Vector); break;
+                    case "Rotation": skeleton.SetBonePoseRotation(b.Bone, b.Rotation); break;
+                    case "Scale": skeleton.SetBonePoseScale(b.Bone, b.Vector); break;
+                }
+            }
+            else switch (b.Kind)
+            {
+                case "Position": b.Node.Position = b.Vector; break;
+                case "Rotation": b.Node.Quaternion = b.Rotation; break;
+                case "Scale": b.Node.Scale = b.Vector; break;
+            }
+        }
         foreach (var binding in _bindings)
         {
             var track = binding.Track;
@@ -136,7 +188,7 @@ public partial class ZhanmoSourceAnimation : Node
     public override void _ExitTree()
     {
         if (!Finished && _actor is not null && GodotObject.IsInstanceValid(_actor)) _actor.EndZhanmoAnimation(this, _owner);
-        _exited = true; Finished = true; _bindings.Clear();
+        _exited = true; Finished = true; _bindings.Clear(); _baseBindings.Clear();
         if (!IsQueuedForDeletion()) QueueFree(); // A detached/re-added caster must not retain finished sampler nodes.
     }
 }

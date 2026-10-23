@@ -70,11 +70,28 @@ internal static class SourceSinglePresentationConfiguration
         KeyExtent = r.GetProperty("KeyExtent").GetDouble(),
         SerializedStopTime = r.GetProperty("SerializedStopTime").GetDouble(),
         PlaybackDurationSeconds = r.GetProperty("PlaybackDurationSeconds").GetDouble(),
+        ChannelBindings = ReadChannelBindings(r),
         SourcePaths = Array.AsReadOnly(r.GetProperty("SourcePaths").EnumerateArray().Select(x => x.GetString() ?? throw new InvalidDataException("source_single_null_path")).ToArray()),
         ChannelSoundKey = r.GetProperty("ChannelSoundKey").GetString() ?? throw new InvalidDataException("source_single_null_string"),
         ChannelSoundPath = r.GetProperty("ChannelSoundPath").GetString() ?? throw new InvalidDataException("source_single_null_string"),
         ChannelLocalDelayMilliseconds = r.GetProperty("ChannelLocalDelayMilliseconds").GetInt32(),
     };
+
+    private static IReadOnlyList<SourceSingleChannelBinding> ReadChannelBindings(JsonElement body)
+    {
+        if (!body.TryGetProperty("ChannelBindings", out var rows)) return Array.Empty<SourceSingleChannelBinding>();
+        if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() is < 1 or > 768)
+            throw new InvalidDataException("source_single_channel_bindings_shape");
+        return Array.AsReadOnly(rows.EnumerateArray().Select(r =>
+        {
+            var fields = r.EnumerateObject().Select(p => p.Name).OrderBy(x => x, StringComparer.Ordinal).ToArray();
+            if (!fields.SequenceEqual(new[] { "Disposition", "Evidence", "Kind", "Path" }, StringComparer.Ordinal))
+                throw new InvalidDataException("source_single_channel_binding_fields");
+            return new SourceSingleChannelBinding(r.GetProperty("Path").GetString() ?? "",
+                r.GetProperty("Kind").GetString() ?? "", ReadEnum<SourceSingleChannelDisposition>(r.GetProperty("Disposition")),
+                r.GetProperty("Evidence").GetString() ?? "");
+        }).ToArray());
+    }
 
     private static T ReadEnum<T>(JsonElement value) where T : struct, Enum
     {
@@ -110,6 +127,7 @@ internal static class SourceSinglePresentationConfiguration
         var models = new HashSet<string>(StringComparer.Ordinal);
         foreach (var b in p.Bodies)
         {
+            b.ValidateChannelBindings();
             if (b.AppearanceId <= 0 || b.UnitySizeId <= 0 || string.IsNullOrEmpty(b.Gender) ||
                 string.IsNullOrEmpty(b.CurveIdentity) || string.IsNullOrEmpty(b.ClipName) ||
                 string.IsNullOrEmpty(b.SkeletonName) || !double.IsFinite(b.KeyExtent) || b.KeyExtent <= 0 ||
