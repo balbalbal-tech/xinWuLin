@@ -18,6 +18,8 @@ public sealed record SourceVisualTemplateEvidence(SourceVisualIdentity Identity,
     int TemplatePhysicalLine, string RawRowIncludingNewlineSha256, string NpcResType);
 public sealed record SourceVisualResourceReference(string Role, string Path, string GitBlob);
 
+public enum SourceVisualPresentationKind { MonsterFiveAnimations, FixedIdleOnly }
+
 // A verified *display* description. It carries no gameplay/coordinate authority.
 // Collections are read-only snapshots; construction is confined to this parser.
 public sealed class SourceVisualClientDescriptor
@@ -25,15 +27,16 @@ public sealed class SourceVisualClientDescriptor
     internal SourceVisualClientDescriptor(string id, uint map, uint prototype, uint model, string name,
         string prototypeRow, string modelRow, string resource, double scale, string scene, string sceneBlob,
         string buffer, string bufferBlob, int bufferBytes, string texture, string textureBlob,
-        SourceVisualResourceReference[] original, string[] animations)
+        SourceVisualResourceReference[] original, string[] animations, SourceVisualPresentationKind presentationKind = SourceVisualPresentationKind.MonsterFiveAnimations)
     {
-        DescriptorId=id; MobileMapId=map; PrototypeId=prototype; ModelId=model; ClientName=name;
+        PresentationKind=presentationKind; DescriptorId=id; MobileMapId=map; PrototypeId=prototype; ModelId=model; ClientName=name;
         PrototypeRowSha256=prototypeRow; ModelRowSha256=modelRow; ResourceName=resource; ModelScale=scale;
         Scene=scene; SceneGitBlob=sceneBlob; BufferPath=buffer; BufferGitBlob=bufferBlob;
         BufferByteLength=bufferBytes; TexturePath=texture; TextureGitBlob=textureBlob;
         OriginalResources=System.Array.AsReadOnly((SourceVisualResourceReference[])original.Clone());
         Animations=System.Array.AsReadOnly((string[])animations.Clone());
     }
+    public SourceVisualPresentationKind PresentationKind { get; }
     public string DescriptorId { get; } public uint MobileMapId { get; }
     public uint PrototypeId { get; } public uint ModelId { get; } public string ClientName { get; }
     public string PrototypeRowSha256 { get; } public string ModelRowSha256 { get; }
@@ -85,24 +88,35 @@ public sealed class SourceVisualCatalog
         => bindings.TryGetValue(identity,out var result) ? result : throw Bad("source_identity_not_mapped");
 
     public static SourceVisualCatalog Load(byte[] configurationJson, byte[] verifiedEvidenceJson)
+        => LoadCore(configurationJson, verifiedEvidenceJson, VerifiedEvidenceSha256, allowVersion2: false);
+
+    // This digest comes from explicit deployment input, not the evidence or mapping itself.
+    // v1 remains pinned to its original audited digest; only explicit v2 may use a new pin.
+    public static SourceVisualCatalog Load(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256)
+        => LoadCore(configurationJson, verifiedEvidenceJson, expectedEvidenceSha256, allowVersion2: true);
+
+    private static SourceVisualCatalog LoadCore(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256, bool allowVersion2)
     {
         ArgumentNullException.ThrowIfNull(configurationJson); ArgumentNullException.ThrowIfNull(verifiedEvidenceJson);
         // Snapshot caller-owned buffers: later caller mutations cannot change a validated catalog.
         Budget(configurationJson); Budget(verifiedEvidenceJson);
         var config=(byte[])configurationJson.Clone(); var evidence=(byte[])verifiedEvidenceJson.Clone();
-        if(Sha(evidence)!=VerifiedEvidenceSha256)throw Bad("evidence_digest");
-        try { return Read(config,evidence); }
+        if(expectedEvidenceSha256 is not {Length:64} || expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')) ||
+            Sha(evidence)!=expectedEvidenceSha256)throw Bad("evidence_digest");
+        try { return Read(config,evidence,expectedEvidenceSha256,allowVersion2); }
         catch(JsonException ex) { throw new InvalidDataException("source_visual_json",ex); }
         catch(FormatException ex) { throw new InvalidDataException("source_visual_value",ex); }
         catch(InvalidOperationException ex) { throw new InvalidDataException("source_visual_type",ex); }
         catch(OverflowException ex) { throw new InvalidDataException("source_visual_range",ex); }
     }
 
-    private static SourceVisualCatalog Read(byte[] config, byte[] evidence)
+    private static SourceVisualCatalog Read(byte[] config, byte[] evidence, string expectedEvidenceSha256, bool allowVersion2)
     {
         using var ed=Document(evidence); var e=ed.RootElement;
         Shape(e,"schemaVersion","historicalForeignKeyStatus","pins","sourceTemplates","clientDescriptors");
-        if(Int(e,"schemaVersion")!=1||Str(e,"historicalForeignKeyStatus")!="UNKNOWN")throw Bad("evidence_header");
+        int version=Int(e,"schemaVersion");
+        if(version is not (1 or 2) || version==2&&!allowVersion2 || version==1&&expectedEvidenceSha256!=VerifiedEvidenceSha256 ||
+            Str(e,"historicalForeignKeyStatus")!="UNKNOWN")throw Bad("evidence_header");
         var pins=ReadPins(e.GetProperty("pins"));
         var sources=Array(e,"sourceTemplates",1,32).Select(x=>ReadSource(x,pins)).ToArray();
         var sourceMap=new Dictionary<SourceVisualIdentity,SourceVisualTemplateEvidence>();
@@ -110,7 +124,7 @@ public sealed class SourceVisualCatalog
         foreach(var s in sources)
             if(!sourceMap.TryAdd(s.Identity,s)||!sourceKeys.Add((s.Identity.SourceGsMapId,s.Identity.SourceTemplateKey))||
                 !nativeHashes.Add((s.Identity.SourceGsMapId,s.Identity.SourceTemplateLookupHash)))throw Bad("duplicate_source_evidence");
-        var clients=Array(e,"clientDescriptors",1,32).Select(ReadClient).ToArray();
+        var clients=Array(e,"clientDescriptors",1,32).Select(x=>ReadClient(x,version)).ToArray();
         var clientMap=new Dictionary<string,SourceVisualClientDescriptor>(StringComparer.Ordinal);
         var clientIds=new HashSet<(uint,uint)>();
         foreach(var c in clients)
@@ -119,10 +133,10 @@ public sealed class SourceVisualCatalog
         using var cd=Document(config); var r=cd.RootElement;
         Shape(r,"schemaVersion","adapterPolicy","adapterId","historicalForeignKeyStatus","ordinaryWorldActivation",
             "matchingPolicy","missingMappingPolicy","evidenceSha256","pins","mappings");
-        if(Int(r,"schemaVersion")!=1||Str(r,"adapterPolicy")!="NEW"||Str(r,"historicalForeignKeyStatus")!="UNKNOWN"||
+        if(Int(r,"schemaVersion")!=version||Str(r,"adapterPolicy")!="NEW"||Str(r,"historicalForeignKeyStatus")!="UNKNOWN"||
             r.GetProperty("ordinaryWorldActivation").ValueKind!=JsonValueKind.False||
             Str(r,"matchingPolicy")!="explicit-source-identity-only"||Str(r,"missingMappingPolicy")!="fail-closed"||
-            Str(r,"evidenceSha256")!=VerifiedEvidenceSha256)throw Bad("adapter_policy");
+            Str(r,"evidenceSha256")!=expectedEvidenceSha256)throw Bad("adapter_policy");
         var adapterId=Str(r,"adapterId"); if(!adapterId.StartsWith("NEW-",StringComparison.Ordinal))throw Bad("adapter_id");
         if(ReadPins(r.GetProperty("pins"))!=pins)throw Bad("provenance_pin");
         var rows=Array(r,"mappings",1,32);
@@ -165,13 +179,20 @@ public sealed class SourceVisualCatalog
             identity.SourceRevisionSha1!=p.SourceRevisionSha1||identity.TemplateTableSha256!=p.TemplateTableSha256)throw Bad("source_pin");
         return new SourceVisualTemplateEvidence(identity,line,Hex(s,"rawRowIncludingNewlineSha256",64),Str(s,"npcResType"));
     }
-    private static SourceVisualClientDescriptor ReadClient(JsonElement c)
+    private static SourceVisualClientDescriptor ReadClient(JsonElement c,int version)
     {
-        Shape(c,"descriptorId","mobileMapId","prototypeId","modelId","clientName","prototypeRowSha256","modelRowSha256",
+        string[] fields=["descriptorId","mobileMapId","prototypeId","modelId","clientName","prototypeRowSha256","modelRowSha256",
             "resourceName","modelScale","scene","sceneGitBlob","bufferPath","bufferGitBlob","bufferByteLength",
-            "texturePath","textureGitBlob","originalResources","animations");
+            "texturePath","textureGitBlob","originalResources","animations"];
+        Shape(c,version==2?fields.Concat(new[]{"presentationKind"}).ToArray():fields);
+        var kind=SourceVisualPresentationKind.MonsterFiveAnimations;
+        if(version==2)kind=Str(c,"presentationKind") switch {
+            "MonsterFiveAnimations"=>SourceVisualPresentationKind.MonsterFiveAnimations,
+            "FixedIdleOnly"=>SourceVisualPresentationKind.FixedIdleOnly,
+            _=>throw Bad("presentation_kind") };
         var name=Str(c,"resourceName");
-        if(!name.StartsWith("monster_",StringComparison.Ordinal)||!name.All(x=>char.IsAsciiLetterOrDigit(x)||x=='_'))throw Bad("resource_name");
+        string prefix=kind==SourceVisualPresentationKind.MonsterFiveAnimations?"monster_":"npc_";
+        if(!name.StartsWith(prefix,StringComparison.Ordinal)||!name.All(x=>char.IsAsciiLetterOrDigit(x)||x=='_'))throw Bad("resource_name");
         var scene=Str(c,"scene"); var buffer=Str(c,"bufferPath"); var texture=Str(c,"texturePath");
         if(scene!=$"res://assets/characters/{name}.gltf"||buffer!=$"res://assets/characters/{name}.bin"||
             !texture.StartsWith("res://assets/characters/textures/",StringComparison.Ordinal)||
@@ -179,11 +200,11 @@ public sealed class SourceVisualCatalog
         uint map=UInt(c,"mobileMapId"),prototype=UInt(c,"prototypeId"),model=UInt(c,"modelId");
         int bufferBytes=Int(c,"bufferByteLength"); double scale=c.GetProperty("modelScale").GetDouble();
         if(map==0||prototype==0||model==0||bufferBytes<=0||!double.IsFinite(scale)||scale<=0||scale>100)throw Bad("client_value");
-        var required=new HashSet<string>(new[]{"idle","run","attack","hurt","death"},StringComparer.Ordinal);
-        var animations=Array(c,"animations",5,5).Select(x=>x.GetString()??throw Bad("animation_null")).ToArray();
-        if(animations.Distinct(StringComparer.Ordinal).Count()!=5||!required.SetEquals(animations))throw Bad("animation_set");
+        var required=new HashSet<string>(kind==SourceVisualPresentationKind.MonsterFiveAnimations?new[]{"idle","run","attack","hurt","death"}:new[]{"idle"},StringComparer.Ordinal);
+        var animations=Array(c,"animations",required.Count,required.Count).Select(x=>x.GetString()??throw Bad("animation_null")).ToArray();
+        if(animations.Distinct(StringComparer.Ordinal).Count()!=required.Count||!required.SetEquals(animations))throw Bad("animation_set");
         var roles=new HashSet<string>(new[]{"prefab","material","mesh","texture"}.Concat(animations.Select(x=>"animation:"+x)),StringComparer.Ordinal);
-        var refs=Array(c,"originalResources",9,9).Select(x=>
+        var refs=Array(c,"originalResources",4+required.Count,4+required.Count).Select(x=>
         {
             Shape(x,"role","path","gitBlob"); var role=Str(x,"role"); var path=Str(x,"path");
             if(!roles.Remove(role)||!path.StartsWith("Assets/",StringComparison.Ordinal)||path.Contains("..")||path.Contains('\\'))throw Bad("original_resource");
@@ -192,7 +213,7 @@ public sealed class SourceVisualCatalog
         if(roles.Count!=0||refs.Single(x=>x.Role=="texture").GitBlob!=Hex(c,"textureGitBlob",40))throw Bad("resource_closure");
         return new SourceVisualClientDescriptor(Str(c,"descriptorId"),map,prototype,model,Str(c,"clientName"),
             Hex(c,"prototypeRowSha256",64),Hex(c,"modelRowSha256",64),name,scale,scene,Hex(c,"sceneGitBlob",40),
-            buffer,Hex(c,"bufferGitBlob",40),bufferBytes,texture,Hex(c,"textureGitBlob",40),refs,animations);
+            buffer,Hex(c,"bufferGitBlob",40),bufferBytes,texture,Hex(c,"textureGitBlob",40),refs,animations,kind);
     }
 
     private static JsonDocument Document(byte[] bytes)

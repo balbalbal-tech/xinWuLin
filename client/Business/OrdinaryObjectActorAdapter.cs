@@ -4,6 +4,7 @@ using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.World;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+using Jianxia2.Shared.SourceVisuals;
 using Packet = Jianxia2.MobileWorldProtocol.Packet;
 
 namespace Jianxia2.Client.Business;
@@ -13,6 +14,8 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
 {
     private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, CancellationTokenSource Stop);
     private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, SourceNpcPresentation? Source, ActorView Actor, Label3D Label);
+    private sealed record UnsupportedPresentation(New_OrdinaryObject Entry, object Creation, string Reason);
+    private readonly Dictionary<ObjGuid, UnsupportedPresentation> unsupportedPresentations = [];
     private readonly Dictionary<ObjGuid, Pending> pending = [];
     private readonly Dictionary<ObjGuid, Shown> shown = [];
     private readonly Dictionary<ObjGuid, string> equipmentDiagnostics = [];
@@ -30,6 +33,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     internal Func<ObjGuid, CancellationToken, Task>? BeforePublish { get; set; }
     internal ActorView? Actor(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Actor;
     internal string? DisplayName(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Label.Text;
+    internal string? PresentationDiagnostic(ObjGuid guid) => unsupportedPresentations.GetValueOrDefault(guid)?.Reason;
     internal string? EquipmentDiagnostic(ObjGuid guid) => equipmentDiagnostics.GetValueOrDefault(guid);
 
     internal void Initialize(New_OrdinaryRenderScope value, Func<bool> current, Func<Vector3f, Vector3> position, string root)
@@ -66,6 +70,9 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     internal void Reconcile()
     {
         if (!Current()) { Retire(); return; }
+        foreach (var pair in unsupportedPresentations.ToArray())
+            if (!scope.Current(pair.Value.Entry) || !ReferenceEquals(pair.Value.Entry.CreationIdentity, pair.Value.Creation))
+                unsupportedPresentations.Remove(pair.Key);
         foreach (var pair in pending.ToArray())
             if (!scope.Current(pair.Value.Entry)) { pending.Remove(pair.Key); pair.Value.Stop.Cancel(); }
         foreach (var pair in shown.ToArray())
@@ -73,6 +80,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         foreach (var entry in scope.Entries)
         {
             var projection = scope.Project(entry);
+            if (QuarantineUnsupportedPresentation(entry, projection)) continue;
             if (shown.TryGetValue(entry.Guid, out var existing))
             {
                 if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset || !ReferenceEquals(existing.Source, projection.SourceNpc))
@@ -102,6 +110,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
                 : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop,visualOverride), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
+            if (QuarantineUnsupportedPresentation(load.Entry, projection)) return;
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
                 female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (load.Source?.Visual.Client.Scene ?? visualOverride?.ModelPath ?? presentation!.ModelPath),
@@ -127,6 +136,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             // Never publish the snapshot captured before asynchronous asset work.
             projection = scope.Project(load.Entry);
             if (projection.Asset != load.Asset || !ReferenceEquals(projection.SourceNpc, load.Source)) throw new InvalidDataException("ordinary_asset_changed_during_load");
+            if (QuarantineUnsupportedPresentation(load.Entry, projection)) return;
             Apply(candidate, label, projection);
             shown.Add(load.Entry.Guid, new(load.Entry, load.Creation, load.Asset, load.Source, candidate, label));
             candidate.Visible = true; candidate = null;
@@ -147,8 +157,9 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
+        bool fixedIdle = IsFixedIdleSource(value);
         var visualOverride=value.SourceNpc is not null ? null : visualCatalog.Resolve(value.Guid.Uid,value.Asset);
-        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, (value.SourceNpc is not null || OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true))+(value.SourceNpc is not null ? "（原GS地图展示验证，战斗未启用）" : visualOverride is null?"":"（"+visualOverride.Notice+"）");
+        label.Text = OrdinaryOverheadName.Format(value.Name, value.Level, (!fixedIdle && (value.SourceNpc is not null || OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats == true)))+(value.SourceNpc is not null ? "（原GS地图展示验证，战斗未启用）" : visualOverride is null?"":"（"+visualOverride.Notice+"）");
         ApplyReceivedOverheadHealth(actor, value);
         if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
             actor.SetRemotePlayerRunAnimationSpeed(rate);
@@ -176,8 +187,34 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : OrdinaryNpcPresentations.Require(value.Asset).FallbackHeading));
         actor.SetSourceScale((float)(value.SourceNpc?.Visual.Client.ModelScale ?? 1));
     }
+    private bool QuarantineUnsupportedPresentation(New_OrdinaryObject entry, New_OrdinaryRenderProjection value)
+    {
+        if (unsupportedPresentations.TryGetValue(entry.Guid, out var existing))
+        {
+            if (ReferenceEquals(existing.Entry, entry) && ReferenceEquals(existing.Creation, entry.CreationIdentity)) return true;
+            unsupportedPresentations.Remove(entry.Guid); // A new creation may retry presentation normally.
+        }
+        if (!IsFixedIdleSource(value) || (!value.Moving && !value.Dead)) return false;
+        const string reason = "source_fixed_idle_unsupported_state";
+        unsupportedPresentations.Add(entry.Guid, new(entry, entry.CreationIdentity, reason));
+        if (pending.Remove(entry.Guid, out var load)) load.Stop.Cancel();
+        if (shown.Remove(entry.Guid, out var visible)) Release(visible.Actor);
+        equipmentDiagnostics.Remove(entry.Guid);
+        // Presentation capability mismatch is local to this creation, never a session failure.
+        GD.PushWarning("ordinary_presentation:" + entry.Guid.Raw.ToString("x16") + ":" + reason);
+        return true;
+    }
+
+    private static bool IsFixedIdleSource(New_OrdinaryRenderProjection value) =>
+        value.SourceNpc?.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
+
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {
+        if (IsFixedIdleSource(value))
+        {
+            if (actor.OverheadHealth is { } fixedBar) { fixedBar.Visible = false; fixedBar.SetProcess(false); }
+            return;
+        }
         if (value.SourceNpc is null && scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1 &&
             OrdinaryNpcPresentations.Find(value.Asset)?.ShowCombatStats != true) return;
         // Exact admitted82/85 values. The combat creature uses its own received
@@ -211,7 +248,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         var retiring = pending.Values.ToArray(); pending.Clear();
         foreach (var load in retiring) load.Stop.Cancel();
         foreach (var value in shown.Values) Release(value.Actor);
-        shown.Clear(); equipmentDiagnostics.Clear(); DisposeSerialIfRetired();
+        shown.Clear(); equipmentDiagnostics.Clear(); unsupportedPresentations.Clear(); DisposeSerialIfRetired();
     }
     private void DisposeSerialIfRetired()
     { if (!active && ActiveLoads == 0 && !serialDisposed) { serialDisposed = true; serial.Dispose(); } }

@@ -20,7 +20,7 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     string SourceInventorySha256,string MapsPackageSha256,string NavigationSha256,string ExpectedPlanSha256,
     string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles,
     int? LaunchSchemaVersion=null,SourceRuntimeMapBindingReference? RuntimeMapBinding=null,
-    SourcePopulationCatalogReference? PopulationCatalog=null);
+    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed class SourceWorldStartup
@@ -96,7 +96,10 @@ public sealed class SourceWorldStartup
         binding.RequireSourceInventory(map);
         if(map.IdentitySha256!=c.SourceInventorySha256)throw new InvalidDataException("source_world_inventory_pin");
         if(!Path.IsPathFullyQualified(c.VisualCatalogPath)||!Path.IsPathFullyQualified(c.VisualEvidencePath))throw new InvalidDataException("source_world_visual_path");
-        var visuals=SourceVisualCatalog.Load(ReadBounded(c.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes),ReadBounded(c.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes));
+        var visualConfig=ReadBounded(c.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes);
+        var visualEvidence=ReadBounded(c.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes);
+        var visuals=c.VisualEvidenceSha256 is null?SourceVisualCatalog.Load(visualConfig,visualEvidence):
+            SourceVisualCatalog.Load(visualConfig,visualEvidence,c.VisualEvidenceSha256);
         var nav=MetricNavigation.Load(navigationPath,binding.MobileMap);
         var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
         var plan=SourceWorldPlanner.Compile(catalog,map,visuals,new(400,20,200,RetainedFixtureCount,2,512L*1024*1024),new SourceAnchorCyclePreviewV1(map.IdentitySha256,400),display,configuredPopulation?.RuntimePolicy);

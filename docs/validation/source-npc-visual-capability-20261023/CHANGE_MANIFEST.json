@@ -1,0 +1,69 @@
+{
+  "baseCommit": "85d15bda51bc07855ea33febbdad4e69e33f0f68",
+  "files": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileSourceWorldLaunchOptions.cs",
+      "bytes": 3453,
+      "sha256": "9da08ace8bf963d1e09ac5d8c739af6a43a848954232827f04e940021087aec4",
+      "baseGitBlob": "7abc5f54304b338493c9edb5dfa56aa4bf12b54a"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 11830,
+      "sha256": "7d01e020383ce2d0a78c61d865e1db2a4c78dfa97b9e471843550fc4b85b7364",
+      "baseGitBlob": "b39888ab4c271277866447e2e3bbbfe910e8ffc3"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+      "bytes": 18856,
+      "sha256": "c1dcf095ea35e4099a8758d55c3fd2e5b6c11b2c33c7706cafb3eaf7939a1917",
+      "baseGitBlob": "e2ea346b630c1c25004255bc21c2e7f4f7a9a680"
+    },
+    {
+      "path": "tests/SourceVisualCapabilities/Program.cs",
+      "bytes": 5693,
+      "sha256": "8ef43237c680caceb320994ed0d58db256fca1b3b0472d405f430a9dda24bfb8"
+    },
+    {
+      "path": "tests/SourceVisualCapabilities/SourceVisualCapabilities.Tests.csproj",
+      "bytes": 392,
+      "sha256": "6cb7172d8a9ca4fee0eecb9e85ee2038b1a4d0e9deb1ed7f39f034ee487af895"
+    },
+    {
+      "path": "tools/source-visual-capabilities/README.md",
+      "bytes": 3871,
+      "sha256": "feb42f3ebe068c65042e4075164a576d56108a875714ced6fdf5ded532473daf"
+    },
+    {
+      "path": "client/Business/MobileBootstrapAssets.SourceWorld.cs",
+      "sha256": "7677551d3c2579ee0b7895508d33a7c76ab586840013c3c92dfd7c088203f2b5",
+      "bytes": 11672,
+      "baseGitBlob": "774671e1894f3c4f117cdc554e5bc902a84d01be"
+    },
+    {
+      "path": "client/Business/OrdinaryObjectActorAdapter.cs",
+      "sha256": "8d0a7f37228713fa2138f21df406e6b16cc10e0bea09b1e033630132561c618c",
+      "bytes": 16952,
+      "baseGitBlob": "8c4257386074a4af884256e2faf3ae7bf62cc4a0"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "4155e25add409944f24caa1e973824e77874b035e33fe84778870e69ea8949c8",
+      "bytes": 37922,
+      "baseGitBlob": "3ef3da36c32a4a20e76b226a25942b82f89eaef0",
+      "baseRef": "eb1ed16"
+    }
+  ],
+  "csharpTestsAuthored": 12,
+  "csharpTestsExecuted": false,
+  "compiled": false,
+  "gameAcceptance": false,
+  "newMappings": 0,
+  "newRuntimeUids": 0,
+  "clientActorCandidate": "npc-client-capability-v3-20261023 only; upstream 82/83 plus per-creation quarantine",
+  "clientCapabilityModelCasesPassed": 12,
+  "clientLifecycleModelCasesPassed": 7,
+  "clientUpstreamContractModelCasesPassed": 14,
+  "clientManifestSha256": "31414e16b3d24101514cfa12ffd845207be4d203bb14fd9dc01ee021e5fbd2de",
+  "scope": "Valid complete82/83 state quarantine only; dynamic observer not expanded; identity/pin failures stay strict"
+}

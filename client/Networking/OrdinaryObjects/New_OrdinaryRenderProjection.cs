@@ -1,5 +1,6 @@
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+using Jianxia2.Shared.SourceVisuals;
 using Jianxia2.MobileAttributeProtocol;
 using Packet = Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.OrdinaryObjects;
@@ -102,21 +103,28 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         if (source is null || !source.Current || source.Owner.Instance != instance || message.Guid != source.Guid ||
             message.Guid.ServerId != 0 || message.Body is not CreatureCreateBody body) throw Invalid("source_identity");
         var row = source.Instance; var template = source.Template; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
+        bool fixedIdle = source.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
+        bool quarantineMoving = fixedIdle && move.IsMoving;
+        // Validate real path shape without enabling path simulation. Only the adapter decides
+        // local per-creation quarantine; malformed state and identity still fail strictly.
+        if (quarantineMoving) _ = OrdinaryPathState.From82(message);
         // NEW stationary display: source native0 is +nativeY, mapped by the
         // server to scene +Z. No client inverse projection or per-species rule.
         if (row.NativeDirection64 != 0 || loc.Position != new Vector3f(row.X, row.Y, row.Z) || loc.Direction != new Vector3f(0, 0, 1) ||
             loc.ModelId != template.ModelId || unit.CharPrototypeId != template.PrototypeId || body.Creature.SpawnId != row.RuntimeUid ||
             NameOf(body.Creature.NameOverride) != template.DisplayName || loc.LifeTimeMilliseconds != -1 ||
             loc.MasterGuid != default || !string.IsNullOrEmpty(loc.MasterName) || loc.AttachGuid != default || !string.IsNullOrEmpty(loc.AttachNode) ||
-            unit.IsDead || unit.IsInCombat || unit.Buffs.Count != 0 || unit.CooldownGroups.Groups.Length != 3 ||
-            unit.CooldownGroups.Groups.Any(g => g.Cooldowns.Count != 0) || move.IsMoving || move.IsTurning || move.Points.Count != 0 ||
-            move.FacePosition != default || move.TargetPosition != default || move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)
+            (!fixedIdle && unit.IsDead) || unit.IsInCombat || unit.Buffs.Count != 0 || unit.CooldownGroups.Groups.Length != 3 ||
+            unit.CooldownGroups.Groups.Any(g => g.Cooldowns.Count != 0) || (!quarantineMoving && (move.IsMoving || move.IsTurning || move.Points.Count != 0 ||
+            move.FacePosition != default || move.TargetPosition != default || move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)))
             throw Invalid("source_display_state");
         if (body.Values32.Length != body.PropertyCount32 || body.Values64.Length != body.PropertyCount64 ||
-            body.Values32[4] != template.Level || body.Values64[3] != template.InitialHp || body.Values64[4] != template.InitialHp ||
+            body.Values32[4] != template.Level ||
+            (fixedIdle && unit.IsDead ? body.Values64[3] < 0 || body.Values64[3] > template.InitialHp : body.Values64[3] != template.InitialHp) ||
+            body.Values64[4] != template.InitialHp ||
             body.Values32[18] != -1 || body.Values32.Where((value, index) => index is not (4 or 18)).Any(value => value != 0) ||
             body.Values64.Where((value, index) => index is not (3 or 4)).Any(value => value != 0)) throw Invalid("source_stats");
-        return new(message.Guid, OrdinaryAssetContract.SourceNpc, loc.Position, template.DisplayName, false, 0,
+        return new(message.Guid, OrdinaryAssetContract.SourceNpc, loc.Position, template.DisplayName, unit.IsDead, 0, Moving: move.IsMoving,
             Health64: body.Values64[3], MaximumHealth64: body.Values64[4], Level: body.Values32[4], SourceNpc: source);
     }
     internal static void ValidateFemaleEquipment(IReadOnlyList<ItemInSlot> equipment,ObjGuid owner)
@@ -393,7 +401,7 @@ public sealed class New_OrdinaryRenderScope
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
         var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowsPath(entry.Guid),AllowWestCreature,definitions.GetValueOrDefault(entry.Guid),AllowCrossMapRemote,AllowEquipment,AllowFemalePlayer, SourceRoster?.Find(entry.Guid));
-        return value with { Position=entry.RemoteSpellStopPosition ?? value.Position, Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
+        return value with { Position=entry.RemoteSpellStopPosition ?? value.Position, Name=entry.HasRename ? entry.RenamedName ?? string.Empty : value.Name, Moving=value.SourceNpc is not null ? value.Moving : entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && (SourceRoster is null || SourceRoster.Find(entry.Guid) is not null) && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);

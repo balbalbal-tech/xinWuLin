@@ -85,17 +85,24 @@ internal static partial class MobileBootstrapAssets
         // The type can only be constructed by SourceVisualCatalog after its
         // pinned evidence and configurable prototype/model binding are checked.
         // No species table, name heuristic, fallback model or gameplay data here.
+        var expectedAnimations = descriptor.PresentationKind switch
+        {
+            SourceVisualPresentationKind.MonsterFiveAnimations => new[] { "idle", "run", "attack", "hurt", "death" },
+            SourceVisualPresentationKind.FixedIdleOnly => new[] { "idle" },
+            _ => throw SourceAssetError("presentation_kind")
+        };
+        string expectedPrefix = descriptor.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly ? "npc_" : "monster_";
         if (descriptor.MobileMapId == 0 || descriptor.PrototypeId == 0 || descriptor.ModelId == 0 ||
             !double.IsFinite(descriptor.ModelScale) || descriptor.ModelScale <= 0 || descriptor.ModelScale > 100 ||
             descriptor.BufferByteLength <= 0 ||
-            !descriptor.ResourceName.StartsWith("monster_", StringComparison.Ordinal) ||
+            !descriptor.ResourceName.StartsWith(expectedPrefix, StringComparison.Ordinal) ||
             !descriptor.ResourceName.All(c => char.IsAsciiLetterOrDigit(c) || c == '_') ||
             descriptor.Scene != SourceModelLoader.AssetRoot + descriptor.ResourceName + ".gltf" ||
             descriptor.BufferPath != SourceModelLoader.AssetRoot + descriptor.ResourceName + ".bin" ||
             !descriptor.TexturePath.StartsWith(SourceModelLoader.AssetRoot, StringComparison.Ordinal) ||
             !TexturePath.IsMatch(descriptor.TexturePath[SourceModelLoader.AssetRoot.Length..]) ||
-            descriptor.Animations.Count != 5 ||
-            !descriptor.Animations.ToHashSet(StringComparer.Ordinal).SetEquals(new[] { "idle", "run", "attack", "hurt", "death" }))
+            descriptor.Animations.Count != expectedAnimations.Length ||
+            !descriptor.Animations.ToHashSet(StringComparer.Ordinal).SetEquals(expectedAnimations))
             throw SourceAssetError("descriptor");
     }
 
