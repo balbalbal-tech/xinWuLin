@@ -1,0 +1,65 @@
+{
+  "baseCommit": "85d15bda51bc07855ea33febbdad4e69e33f0f68",
+  "dependsOn": "NPC visual capability joint 9-file candidate, explicit FixedIdleOnly shared enum",
+  "files": [
+    {
+      "path": "server-business/Online/SourceFixedRuntimeFactory.cs",
+      "bytes": 3858,
+      "sha256": "1f6a123c16ea8f936fae4bc657f2ce6dde7c3704b3571c24777ad78ccce6b2e4",
+      "newFile": true
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedTemplate.cs",
+      "bytes": 5053,
+      "sha256": "b20625d6b675133660934c4c30126b27a8fd15d283cc903c099cf0995602013d",
+      "newFile": true
+    },
+    {
+      "path": "shared/SourceWorld/SourceTypedFixedPlan.cs",
+      "bytes": 7328,
+      "sha256": "5db6ee324ca437fd1fbc765dfb02d88b4095d0661e411ff022f00d8a731070c2",
+      "newFile": true
+    },
+    {
+      "path": "tests/SourceTypedFixed/Program.cs",
+      "bytes": 3924,
+      "sha256": "953e188c28484a79d52f1b1e0389037b7cc499948e28edcb5a266d77be873383",
+      "newFile": true
+    },
+    {
+      "path": "tests/SourceTypedFixed/SourceTypedFixed.Tests.csproj",
+      "bytes": 942,
+      "sha256": "a46675df2887c49a0c5c762682c0e283d1c74a9f81602a88c203077f34a19ee1",
+      "newFile": true
+    },
+    {
+      "path": "tests/SourceTypedFixed/SyntheticVisualFixture.cs",
+      "bytes": 3661,
+      "sha256": "c12b3a260ff025a9e2509b356e80f1f53a02a4473fec2cb3b32323af824042ea",
+      "newFile": true
+    },
+    {
+      "path": "tools/typed-fixed-runtime/README.md",
+      "bytes": 3793,
+      "sha256": "b806daccb5ced4e59c4e980901b962034d74c8870a8804d0189ec68634bf1c40",
+      "newFile": true
+    }
+  ],
+  "nativeEvidence": {
+    "New_SourceStationaryInitialization.cs": "bf4186e4c3c7e68735144120b3632bbc8fefe521",
+    "NewSourceStationaryNpcRuntime.cs": "80d0fd0aca17e5288c0c3b8f90fc9bb73064525a"
+  },
+  "staticAssertionsPassed": 9,
+  "csharpSyntheticCasesAuthored": 14,
+  "csharpTestsExecuted": false,
+  "nativeLeaseExecuted": false,
+  "compiled": false,
+  "gameAcceptance": false,
+  "runtimeActivation": false,
+  "newMappings": 0,
+  "wireChanges": false,
+  "scope": "Typed original fixed records, explicit NEW policy, preallocation and actual native budget-pool root factory. No world membership or wire activation.",
+  "revision": "v2-actual-root-location-readback",
+  "supersedesManifestSha256": "b4ba2d8d6f6152cccf086a319e69bcc0aaed36b53af1ac1313b646b13d92c55c",
+  "locationReadback": "PrivateShimLocation: checked BaseX+(OffsetX>>10), BaseY+(OffsetY>>10), actual Direction==0; no constructor-cache proof"
+}

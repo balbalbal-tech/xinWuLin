@@ -1,0 +1,82 @@
+using System.Globalization;
+using System.Text;
+using Jianxia2.Shared.SourceVisuals;
+
+namespace Jianxia2.Shared.SourceWorld;
+
+/// <summary>Fixed-record source facts. Empty numeric source cells stay unknown, never engine defaults.</summary>
+public sealed class SourceFixedTemplate
+{
+    public SourceSpawnMapIdentity Map { get; }
+    public SourceSpawnFileDigest Table { get; }
+    public int PhysicalLine { get; }
+    public string RowSha256 { get; }
+    public string Key { get; }
+    public uint LookupHash { get; }
+    public IReadOnlyList<string> Cells { get; }
+    public int? SourceKind { get; }
+    public int? SourceLevel { get; }
+    public int? SourceHp { get; }
+    public SourceVisualBinding? Visual { get; }
+    public string VisualCatalogSha256 { get; }
+    public string IdentitySha256 { get; }
+    private SourceFixedTemplate(SourceSpawnMapIdentity map,SourceSpawnFileDigest table,int line,string row,
+        uint keyHash,string[] cells,SourceVisualCatalog visuals)
+    {
+        Map=map;Table=table;PhysicalLine=line;RowSha256=row;Key=cells[0];LookupHash=keyHash;
+        Cells=Array.AsReadOnly(cells);SourceKind=Optional(cells,2);SourceLevel=Optional(cells,40);SourceHp=Optional(cells,5);
+        visuals.TryResolve(new(map.SourceGsMapId,Key,keyHash,map.RevisionSha1,table.Sha256,row),out var visual);
+        if(visual is not null && visual.Source.TemplatePhysicalLine!=line)throw Bad("visual_line");
+        Visual=visual;VisualCatalogSha256=visuals.ConfigurationSha256;
+        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write("source-fixed-template-v1");w.Write(map.IdentitySha256);
+            w.Write(table.VirtualPath);w.Write(table.Sha256);w.Write(line);w.Write(row);w.Write(Key);w.Write(keyHash);
+            w.Write(VisualCatalogSha256);w.Write(visual?.Client.DescriptorId??"");});
+    }
+    public static SourceFixedTemplate Create(SourceSpawnMapIdentity map,SourceSpawnFileDigest table,int physicalLine,
+        string rowSha256,uint keyHash,IEnumerable<string> cells,SourceVisualCatalog visuals)
+    {
+        ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(table);
+        ArgumentNullException.ThrowIfNull(cells);ArgumentNullException.ThrowIfNull(visuals);map.RequireFile(table);
+        var copy=cells.Take(55).ToArray();
+        if(copy.Length!=54||copy.Any(c=>c is null||c.IndexOfAny(['\t','\r','\n','\0'])>=0)||
+            string.IsNullOrWhiteSpace(copy[0])||physicalLine<2||keyHash==0)throw Bad("row");
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        rowSha256=SourceSpawnIdentity.Hex(rowSha256,64,"fixed_row_sha");
+        if(SourceSpawnIdentity.Sha(gbk.GetBytes(string.Join('\t',copy)))!=rowSha256)throw Bad("row_hash");
+        if(visuals.Pins.SourceRevisionSha1!=map.RevisionSha1||visuals.Pins.TemplateTableSha256!=table.Sha256||
+            "\\"+visuals.Pins.TemplateTablePath.Replace('/','\\')!=table.VirtualPath)throw Bad("source_pin");
+        return new(map,table,physicalLine,rowSha256,keyHash,copy,visuals);
+    }
+    private static int? Optional(string[] cells,int column)
+    {
+        string raw=cells[column-1];if(raw.Length==0)return null;
+        if(!int.TryParse(raw,NumberStyles.Integer,CultureInfo.InvariantCulture,out int value))throw Bad("numeric_column_"+column);
+        return value;
+    }
+    private static SourceSpawnDescriptorException Bad(string code)=>new("source_fixed_template_"+code);
+}
+
+/// <summary>Explicit NEW engine-only initialization. Values below are not restored source attributes.</summary>
+public sealed class NewFixedNoncombatPolicy
+{
+    public const string Profile="NEW-fixed-noncombat-display-v1";
+    public int InternalLevel { get; }
+    public int InternalHp { get; }
+    public int InternalKind=>0;
+    public int InternalHpRecoveryGate=>0;
+    public IReadOnlyList<int> AcceptedSourceKinds { get; }
+    public string Reason { get; }
+    public string IdentitySha256 { get; }
+    public NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason)
+    {
+        ArgumentNullException.ThrowIfNull(acceptedSourceKinds);
+        var kinds=acceptedSourceKinds.Take(257).ToArray();
+        if(profile!=Profile||internalLevel is <1 or >ushort.MaxValue||internalHp is <1 or >1_000_000||
+            kinds.Length is <1 or >256||kinds.Any(k=>k is <0 or >255)||kinds.Distinct().Count()!=kinds.Length||
+            string.IsNullOrWhiteSpace(reason)||reason.Length>1024)throw new SourceSpawnDescriptorException("fixed_noncombat_policy");
+        Array.Sort(kinds);InternalLevel=internalLevel;InternalHp=internalHp;AcceptedSourceKinds=Array.AsReadOnly(kinds);Reason=reason;
+        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write(Profile);w.Write(internalLevel);w.Write(internalHp);
+            w.Write(InternalKind);w.Write(InternalHpRecoveryGate);w.Write(kinds.Length);foreach(int k in kinds)w.Write(k);w.Write(reason);});
+    }
+}
