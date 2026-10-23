@@ -1,0 +1,160 @@
+{
+  "baseCommit": "aca2c7eec2a6a42b017d569239f0fe4601abeb03",
+  "codeManifestSha256": "ad386eb8de0210c9ca4baa8fff093b450f97753099c7d37d448e1f1e6d038a3c",
+  "pureRunChecks": 119,
+  "pureBuildWarnings": 0,
+  "pureBuildErrors": 0,
+  "compileOnlyProjects": [
+    "CombatTestAreaClient",
+    "CombatTestAreaSingleRegression",
+    "Task273Navigation"
+  ],
+  "compileOnlyEachWarnings": 0,
+  "compileOnlyEachErrors": 0,
+  "oldConsumersRun": false,
+  "gameOrNetworkRun": false,
+  "projectPathAudit": {
+    "base": "aca2c7eec2a6a42b017d569239f0fe4601abeb03",
+    "tree": "aab3597250fff1f15c998616d477172ed12237d1",
+    "truncated": false,
+    "metadataPaths": 1177,
+    "uniqueExactBlobs": 722,
+    "directSharedCompileMatches": [
+      {
+        "path": "tests/CombatTestAreaClient/CombatTestAreaClient.csproj",
+        "blob": "8d2ff40a7941db08c978bb38ad1826df5305ae0d",
+        "include": "$(SourceRoot)/shared/*.cs"
+      },
+      {
+        "path": "tests/CombatTestAreaSingleRegression/CombatTestAreaSingleRegression.csproj",
+        "blob": "8d2ff40a7941db08c978bb38ad1826df5305ae0d",
+        "include": "$(SourceRoot)/shared/*.cs"
+      },
+      {
+        "path": "tests/Task273Navigation/Task273Navigation.Tests.csproj",
+        "blob": "c1007500100dad78a4349347384877aaa09ae262",
+        "include": "$(BaselineRoot)/shared/*.cs"
+      }
+    ],
+    "boundary": "Repository declared Include paths only; external property overrides not enumerated."
+  },
+  "closureInputs": [
+    {
+      "path": "shared/SourceWorld/SourceWorldWire.cs",
+      "blob": "ce6145f6667bcfe5a465989ee5c3f5989da8c512"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedRosterV1.cs",
+      "blob": "176362bd293e033c98e19f7c8c2b6f7ce58f9fbe"
+    },
+    {
+      "path": "client/Business/AdventureMapProfiles.cs",
+      "blob": "9cfec8505a19c771dc40a0c9ffa582513d11e912"
+    },
+    {
+      "path": "client/Business/CombatTestWorldContract.cs",
+      "blob": "d60ea73e947adf9cefc752377bf8b8ed87521c2e"
+    },
+    {
+      "path": "client/Business/FactionTravelAssets.cs",
+      "blob": "e5a9ab0af9042e64ca6bedf8050e436acbbbd4cd"
+    },
+    {
+      "path": "client/Business/StationAssets.cs",
+      "blob": "87e0dce780e09d3fcac240c0bf1006f1ea0952de"
+    },
+    {
+      "path": "client/Business/CombatTestMapAssets.cs",
+      "blob": "c2f8fdc71ff52451b9010f1a9945d645a6627d87"
+    },
+    {
+      "path": "client/World/SourceGroundSampler.cs",
+      "blob": "02e45aaa6d79bdbfab6f4a6920c462de91d332ec"
+    }
+  ],
+  "logs": [
+    {
+      "name": "build-final.log",
+      "sha256": "dce23f014bfc87680640c1c2bfa47dfb99aae406b3308028792818d7a95f0477"
+    },
+    {
+      "name": "run-final.log",
+      "sha256": "d4863a4f9099d00d66644ac3bf4b4e4679c702e55db51b17326b9b02f2ff258b"
+    },
+    {
+      "name": "CombatTestAreaSingleRegression-closure2-build.log",
+      "sha256": "0f3d551be967220e818be452008901cd8c9ba01b2e808be02bc21b877511a31f"
+    },
+    {
+      "name": "Task273Navigation-closure2-build.log",
+      "sha256": "5df262ab70cba63572ed987585408320dc22553ce0942340f7943706a930a556"
+    },
+    {
+      "name": "CombatTestAreaClient-final-build.log",
+      "sha256": "e330099ca79ffdf48e9d224999e8a17a71fa44918d06aa357f497dbd4257435f"
+    }
+  ],
+  "fullClient": {
+    "baseCommit": "aca2c7eec2a6a42b017d569239f0fe4601abeb03",
+    "codeManifestSha256": "ad386eb8de0210c9ca4baa8fff093b450f97753099c7d37d448e1f1e6d038a3c",
+    "baselineClientInputs": 1456,
+    "verifiedBaselineAndOverlayInputs": 1462,
+    "postBuildDrift": false,
+    "sdk": "8.0.426",
+    "GodotDotnetSdk": "4.6.3",
+    "clientBuild": {
+      "warnings": 0,
+      "errors": 0,
+      "exitCode": 0,
+      "elapsed": "00:01:54.13",
+      "logSha256": "119e8cb3bebe4e6e51796a567fca05c10f9fd3a1c8651d68ca022717f98a4487"
+    },
+    "projects": [
+      {
+        "name": "EnduranceCampLayout",
+        "buildExitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "run": true,
+        "buildLogSha256": "4f90e860d2229933c5ffe8f011e9296854720e93def4b68eff992e46abcc0163"
+      },
+      {
+        "name": "CombatTestAreaClient",
+        "buildExitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "run": false,
+        "buildLogSha256": "bc94dfe7f78e462b74a66be3132491d8ad6cedff1c855880af2073e7ae02edeb"
+      },
+      {
+        "name": "CombatTestAreaSingleRegression",
+        "buildExitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "run": false,
+        "buildLogSha256": "aabb5599c9be6d0ca06cd0b59df5dd14093d8b3047029826acb9a7f7d9e5d931"
+      },
+      {
+        "name": "Task273Navigation",
+        "buildExitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "run": false,
+        "buildLogSha256": "dc08e3596128d31c16936b47b2e0211cfbbe219ef1fbd065c092051832f67024"
+      }
+    ],
+    "pureCampChecks": 119,
+    "pureRunLogSha256": "d4863a4f9099d00d66644ac3bf4b4e4679c702e55db51b17326b9b02f2ff258b",
+    "clientEmbeddedResourcesUnchanged": 7,
+    "sharedOldEmbeddedResourcesUnchanged": 3,
+    "newSharedEmbeddedResource": {
+      "logicalName": "Jianxia2.EnduranceCampLayout.v2",
+      "bytes": 7140,
+      "sha256": "25d2c5b96cbc012d5e1dcd0ee274d1ea74a8e6951f91665c24047a36e8311a97"
+    },
+    "assemblyLoadedForResourceAudit": false,
+    "hostBuiltInThisRun": false,
+    "networkListenerGodotProbeGameRun": false
+  },
+  "fullClientResultSha256": "40984805da8f5bdf685353a3f3a1c7c12427f1ddf05cc0b7e47ed33f56fb5618"
+}

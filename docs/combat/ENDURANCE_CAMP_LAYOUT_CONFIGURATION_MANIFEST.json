@@ -1,0 +1,67 @@
+{
+  "baseCommit": "aca2c7eec2a6a42b017d569239f0fe4601abeb03",
+  "codeManifestSha256": "ad386eb8de0210c9ca4baa8fff093b450f97753099c7d37d448e1f1e6d038a3c",
+  "files": [
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "sha256": "181ab1704a37aaf3f41bc75f4428d2d274e3b1a234c670066170e97b0416eaf4",
+      "bytes": 1153,
+      "baselineBlob": "0d6ea3241fbe2f766fdf8b5ca25f59c7dd3a5ca9"
+    },
+    {
+      "path": "shared/MobileBladeEnduranceCampContract.cs",
+      "sha256": "44bea921abc70ec029c39b4054e18a4cc83c02277b865f5d630a6ea654feffe7",
+      "bytes": 6309,
+      "baselineBlob": "4543a60fdf354e96437a08bf926071b97f64ec86"
+    },
+    {
+      "path": "shared/Resources/endurance-camp-layout-v2.json",
+      "sha256": "25d2c5b96cbc012d5e1dcd0ee274d1ea74a8e6951f91665c24047a36e8311a97",
+      "bytes": 7140,
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/CombatTestAreaClient/CombatTestAreaClient.csproj",
+      "sha256": "c158519478d7f0394dda2a83e8bedf81aaf412746de96c907326922eab41fcf3",
+      "bytes": 916,
+      "baselineBlob": "8d2ff40a7941db08c978bb38ad1826df5305ae0d"
+    },
+    {
+      "path": "tests/CombatTestAreaSingleRegression/CombatTestAreaSingleRegression.csproj",
+      "sha256": "c158519478d7f0394dda2a83e8bedf81aaf412746de96c907326922eab41fcf3",
+      "bytes": 916,
+      "baselineBlob": "8d2ff40a7941db08c978bb38ad1826df5305ae0d"
+    },
+    {
+      "path": "tests/EnduranceCampLayout/EnduranceCampLayout.csproj",
+      "sha256": "e648c21b080274f3122a14765325786c211160050a6cfa65af518b33a5db6b78",
+      "bytes": 409,
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/EnduranceCampLayout/Program.cs",
+      "sha256": "7d52f07d1f28a74470d06f50dcac7da523bf3697642159e3d87ffd0a445b6a66",
+      "bytes": 6140,
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/Task273Navigation/Task273Navigation.Tests.csproj",
+      "sha256": "e11734ca7ba96f84e2e16a725248e7d7346f9eedba7a1ed9548d3f4d04af8b73",
+      "bytes": 2336,
+      "baselineBlob": "c1007500100dad78a4349347384877aaa09ae262"
+    },
+    {
+      "path": "docs/combat/ENDURANCE_CAMP_LAYOUT_CONFIGURATION.md",
+      "sha256": "0de1c218b597b2848a84335d5633c6cd8b88643195b1b1711761629c1817f6b0",
+      "bytes": 4985,
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/ENDURANCE_CAMP_LAYOUT_VALIDATION.json",
+      "sha256": "85d2211024c8aaf45aee7f498d9250106b58a017f50dbffd2b50d8f3ec8d2869",
+      "bytes": 5400,
+      "baselineBlob": null
+    }
+  ],
+  "scope": "Default-preserving NEW28 camp JSON configuration; 3 explicit direct-link project closures; no gameplay execution or Host rebuild"
+}

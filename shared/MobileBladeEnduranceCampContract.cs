@@ -7,36 +7,61 @@ public static class MobileBladeEnduranceCampContract
     public const string PolicyId="NEW-menu25-near-portal-passive-camp-v2";
     public const int CatalogVersion=2;
     public const int CampTargets=28,MaximumTargets=29;
-    public static readonly IReadOnlyList<MobileOrdinaryDefinition> TargetCatalog=Array.AsReadOnly(new MobileOrdinaryDefinition[]{
-        new(8,28733,1183,4058,"无赖",63.5f,0,11.5f,0,0,0),
-        new(8,28734,1183,4058,"无赖",59.5f,0,7.5f,0,0,0),
-        new(8,28735,1183,4058,"无赖",69.0f,0,13.0f,0,0,0),
-        new(8,28736,1183,4058,"无赖",65.0f,0,17.0f,0,0,0),
-        new(8,28742,1183,4058,"无赖",59.5f,0,15.5f,0,0,0),
-        new(8,28743,1183,4058,"无赖",70.5f,0,18.5f,0,0,0),
-        new(8,28744,1183,4058,"无赖",55.5f,0,11.5f,0,0,0),
-        new(8,28745,1183,4058,"无赖",54.0f,0,6.0f,0,0,0),
-        new(8,28746,1183,4058,"无赖",65.5f,0,22.5f,0,0,0),
-        new(8,28747,1183,4058,"无赖",60.0f,0,21.0f,0,0,0),
-        new(8,28748,1183,4058,"无赖",54.0f,0,17.0f,0,0,0),
-        new(8,28782,1183,4058,"无赖",71.0f,0,24.0f,0,0,0),
-        new(8,28783,1183,4058,"无赖",50.0f,0,11.0f,0,0,0),
-        new(8,28784,1183,4058,"无赖",48.5f,0,5.5f,0,0,0),
-        new(8,28785,1183,4058,"无赖",66.0f,0,28.0f,0,0,0),
-        new(8,28787,1183,4058,"无赖",55.5f,0,24.0f,0,0,0),
-        new(8,28788,1183,4058,"无赖",60.5f,0,26.5f,0,0,0),
-        new(8,28789,1183,4058,"无赖",49.5f,0,20.0f,0,0,0),
-        new(8,28790,1183,4058,"无赖",71.5f,0,29.5f,0,0,0),
-        new(8,28791,1183,4058,"无赖",46.5f,0,15.5f,0,0,0),
-        new(8,28817,1183,4058,"无赖",44.0f,0,8.5f,0,0,0),
-        new(8,28818,1183,4058,"无赖",50.0f,0,25.5f,0,0,0),
-        new(8,28819,1183,4058,"无赖",56.0f,0,29.5f,0,0,0),
-        new(8,28820,1183,4058,"无赖",66.0f,0,33.5f,0,0,0),
-        new(8,28821,1183,4058,"无赖",60.5f,0,32.5f,0,0,0),
-        new(8,28824,1183,4058,"无赖",44.0f,0,20.5f,0,0,0),
-        new(8,28825,1183,4058,"无赖",38.5f,0,8.0f,0,0,0),
-        new(8,28826,1183,4058,"无赖",41.0f,0,14.5f,0,0,0),
-    });
+    public const string LayoutResourceName="Jianxia2.EnduranceCampLayout.v2";
+    public const int MaximumLayoutBytes=16384;
+    public static readonly IReadOnlyList<MobileOrdinaryDefinition> TargetCatalog=ReadLayout();
+    private static IReadOnlyList<MobileOrdinaryDefinition> ReadLayout()
+    {
+        using var stream=typeof(MobileBladeEnduranceCampContract).Assembly.GetManifestResourceStream(LayoutResourceName)
+            ??throw new InvalidDataException("endurance_camp_layout_resource");
+        if(stream.Length is <1 or >MaximumLayoutBytes)throw new InvalidDataException("endurance_camp_layout_budget");
+        byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1)throw new InvalidDataException("endurance_camp_layout_budget");
+        return ValidateLayoutConfiguration(bytes);
+    }
+    public static IReadOnlyList<MobileOrdinaryDefinition> ValidateLayoutConfiguration(byte[] bytes)
+    {
+        ArgumentNullException.ThrowIfNull(bytes);
+        if(bytes.Length is <1 or >MaximumLayoutBytes)throw new InvalidDataException("endurance_camp_layout_budget");
+        try
+        {
+            using var document=System.Text.Json.JsonDocument.Parse(bytes,new System.Text.Json.JsonDocumentOptions{MaxDepth=4});
+            var root=document.RootElement;
+            Keys(root,"schema","policyId","catalogVersion","targets");
+            if(root.GetProperty("schema").GetString()!="NEW-endurance-camp-layout-v2"||root.GetProperty("policyId").GetString()!=PolicyId||root.GetProperty("catalogVersion").GetInt32()!=CatalogVersion)
+                throw new InvalidDataException("endurance_camp_layout_header");
+            var rows=root.GetProperty("targets");
+            if(rows.ValueKind!=System.Text.Json.JsonValueKind.Array||rows.GetArrayLength()!=CampTargets)throw new InvalidDataException("endurance_camp_layout_count");
+            // Existing field29 identity capability, not a new ID registry. The
+            // root28732 is not a camp member. Source coordinates are not reused.
+            var expected=MobileBladeRootFieldContract.TargetCatalog.Where(d=>d.SpawnId!=MobileBladeRootEnduranceContract.TargetUid).ToArray();
+            if(expected.Length!=CampTargets)throw new InvalidDataException("endurance_camp_identity_catalog");
+            var result=new List<MobileOrdinaryDefinition>();var ids=new HashSet<uint>();var positions=new HashSet<(float,float)>();int index=0;
+            foreach(var row in rows.EnumerateArray())
+            {
+                Keys(row,"mapId","spawnId","prototypeId","modelId","name","x","y","z","headingDegrees","leftWeapon","rightWeapon");
+                var value=new MobileOrdinaryDefinition(row.GetProperty("mapId").GetUInt32(),row.GetProperty("spawnId").GetUInt32(),row.GetProperty("prototypeId").GetUInt32(),row.GetProperty("modelId").GetUInt32(),row.GetProperty("name").GetString()!,row.GetProperty("x").GetSingle(),row.GetProperty("y").GetSingle(),row.GetProperty("z").GetSingle(),row.GetProperty("headingDegrees").GetSingle(),row.GetProperty("leftWeapon").GetInt32(),row.GetProperty("rightWeapon").GetInt32());
+                var source=expected[index++];
+                if(!ids.Add(value.SpawnId)||value.SpawnId!=source.SpawnId||value.MapId!=source.MapId||value.PrototypeId!=source.PrototypeId||value.ModelId!=source.ModelId||value.Name!=source.Name||value.LeftWeapon!=source.LeftWeapon||value.RightWeapon!=source.RightWeapon)
+                    throw new InvalidDataException("endurance_camp_layout_identity");
+                // NEW defensive coordinate ceiling, not a GS distance/unit claim.
+                // Real map navigation admission is still mandatory in the Host.
+                if(!float.IsFinite(value.X)||!float.IsFinite(value.Z)||Math.Abs(value.X)>4096||Math.Abs(value.Z)>4096||value.Y!=0||value.HeadingDegrees!=0||!positions.Add((value.X,value.Z)))
+                    throw new InvalidDataException("endurance_camp_layout_coordinate");
+                result.Add(value);
+            }
+            return result.AsReadOnly();
+        }
+        catch(Exception error) when(error is System.Text.Json.JsonException or InvalidOperationException or FormatException or OverflowException)
+        {throw new InvalidDataException("endurance_camp_layout_shape",error);}
+    }
+    private static void Keys(System.Text.Json.JsonElement value,params string[] expected)
+    {
+        if(value.ValueKind!=System.Text.Json.JsonValueKind.Object)throw new InvalidDataException("endurance_camp_layout_object");
+        var keys=value.EnumerateObject().Select(p=>p.Name).ToArray();
+        if(keys.Length!=expected.Length||keys.Distinct(StringComparer.Ordinal).Count()!=keys.Length||!keys.ToHashSet(StringComparer.Ordinal).SetEquals(expected))
+            throw new InvalidDataException("endurance_camp_layout_keys");
+    }
     public static bool IsCampTarget(uint uid)=>TargetCatalog.Any(d=>d.SpawnId==uid);
     public static bool IsTarget(uint uid)=>uid==MobileBladeRootEnduranceContract.TargetUid||IsCampTarget(uid);
     public static bool IsTargetsShapeValid(IReadOnlyList<MobileBladeRootFieldTarget>? values)=>values is not null&&values.Count<=MaximumTargets&&

@@ -7,4 +7,5 @@
     <Content Include="../config/runtime-skill-costs.json" Link="config/runtime-skill-costs.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 <ItemGroup><EmbeddedResource Include="../config/combat-test/equipment-visual-aliases.v1.json" LogicalName="CombatTestEquipment.VisualAliases" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="Resources/endurance-camp-layout-v2.json" LogicalName="Jianxia2.EnduranceCampLayout.v2" /></ItemGroup>
 </Project>
