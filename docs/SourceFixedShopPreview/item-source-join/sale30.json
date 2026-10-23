@@ -1,0 +1,927 @@
+{
+  "version": 1,
+  "kind": "source-only-goods-column123-item-column234-join",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "saleArgument": 30,
+  "buysellPhysicalLine": 31,
+  "rowHashConvention": "content excludes terminator; withTerminator includes exact source CRLF; preview wire uses withTerminator",
+  "buysellRowContentSha256": "496ab2d9296401aae32e51f5fe1a791cb29d027255c57b5696e7167eff710448",
+  "buysellRowWithTerminatorSha256": "4b8efd41142fc2a97a9b0459e39b82c473348fa1d02c57c4b8a54b585f2bfe0a",
+  "shopPins": {
+    "goods.txt": "b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56",
+    "buysell.txt": "73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee"
+  },
+  "itemManifestSha256": "4855bfbe3ae89b609e94af84218813edd78ca7a84174dc1e56bf32b26b48d4c6",
+  "tables": [
+    {
+      "path": "settings/item/cap.txt",
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "headerSha256": "801ce96bf28b72b4b02105bfb226160e4eb63c94e6d16b7f346d8ee2e647ebb0"
+    },
+    {
+      "path": "settings/item/cloth.txt",
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "headerSha256": "87d00f9e3498a7063ab0c3ba2c3dbedb10eb35dd586497163f221142a026751f"
+    },
+    {
+      "path": "settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "headerSha256": "fe3a899a83dae669d6b17c96cf19e9e502a7242e04aec4964c6e5601033ae472"
+    },
+    {
+      "path": "settings/item/shoe.txt",
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "headerSha256": "7346c082643fb2165a175f5522609b6c84faf75257edfd44d759fc56bac3cb87"
+    },
+    {
+      "path": "settings/item/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "headerSha256": "26ec95ab219062b75a337ef3d562a4b5d72c1e4f8807b2104392a3d434415f3c"
+    },
+    {
+      "path": "settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "headerSha256": "4d064f28117d5cd827ca1b75e55c47f48a2ba3f6890a704274f14c1154c7a940"
+    }
+  ],
+  "goodsTupleHeaders": [
+    "道具种类",
+    "具体类别",
+    "详细类别"
+  ],
+  "itemTupleHeaders": [
+    "大类型",
+    "副类型",
+    "详细类别"
+  ],
+  "summary": {
+    "unique-source-row": 16,
+    "not-in-six-tables": 8
+  },
+  "offers": [
+    {
+      "sourceSlot": 0,
+      "goodsReference": 126,
+      "goodsPhysicalLine": 127,
+      "goodsRowContentSha256": "50554fce290188d7cc91cb0ecf57e4b0f62fe058c1c503f1152a240e9d3a691b",
+      "goodsRowWithTerminatorSha256": "8f326649a68a53742a5afa039848af60e032ab218172587e9a9dd890f7923ef1",
+      "sourceTuple": [
+        1,
+        0,
+        2
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "金创散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 54,
+          "rowContentSha256": "224883b806b8510f077e251d6569e0e71ac9494efaa62628d76c6b09e995d965",
+          "rowWithTerminatorSha256": "8a96804fab30809ff410ae24a09ab4576d44955601097e219cbf4a0e47092959",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "金创散",
+          "tuple": [
+            1,
+            0,
+            2
+          ],
+          "rawEffects": [
+            "state_life_restore_per8f",
+            "",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 1,
+      "goodsReference": 127,
+      "goodsPhysicalLine": 128,
+      "goodsRowContentSha256": "678438dcab8ca33f477085c0eeb7d0d2f09021edcb315bceb5a5feac546b9573",
+      "goodsRowWithTerminatorSha256": "46d991baaa7fbb244eb9ca733e063e5558c040b30357045345297fdcb88c3aac",
+      "sourceTuple": [
+        1,
+        0,
+        3
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "止血散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 55,
+          "rowContentSha256": "2c067ae4559e1cc06b886a8f05f70a7d1f6db9ec9a3440375c205ca266cfa3db",
+          "rowWithTerminatorSha256": "c86ac5604d353a7837c4ae79ba9a20a60f4265da76c32db632ff09eebb633b03",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "止血散",
+          "tuple": [
+            1,
+            0,
+            3
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 2,
+      "goodsReference": 128,
+      "goodsPhysicalLine": 129,
+      "goodsRowContentSha256": "c8a2e7d8a4c51b5fd96589e448ba6c0a71f8d314a8b29941625d2d67f6538c7f",
+      "goodsRowWithTerminatorSha256": "a650421c73aec8307c2a28ca43bcf326d5f93dc5e92f0ec25c3cae9e1a85433d",
+      "sourceTuple": [
+        1,
+        0,
+        4
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "白云散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 56,
+          "rowContentSha256": "0dbb1fbaab2ca0fe1d09a26e11d076f03a5f822b425282a73ef767b54c71e997",
+          "rowWithTerminatorSha256": "874dfe7d4f60b0891aa0586d1fe03944551ffc82761a1138969d8de1abe443b8",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "白云散",
+          "tuple": [
+            1,
+            0,
+            4
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "",
+            "state_life_per_per8f",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 3,
+      "goodsReference": 131,
+      "goodsPhysicalLine": 132,
+      "goodsRowContentSha256": "2f9000cc451b526e535293ea3c15d0484c388436b94d13a72b67e534bf999d23",
+      "goodsRowWithTerminatorSha256": "353dda779144e87ef91413c7538629b7c412e2d85798d06b84065bae419d7359",
+      "sourceTuple": [
+        1,
+        0,
+        7
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "小还丹",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 59,
+          "rowContentSha256": "d30f531077c387824c3fb1d5c3ca145d11c2d1c297d18aa05cc961b82f34d06b",
+          "rowWithTerminatorSha256": "1303b5264d0b47382a6c413ab658a40b0fcac6f6b6fe9242dd3d59e7fcdc56c2",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "小还丹",
+          "tuple": [
+            1,
+            0,
+            7
+          ],
+          "rawEffects": [
+            "state_neili_restore_per8f",
+            "",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 4,
+      "goodsReference": 132,
+      "goodsPhysicalLine": 133,
+      "goodsRowContentSha256": "ad253fa33eff8ae2e802d532ec8ab6fc2e2ad71da0e3abddeec6a49b931c18b5",
+      "goodsRowWithTerminatorSha256": "6cb0bc2335a1482220d03081c5584a9b0fac0076a2a9289157efea4bb35de9f6",
+      "sourceTuple": [
+        1,
+        0,
+        8
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "还阳丹",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 60,
+          "rowContentSha256": "20bcb13d9ff518f376c146d8ccc78a33078907411d80521ef1b74a79b4d633f4",
+          "rowWithTerminatorSha256": "5c8d34210440a0da3e8cee2633b5b797be55cd9c1b9d0a5aed8f97eacb7c54dc",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "还阳丹",
+          "tuple": [
+            1,
+            0,
+            8
+          ],
+          "rawEffects": [
+            "state_neili_per_per8f",
+            "",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 5,
+      "goodsReference": 133,
+      "goodsPhysicalLine": 134,
+      "goodsRowContentSha256": "b3b9e0aa5bfcc63efc8ba9b062742000f25b487494e05163b7ad35a0a6a9b81e",
+      "goodsRowWithTerminatorSha256": "b00bcf2dd06e1361a4de838ce88b57de094f7ee14f6c6bd48d9e2d3f573bca78",
+      "sourceTuple": [
+        1,
+        0,
+        9
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "大还丹",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 61,
+          "rowContentSha256": "e35e2b2125a0e62d9b2406b4875f22cebc5a5e4c8bbcd5e09da01a015979be07",
+          "rowWithTerminatorSha256": "7170e8e482d4837017f5ca309c382761984c02512b82ea10056e93c94a590d94",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "大还丹",
+          "tuple": [
+            1,
+            0,
+            9
+          ],
+          "rawEffects": [
+            "state_neili_per_per8f",
+            "",
+            "state_neili_per_per8f",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 6,
+      "goodsReference": 136,
+      "goodsPhysicalLine": 137,
+      "goodsRowContentSha256": "8b626b8feaed171c635f43f425090e24bd5bbae8f6280f499dc57f0d040eda34",
+      "goodsRowWithTerminatorSha256": "9ac2fa01f07ba67afadfcbc4f59ef4eed2d5a676d80243e22d4d85f285f46a30",
+      "sourceTuple": [
+        1,
+        0,
+        12
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "清心散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 64,
+          "rowContentSha256": "02137c9563e7843fc11ad10812ec5c8d7cb36232a4a60fdd47fe93160d88b8c3",
+          "rowWithTerminatorSha256": "4a701533393d2e893f389f2a90a63889be5631109f2f97012afd8cee6685449d",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "清心散",
+          "tuple": [
+            1,
+            0,
+            12
+          ],
+          "rawEffects": [
+            "state_life_restore_per8f",
+            "state_neili_restore_per8f",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 7,
+      "goodsReference": 137,
+      "goodsPhysicalLine": 138,
+      "goodsRowContentSha256": "42c11c57d778d52d997abc9ff94cf990198d0e6254ab3ad484779af708bedb4a",
+      "goodsRowWithTerminatorSha256": "78971bbcb2994bbdbec22b787e36277a7498c1c75d81518581150481bdfb9fac",
+      "sourceTuple": [
+        1,
+        0,
+        13
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "益气散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 65,
+          "rowContentSha256": "15429bebf05de1384a1b98cd281d2c7a95e97b06ac4e2fb95c8d79f66d0a5e62",
+          "rowWithTerminatorSha256": "82b63ca73da2c73367aaaa589638b26fd7ec4eae3a6cc3b9acb5dd534afe1a77",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "益气散",
+          "tuple": [
+            1,
+            0,
+            13
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "state_neili_per_per8f",
+            "",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 8,
+      "goodsReference": 138,
+      "goodsPhysicalLine": 139,
+      "goodsRowContentSha256": "c6e470181e995506cf3e4b3416bcbe7230d83dea096fffea023c7f3f104ee2fe",
+      "goodsRowWithTerminatorSha256": "73da450eb118c27d208e275936c5c7a6fc7dc0ac5eb7fb75745866e43d613308",
+      "sourceTuple": [
+        1,
+        0,
+        14
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "玉灵散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 66,
+          "rowContentSha256": "d224e17125acbaaca7e1b80621f3daffc9b5e096b1aae9f0f3fba67599c4929e",
+          "rowWithTerminatorSha256": "b071cb0c1f561f9eb28f4e94073ac205e36a16cae3773f233cca3ca7f48a6e94",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "玉灵散",
+          "tuple": [
+            1,
+            0,
+            14
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "state_neili_per_per8f",
+            "state_life_per_per8f",
+            "state_neili_per_per8f"
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 9,
+      "goodsReference": 1374,
+      "goodsPhysicalLine": 1375,
+      "goodsRowContentSha256": "7d5328ffd0439bc1967b72d39310ed7d259a29624bc9de0b9f2df7b7c46ee4f6",
+      "goodsRowWithTerminatorSha256": "44fde90ef7ef8ed11b9459011b05d7ea49a77f0799a1dcb62d235ed4159c7b81",
+      "sourceTuple": [
+        2,
+        0,
+        351
+      ],
+      "sourceAnnotation": "露水",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 10,
+      "goodsReference": 2605,
+      "goodsPhysicalLine": 2606,
+      "goodsRowContentSha256": "d011114688daddc77de4ef71550668eef738ff552ef1a96f165849e0a824fcd0",
+      "goodsRowWithTerminatorSha256": "692e574d2382fca37cc05136ecf21957e13092510843ad0423387d3034301adf",
+      "sourceTuple": [
+        2,
+        0,
+        351
+      ],
+      "sourceAnnotation": "露水",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 11,
+      "goodsReference": 4794,
+      "goodsPhysicalLine": 4795,
+      "goodsRowContentSha256": "67df552769c2592461362aed88371ccd290d0101d2086619991c98b2f2bbbb1c",
+      "goodsRowWithTerminatorSha256": "851fe1fe5a43188498c63f5f59111197dd9a77a84762e8015841472d64429733",
+      "sourceTuple": [
+        1,
+        0,
+        32
+      ],
+      "sourceAnnotation": "九转回魂丹",
+      "status": "unique-source-row",
+      "candidateSourceName": "九转回魂丹",
+      "annotationAgreement": true,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 84,
+          "rowContentSha256": "9c427ce62192c89d3c4402eefbd197b9e8222bf4e85614da65c152333ed3a26a",
+          "rowWithTerminatorSha256": "719110c548ca37f12b0aae2afe8d64a4213935772b9a1f56c8632688b1f8d145",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "九转回魂丹",
+          "tuple": [
+            1,
+            0,
+            32
+          ],
+          "rawEffects": [
+            "imme_life_percent_add",
+            "imme_mana_percent_add",
+            "imme_life_percent_add",
+            "imme_mana_percent_add"
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 12,
+      "goodsReference": 140,
+      "goodsPhysicalLine": 141,
+      "goodsRowContentSha256": "520f548ab74cf6407864efe6c50ca0a7826e1da845df476a71c9b53925b85200",
+      "goodsRowWithTerminatorSha256": "9a99c05d57aadb91646d5ae1fea283e1af5e10e8436921098a2dfb958125330d",
+      "sourceTuple": [
+        1,
+        0,
+        16
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "生生造化散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 68,
+          "rowContentSha256": "ee11043d877135994708cfa9eacea7416291d7ee6973b906177dade1a7e847b3",
+          "rowWithTerminatorSha256": "8a17f53fa68da4c35eb6e7c3a8b54a3df41d0473b4e5577010ab0e7a96bd1baa",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "生生造化散",
+          "tuple": [
+            1,
+            0,
+            16
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "state_neili_per_per8f",
+            "state_life_per_per8f",
+            "state_neili_per_per8f"
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 13,
+      "goodsReference": 130,
+      "goodsPhysicalLine": 131,
+      "goodsRowContentSha256": "73f11906868347b59e2f794b259bc8172a8a654cffe4d1cd07e8a399c3f993dc",
+      "goodsRowWithTerminatorSha256": "dac19d19a9cc2bcd0d06e53ff2d3d8781b8484d9b194ab8649f3647f73f0ce92",
+      "sourceTuple": [
+        1,
+        0,
+        6
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "黑玉断续膏",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 58,
+          "rowContentSha256": "a6784a83b1a16b588b8b8d78223e1379bdb7c5a7a44279ffe48cb620d5eb3f79",
+          "rowWithTerminatorSha256": "bc73492aca8d22a40d94dc80e8ae6e9a434832de9d5607a7a80fa4b786e6f969",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "黑玉断续膏",
+          "tuple": [
+            1,
+            0,
+            6
+          ],
+          "rawEffects": [
+            "state_life_per_per8f",
+            "",
+            "state_life_per_per8f",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 14,
+      "goodsReference": 135,
+      "goodsPhysicalLine": 136,
+      "goodsRowContentSha256": "b36ede4314f4332c250f24e4d18599ca9785f0d859a247313baa6a9e7cc4f26f",
+      "goodsRowWithTerminatorSha256": "b6f25d190e1380f52ace7d393a842d211568d11bcb9650b1c56ca0cb9ed22b04",
+      "sourceTuple": [
+        1,
+        0,
+        11
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "万物归元丹",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 63,
+          "rowContentSha256": "6a90471bc8c171f8db1dcf194a126af8522f3ba2c23674d9b8a1a65240eeeee3",
+          "rowWithTerminatorSha256": "b66a1b311d6c960ae88df5198a9362afc5bbfda7e3f65a2e9c9285620f7c3575",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "万物归元丹",
+          "tuple": [
+            1,
+            0,
+            11
+          ],
+          "rawEffects": [
+            "state_neili_per_per8f",
+            "",
+            "state_neili_per_per8f",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 15,
+      "goodsReference": 150,
+      "goodsPhysicalLine": 151,
+      "goodsRowContentSha256": "06f929292ab0c52b1ff90adc7c3e014c2a1fe2350001462135a23de22928ced2",
+      "goodsRowWithTerminatorSha256": "a1013dc01d40b2c79c15505b32aa7715254ad9c45be4611915d066d0a67593ba",
+      "sourceTuple": [
+        1,
+        0,
+        26
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "大日炎阳散",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 78,
+          "rowContentSha256": "2a01b4195feea725c2802cfe85c4ebbad2bef310762050cb7417eb2c81c66dfb",
+          "rowWithTerminatorSha256": "9794be61afeb127920ef65e3925e6d508e422a5be86b4519c070aab6d8f94970",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "大日炎阳散",
+          "tuple": [
+            1,
+            0,
+            26
+          ],
+          "rawEffects": [
+            "state_cure_inside_wound",
+            "",
+            "state_cure_inside_wound",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 16,
+      "goodsReference": 145,
+      "goodsPhysicalLine": 146,
+      "goodsRowContentSha256": "414c46d6f3975d5c1143f67aed3ecf20dc98d68b5023b3dac8cb498021208c4f",
+      "goodsRowWithTerminatorSha256": "ad3c76be0290a4a09c4db75caf996b05e7c674bb397caaa83636b904ab2fd799",
+      "sourceTuple": [
+        1,
+        0,
+        21
+      ],
+      "sourceAnnotation": "",
+      "status": "unique-source-row",
+      "candidateSourceName": "奔星却月丹",
+      "annotationAgreement": null,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 73,
+          "rowContentSha256": "6b0bbbed2c385caf12f7c593c0e430f4da9043d4313ff13fde990be415f837be",
+          "rowWithTerminatorSha256": "26c378dd7efb0a57b5ac9cc59a58802c0d0153499b4b10320ced8ef9937ca364",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "奔星却月丹",
+          "tuple": [
+            1,
+            0,
+            21
+          ],
+          "rawEffects": [
+            "state_cure_outside_wound",
+            "",
+            "state_cure_outside_wound",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 17,
+      "goodsReference": 4795,
+      "goodsPhysicalLine": 4796,
+      "goodsRowContentSha256": "d4989bcd6b320fb1cf20bf62d002278d57550b0164bdbbae66684467284dbdbb",
+      "goodsRowWithTerminatorSha256": "95eaccdc55ea2006468c7c06a28d90074144ae6c04f5218ba2b4077140182722",
+      "sourceTuple": [
+        2,
+        1,
+        503
+      ],
+      "sourceAnnotation": "无痕水",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 18,
+      "goodsReference": 4796,
+      "goodsPhysicalLine": 4797,
+      "goodsRowContentSha256": "70297ddc052837f0c41080419465978c29259ac111444737891d5a1cad2a8f2e",
+      "goodsRowWithTerminatorSha256": "13ca0115802b837d22a283d0e1b004e2a7548b988ca93fb09fef425bdfd563ee",
+      "sourceTuple": [
+        2,
+        1,
+        504
+      ],
+      "sourceAnnotation": "女娲精石",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 19,
+      "goodsReference": 4797,
+      "goodsPhysicalLine": 4798,
+      "goodsRowContentSha256": "8ebd67ba6e23bf29ab095b306b3b3bcdb226896a31b8897b7f0d5be3822522e1",
+      "goodsRowWithTerminatorSha256": "5c6c3cc1674a87b6e6f947f630abd80de5dc4f12f04d4d1a289715ad352f8174",
+      "sourceTuple": [
+        2,
+        1,
+        148
+      ],
+      "sourceAnnotation": "小块金犀",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 20,
+      "goodsReference": 4798,
+      "goodsPhysicalLine": 4799,
+      "goodsRowContentSha256": "9e10fef3b69427d7d34c24992cc28deceb1939c6388df50bf88a7fec6aa2ab89",
+      "goodsRowWithTerminatorSha256": "a385de0164be8eee42d546e6dc5e122e1921a1504ad903640451642c641d91f3",
+      "sourceTuple": [
+        2,
+        1,
+        149
+      ],
+      "sourceAnnotation": "金犀",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 21,
+      "goodsReference": 4799,
+      "goodsPhysicalLine": 4800,
+      "goodsRowContentSha256": "575db6b28273730e9eae2ed6686ef3c0b064d7d3fe356b9740b01d8cc0c3fa52",
+      "goodsRowWithTerminatorSha256": "72e13b855ca3a040726bfe723987b37505847a4f34f52319fb77131d7fc18912",
+      "sourceTuple": [
+        1,
+        1,
+        1
+      ],
+      "sourceAnnotation": "窝头",
+      "status": "unique-source-row",
+      "candidateSourceName": "窝头",
+      "annotationAgreement": true,
+      "matches": [
+        {
+          "path": "settings/item/usable.txt",
+          "physicalLine": 40,
+          "rowContentSha256": "2646e0e7fafbc139f6926fe960faa8c6952454f5699f11d37a2a35cedbe40031",
+          "rowWithTerminatorSha256": "7f7b4ec4ec26c7f2096a6e94ac08989cc7f9afdbcb5c7e92b89b88db86c93923",
+          "fileSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+          "name": "窝头",
+          "tuple": [
+            1,
+            1,
+            1
+          ],
+          "rawEffects": [
+            "state_stamina_restore_per8f",
+            "",
+            "state_stamina_restore_per8f",
+            ""
+          ],
+          "script": ""
+        }
+      ],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 22,
+      "goodsReference": 4800,
+      "goodsPhysicalLine": 4801,
+      "goodsRowContentSha256": "d75880fd2aa0c71b764aea24eca572b177319ee54e03fde57a0016f8348787ee",
+      "goodsRowWithTerminatorSha256": "e84b54253b71d1318eaf2c3075d8cc0efc7dc8faa842742da64e5f7a14a3077d",
+      "sourceTuple": [
+        2,
+        80,
+        231
+      ],
+      "sourceAnnotation": "杨门高级战马",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    },
+    {
+      "sourceSlot": 23,
+      "goodsReference": 4801,
+      "goodsPhysicalLine": 4802,
+      "goodsRowContentSha256": "d0052bfe7e7fdaaec5e7beb684001858e394e54017beae75a1f7c663fd83803d",
+      "goodsRowWithTerminatorSha256": "52b51e7356c58e7ba19551f0d67fd7f2fa19b67f37e0d6717c6fdeb52d774267",
+      "sourceTuple": [
+        0,
+        105,
+        24
+      ],
+      "sourceAnnotation": "元帅战马",
+      "status": "not-in-six-tables",
+      "candidateSourceName": null,
+      "annotationAgreement": null,
+      "matches": [],
+      "runtimeItemCreateVerified": false,
+      "canUse": false,
+      "canTransact": false,
+      "finalPrice": null,
+      "currency": null
+    }
+  ]
+}

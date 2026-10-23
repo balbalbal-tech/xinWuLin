@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "path": "docs/SourceFixedShopPreview/item-source-join/README.md",
+      "baselineBlob": null,
+      "sha256": "f0c48dc875a0285308402e72debc251421a7fda46a059b35b81e9725519f34fd"
+    },
+    {
+      "path": "docs/SourceFixedShopPreview/item-source-join/check.py",
+      "baselineBlob": null,
+      "sha256": "bf50b75f32f9d15a0dbdca848abad8420ebc0f3e861f728fc28ab62ebb24606a"
+    },
+    {
+      "path": "docs/SourceFixedShopPreview/item-source-join/join.py",
+      "baselineBlob": null,
+      "sha256": "41649dacce805671502c7aeac02e47b12359731987ab4da2c9da2e166eac3305"
+    },
+    {
+      "path": "docs/SourceFixedShopPreview/item-source-join/sale30.json",
+      "baselineBlob": null,
+      "sha256": "e407b4bc606f0ec0ed55ff202fe058880ad68ae1516ef75756b999f43fb5160a"
+    }
+  ],
+  "scope": "Offline source-only evidence. No Host/client consumer or purchase/use enablement.",
+  "validation": "Python generator and check.py run: exact reproduction,24/16/8,missing names remain null,duplicate slots preserved,both row hash conventions,manifest drift and no-overwrite rejection. Explicit item tuple header semantics checked. No runtime ability."
+}
