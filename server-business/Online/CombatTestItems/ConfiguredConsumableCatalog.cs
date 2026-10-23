@@ -6,8 +6,8 @@ using Jianxia2.SourceEvidence;
 namespace Jianxia2.BusinessHost.CombatTestItems;
 
 // Separate from equipment: no model, equipment slot or automatic grant action.
-// This initial deployment is empty; a reviewed quantity/receipt policy is required
-// before an item is activated. Source cooldown is evidence, not milliseconds.
+// Deployment selections use the independent typed quantity/receipt policy.
+// Source cooldown remains evidence, not milliseconds.
 internal sealed class ConfiguredConsumableCatalog
 {
     internal const string Profile="static-immediate-percent-consumable-v1";

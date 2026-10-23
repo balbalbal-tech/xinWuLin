@@ -1,0 +1,37 @@
+{
+  "baseCommit": "35cc3795680e683f4cc33caf1caad982051639d2",
+  "files": [
+    {
+      "path": "docs/equipment/JIUZHUAN_CONFIGURED_SELECTION.md",
+      "baselineBlob": null,
+      "sha256": "2e64d1e62eea694361b77f512c9d7a8b5853f0a0c56cd56eaafdc7b13d7658da"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredConsumableCatalog.cs",
+      "baselineBlob": "1b2436c0cc2e1764726c62308fc5cd378a8c2160",
+      "sha256": "6430bdbe56b83af90cd874c8f43d6711a5ac9928b94f68c945ba86aafccdba4e"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json",
+      "baselineBlob": "3fc330f0029a7d1950154a86c4f0f128c3759db6",
+      "sha256": "c105eccc3c0c1ef2226fb5eb6b1e52a2cc570cf4d4dd7d2b3edbaba1871ce03d"
+    },
+    {
+      "path": "tests/ConfiguredConsumables/Program.cs",
+      "baselineBlob": "c9b854cfb3f37964470f3d218693136fc417fa79",
+      "sha256": "b4c24ed46a45eb515d4e7a1ea3b738c8e418f4402554983aec0946fb7fe3d054"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "29be5fbed7fca3bf5e1202cc813ef0336e4dc2a9",
+      "sha256": "4306a744137d9ca588d21efcca39b7a5ad41042084e8372a01dc6d42f6f56e0e"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "baselineBlob": "6648a9e319c7fd92963f3bf86ec5c3c36216c964",
+      "sha256": "e80aaa74638defe5a7ed432a35813fcb77bb49f6e8ac844a60374a051d4cd4ff"
+    }
+  ],
+  "validation": "Static only; C# and gameplay not executed",
+  "selectionSha256": "c105eccc3c0c1ef2226fb5eb6b1e52a2cc570cf4d4dd7d2b3edbaba1871ce03d"
+}

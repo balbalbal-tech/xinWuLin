@@ -53,10 +53,41 @@ Reject(()=>Validate(forgedBody),"save revalidation rejects alias moved to unsupp
 Reject(()=>CombatTestItemPolicy.EquippedStats(forgedPlayer),"forged profile cannot consume alias stats");
 Check(Apply(forgedBody,"equip",aliasId,1,2)=="combat_test_item_state_invalid","female forged alias cannot equip");
 Check(!CombatTestItemPolicy.View(forgedBody,id,2000).Single().CanEquip,"female alias cannot be advertised equipable");
-// Empty consumable deployment is a real authority refusal, not a mocked item.
-Check(ConfiguredConsumableCatalog.Registry.Definitions.Count==0,"consumable stage remains inactive");
-Check(!CombatTestItemPolicy.IsGrantAction("grant-configured-consumable:1/0/32"),"undeployed candidate action refused");
-var unopened=Fresh();Check(Apply(unopened,"grant-configured-consumable:1/0/32")=="combat_test_item_action_unknown","undeployed grant cannot mutate");
+// Real deployed consumable, independent from equipment and legacy potion issuance.
+var consumable=ConfiguredConsumableCatalog.Registry.Definitions.Single(d=>d.Key=="1/0/32");
+string consumableAction=CombatTestItemPolicy.ConfiguredConsumableAction(consumable.Key);
+Check(CombatTestItemPolicy.IsGrantAction(consumableAction),"deployed canonical consumable action");
+foreach(string bad in new[]{"grant-configured-consumable:1/0/33","grant-configured-consumable:01/0/32","grant-configured-item:1/0/32","grant-configured-consumable:1/0/32 "})
+ Check(!CombatTestItemPolicy.IsGrantAction(bad),"undeployed, noncanonical and cross-profile action refused");
+var medicine=Fresh();Check(Apply(medicine,consumableAction) is null,"new source item grant");
+var medicineItem=medicine.AdventurePlayers[id].Inventory.Items.Values.Single();long medicineId=medicineItem.InstanceId;
+Check(medicineItem.Quantity==1&&CombatTestItemPolicy.Matches(medicineItem,consumable),"NEW quantity1 with exact source definition");
+Check(medicine.CombatTestWorld!.Players[id].Items!.Grants.Single().CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity,"independent selection identity");
+Validate(Clone(medicine));checks++;
+var wrongIdentity=Clone(medicine);wrongIdentity.CombatTestWorld!.Players[id].Items!.Grants.Single().CatalogSha256=ConfiguredCombatTestItemCatalog.Registry.Identity;
+Reject(()=>Validate(wrongIdentity),"equipment selection identity cannot authorize medicine");
+var wrongQuantity=Clone(medicine);wrongQuantity.AdventurePlayers[id].Inventory.Items[medicineId].Quantity=2;
+Reject(()=>Validate(wrongQuantity),"grant1 cannot become stack2");
+medicine.AdventurePlayers[id].Hp=1;medicine.CombatTestWorld!.Players[id].Resources.Mana=0;
+Check(CombatTestItemPolicy.View(medicine,id,2000).Single().CanUse,"generic consumable view permits real recovery");
+Check(Apply(medicine,"use-potion",medicineId,1) is null,"real source percentage recovery");
+Check(medicine.AdventurePlayers[id].Hp==100&&medicine.CombatTestWorld!.Players[id].Resources.Mana==100,"HP and MP source100 percent");
+Check(!medicine.AdventurePlayers[id].Inventory.Items.ContainsKey(medicineId)&&medicine.AdventurePlayers[id].Inventory.FreeCells==64,"stack1 reaches0 and frees cell");
+var medicineLedger=medicine.CombatTestWorld!.Players[id].Items!;
+Check(medicineLedger.Issued[medicineId].TotalGranted==1&&medicineLedger.Issued[medicineId].TotalConsumed==1,"zero stock retained in conserved ledger");
+Check(medicineLedger.CooldownUntilUnixMs[consumable.SourceEffectId]==medicineLedger.Uses.Single().AcceptedUnixMs+1000,"NEW1000ms not source5400 converted");
+Check(Apply(medicine,consumableAction)=="combat_test_configured_consumable_already_owned","once-only remains after consumption");
+Check(Apply(medicine,"use-potion",medicineId,1)=="combat_test_item_not_in_bag","deleted stack cannot be reused");
+Check(Apply(medicine,"grant-potions") is null,"legacy refill remains separate");
+Check(!medicine.AdventurePlayers[id].Inventory.Items.Values.Any(i=>CombatTestItemPolicy.Matches(i,consumable)),"old990 refill never recreates configured medicine");
+Validate(Clone(medicine));checks++;
+// Current deployments cannot honestly fill64 cells by normal grants: verify the bound.
+int maximumGrantCells=CombatTestItemPins.Items.Count(d=>!d.IsPotion)+CombatTestItemPins.Items.Where(d=>d.IsPotion).Sum(d=>(CombatTestItemPolicy.PotionStock+d.MaximumStack-1)/d.MaximumStack)+CombatTestAppearanceWeaponCatalog.Pins.Count+configured.Count+ConfiguredConsumableCatalog.Registry.Definitions.Count;
+Check(maximumGrantCells<64,"current deployed grants fit bag; valid full-capacity branch is not claimed tested");
+var malformedFull=Clone(medicine);malformedFull.AdventurePlayers[id].Inventory.BagSlots=Enumerable.Repeat(malformedFull.AdventurePlayers[id].Inventory.Items.Keys.First(),64).ToList();
+string malformedBefore=JsonSerializer.Serialize(malformedFull,BusinessStore.Json);
+Check(Apply(malformedFull,consumableAction)=="combat_test_item_state_invalid","fabricated full bag fails ledger authority, not a valid capacity fixture");
+Check(JsonSerializer.Serialize(malformedFull,BusinessStore.Json)==malformedBefore,"malformed bag rejection is atomic");
 // Existing refill target and repeat semantics must survive typed GrantPlan.
 var potions=Fresh();Check(Apply(potions,"grant-potions") is null,"legacy refill grant");
 var legacyPotions=CombatTestItemPins.Items.Where(d=>d.IsPotion).ToArray();

@@ -4,12 +4,15 @@ using Jianxia2.BusinessHost.CombatTest;
 using Jianxia2.BusinessHost.CombatTestItems;
 using Jianxia2.Shared;
 if(args.Length!=3)throw new ArgumentException("own new save directory, actual production resource tree, item source root");
-Directory.CreateDirectory(args[0]);QaEnvironment.Initialize(Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
+// Never open an existing test save. Retain artifacts; do not delete caller data.
+string runDirectory=Path.Combine(Path.GetFullPath(args[0]),"configured-items-"+Guid.NewGuid().ToString("N"));
+if(Directory.Exists(runDirectory)||File.Exists(runDirectory))throw new IOException("test directory already exists");
+Directory.CreateDirectory(runDirectory);QaEnvironment.Initialize(Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
 int checks=0;void Check(bool value,string name){if(!value)throw new Exception(name);checks++;}
 const string action=ConfiguredCombatTestItemCatalog.Action;
 var configured=ConfiguredCombatTestItemCatalog.Registry.Definitions;
 Check(CombatTestService.KnownAction(action),"generic service command admitted");Check(CombatTestService.RequiresNpc(action),"generic grant requires nearby NPC/menu");Check(!CombatTestService.KnownAction("grant-configured-anything"),"not arbitrary action prefix");
-using(var f=new Fixture(Path.Combine(args[0],"new-configured-service-save"),true))
+using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-service-save"),true))
 {
  string Snapshot()=>JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
  void Denied(CombatTestActionRequest request,string expected,string label){var before=Snapshot();var result=f.Service.Command(f.Caller,request);Check(!result.Accepted&&result.Code==expected,label+" rejection code: "+result.Code);Check(Snapshot()==before,label+" no mutation");}
@@ -40,13 +43,13 @@ using(var f=new Fixture(Path.Combine(args[0],"new-configured-service-save"),true
  f.Authenticated=false;Denied(q,"revoked","auth still precedes replay");f.Authenticated=true;
  Check(f.Service.Open(f.Caller).Accepted,"new menu after commit");Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==action) is{Enabled:false,Code:"combat_test_configured_equipment_already_owned"},"configured menu completed after grant");Denied(f.Request(action,11),"combat_test_configured_equipment_already_owned","second configured group denied");
 }
-using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-configured-service-save"),true))
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-configured-service-save"),true))
 {
  BusinessStore.Validate(reopened.State);checks++;
  var inventory=reopened.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"durable store reopened exact configured definition set");
  Check(reopened.State.CombatTestWorld!.Players[1].Items!.Grants.Single().CatalogSha256==ConfiguredCombatTestItemCatalog.Registry.Identity,"store same embedded snapshot identity");
 }
-using(var f=new Fixture(Path.Combine(args[0],"new-selected-service-save"),true))
+using(var f=new Fixture(Path.Combine(runDirectory,"new-selected-service-save"),true))
 {
  int nonce=500;
  foreach(var d in configured)
@@ -69,15 +72,99 @@ using(var f=new Fixture(Path.Combine(args[0],"new-selected-service-save"),true))
   BusinessStore.Validate(f.Store.State);checks++;
  }
 }
-using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-selected-service-save"),true))
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-selected-service-save"),true))
 {
  BusinessStore.Validate(reopened.State);checks++;
  var inventory=reopened.State.AdventurePlayers[1].Inventory;
  Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"individual receipts durable exact set");
  Check(reopened.State.CombatTestWorld!.Players[1].Items!.Grants.Count==configured.Count,"one receipt per selected item");
 }
+// Independent source consumable through real Service transactions and BusinessStore persistence.
+string consumableAction=CombatTestItemPolicy.ConfiguredConsumableAction("1/0/32");
+long consumedInstance=0;
+using(var f=new Fixture(Path.Combine(runDirectory,"configured-consumable-save"),true))
+{
+ int nonce=800;
+ string Snapshot()=>JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+ void Denied(CombatTestActionRequest q,string expected,string label)
+ {
+  string before=Snapshot();var result=f.Service.Command(f.Caller,q);
+  Check(!result.Accepted&&result.Code==expected,label+": "+result.Code);Check(Snapshot()==before,label+" unchanged");
+ }
+ Check(CombatTestService.KnownAction(consumableAction)&&CombatTestService.RequiresNpc(consumableAction),"new source action uses existing NPC authority");
+ Check(!f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==consumableAction).Enabled,"new item not claimable without lease");
+ Denied(f.Request(consumableAction,++nonce),"combat_test_menu_stale","new item lease gate");
+ f.Authenticated=false;Denied(f.Request(consumableAction,++nonce),"revoked","new item auth gate");f.Authenticated=true;
+ f.RoleAllowed=false;Denied(f.Request(consumableAction,++nonce),"test_role_denied","new item role gate");f.RoleAllowed=true;
+ Check(f.Service.Open(f.Caller).Accepted,"new item menu open");
+ Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==consumableAction).Enabled,"new item reachable in actual menu");
+ Denied(f.Request("grant-configured-consumable:1/0/33",++nonce),"combat_test_request_invalid","undeployed tuple");
+ Denied(f.Request("grant-configured-item:1/0/32",++nonce),"combat_test_request_invalid","equipment namespace cannot grant medicine");
+ Denied(f.Request(consumableAction,++nonce) with{SkillId=1},"combat_test_extraneous_fields","new item extra field");
+ Denied(f.Request(consumableAction,++nonce) with{ItemInstanceId=1},"combat_test_item_target_invalid","client cannot select grant instance");
+ var grant=f.Request(consumableAction,++nonce);var accepted=f.Service.Command(f.Caller,grant);
+ Check(accepted.Accepted&&accepted.Saved&&!accepted.WasReplay,"new item actual durable grant");
+ var item=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single();consumedInstance=item.InstanceId;
+ Check(item is{Genre:1,Detail:0,Particular:32,Name:"九转回魂丹",Quantity:1},"source item and NEW issuance quantity");
+ Check(f.Store.State.CombatTestWorld!.Players[1].Items!.Grants.Single().CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity,"new item receipt exact selection identity");
+ string granted=Snapshot();var replay=f.Service.Command(f.Caller,grant);
+ Check(replay.Accepted&&replay.WasReplay&&Snapshot()==granted,"grant replay cannot mint another unit");
+ Check(f.Service.Open(f.Caller).Accepted,"new item menu refresh");
+ Denied(f.Request(consumableAction,++nonce),"combat_test_configured_consumable_already_owned","duplicate grant");
+ // Produce real resource history: level, learn, equip, travel and cast through Service.
+ CombatTestResult Command(string name,Func<CombatTestActionRequest,CombatTestActionRequest>? amend=null)
+ {
+  if(CombatTestService.RequiresNpc(name))Check(f.Service.Open(f.Caller).Accepted,"medicine setup menu "+name);
+  var request=f.Request(name,++nonce);if(amend is not null)request=amend(request);
+  var result=f.Service.Command(f.Caller,request);Check(result.Accepted&&result.Saved,"medicine actual "+name+": "+result.Code);return result;
+ }
+ Command("level-60");Command("learn-all-skills");Command(CombatTestItemPolicy.ConfiguredSingleAction("0/5/29"));
+ long weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29).InstanceId;
+ Command("equip",q=>q with{ItemInstanceId=weapon,ItemGeneration=1,EquipmentSlot=2});
+ Command("travel-out",q=>q with{TargetMap=105});
+ var live=f.Store.State;var actor=live.Gameplay.Actors[1];var target=live.CombatTestWorld!.Players[1].Combat!.Monsters.Values.OrderBy(m=>m.EntityId).First();
+ // Legal-cell fixture positioning only; resources are never altered outside real commands.
+ live.AdventurePlayers[1].Position=target.Position;actor.X=target.Position.ScriptX;actor.Y=target.Position.ScriptY;
+ BusinessStore.Validate(live);f.Store.ValidateCombatTestExtra!(live);
+ Command("cast-skill",q=>q with{SkillId=116,SkillLevel=1,CombatEpoch=live.CombatTestWorld!.Players[1].Combat!.Epoch,TargetId=target.EntityId,TargetGeneration=target.Generation,ExpectedTargetRevision=target.Revision});
+ Check(f.Store.State.CombatTestWorld!.Players[1].Resources.Mana<f.Store.State.CombatTestWorld.Players[1].Resources.MaxMana,"actual cast establishes recoverable mana history");
+ Check(f.Service.View(f.Caller)!.Items.Single(i=>i.InstanceId==consumedInstance).CanUse,"real generic CanUse reflects recoverable resources");
+ int manaBeforeUse=f.Store.State.CombatTestWorld!.Players[1].Resources.Mana;
+ var use=f.Request("use-potion",++nonce) with{ItemInstanceId=consumedInstance,ItemGeneration=1};
+ var used=f.Service.Command(f.Caller,use);Check(used.Accepted&&used.Saved,"new item real Use durable commit");
+ var player=f.Store.State.AdventurePlayers[1];var test=f.Store.State.CombatTestWorld!.Players[1];
+ Check(player.Hp==player.MaxHp&&test.Resources.Mana==test.Resources.MaxMana&&test.Resources.Mana>manaBeforeUse,"actual spent mana restored; HP is capped, not proof of real injury recovery");
+ Check(!player.Inventory.Items.ContainsKey(consumedInstance)&&player.Inventory.FreeCells==64,"stack1 consumed and bag cell released");
+ Check(test.Items!.Issued[consumedInstance].TotalGranted==1&&test.Items.Issued[consumedInstance].TotalConsumed==1,"persistent conservation1 minus1");
+ Check(test.Items.CooldownUntilUnixMs[190]==test.Items.Uses.Single().AcceptedUnixMs+CombatTestItemPolicy.PotionCooldownMs,"NEW cooldown rule not source5400 milliseconds");
+ string consumed=Snapshot();var useReplay=f.Service.Command(f.Caller,use);
+ Check(useReplay.Accepted&&useReplay.WasReplay&&Snapshot()==consumed,"use replay cannot recover or consume twice");
+ Denied(f.Request("use-potion",++nonce) with{ItemInstanceId=consumedInstance,ItemGeneration=1},"combat_test_item_not_in_bag","removed instance not reusable");
+ Command("travel-return",q=>q with{TargetMap=100});
+ Check(f.Service.Open(f.Caller).Accepted,"new item completed menu refresh");
+ Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==consumableAction) is{Enabled:false,Code:"combat_test_configured_consumable_already_owned"},"once-only menu remains completed at zero stock");
+ Denied(f.Request(consumableAction,++nonce),"combat_test_configured_consumable_already_owned","once-only remains after use");
+ var refill=f.Service.Command(f.Caller,f.Request("grant-potions",++nonce));Check(refill.Accepted&&refill.Saved,"legacy refill remains real separate group");
+ Check(!f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Any(i=>i.Genre==1&&i.Detail==0&&i.Particular==32),"old refill cannot replenish configured unit");
+ foreach(var d in CombatTestItemPins.Items.Where(d=>d.IsPotion))
+  Check(f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Where(i=>CombatTestItemPolicy.Matches(i,d)).Sum(i=>i.Quantity)==990,"old stock target remains990 "+d.Key);
+ BusinessStore.Validate(f.Store.State);checks++;
+}
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"configured-consumable-save"),true))
+{
+ BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
+ var player=reopened.State.AdventurePlayers[1];var ledger=reopened.State.CombatTestWorld!.Players[1].Items!;
+ Check(!player.Inventory.Items.ContainsKey(consumedInstance)&&ledger.Issued[consumedInstance].TotalGranted==1&&ledger.Issued[consumedInstance].TotalConsumed==1,"normal Store reopen preserves removed stack and issued history");
+ Check(ledger.Grants.Single(g=>g.Action==consumableAction).CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity,"normal Store reopen validates new selection receipt");
+ Check(ledger.Grants.Single(g=>g.Action=="grant-potions").CatalogSha256 is null,"legacy receipt not rebound to new profile");
+ var forged=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(reopened.State,BusinessStore.Json),BusinessStore.Json)!;
+ forged.CombatTestWorld!.Players[1].Items!.Grants.Single(g=>g.Action==consumableAction).CatalogSha256=new string('0',64);
+ bool rejected=false;try{BusinessStore.Validate(forged);}catch(InvalidDataException){rejected=true;}
+ Check(rejected,"Store validator rejects forged selection identity without writing it to disk");
+}
+
 // Real command/cast/replay regression: the generic grant must enter issuedBefore.
-using(var f=new Fixture(Path.Combine(args[0],"new-configured-cast-save"),true))
+using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-cast-save"),true))
 {
  int nonce=100;
  CombatTestResult Command(string name,Func<CombatTestActionRequest,CombatTestActionRequest>? amend=null)
@@ -115,7 +202,7 @@ using(var f=new Fixture(Path.Combine(args[0],"new-configured-cast-save"),true))
  bad=Copy(state);bad.CombatTestWorld!.Players[1].Combat!.Resolutions.Single(r=>r.Intent.Action=="cast-skill").Equipment[2]=9999;
  Invalid(()=>combat.Validate(bad,1),"unissued historical equipment instance");
 }
-using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-configured-cast-save"),true))
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-configured-cast-save"),true))
 {
  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
