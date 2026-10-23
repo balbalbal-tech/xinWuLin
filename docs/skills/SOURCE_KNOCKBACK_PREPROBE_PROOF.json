@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "mode": "source-preprobe-proof-with-unexecuted-tail-boundary",
+  "main": "6cc140917c691a486501583625e35c5867989abd",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "name": "movement-helper",
+      "start": "0x5bc02c",
+      "endExclusive": "0x5bc85e",
+      "fileOffset": 1818668,
+      "length": 2098,
+      "sha256": "e3416b043180ddf800b3dfb281386375d8dad52c372f2acaa52ac92bb948b255"
+    },
+    {
+      "name": "state9-callback",
+      "start": "0x5bf086",
+      "endExclusive": "0x5bf1e6",
+      "fileOffset": 1831046,
+      "length": 352,
+      "sha256": "d5809a1d64c01c8da4dc4397e7f4c14c844d70dd4d7bb0ab4dbc52b790786a27"
+    },
+    {
+      "name": "direction-store",
+      "start": "0x6005ae",
+      "endExclusive": "0x6005ca",
+      "fileOffset": 2098606,
+      "length": 28,
+      "sha256": "5328800dc0b97f006b1faa83073600b21bce608f05683955a8a66092296b2e9c"
+    },
+    {
+      "name": "sin-wrapper",
+      "start": "0x5d7854",
+      "endExclusive": "0x5d787e",
+      "fileOffset": 1931348,
+      "length": 42,
+      "sha256": "656b8eeda72ae398277421d11b2e5426a69516a83b59f33a0f070dd69908d28d"
+    },
+    {
+      "name": "cos-wrapper",
+      "start": "0x5d787e",
+      "endExclusive": "0x5d78a8",
+      "fileOffset": 1931390,
+      "length": 42,
+      "sha256": "091d70249e50b7a030068aad2ee1a2ad7d6f627d9a63a7b7a35ab1a6a7f86621"
+    },
+    {
+      "name": "table-access",
+      "start": "0x4c16d0",
+      "endExclusive": "0x4c1715",
+      "fileOffset": 792272,
+      "length": 69,
+      "sha256": "e4e9e6d7ba99cdf03c0d673f469e98be77fd07b00e32ef671286c4f5d7fd7077"
+    },
+    {
+      "name": "terrain-bridge",
+      "start": "0x5ea652",
+      "endExclusive": "0x5ea6dd",
+      "fileOffset": 2008658,
+      "length": 139,
+      "sha256": "b65e31305c8ba34696a5a5f056a58c9ce5a7584864daa43086201f5b068e59f6"
+    },
+    {
+      "name": "terrain-probe",
+      "start": "0x6da1f2",
+      "endExclusive": "0x6da482",
+      "fileOffset": 2990578,
+      "length": 656,
+      "sha256": "fab160c4508e01b873503cd66b24ee20004a10551451685d423a4a6fc644bf5e"
+    },
+    {
+      "name": "dynamic-barrier",
+      "start": "0x6cf854",
+      "endExclusive": "0x6cf9a7",
+      "fileOffset": 2947156,
+      "length": 339,
+      "sha256": "ebba08c1ee7ff23e31a4936af516d0dba1b65f8f60b1eb25f2e255d4b5a55520"
+    },
+    {
+      "name": "remove-state-loop",
+      "start": "0x60e794",
+      "endExclusive": "0x60e7de",
+      "fileOffset": 2156436,
+      "length": 74,
+      "sha256": "93f78559410b74743a41051a9202c0ada337a8b5ec88822a806cd69dfc969b8d"
+    },
+    {
+      "name": "trigger-tail",
+      "start": "0x5f08da",
+      "endExclusive": "0x5f0a1b",
+      "fileOffset": 2033882,
+      "length": 321,
+      "sha256": "a819efd0ed24183d4e5567dda8ad5dcad58fd16c2bc44f13908dfdd8357e1101"
+    }
+  ],
+  "directionTableEquality": [
+    {
+      "symbol": "g_nSin",
+      "pointerAddress": "0x1e94dc0",
+      "tableAddress": "0x1e94bc0",
+      "tableSha256": "25847432cef7b298d7ca158abf6f64d3efc227498b106e6afca060f29ca258d8",
+      "existingComponent": "Y",
+      "all64Equal": true
+    },
+    {
+      "symbol": "g_nCos",
+      "pointerAddress": "0x1e94dc8",
+      "tableAddress": "0x1e94cc0",
+      "tableSha256": "b0adf8feaa4796cd6a98e2086a1080b604c4f7d43781481c7ef58b6f33d2befc",
+      "existingComponent": "X",
+      "all64Equal": true
+    }
+  ],
+  "currentProviderBlobs": {
+    "server/GS/WalkStep/SourceDirectionMath.cs": "a11c5adb7631cae8ec28f167c85076227b01bb10",
+    "server/GS/WalkStep/FiniteWalkStep.cs": "12a637de515e5ec54c4741e78a6ba197349ce7ec",
+    "server/GS/MovementProbe/Recovered_MovementProbe.cs": "c8d8121d3db009f36c2468fefe3747191c69f284",
+    "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs": "53c20219c6a53b2ebacaa9f8eaae5868775f676d"
+  },
+  "noNativeExecution": true,
+  "noProductionChanges": true,
+  "noSkillAdmission": true,
+  "notes": [
+    "Only addresses, hashes and semantic research. No binary slices copied into this report.",
+    "Movement return 0/1 is ignored by state9 caller; post-helper counter/state are separate.",
+    "Probe result 4 is allowed by knockback helper, unlike finite action1 walking.",
+    "Probe normalization uses >=32768; position commit normalization uses strictly >32768.",
+    "Late callbacks and state-removal loop remain outside complete supported runtime.",
+    "Original static raw code is low nibble; static shape is next nibble. Tests exhaust all16 shapes times15 nonzero codes times32x32 local integer positions.",
+    "All source-direction table values matched existing production array; original invalid-byte behavior is outside the new adapter finite support."
+  ],
+  "verifiedExistingDependencies": [
+    {
+      "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+      "gitBlob": "a11c5adb7631cae8ec28f167c85076227b01bb10",
+      "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8",
+      "bytes": 2623,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+      "gitBlob": "12a637de515e5ec54c4741e78a6ba197349ce7ec",
+      "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55",
+      "bytes": 20768,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_MovementProbe.cs",
+      "gitBlob": "c8d8121d3db009f36c2468fefe3747191c69f284",
+      "sha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0",
+      "bytes": 5180,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs",
+      "gitBlob": "53c20219c6a53b2ebacaa9f8eaae5868775f676d",
+      "sha256": "ba342b4af5f0fade2962980a52e5f15340eec7fca172b5081bb37f9d597f8d88",
+      "bytes": 7208,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "gitBlob": "9f3c2b1fb78a1d7c22f16edc8c09c5854945b472",
+      "sha256": "2e7d9348772f5c74013d4ba6c6529f16dd7151141b17f5f878823fd19c8946b0",
+      "bytes": 2972,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_DynamicBarrier.cs",
+      "gitBlob": "791da65e0ec90a03db0c499551e7f5af17db89d1",
+      "sha256": "80c15dad5f4ce7a89a4ca167cee7783606bb4b35618d11f0940e687173f49856",
+      "bytes": 2192,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/MovementProbeContracts.cs",
+      "gitBlob": "1bf67324e78ca6f98c9269a380dc14681658d90d",
+      "sha256": "56e4151589d829e6eeffe198eba0a258e7f44ef3e4ae849700e591f6123699ac",
+      "bytes": 2341,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/RegionGrid/Recovered_RegionGrid.cs",
+      "gitBlob": "0dc2aece3a84e745eb8f866bc869d001eec5db03",
+      "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d",
+      "bytes": 10679,
+      "sameCompiledSnapshot": true
+    }
+  ]
+}

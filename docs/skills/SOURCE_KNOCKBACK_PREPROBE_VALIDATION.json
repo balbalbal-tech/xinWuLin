@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "6cc140917c691a486501583625e35c5867989abd",
+  "scope": "Isolated pure pre-probe adapter, not live world movement or whole-current-main validation",
+  "build": {
+    "configuration": "Release",
+    "checked": true,
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "e91cc9bd8b8d348674381e60221c490158d33c58891cc09ba0002016804c303c",
+    "command": "dotnet build tests/SourceKnockbackPreProbe/SourceKnockbackPreProbe.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false"
+  },
+  "run": {
+    "checks": 668363,
+    "passed": true,
+    "scope": "Pure source pre-probe proposals using actual recovered table/probe; no commit, native runtime, skill activation, or game",
+    "logSha256": "a338798b2557efdc2816f99a91cb26a04b6dc0c1003ca43777b6235a019b9a4a",
+    "command": "dotnet tests/SourceKnockbackPreProbe/bin/Release/net8.0/SourceKnockbackPreProbe.dll"
+  },
+  "compiledCandidateFiles": [
+    {
+      "path": "server/GS/WalkStep/Recovered_KnockbackPreProbe.cs",
+      "sha256": "f9d1b02aaa30c613e15c85ff024cdb7c71d66c3370adbcc9961301501f759cc9",
+      "sameCompiledBytes": true
+    },
+    {
+      "path": "tests/SourceKnockbackPreProbe/Program.cs",
+      "sha256": "646e9b9afbf42456b15b1b372917523ff4831f752c0260d502e6ddc7af6ab798",
+      "sameCompiledBytes": true
+    },
+    {
+      "path": "tests/SourceKnockbackPreProbe/SourceKnockbackPreProbe.csproj",
+      "sha256": "c2b86316e0f95b8b028c3ada0f9b114d532725af3ed81656a5931e624862d5e2",
+      "sameCompiledBytes": true
+    }
+  ],
+  "actualExistingSourceDependencies": [
+    {
+      "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+      "gitBlob": "a11c5adb7631cae8ec28f167c85076227b01bb10",
+      "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8",
+      "bytes": 2623,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+      "gitBlob": "12a637de515e5ec54c4741e78a6ba197349ce7ec",
+      "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55",
+      "bytes": 20768,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_MovementProbe.cs",
+      "gitBlob": "c8d8121d3db009f36c2468fefe3747191c69f284",
+      "sha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0",
+      "bytes": 5180,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs",
+      "gitBlob": "53c20219c6a53b2ebacaa9f8eaae5868775f676d",
+      "sha256": "ba342b4af5f0fade2962980a52e5f15340eec7fca172b5081bb37f9d597f8d88",
+      "bytes": 7208,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "gitBlob": "9f3c2b1fb78a1d7c22f16edc8c09c5854945b472",
+      "sha256": "2e7d9348772f5c74013d4ba6c6529f16dd7151141b17f5f878823fd19c8946b0",
+      "bytes": 2972,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_DynamicBarrier.cs",
+      "gitBlob": "791da65e0ec90a03db0c499551e7f5af17db89d1",
+      "sha256": "80c15dad5f4ce7a89a4ca167cee7783606bb4b35618d11f0940e687173f49856",
+      "bytes": 2192,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/MovementProbe/MovementProbeContracts.cs",
+      "gitBlob": "1bf67324e78ca6f98c9269a380dc14681658d90d",
+      "sha256": "56e4151589d829e6eeffe198eba0a258e7f44ef3e4ae849700e591f6123699ac",
+      "bytes": 2341,
+      "sameCompiledSnapshot": true
+    },
+    {
+      "path": "server/GS/RegionGrid/Recovered_RegionGrid.cs",
+      "gitBlob": "0dc2aece3a84e745eb8f866bc869d001eec5db03",
+      "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d",
+      "bytes": 10679,
+      "sameCompiledSnapshot": true
+    }
+  ],
+  "buildSnapshot": "Independent copy of previously built Type1 source-defense snapshot, excluding bin/obj; only new helper/test overlaid. Eight directly relevant provider files independently verified exact at baseCommit. Not represented as complete current-main snapshot.",
+  "priorFailure": {
+    "logSha256": "8af432339edaf0743fe88e35e64eeb03e339b641fdd6fc424e375f86a97703bc",
+    "reason": "Static-shape test oracle initially confused low-nibble code with high-nibble shape. Production unchanged; corrected test now exhausts separate16 shapes and15 codes. Original failed log retained."
+  },
+  "noNativeExecution": true,
+  "noListenerOrGame": true,
+  "noPositionOrOccupancyWrites": true,
+  "noExistingProductionCallerChanged": true,
+  "noSkillsEnabled": true,
+  "noGlobalTestHookOrStubProbe": true,
+  "syntheticTerrain": "Explicit stable read-only input fixture; actual production Recovered_MovementProbe and RegionGrid execute. Not a live world or fake actor admission.",
+  "directConsumerAudit": {
+    "cachePin": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+    "projectMetadataPaths": 1183,
+    "missingBytes": 0,
+    "candidateFilenameCoveredByExistingDirectCompile": false,
+    "matchingIncludes": [
+      {
+        "path": "tests/ConfiguredSkillManaRegistry/ConfiguredSkillManaRegistry.csproj",
+        "blob": "42da4920af5b7c58c2d0ba837442ea3e69900a7d",
+        "include": "../../server/GS/WalkStep/ConfiguredSkillManaDebit*.cs"
+      },
+      {
+        "path": "tests/CoreSourceBaselineReset/CoreSourceBaselineReset.csproj",
+        "blob": "66c071b3910de56db84f5290cc984b8eb2f929f7",
+        "include": "../../server/GS/WalkStep/Recovered_QueuedCommandSuffix.cs"
+      },
+      {
+        "path": "tests/GsHeartbeatMaintenance/GsHeartbeatMaintenance.Tests.csproj",
+        "blob": "7626927d91a84b5cb5d1989c572e825d2154e645",
+        "include": "$(MaintenanceSourceRoot)/server/GS/HeartbeatMaintenance/*.cs"
+      },
+      {
+        "path": "tests/GsIdleContinuation/GsIdleContinuation.Tests.csproj",
+        "blob": "7b7bcc74776e5b988b72c29edfe4913dc0df2c88",
+        "include": "$(IdleSourceRoot)/server/GS/IdleContinuation/*.cs"
+      },
+      {
+        "path": "tests/JingangRootArithmetic/JingangRootArithmetic.csproj",
+        "blob": "af94f61ea28a1f53350a1b273dba11865d5caa89",
+        "include": "../../server-business/Online/ActiveSkills/*.cs"
+      },
+      {
+        "path": "tests/MobileWanderDispatchProvenance/MobileWanderDispatchProvenance.csproj",
+        "blob": "925445ac81bd75c582f7a1777a36d16adcd49f9d",
+        "include": "../../server/GS/WalkStep/New_OrdinaryWalkNotification.cs"
+      },
+      {
+        "path": "tests/NativeTransferPlan/NativeTransferPlan.csproj",
+        "blob": "c977d932a7bca1b6dce8f26e2f73c4592055a1fc",
+        "include": "../../server/GS/WalkStep/Recovered_NativeTransferLocationPlan.cs"
+      },
+      {
+        "path": "tests/NpcActionZero/NpcActionZero.csproj",
+        "blob": "33f4b9bf7d956cb09b6855b8d5b91174dbfc7d8b",
+        "include": "../../server/GS/WalkStep/Recovered_NpcActionZero.cs"
+      },
+      {
+        "path": "tests/OfflineLiveConstruction/OfflineLiveConstruction.csproj",
+        "blob": "25af727044aea28bcbb449363f0c7dc507300f1e",
+        "include": "../../server-business/ModernLua/New_FixedLuaModuleLoader*.cs"
+      },
+      {
+        "path": "tests/PlayerDataOwner/PlayerDataOwner.csproj",
+        "blob": "e048711cf2afea967d1aa63aef57f4e0b2d17391",
+        "include": "../../server/GS/WalkStep/NewOwnedPlayerData.cs"
+      },
+      {
+        "path": "tests/PreTransferPreparation/PreTransferPreparation.csproj",
+        "blob": "33653c0d8d9a2d1e6d55b68d6ee4d98c360433ab",
+        "include": "../../server/GS/WalkStep/Recovered_PlayerPreTransferPreparation.cs"
+      },
+      {
+        "path": "tests/SourceItemInventoryHost/SourceItemInventoryHost.csproj",
+        "blob": "249721cff5177ca133981be694bfa959ce2b6aca",
+        "include": "../../server-business/Online/SourceItems/*.cs"
+      },
+      {
+        "path": "tests/TransferStop/TransferStop.csproj",
+        "blob": "2bebf257c414e4022a6baa1c322733a392ba99b0",
+        "include": "../../server/GS/WalkStep/Recovered_PlayerTransferStop.cs"
+      }
+    ],
+    "limit": "Historical metadata cache, not entire current-main repository; exact main WalkStep project separately checked. All candidate tests use actual ProjectReference.",
+    "localAuditSha256": "cabdd237a0b11a21eadc072c4bdfd03d3b2ea04f0af6392a4d3d65c36ecb5549"
+  }
+}
