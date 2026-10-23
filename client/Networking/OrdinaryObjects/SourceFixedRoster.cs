@@ -31,7 +31,9 @@ public sealed class SourceFixedClientConfiguration
             if (matches.Length != 1 || !descriptors.Add(template.VisualDescriptorId)) throw Bad("visual_binding");
             return matches[0];
         }).ToArray();
-        if (templates.Length != catalog.Bindings.Count) throw Bad("template_coverage");
+        // The pinned catalog may also contain blocked or other-map descriptors.
+        // Only this contract's validated template subset enters visuals and can
+        // admit a map/ordinal; unused catalog bindings authorize no runtime UID.
         Templates = Array.AsReadOnly(templates);
     }
     internal bool HasVisualForMap(InstGuid instance) => visuals.Any(value => value.Client.MobileMapId == instance.MapId);
