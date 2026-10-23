@@ -56,4 +56,13 @@ owner=true;Check(state.BeginCapabilities() is null,"old state cannot revive on n
 var mismatch=new MobileFixedShopPreviewState(configuration,scope,()=>true,(_,_)=>true);
 var badHello=mismatch.BeginCapabilities()!;
 Check(mismatch.ReceiveCapabilities(accepted with {Sequence=badHello.Sequence,Capabilities=[cap with {StockSha256=H('0')}]})&&!mismatch.Accepted,"valid structural capability cannot override local pin");
+var cap2=cap with {OriginIdentitySha256=H('6')};
+var twoBytes=SourceFixedShopPreviewWire.Encode(new SourceFixedShopPreviewPublicContract(identity,[cap,cap2]));
+var twoPin=Convert.ToHexString(SHA256.HashData(twoBytes)).ToLowerInvariant();
+var subsetConfig=new MobileFixedShopPreviewConfiguration(twoBytes,twoPin,fixedIdentity);
+var subset=new MobileFixedShopPreviewState(subsetConfig,scope,()=>true,(_,_)=>true);
+var subsetHello=subset.BeginCapabilities()!;
+Check(subset.ReceiveCapabilities(accepted with {Sequence=subsetHello.Sequence})&&subset.Accepted,"current map exact pinned subset negotiates");
+Check(subset.Open(target with {OriginIdentitySha256=cap2.OriginIdentitySha256},new object()) is null,"unnegotiated catalog origin never opens");
+Check(subset.Open(target,new object()) is not null,"negotiated pinned origin opens");
 Console.WriteLine($"PASS {checks} pure client preview checks; no networking/Godot/runtime acceptance claim");

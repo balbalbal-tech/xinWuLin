@@ -38,6 +38,7 @@ public partial class BusinessMain
     private bool _mobileGsNpcHealthV2Enabled;
     private Jianxia2.Client.Networking.OrdinaryObjects.SourceNpcClientConfiguration? _mobileSourceWorldConfiguration;
     private Jianxia2.Client.Networking.OrdinaryObjects.SourceFixedClientConfiguration? _mobileSourceFixedConfiguration;
+    private MobileFixedShopPreviewConfiguration? _mobileFixedShopPreviewConfiguration;
     private bool _mobileRemoteCombatPreviewEnabled;
     private bool _mobileRemoteCombatJiayePreviewEnabled;
     private bool _mobileRemoteCombatFuhuPreviewEnabled;
@@ -118,6 +119,7 @@ public partial class BusinessMain
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
             (_mobileSourceWorldConfiguration, _mobileSourceFixedConfiguration) = MobileSourceWorldLaunchOptions.ParseConfigurations(args,
                 _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
+            _mobileFixedShopPreviewConfiguration=MobileFixedShopPreviewLaunchOptions.Parse(args,_mobileSourceFixedConfiguration);
             _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
             if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
                 throw new InvalidDataException("mobile_repeated_profile_conflict");
@@ -475,6 +477,7 @@ public partial class BusinessMain
     private void ProcessMobileBootstrapCore(double delta)
     {
         ProcessMobileReconnect();
+        ProcessMobileFixedShopPreview();
         if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
         owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
         ProcessMobileHeroLifeGate(owner);

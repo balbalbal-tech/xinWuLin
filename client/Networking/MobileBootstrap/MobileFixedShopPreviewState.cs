@@ -21,6 +21,7 @@ public sealed class MobileFixedShopPreviewState
     private SourceFixedShopPreviewTarget? target;
     private object? creation;
     private bool retired,accepted;
+    private readonly HashSet<string> negotiatedOrigins=new(StringComparer.Ordinal);
     private MobileFixedShopPreviewSnapshot? page;
     public string Status { get; private set; }="disabled";
     public bool Accepted { get { Live();return !retired&&accepted; } }
@@ -53,14 +54,16 @@ public sealed class MobileFixedShopPreviewState
         Live();SourceFixedShopPreviewWire.Validate(response);
         if(retired||pendingCapability==0||response.Sequence!=pendingCapability||response.Identity!=configuration.Identity||response.Scope!=scope)return false;
         pendingCapability=0;
-        accepted=response.Accepted&&configuration.Matches(response.Capabilities);
+        negotiatedOrigins.Clear();
+        accepted=response.Accepted&&response.Capabilities.Length>0&&configuration.Matches(response.Capabilities);
+        if(accepted)foreach(var capability in response.Capabilities)negotiatedOrigins.Add(capability.OriginIdentitySha256);
         Status=accepted?"ready":response.Accepted?"capability_mismatch":response.Reason;
         return true;
     }
     public SourceFixedShopPreviewRequest? Open(SourceFixedShopPreviewTarget selected,object creationIdentity)
     {
         Live();SourceFixedShopPreviewWire.ValidateTarget(selected);ArgumentNullException.ThrowIfNull(creationIdentity);
-        if(retired||!accepted||!configuration.Capabilities.Any(x=>x.OriginIdentitySha256==selected.OriginIdentitySha256)||!targetCurrent(selected,creationIdentity))return null;
+        if(retired||!accepted||!negotiatedOrigins.Contains(selected.OriginIdentitySha256)||!targetCurrent(selected,creationIdentity))return null;
         CancelLocal("opening");target=selected;creation=creationIdentity;
         return RequestPage(0,"");
     }
@@ -104,5 +107,5 @@ public sealed class MobileFixedShopPreviewState
     public void CancelLocal(string reason="cancelled")
     { if(thread!=Environment.CurrentManagedThreadId)throw new InvalidOperationException("fixed_preview_thread");pendingPage=0;pendingMenu="";page=null;target=null;creation=null;Status=reason; }
     public void Retire()
-    {if(thread!=Environment.CurrentManagedThreadId)throw new InvalidOperationException("fixed_preview_thread");retired=true;accepted=false;pendingCapability=0;CancelLocal("retired");}
+    {if(thread!=Environment.CurrentManagedThreadId)throw new InvalidOperationException("fixed_preview_thread");retired=true;accepted=false;negotiatedOrigins.Clear();pendingCapability=0;CancelLocal("retired");}
 }

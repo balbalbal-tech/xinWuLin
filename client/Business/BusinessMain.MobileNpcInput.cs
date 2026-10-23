@@ -74,6 +74,8 @@ public partial class BusinessMain
 
     private bool MobileNpcInput(InputEvent e)
     {
+        if(_ui.FixedShopPreviewOpen&&e is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})
+        { _mobile?.CloseFixedShopPreview();_ui.CloseFixedShopPreview();CancelMobileNpcApproach();GetViewport().SetInputAsHandled();return true; }
         if (MobileCombatTargetInput(e)) return true;
         if (MobileRemotePlayerInput(e)) { ClearMobileCombatTarget(); return true; }
         if(_ui.MobileRootWeaponsOpen && e is InputEventKey { Pressed:true,Echo:false,Keycode:Key.Escape })

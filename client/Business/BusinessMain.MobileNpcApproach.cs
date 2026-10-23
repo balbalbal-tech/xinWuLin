@@ -134,7 +134,11 @@ public partial class BusinessMain
             // No fixed interaction capability is negotiated yet. Never route this
             // target into the legacy no-target RPC that always addresses fixture24860.
             if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
-                _ui.SetAdventureNotice("已靠近固定NPC；交互尚未接入，未发送对话或商店请求。", prominent:true);
+            {
+                if(selected.Owner.TryOpenFixedShopPreview(selected.Entry))
+                    _ui.SetAdventureNotice("正在读取 GS 商店来源预览；交易未启用。",prominent:true);
+                else _ui.SetAdventureNotice("已靠近固定NPC；当前没有已协商的只读商店能力，未发送旧对话请求。", prominent:true);
+            }
             return;
         }
         if(selected.Owner.IsTaskFlowNpc(selected.Entry))

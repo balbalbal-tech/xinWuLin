@@ -22,5 +22,5 @@ public sealed class MobileFixedShopPreviewConfiguration
         Identity=contract.Identity;capabilities=(SourceFixedShopPreviewCapability[])contract.Capabilities.Clone();
         Capabilities=Array.AsReadOnly(capabilities);
     }
-    internal bool Matches(SourceFixedShopPreviewCapability[] value)=>value is not null&&capabilities.SequenceEqual(value);
+    internal bool Matches(SourceFixedShopPreviewCapability[] value)=>value is not null&&value.Select(x=>x.OriginIdentitySha256).Distinct(StringComparer.Ordinal).Count()==value.Length&&value.All(row=>capabilities.Contains(row));
 }
