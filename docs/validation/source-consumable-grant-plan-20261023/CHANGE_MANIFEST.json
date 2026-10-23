@@ -1,0 +1,47 @@
+{
+  "baseCommit": "92b6e0e24eb56affb59d0eb9e7ff3b8ba2ddd277",
+  "files": [
+    {
+      "path": "client/Business/CombatTestEnvelope.cs",
+      "baselineBlob": "01e3a00d5a46ba8ace7d24ee37d78d20e33ddbbe",
+      "sha256": "aeade504c64db2e9164a40dcd74485864dc9abb977155c6bd917df50d6656166"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestNpc.cs",
+      "baselineBlob": "2925c5a2af2fd846927f61c534caaac7efc61ac8",
+      "sha256": "28e719c7b905c7c7289c899d9e0408b9907238e7ed83919c39d866b85d21259e"
+    },
+    {
+      "path": "docs/equipment/CONSUMABLE_GRANT_PLAN.md",
+      "baselineBlob": null,
+      "sha256": "f425097789e45b60b7191c99abbdc64b78dfc6969c4890c96e6a9e7d4de7cce3"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "baselineBlob": "b8012422e33f3fd71c18fd5c457c16d1296efb50",
+      "sha256": "0104c32c9e0ba34e84eeafae6014d15cc4e76197668a702dc7cc7ef3ee6bee1f"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "baselineBlob": "362133b14bf6b379f42b62cbeeeaba997a0ddbbb",
+      "sha256": "1cc0003c39eb83f893cc8bbd3815401c9b8d689be69f4e708eb3a572a3c29a93"
+    },
+    {
+      "path": "shared/ConfiguredConsumableGrantAction.cs",
+      "baselineBlob": null,
+      "sha256": "fbe0a17b6efb246a0ac76a4baa48f2b6798eea857845111418ae3b796efcfde2"
+    },
+    {
+      "path": "tests/CombatTestEnvelope/Program.cs",
+      "baselineBlob": "1aee4a2508beb4bbb762fcec15fd766e1bf063c4",
+      "sha256": "57bcb9e2a6a226d6a8c128921812b5a325ccde414602c7e7531de47edfd0e185"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "b9ab71b9e02e757031089541b3f8679dc164d98a",
+      "sha256": "b92c0cadf0d528c6747946db3ab01ba0476d313175cac5a30f61f73d3035938b"
+    }
+  ],
+  "scope": "Unified typed grant/recompute policy and independent consumable action/menu; selection still empty, no purchase or activation.",
+  "validation": "Finite old target/once-only equivalence model and real call-path source checks passed. C# tests prepared, not compiled/run. New-item successful grant/use/Store tests require later reviewed activation; no stub or reflected registry."
+}

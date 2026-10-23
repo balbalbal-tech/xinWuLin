@@ -108,6 +108,12 @@ internal sealed partial class CombatTestService
                     string action=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
                     string? unavailable=CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,action);
                     return new CombatTestMenuOption(action,"领取配置装备："+d.Name,ready&&unavailable is null,unavailable??denied);
+                }),
+                ..ConfiguredConsumableCatalog.Registry.Definitions.Select(d=>
+                {
+                    string action=CombatTestItemPolicy.ConfiguredConsumableAction(d.Key);
+                    string? unavailable=CombatTestItemPolicy.ConsumableGrantUnavailable(row?.Items,action);
+                    return new CombatTestMenuOption(action,"领取配置药品（1个，仅一次）："+d.Name,ready&&unavailable is null,unavailable??denied);
                 })],
             InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };
         return DecorateState?.Invoke(state, caller.CharacterId, view) ?? view;
@@ -204,7 +210,7 @@ internal sealed partial class CombatTestService
     internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
-        if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)) && (request.TargetMap != 0 || request.SkillId != 0 ||
+        if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)||CombatTestItemPolicy.TryConfiguredConsumable(request.Action,out _)) && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
         if (request.Action is not ("level-60" or "learn-all-skills")) return null;

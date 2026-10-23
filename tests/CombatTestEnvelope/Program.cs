@@ -30,6 +30,15 @@ foreach(string invalid in new[]{"grant-configured-item:00/5/29","grant-configure
 var bounded=state.Menu.Concat(Enumerable.Range(1,ConfiguredEquipmentGrantAction.MaximumSelections).Select(n=>singleOption with{Action=ConfiguredEquipmentGrantAction.ForSource(0,5,n)})).ToArray();
 Check(Read(reply with{State=state with{Menu=bounded}}),"maximum_selection_menu");
 Check(!Read(reply with{State=state with{Menu=bounded.Append(singleOption with{Action=ConfiguredEquipmentGrantAction.ForSource(0,5,999)}).ToArray()}}),"selection_menu_overflow");
+var consumableOption=new CombatTestMenuOption(ConfiguredConsumableGrantAction.ForSource(1,0,32),"one consumable",true);
+Check(Read(reply with{State=state with{Menu=state.Menu.Append(consumableOption).ToArray()}}),"separate_consumable_menu_syntax");
+Check(CombatTestEnvelope.IsTownAction(consumableOption.Action),"consumable_controller_same_lease_gate");
+Check(!ConfiguredEquipmentGrantAction.TryParse(consumableOption.Action,out _,out _,out _),"consumable_not_equipment_namespace");
+foreach(string invalid in new[]{"grant-configured-consumable:01/0/32","grant-configured-consumable:+1/0/32","grant-configured-consumable:1/0/32 ","grant-configured-consumable:1/0/2147483648","grant-configured-consumable:1/0/32/1"})
+ Check(!ConfiguredConsumableGrantAction.TryParse(invalid,out _,out _,out _)&&!CombatTestEnvelope.IsTownAction(invalid),"consumable_canonical_rejection_"+invalid);
+var manyConsumables=Enumerable.Range(1,ConfiguredConsumableGrantAction.MaximumSelections).Select(n=>consumableOption with{Action=ConfiguredConsumableGrantAction.ForSource(1,0,n)}).ToArray();
+Check(Read(reply with{State=state with{Menu=bounded.Concat(manyConsumables).ToArray()}}),"both_independent_menu_budgets");
+Check(!Read(reply with{State=state with{Menu=state.Menu.Concat(manyConsumables).Append(consumableOption with{Action=ConfiguredConsumableGrantAction.ForSource(1,0,999)}).ToArray()}}),"per_consumable_budget_not_borrowed_from_equipment");
 Check(Read(reply with{Accepted=false,Saved=false,State=null,Code="combat_test_recovery_required"}),"matched_recovery_shape_preserved_for_controller");
 Check(Read(reply with{State=null}),"accepted_null_preserved_for_controller_recovery_not_success");
 Check(Read(reply with{Saved=false}),"accepted_unsaved_preserved_for_controller_recovery");

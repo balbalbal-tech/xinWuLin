@@ -11,22 +11,42 @@ internal sealed class CombatTestItemPolicy
     internal const string Id = "new-source-items-isolated-combat-test-v1";
     internal const int MaximumWeight = 100000, PotionStock = 990, PotionCooldownMs = 1000, MaximumLedgerEntries = 4096;
     internal const string CatalogSha256 = CombatTestItemPins.CatalogSha256;
-    private readonly CombatTestItemCatalog catalog;
-    private readonly CombatTestAppearanceWeaponCatalog appearanceCatalog;
-    private readonly ConfiguredCombatTestItemCatalog configuredCatalog;
     internal CombatTestItemPolicy(string sourceRoot)
     {
-        catalog = new(sourceRoot);
-        appearanceCatalog = new(sourceRoot);
-        configuredCatalog = new(sourceRoot);
+        _ = new CombatTestItemCatalog(sourceRoot);
+        _ = new CombatTestAppearanceWeaponCatalog(sourceRoot);
+        _ = new ConfiguredCombatTestItemCatalog(sourceRoot);
         _ = new ConfiguredConsumableCatalog(sourceRoot); // Verify separate deployment/source identity before any item mutation.
     }
     // The independent catalogs share source item structure, never a persistence hash or grant group.
     private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredCombatTestItemCatalog.Registry.Definitions).Concat(ConfiguredConsumableCatalog.Registry.Definitions);
-    private static IEnumerable<CombatTestItemDefinition> GrantDefinitions(string action) => TryConfiguredSingle(action,out var selected) ? new[]{selected!} : action == ConfiguredCombatTestItemCatalog.Action
-        ? ConfiguredCombatTestItemCatalog.Registry.GrantDefinitions(action) : action == CombatTestAppearanceWeaponCatalog.Action
-        ? CombatTestAppearanceWeaponCatalog.Pins : CombatTestItemPins.Items.Where(d => action == "grant-equipment" ? !d.IsPotion : d.IsPotion);
-    private static string? GrantIdentity(string action)=>IsConfiguredGrant(action)?ConfiguredCombatTestItemCatalog.Registry.Identity:action==CombatTestAppearanceWeaponCatalog.Action?CombatTestAppearanceWeaponCatalog.CatalogSha256:null;
+    private sealed record GrantPlan(IReadOnlyList<CombatTestItemDefinition> Definitions,int TargetQuantity,bool OnceOnly,string? Identity);
+    private static GrantPlan Plan(string action)
+    {
+        if(TryConfiguredConsumable(action,out var consumable))return new(new[]{consumable!},1,true,ConfiguredConsumableCatalog.Registry.Identity);
+        if(TryConfiguredSingle(action,out var selected))return new(new[]{selected!},1,true,ConfiguredCombatTestItemCatalog.Registry.Identity);
+        if(action==ConfiguredCombatTestItemCatalog.Action)return new(ConfiguredCombatTestItemCatalog.Registry.Definitions,1,true,ConfiguredCombatTestItemCatalog.Registry.Identity);
+        if(action==CombatTestAppearanceWeaponCatalog.Action)return new(CombatTestAppearanceWeaponCatalog.Pins,1,true,CombatTestAppearanceWeaponCatalog.CatalogSha256);
+        if(action=="grant-equipment")return new(CombatTestItemPins.Items.Where(d=>!d.IsPotion).ToArray(),1,true,null);
+        if(action=="grant-potions")return new(CombatTestItemPins.Items.Where(d=>d.IsPotion).ToArray(),PotionStock,false,null);
+        throw new InvalidDataException("combat_test_item_action_unknown");
+    }
+    private static IEnumerable<CombatTestItemDefinition> GrantDefinitions(string action)=>Plan(action).Definitions;
+    private static string? GrantIdentity(string action)=>Plan(action).Identity;
+    internal static string ConfiguredConsumableAction(string key)
+    {
+        var d=ConfiguredConsumableCatalog.Registry.Definitions.Single(x=>x.Key==key);
+        return ConfiguredConsumableGrantAction.ForSource(d.Genre,d.Detail,d.Particular);
+    }
+    internal static bool TryConfiguredConsumable(string? action,out CombatTestItemDefinition? selected)
+    {
+        selected=null;
+        if(!ConfiguredConsumableGrantAction.TryParse(action,out int genre,out int detail,out int particular))return false;
+        selected=ConfiguredConsumableCatalog.Registry.Definitions.SingleOrDefault(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular);
+        return selected is not null;
+    }
+    internal static string? ConsumableGrantUnavailable(StoredCombatTestItems? items,string action)=>
+        items?.Grants.Any(g=>g.Action==action)==true?"combat_test_configured_consumable_already_owned":null;
     internal static string ConfiguredSingleAction(string key)
     {
         var d=ConfiguredCombatTestItemCatalog.Registry.Require(key);
@@ -51,7 +71,7 @@ internal sealed class CombatTestItemPolicy
         else if(TryConfiguredSingle(action,out _)&&(batch||items?.Grants.Any(g=>g.Action==action)==true))return "combat_test_configured_item_already_owned";
         return GrantDefinitions(action).Select(d=>ConfiguredEquipmentBodyPolicy.Unavailable(player,d)).FirstOrDefault(code=>code is not null);
     }
-    internal static bool IsGrantAction(string action)=>action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or ConfiguredCombatTestItemCatalog.Action||TryConfiguredSingle(action,out _);
+    internal static bool IsGrantAction(string action)=>action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or ConfiguredCombatTestItemCatalog.Action||TryConfiguredSingle(action,out _)||TryConfiguredConsumable(action,out _);
     internal static bool Handles(string action) => IsGrantAction(action)||action is "equip" or "unequip" or "use-potion";
     internal static CombatTestItemDefinition? Definition(int genre,int detail,int particular) => AllDefinitions.SingleOrDefault(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular);
     private static CombatTestItemDefinition? Definition(StoredAdventureItem item) => Definition(item.Genre,item.Detail,item.Particular);
@@ -112,19 +132,20 @@ internal sealed class CombatTestItemPolicy
     {
         bool appearance=action==CombatTestAppearanceWeaponCatalog.Action;
         bool configured=IsConfiguredGrant(action);
-        bool equipment=action!="grant-potions";
+        var plan=Plan(action);bool onceOnly=plan.OnceOnly;
         if(configured&&ConfiguredGrantUnavailable(player,t,action) is{} denied)return denied;
+        if(TryConfiguredConsumable(action,out _)&&ConsumableGrantUnavailable(t,action) is{} consumedGrant)return consumedGrant;
         if(appearance&&t.Grants.Any(g=>g.Action==action))return "combat_test_appearance_weapons_already_owned";
-        var definitions=(TryConfiguredSingle(action,out var selected)?new[]{selected!}:configured?configuredCatalog.Items:appearance?appearanceCatalog.Items:catalog.Items.Where(d=>equipment?!d.IsPotion:d.IsPotion)).ToArray();
+        var definitions=plan.Definitions;
         Dictionary<string,int> missing=[];
         foreach(var d in definitions)
         {
             int owned=i.Items.Values.Where(x=>Definition(x)?.Key==d.Key).Sum(x=>x.Quantity);
-            int target=equipment?1:PotionStock;if(owned>target)return "combat_test_item_stock_invalid";
+            int target=plan.TargetQuantity;if(owned>target)return "combat_test_item_stock_invalid";
             missing.Add(d.Key,target-owned);
         }
-        if(missing.Values.All(x=>x==0)) return appearance?"combat_test_appearance_weapons_already_owned":equipment?"combat_test_equipment_already_owned":"combat_test_potions_already_stocked";
-        if(equipment&&missing.Values.Any(x=>x==0))return appearance?"combat_test_appearance_weapons_partial_issuance":"combat_test_equipment_partial_issuance";
+        if(missing.Values.All(x=>x==0)) return appearance?"combat_test_appearance_weapons_already_owned":onceOnly?"combat_test_equipment_already_owned":"combat_test_potions_already_stocked";
+        if(onceOnly&&missing.Values.Any(x=>x==0))return appearance?"combat_test_appearance_weapons_partial_issuance":"combat_test_equipment_partial_issuance";
         int cells=0;
         foreach(var d in definitions)
         {
@@ -230,8 +251,8 @@ internal sealed class CombatTestItemPolicy
             if(grants.TryGetValue(receipt.OperationId,out var g))
             {
                 if(receipt.Action!=g.Action||receipt.AcceptedUnixMs!=g.AcceptedUnixMs||!seen.Add(g.OperationId))throw new InvalidDataException("combat_test_item_grant_receipt");
-                bool equipment=g.Action!="grant-potions";
-                if(equipment&&!equipmentGroups.Add(g.Action))throw new InvalidDataException("combat_test_item_equipment_reissue");
+                var plan=Plan(g.Action);bool onceOnly=plan.OnceOnly;
+                if(onceOnly&&!equipmentGroups.Add(g.Action))throw new InvalidDataException("combat_test_item_equipment_reissue");
                 if(g.CatalogSha256!=GrantIdentity(g.Action))throw new InvalidDataException("combat_test_item_grant_catalog");
                 var definitions=GrantDefinitions(g.Action).ToArray();
                 var allowedKeys=definitions.Select(d=>d.Key).ToHashSet(StringComparer.Ordinal);
@@ -246,7 +267,7 @@ internal sealed class CombatTestItemPolicy
                     if(quantities[delta.InstanceId]>d.MaximumStack)throw new InvalidDataException("combat_test_item_stack_overflow");
                 }
                 foreach(var d in definitions)
-                    if(quantities.Where(x=>t.Issued[x.Key].ItemKey==d.Key).Sum(x=>x.Value)!=(equipment?1:PotionStock))throw new InvalidDataException("combat_test_item_grant_stock");
+                    if(quantities.Where(x=>t.Issued[x.Key].ItemKey==d.Key).Sum(x=>x.Value)!=plan.TargetQuantity)throw new InvalidDataException("combat_test_item_grant_stock");
                 if(g.Action=="grant-equipment")equipmentGranted=true;
             }
             else if(uses.TryGetValue(receipt.OperationId,out var u))

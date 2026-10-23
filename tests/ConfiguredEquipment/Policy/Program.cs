@@ -53,6 +53,23 @@ Reject(()=>Validate(forgedBody),"save revalidation rejects alias moved to unsupp
 Reject(()=>CombatTestItemPolicy.EquippedStats(forgedPlayer),"forged profile cannot consume alias stats");
 Check(Apply(forgedBody,"equip",aliasId,1,2)=="combat_test_item_state_invalid","female forged alias cannot equip");
 Check(!CombatTestItemPolicy.View(forgedBody,id,2000).Single().CanEquip,"female alias cannot be advertised equipable");
+// Empty consumable deployment is a real authority refusal, not a mocked item.
+Check(ConfiguredConsumableCatalog.Registry.Definitions.Count==0,"consumable stage remains inactive");
+Check(!CombatTestItemPolicy.IsGrantAction("grant-configured-consumable:1/0/32"),"undeployed candidate action refused");
+var unopened=Fresh();Check(Apply(unopened,"grant-configured-consumable:1/0/32")=="combat_test_item_action_unknown","undeployed grant cannot mutate");
+// Existing refill target and repeat semantics must survive typed GrantPlan.
+var potions=Fresh();Check(Apply(potions,"grant-potions") is null,"legacy refill grant");
+var legacyPotions=CombatTestItemPins.Items.Where(d=>d.IsPotion).ToArray();
+foreach(var d in legacyPotions)Check(potions.AdventurePlayers[id].Inventory.Items.Values.Where(i=>CombatTestItemPolicy.Matches(i,d)).Sum(i=>i.Quantity)==CombatTestItemPolicy.PotionStock,"old990 target "+d.Key);
+Check(potions.CombatTestWorld!.Players[id].Items!.Grants.Single().CatalogSha256 is null,"legacy receipt identity remains null");
+var hpDefinition=legacyPotions.Single(d=>d.HpPercent>0&&d.ManaPercent==0);
+var hpStack=potions.AdventurePlayers[id].Inventory.Items.Values.First(i=>CombatTestItemPolicy.Matches(i,hpDefinition));
+potions.AdventurePlayers[id].Hp=40;
+Check(Apply(potions,"use-potion",hpStack.InstanceId,1) is null,"existing actual Use after grant plan");
+Check(potions.AdventurePlayers[id].Hp==100,"existing percentage restore");
+Check(Apply(potions,"grant-potions") is null,"legacy refill after consumption still allowed");
+Check(Apply(potions,"grant-potions")=="combat_test_potions_already_stocked","legacy full stock refusal unchanged");
+Validate(Clone(potions));checks++;
 var s=Fresh();Validate(s);checks++;Check(CombatTestItemPolicy.Handles(ConfiguredCombatTestItemCatalog.Action),"generic configured grant recognized");
 Check(Apply(s,ConfiguredCombatTestItemCatalog.Action) is null,"actual Policy grant");var p=s.AdventurePlayers[id];var t=s.CombatTestWorld!.Players[id];Check(p.Inventory.Items.Count==configured.Count&&configured.All(d=>p.Inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"all configured definitions granted exactly once");var granted=p.Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29);long instance=granted.InstanceId;
 Check(granted is{Genre:0,Detail:5,Particular:29,Name:"水火棍",Quantity:1,Weight:50,RequiredLevel:1,EquipmentSlot:2},"GS-derived actual inventory metadata");

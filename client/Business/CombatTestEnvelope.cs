@@ -54,7 +54,7 @@ internal static class CombatTestEnvelope
             if(state.ValueKind!=JsonValueKind.Null)
             {
                 if(!Object(state,StateFields)||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
-                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
+                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
                 var combat=state.GetProperty("combat");
                 if(combat.ValueKind!=JsonValueKind.Null)
                 {
@@ -111,14 +111,16 @@ internal static class CombatTestEnvelope
         return s.Combat is null||Combat(s.Combat,s.Map);
     }
     internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","grant-configured-equipment","travel-out"];
-    internal static bool IsTownAction(string? action)=>action is not null&&(TownActions.Contains(action,StringComparer.Ordinal)||ConfiguredEquipmentGrantAction.TryParse(action,out _,out _,out _));
+    internal static bool IsTownAction(string? action)=>action is not null&&(TownActions.Contains(action,StringComparer.Ordinal)||ConfiguredEquipmentGrantAction.TryParse(action,out _,out _,out _)||ConfiguredConsumableGrantAction.TryParse(action,out _,out _,out _));
     private static bool ValidMenuActions(string[] actions,int map)
     {
         var unique=actions.ToHashSet(StringComparer.Ordinal);
         if(unique.Count!=actions.Length)return false;
         if(map!=100)return actions.Length==FieldActions.Length&&unique.SetEquals(FieldActions);
-        return actions.Length>=TownActions.Length&&actions.Length<=TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections&&
-            TownActions.All(unique.Contains)&&actions.All(IsTownAction);
+        return actions.Length>=TownActions.Length&&actions.Length<=TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections&&
+            TownActions.All(unique.Contains)&&actions.All(IsTownAction)&&
+            actions.Count(a=>ConfiguredEquipmentGrantAction.TryParse(a,out _,out _,out _))<=ConfiguredEquipmentGrantAction.MaximumSelections&&
+            actions.Count(a=>ConfiguredConsumableGrantAction.TryParse(a,out _,out _,out _))<=ConfiguredConsumableGrantAction.MaximumSelections;
     }
     private static readonly string[] FieldActions=["travel-return","reset-monsters"];
     private static bool Skill(CombatTestSkillSnapshot? s) => s is not null&&s.SkillId>0&&Text(s.Name,256,false)&&s.Faction>=0&&s.Route>=0&&
