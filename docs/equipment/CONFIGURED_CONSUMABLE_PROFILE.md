@@ -1,0 +1,13 @@
+# Strict immediate-percent consumable profile, inactive first stage
+
+This adds a separate consumable configuration reader and an empty embedded/deployed selection. It does not add a shop item, grant action, quantity policy, usable inventory instance, or new active capability. A separately parsed test candidate is not the deployed registry.
+
+The real CombatTestItemPolicy constructor verifies the new external deployment bytes against the embedded snapshot, then verifies canonical source rows against the same full six-table manifest as equipment. Real Definition lookup includes the registry, currently empty. Both embedded and external selection must be deployed together; the new file is copied by the Host resource wildcard and has explicit publish-copy metadata.
+
+The only admitted effect shape is genre1/detail0 usable rows with one or two distinct immediate life/mana percentage effects, values1..100, exact alternate PK pairs, empty duration, replacement mode1, PK marker-1, no reserved condition string or script. It rejects timed/per8f, wound, stamina, duplicate effects, differing alternate effects and unknown script/condition forms. Names, source tuple, physical row, file/hash and raw cells remain source-bound. It is not a native ItemCreate mapping or a grant-all-items policy.
+
+The source candidate 九转回魂丹, tuple1/0/32, is usable physical line84: HP100%, MP100%, max stack9999, source cooldown field5400 and source effect ID190. The parser preserves these data and never converts source cooldown to milliseconds. The current isolated Use implementation still uses its explicitly NEW1000ms cooldown; that does not claim original cooldown fidelity. Required level1 is the existing isolated potion rule, not an interpretation of source quality/等级 column24. Prices, trade/drop flags, source icons and shop currencies do not grant operations.
+
+The next stage must implement an independent typed one-unit, once-only NEW grant policy and make Grant and historical recomputation agree. It must preserve old grant-potions refill990, legacy receipts, capacity/weight/replay rules, and existing client generic Genre1 CanUse admission. Only after that review may a nonempty consumable selection be activated. Do not add a consumable to the weapon configuration to bypass those steps.
+
+The tests parse and source-verify the inactive candidate, assert the deployed registry stays empty and no new action/item is admitted, reject unsupported conditions and fabricated effect data. C# tests were prepared but not compiled or run; no game, Lua, native binary, use/save acceptance or purchase occurred. Existing active equipment and legacy item selections are unchanged.

@@ -19,9 +19,10 @@ internal sealed class CombatTestItemPolicy
         catalog = new(sourceRoot);
         appearanceCatalog = new(sourceRoot);
         configuredCatalog = new(sourceRoot);
+        _ = new ConfiguredConsumableCatalog(sourceRoot); // Verify separate deployment/source identity before any item mutation.
     }
     // The independent catalogs share source item structure, never a persistence hash or grant group.
-    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredCombatTestItemCatalog.Registry.Definitions);
+    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredCombatTestItemCatalog.Registry.Definitions).Concat(ConfiguredConsumableCatalog.Registry.Definitions);
     private static IEnumerable<CombatTestItemDefinition> GrantDefinitions(string action) => TryConfiguredSingle(action,out var selected) ? new[]{selected!} : action == ConfiguredCombatTestItemCatalog.Action
         ? ConfiguredCombatTestItemCatalog.Registry.GrantDefinitions(action) : action == CombatTestAppearanceWeaponCatalog.Action
         ? CombatTestAppearanceWeaponCatalog.Pins : CombatTestItemPins.Items.Where(d => action == "grant-equipment" ? !d.IsPotion : d.IsPotion);

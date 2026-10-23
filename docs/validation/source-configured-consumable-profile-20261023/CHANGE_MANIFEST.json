@@ -1,0 +1,42 @@
+{
+  "baseCommit": "bd864bc9c78e3c749651f100b6a03b5eeee1c734",
+  "files": [
+    {
+      "path": "docs/equipment/CONFIGURED_CONSUMABLE_PROFILE.md",
+      "baselineBlob": null,
+      "sha256": "ec7ff8d95082b2e70d3d5f2832fcdff380c6069cca6917c57a62f6fb09c635e5"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "baselineBlob": "e87797d114dc8cec7ad848cdab4e18a1debd0129",
+      "sha256": "86c6aaaab0ca55c71368f12a03810b4ad73d7685322660a28f22948164bebe46"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredConsumableCatalog.cs",
+      "baselineBlob": null,
+      "sha256": "018bf626ac48bc095a3e405d4f8a7a22b00348715206b52898c51faab7fd7b54"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json",
+      "baselineBlob": null,
+      "sha256": "f94182f5ecb325871ff8a9412edb24f6191f3bf43683ef42912f7257fe9bd69c"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "baselineBlob": "1f46c37424f5b854ac06f99adfc44a47405c3fe0",
+      "sha256": "e3fe5c5594eb2ccfe06fba2ec5f369df8483758469f863025cfef643438d48f0"
+    },
+    {
+      "path": "tests/ConfiguredConsumables/ConfiguredConsumables.csproj",
+      "baselineBlob": null,
+      "sha256": "ca08ff7120026629a555c55953e7cacce27d3750e5c6168c71cd88ca2c6aa954"
+    },
+    {
+      "path": "tests/ConfiguredConsumables/Program.cs",
+      "baselineBlob": null,
+      "sha256": "db14f02fe6530fd825d3a6dbf28e7550d46275ff3b2a4d4f0600d619ffdabe97"
+    }
+  ],
+  "scope": "Inactive independent immediate-percent consumable profile. Empty selection, no grant action or purchase.",
+  "validation": "Static production constructor/Definition consumer and csproj resource/publish dependency checks. C# tests prepared only, not compiled/run. Source candidate read directly from pinned usable row84."
+}
