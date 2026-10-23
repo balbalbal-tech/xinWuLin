@@ -1,12 +1,13 @@
 namespace Jianxia2.Shared;
 
-// Closed source41 entry. Defense policy is a named NEW target-instance input,
-// not a claim that native slots9e/9d have been restored on these targets.
+// Closed source41 entry. Current defense is a pinned source initial-write projection.
+// CanonicalRules below remains the private historical Catalog45 identity recipe;
+// current Upgrade additionally binds SourceTargetDefense.ConfigurationSha256.
 public static class MobileDaxumiRootContract
 {
     public const string CooldownPolicyId="NEW-daxumi41-cooldown-utc-ms-v1";
     public const int CooldownMilliseconds=4000;
-    public const string TargetDefensePolicyId="NEW-root1183-target-defense-snapshot-v1";
+    public const string TargetDefensePolicyId=SourceTargetDefense.PolicyId;
     public const string CanonicalRules="catalog17|source41-mobile11075-L1|real1005-Gas2-MP0|"+
         "same-NEW-Gas10-no-refill|accepted-wholecommit-cancel-no-refund-cold-no-reset|"+
         "source-Type1-X200-PB20-Series7-ID4-Z2-before-ID10|"+

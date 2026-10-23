@@ -140,7 +140,7 @@ internal sealed partial class New_CanonicalCreatureState : IDisposable
             GsLifecycleDomain=OrdinaryGsLifecycleDomains.Current.Require(gsLifecycleDomain,GsHealthDomain);
         }
         int initialGsHp=GsHealthDomain?.MaxHp??OrdinaryGsTemplateAdapters.InitialHp(GsSourceAttributes,CombatTargetHealth);
-        DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth);
+        DaxumiTargetDefense=CreateDaxumiTargetDefensePolicy(template,instance,CombatTargetHealth,GsSourceAttributes);
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();walkDemo=walkNavigation is not null;

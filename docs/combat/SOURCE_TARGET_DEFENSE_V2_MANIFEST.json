@@ -1,0 +1,110 @@
+{
+  "baseCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+  "scope": "Only admitted GS source target defense for existing skill41 live snapshot; GS raw row proof and versioned definition/save identities; other five Type1 defense interfaces unchanged",
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiRootCombatArithmetic.cs",
+      "bytes": 5769,
+      "sha256": "f64c143156226a186933ef23711aa22c8332df3bbb9465dbac69ded805292720",
+      "baselineBlob": "6b271843dedc3611ba72b5a1dc7fa8624a26b378"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65372,
+      "sha256": "cca278494a0339f6b9e76e31e205308c8bf3a1ed37e967171ccd105f06eca90e",
+      "baselineBlob": "8de1c65f7ec32a446979a76be8890e636fb065e5"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.DaxumiDefense.cs",
+      "bytes": 3121,
+      "sha256": "90c85a12b7b695ff8eb703b5f3afcba03dc9f0ecb21a95147f247e35329589b4",
+      "baselineBlob": "a996823fbeb322056fd4b9abe356d3f105234393"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.cs",
+      "bytes": 35000,
+      "sha256": "b194e513145473d5fc06ef5173ec176e4b8e830dc3ee1a65b99942a93a5cebb5",
+      "baselineBlob": "c2edc2319bf580f37d5740803a25902b63e8b189"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGsTemplateAdapters.cs",
+      "bytes": 7461,
+      "sha256": "885528cf84ac89814a8794e544acfd6cbd5819b84b1cd33e9fc7d34b1813afa0",
+      "baselineBlob": "02939ec694abda0f195b9b9c5658b4e9ef270d1e"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "bytes": 1431,
+      "sha256": "3d364468fb3e8536fe1a8b17717b92a7de51e4511ba4ac759261e487d72e417d",
+      "baselineBlob": "6bb779f6c3bde5680a37a4b9c3a02858f6981e98"
+    },
+    {
+      "path": "shared/MobileDaxumiRootProtocol.cs",
+      "bytes": 1199,
+      "sha256": "7905831c1cf0c33f80f78e6a6ab615cdfd09433790bba09a29bc544e1ba60062",
+      "baselineBlob": "e2faaf0916a0d03d2ae5c5b74078156bdc8a3b8d"
+    },
+    {
+      "path": "shared/MobileSkillCostDomains.cs",
+      "bytes": 7429,
+      "sha256": "db11277c0b2a910cd74e8cfab5d6ae20eb1ad602170b6ab8de7cf32570f676ac",
+      "baselineBlob": "143f98fc5a8d055712114b00fa768bc3a3942f93"
+    },
+    {
+      "path": "shared/Resources/source-target-defense.v2.json",
+      "bytes": 690,
+      "sha256": "9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1",
+      "baselineBlob": null
+    },
+    {
+      "path": "shared/SourceTargetDefense.cs",
+      "bytes": 4647,
+      "sha256": "4bc305dbc237b41d61fd2716458bd102601fd9f4c012dcb539c8a2c77572ec6c",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/CombatTestAreaClient/CombatTestAreaClient.csproj",
+      "bytes": 1236,
+      "sha256": "118ec53c12eae74b99e5b2ebc0393c49eff690f28cfdd1882e5f04f054865881",
+      "baselineBlob": "44bb23ae34c42da92973c262663bb61f38c98c27"
+    },
+    {
+      "path": "tests/CombatTestAreaSingleRegression/CombatTestAreaSingleRegression.csproj",
+      "bytes": 1236,
+      "sha256": "118ec53c12eae74b99e5b2ebc0393c49eff690f28cfdd1882e5f04f054865881",
+      "baselineBlob": "44bb23ae34c42da92973c262663bb61f38c98c27"
+    },
+    {
+      "path": "tests/SourceTargetDefense/Program.cs",
+      "bytes": 11243,
+      "sha256": "3979ef08a892c7846cc1adc3076782db521d6c49497ae1fbbbf1a878ca6d4459",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceTargetDefense/SourceTargetDefense.csproj",
+      "bytes": 433,
+      "sha256": "34ca23a85cc5d3e3074c425db7dd021e13b631cd0d5e00185fa840b5058e19c2",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/Task273Navigation/Task273Navigation.Tests.csproj",
+      "bytes": 2640,
+      "sha256": "6d6a92b2b94594056daf4c04c4dd028c8c80aafc06520757e9f3803e1b0195d2",
+      "baselineBlob": "ec88b8017dba868d5c8c9d48c8e550fbc5a830cc"
+    },
+    {
+      "path": "docs/combat/SOURCE_TARGET_DEFENSE_V2.md",
+      "bytes": 4472,
+      "sha256": "da14484a8581127400c8fe30539dac546631e7412cd327a82005c6e5557ecb45",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/SOURCE_TARGET_DEFENSE_V2_VALIDATION.json",
+      "bytes": 4190,
+      "sha256": "3c7ad4c91ae7645949221ce33e886410144302f21265dd3bca7110e7de62214f",
+      "baselineBlob": null
+    }
+  ],
+  "codeManifestSha256": "f3e445e706c2baddbeb8fad61803c41ef1191f4b2cea20f6656bcb151c82e6bb",
+  "buildsAndTests": "Host/test Release 0/0, 1288 checks; client/three direct consumers 0/0; separate Shared 52 identities; no game"
+}

@@ -3,7 +3,7 @@ using Jianxia2.BusinessHost.Training;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Captured by the Host from the confirmed live target's explicitly NEW policy.
+// Captured by the Host from the confirmed live target's source-pinned initial-write profile.
 // No native NPC defense-property getter is claimed by these values.
 internal sealed record DaxumiTargetDefenseSnapshot(
     [property:JsonRequired] string PolicyId,[property:JsonRequired] int Version,
@@ -11,7 +11,11 @@ internal sealed record DaxumiTargetDefenseSnapshot(
     [property:JsonRequired] uint PrototypeId,[property:JsonRequired] uint ModelId,
     [property:JsonRequired] string SessionEpoch,[property:JsonRequired] long CreationGeneration,
     [property:JsonRequired] long TargetRevision,[property:JsonRequired] int FixedDefense1a,
-    [property:JsonRequired] int ExternalPercent9e,[property:JsonRequired] int InternalPercent9d);
+    [property:JsonRequired] int ExternalPercent9e,[property:JsonRequired] int InternalPercent9d)
+{
+    [JsonRequired] public string? SourceDescriptorSha256 {get;init;}
+    [JsonRequired] public string? SourceRowSha256 {get;init;}
+}
 internal sealed record DaxumiRootAmplifierTrace(
     [property:JsonRequired] DaxumiTargetDefenseSnapshot Snapshot,
     [property:JsonRequired] int MagicId,[property:JsonRequired] int ResolvedZ,
@@ -20,7 +24,8 @@ internal sealed record DaxumiRootAmplifierTrace(
 internal static class DaxumiRootCombatArithmetic
 {
     internal const string Contract="NEW-daxumi41-L1-real-glove-Type1-ID4-primary-v1";
-    internal const string DefensePolicyId="NEW-root1183-target-defense-snapshot-v1";
+    internal const string DefensePolicyId=SourceTargetDefense.PolicyId;
+    // Historical Catalog45 recipe only. Current definitions bind the v2 source-defense digest.
     internal const string CanonicalRules="source41-mobile11075-L1-damage_life-X200-PB20-PD100-PX100;source-DamageType1-Series7-UseAR1;"+
         "source-ID4-damage_attack_enemy_def_add-Z2-PD100-PX100-before-ID10-independent-probability;"+
         "NEW-root1183-target-defense-snapshot-v1-v1-from-confirmed-current-map8-1183-4058-target-policy-fixed4-external9e3-internal9d3;"+
@@ -44,11 +49,14 @@ internal static class DaxumiRootCombatArithmetic
     }
     internal static void ValidateDefense(DaxumiTargetDefenseSnapshot? target)
     {
-        if(target is null||target.PolicyId!=DefensePolicyId||target.Version!=1||target.MapId!=8||
+        if(target is null||target.PolicyId!=DefensePolicyId||target.Version!=SourceTargetDefense.Version||target.MapId!=8||
            !MobileBladeRootFieldContract.IsTarget(target.Uid)||target.PrototypeId!=1183||target.ModelId!=4058||
            !MobileBladeRootCombatPolicy.IsEpoch(target.SessionEpoch)||target.CreationGeneration<1||target.TargetRevision<1||
-           target.FixedDefense1a!=4||target.ExternalPercent9e!=3||target.InternalPercent9d!=3)
+           target.SourceDescriptorSha256!=SourceTargetDefense.ConfigurationSha256||target.SourceRowSha256!=SourceTargetDefense.Descriptor.RowSha256)
             throw new InvalidDataException("daxumi_target_defense_snapshot");
+        var writes=OrdinaryGsTemplateAdapters.Current.DefenseFor(target.PrototypeId,target.ModelId);
+        if(target.FixedDefense1a!=writes.Single(w=>w.AttributeIndex==0x1a).Value||target.ExternalPercent9e!=writes.Single(w=>w.AttributeIndex==0x9e).Value||target.InternalPercent9d!=writes.Single(w=>w.AttributeIndex==0x9d).Value)
+            throw new InvalidDataException("daxumi_source_defense_values");
     }
     internal static void RequireDefenseIdentity(DaxumiTargetDefenseSnapshot? target,uint uid,string? epoch,long creation)
     {

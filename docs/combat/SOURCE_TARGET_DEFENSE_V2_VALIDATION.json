@@ -1,0 +1,101 @@
+{
+  "baseCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+  "codeManifestSha256": "f3e445e706c2baddbeb8fad61803c41ef1191f4b2cea20f6656bcb151c82e6bb",
+  "checks": 1288,
+  "actualCanonicalTargets": 29,
+  "definitionPairs": 26,
+  "oldDefinitionNumericalEqualityClaimed": false,
+  "scope": "Only existing GS41 source target defense; no game, listener, old save or original GS execution",
+  "logs": {
+    "build-r2.log": "7878a6c2cde23e776c6131f8e86fadc128b9cfa05eee80d7cd61694ae0b88bc2",
+    "run-r2.log": "a2c63fe17b2195b539b9f019ecfda7c48a5de8f4d7618530ea13509ea9bb6158",
+    "jingang-build-r2.log": "f13b59a7007af24ca821db3d7cb54cefc9a4452d5dcfc9f61e0a4bf01eb9e836",
+    "jingang-direct-build.log": "428dd0b201b06c2571037f15ab8dd07f380d70b890243b218272ce0f0a472b0d"
+  },
+  "jingangContractsInHostTrueBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "ran": false
+  },
+  "jingangDuplicateLocalAndHostBuild": {
+    "errors": 1483,
+    "passed": false
+  },
+  "clientIntegration": {
+    "base": "1915d43c5013628b91afa4fa7a01f351db87ef45",
+    "spacingOverlay": "047154aee70dba1ec176fd8d8bfda6536c1eb68186d480e6449ae1662b653dfe",
+    "healthFinalCode": "ef3a713dc489659ff1ea3eb5618f37d73c96f99c0e5d68bbafcc7b66813cd0d7",
+    "defenseCode": "f3e445e706c2baddbeb8fad61803c41ef1191f4b2cea20f6656bcb151c82e6bb",
+    "verifiedSourceInputs": 2840,
+    "sourceDrift": [],
+    "sdk": "8.0.426",
+    "godotSdk": "4.6.3",
+    "builds": {
+      "client": {
+        "warnings": 0,
+        "errors": 0,
+        "logSha256": "dd4d0aa70dba02e6190a7871802a99727c1c1cb972dbfaf865756a2382f1da77",
+        "elapsed": "00:01:48.62"
+      },
+      "area": {
+        "warnings": 0,
+        "errors": 0,
+        "logSha256": "dea5e2f51789f2144711aa2333f776b7a4036a86080c1543c674924434b8e0de",
+        "elapsed": "00:00:03.96"
+      },
+      "single": {
+        "warnings": 0,
+        "errors": 0,
+        "logSha256": "0b31e69916f0868555712bb99d543c361c8e0632042e86bbe40609539c26b1fa",
+        "elapsed": "00:00:03.85"
+      },
+      "task273": {
+        "warnings": 0,
+        "errors": 0,
+        "logSha256": "4a39eb7a3fd32c2d79835740c0428c8e2f0795ef3f9fc7347a389169ef8c8fd5",
+        "elapsed": "00:00:04.03"
+      }
+    },
+    "definitionAudit": {
+      "definitionChecks": 52,
+      "standard": 26,
+      "endurance": 26,
+      "defense": "9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1",
+      "health": "6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40",
+      "gameRun": false
+    },
+    "definitionBuildLog": "definition-build-r4.log",
+    "initialWritesProviderBlob": "4b4e0c43264996df02c5e3d33ec322c45f02c3f6",
+    "resourceChecks": {
+      "defense": {
+        "logicalName": "Jianxia2.SourceTargetDefense.v2",
+        "bytes": 690,
+        "sha256": "9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1"
+      },
+      "health": {
+        "logicalName": "Jianxia2.SourceTargetHealth.v2",
+        "bytes": 500,
+        "sha256": "6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40"
+      },
+      "verifiedAssemblies": [
+        "Shared",
+        "CombatTestAreaClient",
+        "CombatTestAreaSingleRegression",
+        "Task273Navigation.Tests"
+      ],
+      "unchangedClientResources": 7,
+      "unchangedPriorSharedResources": 5,
+      "method": "PEReader exact bytes; target assemblies not loaded"
+    },
+    "scope": "Client and 3 direct consumers compile only; separate pure Shared 52-definition audit ran. No Host build/run or Godot/game/network/native execution in this integration."
+  },
+  "compiledCandidateFilesExact": true,
+  "clientIntegrationResultSha256": "0a85e18400e52a857efaaa338d5c64643b917f97917c6b094effaf3e9705a4a1",
+  "sourceDescriptorSha256": "9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1",
+  "storeVersions": [
+    58,
+    59,
+    60
+  ],
+  "dependencyScan": "1183 exact provider project/props/targets paths: 3 shared wildcard consumers explicitly embed the new resource; one ActiveSkills wildcard Jingang compiled in existing ContractsInHost=true mode; no other explicit Daxumi/adapter/canonical direct Compile found. This is bounded project metadata, not a claim all historical tests ran."
+}

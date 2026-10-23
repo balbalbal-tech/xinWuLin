@@ -42,7 +42,8 @@ public static partial class MobileSkillCostDomains
         var template=MobileSkillRuntimeConfiguration.Template(entry.SourceSkillId,entry.Level);
         if(legacy!=template.Standard&&legacy!=template.Endurance)throw new InvalidOperationException("cost_domain_legacy_shape");
         string sourceHealth=legacy==template.Endurance?"|source-health="+SourceTargetHealth.ConfigurationSha256:"";
-        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-resource-domain-v2|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|kind={entry.Cost.ConsumerKind}|field={entry.Cost.SourceField}|cost={entry.Cost.Amount}|effective-table={MobileSkillRuntimeConfiguration.Current.EffectiveGasTable.Sha256}{sourceHealth}"))));
+        string sourceDefense=entry.SourceSkillId==41?"|source-defense="+SourceTargetDefense.ConfigurationSha256:"";
+        var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(FormattableString.Invariant($"startup-resource-domain-v2|base={legacy.ConfigurationDigest}|content={SourceDigest}|script={entry.Source.Sha256}|line={entry.TableLineSha256}|kind={entry.Cost.ConsumerKind}|field={entry.Cost.SourceField}|cost={entry.Cost.Amount}|effective-table={MobileSkillRuntimeConfiguration.Current.EffectiveGasTable.Sha256}{sourceHealth}{sourceDefense}"))));
         return legacy with{DefinitionId=Id(entry),ManaCost=entry.ManaCost,Requirement=RequirementFor(Id(entry)),
             AggregatedQiCost=entry.Cost.ConsumerKind=="aggregated_qi"?legacy.AggregatedQiCost! with{Amount=entry.Cost.Amount}:legacy.AggregatedQiCost,ConfigurationDigest=digest};
     }

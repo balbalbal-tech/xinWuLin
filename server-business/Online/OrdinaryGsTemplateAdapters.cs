@@ -5,7 +5,7 @@ using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost;
 
 // NEW display adapter, never an assertion of original GS numeric identity.
-// Complete GS source rows remain authority; only explicitly implemented life is consumed.
+// Complete GS source rows remain authority; only explicitly implemented life and the closed source41 defense witness are consumed.
 internal sealed record OrdinaryGsAttributes(uint PrototypeId,uint ModelId,string TemplateKey,int BaseHp,GsNpcTemplateRow Source);
 internal sealed class OrdinaryGsTemplateAdapters
 {
@@ -48,10 +48,32 @@ internal sealed class OrdinaryGsTemplateAdapters
             var key=entry.GetProperty("gsTemplateKey").GetString();
             if(string.IsNullOrEmpty(key)||key.Length>128)throw new InvalidDataException("ordinary_gs_template_key");
             var row=source.RequireUniqueSpawnTemplate(key);var hpText=row.Cells[4];
+            if(key==SourceTargetDefense.Descriptor.TemplateKey)
+                foreach(var column in SourceTargetDefense.Descriptor.Columns)
+                    if(source.Headers[column.Column-1]!=column.Header)throw new InvalidDataException("source_defense_header");
             if(!int.TryParse(hpText,NumberStyles.None,CultureInfo.InvariantCulture,out var hp)||hp is <1 or >1000000||hp.ToString(CultureInfo.InvariantCulture)!=hpText)throw new InvalidDataException("ordinary_gs_life_domain");
             if(!result.TryAdd(prototype,new(prototype,model,key,hp,row)))throw new InvalidDataException("ordinary_gs_duplicate_display");
         }
         return new(result);
+    }
+    internal IReadOnlyList<SourceNpcDefenseInitialWrites.Write> DefenseFor(uint prototype,uint model)
+    {
+        if(!bindings.TryGetValue(prototype,out var source)||source.ModelId!=model)throw new InvalidDataException("source_defense_adapter_missing");
+        return InitialDefense(source);
+    }
+    internal static IReadOnlyList<SourceNpcDefenseInitialWrites.Write> InitialDefense(OrdinaryGsAttributes? source)
+    {
+        var d=SourceTargetDefense.Descriptor;
+        if(source is null||d.SourceSha256!=CombatTestMapCatalog.SourceNpcSha256||d.SourceBytes!=699994||d.SourcePath!="settings/npcs.txt"||d.SourceRevision!="5988037fa7f800370581c30c23d3b12a37655a9c"||
+           source.TemplateKey!=d.TemplateKey||source.PrototypeId!=d.DisplayPrototypeId||source.ModelId!=d.DisplayModelId||source.Source.PhysicalLine!=d.PhysicalLine||source.Source.RawRowSha256!=d.RowSha256)
+            throw new InvalidDataException("source_defense_adapter_mismatch");
+        var actual=new List<int>();
+        foreach(var c in d.Columns)
+        {
+            string value=source.Source.Cells[c.Column-1];if(value!=c.Value)throw new InvalidDataException("source_defense_column_mismatch");
+            actual.Add(SourceTargetDefense.ParseInteger(value));
+        }
+        return SourceTargetDefense.Project(actual);
     }
     internal static int InitialHp(OrdinaryGsAttributes? source,MobileBladeTargetHealthPolicy? legacyHealth)
     {
