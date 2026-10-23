@@ -44,5 +44,6 @@
   </ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="../../config/source-populations-v1/*.json" Link="config/source-populations-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
 </Project>
 
