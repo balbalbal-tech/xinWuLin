@@ -1,0 +1,42 @@
+{
+  "status": "candidate-unbuilt-not-executed",
+  "compiled": false,
+  "luaExecuted": false,
+  "exportedLevelFragments": 0,
+  "staticChecks": [
+    "catalog and script-index SHA256 pin matches",
+    "original skills table SHA256 matches",
+    "project XML parses",
+    "dedicated assembly name and explicit ModernLua friend declaration",
+    "shared reader Compile link; no Host dependency",
+    "non-overwrite atomic move and source/build/record hash resume checks present",
+    "native bridge load/entry/binary exceptions stop batch through Main, not per-skill blocked catch"
+  ],
+  "files": [
+    {
+      "path": "server-business/ModernLua/Jianxia2.BusinessScripts.csproj",
+      "bytes": 965,
+      "sha256": "925168f969194bfe352e87f36009c4d5eb013d730cc4955eabcd4b53c12b673c"
+    },
+    {
+      "path": "tools/ExportSkillLevelConfiguration/ExportSkillLevelConfiguration.csproj",
+      "bytes": 635,
+      "sha256": "accb54e18f13479ee0b7d43c83842feca5c726c50487041dd43769c7fb089756"
+    },
+    {
+      "path": "tools/ExportSkillLevelConfiguration/Program.cs",
+      "bytes": 11048,
+      "sha256": "46aabcce794fe70ff2b65de851357e421dd658b424e3b1f2be18fc4713dbbe4d"
+    },
+    {
+      "path": "tools/ExportSkillLevelConfiguration/README.md",
+      "bytes": 5120,
+      "sha256": "6362b07e58fd13e618ae3566f28db36e8d766b63795971130d886541a7e49fce"
+    },
+    {
+      "path": "tools/ExportSkillLevelConfiguration/source-pin.json",
+      "bytes": 735,
+      "sha256": "6fbc51dbbd177d7be9d0fb43a04f534231c48e001ccf06591a3aaba3fafd6ba7"
+    }
+  ]
+}

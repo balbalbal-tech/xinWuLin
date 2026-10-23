@@ -7,4 +7,5 @@
   <ItemGroup><ProjectReference Include="../../server/GS/Pak/Recovered.GsPak.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/EventCenterStatistics/GsFoundation.EventCenterStatistics.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../server/GS/Configuration/Recovered.GsConfiguration.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Jianxia2.SkillLevelConfigurationExporter" /></ItemGroup>
 </Project>
