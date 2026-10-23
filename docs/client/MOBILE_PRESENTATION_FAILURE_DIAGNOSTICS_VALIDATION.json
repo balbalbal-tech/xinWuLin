@@ -1,0 +1,463 @@
+{
+  "schema": "mobile-failure-diagnostics-validation-v1",
+  "baseCommit": "f5eacfe7a0b8fc47b461990c59b7f92b789d4b47",
+  "codeManifestSha256": "21d9977a3b4911f88015ae09fd2ab16acffe8cee32748408c05c6089684d7ce6",
+  "actualPureChecks": 857,
+  "pureBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualClientBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "integrationReceiptSha256": "3b3643cd5aa9175b26112304ba46279a1b5a8a53c9d09e3ba1addf5164a7dfbb",
+  "integrationInputs": 1458,
+  "embeddedResourcesUnchanged": 7,
+  "noSourceDrift": true,
+  "diagnosticFragmentMaximum": 384,
+  "maximumInnerLinks": 4,
+  "maximumCurrentApplicationLogLengthLessThan": 512,
+  "privateMessagesEmitted": false,
+  "unknownType": "other",
+  "noGame": true,
+  "noGodotExecution": true,
+  "noSceneFailureCauseClaim": true,
+  "failureLifecycleUnchanged": true,
+  "productionCodeProvenance": [
+    {
+      "code": "mobile_navigation_identity",
+      "productionThrows": [
+        {
+          "path": "client/Networking/MobileBootstrap/MobileOnePathState.cs",
+          "line": 46,
+          "sourceSha256": "9ed0e29d614e4f873952e89e7935aeb8a5a98c950e3db9a1be40a9ece8ace06c"
+        }
+      ]
+    },
+    {
+      "code": "mobile_navigation_map_missing",
+      "productionThrows": [
+        {
+          "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+          "line": 501,
+          "sourceSha256": "7e9a56e3037845e7e79fbb1a6544c6fb4ac16b418de1fbf17313b7517d506a9d"
+        },
+        {
+          "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+          "line": 511,
+          "sourceSha256": "7e9a56e3037845e7e79fbb1a6544c6fb4ac16b418de1fbf17313b7517d506a9d"
+        }
+      ]
+    },
+    {
+      "code": "navigation_payload_too_large",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 37,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        },
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 43,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        },
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 49,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "navigation_expansion_limit",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 53,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_navigation_vertices",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 60,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_navigation_coordinate",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 65,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "navigation_polygon_limit",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 72,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_native_polygon",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 76,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "navigation_index_limit",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 82,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "empty_navigation",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 89,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "degenerate_navigation_polygon",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 97,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "nonconvex_navigation_polygon",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 99,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "navigation_spatial_limit",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 101,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "navigation_portal_limit",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 107,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_navigation_portal",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 110,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_portal_index",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 112,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "portal_outside_polygons",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 114,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "invalid_navigation_index",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 127,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "nonmanifold_navigation_edge",
+      "productionThrows": [
+        {
+          "path": "shared/NavigationMesh.cs",
+          "line": 138,
+          "sourceSha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e"
+        }
+      ]
+    },
+    {
+      "code": "mobile_render_position_nonfinite",
+      "productionThrows": [
+        {
+          "path": "client/Business/AdventureView.MobileBootstrap.cs",
+          "line": 306,
+          "sourceSha256": "138cc0c99ade4a3662ad2b7f8c683f858374e9a22d65753a9f0ec22a4219e4c7"
+        }
+      ]
+    },
+    {
+      "code": "mobile_map_texture_path",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 45,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_map_resource_budget",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 47,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_map_resource_closure",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 49,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_map_identity",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 65,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        },
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 68,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_contract",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 74,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_female_model_requires_hero",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 75,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "new_npc_visual_presentation_mismatch",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 82,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_manifest_size",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 93,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_manifest_identity",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 96,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "source_model_descriptor_path",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 103,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_path",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 104,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_required_extension",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 112,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_buffer_identity",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 116,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_buffer_length",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 119,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_texture_count",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 125,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_embedded_image",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 128,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_texture_path",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 130,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_model_resource_budget",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 136,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_actor_native_mesh_missing",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 145,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "mobile_actor_loaded_closure",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "line": 150,
+          "sourceSha256": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a"
+        }
+      ]
+    },
+    {
+      "code": "source_actor_asset_structure",
+      "productionThrows": [
+        {
+          "path": "client/Business/MobileBootstrapAssets.SourceWorld.cs",
+          "line": 49,
+          "sourceSha256": "7677551d3c2579ee0b7895508d33a7c76ab586840013c3c92dfd7c088203f2b5"
+        }
+      ]
+    }
+  ],
+  "authorLogs": {
+    "test-build.log": "29ea477e604f037872906c43cb527c405056f37c72f4741576f3488ae84edd08",
+    "test-run.log": "49c59bb8ade0052d1d32d159d564f844fe944bb063c5c55d67761da4ded3fc3b"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "f5eacfe7a0b8fc47b461990c59b7f92b789d4b47",
+  "scope": "Bounded diagnostics only; exact production reasons, at most4inner, unchanged failure lifecycle",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "status": "modified",
+      "baselineBlob": "a729d5dea5e5419cc527a4a0486376f2d22292cc",
+      "sha256": "b6c6c3062a48e75c16a2dc522424de36e68136137307ee2d60dbaf8a6567081d",
+      "bytes": 59517
+    },
+    {
+      "path": "client/Business/MobilePresentationFailureDiagnostic.cs",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "cb48fbfd00806f67c8e79aabb25d0d2d59b4f868ca477ee3c039c1132fc002ad",
+      "bytes": 5798
+    },
+    {
+      "path": "docs/client/MOBILE_PRESENTATION_FAILURE_DIAGNOSTICS.md",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "1e24b02427cae85b269e55c2e11bf7ec56185c2d221360b6128c2bdaeadd2009",
+      "bytes": 2386
+    },
+    {
+      "path": "docs/client/MOBILE_PRESENTATION_FAILURE_DIAGNOSTICS_VALIDATION.json",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "740adb748c2b08937e6817c244b0f7d9bf7ec3d123b38093b923fb7970a86e17",
+      "bytes": 13528
+    },
+    {
+      "path": "tests/MobilePresentationFailureDiagnostic/MobilePresentationFailureDiagnostic.csproj",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "8dda03cbb8f4eae9a7bdf65605d608d4751fd1090f53fcdda948d13bd70c26da",
+      "bytes": 471
+    },
+    {
+      "path": "tests/MobilePresentationFailureDiagnostic/Program.cs",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "317f8fc2fd85be96160cc9022216593d1efd5e5d9eeeff3697414f30a26b42db",
+      "bytes": 4632
+    }
+  ],
+  "validation": "Actual pure857 and complete client Release0/0;7embedded resources unchanged; no game"
+}
