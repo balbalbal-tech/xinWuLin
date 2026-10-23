@@ -7,6 +7,7 @@ using Jianxia2.BusinessHost.CombatTestItems;
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 int checks=0;void Check(bool condition,string name){if(!condition)throw new Exception(name);checks++;}
 void Reject(Action action,string name){try{action();}catch(InvalidDataException){checks++;return;}throw new Exception("NOT REJECTED "+name);}
+var configured=ConfiguredCombatTestItemCatalog.Registry.Definitions;int configuredWeight=configured.Sum(d=>d.Weight);
 const uint id=1;var policy=new CombatTestItemPolicy(args[0]);
 OnlineState Fresh(){var state=new OnlineState{Gameplay=new(),CombatTestWorld=new()};state.Gameplay.Actors[id]=new(){Id=id,Generation=1,Level=1};state.AdventurePlayers[id]=new(){CharacterId=id,CharacterGeneration=1,CreatedUtc=DateTimeOffset.UnixEpoch,Hp=100,MaxHp=100,Inventory=new(){Width=8,Height=8,MaximumWeight=AdventureInitialPolicy.MaximumWeight,BagSlots=Enumerable.Repeat(0L,64).ToList()}};state.CombatTestWorld.Players[id]=new(){CharacterId=id,Generation=1,Resources=new(){Mana=100,MaxMana=100}};return state;}
 OnlineState Clone(OnlineState state)=>JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state,BusinessStore.Json),BusinessStore.Json)!;
@@ -14,14 +15,23 @@ void Validate(OnlineState state)=>CombatTestItemPolicy.ValidatePlayer(state.Adve
 long sequence=0;
 string? Apply(OnlineState state,string action,long item=0,int generation=0,int slot=0){long n=++sequence;string operation=n.ToString("x32");var code=policy.Apply(state,id,action,item,generation,slot,operation,1000+n);if(code is null){state.CombatTestWorld!.Players[id].Receipts.Add(new(){OperationId=operation,Action=action,AcceptedUnixMs=1000+n,IntentSha256=new string('0',64)});Validate(state);}return code;}
 var s=Fresh();Validate(s);checks++;Check(CombatTestItemPolicy.Handles(ConfiguredCombatTestItemCatalog.Action),"generic configured grant recognized");
-Check(Apply(s,ConfiguredCombatTestItemCatalog.Action) is null,"actual Policy grant");var p=s.AdventurePlayers[id];var t=s.CombatTestWorld!.Players[id];var granted=p.Inventory.Items.Values.Single();long instance=granted.InstanceId;
+Check(Apply(s,ConfiguredCombatTestItemCatalog.Action) is null,"actual Policy grant");var p=s.AdventurePlayers[id];var t=s.CombatTestWorld!.Players[id];Check(p.Inventory.Items.Count==configured.Count&&configured.All(d=>p.Inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"all configured definitions granted exactly once");var granted=p.Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29);long instance=granted.InstanceId;
 Check(granted is{Genre:0,Detail:5,Particular:29,Name:"水火棍",Quantity:1,Weight:50,RequiredLevel:1,EquipmentSlot:2},"GS-derived actual inventory metadata");
-Check(t.Items!.Grants.Single().CatalogSha256==ConfiguredCombatTestItemCatalog.Registry.Identity,"grant writes same immutable snapshot identity");Check(p.Inventory.CurrentWeight==50&&p.Inventory.FreeCells==63,"grant inventory conservation");
-Check(CombatTestItemPolicy.View(s,id,2000).Single() is{CanEquip:true,CanUse:false,CanUnequip:false,WeaponType:5},"bag view exact finite capabilities");
-Check(Apply(s,"equip",instance,1,2) is null,"actual equip");Check(p.Inventory.Equipment[2]==instance&&p.Inventory.FreeCells==64&&p.Inventory.CurrentWeight==50,"equip moves same unique instance");
-Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(5,18,36,0,0,0,0),"GS derived damage reaches real stats");Check(CombatTestItemPolicy.View(s,id,2000).Single() is{CanEquip:false,CanUse:false,CanUnequip:true,EquipmentSlot:2},"equipped view");
+Check(t.Items!.Grants.Single().CatalogSha256==ConfiguredCombatTestItemCatalog.Registry.Identity,"grant writes same immutable snapshot identity");Check(p.Inventory.CurrentWeight==configuredWeight&&p.Inventory.FreeCells==64-configured.Count,"grant inventory conservation");
+Check(CombatTestItemPolicy.View(s,id,2000).Single(i=>i.InstanceId==instance) is{CanEquip:true,CanUse:false,CanUnequip:false,WeaponType:5},"bag view exact finite capabilities");
+Check(Apply(s,"equip",instance,1,2) is null,"actual equip");Check(p.Inventory.Equipment[2]==instance&&p.Inventory.FreeCells==65-configured.Count&&p.Inventory.CurrentWeight==configuredWeight,"equip moves same unique instance");
+Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(5,18,36,0,0,0,0),"GS derived damage reaches real stats");Check(CombatTestItemPolicy.View(s,id,2000).Single(i=>i.InstanceId==instance) is{CanEquip:false,CanUse:false,CanUnequip:true,EquipmentSlot:2},"equipped view");
 var roundtrip=Clone(s);Validate(roundtrip);checks++;Check(CombatTestItemPolicy.EquippedStats(roundtrip.AdventurePlayers[id])==CombatTestItemPolicy.EquippedStats(p),"serialize/revalidate preserves combat stats");
-Check(Apply(s,"unequip",instance,1,2) is null,"actual unequip");Check(p.Inventory.Items.Count==1&&p.Inventory.FreeCells==63&&p.Inventory.Equipment.Count==0&&p.Inventory.CurrentWeight==50,"unequip conservation");Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(-1,0,0,0,0,0,0),"unequip clears stats");
+Check(Apply(s,"unequip",instance,1,2) is null,"actual unequip");Check(p.Inventory.Items.Count==configured.Count&&p.Inventory.FreeCells==64-configured.Count&&p.Inventory.Equipment.Count==0&&p.Inventory.CurrentWeight==configuredWeight,"unequip conservation");Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(-1,0,0,0,0,0,0),"unequip clears stats");
+foreach(var definition in configured)
+{
+ long selected=p.Inventory.Items.Values.Single(i=>CombatTestItemPolicy.Matches(i,definition)).InstanceId;
+ Check(Apply(s,"equip",selected,1,definition.EquipmentSlot) is null,"equip configured "+definition.Key);
+ var expected=new CombatTestEquipmentStats(definition.Detail,definition.PhysicalMin,definition.PhysicalMax,definition.MagicMin,definition.MagicMax,0,0);
+ Check(CombatTestItemPolicy.EquippedStats(p)==expected,"source stats "+definition.Key);
+ var saved=Clone(s);Validate(saved);Check(CombatTestItemPolicy.EquippedStats(saved.AdventurePlayers[id])==expected,"saved source stats "+definition.Key);
+ Check(Apply(s,"unequip",selected,1,definition.EquipmentSlot) is null,"unequip configured "+definition.Key);
+}
 string before=JsonSerializer.Serialize(s,BusinessStore.Json);Check(Apply(s,ConfiguredCombatTestItemCatalog.Action)=="combat_test_configured_equipment_already_owned","repeat generic group denied");Check(JsonSerializer.Serialize(s,BusinessStore.Json)==before,"denied repeat leaves state unchanged");
 Check(Apply(s,"equip",instance,1,1)=="combat_test_item_equipment_slot","wrong slot denied");Check(Apply(s,"equip",instance,2,2)=="combat_test_item_not_in_bag","stale generation denied");Check(Apply(s,"use-potion",instance,1)=="combat_test_item_not_potion","no invented usable capability");
 var broken=Clone(s);broken.CombatTestWorld!.Players[id].Items!.Grants.Single().CatalogSha256=new string('0',64);Reject(()=>Validate(broken),"changed deployment snapshot receipt rejected");
@@ -31,5 +41,5 @@ broken=Clone(s);broken.CombatTestWorld!.Players[id].Receipts.Clear();Reject(()=>
 broken=Clone(s);broken.AdventurePlayers[id].Inventory.BagSlots[1]=instance;Reject(()=>Validate(broken),"duplicate instance location rejected");
 // Existing independent group and configured group coexist; shared slot swaps conserve both items.
 Check(Apply(s,"grant-appearance-weapons") is null,"existing group still independent");long blade=p.Inventory.Items.Values.Single(i=>i.Detail==3&&i.Particular==53).InstanceId;
-Check(Apply(s,"equip",blade,1,2) is null&&Apply(s,"equip",instance,1,2) is null,"cross-group weapon swap");Check(p.Inventory.BagSlots.Contains(blade)&&p.Inventory.Equipment[2]==instance&&p.Inventory.Items.Count==3,"swap conserves all three instances");Validate(Clone(s));checks++;
+Check(Apply(s,"equip",blade,1,2) is null&&Apply(s,"equip",instance,1,2) is null,"cross-group weapon swap");Check(p.Inventory.BagSlots.Contains(blade)&&p.Inventory.Equipment[2]==instance&&p.Inventory.Items.Count==configured.Count+CombatTestAppearanceWeaponCatalog.Pins.Count,"swap conserves all configured and appearance instances");Validate(Clone(s));checks++;
 Console.WriteLine($"PASS actual production Policy API {checks} checks: grant/equip/stats/view/unequip/serialize/revalidate, exact snapshot identity, conservation and refusal. Does not exercise GUI or whole BusinessStore world invariants.");

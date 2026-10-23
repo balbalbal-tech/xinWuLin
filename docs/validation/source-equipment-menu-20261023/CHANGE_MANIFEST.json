@@ -1,0 +1,31 @@
+{
+  "baseCommit": "a912b5c3821124e7aeee2edf6e688841aac1aadc",
+  "files": [
+    {
+      "path": "client/UI/GameUi.CombatTestNpc.cs",
+      "baselineBlob": "20d7ad92c0b8b6222bbb319955a7d653ac0fa861",
+      "sha256": "f8c943cb2bd94056a75da4a6de4e7f2081e189ab9f43f743a9b1c5390cea7c48"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "baselineBlob": "a86be00659d4c8a7411e20c49cf07ca443ae3982",
+      "sha256": "289623b0d5db243db7e036a223204630285b6b037e9d7cbbdcf4798b20ba7b94"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/Program.cs",
+      "baselineBlob": "6b35ff552b87f615626c6006ed3ceebb8f9fa242",
+      "sha256": "ef3996135a9103655c56548444818c38e640101f7785a78cd489a6adc5a9f298"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "d6987fc37c91b492d2f6139850428a26ec1f014f",
+      "sha256": "9f56af89b6bb5f10ed275f4c2f79bd85029d39df5037c4bf93c61e4bdedffb18"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "baselineBlob": "1fd813c302b812f4213c4a66f27b3fb3d8457d5b",
+      "sha256": "cb83fbc203d93834930f38089aef7b933d2bba0657201979ae5202fd2289cdff"
+    }
+  ],
+  "validation": "Static source checks only; C# tests prepared but not compiled or run; no gameplay acceptance."
+}

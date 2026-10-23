@@ -7,16 +7,19 @@ if(args.Length!=3)throw new ArgumentException("own new save directory, actual pr
 Directory.CreateDirectory(args[0]);QaEnvironment.Initialize(Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
 int checks=0;void Check(bool value,string name){if(!value)throw new Exception(name);checks++;}
 const string action=ConfiguredCombatTestItemCatalog.Action;
+var configured=ConfiguredCombatTestItemCatalog.Registry.Definitions;
 Check(CombatTestService.KnownAction(action),"generic service command admitted");Check(CombatTestService.RequiresNpc(action),"generic grant requires nearby NPC/menu");Check(!CombatTestService.KnownAction("grant-configured-anything"),"not arbitrary action prefix");
 using(var f=new Fixture(Path.Combine(args[0],"new-configured-service-save"),true))
 {
  string Snapshot()=>JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
  void Denied(CombatTestActionRequest request,string expected,string label){var before=Snapshot();var result=f.Service.Command(f.Caller,request);Check(!result.Accepted&&result.Code==expected,label+" rejection code: "+result.Code);Check(Snapshot()==before,label+" no mutation");}
+ Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==action).Enabled==false,"configured menu disabled without NPC lease");
  Denied(f.Request(action,1),"combat_test_menu_stale","no NPC menu lease");
  f.Contact=false;Denied(f.Request(action,2),"combat_test_npc_out_of_range","out of range");f.Contact=true;
  var authRequest=f.Request(action,3);f.Authenticated=false;Denied(authRequest,"revoked","authentication");f.Authenticated=true;
  var roleRequest=f.Request(action,20);f.RoleAllowed=false;Denied(roleRequest,"test_role_denied","mutation role gate");f.RoleAllowed=true;
  Check(f.Service.Open(f.Caller).Accepted,"open authenticated nearby menu");
+ Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==action).Enabled,"configured grant reachable in leased menu");
  var q=f.Request(action,4);
  var foreign=f.Service.Command(f.Caller with{Account="not-owner"},q);Check(!foreign.Accepted&&foreign.Code=="combat_test_owner_required","owner gate");
  Denied(q with{OperationId=5.ToString("x32"),TargetMap=1},"combat_test_extraneous_fields","target map extra field");
@@ -30,17 +33,17 @@ using(var f=new Fixture(Path.Combine(args[0],"new-configured-service-save"),true
  Denied(q with{OperationId=9.ToString("x32"),ItemGeneration=1},"combat_test_item_target_invalid","client item generation forbidden");
  Denied(q with{OperationId=10.ToString("x32"),EquipmentSlot=2},"combat_test_item_target_invalid","client grant slot forbidden");
  var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved&&!result.WasReplay,"actual Service grant durable commit");
- var inventory=f.Store.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==1&&inventory.Items.Values.Single() is{Genre:0,Detail:5,Particular:29,Quantity:1},"one GS-source configured item after commit");
+ var inventory=f.Store.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"every configured source definition committed exactly once");
  BusinessStore.Validate(f.Store.State);checks++;string granted=Snapshot();
  var replay=f.Service.Command(f.Caller,q);Check(replay.Accepted&&replay.WasReplay,"identical request observational replay");Check(Snapshot()==granted,"replay cannot regrant/change revisions");
  Denied(q with{TargetMap=1},"combat_test_operation_conflict","same operation changed intent");
  f.Authenticated=false;Denied(q,"revoked","auth still precedes replay");f.Authenticated=true;
- Check(f.Service.Open(f.Caller).Accepted,"new menu after commit");Denied(f.Request(action,11),"combat_test_configured_equipment_already_owned","second configured group denied");
+ Check(f.Service.Open(f.Caller).Accepted,"new menu after commit");Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==action) is{Enabled:false,Code:"combat_test_configured_equipment_already_owned"},"configured menu completed after grant");Denied(f.Request(action,11),"combat_test_configured_equipment_already_owned","second configured group denied");
 }
 using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-configured-service-save"),true))
 {
  BusinessStore.Validate(reopened.State);checks++;
- Check(reopened.State.AdventurePlayers[1].Inventory.Items.Count==1,"durable store reopened exactly one item");
+ var inventory=reopened.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"durable store reopened exact configured definition set");
  Check(reopened.State.CombatTestWorld!.Players[1].Items!.Grants.Single().CatalogSha256==ConfiguredCombatTestItemCatalog.Registry.Identity,"store same embedded snapshot identity");
 }
 // Real command/cast/replay regression: the generic grant must enter issuedBefore.
@@ -54,7 +57,7 @@ using(var f=new Fixture(Path.Combine(args[0],"new-configured-cast-save"),true))
   var result=f.Service.Command(f.Caller,request);Check(result.Accepted&&result.Saved,"actual "+name+" commit: "+result.Code);return result;
  }
  Command(action);Command("level-60");Command("learn-all-skills");
- long weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single().InstanceId;
+ long weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29).InstanceId;
  Command("equip",q=>q with{ItemInstanceId=weapon,ItemGeneration=1,EquipmentSlot=2});
  Command("travel-out",q=>q with{TargetMap=105});
  var state=f.Store.State;var player=state.AdventurePlayers[1];var actor=state.Gameplay.Actors[1];var test=state.CombatTestWorld!.Players[1];
@@ -87,4 +90,4 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-configured-
  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
 }
-Console.WriteLine($"PASS actual Service and Store {checks} checks; auth/owner/near-NPC/menu/request-shape/replay/conservation/durable-reopen/actual-cast/history. UI entry remains out of scope.");
+Console.WriteLine($"PASS actual Service and Store {checks} checks; auth/owner/near-NPC/menu/request-shape/replay/conservation/durable-reopen/actual-cast/history. Service menu coverage included; rendered client GUI remains out of scope.");

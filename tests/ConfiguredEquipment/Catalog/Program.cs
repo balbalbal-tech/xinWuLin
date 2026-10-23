@@ -9,11 +9,11 @@ void Reject(Action action,string name){try{action();}catch(Exception e)when(e is
 byte[] selection=ConfiguredCombatTestItemCatalog.Embedded("ConfiguredEquipment.Selection"),manifest=ConfiguredCombatTestItemCatalog.Embedded("ConfiguredEquipment.SourceTables");
 var registry=ConfiguredCombatTestItemCatalog.Registry;var resources=args[0];var sources=new Dictionary<string,byte[]>();
 foreach(var file in new[]{"cap","cloth","ring","shoe","usable","weapon"}){string name="settings/item/"+file+".txt";sources.Add(name,File.ReadAllBytes(Path.Combine(resources,"original",name)));}
-var deployed=new ConfiguredCombatTestItemCatalog(args[1]);Check(deployed.Items.Count==1,"actual deployed constructor verifies same snapshot");
-var actual=ConfiguredCombatTestItemCatalog.VerifySources(registry,manifest,sources);Check(actual.Count==1,"one initial selection only");var item=actual.Single();Check(item.Key=="0/5/29"&&item.Name=="水火棍","actual source tuple/name");
+var deployed=new ConfiguredCombatTestItemCatalog(args[1]);Check(deployed.Items.SequenceEqual(registry.Definitions),"actual deployed constructor verifies same snapshot");
+var actual=ConfiguredCombatTestItemCatalog.VerifySources(registry,manifest,sources);Check(actual.SequenceEqual(registry.Definitions),"all selected definitions verified against source");var item=actual.Single(d=>d.Key=="0/5/29");Check(item.Key=="0/5/29"&&item.Name=="水火棍","actual source tuple/name");
 Check(item.PhysicalMin==18&&item.PhysicalMax==36&&item.MagicMin==0&&item.MagicMax==0,"GS damage, not Unity numeric values");Check(item.RequiredLevel==1&&item.Weight==50&&item.EquipmentSlot==2&&item.MaximumStack==1,"GS requirements and explicit existing policy");
 Check(registry.Require(item.Key)==item,"expected all derived fields equal actual");Check(registry.Appearance(item.Key) is{UnityItem:1009,Model:4226,HandType:2,Resource:"wea_stick_4"},"exact existing model binding");
-Check(registry.GrantDefinitions(ConfiguredCombatTestItemCatalog.Action).Single()==item,"same grant definitions");Check(registry.Identity==GsFullItemCatalog.Hash(selection),"snapshot bytes identity");registry.RequireIdentity(registry.Identity);checks++;
+Check(registry.GrantDefinitions(ConfiguredCombatTestItemCatalog.Action).SequenceEqual(actual),"same grant definitions");Check(registry.Identity==GsFullItemCatalog.Hash(selection),"snapshot bytes identity");registry.RequireIdentity(registry.Identity);checks++;
 Reject(()=>registry.RequireIdentity(new string('0',64)),"changed snapshot rejected");Reject(()=>registry.GrantDefinitions("anything"),"unknown group");Reject(()=>registry.Require("0/5/30"),"no implicit alltable admission");
 byte[] Change(Action<JsonObject> change){var j=JsonNode.Parse(selection)!.AsObject();change(j);return Encoding.UTF8.GetBytes(j.ToJsonString());}
 JsonObject Entry(JsonObject j)=>j["entries"]![0]!.AsObject();
@@ -35,6 +35,6 @@ var falseSources=new Dictionary<string,byte[]>(sources);var weapon=(byte[])sourc
 Reject(()=>ConfiguredCombatTestItemCatalog.VerifySources(registry,manifest,falseSources),"fullsource byte drift");
 var fakeManifest=JsonNode.Parse(manifest)!;byte[] changedManifest=Encoding.UTF8.GetBytes(fakeManifest.ToJsonString());Reject(()=>ConfiguredCombatTestItemCatalog.VerifySources(registry,changedManifest,sources),"source schema bytes cannot self resign");
 var all=GsFullItemCatalog.Load(manifest,ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,sources);Check(all.Rows.Count==15710,"full six source rows");
-var deployedFile=Path.Combine(args[1],ConfiguredCombatTestItemCatalog.ManifestFile);File.WriteAllBytes(deployedFile,Change(j=>j["revision"]=2));try{Reject(()=>new ConfiguredCombatTestItemCatalog(args[1]),"external config cannot diverge from embedded snapshot");}finally{File.WriteAllBytes(deployedFile,selection);}
+var deployedFile=Path.Combine(args[1],ConfiguredCombatTestItemCatalog.ManifestFile);File.WriteAllBytes(deployedFile,Change(j=>j["revision"]=registry.Revision+1));try{Reject(()=>new ConfiguredCombatTestItemCatalog(args[1]),"external config cannot diverge from embedded snapshot");}finally{File.WriteAllBytes(deployedFile,selection);}
 File.WriteAllBytes(deployedFile,new byte[1048577]);try{Reject(()=>new ConfiguredCombatTestItemCatalog(args[1]),"oversized deployment selection bounded before allocation");}finally{File.WriteAllBytes(deployedFile,selection);}
 Console.WriteLine($"PASS configured directory {checks} checks; sourceRows={all.Rows.Count}; activeConfigured={actual.Count}; snapshot={registry.Identity}; no Policy gameplay coverage in this executable");
