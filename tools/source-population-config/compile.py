@@ -58,6 +58,35 @@ def apply_runtime_policies(catalog, policies):
         maps[mid]['runtimePolicy'] = {'policyId': POLICY_ID, 'initialAttemptOverrides': sorted(entries, key=lambda x: x['iniSort'])}
     return catalog
 
+def read_binding_configuration(raw):
+    """Recognize explicit binding versions without calculating or approving projections.
+
+    Production remains responsible for definition, affine identity and admission checks.
+    The original bytes, not a reserialization, remain the catalog configuration pin.
+    """
+    if not 0 < len(raw) <= 32768: raise ValueError('binding_budget')
+    config = decode(raw)
+    fields = {'version', 'policyId', 'definitionPlanIdentitySha256', 'sourceDisplayBindingKey', 'bindings'}
+    if type(config) is not dict or set(config) != fields: raise ValueError('binding_fields')
+    versions = {1: 'NEW-explicit-source-runtime-map-binding-v1',
+                2: 'NEW-explicit-source-runtime-affine-binding-v2'}
+    if type(config['version']) is not int or versions.get(config['version']) != config['policyId']:
+        raise ValueError('binding_policy')
+    if type(config['bindings']) is not list or len(config['bindings']) != 2: raise ValueError('binding_rows')
+    required = {'key', 'sourceGsMapId', 'mobileMapId', 'resourceMapId', 'sourceDefinitionIdentitySha256',
+                'admission', 'projectionState', 'projectionPolicyId', 'projectionIdentitySha256'}
+    affine_fields = {'nativeAnchorX', 'nativeAnchorY', 'metricAnchorX', 'metricAnchorZ',
+                     'metricUnitsPerScriptX', 'metricUnitsPerScriptY'}
+    for row in config['bindings']:
+        if type(row) is not dict or not required <= set(row) or set(row) - required - {'affine'}:
+            raise ValueError('binding_row_fields')
+        if type(row['sourceGsMapId']) is not int: raise ValueError('binding_source_map')
+        affine = row.get('affine')
+        if config['version'] == 1 and affine is not None: raise ValueError('binding_v1_affine')
+        if affine is not None and (type(affine) is not dict or set(affine) != affine_fields):
+            raise ValueError('binding_affine_fields')
+    return config
+
 def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=None, fixed_input=None):
     receipts = []
     source = read_pinned(root, 'effective-map-catalog.json', receipts)
@@ -67,8 +96,7 @@ def compile_catalog(root, bindings_path, full_regions=False, runtime_policies=No
     priority = read_pinned(root, 'priority-fixed-npcs.json', receipts)
     regions = read_pinned(root, 'region-catalog.json.gz', receipts) if full_regions else None
     binding_bytes = bindings_path.read_bytes()
-    binding_config = decode(binding_bytes)
-    if binding_config['policyId'] != 'NEW-explicit-source-runtime-map-binding-v1': raise ValueError('binding_policy')
+    binding_config = read_binding_configuration(binding_bytes)
     bindings = {b['sourceGsMapId']: b for b in binding_config['bindings']}
     if len(bindings) != len(binding_config['bindings']): raise ValueError('duplicate_binding')
     by_map = collections.defaultdict(list)

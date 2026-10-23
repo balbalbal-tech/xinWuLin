@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "tools/source-population-config/BINDING_VERSIONS.md",
+      "bytes": 1452,
+      "sha256": "a97e1d0e376a392987405954740d964cd2167430ef3e9623221cef6c7633dcc7"
+    },
+    {
+      "path": "tools/source-population-config/compile.py",
+      "bytes": 17271,
+      "sha256": "9f8dc4a31813a50f770448a89001521525e9e6be17ff50555a2cef75a96743a1"
+    },
+    {
+      "path": "tools/source-population-config/test_binding_versions.py",
+      "bytes": 2085,
+      "sha256": "b9c96bd4b823ebd384d47b443c1fe56be92083c4545cc2bc239812b4d1fdc6bf"
+    }
+  ],
+  "baseline": {
+    "path": "tools/source-population-config/compile.py",
+    "gitBlob": "520ac952a4f7e6bd37d9f813e8278ff9a2ff4cb7"
+  },
+  "scope": "recognition only; no data rewrite/runtime selection; pending baseline confirmation"
+}
