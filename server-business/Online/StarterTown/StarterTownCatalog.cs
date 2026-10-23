@@ -13,8 +13,17 @@ internal sealed class StarterTownCatalog
     internal const string SourceSha256 = "86c437a2f7185f115e62953311ebc47412e60529925fb4cb74f6e2904cabe85a";
     internal const string ManifestSha256 = "0384e99cade88333f379194bae09c6dd67557f74fc25cf772922119b8891694a";
     internal const string ResourceRelativePath = "StarterTown/Resources";
+    // Cold Store validation must use the same pinned source as live grants.
+    // Loaded only for an existing town state, never for unrelated players.
+    private static readonly Lazy<StarterTownCatalog> ShippingCatalog = new(() => Load(Path.Combine(AppContext.BaseDirectory, ResourceRelativePath)));
+    internal static StarterTownCatalog Shipping => ShippingCatalog.Value;
+    internal IReadOnlyDictionary<int, StarterTownRewardPlan> RewardPlans { get; }
     internal IReadOnlyDictionary<int, StarterStoryDefinition> Definitions { get; }
-    private StarterTownCatalog(Dictionary<int, StarterStoryDefinition> definitions) => Definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<int, StarterStoryDefinition>(definitions);
+    private StarterTownCatalog(Dictionary<int, StarterStoryDefinition> definitions, Dictionary<int, StarterTownRewardPlan> plans)
+    {
+        Definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<int, StarterStoryDefinition>(definitions);
+        RewardPlans = new System.Collections.ObjectModel.ReadOnlyDictionary<int, StarterTownRewardPlan>(plans);
+    }
     internal static StarterTownCatalog Load(string resourceRoot)
     {
         using var manifest = JsonDocument.Parse(Read(Path.Combine(resourceRoot, "manifest.json"), 3166, ManifestSha256));
@@ -44,6 +53,7 @@ internal sealed class StarterTownCatalog
                     throw new InvalidDataException("starter_town_source_row");
             }
         var definitions = new Dictionary<int, StarterStoryDefinition>();
+        var plans = new Dictionary<int, StarterTownRewardPlan>();
         foreach (var task in root.GetProperty("tasks").EnumerateArray())
         {
             string[] cells = Cells(task); int id = int.Parse(cells[1], CultureInfo.InvariantCulture);
@@ -51,6 +61,7 @@ internal sealed class StarterTownCatalog
                 cells[6] != (id == 274 ? "807" : id == 277 ? "870" : "") ||
                 cells[7] != (id == 274 ? "241&657&7001&7002" : id == 278 ? "241&967" : "241") ||
                 cells[8] != (id == 274 ? "248&657" : id == 277 ? "249" : "249&245")) throw new InvalidDataException("starter_town_task_domain");
+            plans.Add(id, StarterTownRewardPlan.Compile(cells[8], root.GetProperty("actions")));
             var accept = Cells(root.GetProperty("dialogue").EnumerateArray().Single(row => Cells(row)[0] == cells[1] && Cells(row)[1] == "get_talk"));
             var finish = Cells(root.GetProperty("dialogue").EnumerateArray().Single(row => Cells(row)[0] == cells[1] && Cells(row)[1] == "finish_talk"));
             definitions.Add(id, new(id, cells[0], cells[3], cells[4], NpcKey(cells[3]), NpcKey(cells[4]),
@@ -61,7 +72,7 @@ internal sealed class StarterTownCatalog
             throw new InvalidDataException("starter_town_source_scope");
         if (sources["settings/gtask/gtask_prize.txt"].Any(line => line.StartsWith("7001\t", StringComparison.Ordinal) || line.StartsWith("7002\t", StringComparison.Ordinal)))
             throw new InvalidDataException("starter_town_omission_no_longer_unknown");
-        return new(definitions);
+        return new(definitions, plans);
     }
     private static string NpcKey(string name) => name switch
     { "武师" => "martial-teacher", "酒楼老板" => "restaurant", "镖师" => "escort", "野叟" => "yesou", "物品保管人" => "storage", _ => throw new InvalidDataException("starter_town_npc_domain") };
@@ -80,5 +91,23 @@ internal sealed class StarterTownCatalog
             if (Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant() != blob) throw new InvalidDataException("starter_town_source_blob");
         }
         return bytes;
+    }
+}
+
+// Bounded projection of already verified finish references. This does not add a
+// task, change admission, or silently discard non-reward source operations.
+internal sealed record StarterTownRewardPlan(IReadOnlyList<StarterStoryAction> Actions, int Experience, int Cash)
+{
+    internal static StarterTownRewardPlan Compile(string references, JsonElement rows)
+    {
+        var ids = references.Split('&', StringSplitOptions.None);
+        var selected = rows.EnumerateArray().Where(row => ids.Contains(row.GetProperty("cells")[0].GetString(), StringComparer.Ordinal)).ToArray();
+        using var projected = JsonDocument.Parse(JsonSerializer.Serialize(selected));
+        var actions = StarterStoryActionRules.Compile("", references, projected.RootElement).Finish;
+        if (actions.Count is < 1 or > 2 || actions[0].Kind != StarterStoryActionKind.Experience ||
+            actions.Skip(1).Any(a => a.Kind != StarterStoryActionKind.Cash &&
+                !(a.Kind == StarterStoryActionKind.SetTaskVariable && a.Key == 3378 && a.Amount == 0)))
+            throw new InvalidDataException("starter_town_finish_plan_capability");
+        return new(actions, actions[0].Amount, actions.Where(a => a.Kind == StarterStoryActionKind.Cash).Sum(a => a.Amount));
     }
 }

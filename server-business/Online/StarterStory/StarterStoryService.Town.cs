@@ -27,16 +27,31 @@ internal sealed partial class StarterStoryService
     private void ApplyTownRewards(StoredAdventurePlayer p, LearningActor actor, int id, List<StarterStoryEffect> effects)
     {
         var town = p.StarterTown ?? throw new InvalidDataException("starter_town_adoption_required");
-        int exp = id == 274 ? 80 : 160; long beforeExp = p.Experience, beforeCash = actor.Economy!.Cash!.Value;
-        long after = awardExperience(beforeExp, exp);
-        if (after != StarterStoryPolicy.AwardExperience(beforeExp, exp)) throw new InvalidDataException("starter_town_experience_adapter_domain");
-        p.Experience = after; effects.Add(new("experience", id == 274 ? 248 : 249, beforeExp, after, StarterStoryPolicy.ExperiencePolicy));
-        if (id == 274) Reset3378(p, effects);
-        else if (id is 275 or 276 or 278)
+        var plan = catalog.Town!.RewardPlans[id];
+        long beforeExp = p.Experience, beforeCash = actor.Economy!.Cash!.Value;
+        foreach (var action in plan.Actions)
         {
-            actor.Economy.Cash = checked(beforeCash + 50); effects.Add(new("cash", 245, beforeCash, actor.Economy.Cash.Value));
+            switch (action.Kind)
+            {
+                case StarterStoryActionKind.Experience:
+                    long after = awardExperience(p.Experience, action.Amount);
+                    if (after != StarterStoryPolicy.AwardExperience(p.Experience, action.Amount)) throw new InvalidDataException("starter_town_experience_adapter_domain");
+                    effects.Add(new("experience", action.SourceId, p.Experience, after, StarterStoryPolicy.ExperiencePolicy));
+                    p.Experience = after;
+                    break;
+                case StarterStoryActionKind.Cash:
+                    long cash = actor.Economy.Cash!.Value;
+                    actor.Economy.Cash = checked(cash + action.Amount);
+                    effects.Add(new("cash", action.SourceId, cash, actor.Economy.Cash.Value));
+                    break;
+                case StarterStoryActionKind.SetTaskVariable:
+                    long prior = p.Tasks[action.Key]; p.Tasks[action.Key] = action.Amount;
+                    effects.Add(new("task-variable-set", action.SourceId, prior, action.Amount, action.Key.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+                    break;
+                default: throw new InvalidDataException("starter_town_finish_plan_capability");
+            }
         }
-        town.Completions.Add(id, new(id, p.CharacterId, p.CharacterGeneration, checked(p.Revision + 1), beforeExp, after, beforeCash,
+        town.Completions.Add(id, new(id, p.CharacterId, p.CharacterGeneration, checked(p.Revision + 1), beforeExp, p.Experience, beforeCash,
             actor.Economy.Cash.Value, id == 277 ? town.Team!.TeamId : "", id == 277 ? town.Team : null));
     }
     internal StarterStoryReply TeacherOther(StarterStoryCaller caller, string npc, long revision) => Execute(caller, revision,

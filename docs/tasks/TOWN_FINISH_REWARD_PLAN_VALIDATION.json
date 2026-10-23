@@ -1,0 +1,72 @@
+{
+  "schema": "town-reward-plan-validation-v1",
+  "newChecks": 84,
+  "unchangedHostChecks": 68,
+  "newBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "baselineBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "noListener": true,
+  "noGame": true,
+  "snapshot": "1b0a054 verified closure + GS107 2 production paths + SourcePopulationAudit v2 + published default-loadout r2 + candidate3",
+  "baselineHostSha256": "a50df3e01c14ab67f5b5032f75b9d59a38512b6eba8b8302184b9094f4b135d0",
+  "newHostSha256": "29a50dc09c7b64dc6c3c18f22dfd18bf01a27b830ff2ca255f2797c9a65f13c6",
+  "copiedResources": [
+    {
+      "path": "manifest.json",
+      "sha256": "0384e99cade88333f379194bae09c6dd67557f74fc25cf772922119b8891694a"
+    },
+    {
+      "path": "source-contract.json",
+      "sha256": "86c437a2f7185f115e62953311ebc47412e60529925fb4cb74f6e2904cabe85a"
+    },
+    {
+      "path": "display-resource-closure.json",
+      "sha256": "da715168044dce44d9cf05b8e14a855b296e7ce1ad27df8f8c9ad7e6af4a95c8"
+    },
+    {
+      "path": "original/settings/gtask/gtask_dialog.txt",
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "path": "original/settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "path": "original/settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "path": "original/settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "original/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "path": "original/script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "path": "original/script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "path": "original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+      "sha256": "7470035bb2c0fbe266db76f61798cb24df9ea3f1d4cd0f283503d97b88ee4f4f"
+    }
+  ],
+  "logs": {
+    "build-final.log": "d99951e2470eaa08d64c5e5a397af3ec39218b7544868cf9f5a93c4960ba4079",
+    "run-final.log": "d4db32bc43e644d79a40ad6542c760df5b5f22641e3095abdc10117d56001064",
+    "baseline-build-final2.log": "797f846cb4486919fec189d9e82eba64a0d0c5d25ff37ddf8956021f88bb364f",
+    "baseline-run-final.log": "f3469947575c4357975a0ab446b3657a31f6ef496298cfc847e15ee933a90e18"
+  },
+  "candidateProgramSha256": "177937a75d2cb4d6587172f7717b74f356ac6158f9b4abcc0cbd8c95c4ad5eb4",
+  "executedProgramMatchesCandidate": true
+}

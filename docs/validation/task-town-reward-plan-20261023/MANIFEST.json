@@ -1,0 +1,57 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "d6b9453c43406610e74b147b89549ddae695b732",
+  "scope": "Existing274-278 source finish plan:3production+2test+2records; no source data edits",
+  "files": [
+    {
+      "path": "docs/tasks/TOWN_FINISH_REWARD_PLAN.md",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "bd1b379e2f182b5ec29ebdc7434e52528d333c087b8d920d85c6e77f3c6d130e",
+      "bytes": 3188
+    },
+    {
+      "path": "docs/tasks/TOWN_FINISH_REWARD_PLAN_VALIDATION.json",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "cfb8569a90ff42eb1533dc62e0f384b1f3f7f3a543817e05410b1fa5b8fd274a",
+      "bytes": 2811
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Town.cs",
+      "status": "modified",
+      "baselineBlob": "4034c1c0c0dcb39c7b259a839571ef3bf6aba48e",
+      "sha256": "0723902d9e4d0d59ee8dc8120def6159ac9db87f74cf4b2bf7b7ffc72e8073f2",
+      "bytes": 7059
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownCatalog.cs",
+      "status": "modified",
+      "baselineBlob": "84b2b83a1ac1174a57744bc62cfa30c96fe8f809",
+      "sha256": "540810fb8c745e002afcc6bab95461640b65614d763c6ea8f8b95b0f1c5a1cdf",
+      "bytes": 8839
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownPolicy.cs",
+      "status": "modified",
+      "baselineBlob": "1c51fa6716aaa67d2d6d2b7fded433dc158284de",
+      "sha256": "10b1c28fb55f05863f0c845ff5156d812675199410b815cab5b57d2e2b993137",
+      "bytes": 11933
+    },
+    {
+      "path": "tests/StarterTownRewardPlan/Program.cs",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "177937a75d2cb4d6587172f7717b74f356ac6158f9b4abcc0cbd8c95c4ad5eb4",
+      "bytes": 8349
+    },
+    {
+      "path": "tests/StarterTownRewardPlan/StarterTownRewardPlan.csproj",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "f916ddc50944bb42b78726c2bb02c68531d9a20ac6fe09c5c2e767af49db0b4a",
+      "bytes": 1098
+    }
+  ],
+  "validation": "Actual new84 + independent unchanged Host68; Release0/0; no listener/game"
+}

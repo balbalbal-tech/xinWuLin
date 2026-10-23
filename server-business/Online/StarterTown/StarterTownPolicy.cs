@@ -50,7 +50,8 @@ internal static class StarterTownPolicy
             previousRevision = accepted;
             if (town.Completions.TryGetValue(id, out var finish))
             {
-                int exp = id == 274 ? 80 : 160, cash = id is 275 or 276 or 278 ? 50 : 0;
+                var plan = StarterTownCatalog.Shipping.RewardPlans[id];
+                int exp = plan.Experience, cash = plan.Cash;
                 if (finish is null || finish.TaskId != id || finish.CharacterId != p.CharacterId || finish.CharacterGeneration != p.CharacterGeneration ||
                     finish.PlayerRevision <= accepted || finish.PlayerRevision > p.Revision || finish.ExperienceBefore is < 0 or > StarterStoryPolicy.ExperienceCap ||
                     finish.ExperienceAfter != StarterStoryPolicy.AwardExperience(finish.ExperienceBefore, exp) || finish.CashBefore < 0 ||
