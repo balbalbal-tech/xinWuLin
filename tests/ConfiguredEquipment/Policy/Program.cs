@@ -81,6 +81,19 @@ Check(Apply(medicine,"use-potion",medicineId,1)=="combat_test_item_not_in_bag","
 Check(Apply(medicine,"grant-potions") is null,"legacy refill remains separate");
 Check(!medicine.AdventurePlayers[id].Inventory.Items.Values.Any(i=>CombatTestItemPolicy.Matches(i,consumable)),"old990 refill never recreates configured medicine");
 Validate(Clone(medicine));checks++;
+// Additional same-profile row uses identical generic issuance/Use/recomputation.
+var lotusDefinition=ConfiguredConsumableCatalog.Registry.Definitions.Single(d=>d.Key=="1/0/422");
+string lotusAction=CombatTestItemPolicy.ConfiguredConsumableAction(lotusDefinition.Key);
+var lotus=Fresh();Check(Apply(lotus,lotusAction) is null,"second configured medicine generic grant");
+long lotusId=lotus.AdventurePlayers[id].Inventory.Items.Values.Single().InstanceId;
+lotus.AdventurePlayers[id].Hp=1;lotus.CombatTestWorld!.Players[id].Resources.Mana=40;
+Check(Apply(lotus,"use-potion",lotusId,1) is null,"second configured medicine generic Use");
+Check(lotus.AdventurePlayers[id].Hp==67&&lotus.CombatTestWorld!.Players[id].Resources.Mana==40,"exact66 percentage points HP, no MP effect");
+Check(!lotus.AdventurePlayers[id].Inventory.Items.ContainsKey(lotusId),"second unit consumed1 to0");
+Check(Apply(lotus,lotusAction)=="combat_test_configured_consumable_already_owned","second item also once-only after use");
+Check(Apply(lotus,consumableAction) is null,"first selection remains independent of second action");
+Check(lotus.CombatTestWorld!.Players[id].Items!.Grants.Count==2&&lotus.CombatTestWorld.Players[id].Items!.Grants.All(g=>g.CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity),"distinct actions share correct consumable catalog identity, not equipment identity");
+Validate(Clone(lotus));checks++;
 // Current deployments cannot honestly fill64 cells by normal grants: verify the bound.
 int maximumGrantCells=CombatTestItemPins.Items.Count(d=>!d.IsPotion)+CombatTestItemPins.Items.Where(d=>d.IsPotion).Sum(d=>(CombatTestItemPolicy.PotionStock+d.MaximumStack-1)/d.MaximumStack)+CombatTestAppearanceWeaponCatalog.Pins.Count+configured.Count+ConfiguredConsumableCatalog.Registry.Definitions.Count;
 Check(maximumGrantCells<64,"current deployed grants fit bag; valid full-capacity branch is not claimed tested");

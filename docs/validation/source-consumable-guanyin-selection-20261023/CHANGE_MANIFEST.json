@@ -1,0 +1,32 @@
+{
+  "baseCommit": "5466fc8eba950728b4db5864331f0ce642388a0b",
+  "files": [
+    {
+      "path": "docs/equipment/GUANYIN_CONFIGURED_SELECTION.md",
+      "baselineBlob": null,
+      "sha256": "b417844dad1de0dd449b7e88962f136d7ff1a97b6ae2aac7d03d7aa8d9f59eee"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json",
+      "baselineBlob": "e3e33afc2686e5c5b3529b30fd6dc8a2e258b94e",
+      "sha256": "d43d352210bd7637818dc90e4b82bb516be2c191e26ed7e2bf2cd4963fd7b954"
+    },
+    {
+      "path": "tests/ConfiguredConsumables/Program.cs",
+      "baselineBlob": "0dcdbe9cf9d0624360cc0b2e0eddfaa9317af6e4",
+      "sha256": "e462c91c0a154cd81a461ccb23f9430c9184f77197a114ea4d06c3a7390ff700"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "5aba063336448854eca00f4d30edb1c169808fcf",
+      "sha256": "08798c53b0badaf74e3d4308c4a6998d4ffb950adb41aa6f71d80ec63fb5e1e6"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "baselineBlob": "5318d5354d8c1ed544568e738a5ef93d5c01e44e",
+      "sha256": "de07136efd9e9cb0720608fe4f7a83704c8e2a21216c18dfbec015964fd1b22d"
+    }
+  ],
+  "selectionSha256": "d43d352210bd7637818dc90e4b82bb516be2c191e26ed7e2bf2cd4963fd7b954",
+  "validation": "Static only; C# and game not executed; publication pending explicit approval"
+}

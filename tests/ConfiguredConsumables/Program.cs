@@ -14,12 +14,16 @@ byte[] Selection(params ConfiguredConsumableCatalog.Entry[] entries)=>JsonSerial
 var selected=ConfiguredConsumableCatalog.ParseSelection(Selection(entry));var actual=ConfiguredConsumableCatalog.VerifySources(selected,manifest,sources).Single();
 Check(actual is{Genre:1,Detail:0,Particular:32,Name:"九转回魂丹",HpPercent:100,ManaPercent:100,MaximumStack:9999,SourceCooldownFrames:5400,SourceEffectId:190,EquipmentSlot:0},"exact source mechanics retained without cooldown conversion");
 var deployed=ConfiguredConsumableCatalog.Registry;
-Check(deployed.Revision==2&&deployed.Definitions.Select(d=>d.Key).SequenceEqual(new[]{"1/0/32"}),"reviewed revision2 exact selection");
-Check(ConfiguredConsumableCatalog.VerifySources(deployed,manifest,sources).Single()==actual,"deployed entry independently source verified");
+Check(deployed.Revision==3&&deployed.Definitions.Select(d=>d.Key).SequenceEqual(new[]{"1/0/32","1/0/422"}),"reviewed revision3 exact selection");
+Check(ConfiguredConsumableCatalog.VerifySources(deployed,manifest,sources).Single(d=>d.Key=="1/0/32")==actual,"deployed entry independently source verified");
 Check(CombatTestItemPolicy.Definition(1,0,32)==actual,"active definition comes from source profile");
 Check(CombatTestService.KnownAction("grant-configured-consumable:1/0/32"),"typed deployed action admitted");
 Check(!CombatTestService.KnownAction("grant-configured-consumable:1/0/33"),"undeployed source tuple still refused");
 Check(ConfiguredConsumableCatalog.ParseSelection(Selection()).Definitions.Count==0,"empty deployment schema remains legal");
+var guanyin=ConfiguredConsumableCatalog.VerifySources(deployed,manifest,sources).Single(d=>d.Key=="1/0/422");
+Check(guanyin is{Name:"观音莲",HpPercent:66,ManaPercent:0,MaximumStack:999,SourceCooldownFrames:18,SourceEffectId:199,EquipmentSlot:0},"second exact source definition, no cooldown conversion");
+Check(CombatTestItemPolicy.Definition(1,0,422)==guanyin&&CombatTestService.KnownAction("grant-configured-consumable:1/0/422"),"same generic production authority admits selected second item");
+Check(CombatTestItemPins.Items.Single(d=>d.Key=="1/0/42").SourceEffectId==guanyin.SourceEffectId,"source-derived shared cooldown group199");
 Reject(()=>ConfiguredConsumableCatalog.ParseSelection(Selection(entry,entry)),"duplicate tuple");
 Reject(()=>ConfiguredConsumableCatalog.ParseSelection(Selection(entry with{Profile="static-base-weapon-v1"})),"not an equipment profile");
 ConfiguredConsumableCatalog.Entry Cell(int column,string value){var cells=entry.SourceCells.ToArray();cells[column]=value;return entry with{SourceCells=cells};}

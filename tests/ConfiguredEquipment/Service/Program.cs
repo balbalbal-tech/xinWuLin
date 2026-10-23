@@ -163,6 +163,74 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"configured
  Check(rejected,"Store validator rejects forged selection identity without writing it to disk");
 }
 
+// Same source effect199 means one shared NEW cooldown, in both consumption orders.
+string lotusAction=CombatTestItemPolicy.ConfiguredConsumableAction("1/0/422");
+long lotusInstance=0,legacyHpInstance=0;
+var sharedRules=CombatTestCombatRules.Load(null) with{HitPercent=0,CooldownMs=100};
+sharedRules.Validate(); // Existing configurable test rules; production defaults are untouched.
+using(var f=new Fixture(Path.Combine(runDirectory,"shared-consumable-cooldown-save"),true,sharedRules))
+{
+ int nonce=1000;
+ CombatTestResult Command(string name,Func<CombatTestActionRequest,CombatTestActionRequest>? amend=null)
+ {
+  if(CombatTestService.RequiresNpc(name))Check(f.Service.Open(f.Caller).Accepted,"shared cooldown menu "+name);
+  var q=f.Request(name,++nonce);if(amend is not null)q=amend(q);
+  var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved,"shared cooldown actual "+name+": "+result.Code);return result;
+ }
+ void Cast()
+ {
+  var state=f.Store.State;var p=state.AdventurePlayers[1];var a=state.Gameplay.Actors[1];var t=state.CombatTestWorld!.Players[1];
+  var target=t.Combat!.Monsters.Values.OrderBy(m=>m.EntityId).First();
+  p.Position=target.Position;a.X=target.Position.ScriptX;a.Y=target.Position.ScriptY;
+  BusinessStore.Validate(state);f.Store.ValidateCombatTestExtra!(state);
+  Command("cast-skill",q=>q with{SkillId=116,SkillLevel=1,CombatEpoch=t.Combat.Epoch,TargetId=target.EntityId,TargetGeneration=target.Generation,ExpectedTargetRevision=target.Revision});
+  Check(f.Store.State.AdventurePlayers[1].Hp is >0&&f.Store.State.AdventurePlayers[1].Hp<f.Store.State.AdventurePlayers[1].MaxHp,"real missed cast retaliation establishes nonzero injury");
+ }
+ void Use(long instance)=>Command("use-potion",q=>q with{ItemInstanceId=instance,ItemGeneration=1});
+ void CooldownDenied(long instance,string label)
+ {
+  string before=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+  var q=f.Request("use-potion",++nonce) with{ItemInstanceId=instance,ItemGeneration=1};var denied=f.Service.Command(f.Caller,q);
+  Check(!denied.Accepted&&denied.Code=="combat_test_potion_cooldown",label+": "+denied.Code);
+  Check(JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==before,label+" has no mutation");
+ }
+ Command(lotusAction);Command("grant-potions");Command("level-60");Command("learn-all-skills");Command(CombatTestItemPolicy.ConfiguredSingleAction("0/5/29"));
+ var inventory=f.Store.State.AdventurePlayers[1].Inventory;
+ lotusInstance=inventory.Items.Values.Single(i=>i.Genre==1&&i.Detail==0&&i.Particular==422).InstanceId;
+ legacyHpInstance=inventory.Items.Values.OrderBy(i=>i.InstanceId).First(i=>i.Genre==1&&i.Detail==0&&i.Particular==42).InstanceId;
+ long weapon=inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29).InstanceId;
+ Command("equip",q=>q with{ItemInstanceId=weapon,ItemGeneration=1,EquipmentSlot=2});Command("travel-out",q=>q with{TargetMap=105});
+ Cast();Use(legacyHpInstance);
+ f.Clock.Advance(100);Cast();CooldownDenied(lotusInstance,"legacy60 blocks configured66 in same effect group");
+ f.Clock.Advance(899);CooldownDenied(lotusInstance,"shared group still blocked at999ms");
+ f.Clock.Advance(1);int hpBefore=f.Store.State.AdventurePlayers[1].Hp;Use(lotusInstance);
+ var player=f.Store.State.AdventurePlayers[1];
+ Check(player.Hp==Math.Min(player.MaxHp,hpBefore+player.MaxHp*66/100)&&player.Hp>hpBefore,"source66 applied after exact shared1000ms boundary");
+ Check(!player.Inventory.Items.ContainsKey(lotusInstance),"configured unit1 reaches0 in actual Store transaction");
+ f.Clock.Advance(100);Cast();CooldownDenied(legacyHpInstance,"configured66 blocks legacy60 reverse direction");
+ f.Clock.Advance(899);CooldownDenied(legacyHpInstance,"reverse group blocked at999ms");
+ f.Clock.Advance(1);Use(legacyHpInstance);
+ var ledger=f.Store.State.CombatTestWorld!.Players[1].Items!;
+ Check(ledger.CooldownUntilUnixMs[199]==ledger.Uses.Last().AcceptedUnixMs+1000,"one source-effect199 cooldown stores last accepted use");
+ Check(ledger.Uses.Count(u=>u.InstanceId==lotusInstance)==1&&ledger.Uses.Count(u=>u.InstanceId==legacyHpInstance)==2,"denied attempts create no use history");
+ Command("travel-return",q=>q with{TargetMap=100});
+ Check(f.Service.Open(f.Caller).Accepted,"return to selected grant menu");
+ var repeat=f.Service.Command(f.Caller,f.Request(lotusAction,++nonce));
+ Check(!repeat.Accepted&&repeat.Code=="combat_test_configured_consumable_already_owned","configured66 remains once-only after use");
+ Command("grant-potions");
+ Check(!f.Store.State.AdventurePlayers[1].Inventory.Items.ContainsKey(lotusInstance),"legacy refill cannot recreate consumed configured66");
+ BusinessStore.Validate(f.Store.State);f.Store.ValidateCombatTestExtra!(f.Store.State);checks++;
+}
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"shared-consumable-cooldown-save"),true,sharedRules))
+{
+ BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
+ var ledger=reopened.State.CombatTestWorld!.Players[1].Items!;
+ Check(ledger.Issued[lotusInstance].TotalGranted==1&&ledger.Issued[lotusInstance].TotalConsumed==1,"normal reopen retains configured66 zero-stock history");
+ Check(ledger.Grants.Single(g=>g.Action==lotusAction).CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity,"configured receipt binds revision3");
+ Check(ledger.Grants.Where(g=>g.Action=="grant-potions").All(g=>g.CatalogSha256 is null),"old refill receipt identity remains independent");
+ Check(ledger.CooldownUntilUnixMs[199]==ledger.Uses.Last().AcceptedUnixMs+1000,"shared cooldown survives Store save/replay/reopen");
+}
+
 // Real command/cast/replay regression: the generic grant must enter issuedBefore.
 using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-cast-save"),true))
 {
