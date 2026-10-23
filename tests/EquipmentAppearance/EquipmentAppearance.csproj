@@ -7,4 +7,6 @@
     <Compile Include="../../client/Business/CombatTestItemGate.cs" Link="Production/CombatTestItemGate.cs" />
   </ItemGroup>
   <Import Project="../EquipmentAppearanceResources.targets" />
+  <ItemGroup><Compile Include="../../client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" /></ItemGroup>
+  <Import Project="../EquipmentLocomotionResources.targets" />
 </Project>

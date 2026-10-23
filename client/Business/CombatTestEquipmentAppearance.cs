@@ -126,17 +126,56 @@ internal static class CombatTestEquipmentAppearance
     private static bool Boolean(System.Text.Json.JsonElement value, string key) => value.GetProperty(key).GetBoolean();
     private static bool Hex(string value, int count) => value.Length == count && value.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
     private static InvalidDataException BadConfiguration(string reason) => new("equipment_configuration_" + reason);
+    private sealed record CosmeticAlias(CombatTestEquipmentVisualAlias Source, CombatTestWeaponAppearance Value);
+    private static readonly Lazy<IReadOnlyDictionary<uint, CosmeticAlias>> CosmeticAliases = new(LoadCosmeticAliases);
+    private static IReadOnlyDictionary<uint, CosmeticAlias> LoadCosmeticAliases()
+    {
+        CombatTestEquipmentVisualAliases.ValidateRegisteredTypes(ByUnity.Keys);
+        var result = new Dictionary<uint, CosmeticAlias>();
+        foreach (var source in CombatTestEquipmentVisualAliases.Entries)
+        {
+            // A direct original registration only: never resolve a donor through another alias.
+            if (source.SourceSha256 != WeaponSourceSha256 || !ByUnity.TryGetValue(source.DonorUnityItem, out var donor) || !donor.CombatTest ||
+                donor.Value.Genre != source.DonorGenre || donor.Value.Detail != source.DonorDetail || donor.Value.Particular != source.DonorParticular ||
+                donor.Value.Name != source.DonorName || donor.Value.Model != source.DonorModel || donor.Value.HandType != source.DonorHandType ||
+                donor.Value.Resource != source.DonorResource || source.Detail != donor.Value.Detail ||
+                Jianxia2.Client.World.SourceEquippedLocomotion.ThirdClass(source.DonorUnityItem) != source.DonorThirdClass ||
+                Catalog.Value.Symbols.Values.Any(d => (d.Value.Genre,d.Value.Detail,d.Value.Particular)==(source.Genre,source.Detail,source.Particular)) ||
+                ConfiguredWeaponDefinitions.FindSource(source.Genre,source.Detail,source.Particular) is not null)
+                throw new InvalidDataException("combat_test_cosmetic_alias_donor_or_identity");
+            foreach (int body in source.SupportedBodies)
+            {
+                if (donor.FemaleBody && body != 2 ||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,source.DonorThirdClass,false).SourceClip.Length == 0 ||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,source.DonorThirdClass,true).SourceClip.Length == 0 ||
+                    Jianxia2.Client.World.SourceEquippedLocomotion.Select(body,source.DonorThirdClass,true,true).SourceClip.Length == 0)
+                    throw new InvalidDataException("combat_test_cosmetic_alias_body_capability");
+            }
+            var value = donor.Value with { Genre=source.Genre,Detail=source.Detail,Particular=source.Particular,Name=source.Name,UnityItem=source.PresentationType };
+            if (!result.TryAdd(source.PresentationType,new(source,value))) throw new InvalidDataException("combat_test_cosmetic_alias_duplicate");
+        }
+        return new ReadOnlyDictionary<uint, CosmeticAlias>(result);
+    }
+    private static bool IsCosmeticType(uint type) => type is >= CombatTestEquipmentVisualAliases.MinimumPresentationType and <= CombatTestEquipmentVisualAliases.MaximumPresentationType;
+    private static bool RegisteredCosmeticAlias(CombatTestWeaponAppearance value) =>
+        IsCosmeticType(value.UnityItem) && CosmeticAliases.Value.TryGetValue(value.UnityItem,out var alias) && alias.Value == value;
+    private static CombatTestWeaponAppearance? FindCosmeticSource(int genre,int detail,int particular) =>
+        CosmeticAliases.Value.Values.SingleOrDefault(a => a.Value.Genre==genre && a.Value.Detail==detail && a.Value.Particular==particular)?.Value;
+    internal static bool SupportsCosmeticBody(CombatTestWeaponAppearance value,int body) =>
+        !IsCosmeticType(value.UnityItem) || CosmeticAliases.Value.TryGetValue(value.UnityItem,out var alias) && alias.Value == value && alias.Source.SupportedBodies.Contains(body);
+    internal static uint LocomotionItem(CombatTestWeaponAppearance? value) => value is null ? 0u :
+        IsCosmeticType(value.UnityItem) && CosmeticAliases.Value.TryGetValue(value.UnityItem,out var alias) && alias.Value == value ? alias.Source.DonorUnityItem : value.UnityItem;
     internal static CombatTestWeaponAppearance? FindByUnity(uint itemType) => ByUnity.TryGetValue(itemType, out var d) ? d.Value : ConfiguredWeaponAppearance.FindByUnity(itemType);
     internal static bool RequiresFemaleBody(uint itemType) => ByUnity.TryGetValue(itemType, out var d) && d.FemaleBody;
-    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && (ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value || ConfiguredWeaponAppearance.Registered(value));
+    internal static bool Registered(CombatTestWeaponAppearance value) => value is not null && (ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value || ConfiguredWeaponAppearance.Registered(value) || RegisteredCosmeticAlias(value));
     private static bool TestSuffix(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.TestSuffix;
-    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel || ConfiguredWeaponAppearance.Registered(value);
+    private static bool NewDisplayLabel(CombatTestWeaponAppearance value) => ByUnity.TryGetValue(value.UnityItem, out var d) && d.Value == value && d.NewDisplayLabel || ConfiguredWeaponAppearance.Registered(value) || RegisteredCosmeticAlias(value);
 
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
-        var binding = ByGs.TryGetValue((item.Genre, item.Detail, item.Particular), out var definition) ? definition.Value : ConfiguredWeaponAppearance.FindSource(item.Genre,item.Detail,item.Particular);
+        var binding = ByGs.TryGetValue((item.Genre, item.Detail, item.Particular), out var definition) ? definition.Value : ConfiguredWeaponAppearance.FindSource(item.Genre,item.Detail,item.Particular) ?? FindCosmeticSource(item.Genre,item.Detail,item.Particular);
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
     internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && TestSuffix(found) ? item.Name + " [外观测试]" : item.Name;

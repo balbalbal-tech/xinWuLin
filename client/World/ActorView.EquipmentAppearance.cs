@@ -52,11 +52,13 @@ public partial class ActorView
         // place a female-only source model on an admitted male actor/fallback pose.
         if(exact is { RequiresFemaleBody:true } && SourceEquippedLocomotion.Body(ModelPath)!=2)
             throw new InvalidDataException("female_weapon_body_mismatch");
+        if(exact is not null && !CombatTestEquipmentAppearance.SupportsCosmeticBody(exact,SourceEquippedLocomotion.Body(ModelPath)))
+            throw new InvalidDataException("combat_test_cosmetic_alias_body_mismatch");
         string identity=exact?.Identity ?? "unarmed";
         if(EquippedAppearanceIdentity==identity && HasCurrentWeaponAttachments(exact))return;
         // Clear both before loading: partial failure cannot preserve an old hand.
         ClearWeaponAttachments();
-        SetLocomotionEquipment(exact?.UnityItem ?? 0u);
+        SetLocomotionEquipment(CombatTestEquipmentAppearance.LocomotionItem(exact));
         if(exact is null){EquippedAppearanceIdentity=identity;return;}
         if(_model is null)throw new InvalidDataException("Equipment avatar is not loaded");
         // A verified hand0/model0 weapon is equipped, with no hand object.

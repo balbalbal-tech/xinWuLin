@@ -1,0 +1,70 @@
+{
+  "baseCommit": "0ef7fc06e448f48f24968a82a771d7d8651a79af",
+  "dependsOnManifests": [
+    "236cdc92f2a16884da8855a49741b5f54e59af46345ad090b4d341566574c11e",
+    "fd6a9925d1528c4e4915a281bc4e85dfa9e090a1fbb6718f045be21c2701f86b",
+    "32a95eab4d9876d6e36200b9692395ef3d6e0896bb0968f1b2889ab42c288c32"
+  ],
+  "files": [
+    {
+      "path": "client/Business/CombatTestEquipmentAppearance.cs",
+      "bytes": 22021,
+      "sha256": "97bb412c450d6bf2eec180ef550741ab7865bdde968b9cf9d1c8dac8a4799614",
+      "baseSha256": "e53ea9af39371da9b55a5843199564f75b9e2558b75e96a30caf8c77e5638b31"
+    },
+    {
+      "path": "client/World/ActorView.EquipmentAppearance.cs",
+      "bytes": 5692,
+      "sha256": "74cb993dcc88702a1306cd15985b2712954ad0c8c5c60b63a149df82e298047f",
+      "baseSha256": "82efa3af11111d453bc8c99df2f6e9d7bdb6a6cacc9bd9ab7bc63877d4571b5f"
+    },
+    {
+      "path": "tests/CombatTestWorldSyncClient/CombatTestWorldSyncClient.csproj",
+      "bytes": 2639,
+      "sha256": "a12ffe76d230261b8bde4f15e2fcf207a6c9b5a935c261d9fcfe44760d200e4e",
+      "baseSha256": "af199f69a787a9cb81f33a76c7e8e58e1100ea394543abcbe24e0074d3af3147"
+    },
+    {
+      "path": "tests/EquipmentAppearance/EquipmentAppearance.csproj",
+      "bytes": 1093,
+      "sha256": "944e8f1880924ae03e628db2a9f91e1b9f1c0a61a009a87a7afe340bcd57da02",
+      "baseSha256": "8ad9055f4764e8d8ac001c481cbd5c0c8a4a0d19003f8090d75c42d6a60fd51f"
+    },
+    {
+      "path": "tests/EquipmentAppearanceBinding/Program.cs",
+      "bytes": 6763,
+      "sha256": "bc63a08bf8490cb762f33300eb8d4a6a3d53b1bed2a53a1cd27995c973e5f646",
+      "baseSha256": "96e36303347783fb921353e5f0663d175bf083cf5273fe667bb805fdcbd2c5be"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/CombatTestCosmeticAliasCases.cs",
+      "bytes": 1939,
+      "sha256": "7dbef25f65332347da52084e8e5409232c590adfadb7ea9526528ce741a77ea8",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/EquipmentAppearanceDefinitions.csproj",
+      "bytes": 1304,
+      "sha256": "a32f1107cfc80136e0f725bcef29a44003cb5f16e2204eb290bd3d877483c22b",
+      "baseSha256": "a0d214f2dd856f58fac52b0c46e27aed29928ae6a9fdb88f2dea0cf9135bc378"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/Program.cs",
+      "bytes": 5100,
+      "sha256": "9ca28f1b3640326b7348cbf4a60ccc0a47d39c618391ba9d03bbcc088c50a62d",
+      "baseSha256": "f274f7d3265fd5551b8c95245ac460daa6f142a7a870de57f5f48731cda4cefb"
+    },
+    {
+      "path": "tests/EquipmentAppearanceDefinitions/verify_config_change.py",
+      "bytes": 3535,
+      "sha256": "2905c8400a547c6c5e1b1955e3af375004472138f59c3fb2b83c0586ea25a865",
+      "baseSha256": "365f5e0494983c00dde55de97e4e4d473e48476b411916a39250ac66c4a20064"
+    },
+    {
+      "path": "tests/EquipmentIconDefinitions/EquipmentIconDefinitions.csproj",
+      "bytes": 1520,
+      "sha256": "b8e970128deba4429e6d6985cff508c9ce5fa14c75133dd9ce6fc3a5bc425968",
+      "baseSha256": "10b521729143da9104858767c664ce7e911ce8c2e5a0b0ddb8d525a1d6cc7946"
+    }
+  ]
+}

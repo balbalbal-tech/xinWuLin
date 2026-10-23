@@ -40,6 +40,14 @@ actor.SetCombatTestEquipmentAppearance(dual);var freed=actor.Parts();freed[0].Va
 actor.SetCombatTestEquipmentAppearance(dual);
 Check(actor.Parts().All(GodotObject.IsInstanceValid),"freed attachment handle does not block rebind");
 Check(actor.SkillOwner=="skill-token" && actor.Position==7,"binding repairs leave skill lease and position untouched");
+CombatTestEquipmentAppearance.DonorOverride=77;
+actor.SetCombatTestEquipmentAppearance(single);
+Check(actor.Class==77,"validated cosmetic alias selects donor locomotion");
+CombatTestEquipmentAppearance.BodySupported=false;
+bool wrongBody=false;try{actor.SetCombatTestEquipmentAppearance(dual);}catch(InvalidDataException){wrongBody=true;}
+Check(wrongBody && actor.EquippedAppearanceIdentity=="single","unsupported alias body cannot publish a new binding");
+CombatTestEquipmentAppearance.BodySupported=true;CombatTestEquipmentAppearance.DonorOverride=0;
+actor.SetCombatTestEquipmentAppearance(dual);
 actor.Right.QueueFree();
 bool rejected=false;try{actor.SetCombatTestEquipmentAppearance(dual);}catch(InvalidDataException){rejected=true;}
 Check(rejected && actor.Parts().Length==0 && actor.EquippedAppearanceIdentity=="", "retiring source socket fails closed without publishing binding");
@@ -72,7 +80,13 @@ namespace Jianxia2.Client.Business
         public string Resource=>Identity;
     }
     internal static class CombatTestEquipmentAppearance
-    { internal static bool Registered(CombatTestWeaponAppearance value)=>true; }
+    {
+        internal static bool BodySupported=true;
+        internal static uint DonorOverride;
+        internal static bool Registered(CombatTestWeaponAppearance value)=>true;
+        internal static bool SupportsCosmeticBody(CombatTestWeaponAppearance value,int body)=>BodySupported;
+        internal static uint LocomotionItem(CombatTestWeaponAppearance? value)=>value is null?0u:DonorOverride!=0?DonorOverride:value.UnityItem;
+    }
 }
 namespace Jianxia2.Client.World
 {

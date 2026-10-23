@@ -1,6 +1,7 @@
 using Jianxia2.Client.Business;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+CombatTestCosmeticAliasCases.Run();
 RuntimeConfigurationCases.Run(!args.Contains("--configuration-probe"));
 int checks=0;
 void Check(bool value,string reason){checks++;if(!value)throw new Exception(reason);}

@@ -20,4 +20,7 @@
 <Compile Include="$(SourceRoot)/client/World/AssetFile.cs" Link="AssetFile.cs"/>
 </ItemGroup>  <PropertyGroup><EquipmentAppearanceSourceRoot>$(SourceRoot)</EquipmentAppearanceSourceRoot></PropertyGroup>
   <Import Project="../EquipmentAppearanceResources.targets" />
+  <ItemGroup><Compile Include="$(SourceRoot)/client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" /></ItemGroup>
+  <PropertyGroup><EquipmentLocomotionSourceRoot>$(SourceRoot)</EquipmentLocomotionSourceRoot></PropertyGroup>
+  <Import Project="../EquipmentLocomotionResources.targets" />
 </Project>
