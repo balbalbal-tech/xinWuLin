@@ -11,4 +11,5 @@
 <EmbeddedResource Include="$(OverlayRoot)/Resources/configured-equipment-appearance-contract.json" LogicalName="ConfiguredEquipment.Appearance"/>
 </ItemGroup><ItemGroup><EmbeddedResource Include="$(OnlineRoot)/CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="$(OnlineRoot)/CombatTestItems/Resources/appearance-weapons.catalog.json" LogicalName="CombatTestItems.AppearanceSelection" /></ItemGroup>
+<ItemGroup><ProjectReference Include="../../../shared/Jianxia2.Shared.csproj" /></ItemGroup>
 </Project>

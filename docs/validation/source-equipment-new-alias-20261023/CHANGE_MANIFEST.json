@@ -1,0 +1,47 @@
+{
+  "baseCommit": "07ea2854db44631081fce54e6872ffb4f4effe96",
+  "files": [
+    {
+      "path": "config/combat-test/equipment-visual-aliases.v1.json",
+      "baselineBlob": null,
+      "sha256": "c3df1ebfa47c6c2186a9d8121b01ab0c1f9c5512b08c3f13f96e0d028ad3fa7a"
+    },
+    {
+      "path": "docs/equipment/COMBAT_TEST_NEW_VISUAL_ALIAS.md",
+      "baselineBlob": null,
+      "sha256": "591d647447181c1e2e3b7203270d34f6261b00c85ea9271ae5aefb1f8f9b4414"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs",
+      "baselineBlob": "f250102fcd6f42f1a17f005f042631b0e443f133",
+      "sha256": "db870807df3f9720d64c05e0c958c1acbb20e8edf3c357abcd45146b673531a6"
+    },
+    {
+      "path": "shared/CombatTestEquipmentVisualAliases.cs",
+      "baselineBlob": null,
+      "sha256": "4926f3c79c3849ec2c5049f4edfb578a83687ef41faee83bb53b8de38b167d3f"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "baselineBlob": "e2382e0a6c22a74ff8b5561d1362d48b9dcb54ea",
+      "sha256": "4f93c4a95dda0e41a46f52629d490acdc33088bfc32c9e26b58461ccc6f38558"
+    },
+    {
+      "path": "tests/CombatTestEquipmentVisualAlias/CombatTestEquipmentVisualAlias.csproj",
+      "baselineBlob": null,
+      "sha256": "ca08ff7120026629a555c55953e7cacce27d3750e5c6168c71cd88ca2c6aa954"
+    },
+    {
+      "path": "tests/CombatTestEquipmentVisualAlias/Program.cs",
+      "baselineBlob": null,
+      "sha256": "019925d4f09e2401dea6e3f29f077ccd4457d3a54b40f1253abbb36782b1abe4"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/ConfiguredEquipment.Catalog.Tests.csproj",
+      "baselineBlob": "924b9c499c26fb52519c55c3f667cde6efd9502f",
+      "sha256": "910859bc0b4c7e8bf453bf2fbfa1068e6197c04a6599bb16e8597415e52b6593"
+    }
+  ],
+  "validation": "Independent source row and donor evidence checks passed; namespace disjoint with existing mobile range and actual registered original IDs checked; XML parsed; C# tests prepared, not compiled/run. No game acceptance.",
+  "scope": "One explicit NEW cosmetic alias registered but NOT added to active selection or inventory grant; matching client required before activation."
+}

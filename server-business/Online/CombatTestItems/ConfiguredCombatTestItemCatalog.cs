@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Jianxia2.SourceEvidence;
+using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.CombatTestItems;
 
 // One immutable assembly-embedded deployment snapshot, not a hot-reloaded global.
@@ -61,10 +62,34 @@ internal sealed class ConfiguredCombatTestItemCatalog
             var item=Derive(entry,entry.SourceCells);
             if(definitions.Any(d=>d.Key==item.Key)||CombatTestItemPins.Items.Any(d=>d.Key==item.Key)||CombatTestAppearanceWeaponCatalog.Pins.Any(d=>d.Key==item.Key))throw new InvalidDataException("configured_equipment_tuple_ambiguous");
             var matches=bindings.Bindings.Where(b=>b.Genre==entry.Genre&&b.Detail==entry.Detail&&b.Particular==entry.Particular&&b.Name==item.Name).ToArray();
-            if(matches.Length!=1||matches[0].Model<=0||matches[0].UnityItem<=0||matches[0].HandType is <1 or >3||string.IsNullOrWhiteSpace(matches[0].Resource))throw new InvalidDataException("configured_equipment_model_unproven");
-            entries.Add(entry with{SourceCells=Array.AsReadOnly(entry.SourceCells.ToArray())});definitions.Add(item);models.Add(item.Key,matches[0]);
+            AppearanceBinding model;
+            if(matches.Length==0)model=ResolveNewVisualAlias(entry,item,bindings.Bindings);
+            else
+            {
+                if(matches.Length!=1||matches[0].Model<=0||matches[0].UnityItem<=0||matches[0].HandType is <1 or >3||string.IsNullOrWhiteSpace(matches[0].Resource))throw new InvalidDataException("configured_equipment_model_unproven");
+                model=matches[0]; // Exact existing binding always wins; aliases cannot override it.
+            }
+            entries.Add(entry with{SourceCells=Array.AsReadOnly(entry.SourceCells.ToArray())});definitions.Add(item);models.Add(item.Key,model);
         }
         return new(GsFullItemCatalog.Hash(bytes),manifest.Revision,entries,definitions,models);
+    }
+    private static AppearanceBinding ResolveNewVisualAlias(Entry entry,CombatTestItemDefinition item,IReadOnlyList<AppearanceBinding> proven)
+    {
+        var alias=CombatTestEquipmentVisualAliases.FindSource(entry.Genre,entry.Detail,entry.Particular)
+            ??throw new InvalidDataException("configured_equipment_model_unproven");
+        if(alias.Name!=item.Name||alias.SourcePath!=entry.SourcePath||alias.PhysicalLine!=entry.PhysicalLine||
+            alias.SourceSha256!=entry.SourceSha256||alias.RawRowSha256!=entry.RawRowSha256)
+            throw new InvalidDataException("configured_equipment_visual_alias_source_pin");
+        CombatTestEquipmentVisualAliases.ValidateRegisteredTypes(proven.Select(x=>checked((uint)x.UnityItem)));
+        var donors=proven.Where(x=>x.UnityItem==alias.DonorUnityItem).ToArray();
+        if(donors.Length!=1)throw new InvalidDataException("configured_equipment_visual_alias_donor_missing");
+        var donor=donors[0];
+        if(donor.Genre!=alias.DonorGenre||donor.Detail!=alias.DonorDetail||donor.Particular!=alias.DonorParticular||donor.Name!=alias.DonorName||
+            donor.Genre!=entry.Genre||donor.Detail!=entry.Detail||donor.Model!=alias.DonorModel||donor.HandType!=alias.DonorHandType||donor.Resource!=alias.DonorResource)
+            throw new InvalidDataException("configured_equipment_visual_alias_donor_mismatch");
+        // Only presentation is borrowed. Derive/VerifySources retain this entry's real GS stats.
+        // Donor third-class/body/socket validation belongs to the matching client presentation registry.
+        return new(entry.Genre,entry.Detail,entry.Particular,item.Name,checked((int)alias.PresentationType),donor.Model,donor.HandType,donor.Resource);
     }
     private static CombatTestItemDefinition Derive(Entry entry,IReadOnlyList<string> c)
     {
@@ -112,5 +137,10 @@ internal sealed class ConfiguredItemRegistry
     internal CombatTestItemDefinition Require(string key)=>Definitions.SingleOrDefault(d=>d.Key==key)??throw new InvalidDataException("configured_equipment_key_unknown");
     internal IReadOnlyList<CombatTestItemDefinition> GrantDefinitions(string action)=>action==ConfiguredCombatTestItemCatalog.Action?Definitions:throw new InvalidDataException("configured_equipment_group_unknown");
     internal ConfiguredCombatTestItemCatalog.AppearanceBinding Appearance(string key)=>models[key];
+    internal CombatTestEquipmentVisualAlias? AppearanceAlias(string key)
+    {
+        var item=Require(key);var alias=CombatTestEquipmentVisualAliases.FindSource(item.Genre,item.Detail,item.Particular);
+        return alias is not null&&Appearance(key).UnityItem==alias.PresentationType?alias:null;
+    }
     internal void RequireIdentity(string? identity){if(identity!=Identity)throw new InvalidDataException("configured_equipment_snapshot_changed");}
 }
