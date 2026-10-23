@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "frozen-for-independent-review-not-published",
+  "baselineContext": "439648c17fcf903b2f0b64d1d088656be16ba620 (last publisher-confirmed; all six paths new, publisher must verify absence)",
+  "files": [
+    {
+      "path": "shared/SourceStateDeadline.cs",
+      "sha256": "a053762a264f9b4c880007702a6c5bc6470013af1b9d4ffd4f80351a1da8285c",
+      "operation": "add"
+    },
+    {
+      "path": "tests/SourceStateDeadline/SourceStateDeadline.csproj",
+      "sha256": "537ecae334ae28a938454b75db81ff9dc08496eeeb474f2c13148148842f38bc",
+      "operation": "add"
+    },
+    {
+      "path": "tests/SourceStateDeadline/Program.cs",
+      "sha256": "e8b2ee7fcabad18bc9ebec31bb1545d951fff898df90424be21f779c6c03775f",
+      "operation": "add"
+    },
+    {
+      "path": "tests/SourceStateDeadline/vectors.json",
+      "sha256": "c75fe2e1d5bf486409037638855789a10aed0da4828f3ed295dc44ba79807ae1",
+      "operation": "add"
+    },
+    {
+      "path": "tests/SourceStateDeadline/instruction_model.py",
+      "sha256": "10bf808fe32b3a351f35252c3f4bdd6247ef247bf46a989cb7c4cd490196281b",
+      "operation": "add"
+    },
+    {
+      "path": "docs/items/SOURCE_STATE_DEADLINE.md",
+      "sha256": "9a17e640f1770691e780ea389ed4aaac220f96b532824cba979b72b998f3cd4f",
+      "operation": "add"
+    }
+  ],
+  "validation": {
+    "sdk": "8.0.426 official SDK",
+    "build": "Release checked arithmetic; 0 warnings 0 errors",
+    "csharpChecks": 504,
+    "pythonSyntheticVectors": 167,
+    "originalGsExecuted": false,
+    "gameStarted": false,
+    "runtimeConsumerAdded": false
+  },
+  "logs": {
+    "build.log": "93dba1524f7ffb4d9c012131c06473a35ae0603676448fe5a5d27b3886a795c6",
+    "run.log": "f4e319c4419b5649b3334a617bc0b6950bf059a0d1bbbea06c4585c5580c04ed"
+  }
+}
