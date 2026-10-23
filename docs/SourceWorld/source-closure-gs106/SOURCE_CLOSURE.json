@@ -1,0 +1,94 @@
+{
+  "kind": "single-map-source-closure-evidence-v1",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "gsMapId": 106,
+  "sourceStem": "江南区\\龙泉村",
+  "sourceName": "龙泉村",
+  "selection": "Minimum unresolved loose bytes then file count among original server1-selected maps with source fixed/dynamic records and complete mandatory inputs",
+  "mapsTreeSha": "1a55c01c09cf39966bd863d89cfa95caf68df003",
+  "mapsTreeMetadataSha256": "b6663f05a7026ee41481ffed15f2a8e9c2ac0a3613b77401f43443b9c23463b2",
+  "catalogEvidenceSha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+  "packageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "retrievedLoose": {
+    "path": "\\maps\\江南区\\龙泉村.ini",
+    "bytes": 377,
+    "gitBlob": "4c0e3bdba2f8766295f0a6f9d550888d5a8f9211",
+    "sha256": "f63f9e9872409be63b42cae8052a3370a2769489f88a83a0cd49efeb08acc560",
+    "transport": "connector base64 UTF8 text; strict UTF8 decode/GBK encode recovers exact original blob and byte length"
+  },
+  "sourceFileCount": 210,
+  "sourceAuthorityCounts": {
+    "retrieved-loose": 1,
+    "package-after-exact-tree-no-loose": 209
+  },
+  "regionFilesPresent": 207,
+  "regionFilesAbsent": 92,
+  "regionDecodeFailures": 0,
+  "fixedRecords": 1,
+  "dynamicSortsDeclared": 2,
+  "dynamicDatRecords": 3,
+  "dynamicCountMismatchPreserved": true,
+  "dynamicSourceRecords": [
+    {
+      "index": 0,
+      "templateKey": "狐狸",
+      "displayName": "狐狸",
+      "pointCount": 56,
+      "offset": 12,
+      "recordSha256": "3b36876f759e95caf1b2826e5419731bd02af9d650671293609ec6ffba0f2a03"
+    },
+    {
+      "index": 1,
+      "templateKey": "草寇",
+      "displayName": "草寇",
+      "pointCount": 45,
+      "offset": 573,
+      "recordSha256": "bb5847826a5756ebfb2e40e31248af18a045a3fd56f357e66aa6e7e658e78361"
+    },
+    {
+      "index": 2,
+      "templateKey": "白雕",
+      "displayName": "白雕",
+      "pointCount": 20,
+      "offset": 1046,
+      "recordSha256": "59fcf1cf1943316439ab2818d68be479f8b09b72dfe1c61aef0db4321805f277"
+    }
+  ],
+  "declaredSortConfigurations": [
+    {
+      "index": 0,
+      "name": "狐狸",
+      "number": 80,
+      "matchingDatIndices": [
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "name": "草寇",
+      "number": 70,
+      "matchingDatIndices": [
+        1
+      ]
+    }
+  ],
+  "extraIniSectionNotDeclared": "NpcSort2",
+  "joinStatus": "Current reader only creates the two declared sort configurations, preserves count mismatch diagnostic; runtime admission not computed",
+  "mandatoryAbsent": [],
+  "remainingLooseBlockers": 0,
+  "sourceInputsClosed": true,
+  "runtimeReadyComputed": false,
+  "csharpExecuted": false,
+  "productionCatalogChanged": false,
+  "worldSetAssignment": "1",
+  "selectedByServer1": true,
+  "sourceFileEvidenceDigest": "431a8cdef668cb12848036796bb16f3b9ea2035ef1b66e9ca7254b8faaa12d76",
+  "digestAuthority": "Evidence-list digest only, not C# SourceInventorySha256 or plan identity",
+  "limits": [
+    "Original .wor and remaining region bytes reused only after exact tree Gitblob/size or proven no-loose path verification.",
+    "Absent optional regions are not decode errors.",
+    "Original INI declares2 sorts while DAT has3 records and121 candidate points; current Reader iterates the two declared configs and preserves the discrepancy, not a third enabled sort.",
+    "No runtime map binding, visual, nav, policy, native allocation or gameplay readiness proven.",
+    "Not added to the previously approved624-map configuration dataset."
+  ]
+}

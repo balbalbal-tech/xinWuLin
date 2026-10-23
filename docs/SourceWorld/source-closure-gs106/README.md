@@ -1,0 +1,13 @@
+# GS106 龙泉村: source inputs recovered, runtime not activated
+
+Verified source map106, original stem 江南区\龙泉村. The original source catalog places it in server1's worldset (line8). Among the remaining overlay-blocked maps with complete mandatory sources, original server1 selection and nonempty fixed/dynamic source records, it has the smallest missing loose input: one377-byte INI.
+
+The original file was read from balbalbal-tech/gs at exact revision5988037fa7f800370581c30c23d3b12a37655a9c through the official connector. The connector's base64 represents UTF8 transcoded text. Strict decoding and GBK re-encoding recovered the exact original377 bytes, Gitblob4c0e3bdba2f8766295f0a6f9d550888d5a8f9211 and SHA256f63f9e9872409be63b42cae8052a3370a2769489f88a83a0cd49efeb08acc560. The376-byte package INI is different and was not substituted.
+
+All210 available map-dependent source files were checked against the pinned package and exact non-truncated maps tree: one recovered original loose INI,209 package files for which no exact loose or original ASCII-byte-lower retry path exists. The .wor and dynamic DAT are present.207 region files decode to one fixed source record;92 optional region paths are absent from both tree and package, not parsing failures. The four shared base tables remain the separately pinned prerequisite, not a new verification performed by this small report.
+
+Important original discrepancy: the recovered INI declares NpcSorts=2 but contains sections0,1,2, while DAT has three records and121 anchor points. Actual bounded DAT parsing recovered狐狸56 points,草寇45 points and白雕20 points with exact per-record hashes. Declared configs select狐狸 and草寇, with original Number parameters80 and70. The current production reader iterates only the two declared configurations, resolves matching DAT names and preserves an ini_dat_count_mismatch diagnostic. This evidence does not silently enable白雕 or claim all three source records create runtime monsters. It also does not invent a blanket failure for the two valid declared configurations.
+
+The evidence-list digest is not a C# SourceInventorySha256 or expected plan identity. No C# tools, native game, mapping, navigation, affine policy, entity allocation, interaction or gameplay acceptance was run. Source records and original worldset selection are not runtime readiness. Neither the existing624-map production dataset nor any active launch is changed.
+
+Raw original INI, package bytes, local verifier and210-entry detailed audit list are not part of this publication. Only this explanatory note and derived source-closure report are proposed for review. Additional population configuration or runtime activation requires its own evidence and reviewed change.
