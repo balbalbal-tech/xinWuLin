@@ -9,6 +9,7 @@ using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Reply=Jianxia2.BusinessHost.StarterStory.StarterStoryReply;
+if(args.Length>0&&args[0]=="--cold-store-child"){ColdStoreBoundary.RunChild(args);return;}
 if(args.Length!=1)throw new ArgumentException("repository-root required");
 string root=Path.GetFullPath(args[0]);int checks=0;
 void Check(bool v,string label){checks++;if(!v)throw new InvalidOperationException(label);}
@@ -36,8 +37,10 @@ string temp=Path.Combine(Path.GetTempPath(),"town-reward-plan-"+Guid.NewGuid().T
 try
 {
  var clock=new Clock();
+ string noTown=Path.Combine(temp,"no-town-copy");
  using(var f=new Fixture(root,temp,clock))
  {
+  Directory.CreateDirectory(noTown);File.Copy(Path.Combine(temp,"business-world.json"),Path.Combine(noTown,"business-world.json"));
   void Good(Reply r,string label)=>Check(r.Accepted&&r.Saved,label+":"+r.Code);
   void Step(int id,string from,string to){f.At(from);Good(f.Accept(id,from),"accept"+id);f.At(to);Good(f.Finish(id,to),"finish"+id);}
   Step(261,"yesou","yesou");Step(262,"yesou","weapons");
@@ -64,6 +67,9 @@ try
   bool rejected=false;try{BusinessStore.Validate(f.Store.State);}catch(InvalidDataException){rejected=true;}finally{receipts[275]=original;}
   Check(rejected,"forged receipt rejected by normal validator");BusinessStore.Validate(f.Store.State);
  }
+#if !BASELINE_ONLY
+ ColdStoreBoundary.Verify(temp,noTown,Check);
+#endif
  Console.WriteLine("PASS "+checks+" pure parser/Service/Store checks; no listener or game");
 }
 finally{Directory.Delete(temp,true);}

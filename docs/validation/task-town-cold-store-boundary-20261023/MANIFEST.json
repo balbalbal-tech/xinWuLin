@@ -1,0 +1,36 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "2625e552deb6d0d96c2a15f1e9f8e784645749f0",
+  "scope": "Test only cold Store resource failure, Lazy cache, recovery and no-Town independence; no production changes",
+  "files": [
+    {
+      "path": "docs/tasks/TOWN_COLD_STORE_BOUNDARY.md",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "7280c2d390a02ba24b55c95f71589b2a391747a44f7fa5b7464c77c5abef5e0f",
+      "bytes": 2228
+    },
+    {
+      "path": "docs/tasks/TOWN_COLD_STORE_BOUNDARY_VALIDATION.json",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "8ea2fb5fc5304058637440b482250658b56c193a1783c2a5693fbe2ebffecd94",
+      "bytes": 3141
+    },
+    {
+      "path": "tests/StarterTownRewardPlan/ColdStoreBoundary.cs",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "aab39fe1c89d994dd7b874d708850a64d755405c1d59be343bba5b24ced22f98",
+      "bytes": 6312
+    },
+    {
+      "path": "tests/StarterTownRewardPlan/Program.cs",
+      "status": "modified",
+      "baselineBlob": "7bcc23774cf4b50f21fc8cdd738fddc5cc89971b",
+      "sha256": "721b373b34d64002d81ea234177b9f0b8dbe6cedf5f5353b3bf77869f7418fc9",
+      "bytes": 8694
+    }
+  ],
+  "validation": "Actual Release build0/0 and95checks; 7isolated child processes; no game/listener/old saves"
+}
