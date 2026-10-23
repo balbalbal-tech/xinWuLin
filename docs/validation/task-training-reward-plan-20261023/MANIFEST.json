@@ -1,0 +1,74 @@
+{
+  "kind": "training-reward-plan-candidate-v1",
+  "baseCommit": "2625e552deb6d0d96c2a15f1e9f8e784645749f0",
+  "files": [
+    {
+      "path": "docs/tasks/TRAINING_FINISH_REWARD_PLAN.md",
+      "status": "new",
+      "baselineGitBlob": null,
+      "bytes": 3592,
+      "sha256": "7c77105e83281ac956c6242ee4f935e6dce5aa48eb66d6675a38957c74b3e80f"
+    },
+    {
+      "path": "docs/tasks/TRAINING_FINISH_REWARD_PLAN_VALIDATION.json",
+      "status": "new",
+      "baselineGitBlob": null,
+      "bytes": 3750,
+      "sha256": "4fe62bad04645a8948edd46502d88841de7ccfcbc8ed0304743b9d8f07c28b69"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Training.cs",
+      "status": "modified",
+      "baselineGitBlob": "ce68f4b1c0671a1ec3c51845513dbe8bb525611d",
+      "bytes": 7644,
+      "sha256": "b10b9b49e8099c0f270af6e61b1d2fe995b2f845f21f22ae42fd27b49db49e5c"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "status": "modified",
+      "baselineGitBlob": "a03ef5356155ad3caed05d19c21f83fd34c5f584",
+      "bytes": 34706,
+      "sha256": "bc81116c22615d6f62c6626ac0c67b03829e729828698195eb64ea66da937b8a"
+    },
+    {
+      "path": "server-business/Online/StarterTraining/StarterTrainingCatalog.cs",
+      "status": "modified",
+      "baselineGitBlob": "93bceb7439ddf4f3508d953154d527180670c39a",
+      "bytes": 7231,
+      "sha256": "37dc3e09a0dd8439428ae0dc2fac1f3ebe7ec3482de679a38651ae9ab34d3a40"
+    },
+    {
+      "path": "server-business/Online/StarterTraining/StarterTrainingPolicy.cs",
+      "status": "modified",
+      "baselineGitBlob": "716f7523d4a2454e63614811852d37d07b617af1",
+      "bytes": 7648,
+      "sha256": "9be5495f6cf8d9674a74a36053bbddc9c85c0961921df1a20c592de5c2c476bb"
+    },
+    {
+      "path": "tests/StarterTrainingRewardPlan/ColdStoreBoundary.cs",
+      "status": "new",
+      "baselineGitBlob": null,
+      "bytes": 6384,
+      "sha256": "275685d34f88b450cf04190d2163e451013ce50e4048db20efdf462ae3539057"
+    },
+    {
+      "path": "tests/StarterTrainingRewardPlan/Program.cs",
+      "status": "new",
+      "baselineGitBlob": null,
+      "bytes": 8898,
+      "sha256": "4c9a0827497eb5b86922cb0205e0743b36ae8075e9e30c76d391dc539b976625"
+    },
+    {
+      "path": "tests/StarterTrainingRewardPlan/StarterTrainingRewardPlan.csproj",
+      "status": "new",
+      "baselineGitBlob": null,
+      "bytes": 1098,
+      "sha256": "f916ddc50944bb42b78726c2bb02c68531d9a20ac6fe09c5c2e767af49db0b4a"
+    }
+  ],
+  "productionFiles": 4,
+  "actualNewChecks": 71,
+  "actualUnchangedHostChecks": 44,
+  "sourceDataChanged": false,
+  "gameRun": false
+}

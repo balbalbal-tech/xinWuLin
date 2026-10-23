@@ -88,13 +88,14 @@ internal sealed partial class StarterStoryService
     {
         if (catalog.Training is null || player.StarterTraining is not { TriggerCompleted: true, Completion: null } training)
             throw new InvalidDataException("starter_training_reward_scope");
+        var plan = catalog.Training.RewardPlan;
         long beforeExp = player.Experience, beforeCash = actor.Economy!.Cash!.Value;
-        long after = awardExperience(beforeExp, 80);
-        if (after != StarterStoryPolicy.AwardExperience(beforeExp, 80)) throw new InvalidDataException("starter_training_experience_adapter_domain");
+        long after = awardExperience(beforeExp, plan.Experience);
+        if (after != StarterStoryPolicy.AwardExperience(beforeExp, plan.Experience)) throw new InvalidDataException("starter_training_experience_adapter_domain");
         player.Experience = after;
-        effects.Add(new("experience", 248, beforeExp, after, StarterStoryPolicy.ExperiencePolicy));
-        actor.Economy.Cash = checked(beforeCash + 500);
-        effects.Add(new("cash", 252, beforeCash, actor.Economy.Cash.Value));
+        effects.Add(new("experience", plan.Actions[0].SourceId, beforeExp, after, StarterStoryPolicy.ExperiencePolicy));
+        actor.Economy.Cash = checked(beforeCash + plan.Cash);
+        effects.Add(new("cash", plan.Actions[1].SourceId, beforeCash, actor.Economy.Cash.Value));
         training.Completion = new(player.CharacterId, player.CharacterGeneration, checked(player.Revision + 1), beforeExp, after, beforeCash, actor.Economy.Cash.Value);
     }
 }

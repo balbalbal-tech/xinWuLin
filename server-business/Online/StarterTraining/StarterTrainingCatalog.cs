@@ -13,8 +13,13 @@ internal sealed class StarterTrainingCatalog
     internal const string SourceSha256 = "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7";
     internal const string ManifestSha256 = "1333451410010b4f731c64b7d433b0bfbefa3ba346524bb897670b8325d2f0de";
     internal const string ResourceRelativePath = "StarterTraining/Resources";
+    // Cold validation loads the same pinned source only for an existing completion.
+    private static readonly Lazy<StarterTrainingCatalog> ShippingCatalog = new(() => Load(Path.Combine(AppContext.BaseDirectory, ResourceRelativePath)));
+    internal static StarterTrainingCatalog Shipping => ShippingCatalog.Value;
     internal StarterStoryDefinition Definition { get; }
-    private StarterTrainingCatalog(StarterStoryDefinition definition) => Definition = definition;
+    internal StarterTrainingRewardPlan RewardPlan { get; }
+    private StarterTrainingCatalog(StarterStoryDefinition definition, StarterTrainingRewardPlan rewardPlan)
+    { Definition = definition; RewardPlan = rewardPlan; }
     internal static StarterTrainingCatalog Load(string resourceRoot)
     {
         using var manifest = JsonDocument.Parse(Read(Path.Combine(resourceRoot, "manifest.json"), 2038, ManifestSha256));
@@ -50,7 +55,7 @@ internal sealed class StarterTrainingCatalog
         var finish = Cells(root.GetProperty("dialogue").EnumerateArray().Single(r => Cells(r)[1] == "finish_talk"));
         return new(new(273, cells[0], cells[3], cells[4], "martial-teacher", "martial-teacher",
             Array.AsReadOnly(accept.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()),
-            Array.AsReadOnly(finish.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()), accept[23], finish[23], task.GetProperty("line").GetInt32()));
+            Array.AsReadOnly(finish.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray()), accept[23], finish[23], task.GetProperty("line").GetInt32()), StarterTrainingRewardPlan.Compile(cells[8], root.GetProperty("actions")));
     }
     private static string[] Cells(JsonElement row) => row.GetProperty("cells").EnumerateArray().Select(c => c.GetString()!).ToArray();
     private static byte[] Read(string path, int length, string sha256, string? blob = null)
@@ -67,5 +72,25 @@ internal sealed class StarterTrainingCatalog
             if (Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant() != blob) throw new InvalidDataException("starter_training_source_blob");
         }
         return bytes;
+    }
+}
+
+// Only the already-verified training finish references, not Trigger/Stat accept
+// mechanics. All referenced operations must be supported, in original order.
+internal sealed record StarterTrainingRewardPlan(IReadOnlyList<StarterStoryAction> Actions)
+{
+    internal int Experience => Actions[0].Amount;
+    internal int Cash => Actions[1].Amount;
+    internal static StarterTrainingRewardPlan Compile(string references, JsonElement rows)
+    {
+        if (references.Length > 512 || rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 4096)
+            throw new InvalidDataException("starter_training_finish_plan_shape");
+        var ids = references.Split('&', StringSplitOptions.None);
+        var selected = rows.EnumerateArray().Where(row => ids.Contains(row.GetProperty("cells")[0].GetString(), StringComparer.Ordinal)).ToArray();
+        using var projected = JsonDocument.Parse(JsonSerializer.Serialize(selected));
+        var actions = StarterStoryActionRules.Compile("", references, projected.RootElement).Finish;
+        if (actions.Count != 2 || actions[0].Kind != StarterStoryActionKind.Experience || actions[1].Kind != StarterStoryActionKind.Cash)
+            throw new InvalidDataException("starter_training_finish_plan_capability");
+        return new(actions);
     }
 }

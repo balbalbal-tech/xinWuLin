@@ -324,7 +324,11 @@ internal sealed partial class StarterStoryService
             if (actor.Economy!.Cash > long.MaxValue - sourceActions.FinishCash) return "starter_cash_overflow";
         }
         if ((taskId is 264 or 265 or 266 or 267 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
-        if (taskId == 273 && actor.Economy!.Cash > long.MaxValue - 500) return "starter_cash_overflow";
+        if (taskId == 273)
+        {
+            var plan = catalog.Training?.RewardPlan ?? throw new InvalidDataException("starter_training_reward_scope");
+            if (actor.Economy!.Cash > long.MaxValue - plan.Cash) return "starter_cash_overflow";
+        }
         if ((taskId is 269 or 270 or 271 or 275 or 276 or 278) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
         return OrdinarySourceGrantCapacityCode(player, task.Actions?.Finish);
     }

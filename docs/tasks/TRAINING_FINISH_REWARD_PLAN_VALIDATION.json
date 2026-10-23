@@ -1,0 +1,92 @@
+{
+  "schema": "training-reward-plan-validation-v1",
+  "baseCommit": "2625e552deb6d0d96c2a15f1e9f8e784645749f0",
+  "newChecks": 71,
+  "unchangedHostChecks": 44,
+  "newBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "baselineBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "productionFiles": 4,
+  "sourceContractSha256": "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7",
+  "newHostSha256": "9336d1e9f2b3dcb03f8cc1ab2c1b48bcecf8a0cead1a4662057997c30eff6378",
+  "baselineHostSha256": "29a50dc09c7b64dc6c3c18f22dfd18bf01a27b830ff2ca255f2797c9a65f13c6",
+  "baselineHostSource": "Published Town reward batch build output, independently copied unchanged; no training plan",
+  "snapshot": "Town reward verified build closure plus exact2625 four changed baseline files, then candidate; not full latest-main checkout",
+  "copiedResources": [
+    {
+      "path": "manifest.json",
+      "bytes": 2038,
+      "sha256": "1333451410010b4f731c64b7d433b0bfbefa3ba346524bb897670b8325d2f0de"
+    },
+    {
+      "path": "original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "path": "original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "path": "original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "path": "original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "path": "original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "path": "original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "path": "original/settings/trigger/kill.txt",
+      "bytes": 63659,
+      "sha256": "76b956bed14bb5b14b5423299d73b355f2c1c991264ba53f81995797f8e1084d"
+    },
+    {
+      "path": "source-contract.json",
+      "bytes": 3621,
+      "sha256": "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7"
+    }
+  ],
+  "coldStoreCases": [
+    "existing valid training state without completion and missing training directory: normal Store open succeeds",
+    "completion with missing directory: exact DirectoryNotFoundException path",
+    "completion with changed manifest length: exact source_length rejection",
+    "completion with same-length changed manifest: exact source_hash rejection",
+    "restoring resources in same process retains same Lazy exception object",
+    "restoring resources in fresh process permits normal Store reopen",
+    "all rejected cold opens preserve save bytes"
+  ],
+  "logs": {
+    "build-final.log": "9a09bf251f54356ad6c9a60b2f3c358e96dfc80d5d381f7fa0e84ac8902665b1",
+    "run-final.log": "786a79e963e4904af622555112a8a1045d7f4194c103f312c4a7addd4367b7b3",
+    "baseline-build-final.log": "9d93f2558fd552dc9363720e457a8f8410946fe9bc3ca855cec2cc18387d3844",
+    "baseline-run-final.log": "a2831783b494cc99cc34dbdd566bbf0723fcf8b86f17e370c55212a176fe2aea"
+  },
+  "testProgramSha256": "4c9a0827497eb5b86922cb0205e0743b36ae8075e9e30c76d391dc539b976625",
+  "noListener": true,
+  "noGame": true,
+  "originalGsExecuted": false,
+  "rawSourcesIncluded": false
+}

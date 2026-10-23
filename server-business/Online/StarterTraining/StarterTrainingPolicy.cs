@@ -88,9 +88,13 @@ internal static class StarterTrainingPolicy
         if (activeSlot != 0 && (p.Tasks[activeSlot + 10] != TriggerCountRepresentation || p.Tasks[activeSlot + 20] != (s.TriggerCompleted ? 1 : 0) || p.Tasks[activeSlot + 30] != 0))
             throw new InvalidDataException("starter_training_trigger_slots");
         if (completed != (s.Completion is not null)) throw new InvalidDataException("starter_training_completion_required");
-        if (s.Completion is { } r && (!s.TriggerCompleted || r.CharacterId != p.CharacterId || r.CharacterGeneration != p.CharacterGeneration ||
-            r.PlayerRevision <= revision || r.PlayerRevision > p.Revision || r.ExperienceBefore is < 0 or > StarterStoryPolicy.ExperienceCap ||
-            r.ExperienceAfter != StarterStoryPolicy.AwardExperience(r.ExperienceBefore, 80) || r.CashBefore < 0 || r.CashBefore > long.MaxValue - 500 ||
-            r.CashAfter != r.CashBefore + 500)) throw new InvalidDataException("starter_training_reward_receipt");
+        if (s.Completion is { } r)
+        {
+            var plan = StarterTrainingCatalog.Shipping.RewardPlan;
+            if (!s.TriggerCompleted || r.CharacterId != p.CharacterId || r.CharacterGeneration != p.CharacterGeneration ||
+                r.PlayerRevision <= revision || r.PlayerRevision > p.Revision || r.ExperienceBefore is < 0 or > StarterStoryPolicy.ExperienceCap ||
+                r.ExperienceAfter != StarterStoryPolicy.AwardExperience(r.ExperienceBefore, plan.Experience) || r.CashBefore < 0 || r.CashBefore > long.MaxValue - plan.Cash ||
+                r.CashAfter != r.CashBefore + plan.Cash) throw new InvalidDataException("starter_training_reward_receipt");
+        }
     }
 }
