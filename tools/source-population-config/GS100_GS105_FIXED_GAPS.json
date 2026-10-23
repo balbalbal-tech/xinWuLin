@@ -1,0 +1,86 @@
+{
+  "schema": "NEW-fixed-configuration-gap-report-v1",
+  "catalogManifestSha256": "4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424",
+  "scope": "read-only static inputs; not Startup.Load, native allocation or game verification",
+  "confirmedProductionReady": 0,
+  "runtimeReadyNotComputed": true,
+  "maps": [
+    {
+      "gsMapId": 100,
+      "sourceStem": "江南区\\泉州",
+      "importedFixedRecords": 38,
+      "historicallyDeclaredDecodedRecords": 38,
+      "reconstructedRecordHashesMatched": 38,
+      "distinctTemplateKeys": 20,
+      "sourceKinds": {
+        "6": 38
+      },
+      "sourceDynamicSortRecords": 0,
+      "sourceRegionFilesMissing": 239,
+      "sourceRegionFilesUnresolved": 0,
+      "runtimeBinding": {
+        "key": "gs100-map25-identity",
+        "sourceGsMapId": 100,
+        "mobileMapId": 25,
+        "resourceMapId": 10025,
+        "sourceDefinitionIdentitySha256": "bcbf3964552da27568cb07544f6578a2abe4dc25c563312cdead333883a011e8",
+        "admission": "IdentityOnly",
+        "projectionState": "Unknown",
+        "projectionPolicyId": null,
+        "projectionIdentitySha256": null
+      },
+      "fixedCapacity": 20,
+      "fixedOnlyModeRequired": true,
+      "confirmedProductionReady": 0,
+      "runtimeReadyNotComputed": true,
+      "blockers": [
+        "projection_unknown",
+        "fixed_population_capacity_exceeded",
+        "launch_configuration_missing",
+        "fixed_visual_catalog_and_evidence_not_supplied",
+        "explicit_initialization_policy_missing",
+        "source_inventory_and_region_bytes_require_production_revalidation",
+        "navigation_requires_verified_bytes_and_point_admission",
+        "visual_resource_mapping_requires_production_validation"
+      ]
+    },
+    {
+      "gsMapId": 105,
+      "sourceStem": "江南区\\泉州府西",
+      "importedFixedRecords": 10,
+      "historicallyDeclaredDecodedRecords": 10,
+      "reconstructedRecordHashesMatched": 10,
+      "distinctTemplateKeys": 1,
+      "sourceKinds": {
+        "3": 10
+      },
+      "sourceDynamicSortRecords": 5,
+      "sourceRegionFilesMissing": 84,
+      "sourceRegionFilesUnresolved": 0,
+      "runtimeBinding": {
+        "key": "gs105-map8-source-display",
+        "sourceGsMapId": 105,
+        "mobileMapId": 8,
+        "resourceMapId": 10008,
+        "sourceDefinitionIdentitySha256": "1a62841ff3e38f1500def9bfb6e6204585d1f710b04f3e7363f928d064911c90",
+        "admission": "ValidatedDisplayPlan",
+        "projectionState": "ApprovedNewPolicy",
+        "projectionPolicyId": "NEW-map8-portal115-selected-gs105-arrival-pair-v1",
+        "projectionIdentitySha256": "eac6e17156ce1fce1553e4d765a6c56c3fae759911dcbb4ff3b71f9d7e61fcba"
+      },
+      "fixedCapacity": 20,
+      "fixedOnlyModeRequired": false,
+      "confirmedProductionReady": 0,
+      "runtimeReadyNotComputed": true,
+      "blockers": [
+        "launch_configuration_missing",
+        "fixed_visual_catalog_and_evidence_not_supplied",
+        "explicit_initialization_policy_missing",
+        "source_inventory_and_region_bytes_require_production_revalidation",
+        "navigation_requires_verified_bytes_and_point_admission",
+        "visual_resource_mapping_requires_production_validation"
+      ]
+    }
+  ],
+  "poolAdmissionNotComputed": true
+}

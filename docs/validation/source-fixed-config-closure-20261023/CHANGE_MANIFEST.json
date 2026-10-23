@@ -1,0 +1,36 @@
+{
+  "scope": "corrected static gap tool; no runtime or pool admission claim",
+  "supersedes": "fixed-config-closure-20261023",
+  "files": [
+    {
+      "path": "tools/source-population-config/FIXED_CONFIGURATION_CLOSURE.md",
+      "bytes": 5612,
+      "sha256": "bbeb22df40dc619c4a8a33671788dfdaf35dc715347fd31fd13f0364df555ac8",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-population-config/GS100_GS105_FIXED_GAPS.json",
+      "bytes": 3281,
+      "sha256": "3d0e4b5f051d69690c5320c9db97d574a0a420d1c0f8822b97723f6397f94ac1",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-population-config/report_fixed_closure.py",
+      "bytes": 7085,
+      "sha256": "4a11a7134b353fd92b5dc2a409cd92932bf198a661b3883672af8894813c642f",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-population-config/test_report_fixed_closure.py",
+      "bytes": 1564,
+      "sha256": "fe4240333cbae1a8a50f4cf19222caed26fc06cd35b0343a3ef3a5509578db2d",
+      "newFile": true
+    }
+  ],
+  "mapsScanned": 693,
+  "importedRecordHashesMatched": 48,
+  "confirmedProductionReady": 0,
+  "runtimeReadyNotComputed": true,
+  "poolAdmissionNotComputed": true,
+  "syntheticTestsPassed": 5
+}
