@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -45,15 +44,7 @@ internal static class TumoSourceConfig
         byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
         var records=OriginalManaBatch.ReadLevel(helper,bytes,level,definition.MaxLevel.Value,source.CategoryQueryBudgets)
             .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
-        int? cost=null;
-        foreach(var row in records.Where(r=>r.Category=="SKILL_LEVEL_COST_ATTRIB"))
-        {
-            string[] fields=row.Value.Split(',');
-            if(fields.Length!=2||fields[0]!="cost_mana_point"||cost is not null||
-                !int.TryParse(fields[1],NumberStyles.None,CultureInfo.InvariantCulture,out int value))
-                throw new InvalidDataException("tumo_configuration_cost_shape");
-            cost=value;
-        }
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category=="SKILL_LEVEL_COST_ATTRIB").Select(r=>r.Value),0,int.MaxValue,"tumo_configuration_cost_shape");
         // Preserve the original null/zero/int32 cost domain. This is not a price
         // token and does not relax the existing execution owner's resource gates.
         return new(skillId,level,records.AsReadOnly(),cost);

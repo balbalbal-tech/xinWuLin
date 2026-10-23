@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -27,15 +26,7 @@ internal static class RootWeaponSourceConfig
         byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
         var records=OriginalManaBatch.ReadLevel(helper,bytes,level,definition.MaxLevel.Value)
             .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
-        int? cost=null;
-        foreach(var record in records.Where(r=>r.Category==Categories[1]))
-        {
-            string[] fields=record.Value.Split(',');
-            if(cost.HasValue||fields.Length!=2||fields[0]!="cost_mana_point"||
-                !int.TryParse(fields[1],NumberStyles.None,CultureInfo.InvariantCulture,out int amount)||amount is <0 or >1000000)
-                throw new InvalidDataException("root_weapon_source_cost_shape");
-            cost=amount;
-        }
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category==Categories[1]).Select(r=>r.Value),0,1000000,"root_weapon_source_cost_shape");
         // Missing cost remains unknown, never silently free. Existing combat owners
         // still validate their supported level, exact rules and resource contract.
         return new(sourceId,level,records.AsReadOnly(),cost);

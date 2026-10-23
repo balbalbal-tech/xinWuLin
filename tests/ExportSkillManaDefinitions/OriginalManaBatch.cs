@@ -22,15 +22,22 @@ internal static class OriginalManaBatch
  internal static int Query(byte[] helper,byte[] script)=>Query(helper,script,1,1);
  // Legal source levels only; identical strict MP shape and 16-query budget.
  internal static int Query(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
+  =>ReadManaPointCost(EnumerateCategory(helper,script,"SKILL_LEVEL_COST_ATTRIB",level,sourceMaximumLevel,16),1,1000000,"mana_source_cost_shape")
+    ??throw new InvalidDataException("mana_source_missing_cost");
+ // Preserve each source reader's own numeric domain and missing-cost policy.
+ // Enumerate lazily: malformed/duplicate records stop before any further Lua query.
+ internal static int? ReadManaPointCost(IEnumerable<string> records,int minimum,int maximum,string shapeError)
  {
+  if(minimum<0||maximum<minimum)throw new ArgumentOutOfRangeException(nameof(minimum));
   int? amount=null;
-  foreach(string record in EnumerateCategory(helper,script,"SKILL_LEVEL_COST_ATTRIB",level,sourceMaximumLevel,16))
+  foreach(string record in records)
   {
    var fields=record.Split(',');
-   if(amount is not null||fields.Length!=2||fields[0]!="cost_mana_point"||!int.TryParse(fields[1],NumberStyles.None,CultureInfo.InvariantCulture,out int cost)||cost is <=0 or >1000000)throw new InvalidDataException("mana_source_cost_shape");
+   if(amount is not null||fields.Length!=2||fields[0]!="cost_mana_point"||!int.TryParse(fields[1],NumberStyles.None,CultureInfo.InvariantCulture,out int cost)||cost<minimum||cost>maximum)
+    throw new InvalidDataException(shapeError);
    amount=cost;
   }
-  return amount??throw new InvalidDataException("mana_source_missing_cost");
+  return amount;
  }
  // Caller supplies already source-pinned bytes, just like the original Query entry.
  // Records are original helper results, not inferred cooldown milliseconds or damage applications.
