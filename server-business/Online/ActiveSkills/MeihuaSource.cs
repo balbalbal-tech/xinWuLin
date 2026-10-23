@@ -30,6 +30,26 @@ internal static class MeihuaSource
         ValidateSource(Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources"));
         return true;
     });
+    private static readonly Lazy<SourceDamageMonsterParameters> ConfiguredParameters = new(() =>
+    {
+        _ = Verified.Value; // Keep root, child, helper and master-table proof.
+        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        return ReadParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"meihua","2374.lua")));
+    });
+    internal static SourceDamageMonsterParameters Parameters => ConfiguredParameters.Value;
+    internal static SourceDamageMonsterParameters ReadParameters(byte[] helper,byte[] source)
+    {
+        ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(source);
+        Require(source,1386,RootSha256,"meihua_source2374_hash");
+        Require(helper,7016,RootWeaponSourceConfig.FunctionsHash,"meihua_source_functions_hash");
+        int maximum=SourceSkillConfiguration.Current.Require(SkillId).MaxLevel
+            ??throw new InvalidDataException("meihua_source_level_domain");
+        // Cost-only NEW-test-variant scripts never become damage authority.
+        var records=OriginalManaBatch.ReadLevel(helper,source,Level,maximum)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
+        return SourceDamageMonsterParameters.CompileSingle(records);
+    }
     internal static void ValidateSource() => _ = Verified.Value;
     internal static void ValidateSource(string resourceRoot)
     {

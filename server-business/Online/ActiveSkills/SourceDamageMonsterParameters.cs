@@ -3,9 +3,9 @@ using Jianxia2.BusinessHost.Training;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Parameters only for the already admitted GS2336/2337 L1 consumers. Callers
-// retain their complete original-source guards before passing Source.Value.
-// This neither admits an actor/cast nor widens SourceDamageLifeParameters.
+// Legacy Parse stays closed to the GS2336/2337 L1 consumers. CompileSingle
+// is a parameter-only entry for independently source-verified callers. Neither
+// entry admits actors/casts or widens SourceDamageLifeParameters.
 internal sealed record SourceDamageMonsterParameters(FactorCoefficients Coefficients,
     int PA, int PB, int PC, int PD, int PX)
 {
@@ -21,7 +21,28 @@ internal sealed record SourceDamageMonsterParameters(FactorCoefficients Coeffici
             if (source.Records[i] is not { } record || record.Category != categories[i] ||
                 record.Index != indices[i] || record.Value is null)
                 throw new InvalidDataException("source_monster_parameters_record_order");
-        string[] fields = source.Records[4].Value.Split(',');
+        return ParseRecord(source.Records[4]);
+    }
+    // Source parameters only. A caller must independently prove its source and
+    // preserve NPC/owner/level/target admission. This does not widen Parse's
+    // existing2336/2337 identity, five-record or ordering checks above.
+    internal static SourceDamageMonsterParameters CompileSingle(IReadOnlyList<TumoSourceRecord> records)
+    {
+        ArgumentNullException.ThrowIfNull(records);
+        if(records.Count>384)throw new InvalidDataException("single_monster_record_budget");
+        if(records.Any(r=>r is null||r.Category is not("SKILL_LEVEL_BASE_ATTRIB" or "SKILL_LEVEL_COST_ATTRIB" or
+            "SKILL_LEVEL_MISSLE_ATTRIB" or "SKILL_MAGIC_DAMAGE_ATTRIB" or "SKILL_MAGIC_STATE_ATTRIB" or "SKILL_MAGIC_IMME_ATTRIB")))
+            throw new NotSupportedException("single_monster_unknown_category");
+        if(records.Any(r=>r.Category is "SKILL_MAGIC_STATE_ATTRIB" or "SKILL_MAGIC_IMME_ATTRIB"))
+            throw new NotSupportedException("single_monster_companion_effect");
+        var damage=records.Where(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB").ToArray();
+        if(damage.Length!=1||damage[0].Index!=1||damage[0].Value is null)
+            throw new NotSupportedException("single_monster_damage_count_or_index");
+        return ParseRecord(damage[0]);
+    }
+    private static SourceDamageMonsterParameters ParseRecord(TumoSourceRecord record)
+    {
+        string[] fields = record.Value.Split(',');
         if (fields.Length != 16 || fields[0] != "damage_life_monster")
             throw new InvalidDataException("source_monster_parameters_shape");
         var f = new int[15];

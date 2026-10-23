@@ -1,0 +1,91 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "9fbfbd68421b1fef0dd87eff38b7fd37557dfbce",
+  "scope": "Existing2374 NPC-only consumer reads fixed original Lua monster coefficients; original2336/2337 Parse gates retained",
+  "files": [
+    {
+      "path": "docs/skills/MEIHUA_CONFIGURED_PARAMETERS.md",
+      "bytes": 5773,
+      "sha256": "a5d2f8f18f5ca28778f24d9f481b956a8fb89a9015f068167aa7b4d946937c7f",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/skills/MEIHUA_CONFIGURED_PARAMETERS_VALIDATION.json",
+      "bytes": 1353,
+      "sha256": "714a4631feb2ec30f0dc6a7154239e18d457d3f749c43ab64523a4fec8d28fec",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaRootCombatArithmetic.cs",
+      "bytes": 14829,
+      "sha256": "010e6457e078ccf6141ee83156973ed393a29a21839e441c4fb258d72f8c9889",
+      "baselineBlob": "5f9c42ea252e50230a0ccbaaee03a3604067dd55"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+      "bytes": 4400,
+      "sha256": "fd16ec6084e1565be4e5cf01b4785ed2b8cd8703fa0f7ae082e99ea2da34867d",
+      "baselineBlob": "0bb2091d5b23337fb007b49aa1c5fb3e41670144"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "bytes": 3634,
+      "sha256": "a400dba5ef1327fddda14d0b0d13dc796c000601ab1d1bc7575bfcbc068dd464",
+      "baselineBlob": "6b00184b07f629b4748723e6ecee184e97f23d2a"
+    },
+    {
+      "path": "tests/MeihuaConfiguredParameters/LegacyMeihuaRootCombatArithmetic.cs",
+      "bytes": 13136,
+      "sha256": "6dbb39fbbe2272820ca2438fb02e8bfdb015110880af7befb319ffd08ff594d9",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/MeihuaConfiguredParameters/LegacySourceDamageMonsterParameters.cs",
+      "bytes": 2237,
+      "sha256": "5070f1db86abba59e703f561c25ff72fc8c0288e50dc6001a7841983710a63ef",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/MeihuaConfiguredParameters/MeihuaConfiguredParameters.csproj",
+      "bytes": 699,
+      "sha256": "76afa82f9a1f2e08b42c000d1a087aff6c69a66664c217424f3b61e534a19bcf",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/MeihuaConfiguredParameters/Program.cs",
+      "bytes": 9326,
+      "sha256": "f3e587e15fe213e0f55b26a3014620631b15f430e71e85c11dfaa6220c2f7350",
+      "baselineBlob": null
+    }
+  ],
+  "productionFiles": 3,
+  "sourceVerification": "SOURCE_VERIFICATION.json",
+  "oracleTransforms": "Full Meihua arithmetic class renamed; unchanged record declarations shared with production. Original parser type renamed throughout. No oracle arithmetic edited.",
+  "testResult": {
+    "baseCommit": "9fbfbd68421b1fef0dd87eff38b7fd37557dfbce",
+    "build": "PASS .NET8.0.426/Lua5.5.1; 0 warnings, 0 errors",
+    "cleanBuildLog": "build.log",
+    "finalBuildLog": "build-final.log",
+    "newRunLog": "run-final.log",
+    "newChecks": 18526,
+    "wholeMeihuaResolutionTraces": 18468,
+    "hitCases": 17532,
+    "missCases": 936,
+    "oldMonsterRegressionChecks": 9951,
+    "oldMonsterCompleteTraces": 3084,
+    "oldMonsterTraceSha256": "7ead00b5e945c923cffd45bed4696c6aaabdd5fc0f61caed8e5db94b7d91f7a0",
+    "regressionLog": "monster-regression-run-final.log",
+    "regressionBaselineReceipt": "CURRENT_BASELINE_COMPILE_RECEIPT.json",
+    "historicalDefaultDigestCaveat": "Existing test default851b...56ff fails even original main leaves in this dependency closure. Not edited; optional expected digest uses separately compiled original-leaf baseline, whose absent candidate APIs are checked at runtime.",
+    "variantTest": "Actual runtime mana1-to2 variant remains valid; first damage cache under active variant remains original AtoE200; helper/damage/cost-only source replacement rejected",
+    "productionFiles": 3,
+    "newAdmissions": 0,
+    "sourcePinsChanged": false,
+    "scope": "Pure actual arithmetic and source readers, not full Store transaction/cold reopen/network/end-to-end cast",
+    "gameRun": false,
+    "listenerStarted": false,
+    "userSaveTouched": false
+  },
+  "buildClosureBase": "Independent copy of indra-config-consumer-20261023/buildsrc; all bin/obj cleared for clean compile; touched three leaves fetched from fixed main; baseline/candidate separately compiled in same dependency closure",
+  "frozen": true
+}

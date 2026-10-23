@@ -197,12 +197,13 @@ internal static class MeihuaRootCombatArithmetic
         if (!targetIsNpc) throw new NotSupportedException("meihua_damage_life_monster_npc_only");
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || hp < 1 || hp > health.MaxHp)
             throw new NotSupportedException("meihua_target_health_domain");
+        var parameters = MeihuaSource.Parameters;
         var a = snapshot.Glove.Attributes;
         // Real A/B/C/D/E positions: strength/root-bone/dexterity/energy/observe.
         int raw = TrainingArithmetic.Factor(new(
             new(a.Strength18, a.Vitalty21, a.Dexterity19, a.Energy20, a.Observe22),
-            new(200, 200, 200, 200, 200, 0, 0, 0, 0), 0, 0, 1));
-        int factorProbability = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+            parameters.Coefficients, 0, 0, 1));
+        int factorProbability = TrainingArithmetic.Probability(new(parameters.PA, parameters.PB, parameters.PC, parameters.PD, parameters.PX, 0, 0, 1));
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);
         int hitRate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, hitRate);
