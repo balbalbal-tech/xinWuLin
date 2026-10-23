@@ -1,0 +1,42 @@
+{
+  "SchemaVersion": 1,
+  "Purpose": "legacy-presentation-registration-only-no-gameplay-authority",
+  "Source": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "files": [
+      {
+        "path": "client/SkillVisual/Tumo/TumoPresentationProfile.cs",
+        "sha256": "067bf278a421ac90dca3c96f5e6b7de1b6150d926a5e54605f5e5a31235870be"
+      },
+      {
+        "path": "client/SkillVisual/Daxumi/DaxumiPresentationProfile.cs",
+        "sha256": "ed4ea8f7435eeff256f5fb2c1ae1ca1927368fc1596996748f3dcd1eec39c3cb"
+      },
+      {
+        "path": "client/SkillVisual/Shanbeng/ShanbengPresentationProfile.cs",
+        "sha256": "58c4cf62c9029037470e1ffffc519e2ac52ec276c35de7e015c084897d847083"
+      }
+    ]
+  },
+  "Profiles": [
+    {
+      "GsRootId": 2359,
+      "SourceClientSkillId": 1038,
+      "Coverage": "original_tumo_chant_channel_ready_go_hit_missile_empty",
+      "ProfilePath": "SkillVisual/Tumo/Source/tumo-m1.json"
+    },
+    {
+      "GsRootId": 41,
+      "SourceClientSkillId": 11075,
+      "Coverage": "original_daxumi_chant_channel_damage_sound_ready_hit_empty_go_unbound",
+      "ProfilePath": "SkillVisual/Daxumi/Source/daxumi-m1.json"
+    },
+    {
+      "GsRootId": 2329,
+      "SourceClientSkillId": 11022,
+      "Coverage": "original_shanbeng_chant_channel_ready_go_hit_missile_empty",
+      "ProfilePath": "SkillVisual/Shanbeng/Source/shanbeng-m1.json"
+    }
+  ]
+}

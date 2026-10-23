@@ -49,7 +49,7 @@ public partial class MobileDaxumiVisuals : Node
         bool animated = false; string status = "";
         try
         {
-            _data ??= DaxumiPresentationProfile.Parse(ReadExact(DaxumiPresentationProfile.ProfilePath, ProfileSha256, 1_500_000));
+            _data ??= DaxumiPresentationProfile.Parse(ReadExact(DaxumiPresentationProfile.RuntimeProfilePath, ProfileSha256, 1_500_000));
             if (_active.Count + 2 > MaximumActiveNodes || !caster.TryReserveZhanmoAnimationOwner(out long lease))
                 return Reject("original_actor_lease_or_capacity_unavailable");
             animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(animation);
