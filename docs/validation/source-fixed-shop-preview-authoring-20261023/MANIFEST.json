@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "tools/source-contract-preparation/SHOP_PREVIEW_AUTHORING.md",
+      "bytes": 4385,
+      "sha256": "ed7df19b542018fcf8dcc8a0b2d2fd9da16d542a81832f16bd58821c80456240"
+    },
+    {
+      "path": "tools/source-contract-preparation/SHOP_PREVIEW_AUTHORING_CHECK.json",
+      "bytes": 1173,
+      "sha256": "de8c492f47f0f439d47d79092904b071d9f3839944b1a5309a417e137d225798"
+    },
+    {
+      "path": "tools/source-contract-preparation/attach_shop_preview_input.py",
+      "bytes": 6691,
+      "sha256": "1c11a987dc8d67fdf58d714f292b4b8fd5c9491abcd88c10825f2e3876d8d390"
+    },
+    {
+      "path": "tools/source-contract-preparation/test_attach_shop_preview_input.py",
+      "bytes": 4728,
+      "sha256": "dba12e0554c8896c24eb0746e2927fbe10904e7d4aa06dfba3827847cc345f87"
+    }
+  ],
+  "dependencies": [
+    "input-v2 3abd6d2363b55fe40c06a3ded542ddf9d0f30b0011ddac97fd9adf3e6833b592",
+    "export 235c701437b45ea40bb85b9b49c1ce9ee120e665aab2b48b5c6396a87036e0e5"
+  ],
+  "scope": "New authoring helper only; not runtime launch or ready-capability proof.",
+  "correction": "Input and serialized output envelope enforce actual C# 65536B limit before staging; strict outer envelope/spec only, complete nested Inputs schema delegated to C#."
+}

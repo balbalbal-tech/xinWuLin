@@ -1,0 +1,30 @@
+{
+  "kind": "source-shop-preview-preparation-input",
+  "pairedVersionMode": "paired-new-server-v1",
+  "inputEnvelopeSha256": "e595a9fa9d358193dafd7203dc7313263a0e9cfaaf5527007362e93384270160",
+  "specSha256": "3ed3f3e7bf1fc8f24e41dae6862b85989cb7cf67e057e5f332ad127d1ff54bd7",
+  "sourceFiles": [
+    {
+      "relativePath": "buysell.txt",
+      "sha256": "73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee",
+      "bytes": 47937
+    },
+    {
+      "relativePath": "goods.txt",
+      "sha256": "b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56",
+      "bytes": 153317
+    },
+    {
+      "relativePath": "drugstore-original.lua",
+      "sha256": "096f89b8e97a8b58cdd36b4e10da22b265585b576fb9c584a782a43c05a9682e",
+      "bytes": 241
+    }
+  ],
+  "csharpExecuted": false,
+  "capabilityReady": false,
+  "canTransact": false,
+  "derivedIdentitiesGenerated": false,
+  "testOnly": true,
+  "originIdentityAuthority": "synthetic a*64; no plan-origin proof, not a deployable spec",
+  "sourceInputCheck": "Actual audited buysell, goods and original 241-byte script bytes; original GS100 preparation envelope read. No C# compilation or Lua execution."
+}
