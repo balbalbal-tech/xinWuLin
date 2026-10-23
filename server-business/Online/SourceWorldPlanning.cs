@@ -108,7 +108,7 @@ public static class SourceWorldPlanner
         var rect=new SourceNativeRegionRect(catalog.RegionRect.Left,catalog.RegionRect.Top,catalog.RegionRect.Right,catalog.RegionRect.Bottom);
         if(SourceNativeSpawnValidation.Locate(new(checked(rect.Left*512),checked(rect.Top*1024)),rect).Status!=SourceNativeLocationStatus.InRange)throw Bad("region_rectangle");
         if(catalog.Sorts.Select(x=>x.IniIndex).Distinct().Count()!=catalog.Sorts.Count||catalog.DynamicRecords.Select(x=>x.Index).Distinct().Count()!=catalog.DynamicRecords.Count)throw Bad("duplicate_sort_or_dat");
-        if(catalog.DynamicRecords.Any(x=>!catalog.Sorts.Any(s=>s.NativeJoinedDatIndex==x.Index)))throw Bad("unjoined_dat_record_unsupported");
+        if(catalog.DynamicRecords.Any(x=>!catalog.Sorts.Any(s=>s.NativeJoinedDatIndex==x.Index)))throw JoinFailure("unjoined_dat_record_unsupported",catalog,map);
         var table=proofs["\\settings\\npcs.txt"];var templates=new Dictionary<string,SourceBoundTemplate>(StringComparer.Ordinal);
         var keyHashes=new Dictionary<uint,string>();
         SourceBoundTemplate Bind(New_GsTemplateReference reference)
@@ -127,7 +127,7 @@ public static class SourceWorldPlanner
         var dat= catalog.Sorts.Count==0?null:proofs["\\maps\\"+catalog.MapStem+"Npc_S.dat"];
         foreach(var sort in catalog.Sorts)
         {
-            if(sort.NativeJoinedDatIndex is not int joined||sort.NativeAnchorNumberOperand is not int threshold)throw Bad("unresolved_sort_join");
+            if(sort.NativeJoinedDatIndex is not int joined||sort.NativeAnchorNumberOperand is not int threshold)throw JoinFailure("unresolved_sort_join",catalog,map);
             var record=catalog.DynamicRecords.SingleOrDefault(x=>x.Index==joined)??throw Bad("missing_dat_record");
             var template=Bind(record.Template);
             var anchors=record.CandidateAnchors.Select(p=>new SourceNativeSpawnDescriptor(map,template.SourceTemplateKey,template.SourceTemplateLookupHash,
@@ -167,6 +167,43 @@ public static class SourceWorldPlanner
         }
         if(placement.PolicyId!=policyId||placement.IdentitySha256!=policySha)throw Bad("policy_identity_changed");
         return new(map,rect,templates.Values,sorts,result,fixedPlans,regionPlans,requirements,policyId,policySha,display.IdentitySha256,dynamicPartV2);
+    }
+    private sealed record JoinDiagnosticRow(string Kind,int? IniSortIndex,int? DatRecordIndex,string SourceName,
+        bool SourceNameTruncated,string? SourceFileSha256,string? RecordSha256,int? IniNameLine,int MatchingDatCount);
+    private static SourceSpawnDescriptorException JoinFailure(string code,New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map)
+    {
+        const int maximumRows=32,maximumNameCharacters=64,maximumPayloadBytes=32768;
+        string Name(string value)=>value.Length<=maximumNameCharacters?value:value[..maximumNameCharacters];
+        string prefix="\\maps\\"+catalog.MapStem;
+        string? iniSha=catalog.Sources.FirstOrDefault(s=>s.VirtualPath==prefix+".ini")?.ContentSha256;
+        string? datSha=catalog.Sources.FirstOrDefault(s=>s.VirtualPath==prefix+"Npc_S.dat")?.ContentSha256;
+        var joined=catalog.Sorts.Where(s=>s.NativeJoinedDatIndex.HasValue).Select(s=>s.NativeJoinedDatIndex!.Value).ToHashSet();
+        var unjoined=catalog.DynamicRecords.Where(r=>!joined.Contains(r.Index)).OrderBy(r=>r.Index).ToArray();
+        var unresolved=catalog.Sorts.Where(s=>s.NativeJoinedDatIndex is null||s.NativeAnchorNumberOperand is null).OrderBy(s=>s.IniIndex).ToArray();
+        var records=catalog.DynamicRecords.ToDictionary(r=>r.Index);
+        var rows=unjoined.Select(r=>new JoinDiagnosticRow("unjoined_dat",null,r.Index,Name(r.DisplayName),
+            r.DisplayName.Length>maximumNameCharacters,datSha,r.RecordSha256,null,0))
+            .Concat(unresolved.Select(s=>new JoinDiagnosticRow("unresolved_ini",s.IniIndex,s.NativeJoinedDatIndex,Name(s.Name),
+                s.Name.Length>maximumNameCharacters,iniSha,s.NativeJoinedDatIndex is int i&&records.TryGetValue(i,out var r)?r.RecordSha256:null,
+                s.IniNameLine,s.MatchingDatIndices.Count))).Take(maximumRows).ToArray();
+        var json=new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        int total=checked(unjoined.Length+unresolved.Length);
+        byte[] payload;
+        do
+        {
+            payload=JsonSerializer.SerializeToUtf8Bytes(new {
+                kind="source-join-failure-v1",mapId=catalog.MapId,sourceInventorySha256=map.IdentitySha256,
+                iniSourceSha256=iniSha,datSourceSha256=datSha,
+                declaredIniSortCount=catalog.Sorts.Count,datRecordCount=catalog.DynamicRecords.Count,
+                datHeaderDeclaredCount=catalog.DatHeaderWords.Count>0?(uint?)catalog.DatHeaderWords[0]:null,
+                unjoinedDatCount=unjoined.Length,unresolvedIniCount=unresolved.Length,
+                reportedRows=rows.Length,omittedRows=total-rows.Length,rows},json);
+            if(payload.Length<=maximumPayloadBytes)break;
+            if(rows.Length==0)throw Bad(code+":diagnostic_budget");
+            rows=rows[..^1];
+        }while(true);
+        // Original failure code prefix remains; neither planning mode nor join eligibility is changed.
+        return Bad(code+":"+Encoding.UTF8.GetString(payload));
     }
     private static SourceSpawnDescriptorException Bad(string code)=>new("source_world_"+code);
 }
