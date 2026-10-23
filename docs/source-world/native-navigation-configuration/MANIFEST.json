@@ -1,0 +1,46 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "frozen": true,
+  "files": [
+    {
+      "path": "docs/source-world/native-navigation-configuration/README.md",
+      "bytes": 5456,
+      "sha256": "99f77c648c1b156fd6d7c5a44ce7f9e7c31fb5e032b9b8708d51da68ede222ab",
+      "gitBlob": "07069eb2af2d389dc35a365c2bc94873cf77ac76",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/NativeNavigationConfiguration/test_configuration.py",
+      "bytes": 12547,
+      "sha256": "852f8e4e95b5a86f2309707761da326ae140584a0c6fb8610680baec7abbf72c",
+      "gitBlob": "178bdb0ce4a41c7ba795bc0b03746cbef7dfd6fc",
+      "baselineBlob": null
+    },
+    {
+      "path": "tools/convert_native_navigation.py",
+      "bytes": 17710,
+      "sha256": "c93a2b3be6b3065db68bc056227fd5d10c90f619d193049dd6a956b61eb9e690",
+      "gitBlob": "d40f02de47ad3f27993f5975b3588833ab4c6b79",
+      "baselineBlob": "24e7307ee4cdf5d8a2d8192e0a3fc11a7fed6134"
+    }
+  ],
+  "scope": "Configuration-driven native navigation CLI; no runtime defaults or source-map bindings changed",
+  "tests": {
+    "pythonUnittest": "18 passed; includes bounded read growth and ordinary oversize request/scene/meta/asset rejection",
+    "pyCompile": "passed",
+    "realThirdMapAssets": "not run; assets and explicit spawn configuration not available",
+    "legacyCli": "baseline and candidate invoked; navigation and manifest byte-identical on synthetic binary fixture",
+    "logs": [
+      "test-r2.log",
+      "legacy-regression-r2.log"
+    ]
+  },
+  "gitWrites": false,
+  "supersedesManifestSha256": "29bd3cd0014d7e148101a3a7ef916bbe921701cc72e6d9d3af03567dd20073c0",
+  "revision": "r2",
+  "baselineReceipt": {
+    "path": "baseline/tools/convert_native_navigation.py",
+    "gitBlob": "24e7307ee4cdf5d8a2d8192e0a3fc11a7fed6134",
+    "sha256": "71182d46a8d2c970578b909780dc3da0fb18cfcd70ac79e6203599fc8b3a0294"
+  }
+}

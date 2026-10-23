@@ -20,9 +20,20 @@ def unpack(fmt, data, offset):
     require(offset >= 0 and offset + struct.calcsize(fmt) <= len(data), 'truncated ' + fmt)
     return struct.unpack_from(fmt, data, offset)
 
+def bounded_read(path, limit, label):
+    # stat is only a cheap early rejection; enforce the budget on the consumed
+    # snapshot too, since a file can grow between stat and read.
+    require(path.stat().st_size <= limit, label+' exceeds bounded input limit')
+    with path.open('rb') as stream:
+        data=stream.read(limit+1)
+    require(len(data) <= limit, label+' exceeds bounded input limit')
+    return data
+
 def read_asset(path):
-    require(path.stat().st_size <= MAX_BYTES, 'asset exceeds bounded input limit')
-    data = path.read_bytes()
+    return read_asset_bytes(bounded_read(path,MAX_BYTES,'asset'))
+
+def read_asset_bytes(data):
+    require(len(data) <= MAX_BYTES, 'asset exceeds bounded input limit')
     require(unpack('>I', data, 8)[0] == 22, 'unsupported serialized version')
     metadata_size, file_size, data_offset, reserved = unpack('>Iqqq', data, 20)
     require(file_size == len(data) and data[16] == 0 and reserved == 0, 'invalid v22 header')
@@ -156,8 +167,66 @@ def write_json(path,data):
     raw=(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
     path.write_bytes(gzip.compress(raw,compresslevel=6,mtime=0) if path.suffix=='.gz' else raw)
 
+def configured_navigation(source, request_path, request_sha256, out):
+    """Decode one pinned source asset without requiring converted scenery/map.json.
+
+    The explicit spawn is NEW client presentation input, never a GS projection.
+    No nearest-boundary repair is allowed in this path.
+    """
+    require(re.fullmatch(r'[0-9a-f]{64}', request_sha256 or '') is not None, 'request SHA256 required')
+    raw=bounded_read(request_path,16384,'request')
+    require(hashlib.sha256(raw).hexdigest()==request_sha256, 'request SHA256 mismatch')
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            require(key not in result, 'duplicate request key: '+key)
+            result[key]=value
+        return result
+    request=json.loads(raw,object_pairs_hook=unique)
+    fields={'schemaVersion','sourceCommit','map','sceneSha256','navAsset','navAssetSha256','navMetaSha256','spawn','spawnPolicy'}
+    require(isinstance(request,dict) and set(request)==fields, 'request fields')
+    require(type(request['schemaVersion']) is int and request['schemaVersion']==1 and request['sourceCommit']==PIN, 'request version/source pin')
+    name=request['map']
+    require(isinstance(name,str) and re.fullmatch(r'[0-9]+_[a-zA-Z0-9_]+',name) is not None, 'unsafe scene name')
+    nav_name=request['navAsset']
+    require(isinstance(nav_name,str) and re.fullmatch(r'[a-zA-Z0-9_.-]+\.asset',nav_name) is not None, 'unsafe nav asset name')
+    spawn=request['spawn']
+    require(isinstance(spawn,list) and len(spawn)==2 and all(type(v) in (int,float) and math.isfinite(v) for v in spawn), 'invalid explicit spawn')
+    policy=request['spawnPolicy']
+    require(isinstance(policy,str) and policy.startswith('NEW-') and 4<len(policy)<=256, 'explicit NEW spawn policy required')
+    require(not out.exists() and out.parent.is_dir(), 'new output directory required')
+    def pinned(relative,key,limit):
+        path=source/relative
+        require(not path.is_symlink() and path.resolve().is_relative_to(source.resolve()), 'source path escape')
+        digest=request[key]
+        require(isinstance(digest,str) and re.fullmatch(r'[0-9a-f]{64}',digest) is not None, 'invalid '+key)
+        data=bounded_read(path,limit,key);require(hashlib.sha256(data).hexdigest()==digest, 'source pin mismatch: '+key)
+        return path,data
+    scene,scene_bytes=pinned('Assets/AssetUse/Scene/'+name+'.unity','sceneSha256',64*1024*1024)
+    asset,asset_bytes=pinned('Assets/NavMeshData/'+nav_name,'navAssetSha256',MAX_BYTES)
+    meta,meta_bytes=pinned('Assets/NavMeshData/'+nav_name+'.meta','navMetaSha256',65536)
+    guids=re.findall(rb'^guid: ([0-9a-f]{32})$',meta_bytes,re.M)
+    references=re.findall(rb'm_NavMeshData: \{fileID: 23800000, guid: ([0-9a-f]{32}), type: 2\}',scene_bytes)
+    require(len(guids)==1 and len(references)==1 and guids==references, 'scene/nav GUID binding mismatch')
+    decoded=read_asset_bytes(asset_bytes)
+    nav=export_navigation(decoded)
+    checked,changed=validated_spawn(nav,spawn)
+    require(not changed, 'explicit spawn outside native mesh; configuration review required')
+    nav.update(spawn=checked,spawnValidatedWalkable=True,spawnSource='explicit NEW configuration validated against native polygons',spawnPolicy=policy)
+    nav['source'].update(asset=str(asset.relative_to(source)),scene=str(scene.relative_to(source)),guid=guids[0].decode(),sceneSha256=request['sceneSha256'],metaSha256=request['navMetaSha256'],configurationSha256=request_sha256)
+    # Reserve only after complete validation; never overwrite an existing bundle.
+    out.mkdir()
+    dest=out/name/'navigation.json.gz';write_json(dest,dict(schemaVersion=1,navigation=nav))
+    result=dict(map=name,**nav['statistics'],sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),decodedSha256=hashlib.sha256(gzip.decompress(dest.read_bytes())).hexdigest())
+    write_json(out/'native-navigation-manifest.json',dict(schemaVersion=1,sourceCommit=PIN,maps=[result],totalPolygons=result['polygons'],totalTiles=result['tiles'],configurationSha256=request_sha256))
+    print(json.dumps(result),flush=True)
+
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source',type=pathlib.Path,required=True);ap.add_argument('--maps-root',type=pathlib.Path,required=True);ap.add_argument('--maps',nargs='*');ap.add_argument('--output',type=pathlib.Path);args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source',type=pathlib.Path,required=True);ap.add_argument('--maps-root',type=pathlib.Path);ap.add_argument('--maps',nargs='*');ap.add_argument('--output',type=pathlib.Path);ap.add_argument('--request',type=pathlib.Path);ap.add_argument('--request-sha256');args=ap.parse_args()
+    if args.request is not None:
+        require(args.output is not None and args.maps_root is None and args.maps is None, 'request mode requires output and excludes maps-root/maps')
+        configured_navigation(args.source.resolve(),args.request,args.request_sha256,args.output.resolve());return
+    require(args.maps_root is not None and args.request_sha256 is None, 'maps-root required without request')
     source=args.source.resolve();root=args.maps_root.resolve();out=(args.output or root).resolve()
     assets={}
     for p in sorted((source/'Assets/NavMeshData').glob('*.asset.meta')):
@@ -186,3 +255,4 @@ def main():
     write_json(out/'native-navigation-manifest.json',dict(schemaVersion=1,sourceCommit=PIN,maps=results,totalPolygons=sum(r['polygons'] for r in results),totalTiles=sum(r['tiles'] for r in results)))
 
 if __name__=='__main__':main()
+
