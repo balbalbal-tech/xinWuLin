@@ -1,0 +1,19 @@
+{
+  "baseCommit": "286810ff9971d9d16eef72ded3aed9d7c680920b",
+  "build": "PASS .NET 8.0.426 and Lua5.5.1; 0 warnings, 0 errors",
+  "cleanBuildLog": "build.log",
+  "finalBuildLog": "build-final.log",
+  "finalRunLog": "run-final.log",
+  "checks": 9250,
+  "wholeArithmeticTraces": 9225,
+  "hitCases": 8757,
+  "missCases": 468,
+  "variantTest": "Existing runtime NEW-test-variant accepted actual mana66 Lua records; first production damage cache load while variant active remained original X180/Z100; modified damage source/helper rejected",
+  "scope": "Pure arithmetic actual consumer; not Store transaction, cold reopen, network or end-to-end casting",
+  "gameRun": false,
+  "listenerStarted": false,
+  "userSaveTouched": false,
+  "productionFiles": 1,
+  "newAdmissions": 0,
+  "sourcePinsChanged": false
+}

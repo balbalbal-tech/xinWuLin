@@ -28,19 +28,32 @@ internal static class IndraRootCombatArithmetic
         "NEW-explicit-test-learning-not-original-teacher-level26-prerequisiteFuhu5;" +
         "NEW-independent-root-probability3877+29573-and-external1664525+1013904223;" +
         "hit-factor-actor-sample-two-P0-overrides-weapon-critical-no-extra-state-draw";
-    private static readonly Lazy<bool> SourceVerified = new(() =>
+    private static readonly Lazy<SourceDamageLifeParameters> ConfiguredParameters = new(() =>
     {
-        byte[] source = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,
-            "CombatSkills", "Resources", "indra", "51.lua"));
+        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        return ReadParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"indra","51.lua")));
+    });
+    internal static SourceDamageLifeParameters Parameters => ConfiguredParameters.Value;
+    internal static SourceDamageLifeParameters ReadParameters(byte[] helper,byte[] source)
+    {
+        ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(source);
         if (source.Length != 1246 || !string.Equals(Convert.ToHexString(SHA256.HashData(source)),
                 SourceLuaSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("indra_original51_source_hash");
-        return true;
-    });
+        if(helper.Length!=7016||!Convert.ToHexString(SHA256.HashData(helper)).Equals(
+                RootWeaponSourceConfig.FunctionsHash,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("indra_original_helper_hash");
+        int maximum=SourceSkillConfiguration.Current.Require(51).MaxLevel
+            ??throw new InvalidDataException("indra_original51_level_domain");
+        // Keep original damage bytes distinct from cost-only NEW-test-variant
+        // scripts. This compiler grants no cast, child, state or level authority.
+        return SourceSingleXzDamageParameters.Compile(OriginalManaBatch.ReadLevel(helper,source,1,maximum));
+    }
 
     internal static void ValidateSource()
     {
-        _ = SourceVerified.Value;
+        _ = Parameters;
         if (MobileFuhuWeaponCatalog.Type != 1010 || MobileFuhuWeaponCatalog.Detail != 8 ||
             MobileFuhuWeaponCatalog.Particular != 86 || MobileFuhuWeaponCatalog.SourceInstanceId != 3)
             throw new InvalidDataException("indra_real_staff_identity");
@@ -76,6 +89,7 @@ internal static class IndraRootCombatArithmetic
         if (s.Physical != projected.Physical || s.Magic != projected.Magic)
             throw new InvalidDataException("indra_magic_projection");
 
+        var parameters = Parameters;
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);
         int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);
@@ -85,7 +99,7 @@ internal static class IndraRootCombatArithmetic
         ProbabilityDraw? factor = null, maximum = null, midpoint = null;
         ActiveDamageTrace? type1 = null;
         BladeRootCombatSettlement? settlement = null;
-        int factorProbability = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+        int factorProbability = TrainingArithmetic.Probability(new(parameters.PA, parameters.PB, parameters.PC, parameters.PD, parameters.PX, 0, 0, 1));
         if (!hit.Passed) return Trace("miss");
         factor = TrainingArithmetic.DrawProbability(probability, factorProbability);
         probability = factor.Value.NextSeed; draws++;
@@ -115,8 +129,8 @@ internal static class IndraRootCombatArithmetic
         uint criticalSeed = probability;
         // Source X/Z are exact; the fixed-defense and neutral-Series inputs are
         // the existing explicitly NEW finite test settlement, not original balance.
-        type1 = ActiveSkillArithmetic.ResolveFactor(attack.Value, hp, criticalSeed, 180, 4, 3, 10,
-            sourceZ: 100, sampledWeapon: weapon);
+        type1 = ActiveSkillArithmetic.ResolveFactor(attack.Value, hp, criticalSeed, parameters.Coefficients.X, 4, 3, 10,
+            sourceZ: parameters.Coefficients.Z, sampledWeapon: weapon);
         var critical = TrainingArithmetic.DrawProbability(criticalSeed, type1.CriticalChance);
         if (type1.NextSeed != critical.NextSeed || type1.CriticalDraw != critical.Draw || type1.SeriesFactor != 100)
             throw new InvalidDataException("indra_type1_critical_series");

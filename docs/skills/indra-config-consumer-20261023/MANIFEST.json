@@ -1,0 +1,66 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "286810ff9971d9d16eef72ded3aed9d7c680920b",
+  "scope": "Existing GS51L1 real staff consumer reuses published SourceSingleXzDamageParameters with original pinned Lua; mana variant has no damage authority",
+  "files": [
+    {
+      "path": "docs/skills/INDRA_CONFIGURED_PARAMETERS.md",
+      "bytes": 4431,
+      "sha256": "beed8e2896c78187f3aac58db292579d2ff271d5eb9ca3cc275cccf831e282fd",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/skills/INDRA_CONFIGURED_PARAMETERS_VALIDATION.json",
+      "bytes": 804,
+      "sha256": "8bad57cf08938110ad194069b7613e4a09550df7ddde2ce1584a9255c3b8fb9d",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+      "bytes": 9846,
+      "sha256": "959ee299b0f47c7b484448308751c46e8f99bc23f071108a02d0b396235e46a5",
+      "baselineBlob": "f51c1b09a5eff06f7f9698cb185d05a17b695706"
+    },
+    {
+      "path": "tests/IndraConfiguredParameters/IndraConfiguredParameters.csproj",
+      "bytes": 699,
+      "sha256": "76afa82f9a1f2e08b42c000d1a087aff6c69a66664c217424f3b61e534a19bcf",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/IndraConfiguredParameters/LegacyIndraRootCombatArithmetic.cs",
+      "bytes": 8648,
+      "sha256": "6eac9c886b14518b5ce424ee0e00c97e28b1b1dedf294869237784b7a83e07c5",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/IndraConfiguredParameters/Program.cs",
+      "bytes": 6726,
+      "sha256": "5e682d9efe76ff15e3a2f1aa81182d5c6c86937c6c874eafd66524f638fe286f",
+      "baselineBlob": null
+    }
+  ],
+  "productionFiles": 1,
+  "sourceVerification": "SOURCE_VERIFICATION.json",
+  "testResult": {
+    "baseCommit": "286810ff9971d9d16eef72ded3aed9d7c680920b",
+    "build": "PASS .NET 8.0.426 and Lua5.5.1; 0 warnings, 0 errors",
+    "cleanBuildLog": "build.log",
+    "finalBuildLog": "build-final.log",
+    "finalRunLog": "run-final.log",
+    "checks": 9250,
+    "wholeArithmeticTraces": 9225,
+    "hitCases": 8757,
+    "missCases": 468,
+    "variantTest": "Existing runtime NEW-test-variant accepted actual mana66 Lua records; first production damage cache load while variant active remained original X180/Z100; modified damage source/helper rejected",
+    "scope": "Pure arithmetic actual consumer; not Store transaction, cold reopen, network or end-to-end casting",
+    "gameRun": false,
+    "listenerStarted": false,
+    "userSaveTouched": false,
+    "productionFiles": 1,
+    "newAdmissions": 0,
+    "sourcePinsChanged": false
+  },
+  "buildClosureBase": "wuying-config-consumer-20261023/buildsrc, independent copy with every bin/obj removed before clean compile; touched leaf fetched from baseCommit",
+  "frozen": true
+}
