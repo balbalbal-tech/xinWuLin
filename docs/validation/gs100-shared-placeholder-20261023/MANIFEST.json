@@ -1,0 +1,38 @@
+{
+  "baseReference": "existing single-source visual configuration commit 9d7a51923e6b31442291b7e4382d0794fc188695; new independent paths only",
+  "files": [
+    {
+      "path": "tools/typed-fixed-runtime/GS100_SHARED_PLACEHOLDER.md",
+      "bytes": 3022,
+      "sha256": "676ca68d410a40824068af8543ecd7ad4a03e36f2f161746c64db529be3863fc",
+      "operation": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/GS100_SHARED_PLACEHOLDER_EVIDENCE.json",
+      "bytes": 2500,
+      "sha256": "17bc9e7b4a8bf2965bfe0ae210fcd8e9ff2d0cbfc77c3973612d2908081074e3",
+      "operation": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-shared-placeholder-visual-catalog.v2.json",
+      "bytes": 2797,
+      "sha256": "3d911b1e7b39397180938e6fb1e3cf5b96d548163ba13d521319f2b02e3372eb",
+      "operation": "add"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-shared-placeholder-visual-evidence.v2.json",
+      "bytes": 3848,
+      "sha256": "d99457b1c15a9f16ff509e917029e1473eee7e19db1d608bb284cd62b33158b2",
+      "operation": "add"
+    }
+  ],
+  "requiredClientChange": "fixed-shared-visual-20261023 MANIFEST 008f26a9aa3f1544e8420bd3fadd12b85ec250718e1149a96b82bcd9a58ef362",
+  "newSourceAssignments": 1,
+  "totalSourceAssignments": 2,
+  "clientDescriptors": 1,
+  "assignmentMode": "NEW temporary placeholder, not historical FK",
+  "deployed": false,
+  "worldReady": false,
+  "csharpRun": false,
+  "gameRun": false
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "sourceTemplates": [
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原药店掌柜",
+      "sourceTemplateLookupHash": 832286847,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "3989fc7e7fa5706fee947835e807aea6b4d6dad7d8ea8b880aad42fab7bfc3c3",
+      "templatePhysicalLine": 214,
+      "rawRowIncludingNewlineSha256": "3245e72151f9c6adc63c96c2ac963bcd9a1f0d5c711118842fa9e2b5c4c94717",
+      "npcResType": "中原药店掌柜"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "江湖豪杰",
+      "sourceTemplateLookupHash": 1772726067,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "345636bd4bc94d11d4fb8fb1fc44e27d24456a839df5d0cdb8740d3458fae49e",
+      "templatePhysicalLine": 415,
+      "rawRowIncludingNewlineSha256": "53920dd8123d6ff5a3b44bab174fc5db1c2526dc71dcf426e1fa835c0501e13d",
+      "npcResType": "江湖豪杰"
+    }
+  ],
+  "clientDescriptors": [
+    {
+      "descriptorId": "NEW-gs100-npc_10070-body-idle-v2",
+      "mobileMapId": 25,
+      "prototypeId": 1439,
+      "modelId": 4116,
+      "clientName": "药店老板",
+      "prototypeRowSha256": "c3d1790a19140e9169bb1015f21644386b5907ee1ab51328ba6866903577148d",
+      "modelRowSha256": "73d2fa007c3e4f68e81ed9f4b9554d5953a1d87f60b490a0720fa529857c69ee",
+      "resourceName": "npc_10070",
+      "modelScale": 1,
+      "scene": "res://assets/characters/npc_10070.gltf",
+      "sceneGitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6",
+      "bufferPath": "res://assets/characters/npc_10070.bin",
+      "bufferGitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1",
+      "bufferByteLength": 88016,
+      "texturePath": "res://assets/characters/textures/158eccdb9efa506b.png",
+      "textureGitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/NPC/npc_10070.prefab",
+          "gitBlob": "2a9e2c1e36fe02128b5bf3745d2d5fb83b62146d"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/npc_10070.mat",
+          "gitBlob": "4577d2c7471275bc69f7ebff819b80b283f9b0bf"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/npc_10070_2.asset",
+          "gitBlob": "e0b91503354b5be24d84a5cbba098b2a625caaad"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/npc_10070.png",
+          "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_156.anim",
+          "gitBlob": "2fa80a510d0d8a3eda0eb1f8e956c8fe91b1e27a"
+        }
+      ],
+      "animations": [
+        "idle"
+      ],
+      "presentationKind": "FixedIdleOnly"
+    }
+  ]
+}
