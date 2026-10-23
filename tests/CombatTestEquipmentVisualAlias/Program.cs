@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Jianxia2.BusinessHost.CombatTestItems;
+using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.Shared;
 using Jianxia2.SourceEvidence;
 
@@ -47,4 +48,21 @@ var forgedCandidate=ConfiguredCombatTestItemCatalog.ParseSelection(Selection(ent
 Reject(()=>ConfiguredCombatTestItemCatalog.VerifySources(forgedCandidate,manifest,sources),"forged stats cannot bypass actual source verifier");
 Check(ConfiguredCombatTestItemCatalog.Registry.Definitions.All(d=>d.Key!=actual.Key),"candidate registration does not activate selection");
 Check(CombatTestItemPolicy.Definition(alias.Genre,alias.Detail,alias.Particular) is null,"candidate registration grants no inventory capability");
+// Explicit candidate registry exercises the production compatibility function;
+// it does not activate the candidate in the deployed immutable Registry.
+var male=AdventureInitialPolicy.NewPlayer(1,DateTimeOffset.UnixEpoch,AdventureInitialPolicy.AppearanceId,"male");
+var female=AdventureInitialPolicy.NewPlayer(2,DateTimeOffset.UnixEpoch,AdventureInitialPolicy.FemaleAppearanceId,"female");
+Check(ConfiguredEquipmentBodyPolicy.Unavailable(male,actual,candidate) is null,"verified male model body1 allowed");
+Check(ConfiguredEquipmentBodyPolicy.Unavailable(female,actual,candidate)==ConfiguredEquipmentBodyPolicy.Unsupported,"verified female body2 refused for body1 alias");
+var wrongPair=AdventureInitialPolicy.NewPlayer(3,DateTimeOffset.UnixEpoch,AdventureInitialPolicy.FemaleAppearanceId,"male");
+Check(ConfiguredEquipmentBodyPolicy.Unavailable(wrongPair,actual,candidate)==ConfiguredEquipmentBodyPolicy.Unsupported,"appearance gender mismatch refused");
+var unknown=AdventureInitialPolicy.NewPlayer(4,DateTimeOffset.UnixEpoch,999999,"male");
+Check(ConfiguredEquipmentBodyPolicy.Unavailable(unknown,actual,candidate)==ConfiguredEquipmentBodyPolicy.Unsupported,"unknown appearance refused");
+var saved=JsonSerializer.Deserialize<StoredAdventurePlayer>(JsonSerializer.SerializeToUtf8Bytes(male))!;
+ConfiguredEquipmentBodyPolicy.RequireCompatible(saved,actual,candidate);checks++;
+saved.Gender="female";
+Reject(()=>ConfiguredEquipmentBodyPolicy.RequireCompatible(saved,actual,candidate),"stored mismatched profile refused on revalidation");
+Reject(()=>ConfiguredEquipmentBodyPolicy.RequireCompatible(female,actual,candidate),"stored unsupported body refused on revalidation");
+foreach(var deployed in ConfiguredCombatTestItemCatalog.Registry.Definitions)
+ Check(ConfiguredEquipmentBodyPolicy.Unavailable(female,deployed) is null,"existing nonalias definition unchanged "+deployed.Key);
 Console.WriteLine($"PASS {checks} alias metadata/source/configuration checks; no issuance or gameplay executed.");

@@ -99,14 +99,14 @@ internal sealed partial class CombatTestService
                 new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
                 new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
                     row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
-                new(ConfiguredCombatTestItemCatalog.Action, "领取配置测试装备", ready && CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,ConfiguredCombatTestItemCatalog.Action) is null,
-                    CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,ConfiguredCombatTestItemCatalog.Action) ?? denied),
+                new(ConfiguredCombatTestItemCatalog.Action, "领取配置测试装备", ready && CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,ConfiguredCombatTestItemCatalog.Action) is null,
+                    CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,ConfiguredCombatTestItemCatalog.Action) ?? denied),
                 new("travel-out", "前往野外测试区", ready && a.Level == 60 && count > 0,
                     a.Level == 60 && count > 0 ? denied : "combat_test_training_required"),
                 ..ConfiguredCombatTestItemCatalog.Registry.Definitions.Select(d=>
                 {
                     string action=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
-                    string? unavailable=CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,action);
+                    string? unavailable=CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,action);
                     return new CombatTestMenuOption(action,"领取配置装备："+d.Name,ready&&unavailable is null,unavailable??denied);
                 })],
             InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };

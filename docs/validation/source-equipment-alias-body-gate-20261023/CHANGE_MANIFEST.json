@@ -1,0 +1,32 @@
+{
+  "baseCommit": "a9dfb1ec6e7c7a09e4b066ae607388bef246a8f1",
+  "files": [
+    {
+      "path": "docs/equipment/COMBAT_TEST_ALIAS_BODY_GATE.md",
+      "baselineBlob": null,
+      "sha256": "1f14b4230b56c757dfd63f28333ee715ed1376677116550adf25758a9f12a454"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "baselineBlob": "f305948be91a8a8a97812c2370800f681db7ecf4",
+      "sha256": "37395948a9da0eb0588d83f1a184925c8cda058715f39084c779a1bf2168eb3e"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "baselineBlob": "f7d594cc67b523a2252909ef7c35f5a17b4a3e37",
+      "sha256": "5af6773a627647d4f3f020119c50b04867c00b3813208b49d4f96a77a7b440ca"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredEquipmentBodyPolicy.cs",
+      "baselineBlob": null,
+      "sha256": "4e5329cf507edb46666a26215180189cf973ad481a3677f1b8053f4b754ca2c1"
+    },
+    {
+      "path": "tests/CombatTestEquipmentVisualAlias/Program.cs",
+      "baselineBlob": "0d56d613242b00824443ef685e652a2ff991a7a2",
+      "sha256": "25ff307b949d862deeb17b1af0d7c76694a8d06f8c900330407afab172be623c"
+    }
+  ],
+  "validation": "Static profile/body and call-path model passed. 12 known Host-linked test project references re-read at base; no direct Policy link in this bounded set. C# prepared but not compiled/run. Candidate-registry revalidation tests are not active Store gameplay acceptance.",
+  "scope": "Host NEW alias body applicability only; active selection and source attributes unchanged."
+}

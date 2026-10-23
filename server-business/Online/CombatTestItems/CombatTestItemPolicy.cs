@@ -39,14 +39,16 @@ internal sealed class CombatTestItemPolicy
         return selected is not null;
     }
     internal static bool IsConfiguredGrant(string action)=>action==ConfiguredCombatTestItemCatalog.Action||TryConfiguredSingle(action,out _);
-    internal static string? ConfiguredGrantUnavailable(StoredCombatTestItems? items,string action)
+    internal static string? ConfiguredGrantUnavailable(StoredAdventurePlayer player,StoredCombatTestItems? items,string action)
     {
-        if(items is null)return null;
-        bool batch=items.Grants.Any(g=>g.Action==ConfiguredCombatTestItemCatalog.Action);
+        bool batch=items?.Grants.Any(g=>g.Action==ConfiguredCombatTestItemCatalog.Action)==true;
         if(action==ConfiguredCombatTestItemCatalog.Action)
-            return batch?"combat_test_configured_equipment_already_owned":items.Grants.Any(g=>TryConfiguredSingle(g.Action,out _))?"combat_test_configured_equipment_partial_issuance":null;
-        if(TryConfiguredSingle(action,out _)&&(batch||items.Grants.Any(g=>g.Action==action)))return "combat_test_configured_item_already_owned";
-        return null;
+        {
+            if(batch)return "combat_test_configured_equipment_already_owned";
+            if(items?.Grants.Any(g=>TryConfiguredSingle(g.Action,out _))==true)return "combat_test_configured_equipment_partial_issuance";
+        }
+        else if(TryConfiguredSingle(action,out _)&&(batch||items?.Grants.Any(g=>g.Action==action)==true))return "combat_test_configured_item_already_owned";
+        return GrantDefinitions(action).Select(d=>ConfiguredEquipmentBodyPolicy.Unavailable(player,d)).FirstOrDefault(code=>code is not null);
     }
     internal static bool IsGrantAction(string action)=>action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or ConfiguredCombatTestItemCatalog.Action||TryConfiguredSingle(action,out _);
     internal static bool Handles(string action) => IsGrantAction(action)||action is "equip" or "unequip" or "use-potion";
@@ -73,8 +75,8 @@ internal sealed class CombatTestItemPolicy
         int hp=p.Hp,mana=test.Resources.Mana; string? code;
         switch(action)
         {
-            case var _ when IsGrantAction(action): code=Grant(inventory,ledger,action,operationId,nowUnixMs);break;
-            case "equip": code=Equip(inventory,a.Level,p.Hp,instanceId,generation,slot);break;
+            case var _ when IsGrantAction(action): code=Grant(inventory,ledger,p,action,operationId,nowUnixMs);break;
+            case "equip": code=Equip(inventory,p,a.Level,p.Hp,instanceId,generation,slot);break;
             case "unequip": code=Unequip(inventory,p.Hp,instanceId,generation,slot);break;
             default: code=Use(inventory,ledger,instanceId,generation,operationId,nowUnixMs,p.MaxHp,test.Resources.MaxMana,ref hp,ref mana);break;
         }
@@ -105,12 +107,12 @@ internal sealed class CombatTestItemPolicy
         ledger.DefaultLoadoutApplied=true;
     }
 
-    private string? Grant(StoredAdventureInventory i,StoredCombatTestItems t,string action,string op,long now)
+    private string? Grant(StoredAdventureInventory i,StoredCombatTestItems t,StoredAdventurePlayer player,string action,string op,long now)
     {
         bool appearance=action==CombatTestAppearanceWeaponCatalog.Action;
         bool configured=IsConfiguredGrant(action);
         bool equipment=action!="grant-potions";
-        if(configured&&ConfiguredGrantUnavailable(t,action) is{} denied)return denied;
+        if(configured&&ConfiguredGrantUnavailable(player,t,action) is{} denied)return denied;
         if(appearance&&t.Grants.Any(g=>g.Action==action))return "combat_test_appearance_weapons_already_owned";
         var definitions=(TryConfiguredSingle(action,out var selected)?new[]{selected!}:configured?configuredCatalog.Items:appearance?appearanceCatalog.Items:catalog.Items.Where(d=>equipment?!d.IsPotion:d.IsPotion)).ToArray();
         Dictionary<string,int> missing=[];
@@ -153,11 +155,12 @@ internal sealed class CombatTestItemPolicy
         }
         t.Grants.Add(grant);return null;
     }
-    private static string? Equip(StoredAdventureInventory i,int level,int hp,long id,int generation,int slot)
+    private static string? Equip(StoredAdventureInventory i,StoredAdventurePlayer player,int level,int hp,long id,int generation,int slot)
     {
         if(hp<=0)return "combat_test_item_actor_dead";
         if(!i.Items.TryGetValue(id,out var item)||item.Generation!=generation||!i.BagSlots.Contains(id))return "combat_test_item_not_in_bag";
         var d=Definition(item);if(d is null||d.IsPotion||d.EquipmentSlot!=slot)return "combat_test_item_equipment_slot";
+        if(ConfiguredEquipmentBodyPolicy.Unavailable(player,d) is{} denied)return denied;
         if(level<d.RequiredLevel)return "combat_test_item_level_required";
         int cell=i.BagSlots.IndexOf(id);long old=i.Equipment.GetValueOrDefault(slot);
         i.BagSlots[cell]=old;i.Equipment[slot]=id;return null;
@@ -212,7 +215,10 @@ internal sealed class CombatTestItemPolicy
             if(slot is <1 or >5||!i.Items.TryGetValue(id,out var item)||item.EquipmentSlot!=slot||item.RequiredLevel>level||item.Quantity!=1||!located.Add(id))throw new InvalidDataException("combat_test_item_equipment_ownership");
         if(located.Count!=i.Items.Count||i.CurrentWeight>MaximumWeight)throw new InvalidDataException("combat_test_item_inventory_capacity");
         foreach(var (id,item) in i.Items)
+        {
             if(item is null||item.InstanceId!=id||Definition(item) is not{} d||!Matches(item,d)||!t.Issued.TryGetValue(id,out var issue)||issue.ItemKey!=d.Key)throw new InvalidDataException("combat_test_item_source_binding");
+            ConfiguredEquipmentBodyPolicy.RequireCompatible(p,d);
+        }
         Dictionary<string,StoredCombatTestItemGrant> grants=[];Dictionary<string,StoredCombatTestItemUse> uses=[];
         foreach(var g in t.Grants)if(g is null||!ValidOperation(g.OperationId)||!IsGrantAction(g.Action)||g.AcceptedUnixMs<0||g.Deltas is not{Count:>0 and <=64}||!grants.TryAdd(g.OperationId,g))throw new InvalidDataException("combat_test_item_grant_shape");
         foreach(var u in t.Uses)if(u is null||!ValidOperation(u.OperationId)||u.AcceptedUnixMs<0||u.AcceptedUnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-PotionCooldownMs||grants.ContainsKey(u.OperationId)||!uses.TryAdd(u.OperationId,u))throw new InvalidDataException("combat_test_item_use_shape");
@@ -262,6 +268,7 @@ internal sealed class CombatTestItemPolicy
         foreach(var (slot,id) in p.Inventory.Equipment)
         {
             if(!p.Inventory.Items.TryGetValue(id,out var i)||Definition(i) is not{} d||!Matches(i,d)||d.EquipmentSlot!=slot)throw new InvalidDataException("combat_test_equipment_stats_binding");
+            ConfiguredEquipmentBodyPolicy.RequireCompatible(p,d);
             if(d.IsWeapon)weapon=d;else {outer=checked(outer+d.OuterDefense);inner=checked(inner+d.InnerDefense);}
         }
         return new(weapon?.Detail??-1,weapon?.PhysicalMin??0,weapon?.PhysicalMax??0,weapon?.MagicMin??0,weapon?.MagicMax??0,outer,inner);
@@ -276,6 +283,7 @@ internal sealed class CombatTestItemPolicy
             int equipped=p.Inventory.Equipment.SingleOrDefault(x=>x.Value==i.InstanceId).Key;int cell=p.Inventory.BagSlots.IndexOf(i.InstanceId);
             long cooldown=t.Items?.CooldownUntilUnixMs.GetValueOrDefault(d.SourceEffectId)??0;
             string code=p.Hp<=0?"combat_test_item_actor_dead":d.IsPotion?(cooldown>now?"combat_test_potion_cooldown":Restore(p.Hp,p.MaxHp,d.HpPercent)==p.Hp&&Restore(t.Resources.Mana,t.Resources.MaxMana,d.ManaPercent)==t.Resources.Mana?"combat_test_potion_resources_full":""):equipped>0?(p.Inventory.FreeCells==0?"combat_test_item_bag_full":""):level<d.RequiredLevel?"combat_test_item_level_required":"";
+            if(!d.IsPotion&&ConfiguredEquipmentBodyPolicy.Unavailable(p,d) is{} bodyCode)code=bodyCode;
             return new CombatTestItemSnapshot{InstanceId=i.InstanceId,Generation=i.Generation,Genre=i.Genre,Detail=i.Detail,Particular=i.Particular,Name=i.Name,Quantity=i.Quantity,MaximumStack=d.MaximumStack,Weight=i.Weight,RequiredLevel=i.RequiredLevel,BagCell=cell,EquipmentSlot=equipped,AllowedEquipmentSlot=d.EquipmentSlot,WeaponType=d.IsWeapon?d.Detail:-1,CanEquip=!d.IsPotion&&equipped==0&&cell>=0&&code.Length==0,CanUnequip=!d.IsPotion&&equipped>0&&code.Length==0,CanUse=d.IsPotion&&cell>=0&&code.Length==0,UnavailableCode=code,HpRestorePercent=d.HpPercent,ManaRestorePercent=d.ManaPercent,CooldownUntilUnixMs=cooldown,SourceCatalogSha256=d.SourceSha256};
         }).ToArray();
     }
