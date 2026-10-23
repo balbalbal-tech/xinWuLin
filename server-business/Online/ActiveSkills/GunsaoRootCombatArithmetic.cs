@@ -32,6 +32,8 @@ internal static class GunsaoRootCombatArithmetic
             File.ReadAllBytes(Path.Combine(root, "gunsao", "2337.lua")));
         ValidateConfiguration(config); return config;
     });
+    private static readonly Lazy<SourceDamageMonsterParameters> Parameters = new(() =>
+        SourceDamageMonsterParameters.Parse(Source.Value));
     internal static void ValidateSource() => _ = Source.Value;
     internal static void ValidateSourceTableBytes(byte[] bytes)
     {
@@ -70,9 +72,10 @@ internal static class GunsaoRootCombatArithmetic
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || hp < 1 || hp > health.MaxHp)
             throw new NotSupportedException("gunsao_known_current_monster_health_domain");
         var a = s.Attributes;
+        var parameters = Parameters.Value;
         int raw = TrainingArithmetic.Factor(new(new(a.Strength18, a.Vitalty21, a.Dexterity19, a.Energy20, a.Observe22),
-            new(162, 162, 162, 162, 162, 0, 0, 0, 0), 0, 0, 1));
-        int chance = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+            parameters.Coefficients, 0, 0, 1));
+        int chance = TrainingArithmetic.Probability(new(parameters.PA, parameters.PB, parameters.PC, parameters.PD, parameters.PX, 0, 0, 1));
         int rate = TrainingArithmetic.HitRate(new(BladeRootCombatArithmetic.DachengAccuracy(grant), 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);
         uint probability = hit.NextSeed; int draws = 1;

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "04a2d037e98e638c06156c94a04e0e8a37185d1e",
+  "hostSourceTree": "ff3c1f8ce49f254e691b18e696a6f93b5d2fd4cf",
+  "existingSkillIds": [
+    2336,
+    2337
+  ],
+  "level": 1,
+  "behaviorChange": false,
+  "configurationSource": "Existing fully validated Source.Value.Records; no second JSON parameter truth. Original pinned Lua remains authoritative.",
+  "productionFilesChanged": 3,
+  "sourceGuardsAndCanonicalRulesByteUnchanged": true,
+  "sdk": "8.0.426",
+  "candidateBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "candidateRun": {
+    "exitCode": 0,
+    "checks": 9951,
+    "completeProductionTraces": 3084,
+    "traceSha256": "851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff"
+  },
+  "preChangeBaselineRun": {
+    "checks": 9254,
+    "completeProductionTraces": 3084,
+    "traceSha256": "851b5163f7612e9dcb876a4ab1f8fbbf0cc3b193b2698e264dd0e98edeec56ff",
+    "hostDllSha256": "fdf99bb6e1ce41c94f3992906b2331a94c4fc027428a3d46b5e7f17734ad1db6",
+    "provenance": "Previously independently compiled c86aae8-equivalent Host source, prior to the three-file parameter extraction; exact relevant source tree matches baseCommit."
+  },
+  "independentFormulaCases": 648,
+  "boundaryCoverage": [
+    "strict source ids and L1 only",
+    "record count/category/index/order; missing/duplicate/unknown records",
+    "exact positional monster vector and canonical Int32 tokens",
+    "unsupported nonzero M cap rejected",
+    "changed parameter record rejected by unchanged complete source guard",
+    "checked intermediate overflow and per-term signed truncation against independently written old formula",
+    "full trace baseline digest for hit/miss, 1HP/20HP/maxHP, 514 probability seeds including UInt32 extremes",
+    "independent LCG next-state and draw-count assertions; external RNG unchanged"
+  ],
+  "luaBridge": {
+    "source": "official Lua 5.5.1 plus exact existing project bridge",
+    "archiveSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+    "temporaryLibrarySha256": "b85d8e2898743fb2125ca3919f85660ac37c26c10040e96f7afb9263217d1426",
+    "use": "original script reading only; not an original GS binary or native actor allocation"
+  },
+  "notRun": [
+    "game",
+    "network listeners",
+    "original GS binaries",
+    "native actor allocation",
+    "deployment"
+  ]
+}

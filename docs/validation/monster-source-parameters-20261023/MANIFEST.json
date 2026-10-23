@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "batch": "skill-monster-source-parameters-20261023",
+  "baseCommit": "04a2d037e98e638c06156c94a04e0e8a37185d1e",
+  "files": [
+    {
+      "path": "docs/validation/monster-source-parameters-20261023/README.md",
+      "baselineGitBlob": null,
+      "sha256": "0e32d43b0ea143ce5777fbe0bb70d1083ad81292c0d2987162f8540464e4b21b",
+      "bytes": 2512
+    },
+    {
+      "path": "docs/validation/monster-source-parameters-20261023/RESULT.json",
+      "baselineGitBlob": null,
+      "sha256": "dd84e8480c7d4ad8e85833c6ef8af576d76b4cadd1fb129bc06c8cf412854337",
+      "bytes": 2381
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+      "baselineGitBlob": "42b32cdfebde53b4f11ea5a97224f6101f658da9",
+      "sha256": "a8b6ac784cc1caba68215f15b2d98fd1e144b44047db910ad2821fa060e11dca",
+      "bytes": 6378
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+      "baselineGitBlob": "002a29bd2b3076b7e0633d930f17b67126915ab2",
+      "sha256": "0cb10823d8cf1bd599d768bf5abfb1e5108a66d2faaeab0dcb2a8f4e3c2d9387",
+      "bytes": 6203
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "baselineGitBlob": null,
+      "sha256": "8f3427a1eb8f2ec61261fefa6c0bd6c1322e9de00630fce2e782cb104e8dffc0",
+      "bytes": 2225
+    },
+    {
+      "path": "tests/MonsterSourceParameters/MonsterSourceParameters.csproj",
+      "baselineGitBlob": null,
+      "sha256": "62cb94d4d4b864c1ef6ba713d28378ef371e7aa7922bdfef7c642f849a6a896e",
+      "bytes": 1111
+    },
+    {
+      "path": "tests/MonsterSourceParameters/Program.cs",
+      "baselineGitBlob": null,
+      "sha256": "1bf02da1c72957ad54cf03358740d1f76a421d3366566383347f28c6a3dadda9",
+      "bytes": 7160
+    }
+  ],
+  "scope": "existing GS2336/2337 L1 source-derived runtime parameters only",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "passedChecks": 9951,
+  "gitWrites": false
+}
