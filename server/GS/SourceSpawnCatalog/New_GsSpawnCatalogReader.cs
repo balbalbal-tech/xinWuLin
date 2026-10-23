@@ -19,6 +19,18 @@ public static class New_GsSpawnCatalogReader
     /// </summary>
     public static New_GsSpawnCatalog Read(Recovered_GsFileSource source, int mapId, string revisionLabel,
         IReadOnlyDictionary<string, string>? expectedSha256 = null)
+        => ReadCore(source,mapId,revisionLabel,expectedSha256,false);
+
+    public const string MissingNpcSortsZeroProfile="GS-native-existing-main-missing-npcsorts-zero-v1";
+    /// <summary>Explicit read-only compatibility subset: existing Main section, absent NpcSorts key only.
+    /// Empty/invalid values and duplicate sections/keys remain strict. Never skips independent fixed region scanning.
+    /// A consumed compatibility marker is rejected by legacy planning until identity-aware admission exists.</summary>
+    public static New_GsSpawnCatalog ReadWithMissingNpcSortsZero(Recovered_GsFileSource source,int mapId,string revisionLabel,
+        IReadOnlyDictionary<string,string>? expectedSha256=null)
+        =>ReadCore(source,mapId,revisionLabel,expectedSha256,true);
+
+    private static New_GsSpawnCatalog ReadCore(Recovered_GsFileSource source,int mapId,string revisionLabel,
+        IReadOnlyDictionary<string,string>? expectedSha256,bool allowMissingNpcSortsZero)
     {
         ArgumentNullException.ThrowIfNull(source);
         Require(mapId >= 0 && !string.IsNullOrWhiteSpace(revisionLabel) && revisionLabel.Length <= 256, "catalog_identity");
@@ -42,7 +54,8 @@ public static class New_GsSpawnCatalogReader
         // Existing FileSource validates absolute raw paths and rejects empty/dot components.
         var ini = Ini(ReadFile(prefix + ".ini", true)!.Value.Bytes);
         var wor = Ini(ReadFile(prefix + ".wor", true)!.Value.Bytes);
-        int declared = Integer(Value(ini, "Main", "NpcSorts").Value, 0, 10000);
+        bool defaulted=allowMissingNpcSortsZero&&ini.TryGetValue("Main",out var main)&&!main.ContainsKey("NpcSorts");
+        int declared = defaulted?0:Integer(Value(ini, "Main", "NpcSorts").Value, 0, 10000);
         string[] rectValues = Value(wor, "MAIN", "rect").Value.Split(','); Require(rectValues.Length == 4, "map_rect_shape");
         int left = Integer(rectValues[0], -100000, 100000), top = Integer(rectValues[1], -100000, 100000),
             right = Integer(rectValues[2], left, 100000), bottom = Integer(rectValues[3], top, 100000);
@@ -53,6 +66,7 @@ public static class New_GsSpawnCatalogReader
         byte[] newNames = ReadFile("\\settings\\npc\\npc_replace_name_new.txt", true)!.Value.Bytes;
         bool identity = oldNames.AsSpan().SequenceEqual(newNames);
         var parser = new New_GsSpawnCatalogParser(table, identity);
+        if(defaulted)parser.Note("native_missing_npcsorts_default_zero",prefix+".ini; existing Main; absent NpcSorts; default=0; dynamic only");
         // Original NpcSorts=0 exits before opening DAT. A missing DAT here is valid, not fabricated zero data.
         uint[] datHeader = []; New_GsDynamicRecord[] records = [];
         if (declared > 0) (datHeader, records) = parser.Dynamic(ReadFile(prefix + "Npc_S.dat", true)!.Value.Bytes);
@@ -101,6 +115,6 @@ public static class New_GsSpawnCatalogReader
             regions.Add(region is null ? new(x, y, path, null, [], [], []) : parser.Region(x, y, path, region.Value.Source, region.Value.Bytes));
         }
         return new(revisionLabel, mapId, stem, map.Line, rect, sources.ToArray(), parser.Headers, parser.Rows,
-            datHeader, sorts, records, regions.ToArray(), parser.Diagnostics.ToArray());
+            datHeader, sorts, records, regions.ToArray(), parser.Diagnostics.ToArray(),defaulted?MissingNpcSortsZeroProfile:null);
     }
 }

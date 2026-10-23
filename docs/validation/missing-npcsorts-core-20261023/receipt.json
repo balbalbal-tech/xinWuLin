@@ -1,0 +1,47 @@
+{
+  "actualCSharp": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "result": {
+    "checks": 1329,
+    "unchanged": 585,
+    "restored": 35,
+    "stillRejected": 4,
+    "restoredFixed": 0,
+    "restoredRegions": 3141,
+    "remainingErrors": [
+      {
+        "id": 306,
+        "error": "ini_duplicate_section"
+      },
+      {
+        "id": 308,
+        "error": "ini_missing:NpcSort4/Name"
+      },
+      {
+        "id": 508,
+        "error": "ini_missing:NpcSort2/Name"
+      },
+      {
+        "id": 5308,
+        "error": "ini_missing:NpcSort4/Name"
+      }
+    ],
+    "syntheticGs100IndependentFixedRecords": 38,
+    "legacyDefaultChanged": false,
+    "runtimeEnabled": false,
+    "originalBinaryExecuted": false
+  },
+  "gs100ExistingNormalLoadRevalidateUnchanged": true,
+  "gs100InventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+  "gs100PlanSha256": "16df82149ac14b0ac8740939f02bab7b9945357df05662fffd49775dabfb8372",
+  "gs100FixedPlanSha256": "547bb0b6680db14f9e28c9fe2401d4f4c7d254ed89dcb50ee5c75b0c47d76444",
+  "evidenceSha256": {
+    "build-final.log": "664391435b2f1a5e077bb06e2f2d779eabe67be78390a49aaac94f7656025120",
+    "result.json": "f0bff55f24379d544284f012466685a503d3810c917cc1a9175aebad34100f44",
+    "legacy-build.log": "da38c28eae6fb8c4d4dd9bb915cff0e4bf9be278e2d5828947a644d0b2a1ff9a",
+    "legacy-result.json": "7a6bff614bc83c6895b693ad4167a3a3742350e399a45939c2c43819150bab10"
+  },
+  "runtimeEnabled": false,
+  "rawSourcesIncluded": false
+}

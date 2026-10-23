@@ -62,6 +62,7 @@ public sealed class SourcePopulationMap
     /// <summary>The real startup reader must agree with every configured record, not only an aggregate count.</summary>
     internal void RequireOriginalCatalog(New_GsSpawnCatalog original)
     {
+        if(original.ReadCompatibilityProfile is not null)throw Bad("reader_compatibility_requires_identity");
         if (original.MapId != SourceGsMapId || original.MapStem != SourceStem ||
             original.Sorts.Count != DynamicDeclarations.Count || original.DynamicRecords.Count != DynamicRecords.Count)
             throw Bad("original_catalog_identity");

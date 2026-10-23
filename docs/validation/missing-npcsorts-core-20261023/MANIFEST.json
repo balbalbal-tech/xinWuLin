@@ -1,0 +1,74 @@
+{
+  "batch": "missing-npcsorts-core-v2-20261023",
+  "baselineCommit": "16335f1703b208623727451e43a07ac4acc53d90",
+  "files": [
+    {
+      "path": "docs/validation/missing-npcsorts-core-20261023/native-proof.json",
+      "bytes": 2403,
+      "sha256": "49e30c8027f3cb5a93ce4a7f147edb490d70f08860b93ef5c8d858321936894e"
+    },
+    {
+      "path": "docs/validation/missing-npcsorts-core-20261023/receipt.json",
+      "bytes": 1507,
+      "sha256": "07bb0dca056bec7cb17129fc6ad9b5c8e8922980dd138b7d73e85abc2b434196"
+    },
+    {
+      "path": "docs/validation/missing-npcsorts-core-20261023/source-cases.json",
+      "bytes": 3952,
+      "sha256": "f1a960bcee0c289ae276f6509b66e6f97fb43e10ac194488226d139398bf70ee"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogModels.cs",
+      "bytes": 8658,
+      "sha256": "9f122bae9e1e0fc83c2d7d3238ca81607cbb9b8d608bb57b870204ecdcefc16d",
+      "baselineGitBlob": "6a69f3a3b7ca759dfc9f999a94e449ef975204cd"
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogReader.cs",
+      "bytes": 9359,
+      "sha256": "0b3e87db4c496b4794436bac2a2f9d31609351bfdebb876fae96c410ddf73f0b",
+      "baselineGitBlob": "6818d979d58aa46b5e8528ced442ffec530f6447"
+    },
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 9697,
+      "sha256": "cf2c71add5af1047b8999f24ba295aba2b11fcc58ef63cf00753a75ba76fc74a",
+      "baselineGitBlob": "858176081662cc5204ed5de2b74f5bb063e02259"
+    },
+    {
+      "path": "server-business/Online/SourcePopulationCatalog.cs",
+      "bytes": 21993,
+      "sha256": "dcaac757414fec0845bc587838c227ee90ce3dd772c31f68a26965b3ae656f0d",
+      "baselineGitBlob": "c2a5771f72bc1e8bfca5041251c69bbb5d51f47f"
+    },
+    {
+      "path": "server-business/Online/SourceWorldPlanning.cs",
+      "bytes": 21705,
+      "sha256": "24606b32ccc018135b69e6a81df8e571d47124515a84b42f77a0ab3c9a3a5f61",
+      "baselineGitBlob": "aae60d1d3ef7130cff9b910a0353b1716824f63f"
+    },
+    {
+      "path": "tests/MissingNpcSortsSourceCompatibility/MissingNpcSortsSourceCompatibility.csproj",
+      "bytes": 428,
+      "sha256": "2a805e7dfa259dc379f2e03d55ceec85287c651be3cbd25eb2eccdfae7e996cd"
+    },
+    {
+      "path": "tests/MissingNpcSortsSourceCompatibility/Program.cs",
+      "bytes": 6404,
+      "sha256": "a31a4c8f1fbcfffb02ef00e8083ec4d4cb0b726e398a34475e65ea2f5d8f86ca"
+    },
+    {
+      "path": "tests/MissingNpcSortsSourceCompatibility/README.md",
+      "bytes": 3565,
+      "sha256": "0387ad36e797d7130cc8f97df4cdbf10b6f1cdfe133be9d8fbd6f426963c001f"
+    }
+  ],
+  "strictDefaultUnchanged": true,
+  "markedCatalogRejectedByLegacyConsumers": true,
+  "runtimeModeAdded": false,
+  "actualAssertions": 1329,
+  "actualRegularCatalogComparisons": 585,
+  "actualMissingCountCatalogs": 35,
+  "remainingOriginalRejections": 4,
+  "supersedesFrozenManifest": "9d0d7e947bf51acf2e1f1e80219211a9b46103eb3a14bd32fe9342f01727900a"
+}

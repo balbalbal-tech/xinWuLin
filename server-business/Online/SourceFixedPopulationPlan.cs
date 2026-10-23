@@ -59,6 +59,8 @@ public sealed class SourceFixedPopulationPlan
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
         NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,bool validateExpected)
     {
+        ArgumentNullException.ThrowIfNull(catalog);
+        if(catalog.ReadCompatibilityProfile is not null)throw new InvalidDataException("fixed_population_reader_compatibility_requires_identity");
         ArgumentNullException.ThrowIfNull(config);
         if(config.Version!=1||config.MaximumRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             catalog.MapId!=map.SourceGsMapId||catalog.MapStem!=map.MapStem||catalog.RevisionLabel!=map.RevisionSha1)

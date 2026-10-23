@@ -86,7 +86,9 @@ public static class SourceWorldPlanner
     private static SourceWorldPlan CompileCore(New_GsSpawnCatalog catalog,SourceSpawnMapIdentity map,SourceVisualCatalog visuals,
         SourceWorldPlannerOptions options,ISourceWorldPlacementPolicy placement,SourceWorldDisplayAdmission display,SourcePopulationRuntimePolicy? populationPolicy,bool dynamicPartV2,SourceJoinExclusionPolicy? exclusions)
     {
-        ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
+        ArgumentNullException.ThrowIfNull(catalog);
+        if(catalog.ReadCompatibilityProfile is not null)throw Bad("reader_compatibility_requires_identity");
+        ArgumentNullException.ThrowIfNull(map);ArgumentNullException.ThrowIfNull(visuals);
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(placement);ArgumentNullException.ThrowIfNull(display);
         if(options.MaximumDynamicAttempts is <0 or >SourceWorldPlan.MaximumAttempts||options.MaximumFixedRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             options.MaximumAnchors is <0 or >SourceWorldPlan.MaximumAnchors||options.RetainedOrdinaryCount<0)throw Bad("configured_bounds");

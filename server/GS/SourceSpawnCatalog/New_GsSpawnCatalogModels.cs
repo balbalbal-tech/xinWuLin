@@ -129,6 +129,8 @@ public sealed class New_GsSpawnCatalog
     public New_GsSourceRect RegionRect { get; }
     public bool Readable => true;
     public bool Activatable => false;
+    /// <summary>Non-null only when an explicit reader compatibility rule actually changed missing-field handling.</summary>
+    public string? ReadCompatibilityProfile { get; }
     public IReadOnlyList<string> ActivationBlockers { get; } = Array.AsReadOnly(new[] {
         "map_bridge_and_coordinate_projection_not_bound", "template_runtime_contract_not_bound",
         "display_resource_mapping_not_bound", "population_capacity_not_bound", "native_anchor_and_respawn_scheduler_not_bound",
@@ -144,8 +146,8 @@ public sealed class New_GsSpawnCatalog
     internal New_GsSpawnCatalog(string revision, int map, string stem, int line, New_GsSourceRect rect,
         New_GsCatalogSource[] sources, string[] headers, New_GsTemplateRow[] templates, uint[] datHeader,
         New_GsSpawnSort[] sorts, New_GsDynamicRecord[] dynamicRecords, New_GsRegionCatalog[] regions,
-        New_GsCatalogDiagnostic[] diagnostics)
-    { RevisionLabel = revision; MapId = map; MapStem = stem; MapListLine = line; RegionRect = rect;
+        New_GsCatalogDiagnostic[] diagnostics,string? readCompatibilityProfile=null)
+    { ReadCompatibilityProfile=readCompatibilityProfile; RevisionLabel = revision; MapId = map; MapStem = stem; MapListLine = line; RegionRect = rect;
       Sources = Array.AsReadOnly(sources); TemplateHeaders = Array.AsReadOnly(headers); TemplateRows = Array.AsReadOnly(templates);
       DatHeaderWords = Array.AsReadOnly(datHeader); Sorts = Array.AsReadOnly(sorts); DynamicRecords = Array.AsReadOnly(dynamicRecords);
       Regions = Array.AsReadOnly(regions); Diagnostics = Array.AsReadOnly(diagnostics); }

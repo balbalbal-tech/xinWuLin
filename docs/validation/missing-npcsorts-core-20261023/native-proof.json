@@ -1,0 +1,65 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elfBytes": 26589960,
+  "originalBinaryExecuted": false,
+  "decompressedBinaryExecuted": false,
+  "semantics": "Only absent Main/NpcSorts default and separate fixed region path are used. Native atoi accepts more inputs than this strict compatibility subset. Duplicate semantics are not restored.",
+  "ranges": [
+    {
+      "description": "dynamic reader passes default zero and ignores getter status",
+      "virtualStart": "0x6db6de",
+      "fileOffset": 2995934,
+      "bytes": 90,
+      "sha256": "328f74b311db003c959d6dc831ac5142c26a2546a049c98ae8c8b5e9fad2280c"
+    },
+    {
+      "description": "KIni getter missing branch writes caller default and returns zero",
+      "virtualStart": "0xf57e12",
+      "fileOffset": 11894290,
+      "bytes": 116,
+      "sha256": "1ca9e0883fe042e315dadae4aa563b6d53a9789c2fec4df0506dc8e43c88e283"
+    },
+    {
+      "description": "region loader loop precedes dynamic reader call",
+      "virtualStart": "0x6db4d5",
+      "fileOffset": 2995413,
+      "bytes": 113,
+      "sha256": "b215c8726f2815a8d422f4538ecb6a02750f88b63351e67ca61134c7fd53434b"
+    },
+    {
+      "description": "Region_S.dat path literal referenced by region loader",
+      "virtualStart": "0x6cdfae",
+      "fileOffset": 2940846,
+      "bytes": 42,
+      "sha256": "016dceeb087c04ef419791c15b506d96ead1fdf5aef4d3aab354899d63a0ed0d"
+    },
+    {
+      "description": "fixed NPC section independent call",
+      "virtualStart": "0x6ce1d1",
+      "fileOffset": 2941393,
+      "bytes": 65,
+      "sha256": "183563001122a0a8c8640a91e3772ae223e89ff9b91c6a140eb9314d17f25013"
+    },
+    {
+      "description": "fixed section header and records",
+      "virtualStart": "0x6ce4aa",
+      "fileOffset": 2942122,
+      "bytes": 163,
+      "sha256": "6ca2d4642d480b5671330531dc830c92cef1655d726f1739faf7801e7a74749d"
+    },
+    {
+      "description": "NpcSorts and Main string literals",
+      "virtualStart": "0x13cfad3",
+      "fileOffset": 16579283,
+      "bytes": 14,
+      "sha256": "81a4ec623fd952e5ece1708fe9ebda0635bcd8bc1c54161d5bc0348f56823468"
+    },
+    {
+      "description": "KIni vtable plus address-point plus slot0x50",
+      "virtualStart": "0x1c26620",
+      "fileOffset": 23225888,
+      "bytes": 8,
+      "sha256": "ecc21b2bc2df42a9817c59d5325bed29e3f6feb234ec24170449559aff436448"
+    }
+  ]
+}
