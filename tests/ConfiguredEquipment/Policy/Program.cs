@@ -9,7 +9,7 @@ int checks=0;void Check(bool condition,string name){if(!condition)throw new Exce
 void Reject(Action action,string name){try{action();}catch(InvalidDataException){checks++;return;}throw new Exception("NOT REJECTED "+name);}
 var configured=ConfiguredCombatTestItemCatalog.Registry.Definitions;int configuredWeight=configured.Sum(d=>d.Weight);
 const uint id=1;var policy=new CombatTestItemPolicy(args[0]);
-OnlineState Fresh(){var state=new OnlineState{Gameplay=new(),CombatTestWorld=new()};state.Gameplay.Actors[id]=new(){Id=id,Generation=1,Level=1};state.AdventurePlayers[id]=new(){CharacterId=id,CharacterGeneration=1,CreatedUtc=DateTimeOffset.UnixEpoch,Hp=100,MaxHp=100,Inventory=new(){Width=8,Height=8,MaximumWeight=AdventureInitialPolicy.MaximumWeight,BagSlots=Enumerable.Repeat(0L,64).ToList()}};state.CombatTestWorld.Players[id]=new(){CharacterId=id,Generation=1,Resources=new(){Mana=100,MaxMana=100}};return state;}
+OnlineState Fresh(){var state=new OnlineState{Gameplay=new(),CombatTestWorld=new()};state.Gameplay.Actors[id]=new(){Id=id,Generation=1,Level=1};state.AdventurePlayers[id]=new(){CharacterId=id,CharacterGeneration=1,PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version,PolicySha256=AdventureInitialPolicy.Sha256,AppearanceId=AdventureInitialPolicy.AppearanceId,Gender="male",CreatedUtc=DateTimeOffset.UnixEpoch,Hp=100,MaxHp=100,Inventory=new(){Width=8,Height=8,MaximumWeight=AdventureInitialPolicy.MaximumWeight,BagSlots=Enumerable.Repeat(0L,64).ToList()}};state.CombatTestWorld.Players[id]=new(){CharacterId=id,Generation=1,Resources=new(){Mana=100,MaxMana=100}};return state;}
 OnlineState Clone(OnlineState state)=>JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state,BusinessStore.Json),BusinessStore.Json)!;
 void Validate(OnlineState state)=>CombatTestItemPolicy.ValidatePlayer(state.AdventurePlayers[id],state.CombatTestWorld!.Players[id],state.Gameplay.Actors[id].Level);
 long sequence=0;
@@ -35,6 +35,24 @@ foreach(var d in configured)
 }
 foreach(string invalid in new[]{"grant-configured-item:00/5/29","grant-configured-item:+0/5/29","grant-configured-item:0/05/29","grant-configured-item:0/5/029","grant-configured-item:0/5/29 ","grant-configured-item:0/5/-29","grant-configured-item:0/5/2147483648","grant-configured-item:0/5/29/1","grant-configured-item:0/5/999999"})
  Check(!CombatTestItemPolicy.IsGrantAction(invalid),"noncanonical or undeployed selection rejected "+invalid);
+const string newKey="0/5/27";string newAction=CombatTestItemPolicy.ConfiguredSingleAction(newKey);
+var femaleState=Fresh();var femalePlayer=femaleState.AdventurePlayers[id];
+femalePlayer.AppearanceId=AdventureInitialPolicy.FemaleAppearanceId;femalePlayer.Gender="female";femalePlayer.PolicyId=AdventureInitialPolicy.FemaleId;femalePlayer.PolicyVersion=AdventureInitialPolicy.FemaleVersion;femalePlayer.PolicySha256=AdventureInitialPolicy.FemaleSha256;
+string femaleBefore=JsonSerializer.Serialize(femaleState,BusinessStore.Json);
+Check(Apply(femaleState,newAction)==ConfiguredEquipmentBodyPolicy.Unsupported,"female cannot receive NEW body1 alias");
+Check(Apply(femaleState,ConfiguredCombatTestItemCatalog.Action)==ConfiguredEquipmentBodyPolicy.Unsupported,"female mixed batch fails atomically");
+Check(JsonSerializer.Serialize(femaleState,BusinessStore.Json)==femaleBefore,"female refusals leave inventory untouched");
+foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.AppearanceAlias(d.Key) is null))Check(Apply(femaleState,CombatTestItemPolicy.ConfiguredSingleAction(d.Key)) is null,"female original item remains eligible");
+var aliasState=Fresh();Check(Apply(aliasState,newAction) is null,"male receives active NEW selection");
+var aliasPlayer=aliasState.AdventurePlayers[id];long aliasId=aliasPlayer.Inventory.Items.Values.Single().InstanceId;
+Check(Apply(aliasState,"equip",aliasId,1,2) is null,"male equips active NEW selection");
+Check(CombatTestItemPolicy.EquippedStats(aliasPlayer)==new CombatTestEquipmentStats(5,10,20,0,0,0,0),"alias keeps source10..20 not donor18..36");
+var forgedBody=Clone(aliasState);var forgedPlayer=forgedBody.AdventurePlayers[id];
+forgedPlayer.AppearanceId=femalePlayer.AppearanceId;forgedPlayer.Gender=femalePlayer.Gender;forgedPlayer.PolicyId=femalePlayer.PolicyId;forgedPlayer.PolicyVersion=femalePlayer.PolicyVersion;forgedPlayer.PolicySha256=femalePlayer.PolicySha256;
+Reject(()=>Validate(forgedBody),"save revalidation rejects alias moved to unsupported profile");
+Reject(()=>CombatTestItemPolicy.EquippedStats(forgedPlayer),"forged profile cannot consume alias stats");
+Check(Apply(forgedBody,"equip",aliasId,1,2)=="combat_test_item_state_invalid","female forged alias cannot equip");
+Check(!CombatTestItemPolicy.View(forgedBody,id,2000).Single().CanEquip,"female alias cannot be advertised equipable");
 var s=Fresh();Validate(s);checks++;Check(CombatTestItemPolicy.Handles(ConfiguredCombatTestItemCatalog.Action),"generic configured grant recognized");
 Check(Apply(s,ConfiguredCombatTestItemCatalog.Action) is null,"actual Policy grant");var p=s.AdventurePlayers[id];var t=s.CombatTestWorld!.Players[id];Check(p.Inventory.Items.Count==configured.Count&&configured.All(d=>p.Inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"all configured definitions granted exactly once");var granted=p.Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29);long instance=granted.InstanceId;
 Check(granted is{Genre:0,Detail:5,Particular:29,Name:"水火棍",Quantity:1,Weight:50,RequiredLevel:1,EquipmentSlot:2},"GS-derived actual inventory metadata");

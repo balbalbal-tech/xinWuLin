@@ -46,10 +46,9 @@ Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Selection(entry with{P
 var forged=row.Cells.ToArray();forged[9]="999;999";
 var forgedCandidate=ConfiguredCombatTestItemCatalog.ParseSelection(Selection(entry with{SourceCells=forged}));
 Reject(()=>ConfiguredCombatTestItemCatalog.VerifySources(forgedCandidate,manifest,sources),"forged stats cannot bypass actual source verifier");
-Check(ConfiguredCombatTestItemCatalog.Registry.Definitions.All(d=>d.Key!=actual.Key),"candidate registration does not activate selection");
-Check(CombatTestItemPolicy.Definition(alias.Genre,alias.Detail,alias.Particular) is null,"candidate registration grants no inventory capability");
-// Explicit candidate registry exercises the production compatibility function;
-// it does not activate the candidate in the deployed immutable Registry.
+Check(ConfiguredCombatTestItemCatalog.Registry.Require(actual.Key)==actual,"explicit active selection is exact source definition");
+Check(CombatTestItemPolicy.Definition(alias.Genre,alias.Detail,alias.Particular)==actual,"active selection reaches existing item capability");
+// Both separately parsed and deployed registries use the same compatibility function.
 var male=AdventureInitialPolicy.NewPlayer(1,DateTimeOffset.UnixEpoch,AdventureInitialPolicy.AppearanceId,"male");
 var female=AdventureInitialPolicy.NewPlayer(2,DateTimeOffset.UnixEpoch,AdventureInitialPolicy.FemaleAppearanceId,"female");
 Check(ConfiguredEquipmentBodyPolicy.Unavailable(male,actual,candidate) is null,"verified male model body1 allowed");
@@ -63,6 +62,6 @@ ConfiguredEquipmentBodyPolicy.RequireCompatible(saved,actual,candidate);checks++
 saved.Gender="female";
 Reject(()=>ConfiguredEquipmentBodyPolicy.RequireCompatible(saved,actual,candidate),"stored mismatched profile refused on revalidation");
 Reject(()=>ConfiguredEquipmentBodyPolicy.RequireCompatible(female,actual,candidate),"stored unsupported body refused on revalidation");
-foreach(var deployed in ConfiguredCombatTestItemCatalog.Registry.Definitions)
+foreach(var deployed in ConfiguredCombatTestItemCatalog.Registry.Definitions.Where(d=>ConfiguredCombatTestItemCatalog.Registry.AppearanceAlias(d.Key) is null))
  Check(ConfiguredEquipmentBodyPolicy.Unavailable(female,deployed) is null,"existing nonalias definition unchanged "+deployed.Key);
 Console.WriteLine($"PASS {checks} alias metadata/source/configuration checks; no issuance or gameplay executed.");

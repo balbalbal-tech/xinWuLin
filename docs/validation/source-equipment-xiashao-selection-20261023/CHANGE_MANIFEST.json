@@ -1,0 +1,33 @@
+{
+  "baseCommit": "5ec55fe10f4f88fb32026f21b4fc26e9ca65a8de",
+  "files": [
+    {
+      "path": "docs/equipment/CONFIGURED_EQUIPMENT_REVISION3.md",
+      "baselineBlob": null,
+      "sha256": "c1050e4d3a4cd6536bd73498274c37b7efcffbd2df4d05315db2ace8050995ec"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-equipment.v1.json",
+      "baselineBlob": "715bbd74530c762e9b268880e61a27253f45f84e",
+      "sha256": "b3c532b7600e7441c1ace4f30a7dc2a79327338fcad3c67e315c8209dc6a2430"
+    },
+    {
+      "path": "tests/CombatTestEquipmentVisualAlias/Program.cs",
+      "baselineBlob": "5b150d197a48cc9e627b31c19e2b7bfe6ef4903d",
+      "sha256": "c8231940ec2db54e3c286ceffa259ff81b7714822abb6567796be2fb3eff73fb"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/Program.cs",
+      "baselineBlob": "5555f5b59f69daba2b3d067b9863e9fb12bb1911",
+      "sha256": "35710cd9f74c624a56cd601e426c62268faae18a0f7abf0a26c2b9a1b9d5cdfa"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "7d1618bb7bc3138baeca2c9a458fad3d05a2c745",
+      "sha256": "6e3581c0fe35ceb93123fcd6aa895c9b3e27565d6017c4e3206f14edbff7fd9c"
+    }
+  ],
+  "validation": "Original two entry blocks exact bytes retained; new row/file SHA and all 30 source cells matched. Existing Service set tests and male fixture checked; client tests confirmed independent of active count by owner. C# tests prepared, not compiled/run.",
+  "compatibility": "Revision3 new immutable identity requires fresh isolated test character/save; no migration or deletion performed.",
+  "scope": "One configured item added, explicit NEW existing alias; no production C# branch or permission widening."
+}
