@@ -1,0 +1,30 @@
+{
+  "baseCommit": "4717776f72b0fb242e0bd226d5608eaeea7e8167",
+  "files": [
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestAppearanceWeaponCatalog.cs",
+      "baselineBlob": "3b49dbf8da795cb1db63a2481b3779761fe40a99",
+      "sha256": "3613fe70da2f7a6b6125f41f9973c90e9d0bb6bb5b9a6d3f553f8bebf0f921b8"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemCatalog.cs",
+      "baselineBlob": "f5c19346c96f279b08c3fcc40df0170e2dd21710",
+      "sha256": "ae1bbda3538d08ce093c9b941d476603fc58842f2cef76c20d8fb41f726af8e5"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "baselineBlob": "78e5144c9349954d933b045b096389981cb797d0",
+      "sha256": "9381813a866fdbac6968b693a067ca9cb9e3690728e573d3285757d1b0256e86"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/ConfiguredEquipment.Catalog.Tests.csproj",
+      "baselineBlob": "224f2786d2e2c0452edc8d2fc307a51763049bd6",
+      "sha256": "1af0d472a476f094b2a2a3d7f537a93a3f2f7114b14518bf127bba2a7c5dd577"
+    }
+  ],
+  "evidence": [
+    "check_equivalence.py"
+  ],
+  "scope": "2 appearance weapon entries now derived from exact unchanged embedded appearance-weapons.catalog.json via existing shared parser; legacy22 default wrapper unchanged; all 25 fields/order equivalent. No new abilities, source SHA or receipt identity changes.",
+  "validation": "Python static equivalence 2x25 passed; both XML resource pairs parsed; same Host/direct test dependency closure as legacy22; no C# compilation/test/game execution."
+}

@@ -61,13 +61,15 @@ internal sealed class CombatTestItemCatalog
     }
     // Static policy lookups use the same immutable manifest as the source verifier.
     // This is selection data only: the constructor still verifies the complete GS files.
-    internal static IReadOnlyList<CombatTestItemDefinition> ReadPinnedDefinitions()
+    internal static IReadOnlyList<CombatTestItemDefinition> ReadPinnedDefinitions() =>
+        ReadPinnedDefinitions("CombatTestItems.LegacySelection",CombatTestItemPins.CatalogSha256,22,6,true);
+    internal static IReadOnlyList<CombatTestItemDefinition> ReadPinnedDefinitions(string resourceName,string expectedHash,int expectedCount,int expectedFiles,bool requireAllWeaponTypes)
     {
-        using var stream = typeof(CombatTestItemCatalog).Assembly.GetManifestResourceStream("CombatTestItems.LegacySelection")
+        using var stream = typeof(CombatTestItemCatalog).Assembly.GetManifestResourceStream(resourceName)
             ?? throw new InvalidDataException("combat_test_item_embedded_manifest_missing");
         if(stream.Length is < 1 or > 131072)throw new InvalidDataException("combat_test_item_source_budget");
         byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
-        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=CombatTestItemPins.CatalogSha256)
+        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedHash)
             throw new InvalidDataException("combat_test_item_source_hash");
         using var manifest=JsonDocument.Parse(bytes);var m=manifest.RootElement;
         if(m.GetProperty("version").GetInt32()!=1||m.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c"||m.GetProperty("originalExecuted").GetBoolean())
@@ -89,7 +91,7 @@ internal sealed class CombatTestItemCatalog
             items.Add(item);
         }
         // Existing execution capability closure, not permission to grant the full source table.
-        if(files.Count!=6||items.Count!=22||!items.Where(x=>x.IsWeapon).Select(x=>x.Detail).SequenceEqual(Enumerable.Range(0,15)))
+        if(files.Count!=expectedFiles||items.Count!=expectedCount||requireAllWeaponTypes&&!items.Where(x=>x.IsWeapon).Select(x=>x.Detail).SequenceEqual(Enumerable.Range(0,15)))
             throw new InvalidDataException("combat_test_item_source_closure");
         return items.AsReadOnly();
     }

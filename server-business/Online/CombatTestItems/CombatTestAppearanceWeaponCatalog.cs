@@ -13,11 +13,8 @@ internal sealed class CombatTestAppearanceWeaponCatalog
     internal const string ManifestFile = "appearance-weapons.catalog.json";
     internal const string CatalogSha256 = "ba2a1b598b4fd183f1a9d3d4fb88b0588b1026d2b40284bbac4278d15a07e678";
     private const string WeaponSha256 = "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
-    internal static readonly IReadOnlyList<CombatTestItemDefinition> Pins = Array.AsReadOnly(new CombatTestItemDefinition[]
-    {
-        new("weapon.txt", 98, 0, 3, 53, "戒刀", 30, 1, 1, 2, WeaponSha256, 20, 40, 0, 0, 0, 0, 0, 0, 0, 0, "", "", "新手禁用", ""),
-        new("weapon.txt", 140, 0, 8, 86, "锡杖", 30, 1, 1, 2, WeaponSha256, 13, 27, 22, 44, 0, 0, 0, 0, 0, 0, "", "", "少林禅宗弟子配用", ""),
-    });
+    internal static readonly IReadOnlyList<CombatTestItemDefinition> Pins = CombatTestItemCatalog.ReadPinnedDefinitions(
+        "CombatTestItems.AppearanceSelection",CatalogSha256,2,1,false);
     internal IReadOnlyList<CombatTestItemDefinition> Items { get; }
     internal CombatTestAppearanceWeaponCatalog(string root)
     {
