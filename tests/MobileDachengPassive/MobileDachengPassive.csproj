@@ -9,4 +9,5 @@
     <None Include="../../server-business/Online/CombatSkills/Resources/damo/172.lua" Link="Source/172.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" Link="Source/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="../Shared.SourceSkillConfiguration.targets" />
 </Project>

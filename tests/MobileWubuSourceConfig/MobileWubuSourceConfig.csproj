@@ -7,4 +7,5 @@
     <None Include="../../server-business/Online/CombatSkills/Resources/tumo/*.lua" Link="Source/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" Link="Source/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="../Shared.SourceSkillConfiguration.targets" />
 </Project>

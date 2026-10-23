@@ -1,0 +1,36 @@
+<Project>
+  <!-- Evaluated after each SDK-style test project's explicit Compile items.
+       Discover actual source consumers, not a fixed list of test/skill IDs. -->
+  <PropertyGroup>
+    <_SkillSourceRepoRoot>$(MSBuildThisFileDirectory)..</_SkillSourceRepoRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <_SkillTumoConsumer Include="@(Compile)" Condition="'%(Compile.Filename)' == 'TumoSourceConfig'" />
+    <_SkillRootConsumer Include="@(Compile)" Condition="'%(Compile.Filename)' == 'RootWeaponSourceConfig'" />
+    <_SkillCostConsumer Include="@(Compile)" Condition="'%(Compile.Filename)' == 'ConfiguredSkillResourceCost'" />
+    <_SkillExistingCatalog Include="@(Compile)" Condition="'%(Compile.Filename)' == 'SourceSkillConfiguration'" />
+    <_SkillExistingReader Include="@(Compile)" Condition="'%(Compile.Filename)' == 'OriginalManaBatch'" />
+    <_SkillExistingVm Include="@(Compile)" Condition="'%(Compile.Filename)' == 'LuaVm'" />
+    <_SkillExistingLuaProject Include="@(ProjectReference)" Condition="'%(ProjectReference.Filename)' == 'Jianxia2.BusinessScripts'" />
+    <_SkillExistingCatalogResource Include="@(EmbeddedResource)" Condition="'%(EmbeddedResource.LogicalName)' == 'SourceSkills.MasterTable'" />
+  </ItemGroup>
+  <PropertyGroup>
+    <_SkillNeedsCatalog Condition="'@(_SkillTumoConsumer)' != '' Or '@(_SkillRootConsumer)' != '' Or '@(_SkillCostConsumer)' != '' Or '@(_SkillExistingCatalog)' != ''">true</_SkillNeedsCatalog>
+    <_SkillNeedsReader Condition="'@(_SkillTumoConsumer)' != '' Or '@(_SkillRootConsumer)' != ''">true</_SkillNeedsReader>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_SkillNeedsCatalog)' == 'true'">
+    <Compile Include="$(_SkillSourceRepoRoot)/server-business/Online/ActiveSkills/SourceSkillConfiguration.cs" Link="Production/SourceSkillConfiguration.cs" Condition="'@(_SkillExistingCatalog)' == ''" />
+    <EmbeddedResource Include="$(_SkillSourceRepoRoot)/server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" Condition="'@(_SkillExistingCatalogResource)' == ''" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_SkillNeedsReader)' == 'true'">
+    <Compile Include="$(_SkillSourceRepoRoot)/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="Production/OriginalManaBatch.cs" Condition="'@(_SkillExistingReader)' == ''" />
+    <!-- Existing source-linked LuaVm projects must not also reference its assembly. -->
+    <ProjectReference Include="$(_SkillSourceRepoRoot)/server-business/ModernLua/Jianxia2.BusinessScripts.csproj" Condition="'@(_SkillExistingVm)' == '' And '@(_SkillExistingLuaProject)' == ''" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_SkillTumoConsumer)' != ''">
+    <Content Include="$(_SkillSourceRepoRoot)/server-business/Online/CombatSkills/Resources/tumo/source-manifest.json" Link="CombatSkills/Resources/tumo/source-manifest.json" TargetPath="CombatSkills/Resources/tumo/source-manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_SkillRootConsumer)' != ''">
+    <Content Include="$(_SkillSourceRepoRoot)/server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json" Link="CombatSkills/Resources/root-weapons/source-manifest.json" TargetPath="CombatSkills/Resources/root-weapons/source-manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

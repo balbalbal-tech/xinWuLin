@@ -19,4 +19,5 @@
     <None Include="../../server-business/Online/CombatSkills/Resources/zhanmo/24.lua" Link="Source/24.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" Link="Source/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="../Shared.SourceSkillConfiguration.targets" />
 </Project>

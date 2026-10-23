@@ -1,0 +1,150 @@
+{
+  "scope": "Atomic source-reader migration plus five confirmed direct-link test dependency repairs",
+  "compiled": false,
+  "luaExecuted": false,
+  "gameplayAccepted": false,
+  "reader": {
+    "status": "candidate-static-only",
+    "description": "Migrate existing 13 source identities, not add 13 executable skills. Legacy L1 membership, per-category termination budgets, one-VM lifecycle and null/zero/int32 cost parsing retained. No world or execution admission changes.",
+    "requires": [
+      "full-skill-catalogue-batch",
+      "shared-VM-root-reader-batch"
+    ],
+    "compiled": false,
+    "luaExecuted": false,
+    "staticChecks": [
+      "13 deployed original byte SHA256 and Git blobs matched",
+      "13 paths and Git blobs matched GS pinned tree index",
+      "legacy wrapper membership and L1 preserved",
+      "six original category budgets preserved",
+      "old MP L1 and single-category reader text unchanged"
+    ],
+    "compatibilityNote": "Generic reader diagnostic exception codes replace low-level tumo reader diagnostic codes; dedicated one-ID wrappers now use separate skill-domain and level-domain diagnostics. Isolated test projects require linked reader/catalogue and output manifest.",
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+        "bytes": 7282,
+        "sha256": "af2f1bffbf6a12a71805efc3009d60623f67213869adfd0a766b906148b397e7"
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+        "bytes": 4994,
+        "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+      },
+      {
+        "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+        "bytes": 7897,
+        "sha256": "d6a5879fcab394e2565a0ce3787721834417ea3f09398d28acaf749f6c1606c8"
+      }
+    ]
+  },
+  "testDependencies": {
+    "status": "explicit-consumer-wiring-static-only",
+    "compiled": false,
+    "scope": "5 confirmed direct Tumo source-linked projects; no global Directory.Build.targets added. RootWeapon arithmetic tests reference real Host. OriginalManaBatch-only exporter remains unchanged.",
+    "searchEvidence": "Fixed tests tree has 1134 projects. 54 named skill/cost candidates fetched at 3e86cdc4172cd0e06ae74fd786b5cba38cebcdef; five direct source-class consumers and one reader-only consumer found. Four default-branch code searches returned empty, not treated as exhaustive evidence.",
+    "limitations": "Not a full evaluation of all 1134 projects. Run supplied audit on a full checkout to discover other direct links or wildcard/property expressions needing evaluation. No MSBuild/SDK run performed.",
+    "staticChecks": [
+      "5 baseline project Git blobs verified",
+      "XML parses",
+      "explicit imports appear after existing Compile declarations",
+      "all five already source-link LuaVm, shared file avoids adding conflicting Lua assembly",
+      "catalogue and reader links plus embedded catalogue and output/publish manifests supplied"
+    ],
+    "files": [
+      {
+        "path": "tests/MobileDachengPassive/MobileDachengPassive.csproj",
+        "bytes": 1399,
+        "sha256": "4798438036b987316e0252ae8bff74d1b668e46e9dae848f1ee2f27ae64bd186"
+      },
+      {
+        "path": "tests/MobileRanmuSourceConfig/MobileRanmuSourceConfig.csproj",
+        "bytes": 2734,
+        "sha256": "3738ffc9e4a1d4da25b7a3cd3d87ad5ed6b960bfabe703f4ff76bbf821769e2d"
+      },
+      {
+        "path": "tests/MobileTumoSourceConfig/MobileTumoSourceConfig.csproj",
+        "bytes": 975,
+        "sha256": "0448c7545e88124babba9faa7307236bb78b0f481f5114c75420a7ac87a9b3bd"
+      },
+      {
+        "path": "tests/MobileWubuSourceConfig/MobileWubuSourceConfig.csproj",
+        "bytes": 1138,
+        "sha256": "63668e3466eb53fd22cdf4acc0648798e495582ea6711cf2aafc024d726002ac"
+      },
+      {
+        "path": "tests/MobileZhanmoSourceConfig/MobileZhanmoSourceConfig.csproj",
+        "bytes": 1639,
+        "sha256": "b575ad367797316bd79535d2c31657e4c975af717d5e4165b52fd753f6a96db8"
+      },
+      {
+        "path": "tests/Shared.SourceSkillConfiguration.targets",
+        "bytes": 3457,
+        "sha256": "7ba779875dc7aa46c92f7d0d99de7650cba7ef4649bd8c9fe7447721888d5da8"
+      },
+      {
+        "path": "tools/SkillConfiguration/audit_test_source_dependencies.py",
+        "bytes": 1716,
+        "sha256": "2e7186e32089ff6a2a8d5bbd5243261b62edf2006602c5ff2b98e1955007f04e"
+      }
+    ]
+  },
+  "independentStaticChecks": [
+    "all 10 file hashes match frozen candidates",
+    "five imports follow explicit Compile items and each project already links LuaVm",
+    "13 entries retain original hashes, L1 and six category budgets",
+    "13 source paths and MaxLevel checked against published master catalog"
+  ],
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "bytes": 7282,
+      "sha256": "af2f1bffbf6a12a71805efc3009d60623f67213869adfd0a766b906148b397e7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "bytes": 7897,
+      "sha256": "d6a5879fcab394e2565a0ce3787721834417ea3f09398d28acaf749f6c1606c8"
+    },
+    {
+      "path": "tests/MobileDachengPassive/MobileDachengPassive.csproj",
+      "bytes": 1399,
+      "sha256": "4798438036b987316e0252ae8bff74d1b668e46e9dae848f1ee2f27ae64bd186"
+    },
+    {
+      "path": "tests/MobileRanmuSourceConfig/MobileRanmuSourceConfig.csproj",
+      "bytes": 2734,
+      "sha256": "3738ffc9e4a1d4da25b7a3cd3d87ad5ed6b960bfabe703f4ff76bbf821769e2d"
+    },
+    {
+      "path": "tests/MobileTumoSourceConfig/MobileTumoSourceConfig.csproj",
+      "bytes": 975,
+      "sha256": "0448c7545e88124babba9faa7307236bb78b0f481f5114c75420a7ac87a9b3bd"
+    },
+    {
+      "path": "tests/MobileWubuSourceConfig/MobileWubuSourceConfig.csproj",
+      "bytes": 1138,
+      "sha256": "63668e3466eb53fd22cdf4acc0648798e495582ea6711cf2aafc024d726002ac"
+    },
+    {
+      "path": "tests/MobileZhanmoSourceConfig/MobileZhanmoSourceConfig.csproj",
+      "bytes": 1639,
+      "sha256": "b575ad367797316bd79535d2c31657e4c975af717d5e4165b52fd753f6a96db8"
+    },
+    {
+      "path": "tests/Shared.SourceSkillConfiguration.targets",
+      "bytes": 3457,
+      "sha256": "7ba779875dc7aa46c92f7d0d99de7650cba7ef4649bd8c9fe7447721888d5da8"
+    },
+    {
+      "path": "tools/SkillConfiguration/audit_test_source_dependencies.py",
+      "bytes": 1716,
+      "sha256": "2e7186e32089ff6a2a8d5bbd5243261b62edf2006602c5ff2b98e1955007f04e"
+    }
+  ]
+}

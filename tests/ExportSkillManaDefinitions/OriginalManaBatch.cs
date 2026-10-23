@@ -39,8 +39,17 @@ internal static class OriginalManaBatch
  // retains the existing Lua instruction budget and no-world-API transport.
  internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevel(byte[] helper,byte[] script,int level,int sourceMaximumLevel,int maximumRecordsPerCategory=64)
  {
-  if(sourceMaximumLevel is <1 or >1000||level<1||level>sourceMaximumLevel||maximumRecordsPerCategory is <1 or >64)
+  if(maximumRecordsPerCategory is <1 or >64)
+   throw new ArgumentOutOfRangeException(nameof(maximumRecordsPerCategory),"skill_source_query_domain");
+  return ReadLevel(helper,script,level,sourceMaximumLevel,Enumerable.Repeat(maximumRecordsPerCategory,6).ToArray());
+ }
+ internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevel(byte[] helper,byte[] script,int level,int sourceMaximumLevel,IReadOnlyList<int> maximumRecordsByCategory)
+ {
+  if(sourceMaximumLevel is <1 or >1000||level<1||level>sourceMaximumLevel||maximumRecordsByCategory is null||maximumRecordsByCategory.Count!=6)
    throw new ArgumentOutOfRangeException(nameof(level),"skill_source_query_domain");
+  int[] budgets=maximumRecordsByCategory.ToArray();
+  if(budgets.Any(n=>n is <1 or >64)||budgets.Sum()>384)
+   throw new ArgumentOutOfRangeException(nameof(maximumRecordsByCategory),"skill_source_query_budget");
   if(helper.Length is <1 or >65536||script.Length is <1 or >262144)
    throw new InvalidDataException("skill_source_input_budget");
   using var reader=new Reader(helper,script,0,level);
@@ -48,7 +57,7 @@ internal static class OriginalManaBatch
   for(int category=0;category<Categories.Length;category++)
   {
    bool ended=false;
-   for(int index=1;index<=maximumRecordsPerCategory;index++)
+   for(int index=1;index<=budgets[category];index++)
    {
     byte[] result=reader.Query(category,index);
     if(result.Length==1&&result[0]==0){ended=true;break;}

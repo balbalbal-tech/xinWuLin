@@ -11,4 +11,5 @@
     <None Include="../../server-business/Online/CombatSkills/Resources/wubu/2360.lua" Link="Source/2360.lua" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../server-business/Online/CombatSkills/Resources/native/skillfunctions.lua" Link="Source/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="../Shared.SourceSkillConfiguration.targets" />
 </Project>
