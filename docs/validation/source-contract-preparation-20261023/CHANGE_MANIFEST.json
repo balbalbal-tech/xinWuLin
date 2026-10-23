@@ -1,0 +1,51 @@
+{
+  "scope": "separate no-runtime contract preparation executable; expected-pinned Load unchanged",
+  "files": [
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 9498,
+      "sha256": "7d44d1d38eb24a03ecc6298e415f30e17dfe0bf0ba46ee73cb2aa21db9bca86e",
+      "baselineGitBlob": "e1689cf838b9ce776ed47b2067082a6ca3da7555"
+    },
+    {
+      "path": "server-business/Online/SourceWorldContractPreparation.cs",
+      "bytes": 5019,
+      "sha256": "8f5ee6923e83ce8526fd2fa71005d8506707b70669aeb6e0460954664695ca3e",
+      "newFile": true
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 18973,
+      "sha256": "c26e3de1cba5c08391f7747f3983eb338cc5c50660eb3d1f3de78f6735dc73e6",
+      "baselineGitBlob": "8c0fef356968c49d14c82dce02a6ce744ffd26a6"
+    },
+    {
+      "path": "tools/source-contract-preparation/Program.cs",
+      "bytes": 824,
+      "sha256": "465516379308d20601ebeb059d6644fd76410320b33e38ac1df10314b4ab9aa7",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-contract-preparation/README.md",
+      "bytes": 2587,
+      "sha256": "ef2dd88e3494ce78ad9dfd1982cf9fb24ce43a63ac210cfed01127cdd45a67f5",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-contract-preparation/SourceContractPreparation.csproj",
+      "bytes": 379,
+      "sha256": "d563a1f5702ab5e379688a2182866fb7101b50f54acd492980dfb0823b8b541c",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-contract-preparation/test_preparation_boundaries.py",
+      "bytes": 2146,
+      "sha256": "3d92022d3b1daeb6b94c38a7250dbae23ae42a6b6b2251bf26574e853478e1a5",
+      "newFile": true
+    }
+  ],
+  "pythonStaticAssertionsPassed": 7,
+  "csharpBuildRun": false,
+  "preparationExecutableRun": false,
+  "generatedLaunchClaim": false
+}

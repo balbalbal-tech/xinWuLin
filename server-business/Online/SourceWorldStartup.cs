@@ -41,8 +41,11 @@ public sealed partial class SourceWorldStartup
     public SourceWorldIdentity Identity {get;}
     public SourceWorldPublicContract PublicContract {get;}
     private readonly string mapsPath,navigationPath;
-    private SourceWorldStartup(string config,string maps,string nav,SourceWorldPlan plan,SourceRuntimeMapBindingPlan bindings,SourcePopulationCatalog? population,SourceFixedPopulationPlan? fixedPopulation,SourceWorldPlanV2? planV2,SourceVisualCatalog dynamicVisuals,bool fixedWorldV2,bool explicitSourcePins)
+    private readonly SourceWorldLaunchConfiguration resolvedConfiguration;
+    private readonly string configurationInputSha256;
+    private SourceWorldStartup(string config,string maps,string nav,SourceWorldPlan plan,SourceRuntimeMapBindingPlan bindings,SourcePopulationCatalog? population,SourceFixedPopulationPlan? fixedPopulation,SourceWorldPlanV2? planV2,SourceVisualCatalog dynamicVisuals,bool fixedWorldV2,bool explicitSourcePins,SourceWorldLaunchConfiguration configuration,string inputSha256)
     {
+        resolvedConfiguration=configuration;configurationInputSha256=inputSha256;
         ExplicitSourcePins=explicitSourcePins;FixedWorldV2Mode=fixedWorldV2;ConfigurationPath=config;mapsPath=maps;navigationPath=nav;Plan=plan;RuntimeMapBindings=bindings;PopulationCatalog=population;FixedPopulation=fixedPopulation;PlanV2=planV2;
         var visuals=plan.Templates.Where(t=>t.VisualBinding is not null&&t.Capabilities.StationaryDisplayPlan).ToArray();
         var templates=visuals.Select((t,i)=>{var v=t.VisualBinding!.Client;return new SourceNpcWireTemplate(i,t.SourceIdentitySha256,t.IdentitySha256,
@@ -67,11 +70,29 @@ public sealed partial class SourceWorldStartup
         return current;
     }
     public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)
+        =>LoadCore(configPath,mapsPath,navigationPath,false);
+    private static SourceWorldStartup LoadCore(string configPath,string mapsPath,string navigationPath,bool preparationOnly)
     {
         foreach(string p in new[]{configPath,mapsPath,navigationPath})if(!Path.IsPathFullyQualified(p))throw new InvalidDataException("source_world_absolute_input_required");
         var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=8};
-        var configBytes=ReadBounded(configPath,65536);using(var document=JsonDocument.Parse(configBytes,new JsonDocumentOptions{MaxDepth=8}))RequireUnique(document.RootElement);
-        var c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configBytes,json)??throw new InvalidDataException("source_world_configuration");
+        var configBytes=ReadBounded(configPath,65536);
+        using(var document=JsonDocument.Parse(configBytes,new JsonDocumentOptions{MaxDepth=8}))
+        {
+            RequireUnique(document.RootElement);
+            if(!preparationOnly&&document.RootElement.EnumerateObject().Any(p=>p.Name.Equals("kind",StringComparison.OrdinalIgnoreCase)||p.Name.Equals("inputs",StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidDataException("source_world_preparation_envelope_not_runnable");
+        }
+        SourceWorldLaunchConfiguration c;
+        if(preparationOnly)
+        {
+            var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(configBytes,json)??throw new InvalidDataException("source_preparation_envelope");
+            if(envelope.Version!=1||envelope.Kind!=SourceWorldContractPreparation.Kind||envelope.Inputs is null)
+                throw new InvalidDataException("source_preparation_kind");
+            c=envelope.Inputs;
+            if(c.ExpectedPlanSha256 is not null||c.FixedPopulation?.ExpectedPlanSha256 is not null)
+                throw new InvalidDataException("source_preparation_derived_pins_must_be_omitted");
+        }
+        else c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configBytes,json)??throw new InvalidDataException("source_world_configuration");
         if(c.InputPinMode is not (null or "explicit-source-v2"))throw new InvalidDataException("source_world_input_pin_mode");
         bool explicitSourcePins=c.InputPinMode=="explicit-source-v2";
         if(explicitSourcePins&&(c.PlanVersion!=2||c.LaunchSchemaVersion!=2||c.RuntimeMapBinding is null))
@@ -147,13 +168,16 @@ public sealed partial class SourceWorldStartup
                 ReadBounded(fixedConfig.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes),fixedConfig.VisualEvidenceSha256);
             if(fixedVisuals.Bindings.Any(b=>b.Client.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly))
                 throw new InvalidDataException("fixed_population_catalog_capability");
-            fixedPopulation=SourceFixedPopulationPlan.Compile(fixedConfig,catalog,map,fixedVisuals,source,
-                binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity);
+            fixedPopulation=preparationOnly?
+                SourceFixedPopulationPlan.CompileForContractPreparation(fixedConfig,catalog,map,fixedVisuals,source,
+                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity):
+                SourceFixedPopulationPlan.Compile(fixedConfig,catalog,map,fixedVisuals,source,
+                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity);
         }
         var planV2=c.PlanVersion==2?new SourceWorldPlanV2(plan,fixedPopulation!,sourceFixedCount):null;
         string expectedIdentity=planV2?.IdentitySha256??plan.IdentitySha256;
-        if(expectedIdentity!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin:expected="+c.ExpectedPlanSha256+":actual="+expectedIdentity);
-        return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan,bindings,population,fixedPopulation,planV2,visuals,fixedWorldV2,explicitSourcePins);
+        if(!preparationOnly&&expectedIdentity!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin:expected="+c.ExpectedPlanSha256+":actual="+expectedIdentity);
+        return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan,bindings,population,fixedPopulation,planV2,visuals,fixedWorldV2,explicitSourcePins,c,Convert.ToHexString(SHA256.HashData(configBytes)).ToLowerInvariant());
     }
     public void ExportPublicContract(string path)
     {

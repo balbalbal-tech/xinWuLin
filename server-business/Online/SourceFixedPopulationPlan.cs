@@ -49,6 +49,16 @@ public sealed class SourceFixedPopulationPlan
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
         NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity)
     {
+        return CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,true);
+    }
+    internal static SourceFixedPopulationPlan CompileForContractPreparation(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
+        SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity)
+        =>CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,false);
+    private static SourceFixedPopulationPlan CompileCore(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
+        SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,bool validateExpected)
+    {
         ArgumentNullException.ThrowIfNull(config);
         if(config.Version!=1||config.MaximumRecords is <0 or >SourceWorldPlan.MaximumFixedRecords||
             catalog.MapId!=map.SourceGsMapId||catalog.MapStem!=map.MapStem||catalog.RevisionLabel!=map.RevisionSha1)
@@ -106,7 +116,7 @@ public sealed class SourceFixedPopulationPlan
             }
         }
         var result=new SourceFixedPopulationPlan(map,visuals,policy,entries.ToArray(),missing.ToArray(),projection.IdentitySha256,navigation);
-        if(result.IdentitySha256!=config.ExpectedPlanSha256)
+        if(validateExpected&&result.IdentitySha256!=config.ExpectedPlanSha256)
             throw new InvalidDataException("fixed_population_plan_pin:expected="+config.ExpectedPlanSha256+":actual="+result.IdentitySha256);
         return result;
     }
