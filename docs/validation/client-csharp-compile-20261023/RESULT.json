@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "repository": "balbalbal-tech/xinWuLin",
+  "builtCommit": "c86aae8e7ac40c958b2f6034785472f1a9915113",
+  "builtRootTree": "088eae0a2290dd833ae33efb3e45b527355814e5",
+  "sourceSubtrees": {
+    "client": "58a9d8d267b8e21f59a2f56e65033cf5983930f2",
+    "shared": "170f70fd930f992998c640401bf76ff6a62a0800",
+    "config": "b7eba9fada67fee4f0f3c637469e4c035a5f7543"
+  },
+  "projectGitBlob": "9efbe6ed1b59835a38343ef9e6deff556c30a6b2",
+  "project": "client/Jianxia2.Client.csproj",
+  "commandFromRepositoryRoot": "dotnet build client/Jianxia2.Client.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false",
+  "sdk": {
+    "dotnet": "8.0.426",
+    "godotNetSdk": "4.6.3",
+    "targetFramework": "net8.0"
+  },
+  "packageSource": "https://api.nuget.org/v3/index.json",
+  "resolvedPackages": {
+    "Godot.SourceGenerators/4.6.3": "tDEpdpIxCAGEFPCqBQmRIICHmU6RyNIdgBmAK8V1ZjJqvPNMsVAp+7aJXCSyrfXVCEywsd4GMkpgXIYc8JtNUw==",
+    "GodotSharp/4.6.3": "2gLsonAxGdDGm9/yYDy4A1U+db8JFGvlzt6ZuzX14cqrkCa7noikZDHcqtujcVAjXLOyxm+TuMdsmihYLZq1RA=="
+  },
+  "result": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:02:04.39"
+  },
+  "sourceVerification": {
+    "materializedTrackedFiles": 1454,
+    "clientCsFiles": 1097,
+    "gitBlobHash": "SHA-1 of Git blob header plus exact file bytes",
+    "postBuildSourceMismatches": 0
+  },
+  "scopeAtLaterMain": {
+    "commit": "2994266b4240d8d82c6112c2d0eb40dff9d30313",
+    "rootTree": "320d4080fc5bdf9dd8f11e3c5bc81aa5072d2745",
+    "aheadBy": 2,
+    "changedFiles": [
+      "docs/validation/equipment-icon-test-closures-20261023/MANIFEST.json",
+      "docs/validation/equipment-network-icon-test-closures-20261023/MANIFEST.json",
+      "tests/EquipmentItemIconLookup/EquipmentItemIconLookup.csproj",
+      "tests/EquipmentItemIconLookup/Program.cs",
+      "tests/MobileBowAppearance/MobileBowAppearance.csproj",
+      "tests/MobileClawDagger/MobileClawDagger.csproj",
+      "tests/MobileDualBlade/MobileDualBlade.csproj",
+      "tests/MobileJudgePen/MobileJudgePen.csproj",
+      "tests/MobileNoHandModel/MobileNoHandModel.csproj",
+      "tests/MobileSpearAppearance/MobileSpearAppearance.csproj",
+      "tests/MobileWaterFireStick/MobileWaterFireStick.csproj"
+    ],
+    "clientSharedConfigTreeIdentityUnchanged": true,
+    "interpretation": "The client compile source/dependency trees are unchanged. The build was executed at builtCommit, not rerun at this later commit."
+  },
+  "notValidated": [
+    "Godot editor or game execution",
+    "GUI or gameplay acceptance",
+    "map/model/texture resource loading",
+    "server/network launch",
+    "deployment"
+  ],
+  "inventoryLimitation": "Large assets/maps/textures tree enumeration failed at the provider. Texture/model assets were not materialized or used for this C# compilation. This is not a complete asset checkout or resource validation."
+}
