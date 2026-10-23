@@ -1,0 +1,75 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "files": [
+    {
+      "path": "docs/equipment/CONFIGURED_EQUIPMENT_SOURCE_ONLY_BATCH.md",
+      "bytes": 4843,
+      "sha256": "dd0f1f0aece3afd4a4067a7466e8684d6dc5af6a3588d548509a3e2b2ebc1722",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs",
+      "bytes": 14444,
+      "sha256": "26af521ed50e7a5d575b37b4a702f4c853bda0107c35924b28139d302de10077",
+      "baselineGitBlob": "a081c8cb6be17b02f7cfd7b708ca3ca466f99b69"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/configured-equipment.v1.json",
+      "bytes": 4833,
+      "sha256": "2a4712941d82dc32a5e56220485e05a849d5dea032499996db5cc7df6081236d",
+      "baselineGitBlob": "5d4067f0e5f705dd2acc409b40b1139028c2e2d4"
+    },
+    {
+      "path": "tests/CombatTestEquipmentVisualAlias/Program.cs",
+      "bytes": 7241,
+      "sha256": "8c8b89bcc9e64c837c499cc4f65d114704e86d2a40464ec20e780a40af1a8068",
+      "baselineGitBlob": "c24c5a020e55eddbfc643b6c32ce99f2b876dbbd"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/Program.cs",
+      "bytes": 7441,
+      "sha256": "e6fc44f1b17b54cb178cca17e131d5dada963f7e79303cc7dc4618974da31e9b",
+      "baselineGitBlob": "217ecfe192d7c7227d9433d8b8c32753b8b93b54"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "bytes": 31745,
+      "sha256": "6ba1fccff70f7ffe29bb706346539b2bc5dedd2ef00ea8b2e720113fffd12582",
+      "baselineGitBlob": "963b367631833269f3531c695ee0923f5bdd612d"
+    },
+    {
+      "path": "tests/EquipmentAppearance/EquipmentAppearance.csproj",
+      "bytes": 1240,
+      "sha256": "4345a423e72faa374f07c2adcbd4646b0d9cd96cc26e5689b2da7573811fa3b6",
+      "baselineGitBlob": "d19179c99f8f88e998c2528c7b015d381cd42d9f"
+    },
+    {
+      "path": "tests/EquipmentAppearance/Program.cs",
+      "bytes": 7767,
+      "sha256": "e464c51e3f47cc625224c54d8e29f4642806635485195eb2f50399716d8559eb",
+      "baselineGitBlob": "ff5c08b646ab193ea6626384d91db5a061e63731"
+    }
+  ],
+  "activeConfiguredBefore": 3,
+  "activeConfiguredAfter": 5,
+  "newTuples": [
+    "0/5/10003",
+    "0/14/10002"
+  ],
+  "unknownVisualMapping": true,
+  "newAliasAdded": false,
+  "selectionBudget": 32,
+  "validation": {
+    "hostBuild": "passed; zero warnings/errors; isolated dependency closure",
+    "catalog": 46,
+    "policy": 201,
+    "serviceStore": 288,
+    "clientPureProjection": 64,
+    "actorMethodHarness": 15,
+    "originalGSExecuted": false,
+    "gameOrEngineExecuted": false,
+    "existingAlias": 32
+  },
+  "artifactRoot": "equipment-batch-config-20261023",
+  "frozen": true
+}

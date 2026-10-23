@@ -15,6 +15,7 @@ internal sealed class ConfiguredCombatTestItemCatalog
     internal const string Action="grant-configured-equipment";
     internal const string ManifestFile="configured-equipment.v1.json";
     internal const string Profile="static-base-weapon-v1";
+    internal const string UnmappedProfile="static-base-weapon-unmapped-v1";
     internal const string CanonicalSourceManifestSha256="4855bfbe3ae89b609e94af84218813edd78ca7a84174dc1e56bf32b26b48d4c6";
     private static readonly Lazy<ConfiguredItemRegistry> snapshot=new(()=>ParseSelection(Embedded("ConfiguredEquipment.Selection")));
     internal static ConfiguredItemRegistry Registry=>snapshot.Value;
@@ -57,10 +58,20 @@ internal sealed class ConfiguredCombatTestItemCatalog
         var entries=new List<Entry>();var definitions=new List<CombatTestItemDefinition>();var models=new Dictionary<string,AppearanceBinding>(StringComparer.Ordinal);
         foreach(var entry in manifest.Entries)
         {
-            if(entry is null||entry.Profile!=Profile)throw new InvalidDataException("configured_equipment_profile_unknown");
+            if(entry is null||entry.Profile is not(Profile or UnmappedProfile))throw new InvalidDataException("configured_equipment_profile_unknown");
             if(entry.SourceCells is not{Count:30}||entry.SourceCells.Any(c=>c is null||c.Contains('\0')||c.Contains('\r')||c.Contains('\n')||c.Contains('\t'))||entry.SourcePath!="settings/item/weapon.txt"||entry.PhysicalLine<2||!Hex(entry.SourceSha256)||!Hex(entry.RawRowSha256))throw new InvalidDataException("configured_equipment_entry_identity");
             var item=Derive(entry,entry.SourceCells);
             if(definitions.Any(d=>d.Key==item.Key)||CombatTestItemPins.Items.Any(d=>d.Key==item.Key)||CombatTestAppearanceWeaponCatalog.Pins.Any(d=>d.Key==item.Key))throw new InvalidDataException("configured_equipment_tuple_ambiguous");
+            // Explicit source-only capability. Unknown historical visual identity stays absent.
+            // The client clears a previous handheld model; this is not an alias or a GS mapping.
+            if(entry.Profile==UnmappedProfile)
+            {
+                if(bindings.Bindings.Any(b=>b.Genre==entry.Genre&&b.Detail==entry.Detail&&b.Particular==entry.Particular)||
+                    CombatTestEquipmentVisualAliases.FindSource(entry.Genre,entry.Detail,entry.Particular) is not null)
+                    throw new InvalidDataException("configured_equipment_unmapped_conflicts_known_visual");
+                entries.Add(entry with{SourceCells=Array.AsReadOnly(entry.SourceCells.ToArray())});definitions.Add(item);
+                continue;
+            }
             var matches=bindings.Bindings.Where(b=>b.Genre==entry.Genre&&b.Detail==entry.Detail&&b.Particular==entry.Particular&&b.Name==item.Name).ToArray();
             AppearanceBinding model;
             if(matches.Length==0)model=ResolveNewVisualAlias(entry,item,bindings.Bindings);
@@ -136,11 +147,12 @@ internal sealed class ConfiguredItemRegistry
     {Identity=identity;Revision=revision;Entries=Array.AsReadOnly(entries.ToArray());Definitions=Array.AsReadOnly(definitions.ToArray());models=new System.Collections.ObjectModel.ReadOnlyDictionary<string,ConfiguredCombatTestItemCatalog.AppearanceBinding>(new Dictionary<string,ConfiguredCombatTestItemCatalog.AppearanceBinding>(bindings));}
     internal CombatTestItemDefinition Require(string key)=>Definitions.SingleOrDefault(d=>d.Key==key)??throw new InvalidDataException("configured_equipment_key_unknown");
     internal IReadOnlyList<CombatTestItemDefinition> GrantDefinitions(string action)=>action==ConfiguredCombatTestItemCatalog.Action?Definitions:throw new InvalidDataException("configured_equipment_group_unknown");
-    internal ConfiguredCombatTestItemCatalog.AppearanceBinding Appearance(string key)=>models[key];
+    internal ConfiguredCombatTestItemCatalog.AppearanceBinding? Appearance(string key)
+    { _=Require(key);return models.TryGetValue(key,out var model)?model:null; }
     internal CombatTestEquipmentVisualAlias? AppearanceAlias(string key)
     {
         var item=Require(key);var alias=CombatTestEquipmentVisualAliases.FindSource(item.Genre,item.Detail,item.Particular);
-        return alias is not null&&Appearance(key).UnityItem==alias.PresentationType?alias:null;
+        return alias is not null&&Appearance(key)?.UnityItem==alias.PresentationType?alias:null;
     }
     internal void RequireIdentity(string? identity){if(identity!=Identity)throw new InvalidDataException("configured_equipment_snapshot_changed");}
 }

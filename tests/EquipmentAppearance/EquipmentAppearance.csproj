@@ -9,4 +9,5 @@
   <Import Project="../EquipmentAppearanceResources.targets" />
   <ItemGroup><Compile Include="../../client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" /></ItemGroup>
   <Import Project="../EquipmentLocomotionResources.targets" />
+  <ItemGroup><Compile Include="../../client/Business/ConfiguredWeaponAppearance.cs" Link="Production/ConfiguredWeaponAppearance.cs" /></ItemGroup>
 </Project>

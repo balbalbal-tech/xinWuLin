@@ -15,11 +15,19 @@ Check(item.PhysicalMin==18&&item.PhysicalMax==36&&item.MagicMin==0&&item.MagicMa
 var dagger=actual.Single(d=>d.Key=="0/14/10016");Check(dagger.PhysicalMin==60&&dagger.PhysicalMax==120&&dagger.Weight==35,"original dagger regression retained");
 var added=actual.Single(d=>d.Key=="0/5/27");Check(added.Name=="侠少棍"&&added.PhysicalMin==10&&added.PhysicalMax==20&&added.Weight==40,"added original source stats retained");
 Check(registry.AppearanceAlias(added.Key) is{PresentationType:1000001,EvidenceMode:"NEW-visual-alias-not-historical-item-mapping"},"new appearance is explicitly not historical mapping");
+foreach(string key in new[]{"0/5/10003","0/14/10002"})
+{
+ var d=registry.Require(key);Check(registry.Appearance(key) is null&&registry.AppearanceAlias(key) is null,"unknown visual remains absent "+key);
+ Check(d.PhysicalMin==(d.Detail==5?18:60)&&d.PhysicalMax==(d.Detail==5?36:120),"new source exact damage "+key);
+}
+Check(actual.Count==5,"bounded five active configured items");
 Check(registry.Require(item.Key)==item,"expected all derived fields equal actual");Check(registry.Appearance(item.Key) is{UnityItem:1009,Model:4226,HandType:2,Resource:"wea_stick_4"},"exact existing model binding");
 Check(registry.GrantDefinitions(ConfiguredCombatTestItemCatalog.Action).SequenceEqual(actual),"same grant definitions");Check(registry.Identity==GsFullItemCatalog.Hash(selection),"snapshot bytes identity");registry.RequireIdentity(registry.Identity);checks++;
+Reject(()=>registry.Appearance("0/5/999999"),"unknown key still fails instead of null visual");
 Reject(()=>registry.RequireIdentity(new string('0',64)),"changed snapshot rejected");Reject(()=>registry.GrantDefinitions("anything"),"unknown group");Reject(()=>registry.Require("0/5/30"),"no implicit alltable admission");
 byte[] Change(Action<JsonObject> change){var j=JsonNode.Parse(selection)!.AsObject();change(j);return Encoding.UTF8.GetBytes(j.ToJsonString());}
 JsonObject Entry(JsonObject j)=>j["entries"]![0]!.AsObject();
+Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Change(j=>Entry(j)["profile"]=ConfiguredCombatTestItemCatalog.UnmappedProfile)),"cannot conceal known historical visual as unknown");
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Change(j=>Entry(j)["profile"]="unknown")),"unknown profile");
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Change(j=>j["entries"]!.AsArray().Add(j["entries"]![0]!.DeepClone()))),"duplicate tuple ambiguous");
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Change(j=>Entry(j)["physicalMin"]=999)),"JSON arbitrary stat denied");

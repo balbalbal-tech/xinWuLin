@@ -242,7 +242,7 @@ using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-cast-save"),tr
   var result=f.Service.Command(f.Caller,request);Check(result.Accepted&&result.Saved,"actual "+name+" commit: "+result.Code);return result;
  }
  Command(action);Command("level-60");Command("learn-all-skills");
- long weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29).InstanceId;
+ long weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==10003).InstanceId;
  Command("equip",q=>q with{ItemInstanceId=weapon,ItemGeneration=1,EquipmentSlot=2});
  Command("travel-out",q=>q with{TargetMap=105});
  var state=f.Store.State;var player=state.AdventurePlayers[1];var actor=state.Gameplay.Actors[1];var test=state.CombatTestWorld!.Players[1];
@@ -274,6 +274,37 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-config
 {
  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
+}
+// Two source-only entries exercise actual saved equipment state, never a reused user store.
+foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Appearance(d.Key) is null))
+{
+ string path=Path.Combine(runDirectory,"source-only-"+d.Detail+"-"+d.Particular);long instance;
+ using(var f=new Fixture(path,true))
+ {
+  int nonce=2000;
+  void Commit(string a,Func<CombatTestActionRequest,CombatTestActionRequest>? edit=null)
+  {
+   Check(f.Service.Open(f.Caller).Accepted,"source-only menu open");var q=f.Request(a,++nonce);if(edit is not null)q=edit(q);
+   var r=f.Service.Command(f.Caller,q);Check(r.Accepted&&r.Saved,"source-only durable "+a+": "+r.Code);
+  }
+  Commit(CombatTestItemPolicy.ConfiguredSingleAction(d.Key));instance=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single().InstanceId;
+  Commit("equip",q=>q with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
+  Check(CombatTestItemPolicy.EquippedStats(f.Store.State.AdventurePlayers[1]).WeaponType==d.Detail,"unknown visual retains source equipped weapon type");
+ }
+ using(var reopened=QaEnvironment.OpenStore(path,true))
+ {
+  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);
+  var p=reopened.State.AdventurePlayers[1];Check(p.Inventory.Equipment[2]==instance,"new store reopens equipped unknown visual");
+  Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(d.Detail,d.PhysicalMin,d.PhysicalMax,d.MagicMin,d.MagicMax,0,0),"reopened source damage independent of null appearance");
+  var clock=new TestClock();var rules=CombatTestCombatRules.Load(null);var service=new CombatTestService(reopened,true,(_,_)=>null,_=>null,()=>true,clock);QaEnvironment.HookService(service,rules,clock);
+  var caller=new CombatTestCaller(1,1,"testowner",1);Check(service.Open(caller).Accepted,"reopened unequip menu");var v=service.View(caller)!;
+  var request=new CombatTestActionRequest{RequestId="3000",OperationId=3000.ToString("x32"),Action="unequip",Generation=1,ExpectedActorRevision=v.ActorRevision,ExpectedPlayerRevision=v.PlayerRevision,ExpectedTestRevision=v.Revision,MenuToken=v.MenuToken,ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2};
+  var result=service.Command(caller,request);Check(result.Accepted&&result.Saved,"source-only durable unequip "+result.Code);
+ }
+ using(var reopened=QaEnvironment.OpenStore(path,true))
+ {
+  BusinessStore.Validate(reopened.State);Check(reopened.State.AdventurePlayers[1].Inventory.Equipment.Count==0&&reopened.State.AdventurePlayers[1].Inventory.BagSlots.Contains(instance),"unequip survives second cold reopen");
+ }
 }
 // Actual durable service history for both loadout ordering paths; never mutate resources to fake history.
 foreach(bool grantFirst in new[]{true,false})

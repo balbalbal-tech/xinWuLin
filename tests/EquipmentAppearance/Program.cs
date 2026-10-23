@@ -69,4 +69,16 @@ Check(CombatTestClothingAppearance.Find(originalArmor with{Quantity=2}) is null,
 Check(p.Bind(binding),"armor_bind_current_owner");
 Check(p.TryApply(binding,State(null,8) with{Items=[originalArmor]},true)&&p.Frame!.UpperBody==CombatTestClothingAppearance.BlueWhale,"saved_full_table_armor_projection");
 Check(p.TryApply(binding,State(null,9),true)&&p.Frame!.UpperBody is null,"saved_armor_unequip_projection");
+// The source-only configured batch must not acquire an original or NEW alias by name.
+foreach(var tuple in new[]{(5,10003,"水火棍"),(14,10002,"匕首02")})
+{
+ var projection=new CombatTestEquipmentProjection();Check(projection.Bind(binding),"source-only bind");
+ Check(projection.TryApply(binding,State(Item(),1),true)&&projection.Frame!.Weapon is not null,"known model first");
+ var source=Item(tuple.Item1,tuple.Item2,tuple.Item3);
+ Check(CombatTestEquipmentAppearance.Find(source) is null,"source visualMapping remains unknown");
+ Check(projection.TryApply(binding,State(source,2),true),"saved source-only equipped snapshot accepted");
+ Check(projection.Frame!.Weapon is null&&projection.Frame.Equipped.Single().WeaponType==tuple.Item1&&projection.Frame.Diagnostic.StartsWith("unmapped_weapon:"),"clear old model but preserve equipped source type");
+ Check(CombatTestEquipmentAppearance.LocomotionItem(projection.Frame.Weapon)==0,"NEW presentation degrades to unarmed animation, not gameplay");
+ Check(projection.TryApply(binding,State(null,3),true)&&projection.Frame.Equipped.Count==0,"source-only unequip remains separate state");
+}
 Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks,scope="Actual production pure projection; no engine claim"}));

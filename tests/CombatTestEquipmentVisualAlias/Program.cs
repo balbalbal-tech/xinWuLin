@@ -40,7 +40,7 @@ var candidate=ConfiguredCombatTestItemCatalog.ParseSelection(Selection(entry));
 var actual=ConfiguredCombatTestItemCatalog.VerifySources(candidate,manifest,sources).Single();
 Check(actual.PhysicalMin==10&&actual.PhysicalMax==20&&actual.Weight==40,"real source values, not donor 18..36/50");
 Check(candidate.AppearanceAlias(actual.Key)==alias,"explicit NEW metadata retained");
-Check(candidate.Appearance(actual.Key).UnityItem==alias.PresentationType&&candidate.Appearance(actual.Key).Model==alias.DonorModel,"only presentation borrowed");
+Check(candidate.Appearance(actual.Key) is{} model&&model.UnityItem==alias.PresentationType&&model.Model==alias.DonorModel,"only presentation borrowed");
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Selection(entry with{RawRowSha256=new string('0',64)})),"alias row pin mismatch");
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Selection(entry with{PhysicalLine=67})),"alias physical line mismatch");
 var forged=row.Cells.ToArray();forged[9]="999;999";
