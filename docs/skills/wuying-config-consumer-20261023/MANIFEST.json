@@ -1,0 +1,89 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "scope": "Existing42/188/189 L1 consumer reads pinned Lua X/Z and probability parameters; no admission expansion",
+  "files": [
+    {
+      "path": "docs/skills/WUYING_CONFIGURED_PARAMETERS.md",
+      "bytes": 5035,
+      "sha256": "164ccc0d49c24e4798210c38ad69c7666985d26bd870cf73266a98e8814db651",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/skills/WUYING_CONFIGURED_PARAMETERS_VALIDATION.json",
+      "bytes": 641,
+      "sha256": "4358edaf68305c073e7012d7abe5fe8f5a880dcce084bed0962021e9505017ad",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+      "bytes": 1731,
+      "sha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingRootCombatArithmetic.cs",
+      "bytes": 7724,
+      "sha256": "b7411a1af67fd994fe2bb9f5e3d614ca43169fa5ed376f5067b286cfe5d2e179",
+      "baselineBlob": "df83ae1ae86f144b7278899262fe6b6f2acd2e8d"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "bytes": 7335,
+      "sha256": "8d0ae18645b8f7b0f8f9b1f19a1b5876fbad922d7af212f82743d599f3df3d85",
+      "baselineBlob": "e96708cfaac5589d0fb8f624a90348360789a3ec"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "bytes": 4529,
+      "sha256": "adb1c0d7aae168cbf845c0f6dac6ca2cf387dcab3345a4da4a6f42ea4e06befe",
+      "baselineBlob": "be726fd465c6f70fdf7ed220139c952c78c5622d"
+    },
+    {
+      "path": "tests/WuyingConfiguredParameters/LegacyWuyingRootCombatArithmetic.cs",
+      "bytes": 7563,
+      "sha256": "1a7cc193308c519e306e00adc35c026312928052b0eab3ea6ec274df1ef69d4a",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/WuyingConfiguredParameters/LegacyWuyingThreeImpactCombatArithmetic.cs",
+      "bytes": 7154,
+      "sha256": "ebfae93b2bc72d673a1c589fe1ca450787c865b1bf6a7b4aba11bc6060f4547a",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/WuyingConfiguredParameters/Program.cs",
+      "bytes": 5765,
+      "sha256": "b58061fe42d4e0f4854ccad541a16208a696b085ce9035a389b2e7cea91d0788",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/WuyingConfiguredParameters/WuyingConfiguredParameters.csproj",
+      "bytes": 539,
+      "sha256": "4f72821df512b946607338d48abc3c070d5c04fa89f8a24388b8d002763d6ee4",
+      "baselineBlob": null
+    }
+  ],
+  "productionFiles": 4,
+  "testResult": {
+    "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+    "build": "PASS .NET 8.0.426, Lua 5.5.1, 0 warnings, 0 errors",
+    "cleanBuildLog": "build.log",
+    "finalBuildLog": "build-final.log",
+    "runLog": "run-final.log",
+    "checks": 6206,
+    "completeArithmeticTracesCompared": 6156,
+    "rootHitCases": 1461,
+    "rootMissCases": 78,
+    "scope": "Pure arithmetic actual consumers and actual pinned Lua reader. Not a complete Store transaction, cold reopen, network or end-to-end cast test.",
+    "gameRun": false,
+    "listenerStarted": false,
+    "saveTouched": false,
+    "sourcePinsChanged": false,
+    "productionFiles": 4,
+    "newAdmissions": 0
+  },
+  "sourceVerification": "SOURCE_VERIFICATION.json",
+  "buildClosureBase": "fixed-population-shared-profile-20261023/buildsrc; copied then all bin/obj removed before new compilation; exact touched baseline leaves fetched from baseCommit",
+  "frozen": true
+}

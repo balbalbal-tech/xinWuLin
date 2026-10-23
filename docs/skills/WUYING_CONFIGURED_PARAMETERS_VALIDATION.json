@@ -1,0 +1,18 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "build": "PASS .NET 8.0.426, Lua 5.5.1, 0 warnings, 0 errors",
+  "cleanBuildLog": "build.log",
+  "finalBuildLog": "build-final.log",
+  "runLog": "run-final.log",
+  "checks": 6206,
+  "completeArithmeticTracesCompared": 6156,
+  "rootHitCases": 1461,
+  "rootMissCases": 78,
+  "scope": "Pure arithmetic actual consumers and actual pinned Lua reader. Not a complete Store transaction, cold reopen, network or end-to-end cast test.",
+  "gameRun": false,
+  "listenerStarted": false,
+  "saveTouched": false,
+  "sourcePinsChanged": false,
+  "productionFiles": 4,
+  "newAdmissions": 0
+}

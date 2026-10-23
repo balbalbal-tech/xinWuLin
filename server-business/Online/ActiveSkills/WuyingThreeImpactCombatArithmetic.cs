@@ -47,6 +47,7 @@ internal static class WuyingThreeImpactCombatArithmetic
         var projected = Project(s);
         if (s.Physical != projected.Physical || s.Magic != projected.Magic)
             throw new InvalidDataException("wuying_three_magic_projection");
+        var parameters = WuyingThreeImpactSource.DamageParameters(source.GsSkillId);
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);
         int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);
@@ -56,7 +57,7 @@ internal static class WuyingThreeImpactCombatArithmetic
         ProbabilityDraw? factor = null, maximum = null, midpoint = null;
         ActiveDamageTrace? type1 = null;
         BladeRootCombatSettlement? settlement = null;
-        int factorProbability = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+        int factorProbability = TrainingArithmetic.Probability(new(parameters.PA, parameters.PB, parameters.PC, parameters.PD, parameters.PX, 0, 0, 1));
         if (!hit.Passed) return Trace("miss");
         factor = TrainingArithmetic.DrawProbability(probability, factorProbability);
         probability = factor.Value.NextSeed; draws++;
@@ -84,8 +85,8 @@ internal static class WuyingThreeImpactCombatArithmetic
             throw new InvalidDataException("wuying_three_sample_count");
         attack = sample.Values.Attack; weapon = sample.Values.Weapon;
         uint criticalSeed = probability;
-        type1 = ActiveSkillArithmetic.ResolveFactor(attack.Value, hp, criticalSeed, source.DamageX,
-            4, 3, 10, sampledWeapon: weapon);
+        type1 = ActiveSkillArithmetic.ResolveFactor(attack.Value, hp, criticalSeed, parameters.Coefficients.X,
+            4, 3, 10, sourceZ: parameters.Coefficients.Z, sampledWeapon: weapon);
         var critical = TrainingArithmetic.DrawProbability(criticalSeed, type1.CriticalChance);
         if (type1.NextSeed != critical.NextSeed || type1.CriticalDraw != critical.Draw || type1.SeriesFactor != 100)
             throw new InvalidDataException("wuying_three_type1_critical_series");
