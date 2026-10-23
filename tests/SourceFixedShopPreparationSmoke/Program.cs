@@ -1,0 +1,15 @@
+using System.Text.Json;
+using System.Security.Cryptography;
+using Jianxia2.BusinessHost;
+using Jianxia2.Shared.SourceWorld;
+if(args.Length!=4)throw new ArgumentException("launch maps navigation contract");
+var startup=SourceWorldStartup.Load(args[0],args[1],args[2]);var again=startup.Revalidate(args[1],args[2]);
+var shop=startup.ShopPreview??throw new Exception("shop missing");
+if(shop.Identity!=again.ShopPreview?.Identity)throw new Exception("revalidation");
+byte[] raw=File.ReadAllBytes(args[3]);var decoded=SourceFixedShopPreviewWire.Decode<SourceFixedShopPreviewPublicContract>(raw);
+if(decoded.Identity!=shop.Identity||!decoded.Capabilities.SequenceEqual(shop.PublicContract.Capabilities))throw new Exception("export contract mismatch");
+byte[] encoded=SourceFixedShopPreviewWire.Encode(decoded);
+if(!encoded.SequenceEqual(raw))throw new Exception("codec roundtrip bytes");
+var rows=decoded.Capabilities.Select(c=>new {c.OriginIdentitySha256,c.SaleArgument,offers=shop.Offers(c.OriginIdentitySha256)}).ToArray();
+if(rows.Any(x=>x.offers.Any(o=>o.FinalPrice is not null||o.Currency is not null)))throw new Exception("unknown price/currency were supplied");
+Console.WriteLine(JsonSerializer.Serialize(new {passed=true,capabilities=decoded.Capabilities.Length,blocked=shop.Blocked.Count,identity=shop.Identity,contractSha256=Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant(),contractCodecRoundtrip=true,offers=rows.Select(x=>new {x.OriginIdentitySha256,x.SaleArgument,count=x.offers.Length,sourceSlots=x.offers.Select(o=>o.SourceSlot),pricesAndCurrenciesUnknown=true}),canTransact=false,nativeRootsAllocated=false,liveTargetsResolved=false,listenerOpened=false,gameRun=false}));

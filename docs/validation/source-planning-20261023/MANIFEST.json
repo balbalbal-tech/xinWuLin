@@ -1,0 +1,56 @@
+{
+  "batch": "source-policy-csharp-tests-20261023",
+  "files": [
+    {
+      "path": "docs/validation/source-planning-20261023/receipt.json",
+      "bytes": 6324,
+      "sha256": "30f2b9ac8539c715a34f9a3edbe9f67227b8ef67138d3b2b8ecf463d7967b258"
+    },
+    {
+      "path": "tests/SourceFixedShopPreparationSmoke/Program.cs",
+      "bytes": 1696,
+      "sha256": "979b9fffc1c86d2a7fa84d59a7cb5965b7e7dff532c9b1d914f19cff3b55c952"
+    },
+    {
+      "path": "tests/SourceFixedShopPreparationSmoke/README.md",
+      "bytes": 2067,
+      "sha256": "fb9d5923d66ca540ac9288e87ca78a4fdd4130c06b500994ca0f1ae93c450a6c"
+    },
+    {
+      "path": "tests/SourceFixedShopPreparationSmoke/SourceFixedShopPreparationSmoke.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c"
+    },
+    {
+      "path": "tests/SourceJoinExclusionPolicySources/Program.cs",
+      "bytes": 5949,
+      "sha256": "fbc031e352f5050a54632cba6d9b894ca5ca7e8cd476bb059b06a1c7a320170c"
+    },
+    {
+      "path": "tests/SourceJoinExclusionPolicySources/README.md",
+      "bytes": 3245,
+      "sha256": "fedf63e376452307825815d2f2e0b1717aebdefa78818dcb73b2cad93138a89a"
+    },
+    {
+      "path": "tests/SourceJoinExclusionPolicySources/SourceJoinExclusionPolicySources.csproj",
+      "bytes": 428,
+      "sha256": "2a805e7dfa259dc379f2e03d55ceec85287c651be3cbd25eb2eccdfae7e996cd"
+    },
+    {
+      "path": "tests/SourceJoinExclusionPolicySources/cases.template.json",
+      "bytes": 1372,
+      "sha256": "a3528b2740686826347cf1078673fe78bf97bb558861ab7c808b444e361acca2"
+    }
+  ],
+  "productionSourceChanges": false,
+  "rawSourcesIncluded": false,
+  "deploymentConfigurationsIncluded": false,
+  "actualBuildAndTestResults": {
+    "policyAssertions": 56,
+    "shopCapabilities": 1,
+    "shopOffers": 24,
+    "allBuildWarnings": 0,
+    "allBuildErrors": 0
+  },
+  "requiresHostCompileFixBatch": "f25ad5649432bfadebef5699de93cca1f2755623a9d6e46c9b3005bde308cf14"
+}

@@ -1,0 +1,174 @@
+{
+  "kind": "actual-csharp-source-policy-and-fixed-shop-preparation-check-v1",
+  "executedUtcDate": "2026-10-23",
+  "sdk": "8.0.426",
+  "baselineCommit": "33c856e9999b960bbd437238292e8d8e6b68c57f",
+  "compileFixManifestSha256": [
+    "5a9f5161e3ab51ba321eca031ff6ddd47d560b58ebd0f1ddd04c67144123e3f7",
+    "78fb157738e0054416c41c2635eba0efa222d11e76ee6a6f9c6fc9ade3e2de95",
+    "618065f21edef2130218b516269cf3ccb83c8c31f9a7c0f4efb454440ae17eb2"
+  ],
+  "builds": {
+    "SourceJoinExclusionPolicySources": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "SourceFixedShopPreparationSmoke": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "SourceJoinExclusionIntegration": {
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "run": false
+    }
+  },
+  "sourcePolicyActualResult": {
+    "passed": true,
+    "checks": 56,
+    "results": [
+      {
+        "mapId": 106,
+        "sourceInventory": "5f9b35dafca16d67376681044dfaae3dac833e21c1070a16d82047be35a56561",
+        "policy": "6bb72e287f1d7b2c76999954878110a45c541fedf9f3c083eab87f8eefcc9f6e",
+        "sourceIni": 2,
+        "sourceDat": 3,
+        "excludedIni": 0,
+        "excludedDat": 1,
+        "productionEnabled": false
+      },
+      {
+        "mapId": 328,
+        "sourceInventory": "72078718c06607f4a6ce404554dca938bba27ebaf6ec4869620253dc2655962b",
+        "policy": "a8cef91a8d0c5e7239e9d3bf59ca9d9df5621412d197d2b35c7e78df957cf149",
+        "sourceIni": 4,
+        "sourceDat": 2,
+        "excludedIni": 2,
+        "excludedDat": 0,
+        "productionEnabled": false
+      },
+      {
+        "mapId": 600,
+        "sourceInventory": "fd86d6f3571cf6aa8ba21ef92d92dacb2c25abf7393df2bfc3b3e309789c3a5b",
+        "policy": "443e4cf1a679ef24d5d52438f037d56252ffc4a6c66a53e360fc04252c0842e7",
+        "sourceIni": 5,
+        "sourceDat": 2,
+        "excludedIni": 3,
+        "excludedDat": 0,
+        "productionEnabled": false
+      },
+      {
+        "mapId": 207,
+        "sourceInventory": "d438207ce89dd1fdbbb37d5f2f40195b7addb98a7d5cb6e6c1498979bea90e8a",
+        "policy": "054f94bab2efbfd3b1bafdbfb71487c3a155f60297e6ee3bccfdcff03e7dc510",
+        "sourceIni": 3,
+        "sourceDat": 4,
+        "excludedIni": 0,
+        "excludedDat": 1,
+        "productionEnabled": false
+      }
+    ],
+    "realCSharpPolicyApi": true,
+    "fullDeploymentIntegrationSuiteRun": false,
+    "gameRun": false,
+    "nativeRootsAllocated": false
+  },
+  "gs100NormalLoadAndRevalidate": {
+    "passed": true,
+    "combinedPlanSha256": "16df82149ac14b0ac8740939f02bab7b9945357df05662fffd49775dabfb8372",
+    "fixedPlanSha256": "547bb0b6680db14f9e28c9fe2401d4f4c7d254ed89dcb50ee5c75b0c47d76444",
+    "fixedRecords": 38,
+    "preallocationReady": 2,
+    "blocked": 36,
+    "missingRegions": 239,
+    "dynamicAttempts": 0
+  },
+  "gs100ShopActualResult": {
+    "passed": true,
+    "capabilities": 1,
+    "blocked": 0,
+    "identity": {
+      "Version": 1,
+      "Profile": "NEW-fixed-source-shop-preview-v1",
+      "Fixed": {
+        "Version": 1,
+        "Profile": "NEW-fixed-region-display-v1",
+        "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+        "FixedPlanSha256": "547bb0b6680db14f9e28c9fe2401d4f4c7d254ed89dcb50ee5c75b0c47d76444",
+        "VisualCatalogSha256": "4f0917413ed3bffe76841deffeb68170fd4da7f55fbcea19adcbd794c5bf4b52",
+        "InitializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+        "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+        "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+      },
+      "CatalogSha256": "25c1cfadf4e625f87ca9c35cf81fb92fda8358f64404b85f67cb29a958ebaf6b"
+    },
+    "contractSha256": "2c9ac1d48e2b4d3c2c7f5310ab84d577181de50f2cb3b2eb55885b621fc1a168",
+    "contractCodecRoundtrip": true,
+    "offers": [
+      {
+        "OriginIdentitySha256": "b0f0fb23c322c4b51a51ee2180e205f7040cf74e27fb728b9d0fe1e4b45a8c92",
+        "SaleArgument": 30,
+        "count": 24,
+        "sourceSlots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "pricesAndCurrenciesUnknown": true
+      }
+    ],
+    "canTransact": false,
+    "nativeRootsAllocated": false,
+    "liveTargetsResolved": false,
+    "listenerOpened": false,
+    "gameRun": false
+  },
+  "sourceScript": {
+    "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "gitBlob": "6366c26f5e8a0b9a1751196fc3df9ffcc41d60af",
+    "sha256": "096f89b8e97a8b58cdd36b4e10da22b265585b576fb9c584a782a43c05a9682e",
+    "bytes": 241,
+    "matchedBy": "production C# fixed-origin export ScriptRawHex, not display name or old offline digest",
+    "executed": false
+  },
+  "evidenceSha256": {
+    "policyBuildLog": "ad4dfb91c75fa1286e69bf4807ddff12680e8b8daa3d54c1711a9cbf47caac81",
+    "policyRunJson": "b420cbc74596575ede696a220fc9e3baae2b3dc520ee137dea2f395b132516cb",
+    "shopBuildLog": "fcb35cd0d58cb510e9f25c55f3dd5d5bcb5999fdf2bbfe61fe0e2d713aaca8e3",
+    "shopRunJson": "5e7d32b4c20d8da65253e110f237ca5b56795742685a405c8cb9ab794eabbcbc",
+    "shopAuthoringSpec": "690780280243a60475c791067bfe3d39e4965caa6393b78fb3c4535d3c7d6dc9",
+    "shopPreparationReceipt": "b16cf06b544aa94bd36bd4fbdcf55b4b13ef0f6d77b1100e1dbc026fd3acc3c3"
+  },
+  "limitations": [
+    "Full deployment integration suite remains unexecuted because complete prior-launch and mismatch-map visual/binding cases are unavailable.",
+    "Policy tests compile source selection only and do not run dynamic planner or create entities.",
+    "Shop codec roundtrip covers actual public contract only; no synthetic UID/scope/page or live Host handshake.",
+    "The 2 ready GS100 rows pass logical preallocation gates, not native/entity/game verification.",
+    "Unknown prices and currencies remain null; source quantity parameters are not asserted to be purchasable stock.",
+    "No raw original files, deployment launch, listener, save, native entity or game is included or activated."
+  ]
+}
