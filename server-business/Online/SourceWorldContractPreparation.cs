@@ -7,7 +7,8 @@ namespace Jianxia2.BusinessHost;
 // Distinct document kind: never a runtime launch configuration.
 public sealed record SourceWorldPreparationEnvelope(int Version,string Kind,SourceWorldLaunchConfiguration Inputs);
 internal sealed record SourceWorldPreparedContracts(SourceWorldLaunchConfiguration Launch,SourceWorldPublicContract Dynamic,
-    SourceFixedPublicContract? Fixed,string InputEnvelopeSha256,string BindingIdentitySha256);
+    SourceFixedPublicContract? Fixed,string InputEnvelopeSha256,string BindingIdentitySha256,
+    SourceFixedShopPreviewPublicContract? ShopPreview=null);
 
 public sealed partial class SourceWorldStartup
 {
@@ -19,7 +20,7 @@ public sealed partial class SourceWorldStartup
             FixedPopulation=prepared.resolvedConfiguration.FixedPopulation is {} fixedInput?
                 fixedInput with {ExpectedPlanSha256=prepared.FixedPopulation!.IdentitySha256}:null};
         return new(launch,prepared.PublicContract,prepared.FixedPublicContract,prepared.configurationInputSha256,
-            prepared.RuntimeMapBindings.IdentitySha256);
+            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract);
     }
 }
 
@@ -41,6 +42,17 @@ public static class SourceWorldContractPreparation
         };
         if(files["launch.json"].Length>65536||files["public-contract.json"].Length>SourceWorldWire.MaximumFramePayloadBytes)throw new InvalidDataException("source_preparation_launch_or_contract_budget");
         if(prepared.Fixed is not null)files.Add("public-contract.json.fixed.json",SourceFixedWire.Encode(prepared.Fixed));
+        if(prepared.ShopPreview is not null)
+        {
+            byte[] preview=SourceFixedShopPreviewWire.Encode(prepared.ShopPreview);
+            files.Add("public-contract.json.shop-preview.json",preview);
+            files.Add("shop-preview-preparation-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
+                kind="NEW-fixed-source-shop-preview-preparation-v1",identity=prepared.ShopPreview.Identity,
+                publicContractFile="public-contract.json.shop-preview.json",
+                publicContractSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(preview)).ToLowerInvariant(),
+                sourceCapabilities=prepared.ShopPreview.Capabilities.Length,
+                canTransact=false,liveTargetsResolved=false,hostHandshakeRun=false,gameRun=false},json));
+        }
         files.Add("preparation-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
             kind=Kind,generatorModuleVersionId=typeof(SourceWorldContractPreparation).Assembly.ManifestModule.ModuleVersionId,
             inputEnvelopeSha256=prepared.InputEnvelopeSha256,sourceInventorySha256=prepared.Launch.SourceInventorySha256,
