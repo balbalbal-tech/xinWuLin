@@ -15,7 +15,7 @@ namespace Jianxia2.Client.Business;
 // Never call this an authenticated Host or server item-policy acceptance test.
 public partial class BusinessMain
 {
-    private const string C2CatalogSha="206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649";
+    private const string C2CatalogSha="63492b902dad38ff09a3b216af76b70b7a5c08e60554e15bdebf2469276f355d";
     private readonly List<string> _c2Cases=[];
     private readonly List<object> _c2Operations=[];
     private readonly HashSet<string> _c2Nonces=[];

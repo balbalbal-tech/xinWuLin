@@ -142,4 +142,27 @@ broken=Clone(s);broken.AdventurePlayers[id].Inventory.BagSlots[1]=instance;Rejec
 // Existing independent group and configured group coexist; shared slot swaps conserve both items.
 Check(Apply(s,"grant-appearance-weapons") is null,"existing group still independent");long blade=p.Inventory.Items.Values.Single(i=>i.Detail==3&&i.Particular==53).InstanceId;
 Check(Apply(s,"equip",blade,1,2) is null&&Apply(s,"equip",instance,1,2) is null,"cross-group weapon swap");Check(p.Inventory.BagSlots.Contains(blade)&&p.Inventory.Equipment[2]==instance&&p.Inventory.Items.Count==configured.Count+CombatTestAppearanceWeaponCatalog.Pins.Count,"swap conserves all configured and appearance instances");Validate(Clone(s));checks++;
+// NEW default selection is configuration, while admitted item identities remain source-bound.
+string[] goldenDefault=["0/2/14219","0/100/13","0/101/2219","0/103/2219","0/102/10"];
+Check(CombatTestItemPins.DefaultLoadout.Select(d=>d.Key).SequenceEqual(goldenDefault),"unchanged ordered five-item default golden");
+var loadoutNode=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(args[0],"catalog.json")))!["newDefaultLoadout"]!;
+void BadDefault(Action<System.Text.Json.Nodes.JsonNode> change)
+{
+ var node=loadoutNode.DeepClone();change(node);using var doc=JsonDocument.Parse(node.ToJsonString());
+ Reject(()=>CombatTestItemCatalog.ParseDefaultLoadout(doc.RootElement,CombatTestItemPins.Items),"malformed loadout rejected");
+}
+BadDefault(n=>n["entries"]![0]!["particular"]=int.MaxValue);
+BadDefault(n=>n["entries"]![0]!["equipmentSlot"]=1);
+BadDefault(n=>n["entries"]![1]=n["entries"]![0]!.DeepClone());
+BadDefault(n=>n["entries"]![0]!["genre"]=1);
+BadDefault(n=>n["entries"]!.AsArray().RemoveAt(0));
+BadDefault(n=>n["authority"]="original-GS-rule");
+BadDefault(n=>n["entries"]![0]!["extra"]=true);
+BadDefault(n=>n["entries"]![0]!["detail"]="2");
+var defaults=Fresh();Check(Apply(defaults,"grant-equipment") is null,"default grant level1");
+Check(defaults.AdventurePlayers[id].Inventory.Equipment.Count==0&&!defaults.CombatTestWorld!.Players[id].Items!.DefaultLoadoutApplied,"no early level1 default equip");
+defaults.Gameplay.Actors[id].Level=60;CombatTestItemPolicy.CompleteDefaultLoadoutIfReady(defaults,id);
+Check(defaults.AdventurePlayers[id].Inventory.Equipment.Count==5&&CombatTestItemPins.DefaultLoadout.All(d=>CombatTestItemPolicy.Matches(defaults.AdventurePlayers[id].Inventory.Items[defaults.AdventurePlayers[id].Inventory.Equipment[d.EquipmentSlot]],d)),"five default slots exact");
+Validate(Clone(defaults));checks++;string defaultsBefore=JsonSerializer.Serialize(defaults,BusinessStore.Json);
+CombatTestItemPolicy.CompleteDefaultLoadoutIfReady(defaults,id);Check(JsonSerializer.Serialize(defaults,BusinessStore.Json)==defaultsBefore,"default second call no mutation");
 Console.WriteLine($"PASS actual production Policy API {checks} checks: grant/equip/stats/view/unequip/serialize/revalidate, exact snapshot identity, conservation and refusal. Does not exercise GUI or whole BusinessStore world invariants.");

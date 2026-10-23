@@ -31,3 +31,7 @@ stdout应有504条有序PASS SKILL_BATCH_MANIFEST和一个完整JSON终态。Reg
 真实运行另需普通Host启动配置、新隔离存档和原证据守卫。三原图manifest默认剑none/白灰黑，9条CombatTest＋3条Move；131单技默认剑none/白兔，7条CombatTest＋1条Move，cast零基索引5、return6，四库存revision[5,5,6,7]。实际Hit/Miss或未知结果不能通过重试改写。两场同一实际producer、独立save，分别完成九buffer与前后PE/PDB和自然退出；runtimeSupportedSkillIds精确31。
 
 原状态条件、派生链、弹道和动作FX未因本QA扩展恢复；通用图标只声明未对应，不能称原图还原。组件、各场实际和历史结果分别记录。
+
+## Default loadout configuration identity revision
+
+The active item catalog now contains explicit NEW five-slot default-selection data. Its item rows are unchanged. BATCH_SOURCE_INDEX.json, the client admission pins, and all 13 active manifests are revised atomically; six exact-buffer test goldens are recomputed from those bytes. Old hash mentions above identify historical validation, not the new buffers. Historical evidence reports are not rewritten.

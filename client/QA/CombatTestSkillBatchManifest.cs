@@ -17,10 +17,10 @@ internal sealed class CombatTestSkillBatchManifest
 {
     internal const string Schema="real-field-skill-batch-route-v2";
     internal const string RegisteredPolicy="new-source-monster-single-impact-five-models-v2";
-    internal const string CoverageIndexIdentity="d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d";
+    internal const string CoverageIndexIdentity="ef6e2ef9a22bc9d4598001d6f250f2740c91c85252e683010ff7e156b73174a6";
     internal const string WireCatalogIdentity="866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e";
     internal const string RulesIdentity="0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb";
-    internal const string ItemCatalogIdentity="206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649";
+    internal const string ItemCatalogIdentity="63492b902dad38ff09a3b216af76b70b7a5c08e60554e15bdebf2469276f355d";
     internal const int MaximumManifestBytes=32768;
     private static readonly int[] Limits=[MaximumManifestBytes,65536,8*1024*1024,65536];
     private static readonly string[] Roles=["batch-manifest","coverage-index","coverage-data","item-catalog"];

@@ -117,7 +117,7 @@ internal sealed class CombatTestItemPolicy
     {
         if(proposal.CombatTestWorld?.Players.TryGetValue(characterId,out var test)!=true||test?.Items is not{} ledger||ledger.DefaultLoadoutApplied||
             !proposal.AdventurePlayers.TryGetValue(characterId,out var p)||proposal.Gameplay.Actors[characterId].Level<60||p.Hp<=0||!ledger.Grants.Any(g=>g.Action=="grant-equipment"))return;
-        foreach(var d in CombatTestItemPins.Items.Where(d=>!d.IsPotion&&(!d.IsWeapon||d.Detail==2)))
+        foreach(var d in CombatTestItemPins.DefaultLoadout)
         {
             if(p.Inventory.Equipment.ContainsKey(d.EquipmentSlot))continue;
             var item=p.Inventory.Items.Values.SingleOrDefault(i=>Definition(i)?.Key==d.Key);

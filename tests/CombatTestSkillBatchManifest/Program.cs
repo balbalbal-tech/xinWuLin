@@ -223,7 +223,7 @@ foreach(int id in new[]{128,129,130})
     ((JsonArray)requested["orderedActions"]!).Insert(5,"equip");RejectStrategy("new_sword_root_rejects_sabre_"+id,requested);
 }
 var actualWudang=CombatTestSkillBatchManifest.LoadFiles(args[3],args[0],args[1],args[2]);
-Check(actualWudang.ManifestSha256=="ab0666585cc09f1588a63914d1fc0dde6a2e6ba211e1b212cf7592cbd1fae527","actual_wudang_manifest_exact_buffer_identity");
+Check(actualWudang.ManifestSha256=="5207b712b97c3966041899f239f3cda91aa2b0ab7b40f1664b19d82715459ba5","actual_wudang_manifest_exact_buffer_identity");
 Check(actualWudang.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(128,1,0),(129,1,1),(130,1,2)}),"actual_wudang_manifest_exact_ids_levels_slots");
 Check(actualWudang.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_wudang_manifest_default_sword_none");
 Check(actualWudang.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
@@ -265,7 +265,7 @@ foreach(int id in qiIds)
     ((JsonArray)requested["orderedActions"]!).Insert(5,"equip");RejectStrategy("qi_root_rejects_sabre_"+id,requested);
 }
 var actualQi=CombatTestSkillBatchManifest.LoadFiles(args[4],args[0],args[1],args[2]);
-Check(actualQi.ManifestSha256=="b6630915f950d5693a239298b5923e803c6b9a0dc2e8054251811bf396f1266b","actual_qi_manifest_exact_buffer_identity");
+Check(actualQi.ManifestSha256=="24336cf7d6885228a369a933e0e1066b0f217c0160950698e65862a71df112cb","actual_qi_manifest_exact_buffer_identity");
 Check(actualQi.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(136,1,0),(2314,1,1),(2315,1,2)}),"actual_qi_manifest_exact_ids_levels_slots");
 Check(actualQi.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_qi_manifest_default_sword_none");
 Check(actualQi.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
@@ -308,7 +308,7 @@ foreach(int id in kunlunIds)
     ((JsonArray)requested["orderedActions"]!).Insert(5,"equip");RejectStrategy("kunlun_root_rejects_sabre_"+id,requested);
 }
 var actualKunlunPrimary=CombatTestSkillBatchManifest.LoadFiles(args[5],args[0],args[1],args[2]);
-Check(actualKunlunPrimary.ManifestSha256=="7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f","actual_kunlun_primary_manifest_exact_buffer_identity");
+Check(actualKunlunPrimary.ManifestSha256=="f38441072ca20ca85999ee258871b974bb516aab0a17d962c4485fdffc969049","actual_kunlun_primary_manifest_exact_buffer_identity");
 Check(actualKunlunPrimary.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(1020,1,0),(1021,1,1),(1024,1,2)}),"actual_kunlun_primary_manifest_exact_ids_levels_slots");
 Check(actualKunlunPrimary.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_kunlun_primary_manifest_default_sword_none");
 Check(actualKunlunPrimary.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
@@ -319,7 +319,7 @@ bool primaryDenied=false;try{BaselineFinite21Strategy.Require(actualKunlunPrimar
 Check(primaryDenied,"actual_kunlun_primary_manifest_rejected_by_baseline_finite21");
 BaselineFinite27Strategy.Require(actualKunlunPrimary);Check(true,"actual_kunlun_primary_manifest_admitted_by_finite27");
 var actualKunlunAdvanced=CombatTestSkillBatchManifest.LoadFiles(args[6],args[0],args[1],args[2]);
-Check(actualKunlunAdvanced.ManifestSha256=="3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776","actual_kunlun_advanced_manifest_exact_buffer_identity");
+Check(actualKunlunAdvanced.ManifestSha256=="f25440b0e9d3f457a864ca8e061862001547dada1cd0a9ca5e77c85ff1db10e7","actual_kunlun_advanced_manifest_exact_buffer_identity");
 Check(actualKunlunAdvanced.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(2343,1,0),(2344,1,1),(2345,1,2)}),"actual_kunlun_advanced_manifest_exact_ids_levels_slots");
 Check(actualKunlunAdvanced.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_kunlun_advanced_manifest_default_sword_none");
 Check(actualKunlunAdvanced.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
@@ -386,7 +386,7 @@ foreach(int id in new[]{1030,2410,2411})
     RejectPerturbedSkill("own_icon_root_rejects_empty_mapped_key_"+id,id,x=>x with{IconKey=""});
 }
 var actualRemainingThree=CombatTestSkillBatchManifest.LoadFiles(args[7],args[0],args[1],args[2]);
-Check(actualRemainingThree.ManifestSha256=="25a66a2eec4ae46ba536d8604761b5a781f04a2a79aad3a3469f049dfde53624","actual_remaining_three_manifest_exact_buffer_identity");
+Check(actualRemainingThree.ManifestSha256=="fc28167eae3cd34e1a9a97469bac0898591c39f4674645f47cff05db016ea0cf","actual_remaining_three_manifest_exact_buffer_identity");
 Check(actualRemainingThree.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(1030,1,0),(2410,1,1),(2411,1,2)}),"actual_remaining_three_manifest_exact_ids_levels_slots");
 Check(actualRemainingThree.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_remaining_three_manifest_default_sword_none");
 Check(actualRemainingThree.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&actualRemainingThree.ExpectedBusinessMutations==12&&actualRemainingThree.RouteSteps.SequenceEqual(new[]{new CombatTestBatchRouteStep(1030,"monster_10025","approach"),new CombatTestBatchRouteStep(2410,"monster_10026","approach"),new CombatTestBatchRouteStep(2411,"monster_10027","approach")}),"actual_remaining_three_manifest_declared_commands_and_saved_routes");
@@ -396,7 +396,7 @@ bool threeDenied=false;try{BaselineFinite27Strategy.Require(actualRemainingThree
 Check(threeDenied,"actual_remaining_three_manifest_rejected_by_baseline_finite27");
 CombatTestSkillBatchStrategy.Require(actualRemainingThree);Check(true,"actual_remaining_three_manifest_admitted_by_finite31");
 var actualGeneric131=CombatTestSkillBatchManifest.LoadFiles(args[8],args[0],args[1],args[2]);
-Check(actualGeneric131.ManifestSha256=="dbf37b900e51ed8e6b6acaf20d5af33faa7a618922e7bd69f580b41d932acb5f","actual_remaining_single_manifest_exact_buffer_identity");
+Check(actualGeneric131.ManifestSha256=="cfcfdff6b51cb7388cbebfe46fd945e69ddebc92b7a2bddd2a86c00d77d19e9f","actual_remaining_single_manifest_exact_buffer_identity");
 Check(actualGeneric131.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(131,1,0)}),"actual_remaining_single_manifest_exact_ids_levels_slots");
 Check(actualGeneric131.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_remaining_single_manifest_default_sword_none");
 Check(actualGeneric131.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","travel-return"})&&actualGeneric131.ExpectedBusinessMutations==8&&actualGeneric131.RouteSteps.SequenceEqual(new[]{new CombatTestBatchRouteStep(131,"monster_10025","approach")}),"actual_remaining_single_manifest_declared_commands_and_saved_routes");

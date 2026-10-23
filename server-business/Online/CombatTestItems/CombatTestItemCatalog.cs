@@ -59,6 +59,43 @@ internal sealed class CombatTestItemCatalog
             throw new InvalidDataException("combat_test_item_source_closure");
         Items = parsed.AsReadOnly();
     }
+    // Explicit NEW test loadout data, never a new item capability or a GS default rule.
+    internal static IReadOnlyList<CombatTestItemDefinition> ReadDefaultLoadout(IReadOnlyList<CombatTestItemDefinition> admitted)
+    {
+        using var stream = typeof(CombatTestItemCatalog).Assembly.GetManifestResourceStream("CombatTestItems.LegacySelection")
+            ?? throw new InvalidDataException("combat_test_item_embedded_manifest_missing");
+        if(stream.Length is <1 or >131072)throw new InvalidDataException("combat_test_item_source_budget");
+        byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=CombatTestItemPins.CatalogSha256)
+            throw new InvalidDataException("combat_test_item_source_hash");
+        using var document=JsonDocument.Parse(bytes);
+        return ParseDefaultLoadout(document.RootElement.GetProperty("newDefaultLoadout"),admitted);
+    }
+    internal static IReadOnlyList<CombatTestItemDefinition> ParseDefaultLoadout(JsonElement data,IReadOnlyList<CombatTestItemDefinition> admitted)
+    {
+        static void Shape(JsonElement e,params string[] names)
+        {
+            if(e.ValueKind!=JsonValueKind.Object||!e.EnumerateObject().Select(p=>p.Name).Order(StringComparer.Ordinal).SequenceEqual(names.Order(StringComparer.Ordinal)))
+                throw new InvalidDataException("combat_test_default_loadout_shape");
+        }
+        static int Number(JsonElement e,string name)=>e.GetProperty(name).ValueKind==JsonValueKind.Number&&e.GetProperty(name).TryGetInt32(out int n)?n:throw new InvalidDataException("combat_test_default_loadout_integer");
+        Shape(data,"schemaVersion","authority","entries");
+        if(Number(data,"schemaVersion")!=1||data.GetProperty("authority").ValueKind!=JsonValueKind.String||data.GetProperty("authority").GetString()!="NEW-isolated-test-default-empty-slot-selection"||data.GetProperty("entries").ValueKind!=JsonValueKind.Array)
+            throw new InvalidDataException("combat_test_default_loadout_schema");
+        var rows=data.GetProperty("entries");
+        if(rows.GetArrayLength()!=5)throw new InvalidDataException("combat_test_default_loadout_slots");
+        List<CombatTestItemDefinition> result=[];HashSet<int> slots=[];HashSet<string> keys=[];
+        foreach(var row in rows.EnumerateArray())
+        {
+            Shape(row,"genre","detail","particular","equipmentSlot");
+            int genre=Number(row,"genre"),detail=Number(row,"detail"),particular=Number(row,"particular"),slot=Number(row,"equipmentSlot");
+            var found=admitted.Where(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular).ToArray();
+            if(found.Length!=1||found[0].IsPotion||slot is <1 or >5||found[0].EquipmentSlot!=slot||!slots.Add(slot)||!keys.Add(found[0].Key))
+                throw new InvalidDataException("combat_test_default_loadout_binding");
+            result.Add(found[0]);
+        }
+        return result.AsReadOnly();
+    }
     // Static policy lookups use the same immutable manifest as the source verifier.
     // This is selection data only: the constructor still verifies the complete GS files.
     internal static IReadOnlyList<CombatTestItemDefinition> ReadPinnedDefinitions() =>

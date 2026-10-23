@@ -275,4 +275,38 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-config
  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
 }
+// Actual durable service history for both loadout ordering paths; never mutate resources to fake history.
+foreach(bool grantFirst in new[]{true,false})
+{
+ string name=grantFirst?"default-grant-then-grow":"default-grow-preserve-equipped";
+ using(var f=new Fixture(Path.Combine(runDirectory,name),true))
+ {
+  int nonce=0;
+  void CommandDefault(string a,Func<CombatTestActionRequest,CombatTestActionRequest>? edit=null)
+  {
+   Check(f.Service.Open(f.Caller).Accepted,"default menu open");var q=f.Request(a,++nonce);if(edit is not null)q=edit(q);
+   var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved,"default actual command "+a+": "+result.Code);
+  }
+  if(grantFirst)
+  {
+   CommandDefault("grant-equipment");Check(f.Store.State.AdventurePlayers[1].Inventory.Equipment.Count==0,"level1 does not auto-equip");CommandDefault("level-60");
+  }
+  else
+  {
+   CommandDefault("level-60");CommandDefault(CombatTestItemPolicy.ConfiguredSingleAction("0/5/29"));
+   var weapon=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Detail==5&&i.Particular==29);
+   CommandDefault("equip",q=>q with{ItemInstanceId=weapon.InstanceId,ItemGeneration=weapon.Generation,EquipmentSlot=2});CommandDefault("grant-equipment");
+   Check(f.Store.State.AdventurePlayers[1].Inventory.Equipment[2]==weapon.InstanceId,"existing weapon preserved");
+  }
+  var inv=f.Store.State.AdventurePlayers[1].Inventory;
+  Check(inv.Equipment.Count==5,"all five default slots filled");
+  foreach(var d in CombatTestItemPins.DefaultLoadout.Where(d=>grantFirst||d.EquipmentSlot!=2))Check(CombatTestItemPolicy.Matches(inv.Items[inv.Equipment[d.EquipmentSlot]],d),"configured default source match "+d.Key);
+  Check(f.Store.State.CombatTestWorld!.Players[1].Items!.DefaultLoadoutApplied,"loadout flag durable");BusinessStore.Validate(f.Store.State);checks++;
+ }
+ using(var store=QaEnvironment.OpenStore(Path.Combine(runDirectory,name),true))
+ {
+  BusinessStore.Validate(store.State);store.ValidateCombatTestExtra!(store.State);checks++;
+  Check(store.State.AdventurePlayers[1].Inventory.Equipment.Count==5&&store.State.CombatTestWorld!.Players[1].Items!.DefaultLoadoutApplied,"default loadout normal Store reopen");
+ }
+}
 Console.WriteLine($"PASS actual Service and Store {checks} checks; auth/owner/near-NPC/menu/request-shape/replay/conservation/durable-reopen/actual-cast/history. Service menu coverage included; rendered client GUI remains out of scope.");

@@ -4,14 +4,14 @@ using System.Text;
 using System.Text.Json;
 namespace Jianxia2.BusinessHost.CombatTestItems;
 
-// A separately pinned, additive source subset. Never edit the legacy 22-item
-// catalog/hash: persisted grants and original equipment continue to use it.
+// A separately pinned, additive source subset. The explicit legacy hash dependency
+// must move with a catalog revision; old isolated test saves are not migrated.
 internal sealed class CombatTestAppearanceWeaponCatalog
 {
     internal const string PolicyId = "new-source-appearance-weapons-isolated-combat-test-v1";
     internal const string Action = "grant-appearance-weapons";
     internal const string ManifestFile = "appearance-weapons.catalog.json";
-    internal const string CatalogSha256 = "ba2a1b598b4fd183f1a9d3d4fb88b0588b1026d2b40284bbac4278d15a07e678";
+    internal const string CatalogSha256 = "5452362ec9ca4d545b90445d192e9a440a1f98534464f5090cebaf06de090736";
     private const string WeaponSha256 = "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
     internal static readonly IReadOnlyList<CombatTestItemDefinition> Pins = CombatTestItemCatalog.ReadPinnedDefinitions(
         "CombatTestItems.AppearanceSelection",CatalogSha256,2,1,false);
