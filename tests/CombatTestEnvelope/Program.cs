@@ -16,6 +16,20 @@ Check(state.Menu.Count==7,"actual_seven_option_host_menu_shape");
 Check(!Read(reply with{State=state with{Menu=state.Menu.Where(m=>m.Action!="grant-configured-equipment").ToArray()}}),"missing_configured_batch_option_rejected");
 Check(!Read(reply with{State=state with{Menu=state.Menu.Select(m=>m.Action=="grant-configured-equipment"?m with{Action="grant-configured-anything"}:m).ToArray()}}),"unknown_configured_action_rejected");
 Check(!Read(reply with{State=state with{Menu=state.Menu.Append(state.Menu.Single(m=>m.Action=="grant-configured-equipment")).ToArray()}}),"duplicate_configured_batch_option_rejected");
+var singleOption=new CombatTestMenuOption(ConfiguredEquipmentGrantAction.ForSource(0,5,29),"selected",true);
+var selectedMenu=state.Menu.Append(singleOption).ToArray();
+Check(Read(reply with{State=state with{Menu=selectedMenu}}),"canonical_single_menu_admitted");
+Check(CombatTestEnvelope.IsTownAction(singleOption.Action),"single_controller_lease_gate");
+Check(!Read(reply with{State=state with{Menu=selectedMenu.Append(singleOption).ToArray()}}),"duplicate_single_rejected");
+foreach(string invalid in new[]{"grant-configured-item:00/5/29","grant-configured-item:+0/5/29","grant-configured-item:0/05/29","grant-configured-item:0/5/29 ","grant-configured-item:0/5/-1","grant-configured-item:0/5/2147483648","grant-configured-item:0/5/29/1"})
+{
+ Check(!ConfiguredEquipmentGrantAction.TryParse(invalid,out _,out _,out _),"canonical_parser_rejects_"+invalid);
+ Check(!CombatTestEnvelope.IsTownAction(invalid),"controller_rejects_"+invalid);
+ Check(!Read(reply with{State=state with{Menu=state.Menu.Append(singleOption with{Action=invalid}).ToArray()}}),"envelope_rejects_"+invalid);
+}
+var bounded=state.Menu.Concat(Enumerable.Range(1,ConfiguredEquipmentGrantAction.MaximumSelections).Select(n=>singleOption with{Action=ConfiguredEquipmentGrantAction.ForSource(0,5,n)})).ToArray();
+Check(Read(reply with{State=state with{Menu=bounded}}),"maximum_selection_menu");
+Check(!Read(reply with{State=state with{Menu=bounded.Append(singleOption with{Action=ConfiguredEquipmentGrantAction.ForSource(0,5,999)}).ToArray()}}),"selection_menu_overflow");
 Check(Read(reply with{Accepted=false,Saved=false,State=null,Code="combat_test_recovery_required"}),"matched_recovery_shape_preserved_for_controller");
 Check(Read(reply with{State=null}),"accepted_null_preserved_for_controller_recovery_not_success");
 Check(Read(reply with{Saved=false}),"accepted_unsaved_preserved_for_controller_recovery");

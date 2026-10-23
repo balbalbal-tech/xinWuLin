@@ -99,10 +99,16 @@ internal sealed partial class CombatTestService
                 new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
                 new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
                     row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
-                new(ConfiguredCombatTestItemCatalog.Action, "领取配置测试装备", ready && row?.Items?.Grants.Any(g => g.Action == ConfiguredCombatTestItemCatalog.Action) != true,
-                    row?.Items?.Grants.Any(g => g.Action == ConfiguredCombatTestItemCatalog.Action) == true ? "combat_test_configured_equipment_already_owned" : denied),
+                new(ConfiguredCombatTestItemCatalog.Action, "领取配置测试装备", ready && CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,ConfiguredCombatTestItemCatalog.Action) is null,
+                    CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,ConfiguredCombatTestItemCatalog.Action) ?? denied),
                 new("travel-out", "前往野外测试区", ready && a.Level == 60 && count > 0,
-                    a.Level == 60 && count > 0 ? denied : "combat_test_training_required")],
+                    a.Level == 60 && count > 0 ? denied : "combat_test_training_required"),
+                ..ConfiguredCombatTestItemCatalog.Registry.Definitions.Select(d=>
+                {
+                    string action=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
+                    string? unavailable=CombatTestItemPolicy.ConfiguredGrantUnavailable(row?.Items,action);
+                    return new CombatTestMenuOption(action,"领取配置装备："+d.Name,ready&&unavailable is null,unavailable??denied);
+                })],
             InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };
         return DecorateState?.Invoke(state, caller.CharacterId, view) ?? view;
     }
@@ -198,7 +204,7 @@ internal sealed partial class CombatTestService
     internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
-        if (request.Action is ("grant-appearance-weapons" or "grant-configured-equipment") && (request.TargetMap != 0 || request.SkillId != 0 ||
+        if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)) && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
         if (request.Action is not ("level-60" or "learn-all-skills")) return null;

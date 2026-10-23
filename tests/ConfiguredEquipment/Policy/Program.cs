@@ -14,6 +14,27 @@ OnlineState Clone(OnlineState state)=>JsonSerializer.Deserialize<OnlineState>(Js
 void Validate(OnlineState state)=>CombatTestItemPolicy.ValidatePlayer(state.AdventurePlayers[id],state.CombatTestWorld!.Players[id],state.Gameplay.Actors[id].Level);
 long sequence=0;
 string? Apply(OnlineState state,string action,long item=0,int generation=0,int slot=0){long n=++sequence;string operation=n.ToString("x32");var code=policy.Apply(state,id,action,item,generation,slot,operation,1000+n);if(code is null){state.CombatTestWorld!.Players[id].Receipts.Add(new(){OperationId=operation,Action=action,AcceptedUnixMs=1000+n,IntentSha256=new string('0',64)});Validate(state);}return code;}
+foreach(var d in configured)
+{
+ string single=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
+ var selectedState=Fresh();
+ Check(Apply(selectedState,single) is null,"single grants "+d.Key);
+ Check(selectedState.AdventurePlayers[id].Inventory.Items.Values.Single() is{} item&&CombatTestItemPolicy.Matches(item,d),"single exact source item "+d.Key);
+ Validate(Clone(selectedState));checks++;
+ string saved=JsonSerializer.Serialize(selectedState,BusinessStore.Json);
+ Check(Apply(selectedState,single)=="combat_test_configured_item_already_owned","single duplicate rejected");
+ Check(Apply(selectedState,ConfiguredCombatTestItemCatalog.Action)=="combat_test_configured_equipment_partial_issuance","single then batch rejected");
+ Check(JsonSerializer.Serialize(selectedState,BusinessStore.Json)==saved,"cross grant rejection unchanged");
+ foreach(var other in configured.Where(x=>x.Key!=d.Key))Check(Apply(selectedState,CombatTestItemPolicy.ConfiguredSingleAction(other.Key)) is null,"other selection remains available");
+ Check(selectedState.AdventurePlayers[id].Inventory.Items.Count==configured.Count,"all individual grants conserved");
+ string forgedJson=JsonSerializer.Serialize(selectedState,BusinessStore.Json).Replace(single,ConfiguredCombatTestItemCatalog.Action,StringComparison.Ordinal);
+ var forged=JsonSerializer.Deserialize<OnlineState>(forgedJson,BusinessStore.Json)!;
+ Reject(()=>Validate(forged),"single receipt cannot be relabelled batch");
+ var batchState=Fresh();Check(Apply(batchState,ConfiguredCombatTestItemCatalog.Action) is null,"batch before single");
+ Check(Apply(batchState,single)=="combat_test_configured_item_already_owned","batch then single rejected");
+}
+foreach(string invalid in new[]{"grant-configured-item:00/5/29","grant-configured-item:+0/5/29","grant-configured-item:0/05/29","grant-configured-item:0/5/029","grant-configured-item:0/5/29 ","grant-configured-item:0/5/-29","grant-configured-item:0/5/2147483648","grant-configured-item:0/5/29/1","grant-configured-item:0/5/999999"})
+ Check(!CombatTestItemPolicy.IsGrantAction(invalid),"noncanonical or undeployed selection rejected "+invalid);
 var s=Fresh();Validate(s);checks++;Check(CombatTestItemPolicy.Handles(ConfiguredCombatTestItemCatalog.Action),"generic configured grant recognized");
 Check(Apply(s,ConfiguredCombatTestItemCatalog.Action) is null,"actual Policy grant");var p=s.AdventurePlayers[id];var t=s.CombatTestWorld!.Players[id];Check(p.Inventory.Items.Count==configured.Count&&configured.All(d=>p.Inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"all configured definitions granted exactly once");var granted=p.Inventory.Items.Values.Single(i=>i.Genre==0&&i.Detail==5&&i.Particular==29);long instance=granted.InstanceId;
 Check(granted is{Genre:0,Detail:5,Particular:29,Name:"水火棍",Quantity:1,Weight:50,RequiredLevel:1,EquipmentSlot:2},"GS-derived actual inventory metadata");

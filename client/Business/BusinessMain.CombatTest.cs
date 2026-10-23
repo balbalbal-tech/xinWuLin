@@ -114,7 +114,7 @@ public partial class BusinessMain
     private void CombatTestNpcAction(CombatTestState shown,string action)
     {
         if(!ReferenceEquals(shown,_combatTestState)||!_combatTestNpcWanted||!_ui.CombatTestNpcOpen||
-            _ui.CombatTestNavigationRevision!=_combatTestNpcNavigation||!CombatTestEnvelope.TownActions.Contains(action,StringComparer.Ordinal)||
+            _ui.CombatTestNavigationRevision!=_combatTestNpcNavigation||!CombatTestEnvelope.IsTownAction(action)||
             shown.Menu.SingleOrDefault(x=>x.Action==action) is not{Enabled:true}||!CombatTestContactCurrent)return;
         if(action=="travel-out"&&AdventureMapProfiles.Find(105,10008) is null){_ui.SetAdventureNotice("野外地图客户端接线尚未就绪");return;}
         // The explicit user command takes priority over an outstanding read.
@@ -134,12 +134,12 @@ public partial class BusinessMain
             _adventureMovement is not{Moving:false,Saved:true} movement||!returning&&!AdventureGameplayReady||
             !returning&&_combatTestState!.Hp<=0)return false;
         var state=_combatTestState!;
-        if(CombatTestEnvelope.TownActions.Contains(intent.Action,StringComparer.Ordinal)&&
+        if(CombatTestEnvelope.IsTownAction(intent.Action)&&
             (!CombatTestContactCurrent||state.MenuToken.Length==0||state.MenuExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
              state.Menu.SingleOrDefault(m=>m.Action==intent.Action) is not{Enabled:true}))return false;
         var request=intent with{OperationId=Guid.NewGuid().ToString("N"),Generation=state.Generation,ExpectedActorRevision=state.ActorRevision,
             ExpectedPlayerRevision=state.PlayerRevision,ExpectedTestRevision=state.Revision,MovementSession=movement.Session,
-            MenuToken=CombatTestEnvelope.TownActions.Contains(intent.Action,StringComparer.Ordinal)?state.MenuToken:""};
+            MenuToken=CombatTestEnvelope.IsTownAction(intent.Action)?state.MenuToken:""};
         DispatchCombatTest(CombatTestOp.Command,request);return _combatTestRequest?.Request==request||_combatTestRequest?.Request is CombatTestActionRequest sent&&sent.OperationId==request.OperationId;
     }
     private void HandleCombatTestPacket(Packet packet)

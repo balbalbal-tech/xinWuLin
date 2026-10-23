@@ -54,7 +54,7 @@ internal static class CombatTestEnvelope
             if(state.ValueKind!=JsonValueKind.Null)
             {
                 if(!Object(state,StateFields)||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
-                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length)||!Array(state.GetProperty("items"),ItemFields,512))return false;
+                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
                 var combat=state.GetProperty("combat");
                 if(combat.ValueKind!=JsonValueKind.Null)
                 {
@@ -102,8 +102,8 @@ internal static class CombatTestEnvelope
             s.SkillPage<0||s.SkillPage>=s.SkillPageCount||!Hex(s.SkillCatalogSha256,64)||!Hex(s.LearnedSkillsSha256,64)||
             s.Skills is null||s.Skills.Count!=(detached?0:Math.Min(CombatTestContract.PageSizeFor(s.Combat?.DeploymentId),Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSizeFor(s.Combat?.DeploymentId))))||
             s.Skills.Any(x=>!Skill(x))||s.Skills.Select(x=>x.SkillId).Distinct().Count()!=s.Skills.Count||
-            s.Menu is null||s.Menu.Count!=(s.Map==100?TownActions.Length:FieldActions.Length)||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
-            !s.Menu.Select(m=>m.Action).ToHashSet(StringComparer.Ordinal).SetEquals(s.Map==100?TownActions:FieldActions)||
+            s.Menu is null||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
+            !ValidMenuActions(s.Menu.Select(m=>m.Action).ToArray(),s.Map)||
             s.Items is null||s.Items.Count>512||s.Items.Any(i=>!Item(i))||s.Items.Select(i=>i.InstanceId).Distinct().Count()!=s.Items.Count||
             s.EquippedWeaponType is <-1 or >14||s.InventoryFreeCells is <0 or >512||s.InventoryWeight<0||s.InventoryMaximumWeight<0||
             s.InventoryWeight>s.InventoryMaximumWeight||!Hex(s.ItemCatalogSha256,64)||s.CombatManaCost<0||s.CombatStaminaCost<0||s.CombatCooldownMs<0)return false;
@@ -111,6 +111,15 @@ internal static class CombatTestEnvelope
         return s.Combat is null||Combat(s.Combat,s.Map);
     }
     internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","grant-configured-equipment","travel-out"];
+    internal static bool IsTownAction(string? action)=>action is not null&&(TownActions.Contains(action,StringComparer.Ordinal)||ConfiguredEquipmentGrantAction.TryParse(action,out _,out _,out _));
+    private static bool ValidMenuActions(string[] actions,int map)
+    {
+        var unique=actions.ToHashSet(StringComparer.Ordinal);
+        if(unique.Count!=actions.Length)return false;
+        if(map!=100)return actions.Length==FieldActions.Length&&unique.SetEquals(FieldActions);
+        return actions.Length>=TownActions.Length&&actions.Length<=TownActions.Length+ConfiguredEquipmentGrantAction.MaximumSelections&&
+            TownActions.All(unique.Contains)&&actions.All(IsTownAction);
+    }
     private static readonly string[] FieldActions=["travel-return","reset-monsters"];
     private static bool Skill(CombatTestSkillSnapshot? s) => s is not null&&s.SkillId>0&&Text(s.Name,256,false)&&s.Faction>=0&&s.Route>=0&&
         s.Level>0&&s.MaxLevel>=s.Level&&s.MaxLevel<=10000&&s.Type>=0&&Text(s.Classification)&&Text(s.ExecutionKind,128,false)&&

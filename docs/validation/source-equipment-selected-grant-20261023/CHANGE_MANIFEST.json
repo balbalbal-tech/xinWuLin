@@ -1,0 +1,52 @@
+{
+  "baseCommit": "5da66ae489ac1427f7b6fb489f0fa2ab20d97aad",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "baselineBlob": "7697357fb1763b4ce95f0e80c91674bde2f2b090",
+      "sha256": "0bad8f940169a9d694a885d492e46325897c317fc680b3c819fa313bd5dd3896"
+    },
+    {
+      "path": "client/Business/CombatTestEnvelope.cs",
+      "baselineBlob": "1812e782dff3673d0ccaed3c3b284ca55f0aae73",
+      "sha256": "36874b1d03a8ad0b0bd40edb92ee680c020bb8882acc1c5a1e13ab3caada6a72"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestNpc.cs",
+      "baselineBlob": "8976e6d14e2f9619a0b9380925b1bb5c9b375e52",
+      "sha256": "bef93d6febbc156fae117eee78be9a84121e90eb901847248f21ab185ac76267"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "baselineBlob": "fd5b7d22c9bc721ce36ba6ca38cf59117b95ae33",
+      "sha256": "07d34eecfdf6957848d7506b2c436eaa271d05f7d3329070cd66f702b4dda27e"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "baselineBlob": "855b90e9255b450af9ecc80ad1c6558d51bb34d3",
+      "sha256": "ef44e8adcdd0043d93143cf5a3bc0771bff61a94d49b7082350bff361b21a919"
+    },
+    {
+      "path": "shared/ConfiguredEquipmentGrantAction.cs",
+      "baselineBlob": null,
+      "sha256": "b34ebd7f03149b6b36cb1528a90ad00a9e8c5827befc86f85432a5a47d4dce83"
+    },
+    {
+      "path": "tests/CombatTestEnvelope/Program.cs",
+      "baselineBlob": "42ef81860d78351423a83f735ddfd351eb6f2e6f",
+      "sha256": "90bbcafbc52aa61ff34ea302436293bcfe5c55b0309726b1548ef5c6751bab7b"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Policy/Program.cs",
+      "baselineBlob": "f0e5a58435918d08476c0fb04f5c113e9799d87d",
+      "sha256": "8872d78c8619fbac821bd22f31fe0a5dbf35d6154ee0eccda8a2d15ba91612d9"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Service/Program.cs",
+      "baselineBlob": "b4de807d1a5f1b7e4c506f71472b893cea354ec8",
+      "sha256": "c6eaec9c9a1808967ccd271f1e0034a5ee2582470d741567f55a15f7ce4adb76"
+    }
+  ],
+  "validation": "Python canonical/action-overlap model and bounded source call-path checks passed. C# tests prepared, not compiled or executed. No gameplay acceptance.",
+  "scope": "Current configured selection only (2 deployed items). No alias activation, source changes, arbitrary GS item permission, or new wire fields. Batch receipts unchanged; overlap rejected."
+}

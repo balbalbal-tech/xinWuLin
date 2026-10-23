@@ -46,6 +46,36 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-configured-
  var inventory=reopened.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"durable store reopened exact configured definition set");
  Check(reopened.State.CombatTestWorld!.Players[1].Items!.Grants.Single().CatalogSha256==ConfiguredCombatTestItemCatalog.Registry.Identity,"store same embedded snapshot identity");
 }
+using(var f=new Fixture(Path.Combine(args[0],"new-selected-service-save"),true))
+{
+ int nonce=500;
+ foreach(var d in configured)
+ {
+  string selected=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
+  Check(CombatTestService.KnownAction(selected)&&CombatTestService.RequiresNpc(selected),"selected action has NPC authority");
+  Check(f.Service.Open(f.Caller).Accepted,"single open menu");
+  Check(f.Service.View(f.Caller)!.Menu.Single(m=>m.Action==selected).Enabled,"single offered");
+  var q=f.Request(selected,++nonce);
+  var extra=f.Service.Command(f.Caller,q with{OperationId=(++nonce).ToString("x32"),TargetMap=1});
+  Check(!extra.Accepted&&extra.Code=="combat_test_extraneous_fields","single rejects extraneous fields");
+  var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved,"single durable commit");
+  string after=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+  var replay=f.Service.Command(f.Caller,q);Check(replay.Accepted&&replay.WasReplay&&JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==after,"single observational replay");
+  Check(f.Service.Open(f.Caller).Accepted,"single reopen menu");
+  var duplicate=f.Service.Command(f.Caller,f.Request(selected,++nonce));
+  Check(!duplicate.Accepted&&duplicate.Code=="combat_test_configured_item_already_owned","single duplicate command denied");
+  var batch=f.Service.Command(f.Caller,f.Request(action,++nonce));
+  Check(!batch.Accepted&&batch.Code=="combat_test_configured_equipment_partial_issuance","single cannot bypass through batch");
+  BusinessStore.Validate(f.Store.State);checks++;
+ }
+}
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(args[0],"new-selected-service-save"),true))
+{
+ BusinessStore.Validate(reopened.State);checks++;
+ var inventory=reopened.State.AdventurePlayers[1].Inventory;
+ Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"individual receipts durable exact set");
+ Check(reopened.State.CombatTestWorld!.Players[1].Items!.Grants.Count==configured.Count,"one receipt per selected item");
+}
 // Real command/cast/replay regression: the generic grant must enter issuedBefore.
 using(var f=new Fixture(Path.Combine(args[0],"new-configured-cast-save"),true))
 {

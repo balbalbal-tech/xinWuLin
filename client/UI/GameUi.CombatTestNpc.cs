@@ -28,7 +28,7 @@ public partial class GameUi
         foreach(var (action,buttons) in _combatTestNpcButtons)
         {
             var option=_combatTestNpcState?.Menu.SingleOrDefault(m=>m.Action==action);
-            bool complete=option?.Code is "combat_test_already_level60" or "combat_test_already_learned" or "combat_test_appearance_weapons_already_owned" or "combat_test_configured_equipment_already_owned";
+            bool complete=option?.Code is "combat_test_already_level60" or "combat_test_already_learned" or "combat_test_appearance_weapons_already_owned" or "combat_test_configured_equipment_already_owned" or "combat_test_configured_item_already_owned";
             bool enabled=action=="close"||option?.Enabled==true&&(action!="travel-out"||_combatTestTravelAvailable&&CombatTestTrainingPresentation.Ready(_combatTestNpcState!));
             if(option is not null&&_combatTestNpcLabels.TryGetValue(action,out var label)&&GodotObject.IsInstanceValid(label))
             {
