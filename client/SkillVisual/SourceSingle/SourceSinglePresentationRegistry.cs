@@ -7,7 +7,7 @@ namespace Jianxia2.Client.SkillVisual.SourceSingle;
 
 public enum SourceSingleLayerStatus { Empty, Supported, Unresolved }
 public enum SourceSingleEffectStage { Chant, Channel, Cast, Cleanup }
-public enum SourceSinglePlaybackEndPolicy { ReleaseAtLastSourceKey }
+public enum SourceSinglePlaybackEndPolicy { ReleaseAtLastSourceKey, HoldLastKeyUntilPlaybackEnd }
 
 /// <summary>A reviewed body/curve identity. Paths are original source skeleton paths,
 /// not resource paths supplied by a response, Lua script, or arbitrary descriptor.</summary>
@@ -69,6 +69,22 @@ public sealed class SourceSinglePresentationProfile
     internal SourceSinglePresentationProfile() { }
 
     public bool SupportsSkillLevel(int level) => level >= MinimumSkillLevel && level <= MaximumSkillLevel;
+
+    // Preserve every source key at 1x speed. Holding only extends the terminal pose;
+    // it never truncates keys or time-warps the animation to a gameplay stage clock.
+    internal bool SupportsPlayback(SourceSingleBodyVariant body)
+    {
+        if (!double.IsFinite(body.KeyExtent) || body.KeyExtent is <= 0 or > 60 ||
+            !double.IsFinite(body.PlaybackDurationSeconds) || body.PlaybackDurationSeconds is <= 0 or > 60)
+            return false;
+        return PlaybackEndPolicy switch
+        {
+            SourceSinglePlaybackEndPolicy.ReleaseAtLastSourceKey => body.PlaybackDurationSeconds == body.KeyExtent,
+            SourceSinglePlaybackEndPolicy.HoldLastKeyUntilPlaybackEnd => body.PlaybackDurationSeconds >= body.KeyExtent,
+            _ => false
+        };
+    }
+
     public bool TryGetBody(int appearanceId, out SourceSingleBodyVariant body)
     {
         body = Bodies.FirstOrDefault(b => b.AppearanceId == appearanceId)!;

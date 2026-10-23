@@ -114,7 +114,7 @@ internal static class SourceSinglePresentationConfiguration
                 string.IsNullOrEmpty(b.CurveIdentity) || string.IsNullOrEmpty(b.ClipName) ||
                 string.IsNullOrEmpty(b.SkeletonName) || !double.IsFinite(b.KeyExtent) || b.KeyExtent <= 0 ||
                 !double.IsFinite(b.SerializedStopTime) || b.SerializedStopTime <= 0 ||
-                !double.IsFinite(b.PlaybackDurationSeconds) || b.PlaybackDurationSeconds <= 0 ||
+                !double.IsFinite(b.PlaybackDurationSeconds) || b.PlaybackDurationSeconds <= 0 || !p.SupportsPlayback(b) ||
                 !LocalPath(b.ProfilePath, "SkillVisual/", ".json") ||
                 !LocalPath(b.ModelPath, "res://assets/characters/", ".gltf") ||
                 !ValidSound(b.ChannelSoundKey, b.ChannelSoundPath) || b.ChannelLocalDelayMilliseconds < 0 ||
