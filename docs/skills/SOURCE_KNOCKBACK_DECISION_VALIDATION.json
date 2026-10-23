@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "fe8960990c5e42ed1ac4089a61d9fcf989737455",
+  "runtimeConsumers": 0,
+  "build": {
+    "configuration": "Release",
+    "checked": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "run": {
+    "checks": 249632,
+    "passed": true,
+    "scope": "Pure supplied-input decisions; no original GS execution, queue, movement, terrain or skill activation"
+  },
+  "logs": [
+    {
+      "name": "build-final3.log",
+      "bytes": 550,
+      "sha256": "fc80b49a8cfc55f561d459722e01987869e7f4cd6b4c095c06744936d9bd4c0e"
+    },
+    {
+      "name": "run-final3.log",
+      "bytes": 144,
+      "sha256": "01d83dcc5a189bb7d19da8e3790326710764b757965bc7cafebd0faa529089aa"
+    }
+  ],
+  "codeInputs": [
+    {
+      "path": "server/GS/SourceKnockbackDecision/KnockbackStepDecision.cs",
+      "sha256": "7bb6eb199c4e5e0d0ceaa582f3bf324fe61c3b40f9676d25967a70c4cc0c0b80"
+    },
+    {
+      "path": "server/GS/SourceKnockbackDecision/Recovered.GsSourceKnockbackDecision.csproj",
+      "sha256": "a2e187eb3e913c4e6695508167d37097a1f9d5fc30b5edbb10d40c5b6f945916"
+    },
+    {
+      "path": "tests/SourceKnockbackDecision/Program.cs",
+      "sha256": "9ea196c2591cb4b14a64a885632a67f028a78a10a3b4a426beb92dee9b9a9b42"
+    },
+    {
+      "path": "tests/SourceKnockbackDecision/SourceKnockbackDecision.csproj",
+      "sha256": "3b1cb4149ce39ebf4af46aa58c989980254a1268281ed86860392083df48771c"
+    }
+  ],
+  "initialFailure": {
+    "kind": "test oracle checked uint cast overflow",
+    "productionChangedToPass": false,
+    "fixedBy": "explicit unchecked unsigned ordering cast in independent test oracle"
+  },
+  "notRun": [
+    "original ELF",
+    "original Lua",
+    "native movement",
+    "Host",
+    "network listener",
+    "game"
+  ],
+  "providerNewPaths": "All seven exact target paths returned NOT_FOUND at baseCommit; no existing source modified."
+}

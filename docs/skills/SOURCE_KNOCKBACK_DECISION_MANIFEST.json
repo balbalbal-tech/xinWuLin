@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "fe8960990c5e42ed1ac4089a61d9fcf989737455",
+  "scope": "Standalone three raw knockback decision models only; no skill or movement integration",
+  "files": [
+    {
+      "path": "docs/skills/SOURCE_KNOCKBACK_DECISION.md",
+      "status": "added",
+      "bytes": 5879,
+      "sha256": "755c3339eff7e9b731082f9382061f2a2ab6626dfa026ba7da4fef6a8bfe0fc6",
+      "gitBlob": "9e308dca6becef34201587c90e37873fa783b73f"
+    },
+    {
+      "path": "docs/skills/SOURCE_KNOCKBACK_DECISION_PROOF.json",
+      "status": "added",
+      "bytes": 8625,
+      "sha256": "996e53e5d1f12a6752dc0a856246a9928d6b14daab31c733b42a9031ccf4a0e0",
+      "gitBlob": "69dab9c59db92351f429f2998a2b80c81b9a5aca"
+    },
+    {
+      "path": "docs/skills/SOURCE_KNOCKBACK_DECISION_VALIDATION.json",
+      "status": "added",
+      "bytes": 1868,
+      "sha256": "fb1576d6ad9fcffe0623c04e1d299c487ea9199291d095e7bcf1ba37b6c0590b",
+      "gitBlob": "8afb030f58796ee3d55871f485b9ceeee04c1cfe"
+    },
+    {
+      "path": "server/GS/SourceKnockbackDecision/KnockbackStepDecision.cs",
+      "status": "added",
+      "bytes": 4148,
+      "sha256": "7bb6eb199c4e5e0d0ceaa582f3bf324fe61c3b40f9676d25967a70c4cc0c0b80",
+      "gitBlob": "0ab3babde55c0c9906a3d326f406ab293ba9e119"
+    },
+    {
+      "path": "server/GS/SourceKnockbackDecision/Recovered.GsSourceKnockbackDecision.csproj",
+      "status": "added",
+      "bytes": 296,
+      "sha256": "a2e187eb3e913c4e6695508167d37097a1f9d5fc30b5edbb10d40c5b6f945916",
+      "gitBlob": "158b0887734591b2c7d0a8d7032a3ad3c2f0bcd7"
+    },
+    {
+      "path": "tests/SourceKnockbackDecision/Program.cs",
+      "status": "added",
+      "bytes": 5873,
+      "sha256": "9ea196c2591cb4b14a64a885632a67f028a78a10a3b4a426beb92dee9b9a9b42",
+      "gitBlob": "0cfa2bdc70b78c215fdc9bd542bebcb4123f40bd"
+    },
+    {
+      "path": "tests/SourceKnockbackDecision/SourceKnockbackDecision.csproj",
+      "status": "added",
+      "bytes": 463,
+      "sha256": "3b1cb4149ce39ebf4af46aa58c989980254a1268281ed86860392083df48771c",
+      "gitBlob": "591018ffca1a9bcf96f049310b28461bc8fbc2c9"
+    }
+  ]
+}

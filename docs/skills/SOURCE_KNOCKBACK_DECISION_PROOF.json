@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "binarySha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "binaryExecuted": false,
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "ranges": [
+    {
+      "label": "named handler",
+      "start": "0x72abe4",
+      "endExclusive": "0x72ad1a",
+      "fileOffset": "0x32abe4",
+      "length": 310,
+      "sha256": "c8897bf6f7dd133b773f64d5d82659b1dc449fa3590bf2af99e57e9fa0230ab1"
+    },
+    {
+      "label": "immunity comparison",
+      "start": "0x4d4a00",
+      "endExclusive": "0x4d4a20",
+      "fileOffset": "0xd4a00",
+      "length": 32,
+      "sha256": "e984d08b6c867a672e94caf1f08ad7981f867e51d69900e6b8da8671ec5e5360"
+    },
+    {
+      "label": "LCG bounded draw",
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "fileOffset": "0xb628c6",
+      "length": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26"
+    },
+    {
+      "label": "min signed comparison",
+      "start": "0x5d816b",
+      "endExclusive": "0x5d8194",
+      "fileOffset": "0x1d816b",
+      "length": 41,
+      "sha256": "5e64aea548cd4399528591ad0bd8892922425079259248fbd1d26cf3db067916"
+    },
+    {
+      "label": "max signed comparison",
+      "start": "0x4a2a40",
+      "endExclusive": "0x4a2a68",
+      "fileOffset": "0xa2a40",
+      "length": 40,
+      "sha256": "8bb4e9816b69ac15b97ae66976aebeaf01b82638b5c769d67cbec8bbc92eba31"
+    },
+    {
+      "label": "constructor handler registration block",
+      "start": "0x70eb5e",
+      "endExclusive": "0x70eb7f",
+      "fileOffset": "0x30eb5e",
+      "length": 33,
+      "sha256": "7b263881b19454515cd81ad09c04f43225b1b2a60569974b7501d4282dd43f0e"
+    },
+    {
+      "label": "damage name table index7",
+      "start": "0x13b5d40",
+      "endExclusive": "0x13b5d60",
+      "fileOffset": "0xfb5d40",
+      "length": 32,
+      "sha256": "df974d6825294173448db95f9c755252ef9b0186cd10b1d3106b3f44c4dbc5a0"
+    },
+    {
+      "label": "damage name lookup index store",
+      "start": "0x6a7458",
+      "endExclusive": "0x6a74a0",
+      "fileOffset": "0x2a7458",
+      "length": 72,
+      "sha256": "e5a0e19bcf76d67e533c30b8dd84c79640b099befd9ba3baa2ae69b9b9feea9e"
+    },
+    {
+      "label": "enqueue helper with guards",
+      "start": "0x5aca52",
+      "endExclusive": "0x5acce2",
+      "fileOffset": "0x1aca52",
+      "length": 656,
+      "sha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858"
+    },
+    {
+      "label": "outer increment before pump",
+      "start": "0x5aa957",
+      "endExclusive": "0x5aaa6f",
+      "fileOffset": "0x1aa957",
+      "length": 280,
+      "sha256": "434fd00839501418c6722789826d8ca2aef1999a490dee20923362cd2427fe8d"
+    },
+    {
+      "label": "outer member-function dispatch",
+      "start": "0x5aaa6f",
+      "endExclusive": "0x5aaada",
+      "fileOffset": "0x1aaa6f",
+      "length": 107,
+      "sha256": "ae2ac9c9dbb1a91baea10d33729c8ab71871ea787f8868d81cc4b763ef0f4713"
+    },
+    {
+      "label": "queue to current24byte event and initializer",
+      "start": "0x5af421",
+      "endExclusive": "0x5af499",
+      "fileOffset": "0x1af421",
+      "length": 120,
+      "sha256": "3940b5a1c1a733a8b0b2e26e0acfca826d634a265bb3f83b9514d7a9f2371484"
+    },
+    {
+      "label": "event10 jump table entry",
+      "start": "0x138773c",
+      "endExclusive": "0x1387740",
+      "fileOffset": "0xf8773c",
+      "length": 4,
+      "sha256": "7b610a105d2755963c5117d2e1496c007fff64a21c328403ee0595377c3968b6"
+    },
+    {
+      "label": "event10 init dispatch",
+      "start": "0x5ae716",
+      "endExclusive": "0x5ae72e",
+      "fileOffset": "0x1ae716",
+      "length": 24,
+      "sha256": "1c64f9e511c61db87583ee09a6522cc5a70d03ec472e6b7c51f8c889066e9a7f"
+    },
+    {
+      "label": "event10 initializer",
+      "start": "0x5ba33e",
+      "endExclusive": "0x5ba3ad",
+      "fileOffset": "0x1ba33e",
+      "length": 111,
+      "sha256": "9bb4b0ccd4d9858c203402b21a4c96a10341f344b1226bba58ace1da367309a2"
+    },
+    {
+      "label": "state9 member function pointer",
+      "start": "0x1c22650",
+      "endExclusive": "0x1c22660",
+      "fileOffset": "0x1622650",
+      "length": 16,
+      "sha256": "a7a4f25620a53f75eed760011d7fc5f50e6e38a2dee032fcafdefe1c7accc76a"
+    },
+    {
+      "label": "complete state9 callback",
+      "start": "0x5bf086",
+      "endExclusive": "0x5bf1e6",
+      "fileOffset": "0x1bf086",
+      "length": 352,
+      "sha256": "d5809a1d64c01c8da4dc4397e7f4c14c844d70dd4d7bb0ab4dbc52b790786a27"
+    },
+    {
+      "label": "termination signed count compare",
+      "start": "0x5b55b6",
+      "endExclusive": "0x5b55e4",
+      "fileOffset": "0x1b55b6",
+      "length": 46,
+      "sha256": "b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca"
+    },
+    {
+      "label": "complete downstream movement helper, NOT modeled",
+      "start": "0x5bc02c",
+      "endExclusive": "0x5bc85e",
+      "fileOffset": "0x1bc02c",
+      "length": 2098,
+      "sha256": "e3416b043180ddf800b3dfb281386375d8dad52c372f2acaa52ac92bb948b255"
+    },
+    {
+      "label": "geometry query bridge, NOT modeled",
+      "start": "0x5ea652",
+      "endExclusive": "0x5ea6dd",
+      "fileOffset": "0x1ea652",
+      "length": 139,
+      "sha256": "b65e31305c8ba34696a5a5f056a58c9ce5a7584864daa43086201f5b068e59f6"
+    },
+    {
+      "label": "direction trig access bounds",
+      "start": "0x4c16d0",
+      "endExclusive": "0x4c1715",
+      "fileOffset": "0xc16d0",
+      "length": 69,
+      "sha256": "e4e9e6d7ba99cdf03c0d673f469e98be77fd07b00e32ef671286c4f5d7fd7077"
+    }
+  ],
+  "skillsSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "selectedSourceRows": [
+    {
+      "id": 52,
+      "physicalLine": 51,
+      "rowSha256": "5440e9267c4992d8f42211e4c318aa742ded4b3dd55965b7588949574b7e05e2",
+      "fields": {
+        "Name": "袈裟伏魔神通",
+        "Type": "1",
+        "WeaponLimit": "256",
+        "UseAR": "0",
+        "NextSkillID": "",
+        "NextSkillWaitTime": "",
+        "FollowingSkillID": "",
+        "MissleID": "6",
+        "MissleWaitTime": "27",
+        "SubSkill1ID": "202",
+        "MissleNum": "1",
+        "LvlSetScript": "\\script\\skill\\少林禅僧\\袈裟伏魔神通.lua"
+      }
+    },
+    {
+      "id": 202,
+      "physicalLine": 191,
+      "rowSha256": "05af8ecf54e75e8922a789a5873b47587cd0c0f2b823e8d19d01d4342bd6dc7e",
+      "fields": {
+        "Name": "袈裟伏魔神通(招)",
+        "Type": "1",
+        "WeaponLimit": "256",
+        "UseAR": "0",
+        "NextSkillID": "203",
+        "NextSkillWaitTime": "1",
+        "FollowingSkillID": "",
+        "MissleID": "6",
+        "MissleWaitTime": "27",
+        "SubSkill1ID": "",
+        "MissleNum": "1",
+        "LvlSetScript": "\\script\\skill\\少林禅僧\\袈裟伏魔神通(招).lua"
+      }
+    },
+    {
+      "id": 203,
+      "physicalLine": 192,
+      "rowSha256": "d649db18ad0d9f876cd2c192df7fcf655c2c6222fc4690c1c9e44b18ce8d06ba",
+      "fields": {
+        "Name": "袈裟伏魔神通(招子)",
+        "Type": "1",
+        "WeaponLimit": "256",
+        "UseAR": "0",
+        "NextSkillID": "",
+        "NextSkillWaitTime": "",
+        "FollowingSkillID": "",
+        "MissleID": "51",
+        "MissleWaitTime": "1",
+        "SubSkill1ID": "",
+        "MissleNum": "1",
+        "LvlSetScript": "\\script\\skill\\少林禅僧\\袈裟伏魔神通(招子).lua"
+      }
+    }
+  ],
+  "luaPins": [
+    {
+      "path": "script/skill/少林禅僧/袈裟伏魔神通(招).lua",
+      "sha256": "9f87f17af5c12df8e307c0b9c95d435119902deadaf71620608e204377750b4c",
+      "bytes": 1105,
+      "gitBlob": "6f6b3e0b0b6b9b2100ac85911458af36f1c55e50"
+    },
+    {
+      "path": "script/skill/少林禅僧/袈裟伏魔神通(招子).lua",
+      "sha256": "e0cc637dacf8b0d8a3c695430023c83239442051d30d6a6b2610dbaa0740e688",
+      "bytes": 1012,
+      "gitBlob": "ac57369ff1553190a3e140b1a1be7ae5af2469d0"
+    },
+    {
+      "path": "script/skill/少林禅僧/袈裟伏魔神通.lua",
+      "sha256": "f2b8b64e784da73cc871499a4f300c4f0423e7c060ea59f64b5750b4f3a56f54",
+      "bytes": 1356,
+      "gitBlob": "a88d43fdb90cd053607934a57cdf32087e94e0e2"
+    }
+  ],
+  "boundaries": [
+    "Range hashes cover selected source blocks, not a proof of the whole GS program.",
+    "Three pure models do not establish a queued event, terrain acceptance or world displacement.",
+    "Named KnockBack registration is established; full DAMAGE index7-to-handler mapping remains open.",
+    "Source52 uses missile6, child202 then Next203 missile51; those profiles and the historical display FK remain open."
+  ]
+}
