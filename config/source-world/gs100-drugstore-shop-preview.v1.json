@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "nativeSemantics": "GS-ecc28850-static-sale-index-v1",
+  "buySell": {
+    "relativePath": "buysell.txt",
+    "sha256": "73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee"
+  },
+  "goods": {
+    "relativePath": "goods.txt",
+    "sha256": "b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56"
+  },
+  "bindings": [
+    {
+      "originIdentitySha256": "b0f0fb23c322c4b51a51ee2180e205f7040cf74e27fb728b9d0fe1e4b45a8c92",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\药店老板.lua",
+      "script": {
+        "relativePath": "drugstore-original.lua",
+        "sha256": "096f89b8e97a8b58cdd36b4e10da22b265585b576fb9c584a782a43c05a9682e"
+      },
+      "saleArgument": 30
+    }
+  ]
+}

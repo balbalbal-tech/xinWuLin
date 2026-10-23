@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "checks": 526,
+  "sourceMap": 100,
+  "fixedCreated": 38,
+  "dynamicRoots": 0,
+  "sourceHp": null,
+  "sourceLevel": null,
+  "effectiveHp": 1,
+  "effectiveLevel": 0,
+  "engineKind": 0,
+  "engineRecovery": 0,
+  "originalInitializationReplayed": false,
+  "originalDistributionRestored": false,
+  "gameRun": false,
+  "listenerOpened": false,
+  "combatEnabled": false,
+  "fixedIdentity": "8ccf06fe2a60097888c84d9361234176ea57839a2491b69d1b4c21effecd829c",
+  "shopIdentity": {
+    "version": 1,
+    "profile": "NEW-fixed-source-shop-preview-v1",
+    "fixed": {
+      "version": 2,
+      "profile": "NEW-fixed-region-presentation-v2",
+      "sourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+      "fixedPlanSha256": "8ccf06fe2a60097888c84d9361234176ea57839a2491b69d1b4c21effecd829c",
+      "visualCatalogSha256": "7c55cf269c99f0fa23904c1b15cbec276f90699160f867d634f0b33ec45a288d",
+      "initializationPolicySha256": "3209a463ac99cbf695dce8dbb25e86d75dda03f2cb9b1d7381d5e519d7afe3b5",
+      "projectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+      "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    "catalogSha256": "41600d789cb46964256eff17341a05c0ed9100a0507bb976e0ade74487512f4c"
+  },
+  "offers": 24,
+  "canTransact": false,
+  "hostInitialized": true,
+  "hostRequestExecuted": false,
+  "hostDistanceRejectionExecuted": false,
+  "baseCommit": "3de612ab5254c9eea473bed7b277a01a164080ee",
+  "productionCSharpChanges": 0,
+  "builds": [
+    {
+      "log": "build-01.log",
+      "sha256": "d57e9d3e1f991b4d3f8e811e499c38ca0319ab834dd7d465d1ca92150dd67525",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "build-cli.log",
+      "sha256": "1f6aeab74719b1ef41e9f61834bc2148fe6fd9bc7c51c299ef9bf8eec82e9319",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "actualCliExecuted": true,
+  "publicByteChecks": [
+    {
+      "path": "public-contract.json.fixed.json",
+      "sha256": "b0a762bedd5bdcb557319263c2f777986a3f26577925cdce09e184d2bf648a63",
+      "apiVsCliIdentical": true
+    },
+    {
+      "path": "public-contract.json.shop-preview.json",
+      "sha256": "466f0a708dc38ba4c52107c2fc2f658086898ebf96880d5c80c109462bd35af2",
+      "apiVsCliIdentical": true
+    }
+  ],
+  "priorFixedPublicContractUnchanged": true,
+  "specSha256": "690780280243a60475c791067bfe3d39e4965caa6393b78fb3c4535d3c7d6dc9",
+  "sourcePins": [
+    {
+      "relativePath": "buysell.txt",
+      "sha256": "73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee",
+      "bytes": 47937
+    },
+    {
+      "relativePath": "goods.txt",
+      "sha256": "b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56",
+      "bytes": 153317
+    },
+    {
+      "relativePath": "drugstore-original.lua",
+      "sha256": "096f89b8e97a8b58cdd36b4e10da22b265585b576fb9c584a782a43c05a9682e",
+      "bytes": 241
+    }
+  ],
+  "exactPinnedConsumers": [
+    {
+      "path": "shared/SourceWorld/SourceTypedFixedPlan.cs",
+      "gitBlob": "614b765ac4491c2fc3deadbe812301763a1c8dc0"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedShopPreviewWire.cs",
+      "gitBlob": "7e62253fe6b206d77e1510520265a5dd9adcecbb"
+    },
+    {
+      "path": "server-business/Online/SourceFixedShopPreviewCatalog.cs",
+      "gitBlob": "c43e7c6c39f5bf6e6976be524343fbfcffecd1a5"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceFixedShopPreview.cs",
+      "gitBlob": "f8bfd659978e189aa02c4da76c8efa72c2db7516"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs",
+      "gitBlob": "ee2b0b754b7c05073cca82c2b831b52664fcf153"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs",
+      "gitBlob": "6457b9bb47108d90f1af5bd96f62548b852f1ab5"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FixedShopPreview.cs",
+      "gitBlob": "813e9a1f6e0a0d98518258bd018605dc938e75b2"
+    },
+    {
+      "path": "tools/source-contract-preparation/attach_shop_preview_input.py",
+      "gitBlob": "b482f988fabd07a3885c4b614facf78aad0ed98d"
+    },
+    {
+      "path": "tools/source-contract-preparation/Program.cs",
+      "gitBlob": "c815dfc1269a4fe9189e83873d2a765ade84ad7b"
+    },
+    {
+      "path": "tools/source-contract-preparation/SourceContractPreparation.csproj",
+      "gitBlob": "f056692aac784ea212ae7196b90fa8fe15bd21e9"
+    }
+  ],
+  "limitations": [
+    "Host network request, server distance/peer-epoch/lease rejection not executed: no offline Peer transport seam",
+    "Client capability negotiation result is a protocol-state test using actual catalog, not a received Host reply",
+    "No menu page invented, no UI rendering or transaction test",
+    "Isolated previously verified closure with exact default scalar/shop leaves, not whole current repository build",
+    "No original GS/game/listener/deployment/old save"
+  ]
+}
