@@ -28,6 +28,7 @@ public sealed class SourceStationaryNativeSeed
 
 public sealed partial class Recovered_NpcFreshConstruction
 {
+    private SourceStationaryNativeSeed? stationaryInitialization;
     // Separate from the old NEW fixture initializer. No display prototype is
     // accepted, and no old +14d0/1183 health or respawn guard is changed.
     internal void NewInitializeUnpublishedSourceStationary(SourceStationaryNativeSeed seed,
@@ -70,7 +71,7 @@ public sealed partial class Recovered_NpcFreshConstruction
             currentReferences[0xc50]=this;
             for(int i=0;i<8;i++)WriteCurrent(0xc50+i,new(0xc50+i,true,null,"npc",0));
             D(0x1220,2); // Explicit NEW no-drop closure; no death domain is bound.
-            mobileInitialized=true;
+            mobileInitialized=true;stationaryInitialization=seed;
         }
     }
 }

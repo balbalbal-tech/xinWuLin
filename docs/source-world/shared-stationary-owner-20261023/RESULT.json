@@ -1,0 +1,96 @@
+{
+  "baseProviderCommit": "2eeabd17571f8c61cfe2c414ab90733a0c12e11b",
+  "scope": "Isolated real Host dependency closure plus exact twelve candidate production/test inputs, not a full current checkout or all-project CI. No listener, game, original ELF execution or default Population installation.",
+  "warnings": 0,
+  "errors": 0,
+  "checks": 315,
+  "realSourceRoots": 38,
+  "syntheticSameCellRoots": 255,
+  "negativeCases": [
+    "six registration stages with survivor actual links/all planes unchanged",
+    "pending Snapshot/Enqueue rejected",
+    "255 saturation and 256th rejection",
+    "exact stale lease and same UID reuse",
+    "cross-registry owner and region boundary/missing region",
+    "duplicate world owner and empty/live owner close order",
+    "13 source/topology/static/trigger/plane mismatches",
+    "revision Max-1 preflight and last-two-revisions rollback"
+  ],
+  "scopeLimits": [
+    "mode0 only1170; untouched1370/1570 is not mode2 validation",
+    "no full original init, global RNG draw-prefix or selector replay",
+    "no Store transaction, network, game, native world publication",
+    "no out-of-memory/process termination exception safety claim"
+  ],
+  "logs": {
+    "build-final.log": {
+      "sha256": "7de7e6126ecb6e49ebe00f3262d13cc813741d64de7ac528ff8daccbf8d7ad43",
+      "bytes": 14496
+    },
+    "run-final.log": {
+      "sha256": "099bd7e88b895b06c5eea1868b5566411756d671f5b8948d8a62a6f4ddca608d",
+      "bytes": 77
+    }
+  },
+  "candidateCompiledInputs": [
+    {
+      "path": "server/GS/NpcFreshConstruction/New_SourceStationaryInitialization.cs",
+      "sha256": "367e1da39c47c1e7d7bf10cd836ad944eb21e43b16beb589c42617510afc34f6"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_SourceRegionNode.cs",
+      "sha256": "b7ec7a92dc806dd9dce2d88c576a83501f90bd46b24fb90963c27d9585aedbed"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeldCommandPrefix.cs",
+      "sha256": "4a96f5e364de78f99a99d0a6e5bf047ba2b072d6b597167d5fb4511ce39c69b9"
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkAuthority.cs",
+      "sha256": "52c5b6ca7e5e41b08fe87765f7623bbd37d73447d2e32391cb54e0672512cf8c"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+      "sha256": "d9e0ab983e9d07ff4245e5ef052eb80bd7e74977f39f33b193291f015f261363"
+    },
+    {
+      "path": "server/GS/WalkStep/NewSourceStationaryNpcRuntime.cs",
+      "sha256": "0d3048559150e0e67d38b4531632dfc0a0e3a64ae11d3292ec5949a4c74a4704"
+    },
+    {
+      "path": "server/GS/WalkStep/NewSourceStationaryRegionOwner.cs",
+      "sha256": "194d2de9581684baf0a15bb3867fb07718c45b6df12d2dd8d63dc70eb636a8b7"
+    },
+    {
+      "path": "server/GS/WalkStep/OwnedWalkWorld.cs",
+      "sha256": "4c04de2f5853c85283cdb9631987b64971529a7c8fe19f32a7604f6cfc49757f"
+    },
+    {
+      "path": "server-business/Online/SourceFixedRuntimeFactory.cs",
+      "sha256": "d8c142f303bfeb6ca58a9f696cf0c989ad2bc32816b75b953b79075f7bf5115a"
+    },
+    {
+      "path": "server-business/Online/SourceFixedSharedRegionSession.cs",
+      "sha256": "86c072bba5f6d99d52570e8b7d1f4a900eb2c16864bffe25efbe3ae7f7df8dcd"
+    },
+    {
+      "path": "tests/SourceFixedSharedRegion/Program.cs",
+      "sha256": "fcb6b73310eb552e834c8d95782fb945e09b67e58f8ab51c9da4e12707fb9f17"
+    },
+    {
+      "path": "tests/SourceFixedSharedRegion/SourceFixedSharedRegion.csproj",
+      "sha256": "de5159687d584696fc0deae83fa0c4ef2eeb1d5aabd40a0886c55156e37ae05f"
+    }
+  ],
+  "dependencies": {
+    "testsTree": "72da41b75a762740c4d04d2855f4eae5107ed1a4",
+    "truncated": false,
+    "projectPropsTargetsPaths": 1199,
+    "cachedExactBlobs": 722,
+    "additionalExactProviderBlobs": 15,
+    "directModifiedFileCompileHits": 0,
+    "actualNewCompile": "GsFoundation.WalkStep.csproj Compile *.cs; Host default source inclusion"
+  },
+  "inputNavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+  "command": "dotnet SourceFixedSharedRegion Release DLL <actual-placeholder-bundle/launch.json> <maps_s.pak> <10025_quanzhou/navigation.json.gz>"
+}

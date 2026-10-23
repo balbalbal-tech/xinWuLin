@@ -23,6 +23,8 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
     public const int PrivateShimWorldSlot=100;
     public const int PrivateShimRegionIndex=0;
     private readonly object gate;
+    private readonly NewSourceStationaryRegionOwner? sharedOwner;
+    private NewSourceStationaryRegionOwner.PendingRegistration? sharedRegistration;
     private readonly NewMobileRuntimeRegistry.OrdinaryNpcMembership membership;
     private readonly Recovered_NpcFreshConstruction root;
     private readonly FiniteWalkAuthority authority;
@@ -40,8 +42,12 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
         object privateShimOwner,int nativeX,int nativeY,sbyte direction,NewMobileRuntimeRegistry registry)
         =>new(runtimeUid,seed,privateShimOwner,nativeX,nativeY,direction,registry);
 
+    public static NewSourceStationaryNpcRuntime CreateShared(uint runtimeUid,SourceStationaryNativeSeed seed,
+        NewSourceStationaryRegionOwner owner,int nativeX,int nativeY,sbyte direction,NewMobileRuntimeRegistry registry)
+        =>new(runtimeUid,seed,owner,nativeX,nativeY,direction,registry,owner);
+
     private NewSourceStationaryNpcRuntime(uint runtimeUid,SourceStationaryNativeSeed seed,
-        object privateShimOwner,int nativeX,int nativeY,sbyte direction,NewMobileRuntimeRegistry registry)
+        object privateShimOwner,int nativeX,int nativeY,sbyte direction,NewMobileRuntimeRegistry registry,NewSourceStationaryRegionOwner? sharedOwner=null)
     {
         ArgumentNullException.ThrowIfNull(seed);ArgumentNullException.ThrowIfNull(privateShimOwner);
         ArgumentNullException.ThrowIfNull(registry);
@@ -51,6 +57,7 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
         if(nativeX<0)throw new ArgumentOutOfRangeException(nameof(nativeX));
         if(nativeY<0)throw new ArgumentOutOfRangeException(nameof(nativeY));
         if(direction is <0 or >=64)throw new ArgumentOutOfRangeException(nameof(direction));
+        this.sharedOwner=sharedOwner;
         this.privateShimOwner=privateShimOwner;this.nativeX=nativeX;this.nativeY=nativeY;
         int originX=nativeX/512*512,originY=nativeY/1024*1024;
         int cx=(nativeX-originX)/32,cy=(nativeY-originY)/32;
@@ -66,38 +73,54 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
         FiniteWalkAuthority? claimed=null;
         try
         {
+          lock(gate)lock(sharedOwner?.Gate??gate)
+          {
+            var sharedLocation=sharedOwner?.Resolve(nativeX,nativeY,registry);
             root=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c().State
                 ??throw new InvalidOperationException("source_stationary_fresh_construction_failed");
             root.Recovered_StoreIdentityAt4d4878(runtimeUid);root.Recovered_SetupIndexAt5ae3ee(membership.Index);
             root.NewInitializeUnpublishedSourceStationary(seed,cx,cy,offsetX,offsetY,direction,
-                PrivateShimWorldSlot,PrivateShimRegionIndex);
+                sharedOwner?.WorldSlot??PrivateShimWorldSlot,sharedLocation?.Region??PrivateShimRegionIndex);
             fifo=root.NewMobileQueueIdentity;
             membership.Bind(root,identity);
+            var rootSeed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(root.CurrentIndexAt0c),
+                PoolCount=K(membership.Count),PoolSlotRootIdentity=K(membership.Resolves(root)?identity:throw new InvalidOperationException()),
+                ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
+                OwnsCurrentOccupancy=K(sharedOwner is null),TriggerCache110C=K(I(0x110c))};
+            if(sharedOwner is null)
+            {
             var occupancy=new byte?[512];Array.Fill(occupancy,(byte)0);occupancy[cy*16+cx]=1;
             var empty=new byte?[512];Array.Fill(empty,(byte)0);
             var world=new WalkWorldSnapshot(privateWorldIdentity,0,PrivateShimWorldSlot,PrivateShimRegionIndex,1,
                 originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,
                 Policy+": private single-root NEW shim; static/trigger planes unknown; no source-world membership");
-            var rootSeed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(root.CurrentIndexAt0c),
-                PoolCount=K(membership.Count),PoolSlotRootIdentity=K(membership.Resolves(root)?identity:throw new InvalidOperationException()),
-                ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
-                OwnsCurrentOccupancy=K(true),TriggerCache110C=K(I(0x110c))};
-            claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),rootSeed);
+                claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),rootSeed);
+            }
+            else
+            {
+                sharedRegistration=sharedOwner.Begin(root,membership,sharedLocation!.Value.Region,cx,cy);
+                claimed=sharedRegistration.Register(ReadInitial(originX,originY),rootSeed);
+            }
             authority=claimed;
             // Deliberately do not bind OrdinaryDeath, original Table5 AI, metric
             // movement, practice respawn, health domain or any combat adapter.
+          }
         }
         catch
         {
-            membership.Release();
-            if(claimed is not null)claimed.DisposeHeldRoot();else root?.Dispose();
+            lock(gate)lock(sharedOwner?.Gate??gate)
+            {
+                sharedRegistration?.RetireOrAbort();
+                membership.Release();
+                if(claimed is not null)claimed.DisposeHeldRoot();else if(sharedRegistration is null)root?.Dispose();
+            }
             throw;
         }
     }
 
     public SourceStationaryRootInspection Inspect()
     {
-        lock(gate)
+        lock(gate)lock(sharedOwner?.Gate??gate)
         {
             RequireLive();var current=authority.Snapshot();var a=current.Root.Attributes;
             return new(root,fifo,privateShimOwner,root.CurrentIdentityAt08,root.CurrentIndexAt0c,membership.Resolves(root),
@@ -108,7 +131,7 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
     }
     public SourceSubjectState ReadSamplingState()
     {
-        lock(gate)
+        lock(gate)lock(sharedOwner?.Gate??gate)
         {
             RequireLive();var s=authority.Snapshot().Root;var l=s.Location.Value;
             int x=checked(l.BaseX+(l.OffsetX>>10)),y=checked(l.BaseY+(l.OffsetY>>10));
@@ -122,7 +145,7 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
     public FiniteHeartbeatResult Continue(AcceptedCoreFrame frame)
     {
         ArgumentNullException.ThrowIfNull(frame);
-        lock(gate)
+        lock(gate)lock(sharedOwner?.Gate??gate)
         {
             RequireLive();
             if(frame.Context.Frame<1||frame.Context.Frame>uint.MaxValue)throw new ArgumentOutOfRangeException(nameof(frame));
@@ -139,10 +162,11 @@ public sealed class NewSourceStationaryNpcRuntime : IDisposable
     }
     public void Dispose()
     {
-        lock(gate)
+        lock(gate)lock(sharedOwner?.Gate??gate)
         {
             if(disposed)return;
-            authority.NewDetachSourceStationaryPrivateShim(root,privateWorldIdentity);
+            if(sharedRegistration is null)authority.NewDetachSourceStationaryPrivateShim(root,privateWorldIdentity);
+            else sharedRegistration.RetireOrAbort();
             authority.InvalidateHeldRegistration();membership.Release();disposed=true;authority.DisposeHeldRoot();
         }
     }

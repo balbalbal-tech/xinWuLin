@@ -1,0 +1,23 @@
+# Explicit shared stationary region owner
+
+This is a bounded Host factory/session consumer, not a default Population switch or an original initial-spawn replay. One explicit session owns real reconstructed embedded F0 nodes and one authoritative set of 1170/1370/1570 planes per registered region. Each root borrows that backing; the shared route no longer constructs a private one-cell world. The source kind remains on the admission (including GS kind 6), while the existing display initialization deliberately uses engine kind 0/action 0. This does not restore all original kind-6 initialization. Kind 4 and relocation are outside this implementation.
+
+Only newly constructed, unpublished, exclusively owned regions start with cleared planes. This is not an adapter that converts unknown observations in an existing map into zero. Static and trigger cells remain supplied observations, including unknown values. Mode 0 changes only 1170; this batch does not implement kind-4 mode-2 footprint membership, and unchanged 1370/1570 tests are not footprint tests. No selector/global RNG, default launch, AI, combat, visibility or network admission is enabled.
+
+## Lifecycle and authority
+
+The lock order is Host session, actual registry/shared-pool gate, shared owner, then held FIFO. A registry/world-slot pair admits one shared owner. Registry destruction refuses even an empty owner until it closes. Closing a shared owner with pending/live nodes refuses without releasing its backing. Separate region chains and exact root/pool reservation identities prevent foreign or stale leases from retiring another root.
+
+Registration validates the actual fresh root and location before claiming it. An internal pending handle can initialize the dedicated stationary node but cannot return ordinary authority. The actual F0 links, 108 pool index and 10C membership count, successful mode-0 occupancy write and current reservation must all agree before publication. Snapshot and command APIs refuse a pending held authority. The existing public BindHeldRoot path and Table5/player node guards are not broadened. The dedicated capability proves the actual completed stationary initializer, detached embedded node and exact authority, not a general enum permission.
+
+The journal only reverses completed steps. Failure before Add does not subtract occupancy. After a successful Add, rollback removes that one count while preserving other live members. Revision capacity is reserved before registration for its Add and every member's eventual Remove; retirement prechecks revision before unlinking. The new chain capacity comes from the actual ordinary pool budget, not an arbitrary two-node fixture. Fresh regions do not inherit or merge other private roots' occupancy.
+
+The Host factory checks the existing full admission and navigation, registers through the shared owner, and returns only the committed root lease. SourceFixedSharedRegionSession is an explicit unpublished consumer. SourceWorldPopulation remains unchanged and does not use it. A complete original fixed-before-dynamic prefix, global seed/draw ordering, player/other occupant integration, terrain binding and real world publication remain future work.
+
+## Validation limits
+
+The checked executable uses real production Host admission, pool reservations, recovered roots/FIFOs/node chains and source occupancy functions. It loads the existing real GS100 38-record prepared input, creates and retires those roots, and separately exercises synthetic boundary and saturation cases. Reflection is test-only fault injection into the private journal/revision and inspection of the hidden pending capability; it is not a production authority API. Six explicit stage failures test survivor node/plane preservation and reusable reservations. Process termination, out-of-memory failure during allocation and arbitrary reflection corruption are not covered by an exception-safety guarantee.
+
+The build is an isolated dependency closure, not a fresh complete checkout or all-project CI. The eight modified baseline blobs are current-provider checked; the result records actual candidate/build-source equality and commands. The complete current tests tree has 1,199 project/props/targets paths, inspected with exact cached blobs plus 15 fresh provider blobs. None explicitly compiles the modified WalkStep/NpcFresh source files; the actual WalkStep project includes its new partial via Compile *.cs. Host references that assembly and includes the new session normally. This does not claim every test project was built.
+
+No original ELF was executed. No game, listener, map deployment, original distribution replay, complete Store transaction or automatic NPC visibility is demonstrated.

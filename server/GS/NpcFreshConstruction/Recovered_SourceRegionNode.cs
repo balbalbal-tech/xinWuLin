@@ -17,6 +17,41 @@ public sealed partial class Recovered_NpcFreshConstruction
         currentReferences.EnsureCapacity(currentReferences.Count+2);
         return sourceRegionNode=Recovered_KNode.Recovered_ConstructAt4b9cc6();
     }
+    internal sealed class SourceStationaryRegionCapability
+    {
+        private readonly Recovered_NpcFreshConstruction root;
+        private readonly object authority;
+        internal SourceStationaryRegionCapability(Recovered_NpcFreshConstruction root,object authority)
+        {
+            root.NewAssertAuthority(authority);
+            if(root.stationaryInitialization is null||root.ReadKnownDword(0x15c)!=0||root.ReadKnownDword(0x140)!=0||
+                root.CurrentFrameStampAt18e8!=0||root.queue.OwnedRawQueue.Count!=0||root.sourceRegionNode is not null)
+                throw new InvalidOperationException("Unused actual stationary initialization required.");
+            this.root=root;this.authority=authority;
+        }
+        internal void RequireExactRoot(Recovered_NpcFreshConstruction candidate,object owner)
+        {
+            if(!ReferenceEquals(root,candidate)||!ReferenceEquals(authority,owner))
+                throw new InvalidOperationException("Stationary node capability belongs to another root or authority.");
+            root.NewAssertAuthority(authority);
+        }
+    }
+    // Only the pending stationary registration capability reaches this overload.
+    // Existing Table5/player entry and its profile guard remain unchanged.
+    internal Recovered_KNode NewMaterializeStationaryRegionNode(object owner,
+        SourceStationaryRegionCapability proof)
+    {
+        NewAssertAuthority(owner);
+        proof.RequireExactRoot(this,owner);
+        if(stationaryInitialization is null || ReadKnownDword(0x15c)!=0 || ReadKnownDword(0x140)!=0 ||
+            CurrentFrameStampAt18e8!=0 || queue.OwnedRawQueue.Count!=0 || sourceRegionNode is not null)
+            throw new InvalidOperationException("Fresh initialized stationary root required.");
+        if(!currentReferences.TryGetValue(0xf0,out var vptr)||vptr is not SourceVirtualMetadata{Name:"symbol:_ZTV10KIndexNode",TableAddend:0x10} ||
+            !IsKnownNull(0xf8)||!IsKnownNull(0x100)||ReadKnownDword(0x108)!=(uint)CurrentIndexAt0c||ReadKnownDword(0x10c)!=0)
+            throw new InvalidOperationException("Actual fresh embedded stationary node required.");
+        currentReferences.EnsureCapacity(currentReferences.Count+2);
+        return sourceRegionNode=Recovered_KNode.Recovered_ConstructAt4b9cc6();
+    }
     internal void NewSyncSourceRegionNodeLinks(object owner)
     {
         NewAssertAuthority(owner);var node=sourceRegionNode??throw new InvalidOperationException("Embedded node not materialized.");

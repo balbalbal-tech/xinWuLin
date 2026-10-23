@@ -27,17 +27,25 @@ internal sealed class SourceFixedRootLease : IDisposable
     {Admission=admission;root=runtime;}
     internal static SourceFixedRootLease Create(SourceFixedAdmission admission,uint reservedRuntimeUid,
         object privateShimOwner,NewMobileRuntimeRegistry registry,Func<NewSourceDisplayPoint,bool> currentNavigationContains)
+        =>CreateCore(admission,reservedRuntimeUid,privateShimOwner,registry,currentNavigationContains,null);
+    internal static SourceFixedRootLease CreateShared(SourceFixedAdmission admission,uint reservedRuntimeUid,
+        NewSourceStationaryRegionOwner owner,NewMobileRuntimeRegistry registry,Func<NewSourceDisplayPoint,bool> currentNavigationContains)
+        =>CreateCore(admission,reservedRuntimeUid,owner,registry,currentNavigationContains,owner);
+    private static SourceFixedRootLease CreateCore(SourceFixedAdmission admission,uint reservedRuntimeUid,
+        object privateShimOwner,NewMobileRuntimeRegistry registry,Func<NewSourceDisplayPoint,bool> currentNavigationContains,NewSourceStationaryRegionOwner? shared)
     {
         ArgumentNullException.ThrowIfNull(admission);ArgumentNullException.ThrowIfNull(privateShimOwner);
         ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(currentNavigationContains);
         if(reservedRuntimeUid==0||!currentNavigationContains(admission.Display))throw new InvalidDataException("fixed_root_current_admission");
         var t=admission.Plan.Template;var p=admission.Policy;
+        if(shared is not null&&(t.SourceKind is null or 4||p.InternalKind!=0))throw new NotSupportedException("fixed_shared_requires_known_non_kind4_source_and_stationary_engine0");
         // Reuse the proven kind0 idle engine initialization domain, not the dynamic
         // SourceWorldAttempt path. These scalar values are explicit NEW policy inputs;
         // do not publish the legacy seed's source-named fields as original NPC facts.
         var engineSeed=new SourceStationaryNativeSeed(t.LookupHash,p.InternalLevel,p.InternalHp,p.InternalKind,p.InternalHpRecoveryGate);
-        var runtime=NewSourceStationaryNpcRuntime.Create(reservedRuntimeUid,engineSeed,privateShimOwner,
-            admission.Plan.Native.X,admission.Plan.Native.Y,0,registry);
+        var runtime=shared is null?NewSourceStationaryNpcRuntime.Create(reservedRuntimeUid,engineSeed,privateShimOwner,
+            admission.Plan.Native.X,admission.Plan.Native.Y,0,registry):
+            NewSourceStationaryNpcRuntime.CreateShared(reservedRuntimeUid,engineSeed,shared,admission.Plan.Native.X,admission.Plan.Native.Y,0,registry);
         try
         {
             var state=runtime.Inspect();

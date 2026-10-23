@@ -1,0 +1,51 @@
+{
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "rawBytesIncluded": false,
+  "originalBinaryExecuted": false,
+  "rangeConvention": "Bounded static instruction windows, not a claim that every window is one complete named function.",
+  "ranges": [
+    {
+      "start": "0x4ca324",
+      "length": 1338,
+      "sha256": "10c465bf3b0190114d2db704b83b710dcc2105e168f807b831d4ee7af5c74b74"
+    },
+    {
+      "start": "0x4ca9f6",
+      "length": 2124,
+      "sha256": "7adf7b2e542df047a840961ca89107e69ed97b2c45e6ec491a53d51f1332c855"
+    },
+    {
+      "start": "0x6ceffc",
+      "length": 214,
+      "sha256": "5bf4150c6d86018724ff0d2f270a3b4739c36f45f044d1a5a287b71e49669b37"
+    },
+    {
+      "start": "0x4d492a",
+      "length": 32,
+      "sha256": "bae8aaf437d2fd8abd5846b76b46997f100eebdb286f997832d9cf1af573d665"
+    },
+    {
+      "start": "0x6cdcd7",
+      "length": 84,
+      "sha256": "6f61e56681bf8d699d1161ca4f6efafa763133e8f1f8651836b1edf9f69a1c76"
+    },
+    {
+      "start": "0x6cfab6",
+      "length": 2518,
+      "sha256": "52de89f9e85a66342b0ecc3d466de574eab2aef8c40e2e91026ab8a40a7d260c"
+    }
+  ],
+  "sourceChain": [
+    "6ce4aa/6ce626 -> 4ca85e -> 4cb242 -> 4ca9f6 fixed initial allocation",
+    "4cad05 -> 6ceffc actual normal region membership; non-kind4 -> 6cfab6 mode0",
+    "4ca324 removes region membership and, only when third argument permits, removes the original occupancy before pool release",
+    "Failed initializer calls removal with argument3=0, so no never-added occupancy is subtracted",
+    "4d492a tests action 5 or 6; it is not a global initialization flag"
+  ],
+  "limits": [
+    "Kind4 and action5/6 transitions unsupported",
+    "Fresh display engine0 is not complete original sourcekind6 initialization",
+    "Mode0 only changes1170; no kind4 footprint ownership claimed",
+    "No full original global RNG ordering or automatic selector activation"
+  ]
+}

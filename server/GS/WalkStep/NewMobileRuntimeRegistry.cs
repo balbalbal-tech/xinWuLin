@@ -272,6 +272,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     {lock(gate)
         {
             if(disposed)return;
+            if(stationaryWorldOwners.Count!=0)throw new InvalidOperationException("Close shared stationary world owners before registry disposal.");
             if(playerPoolState?.AvatarNpcs.HasOrdinaryOwner(this)==true)throw new InvalidOperationException("Release owned ordinary NPCs before registry disposal.");
             CancelAllTransferReservations();
             List<Exception>? failures=null;

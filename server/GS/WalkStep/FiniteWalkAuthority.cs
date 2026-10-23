@@ -11,8 +11,8 @@ public sealed partial class FiniteWalkAuthority
     private readonly WalkState state;
     private readonly object owner=new();
     private readonly OwnedWalkWorld world;
-    private readonly WalkRootSeed root;
-    private readonly OwnedWalkEstablishmentResolver resolver;
+    private WalkRootSeed root;
+    private OwnedWalkEstablishmentResolver resolver;
     private long revision;
     private Known<int> triggerCache;
     private bool busy;
@@ -20,14 +20,14 @@ public sealed partial class FiniteWalkAuthority
     private sealed record PendingWalk(WalkApplyTicket Ticket,StepPlan Plan,WalkVisitResult Visit,
         WalkAuthoritySnapshot Snapshot,WalkRootSeed Observations);
     public FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root):this(state,world,root,null){}
-    private FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root,Recovered_NpcFreshConstruction? held)
+    private FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root,Recovered_NpcFreshConstruction? held,OwnedWalkWorld? sharedView=null,bool pendingRegistration=false)
     {
         ArgumentNullException.ThrowIfNull(state); ArgumentNullException.ThrowIfNull(world); ArgumentNullException.ThrowIfNull(root);
         ArgumentException.ThrowIfNullOrWhiteSpace(root.Identity); ArgumentException.ThrowIfNullOrWhiteSpace(root.Basis);
         if(root.Revision<0) throw new ArgumentOutOfRangeException(nameof(root));
         this.state=state; this.root=root with { }; revision=root.Revision; triggerCache=root.TriggerCache110C;
         // Allocate before either exclusive claim. A failed second-state claim never consumes the seed.
-        this.world=new OwnedWalkWorld(world.Initial);
+        this.world=sharedView??new OwnedWalkWorld(world.Initial);
         resolver=new OwnedWalkEstablishmentResolver(state,owner,this.root);
         // Prepare the bridge and its delegate before any exclusive ownership commit.
         // No allocation or user callback remains after the first claim below.
@@ -44,14 +44,14 @@ public sealed partial class FiniteWalkAuthority
             if(held is not null)
             {
                 held.NewClaimCurrentAuthority(heldBridge!);
-                heldRoot=held;registrationLive=true;
+                heldRoot=held;registrationLive=!pendingRegistration;
             }
         }
     }
     public Recovered_RawCommandStoreResult Enqueue(Recovered_RawNpcCommand command)
     { lock(state.Gate) { RefuseReentry(); RequireLiveHeldBinding(); if(metric is not null)throw new InvalidOperationException("Metric commands require typed metadata."); return state.Queue.Recovered_StoreRaw(command); } }
     public WalkAuthoritySnapshot Snapshot()
-    { lock(state.Gate) { RefuseReentry(); return Capture(); } }
+    { lock(state.Gate) { RefuseReentry(); RequireLiveHeldBinding(); return Capture(); } }
     public WalkPreparation PrepareAtCommandBoundary(AcceptedCoreFrame frame,CommandBoundaryEvidence boundary)
     {
         lock(state.Gate)

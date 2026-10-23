@@ -44,6 +44,51 @@ public sealed partial class FiniteWalkAuthority
             return new FiniteWalkAuthority(candidateState,world,root,heldRoot);
         }
     }
+    // Internal two-phase handle. No ordinary authority is returned while pending.
+    internal sealed class PendingStationaryAuthority
+    {
+        private readonly FiniteWalkAuthority authority;
+        private readonly NewSourceStationaryRegionOwner.PendingRegistration registration;
+        private Recovered_NpcFreshConstruction.SourceStationaryRegionCapability? proof;
+        private bool terminal;
+        internal PendingStationaryAuthority(Recovered_NpcFreshConstruction held,WalkInitialState observed,
+            WalkRootSeed seed,NewSourceStationaryRegionOwner.PendingRegistration registration)
+        {
+            registration.RequireExactRoot(held);
+            var worldView=registration.BorrowWorld();
+            if(seed.OwnsCurrentOccupancy!=Known<bool>.Of(false)||!observed.Location.IsKnown||
+                observed.Kind15C!=Known<int>.Of(0)||observed.Action140!=Known<int>.Of(0)||
+                held.CurrentIdentityAt08!=observed.SourceId.Value||held.CurrentIndexAt0c!=seed.RootPoolIndex0C.Value||
+                !ReferenceEquals(held.CurrentOwnerAt118,held)||!registration.PoolResolves())
+                throw new InvalidOperationException("Pending stationary exact root observations required.");
+            var state=new WalkState(held.NewHeldQueue,observed);
+            ReconcileHeldScalars(held,state,seed);
+            authority=new(state,new WalkWorldSeed(worldView.Capture()),seed,held,worldView,true);
+            this.registration=registration;
+        }
+        internal Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode Materialize()
+        {RequirePending();proof??=new(authority.heldRoot!,authority.owner);return authority.heldRoot!.NewMaterializeStationaryRegionNode(authority.owner,proof);}
+        internal void ChangeCount(bool add)=>authority.heldRoot!.NewChangeSourceRegionNodeCount(authority.owner,add);
+        internal void Sync()=>authority.heldRoot!.NewSyncSourceRegionNodeLinks(authority.owner);
+        internal bool Matches(Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode node)=>authority.heldRoot!.NewSourceRegionNodeMatches(authority.owner,node);
+        internal FiniteWalkAuthority Commit()
+        {
+            RequirePending();registration.RequireCommittedFacts();
+            if(authority.state.Data.Kind15C!=Known<int>.Of(0)||authority.state.Data.Action140!=Known<int>.Of(0)||authority.state.Queue.Count!=0)
+                throw new InvalidOperationException("Stationary domain changed before commit.");
+            var liveSeed=authority.root with {OwnsCurrentOccupancy=Known<bool>.Of(true)};
+            var liveResolver=new OwnedWalkEstablishmentResolver(authority.state,authority.owner,liveSeed);
+            authority.root=liveSeed;authority.resolver=liveResolver;
+            authority.registrationLive=true;terminal=true;return authority;
+        }
+        internal void Abort()
+        {if(terminal)throw new InvalidOperationException("Registration already committed.");authority.DisposeHeldRoot();terminal=true;}
+        internal void Retire()
+        {if(!terminal)throw new InvalidOperationException("Cannot retire pending registration.");authority.InvalidateHeldRegistration();}
+        private void RequirePending()
+        {if(terminal)throw new InvalidOperationException("Pending registration already terminal.");registration.RequireExactRoot(authority.heldRoot!);}
+    }
+
     private static void ReconcileHeldScalars(Recovered_NpcFreshConstruction held,WalkState state,WalkRootSeed seed)
     {
         // Use the identical byte projector used by every bound current view.
