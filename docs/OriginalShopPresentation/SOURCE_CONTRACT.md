@@ -8,9 +8,10 @@ The authoritative audit chain is:
 
 1. `analysis-inputs/ordinary-shop-source-20261008`: 42 pinned original inputs; exact retained layouts; source FormUtils binding replay; atlas/font identities.
 2. `analysis-inputs/shop-client-join-20261008`: 24 verified jian2Code blobs at `28a9d045635b830e32b03ef55364de13c1c4f6d8`; all 1520 client shop row/item joins.
-3. `analysis-inputs/shop-stock-reconciliation-20261008`: conditional GS stock alternatives and explicit native-edge blockers. Sale30/34/35/39 versus equal-valued client uiType groups has zero shared tuples under the retained GS hypothesis.
+3. `analysis-inputs/shop-stock-reconciliation-20261008`: historical conditional GS stock alternatives. Its zero-shared-tuple comparison of equal-valued Sale/uiType groups was hypothesis-dependent, not a production mapping or a current conclusion about the now verified Sale30 stock.
+4. `sale-native-proof/README.md`: same-binary static Sale registration/index/default evidence and 24 exact Sale30 source rows. No transaction capability is granted by these facts.
 
-The older ordinary-shop README's missing-buysell statement is historical. Later exact buysell/goods recovery has closed the raw-input gap, but has not proved native indexing, blank count policy, currency charging, or server OpenForm mapping.
+The older ordinary-shop README's missing-buysell statement is historical. Later exact buysell/goods recovery closed the raw-input gap. The new pinned static proof closes Sale30 native indexing and the integer getter's blank quantity default1 for this original binary. Currency charging, full item construction and server OpenForm mapping remain unproved and blocked.
 
 ## Reused source layout and binding
 
@@ -52,8 +53,8 @@ No original buyback display fee or price is applied without an actual item recor
 
 Before a production NPC can open an actionable shop, a separate reviewed adapter must establish all of:
 
-1. Original Sale/native stock identity and buysell row conventions, including header and sentinel behavior.
-2. Goods-row resolution and blank/default quantity semantics.
+1. Original Sale/native stock identity and buysell row conventions: static source evidence is now established for the pinned binary and Sale30. A production fixed-origin capability must still bind this exact source contract and actual current target.
+2. Goods-row resolution and blank/default quantity semantics: the pinned loader/getter chain is now established and all24 Sale30 rows are retained. This does not establish runtime item creation, item aliases, final price or currency.
 3. Authoritative item creation, server currency identity/priority, funds/space checks, charge calculation, rollback, durable receipt ordering and repeat protection.
 4. A proved original OpenForm("NpcStoreForm", uiType, npcGuid) bridge, or a separately declared and tested NEW policy. Equal numeric Sale/uiType IDs are specifically prohibited as proof.
 5. Resolution of missing or duplicate itemCatalog-to-client prototypes in the intended stock scope.

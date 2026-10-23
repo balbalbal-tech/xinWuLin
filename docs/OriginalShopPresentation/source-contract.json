@@ -16,8 +16,6 @@
   "inventoryOwner": "existing ordinary inventory controller; not bound here",
   "cashOwner": "existing ordinary actor authority; not bound here",
   "blockedEdges": [
-    "Sale to native stock identity/index",
-    "buysell/goods quantity defaults",
     "authoritative currency/price/transaction rules",
     "native stock to client uiType/row Id via server OpenForm",
     "prototype ambiguity/unavailable rows",
@@ -26,6 +24,20 @@
   "sourceInputs": [
     "analysis-inputs/ordinary-shop-source-20261008",
     "analysis-inputs/shop-client-join-20261008",
-    "analysis-inputs/shop-stock-reconciliation-20261008"
-  ]
+    "analysis-inputs/shop-stock-reconciliation-20261008",
+    "docs/OriginalShopPresentation/sale-native-proof"
+  ],
+  "verifiedStaticSourceEdges": {
+    "scope": "same pinned binary/source revision only; not production admission",
+    "proof": "sale-native-proof/native-evidence.json",
+    "sale30Rows": "sale-native-proof/sale30-source-rows.json",
+    "saleArgument": 30,
+    "nativeShopIndex": 29,
+    "buysellPhysicalLine": 31,
+    "sourceSlotCount": 24,
+    "blankQuantityGetterDefault": 1,
+    "runtimeItemConstructionVerified": false,
+    "finalPriceAndCurrencyVerified": false
+  },
+  "historicalEqualSaleUiTypeTupleComparison": "Hypothesis-dependent historical observation; not a mapping and not a current conclusion for verified Sale30 stock."
 }
