@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "builtBaseCommit": "33c856e9999b960bbd437238292e8d8e6b68c57f",
+  "builtHostOverlayManifests": [
+    "5a9f5161e3ab51ba321eca031ff6ddd47d560b58ebd0f1ddd04c67144123e3f7",
+    "78fb157738e0054416c41c2635eba0efa222d11e76ee6a6f9c6fc9ade3e2de95",
+    "618065f21edef2130218b516269cf3ccb83c8c31f9a7c0f4efb454440ae17eb2"
+  ],
+  "verifiedUnchangedAtCommit": "265f4c617508acda49d1e7df8186d82285dbf675",
+  "sharedTreeUnchanged": "170f70fd930f992998c640401bf76ff6a62a0800",
+  "directTestAndLinkedProductionInputs": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs",
+      "gitBlob": "ee2b0b754b7c05073cca82c2b831b52664fcf153"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs",
+      "gitBlob": "6457b9bb47108d90f1af5bd96f62548b852f1ab5"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/ISourceNpcPresentation.cs",
+      "gitBlob": "ccfbcbcb73d553a23407a780ab4110ce7f26ec0b"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceFixedRoster.cs",
+      "gitBlob": "d8241499939136741d543028bd8acb39e4df558c"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionClient.cs",
+      "gitBlob": "1bff51ddc7221a79eda96a0e93a9349bc2d5381f"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionContract.cs",
+      "gitBlob": "32e7fcfe5d292c2535098119f30aae0ce19edf7d"
+    },
+    {
+      "path": "shared/SourceWorld/SourceOwnerMotionLedger.cs",
+      "gitBlob": "5c99adc22aa0c1b300f6df1f04ba50d6ae6f4317"
+    },
+    {
+      "path": "tests/FixedShopPreviewClient/FixedShopPreviewClient.Tests.csproj",
+      "gitBlob": "a7f89b3a6c4c9b305368813bd3c04726a5dbd198"
+    },
+    {
+      "path": "tests/FixedShopPreviewClient/Program.cs",
+      "gitBlob": "7f01818e1674c7111da87aa1a6e6b77c1720d5fe"
+    },
+    {
+      "path": "tests/SourceFixedSharedVisual/Program.cs",
+      "gitBlob": "fafe0eae9c8a9061f501fb61c587919c7695f087"
+    },
+    {
+      "path": "tests/SourceFixedSharedVisual/SourceFixedSharedVisual.Tests.csproj",
+      "gitBlob": "02f37d4a061df88beb42bf55a405bce056e7bafc"
+    },
+    {
+      "path": "tests/SourceFixedShopPreviewWire/Program.cs",
+      "gitBlob": "8835cd4984782a717c3f7fc24c3d0321ec0d70d1"
+    },
+    {
+      "path": "tests/SourceFixedShopPreviewWire/SourceFixedShopPreviewWire.csproj",
+      "gitBlob": "11bde890d443b5b2b492b590f43a1ca7c73366eb"
+    },
+    {
+      "path": "tests/SourceOwnerMotion/Program.cs",
+      "gitBlob": "e6bf41708cee1f7272c3ea47d24f4f7ec3a5b61e"
+    },
+    {
+      "path": "tests/SourceOwnerMotion/SourceOwnerMotion.Tests.csproj",
+      "gitBlob": "e4cd17fe3ccc06406e27a339676037a0f180539c"
+    }
+  ],
+  "results": [
+    {
+      "project": "tests/SourceOwnerMotion/SourceOwnerMotion.Tests.csproj",
+      "buildExit": 0,
+      "runExit": 0,
+      "runOutput": "PASS 41 pure checks; no native FIFO, persistence, networking or game acceptance claim.\n",
+      "buildLogSha256": "30803f053358d070abcb99820beee115835bfc8b0006888cb70a69fb1a6dc2c9",
+      "runLogSha256": "6d37e574970ac5a162bd0ffa004ee15d0226d06538abefb86e32303f9d861e5d"
+    },
+    {
+      "project": "tests/SourceFixedShopPreviewWire/SourceFixedShopPreviewWire.csproj",
+      "buildExit": 0,
+      "runExit": 0,
+      "runOutput": "PASS 20 synthetic codec cases\n",
+      "buildLogSha256": "1a7f08fa864f2f485f39cee997a359f0e4c469ed2a57a05dcb1299f7d2116e6d",
+      "runLogSha256": "50be868bc4a8ddf7d8326d6ae7f645f99d89c67a4fe3261daa5bbaf3afd095aa"
+    },
+    {
+      "project": "tests/SourceFixedSharedVisual/SourceFixedSharedVisual.Tests.csproj",
+      "buildExit": 0,
+      "runExit": 0,
+      "runOutput": "PASS 13 synthetic real-parser/client configuration checks; no mapping additions or game run\n",
+      "buildLogSha256": "df5105f1694968d6877a42dbb14e7af44658ec2f7d3756af00feec1ad678e2ae",
+      "runLogSha256": "53136e19b9c69034c7725700b42a9a2b897442de446da0a9dadfb4e56c292386"
+    },
+    {
+      "project": "tests/FixedShopPreviewClient/FixedShopPreviewClient.Tests.csproj",
+      "buildExit": 0,
+      "runExit": 0,
+      "runOutput": "PASS 30 pure client preview checks; no networking/Godot/runtime acceptance claim\n",
+      "buildLogSha256": "362d026cd95e05a2211cf493d1d7fdd6fcdb82f2551fd605de9e985a294a9ad0",
+      "runLogSha256": "ff532268788c8facd34638dfd17765d0e624a6529c7ddf4b922ab209a2a5bea5"
+    }
+  ],
+  "checksPassed": 104,
+  "warnings": 0,
+  "errors": 0,
+  "scope": "Existing isolated synthetic codec, pure client state/parser, and owner-motion checks. No networking, native FIFO, game, resource loading, deployment or latest-commit rerun claim."
+}
