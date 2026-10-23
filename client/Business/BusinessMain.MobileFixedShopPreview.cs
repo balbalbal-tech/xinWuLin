@@ -26,8 +26,18 @@ public partial class BusinessMain
         if(state is not null&&state.Status!=_fixedShopStatus)
         {
             _fixedShopStatus=state.Status;
-            if(state.Status is "timeout" or "retired" or "target_retired" or "capability_mismatch")
-                _ui.SetAdventureNotice("只读商店预览已取消或不可用；未进行任何交易。",prominent:true);
+            // Consume every terminal status, including Host refusal reasons.
+            // Never leave a loading notice or render untrusted server text as UI.
+            string? notice=state.Status switch
+            {
+                "loading"=>"正在读取 GS 商店来源预览；交易未启用。",
+                "open"=>"只读来源预览已加载；价格与货币未知，交易未启用。",
+                "closed"=>"只读商店预览已关闭；未进行任何交易。",
+                "ready" or "negotiating" or "disabled"=>null,
+                "no_capabilities"=>"当前地图没有可用的只读商店预览；交易未启用。",
+                _=>"只读商店预览已结束或被拒绝，请确认目标与距离；未进行任何交易。"
+            };
+            if(notice is not null)_ui.SetAdventureNotice(notice,prominent:state.Status!="open"&&state.Status!="closed");
         }
         var snapshot=state?.Page;
         if(snapshot is null)
