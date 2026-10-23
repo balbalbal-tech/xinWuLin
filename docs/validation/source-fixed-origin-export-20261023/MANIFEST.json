@@ -1,0 +1,29 @@
+{
+  "baselineRevision": "bd864bc9c78e3c749651f100b6a03b5eeee1c734",
+  "files": [
+    {
+      "path": "server-business/Online/SourceWorldContractPreparation.cs",
+      "bytes": 8505,
+      "sha256": "229687bef36de1449cd9a53c09283dca3b246cd632c239701d6cfc351fb005c4",
+      "baselineGitBlob": "4f3f5d00fcec0f49072fb9aa763511600c0d55d6"
+    },
+    {
+      "path": "tools/source-contract-preparation/FIXED_ORIGIN_EXPORT.md",
+      "bytes": 3347,
+      "sha256": "008e38649e94a6594d638d364580d366daf145132958d10063a2ce35e9c479d4"
+    },
+    {
+      "path": "tools/source-contract-preparation/Program.cs",
+      "bytes": 1316,
+      "sha256": "1fa012d694f01d8b459dad246829fbd0ddedf3e4490dc1e67733dfd1eb80c331",
+      "baselineGitBlob": "7932b6246bf126c5b5474161dbe4d2733b11a99e"
+    },
+    {
+      "path": "tools/source-contract-preparation/test_fixed_origin_export_boundaries.py",
+      "bytes": 1106,
+      "sha256": "53f169e74869b987d85a55d308c022a1e8b695626cab56e662d9a246b6c7a839"
+    }
+  ],
+  "csharpExecuted": false,
+  "scope": "Explicit read-only production typed fixed-origin DTO export; no runtime allocation or expected hash bypass."
+}

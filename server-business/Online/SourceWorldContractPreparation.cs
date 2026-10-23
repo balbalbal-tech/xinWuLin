@@ -8,19 +8,37 @@ namespace Jianxia2.BusinessHost;
 public sealed record SourceWorldPreparationEnvelope(int Version,string Kind,SourceWorldLaunchConfiguration Inputs);
 internal sealed record SourceWorldPreparedContracts(SourceWorldLaunchConfiguration Launch,SourceWorldPublicContract Dynamic,
     SourceFixedPublicContract? Fixed,string InputEnvelopeSha256,string BindingIdentitySha256,
-    SourceFixedShopPreviewPublicContract? ShopPreview=null);
+    SourceFixedShopPreviewPublicContract? ShopPreview=null,SourceFixedOriginPreparation? FixedOrigins=null);
+
+public sealed record SourceFixedOriginPreparation(string Kind,SourceFixedIdentity Identity,
+    SourceFixedOriginPreparationRow[] Records,string[] MissingRegions);
+public sealed record SourceFixedOriginPreparationRow(string RegionPath,int RecordIndex,string SourceTemplateKey,
+    string? OriginIdentitySha256,string? TypedPlanIdentitySha256,string? RegionSha256,int? RecordOffset,
+    string? RecordSha256,string? DisplayName,string? ScriptRawHex,bool PreallocationReady,string Blocker);
 
 public sealed partial class SourceWorldStartup
 {
     // No public API exposes the unpinned Startup. Only export data leaves the private validation/planning core.
-    internal static SourceWorldPreparedContracts PrepareContractsOnly(string envelope,string maps,string navigation)
+    internal static SourceWorldPreparedContracts PrepareContractsOnly(string envelope,string maps,string navigation,bool exportFixedOrigins=false)
     {
         var prepared=LoadCore(envelope,maps,navigation,true);
         var launch=prepared.resolvedConfiguration with {ExpectedPlanSha256=prepared.Identity.PlanSha256,
             FixedPopulation=prepared.resolvedConfiguration.FixedPopulation is {} fixedInput?
                 fixedInput with {ExpectedPlanSha256=prepared.FixedPopulation!.IdentitySha256}:null};
+        SourceFixedOriginPreparation? origins=null;
+        if(exportFixedOrigins)
+        {
+            if(prepared.FixedPopulation is not {} population||prepared.FixedPublicContract is not {} fixedContract)
+                throw new InvalidDataException("source_preparation_fixed_origins_require_fixed_population");
+            // Export only source DTOs, never unchecked Startup, native roots or a usable runtime plan.
+            origins=new("NEW-fixed-source-origin-preparation-v1",fixedContract.Identity,
+                population.Entries.Select(e=>new SourceFixedOriginPreparationRow(e.RegionPath,e.RecordIndex,e.SourceTemplateKey,
+                    e.Plan?.OriginIdentitySha256,e.Plan?.IdentitySha256,e.Plan?.Region.Sha256,e.Plan?.RecordOffset,
+                    e.Plan?.RecordSha256,e.Plan?.DisplayName,e.Plan?.ScriptRawHex,e.ReadyForAllocation,e.Blocker)).ToArray(),
+                population.MissingRegions.ToArray());
+        }
         return new(launch,prepared.PublicContract,prepared.FixedPublicContract,prepared.configurationInputSha256,
-            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract);
+            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract,origins);
     }
 }
 
@@ -28,12 +46,12 @@ public sealed partial class SourceWorldStartup
 public static class SourceWorldContractPreparation
 {
     public const string Kind="NEW-source-world-contract-preparation-v1";
-    public static void PrepareBundle(string envelope,string maps,string navigation,string outputDirectory)
+    public static void PrepareBundle(string envelope,string maps,string navigation,string outputDirectory,bool exportFixedOrigins=false)
     {
         if(!Path.IsPathFullyQualified(outputDirectory))throw new InvalidDataException("source_preparation_absolute_output");
         string target=Path.GetFullPath(outputDirectory),parent=Path.GetDirectoryName(target)??throw new InvalidDataException("source_preparation_parent");
         if(!Directory.Exists(parent)||Directory.Exists(target)||File.Exists(target))throw new InvalidDataException("source_preparation_output_exists_or_parent_missing");
-        var prepared=SourceWorldStartup.PrepareContractsOnly(envelope,maps,navigation);
+        var prepared=SourceWorldStartup.PrepareContractsOnly(envelope,maps,navigation,exportFixedOrigins);
         var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){WriteIndented=true};
         var files=new Dictionary<string,byte[]>(StringComparer.Ordinal)
         {
@@ -42,6 +60,18 @@ public static class SourceWorldContractPreparation
         };
         if(files["launch.json"].Length>65536||files["public-contract.json"].Length>SourceWorldWire.MaximumFramePayloadBytes)throw new InvalidDataException("source_preparation_launch_or_contract_budget");
         if(prepared.Fixed is not null)files.Add("public-contract.json.fixed.json",SourceFixedWire.Encode(prepared.Fixed));
+        if(prepared.FixedOrigins is not null)
+        {
+            byte[] origins=JsonSerializer.SerializeToUtf8Bytes(prepared.FixedOrigins,json);
+            files.Add("fixed-source-origins.json",origins);
+            files.Add("fixed-source-origins-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
+                kind="NEW-fixed-source-origin-preparation-v1",identity=prepared.FixedOrigins.Identity,
+                file="fixed-source-origins.json",sha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(origins)).ToLowerInvariant(),
+                records=prepared.FixedOrigins.Records.Length,preallocationReady=prepared.FixedOrigins.Records.Count(r=>r.PreallocationReady),
+                unresolvedOrigins=prepared.FixedOrigins.Records.Count(r=>r.OriginIdentitySha256 is null),
+                missingRegions=prepared.FixedOrigins.MissingRegions.Length,
+                gameRun=false,nativeRootsAllocated=false,liveCapabilitiesGranted=false},json));
+        }
         if(prepared.ShopPreview is not null)
         {
             byte[] preview=SourceFixedShopPreviewWire.Encode(prepared.ShopPreview);
