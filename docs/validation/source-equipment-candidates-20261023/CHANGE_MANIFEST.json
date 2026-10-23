@@ -1,0 +1,31 @@
+{
+  "baseCommit": "07ea2854db44631081fce54e6872ffb4f4effe96",
+  "files": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "baselineBlob": "c8292e1644a030822651507a0fa0dbf9859186be",
+      "sha256": "8c247e5baca35e12e212f55b1a7a293b9e205c9c22a28c3b4e6d93f8e770cc09"
+    },
+    {
+      "path": "tools/EquipmentCandidates/EquipmentCandidates.csproj",
+      "baselineBlob": null,
+      "sha256": "3161de64eab12056e1f6f761a1522af672f407aeed59b00a3071e5c1ccf2e3f0"
+    },
+    {
+      "path": "tools/EquipmentCandidates/Program.cs",
+      "baselineBlob": null,
+      "sha256": "b4a585f8b9ec75469467ebcc8c90cebacbf979691089d69753aac258ca040279"
+    },
+    {
+      "path": "tools/EquipmentCandidates/README.md",
+      "baselineBlob": null,
+      "sha256": "2bdf8c4bebcc0176dcab3a5bad3dbb660817805cfd46297a3a32b9c2be978adf"
+    }
+  ],
+  "evidence": [
+    "static_candidates.py",
+    "STATIC_CANDIDATES.json"
+  ],
+  "validation": "Independent Python source-pin/profile analysis: 15710 rows, 0 new mapped candidates, 87 profile-only lacking appearance proof. C# CLI and game not compiled or executed.",
+  "scope": "Offline inert candidates only; runtime admission, active config, inventory, receipt identity unchanged."
+}
