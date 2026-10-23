@@ -1,0 +1,15 @@
+{
+  "schema": "candidate-manifest-v1",
+  "baseCommit": "040814a7aee35b538ccad0860a207e13345f29d2",
+  "scope": "One new derived static-development record only",
+  "files": [
+    {
+      "path": "docs/items/BANDAGE_STATIC_SOURCE_CHAIN.json",
+      "status": "new",
+      "baselineBlob": null,
+      "sha256": "a7f88f8374dfbd0cbffd99fd4e88131858d314d14cae20d492b9ac44e25db676",
+      "bytes": 6633
+    }
+  ],
+  "validation": "JSON parse, range hashes computed from locally pinned ELF without executing/loading it; no production change"
+}

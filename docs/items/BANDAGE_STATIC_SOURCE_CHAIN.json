@@ -1,0 +1,157 @@
+{
+  "schema": "bandage-static-source-chain-v1",
+  "status": "Static source analysis only; not execution or runtime enablement",
+  "binarySha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "gsRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scope": "Bandage 1/0/1; selected Use and state-install paths only",
+  "rangeHashConvention": "SHA256 over ELF file bytes corresponding to [startVA,endVAExclusive), VA minus 0x400000 for these text ranges; no instruction bytes included",
+  "ranges": [
+    {
+      "name": "restriction",
+      "startVa": "0x4e90ee",
+      "endVaExclusive": "0x4e9260",
+      "sha256": "75c75b152455eea7be64bb001851386989d23d2f9b99f661ad1ccfe478739aca"
+    },
+    {
+      "name": "preprocess",
+      "startVa": "0x710f22",
+      "endVaExclusive": "0x712dff",
+      "sha256": "364ecd5491eeb8a4a7382a892330a9bd1a3a35762e04e27e461314b309fd1bd3"
+    },
+    {
+      "name": "attenuation-loader",
+      "startVa": "0x70ef04",
+      "endVaExclusive": "0x70f2a7",
+      "sha256": "6af3d1434d6efd72575eb1780e8bf4cf23210eb035885c68a4d73b79973bc45c"
+    },
+    {
+      "name": "apply",
+      "startVa": "0x74b1ac",
+      "endVaExclusive": "0x74bc75",
+      "sha256": "3a16eafaad2c3aaaa928fe2150f32f0256c3d0f970307a249c4e83baaeb6e453"
+    },
+    {
+      "name": "replacement",
+      "startVa": "0x60b7d0",
+      "endVaExclusive": "0x60c601",
+      "sha256": "97be66eea86ff53d7f6d6666e65f30c0578af0dee8e0991de90167db92747872"
+    },
+    {
+      "name": "state-copy",
+      "startVa": "0x6164fa",
+      "endVaExclusive": "0x61662e",
+      "sha256": "620ba68d9d28fbd34d15fb9ca021dfc30ba6e0f891fb0990a50f9d443e8617bf"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "settings/item/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "path": "settings/item/item_restrictions.txt",
+      "blob": "9772e29d2f49e0e7ef0002b8771b2bd8c57796dc",
+      "sha256": "5b77f1a38d02c8e078a49d494227157c170434b0704e5b12a5327478d9b657f9"
+    },
+    {
+      "path": "settings/skill/magic_attenuation.txt",
+      "blob": "faceac7ae6f7f35213e7c1edc3748ee0b5cb9ee4",
+      "sha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Use restriction",
+      "addresses": [
+        "0x76518c",
+        "0x4e90ee",
+        "0x4e8a5c",
+        "0xe6faec"
+      ],
+      "meaning": "Use calls player restriction gate. Unrestricted byte allows early; otherwise packed source tuple must exist and its situation sequence contain the current restriction byte. Setter is exposed as SetPlayerRestrictions. This is only one prerequisite."
+    },
+    {
+      "topic": "PK mode",
+      "addresses": [
+        "0x76522c",
+        "0x7652d0"
+      ],
+      "meaning": "Signed item PK word imposes positive/zero mode conditions; negative skips that two-way condition. Indexed NPC attribute175 bit0 is another rejection. Do not infer scene labels or bypass the preceding cooldown-like query."
+    },
+    {
+      "topic": "Pre-install transforms",
+      "addresses": [
+        "0x74b310",
+        "0x74b32a",
+        "0x74b3ec",
+        "0x74b528"
+      ],
+      "meaning": "Value adds target indexed attribute59 using 32-bit wrap. Duration multiplies by wrapped (100+attribute77) using low32 result then signed truncation /100. Attribute meanings/defaults are not inferred. Probability byte100 directly succeeds without RNG in this branch."
+    },
+    {
+      "topic": "Pinned attenuation absence",
+      "addresses": [
+        "0x70ef04",
+        "0x712aee",
+        "0x712b4c",
+        "0x712dc6"
+      ],
+      "meaning": "Pinned attenuation table has no bandage effect key. Effect1 reaches common map lookup, absence skips map scaling and retains positive duration. This does not establish that every runtime map remains immutable or that all other effects behave alike."
+    },
+    {
+      "topic": "Replacement identity",
+      "addresses": [
+        "0x78be14",
+        "0x77b075",
+        "0x74b98a",
+        "0x74b9a6"
+      ],
+      "meaning": "Generated non-equipment state ID derives from source effect ID and group ordinal, not inventory instance or source tuple. Replacement flag is forwarded separately; matching generated ID identifies a candidate, not unconditional permission to overwrite."
+    },
+    {
+      "topic": "Replacement rank and mutation",
+      "addresses": [
+        "0x74b9f2",
+        "0x70f649",
+        "0x60bea1",
+        "0x60c024",
+        "0x60c1ca",
+        "0x60c267"
+      ],
+      "meaning": "Bandage install passes rank0. Equal freshly installed bandages do not trigger the old-rank-greater rejection. If the selected candidate passes all prior conditions, applied old attributes are removed, node fields and attribute records copied, and conditional application repeated. This is not proof that every Use reaches that path."
+    },
+    {
+      "topic": "Quantity order",
+      "addresses": [
+        "0x765544",
+        "0x765730",
+        "0x765757",
+        "0x765d46"
+      ],
+      "meaning": "Effect apply precedes the observed signed16 quantity decrement/removal branch. The branch returns0; callers and callback failures must be resolved before assigning transaction success/rollback semantics."
+    }
+  ],
+  "openPoints": [
+    {
+      "id": "scene-restriction-assignment",
+      "exactBoundary": "SetPlayerRestrictions entry0xe6faec; setter0x4e8a5c",
+      "missing": "Actual scene scripts and meanings of situation assignments; local recovered subset is not a full-repository search."
+    },
+    {
+      "id": "replacement-registration-and-target-state",
+      "exactBoundary": "0x60b888 / 0x60b97a / 0x60bb9e and indexed attributes59/77",
+      "missing": "Skill-manager registered-map behavior for generated medicine state IDs, full earlier-node selection conditions, and target modifiers. Do not assume generated IDs imply failed lookup."
+    },
+    {
+      "id": "use-transaction",
+      "exactBoundary": "apply0x74b1ac tail callbacks; quantity branch0x765730; return0x765d46",
+      "missing": "Actual caller return interpretation, callback effects/failures, cooldown query, and partial failure/rollback boundaries."
+    }
+  ],
+  "limitations": [
+    "No raw native bytes, original table contents or new source row are included.",
+    "No sustained medicine activated; no inventory, tick, final HP clamp or state-event implementation added.",
+    "Existing immediate consumables, cooldown policy, saves and production behavior are unchanged.",
+    "This record is static analysis, not a native, C#, game or integration test result."
+  ]
+}
