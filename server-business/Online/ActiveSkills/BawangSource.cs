@@ -18,7 +18,9 @@ internal static class BawangSource
     internal const string DamageVector="damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100";
     internal const string StateVector="state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15";
     internal const string Boundary="Pinned L1 source data only: actual normal attack X180 is not flat180; MP4. No ordinary admission, control/vertigo owner, child236, missile61, PVP or AOE authority here. Child probability0 does not consume a speculative proc draw.";
-    private static readonly Lazy<bool> Verified=new(()=>{ValidateSource(Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources"));return true;});
+    private static readonly Lazy<TumoSourceConfiguration> Verified=new(()=>ValidateSource(Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources")));
+    private static readonly Lazy<SourceDamageLifeParameters> Damage=new(()=>SourceDamageLifeParameters.Parse(Verified.Value.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB")));
+    internal static SourceDamageLifeParameters Parameters=>Damage.Value;
     internal static void ValidateSource()=>_=Verified.Value;
     internal static TumoSourceConfiguration ValidateSource(string resourceRoot)
     {

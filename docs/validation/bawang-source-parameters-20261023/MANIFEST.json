@@ -1,0 +1,79 @@
+{
+  "baseCommit": "64f414424da2e7990603fdad3ef5ed7a4b3eacbf",
+  "files": [
+    {
+      "path": "docs/validation/bawang-source-parameters-20261023/README.md",
+      "sha256": "7d83c5d792f9a5b36f913b5b474bacc4d1032e7ed8e19539d6dd2d8a9b392586",
+      "gitBlob": "524005b9deb7786bb5747ca6efcdf6a3a5ca4163",
+      "bytes": 2575,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/validation/bawang-source-parameters-20261023/RESULT.json",
+      "sha256": "3364c93be6e488c5ca21dbd42b3d7bbbd7b4cd17aa9eefe5a6e2a361367b5191",
+      "gitBlob": "c39b110d864a328db24aef4053c488bc8b21be2c",
+      "bytes": 859,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangRootCombatArithmetic.cs",
+      "sha256": "b561fc1f07f3bd81c2326cb56ca99add8298b94ee6d504c81a6e412f4e1d5b7c",
+      "gitBlob": "cb67c6ae281e6695c9f9ee31fc798113497dcfc6",
+      "bytes": 15625,
+      "baselineGitBlob": "b629a3ecb521e3be1341818cdd1894361d3d344f",
+      "baselineSha256": "d7bc46fc20a1016edb415eefeabdf218680a0df339499e8cf56a7194664a2520"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+      "sha256": "bb6d4bfe0aa542cf2eec454d5fb54001004020e8638f6c9631365c24eda4a8f2",
+      "gitBlob": "a4073f2b67af271ae538fdd2acff4b0de7e792ba",
+      "bytes": 4365,
+      "baselineGitBlob": "49284cc089051a87d3b7c692ea8647a897de18b9",
+      "baselineSha256": "25496fb63b88c6f9541a72e5020f0f1d1c539f932fca3928431eab690a4a3ab7"
+    },
+    {
+      "path": "tests/BawangSourceParameters/BawangSourceParameters.csproj",
+      "sha256": "62cb94d4d4b864c1ef6ba713d28378ef371e7aa7922bdfef7c642f849a6a896e",
+      "gitBlob": "1776bd5fb0364a8c04a6df874d5dc05cc5b94133",
+      "bytes": 1111,
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/BawangSourceParameters/Program.cs",
+      "sha256": "6b46536aabe37b5b3ab2920f174a9bcbb8911609093785060e44c597667d713a",
+      "gitBlob": "2f233392cea6b1a66256410e799793b49f14b037",
+      "bytes": 5287,
+      "baselineGitBlob": null
+    }
+  ],
+  "verification": {
+    "baseCommit": "64f414424da2e7990603fdad3ef5ed7a4b3eacbf",
+    "scope": "GS107 L1 source parameters only",
+    "sdk": "8.0.426",
+    "build": {
+      "warnings": 0,
+      "errors": 0,
+      "exitCode": 0,
+      "elapsed": "00:02:22.70"
+    },
+    "candidateChecks": 14092,
+    "baselineChecks": 13937,
+    "fullTraceCountEach": 4644,
+    "traceSha256": "e2f254945545067808e09e44aea7769c70c010c6372dae97d20cf280a735c163",
+    "baselineHostSha256": "fdf99bb6e1ce41c94f3992906b2331a94c4fc027428a3d46b5e7f17734ad1db6",
+    "baselineHostSource": "33c856e plus namespace/helper build fixes 5a9f5161, 78fb1577, 618065f2; skill source unchanged",
+    "nativeBridgeSha256": "b85d8e2898743fb2125ca3919f85660ac37c26c10040e96f7afb9263217d1426",
+    "sourceGuardCanonicalRulesAndRngUnchanged": true,
+    "gameplayAcceptance": false,
+    "nativeActorOrWorldOrNetworkListener": false,
+    "gitWrite": false
+  },
+  "sourceVerification": "SOURCE_VERIFICATION.json",
+  "logs": [
+    "build.log",
+    "run.log",
+    "baseline-build.log",
+    "baseline-run.log"
+  ],
+  "baselineHostReceipt": "cloud-build-namespace-variant-20261023/BUILD_RESULT.json"
+}

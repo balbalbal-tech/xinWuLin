@@ -231,9 +231,10 @@ internal static class BawangRootCombatArithmetic
             throw new InvalidDataException("bawang_source_sample_count");
         attack=sample.Values.Attack; weapon=sample.Values.Weapon;
         var a=s.Attributes;
+        var parameters=BawangSource.Parameters;
         raw=TrainingArithmetic.Factor(new(new(a.Strength18,a.Vitalty21,a.Dexterity19,a.Energy20,a.Observe22),
-            new(0,0,0,0,0,0,180,0,0),attack.Value,weapon.Value,1));
-        int chance=TrainingArithmetic.Probability(new(0,20,0,100,100,attack.Value,0,1));
+            parameters.Coefficients,attack.Value,weapon.Value,1));
+        int chance=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,attack.Value,0,1));
         if (chance!=100) throw new InvalidDataException("bawang_source_factor_probability");
         factor=TrainingArithmetic.DrawProbability(probability,chance); probability=factor.Value.NextSeed; draws++;
         if (!factor.Value.Passed) return Result("factor_miss");
