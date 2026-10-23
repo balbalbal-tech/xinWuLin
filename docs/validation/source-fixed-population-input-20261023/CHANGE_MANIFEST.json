@@ -1,0 +1,29 @@
+{
+  "baseRef": "ef684fba",
+  "files": [
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 8038,
+      "sha256": "acb859f229d2f942037cb0cc1b4995cc2d57e47f81ccc2d252e6d8f7fc2d5985",
+      "newFile": true
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 13355,
+      "sha256": "3ba81e620f5e1c1ed324c68faab5b9bb09047a6b68bee1ceb8870030f70ef29d",
+      "baseGitBlob": "025a6022fc7f9043ad5d1d204fdc94036a066995"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/FIXED_POPULATION_LAUNCH.md",
+      "bytes": 3628,
+      "sha256": "316e801af161446ea43c64ddfac5c666598f45e0134dfa8c37e7b2b6d47ed66e",
+      "newFile": true
+    }
+  ],
+  "staticAssertionsPassed": 8,
+  "compiled": false,
+  "gameAcceptance": false,
+  "allocationsPerformed": 0,
+  "wireChanged": false,
+  "phase": "A: actual startup fixed-config consumption; no membership or network activation"
+}
