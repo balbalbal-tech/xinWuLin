@@ -1,0 +1,77 @@
+{
+  "baselineCommit": "9fbfbd68421b1fef0dd87eff38b7fd37557dfbce",
+  "frozen": true,
+  "productionLeafCount": 6,
+  "files": [
+    {
+      "path": "docs/items/NEW_CONSUMABLE_COOLDOWN.md",
+      "baselineGitBlob": null,
+      "sha256": "8a793a3008696bf5afcaec31d720a369914c68728c2115fccde27d6b025509e4",
+      "bytes": 3422,
+      "gitBlob": "7cdcdee4bd0f5730cd6f7f991c345cc1f1dc2b03"
+    },
+    {
+      "path": "docs/items/NEW_CONSUMABLE_COOLDOWN_RESULT.json",
+      "baselineGitBlob": null,
+      "sha256": "a388ae90d53c233a3239fdcad3c0fe1832fa96b17de66905c16b696b6a0ac09b",
+      "bytes": 3414,
+      "gitBlob": "4968749afe8ca9343a020737df060b98a42cc931"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "baselineGitBlob": "fb43e27f8883dc66a36a1e26eae7e2077f7aa270",
+      "sha256": "3db653028f5bb192bec3995c478ac695d07330dd808be8906ec48ce08e05ad32",
+      "bytes": 20879,
+      "gitBlob": "3f0d24572bc1a6864300d154b9d35fa02c826491"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemModels.cs",
+      "baselineGitBlob": "a95e510ec02fb9d10dff3f4185eac94fbfce9460",
+      "sha256": "4e51de20c65fb8ea3846432e8a81a25693d1baeb66e474c6915b2cf8f8b667c4",
+      "bytes": 2792,
+      "gitBlob": "46bf9c81c3452d64a09d87ff45ebf3dae09049ab"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "baselineGitBlob": "41724a4a7e2023d8055570389e6302175f195f93",
+      "sha256": "5ee859c764b3e21a5872ab12000343de4439fe083b40c2003f62031acc4f67c1",
+      "bytes": 28596,
+      "gitBlob": "a02fe80f27c908fd41ed61f5dbd1b720a268173f"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/NewConsumableCooldownPolicy.cs",
+      "baselineGitBlob": null,
+      "sha256": "900284094defc77b403b7f6399aa39c8048bafd927fa157398e1978961f0b773",
+      "bytes": 3308,
+      "gitBlob": "6edf0872728c1bae97631d02a607809702e539c6"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/Resources/new-consumable-cooldown.v1.json",
+      "baselineGitBlob": null,
+      "sha256": "c4b4817c5eebe170b9eb62229c798e9021dbc71526b2a3162c7b0cfafb261ed5",
+      "bytes": 189,
+      "gitBlob": "1fd85bcb2b89a4d2ca4c00ffc6d4b054fc46002d"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "baselineGitBlob": "f3d683f8e49f1e3c4588defd6cec6a9f49798c96",
+      "sha256": "2a96e035583e44ad7ce5ac3373d60e2a1f493803c17d034e3b7aa363785bd6c6",
+      "bytes": 6924,
+      "gitBlob": "fde0854cfdac423f2c4afa2684129c22b49ead7f"
+    },
+    {
+      "path": "tests/ConfiguredConsumableCooldown/ConfiguredConsumableCooldown.csproj",
+      "baselineGitBlob": null,
+      "sha256": "4a1460b34594a6eb439c514638181eb91b453cca89564f28e9f8399ab76e390d",
+      "bytes": 664,
+      "gitBlob": "b915283f69ad962eef7bdaf9db21615cb5e4d43e"
+    },
+    {
+      "path": "tests/ConfiguredConsumableCooldown/Program.cs",
+      "baselineGitBlob": null,
+      "sha256": "352b3a59bcc2e95903876f0a9bf31d27345a267f3211406562d7f741d3f4e134",
+      "bytes": 15158,
+      "gitBlob": "dec79a0306811ce4a5fa7c95c081b55eb77d041f"
+    }
+  ]
+}

@@ -9,10 +9,12 @@ namespace Jianxia2.BusinessHost.CombatTestItems;
 internal sealed class CombatTestItemPolicy
 {
     internal const string Id = "new-source-items-isolated-combat-test-v1";
-    internal const int MaximumWeight = 100000, PotionStock = 990, PotionCooldownMs = 1000, MaximumLedgerEntries = 4096;
+    internal const int MaximumWeight = 100000, PotionStock = 990, MaximumLedgerEntries = 4096;
+    internal static int PotionCooldownMs => NewConsumableCooldownPolicy.Current.DurationMilliseconds;
     internal const string CatalogSha256 = CombatTestItemPins.CatalogSha256;
     internal CombatTestItemPolicy(string sourceRoot)
     {
+        NewConsumableCooldownPolicy.VerifyDeployment(sourceRoot);
         _ = new CombatTestItemCatalog(sourceRoot);
         _ = new CombatTestAppearanceWeaponCatalog(sourceRoot);
         _ = new ConfiguredCombatTestItemCatalog(sourceRoot);
@@ -200,13 +202,13 @@ internal sealed class CombatTestItemPolicy
         if(hp<=0)return "combat_test_item_actor_dead";
         if(!i.Items.TryGetValue(id,out var item)||item.Generation!=generation||!i.BagSlots.Contains(id))return "combat_test_item_not_in_bag";
         var d=Definition(item);if(d is not{IsPotion:true})return "combat_test_item_not_potion";
-        if(now<t.CooldownUntilUnixMs.GetValueOrDefault(d.SourceEffectId))return "combat_test_potion_cooldown";
+        if(now<t.CooldownUntilUnixMs.GetValueOrDefault(NewConsumableCooldownPolicy.Current.Group(d)))return "combat_test_potion_cooldown";
         int afterHp=Restore(hp,maxHp,d.HpPercent),afterMana=Restore(mana,maxMana,d.ManaPercent);
         if(afterHp==hp&&afterMana==mana)return "combat_test_potion_resources_full";
         t.Uses.Add(new(){OperationId=op,AcceptedUnixMs=now,InstanceId=id,QuantityBefore=item.Quantity,HpBefore=hp,HpAfter=afterHp,MaxHp=maxHp,ManaBefore=mana,ManaAfter=afterMana,MaxMana=maxMana});
         t.Issued[id].TotalConsumed=checked(t.Issued[id].TotalConsumed+1);item.Quantity--;
         if(item.Quantity==0){i.BagSlots[i.BagSlots.IndexOf(id)]=0;i.Items.Remove(id);}
-        t.CooldownUntilUnixMs[d.SourceEffectId]=checked(now+PotionCooldownMs);hp=afterHp;mana=afterMana;return null;
+        t.CooldownUntilUnixMs[NewConsumableCooldownPolicy.Current.Group(d)]=NewConsumableCooldownPolicy.Current.Deadline(now);hp=afterHp;mana=afterMana;return null;
     }
 
     internal static void Validate(OnlineState state)
@@ -228,7 +230,7 @@ internal sealed class CombatTestItemPolicy
             if(i.Items.Count!=0||i.Equipment.Count!=0||i.NextInstanceId!=1||i.BagSlots.Any(x=>x!=0)||i.MaximumWeight!=AdventureInitialPolicy.MaximumWeight||i.Version!=1||test.Receipts.Any(r=>IsGrantAction(r.Action)||r.Action=="use-potion"))throw new InvalidDataException("combat_test_item_unrecorded_inventory");
             return;
         }
-        if(t.PolicyId!=Id||t.CatalogSha256!=CatalogSha256||t.MaximumWeight!=MaximumWeight||i.MaximumWeight!=MaximumWeight||i.Version!=2||t.Issued is null||t.Grants is null||t.Uses is null||t.CooldownUntilUnixMs is null||t.Grants.Count+t.Uses.Count>MaximumLedgerEntries||t.Grants.Count==0||t.Issued.Count>MaximumLedgerEntries||t.Issued.Count+1!=i.NextInstanceId)throw new InvalidDataException("combat_test_item_ledger_shape");
+        if(t.CooldownPolicySha256!=NewConsumableCooldownPolicy.Current.Identity||t.PolicyId!=Id||t.CatalogSha256!=CatalogSha256||t.MaximumWeight!=MaximumWeight||i.MaximumWeight!=MaximumWeight||i.Version!=2||t.Issued is null||t.Grants is null||t.Uses is null||t.CooldownUntilUnixMs is null||t.Grants.Count+t.Uses.Count>MaximumLedgerEntries||t.Grants.Count==0||t.Issued.Count>MaximumLedgerEntries||t.Issued.Count+1!=i.NextInstanceId)throw new InvalidDataException("combat_test_item_ledger_shape");
         if(t.Issued.Any(x=>x.Value is null)||test.Receipts is null)throw new InvalidDataException("combat_test_item_null_ledger");
         if(!t.Issued.Keys.Order().SequenceEqual(Enumerable.Range(1,t.Issued.Count).Select(x=>(long)x)))throw new InvalidDataException("combat_test_item_issuance_sequence");
         HashSet<long> located=[];
@@ -243,7 +245,7 @@ internal sealed class CombatTestItemPolicy
         }
         Dictionary<string,StoredCombatTestItemGrant> grants=[];Dictionary<string,StoredCombatTestItemUse> uses=[];
         foreach(var g in t.Grants)if(g is null||!ValidOperation(g.OperationId)||!IsGrantAction(g.Action)||g.AcceptedUnixMs<0||g.Deltas is not{Count:>0 and <=64}||!grants.TryAdd(g.OperationId,g))throw new InvalidDataException("combat_test_item_grant_shape");
-        foreach(var u in t.Uses)if(u is null||!ValidOperation(u.OperationId)||u.AcceptedUnixMs<0||u.AcceptedUnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-PotionCooldownMs||grants.ContainsKey(u.OperationId)||!uses.TryAdd(u.OperationId,u))throw new InvalidDataException("combat_test_item_use_shape");
+        foreach(var u in t.Uses)if(u is null||u.CooldownPolicySha256!=NewConsumableCooldownPolicy.Current.Identity||!ValidOperation(u.OperationId)||u.AcceptedUnixMs<0||u.AcceptedUnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-PotionCooldownMs||grants.ContainsKey(u.OperationId)||!uses.TryAdd(u.OperationId,u))throw new InvalidDataException("combat_test_item_use_shape");
         Dictionary<long,int> quantities=[],granted=[],consumed=[];Dictionary<int,long> cooldowns=[];
         HashSet<string> seen=[];long nextId=1;bool equipmentGranted=false;HashSet<string> equipmentGroups=[];HashSet<string> configuredKeys=[];
         foreach(var receipt in test.Receipts)
@@ -273,8 +275,8 @@ internal sealed class CombatTestItemPolicy
             else if(uses.TryGetValue(receipt.OperationId,out var u))
             {
                 if(receipt.Action!="use-potion"||receipt.AcceptedUnixMs!=u.AcceptedUnixMs||!seen.Add(u.OperationId)||!t.Issued.TryGetValue(u.InstanceId,out var issue)||Definition(issue.ItemKey) is not{IsPotion:true} d||!quantities.TryGetValue(u.InstanceId,out int q)||q<=0||q!=u.QuantityBefore)throw new InvalidDataException("combat_test_item_use_receipt");
-                if(u.MaxHp is <1 or >1000000||u.HpBefore is <=0||u.HpBefore>u.MaxHp||u.MaxMana is <0 or >1000000||u.ManaBefore<0||u.ManaBefore>u.MaxMana||u.HpAfter!=Restore(u.HpBefore,u.MaxHp,d.HpPercent)||u.ManaAfter!=Restore(u.ManaBefore,u.MaxMana,d.ManaPercent)||(u.HpAfter==u.HpBefore&&u.ManaAfter==u.ManaBefore)||u.AcceptedUnixMs<cooldowns.GetValueOrDefault(d.SourceEffectId))throw new InvalidDataException("combat_test_item_use_recovery");
-                quantities[u.InstanceId]--;consumed[u.InstanceId]++;cooldowns[d.SourceEffectId]=checked(u.AcceptedUnixMs+PotionCooldownMs);
+                if(u.MaxHp is <1 or >1000000||u.HpBefore is <=0||u.HpBefore>u.MaxHp||u.MaxMana is <0 or >1000000||u.ManaBefore<0||u.ManaBefore>u.MaxMana||u.HpAfter!=Restore(u.HpBefore,u.MaxHp,d.HpPercent)||u.ManaAfter!=Restore(u.ManaBefore,u.MaxMana,d.ManaPercent)||(u.HpAfter==u.HpBefore&&u.ManaAfter==u.ManaBefore)||u.AcceptedUnixMs<cooldowns.GetValueOrDefault(NewConsumableCooldownPolicy.Current.Group(d)))throw new InvalidDataException("combat_test_item_use_recovery");
+                quantities[u.InstanceId]--;consumed[u.InstanceId]++;cooldowns[NewConsumableCooldownPolicy.Current.Group(d)]=NewConsumableCooldownPolicy.Current.Deadline(u.AcceptedUnixMs);
             }
             else if(IsGrantAction(receipt.Action)||receipt.Action=="use-potion")throw new InvalidDataException("combat_test_item_mutation_receipt_missing");
         }
@@ -303,7 +305,7 @@ internal sealed class CombatTestItemPolicy
         {
             var d=Definition(i)??throw new InvalidDataException("combat_test_item_view_unknown");
             int equipped=p.Inventory.Equipment.SingleOrDefault(x=>x.Value==i.InstanceId).Key;int cell=p.Inventory.BagSlots.IndexOf(i.InstanceId);
-            long cooldown=t.Items?.CooldownUntilUnixMs.GetValueOrDefault(d.SourceEffectId)??0;
+            long cooldown=d.IsPotion?(t.Items?.CooldownUntilUnixMs.GetValueOrDefault(NewConsumableCooldownPolicy.Current.Group(d))??0):0;
             string code=p.Hp<=0?"combat_test_item_actor_dead":d.IsPotion?(cooldown>now?"combat_test_potion_cooldown":Restore(p.Hp,p.MaxHp,d.HpPercent)==p.Hp&&Restore(t.Resources.Mana,t.Resources.MaxMana,d.ManaPercent)==t.Resources.Mana?"combat_test_potion_resources_full":""):equipped>0?(p.Inventory.FreeCells==0?"combat_test_item_bag_full":""):level<d.RequiredLevel?"combat_test_item_level_required":"";
             if(!d.IsPotion&&ConfiguredEquipmentBodyPolicy.Unavailable(p,d) is{} bodyCode)code=bodyCode;
             return new CombatTestItemSnapshot{InstanceId=i.InstanceId,Generation=i.Generation,Genre=i.Genre,Detail=i.Detail,Particular=i.Particular,Name=i.Name,Quantity=i.Quantity,MaximumStack=d.MaximumStack,Weight=i.Weight,RequiredLevel=i.RequiredLevel,BagCell=cell,EquipmentSlot=equipped,AllowedEquipmentSlot=d.EquipmentSlot,WeaponType=d.IsWeapon?d.Detail:-1,CanEquip=!d.IsPotion&&equipped==0&&cell>=0&&code.Length==0,CanUnequip=!d.IsPotion&&equipped>0&&code.Length==0,CanUse=d.IsPotion&&cell>=0&&code.Length==0,UnavailableCode=code,HpRestorePercent=d.HpPercent,ManaRestorePercent=d.ManaPercent,CooldownUntilUnixMs=cooldown,SourceCatalogSha256=d.SourceSha256};

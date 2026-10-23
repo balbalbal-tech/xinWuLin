@@ -3,6 +3,7 @@ namespace Jianxia2.BusinessHost.CombatTestItems;
 
 internal sealed class StoredCombatTestItems
 {
+    [JsonRequired] public string CooldownPolicySha256 { get; set; } = NewConsumableCooldownPolicy.Current.Identity;
     [JsonRequired] public string PolicyId { get; set; } = CombatTestItemPolicy.Id;
     [JsonRequired] public string CatalogSha256 { get; set; } = CombatTestItemPins.CatalogSha256;
     [JsonRequired] public int MaximumWeight { get; set; } = CombatTestItemPolicy.MaximumWeight;
@@ -31,6 +32,7 @@ internal sealed class StoredCombatTestItemGrant
 }
 internal sealed class StoredCombatTestItemUse
 {
+    [JsonRequired] public string CooldownPolicySha256 { get; set; } = NewConsumableCooldownPolicy.Current.Identity;
     [JsonRequired] public string OperationId { get; set; } = "";
     [JsonRequired] public long AcceptedUnixMs { get; set; }
     [JsonRequired] public long InstanceId { get; set; }

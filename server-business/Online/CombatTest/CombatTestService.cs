@@ -129,6 +129,14 @@ internal sealed partial class CombatTestService
             request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1 || request.ExpectedTestRevision < 0 || !KnownAction(request.Action))
             return Reject("combat_test_request_invalid");
         var state = store.State; var world = state.CombatTestWorld!; var heldTest = world.Players.GetValueOrDefault(caller.CharacterId);
+        // Owner and request checks precede policy validation, including observational replay.
+        // No item ledger is manufactured for fresh/non-item commands.
+        if (heldTest is not null)
+        {
+            try { CombatTestItemPolicy.ValidatePlayer(heldPlayer, heldTest, heldActor.Level); }
+            catch (Exception e) when (e is InvalidDataException or OverflowException)
+            { return Reject("combat_test_item_state_invalid"); }
+        }
         string digest = Intent(request);
         // Authentication precedes even observational replay. Never use replay to
         // regrant, refill, change revisions, or bypass ownership after reconnect.

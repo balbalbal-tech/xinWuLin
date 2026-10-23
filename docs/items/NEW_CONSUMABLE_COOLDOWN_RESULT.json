@@ -1,0 +1,83 @@
+{
+  "baselineCommit": "9fbfbd68421b1fef0dd87eff38b7fd37557dfbce",
+  "productionLeafCount": 6,
+  "configurationProfile": "NEW unix-ms source-effect group, not original frame clock",
+  "productionDurationMs": 1000,
+  "defaultConsumerChecks": 463,
+  "trustedVariantDurationMs": 2500,
+  "variantConsumerChecks": 465,
+  "previousEightMedicineRegressionChecks": 307,
+  "allFinalBuilds": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "firstColdBuildOutcome": "failed missing namespace import; corrected before successful actual build; no stale output cited",
+  "coldClosure": "copied prior verified compilable source closure excluding all bin/obj; changed four leaves and four fixture/catalog dependencies fetched and Git-blob checked at fixed baseline; new source compiled",
+  "variantOnlyProductionDelta": "new-consumable-cooldown.v1.json duration1000 ->2500; separate trusted test assembly, not production",
+  "variant": {
+    "purpose": "isolated trusted alternate configuration, not production",
+    "productionDurationMs": 1000,
+    "variantDurationMs": 2500,
+    "productionSha256": "c4b4817c5eebe170b9eb62229c798e9021dbc71526b2a3162c7b0cfafb261ed5",
+    "variantSha256": "b67b51203d338fedb88eb6c1c0c34597dfc4f1daa8adc85021d7b8270cc3204b",
+    "onlyChangedProductionLeaf": "server-business/Online/CombatTestItems/Resources/new-consumable-cooldown.v1.json"
+  },
+  "logs": [
+    {
+      "path": "build-02.log",
+      "sha256": "9a9db7eba3adf659728b12d9d046ae940cd0f27ad767c750e9911622810e6b56"
+    },
+    {
+      "path": "build-final.log",
+      "sha256": "63a990702458afe015f12a584f41f90585236f76afb76b02373f5b80f733eaa5"
+    },
+    {
+      "path": "build-variant.log",
+      "sha256": "8620973b78ea14fdc617196306c282ca4b042535bbe15495c43a9bc9435b4259"
+    },
+    {
+      "path": "build-variant-final.log",
+      "sha256": "6a0026741bac44e76f1e74bccb0da80495bfb6f6fafa73e59600ca4c226c9e3c"
+    },
+    {
+      "path": "build-regression.log",
+      "sha256": "98905c0e3a0d62e88accdb763fc84b62bbae4b41727150b7db85c8edb97734d6"
+    },
+    {
+      "path": "run-final.log",
+      "sha256": "83832a3e83eba50bff811d13a94d604ec13280472d860c98099298e6157536f4"
+    },
+    {
+      "path": "run-variant.log",
+      "sha256": "b589e68b853a3af8d3f5191dbe8f859d8460569c89c1c9ee7a1c26bd6297a810"
+    },
+    {
+      "path": "run-regression.log",
+      "sha256": "e6e2d692da58e0a1e878bf7fc506b87e0f91b1a917f981530ddb0101cf9cc2fe"
+    }
+  ],
+  "freshStores": {
+    "default": "new-stores/cooldown-consumables-ace4defc6bc54499b957819974015011",
+    "variant": "variant-stores/cooldown-consumables-f41b81fe59fa4ec9ad606178d1ab3687",
+    "regression": "regression-stores/instant-consumables-7e0d7e4a6ef24e1491f55fa193c86296"
+  },
+  "negativeChecks": [
+    "missing state/use required digest on Store load",
+    "wrong state/use digest",
+    "deadline history mismatch",
+    "owner/request checks before replay policy",
+    "same operation changed intent conflict",
+    "actual Store from1000ms build rejected by2500ms build",
+    "save-failure use rollback and retry",
+    "deployment whitespace byte mismatch through actual item policy constructor",
+    "unsupported profile/clock/unit/grouping and malformed JSON fields"
+  ],
+  "unchanged": [
+    "source cooldown frames and PK metadata",
+    "original effect restoration semantics",
+    "item counts/grants",
+    "old save files",
+    "Git state"
+  ],
+  "oldSaveCompatibility": false
+}
