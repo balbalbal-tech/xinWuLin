@@ -1,0 +1,31 @@
+{
+  "baseCommit": "a912b5c3821124e7aeee2edf6e688841aac1aadc",
+  "files": [
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemCatalog.cs",
+      "baselineBlob": "a35728e5633214416abd7414fb482fd4e05af16a",
+      "sha256": "972e281442fb8e7fcfee6ea0df9b94ea61a98d1e326731ad8d91f13481463496"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPins.cs",
+      "baselineBlob": "393438c784314695350bb192dd919fa2616f9611",
+      "sha256": "6e1f4d2518b83076b883bf06f1e83aa11070d3d6db1d55f0a47d50c2b2bdcdd6"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "baselineBlob": "9b39d0e10148eeadc35f86901964906189935535",
+      "sha256": "6ade3b3a03a8191bd5f8538b350a0c7b41fe51c76156cb96b17802e5dc4ca3f0"
+    },
+    {
+      "path": "tests/ConfiguredEquipment/Catalog/ConfiguredEquipment.Catalog.Tests.csproj",
+      "baselineBlob": "f8f442d2d045a5f3f0ddc4d9c895eaba8b53a87f",
+      "sha256": "45f41a28caf11cc8a410d96a00b3ebd9c58418ed5538fb073f44c3fd4eae7775"
+    }
+  ],
+  "evidence": [
+    "check_equivalence.py",
+    "DEPENDENCY_PROJECTS.json"
+  ],
+  "scope": "22 legacy selection entries now derived from exact unchanged embedded catalog.json; all old 25 constructor fields/order equivalent; 2 appearance pins unchanged; total supported collection remains 26.",
+  "validation": "Python static equivalence passed; XML parsed; targeted 24 project metadata reviewed (not whole repo build graph); no C# build/test/game execution."
+}

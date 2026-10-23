@@ -51,5 +51,6 @@
   <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj" /></ItemGroup>
   <ItemGroup><Content Include="../../config/source-populations-v1/*.json" Link="config/source-populations-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" /></ItemGroup>
 </Project>
 

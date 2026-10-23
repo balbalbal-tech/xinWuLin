@@ -9,4 +9,5 @@
 <EmbeddedResource Include="$(OverlayRoot)/Resources/configured-equipment.v1.json" LogicalName="ConfiguredEquipment.Selection"/>
 <EmbeddedResource Include="$(OverlayRoot)/Resources/full-source-tables.json" LogicalName="ConfiguredEquipment.SourceTables"/>
 <EmbeddedResource Include="$(OverlayRoot)/Resources/configured-equipment-appearance-contract.json" LogicalName="ConfiguredEquipment.Appearance"/>
-</ItemGroup></Project>
+</ItemGroup><ItemGroup><EmbeddedResource Include="$(OnlineRoot)/CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" /></ItemGroup>
+</Project>

@@ -15,8 +15,8 @@ internal sealed record CombatTestItemDefinition(string File, int Line, int Genre
     internal bool IsWeapon => Genre == 0 && Detail is >= 0 and <= 14;
 }
 
-// Reads the original GBK configurations. Compiled pins only constrain the closed
-// allowed test subset; they never replace source parsing for live issuance.
+// Reads the original GBK configurations. Embedded selection constrains the closed
+// allowed test subset; it never replaces source parsing for live issuance.
 internal sealed class CombatTestItemCatalog
 {
     internal const string ResourceRelativePath = "CombatTestItems/Resources";
@@ -51,30 +51,68 @@ internal sealed class CombatTestItemCatalog
             var c = files[pin.File][pin.Line - 1].Split('\t');
             if (!c.SequenceEqual(contract.GetProperty("sourceCells").EnumerateArray().Select(x => x.GetString()!)))
                 throw new InvalidDataException("combat_test_item_source_row");
-            int N(int i) => int.Parse(c[i], NumberStyles.Integer, CultureInfo.InvariantCulture);
-            static (int Min,int Max) Pair(string value) { if (value.Length == 0) return (0,0); var p = value.Split(';'); if(p.Length != 2) throw new InvalidDataException("combat_test_item_source_pair"); return (int.Parse(p[0],CultureInfo.InvariantCulture),int.Parse(p[1],CultureInfo.InvariantCulture)); }
-            int g = N(1), d = N(2), p = N(3); bool weapon = g == 0 && d < 15;
-            var physical = weapon ? Pair(c[9]) : (Min:0,Max:0); var magic = weapon ? Pair(c[10]) : (Min:0,Max:0); var defense = g == 0 && !weapon ? Pair(c[8]) : (Min:0,Max:0);
-            int hp = 0, mana = 0;
-            if (g == 1)
-            {
-                // Columns3/4 are the alternate PK pair, not additional doses.
-                for (int i = 7; i <= 9; i += 2)
-                    if(c[i] == "imme_life_percent_add") hp = N(i+1);
-                    else if(c[i] == "imme_mana_percent_add") mana = N(i+1);
-                    else if(c[i].Length != 0) throw new InvalidDataException("combat_test_potion_effect_unsupported");
-                if(c[11] != c[7] || c[12] != c[8] || c[13] != c[9] || c[14] != c[10] || c[15].Length != 0)
-                    throw new InvalidDataException("combat_test_potion_alternate_or_tick_unsupported");
-            }
-            var item = new CombatTestItemDefinition(pin.File,pin.Line,g,d,p,c[0],N(4),g==0?N(14):1,g==0?1:N(6),pin.EquipmentSlot,pin.SourceSha256,
-                physical.Min,physical.Max,magic.Min,magic.Max,defense.Min,defense.Max,hp,mana,g==1?N(27):0,g==1?N(28):0,
-                g==0?c[15]:"",g==0?c[16]:"",g==0?c[17]:"",g==0?c[27]:"");
+            var item = ParseSourceDefinition(pin.File,pin.Line,pin.EquipmentSlot,pin.SourceSha256,c);
             if(item != pin) throw new InvalidDataException("combat_test_item_source_pin");
             parsed.Add(item);
         }
         if(files.Count != 6 || parsed.Count != 22 || m.GetProperty("items").GetArrayLength() != 22 || !parsed.Where(x=>x.IsWeapon).Select(x=>x.Detail).SequenceEqual(Enumerable.Range(0,15)))
             throw new InvalidDataException("combat_test_item_source_closure");
         Items = parsed.AsReadOnly();
+    }
+    // Static policy lookups use the same immutable manifest as the source verifier.
+    // This is selection data only: the constructor still verifies the complete GS files.
+    internal static IReadOnlyList<CombatTestItemDefinition> ReadPinnedDefinitions()
+    {
+        using var stream = typeof(CombatTestItemCatalog).Assembly.GetManifestResourceStream("CombatTestItems.LegacySelection")
+            ?? throw new InvalidDataException("combat_test_item_embedded_manifest_missing");
+        if(stream.Length is < 1 or > 131072)throw new InvalidDataException("combat_test_item_source_budget");
+        byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=CombatTestItemPins.CatalogSha256)
+            throw new InvalidDataException("combat_test_item_source_hash");
+        using var manifest=JsonDocument.Parse(bytes);var m=manifest.RootElement;
+        if(m.GetProperty("version").GetInt32()!=1||m.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c"||m.GetProperty("originalExecuted").GetBoolean())
+            throw new InvalidDataException("combat_test_item_source_manifest");
+        var files=m.GetProperty("files").EnumerateArray().ToDictionary(f=>Path.GetFileName(f.GetProperty("path").GetString()!),f=>f.GetProperty("sha256").GetString()!,StringComparer.Ordinal);
+        List<CombatTestItemDefinition> items=[];
+        foreach(var contract in m.GetProperty("items").EnumerateArray())
+        {
+            string file=contract.GetProperty("file").GetString()!,sourceSha256=contract.GetProperty("sourceSha256").GetString()!;
+            int line=contract.GetProperty("line").GetInt32();
+            var cells=contract.GetProperty("sourceCells").EnumerateArray().Select(x=>x.GetString()??throw new InvalidDataException("combat_test_item_source_row")).ToArray();
+            if(line<1||cells.Length!=30||!files.TryGetValue(file,out var expected)||sourceSha256!=expected)
+                throw new InvalidDataException("combat_test_item_source_identity");
+            var item=ParseSourceDefinition(file,line,contract.GetProperty("equipmentSlot").GetInt32(),sourceSha256,cells);
+            if(contract.GetProperty("genre").GetInt32()!=item.Genre||contract.GetProperty("detail").GetInt32()!=item.Detail||contract.GetProperty("particular").GetInt32()!=item.Particular||
+                contract.GetProperty("name").GetString()!=item.Name||contract.GetProperty("weight").GetInt32()!=item.Weight||contract.GetProperty("requiredLevel").GetInt32()!=item.RequiredLevel||
+                contract.GetProperty("maxStack").GetInt32()!=item.MaximumStack||items.Any(x=>x.Key==item.Key))
+                throw new InvalidDataException("combat_test_item_source_pin");
+            items.Add(item);
+        }
+        // Existing execution capability closure, not permission to grant the full source table.
+        if(files.Count!=6||items.Count!=22||!items.Where(x=>x.IsWeapon).Select(x=>x.Detail).SequenceEqual(Enumerable.Range(0,15)))
+            throw new InvalidDataException("combat_test_item_source_closure");
+        return items.AsReadOnly();
+    }
+    private static CombatTestItemDefinition ParseSourceDefinition(string file,int line,int slot,string sourceSha256,string[] c)
+    {
+        int N(int i) => int.Parse(c[i], NumberStyles.Integer, CultureInfo.InvariantCulture);
+        static (int Min,int Max) Pair(string value) { if (value.Length == 0) return (0,0); var p = value.Split(';'); if(p.Length != 2) throw new InvalidDataException("combat_test_item_source_pair"); return (int.Parse(p[0],CultureInfo.InvariantCulture),int.Parse(p[1],CultureInfo.InvariantCulture)); }
+        int g = N(1), d = N(2), p = N(3); bool weapon = g == 0 && d < 15;
+        var physical = weapon ? Pair(c[9]) : (Min:0,Max:0); var magic = weapon ? Pair(c[10]) : (Min:0,Max:0); var defense = g == 0 && !weapon ? Pair(c[8]) : (Min:0,Max:0);
+        int hp = 0, mana = 0;
+        if (g == 1)
+        {
+            // Columns3/4 are the alternate PK pair, not additional doses.
+            for (int i = 7; i <= 9; i += 2)
+                if(c[i] == "imme_life_percent_add") hp = N(i+1);
+                else if(c[i] == "imme_mana_percent_add") mana = N(i+1);
+                else if(c[i].Length != 0) throw new InvalidDataException("combat_test_potion_effect_unsupported");
+            if(c[11] != c[7] || c[12] != c[8] || c[13] != c[9] || c[14] != c[10] || c[15].Length != 0)
+                throw new InvalidDataException("combat_test_potion_alternate_or_tick_unsupported");
+        }
+        return new CombatTestItemDefinition(file,line,g,d,p,c[0],N(4),g==0?N(14):1,g==0?1:N(6),slot,sourceSha256,
+            physical.Min,physical.Max,magic.Min,magic.Max,defense.Min,defense.Max,hp,mana,g==1?N(27):0,g==1?N(28):0,
+            g==0?c[15]:"",g==0?c[16]:"",g==0?c[17]:"",g==0?c[27]:"");
     }
     private static byte[] ReadVerified(string path,string expected,int max)
     {
