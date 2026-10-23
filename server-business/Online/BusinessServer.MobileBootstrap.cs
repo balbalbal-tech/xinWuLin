@@ -496,6 +496,9 @@ public sealed partial class BusinessServer
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        // Recognized even when preview config is absent: typed local refusal, never old241/unknown-op.
+        if(packet.Opcode is SourceFixedShopPreviewWire.CapabilitiesRequest or SourceFixedShopPreviewWire.OpenOrPage or SourceFixedShopPreviewWire.Close)
+            return HandleFixedShopPreview(peer,packet);
         if(IsChanyuanTypedEnvelope(packet))
         {if(MobileBladeRootCombatEnabled&&peer.ChanyuanAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileRootWeaponSupplyContract.IsRequestOpcode(packet.Opcode))
@@ -772,6 +775,7 @@ public sealed partial class BusinessServer
     }
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
+        peer.FixedShopPreview=null;
         peer.MobileWorld?.InitialSnapshots?.Retire();
         if(peer.MobileWorld is{} retiringSource){RetireSourceOwnerMotion(retiringSource);retiringSource.SourceRoster=null;}
         RetireMobileRootEnemyCombat(peer);

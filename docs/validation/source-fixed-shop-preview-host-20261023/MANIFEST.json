@@ -1,0 +1,42 @@
+{
+  "version": 4,
+  "stage": "host-readonly-preview-live-proof-dispatch",
+  "requiresWireManifest": "1203b7a611a27448d90c155cf626a122d0153af9045431774e01e54b73709844",
+  "requiresInputManifest": "3abd6d2363b55fe40c06a3ded542ddf9d0f30b0011ddac97fd9adf3e6833b592",
+  "csharpExecuted": false,
+  "files": [
+    {
+      "path": "docs/SourceFixedShopPreview/HOST.md",
+      "bytes": 4549,
+      "sha256": "7db92a6e92fccef62e9f34e0b8d9c2d5e2234f5f8f694a8c3257ac05fd915425",
+      "change": "new"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 95245,
+      "sha256": "041ce20da7ad927df7a53bea9aed4c79dcfd95fc79980864af9beb39f0ddea04",
+      "change": "modify",
+      "baselineGitBlob": "72d4c05142e187997252bf0d6fdd667cf00ea06b"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SourceFixedShopPreview.cs",
+      "bytes": 12396,
+      "sha256": "0016873a2202ade14a5cfae24459230611bdcc274e6582cfe262dcee78b1a378",
+      "change": "new"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 126318,
+      "sha256": "c451ebe246ddeda09e838d11c3e2453734672f98bebbf2207b6cba9c93312088",
+      "change": "modify",
+      "baselineGitBlob": "58e736fb75d9744399e58af4fb4c88b3c6c0cc7c"
+    },
+    {
+      "path": "tests/test_fixed_shop_preview_lifecycle_model.py",
+      "bytes": 1557,
+      "sha256": "a1760bcb5ace70ab15b2ab14ebe5ebbdfcfb9c950f49e7a4988fa322523a49f2",
+      "change": "new"
+    }
+  ],
+  "supersedesManifest": "e46892b35db9610d0242032a2e142db3d9b6b1fb485ba434b12843d93ae2fe68"
+}
