@@ -46,7 +46,7 @@ internal static class MobileBladeRootCombatPolicy
 {
     internal const int Version=48,FieldVersion=49,EnduranceVersion=50;
     internal const int V2Version=51,V2FieldVersion=52,V2EnduranceVersion=53;
-    internal const int RegisteredCostVersion=58,RegisteredCostFieldVersion=59,RegisteredCostEnduranceVersion=60;
+    internal const int RegisteredCostVersion=61,RegisteredCostFieldVersion=62,RegisteredCostEnduranceVersion=63;
     internal const string SeparateFreshError="blade_root_combat_requires_separate_fresh_save";
     internal const string FieldSeparateFreshError="blade_root_field_requires_separate_fresh_save";
     internal const string EnduranceSeparateFreshError="blade_root_endurance_requires_separate_fresh_save";
@@ -170,9 +170,9 @@ internal static class MobileBladeRootCombatPolicy
         m.Version==V2Version&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==V2Hash||
         m.Version==V2FieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==V2FieldHash||
         m.Version==V2EnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==V2EnduranceHash);
-    internal static readonly string RegisteredCostHash=AdventureInitialPolicy.Digest(V2Hash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|source-defense="+SourceTargetDefense.ConfigurationSha256);
-    internal static readonly string RegisteredCostFieldHash=AdventureInitialPolicy.Digest(V2FieldHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|source-defense="+SourceTargetDefense.ConfigurationSha256);
-    internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|source-defense="+SourceTargetDefense.ConfigurationSha256+"|source-health="+SourceTargetHealth.ConfigurationSha256);
+    internal static readonly string RegisteredCostHash=AdventureInitialPolicy.Digest(V2Hash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256);
+    internal static readonly string RegisteredCostFieldHash=AdventureInitialPolicy.Digest(V2FieldHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256);
+    internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256+"|source-health="+SourceTargetHealth.ConfigurationSha256);
     internal static bool RegisteredCostWorldEnabled(OnlineState state)=>state.MobileTumoWorld is{} m&&(
         m.Version==RegisteredCostVersion&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==RegisteredCostHash||
         m.Version==RegisteredCostFieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==RegisteredCostFieldHash||

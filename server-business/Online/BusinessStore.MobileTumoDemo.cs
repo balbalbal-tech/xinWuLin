@@ -350,18 +350,17 @@ internal static class MobileTumoDemoPolicy
             throw new InvalidOperationException("mobile_tumo_cast_owner");
         var casts=next.MobileTumoCasts![id];
         if(casts.Version!=CastVersion(next))throw new InvalidOperationException("mobile_tumo_cast_ledger");
+        SourceTargetDefensePolicy.RequireForSource(definition.SourceSkillId,targetDefense,
+            targetUid??MobileBladeRootCombatContract.TargetUid,targetSessionEpoch,targetCreation);
         if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)
         {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.RegisteredTarget!=registeredTarget||prior.DachengPassive!=dachengPassive||
-            ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");return prior;}
+            ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException("mobile_tumo_cast_replay_conflict");SourceTargetDefensePolicy.ValidateReplay(prior.TargetDefense,targetDefense);return prior;}
         var configured=ConfiguredWeaponCombatPolicy.Prepare(next,id,definition,configuredApproval);
         if(configured is null)ConfiguredWeaponPolicy.RequireLegacyCombat(next,id);
         if(next.MobileMetricRecords[id].Resources.Hp<=0||MobileRootEnemyCombatPolicy.IsDead(next.MobileMetricRecords[id]))
             throw new InvalidOperationException("root_enemy_player_dead");
         if(casts.GasSupplies?.Any(r=>r.OperationId==operation)==true)
             throw new InvalidOperationException("blade_gas_supply_operation_conflict");
-        if(definition.SourceSkillId==41)
-            DaxumiRootCombatArithmetic.RequireDefenseIdentity(targetDefense,targetUid??MobileBladeRootCombatContract.TargetUid,targetSessionEpoch,targetCreation);
-        else if(targetDefense is not null)throw new InvalidDataException("daxumi_defense_forbidden_for_other_root");
         if(next.MobileAggregatedQiRecovery?.ContainsKey(id)==true&&MobileAggregatedQiRecoveryDefinitions.Family(definition.DefinitionId)>0&&!MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId))
             throw new InvalidOperationException("aggregated_qi_recovery_highest_epoch_required");
         if(casts.Casts.Count>=MaximumCasts||casts.Casts.LastOrDefault() is{Status:"pending"})throw new InvalidOperationException("mobile_tumo_cast_busy_or_capacity");

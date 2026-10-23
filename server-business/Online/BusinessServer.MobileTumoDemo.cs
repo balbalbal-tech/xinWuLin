@@ -252,9 +252,8 @@ public sealed partial class BusinessServer
             if(mana is not null&&(mana.Cost!=definition.ManaCost||mana.MpAfter!=mana.MpBefore-definition.ManaCost))
                 throw new InvalidOperationException("blade_action_runtime_receipt_mana_mismatch");
             var proof=target.Creature.PrepareCombatHealth(npc.CreationIdentity,npc.Revision);
-            // Only41 consumes the current verified target's explicit NEW
-            // defense policy. Freeze target identity and values in accepted.
-            var targetDefense=MobileBladeRootCombatEnabled&&definition.SourceSkillId==41?
+            // Six existing primary plans freeze the verified source defense and live target identity.
+            var targetDefense=MobileBladeRootCombatEnabled&&SourceTargetDefense.IsPrimarySource(definition.SourceSkillId)?
                 target.Creature.CaptureDaxumiTargetDefense(proof,_mobilePracticeWorldEpoch,PracticeCreation(target.CreationIdentity)):null;
             var weaponOwner=_store.State.MobileTumoWeapons![id];
             MobileWenshuOrigin? ordinaryPoint=basic?RootBasicTargetPoint(scope,target):null;

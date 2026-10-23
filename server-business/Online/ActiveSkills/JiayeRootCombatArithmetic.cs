@@ -31,6 +31,6 @@ internal static class JiayeRootCombatArithmetic
         _=SourceType1PrimaryParameters.Current.Require(36,1);
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
-        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
-        LuohanRootCombatArithmetic.ResolveJiaye(snapshot,hp,probabilitySeed,externalSeed,health,grant);
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,DaxumiTargetDefenseSnapshot? targetDefense=null)=>
+        LuohanRootCombatArithmetic.ResolveJiaye(snapshot,hp,probabilitySeed,externalSeed,health,grant,targetDefense);
 }

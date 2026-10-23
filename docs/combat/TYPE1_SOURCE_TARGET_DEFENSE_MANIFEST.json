@@ -1,0 +1,127 @@
+{
+  "baseCommit": "de4ef996cb7d740a58bcb61da9f4fe59e5beb25e",
+  "scope": "Six already admitted Type1 primary handlers use one verified GS target-defense witness; snapshot v3/save61-63; preserve41 extra RNG and46 staff; reject missing/old witness; replay guard precedes idempotent return",
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiRootCombatArithmetic.cs",
+      "bytes": 4510,
+      "sha256": "daf29c112e006c3b3a655b65c8045691b9bc26d38588eb856a8c05b93c0ff501",
+      "baselineBlob": "8617823f8521128f04dab5b1116b5acdd14cdba0"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FuhuRootCombatArithmetic.cs",
+      "bytes": 2585,
+      "sha256": "3aeb592546f827f88da5f20f6a237c5ffd977f6790b505e69d33b5e0a3132702",
+      "baselineBlob": "0cb7d8d93f70aca4643d2651b7022ab256608732"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeRootCombatArithmetic.cs",
+      "bytes": 2535,
+      "sha256": "3d66f6a8dd6dac31aa8dbc28ef0550ab5a7397ec124f86352e22a0d8f025db84",
+      "baselineBlob": "08996dd67d9f5263362fc6c053272d4b1f306bf8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanRootCombatArithmetic.cs",
+      "bytes": 14778,
+      "sha256": "5fb514134a66399b01681ee90fc38c2dd491245a965a5e48e765c3ab4459622d",
+      "baselineBlob": "90ab49c7fdca8fa977d9648fe7146fe4aa8069bd"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceTargetDefensePolicy.cs",
+      "bytes": 2880,
+      "sha256": "bc2bc54e9921787b390c441cec1226b006bb955f0e0fb18704877df8fe014e16",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Type1PrimaryExecutionPlan.cs",
+      "bytes": 3324,
+      "sha256": "b25c68874c58d2b9eb7585cb06faa43e119687088539c99bdf8b58f5dbbacde8",
+      "baselineBlob": "cf9b5c8001057684bbb2cf3877396ce124efa6a9"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoRootCombatArithmetic.cs",
+      "bytes": 2577,
+      "sha256": "84b5d0c66d274d612dc90a93b4efb8a738952d32f6c8364820911c41e94df860",
+      "baselineBlob": "67d119a689a54f7aebf104a7b95eed30b2106e2d"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WenshuRootCombatArithmetic.cs",
+      "bytes": 2611,
+      "sha256": "e64f6b0304b6700bf92d2b94367f6c93578c281a6e5731a5b7b5201393958b4f",
+      "baselineBlob": "5f37176b5662c73712ad1750a873f655be7ce9ae"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBladeRootCombat.cs",
+      "bytes": 11739,
+      "sha256": "640591081ca41ccd697feba24bd7a9edc7a3586765967af20667be82ae22c30d",
+      "baselineBlob": "e416749344f0f68f64c6d61f24e491a385a2cefc"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "bytes": 43659,
+      "sha256": "d7cbcb76019e11eaaf337e74c65975a93babf3fce73c53fd3d498ddbacf5a2c2",
+      "baselineBlob": "4a2c3c0b8f9cbcf340c674aeb0e8128422301eac"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65399,
+      "sha256": "41d247192cb74b554dfc1018ced174d61a74093819c942ab766fccb9f0302c62",
+      "baselineBlob": "10063122c53cb54c1fd5c7e74b017046b2cf49e9"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "bytes": 47324,
+      "sha256": "a2aeb4e8d94af85f883323fa2c90b15c785cc4248c4f5564b67f57eac84029c4",
+      "baselineBlob": "5b08ed0fd511d492a8201e7f5183aca0b197504e"
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.DaxumiDefense.cs",
+      "bytes": 3136,
+      "sha256": "618d99e878d92d41fb1fe50a2fbc98451ae8f7a1c9ca50f299dc3079bfbb1c24",
+      "baselineBlob": "3f422b7df9b55f32e62cbeac91962bfdacf3df77"
+    },
+    {
+      "path": "shared/MobileDaxumiRootProtocol.cs",
+      "bytes": 1206,
+      "sha256": "f0c8386e95514a8f21dc4b75aa3d0b717fe8528bb89aee21622b6aa20b180b33",
+      "baselineBlob": "8f4e57eea6a410e87326c91d00c12a2dc244aed8"
+    },
+    {
+      "path": "shared/MobileSkillCostDomains.cs",
+      "bytes": 7471,
+      "sha256": "272849045450ad23268b8f44891d492a288c8fd609d290d119c4aa8d29e190f4",
+      "baselineBlob": "b85aed4f3f81aa5418908bbe4643a5b794dd77ae"
+    },
+    {
+      "path": "shared/SourceTargetDefense.cs",
+      "bytes": 4873,
+      "sha256": "6ac4c1993f5db1d7b93c9b6271772ee18ce33082473bf73c8266bfd22dfae88f",
+      "baselineBlob": "33d21ac2e7edd5e018b0abc43262609d9fd4057a"
+    },
+    {
+      "path": "tests/Type1SourceTargetDefense/Program.cs",
+      "bytes": 15550,
+      "sha256": "d06abd29fde1d221716f0b86d9c35baa3d85bd60f2a9faba93e2a0f953daec50",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/Type1SourceTargetDefense/Type1SourceTargetDefense.csproj",
+      "bytes": 433,
+      "sha256": "34ca23a85cc5d3e3074c425db7dd021e13b631cd0d5e00185fa840b5058e19c2",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/TYPE1_SOURCE_TARGET_DEFENSE.md",
+      "bytes": 5536,
+      "sha256": "3e5b9d713e79f07f93eae31f54675cb4a551109624c98c634e4ef74e5fbd5b03",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/combat/TYPE1_SOURCE_TARGET_DEFENSE_VALIDATION.json",
+      "bytes": 15455,
+      "sha256": "03963663127a010a1ec1b1d997bc05dea647f1a5e29196e33dec970bdc640f34",
+      "baselineBlob": null
+    }
+  ],
+  "codeManifestSha256": "677fb86e6b1cbb4032a51c13563b65effa17ba9583ff77556811a2c1419066c0"
+}

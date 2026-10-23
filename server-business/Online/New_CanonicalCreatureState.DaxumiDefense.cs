@@ -19,7 +19,7 @@ internal sealed partial class New_CanonicalCreatureState
            health is null||!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health))return null;
         var writes=OrdinaryGsTemplateAdapters.InitialDefense(source);
         int Slot(int index)=>writes.Single(w=>w.AttributeIndex==index).Value;
-        return new(MobileDaxumiRootContract.TargetDefensePolicyId,SourceTargetDefense.Version,instance.MapId,template.SpawnId,
+        return new(MobileDaxumiRootContract.TargetDefensePolicyId,SourceTargetDefense.PrimarySnapshotVersion,instance.MapId,template.SpawnId,
             template.PrototypeId,template.ModelId,Slot(0x1a),Slot(0x9e),Slot(0x9d),SourceTargetDefense.ConfigurationSha256,source!.Source.RawRowSha256);
     }
     internal DaxumiTargetDefenseSnapshot CaptureDaxumiTargetDefense(CombatHealthLease proof,string sessionEpoch,long creationGeneration)

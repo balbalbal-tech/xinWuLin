@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost.ActiveSkills;
 internal sealed class Type1PrimaryExecutionPlan
 {
     internal enum SnapshotKind { Glove, Staff }
-    internal enum DefenseKind { Plain, ExistingDaxumiWitness }
+    internal enum DefenseKind { SourceInitialWrites, ExistingDaxumiWitness }
     internal int SourceId { get; }
     internal int DisplayId { get; }
     internal string Contract { get; }
@@ -19,12 +19,12 @@ internal sealed class Type1PrimaryExecutionPlan
     private static readonly IReadOnlyDictionary<int,Type1PrimaryExecutionPlan> Existing =
         new Dictionary<int,Type1PrimaryExecutionPlan>
         {
-            [35]=new(35,11069,LuohanRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.Plain,LuohanRootCombatArithmetic.ValidateSource),
-            [36]=new(36,11070,JiayeRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.Plain,JiayeRootCombatArithmetic.ValidateSource),
-            [38]=new(38,11072,WeituoRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.Plain,WeituoRootCombatArithmetic.ValidateSource),
-            [39]=new(39,11073,WenshuRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.Plain,WenshuRootCombatArithmetic.ValidateSource),
+            [35]=new(35,11069,LuohanRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,LuohanRootCombatArithmetic.ValidateSource),
+            [36]=new(36,11070,JiayeRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,JiayeRootCombatArithmetic.ValidateSource),
+            [38]=new(38,11072,WeituoRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,WeituoRootCombatArithmetic.ValidateSource),
+            [39]=new(39,11073,WenshuRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,WenshuRootCombatArithmetic.ValidateSource),
             [41]=new(41,11075,DaxumiRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.ExistingDaxumiWitness,DaxumiRootCombatArithmetic.ValidateSource),
-            [46]=new(46,11046,FuhuRootCombatArithmetic.Contract,SnapshotKind.Staff,DefenseKind.Plain,FuhuRootCombatArithmetic.ValidateSource)
+            [46]=new(46,11046,FuhuRootCombatArithmetic.Contract,SnapshotKind.Staff,DefenseKind.SourceInitialWrites,FuhuRootCombatArithmetic.ValidateSource)
         };
     internal static Type1PrimaryExecutionPlan? Find(int source)=>Existing.GetValueOrDefault(source);
     internal static Type1PrimaryExecutionPlan Require(int source,int level)

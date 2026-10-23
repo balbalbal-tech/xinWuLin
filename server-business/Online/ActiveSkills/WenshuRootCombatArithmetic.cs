@@ -28,6 +28,6 @@ internal static class WenshuRootCombatArithmetic
         _=SourceType1PrimaryParameters.Current.Require(39,1);
     }
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
-        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)=>
-        LuohanRootCombatArithmetic.ResolveWenshu(snapshot,hp,probabilitySeed,externalSeed,health,grant);
+        MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,DaxumiTargetDefenseSnapshot? targetDefense=null)=>
+        LuohanRootCombatArithmetic.ResolveWenshu(snapshot,hp,probabilitySeed,externalSeed,health,grant,targetDefense);
 }

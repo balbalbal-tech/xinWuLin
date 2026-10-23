@@ -13,6 +13,9 @@ public static class SourceTargetDefense
  public const string ResourceName="Jianxia2.SourceTargetDefense.v2";
  public const string ConfigurationSha256="9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1";
  public const int Version=2;
+ public const int PrimarySnapshotVersion=3;
+ public const string PrimaryPolicyId="gs-type1-target-defense-v3:"+ConfigurationSha256;
+ public static bool IsPrimarySource(int? source)=>source is 35 or 36 or 38 or 39 or 41 or 46;
  public const string PolicyId="gs-source-defense-v2:"+ConfigurationSha256;
  private static readonly Lazy<SourceTargetDefenseDescriptor> current=new(Read);
  public static SourceTargetDefenseDescriptor Descriptor=>current.Value;

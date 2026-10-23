@@ -45,7 +45,7 @@ public sealed partial class BusinessServer
             throw new InvalidOperationException("blade_root_impact_health_policy");
         void ValidateDaxumiDefense()
         {
-            if(root.SourceSkillId!=41)return;
+            if(!SourceTargetDefense.IsPrimarySource(root.SourceSkillId))return;
             if(root.TargetDefense is not{} defense)throw new InvalidOperationException("daxumi_target_defense_missing");
             entry.Creature.ValidateDaxumiTargetDefense(proof,defense,_mobilePracticeWorldEpoch,
                 PracticeCreation(cast.TargetCreation),false);

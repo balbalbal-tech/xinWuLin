@@ -24,7 +24,7 @@ internal sealed record DaxumiRootAmplifierTrace(
 internal static class DaxumiRootCombatArithmetic
 {
     internal const string Contract="NEW-daxumi41-L1-real-glove-Type1-ID4-primary-v1";
-    internal const string DefensePolicyId=SourceTargetDefense.PolicyId;
+    internal const string DefensePolicyId=SourceTargetDefense.PrimaryPolicyId;
     // Historical Catalog45 recipe only. Current definitions bind the v2 source-defense digest.
     internal const string CanonicalRules="source41-mobile11075-L1-damage_life-X200-PB20-PD100-PX100;source-DamageType1-Series7-UseAR1;"+
         "source-ID4-damage_attack_enemy_def_add-Z2-PD100-PX100-before-ID10-independent-probability;"+
@@ -47,29 +47,11 @@ internal static class DaxumiRootCombatArithmetic
             throw new InvalidDataException("daxumi_root_exact_source41_L1");
         _=SourceType1PrimaryParameters.Current.Require(41,1);
     }
-    internal static void ValidateDefense(DaxumiTargetDefenseSnapshot? target)
-    {
-        if(target is null||target.PolicyId!=DefensePolicyId||target.Version!=SourceTargetDefense.Version||target.MapId!=8||
-           !MobileBladeRootFieldContract.IsTarget(target.Uid)||target.PrototypeId!=1183||target.ModelId!=4058||
-           !MobileBladeRootCombatPolicy.IsEpoch(target.SessionEpoch)||target.CreationGeneration<1||target.TargetRevision<1||
-           target.SourceDescriptorSha256!=SourceTargetDefense.ConfigurationSha256||target.SourceRowSha256!=SourceTargetDefense.Descriptor.RowSha256)
-            throw new InvalidDataException("daxumi_target_defense_snapshot");
-        var writes=OrdinaryGsTemplateAdapters.Current.DefenseFor(target.PrototypeId,target.ModelId);
-        if(target.FixedDefense1a!=writes.Single(w=>w.AttributeIndex==0x1a).Value||target.ExternalPercent9e!=writes.Single(w=>w.AttributeIndex==0x9e).Value||target.InternalPercent9d!=writes.Single(w=>w.AttributeIndex==0x9d).Value)
-            throw new InvalidDataException("daxumi_source_defense_values");
-    }
-    internal static void RequireDefenseIdentity(DaxumiTargetDefenseSnapshot? target,uint uid,string? epoch,long creation)
-    {
-        ValidateDefense(target);
-        if(target!.Uid!=uid||target.SessionEpoch!=epoch||target.CreationGeneration!=creation)
-            throw new InvalidDataException("daxumi_target_defense_identity");
-    }
-    internal static void ValidateAccepted(OnlineState state,StoredMobileTumoCast cast)
-    {
-        if(cast.SourceSkillId==41)
-            RequireDefenseIdentity(cast.TargetDefense,MobileBladeRootCombatPolicy.TargetUidFor(state,cast),cast.TargetSessionEpoch,cast.TargetCreation);
-        else if(cast.TargetDefense is not null)throw new InvalidDataException("daxumi_defense_forbidden_for_other_root");
-    }
+    // Historical public-internal carrier name retained; admission is shared by six closed plans.
+    internal static void ValidateDefense(DaxumiTargetDefenseSnapshot? target)=>SourceTargetDefensePolicy.Validate(target);
+    internal static void RequireDefenseIdentity(DaxumiTargetDefenseSnapshot? target,uint uid,string? epoch,long creation)=>
+        SourceTargetDefensePolicy.RequireIdentity(target,uid,epoch,creation);
+    internal static void ValidateAccepted(OnlineState state,StoredMobileTumoCast cast)=>SourceTargetDefensePolicy.ValidateAccepted(state,cast);
     internal static BladeRootCombatTrace Resolve(LuohanMagicAttackSnapshot snapshot,int hp,uint probabilitySeed,uint externalSeed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant,DaxumiTargetDefenseSnapshot targetDefense)=>
         LuohanRootCombatArithmetic.ResolveDaxumi(snapshot,hp,probabilitySeed,externalSeed,health,grant,targetDefense);
