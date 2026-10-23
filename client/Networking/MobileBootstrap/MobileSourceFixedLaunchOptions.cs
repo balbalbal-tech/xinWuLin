@@ -13,6 +13,15 @@ public static class MobileSourceFixedLaunchOptions
     internal static bool IsFlag(string value) => value is ContractFlag or CatalogFlag or EvidenceFlag or EvidencePinFlag;
     public static SourceFixedClientConfiguration? Parse(string[] args, SourceNpcClientConfiguration? dynamicConfiguration)
     {
+        var result = ParseIndependent(args);
+        if (result is not null && dynamicConfiguration is null)
+            throw new InvalidDataException("source_fixed_launch_requires_independent_pins");
+        return result;
+    }
+    // The combined launch parser validates this complete configuration before
+    // permitting an explicitly opted-in empty dynamic configuration.
+    internal static SourceFixedClientConfiguration? ParseIndependent(string[] args)
+    {
         string? Read(string flag)
         {
             var hits = args.Select((value, index) => (value, index)).Where(x => x.value.StartsWith(flag, StringComparison.Ordinal)).ToArray();
@@ -23,7 +32,7 @@ public static class MobileSourceFixedLaunchOptions
         }
         var contract = Read(ContractFlag); var catalog = Read(CatalogFlag); var evidence = Read(EvidenceFlag); var pin = Read(EvidencePinFlag);
         if (contract is null && catalog is null && evidence is null && pin is null) return null;
-        if (dynamicConfiguration is null || contract is null || catalog is null || evidence is null || pin is null)
+        if (contract is null || catalog is null || evidence is null || pin is null)
             throw new InvalidDataException("source_fixed_launch_requires_independent_pins");
         static byte[] FileBytes(string path, int budget)
         {

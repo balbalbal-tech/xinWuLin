@@ -116,8 +116,8 @@ public partial class BusinessMain
             _mobileTaskFlowVersion=MobileTaskFlowContract.ParseLaunchArguments(args);
             _mobileRegisteredSkillTargetsEnabled=RegisteredSkillTargetsLaunch.ParseArguments(args);
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
-            _mobileSourceWorldConfiguration = MobileSourceWorldLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
-            _mobileSourceFixedConfiguration = MobileSourceFixedLaunchOptions.Parse(args, _mobileSourceWorldConfiguration);
+            (_mobileSourceWorldConfiguration, _mobileSourceFixedConfiguration) = MobileSourceWorldLaunchOptions.ParseConfigurations(args,
+                _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
             _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
             if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
                 throw new InvalidDataException("mobile_repeated_profile_conflict");

@@ -11,8 +11,32 @@ public static class MobileSourceWorldLaunchOptions
     public const string CatalogFlag = "--mobile-source-visual-catalog";
     public const string EvidenceFlag = "--mobile-source-visual-evidence";
     public const string EvidencePinFlag = "--mobile-source-visual-pin";
+    public const string DynamicCatalogModeFlag = "--mobile-dynamic-catalog-mode";
+    public const string FixedWorldV2Mode = "fixed-world-v2";
+    private static string? ReadDynamicCatalogMode(string[] args)
+    {
+        var hits = args.Select((value, index) => (value, index)).Where(x => x.value.StartsWith(DynamicCatalogModeFlag, StringComparison.Ordinal)).ToArray();
+        if (hits.Length == 0) return null;
+        if (hits.Length != 1 || hits[0].value != DynamicCatalogModeFlag || hits[0].index + 1 >= args.Length || args[hits[0].index + 1] != FixedWorldV2Mode)
+            throw new InvalidDataException("source_world_dynamic_catalog_mode");
+        return FixedWorldV2Mode;
+    }
+    public static (SourceNpcClientConfiguration? Dynamic, SourceFixedClientConfiguration? Fixed) ParseConfigurations(string[] args, bool mobileWorld)
+    {
+        if (ReadDynamicCatalogMode(args) is not null)
+        {
+            var fixedConfiguration = MobileSourceFixedLaunchOptions.ParseIndependent(args)
+                ?? throw new InvalidDataException("source_world_fixed_configuration_required");
+            var dynamicConfiguration = Parse(args, mobileWorld, fixedConfiguration)
+                ?? throw new InvalidDataException("source_world_configuration_required");
+            return (dynamicConfiguration, fixedConfiguration);
+        }
+        var original = Parse(args, mobileWorld);
+        return (original, MobileSourceFixedLaunchOptions.Parse(args, original));
+    }
     public const string Notice = "原GS地图展示验证，战斗未启用";
-    public static SourceNpcClientConfiguration? Parse(string[] args, bool mobileWorld)
+    public static SourceNpcClientConfiguration? Parse(string[] args, bool mobileWorld) => Parse(args, mobileWorld, null);
+    private static SourceNpcClientConfiguration? Parse(string[] args, bool mobileWorld, SourceFixedClientConfiguration? fixedWorldV2)
     {
         string? Read(string flag)
         {
@@ -22,11 +46,16 @@ public static class MobileSourceWorldLaunchOptions
                 throw new InvalidDataException("source_world_launch_flag:" + flag);
             return args[hits[0].index + 1];
         }
+        var mode = ReadDynamicCatalogMode(args);
+        if ((mode is not null) != (fixedWorldV2 is not null))
+            throw new InvalidDataException("source_world_fixed_configuration_required");
         var profile = Read(ProfileFlag); var contract = Read(ContractFlag); var catalog = Read(CatalogFlag); var evidence = Read(EvidenceFlag); var evidencePin = Read(EvidencePinFlag);
-        if (profile is null && contract is null && catalog is null && evidence is null && evidencePin is null) return null;
+        if (profile is null && contract is null && catalog is null && evidence is null && evidencePin is null && mode is null) return null;
         if (!mobileWorld || profile != SourceWorldWire.Profile || contract is null || catalog is null || evidence is null)
             throw new InvalidDataException("source_world_launch_requires_isolated_profile");
-        var allowed = new HashSet<string>(StringComparer.Ordinal) { ProfileFlag, ContractFlag, CatalogFlag, EvidenceFlag, EvidencePinFlag };
+        if (mode is not null && evidencePin is null)
+            throw new InvalidDataException("source_world_fixed_dynamic_pin_required");
+        var allowed = new HashSet<string>(StringComparer.Ordinal) { ProfileFlag, ContractFlag, CatalogFlag, EvidenceFlag, EvidencePinFlag, DynamicCatalogModeFlag };
         if (args.Any(x => x.StartsWith("--mobile-", StringComparison.Ordinal) && !allowed.Contains(x) && !MobileSourceFixedLaunchOptions.IsFlag(x)))
             throw new InvalidDataException("source_world_launch_mixed_profile");
         static byte[] FileBytes(string path, int budget)
@@ -43,8 +72,9 @@ public static class MobileSourceWorldLaunchOptions
         var publicContract = SourceNpcRoster.Decode<SourceWorldPublicContract>(FileBytes(contract, SourceWorldWire.MaximumFramePayloadBytes));
         var catalogBytes = FileBytes(catalog, SourceVisualCatalog.MaximumJsonBytes);
         var evidenceBytes = FileBytes(evidence, SourceVisualCatalog.MaximumJsonBytes);
-        var visuals = evidencePin is null ? SourceVisualCatalog.Load(catalogBytes, evidenceBytes) :
+        var visuals = mode is not null ? SourceVisualCatalog.LoadForFixedWorldV2(catalogBytes, evidenceBytes, evidencePin!) :
+            evidencePin is null ? SourceVisualCatalog.Load(catalogBytes, evidenceBytes) :
             SourceVisualCatalog.Load(catalogBytes, evidenceBytes, evidencePin);
-        return new(publicContract, visuals);
+        return new(publicContract, visuals, fixedWorldV2);
     }
 }

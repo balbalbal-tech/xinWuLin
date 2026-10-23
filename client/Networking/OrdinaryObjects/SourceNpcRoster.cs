@@ -16,14 +16,24 @@ public sealed class SourceNpcClientConfiguration
     private readonly SourceNpcWireTemplate[] templates;
     private readonly SourceVisualBinding[] visuals;
     public SourceWorldIdentity Identity { get; }
+    public SourceFixedIdentity? RequiredFixedIdentity { get; }
     public SourceVisualCatalog VisualCatalog { get; }
     public IReadOnlyList<SourceNpcWireTemplate> Templates { get; }
-    public SourceNpcClientConfiguration(SourceWorldPublicContract contract, SourceVisualCatalog catalog)
+    public SourceNpcClientConfiguration(SourceWorldPublicContract contract, SourceVisualCatalog catalog) : this(contract, catalog, null) { }
+    internal SourceNpcClientConfiguration(SourceWorldPublicContract contract, SourceVisualCatalog catalog, SourceFixedClientConfiguration? fixedWorldV2)
     {
         ArgumentNullException.ThrowIfNull(contract); ArgumentNullException.ThrowIfNull(catalog);
         SourceWorldWire.ValidateIdentity(contract.Identity);
+        if (fixedWorldV2 is not null)
+        {
+            SourceFixedWire.ValidateIdentity(fixedWorldV2.Identity);
+            if (fixedWorldV2.Identity.SourceInventorySha256 != contract.Identity.SourceInventorySha256)
+                throw Bad("fixed_world_inventory");
+            RequiredFixedIdentity = fixedWorldV2.Identity;
+        }
         if (contract.Identity.VisualCatalogSha256 != catalog.ConfigurationSha256 || contract.Templates is null ||
-            contract.Templates.Length is < 1 or > SourceWorldWire.MaximumTemplates)
+            contract.Templates.Length > SourceWorldWire.MaximumTemplates ||
+            (contract.Templates.Length == 0 && fixedWorldV2 is null))
             throw Bad("configuration");
         Identity = contract.Identity; VisualCatalog = catalog; templates = (SourceNpcWireTemplate[])contract.Templates.Clone();
         // Reuse the one frozen shared template validator, without granting a roster.
