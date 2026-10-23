@@ -34,6 +34,31 @@ internal static class OriginalManaBatch
  // Records are original helper results, not inferred cooldown milliseconds or damage applications.
  internal static IReadOnlyList<string> ReadCategory(byte[] helper,byte[] script,string category,int level,int sourceMaximumLevel,int maximumRecords=64)
   => EnumerateCategory(helper,script,category,level,sourceMaximumLevel,maximumRecords).ToList().AsReadOnly();
+ // One source load and one VM for all six categories, in original category order.
+ // At most 64 queries/category (including terminator), 384 total; each query
+ // retains the existing Lua instruction budget and no-world-API transport.
+ internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevel(byte[] helper,byte[] script,int level,int sourceMaximumLevel,int maximumRecordsPerCategory=64)
+ {
+  if(sourceMaximumLevel is <1 or >1000||level<1||level>sourceMaximumLevel||maximumRecordsPerCategory is <1 or >64)
+   throw new ArgumentOutOfRangeException(nameof(level),"skill_source_query_domain");
+  if(helper.Length is <1 or >65536||script.Length is <1 or >262144)
+   throw new InvalidDataException("skill_source_input_budget");
+  using var reader=new Reader(helper,script,0,level);
+  var records=new List<(string Category,int Index,string Value)>();
+  for(int category=0;category<Categories.Length;category++)
+  {
+   bool ended=false;
+   for(int index=1;index<=maximumRecordsPerCategory;index++)
+   {
+    byte[] result=reader.Query(category,index);
+    if(result.Length==1&&result[0]==0){ended=true;break;}
+    if(result.Any(b=>b is <32 or >126))throw new InvalidDataException("mana_source_non_ascii");
+    records.Add((Categories[category],index,Encoding.ASCII.GetString(result)));
+   }
+   if(!ended)throw new InvalidDataException("mana_source_unterminated");
+  }
+  return records.AsReadOnly();
+ }
  private static IEnumerable<string> EnumerateCategory(byte[] helper,byte[] script,string category,int level,int sourceMaximumLevel,int maximumRecords)
  {
   int categoryIndex=Array.IndexOf(Categories,category);
@@ -53,7 +78,7 @@ internal static class OriginalManaBatch
  }
  private sealed class Reader:IDisposable
  {
-  private readonly LuaVm vm;private readonly int category,level;private int index,reads;private byte[]? reply;private bool running;
+  private readonly LuaVm vm;private readonly int level;private int category;private int index,reads;private byte[]? reply;private bool running;
   internal Reader(byte[] helper,byte[] script,int category,int level)
   {
    this.category=category;this.level=level;
@@ -63,8 +88,12 @@ internal static class OriginalManaBatch
    using var output=new MemoryStream();output.Write(Encoding.ASCII.GetBytes(prefix));output.Write(helper);output.Write(Encoding.ASCII.GetBytes("\nend\n"));output.Write(script);output.Write(Encoding.ASCII.GetBytes(suffix));
    try{var loaded=vm.Load(output.ToArray());if(!loaded.Success)throw new InvalidDataException("mana_source_load:"+loaded.Error);}catch{vm.Dispose();throw;}
   }
-  internal byte[] Query(int i)
+  internal byte[] Query(int i)=>Query(category,i);
+  internal byte[] Query(int category,int i)
   {
+   if(running||category is <0 or >5||i is <1 or >64)
+    throw new InvalidOperationException("skill_source_query_domain");
+   this.category=category;
    index=i;reads=0;reply=null;running=true;
    try{var result=vm.Run(1);if(!result.Success||reads!=3||reply is null)throw new InvalidDataException("mana_source_query:"+result.Error);return reply;}finally{running=false;}
   }
