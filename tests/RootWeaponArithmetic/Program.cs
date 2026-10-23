@@ -16,7 +16,10 @@ foreach(int source in new[]{116,722})
  Check(config.ManaPointCost==3 && config.Records.Count==(source==116?7:4),source+"_exact_L1_original_Lua_all_records");
  Check(!config.Records.Any(r=>r.Category is "SKILL_MAGIC_STATE_ATTRIB" or "SKILL_MAGIC_IMME_ATTRIB"),source+"_source_no_extra_state");
  byte[] altered=script.ToArray();altered[10]^=1;Reject(()=>RootWeaponSourceConfig.Read(source,1,functions,altered),source+"_source_byte_tamper_rejected");
- Reject(()=>RootWeaponSourceConfig.Read(source,2,functions,script),source+"_unimplemented_level_rejected");
+ // Source curves may be read at legal levels; the current combat handler still admits only L1.
+ var level2=RootWeaponSourceConfig.Read(source,2,functions,script);
+ Check(level2.Level==2,source+"_source_level2_read_without_execution_admission");
+ Reject(()=>RootWeaponCombatArithmetic.ValidateConfiguration(level2),source+"_unimplemented_execution_level_rejected");
  var rows=config.Records.ToArray();rows[^1]=rows[^1] with{Value=rows[^1].Value.Replace("damage_life,","damage_life,1,")};Reject(()=>RootWeaponCombatArithmetic.ValidateConfiguration(config with{Records=rows}),source+"_forged_vector_rejected");
  var built=EA.RebuildOrdinaryWeapon(MobileWeaponInstancePolicy.Resolve(spec.Type).Fields,7354,1700000000);
  var item=new StoredTumoWeaponInstance{Type=spec.Type,Guid=spec.Prefix|1,Serial=spec.Prefix|1,SourceInstanceId=spec.Instance,SourceGeneration=1,ItemSeed=7354,CreationTime=1700000000,MaximumDurability=70,CurrentDurability=70,PhysicalPacked=built.PhysicalPacked,MagicPacked=built.MagicPacked,Series=built.Series,SourceSha256=MobileIronSpearPolicy.SourceSha256,RebuildSha256=MobileWeaponInstancePolicy.RebuildSha256,Grant=new(){AcceptedMs=1700000000000}};

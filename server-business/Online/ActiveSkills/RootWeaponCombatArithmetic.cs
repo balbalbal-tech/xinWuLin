@@ -25,13 +25,16 @@ internal static class RootWeaponCombatArithmetic
     internal sealed record Spec(int Source,int Display,uint Type,int Detail,long Instance,uint Prefix,string Contract);
     internal static Spec Specification(int source)=>source switch
     {116=>new(116,11806,1009,5,8,0x6B000000,StickContract),722=>new(722,11026,1006,6,9,0x6C000000,SpearContract),_=>throw new NotSupportedException("root_weapon_only116_722")};
-    private static readonly Lazy<TumoSourceConfiguration> Stick=new(()=>Read(116));
-    private static readonly Lazy<TumoSourceConfiguration> Spear=new(()=>Read(722));
-    private static TumoSourceConfiguration Read(int source)
+    private static readonly Lazy<SourceDamageLifeParameters> Stick=new(()=>Read(116));
+    private static readonly Lazy<SourceDamageLifeParameters> Spear=new(()=>Read(722));
+    private static SourceDamageLifeParameters Read(int source)
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
         var c=RootWeaponSourceConfig.Read(source,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,"root-weapons",source+".lua")));
-        ValidateConfiguration(c);return c;
+        ValidateConfiguration(c);
+        var parameters=SourceDamageLifeParameters.Parse(c.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"&&r.Value.StartsWith("damage_life,",StringComparison.Ordinal)));
+        if(parameters.Maximum!=0)throw new NotSupportedException("root_weapon_factor_cap_not_admitted");
+        return parameters;
     }
     internal static void ValidateSource(){_=Stick.Value;_=Spear.Value;}
     internal static void ValidateConfiguration(TumoSourceConfiguration c)
@@ -69,11 +72,14 @@ internal static class RootWeaponCombatArithmetic
         if(s.PhysicalPacked!=built.PhysicalPacked||s.MagicPacked!=built.MagicPacked||s.WeaponSeries!=built.Series)throw new InvalidDataException("root_weapon_rebuild_mismatch");
         var projected=Project(s);if(projected.Physical!=s.Physical||projected.Magic!=s.Magic)throw new InvalidDataException("root_weapon_projected_source_mismatch");
     }
+    // Source admission remains above; this projection only removes duplicated numeric constants.
+    private static SourceDamageLifeParameters DamageParameters(int source)
+        =>source switch{116=>Stick.Value,722=>Spear.Value,_=>throw new NotSupportedException("root_weapon_factor_source")};
     internal static int EvaluateRaw(int source,int attack,int weapon,GsFoundation.PlayerBaseAttributes.ProjectedFiveAttributes a)
     {
-        _=source switch{116=>Stick.Value,722=>Spear.Value,_=>throw new NotSupportedException("root_weapon_factor_source")};
+        var parameters=DamageParameters(source);
         if(attack is <0 or >1_000_000||weapon is <0 or >1_000_000||a!=BladeRootCombatArithmetic.ProjectTestAttributes(1,0))throw new NotSupportedException("root_weapon_factor_finite_domain");
-        var coefficients=source==116?new FactorCoefficients(0,0,55,0,45,0,80,0,0):new FactorCoefficients(0,0,0,0,0,0,30,0,0);
+        var coefficients=parameters.Coefficients;
         return TrainingArithmetic.Factor(new(new(a.Strength18,a.Vitalty21,a.Dexterity19,a.Energy20,a.Observe22),coefficients,attack,weapon,1));
     }
     internal static BladeRootCombatTrace Resolve(int source,BladePhysicalAttackSnapshot s,int hp,uint probabilitySeed,uint externalSeed,MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
@@ -89,7 +95,8 @@ internal static class RootWeaponCombatArithmetic
         var sample=SourceAttack.Sample(projected,Domain(),0,0,Rand,Lcg);
         if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("root_weapon_source_sample_count");
         attack=sample.Values.Attack;weapon=sample.Values.Weapon;raw=EvaluateRaw(source,attack.Value,weapon.Value,s.Attributes);
-        int chance=TrainingArithmetic.Probability(new(0,20,0,100,100,attack.Value,0,1));if(chance!=100)throw new InvalidDataException("root_weapon_factor_chance");
+        var parameters=DamageParameters(source);
+        int chance=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,attack.Value,0,1));if(chance!=100)throw new InvalidDataException("root_weapon_factor_chance");
         factor=TrainingArithmetic.DrawProbability(probability,chance);probability=factor.Value.NextSeed;draws++;
         if(!factor.Value.Passed)return Trace("factor_miss");
         if(TrainingArithmetic.SeriesFactor(0,0)!=100)throw new InvalidDataException("root_weapon_source_series7_table");
