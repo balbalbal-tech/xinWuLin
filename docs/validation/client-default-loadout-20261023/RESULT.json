@@ -1,0 +1,32 @@
+{
+  "baseCommit": "16335f1703b208623727451e43a07ac4acc53d90",
+  "preparedSnapshotCommit": "040814a7aee35b538ccad0860a207e13345f29d2",
+  "clientSharedConfigTreesIdenticalBetweenBaseAndPrepared": true,
+  "candidateManifestSha256": "f11abeda2a1ced189d0e1fc0c9a09e43124c30c5a8edc51fe120602275979926",
+  "candidateFilesVerified": 27,
+  "clientOverlayFiles": 2,
+  "verifiedClientClosureFiles": 1455,
+  "clientCsFiles": 1097,
+  "postBuildSourceMismatches": [],
+  "sdk": "8.0.426",
+  "projectSdk": "Godot.NET.Sdk/4.6.3",
+  "configuration": "Release",
+  "command": "dotnet build client/Jianxia2.Client.csproj -c Release -m:1 -nodeReuse:false -p:UseSharedCompilation=false",
+  "buildExitCode": 0,
+  "warnings": 0,
+  "errors": 0,
+  "elapsed": "00:02:00.66",
+  "oldCatalogPinInActiveClientSources": 0,
+  "clientAndHostCatalogPinsMatchActualCatalog": true,
+  "indexPinMatchesActualIndex": true,
+  "embeddedResourcesVerifiedFromProducedDll": 7,
+  "targetAssemblyLoaded": false,
+  "godotEditorOrProbeOrGameRun": false,
+  "networkListenerOrOriginalGsRun": false,
+  "nugetSources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "log": "client-build-r2.log",
+  "resourceAudit": "metadata/EMBEDDED_RESOURCE_AUDIT.json",
+  "identityCheck": "metadata/RESOURCE_IDENTITY_CHECK.json"
+}
