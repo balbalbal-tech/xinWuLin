@@ -39,6 +39,7 @@ public static class SourceFixedWire
     public const int PresentationVersion = 2;
     public const string PresentationProfile = "NEW-fixed-region-presentation-v2";
     public const string InitializationProfile = "NEW-fixed-noncombat-display-v1";
+    public const string SourceScalarInitializationProfile = "NEW-fixed-source-hp-level-display-v1";
     public const string FixedOriginKind = "FixedRegionRecord";
     public const ushort RosterBegin = 2980, RosterChunk = 2981, RosterCommit = 2982;
     public const int MaximumTemplates = 32, MaximumInstances = 1800, InstancesPerChunk = 16;
@@ -210,9 +211,12 @@ public static class SourceFixedWire
                 !ids.Add(t.FixedTemplateIdentitySha256)) throw Bad("template");
             Hash(t.FixedTemplateIdentitySha256); Text(t.VisualDescriptorId, 160, false);
             var p = t.Initialization;
-            if (p is null || p.Profile != InitializationProfile || p.InternalLevel is < 1 or > 65535 ||
+            if (p is null || p.Profile is not (InitializationProfile or SourceScalarInitializationProfile) || p.InternalLevel is < 1 or > 65535 ||
                 p.InternalHp is < 1 or > 1000000 || p.InternalKind != 0 || p.InternalHpRecoveryGate != 0)
                 throw Bad("initialization");
+            if(p.Profile==SourceScalarInitializationProfile&&
+                (t.SourceKind is not (3 or 6)||t.SourceLevel is not (>=1 and <=65535)||t.SourceHp is not (>=1 and <=1000000)||
+                 p.InternalLevel!=t.SourceLevel||p.InternalHp!=t.SourceHp))throw Bad("source_scalar_initialization");
             if (identity.Version == Version)
             {
                 if (t.VisualBindingKind is not null || t.MappedVisualIdentitySha256 is not null || t.FallbackPolicySha256 is not null)

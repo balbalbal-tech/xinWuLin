@@ -42,7 +42,7 @@ internal sealed partial class New_CanonicalCreatureState
         nativeX=admission.Plan.Native.X;nativeY=admission.Plan.Native.Y;nativeDirection=0;
         // Wire-compatible internal slots only; source nullable facts stay on SourceFixed.Template.
         // No generic create82 is permitted until the independent FixedOrigin path is negotiated.
-        configuration=new(NewFixedNoncombatPolicy.Profile,t.IdentitySha256,t.VisualCatalogSha256,uid,
+        configuration=new(admission.Policy.SelectedProfile,t.IdentitySha256,t.VisualCatalogSha256,uid,
             visual.PrototypeId,visual.ModelId,admission.Plan.DisplayName,admission.Display.X,0,admission.Display.Z,
             0,0,admission.Policy.InternalLevel,0,0,0,0,0,0,0,0,0);
         movement=new(0,0,0,0,0);runtime=null!;

@@ -91,10 +91,14 @@ public sealed class SourceFixedTemplate
     private static SourceSpawnDescriptorException Bad(string code)=>new("source_fixed_template_"+code);
 }
 
-/// <summary>Explicit NEW engine-only initialization. Values below are not restored source attributes.</summary>
+/// <summary>Explicit noncombat initialization. Legacy scalars are NEW; the opt-in profile binds only HP/level from a validated source row. No full native initialization is claimed.</summary>
 public sealed class NewFixedNoncombatPolicy
 {
     public const string Profile="NEW-fixed-noncombat-display-v1";
+    public const string SourceScalarsProfile=SourceFixedWire.SourceScalarInitializationProfile;
+    public string SelectedProfile { get; }
+    public bool UsesSourceScalars=>SelectedProfile==SourceScalarsProfile;
+    public string? ResolvedTemplateIdentitySha256 { get; }
     public int InternalLevel { get; }
     public int InternalHp { get; }
     public int InternalKind=>0;
@@ -103,14 +107,44 @@ public sealed class NewFixedNoncombatPolicy
     public string Reason { get; }
     public string IdentitySha256 { get; }
     public NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason)
+        :this(profile,internalLevel,internalHp,acceptedSourceKinds,reason,null) { }
+    private NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason,string? resolvedTemplate)
     {
         ArgumentNullException.ThrowIfNull(acceptedSourceKinds);
         var kinds=acceptedSourceKinds.Take(257).ToArray();
-        if(profile!=Profile||internalLevel is <1 or >ushort.MaxValue||internalHp is <1 or >1_000_000||
+        bool source=profile==SourceScalarsProfile;
+        bool scalarDomain=source&&resolvedTemplate is null ? internalLevel==0&&internalHp==0 :
+            internalLevel is >=1 and <=ushort.MaxValue&&internalHp is >=1 and <=1_000_000;
+        if(profile is not (Profile or SourceScalarsProfile)||!scalarDomain||
             kinds.Length is <1 or >256||kinds.Any(k=>k is <0 or >255)||kinds.Distinct().Count()!=kinds.Length||
             string.IsNullOrWhiteSpace(reason)||reason.Length>1024)throw new SourceSpawnDescriptorException("fixed_noncombat_policy");
-        Array.Sort(kinds);InternalLevel=internalLevel;InternalHp=internalHp;AcceptedSourceKinds=Array.AsReadOnly(kinds);Reason=reason;
-        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write(Profile);w.Write(internalLevel);w.Write(internalHp);
-            w.Write(InternalKind);w.Write(InternalHpRecoveryGate);w.Write(kinds.Length);foreach(int k in kinds)w.Write(k);w.Write(reason);});
+        Array.Sort(kinds);SelectedProfile=profile;ResolvedTemplateIdentitySha256=resolvedTemplate;
+        InternalLevel=internalLevel;InternalHp=internalHp;AcceptedSourceKinds=Array.AsReadOnly(kinds);Reason=reason;
+        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write(profile);w.Write(internalLevel);w.Write(internalHp);
+            w.Write(InternalKind);w.Write(InternalHpRecoveryGate);w.Write(kinds.Length);foreach(int k in kinds)w.Write(k);w.Write(reason);
+            if(source){w.Write("source-hp-level-positive-no-wrap-v1");w.Write(resolvedTemplate??"UNRESOLVED");}});
+    }
+    /// <summary>Only an admitted, validated template resolves the source-mode zero markers.
+    /// Empty, zero/negative HP, and wrapping/zero level remain unsupported, not source defaults.
+    /// The source writes col40 as WORD (5ad5e7..5ad5f0); only positive nonwrapping WORD values are admitted.</summary>
+    internal NewFixedNoncombatPolicy Resolve(SourceFixedTemplate template)
+    {
+        ArgumentNullException.ThrowIfNull(template);
+        if(!UsesSourceScalars)return this;
+        if(template.SourceKind is not (3 or 6)||template.SourceLevel is not (>=1 and <=ushort.MaxValue)||
+            template.SourceHp is not (>=1 and <=1_000_000))
+            throw new SourceSpawnDescriptorException("fixed_preallocation_source_scalar_domain");
+        if(ResolvedTemplateIdentitySha256 is not null)
+        {
+            if(ResolvedTemplateIdentitySha256!=template.IdentitySha256||InternalLevel!=template.SourceLevel||InternalHp!=template.SourceHp)
+                throw new SourceSpawnDescriptorException("fixed_preallocation_source_scalar_template");
+            return this;
+        }
+        return new(SelectedProfile,template.SourceLevel.Value,template.SourceHp.Value,AcceptedSourceKinds,Reason,template.IdentitySha256);
+    }
+    public void RequireResolvedFor(SourceFixedTemplate template)
+    {
+        if(UsesSourceScalars&&(ResolvedTemplateIdentitySha256 is null||!ReferenceEquals(Resolve(template),this)))
+            throw new SourceSpawnDescriptorException("fixed_preallocation_source_scalar_unresolved");
     }
 }

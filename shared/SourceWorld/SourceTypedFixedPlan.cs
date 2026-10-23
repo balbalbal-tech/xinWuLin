@@ -112,6 +112,8 @@ public sealed class SourceFixedAdmission
         float z=(float)(projection.MetricAnchorZ+((double)plan.Native.Y-projection.NativeAnchor.Y)*projection.MetricUnitsPerScriptY/32);
         var point=new NewSourceDisplayPoint(x,z);
         if(!float.IsFinite(x)||!float.IsFinite(z)||!contains(point))throw Bad("navigation");
+        policy=policy.Resolve(t);
+        policy.RequireResolvedFor(t);
         return new(plan,policy,projection,navigationSha256,point);
     }
     private static SourceSpawnDescriptorException Bad(string code)=>new("fixed_preallocation_"+code);

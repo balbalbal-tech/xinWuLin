@@ -1,0 +1,105 @@
+{
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "binaryExecuted": false,
+  "ranges": [
+    {
+      "start": "0x5f71a4",
+      "endExclusive": "0x5f71dd",
+      "sha256": "706a508634be966c0eee1328ca747ff14dae3ea5eb092e94f1d81d1cd1daaf5d"
+    },
+    {
+      "start": "0x5f786f",
+      "endExclusive": "0x5f78a8",
+      "sha256": "226183b04e6bc0fa5a12db31b3e2d0572fd8cb7ea8f599fe1304645283835199"
+    },
+    {
+      "start": "0x5f78a8",
+      "endExclusive": "0x5f7920",
+      "sha256": "a7ecbc8d41c41a0ed7d0faefa7ae90b84d9714f3f9ac435f32d519f9d4438817"
+    },
+    {
+      "start": "0x5ad5a2",
+      "endExclusive": "0x5ad5f7",
+      "sha256": "a1fde73319d5a64795a4144a6918770033b393c5fd20ab148294d7c165285616"
+    },
+    {
+      "start": "0x5ad711",
+      "endExclusive": "0x5ad7cb",
+      "sha256": "7cc7502ce7329a6af094000c2aad9bc8e82169ccda45488aadce2508f7245577"
+    },
+    {
+      "start": "0x5adb28",
+      "endExclusive": "0x5adbac",
+      "sha256": "aaa404cb72499b39b996bc4e83dd35a2d74a8c26082bdbf2f9f1b68a0ab2c713"
+    },
+    {
+      "start": "0x5e173c",
+      "endExclusive": "0x5e1756",
+      "sha256": "614d6b33a3c67d37fb9b7520d20fba39f0519a5d461c2c1a0646d3bceb8fb1b8"
+    },
+    {
+      "start": "0xf628b4",
+      "endExclusive": "0xf6294f",
+      "sha256": "49275ee25104d8096a705b7d5c04973bbc4d6cbab4a90938a676a94bf44ed35d"
+    },
+    {
+      "start": "0x5ad3f6",
+      "endExclusive": "0x5ae3ed",
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+    },
+    {
+      "start": "0x60addb",
+      "endExclusive": "0x60ae35",
+      "sha256": "cda0e42c6d0da8af8a09fdce40906fbf95b0ab2660e6bf0576b33750687107a9"
+    }
+  ],
+  "hp": {
+    "tableColumn": 5,
+    "templateOffset": "0x48",
+    "loader": "5f71c4 destination;5f71d3 col5;5f71db GetInteger default0",
+    "initializer": "5ad711..5ad774: positive source value -> NPC1808 and attributes1/2",
+    "nonpositive": "5ad77b..5ad7c6: value1; not admitted by this candidate",
+    "supportedDomain": "NEW safety budget: positive HP<=1000000; empty/zero/negative rejected"
+  },
+  "level": {
+    "tableColumn": 40,
+    "templateOffset": "0x5c",
+    "loader": "5f788f destination;5f789e col40 default0",
+    "initializer": "5ad5a2 skips this block only for kind5;5ad5e7 DWORD load;5ad5f0 WORD store at NPCd6",
+    "supportedDomain": "NEW nonwrapping positive WORD domain1..65535; only kind3/6 accepted in this fixed-display profile"
+  },
+  "experience": {
+    "columns": [
+      41,
+      42
+    ],
+    "headers": [
+      "经验值1",
+      "经验值2"
+    ],
+    "templateOffsets": [
+      "0xe8",
+      "0xec"
+    ],
+    "loaderSites": [
+      "5f78c8/5f78da/5f78e2",
+      "5f7904/5f7916/5f791e"
+    ],
+    "emptyDefault": 0,
+    "selector": "signed32(upper-lower)>0 -> draw(unsigned32 difference)+lower, otherwise upper; int32 wrap preserved",
+    "drawSite": "5adb6e",
+    "setter": "5e173c writes child1240+a4 == NPC12e4",
+    "runtimeImplemented": false,
+    "doesNotProve": "full initializer or temporal interleaving/prefix closed"
+  },
+  "callGraphBoundary": {
+    "method": "static direct calls with ELF FDE function boundaries, path insensitive; indirect calls and dataflow not resolved",
+    "root": "5ad3f6..5ae3ed",
+    "directBodyDrawSites": [
+      "5adb6e"
+    ],
+    "additionalConditionalDrawPath": "60abe0 attribute setter ->60ae09->4d4a00->f628c6, but requires attribute2 negative write and packed state; source positive initial HP does not satisfy negative-write condition",
+    "warning": "call graph reachability is NOT an executed trace and cannot prove extra draws execute for fresh NPCs; do not use its counts as original RNG prefix",
+    "pending": "other direct/indirect callees and creation phases; fixed-before-dynamic interleaving; startup seed; kind4 occupancy"
+  }
+}

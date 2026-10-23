@@ -18,7 +18,7 @@ internal sealed class SourceFixedRootLease : IDisposable
     internal int? SourceHp=>Admission.Plan.Template.SourceHp;
     internal int? SourceLevel=>Admission.Plan.Template.SourceLevel;
     internal int? SourceKind=>Admission.Plan.Template.SourceKind;
-    internal string InitializationAuthority=>NewFixedNoncombatPolicy.Profile;
+    internal string InitializationAuthority=>Admission.Policy.SelectedProfile;
     // This is engine-state readback, explicitly NOT source HP/level/kind evidence.
     internal SourceStationaryRootInspection InspectEngine()=>root.Inspect();
     internal Jianxia2.Server.GS.MobileRegionSampling.SourceSubjectState ReadSamplingState()=>root.ReadSamplingState();
@@ -38,10 +38,11 @@ internal sealed class SourceFixedRootLease : IDisposable
         ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(currentNavigationContains);
         if(reservedRuntimeUid==0||!currentNavigationContains(admission.Display))throw new InvalidDataException("fixed_root_current_admission");
         var t=admission.Plan.Template;var p=admission.Policy;
+        p.RequireResolvedFor(t);
         if(shared is not null&&(t.SourceKind is null or 4||p.InternalKind!=0))throw new NotSupportedException("fixed_shared_requires_known_non_kind4_source_and_stationary_engine0");
         // Reuse the proven kind0 idle engine initialization domain, not the dynamic
-        // SourceWorldAttempt path. These scalar values are explicit NEW policy inputs;
-        // do not publish the legacy seed's source-named fields as original NPC facts.
+        // SourceWorldAttempt path. The selected policy supplies effective scalar values;
+        // Only the opt-in source-scalar policy binds HP/level; kind/action/recovery remain NEW.
         var engineSeed=new SourceStationaryNativeSeed(t.LookupHash,p.InternalLevel,p.InternalHp,p.InternalKind,p.InternalHpRecoveryGate);
         var runtime=shared is null?NewSourceStationaryNpcRuntime.Create(reservedRuntimeUid,engineSeed,privateShimOwner,
             admission.Plan.Native.X,admission.Plan.Native.Y,0,registry):

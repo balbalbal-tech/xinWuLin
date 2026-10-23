@@ -18,10 +18,14 @@ public sealed partial class SourceWorldStartup
             .GroupBy(t=>t.IdentitySha256,StringComparer.Ordinal).Select(g=>g.First())
             .OrderBy(t=>t.IdentitySha256,StringComparer.Ordinal).Select((t,i)=>
             {
+                var effective=part.Entries.First(e=>e.Preallocation?.Plan.Template.IdentitySha256==t.IdentitySha256).Preallocation!.Policy;
+                effective.RequireResolvedFor(t);
+                if(part.Entries.Where(e=>e.Preallocation?.Plan.Template.IdentitySha256==t.IdentitySha256)
+                    .Any(e=>e.Preallocation!.Policy.IdentitySha256!=effective.IdentitySha256))throw new InvalidDataException("source_fixed_template_initialization_conflict");
                 var visual=t.PresentationDescriptor ?? throw new InvalidDataException("source_fixed_presentation_missing");
                 return new SourceFixedWireTemplate(i,t.IdentitySha256,t.LookupHash,visual.DescriptorId,visual.PrototypeId,visual.ModelId,
-                    t.SourceKind,t.SourceLevel,t.SourceHp,new(NewFixedNoncombatPolicy.Profile,policy.InternalLevel,policy.InternalHp,
-                    policy.InternalKind,policy.InternalHpRecoveryGate),t.VisualBindingKind,t.MappedVisualIdentitySha256,
+                    t.SourceKind,t.SourceLevel,t.SourceHp,new(effective.SelectedProfile,effective.InternalLevel,effective.InternalHp,
+                    effective.InternalKind,effective.InternalHpRecoveryGate),t.VisualBindingKind,t.MappedVisualIdentitySha256,
                     t.PresentationFallbackPolicy?.IdentitySha256);
             }).ToArray();
         var contract=new SourceFixedPublicContract(identity,templates);

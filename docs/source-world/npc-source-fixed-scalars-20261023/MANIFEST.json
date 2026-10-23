@@ -1,0 +1,85 @@
+{
+  "baseCommit": "1ba866a6ba51dea43643485c78fa6fb3b33c2c0c",
+  "frozen": true,
+  "productionFiles": 6,
+  "scope": "Opt-in positive source HP/level for real fixed Population; legacy behavior and identity preserved; no RNG or gameplay enablement",
+  "files": [
+    {
+      "path": "docs/source-world/source-fixed-scalars-20261023/README.md",
+      "bytes": 6107,
+      "sha256": "b5598a00e8044563f8f76c3a89e33d4fc2aaf2cfbdd8e61cccf8bff6ef44b2c8",
+      "gitBlob": "72bee7921423cfa673e4c0ef566a6457a8bea72f",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/source-fixed-scalars-20261023/RESULT.json",
+      "bytes": 6215,
+      "sha256": "78f53050a7449d49853f3ed7c389dbed65e1dd3d1e9f13da662d461f4a9daa52",
+      "gitBlob": "0f99b2bf7e647ab02dcb9095fbae055a94e60596",
+      "baselineBlob": null
+    },
+    {
+      "path": "docs/source-world/source-fixed-scalars-20261023/SOURCE_EVIDENCE.json",
+      "bytes": 3832,
+      "sha256": "4360abb9fd1b14b7f4e2d08d76672efacd8616fe0767c54c423bb27eee32fa91",
+      "gitBlob": "21ddde9b8ad2df5f9ec1fcee3155c5caaae5994b",
+      "baselineBlob": null
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.Fixed.cs",
+      "bytes": 4250,
+      "sha256": "9aee0705f3cb5eed961d3318d1aa2f365cabccedc54b900c1ac6bbff2636eb02",
+      "gitBlob": "b3de66a80292a77d92a50f40be2ad0c4898f0c42",
+      "baselineBlob": "3bd0735805cd75451b7cd8bec151933c3720e3a9"
+    },
+    {
+      "path": "server-business/Online/SourceFixedRuntimeFactory.cs",
+      "bytes": 5241,
+      "sha256": "6b059a359055b4a9a04d67a00ddc2d2a9e87b5d109b23b681368a0dd73e0bcb7",
+      "gitBlob": "fbef1a7581eab8f8067bba60bd86c2637e6a8334",
+      "baselineBlob": "9193ef835ff72388083ce5bfd000e517c2b3dec2"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.Fixed.cs",
+      "bytes": 3589,
+      "sha256": "b5b2801b32bc867af5aa9fdf1586f7ddb75a89d91fb7b0a182418e7adf25e837",
+      "gitBlob": "47ee588ff38210aee72fb38d028ac28bcbb7b615",
+      "baselineBlob": "ea58059d2c02a40443e1f0a4e6122e5f430f0a06"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedRosterV1.cs",
+      "bytes": 19883,
+      "sha256": "72a73771b2521d532f7c6fcb08bba1e23192af7a45b10dc1545d898abf2695d6",
+      "gitBlob": "eff8a2dd066b9e0329eb0ea4ef27b3904586aad2",
+      "baselineBlob": "66ac0ac221ea5531bf37c005d0cf3ed58c4db43c"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedTemplate.cs",
+      "bytes": 10322,
+      "sha256": "a1a74711069a18c4ba23776e187044e63dd7846f17fd12b47926a297f5fc895f",
+      "gitBlob": "b5cbd73f7763e3fd8a71d9837eeb53ee985378d6",
+      "baselineBlob": "4c13bc150f9fb66f866dc53b8b9212cc2c69c03d"
+    },
+    {
+      "path": "shared/SourceWorld/SourceTypedFixedPlan.cs",
+      "bytes": 8288,
+      "sha256": "cd392888a2ab314a69763b5983e1bb2908b459fb4e0867db51e39c11fc5588fe",
+      "gitBlob": "614b765ac4491c2fc3deadbe812301763a1c8dc0",
+      "baselineBlob": "66d666a43d957e18b3dcd5d8563d271173e45d7f"
+    },
+    {
+      "path": "tests/SourceFixedSourceScalars/Program.cs",
+      "bytes": 11446,
+      "sha256": "09c9f70663ce55526fb2518a791f80118545821791aa8eb8d10386a4a39e8252",
+      "gitBlob": "2a1b8b8638954aa62c4a6db3018f82628d74c2e7",
+      "baselineBlob": null
+    },
+    {
+      "path": "tests/SourceFixedSourceScalars/SourceFixedSourceScalars.csproj",
+      "bytes": 739,
+      "sha256": "324b9201e18179c937a8fc01bd528e662a8201bc847f487889676a09407c6608",
+      "gitBlob": "fc5d64a3785748c809cc821e4bbe7bddbaa537f5",
+      "baselineBlob": null
+    }
+  ]
+}
