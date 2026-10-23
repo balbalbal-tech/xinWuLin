@@ -1,0 +1,13 @@
+# Strict immediate-percent source coverage
+
+This is an offline Python analysis of the exact predicates in ConfiguredConsumableCatalog.Derive, not execution of that C# parser, a deployment selection, a grant or a shop capability. Six original GS tables and their manifest are SHA-pinned; tuple uniqueness is checked across all six tables. Descriptive/non-numeric source rows are preserved by the source catalog but do not become item identities. The usable table has480 data rows and no non-numeric tuple row.
+
+Results:480 inspected,5 fit the current strict profile,475 excluded. Four fitting rows are already covered: legacy续命丹1/0/42,无常散1/0/45,百花灵丹1/0/48 and selected九转回魂丹1/0/32. One additional candidate is观音莲1/0/422, physical474: immediate HP66%, MP0, stack999, weight0, original cooldown18, effect199. Original cooldown remains unconverted evidence. Effect199 is also used by续命丹; the existing runtime cooldown dictionary is keyed by source effect, not by item. Activation would therefore share that existing NEW1000ms cooldown group; this report changes no rules.
+
+Candidate entries include all30 exact source cells and content-only row SHA (CRLF excluded). The extra staticMechanics field and report envelope deliberately make this artifact different from production selection schema. It must not be installed as configured-consumables.v1.json. Production source verification and separate reviewed selection/receipt identity remain required.
+
+Every source row is accounted for in candidates/alreadyCovered/excluded. Exclusion reasons may overlap; their histogram must not be summed as a row count. Numeric-domain exclusions can accompany unsupported effects because no supported HP/MP effect was derived. No first32 slicing occurs. Current count1 plus active1 does not exceed32, so no cap increase is proposed. Nothing is activated and no additional item ability is granted.
+
+To reproduce, invoke scan.py with --gs-root, --manifest, --legacy, --selection and --output. The source root contains settings/item/*.txt, the manifest is full-source-tables.json, legacy is catalog.json, and active selection is the exact published revision2 configured-consumables.v1.json. All paths are supplied explicitly; source pin mismatch refuses output. Output uses an exclusive atomic link and never replaces an existing file. check.py takes those four input paths positionally and checks byte reproduction, full row coverage, refusal conditions, modified pin rejection and no-overwrite behavior using its own temporary outputs.
+
+Inputs reflect main5466fc8eba950728b4db5864331f0ce642388a0b; GS source commit5988037fa7f800370581c30c23d3b12a37655a9c. Only these Python checks were run. No C# build/test, gameplay, purchase or original GS binary execution was performed.

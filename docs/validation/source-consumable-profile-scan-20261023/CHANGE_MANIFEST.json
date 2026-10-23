@@ -1,0 +1,26 @@
+{
+  "baseCommit": "5466fc8eba950728b4db5864331f0ce642388a0b",
+  "files": [
+    {
+      "path": "docs/equipment/consumable-profile-scan/README.md",
+      "baselineBlob": null,
+      "sha256": "7ff728c8286090f652534b73b7004f26d48dd0066f096f893bec490dc4f9b61f"
+    },
+    {
+      "path": "docs/equipment/consumable-profile-scan/candidates.json",
+      "baselineBlob": null,
+      "sha256": "c768a8b43384a96be2b03d3fd37226346cfaf5bd99c02f09cafbee2c5c885076"
+    },
+    {
+      "path": "docs/equipment/consumable-profile-scan/check.py",
+      "baselineBlob": null,
+      "sha256": "d7c01d29417cf730e3c54c87dfaadfd31a5b0ea0b86a706451875bb6175f68a6"
+    },
+    {
+      "path": "docs/equipment/consumable-profile-scan/scan.py",
+      "baselineBlob": null,
+      "sha256": "81cd5d6c2468268c128ddd7b2029db95b2ffa7fab01bb5182b77a72f17b0bf20"
+    }
+  ],
+  "validation": "Python static scan and check executed; no production C# parser/build/game run; no activation"
+}

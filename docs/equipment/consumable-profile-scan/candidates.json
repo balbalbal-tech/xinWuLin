@@ -1,0 +1,7721 @@
+{
+  "schemaVersion": 1,
+  "mode": "static-analysis-not-production-parser-not-activation",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceManifestSha256": "4855bfbe3ae89b609e94af84218813edd78ca7a84174dc1e56bf32b26b48d4c6",
+  "sourceUsableSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+  "legacySelectionSha256": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+  "activeConsumableSelectionSha256": "c105eccc3c0c1ef2226fb5eb6b1e52a2cc570cf4d4dd7d2b3edbaba1871ce03d",
+  "sourceRowCount": 480,
+  "strictShapePassingCount": 5,
+  "newCandidateCount": 1,
+  "alreadyCovered": [
+    {
+      "physicalLine": 84,
+      "tuple": [
+        1,
+        0,
+        32
+      ],
+      "name": "九转回魂丹",
+      "rawRowSha256": "9c427ce62192c89d3c4402eefbd197b9e8222bf4e85614da65c152333ed3a26a",
+      "status": "existing_selected",
+      "mechanics": {
+        "hpPercent": 100,
+        "manaPercent": 100,
+        "weight": 0,
+        "maximumStack": 9999,
+        "sourceCooldownUnconverted": 5400,
+        "sourceEffectId": 190
+      }
+    },
+    {
+      "physicalLine": 120,
+      "tuple": [
+        1,
+        0,
+        42
+      ],
+      "name": "续命丹",
+      "rawRowSha256": "e9636b2dce828d3b4e484b3f013e53a4a0971549c74a483e8051fac4eaba457d",
+      "status": "existing_legacy",
+      "mechanics": {
+        "hpPercent": 60,
+        "manaPercent": 0,
+        "weight": 0,
+        "maximumStack": 99,
+        "sourceCooldownUnconverted": 3240,
+        "sourceEffectId": 199
+      }
+    },
+    {
+      "physicalLine": 123,
+      "tuple": [
+        1,
+        0,
+        45
+      ],
+      "name": "无常散",
+      "rawRowSha256": "2be51748adc0e57c0431a81b4879bfe515505c81c031849afcbcfb79b1370190",
+      "status": "existing_legacy",
+      "mechanics": {
+        "hpPercent": 0,
+        "manaPercent": 60,
+        "weight": 0,
+        "maximumStack": 99,
+        "sourceCooldownUnconverted": 1080,
+        "sourceEffectId": 198
+      }
+    },
+    {
+      "physicalLine": 126,
+      "tuple": [
+        1,
+        0,
+        48
+      ],
+      "name": "百花灵丹",
+      "rawRowSha256": "d25854959283f6b5e3a6f14ff8f1850933f5338be9f706747680d127abd8ae0c",
+      "status": "existing_legacy",
+      "mechanics": {
+        "hpPercent": 60,
+        "manaPercent": 60,
+        "weight": 0,
+        "maximumStack": 99,
+        "sourceCooldownUnconverted": 3240,
+        "sourceEffectId": 197
+      }
+    }
+  ],
+  "excludedCount": 475,
+  "exclusionReasonCounts": {
+    "alternate_effects_differ": 157,
+    "duration_not_empty": 283,
+    "effect_unsupported": 237,
+    "numeric_domain": 470,
+    "numeric_effect": 8,
+    "percent_domain": 56,
+    "pk_marker_not_minus_one": 129,
+    "replacement_not_one": 177,
+    "script_not_empty": 136,
+    "tuple_identity": 205
+  },
+  "deploymentLimit": 32,
+  "candidatesTruncated": false,
+  "exceedsDeploymentLimit": false,
+  "candidates": [
+    {
+      "profile": "static-immediate-percent-consumable-v1",
+      "genre": 1,
+      "detail": 0,
+      "particular": 422,
+      "sourcePath": "settings/item/usable.txt",
+      "physicalLine": 474,
+      "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "rawRowSha256": "562f033004ccedd693067feee403e2800a20706896eb9e04f6d0f2a25fd05fb0",
+      "sourceCells": [
+        "观音莲",
+        "1",
+        "0",
+        "422",
+        "0",
+        "1",
+        "999",
+        "imme_life_percent_add",
+        "66",
+        "",
+        "",
+        "imme_life_percent_add",
+        "66",
+        "",
+        "",
+        "",
+        "1",
+        "-1",
+        "\\image\\item\\usable\\drug1a1.spr",
+        "\\image\\item\\usable\\drug1a0.spr",
+        "武夷山银月谷秘境中获得的仙药，能生肌止血，片刻间即可使重伤之人恢复正常。",
+        "",
+        "药品",
+        "",
+        "3",
+        "1",
+        "0",
+        "18",
+        "199",
+        ""
+      ],
+      "staticMechanics": {
+        "hpPercent": 66,
+        "manaPercent": 0,
+        "weight": 0,
+        "maximumStack": 999,
+        "sourceCooldownUnconverted": 18,
+        "sourceEffectId": 199
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "physicalLine": 2,
+      "tuple": [
+        1,
+        2,
+        1
+      ],
+      "name": "藏红花",
+      "rawRowSha256": "462082da22d454e95613ad902d4eee690af47b0f8ac9eb1dacff83aac2e3d227",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 3,
+      "tuple": [
+        1,
+        2,
+        2
+      ],
+      "name": "桔梗",
+      "rawRowSha256": "3c168e69286371fffa70417b6d0d08000e2cbd1baf2da0ccc19f5ed331b40402",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 4,
+      "tuple": [
+        1,
+        2,
+        3
+      ],
+      "name": "黄连",
+      "rawRowSha256": "9c63163b0f5b6af6d09bfc1f22e7b36ceb758c79bd6c9b426789ae9c83b9a58b",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 5,
+      "tuple": [
+        1,
+        2,
+        4
+      ],
+      "name": "麝香",
+      "rawRowSha256": "5a7e9ee140e1acb26b2299b0e7f2b6647576cd594006ee07d5496b43f9871374",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 6,
+      "tuple": [
+        1,
+        2,
+        5
+      ],
+      "name": "人参",
+      "rawRowSha256": "246e87bbbf641e18450e2a24e841c51ede39985c7a4f0016e7db047064362e61",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 7,
+      "tuple": [
+        1,
+        2,
+        6
+      ],
+      "name": "熊胆",
+      "rawRowSha256": "9a3a9773445aee494a8df868c94103a8ac0fc3b01789b79dfaa28e4549d19bfb",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 8,
+      "tuple": [
+        1,
+        2,
+        7
+      ],
+      "name": "玉灵芝",
+      "rawRowSha256": "1cf4f220ce65dba805cc31fe000d5ab2012577f63c0783db885cbe8d8173e800",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 9,
+      "tuple": [
+        1,
+        2,
+        8
+      ],
+      "name": "巴豆",
+      "rawRowSha256": "c63685ba0aa1b62bea9f26fb40aa8f46777c6c61c1a0562cd59e9852f1098902",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 10,
+      "tuple": [
+        1,
+        2,
+        9
+      ],
+      "name": "蝉蜕",
+      "rawRowSha256": "c4f1bbdc978d57c4cbf427ce4023715d48d849d4e98e6262ca7c708cb5d78488",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 11,
+      "tuple": [
+        1,
+        2,
+        10
+      ],
+      "name": "田七",
+      "rawRowSha256": "a32caf4f80ab0ab086db3ddcbcb33e4963d381dca7b8a86b5ce6548fd45b34fa",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 12,
+      "tuple": [
+        1,
+        2,
+        11
+      ],
+      "name": "穿山甲",
+      "rawRowSha256": "2d15fd8e3dde2a2a946aff1a3c07757f9524d86331c0805cfd099fb533c10272",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 13,
+      "tuple": [
+        1,
+        2,
+        12
+      ],
+      "name": "雪莲子",
+      "rawRowSha256": "2bceaca52b04c202bda6ba20198cf254adf0bf95a36bcc5c092e98ffa0cf49da",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 14,
+      "tuple": [
+        1,
+        2,
+        13
+      ],
+      "name": "苦杏仁",
+      "rawRowSha256": "d452af097ff7894921044c41223fef9781eba1ca7e9fa2b1a9bfa458ee0310bd",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 15,
+      "tuple": [
+        1,
+        2,
+        14
+      ],
+      "name": "雏菊花",
+      "rawRowSha256": "4ce031de5cfa2da6655c57ca3816ebdb616e9020a7abd0d2f98590a19c94c310",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 16,
+      "tuple": [
+        1,
+        2,
+        15
+      ],
+      "name": "桂皮",
+      "rawRowSha256": "bfaf2c9c17e776a1c918fb87530430fc857f03a651824e9fbf871010e1252e09",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 17,
+      "tuple": [
+        1,
+        2,
+        16
+      ],
+      "name": "茯芹",
+      "rawRowSha256": "dfe664d63e21b60c3cbfaa8f6bb01311d06fa898fe7d9b2fd86eba50b289d9a4",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 18,
+      "tuple": [
+        1,
+        3,
+        1
+      ],
+      "name": "兔肉",
+      "rawRowSha256": "09f95631007ba6a3c13d4f1afdfcab512533692ffd71a080c2205af46e40151e",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 19,
+      "tuple": [
+        1,
+        3,
+        2
+      ],
+      "name": "鸡肉",
+      "rawRowSha256": "9884634b61cfdad73a0a4e9be62dc03f8a6bf885b4d565361c3d94d94cb4ad74",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 20,
+      "tuple": [
+        1,
+        3,
+        3
+      ],
+      "name": "鲈鱼",
+      "rawRowSha256": "ed931e09e1b8f1fdbfaa702871e392dd4e1435a47b3fed780327fb5e595b80c3",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 21,
+      "tuple": [
+        1,
+        3,
+        4
+      ],
+      "name": "熊掌",
+      "rawRowSha256": "1979b26eef59b103f08cfb9b86c0c285b46b40339a4b91913f4788e01dfb5ecb",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 22,
+      "tuple": [
+        1,
+        3,
+        5
+      ],
+      "name": "红高粱",
+      "rawRowSha256": "c177e172a2d1e348add0ad278f1b4452a7eff2cca9a3aaffd7c31ba5db1fe649",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 23,
+      "tuple": [
+        1,
+        3,
+        6
+      ],
+      "name": "金实稻",
+      "rawRowSha256": "5e32e0e59ec8cfb7d51aa98b70ab2997f04d31a2ad689f3caffa86dba197f610",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 24,
+      "tuple": [
+        1,
+        3,
+        7
+      ],
+      "name": "酒曲",
+      "rawRowSha256": "54d7c853d9f7ec108e3b73e4c2f2bedee7c2d65d8ae8920f7a0f4b6861fc0e40",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 25,
+      "tuple": [
+        1,
+        3,
+        8
+      ],
+      "name": "调料",
+      "rawRowSha256": "85c1d87816d451e23d7be4709c2517b55df9536e28f078a394d8808c2f71a17e",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 26,
+      "tuple": [
+        1,
+        3,
+        9
+      ],
+      "name": "光通麻",
+      "rawRowSha256": "452674d5893a967ec532df7499fe384c7a8cf15a4c9a347460d36b4f040ca495",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 27,
+      "tuple": [
+        1,
+        3,
+        10
+      ],
+      "name": "倾篱豆",
+      "rawRowSha256": "ffbd402dd87f95ee7a5c1bac5280d62a130ba7116bbc15cc29604d2fa623df64",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 28,
+      "tuple": [
+        1,
+        3,
+        11
+      ],
+      "name": "绕明豆",
+      "rawRowSha256": "bd2881e2d2e57db0ac12471cc1041feef6295153b87a82690cb1a76655b1c3a3",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 29,
+      "tuple": [
+        1,
+        3,
+        12
+      ],
+      "name": "融泽谷",
+      "rawRowSha256": "74246b272b642e76fe2d4bf216c778e54417503b8a351233319d472ac5bd0283",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 30,
+      "tuple": [
+        1,
+        3,
+        13
+      ],
+      "name": "甘蔗",
+      "rawRowSha256": "f54664f42bc239908521c41cffa0fb9ab944f42309be6be9cdde9627a84572bb",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 31,
+      "tuple": [
+        1,
+        3,
+        14
+      ],
+      "name": "延精麦",
+      "rawRowSha256": "faa55f72b82bf532120e98610553c4d7e0203eceb05a5a2449f53725fa36a96b",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 32,
+      "tuple": [
+        1,
+        3,
+        15
+      ],
+      "name": "淳和麦",
+      "rawRowSha256": "22dd95c6c5b2a7edc13c6ccc0407706ff48b0c5166131c1cfcb1acda25dac2d0",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 33,
+      "tuple": [
+        1,
+        3,
+        16
+      ],
+      "name": "游龙粟",
+      "rawRowSha256": "24ac6698fcc4a4da935df9335976b3a2156a5a6e93be5bbd2f2aea5c56f900b7",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 34,
+      "tuple": [
+        1,
+        3,
+        17
+      ],
+      "name": "凤冠粟",
+      "rawRowSha256": "a5c023cd829eb7b73fda2a24008e2c2b7478a8c6328949cd177ea059b919ac8e",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 35,
+      "tuple": [
+        1,
+        3,
+        18
+      ],
+      "name": "摇枝粟",
+      "rawRowSha256": "4b702750018c591648bfcddb90dcc7d674d4d4be09f91d9ad86360824c20be5c",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 36,
+      "tuple": [
+        1,
+        3,
+        19
+      ],
+      "name": "木耳",
+      "rawRowSha256": "c5653801ec35d2defeda0ce14a746dbc956fa15ea1176e593f3e077be8bc2f56",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 37,
+      "tuple": [
+        1,
+        3,
+        20
+      ],
+      "name": "石菌",
+      "rawRowSha256": "525891796b00e597a7aeca12857c445d0050d7aa2870bc81885b4690703d90ea",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 38,
+      "tuple": [
+        1,
+        3,
+        21
+      ],
+      "name": "竹肉",
+      "rawRowSha256": "4ed0d0bf0b01e18f318661c22fc95706fe2f538b3f42542f21d76b4ebda475c4",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 39,
+      "tuple": [
+        1,
+        3,
+        22
+      ],
+      "name": "胡椒",
+      "rawRowSha256": "b1a352e42f20abbb058c9cfb99ee788860d113989edfa41511db3a34ab9896d9",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 40,
+      "tuple": [
+        1,
+        1,
+        1
+      ],
+      "name": "窝头",
+      "rawRowSha256": "2646e0e7fafbc139f6926fe960faa8c6952454f5699f11d37a2a35cedbe40031",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 41,
+      "tuple": [
+        1,
+        1,
+        2
+      ],
+      "name": "饭团",
+      "rawRowSha256": "5c08041d92bd95ff296ec607f5a13dfe7fae109884e2707369e247468680deee",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 42,
+      "tuple": [
+        1,
+        1,
+        3
+      ],
+      "name": "馒头",
+      "rawRowSha256": "f32e3e18f30ec595cf56dd84b1a1bbc61a57b712e4fe8a979c485fb307cac37a",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 43,
+      "tuple": [
+        1,
+        1,
+        4
+      ],
+      "name": "花卷",
+      "rawRowSha256": "ed19f1ec3e49219b27e550ea7ecc5ff3177a42ca6665c11bac0dde0cf3dd53c8",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 44,
+      "tuple": [
+        1,
+        1,
+        5
+      ],
+      "name": "肉包",
+      "rawRowSha256": "fdd4cd956c3a6950bed8ac8d669cd6eb9b8b027fec3733635d88cf61baa55502",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 45,
+      "tuple": [
+        1,
+        1,
+        6
+      ],
+      "name": "素炒竹肉",
+      "rawRowSha256": "883ed52cf68245a5169c611e78b574b620459f5f8db42b3c3596f2813eea7414",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 46,
+      "tuple": [
+        1,
+        1,
+        7
+      ],
+      "name": "家常四季豆",
+      "rawRowSha256": "33123fa047c53aaa50a19e17922520fff6bf23bafb5ab18a51d6d01299a72fb9",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 47,
+      "tuple": [
+        1,
+        1,
+        8
+      ],
+      "name": "炒豌豆角",
+      "rawRowSha256": "639d73d2e3710ea6329c954fb80397e5206c6a247394309572da8039c40cf7ae",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 48,
+      "tuple": [
+        1,
+        1,
+        9
+      ],
+      "name": "蒜茸生菜",
+      "rawRowSha256": "016b95970fd19b116d1a84fd58755635db7c5d03063fa8143cf5a610a21d2f76",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 49,
+      "tuple": [
+        1,
+        1,
+        10
+      ],
+      "name": "烧刀子",
+      "rawRowSha256": "a82972cf022310f7f4d29bfeb03a707e4be7ff4b2fe14631bc99aa81383a9226",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 50,
+      "tuple": [
+        1,
+        1,
+        11
+      ],
+      "name": "女儿红",
+      "rawRowSha256": "1df0d9e4d75c99dfaed50b566c8e82d64864d83af3c63d36d4bad686d3e844d8",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 51,
+      "tuple": [
+        1,
+        1,
+        12
+      ],
+      "name": "稻花香",
+      "rawRowSha256": "bde4d1c722c5afa208297326f3c53dda47d9de0a76b68a4cc2ed7f4a7ff1a3b3",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 52,
+      "tuple": [
+        1,
+        1,
+        13
+      ],
+      "name": "醉生梦死",
+      "rawRowSha256": "8d8dfdf97ff776aa82127918d59b1e2e5f1d8431ccededbdfa60fbfb9d040320",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 53,
+      "tuple": [
+        1,
+        0,
+        1
+      ],
+      "name": "绷带",
+      "rawRowSha256": "a098c3b85bfed6f0d75d700c8e569b5a0057372ed1f6570ceba939c96feb8d64",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 54,
+      "tuple": [
+        1,
+        0,
+        2
+      ],
+      "name": "金创散",
+      "rawRowSha256": "224883b806b8510f077e251d6569e0e71ac9494efaa62628d76c6b09e995d965",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 55,
+      "tuple": [
+        1,
+        0,
+        3
+      ],
+      "name": "止血散",
+      "rawRowSha256": "2c067ae4559e1cc06b886a8f05f70a7d1f6db9ec9a3440375c205ca266cfa3db",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 56,
+      "tuple": [
+        1,
+        0,
+        4
+      ],
+      "name": "白云散",
+      "rawRowSha256": "0dbb1fbaab2ca0fe1d09a26e11d076f03a5f822b425282a73ef767b54c71e997",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 57,
+      "tuple": [
+        1,
+        0,
+        5
+      ],
+      "name": "天香云锦续",
+      "rawRowSha256": "54c5b48b0b52cc07c012d1bc43705fe17ce4db422797f0103e821e4027861e7a",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 58,
+      "tuple": [
+        1,
+        0,
+        6
+      ],
+      "name": "黑玉断续膏",
+      "rawRowSha256": "a6784a83b1a16b588b8b8d78223e1379bdb7c5a7a44279ffe48cb620d5eb3f79",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 59,
+      "tuple": [
+        1,
+        0,
+        7
+      ],
+      "name": "小还丹",
+      "rawRowSha256": "d30f531077c387824c3fb1d5c3ca145d11c2d1c297d18aa05cc961b82f34d06b",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 60,
+      "tuple": [
+        1,
+        0,
+        8
+      ],
+      "name": "还阳丹",
+      "rawRowSha256": "20bcb13d9ff518f376c146d8ccc78a33078907411d80521ef1b74a79b4d633f4",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 61,
+      "tuple": [
+        1,
+        0,
+        9
+      ],
+      "name": "大还丹",
+      "rawRowSha256": "e35e2b2125a0e62d9b2406b4875f22cebc5a5e4c8bbcd5e09da01a015979be07",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 62,
+      "tuple": [
+        1,
+        0,
+        10
+      ],
+      "name": "一元复始丹",
+      "rawRowSha256": "9bfd81807a2c04e02ffecad227098299430c854b2cd934943d73d623f709ff89",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 63,
+      "tuple": [
+        1,
+        0,
+        11
+      ],
+      "name": "万物归元丹",
+      "rawRowSha256": "6a90471bc8c171f8db1dcf194a126af8522f3ba2c23674d9b8a1a65240eeeee3",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 64,
+      "tuple": [
+        1,
+        0,
+        12
+      ],
+      "name": "清心散",
+      "rawRowSha256": "02137c9563e7843fc11ad10812ec5c8d7cb36232a4a60fdd47fe93160d88b8c3",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 65,
+      "tuple": [
+        1,
+        0,
+        13
+      ],
+      "name": "益气散",
+      "rawRowSha256": "15429bebf05de1384a1b98cd281d2c7a95e97b06ac4e2fb95c8d79f66d0a5e62",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 66,
+      "tuple": [
+        1,
+        0,
+        14
+      ],
+      "name": "玉灵散",
+      "rawRowSha256": "d224e17125acbaaca7e1b80621f3daffc9b5e096b1aae9f0f3fba67599c4929e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 67,
+      "tuple": [
+        1,
+        0,
+        15
+      ],
+      "name": "五花玉露丸",
+      "rawRowSha256": "b1327e1788b635709b703aea7af38e899c60fccd2f79d2b979189a15aac69b81",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 68,
+      "tuple": [
+        1,
+        0,
+        16
+      ],
+      "name": "生生造化散",
+      "rawRowSha256": "ee11043d877135994708cfa9eacea7416291d7ee6973b906177dade1a7e847b3",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 69,
+      "tuple": [
+        1,
+        0,
+        17
+      ],
+      "name": "白日丹",
+      "rawRowSha256": "50844f1679f4e7d5f4e26143484e6a7db6b826e3b93b5805cd3e7f10a7c56a68",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 70,
+      "tuple": [
+        1,
+        0,
+        18
+      ],
+      "name": "全生丹",
+      "rawRowSha256": "eb3304e64eaaed12289151317dcee53941956eb884234eb825f183a30bf1b7d7",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 71,
+      "tuple": [
+        1,
+        0,
+        19
+      ],
+      "name": "召魂丹",
+      "rawRowSha256": "e726de452163c1382f11ae89e99ba25e845f03cf4d08f1d0f54622c36b734a18",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 72,
+      "tuple": [
+        1,
+        0,
+        20
+      ],
+      "name": "渔神役使丹",
+      "rawRowSha256": "b7cfb932f50691bfeb47851389d00c3baede771c8d85161ecd57e7f44e20357d",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 73,
+      "tuple": [
+        1,
+        0,
+        21
+      ],
+      "name": "奔星却月丹",
+      "rawRowSha256": "6b0bbbed2c385caf12f7c593c0e430f4da9043d4313ff13fde990be415f837be",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 74,
+      "tuple": [
+        1,
+        0,
+        22
+      ],
+      "name": "益阳散",
+      "rawRowSha256": "ee5a9c40dd7f2292d7271f79f61e049ff42eac4b03cf6347bba2a841f9a84601",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 75,
+      "tuple": [
+        1,
+        0,
+        23
+      ],
+      "name": "千金散",
+      "rawRowSha256": "228d7e525ba79d7f46a8a64f59a5b1e03976008a50f07149131b3ec397dffe7c",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 76,
+      "tuple": [
+        1,
+        0,
+        24
+      ],
+      "name": "补天散",
+      "rawRowSha256": "ad3f5e328fbc7aaca676065b690637d054e699d48b51c36966139e3ebe27d865",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 77,
+      "tuple": [
+        1,
+        0,
+        25
+      ],
+      "name": "七虫七花散",
+      "rawRowSha256": "f976087a0536e51eb5405066dea35104952bae39fce538a20786c869032ad5ff",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 78,
+      "tuple": [
+        1,
+        0,
+        26
+      ],
+      "name": "大日炎阳散",
+      "rawRowSha256": "2a01b4195feea725c2802cfe85c4ebbad2bef310762050cb7417eb2c81c66dfb",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 79,
+      "tuple": [
+        1,
+        0,
+        27
+      ],
+      "name": "解毒丹",
+      "rawRowSha256": "fe9f58cd533e64b13c4c9cfd8373453888aead062972ccdfceeff3fe237c289e",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 80,
+      "tuple": [
+        1,
+        0,
+        28
+      ],
+      "name": "止水丹",
+      "rawRowSha256": "c72ae15d4ebaa9e67fce968b9c6661bde51806b54bcd58dbb539c53194cc0701",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 81,
+      "tuple": [
+        1,
+        0,
+        29
+      ],
+      "name": "排云丹",
+      "rawRowSha256": "b09d14ccde7facc6486a6a29f90d8f78578f4392de6ae2d6a6e8b56b9fca4d6b",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 82,
+      "tuple": [
+        1,
+        0,
+        30
+      ],
+      "name": "乾元正气丹",
+      "rawRowSha256": "aff87dd69165f5fdffa5944186676daee4f0f759f05ef6cefc30d16acc4f0562",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 83,
+      "tuple": [
+        1,
+        0,
+        31
+      ],
+      "name": "天王补心丹",
+      "rawRowSha256": "06eb7c88782c82b39d438a5a06c6a830d7facc5d720965144c90f1b2c864be07",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 85,
+      "tuple": [
+        1,
+        0,
+        33
+      ],
+      "name": "猪肉水饺",
+      "rawRowSha256": "e0867bc6207bf0a5bf7d7b7e62efeb60627973ffd25c749843fe55d1c6a43d50",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 86,
+      "tuple": [
+        1,
+        0,
+        34
+      ],
+      "name": "牛肉水饺",
+      "rawRowSha256": "cf5ae015dee49dc91815b722b54601d323932162d37bdb2bb8750f4bb9c4703a",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 87,
+      "tuple": [
+        1,
+        0,
+        35
+      ],
+      "name": "虾仁水饺",
+      "rawRowSha256": "e15cda5cf078d9edd51ef96080543c67147817bd0f800b864b665d4a1cc79eaf",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 88,
+      "tuple": [
+        1,
+        5,
+        1
+      ],
+      "name": "汴京土地符",
+      "rawRowSha256": "05b41366cff990ad831b36c4cb62c491683bf40d57a723ae65461986654ab91e",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 89,
+      "tuple": [
+        1,
+        5,
+        2
+      ],
+      "name": "成都土地符",
+      "rawRowSha256": "8b4f971ecc9ad8d020e0417153c1374a3f69acd9fc3821ddd670cbe8bddd119a",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 90,
+      "tuple": [
+        1,
+        5,
+        3
+      ],
+      "name": "泉州土地符",
+      "rawRowSha256": "9b33911d3ad002900217df3db3506dfc10b9c7be102f7bc760b24bccd759af7c",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 91,
+      "tuple": [
+        1,
+        5,
+        4
+      ],
+      "name": "襄阳土地符",
+      "rawRowSha256": "82363f6b73cbe3943288a0f0bfd28e13f64a32210e605662eb7e2e81a60ac43b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 92,
+      "tuple": [
+        1,
+        5,
+        5
+      ],
+      "name": "凤翔土地符",
+      "rawRowSha256": "792a4d0e0a409bb56d859a23c731e534d7b70a010e28201666d7ceb50cf2dc86",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 93,
+      "tuple": [
+        1,
+        5,
+        6
+      ],
+      "name": "大理土地符",
+      "rawRowSha256": "6f6b62d3e0ff0c5b16792fbf2c6ccb3dc6b175ccd4e89eb069be7b05b64eb742",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 94,
+      "tuple": [
+        1,
+        5,
+        7
+      ],
+      "name": "扬州土地符",
+      "rawRowSha256": "bfce6a1a33bad9228c5e05945d2bfa24c8b389652625b396cee7a97a0283b46e",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 95,
+      "tuple": [
+        1,
+        5,
+        21
+      ],
+      "name": "二龙山甲马",
+      "rawRowSha256": "95a4b313bfdb13c780b12df48b84ca4a22266b90f33d25120c516d78f1c5c48f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 96,
+      "tuple": [
+        1,
+        5,
+        22
+      ],
+      "name": "剑门关甲马",
+      "rawRowSha256": "0453da3a96754e0c98c9f632f10a5e3c321327774dcd96d016ec5b4e5cb763ea",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 97,
+      "tuple": [
+        1,
+        5,
+        23
+      ],
+      "name": "天涯海角甲马",
+      "rawRowSha256": "3e116ba1d0f4d8c76af9e80c8f7d3f5ab7e018e438f7ff1bc47dfad0970bb9a8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 98,
+      "tuple": [
+        1,
+        5,
+        24
+      ],
+      "name": "苗岭甲马",
+      "rawRowSha256": "d65c991ad9669e599cffd08f8fe38685f9bb96c02e817b3d9d726335c2dc3010",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 99,
+      "tuple": [
+        1,
+        5,
+        25
+      ],
+      "name": "药王谷甲马",
+      "rawRowSha256": "3a011b1aeb42ea24548b44f7120380c356d1d5dd08e3e522e5079a1467723f51",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 100,
+      "tuple": [
+        1,
+        1,
+        14
+      ],
+      "name": "蛋炒饭",
+      "rawRowSha256": "b142a2aa8a7f04a9bd6f513bf1902bedbb79d0d4330d7f57d72ea3ec0f84955d",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 101,
+      "tuple": [
+        1,
+        1,
+        15
+      ],
+      "name": "黄金糕",
+      "rawRowSha256": "4b971b5bab7df7afdd5c022d75a1a23a3824b8ff40e23fea9535d5235ea3db7b",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 102,
+      "tuple": [
+        1,
+        1,
+        16
+      ],
+      "name": "玉笛谁家听落梅",
+      "rawRowSha256": "afb0ea86a5706d17d70cc0f5777845cba1cacb7ff87042477226136935890d2e",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 103,
+      "tuple": [
+        1,
+        1,
+        17
+      ],
+      "name": "二十四桥明月夜",
+      "rawRowSha256": "f345090ea601d70b736662644bbc4e4402a64b22ea2a7c5c945d35fd61c09672",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 104,
+      "tuple": [
+        1,
+        1,
+        18
+      ],
+      "name": "木兰春",
+      "rawRowSha256": "9302c9f90dcc85d6476178b3a0151e05625e0546105ad90981ba4301d3d3e34e",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "percent_domain",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 105,
+      "tuple": [
+        1,
+        1,
+        19
+      ],
+      "name": "西北望",
+      "rawRowSha256": "9cfcd27a37872645d0d1d5a5e35ff85ebfdfdc9bc30513354823bb18e77c09a9",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "percent_domain",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 106,
+      "tuple": [
+        1,
+        5,
+        26
+      ],
+      "name": "大宋英雄令（初级）",
+      "rawRowSha256": "2080c223c893e2190afce4d0fabeee696b46c96bf590bd377c13a0235c5291e8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 107,
+      "tuple": [
+        1,
+        5,
+        27
+      ],
+      "name": "大宋英雄令（高级）",
+      "rawRowSha256": "aba03c859ea29534721182a1192648159182572ca5209f0e567fd56219eca767",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 108,
+      "tuple": [
+        1,
+        5,
+        28
+      ],
+      "name": "大辽英雄令（初级）",
+      "rawRowSha256": "5c038787c987ccaada7d1a145be38fe9aa37e17d485df0697d7aa82a31923106",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 109,
+      "tuple": [
+        1,
+        5,
+        29
+      ],
+      "name": "大辽英雄令（高级）",
+      "rawRowSha256": "ec447bbf1dec2c63c1c6713292a8db94a7963c1b954ca85ae90f8a70b6555b11",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 110,
+      "tuple": [
+        1,
+        6,
+        1
+      ],
+      "name": "封尸符",
+      "rawRowSha256": "f85eca4dfa494d696a1aee1ced41c6274d1f62daa522f9828b70b3d37584fec8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 111,
+      "tuple": [
+        1,
+        0,
+        36
+      ],
+      "name": "莲蓉月饼",
+      "rawRowSha256": "efa122266f693985f0d39d71a86db36e9ef4a60cef28d2b98764a160ccfe5494",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 112,
+      "tuple": [
+        1,
+        0,
+        37
+      ],
+      "name": "枣泥月饼",
+      "rawRowSha256": "bda90f30657f153507e8306266b3c346b3ccbd1a906c78fbb1eccdce5b061baa",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 113,
+      "tuple": [
+        1,
+        0,
+        38
+      ],
+      "name": "豆沙月饼",
+      "rawRowSha256": "8be97ebac404b53240de33627715d5591906dadb3f8dba76feabdc428e4235cf",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 114,
+      "tuple": [
+        1,
+        0,
+        39
+      ],
+      "name": "金梅寒香月",
+      "rawRowSha256": "91d971b4b66e0fb9bbbd840269d610fa52521995fbbef1a59e5d7ac75006673d",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 115,
+      "tuple": [
+        1,
+        0,
+        40
+      ],
+      "name": "奇香五仁月",
+      "rawRowSha256": "17daa9b165c5eacdf46db0c61b3d7055b6af98a07ae86056c70052e670eedff8",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 116,
+      "tuple": [
+        1,
+        0,
+        231
+      ],
+      "name": "江山莲蓉月饼",
+      "rawRowSha256": "db3e7da797e474bae7e6f0589153821a9a0a000443c2b9cdefaed55f9a8eec99",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 117,
+      "tuple": [
+        1,
+        0,
+        232
+      ],
+      "name": "江山枣泥月饼",
+      "rawRowSha256": "79180df6d5b16b6e5bf7dc196c7978516c16c4b4dd0072a1390a5dd8bd1f1229",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 118,
+      "tuple": [
+        1,
+        0,
+        233
+      ],
+      "name": "江山豆沙月饼",
+      "rawRowSha256": "b7a7b4f252ef3b54c89d9c208683e8870e1f91bc82e86df44274715c5fd35bd5",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 119,
+      "tuple": [
+        1,
+        0,
+        41
+      ],
+      "name": "护心丹",
+      "rawRowSha256": "e0efd66c81989107eb047b5d7549351a461a758fb708b98b5596d785caac5687",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 121,
+      "tuple": [
+        1,
+        0,
+        43
+      ],
+      "name": "天王保命丹",
+      "rawRowSha256": "b2857df4b3c3e890229e23256ce284c02a7f76618e7c4e51056d44177398cd2b",
+      "reasons": [
+        "replacement_not_one"
+      ]
+    },
+    {
+      "physicalLine": 122,
+      "tuple": [
+        1,
+        0,
+        44
+      ],
+      "name": "行气散",
+      "rawRowSha256": "ecf446d1a4a300ee0ef80ebbe41f79d7bc8a03c92196ea6842acffd16d1ab1f6",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 124,
+      "tuple": [
+        1,
+        0,
+        46
+      ],
+      "name": "九转熊蛇丸",
+      "rawRowSha256": "e660944d4c30fd2ed0b04705c358cfc23b3ec50118e56876a13ed2075940a1c1",
+      "reasons": [
+        "replacement_not_one"
+      ]
+    },
+    {
+      "physicalLine": 125,
+      "tuple": [
+        1,
+        0,
+        47
+      ],
+      "name": "紫华丹",
+      "rawRowSha256": "78dc2c04bd2b85a2baf09ad89ec6e6fd1e08d07461d5ba24d94e911ea69f1d95",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 127,
+      "tuple": [
+        1,
+        0,
+        49
+      ],
+      "name": "瑶池仙丹",
+      "rawRowSha256": "e7de9c15b47d0a5737884aee0cfc698b15356c92364d9ad8b20a41331aaae6b5",
+      "reasons": [
+        "replacement_not_one"
+      ]
+    },
+    {
+      "physicalLine": 128,
+      "tuple": [
+        1,
+        0,
+        50
+      ],
+      "name": "正元回心丹",
+      "rawRowSha256": "2b235cd56eddcb47ec0fa82dacbb2946955b5fb7de887bb34618d266dbcc9fef",
+      "reasons": [
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 129,
+      "tuple": [
+        1,
+        0,
+        51
+      ],
+      "name": "六阳正气丹",
+      "rawRowSha256": "85c720e2ba08c0ad295995452c5efb32495687c2df5b2ed48401434b330033d8",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 130,
+      "tuple": [
+        1,
+        0,
+        52
+      ],
+      "name": "玉衡行云丹",
+      "rawRowSha256": "c49156080bf9eea98843db6de1d505d9966ae733886f89edfa5797cfddf422bd",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 131,
+      "tuple": [
+        1,
+        0,
+        53
+      ],
+      "name": "五转灵宝丹",
+      "rawRowSha256": "0ed7223ba870595b8d7bff6c96d21ab9781a819e3633a240b58eb9140df327ed",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 132,
+      "tuple": [
+        1,
+        0,
+        54
+      ],
+      "name": "护体丹",
+      "rawRowSha256": "4582b4cade382c1024154e5729e5ae7ab49b60482299b5a333b39244959c5b19",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 133,
+      "tuple": [
+        1,
+        0,
+        55
+      ],
+      "name": "护神丹",
+      "rawRowSha256": "f64e21962c3651c05bc7fb748198759580405303d6a0aece94fc13fabef683ab",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 134,
+      "tuple": [
+        1,
+        0,
+        56
+      ],
+      "name": "通筋散",
+      "rawRowSha256": "cee1a0f05c06157b081ba803e3999bcbcfc93c470a94d22de1919eb3b6d36e97",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 135,
+      "tuple": [
+        1,
+        0,
+        57
+      ],
+      "name": "活血散",
+      "rawRowSha256": "494e65b80c5d71e9e37df018b7968b8b1dcba83fe00c514c505e5c539f666613",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 136,
+      "tuple": [
+        1,
+        0,
+        58
+      ],
+      "name": "畅络散",
+      "rawRowSha256": "49d867cbae561102a39244d1099c1073c3c3d6f27007483865e28a53ca020e2c",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 137,
+      "tuple": [
+        1,
+        0,
+        59
+      ],
+      "name": "任督散",
+      "rawRowSha256": "6bb7d7ad0aa838ba5c43ce02fcf7cbb6f0b05bac09c37eac6742ce8a5c8e1e28",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 138,
+      "tuple": [
+        1,
+        0,
+        60
+      ],
+      "name": "巨石散",
+      "rawRowSha256": "df605deee089ef39d045e11705d3f93fa76317b77c1081f9aee2486335146873",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 139,
+      "tuple": [
+        1,
+        0,
+        61
+      ],
+      "name": "金刚散",
+      "rawRowSha256": "a22aedc2c87d09ecec38c0c6f865937f054978d1fdf74b90e4b1480b825ba791",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 140,
+      "tuple": [
+        1,
+        0,
+        62
+      ],
+      "name": "提神散",
+      "rawRowSha256": "7a9f53d2c124cf565399a711b80ef96694bd2c44d917193020c742a9d75d659e",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 141,
+      "tuple": [
+        1,
+        0,
+        63
+      ],
+      "name": "凝魂散",
+      "rawRowSha256": "d2ccd135ccd424cee0897601547e422fae68cc47ea6061f3799004acf217db47",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 142,
+      "tuple": [
+        1,
+        0,
+        64
+      ],
+      "name": "神风散",
+      "rawRowSha256": "114b5349188b6fe2183aba6fa90bf8a654fbba8c6ed7bc2a66179cf14ce93df1",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 143,
+      "tuple": [
+        1,
+        0,
+        65
+      ],
+      "name": "无畏散",
+      "rawRowSha256": "77ff8047ebc97da9879692d30c25080fbb51953125c4145d99d06a84112f13c8",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 144,
+      "tuple": [
+        1,
+        0,
+        66
+      ],
+      "name": "定心散",
+      "rawRowSha256": "a29a9e4dd6329ca516ad36859eea51c3a1703814b9211c38bdcd3122601fdc13",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 145,
+      "tuple": [
+        1,
+        0,
+        67
+      ],
+      "name": "玲珑真元丹",
+      "rawRowSha256": "9fcfce2450db72376db9d4aac85ac13c1dd6bf9d12e8f1c352752059e7905b5c",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 146,
+      "tuple": [
+        1,
+        0,
+        68
+      ],
+      "name": "七巧灵丹",
+      "rawRowSha256": "b99f2f1cb947f07e0a5e19e3ca4472de99e7ba08471e9651b3f66d72d8b02723",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 147,
+      "tuple": [
+        1,
+        0,
+        69
+      ],
+      "name": "无极仙丹",
+      "rawRowSha256": "8ac55b8436740caf7f14f0d05b561c6b7db3079b15412f728c4078adbab7d08b",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 148,
+      "tuple": [
+        1,
+        0,
+        70
+      ],
+      "name": "止血丹",
+      "rawRowSha256": "54d560697b5385483fcfe03db411c8857d30f80e6c32c850c3d270f627070534",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 149,
+      "tuple": [
+        1,
+        0,
+        71
+      ],
+      "name": "疗伤丹",
+      "rawRowSha256": "2f7aa2e2674f588a38b9f41ea6fb44b29b325e841f94e963aa7bf8b6a1da890c",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 150,
+      "tuple": [
+        1,
+        0,
+        72
+      ],
+      "name": "炼气散",
+      "rawRowSha256": "2894620ca93655dc33f2abe20f8f31addea247e2955e3a6c29d8e95021fe6f6d",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 151,
+      "tuple": [
+        1,
+        0,
+        73
+      ],
+      "name": "凝神散",
+      "rawRowSha256": "021e94a2b527ce1869fcb1f4387fff1c68a8eaf2aa2d31ac43ca80c60918e4a1",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 152,
+      "tuple": [
+        1,
+        0,
+        74
+      ],
+      "name": "清心丹",
+      "rawRowSha256": "346e243882f1b07d19ac09a786f93ac623f1fca1c6021b4464f5b3bacc9ec636",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 153,
+      "tuple": [
+        1,
+        0,
+        75
+      ],
+      "name": "回转丹",
+      "rawRowSha256": "24e7f7be19d17b9c1ecc2477142416c8abdb6ceb3b9129d1fb98ae365cfe685c",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 154,
+      "tuple": [
+        1,
+        0,
+        76
+      ],
+      "name": "上品金创散",
+      "rawRowSha256": "79310add7159dde36ab592021ede3ea650a06a3221c76ed770d77f3a1869fa4d",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 155,
+      "tuple": [
+        1,
+        0,
+        77
+      ],
+      "name": "上品止血散",
+      "rawRowSha256": "335a50637ef1b1ebf6f292c0c5b69f2e111fd573ba82df06c86b5ecd6b7be1ea",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 156,
+      "tuple": [
+        1,
+        0,
+        78
+      ],
+      "name": "上品白云散",
+      "rawRowSha256": "8da201f2195c29fe0c0dfe01fede76088acb329e6491f7503c63602004134440",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 157,
+      "tuple": [
+        1,
+        0,
+        79
+      ],
+      "name": "上品小还丹",
+      "rawRowSha256": "a7028933614ab36727bd881885fc2978d112a86c9b65f7048787cb7e8f88a250",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 158,
+      "tuple": [
+        1,
+        0,
+        80
+      ],
+      "name": "上品还阳丹",
+      "rawRowSha256": "a10c2c88eac196ff978fd59a5a5e56512e42f3585b7438a425dd9ca858b6560a",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 159,
+      "tuple": [
+        1,
+        0,
+        81
+      ],
+      "name": "上品大还丹",
+      "rawRowSha256": "d9e4c1d5c2387d2694f2dd534893c3e1047eba6652ee12909b9e6d9248e0e5f1",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 160,
+      "tuple": [
+        1,
+        0,
+        82
+      ],
+      "name": "上品清心散",
+      "rawRowSha256": "0614ea97048e6c56bb7247af38735704460a429fee3536da7d992aa4c60dde47",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 161,
+      "tuple": [
+        1,
+        0,
+        83
+      ],
+      "name": "上品益气散",
+      "rawRowSha256": "5d99d4025cd11c9a4106907307df57ed46b462c92e00f0dc9442673d7a5f31bc",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 162,
+      "tuple": [
+        1,
+        0,
+        84
+      ],
+      "name": "上品玉灵散",
+      "rawRowSha256": "ae16502e6ab980e7c11740353f617a1929cd48a4af59b3f9a7bee87d94318b36",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 163,
+      "tuple": [
+        1,
+        0,
+        85
+      ],
+      "name": "上品止血丹",
+      "rawRowSha256": "a2374fa6d93eaa98dd3d79193fe08b4b7539f87e27098489b1436ff980ec1a30",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 164,
+      "tuple": [
+        1,
+        0,
+        86
+      ],
+      "name": "上品疗伤丹",
+      "rawRowSha256": "a1114dd1e873a56b1aa787bf772cc6dea2c87f875e6331ac0e63a2d342edc398",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 165,
+      "tuple": [
+        1,
+        0,
+        87
+      ],
+      "name": "上品炼气散",
+      "rawRowSha256": "7c0e537878ace39e85a6ea97abe905438ad9b987bd1f270b538e2e2cb5503bd7",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 166,
+      "tuple": [
+        1,
+        0,
+        88
+      ],
+      "name": "上品凝神散",
+      "rawRowSha256": "cd0b76742bd5e4da8583df438152a5dd0ca91f7e0e3ef8a8cdfaf383548d3f93",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 167,
+      "tuple": [
+        1,
+        0,
+        89
+      ],
+      "name": "上品清心丹",
+      "rawRowSha256": "8012a4712029db0036f6b1a696851d2ff5e9f84f5f2e5520a3042a48fa69d383",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 168,
+      "tuple": [
+        1,
+        0,
+        90
+      ],
+      "name": "上品回转丹",
+      "rawRowSha256": "01e8a010a8ba5533f83b43b69f28b667bde90c2d910f3c6d17be122ecb70925b",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 169,
+      "tuple": [
+        1,
+        0,
+        91
+      ],
+      "name": "中品护体丹",
+      "rawRowSha256": "b49ddf8d444310de8963f7610fdc210698188725f71c6ecc533fd78defebb72e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 170,
+      "tuple": [
+        1,
+        0,
+        92
+      ],
+      "name": "中品护神丹",
+      "rawRowSha256": "80064f981bd3cf86cfc79c564dc6f0aee86b2483d60aa2928596102737d7c7c8",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 171,
+      "tuple": [
+        1,
+        0,
+        93
+      ],
+      "name": "上品护体丹",
+      "rawRowSha256": "8979269b49bc55d510ab2bacba9a81b3d9a570032e5d6be0301cb2789446b85c",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 172,
+      "tuple": [
+        1,
+        0,
+        94
+      ],
+      "name": "上品护神丹",
+      "rawRowSha256": "42c2aac9ebc2436a9a5f53b771d13e82b22693783a9c78ce8ca1b7ae986d53ac",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 173,
+      "tuple": [
+        1,
+        0,
+        95
+      ],
+      "name": "玲珑心丹",
+      "rawRowSha256": "b7e5203676537c27dd79d86595d55a03ca68e4686c6dd751682f8149490e60d3",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 174,
+      "tuple": [
+        1,
+        5,
+        8
+      ],
+      "name": "武当土地符",
+      "rawRowSha256": "9771a40ecfdfe91ec9e4c4e46bef54ad340368ee19decc178cffaeae8e4e75f5",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 175,
+      "tuple": [
+        1,
+        5,
+        9
+      ],
+      "name": "丐帮土地符",
+      "rawRowSha256": "e7a16f4ed1961afb147ecc176073c775820b6753fed41e9da649a106a12f73d7",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 176,
+      "tuple": [
+        1,
+        5,
+        10
+      ],
+      "name": "少林土地符",
+      "rawRowSha256": "51bb1b711e7174ecc1365241333d1845f6063b2657d462e634b8316d30d80fcc",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 177,
+      "tuple": [
+        1,
+        5,
+        11
+      ],
+      "name": "峨嵋土地符",
+      "rawRowSha256": "749e07f997c5f5a351cf2158b4d9dc9c3f34e35035aa9f4e7ec8c86bfb47d3f1",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 178,
+      "tuple": [
+        1,
+        5,
+        12
+      ],
+      "name": "唐门土地符",
+      "rawRowSha256": "ed8d4fc01e77fc399192de8a8ece2568788ccd6336f11d67c238045ba10734a1",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 179,
+      "tuple": [
+        1,
+        5,
+        13
+      ],
+      "name": "五毒土地符",
+      "rawRowSha256": "0d9fea0665f9b3c9e434e57a7984ff803938152d22618620c1f3502b5ca3124d",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 180,
+      "tuple": [
+        1,
+        5,
+        14
+      ],
+      "name": "天波杨府土地符",
+      "rawRowSha256": "b197251d550333de15ab8b3496b2d1088953966f95de035a0eaa0ba779e0cf8b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 181,
+      "tuple": [
+        1,
+        5,
+        30
+      ],
+      "name": "杏花村甲马",
+      "rawRowSha256": "d9eb13e3860f7fb0565cf6548bba81ad4689534fba0c1fce43777f79f81e7e2e",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 182,
+      "tuple": [
+        1,
+        5,
+        31
+      ],
+      "name": "入门迷宫一层甲马",
+      "rawRowSha256": "09b2be341ec458bc6249cdc880a74bc51fa847cf6032d5ccb5ae91d14e8bdca8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 183,
+      "tuple": [
+        1,
+        5,
+        32
+      ],
+      "name": "入门迷宫二层甲马",
+      "rawRowSha256": "86442bacc0c3a816726a7637d888f4f299cdcd6b03b804e6269fa0a0aa7d19fa",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 184,
+      "tuple": [
+        1,
+        5,
+        33
+      ],
+      "name": "野猪林甲马",
+      "rawRowSha256": "53a9a158bad8a4d754c6c5b4cae89be7672717dc7b406b7db1bf465550871a03",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 185,
+      "tuple": [
+        1,
+        5,
+        34
+      ],
+      "name": "龙泉村甲马",
+      "rawRowSha256": "5a9371c6c05b228e15b3a0cd99b2ed5b7f68ca5eb32d62f7da94411f15489de6",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 186,
+      "tuple": [
+        1,
+        5,
+        35
+      ],
+      "name": "暮雪山庄甲马",
+      "rawRowSha256": "4dcb3a5a11d7328068cc552795317f05730a8bad36399a158326e4c36608199f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 187,
+      "tuple": [
+        1,
+        5,
+        36
+      ],
+      "name": "乌蒙部甲马",
+      "rawRowSha256": "af35966038a342ab2fda10c4e5bce967f4857fa510d2305a923fb861606dd512",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 188,
+      "tuple": [
+        1,
+        5,
+        37
+      ],
+      "name": "云梦泽甲马",
+      "rawRowSha256": "0ee1648b0a4e373b094e41182220acba8ed2524bfe2675e0508b06d13192ac3b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 189,
+      "tuple": [
+        1,
+        5,
+        38
+      ],
+      "name": "灵宝山甲马",
+      "rawRowSha256": "a246cee9972a05b5c5f22a9e4656f1130c684900482c2f5b9417e0fd051d87a8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 190,
+      "tuple": [
+        1,
+        5,
+        39
+      ],
+      "name": "江津村甲马",
+      "rawRowSha256": "8b9240f10360de394b81016a288ce237e0d9b85332b74a2f51aea7629473dfc3",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 191,
+      "tuple": [
+        1,
+        5,
+        40
+      ],
+      "name": "武陵山甲马",
+      "rawRowSha256": "6899195f05e9375accd8499586966d5f11dc80960ccaae648c2234737e802ade",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 192,
+      "tuple": [
+        1,
+        5,
+        41
+      ],
+      "name": "武陵山脚甲马",
+      "rawRowSha256": "0f8da4baa6885d75b9a13c3fcdbcbee066f421575423a62078a9b64e04f838b5",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 193,
+      "tuple": [
+        1,
+        5,
+        42
+      ],
+      "name": "清溪洞甲马",
+      "rawRowSha256": "60eb1c2dc08283333ea4760a89146db1488cc3446b2e8632e7601455d8e7eb2c",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 194,
+      "tuple": [
+        1,
+        5,
+        43
+      ],
+      "name": "少林密室一层甲马",
+      "rawRowSha256": "9602766bba131483eb05ca84da3ee04a191342e60ca27a8c07242a977d2739a9",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 195,
+      "tuple": [
+        1,
+        5,
+        44
+      ],
+      "name": "少林密室二层甲马",
+      "rawRowSha256": "a6f1afc3a9f298e9575689ad9b3d67d4dcdf6398055e9dc15b24f938507a7815",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 196,
+      "tuple": [
+        1,
+        5,
+        45
+      ],
+      "name": "祥云洞甲马",
+      "rawRowSha256": "657b2c67e2bc59efb48b02ca76cb9963940b88e957c892bbf6cbe3cb82956298",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 197,
+      "tuple": [
+        1,
+        5,
+        46
+      ],
+      "name": "阳中洞一层甲马",
+      "rawRowSha256": "cf8fb631ef413405a4588ba3517afeda5c28139df6dfd61145ba25f64de2d69d",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 198,
+      "tuple": [
+        1,
+        5,
+        47
+      ],
+      "name": "阳中洞二层甲马",
+      "rawRowSha256": "8ef56ebee272e3be358bac5a3bbcfd3a24ccfb8f640b45064d6dd92bb5b33cc3",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 199,
+      "tuple": [
+        1,
+        5,
+        48
+      ],
+      "name": "阳中洞三层甲马",
+      "rawRowSha256": "3c512924a40c42e0b4b507ad818853450ef0bb9224e6a39f728144c2322c7403",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 200,
+      "tuple": [
+        1,
+        5,
+        49
+      ],
+      "name": "冰心洞一层甲马",
+      "rawRowSha256": "b72e7bd4940c14d944a3c7b452886236940a321210d6008e6dc3595fe54b5d08",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 201,
+      "tuple": [
+        1,
+        5,
+        50
+      ],
+      "name": "冰心洞二层甲马",
+      "rawRowSha256": "49298c0af8a55d1f707fcaa10d5b06a75f560e26977665bfca80884458aeb183",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 202,
+      "tuple": [
+        1,
+        5,
+        51
+      ],
+      "name": "竹丝洞一层甲马",
+      "rawRowSha256": "854951da60101f5e1d6a6e61fc5598a0f2378e7e64373dcf5d57f44a87db1898",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 203,
+      "tuple": [
+        1,
+        5,
+        52
+      ],
+      "name": "竹丝洞二层甲马",
+      "rawRowSha256": "cd9b977142e706fcd687c787d632dc54db6deca175ea09f17787660f902bdc75",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 204,
+      "tuple": [
+        1,
+        5,
+        53
+      ],
+      "name": "七星洞一层甲马",
+      "rawRowSha256": "f7a83568ec06fb7c1f5d456ee960f2a8dbc7b86e97d84393e632484ffbdd763f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 205,
+      "tuple": [
+        1,
+        5,
+        54
+      ],
+      "name": "七星洞二层甲马",
+      "rawRowSha256": "10547c951fc74d73deafcea1555b3798c3123412eb26fa9e9415ee61a1bcb254",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 206,
+      "tuple": [
+        1,
+        5,
+        55
+      ],
+      "name": "雁门关甲马",
+      "rawRowSha256": "eae1969ed53f061a61fc0270e05f837bc75581b18d58343701a5ede0e8ee6379",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 207,
+      "tuple": [
+        1,
+        5,
+        56
+      ],
+      "name": "剑阁蜀道甲马",
+      "rawRowSha256": "a52ece549fe38099def8d20b537b71f31b77bdd30220244b0788dc6511d36b16",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 208,
+      "tuple": [
+        1,
+        5,
+        57
+      ],
+      "name": "点苍山甲马",
+      "rawRowSha256": "f278d699223cec6a1eef1c7bfc35ac931ba865ba8fab5e26c6a25c56c6fcff31",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 209,
+      "tuple": [
+        1,
+        5,
+        58
+      ],
+      "name": "武夷山甲马",
+      "rawRowSha256": "df9ffbd0dd356427c9ff4ce34f72026a28078f02455ad7c5de423f35fd9581d3",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 210,
+      "tuple": [
+        1,
+        5,
+        59
+      ],
+      "name": "伏牛山甲马",
+      "rawRowSha256": "1c45bf63d63af2664968f25160cc21dc09d207b296181ebf0a78970008824998",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 211,
+      "tuple": [
+        1,
+        5,
+        60
+      ],
+      "name": "梁山泊甲马",
+      "rawRowSha256": "2d945188b15148bbf4fdc865982d0036464f18f49614aef972a17e2482b3ce29",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 212,
+      "tuple": [
+        1,
+        5,
+        61
+      ],
+      "name": "两水洞一层甲马",
+      "rawRowSha256": "cab9e18a81ad68e8e7e36725af629a242718abb2018ab013fab8f22048dd0c51",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 213,
+      "tuple": [
+        1,
+        5,
+        62
+      ],
+      "name": "两水洞二层甲马",
+      "rawRowSha256": "b847a1b79a91cb1e0930e8740128f4d6595ed2e17e0f5c6d0ad9c2d3e837b690",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 214,
+      "tuple": [
+        1,
+        5,
+        63
+      ],
+      "name": "金光洞甲马",
+      "rawRowSha256": "aef75e90205cd89239a65e6e453a0863bfe9fb769092a75ad114a20a6d4ace44",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 215,
+      "tuple": [
+        1,
+        5,
+        64
+      ],
+      "name": "青城山甲马",
+      "rawRowSha256": "a3f4620514770a8858b47cc509ebcb37204b30a0cc05979fb42a1b2053a80ef9",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 216,
+      "tuple": [
+        1,
+        5,
+        65
+      ],
+      "name": "封魔洞一层甲马",
+      "rawRowSha256": "e01a265b27da8778ccb747f1fda0e49c27148cff43015af76957e3af441175bb",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 217,
+      "tuple": [
+        1,
+        5,
+        66
+      ],
+      "name": "封魔洞二层甲马",
+      "rawRowSha256": "ecaa99a51193c03ac33bf13040e6e27e4044c72b2be3eadef0f852e069367da9",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 218,
+      "tuple": [
+        1,
+        5,
+        67
+      ],
+      "name": "燕子洞一层甲马",
+      "rawRowSha256": "eb672704aa549b279d0f9318a46d36a3a3d689898bb56f43ba3053f4b0794cce",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 219,
+      "tuple": [
+        1,
+        5,
+        68
+      ],
+      "name": "燕子洞二层甲马",
+      "rawRowSha256": "72d55018d41bacfc10262f0c5eac2be34542afd9ea481bd1feefcc62a1668190",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 220,
+      "tuple": [
+        1,
+        5,
+        69
+      ],
+      "name": "黑风洞甲马",
+      "rawRowSha256": "1a7311ae70b722bc264c058393bedb5e28888cd0cf897b5e85283ffd8bfd2be4",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 221,
+      "tuple": [
+        1,
+        5,
+        70
+      ],
+      "name": "龙虎洞一层甲马",
+      "rawRowSha256": "77f1b3c466d74ec1a59c0ede357ae8a26cf136b410d1607bf718e3b6f678a597",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 222,
+      "tuple": [
+        1,
+        5,
+        71
+      ],
+      "name": "龙虎洞二层甲马",
+      "rawRowSha256": "38fbc4915e94a7e7bbeabe5df0f86f081d2f5facb75400a910df4f3808ba5ffc",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 223,
+      "tuple": [
+        1,
+        5,
+        72
+      ],
+      "name": "凤眼洞甲马",
+      "rawRowSha256": "24a1fae6ec5a8d9ea4e8dfb9b0e0c2dc425c29db3d4c79c190ae8532537f8c16",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 224,
+      "tuple": [
+        1,
+        5,
+        73
+      ],
+      "name": "白水洞一层甲马",
+      "rawRowSha256": "ea0472e0b24fa1031bffda6ca3c95343d5602946b1095cc4ebd0f4cb1b8e3ee0",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 225,
+      "tuple": [
+        1,
+        5,
+        74
+      ],
+      "name": "白水洞二层甲马",
+      "rawRowSha256": "85106159c42bdaa24fd84dfb2a86ed665c520ef182f6b3b4cb5a40d59b977833",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 226,
+      "tuple": [
+        1,
+        5,
+        75
+      ],
+      "name": "东海海滨一甲马",
+      "rawRowSha256": "5da8004f20501381a66bf70132154694fabf074002f71df7ebb0034d5fbae085",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 227,
+      "tuple": [
+        1,
+        5,
+        76
+      ],
+      "name": "东海海滨二甲马",
+      "rawRowSha256": "af865766aed0659b1aac4d5906bec1281681c47da406c357683f44d091763448",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 228,
+      "tuple": [
+        1,
+        5,
+        77
+      ],
+      "name": "龙眼洞一层甲马",
+      "rawRowSha256": "5ff019ca128385a61b3c395d7f1d9f19b0bb08f0ed4d28ff14885c786f644b88",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 229,
+      "tuple": [
+        1,
+        5,
+        78
+      ],
+      "name": "龙眼洞二层甲马",
+      "rawRowSha256": "bacaaf2fa48115f6899ec4ad93b85575047278524fe7dd2376ce318dbabe1c3a",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 230,
+      "tuple": [
+        1,
+        5,
+        79
+      ],
+      "name": "天师洞一层甲马",
+      "rawRowSha256": "caeb05a78f27516ed26035a372de3ed92ddd5402a43ee0ca6a422f43d9792ec8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 231,
+      "tuple": [
+        1,
+        5,
+        80
+      ],
+      "name": "天师洞二层甲马",
+      "rawRowSha256": "b384feeffc745e7d6783242356b975f52a04ca89684bc596d0e457835529d4b8",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 232,
+      "tuple": [
+        1,
+        5,
+        81
+      ],
+      "name": "丰都甲马",
+      "rawRowSha256": "88a6d699525fa8972e483baf0b3a8a3dcb2cd1d68ca025d700dba7e570bbf36d",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 233,
+      "tuple": [
+        1,
+        5,
+        82
+      ],
+      "name": "大草原一甲马",
+      "rawRowSha256": "9a5d08f7f9221526e610221651368e4bcf302f18958b789442921a110ff4a714",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 234,
+      "tuple": [
+        1,
+        5,
+        83
+      ],
+      "name": "大草原二甲马",
+      "rawRowSha256": "69d60088963ab29ce87fcc590c655730984bd306776aeab88606b34cc7b197cb",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 235,
+      "tuple": [
+        1,
+        5,
+        84
+      ],
+      "name": "王旗部落甲马",
+      "rawRowSha256": "691c0ac1fd34c8276e586e096d09cf23ccfa3b37c9bd106359fcb4cfbda3c6ae",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 236,
+      "tuple": [
+        1,
+        5,
+        85
+      ],
+      "name": "桃花岛甲马",
+      "rawRowSha256": "431a6b28a3de226c11bf362d12c7cc646874bfd2e61248bacf2268736b40f1e7",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 237,
+      "tuple": [
+        1,
+        5,
+        86
+      ],
+      "name": "鬼门回廊甲马",
+      "rawRowSha256": "1cfe9290b4d7a199c3d28c85d5b37019e3ff803433bc23dd2c435ba184d7f354",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 238,
+      "tuple": [
+        1,
+        5,
+        87
+      ],
+      "name": "清音洞一层甲马",
+      "rawRowSha256": "8e5f777ea8487b4cb6e2700afaaf6f92e142f281e7ccd0bfc026d4f0a1d3ccc4",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 239,
+      "tuple": [
+        1,
+        5,
+        88
+      ],
+      "name": "清音洞二层甲马",
+      "rawRowSha256": "9e57993facce8b3859630fca1e3d2ce7034cbfe7ce0dd034b39fa9ecf3cc0d1f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 240,
+      "tuple": [
+        1,
+        5,
+        89
+      ],
+      "name": "西双版纳北甲马",
+      "rawRowSha256": "f0646b7cfbe641faa625ceb10f773bf90b85e4ce220da54748078b0f21f69a53",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 241,
+      "tuple": [
+        1,
+        5,
+        90
+      ],
+      "name": "西双版纳南甲马",
+      "rawRowSha256": "f570a03509ece04fcb492a6dc094229c69541f42dc76cf038ce2cd8036520355",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 242,
+      "tuple": [
+        1,
+        5,
+        91
+      ],
+      "name": "千寻塔一层甲马",
+      "rawRowSha256": "52a12b505b221466be07a3ba7058ba749643ba4afe10676e929b4be083fd67ae",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 243,
+      "tuple": [
+        1,
+        5,
+        92
+      ],
+      "name": "千寻塔二层甲马",
+      "rawRowSha256": "d6ee43525fcb0ac4846b326714336d0d903dc4b186bbfd2369b46850f2bc9877",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 244,
+      "tuple": [
+        1,
+        5,
+        93
+      ],
+      "name": "千寻塔三层甲马",
+      "rawRowSha256": "2fbf6cc76317a3a74ab37e20cc5424f49659ee6af5b588de13636abff84ffbdd",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 245,
+      "tuple": [
+        1,
+        5,
+        94
+      ],
+      "name": "王母洞一层甲马",
+      "rawRowSha256": "4d014457596a827cbb0713ec6f1706279a54dfb455b00ccab93c551b62d232f0",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 246,
+      "tuple": [
+        1,
+        5,
+        95
+      ],
+      "name": "王母洞二层甲马",
+      "rawRowSha256": "e33cf4c04e64fe2c8a429dba957b4bc3e9761487b66918404d7a90321a6d1b7b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 247,
+      "tuple": [
+        1,
+        5,
+        96
+      ],
+      "name": "王母洞三层甲马",
+      "rawRowSha256": "7a618e0a57ddec2bbf77d395f58f529167eb5209bd6aecc8754a17b2f0d9d2bb",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 248,
+      "tuple": [
+        1,
+        0,
+        200
+      ],
+      "name": "黑玉断续膏(战场用)",
+      "rawRowSha256": "694328a3853db69fbab8bf88cf27dfa8bfd59423c47b3336cd6bb55efdab37b9",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 249,
+      "tuple": [
+        1,
+        0,
+        201
+      ],
+      "name": "生生造化散(战场用)",
+      "rawRowSha256": "65e2ed5c374629bee46f56b8220e32f66ce3163264ef796385d5019c72b91b56",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 250,
+      "tuple": [
+        1,
+        0,
+        202
+      ],
+      "name": "万物归元丹(战场用)",
+      "rawRowSha256": "44333fdea398d98a1d8a4d3970c823c382a60d7901012be0bc47257154744c4e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 251,
+      "tuple": [
+        1,
+        0,
+        203
+      ],
+      "name": "九转回魂丹(战场用)",
+      "rawRowSha256": "eed03fa7671d77c6557b45bc9b09c0c34e1d2fa21f7e8e485e11f78f2dc34e75",
+      "reasons": [
+        "alternate_effects_differ",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 252,
+      "tuple": [
+        1,
+        0,
+        204
+      ],
+      "name": "战场专用黑玉断续膏",
+      "rawRowSha256": "b2f23b2e6e47e600d1f0c8d63bef6adb5d651dc235c4d585175a4c6baa409a1e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 253,
+      "tuple": [
+        1,
+        0,
+        205
+      ],
+      "name": "战场专用生生造化散",
+      "rawRowSha256": "daf91549f66c17f0d0e162109b8cb00a1a336c126afcbdc9415f4c4de15fd609",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 254,
+      "tuple": [
+        1,
+        0,
+        206
+      ],
+      "name": "战场专用万物归元丹",
+      "rawRowSha256": "4e252021b7688ba808147d47c83bc61fac5478c691898e140242ac0e14f783fa",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 255,
+      "tuple": [
+        1,
+        0,
+        207
+      ],
+      "name": "战场专用正元回心丹",
+      "rawRowSha256": "95ae0d1049a93ddb5ed88f415614bb49ed51ff2963ae5a49ba90ef947f5a8419",
+      "reasons": [
+        "alternate_effects_differ",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 256,
+      "tuple": [
+        1,
+        0,
+        208
+      ],
+      "name": "战场专用五转灵宝丹",
+      "rawRowSha256": "093ce711ae5569fef554ca333f435ff33485e81bf8ac344586165e140bc08bed",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 257,
+      "tuple": [
+        1,
+        0,
+        209
+      ],
+      "name": "战场专用神甲丹",
+      "rawRowSha256": "45f915f0abe46d9ff64fd960f031745e59e1e79287a7ac3871775a6582b77522",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 258,
+      "tuple": [
+        1,
+        0,
+        210
+      ],
+      "name": "战场专用神罩丹",
+      "rawRowSha256": "ac7012d33fbf486c603fb268a466f3fbf2432c0144a5c615f9ed9d0c43c0a447",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 259,
+      "tuple": [
+        1,
+        0,
+        211
+      ],
+      "name": "战场专用通筋散",
+      "rawRowSha256": "7e41f8822cfcbaff445e504150957ba6712c9d596d12b4492a0ef018143b7f67",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 260,
+      "tuple": [
+        1,
+        0,
+        212
+      ],
+      "name": "战场专用活血散",
+      "rawRowSha256": "64fe947612a1eaa39b5e17cf156053e3a1798335ab98c6a905c67de95cc5bc63",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 261,
+      "tuple": [
+        1,
+        0,
+        213
+      ],
+      "name": "战场专用畅络散",
+      "rawRowSha256": "5c4f6f37f63fd5c0d5ddf217d76a34122c25ff05fac5a5c776e6ae423c0b1ad4",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 262,
+      "tuple": [
+        1,
+        0,
+        214
+      ],
+      "name": "战场专用任督散",
+      "rawRowSha256": "e0a78fa6c9bc3cc6e25da63e7504db18d0c0eada3cd12d42398c972c7a2f0945",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 263,
+      "tuple": [
+        1,
+        0,
+        215
+      ],
+      "name": "战场专用巨石散",
+      "rawRowSha256": "5ae3b682ac98814d79358eaab82d1e495789023e794a4672710da6fec4a0bbcb",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 264,
+      "tuple": [
+        1,
+        0,
+        216
+      ],
+      "name": "战场专用金刚散",
+      "rawRowSha256": "e7d5e9436e5e6a731a58db877bc16984b1eb0e1bf1c1d7b6a4f2a9595cbcea1b",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 265,
+      "tuple": [
+        1,
+        0,
+        217
+      ],
+      "name": "战场专用提神散",
+      "rawRowSha256": "0a18020f6fa3f4f8946e0593cec7121b946eb938ee75adf702a83e2c2a53d366",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 266,
+      "tuple": [
+        1,
+        0,
+        218
+      ],
+      "name": "战场专用凝魂散",
+      "rawRowSha256": "020a5fcab0e4578f226f656c6707b4426ff57fbd8cfd0e878728d7436c93a315",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 267,
+      "tuple": [
+        1,
+        0,
+        219
+      ],
+      "name": "战场专用神风散",
+      "rawRowSha256": "da39ca8e34676396b1cd87bb510a831cbf63a9c4e50f3755a282ca9025d2bf39",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 268,
+      "tuple": [
+        1,
+        0,
+        220
+      ],
+      "name": "战场专用无畏散",
+      "rawRowSha256": "58deb28faff6b820883c24fcf470076c8108c9a69752e89956a5fe5da36fe512",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 269,
+      "tuple": [
+        1,
+        0,
+        221
+      ],
+      "name": "战场专用定心散",
+      "rawRowSha256": "16356d236b38a28fbceeba7454ebe4318f8feb5421403ecb8ff5a1787171c91c",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 270,
+      "tuple": [
+        1,
+        0,
+        222
+      ],
+      "name": "战场专用玲珑真元丹",
+      "rawRowSha256": "27a98eaf9395af947afe6995095f5fee18f175cfb9a7b894114b647c84ae4349",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 271,
+      "tuple": [
+        1,
+        0,
+        223
+      ],
+      "name": "战场专用七巧灵丹",
+      "rawRowSha256": "e7f216d0c4958f446f7c94ef8292ffe8d74263b7726d325896713bcdb17ea4e9",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 272,
+      "tuple": [
+        1,
+        0,
+        224
+      ],
+      "name": "战场专用无极仙丹",
+      "rawRowSha256": "0c69e62e81e03f4dbfb0ce84ced8ca98e0c76464e3c532a18ef75f166b9f7884",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 273,
+      "tuple": [
+        1,
+        0,
+        225
+      ],
+      "name": "战场专用七窍元宝丹",
+      "rawRowSha256": "19b473e6891cf4f7e50bb6e34a3cdd381540d6d87a4cc22b8952efeb09132cec",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 274,
+      "tuple": [
+        1,
+        0,
+        226
+      ],
+      "name": "战场专用无上神元丹",
+      "rawRowSha256": "21570761273e0a45fa156e81ce0cdc7ddd8c154a1737b8c0d3b7d08f2600d065",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 275,
+      "tuple": [
+        1,
+        0,
+        227
+      ],
+      "name": "战场专用通天无极丹",
+      "rawRowSha256": "643e451fe16c1f1b67d2cdd6efcfbedecf89b99299a74274b45b9891ba200024",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 276,
+      "tuple": [
+        1,
+        0,
+        228
+      ],
+      "name": "七窍元宝丹",
+      "rawRowSha256": "182ae15fb8e38d886b7a233f3f89c0202442e6b093a3268e137b62f9602c4844",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 277,
+      "tuple": [
+        1,
+        0,
+        229
+      ],
+      "name": "无上神元丹",
+      "rawRowSha256": "deb214fd262d2c79ff6d504ba3c202014ac4c2bd6196266a13d2582ba37f05be",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 278,
+      "tuple": [
+        1,
+        0,
+        230
+      ],
+      "name": "通天无极丹",
+      "rawRowSha256": "8f8a6752b5148a909ef256f877e57fb9290436ec0cbcefcfc85163be3ff96f5d",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 279,
+      "tuple": [
+        1,
+        0,
+        247
+      ],
+      "name": "[秘制]无极仙丹",
+      "rawRowSha256": "7bfb3d8516a404d179db5147926275205709d34b1afbfbbab15a8eeb43b3679e",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 280,
+      "tuple": [
+        1,
+        0,
+        248
+      ],
+      "name": "[秘制]通天无极丹",
+      "rawRowSha256": "17c7432a1425233ab67029c34f8c9db8d29f705b353a40bdf85379c94e3526b9",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 281,
+      "tuple": [
+        1,
+        0,
+        249
+      ],
+      "name": "[秘制]七巧灵丹",
+      "rawRowSha256": "25d3dcbc1036f019843d0abf713808ff24fe1f035427730206eeb4c501e3b68f",
+      "reasons": [
+        "duration_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 282,
+      "tuple": [
+        1,
+        0,
+        234
+      ],
+      "name": "[秘制]无上神元丹",
+      "rawRowSha256": "c93766d2506f4aa034cee724ec267604b3f2ff07120f31102013e7caf50c0133",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 283,
+      "tuple": [
+        1,
+        0,
+        235
+      ],
+      "name": "[秘制]玲珑真元丹",
+      "rawRowSha256": "6f132e4b42cc211dfd29ac389bd8ebda1d72a5ee2b7ab656b7906524d8914283",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 284,
+      "tuple": [
+        1,
+        0,
+        236
+      ],
+      "name": "[秘制]通筋散",
+      "rawRowSha256": "4699a8be67625c5f176634d3621e830a8ed61807422890c961ffee8c8ee703cd",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 285,
+      "tuple": [
+        1,
+        0,
+        237
+      ],
+      "name": "[秘制]活血散",
+      "rawRowSha256": "e5ff2d92b29b96d2d7338ff7b5738b9ce845bbfaaf478d34ff94c484258743b8",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 286,
+      "tuple": [
+        1,
+        0,
+        238
+      ],
+      "name": "[秘制]畅络散",
+      "rawRowSha256": "e9e434b6dc45dce81726ccf0485cbe6b4bfaf9ad38404c35ddc7506db9069b75",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 287,
+      "tuple": [
+        1,
+        0,
+        239
+      ],
+      "name": "[秘制]任督散",
+      "rawRowSha256": "16a268bc505bc0d49e118dd715e7718a17caa0902105ff6b6d84d35c8526e260",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 288,
+      "tuple": [
+        1,
+        0,
+        240
+      ],
+      "name": "[秘制]巨石散",
+      "rawRowSha256": "f2a3a4fe056d765344c4cb49164fd57184eb4abe0df441b7c1f6346be77f2473",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 289,
+      "tuple": [
+        1,
+        0,
+        241
+      ],
+      "name": "[秘制]金刚散",
+      "rawRowSha256": "ec4f86f9ffd6fdc5c50b8ef8566b1bf0f41bda63a4e565a5633bba2b8c6c8acc",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 290,
+      "tuple": [
+        1,
+        0,
+        242
+      ],
+      "name": "[秘制]提神散",
+      "rawRowSha256": "997201e073cb477fbf61f3bd6d5fcbfd2a4393b744f95b15121c98b210c68b80",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 291,
+      "tuple": [
+        1,
+        0,
+        243
+      ],
+      "name": "[秘制]凝魂散",
+      "rawRowSha256": "35e8570e74e24bf3bccfdaf0cf9f2be71c63949fabc5b8f96e36ac115fc85c05",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 292,
+      "tuple": [
+        1,
+        0,
+        244
+      ],
+      "name": "[秘制]神风散",
+      "rawRowSha256": "854763ce95a285a271c5d1672e368dacb0643ee02b85ec0c65961af98289b063",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 293,
+      "tuple": [
+        1,
+        0,
+        245
+      ],
+      "name": "[秘制]无畏散",
+      "rawRowSha256": "03f34e2a253e9faf71f2fbbfb70ea4280874a4e5cfbf973a770f91d67025ae2e",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 294,
+      "tuple": [
+        1,
+        0,
+        246
+      ],
+      "name": "[秘制]定心散",
+      "rawRowSha256": "0d2779db93f64e46539d083d608dea61de5e4f35434d1c956613ba9629153397",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 295,
+      "tuple": [
+        1,
+        0,
+        1247
+      ],
+      "name": "五转金刚丹",
+      "rawRowSha256": "efa9847986a5f61843aa7e11498fb65a3b92af8a5fd258d6df78658bdc34c0e2",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 296,
+      "tuple": [
+        1,
+        0,
+        1248
+      ],
+      "name": "五转罗汉丹",
+      "rawRowSha256": "3e179bf2f890b077a7a288a97eadd0bef9eabe19b69af726895475c1efa1c01b",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 297,
+      "tuple": [
+        1,
+        0,
+        1249
+      ],
+      "name": "五转灵宝丹",
+      "rawRowSha256": "7be8f41dbeac46aef92c4dbf1f9c245225a135c1af33686ec5889696aceb19b9",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 298,
+      "tuple": [
+        1,
+        0,
+        250
+      ],
+      "name": "玄机神甲丹",
+      "rawRowSha256": "2827aa3ed5188fecb6b1ffd5166395ed2adb8869f9ee6c6387608adf616a33a2",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 299,
+      "tuple": [
+        1,
+        0,
+        251
+      ],
+      "name": "正元金光丹",
+      "rawRowSha256": "0608a186f5778c098dc18f3ae92a3e2658bf8730851f70f03c8d8c6fba849ca7",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 300,
+      "tuple": [
+        1,
+        0,
+        252
+      ],
+      "name": "正元紫英丹",
+      "rawRowSha256": "2edc30bf3acdc5e77fdc20407223630f6407d58b1562ec7ee8d5ec2ef6a0d41c",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 301,
+      "tuple": [
+        1,
+        0,
+        253
+      ],
+      "name": "逍遥乾坤丹",
+      "rawRowSha256": "850480f8dc98473985587d71d90c1108b2db2884c19425a1c71ab5c599d43abf",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 302,
+      "tuple": [
+        1,
+        0,
+        254
+      ],
+      "name": "逍遥神游丹",
+      "rawRowSha256": "6f263d10099715cb1f2dc6a04a37b749ce2919201e6740c14f3db79c55f63de9",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 303,
+      "tuple": [
+        1,
+        0,
+        255
+      ],
+      "name": "六阳正气丹",
+      "rawRowSha256": "bb62b621bf85a224af8a349104f53b2c02e1e3c4178a20922508c79f0aeaf495",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 304,
+      "tuple": [
+        1,
+        0,
+        256
+      ],
+      "name": "六阳君子丹",
+      "rawRowSha256": "4aa6593e7d00cb743caa1ab2223adf50b57c36461284a07ae596af1200b1ccc2",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 305,
+      "tuple": [
+        1,
+        0,
+        257
+      ],
+      "name": "天王霸气丹",
+      "rawRowSha256": "9ff77d05f88911e66c43c8e0386669a58bd6648053fa46b389570fe02f7f74f7",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 306,
+      "tuple": [
+        1,
+        0,
+        258
+      ],
+      "name": "天王回心丹",
+      "rawRowSha256": "ac034bd4ff8dc738831244d5e2db060f820c04e44226d51f02d92fba95e76e27",
+      "reasons": [
+        "alternate_effects_differ",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 307,
+      "tuple": [
+        1,
+        0,
+        259
+      ],
+      "name": "九幽神罩丹",
+      "rawRowSha256": "50d4bf210c7e2afab0348c685133213562824767046cf243cc06552c274a8fd2",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 308,
+      "tuple": [
+        1,
+        0,
+        260
+      ],
+      "name": "九幽御风丹",
+      "rawRowSha256": "d0d16d4d269848ecf1daa00f516b19ae5c8610431832696445f39a69b80c714e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 309,
+      "tuple": [
+        1,
+        0,
+        261
+      ],
+      "name": "五华聚元散（力量）",
+      "rawRowSha256": "37acac957af0fa94a03d32d72295aa07fb1481332bf72e18b7a79b7004aba44c",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 310,
+      "tuple": [
+        1,
+        0,
+        262
+      ],
+      "name": "五华聚元散（内功）",
+      "rawRowSha256": "5b00fd1d512da7c183a3421e6e6edc28139950254c1ff572ef76f1dbc272edbc",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 311,
+      "tuple": [
+        1,
+        0,
+        263
+      ],
+      "name": "五华聚元散（根骨）",
+      "rawRowSha256": "23f989a8c12b24438c33af042772980fc59cb87e5c006985262f0e98191ae4c2",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 312,
+      "tuple": [
+        1,
+        0,
+        264
+      ],
+      "name": "五华聚元散（身法）",
+      "rawRowSha256": "e8f042347fe751b24138b9ff352e8faa2e31fc45b785af455c30ae5a4b8caab6",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 313,
+      "tuple": [
+        1,
+        0,
+        265
+      ],
+      "name": "五华聚元散（洞察）",
+      "rawRowSha256": "5bab1fb705fdf8886daeaae5a39bc6508d90def94c6a01c7e0569aedfe4edcc9",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 314,
+      "tuple": [
+        1,
+        0,
+        266
+      ],
+      "name": "七华聚元散（力根）",
+      "rawRowSha256": "e9e2668a44aee35397eb91580e2c3a802bf8f9eaea6c80af7b8b20bcd879158a",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 315,
+      "tuple": [
+        1,
+        0,
+        267
+      ],
+      "name": "七华聚元散（力身）",
+      "rawRowSha256": "f163e60ea8f34ea4d0caec5e6204739740afec863011b1b0e4508231f4d45fc1",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 316,
+      "tuple": [
+        1,
+        0,
+        268
+      ],
+      "name": "七华聚元散（力洞）",
+      "rawRowSha256": "c3a3602cf1153b565baa70503f2fb6d979160df50a6edab1dd9886011cf2a587",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 317,
+      "tuple": [
+        1,
+        0,
+        269
+      ],
+      "name": "七华聚元散（力内）",
+      "rawRowSha256": "89edf94bec007510242da9a8baded15055b77857208c15a0fbc029fba3a31f4e",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 318,
+      "tuple": [
+        1,
+        0,
+        270
+      ],
+      "name": "七华聚元散（内根）",
+      "rawRowSha256": "dcf67ca4ea032b381b04f0ea38d13f996831134a245251469407059759c9e5d2",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 319,
+      "tuple": [
+        1,
+        0,
+        271
+      ],
+      "name": "七华聚元散（内身）",
+      "rawRowSha256": "b5abf090106f3ff3c702971c0661327c10bc9a908dcb1ee7b275d6c56dde3a72",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 320,
+      "tuple": [
+        1,
+        0,
+        272
+      ],
+      "name": "七华聚元散（内洞）",
+      "rawRowSha256": "c81b73eb9552fa126aade5aa051448d6bf5992454b641434479c88e1774a4cee",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 321,
+      "tuple": [
+        1,
+        0,
+        273
+      ],
+      "name": "七华聚元散（身根）",
+      "rawRowSha256": "2a6001671256afb934ca581669fcac4f03afbec3681c52e2e12a014678d3f25a",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 322,
+      "tuple": [
+        1,
+        0,
+        274
+      ],
+      "name": "七华聚元散（身洞）",
+      "rawRowSha256": "8de39848cf6d651e718c5b2e7f263e47c47282b27063f16d303056d8cc8df185",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 323,
+      "tuple": [
+        1,
+        0,
+        275
+      ],
+      "name": "七华聚元散（洞根）",
+      "rawRowSha256": "23939cddf78506f49dd8ad1c84b70365e062b6362c3f78bdc55840d2037ff042",
+      "reasons": [
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 324,
+      "tuple": [
+        1,
+        0,
+        101
+      ],
+      "name": "外功比例防御-1％",
+      "rawRowSha256": "44de6bd27a4c73d16bd119dfefa55c597d69a974db4bf89dae0936f1fbc1f837",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 325,
+      "tuple": [
+        1,
+        0,
+        102
+      ],
+      "name": "内功比例防御-1％",
+      "rawRowSha256": "8820252b4e061c3ad2c39f867bb793297221cef2b37b65dd737830baeb3a1ca6",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 326,
+      "tuple": [
+        1,
+        0,
+        103
+      ],
+      "name": "外防-1",
+      "rawRowSha256": "392feeda733aaede1b7271f5da9f9977d0f5d44440d0d5858d75dbe8387ae6ab",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 327,
+      "tuple": [
+        1,
+        0,
+        104
+      ],
+      "name": "内防-1",
+      "rawRowSha256": "cce6d51a6223bc6f3bc18bbd2fe215774af5b7fa2ad29dbb8f76fabecdca50e6",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 328,
+      "tuple": [
+        1,
+        0,
+        105
+      ],
+      "name": "外功比例防御＋1％",
+      "rawRowSha256": "c680686c9b102c68c357d6b7ba77ed5d8f44b537bcb1c3d8ffee2b0018a43aa1",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 329,
+      "tuple": [
+        1,
+        0,
+        106
+      ],
+      "name": "内功比例防御＋1％",
+      "rawRowSha256": "465f084501a57d42dde342b5a77a218341bb75abcd66d5158e2a71116a0e3bcd",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 330,
+      "tuple": [
+        1,
+        0,
+        107
+      ],
+      "name": "装备外防＋1%",
+      "rawRowSha256": "8e6d5d4907c69a1d7c74b8cf7eebb011ca5b8d12190ae4f533b7beaf8906a5e3",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 331,
+      "tuple": [
+        1,
+        0,
+        108
+      ],
+      "name": "装备内防＋1%",
+      "rawRowSha256": "b322ea9e958ff12274b9bc749a13522c32c9e4a93ff9d3b961ba966ec4304e88",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 332,
+      "tuple": [
+        1,
+        0,
+        109
+      ],
+      "name": "外攻＋1％",
+      "rawRowSha256": "acc4ea7c9b5e808726839cc25c2ba26634437f02251dff58d906e4ea1c7ccd00",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 333,
+      "tuple": [
+        1,
+        0,
+        110
+      ],
+      "name": "内功＋1％",
+      "rawRowSha256": "73e643114cb751d94940065ce18c29633d40d17bc813d9c0f5380774f02c6385",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 334,
+      "tuple": [
+        1,
+        0,
+        111
+      ],
+      "name": "生命上限＋1",
+      "rawRowSha256": "00e061904cc5965676704f277ea1c561cb7aa914e1460874e0d1c91151897b2a",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 335,
+      "tuple": [
+        1,
+        0,
+        112
+      ],
+      "name": "内力上限＋1",
+      "rawRowSha256": "ffdc6c388a4335427adcf439c33478f178364829f57afee8eb823194da23642f",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 336,
+      "tuple": [
+        1,
+        0,
+        113
+      ],
+      "name": "生命上限＋1％",
+      "rawRowSha256": "07579d6a018118dfe2ba80d852aee3994aed19ec19e71874cfaaf32f0b17e3ba",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 337,
+      "tuple": [
+        1,
+        0,
+        114
+      ],
+      "name": "内力上限＋1％",
+      "rawRowSha256": "7a29f8623657f5c7d2f6e66950634f260ddc77343dbd816bf96a656671950871",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 338,
+      "tuple": [
+        1,
+        0,
+        115
+      ],
+      "name": "命中＋1",
+      "rawRowSha256": "98b5b91b95ea63b245572714e76b7850a38c6a0a815c1af68e60cb571b3e7580",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 339,
+      "tuple": [
+        1,
+        0,
+        116
+      ],
+      "name": "闪避＋1",
+      "rawRowSha256": "650af1e38ace931eaf086866eb99b3a41bd142727fc2d5b5ea4fd619eed624a5",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 340,
+      "tuple": [
+        1,
+        0,
+        117
+      ],
+      "name": "会心＋1",
+      "rawRowSha256": "0c53e70c7fba1f4e239a0f05a7bb31d91627f3fadbfa8abfa1de53cd4ab3a434",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 341,
+      "tuple": [
+        1,
+        0,
+        118
+      ],
+      "name": "攻速+1％",
+      "rawRowSha256": "66941d3db187a5fccc345dd01e87582f45277739345a81f78bc0b20f950efb1a",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 342,
+      "tuple": [
+        1,
+        0,
+        119
+      ],
+      "name": "必闪＋1%",
+      "rawRowSha256": "6fa70f8d9de9e430c87b70f87a45fe1cb42c073003d39b8171ab76bc91cf8cc0",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 343,
+      "tuple": [
+        1,
+        0,
+        120
+      ],
+      "name": "根骨＋1",
+      "rawRowSha256": "e508f42e7def794589e184bf8c7ccb8670cdcf2724d0f4fd5e91ed9aac3cd194",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 344,
+      "tuple": [
+        1,
+        0,
+        121
+      ],
+      "name": "力量+1",
+      "rawRowSha256": "11f3bba5f4d45f9dd85605cd87fb45af690451062ede9a516453f8595ab6d7b6",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 345,
+      "tuple": [
+        1,
+        0,
+        122
+      ],
+      "name": "身法+1",
+      "rawRowSha256": "3a75b217d8cee939850e58a36a0ff9be1e7eb994dd9472c70c2485f59ef1cb71",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 346,
+      "tuple": [
+        1,
+        0,
+        123
+      ],
+      "name": "洞察+1",
+      "rawRowSha256": "8ffb7a4e9bbabdd956cfb6ad4bd9f34ac7f9205783e46cf81fa787fa8073c677",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 347,
+      "tuple": [
+        1,
+        0,
+        124
+      ],
+      "name": "内功+1",
+      "rawRowSha256": "a77c75b5f321ade06b2baa3acedac97aa117588188a274cc65340c4c21eb74a1",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 348,
+      "tuple": [
+        1,
+        3,
+        23
+      ],
+      "name": "扁豆",
+      "rawRowSha256": "401f38579cee508995a1d0666e38c0fb8d797c9616dd2e7be0c3662f9a68521e",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 349,
+      "tuple": [
+        1,
+        3,
+        24
+      ],
+      "name": "青菜",
+      "rawRowSha256": "bd3345fcb4f7d48e8ad8a77da94904328a887cb24d3231ceb5fc82eb35e941fa",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 350,
+      "tuple": [
+        1,
+        3,
+        25
+      ],
+      "name": "萝卜",
+      "rawRowSha256": "8fbf1aeaa468ddedac52121487223aa03a5deb1f8fbbf330f494d324b3547dbf",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 351,
+      "tuple": [
+        1,
+        3,
+        26
+      ],
+      "name": "山药",
+      "rawRowSha256": "731b523ee956bd83ecc28122db229ddb07381bf4f249c25405d0737b6efff9ff",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 352,
+      "tuple": [
+        1,
+        3,
+        27
+      ],
+      "name": "千里香",
+      "rawRowSha256": "1ffdc30f584790998a07e69638b36286d35c730d1e61a5977e2bd2ced0b67e3f",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 353,
+      "tuple": [
+        1,
+        3,
+        28
+      ],
+      "name": "鸭肉",
+      "rawRowSha256": "c0bd758adb93bb1792cb5628903bce91f9931f4cdea00c098a0616b2778218ae",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 354,
+      "tuple": [
+        1,
+        3,
+        29
+      ],
+      "name": "精盐",
+      "rawRowSha256": "9738bbc023348ee0ff872855aa4e1dd9741386e88a24fccc69c0664ba55fa603",
+      "reasons": [
+        "tuple_identity",
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 355,
+      "tuple": [
+        1,
+        1,
+        20
+      ],
+      "name": "老鸭汤",
+      "rawRowSha256": "3998113c47a1f8638c0d64fc4b268ecf00d92a15abfda46e400e43abb9802ce5",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 356,
+      "tuple": [
+        1,
+        1,
+        21
+      ],
+      "name": "当归乌鸡汤",
+      "rawRowSha256": "44d176467fac80f6ebedc7f00af8038e4de0682d22c111a38b6831384c2acc93",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 357,
+      "tuple": [
+        1,
+        1,
+        22
+      ],
+      "name": "二锅头",
+      "rawRowSha256": "3907219a22832cffc089f314e2bc315ba28361b61d4ae8d9c7efa47a8e88d133",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 358,
+      "tuple": [
+        1,
+        1,
+        23
+      ],
+      "name": "菊花茶",
+      "rawRowSha256": "44e745f33f4858d3c748206478ac6c66334689f3356098c9e0aed38673290651",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 359,
+      "tuple": [
+        1,
+        1,
+        24
+      ],
+      "name": "炒焦的菜",
+      "rawRowSha256": "43cea10f0b75756d6b73deb0f78cd0d9b43939d97ceaae575cff0fff208ed0e2",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 360,
+      "tuple": [
+        1,
+        1,
+        25
+      ],
+      "name": "炖糊的汤",
+      "rawRowSha256": "29915f87632588ee9fd96d5f67ed6f5f67f57a8287424b4be64ea0a855e36bfa",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 361,
+      "tuple": [
+        1,
+        1,
+        26
+      ],
+      "name": "变质的酒",
+      "rawRowSha256": "03d8101219be382c88c4784653081abc284c61e65e8b6d01239a3f4a1f262a10",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 362,
+      "tuple": [
+        1,
+        5,
+        97
+      ],
+      "name": "杀手堂分部甲马",
+      "rawRowSha256": "c0a36a6ab1945fc4b0c439bac86b11d5c6524b7aa90ceb30b2882a103038e262",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 363,
+      "tuple": [
+        1,
+        5,
+        98
+      ],
+      "name": "天师秘境甲马",
+      "rawRowSha256": "af64abea95f2941a26359494099ff200df32cd2d4fe6c19188f233562664b498",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 364,
+      "tuple": [
+        1,
+        5,
+        99
+      ],
+      "name": "凤翔府北",
+      "rawRowSha256": "2ff836f6e56c12585d96f339021af4cc38fb960b642445c9bd54dfa5faf5e149",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 365,
+      "tuple": [
+        1,
+        5,
+        100
+      ],
+      "name": "凤翔府南",
+      "rawRowSha256": "58e08e76b91ac98bbe1249c199ce8824fdc7e07249eb2c7b4f02ebb0f2ae6a23",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 366,
+      "tuple": [
+        1,
+        5,
+        101
+      ],
+      "name": "龙门镇",
+      "rawRowSha256": "0bf8bc104a64287f0d5b0aeb4cfeaf9f8cfcd0941cc7d54c3147417af5780d50",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 367,
+      "tuple": [
+        1,
+        5,
+        102
+      ],
+      "name": "光明顶",
+      "rawRowSha256": "8be63a439a807a80bd5eb451e3213fca4c92e6418f80b34625f3d2398a4dfeac",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 368,
+      "tuple": [
+        1,
+        5,
+        103
+      ],
+      "name": "秦始皇陵",
+      "rawRowSha256": "a4e2fbc8562f068dbb357db9a92663651b8cbc6b4d9b0e0cd93f559423d8723b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 369,
+      "tuple": [
+        1,
+        5,
+        104
+      ],
+      "name": "皇陵墓室一层",
+      "rawRowSha256": "40655ee76b9cb50fd5f660410ca4f11a67b68b7f5f2f5a144fc1888645cd8034",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 370,
+      "tuple": [
+        1,
+        5,
+        105
+      ],
+      "name": "皇陵墓室二层",
+      "rawRowSha256": "5ceec8d657c3779fac41a04a62e8a65375b19dce04dfeec59d8ec05c38b1590d",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 371,
+      "tuple": [
+        1,
+        5,
+        106
+      ],
+      "name": "古阳洞一层",
+      "rawRowSha256": "09a6963d520f38bf7c428a9e4269f8b040ad3021768a9b842cc600244f372ea1",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 372,
+      "tuple": [
+        1,
+        5,
+        107
+      ],
+      "name": "古阳洞二层",
+      "rawRowSha256": "e4275877d94f12568c45ea9a06b1cc69b663602f16a3e1c5ef66c891cf44bf74",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 373,
+      "tuple": [
+        1,
+        5,
+        108
+      ],
+      "name": "药王谷",
+      "rawRowSha256": "e60e54ee5e7d627575dbf93270a49374e48b150434e57cebf48384e7bf3b7e2f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 374,
+      "tuple": [
+        1,
+        5,
+        109
+      ],
+      "name": "药王洞",
+      "rawRowSha256": "792530e0a4cca7bd50e1eb0af4e8927d288b91bc66933a4ad09053c9a8427e22",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 375,
+      "tuple": [
+        1,
+        5,
+        110
+      ],
+      "name": "沙漠迷宫",
+      "rawRowSha256": "7b4d6f3b7f5d11b4330d81f71c8006133167d347b16137c33e49e6aa21dac4ac",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 376,
+      "tuple": [
+        1,
+        5,
+        111
+      ],
+      "name": "遥仙洞",
+      "rawRowSha256": "52fa10b577aa34b5c1ae9c2f0173a8b537c53917678254d3c09eecccac5d5dc9",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "pk_marker_not_minus_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 377,
+      "tuple": [
+        1,
+        5,
+        112
+      ],
+      "name": "昆仑土地符",
+      "rawRowSha256": "7fc9ca52b483ac993001af399025143033a0aaed4d73e206f31a6615d3c8855d",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 378,
+      "tuple": [
+        1,
+        5,
+        113
+      ],
+      "name": "明教土地符",
+      "rawRowSha256": "a8aea1c3d12618c5647945eed7cafb8d0ed49ab6108a63abcaa2773a103e3e56",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 379,
+      "tuple": [
+        1,
+        5,
+        114
+      ],
+      "name": "翠烟土地符",
+      "rawRowSha256": "f984fa39d3c712e6b5759f24fc8ce40367383a043a09e3baf8fd93ceac90b03f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 380,
+      "tuple": [
+        1,
+        0,
+        125
+      ],
+      "name": "降龙白云散",
+      "rawRowSha256": "c4951585733454e4749daa630c65d5ba3fb396672a93baf310815a9ff1d9505d",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 381,
+      "tuple": [
+        1,
+        0,
+        126
+      ],
+      "name": "降龙云锦续",
+      "rawRowSha256": "f20de4bab423eba728cf2ba8139d4a9b7d0a52d1fed4fa0a917d6d3736100c47",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 382,
+      "tuple": [
+        1,
+        0,
+        127
+      ],
+      "name": "降龙断续膏",
+      "rawRowSha256": "6830ee9a46a851de04219b748ea0681f490c35b3af755782666b8186526290d4",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 383,
+      "tuple": [
+        1,
+        0,
+        128
+      ],
+      "name": "降龙大还丹",
+      "rawRowSha256": "44d9cee5c2d15e3064ac0a7e44be910779c74bb0080ec8a5b8d55494d66ef61d",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 384,
+      "tuple": [
+        1,
+        0,
+        129
+      ],
+      "name": "降龙复始丹",
+      "rawRowSha256": "3efc8063042a40b1b2c52a52a369772bcb3541eb9d82dafcd1756a3242b9a42b",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 385,
+      "tuple": [
+        1,
+        0,
+        130
+      ],
+      "name": "降龙归元丹",
+      "rawRowSha256": "c08f1add7369e49b3bbbdf2e02bb0cf99102e377bf3fca33a3a2f76dbb08a064",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 386,
+      "tuple": [
+        1,
+        0,
+        131
+      ],
+      "name": "降龙玉灵散",
+      "rawRowSha256": "50adf524da96a655af246a843624cdb200f08c8f6aba0a6001735dbe700b31c3",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 387,
+      "tuple": [
+        1,
+        0,
+        132
+      ],
+      "name": "降龙玉露丸",
+      "rawRowSha256": "0db18a728a23f10d630b0df45402c40de1480a08aea3173b0dc6bd0c50b7daf6",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 388,
+      "tuple": [
+        1,
+        0,
+        133
+      ],
+      "name": "降龙造化散",
+      "rawRowSha256": "f0296b826e7b780eaa0b7ec9894483941dd89ee06fe724cd50badd2ea1fa1c8c",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 389,
+      "tuple": [
+        1,
+        0,
+        134
+      ],
+      "name": "降龙回魂丹",
+      "rawRowSha256": "e94611c9ef0f5adc66e5a52d926aa43348e26ad748b38fab87b283f104acd217",
+      "reasons": [
+        "script_not_empty"
+      ]
+    },
+    {
+      "physicalLine": 390,
+      "tuple": [
+        1,
+        0,
+        135
+      ],
+      "name": "降龙逸风膏",
+      "rawRowSha256": "983114eee8b9d468687cc8191530d843ecdadc3af47a366fa986f5d2ef0b756b",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 391,
+      "tuple": [
+        1,
+        0,
+        136
+      ],
+      "name": "降龙逸风丹",
+      "rawRowSha256": "15a50969992d0e717ce4b23b0ad0f361f3807d1d2cdd183792ad62dd09cc97e3",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 392,
+      "tuple": [
+        1,
+        0,
+        137
+      ],
+      "name": "降龙逸风散",
+      "rawRowSha256": "8bffdcb64a650ec6838012d9be8103065ef2124ac160eb12c50b19dd1fbffd80",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 393,
+      "tuple": [
+        1,
+        0,
+        138
+      ],
+      "name": "降龙逸风丸",
+      "rawRowSha256": "2fa06c701ca0517568283c074380535f02b542a59e47cbba93d315a3bba1c6b4",
+      "reasons": [
+        "script_not_empty"
+      ]
+    },
+    {
+      "physicalLine": 394,
+      "tuple": [
+        1,
+        7,
+        46
+      ],
+      "name": "降龙符（火麒麟）",
+      "rawRowSha256": "c3397375bfbaf03e723b946e1befc85e19a7bb3b28e6646650c02be200f91d35",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 395,
+      "tuple": [
+        1,
+        7,
+        154
+      ],
+      "name": "降龙符（裂岩螭龙）",
+      "rawRowSha256": "0dba05a1b8097c9aa06efe03e70846d85753d68b0d0c17c2f61b4c537f5e5bed",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 396,
+      "tuple": [
+        1,
+        7,
+        148
+      ],
+      "name": "降龙符（枪神赢天）",
+      "rawRowSha256": "5b5e9b71c14a752e12ea3868172e901e3aa94e578796a417dcf0de39cb1044cf",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 397,
+      "tuple": [
+        1,
+        7,
+        147
+      ],
+      "name": "降龙符（北绿林盟主）",
+      "rawRowSha256": "52cf35a474718f0bbd34a2eb1f172a65f6ff47e00416857353fe38553005dd9c",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 398,
+      "tuple": [
+        1,
+        7,
+        10000
+      ],
+      "name": "封尸符（随机）",
+      "rawRowSha256": "85c0baedab5d5e23d1a465530dae0649faa1ff216e64397cfa28a4b5de20eaee",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 399,
+      "tuple": [
+        1,
+        0,
+        139
+      ],
+      "name": "降龙无极丹",
+      "rawRowSha256": "793f3d629bd3610e8a0bdb3d99ba823c420c813ef5abe5ee45a2e27df3dde397",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "numeric_effect",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 400,
+      "tuple": [
+        1,
+        0,
+        140
+      ],
+      "name": "江湖救急止血散",
+      "rawRowSha256": "a79605c3ddaa7418898e61b9f0dffeb8f8d8c4653f8470aa9fef28fcf3fdc848",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 401,
+      "tuple": [
+        1,
+        0,
+        141
+      ],
+      "name": "江湖救急养气丹",
+      "rawRowSha256": "5fc7c87526a083b14dbeb7a75643de1521e6b1c51f07c8969d42f91babb72c5f",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 402,
+      "tuple": [
+        1,
+        0,
+        142
+      ],
+      "name": "江湖救急续命散",
+      "rawRowSha256": "a6a62e91852eb8316f66e284d47e87b9a0c774f2a691cf89b1b2d3b8dc858e8e",
+      "reasons": [
+        "alternate_effects_differ",
+        "duration_not_empty",
+        "pk_marker_not_minus_one",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 403,
+      "tuple": [
+        1,
+        1,
+        27
+      ],
+      "name": "红烧鱼丸",
+      "rawRowSha256": "bce009c45722157ff035499fbb080600d82e82b21c927b5ca26d88f5f3ff451b",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 404,
+      "tuple": [
+        1,
+        1,
+        28
+      ],
+      "name": "鲤鱼精汤",
+      "rawRowSha256": "97d691040fca1cf8f753add739bd6a9a4f8ebe9027e2a603d56e7ca2c6cee2df",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 405,
+      "tuple": [
+        1,
+        1,
+        29
+      ],
+      "name": "什锦豆腐",
+      "rawRowSha256": "a22dd8983115bed46e288dfa0d89f12914b5f2a548ad63af4d964e99786beea0",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 406,
+      "tuple": [
+        1,
+        1,
+        30
+      ],
+      "name": "陈年杏花村",
+      "rawRowSha256": "cdf0da285b87c9f6822218f9364cc1cb95175f98757183eb234e57a7d07402fc",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 407,
+      "tuple": [
+        1,
+        1,
+        31
+      ],
+      "name": "虾仁炒饭",
+      "rawRowSha256": "16019744f201f473a8ec45b938761148d95cc2a74d87c3e4d21cbf4d094a8842",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 408,
+      "tuple": [
+        1,
+        1,
+        32
+      ],
+      "name": "迎宾宴",
+      "rawRowSha256": "518b11d047e66e9b859a65435cc48980db0b3b1dbb8e5028d6fab630dff5e301",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 409,
+      "tuple": [
+        1,
+        1,
+        33
+      ],
+      "name": "茉莉花茶",
+      "rawRowSha256": "5a7e62d66aab695a1989a53f0b6b3d6882d4c7fc71b8fa5cc6dcc7ba0dcf91ea",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 410,
+      "tuple": [
+        1,
+        1,
+        34
+      ],
+      "name": "黄金烧麦",
+      "rawRowSha256": "3af72169a14787df4730656222aee2ffbee23d23359fa066f8a17425d93b3807",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 411,
+      "tuple": [
+        1,
+        1,
+        35
+      ],
+      "name": "黄鱼羹",
+      "rawRowSha256": "821b9a354e32606a06bd5986c91b02be766ca58de2ff5432cd6d73e4ed8ee54e",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 412,
+      "tuple": [
+        1,
+        1,
+        36
+      ],
+      "name": "熊掌豆腐",
+      "rawRowSha256": "615133a25b01d74faa8490d0c0d4173d048bcb6e59963647713645d27cc974cd",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 413,
+      "tuple": [
+        1,
+        1,
+        37
+      ],
+      "name": "陈年稻花香",
+      "rawRowSha256": "642504a24cedb96d6c3319941edb9b5949f8269828ac46efd5acb34319fb5ddf",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 414,
+      "tuple": [
+        1,
+        1,
+        39
+      ],
+      "name": "金猪全席",
+      "rawRowSha256": "3ea590bba8d64c3e4f1884619dba5e019cd081f702cc31c2002d9a7c9aaad947",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 415,
+      "tuple": [
+        1,
+        1,
+        40
+      ],
+      "name": "蒙顶石花茶",
+      "rawRowSha256": "b616226bdced2084c525a8f58b435a011a103f9de9f5c4a9108273a6c79906ab",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 416,
+      "tuple": [
+        1,
+        1,
+        41
+      ],
+      "name": "绿萝花茶",
+      "rawRowSha256": "4605cea442ae97cf9cbf12f31b740836547f0124ebc1bc927fcc668a45f65ad9",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 417,
+      "tuple": [
+        1,
+        1,
+        42
+      ],
+      "name": "西山白露茶",
+      "rawRowSha256": "4c20cfdb3fa7435ee394c86cbde7afbd56bc0ef770d8a9b8b6e280ade5616e2f",
+      "reasons": [
+        "tuple_identity",
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 418,
+      "tuple": [
+        1,
+        0,
+        276
+      ],
+      "name": "黄金玉露",
+      "rawRowSha256": "9ee4e30e7a6f2eb6e2599fd11bc844927ad226978e64f967fcabb46857ca7542",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 419,
+      "tuple": [
+        1,
+        0,
+        277
+      ],
+      "name": "九转逍遥丹（力根）",
+      "rawRowSha256": "c50329f5ed965228ccd7193f7011a85cf1795ac73000994822e99de974450d42",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 420,
+      "tuple": [
+        1,
+        0,
+        278
+      ],
+      "name": "九转逍遥丹（力身）",
+      "rawRowSha256": "d7961d8f4854f9a55181b8196a598e838ad4db915c2c14c2c00bb850d020d162",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 421,
+      "tuple": [
+        1,
+        0,
+        279
+      ],
+      "name": "九转逍遥丹（力洞）",
+      "rawRowSha256": "5da9761e4c60d49e3ac88eb60e7856cab97609dc58384a713b8f7ebd3d414af2",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 422,
+      "tuple": [
+        1,
+        0,
+        280
+      ],
+      "name": "九转逍遥丹（力内）",
+      "rawRowSha256": "555f1d2b793f7f864056e52b2d058253a60753fb45e4c8d42a92c578f9855a81",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 423,
+      "tuple": [
+        1,
+        0,
+        281
+      ],
+      "name": "九转逍遥丹（内根）",
+      "rawRowSha256": "423e59405db2b9094a3c531265a596f5dc2fe361b5bffc26834e2083a9c71eab",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 424,
+      "tuple": [
+        1,
+        0,
+        282
+      ],
+      "name": "九转逍遥丹（内身）",
+      "rawRowSha256": "1dd8945ca8092d834c0ed3c08c94b5540121a1aaa8c3188f6092163d05656de7",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 425,
+      "tuple": [
+        1,
+        0,
+        283
+      ],
+      "name": "九转逍遥丹（内洞）",
+      "rawRowSha256": "3ab1b7db366b1456a0590c3c762f08db1837e3a7aad2d4df08f9d2c5356eace5",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 426,
+      "tuple": [
+        1,
+        0,
+        284
+      ],
+      "name": "九转逍遥丹（身根）",
+      "rawRowSha256": "1046a3b7fd9080feb4919c977e4b7b8d964ffaffc382bb3f50308a1a1969b4ff",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 427,
+      "tuple": [
+        1,
+        0,
+        285
+      ],
+      "name": "九转逍遥丹（身洞）",
+      "rawRowSha256": "2dcd919e2075441943045c5e96bce92ded36e3972e13b8a87de79d62956b7ad6",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 428,
+      "tuple": [
+        1,
+        0,
+        286
+      ],
+      "name": "九转逍遥丹（洞根）",
+      "rawRowSha256": "8883ca3cbf2ca985ed21ffec3ac5b198488e0766c04cd05e007410965535e08b",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 429,
+      "tuple": [
+        1,
+        0,
+        287
+      ],
+      "name": "珍品粽子",
+      "rawRowSha256": "1358e420e92197d29763b4d7609b1696d5e50bf3bf8aeb02cb9f1e0c11409c43",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 430,
+      "tuple": [
+        1,
+        0,
+        288
+      ],
+      "name": "香米粽子",
+      "rawRowSha256": "03c7367ecdc2894de124d6c600f6a0aff73d726a6bd2315d305e505dd9c71369",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 431,
+      "tuple": [
+        1,
+        0,
+        289
+      ],
+      "name": "栗子粽子",
+      "rawRowSha256": "a981bf08cc0589db40d8a788369c46cf3a21a00018edbe66abda4f524ef3e50b",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 432,
+      "tuple": [
+        1,
+        0,
+        290
+      ],
+      "name": "五香粽",
+      "rawRowSha256": "383ac4a775df9028355757ffcb060f1855e38b73210b29feed45b55123df8702",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 433,
+      "tuple": [
+        1,
+        0,
+        291
+      ],
+      "name": "翡翠粽子",
+      "rawRowSha256": "1aceaf63c27ebf6ba29afe185693a9bb874eff3a3c0de52e70607e9ea7d8f1fe",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 434,
+      "tuple": [
+        1,
+        0,
+        292
+      ],
+      "name": "百花什锦月",
+      "rawRowSha256": "a049fe88d44936f7b474d8214f185b0002f602ec65ff0e29823fbc277ec0d529",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 435,
+      "tuple": [
+        1,
+        0,
+        293
+      ],
+      "name": "珍品月饼",
+      "rawRowSha256": "22f969e7d8cb8660ce4b9bf10c1c19de12c9dd20d3d98d89ad6c39d83ed63781",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 436,
+      "tuple": [
+        1,
+        0,
+        295
+      ],
+      "name": "逍遥窝头",
+      "rawRowSha256": "0f1f52525041c8185a5b4f31703b803a44edb5bed1af3cae1dc423e4dca17fda",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 437,
+      "tuple": [
+        1,
+        0,
+        296
+      ],
+      "name": "逍遥迎宾宴",
+      "rawRowSha256": "4907a2d952d6ee141bb50c8d7e9dce98a0979461bde282637474acdef80afb1a",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 438,
+      "tuple": [
+        1,
+        0,
+        297
+      ],
+      "name": "逍遥黄金玉露",
+      "rawRowSha256": "aefcec7336184afcc52801d67e8729601b9a1e07e77e65fa04971fefda0adb63",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 439,
+      "tuple": [
+        1,
+        0,
+        298
+      ],
+      "name": "逍遥珍品粽子",
+      "rawRowSha256": "45dd576d492743b86023e1ff0b7e9e3edfdddb8000b2c53fbc7f71d670bbb1c7",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 440,
+      "tuple": [
+        1,
+        0,
+        299
+      ],
+      "name": "逍遥珍品月饼",
+      "rawRowSha256": "375840d48d9339ce7d4ce05daf3560739dcf2d72883540e2946a3e9f2cdf978a",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 441,
+      "tuple": [
+        1,
+        0,
+        300
+      ],
+      "name": "绝品粽子",
+      "rawRowSha256": "ef3fe225a55887709515ffb471695fc8464617cbdefd33a24fb4178a0a223b18",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 442,
+      "tuple": [
+        1,
+        0,
+        301
+      ],
+      "name": "贡米粽子",
+      "rawRowSha256": "7113965ed72d2b3ed13ca6b7a5c90a37ba272ebe6c0059844f0be3bf0fcab130",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 443,
+      "tuple": [
+        1,
+        0,
+        302
+      ],
+      "name": "蛋黄粽子",
+      "rawRowSha256": "1e74709bf0dc156a962da38b3246a6c9fca1d64e1333a4a40132c031b4eae626",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 444,
+      "tuple": [
+        1,
+        0,
+        303
+      ],
+      "name": "水晶粽子",
+      "rawRowSha256": "a1fa3353e668d24f22404a3f56b1c405a2cae02df4fc1527019da0b4042c7acd",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 445,
+      "tuple": [
+        1,
+        1,
+        140
+      ],
+      "name": "大窝头",
+      "rawRowSha256": "15eb95573cc04d728845e82f3298c92eb89b910c5ffd318a33dc2d3f35e16e6b",
+      "reasons": [
+        "tuple_identity",
+        "duration_not_empty",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 446,
+      "tuple": [
+        1,
+        0,
+        401
+      ],
+      "name": "鹿鸣宴",
+      "rawRowSha256": "1c75e5d8e6a032d8d776fa4b26a444c0a2c15ca565fa9e28b8fcbce5fe58ffa2",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 447,
+      "tuple": [
+        1,
+        0,
+        402
+      ],
+      "name": "杏园宴",
+      "rawRowSha256": "19e9f4bc0928e2cab285dda22373762284aee53c504e54da1b7971e96c40706d",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 448,
+      "tuple": [
+        1,
+        0,
+        403
+      ],
+      "name": "荣恩宴",
+      "rawRowSha256": "17eb5fcc58ed39c8e1f29c6576020876ceb0a5cdacbe6b712421327ce5a9e7d5",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 449,
+      "tuple": [
+        1,
+        0,
+        404
+      ],
+      "name": "琼林宴",
+      "rawRowSha256": "a0f6f4560afe4371e5674fa741d17ce613ca06b3e49ef6a1e5bfc61f485d5146",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 450,
+      "tuple": [
+        1,
+        0,
+        405
+      ],
+      "name": "曲江宴",
+      "rawRowSha256": "5cd43ffa6d689ea9492a50f8fd50f473c2785cda40d8ef42ca3c94d46e2e1b37",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 451,
+      "tuple": [
+        1,
+        0,
+        406
+      ],
+      "name": "闻喜宴",
+      "rawRowSha256": "b67819dbca84d7d4648ea1ba83dd77c798730ba21729fba90604f5e8010060df",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 452,
+      "tuple": [
+        1,
+        0,
+        407
+      ],
+      "name": "鹰扬宴",
+      "rawRowSha256": "10f49a76fd4301a181e68b64ab328408fab34f0a37afe2677881f9909d25a7c0",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 453,
+      "tuple": [
+        1,
+        0,
+        408
+      ],
+      "name": "会武宴",
+      "rawRowSha256": "207ff815f1f7660da72161d9f754f15b7c33f74ba98e20b2d1f7236418b0ebbf",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 454,
+      "tuple": [
+        1,
+        0,
+        409
+      ],
+      "name": "烧尾宴",
+      "rawRowSha256": "e2a5ccb4a53e571f6490fda2664cb3f49fecbd4132a09c50c43949b84b886f84",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 455,
+      "tuple": [
+        1,
+        0,
+        410
+      ],
+      "name": "翡翠锦囊",
+      "rawRowSha256": "e92424a78f6c87e9db61e1d2ebea2a85b3db8db9a457e684d2652b5b88d991aa",
+      "reasons": [
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 456,
+      "tuple": [
+        1,
+        0,
+        411
+      ],
+      "name": "冬菇肉包",
+      "rawRowSha256": "fce8c429b506819bd9d04a029a58328e45f011889102be81869ba963a3bce37b",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "percent_domain",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 457,
+      "tuple": [
+        1,
+        0,
+        412
+      ],
+      "name": "荷香鸡肉包",
+      "rawRowSha256": "d4305403e75dd03e4a71634248982d6e7e2a15c79f422641fa84039b9a241718",
+      "reasons": [
+        "duration_not_empty",
+        "script_not_empty",
+        "effect_unsupported",
+        "percent_domain",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 458,
+      "tuple": [
+        1,
+        0,
+        413
+      ],
+      "name": "黄金玉露",
+      "rawRowSha256": "17d263cecf4d2b64cfba545e30d885eb70dbdfbe0a8b75f0e410e8b3f6eaa8e9",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 459,
+      "tuple": [
+        1,
+        0,
+        414
+      ],
+      "name": "御制黑玉断续膏",
+      "rawRowSha256": "f18d9eb94cd116d0420b00dbbc739c47b67c8cba5abbbd4d9c932b0fa9a7f1c9",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 460,
+      "tuple": [
+        1,
+        0,
+        415
+      ],
+      "name": "御制万物归元丹",
+      "rawRowSha256": "921a5f572c6b0102a1baa640233b521b4218ec35e693f647c9796467b3a35626",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 461,
+      "tuple": [
+        1,
+        0,
+        416
+      ],
+      "name": "御制生生造化散",
+      "rawRowSha256": "ffd7b8ad210daa32ed9d9ce26b8b70d0c8aeb295c4ebb57aeee8b2b246c85359",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 462,
+      "tuple": [
+        2,
+        0,
+        417
+      ],
+      "name": "昆仑土地符",
+      "rawRowSha256": "2cb2057b0c76b4e929b27e8a0904a3700bc603f456d92b47698036aae7c31ac1",
+      "reasons": [
+        "tuple_identity",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 463,
+      "tuple": [
+        2,
+        0,
+        418
+      ],
+      "name": "翠烟土地符",
+      "rawRowSha256": "1a0c638f2d40203dcd0935ab047f7d44235e3bef88187e4bcdf8ddbd161b4e7a",
+      "reasons": [
+        "tuple_identity",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 464,
+      "tuple": [
+        2,
+        0,
+        419
+      ],
+      "name": "明教土地符",
+      "rawRowSha256": "efe246ea610b277e88cb6e810c0dc7d662f461b4222ccc77fa949ff8fd31c889",
+      "reasons": [
+        "tuple_identity",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 465,
+      "tuple": [
+        1,
+        0,
+        304
+      ],
+      "name": "珍品小粽子",
+      "rawRowSha256": "d8e25ada9d57dd335165347616a2fa80afa6d5d066036a603df9f67a2d716f22",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 466,
+      "tuple": [
+        1,
+        0,
+        305
+      ],
+      "name": "绝品小粽子",
+      "rawRowSha256": "7f6fd9ef33e79a9a620a25f7a9303923f2670654ba471d29bb692ca4a0bbf5f4",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 467,
+      "tuple": [
+        1,
+        0,
+        306
+      ],
+      "name": "端午珍品粽子",
+      "rawRowSha256": "1ba570a0a173ec3d88c6bad8468317e8ec78988211576267740b6ec7ae011f5d",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 468,
+      "tuple": [
+        1,
+        0,
+        307
+      ],
+      "name": "端午绝品粽子",
+      "rawRowSha256": "b8871cc49a4b7c386d3eb33d5a294c1b79f1de705099ef4e716bcf304e233513",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 469,
+      "tuple": [
+        1,
+        7,
+        1
+      ],
+      "name": "冲穴散",
+      "rawRowSha256": "97ef31e4dc5f3bfa2f3326aa448d041f659ae9e33503c5d3ce0d95c55d42a0a0",
+      "reasons": [
+        "tuple_identity",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 470,
+      "tuple": [
+        1,
+        0,
+        308
+      ],
+      "name": "中秋百花什锦月",
+      "rawRowSha256": "a0456a453a87312b321fd9b627c21d494a42b6f96b8ec29f633ef5654d94ebcd",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 471,
+      "tuple": [
+        1,
+        0,
+        309
+      ],
+      "name": "美味的年夜饭",
+      "rawRowSha256": "a8ed5c02cd725e31c4a9fdf95ef049a830ede939db52309d1386b7504110094b",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 472,
+      "tuple": [
+        1,
+        0,
+        420
+      ],
+      "name": "芍药",
+      "rawRowSha256": "8b8f1933cb92feb23b1b4dde62ea871bd93265db44e333243135e0832c1f853e",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 473,
+      "tuple": [
+        1,
+        0,
+        421
+      ],
+      "name": "五灵脂",
+      "rawRowSha256": "c39ce35910b1869b240a221efeff9ebb6a9faa6ca2d621aa41e65f403bbce016",
+      "reasons": [
+        "duration_not_empty",
+        "percent_domain",
+        "effect_unsupported",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 475,
+      "tuple": [
+        1,
+        0,
+        310
+      ],
+      "name": "丹桂月饼",
+      "rawRowSha256": "859b51b3ed80bf12a993f9fba3e9de74b572949b32e32bda5c749a242d1551c6",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 476,
+      "tuple": [
+        1,
+        0,
+        311
+      ],
+      "name": "百花月饼",
+      "rawRowSha256": "15f3aebf4cff8c6a6415f00ee42ed6d5da374ad3090c450902d2dab0ef797abd",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 477,
+      "tuple": [
+        1,
+        0,
+        312
+      ],
+      "name": "丹桂宴",
+      "rawRowSha256": "75334088cf62b754f9b685cc7a9ccbed545159989d758553ec4cb908e629be1a",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 478,
+      "tuple": [
+        1,
+        0,
+        313
+      ],
+      "name": "百花宴",
+      "rawRowSha256": "f0aeec4ea42d1537db55f8027ed3cdb043a96f9498a9a8c968d1a8a269bf076c",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 479,
+      "tuple": [
+        1,
+        0,
+        314
+      ],
+      "name": "飘香百花宴",
+      "rawRowSha256": "758683add1d0c45251e5655ca0606f8eab9dd5da7a5f8aac890801645e2d68ed",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 480,
+      "tuple": [
+        1,
+        0,
+        315
+      ],
+      "name": "五绝专用迎宾宴",
+      "rawRowSha256": "803ca3dc2d3f1e0b9fcd52eafc7c3f1078c5076b45c73b729b6600b096af0647",
+      "reasons": [
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    },
+    {
+      "physicalLine": 481,
+      "tuple": [
+        1,
+        0,
+        316
+      ],
+      "name": "五绝专用黄金玉露",
+      "rawRowSha256": "3322e4f5221c36cb974a50686b93fccbb44aea339756358577fe428045a8fbf4",
+      "reasons": [
+        "replacement_not_one",
+        "script_not_empty",
+        "numeric_domain"
+      ]
+    }
+  ],
+  "canGrant": false,
+  "canBuy": false,
+  "productionParserExecuted": false
+}
