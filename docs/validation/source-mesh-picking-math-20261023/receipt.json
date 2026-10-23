@@ -1,0 +1,53 @@
+{
+  "kind": "real-client-picking-math-code-regression-v1",
+  "auditedRef": "f5eacfe7a0b8fc47b461990c59b7f92b789d4b47",
+  "compiledClientRef": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "sourceBlobs": [
+    {
+      "path": "client/World/ActorView.SourceMeshPicking.cs",
+      "gitBlob": "bb75b8b6562b75e065296e6ed31e87b9cef2be2f"
+    },
+    {
+      "path": "client/World/ActorView.SkinnedPicking.cs",
+      "gitBlob": "54c190ffdb1583384d7a0c7552a28cef2f5aa40f"
+    },
+    {
+      "path": "client/World/TargetSelection/OriginalTargetSelection.cs",
+      "gitBlob": "3860fb0395146f272e1e0027c3c41c696465858d"
+    },
+    {
+      "path": "client/World/TargetSelection/OriginalTargetSelection.Local.cs",
+      "gitBlob": "b6e4e58240b19df2da405ea39e2857eff7511366"
+    },
+    {
+      "path": "client/Business/OrdinaryObjectActorAdapter.Picking.cs",
+      "gitBlob": "9f8664f6e63aed11009b0f9a5198c28131947fe2"
+    }
+  ],
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "result": {
+    "checks": 122,
+    "normalizationCounterexamples": 12,
+    "clientSha256": "e0bc2e89db7f68d313a7b3da45146e8c1ac28c0264c698befd4fc3f2a5cfba72",
+    "godotSharpSha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "nativeEngineStarted": false,
+    "nodeCreated": false,
+    "skeletonPoseTested": false,
+    "visualAcceptance": false
+  },
+  "evidenceSha256": {
+    "build.log": "0c0061ae24933c90040de1da9589e8452f24715bdb3c63ff7f6fed8f033950bc",
+    "result.json": "f881281e42d2526a341e3ca7824c6e0f2187d046bd4f0b7272606c4873c3e908"
+  },
+  "productionChanged": false,
+  "realGodotSharp": true,
+  "nativeEngineStarted": false,
+  "nodeCreated": false,
+  "visualAcceptance": false,
+  "ordinaryRegistryTested": false,
+  "skeletonPoseTested": false
+}
