@@ -7,7 +7,7 @@ Supply these explicit paths to prepare_gs100_input.py:
 - --navigation: original map10025 navigation.json.gz.
 - --inventory: the actual-byte GS100 inventory-model.json, containing every source virtual path, original byte length, SHA256 and Git blob plus candidate inventory identity.
 - --source-snapshot: original decoded GS100 source files under canonical relative paths, including the four source loose tables. Every file listed by the inventory is reread and verified, not trusted because it exists.
-- --fixed-catalog and --fixed-evidence: the reviewed gs100-selected-body-visual-catalog.v2.json and gs100-selected-body-visual-evidence.v2.json. Their evidence pin remains fixed and the production loader revalidates the complete mapping closure.
+- --fixed-catalog and --fixed-evidence: the reviewed gs100-selected-body-visual-catalog.v2.json and gs100-selected-body-visual-evidence.v2.json. Without the optional policy below, their evidence pin remains fixed and the production loader revalidates the complete mapping closure.
 - --definition-root: the four original source map definition witnesses expected by SourceMapDefinitionCompiler. Their pinned validation occurs in the production preparation pass.
 - --binding-template: the existing explicit version1 two-map binding configuration, preserving exact source definition identities.
 - --output: an absent output directory whose parent exists.
@@ -24,4 +24,26 @@ The selected policy is explicit NEW, not a restored historical transform or GS-t
 
 Capacity38 reserves all recovered source records. Only one visual template is mapped, with accepted source kind6 and explicit engine-only level1/HP1; original source Level/HP stay unknown, no combat/movement or combat UI is authorized. Unmapped records remain individually blocked. None of these settings proves 38 NPCs ready.
 
-Actual cloud authoring run verified308 source files and produced the5 input files. Five Python negative/format tests passed; generated hash references and all three empty dynamic arrays were checked. No C# SDK was available: no final launch/contracts, ready count, game startup or functional acceptance is claimed. The local generated files have cloud-only absolute paths and are not committed as portable runtime configuration.
+Historical initial recipe publication: the cloud authoring run verified308 source files and produced the5 input files. Five Python negative/format tests passed; generated hash references and all three empty dynamic arrays were checked. No C# SDK was available: no final launch/contracts, ready count, game startup or functional acceptance is claimed. The local generated files have cloud-only absolute paths and are not committed as portable runtime configuration.
+
+
+## Optional pinned source-selection policy
+
+The default single-template behavior and all five generated default files remain byte-identical. To select another already-evidenced catalog explicitly, add both `--fixed-visual-policy ABS_POLICY_JSON` and `--fixed-visual-policy-sha256 EXACT_LOWERCASE_SHA256`. One without the other is rejected. The policy file is bounded to64KiB and has strict fields/version/profile, exact catalog and evidence byte hashes, and an explicit list of complete source identities. Actual mappings must equal that list, with no duplicate, missing, additional or cross-map source. This author is still the GS100 recipe, not a new arbitrary-map loader.
+
+The checked-in example `configuration/gs100-shared-placeholder-selection.v1.json` selects only the already-published two-source catalog/evidence:
+- `tools/typed-fixed-runtime/configuration/gs100-shared-placeholder-visual-catalog.v2.json`, SHA256 `3d911b1e7b39397180938e6fb1e3cf5b96d548163ba13d521319f2b02e3372eb`.
+- `tools/typed-fixed-runtime/configuration/gs100-shared-placeholder-visual-evidence.v2.json`, SHA256 `d99457b1c15a9f16ff509e917029e1473eee7e19db1d608bb284cd62b33158b2`.
+- Selection policy SHA256 `a1f63adad3024a0f88828d3c87498b498130d209b39d445c7fd16c28bc90a7e4`.
+
+The additional source is original 江湖豪杰, whose one original record is named 武师. Its assigned drugstore idle body is explicitly NEW temporary visual reuse, not a restored historical foreign key. Source identity, original record name and coordinates, unknown source HP/level, and all existing read/visual/navigation/policy checks are retained. No teaching, task, shop, combat or movement authorization is added.
+
+The authoring INPUT_RECEIPT records the exact selection policy SHA/profile/authority and allowed-source count. This policy is an authoring allow-list, not a runtime permission or a new runtime plan policy. The generated launch still binds the exact catalog/evidence and production-derived fixed/public identities. The full C# loader, not Python selection checks, decides whether a source is preallocation-ready. No derived expected plan hashes are emitted by the author.
+
+## Reproducing validation
+
+Run `test_gs100_input.py` for15 Python structural/negative tests. For actual source input checks, run the previous pinned author (Git blob `72a90e24f1d698df909a83000096cbccdc064a8e`) and the new author with the same original nine input paths and no policy. Preserve the previous output directory under another name, regenerate at the same original output path, and compare all five files. Using the same path is essential because the envelope contains absolute paths. The observed five files were byte-identical.
+
+For the two-source case, use a fresh output directory, the two catalog/evidence paths above and both policy flags. Then use the existing C# SourceContractPreparation tool with `--input ABS_ENVELOPE --maps ABS_PAK --navigation ABS_NAV --output ABS_NEW_BUNDLE --export-fixed-origins true`. Normal production load/revalidation and the contract codec are reproducible via `tests/FixedVisualSelectionPreparation`: build with.NET8 in an independent build copy and run its DLL with five absolute arguments: original one-source launch, new two-source launch, original maps package, original navigation, exported new `public-contract.json.fixed.json`.
+
+Current real validation observed38 source records,3 logically preallocation-ready records (武师、药店老板、杂货店老板),35 still blocked for missing visual binding,2 fixed templates sharing1 verified descriptor, and0 dynamic attempts. The51 C# assertions compare every original record's origin/name/coordinates, verify normal Load/Revalidate and exact public-contract codec bytes, and preserve unknown source HP/level. These are pure planning results, not allocated entities, client rendering, deployment or game acceptance. The initial no-SDK statement above describes the earlier publication only, not this newer run. See the separate validation receipt for current evidence hashes.

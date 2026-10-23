@@ -38,6 +38,43 @@ def source_path(root,virtual):
  target.resolve().relative_to(root.resolve())
  return target
 
+POLICY_PROFILE='NEW-explicit-fixed-visual-source-selection-v1'
+SOURCE_FIELDS={'sourceGsMapId','sourceTemplateKey','sourceTemplateLookupHash','sourceRevisionSha1','templateTableSha256','templateRowSha256','templatePhysicalLine','rawRowIncludingNewlineSha256','npcResType'}
+def hexpin(v,n):
+ return type(v) is str and len(v)==n and all(c in '0123456789abcdef' for c in v)
+def source_identity(v):
+ if type(v) is not dict or set(v)!=SOURCE_FIELDS:raise ValueError('visual_policy_source_fields')
+ if type(v['sourceGsMapId']) is not int or v['sourceGsMapId']!=100:raise ValueError('visual_policy_source_map')
+ if type(v['sourceTemplateLookupHash']) is not int or not 0<=v['sourceTemplateLookupHash']<=0xffffffff or type(v['templatePhysicalLine']) is not int or v['templatePhysicalLine']<1:raise ValueError('visual_policy_source_integer')
+ if v['sourceRevisionSha1']!=REVISION or not all(hexpin(v[k],64) for k in ['templateTableSha256','templateRowSha256','rawRowIncludingNewlineSha256']):raise ValueError('visual_policy_source_pin')
+ if any(type(v[k]) is not str or not 1<=len(v[k])<=512 or any(ord(c)<32 for c in v[k]) for k in ['sourceTemplateKey','npcResType']):raise ValueError('visual_policy_source_text')
+ return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+def select_visual_sources(catalog_bytes,evidence_bytes,policy_bytes=None,policy_pin=None):
+ catalog=obj(catalog_bytes)
+ if (policy_bytes is None)!=(policy_pin is None):raise ValueError('visual_policy_pair_required')
+ if policy_bytes is None:
+  # Exact legacy recipe path. No default expansion or new output fields.
+  if sha(evidence_bytes)!=EVIDENCE or catalog['evidenceSha256']!=EVIDENCE:raise ValueError('fixed_evidence_pin')
+  if len(catalog['mappings'])!=1 or catalog['mappings'][0]['source']['sourceGsMapId']!=100:raise ValueError('fixed_mapping_scope')
+  return EVIDENCE,None
+ if not 0<len(policy_bytes)<=65536:raise ValueError('visual_policy_budget')
+ if not hexpin(policy_pin,64) or sha(policy_bytes)!=policy_pin:raise ValueError('visual_policy_pin')
+ policy=obj(policy_bytes)
+ if type(policy) is not dict or set(policy)!={'version','profile','authority','reason','catalogSha256','evidenceSha256','allowedSources'}:raise ValueError('visual_policy_fields')
+ if type(policy['version']) is not int or policy['version']!=1 or policy['profile']!=POLICY_PROFILE or policy['authority']!='NEW-temporary-placeholder-not-historical-foreign-key':raise ValueError('visual_policy_profile')
+ if type(policy['reason']) is not str or not 1<=len(policy['reason'])<=512 or any(ord(c)<32 for c in policy['reason']):raise ValueError('visual_policy_reason')
+ if not hexpin(policy['catalogSha256'],64) or sha(catalog_bytes)!=policy['catalogSha256']:raise ValueError('visual_policy_catalog_pin')
+ pin=policy['evidenceSha256']
+ if not hexpin(pin,64) or sha(evidence_bytes)!=pin or catalog.get('evidenceSha256')!=pin:raise ValueError('visual_policy_evidence_pin')
+ allowed=policy['allowedSources'];mappings=catalog.get('mappings')
+ if type(allowed) is not list or not 1<=len(allowed)<=32 or type(mappings) is not list or not 1<=len(mappings)<=32:raise ValueError('visual_policy_source_budget')
+ expected=[source_identity(v) for v in allowed]
+ actual=[source_identity(v.get('source')) if type(v) is dict else source_identity(None) for v in mappings]
+ if len(set(expected))!=len(expected) or len(set(actual))!=len(actual):raise ValueError('visual_policy_duplicate_source')
+ if len({(v['sourceGsMapId'],v['sourceTemplateLookupHash']) for v in allowed})!=len(allowed):raise ValueError('visual_policy_duplicate_source')
+ if sorted(expected)!=sorted(actual):raise ValueError('visual_policy_source_membership')
+ return pin,dict(profile=policy['profile'],authority=policy['authority'],sha256=policy_pin,allowedSourceCount=len(allowed))
+
 def generate(a):
  target=a.output.absolute()
  if target.exists() or target.is_symlink() or not target.parent.is_dir():raise ValueError('output_must_be_new_directory')
@@ -59,8 +96,9 @@ def generate(a):
  if inventory_sha!=inventory['sourceInventoryCandidateSha256']:raise ValueError('inventory_model_changed')
  fixed_catalog_bytes=read(a.fixed_catalog,1024*1024);fixed_evidence_bytes=read(a.fixed_evidence,1024*1024)
  catalog=obj(fixed_catalog_bytes);evidence=obj(fixed_evidence_bytes)
- if sha(fixed_evidence_bytes)!=EVIDENCE or catalog['evidenceSha256']!=EVIDENCE:raise ValueError('fixed_evidence_pin')
- if len(catalog['mappings'])!=1 or catalog['mappings'][0]['source']['sourceGsMapId']!=100:raise ValueError('fixed_mapping_scope')
+ policy_path=getattr(a,'fixed_visual_policy',None);policy_pin=getattr(a,'fixed_visual_policy_sha256',None)
+ if (policy_path is None)!=(policy_pin is None):raise ValueError('visual_policy_pair_required')
+ evidence_pin,visual_policy=select_visual_sources(fixed_catalog_bytes,fixed_evidence_bytes,None if policy_path is None else read(policy_path,65536),policy_pin)
  dynamic_evidence=dict(evidence,sourceTemplates=[],clientDescriptors=[])
  dynamic_evidence_bytes=encode(dynamic_evidence)
  dynamic_catalog=dict(catalog,adapterId='NEW-gs100-empty-dynamic-fixed-world-v2',mappings=[],evidenceSha256=sha(dynamic_evidence_bytes))
@@ -85,16 +123,17 @@ def generate(a):
  inputs=dict(version=1,profile='NEW-GS105-source-display-v1',sourceRevisionSha1=REVISION,sourceInventorySha256=inventory_sha,mapsPackageSha256=PAK,navigationSha256=NAV,
   visualCatalogPath=str(target/'empty-dynamic-catalog.v2.json'),visualEvidencePath=str(target/'empty-dynamic-evidence.v2.json'),visualEvidenceSha256=sha(dynamic_evidence_bytes),looseFiles=loose,
   launchSchemaVersion=2,runtimeMapBinding=dict(configurationPath=str(target/'runtime-bindings.v2.json'),configurationSha256=sha(binding_bytes),definitionInputsRoot=str(a.definition_root.absolute())),
-  fixedPopulation=dict(version=1,maximumRecords=38,visualCatalogPath=str(a.fixed_catalog.absolute()),visualEvidencePath=str(a.fixed_evidence.absolute()),visualEvidenceSha256=EVIDENCE,initialization=dict(profile='NEW-fixed-noncombat-display-v1',internalLevel=1,internalHp=1,acceptedSourceKinds=[6],reason='Explicit NEW display-only engine initialization; source Level and HP remain unknown, no combat or movement, no combat UI.')),
+  fixedPopulation=dict(version=1,maximumRecords=38,visualCatalogPath=str(a.fixed_catalog.absolute()),visualEvidencePath=str(a.fixed_evidence.absolute()),visualEvidenceSha256=evidence_pin,initialization=dict(profile='NEW-fixed-noncombat-display-v1',internalLevel=1,internalHp=1,acceptedSourceKinds=[6],reason='Explicit NEW display-only engine initialization; source Level and HP remain unknown, no combat or movement, no combat UI.')),
   planVersion=2,populationLimits=dict(maximumDynamicAttempts=400,maximumFixedRecords=38,maximumAnchors=200,poolAdmissionBudgetBytes=536870912),dynamicCatalogMode='fixed-world-v2',inputPinMode='explicit-source-v2')
  envelope=dict(version=1,kind='NEW-source-world-contract-preparation-v1',inputs=inputs)
  assert 'expectedPlanSha256' not in inputs and 'expectedPlanSha256' not in inputs['fixedPopulation'] and 'populationCatalog' not in inputs
  outputs={'runtime-bindings.v2.json':binding_bytes,'empty-dynamic-evidence.v2.json':dynamic_evidence_bytes,'empty-dynamic-catalog.v2.json':encode(dynamic_catalog),'prepare-envelope.json':encode(envelope)}
- receipt=dict(kind='GS100-preparation-input-candidate',csharpExecuted=False,worldReady=False,sourceFilesVerified=len(actual),sourceFixedRecords=38,visualTemplates=1,readyCount=None,
+ receipt=dict(kind='GS100-preparation-input-candidate',csharpExecuted=False,worldReady=False,sourceFilesVerified=len(actual),sourceFixedRecords=38,visualTemplates=len(catalog['mappings']),readyCount=None,
   sourceInventoryIdentityAuthority='Python exact BinaryWriter-format mirror; production recomputation mandatory',affineIdentityAuthority='Python exact BinaryWriter-format mirror; production recomputation mandatory',
-  sourceInventoryCandidateSha256=inventory_sha,projectionCandidateSha256=affine_hash,inventoryEvidenceSha256=sha(inventory_bytes),fixedCatalogSha256=sha(fixed_catalog_bytes),fixedEvidenceSha256=EVIDENCE,
+  sourceInventoryCandidateSha256=inventory_sha,projectionCandidateSha256=affine_hash,inventoryEvidenceSha256=sha(inventory_bytes),fixedCatalogSha256=sha(fixed_catalog_bytes),fixedEvidenceSha256=evidence_pin,
   mapsPath=str(a.maps.absolute()),navigationPath=str(a.navigation.absolute()),outputSha256={k:sha(v) for k,v in outputs.items()},
   limitations=['Not a runnable launch. Run the real .NET preparation CLI then normal Startup.Load revalidation.','GS100 to Unity model is explicitly NEW, not a historical foreign key.','Unmapped source records remain individually blocked; capacity 38 does not imply 38 ready.','Definition input pins and C# resource/nav loader admission remain for the production preparation pass.','Legacy dynamic wire profile name is unchanged for compatibility; map identity is explicit in source and binding.'])
+ if visual_policy is not None:receipt['visualSelectionPolicy']=visual_policy
  outputs['INPUT_RECEIPT.json']=encode(receipt)
  stage=Path(tempfile.mkdtemp(prefix='.'+target.name+'-',dir=target.parent))
  try:
@@ -116,5 +155,6 @@ def generate(a):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ['maps','navigation','inventory','source-snapshot','fixed-catalog','fixed-evidence','definition-root','binding-template','output']:p.add_argument('--'+n,type=Path,required=True)
+ p.add_argument('--fixed-visual-policy',type=Path);p.add_argument('--fixed-visual-policy-sha256')
  a=p.parse_args();r=generate(a);print(json.dumps(dict(sourceFilesVerified=r['sourceFilesVerified'],sourceFixedRecords=38,readyCount=None,csharpExecuted=False)))
 if __name__=='__main__':main()

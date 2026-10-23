@@ -1,0 +1,70 @@
+{
+  "kind": "explicit-fixed-visual-selection-preparation-validation-v1",
+  "baseline": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "selectionPolicySha256": "a1f63adad3024a0f88828d3c87498b498130d209b39d445c7fd16c28bc90a7e4",
+  "defaultOutputFiveFilesByteIdentical": true,
+  "pythonUnitTestsPassed": 15,
+  "actualSourceAuthoringChecks": 7,
+  "csharpAssertionsPassed": 51,
+  "preparerAndTestBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualResult": {
+    "checks": 51,
+    "sourceRecords": 38,
+    "preallocationReady": 3,
+    "blocked": 35,
+    "blockers": {
+      "missing_visual_binding": 35
+    },
+    "fixedTemplates": 2,
+    "sharedDescriptors": 1,
+    "originalSourceCoordinatesAndNamesUnchanged": true,
+    "newSelectionIsTemporaryPlaceholder": true,
+    "contractCodecRoundtrip": true,
+    "identity": {
+      "Version": 1,
+      "Profile": "NEW-fixed-region-display-v1",
+      "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+      "FixedPlanSha256": "6f27a9f9483692becfd6ba50db489f97c7975184241000dfb99fdfffc7251fe4",
+      "VisualCatalogSha256": "3d911b1e7b39397180938e6fb1e3cf5b96d548163ba13d521319f2b02e3372eb",
+      "InitializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+      "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+      "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    "contractSha256": "62f0ca63fd78550aea3a6b694f72a045ebc033d1ce4d233f1cd9164d83d4a14b",
+    "sourceHpAndLevelRemainUnknown": true,
+    "teachingGranted": false,
+    "shopGranted": false,
+    "combatGranted": false,
+    "nativeRootsAllocated": false,
+    "listenerOpened": false,
+    "gameRun": false,
+    "deployed": false
+  },
+  "dynamicAttempts": 0,
+  "sourceFilesVerified": 308,
+  "alreadyPublishedInputs": {
+    "catalog": {
+      "gitBlob": "1446cd52d0fa0827d7394ecca312207c75891012",
+      "sha256": "3d911b1e7b39397180938e6fb1e3cf5b96d548163ba13d521319f2b02e3372eb"
+    },
+    "evidence": {
+      "gitBlob": "94690312480e468589bf1db923724e13bfa117a2",
+      "sha256": "d99457b1c15a9f16ff509e917029e1473eee7e19db1d608bb284cd62b33158b2"
+    }
+  },
+  "evidenceSha256": {
+    "python-tests-final.log": "b53b61335ca4d77d039dcd8ebc9b87ab52ae98f80f44b38be5fcc31929537321",
+    "actual-input-checks.json": "f92e8d213437bf1f11496f3348d393cc5127e6273f0072826c881681f9fb9231",
+    "build-prepare.log": "403e2f4f4c80f6f4776ee71046c2b6d8d8bad1b2740dfae2ae9019811fd90a69",
+    "prepare.log": "72dd581a9afa476dcd59eba2d7c1478f078c2d8c63e6bc580d4ef5ece941f222",
+    "build-selection-test.log": "930c1a675e01930836a7ba09dd0997d04d337e935145bb1928aac0bbe4f38289",
+    "selection-test.json": "aa55377ac8c707bd801a22ae236dcbbb34246c640c8482a9512b0cff6af5591f",
+    "load-revalidate.json": "f508934c820d6e64357b9a36018f569b04a56c7faf4c8f70a742ad8d6125b17f"
+  },
+  "scope": "Actual production C# preparation, normal Load, Revalidate and fixed public contract codec. Code-level logical planning only; no actual model render, native root, listener, save, deployment or game acceptance.",
+  "initialInvocationCorrection": "An initial auxiliary Load command used a nonexistent DLL filename; corrected to the actual compiled ValidateLaunch.dll. Failed path log retained locally; no runtime failure was suppressed.",
+  "originalFilesIncluded": false
+}

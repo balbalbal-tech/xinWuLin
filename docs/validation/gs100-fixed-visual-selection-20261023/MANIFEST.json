@@ -1,0 +1,45 @@
+{
+  "kind": "gs100-optional-visual-selection-authoring-v1",
+  "baseline": "433e64e069e2ddf7c25506e4864ae9505e3d04c4",
+  "files": [
+    {
+      "path": "docs/validation/gs100-fixed-visual-selection-20261023/receipt.json",
+      "bytes": 3410,
+      "sha256": "adf40d256e87cdf0c6e99ffdc9f0180ed303607bcdb9c6b5bca745798f649904"
+    },
+    {
+      "path": "tests/FixedVisualSelectionPreparation/FixedVisualSelectionPreparation.csproj",
+      "bytes": 372,
+      "sha256": "5907c07425aeab501760426b34f9040a27525dc5a1186d4ff2f23311d095137c"
+    },
+    {
+      "path": "tests/FixedVisualSelectionPreparation/Program.cs",
+      "bytes": 3690,
+      "sha256": "fd9156b2c81e702601660a5baac572a33ef584482ddeadeab021a128978dc803"
+    },
+    {
+      "path": "tools/source-contract-preparation/GS100_INPUT_RECIPE.md",
+      "bytes": 9020,
+      "sha256": "f2d5e2b231fba78a93614bf0f3bfead891fbfb03f55ac47acf916809646832ae"
+    },
+    {
+      "path": "tools/source-contract-preparation/configuration/gs100-shared-placeholder-selection.v1.json",
+      "bytes": 1769,
+      "sha256": "a1f63adad3024a0f88828d3c87498b498130d209b39d445c7fd16c28bc90a7e4"
+    },
+    {
+      "path": "tools/source-contract-preparation/prepare_gs100_input.py",
+      "bytes": 13661,
+      "sha256": "c5d3b93d1e753f0067f1cef7a6a4ff3a40aabe84f0bef51fb446ee6f6b841bb9"
+    },
+    {
+      "path": "tools/source-contract-preparation/test_gs100_input.py",
+      "bytes": 4465,
+      "sha256": "35791bbadc96982723fcefa9af5d074de46578add2f75afb0bf53b290513fb1d"
+    }
+  ],
+  "totalBytes": 36387,
+  "originalSourcesIncluded": false,
+  "runtimeConfigurationChanged": false,
+  "deployed": false
+}
