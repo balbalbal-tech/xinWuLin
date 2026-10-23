@@ -21,14 +21,16 @@ public sealed class SourceFixedClientConfiguration
         if (contract.Identity.VisualCatalogSha256 != catalog.ConfigurationSha256) throw Bad("catalog_identity");
         Identity = contract.Identity; VisualCatalog = catalog;
         templates = (SourceFixedWireTemplate[])contract.Templates.Clone();
-        var descriptors = new HashSet<string>(StringComparer.Ordinal);
+        // Distinct pinned GS sources may explicitly reuse the same verified NEW visual.
+        // Deduplicate source identity, never the shared client descriptor.
+        var sources = new HashSet<SourceVisualIdentity>();
         visuals = templates.Select(template => {
             var matches = catalog.Bindings.Where(binding =>
                 binding.Source.Identity.SourceTemplateLookupHash == template.NativeTemplateLookupHash &&
                 binding.Client.DescriptorId == template.VisualDescriptorId &&
                 binding.Client.PrototypeId == template.PrototypeId && binding.Client.ModelId == template.ModelId &&
                 binding.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly).ToArray();
-            if (matches.Length != 1 || !descriptors.Add(template.VisualDescriptorId)) throw Bad("visual_binding");
+            if (matches.Length != 1 || !sources.Add(matches[0].Source.Identity)) throw Bad("visual_binding");
             return matches[0];
         }).ToArray();
         // The pinned catalog may also contain blocked or other-map descriptors.

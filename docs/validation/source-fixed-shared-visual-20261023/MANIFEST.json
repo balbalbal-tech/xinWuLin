@@ -1,0 +1,30 @@
+{
+  "baseline": "b427f517f46621f745c0ae5175042abbadd4d609; SourceFixedRoster current provider blob10f12fa649ba219b8b4d7ade5985c1233a581808",
+  "files": [
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceFixedRoster.cs",
+      "candidate": "fixed-shared-visual-20261023/candidate/client/Networking/OrdinaryObjects/SourceFixedRoster.cs",
+      "bytes": 9103,
+      "sha256": "322f2a640eee0e321ad18088aa9d739b123c822b89d2966fec5bee45233edb84",
+      "baselineGitBlob": "10f12fa649ba219b8b4d7ade5985c1233a581808",
+      "baselineSha256": "5db1aeb09bde35d6d941815529d7c12dc53cf154b4f5469e5410930bb6cf2f32"
+    },
+    {
+      "path": "tests/SourceFixedSharedVisual/Program.cs",
+      "candidate": "fixed-shared-visual-20261023/candidate/tests/SourceFixedSharedVisual/Program.cs",
+      "bytes": 8245,
+      "sha256": "1b71c98ac32a97f49c06003a1574fdc841de5bbc104c82d8c1b15bae8f4733af",
+      "baselineGitBlob": null,
+      "baselineSha256": null
+    },
+    {
+      "path": "tests/SourceFixedSharedVisual/SourceFixedSharedVisual.Tests.csproj",
+      "candidate": "fixed-shared-visual-20261023/candidate/tests/SourceFixedSharedVisual/SourceFixedSharedVisual.Tests.csproj",
+      "bytes": 722,
+      "sha256": "1a83fddb7a151225aab81db03f8128842a723330e5ae3b82ea4a69f3688f8f4e",
+      "baselineGitBlob": null,
+      "baselineSha256": null
+    }
+  ],
+  "verification": "Exact minimal source diff and retained guards/XML passed; C# and game not run"
+}
