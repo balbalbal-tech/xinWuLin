@@ -1,3 +1,4 @@
+using Jianxia2.Shared.SourceWorld;
 using Jianxia2.MobileMetric;
 using Jianxia2.MobileAttributeProtocol;
 using Jianxia2.BusinessHost.Adventure;
@@ -556,6 +557,8 @@ public sealed partial class BusinessServer
             return true;
         }
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
+        if(packet.Opcode==SourceOwnerMotionWire.Command)return HandleSourceOwnerMotionPacket(peer,packet);
+        if(peer.SourceOwnerMotionAccepted&&packet.Opcode is 47 or 49){peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileMovementEnabled&&packet.Opcode is 47 or 49 or 51 or 57)return HandleMobileMetricInput(peer,packet);
         if(packet.Opcode!=45){peer.Close(MobileCloseReason.ProtocolInvalid);return true;} // No alternate parser or unsupported gameplay.
         try
@@ -613,6 +616,11 @@ public sealed partial class BusinessServer
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildOwnMobileHero(selected)),selected.Hero));
             PublishMobileMedicineShortcut(peer);
+            if(peer.SourceOwnerMotionAccepted)
+            {
+                var ownerScope=BeginSourceOwnerMotion(peer,selected);
+                SendSourceOwnerControl(peer,selected,SourceOwnerMotionWire.Scope,SourceOwnerMotionCodec.EncodeScope(ownerScope));
+            }
             if(MobileMovementEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             if(MobileTwoPlayersEnabled)PublishReadyRemotePlayers(peer,selected);
             BeginSourceWorldRoster(peer,selected);
@@ -764,7 +772,7 @@ public sealed partial class BusinessServer
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
         peer.MobileWorld?.InitialSnapshots?.Retire();
-        if(peer.MobileWorld is{} retiringSource)retiringSource.SourceRoster=null;
+        if(peer.MobileWorld is{} retiringSource){RetireSourceOwnerMotion(retiringSource);retiringSource.SourceRoster=null;}
         RetireMobileRootEnemyCombat(peer);
         RetireMobileNpcDialogue(peer);
         RetireMobilePortalIntent(peer);

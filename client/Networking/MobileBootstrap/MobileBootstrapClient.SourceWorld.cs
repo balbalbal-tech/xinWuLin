@@ -23,8 +23,8 @@ public sealed partial class MobileBootstrapClient
     {
         if (opcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return value;
         return value switch {
-            AuthRequest auth when auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity => auth with { SourceWorld = SourceWorldConfiguration?.Identity },
-            ResumeRequest resume when resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity => resume with { SourceWorld = SourceWorldConfiguration?.Identity },
+            AuthRequest auth when auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity => auth with { SourceWorld = SourceWorldConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
+            ResumeRequest resume when resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity => resume with { SourceWorld = SourceWorldConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
             _ => throw new InvalidDataException("source_world_auth_request")
         };
     }
@@ -32,9 +32,12 @@ public sealed partial class MobileBootstrapClient
     {
         if (result.SourceWorldAccepted != SourceWorldConfiguration?.Identity) throw new InvalidDataException("source_world_not_accepted");
         if (result.SourceWorldAccepted is { } identity) SourceWorldWire.ValidateIdentity(identity);
+        if(result.SourceOwnerMotionVersionAccepted is not (0 or 1)||result.SourceOwnerMotionVersionAccepted==1&&!RequestSourceOwnerMotion)
+            throw new InvalidDataException("owner_motion_unrequested_version");
+        _sourceOwnerMotionAccepted=result.SourceOwnerMotionVersionAccepted==1;
     }
     private void ResetSourceWorldAuthentication()
-    { SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
+    { _sourceOwnerMotionAccepted=false; SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
     private bool AcceptSourceEpoch(string world, long selection)
     {
         if ((_sourceWorldEpoch is not null && _sourceWorldEpoch != world) || selection <= _sourceSelectionHighWater) return false;

@@ -138,7 +138,9 @@ public sealed partial class BusinessServer
             var terminals=result.Events.Where(e=>e.Kind=="stopped").ToArray();
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
-            _store.SaveMobileMetric(scope.Character,result.Snapshot);
+            var savedMetric=_store.SaveMobileMetric(scope.Character,result.Snapshot);
+            var ownerTerminal=CompleteSourceOwnerMotion(peer,scope,result.Snapshot,savedMetric);
+            if(ownerTerminal is not null)SendSourceOwnerControl(peer,scope,SourceOwnerMotionWire.Terminal,SourceOwnerMotionCodec.EncodeTerminal(ownerTerminal));
             foreach(var terminal in terminals)ObserveSourceMovementStopped(peer,scope,beforeMetric.State.Position,terminal.Position,sourceFrame);
             AdvanceChanyuanIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,chanyuanIdleProof);
             AdvanceRootWeaponIdleViews(peer,scope,runtime,beforeMetric,result.Snapshot,rootWeaponIdleProof);
