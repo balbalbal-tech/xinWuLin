@@ -43,7 +43,8 @@ internal sealed class SourceFixedRootLease : IDisposable
         // Reuse the proven kind0 idle engine initialization domain, not the dynamic
         // SourceWorldAttempt path. The selected policy supplies effective scalar values;
         // Only the opt-in source-scalar policy binds HP/level; kind/action/recovery remain NEW.
-        var engineSeed=new SourceStationaryNativeSeed(t.LookupHash,p.InternalLevel,p.InternalHp,p.InternalKind,p.InternalHpRecoveryGate);
+        var engineSeed=p.UsesSourceDefaults?SourceStationaryNativeSeed.FromFixedSourceDefaults(admission):
+            new SourceStationaryNativeSeed(t.LookupHash,p.InternalLevel,p.InternalHp,p.InternalKind,p.InternalHpRecoveryGate);
         var runtime=shared is null?NewSourceStationaryNpcRuntime.Create(reservedRuntimeUid,engineSeed,privateShimOwner,
             admission.Plan.Native.X,admission.Plan.Native.Y,0,registry):
             NewSourceStationaryNpcRuntime.CreateShared(reservedRuntimeUid,engineSeed,shared,admission.Plan.Native.X,admission.Plan.Native.Y,0,registry);

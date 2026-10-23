@@ -96,8 +96,12 @@ public sealed class NewFixedNoncombatPolicy
 {
     public const string Profile="NEW-fixed-noncombat-display-v1";
     public const string SourceScalarsProfile=SourceFixedWire.SourceScalarInitializationProfile;
+    public const string SourceDefaultsProfile=SourceFixedWire.SourceDefaultInitializationProfile;
+    public bool UsesSourceDefaults=>SelectedProfile==SourceDefaultsProfile;
+    public string? HpSourceRule { get; }
+    public string? LevelSourceRule { get; }
     public string SelectedProfile { get; }
-    public bool UsesSourceScalars=>SelectedProfile==SourceScalarsProfile;
+    public bool UsesSourceScalars=>SelectedProfile is SourceScalarsProfile or SourceDefaultsProfile;
     public string? ResolvedTemplateIdentitySha256 { get; }
     public int InternalLevel { get; }
     public int InternalHp { get; }
@@ -108,29 +112,48 @@ public sealed class NewFixedNoncombatPolicy
     public string IdentitySha256 { get; }
     public NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason)
         :this(profile,internalLevel,internalHp,acceptedSourceKinds,reason,null) { }
-    private NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason,string? resolvedTemplate)
+    private NewFixedNoncombatPolicy(string profile,int internalLevel,int internalHp,IEnumerable<int> acceptedSourceKinds,string reason,string? resolvedTemplate,string? hpRule=null,string? levelRule=null)
     {
         ArgumentNullException.ThrowIfNull(acceptedSourceKinds);
         var kinds=acceptedSourceKinds.Take(257).ToArray();
-        bool source=profile==SourceScalarsProfile;
+        bool source=profile is SourceScalarsProfile or SourceDefaultsProfile;
+        bool defaults=profile==SourceDefaultsProfile;
         bool scalarDomain=source&&resolvedTemplate is null ? internalLevel==0&&internalHp==0 :
-            internalLevel is >=1 and <=ushort.MaxValue&&internalHp is >=1 and <=1_000_000;
-        if(profile is not (Profile or SourceScalarsProfile)||!scalarDomain||
+            internalLevel>=(defaults?0:1)&&internalLevel<=ushort.MaxValue&&internalHp is >=1 and <=1_000_000;
+        if(profile is not (Profile or SourceScalarsProfile or SourceDefaultsProfile)||!scalarDomain||
             kinds.Length is <1 or >256||kinds.Any(k=>k is <0 or >255)||kinds.Distinct().Count()!=kinds.Length||
             string.IsNullOrWhiteSpace(reason)||reason.Length>1024)throw new SourceSpawnDescriptorException("fixed_noncombat_policy");
         Array.Sort(kinds);SelectedProfile=profile;ResolvedTemplateIdentitySha256=resolvedTemplate;
+        HpSourceRule=hpRule;LevelSourceRule=levelRule;
         InternalLevel=internalLevel;InternalHp=internalHp;AcceptedSourceKinds=Array.AsReadOnly(kinds);Reason=reason;
         IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write(profile);w.Write(internalLevel);w.Write(internalHp);
             w.Write(InternalKind);w.Write(InternalHpRecoveryGate);w.Write(kinds.Length);foreach(int k in kinds)w.Write(k);w.Write(reason);
-            if(source){w.Write("source-hp-level-positive-no-wrap-v1");w.Write(resolvedTemplate??"UNRESOLVED");}});
+            if(source){w.Write(defaults?"source-default-hp-level-no-wrap-v1":"source-hp-level-positive-no-wrap-v1");w.Write(resolvedTemplate??"UNRESOLVED");}
+            if(defaults){w.Write(hpRule??"");w.Write(levelRule??"");}});
     }
     /// <summary>Only an admitted, validated template resolves the source-mode zero markers.
-    /// Empty, zero/negative HP, and wrapping/zero level remain unsupported, not source defaults.
-    /// The source writes col40 as WORD (5ad5e7..5ad5f0); only positive nonwrapping WORD values are admitted.</summary>
+    /// The positive profile still rejects empty/nonpositive scalars. Only the distinct defaults profile
+    /// admits proven empty-loader0 and nonpositive-HP1 rules, with nonwrapping WORD levels including zero.</summary>
     internal NewFixedNoncombatPolicy Resolve(SourceFixedTemplate template)
     {
         ArgumentNullException.ThrowIfNull(template);
         if(!UsesSourceScalars)return this;
+        if(UsesSourceDefaults)
+        {
+            // Source reader already distinguishes exact empty cells (null) from malformed numbers (rejected).
+            int level=template.SourceLevel??0,hpRaw=template.SourceHp??0;
+            if(template.SourceKind is not (3 or 6)||level is <0 or >ushort.MaxValue||hpRaw>1_000_000)
+                throw new SourceSpawnDescriptorException("fixed_preallocation_source_default_domain");
+            int hp=hpRaw<=0?1:hpRaw;
+            string hpRule=SourceFixedWire.HpDefaultRule(template.SourceHp),levelRule=SourceFixedWire.LevelDefaultRule(template.SourceLevel);
+            if(ResolvedTemplateIdentitySha256 is not null)
+            {
+                if(ResolvedTemplateIdentitySha256!=template.IdentitySha256||InternalLevel!=level||InternalHp!=hp||HpSourceRule!=hpRule||LevelSourceRule!=levelRule)
+                    throw new SourceSpawnDescriptorException("fixed_preallocation_source_default_template");
+                return this;
+            }
+            return new(SelectedProfile,level,hp,AcceptedSourceKinds,Reason,template.IdentitySha256,hpRule,levelRule);
+        }
         if(template.SourceKind is not (3 or 6)||template.SourceLevel is not (>=1 and <=ushort.MaxValue)||
             template.SourceHp is not (>=1 and <=1_000_000))
             throw new SourceSpawnDescriptorException("fixed_preallocation_source_scalar_domain");

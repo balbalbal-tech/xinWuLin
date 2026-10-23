@@ -1,0 +1,96 @@
+{
+  "sourceElfPath": "/workspace/scratch/82170c2f696a/fixed-interaction-audit-20261023/source/SO2GameSvrD.unpacked.elf",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "binaryExecuted": false,
+  "ranges": [
+    {
+      "start": "0x5f6f40",
+      "endExclusive": "0x5f6f90",
+      "fileOffset": "0x1f6f40",
+      "sha256": "5f4cf18daf51cdee8c5a83e7f11b9db3f21a1a77351a2e55575828ada35ce416",
+      "meaning": "Loader invokes tab factory with nonwritable mode"
+    },
+    {
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a150",
+      "fileOffset": "0xb5a0d4",
+      "sha256": "76c25284e459d0b505135e49e78b2f5d73c678d92d4a0ae5f4592619cd644313",
+      "meaning": "Tab factory mode selection"
+    },
+    {
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2d0",
+      "fileOffset": "0xb5a27a",
+      "sha256": "c3546f5e3b455f43ac9a6472a11a3c579894972494d48202add22a522fa21e78",
+      "meaning": "KTabFile constructor vtable"
+    },
+    {
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a3f0",
+      "fileOffset": "0xb5a37e",
+      "sha256": "822e7a969cbe0adf5bb0e06dc8c2d5c575c5cc54e512e2a0ea01bfea1239e593",
+      "meaning": "Nonwritable tab object construction"
+    },
+    {
+      "start": "0x1c269a0",
+      "endExclusive": "0x1c26a10",
+      "fileOffset": "0x16269a0",
+      "sha256": "72cbd3b8600619087791038cfb88e1fde144b4afaa09f9f0bed49394d353fce3",
+      "meaning": "KTabFile vtable; vptr+0x50 targets f5afd8"
+    },
+    {
+      "start": "0x5f71a4",
+      "endExclusive": "0x5f71dd",
+      "fileOffset": "0x1f71a4",
+      "sha256": "706a508634be966c0eee1328ca747ff14dae3ea5eb092e94f1d81d1cd1daaf5d",
+      "meaning": "HP col5 destination template+48; default0"
+    },
+    {
+      "start": "0x5f786f",
+      "endExclusive": "0x5f78a8",
+      "fileOffset": "0x1f786f",
+      "sha256": "226183b04e6bc0fa5a12db31b3e2d0572fd8cb7ea8f599fe1304645283835199",
+      "meaning": "Level col40 destination template+5c; default0"
+    },
+    {
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b04f",
+      "fileOffset": "0xb5afd8",
+      "sha256": "47fc5e02d9d655676c357cecb7b33c46652e72d5ae796fe48068a6a7aea44b50",
+      "meaning": "GetInteger uses atoi only on successful cell retrieval, else caller default"
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7a0",
+      "fileOffset": "0xb5b6f0",
+      "sha256": "17cee3a483c09072f913076f96d8ef062e6222728a1ae4f5198f60c075563127",
+      "meaning": "Zero-length cell returns failure, so exact blank uses default0"
+    },
+    {
+      "start": "0x5ad711",
+      "endExclusive": "0x5ad7cb",
+      "fileOffset": "0x1ad711",
+      "sha256": "7cc7502ce7329a6af094000c2aad9bc8e82169ccda45488aadce2508f7245577",
+      "meaning": "HP positive copied; HP<=0 writes1 to base and current/max"
+    },
+    {
+      "start": "0x5ad5a2",
+      "endExclusive": "0x5ad5f7",
+      "fileOffset": "0x1ad5a2",
+      "sha256": "a1fde73319d5a64795a4144a6918770033b393c5fd20ab148294d7c165285616",
+      "meaning": "For non-kind5, DWORD template level stored as WORD NPC+d6"
+    }
+  ],
+  "boundedSupport": {
+    "rawBlank": "Exact zero-length source cell remains null; effective loader default0",
+    "hp": "Signed32 <=0 ->1; positive <=1000000 accepted under NEW safety budget",
+    "level": "Only raw null or integer0..65535; negative/wrapping values rejected",
+    "kind": "Only source3/6, runtime remains explicit NEW enginekind0 noncombat"
+  },
+  "notClaimed": [
+    "Full original initialization or RNG prefix",
+    "Original distribution",
+    "Original kind3/6 behavior",
+    "Whitespace/malformed numeric source compatibility"
+  ]
+}

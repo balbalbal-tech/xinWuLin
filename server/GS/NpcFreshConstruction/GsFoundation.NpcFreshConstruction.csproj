@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
   <PropertyGroup><GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)..</GsFoundationDependenciesRoot></PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../../shared/Jianxia2.Shared.csproj" />
     <ProjectReference Include="$(GsFoundationDependenciesRoot)/NativeSkill701/GsFoundation.NativeSkill701.csproj" />
     <ProjectReference Include="$(GsFoundationDependenciesRoot)/ActiveAiOwnership/GsFoundation.ActiveAiOwnership.csproj" />
     <ProjectReference Include="$(GsFoundationDependenciesRoot)/CharacterConstruction/GsFoundation.CharacterConstruction.csproj" />

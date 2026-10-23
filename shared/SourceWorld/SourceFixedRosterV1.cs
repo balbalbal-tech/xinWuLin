@@ -11,7 +11,9 @@ public sealed record SourceFixedIdentity(int Version, string Profile, string Sou
     string FixedPlanSha256, string VisualCatalogSha256, string InitializationPolicySha256,
     string ProjectionSha256, string NavigationSha256);
 public sealed record SourceFixedInitialization(string Profile, int InternalLevel, int InternalHp,
-    int InternalKind, int InternalHpRecoveryGate);
+    int InternalKind, int InternalHpRecoveryGate,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? HpSourceRule = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? LevelSourceRule = null);
 public sealed record SourceFixedWireTemplate(int Ordinal, string FixedTemplateIdentitySha256,
     uint NativeTemplateLookupHash, string VisualDescriptorId, uint PrototypeId, uint ModelId,
     int? SourceKind, int? SourceLevel, int? SourceHp, SourceFixedInitialization Initialization,
@@ -40,6 +42,10 @@ public static class SourceFixedWire
     public const string PresentationProfile = "NEW-fixed-region-presentation-v2";
     public const string InitializationProfile = "NEW-fixed-noncombat-display-v1";
     public const string SourceScalarInitializationProfile = "NEW-fixed-source-hp-level-display-v1";
+    public const string SourceDefaultInitializationProfile = "NEW-fixed-source-default-scalars-display-v1";
+    public static string HpDefaultRule(int? sourceHp) => sourceHp is null?"source-empty-loader0-nonpositive-hp1":
+        sourceHp<=0?"source-nonpositive-hp1":"source-positive-hp";
+    public static string LevelDefaultRule(int? sourceLevel) => sourceLevel is null?"source-empty-loader0-word0":"source-int32-nonwrapping-word";
     public const string FixedOriginKind = "FixedRegionRecord";
     public const ushort RosterBegin = 2980, RosterChunk = 2981, RosterCommit = 2982;
     public const int MaximumTemplates = 32, MaximumInstances = 1800, InstancesPerChunk = 16;
@@ -185,6 +191,7 @@ public static class SourceFixedWire
                 Nullable(w, t.SourceKind); Nullable(w, t.SourceLevel); Nullable(w, t.SourceHp);
                 var p = t.Initialization; w.Write(p.Profile); w.Write(p.InternalLevel); w.Write(p.InternalHp);
                 w.Write(p.InternalKind); w.Write(p.InternalHpRecoveryGate);
+                if(p.Profile==SourceDefaultInitializationProfile){w.Write(p.HpSourceRule!);w.Write(p.LevelSourceRule!);}
                 if (identity.Version == PresentationVersion)
                 {
                     w.Write("source-fixed-presentation-v2"); w.Write(t.VisualBindingKind!);
@@ -211,9 +218,18 @@ public static class SourceFixedWire
                 !ids.Add(t.FixedTemplateIdentitySha256)) throw Bad("template");
             Hash(t.FixedTemplateIdentitySha256); Text(t.VisualDescriptorId, 160, false);
             var p = t.Initialization;
-            if (p is null || p.Profile is not (InitializationProfile or SourceScalarInitializationProfile) || p.InternalLevel is < 1 or > 65535 ||
+            if (p is null || p.Profile is not (InitializationProfile or SourceScalarInitializationProfile or SourceDefaultInitializationProfile) ||
+                p.InternalLevel < (p.Profile==SourceDefaultInitializationProfile?0:1) || p.InternalLevel > 65535 ||
                 p.InternalHp is < 1 or > 1000000 || p.InternalKind != 0 || p.InternalHpRecoveryGate != 0)
                 throw Bad("initialization");
+            if(p.Profile!=SourceDefaultInitializationProfile&&(p.HpSourceRule is not null||p.LevelSourceRule is not null))throw Bad("unexpected_initialization_provenance");
+            if(p.Profile==SourceDefaultInitializationProfile)
+            {
+                int level=t.SourceLevel??0,hp=t.SourceHp??0;
+                if(t.SourceKind is not (3 or 6)||level is <0 or >65535||hp>1000000||
+                    p.InternalLevel!=level||p.InternalHp!=(hp<=0?1:hp)||p.HpSourceRule!=HpDefaultRule(t.SourceHp)||
+                    p.LevelSourceRule!=LevelDefaultRule(t.SourceLevel))throw Bad("source_default_initialization");
+            }
             if(p.Profile==SourceScalarInitializationProfile&&
                 (t.SourceKind is not (3 or 6)||t.SourceLevel is not (>=1 and <=65535)||t.SourceHp is not (>=1 and <=1000000)||
                  p.InternalLevel!=t.SourceLevel||p.InternalHp!=t.SourceHp))throw Bad("source_scalar_initialization");

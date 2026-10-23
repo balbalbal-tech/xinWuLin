@@ -1,3 +1,5 @@
+using Jianxia2.Shared.SourceWorld;
+
 namespace Jianxia2.Server.GS.Actors;
 
 /// <summary>
@@ -15,14 +17,31 @@ public sealed class SourceStationaryNativeSeed
 
     public SourceStationaryNativeSeed(uint sourceTemplateLookupHash,int nativeTemplateInitialLevel,
         int initialHp,int sourceKind,int hpRecoveryGate)
+        :this(sourceTemplateLookupHash,nativeTemplateInitialLevel,initialHp,sourceKind,hpRecoveryGate,false) { }
+    private SourceStationaryNativeSeed(uint sourceTemplateLookupHash,int nativeTemplateInitialLevel,
+        int initialHp,int sourceKind,int hpRecoveryGate,bool fixedSourceDefaults)
     {
         if(sourceTemplateLookupHash==0)throw new ArgumentOutOfRangeException(nameof(sourceTemplateLookupHash));
-        if(nativeTemplateInitialLevel is <1 or >ushort.MaxValue)throw new ArgumentOutOfRangeException(nameof(nativeTemplateInitialLevel));
+        if(nativeTemplateInitialLevel<(fixedSourceDefaults?0:1)||nativeTemplateInitialLevel>ushort.MaxValue)throw new ArgumentOutOfRangeException(nameof(nativeTemplateInitialLevel));
         if(initialHp is <1 or >1_000_000)throw new ArgumentOutOfRangeException(nameof(initialHp));
         if(sourceKind!=0)throw new NotSupportedException("source_stationary_only_kind0");
         SourceTemplateLookupHash=sourceTemplateLookupHash;
         NativeTemplateInitialLevel=checked((ushort)nativeTemplateInitialLevel);
         InitialHp=initialHp;SourceKind=sourceKind;HpRecoveryGate=hpRecoveryGate;
+    }
+    /// <summary>Only a genuine resolved fixed admission can enter the source-default level0 domain.
+    /// This is still stationary engine-kind0, no recovery/AI/combat, not original kind3/6 behavior.</summary>
+    public static SourceStationaryNativeSeed FromFixedSourceDefaults(SourceFixedAdmission admission)
+    {
+        ArgumentNullException.ThrowIfNull(admission);
+        var t=admission.Plan.Template;var p=admission.Policy;
+        p.RequireResolvedFor(t);
+        if(p.SelectedProfile!=NewFixedNoncombatPolicy.SourceDefaultsProfile||t.SourceKind is not (3 or 6)||
+            p.ResolvedTemplateIdentitySha256!=t.IdentitySha256||!p.AcceptedSourceKinds.Contains(t.SourceKind.Value)||
+            p.InternalKind!=0||p.InternalHpRecoveryGate!=0||
+            p.HpSourceRule!=SourceFixedWire.HpDefaultRule(t.SourceHp)||p.LevelSourceRule!=SourceFixedWire.LevelDefaultRule(t.SourceLevel))
+            throw new InvalidOperationException("fixed_source_defaults_seed_proof");
+        return new(t.LookupHash,p.InternalLevel,p.InternalHp,0,0,true);
     }
 }
 
@@ -63,7 +82,7 @@ public sealed partial class Recovered_NpcFreshConstruction
             foreach(int start in new[]{0x12f0,0x1308,0x1320})for(int i=0;i<6;i++)D(start+4*i,0);
             Scalar(0x1380,4,seed.SourceTemplateLookupHash); // Original5ad46a template key.
             Scalar(0xd6,2,seed.NativeTemplateInitialLevel); // Original5ad5f0 WORD, col40.
-            D(0x1808,seed.InitialHp); // Original5ad727 base HP, positive source domain.
+            D(0x1808,seed.InitialHp); // Original5ad727 positive HP or 5ad77f nonpositive fallback1.
             D(0x1c4,seed.InitialHp);D(0x1c8,seed.InitialHp);
             D(0x14d0,seed.HpRecoveryGate); // Original5ad59c; col46/default1, NOT a model id.
             // HP writer side-effect attributes retain their actual fresh reset zero

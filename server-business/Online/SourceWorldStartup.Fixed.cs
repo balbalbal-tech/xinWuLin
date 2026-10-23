@@ -25,7 +25,7 @@ public sealed partial class SourceWorldStartup
                 var visual=t.PresentationDescriptor ?? throw new InvalidDataException("source_fixed_presentation_missing");
                 return new SourceFixedWireTemplate(i,t.IdentitySha256,t.LookupHash,visual.DescriptorId,visual.PrototypeId,visual.ModelId,
                     t.SourceKind,t.SourceLevel,t.SourceHp,new(effective.SelectedProfile,effective.InternalLevel,effective.InternalHp,
-                    effective.InternalKind,effective.InternalHpRecoveryGate),t.VisualBindingKind,t.MappedVisualIdentitySha256,
+                    effective.InternalKind,effective.InternalHpRecoveryGate,effective.HpSourceRule,effective.LevelSourceRule),t.VisualBindingKind,t.MappedVisualIdentitySha256,
                     t.PresentationFallbackPolicy?.IdentitySha256);
             }).ToArray();
         var contract=new SourceFixedPublicContract(identity,templates);
