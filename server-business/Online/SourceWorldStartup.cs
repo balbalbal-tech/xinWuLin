@@ -21,7 +21,8 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles,
     int? LaunchSchemaVersion=null,SourceRuntimeMapBindingReference? RuntimeMapBinding=null,
     SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null,SourceWorldPopulationLimitsConfiguration? PopulationLimits=null,string? DynamicCatalogMode=null,string? InputPinMode=null,
-    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedShopPreviewConfiguration? ShopPreview=null);
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedShopPreviewConfiguration? ShopPreview=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceWorldLooseInput[]? MapSourceOverlays=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed partial class SourceWorldStartup
@@ -140,11 +141,20 @@ public sealed partial class SourceWorldStartup
             if(item.Gzip){using var input=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);using var output=new MemoryStream();byte[] block=new byte[8192];int count;while((count=input.Read(block))>0){if(output.Length+count>16*1024*1024)throw new InvalidDataException("source_world_decompressed_budget");output.Write(block,0,count);}bytes=output.ToArray();}
             RequireHash(bytes,item.Sha256);loose.Add(new(gbk.GetBytes(item.VirtualPath),bytes,"verified-source-file/"+item.Sha256));
         }
+        var declaredOverlays=AddMapSourceOverlays(c.MapSourceOverlays,explicitSourcePins,loose);
         var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
         var catalog=New_GsSpawnCatalogReader.Read(source,binding.SourceGsMapId,c.SourceRevisionSha1);
         var configuredPopulation=population?.RequireMap(binding.SourceGsMapId);
         configuredPopulation?.RequireOriginalCatalog(catalog);
-        var files=catalog.Sources.Select(s=>{if(!source.TryRead(gbk.GetBytes(s.VirtualPath),out var read))throw new InvalidDataException("source_world_input_disappeared");return SourceSpawnFileDigest.Capture(s.VirtualPath,read!.Bytes,s.ContentSha256);}).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
+        var consumedOverlays=new HashSet<string>(StringComparer.Ordinal);
+        var files=catalog.Sources.Select(s=>{
+            if(!source.TryRead(gbk.GetBytes(s.VirtualPath),out var read))throw new InvalidDataException("source_world_input_disappeared");
+            if(read!.Origin.Kind==Recovered_FileOriginKind.LooseMemory&&declaredOverlays.ContainsKey(read.Origin.SourceId))
+                consumedOverlays.Add(read.Origin.SourceId);
+            return SourceSpawnFileDigest.Capture(s.VirtualPath,read.Bytes,s.ContentSha256);
+        }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
+        if(consumedOverlays.Count!=declaredOverlays.Count)
+            throw new InvalidDataException("source_map_overlay_not_consumed:"+string.Join("|",declaredOverlays.Where(p=>!consumedOverlays.Contains(p.Key)).Select(p=>p.Value).Order(StringComparer.Ordinal)));
         var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,binding.SourceGsMapId,catalog.MapStem,files);
         binding.RequireSourceInventory(map);
         if(map.IdentitySha256!=c.SourceInventorySha256)throw new InvalidDataException("source_world_inventory_pin");
