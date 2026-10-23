@@ -1,0 +1,38 @@
+{
+  "scope": "corrected explicit pins; same nav byte snapshot parsing; legacy default preserved",
+  "supersedes": "explicit-source-pins-20261023",
+  "files": [
+    {
+      "path": "runtime/MobileMetric/MetricNavigation.cs",
+      "bytes": 6343,
+      "sha256": "4740e83823bc010fea7fe9a29bb31e87a4b1d457d90c1234452b57324d981d14",
+      "baselineGitBlob": "1a058c20ee8cc5623a4107e3e4174327b62b951d"
+    },
+    {
+      "path": "server-business/Online/SourceRuntimeMapBindings.cs",
+      "bytes": 15593,
+      "sha256": "17482b71d6a592ce3b236e171a51fa5f9391375a8fdc538edb275cc887c9c1f7",
+      "baselineGitBlob": "c00c00bdffa4a43b09b3ae8abe6457948a2541ad"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 17083,
+      "sha256": "67755f2dfd13fd228122635430eca8178b60f3853d629750105d017e3eb4ce66",
+      "baselineGitBlob": "2e90edea34df30b435783a65214c5ad9c5ad7c9b"
+    },
+    {
+      "path": "tools/source-population-config/EXPLICIT_SOURCE_PINS.md",
+      "bytes": 3859,
+      "sha256": "9e41dab1bf03d0b27bfd5889a9e055c39a94c12f0633741cceadc47aa9367bdf",
+      "newFile": true
+    },
+    {
+      "path": "tools/source-population-config/test_explicit_source_pins.py",
+      "bytes": 2835,
+      "sha256": "184637203f636a9ca29d557ffb3b39e8e143d619f6f20c96180616a36f40d61a",
+      "newFile": true
+    }
+  ],
+  "pythonSyntheticTestsPassed": 6,
+  "csharpCompiled": false
+}

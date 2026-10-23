@@ -34,9 +34,16 @@ public sealed class MetricNavigation
     private MetricNavigation(NavigationMesh mesh, MobileMapDefinition map) { _mesh=mesh; Map=map; }
     public static MetricNavigation Load(string path, MobileMapDefinition? map=null)
     {
+        if(new FileInfo(path).Length>64*1024*1024)throw new InvalidDataException("navigation_payload_too_large");
+        return LoadSnapshot(File.ReadAllBytes(path),path.EndsWith(".gz",StringComparison.OrdinalIgnoreCase),map);
+    }
+    /// <summary>Consumes a caller-pinned byte snapshot; never reopens a path. Same decoder and structural budgets as Load.</summary>
+    public static MetricNavigation LoadSnapshot(ReadOnlyMemory<byte> payload,bool compressed,MobileMapDefinition? map=null)
+    {
+        if(payload.Length is <1 or >64*1024*1024)throw new InvalidDataException("navigation_payload_too_large");
         map ??= MobileMapDefinition.Default;
-        // Shared decoder bounds both source and decompressed payload to64MiB.
-        using var doc=JsonDocument.Parse(NavigationMesh.ReadPayload(path));
+        // Copy only after the compressed-input bound. DecodePayload retains the64MiB expansion cap.
+        using var doc=JsonDocument.Parse(NavigationMesh.DecodePayload(payload.ToArray(),compressed));
         var nav=doc.RootElement.GetProperty("navigation"); var src=nav.GetProperty("source");
         if(doc.RootElement.GetProperty("schemaVersion").GetInt32()!=1 || nav.GetProperty("kind").GetString()!="unity-native-navmesh-v16" ||
            src.GetProperty("scene").GetString()!=map.SceneIdentity) throw new InvalidDataException("metric_navigation_schema_or_scene");

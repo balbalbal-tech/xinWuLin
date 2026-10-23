@@ -56,6 +56,7 @@ public sealed class SourceRuntimeMapBinding
 public sealed class SourceRuntimeMapBindingPlan
 {
     public string ConfigurationSha256 { get; }
+    public bool UsesExplicitAffineConfiguration { get; }
     public string DefinitionPlanIdentitySha256 { get; }
     public string IdentitySha256 { get; }
     public IReadOnlyList<SourceRuntimeMapBinding> Bindings { get; }
@@ -63,8 +64,9 @@ public sealed class SourceRuntimeMapBindingPlan
     public bool ActivatesMaps => false;
     private readonly IReadOnlyDictionary<string, SourceRuntimeMapBinding> byKey;
     internal SourceRuntimeMapBindingPlan(string configurationSha, string definitionPlanIdentity,
-        IEnumerable<SourceRuntimeMapBinding> bindings, string activeKey)
+        IEnumerable<SourceRuntimeMapBinding> bindings, string activeKey,bool usesExplicitAffineConfiguration=false)
     {
+        UsesExplicitAffineConfiguration=usesExplicitAffineConfiguration;
         ConfigurationSha256 = configurationSha; DefinitionPlanIdentitySha256 = definitionPlanIdentity;
         Bindings = Array.AsReadOnly(bindings.OrderBy(b => b.MobileMapId).ToArray());
         byKey = new ReadOnlyDictionary<string, SourceRuntimeMapBinding>(Bindings.ToDictionary(b => b.Key, StringComparer.Ordinal));
@@ -87,11 +89,14 @@ public static class SourceRuntimeMapBindingCompiler
 {
     public const int MaximumConfigurationBytes = 32768;
     public const string PolicyId = "NEW-explicit-source-runtime-map-binding-v1";
+    public const string ExplicitAffinePolicyId = "NEW-explicit-source-runtime-affine-binding-v2";
+    private sealed record ExplicitAffine(int? NativeAnchorX,int? NativeAnchorY,double? MetricAnchorX,double? MetricAnchorZ,
+        double? MetricUnitsPerScriptX,double? MetricUnitsPerScriptY);
     private sealed record Configuration(int Version, string? PolicyId, string? DefinitionPlanIdentitySha256,
         string? SourceDisplayBindingKey, BindingRow[]? Bindings);
     private sealed record BindingRow(string? Key, int SourceGsMapId, uint MobileMapId, uint ResourceMapId,
         string? SourceDefinitionIdentitySha256, string? Admission, string? ProjectionState,
-        string? ProjectionPolicyId, string? ProjectionIdentitySha256);
+        string? ProjectionPolicyId, string? ProjectionIdentitySha256,ExplicitAffine? Affine=null);
 
     public static SourceRuntimeMapBindingPlan Compile(ReadOnlyMemory<byte> json, SourceMapDefinitionPlan definitions)
     {
@@ -110,7 +115,7 @@ public static class SourceRuntimeMapBindingCompiler
             }) ?? throw Bad("configuration_null");
         }
         catch (JsonException ex) { throw new InvalidDataException("source_binding_json", ex); }
-        if (c.Version != 1 || c.PolicyId != PolicyId) throw Bad("configuration_version");
+        if (!(c.Version==1&&c.PolicyId==PolicyId)&&!(c.Version==2&&c.PolicyId==ExplicitAffinePolicyId)) throw Bad("configuration_version");
         if (c.DefinitionPlanIdentitySha256 != definitions.IdentitySha256) throw Bad("definition_plan_identity");
         if (c.Bindings is not { Length: 2 } || c.Bindings.Any(b => b is null)) throw Bad("exact_two_bindings_required");
         string activeKey = Key(c.SourceDisplayBindingKey);
@@ -123,6 +128,7 @@ public static class SourceRuntimeMapBindingCompiler
         var bindings = new List<SourceRuntimeMapBinding>();
         foreach (var row in c.Bindings)
         {
+            if(c.Version==1&&row.Affine is not null)throw Bad("v1_affine_not_allowed");
             string key = Key(row.Key);
             if (!seenKeys.Add(key) || !seenMobile.Add(row.MobileMapId) || !seenSource.Add(row.SourceGsMapId)) throw Bad("duplicate_binding");
             if (!supportedIds.Contains(row.MobileMapId)) throw Bad("mobile_map_not_whitelisted");
@@ -132,7 +138,31 @@ public static class SourceRuntimeMapBindingCompiler
             if (row.SourceDefinitionIdentitySha256 != source.IdentitySha256) throw Bad("source_definition_identity");
             if (!source.WorldsetSelection.SelectedCandidate) throw Bad("source_worldset_not_selected");
             NewSourceSpawnDisplayProjection? projection;
-            if (row.MobileMapId == checked((uint)approvedProjection.MobileMapId))
+            if(c.Version==2)
+            {
+                if(row.Admission=="IdentityOnly"&&row.ProjectionState=="Unknown")
+                {
+                    if(row.Affine is not null||row.ProjectionPolicyId is not null||row.ProjectionIdentitySha256 is not null)
+                        throw Bad("identity_only_projection_unknown");
+                    projection=null;
+                }
+                else
+                {
+                    var a=row.Affine;
+                    if(row.Admission!="ValidatedDisplayPlan"||row.ProjectionState!="ApprovedNewPolicy"||a is null||
+                        a.NativeAnchorX is not int nx||a.NativeAnchorY is not int ny||nx<0||ny<0||
+                        a.MetricAnchorX is not double x||a.MetricAnchorZ is not double z||
+                        a.MetricUnitsPerScriptX is not double sx||a.MetricUnitsPerScriptY is not double sy||
+                        !double.IsFinite(x)||!double.IsFinite(z)||!double.IsFinite(sx)||!double.IsFinite(sy)||
+                        Math.Abs(x)>100000||Math.Abs(z)>100000||Math.Abs(sx)<0.000001||Math.Abs(sy)<0.000001||Math.Abs(sx)>100||Math.Abs(sy)>100||
+                        row.ProjectionPolicyId is null||row.ProjectionPolicyId.Length>160)
+                        throw Bad("explicit_affine_fields");
+                    projection=NewSourceSpawnDisplayProjection.ExplicitAffine(row.ProjectionPolicyId,row.SourceGsMapId,
+                        checked((int)row.MobileMapId),new(nx,ny),x,z,sx,sy);
+                    if(row.ProjectionIdentitySha256!=projection.IdentitySha256)throw Bad("explicit_affine_identity");
+                }
+            }
+            else if (row.MobileMapId == checked((uint)approvedProjection.MobileMapId))
             {
                 if (row.Admission != "ValidatedDisplayPlan" || row.ProjectionState != "ApprovedNewPolicy" ||
                     row.SourceGsMapId != approvedProjection.SourceGsMapId || row.ProjectionPolicyId != approvedProjection.PolicyId ||
@@ -148,7 +178,7 @@ public static class SourceRuntimeMapBindingCompiler
             bindings.Add(new(key, source, mobile, projection, definitions.IdentitySha256, configurationSha));
         }
         if (!seenMobile.SetEquals(supportedIds)) throw Bad("exact_mobile_whitelist_required");
-        return new(configurationSha, definitions.IdentitySha256, bindings, activeKey);
+        return new(configurationSha, definitions.IdentitySha256, bindings, activeKey,c.Version==2);
     }
 
     private static string Key(string? key)
