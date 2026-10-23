@@ -19,7 +19,7 @@ internal sealed partial class New_CanonicalCreatureState
     {
         ArgumentNullException.ThrowIfNull(admission);ArgumentNullException.ThrowIfNull(regionOwner);
         ArgumentNullException.ThrowIfNull(time);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(world);
-        var t=admission.Plan.Template;var visual=t.Visual?.Client;
+        var t=admission.Plan.Template;var visual=t.PresentationDescriptor;
         if(visual is null||uid==0||world.IsRetired||world.Descriptor.MapId!=t.Map.SourceGsMapId||
             world.Map.MobileMapId!=instance.MapId||admission.MobileMapId!=instance.MapId||visual.MobileMapId!=instance.MapId||
             world.LocateNativePoint(admission.Plan.Native.X,admission.Plan.Native.Y) is null||

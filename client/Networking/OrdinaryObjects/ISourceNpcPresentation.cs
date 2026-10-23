@@ -10,6 +10,9 @@ public interface ISourceNpcPresentation
     ObjGuid Guid { get; }
     bool Current { get; }
     InstGuid OwnerInstance { get; }
-    SourceVisualBinding Visual { get; }
+    SourceVisualBinding? Visual { get; }
+    // Display assets do not supply source identity or gameplay authority.
+    SourceVisualClientDescriptor PresentationDescriptor => Visual?.Client ??
+        throw new InvalidDataException("source_presentation_descriptor_missing");
     string OriginKind { get; }
 }

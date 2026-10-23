@@ -31,6 +31,18 @@ public sealed class SourceTypedFixedPlan
             w.Write(region.VirtualPath);w.Write(region.Sha256);w.Write(index);w.Write(offset);w.Write(RecordSha256);});
         IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write("source-typed-fixed-plan-v1");w.Write(OriginIdentitySha256);w.Write(template.IdentitySha256);});
     }
+    private SourceTypedFixedPlan(SourceTypedFixedPlan original,SourceFixedTemplate template)
+    {
+        Template=template;Region=original.Region;RecordIndex=original.RecordIndex;RecordOffset=original.RecordOffset;
+        RecordSha256=original.RecordSha256;OriginIdentitySha256=original.OriginIdentitySha256;DisplayName=original.DisplayName;
+        Native=original.Native;Raw72=original.Raw72;Raw74=original.Raw74;Raw76=original.Raw76;ScriptRawHex=original.ScriptRawHex;
+        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write("source-typed-fixed-plan-v1");w.Write(OriginIdentitySha256);w.Write(template.IdentitySha256);});
+    }
+    public SourceTypedFixedPlan BindFixedOriginVisual(SourceVisualBinding binding)
+    {
+        ArgumentNullException.ThrowIfNull(binding);
+        return new(this,Template.BindFixedOrigin(this,binding));
+    }
     public static SourceTypedFixedPlan Read(SourceFixedTemplate template,SourceSpawnFileDigest region,ReadOnlySpan<byte> regionBytes,
         int recordIndex,int regionX,int regionY,SourceNativeRegionRect rectangle)
     {
@@ -88,11 +100,11 @@ public sealed class SourceFixedAdmission
         NewSourceSpawnDisplayProjection projection,string navigationSha256,Func<NewSourceDisplayPoint,bool> contains)
     {
         ArgumentNullException.ThrowIfNull(plan);ArgumentNullException.ThrowIfNull(policy);ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(contains);
-        var t=plan.Template;var visual=t.Visual;
-        if(visual is null||visual.Client.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly)throw Bad("missing_fixed_visual");
+        var t=plan.Template;t.RequireRecordPresentation(plan);var visual=t.PresentationDescriptor;
+        if(visual is null||visual.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly)throw Bad("missing_fixed_visual");
         if(t.SourceKind is not int kind||!policy.AcceptedSourceKinds.Contains(kind))throw Bad("unaccepted_source_kind");
         if(!projection.IsSupported||projection.SourceGsMapId!=t.Map.SourceGsMapId||projection.MobileMapId<1||
-            projection.MobileMapId!=visual.Client.MobileMapId)throw Bad("map_projection");
+            projection.MobileMapId!=visual.MobileMapId)throw Bad("map_projection");
         if(plan.Native.X<0||plan.Native.Y<0)throw Bad("negative_native_runtime_domain");
         navigationSha256=SourceSpawnIdentity.Hex(navigationSha256,64,"fixed_navigation_sha");
         // Same explicit NEW affine equation, operating on the true fixed record, never a fabricated DAT descriptor.

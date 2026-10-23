@@ -10,7 +10,8 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public sealed class SourceFixedClientConfiguration
 {
     private readonly SourceFixedWireTemplate[] templates;
-    private readonly SourceVisualBinding[] visuals;
+    private readonly SourceVisualBinding?[] visuals;
+    private readonly SourceVisualClientDescriptor[] descriptors;
     public SourceFixedIdentity Identity { get; }
     public SourceVisualCatalog VisualCatalog { get; }
     public IReadOnlyList<SourceFixedWireTemplate> Templates { get; }
@@ -24,13 +25,40 @@ public sealed class SourceFixedClientConfiguration
         // Distinct pinned GS sources may explicitly reuse the same verified NEW visual.
         // Deduplicate source identity, never the shared client descriptor.
         var sources = new HashSet<SourceVisualIdentity>();
-        visuals = templates.Select(template => {
+        var scopeIdentities = new HashSet<string>(StringComparer.Ordinal);
+        if ((Identity.Version == SourceFixedWire.PresentationVersion) != catalog.IsFixedOriginsV3) throw Bad("presentation_version");
+        descriptors = new SourceVisualClientDescriptor[templates.Length];
+        visuals = templates.Select((template,index) => {
+            if (template.VisualBindingKind == "UnmappedClientPlaceholder")
+            {
+                var policy = catalog.FixedPlaceholderPolicy ?? throw Bad("placeholder_policy");
+                var descriptor = policy.Descriptor;
+                if (Identity.Version != SourceFixedWire.PresentationVersion || policy.SourceInventorySha256 != Identity.SourceInventorySha256 ||
+                    template.MappedVisualIdentitySha256 is not null || template.FallbackPolicySha256 != policy.IdentitySha256 ||
+                    descriptor.DescriptorId != template.VisualDescriptorId || descriptor.PrototypeId != template.PrototypeId ||
+                    descriptor.ModelId != template.ModelId || descriptor.PresentationKind != SourceVisualPresentationKind.FixedIdleOnly)
+                    throw Bad("placeholder_identity");
+                var sourceMatches = catalog.FixedSourceEvidence.Where(source =>
+                    source.Identity.SourceTemplateLookupHash == template.NativeTemplateLookupHash &&
+                    source.Identity.SourceGsMapId == policy.SourceGsMapId &&
+                    catalog.FixedPlaceholderTemplateIdentity(source.Identity,Identity.SourceInventorySha256) == template.FixedTemplateIdentitySha256).ToArray();
+                if (sourceMatches.Length != 1 || !scopeIdentities.Add(template.FixedTemplateIdentitySha256)) throw Bad("placeholder_source");
+                descriptors[index] = descriptor;
+                return (SourceVisualBinding?)null;
+            }
+            if (Identity.Version == SourceFixedWire.PresentationVersion && template.VisualBindingKind != "OriginMapped" ||
+                Identity.Version == SourceFixedWire.Version && template.VisualBindingKind is not null) throw Bad("binding_kind");
             var matches = catalog.Bindings.Where(binding =>
                 binding.Source.Identity.SourceTemplateLookupHash == template.NativeTemplateLookupHash &&
                 binding.Client.DescriptorId == template.VisualDescriptorId &&
                 binding.Client.PrototypeId == template.PrototypeId && binding.Client.ModelId == template.ModelId &&
-                binding.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly).ToArray();
-            if (matches.Length != 1 || !sources.Add(matches[0].Source.Identity)) throw Bad("visual_binding");
+                binding.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly &&
+                (!catalog.IsFixedOriginsV3 || catalog.FixedOriginTemplateIdentity(binding,Identity.SourceInventorySha256)==template.FixedTemplateIdentitySha256)).ToArray();
+            if (matches.Length != 1 || (catalog.IsFixedOriginsV3 ? !scopeIdentities.Add(matches[0].FixedScope!.IdentitySha256) :
+                !sources.Add(matches[0].Source.Identity))) throw Bad("visual_binding");
+            if (catalog.IsFixedOriginsV3 && (template.MappedVisualIdentitySha256 != matches[0].FixedScope!.IdentitySha256 ||
+                template.FallbackPolicySha256 is not null)) throw Bad("mapped_scope_identity");
+            descriptors[index] = matches[0].Client;
             return matches[0];
         }).ToArray();
         // The pinned catalog may also contain blocked or other-map descriptors.
@@ -38,11 +66,35 @@ public sealed class SourceFixedClientConfiguration
         // admit a map/ordinal; unused catalog bindings authorize no runtime UID.
         Templates = Array.AsReadOnly(templates);
     }
-    internal bool HasVisualForMap(InstGuid instance) => visuals.Any(value => value.Client.MobileMapId == instance.MapId);
+    internal bool HasVisualForMap(InstGuid instance) => descriptors.Any(value => value.MobileMapId == instance.MapId);
+    internal SourceVisualClientDescriptor DescriptorForMap(int ordinal, InstGuid instance)
+    {
+        if (ordinal < 0 || ordinal >= descriptors.Length || descriptors[ordinal].MobileMapId != instance.MapId) throw Bad("visual_map");
+        return descriptors[ordinal];
+    }
+    // Legacy mapped-binding callers must not receive a fabricated placeholder binding.
     internal SourceVisualBinding VisualForMap(int ordinal, InstGuid instance)
     {
-        if (ordinal < 0 || ordinal >= visuals.Length || visuals[ordinal].Client.MobileMapId != instance.MapId) throw Bad("visual_map");
-        return visuals[ordinal];
+        _ = DescriptorForMap(ordinal, instance);
+        return visuals[ordinal] ?? throw Bad("placeholder_has_no_source_binding");
+    }
+    internal SourceVisualBinding? BindingForOrdinal(int ordinal) =>
+        ordinal >= 0 && ordinal < visuals.Length ? visuals[ordinal] : throw Bad("visual_ordinal");
+    internal void RequireOrigin(SourceFixedWireInstance row)
+    {
+        if(!VisualCatalog.IsFixedOriginsV3)return;
+        if(row.TemplateOrdinal<0||row.TemplateOrdinal>=visuals.Length)throw Bad("visual_origin_scope");
+        if(templates[row.TemplateOrdinal].VisualBindingKind=="UnmappedClientPlaceholder")
+        {
+            // A configured mapping may never be downgraded to an empty mapping.
+            if(visuals[row.TemplateOrdinal] is not null ||
+                VisualCatalog.IsExplicitlyMappedOrigin(Identity.SourceInventorySha256,row.OriginIdentitySha256))
+                throw Bad("placeholder_mapped_origin");
+            return;
+        }
+        if(visuals[row.TemplateOrdinal]?.FixedScope is not {} scope||
+            !scope.Contains(Identity.SourceInventorySha256,row.RegionVirtualPath,row.RegionSha256,row.RecordIndex,row.RecordOffset,
+                row.RecordSha256,row.OriginIdentitySha256))throw Bad("visual_origin_scope");
     }
     internal bool Matches(SourceFixedWireTemplate[] value) => value is not null && templates.SequenceEqual(value);
     internal static InvalidDataException Bad(string reason) => new("source_fixed_client_" + reason);
@@ -50,12 +102,13 @@ public sealed class SourceFixedClientConfiguration
 
 public sealed class SourceFixedPresentation : ISourceNpcPresentation
 {
-    internal SourceFixedPresentation(SourceFixedRoster owner, SourceFixedWireTemplate template, SourceFixedWireInstance instance, SourceVisualBinding visual)
-    { Owner = owner; Template = template; Instance = instance; Visual = visual; }
+    internal SourceFixedPresentation(SourceFixedRoster owner, SourceFixedWireTemplate template, SourceFixedWireInstance instance, SourceVisualBinding? visual, SourceVisualClientDescriptor descriptor)
+    { Owner = owner; Template = template; Instance = instance; Visual = visual; PresentationDescriptor = descriptor; }
     public SourceFixedRoster Owner { get; }
     public SourceFixedWireTemplate Template { get; }
     public SourceFixedWireInstance Instance { get; }
-    public SourceVisualBinding Visual { get; }
+    public SourceVisualBinding? Visual { get; }
+    public SourceVisualClientDescriptor PresentationDescriptor { get; }
     public ObjGuid Guid => ObjGuid.Create(Instance.RuntimeUid, 10);
     public bool Current => Owner.Current(this);
     public InstGuid OwnerInstance => Owner.Instance;
@@ -107,7 +160,8 @@ public sealed class SourceFixedRoster
                     SourceFixedWire.ValidateChunk(chunk, begin, chunks);
                     foreach (var row in chunk.Instances)
                     {
-                        _ = configuration.VisualForMap(row.TemplateOrdinal, Instance);
+                        _ = configuration.DescriptorForMap(row.TemplateOrdinal, Instance);
+                        configuration.RequireOrigin(row);
                         // Current native factory publishes stationary direction zero only.
                         if (row.NativeDirection64 != 0) throw Bad("direction");
                         pending.Add(row);
@@ -121,8 +175,9 @@ public sealed class SourceFixedRoster
                     var result = new Dictionary<ObjGuid, SourceFixedPresentation>();
                     foreach (var row in pending)
                     {
-                        var visual = configuration.VisualForMap(row.TemplateOrdinal, Instance);
-                        var item = new SourceFixedPresentation(this, begin.Templates[row.TemplateOrdinal], row, visual);
+                        var visual = configuration.DescriptorForMap(row.TemplateOrdinal, Instance);
+                        configuration.RequireOrigin(row);
+                        var item = new SourceFixedPresentation(this, begin.Templates[row.TemplateOrdinal], row, configuration.BindingForOrdinal(row.TemplateOrdinal), visual);
                         result.Add(item.Guid, item);
                     }
                     committed = new ReadOnlyDictionary<ObjGuid, SourceFixedPresentation>(result);

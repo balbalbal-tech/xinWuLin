@@ -50,8 +50,10 @@ public sealed class SourceVisualClientDescriptor
 
 public sealed class SourceVisualBinding
 {
-    internal SourceVisualBinding(SourceVisualTemplateEvidence source, SourceVisualClientDescriptor client)
-    { Source=source; Client=client; }
+    internal SourceVisualBinding(SourceVisualTemplateEvidence source, SourceVisualClientDescriptor client, SourceFixedVisualScope? fixedScope=null)
+    { Source=source; Client=client; FixedScope=fixedScope; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public SourceFixedVisualScope? FixedScope { get; }
     public SourceVisualTemplateEvidence Source { get; }
     public SourceVisualClientDescriptor Client { get; }
     public string AdapterPolicy => "NEW";
@@ -65,17 +67,21 @@ public sealed class SourceVisualBinding
 // activation; never add species branches here.
 // Only the evidence digest is pinned in code, not the five GS-to-client pairs.
 // Changing one configured target to another verified descriptor changes the result.
-public sealed class SourceVisualCatalog
+public sealed partial class SourceVisualCatalog
 {
     public const string VerifiedEvidenceSha256="35e0cfcee5c975dff03616a6cea4d8456f2093fa880ab1ab7853dc6c2185f9c0";
     public const int MaximumJsonBytes=262144;
     private readonly IReadOnlyDictionary<SourceVisualIdentity,SourceVisualBinding> bindings;
-    private SourceVisualCatalog(string adapterId, string configDigest, SourceVisualPins pins, SourceVisualBinding[] values)
+    private SourceVisualCatalog(string adapterId, string configDigest, SourceVisualPins pins, SourceVisualBinding[] values, bool fixedOriginsV3=false, SourceFixedPlaceholderPolicy? placeholder=null, SourceVisualTemplateEvidence[]? fixedSources=null)
     {
-        AdapterId=adapterId; ConfigurationSha256=configDigest; Pins=pins;
+        AdapterId=adapterId; ConfigurationSha256=configDigest; Pins=pins; IsFixedOriginsV3=fixedOriginsV3; FixedPlaceholderPolicy=placeholder;
+        FixedSourceEvidence=System.Array.AsReadOnly(fixedSources??System.Array.Empty<SourceVisualTemplateEvidence>());
         Bindings=System.Array.AsReadOnly(values);
-        bindings=new ReadOnlyDictionary<SourceVisualIdentity,SourceVisualBinding>(values.ToDictionary(x=>x.Source.Identity));
+        bindings=new ReadOnlyDictionary<SourceVisualIdentity,SourceVisualBinding>(values.Where(x=>x.FixedScope is null).ToDictionary(x=>x.Source.Identity));
     }
+    public SourceFixedPlaceholderPolicy? FixedPlaceholderPolicy { get; }
+    public ReadOnlyCollection<SourceVisualTemplateEvidence> FixedSourceEvidence { get; }
+    public bool IsFixedOriginsV3 { get; }
     public string AdapterId { get; } public string ConfigurationSha256 { get; }
     public SourceVisualPins Pins { get; } public ReadOnlyCollection<SourceVisualBinding> Bindings { get; }
     public string AdapterPolicy => "NEW"; public string HistoricalForeignKeyStatus => "UNKNOWN";

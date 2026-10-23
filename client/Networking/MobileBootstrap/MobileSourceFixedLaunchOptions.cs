@@ -47,7 +47,7 @@ public static class MobileSourceFixedLaunchOptions
             { throw new InvalidDataException("source_fixed_launch_file_unavailable", error); }
         }
         var publicContract = SourceFixedWire.Decode<SourceFixedPublicContract>(FileBytes(contract, SourceFixedWire.MaximumFramePayloadBytes));
-        var visuals = SourceVisualCatalog.Load(FileBytes(catalog, SourceVisualCatalog.MaximumJsonBytes),
+        var visuals = SourceVisualCatalog.LoadForFixedPopulation(FileBytes(catalog, SourceVisualCatalog.MaximumJsonBytes),
             FileBytes(evidence, SourceVisualCatalog.MaximumJsonBytes), pin);
         return new(publicContract, visuals);
     }

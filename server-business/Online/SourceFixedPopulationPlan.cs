@@ -25,6 +25,7 @@ public sealed class SourceFixedPopulationPlan
     public string IdentitySha256 { get; }
     public string SourceInventorySha256 { get; }
     public string VisualCatalogSha256 {get;}
+    public bool UsesPresentationContractV2 {get;}
     public NewFixedNoncombatPolicy? InitializationPolicy {get;}
     public string ProjectionSha256 {get;}
     public string NavigationSha256 {get;}
@@ -34,7 +35,7 @@ public sealed class SourceFixedPopulationPlan
     private SourceFixedPopulationPlan(SourceSpawnMapIdentity map,SourceVisualCatalog visuals,NewFixedNoncombatPolicy? policy,
         SourceFixedPopulationEntry[] entries,string[] missing,string projection,string navigation)
     {
-        SourceInventorySha256=map.IdentitySha256;VisualCatalogSha256=visuals.ConfigurationSha256;
+        SourceInventorySha256=map.IdentitySha256;VisualCatalogSha256=visuals.ConfigurationSha256;UsesPresentationContractV2=visuals.IsFixedOriginsV3;
         InitializationPolicy=policy;ProjectionSha256=projection;NavigationSha256=navigation;
         Entries=Array.AsReadOnly(entries);MissingRegions=Array.AsReadOnly(missing);
         IdentitySha256=SourceWorldPlanningIdentity.Digest(w=>{
@@ -76,6 +77,7 @@ public sealed class SourceFixedPopulationPlan
         var table=proofs["\\settings\\npcs.txt"];
         var rectangle=new SourceNativeRegionRect(catalog.RegionRect.Left,catalog.RegionRect.Top,catalog.RegionRect.Right,catalog.RegionRect.Bottom);
         var templates=new Dictionary<string,SourceFixedTemplate>(StringComparer.Ordinal);
+        var consumedVisualOrigins=new HashSet<string>(StringComparer.Ordinal);
         var hashes=new Dictionary<uint,string>();var entries=new List<SourceFixedPopulationEntry>();var missing=new List<string>();
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
@@ -106,9 +108,15 @@ public sealed class SourceFixedPopulationPlan
                 var plan=SourceTypedFixedPlan.Read(template,proof,read!.Bytes,npc.Index,region.X,region.Y,rectangle);
                 if(plan.RecordOffset!=npc.FileOffset||plan.RecordSha256!=npc.RecordSha256||plan.DisplayName!=npc.DisplayName||plan.Native!=new SourceNativePoint(npc.X,npc.Y))
                     throw new InvalidDataException("fixed_population_original_record_mismatch");
+                if(visuals.IsFixedOriginsV3&&visuals.TryResolveFixedOrigin(new(map.SourceGsMapId,template.Key,template.LookupHash,
+                    map.RevisionSha1,table.Sha256,template.RowSha256),map.IdentitySha256,plan.OriginIdentitySha256,out var scopedVisual))
+                {
+                    plan=plan.BindFixedOriginVisual(scopedVisual!);template=plan.Template;
+                    if(!consumedVisualOrigins.Add(plan.OriginIdentitySha256))throw new InvalidDataException("fixed_population_duplicate_visual_origin");
+                }
                 string blocker="";SourceFixedAdmission? admission=null;
-                if(template.Visual is null)blocker="missing_visual_binding";
-                else if(template.Visual.Client.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly)blocker="visual_not_fixed_idle_only";
+                if(template.PresentationDescriptor is null)blocker="missing_visual_binding";
+                else if(template.PresentationDescriptor.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly)blocker="visual_not_fixed_idle_only";
                 else if(policy is null)blocker="missing_explicit_new_initialization_policy";
                 else
                 {
@@ -119,6 +127,7 @@ public sealed class SourceFixedPopulationPlan
                 entries.Add(new(region.VirtualPath,npc.Index,row.TemplateKey,plan,admission,blocker));
             }
         }
+        if(visuals.IsFixedOriginsV3)visuals.RequireFixedOriginsConsumed(map.SourceGsMapId,map.IdentitySha256,consumedVisualOrigins);
         var result=new SourceFixedPopulationPlan(map,visuals,policy,entries.ToArray(),missing.ToArray(),projection.IdentitySha256,navigation);
         if(validateExpected&&result.IdentitySha256!=config.ExpectedPlanSha256)
             throw new InvalidDataException("fixed_population_plan_pin:expected="+config.ExpectedPlanSha256+":actual="+result.IdentitySha256);

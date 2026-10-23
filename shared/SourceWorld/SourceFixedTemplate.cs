@@ -7,6 +7,7 @@ namespace Jianxia2.Shared.SourceWorld;
 /// <summary>Fixed-record source facts. Empty numeric source cells stay unknown, never engine defaults.</summary>
 public sealed class SourceFixedTemplate
 {
+    private readonly SourceVisualCatalog catalog;
     public SourceSpawnMapIdentity Map { get; }
     public SourceSpawnFileDigest Table { get; }
     public int PhysicalLine { get; }
@@ -18,17 +19,34 @@ public sealed class SourceFixedTemplate
     public int? SourceLevel { get; }
     public int? SourceHp { get; }
     public SourceVisualBinding? Visual { get; }
+    public SourceFixedPlaceholderPolicy? PresentationFallbackPolicy { get; }
+    public SourceVisualClientDescriptor? PresentationDescriptor=>Visual?.Client??PresentationFallbackPolicy?.Descriptor;
+    public string? VisualBindingKind=>!catalog.IsFixedOriginsV3?null:Visual is not null?"OriginMapped":PresentationFallbackPolicy is not null?"UnmappedClientPlaceholder":null;
+    public string? MappedVisualIdentitySha256=>Visual?.FixedScope?.IdentitySha256;
+    public bool UsesPresentationContractV2=>catalog.IsFixedOriginsV3;
     public string VisualCatalogSha256 { get; }
     public string IdentitySha256 { get; }
     private SourceFixedTemplate(SourceSpawnMapIdentity map,SourceSpawnFileDigest table,int line,string row,
-        uint keyHash,string[] cells,SourceVisualCatalog visuals)
+        uint keyHash,string[] cells,SourceVisualCatalog visuals,SourceVisualBinding? scopedBinding=null)
     {
-        Map=map;Table=table;PhysicalLine=line;RowSha256=row;Key=cells[0];LookupHash=keyHash;
+        catalog=visuals;Map=map;Table=table;PhysicalLine=line;RowSha256=row;Key=cells[0];LookupHash=keyHash;
         Cells=Array.AsReadOnly(cells);SourceKind=Optional(cells,2);SourceLevel=Optional(cells,40);SourceHp=Optional(cells,5);
         visuals.TryResolve(new(map.SourceGsMapId,Key,keyHash,map.RevisionSha1,table.Sha256,row),out var visual);
+        if(scopedBinding is not null)visual=scopedBinding;
         if(visual is not null && visual.Source.TemplatePhysicalLine!=line)throw Bad("visual_line");
+        if(visuals.IsFixedOriginsV3)
+        {
+            var verified=visuals.RequireFixedSource(new(map.SourceGsMapId,Key,keyHash,map.RevisionSha1,table.Sha256,row));
+            if(verified.TemplatePhysicalLine!=line||verified.NpcResType!=cells[10])throw Bad("fixed_source_evidence");
+            if(visual is null&&visuals.FixedPlaceholderPolicy is {} fallback)
+            {
+                _=visuals.FixedPlaceholderTemplateIdentity(verified.Identity,map.IdentitySha256);
+                PresentationFallbackPolicy=fallback;
+            }
+        }
         Visual=visual;VisualCatalogSha256=visuals.ConfigurationSha256;
-        IdentitySha256=SourceSpawnIdentity.Digest(w=>{w.Write("source-fixed-template-v1");w.Write(map.IdentitySha256);
+        IdentitySha256=scopedBinding is not null?visuals.FixedOriginTemplateIdentity(scopedBinding,map.IdentitySha256):
+            PresentationFallbackPolicy is not null?visuals.FixedPlaceholderTemplateIdentity(new(map.SourceGsMapId,Key,keyHash,map.RevisionSha1,table.Sha256,row),map.IdentitySha256):SourceSpawnIdentity.Digest(w=>{w.Write("source-fixed-template-v1");w.Write(map.IdentitySha256);
             w.Write(table.VirtualPath);w.Write(table.Sha256);w.Write(line);w.Write(row);w.Write(Key);w.Write(keyHash);
             w.Write(VisualCatalogSha256);w.Write(visual?.Client.DescriptorId??"");});
     }
@@ -47,6 +65,22 @@ public sealed class SourceFixedTemplate
         if(visuals.Pins.SourceRevisionSha1!=map.RevisionSha1||visuals.Pins.TemplateTableSha256!=table.Sha256||
             "\\"+visuals.Pins.TemplateTablePath.Replace('/','\\')!=table.VirtualPath)throw Bad("source_pin");
         return new(map,table,physicalLine,rowSha256,keyHash,copy,visuals);
+    }
+    internal void RequireRecordPresentation(SourceTypedFixedPlan plan)
+    {
+        if(!ReferenceEquals(plan.Template,this))throw Bad("presentation_template_owner");
+        if(catalog.IsFixedOriginsV3&&Visual is null&&
+            catalog.IsExplicitlyMappedOrigin(Map.IdentitySha256,plan.OriginIdentitySha256))
+            throw Bad("configured_origin_requires_binding");
+    }
+    internal SourceFixedTemplate BindFixedOrigin(SourceTypedFixedPlan original,SourceVisualBinding binding)
+    {
+        if(!ReferenceEquals(original.Template,this)||!catalog.IsFixedOriginsV3||binding.FixedScope is null||
+            !binding.FixedScope.Contains(Map.IdentitySha256,original.Region.VirtualPath,original.Region.Sha256,original.RecordIndex,
+                original.RecordOffset,original.RecordSha256,original.OriginIdentitySha256)||!catalog.TryResolveFixedOrigin(new(Map.SourceGsMapId,Key,LookupHash,
+                Map.RevisionSha1,Table.Sha256,RowSha256),Map.IdentitySha256,original.OriginIdentitySha256,out var selected)||
+            !ReferenceEquals(selected,binding))throw Bad("origin_visual_binding");
+        return new(Map,Table,PhysicalLine,RowSha256,LookupHash,Cells.ToArray(),catalog,binding);
     }
     private static int? Optional(string[] cells,int column)
     {

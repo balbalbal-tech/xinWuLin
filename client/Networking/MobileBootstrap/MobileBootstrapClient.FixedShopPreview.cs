@@ -30,7 +30,7 @@ public sealed partial class MobileBootstrapClient
             return row is {Current:true}&&entry is not null&&ordinary.Current(entry)&&entry.Alive&&ReferenceEquals(entry.CreationIdentity,creation)&&
                 ReferenceEquals(ordinary.FindSourcePresentation(id),row)&&row.Instance.Generation==target.Generation&&
                 row.Instance.OriginIdentitySha256==target.OriginIdentitySha256&&row.OwnerInstance==instance&&
-                row.Visual.Client.PresentationKind==Jianxia2.Shared.SourceVisuals.SourceVisualPresentationKind.FixedIdleOnly&&
+                row.PresentationDescriptor.PresentationKind==Jianxia2.Shared.SourceVisuals.SourceVisualPresentationKind.FixedIdleOnly&&
                 !entry.Snapshot().Body.Unit.IsDead&&!entry.Snapshot().Body.Unit.Move.IsMoving;
         }
         _fixedShopCancellation=new();

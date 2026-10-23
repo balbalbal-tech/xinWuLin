@@ -14,7 +14,10 @@ public sealed record SourceFixedInitialization(string Profile, int InternalLevel
     int InternalKind, int InternalHpRecoveryGate);
 public sealed record SourceFixedWireTemplate(int Ordinal, string FixedTemplateIdentitySha256,
     uint NativeTemplateLookupHash, string VisualDescriptorId, uint PrototypeId, uint ModelId,
-    int? SourceKind, int? SourceLevel, int? SourceHp, SourceFixedInitialization Initialization);
+    int? SourceKind, int? SourceLevel, int? SourceHp, SourceFixedInitialization Initialization,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? VisualBindingKind = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MappedVisualIdentitySha256 = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? FallbackPolicySha256 = null);
 public sealed record SourceFixedWireInstance(int Ordinal, uint RuntimeUid, int TemplateOrdinal, long Generation,
     string OriginKind, string OriginIdentitySha256, string RegionVirtualPath, string RegionSha256,
     int RecordIndex, int RecordOffset, string RecordSha256, string RecordDisplayName,
@@ -33,6 +36,8 @@ public static class SourceFixedWire
 {
     public const int Version = 1;
     public const string Profile = "NEW-fixed-region-display-v1";
+    public const int PresentationVersion = 2;
+    public const string PresentationProfile = "NEW-fixed-region-presentation-v2";
     public const string InitializationProfile = "NEW-fixed-noncombat-display-v1";
     public const string FixedOriginKind = "FixedRegionRecord";
     public const ushort RosterBegin = 2980, RosterChunk = 2981, RosterCommit = 2982;
@@ -79,14 +84,15 @@ public static class SourceFixedWire
     public static int PayloadBudget<T>(T value) => Encode(value).Length;
     public static void ValidateIdentity(SourceFixedIdentity value)
     {
-        if (value is null || value.Version != Version || value.Profile != Profile) throw Bad("identity");
+        if (value is null || !((value.Version == Version && value.Profile == Profile) ||
+            (value.Version == PresentationVersion && value.Profile == PresentationProfile))) throw Bad("identity");
         Hash(value.SourceInventorySha256); Hash(value.FixedPlanSha256); Hash(value.VisualCatalogSha256);
         Hash(value.InitializationPolicySha256); Hash(value.ProjectionSha256); Hash(value.NavigationSha256);
     }
     public static void ValidatePublicContract(SourceFixedPublicContract value)
     {
         if (value is null) throw Bad("contract");
-        ValidateIdentity(value.Identity); Templates(value.Templates); PayloadBudget(value);
+        ValidateIdentity(value.Identity); Templates(value.Templates, value.Identity); PayloadBudget(value);
     }
     public static void ValidateBegin(SourceFixedRosterBegin value, SourceFixedIdentity expected, ulong instanceRaw)
     {
@@ -97,7 +103,7 @@ public static class SourceFixedWire
             value.InstanceCount is < 0 or > MaximumInstances ||
             value.ChunkCount != (value.InstanceCount + InstancesPerChunk - 1) / InstancesPerChunk)
             throw Bad("begin_scope_or_count");
-        Hash(value.RosterSha256); Templates(value.Templates);
+        Hash(value.RosterSha256); Templates(value.Templates, value.Identity);
         if (value.InstanceCount > 0 && value.Templates.Length == 0) throw Bad("no_templates");
         PayloadBudget(value);
     }
@@ -157,7 +163,7 @@ public static class SourceFixedWire
     public static string Digest(SourceFixedIdentity identity, string worldEpoch, long selectionEpoch, ulong instanceRaw,
         IReadOnlyList<SourceFixedWireTemplate> templates, IReadOnlyList<SourceFixedWireInstance> instances)
     {
-        ValidateIdentity(identity); Scope(Version, worldEpoch, selectionEpoch, instanceRaw); Templates(templates);
+        ValidateIdentity(identity); Scope(Version, worldEpoch, selectionEpoch, instanceRaw); Templates(templates, identity);
         if (instances is null || instances.Count > MaximumInstances) throw Bad("instance_count");
         var uids = new HashSet<uint>(); var origins = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < instances.Count; i++)
@@ -178,6 +184,11 @@ public static class SourceFixedWire
                 Nullable(w, t.SourceKind); Nullable(w, t.SourceLevel); Nullable(w, t.SourceHp);
                 var p = t.Initialization; w.Write(p.Profile); w.Write(p.InternalLevel); w.Write(p.InternalHp);
                 w.Write(p.InternalKind); w.Write(p.InternalHpRecoveryGate);
+                if (identity.Version == PresentationVersion)
+                {
+                    w.Write("source-fixed-presentation-v2"); w.Write(t.VisualBindingKind!);
+                    w.Write(t.MappedVisualIdentitySha256 ?? ""); w.Write(t.FallbackPolicySha256 ?? "");
+                }
             }
             foreach (var v in instances)
             {
@@ -188,7 +199,7 @@ public static class SourceFixedWire
             }
         });
     }
-    private static void Templates(IReadOnlyList<SourceFixedWireTemplate> values)
+    private static void Templates(IReadOnlyList<SourceFixedWireTemplate> values, SourceFixedIdentity identity)
     {
         if (values is null || values.Count > MaximumTemplates) throw Bad("templates");
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -202,6 +213,22 @@ public static class SourceFixedWire
             if (p is null || p.Profile != InitializationProfile || p.InternalLevel is < 1 or > 65535 ||
                 p.InternalHp is < 1 or > 1000000 || p.InternalKind != 0 || p.InternalHpRecoveryGate != 0)
                 throw Bad("initialization");
+            if (identity.Version == Version)
+            {
+                if (t.VisualBindingKind is not null || t.MappedVisualIdentitySha256 is not null || t.FallbackPolicySha256 is not null)
+                    throw Bad("legacy_presentation_fields");
+            }
+            else if (t.VisualBindingKind == "OriginMapped")
+            {
+                Hash(t.MappedVisualIdentitySha256!);
+                if (t.FallbackPolicySha256 is not null) throw Bad("mapped_fallback_policy");
+            }
+            else if (t.VisualBindingKind == "UnmappedClientPlaceholder")
+            {
+                Hash(t.FallbackPolicySha256!);
+                if (t.MappedVisualIdentitySha256 is not null) throw Bad("placeholder_mapped_identity");
+            }
+            else throw Bad("presentation_kind");
             // Nullable source ints deliberately retain their actual source domain.
         }
     }

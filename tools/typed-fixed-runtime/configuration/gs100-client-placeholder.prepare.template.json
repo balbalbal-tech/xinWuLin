@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "kind": "NEW-source-world-contract-preparation-v1",
+  "inputs": {
+    "version": 1,
+    "profile": "NEW-GS105-source-display-v1",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "sourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+    "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "visualCatalogPath": "${PREPARATION_ROOT}/empty-dynamic-catalog.v2.json",
+    "visualEvidencePath": "${PREPARATION_ROOT}/empty-dynamic-evidence.v2.json",
+    "visualEvidenceSha256": "2807b75087fe1455298c4e9c26c49e4370ca80dcee0cb8464a93e596b86ef141",
+    "looseFiles": [
+      {
+        "virtualPath": "\\maps\\map_list.ini",
+        "path": "${GS_SOURCE_ROOT}/maps/map_list.ini",
+        "gzip": false,
+        "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+      },
+      {
+        "virtualPath": "\\settings\\npcs.txt",
+        "path": "${GS_SOURCE_ROOT}/settings/npcs.txt",
+        "gzip": false,
+        "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+      },
+      {
+        "virtualPath": "\\settings\\npc\\npc_replace_name_old.txt",
+        "path": "${GS_SOURCE_ROOT}/settings/npc/npc_replace_name_old.txt",
+        "gzip": false,
+        "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+      },
+      {
+        "virtualPath": "\\settings\\npc\\npc_replace_name_new.txt",
+        "path": "${GS_SOURCE_ROOT}/settings/npc/npc_replace_name_new.txt",
+        "gzip": false,
+        "sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+      }
+    ],
+    "launchSchemaVersion": 2,
+    "runtimeMapBinding": {
+      "configurationPath": "${PREPARATION_ROOT}/runtime-bindings.v2.json",
+      "configurationSha256": "61ca5c32b12e47899bf43b81e7b835d941901cd33e722256a5982867f0615ad6",
+      "definitionInputsRoot": "${DEFINITION_ROOT}"
+    },
+    "fixedPopulation": {
+      "version": 1,
+      "maximumRecords": 38,
+      "visualCatalogPath": "${REPOSITORY_ROOT}/tools/typed-fixed-runtime/configuration/gs100-empty-mappings-client-placeholder.v3.json",
+      "visualEvidencePath": "${REPOSITORY_ROOT}/tools/typed-fixed-runtime/configuration/gs100-placeholder-source-evidence.v3.json",
+      "visualEvidenceSha256": "36c5dfd01817a29569039b4d856c2a9cf36b24180a32ccaa6ecfb5d8679310fa",
+      "initialization": {
+        "profile": "NEW-fixed-noncombat-display-v1",
+        "internalLevel": 1,
+        "internalHp": 1,
+        "acceptedSourceKinds": [
+          6
+        ],
+        "reason": "Explicit NEW display-only engine initialization; source Level and HP remain unknown, no combat or movement, no combat UI."
+      }
+    },
+    "planVersion": 2,
+    "populationLimits": {
+      "maximumDynamicAttempts": 400,
+      "maximumFixedRecords": 38,
+      "maximumAnchors": 200,
+      "poolAdmissionBudgetBytes": 536870912
+    },
+    "dynamicCatalogMode": "fixed-world-v2",
+    "inputPinMode": "explicit-source-v2"
+  }
+}

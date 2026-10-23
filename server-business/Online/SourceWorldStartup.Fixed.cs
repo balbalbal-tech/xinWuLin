@@ -11,16 +11,18 @@ public sealed partial class SourceWorldStartup
         var part=combined.FixedPart;
         if(checked(Plan.Budget.DynamicAttemptCapacity+part.SourceRecordCount)>SourceFixedWire.MaximumInstances)
             throw new InvalidDataException("source_fixed_combined_roster_capacity");
-        var identity=new SourceFixedIdentity(SourceFixedWire.Version,SourceFixedWire.Profile,part.SourceInventorySha256,
+        var identity=new SourceFixedIdentity(part.UsesPresentationContractV2 ? SourceFixedWire.PresentationVersion : SourceFixedWire.Version,
+            part.UsesPresentationContractV2 ? SourceFixedWire.PresentationProfile : SourceFixedWire.Profile,part.SourceInventorySha256,
             part.IdentitySha256,part.VisualCatalogSha256,policy.IdentitySha256,part.ProjectionSha256,part.NavigationSha256);
         var templates=part.Entries.Where(e=>e.Preallocation is not null).Select(e=>e.Preallocation!.Plan.Template)
             .GroupBy(t=>t.IdentitySha256,StringComparer.Ordinal).Select(g=>g.First())
             .OrderBy(t=>t.IdentitySha256,StringComparer.Ordinal).Select((t,i)=>
             {
-                var visual=t.Visual!.Client;
+                var visual=t.PresentationDescriptor ?? throw new InvalidDataException("source_fixed_presentation_missing");
                 return new SourceFixedWireTemplate(i,t.IdentitySha256,t.LookupHash,visual.DescriptorId,visual.PrototypeId,visual.ModelId,
                     t.SourceKind,t.SourceLevel,t.SourceHp,new(NewFixedNoncombatPolicy.Profile,policy.InternalLevel,policy.InternalHp,
-                    policy.InternalKind,policy.InternalHpRecoveryGate));
+                    policy.InternalKind,policy.InternalHpRecoveryGate),t.VisualBindingKind,t.MappedVisualIdentitySha256,
+                    t.PresentationFallbackPolicy?.IdentitySha256);
             }).ToArray();
         var contract=new SourceFixedPublicContract(identity,templates);
         SourceFixedWire.ValidatePublicContract(contract);return contract;

@@ -1,0 +1,40 @@
+{
+  "baseAtomicManifestSha256": "94b0b0a73c6dcdf9733b91b6851bc02ed36c0c7a873bcf5cbf8655e2667f9026",
+  "unchangedClientCodeManifestSha256": "048cd3190857cc59e47546012917fd5a82a1129a6c4231025efe22e45f931cf2",
+  "r2SharedPinSha256": "68579d7a9ca7eae7465fd28a1a50b346ccfea123a2e42ed1d97f500c4d702891",
+  "sourceInputsVerified": 2849,
+  "builds": {
+    "client": {
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:01:46.60",
+      "logSha256": "659aeec7ecf99135cc5038413b4066580e90405ef19550933679ba33f780e4ad"
+    },
+    "placeholder": {
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:03.10",
+      "logSha256": "5bff7cba00f40634fd18c0fecaffc42cd9e9cf11ac9676cc86b0feab9e968450"
+    },
+    "legacy": {
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:02.76",
+      "logSha256": "52ebd4ddf4178f8e846269fb36e4ef1b2751a435294d9924b90bd9c9628beced"
+    }
+  },
+  "placeholderTest": {
+    "checks": 149,
+    "actualSourceRecords": 38,
+    "placeholderRecords": 38,
+    "syntheticTransportUids": true,
+    "realClientDllSha256": "d722035defbf7c063826782ce279d7e2eaf0f0b3059dd57b68bd5231436d0eac",
+    "gameRun": false,
+    "nativeAllocated": false,
+    "realClientAssetVerifierExecuted": true
+  },
+  "legacyTest": "PASS 13 synthetic real-parser/client configuration checks; no mapping additions or game run",
+  "clientDllSha256": "d722035defbf7c063826782ce279d7e2eaf0f0b3059dd57b68bd5231436d0eac",
+  "sharedDllSha256": "ba2d8b181fd0dff68eac4c449ddd564a2093dcac0b0c9ed5ab9056f412b7d8d0",
+  "scope": "Full client rebuild and pure roster/configuration/read-only compiled client asset verifier only. No Godot engine, network, native entities, gameplay or world registration. Transport UIDs synthetic; source records exact prepared GS input. Client author verification, not independent logic review."
+}

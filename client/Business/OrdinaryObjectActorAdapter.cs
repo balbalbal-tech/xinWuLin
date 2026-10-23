@@ -105,7 +105,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             var presentation = player || load.Source is not null ? null : OrdinaryNpcPresentations.Require(load.Asset);
             var visualOverride=load.Source is not null ? null : visualCatalog.Resolve(load.Entry.Guid.Uid,load.Asset);
             var closure = await Task.Run(() => load.Source is { } source
-                ? MobileBootstrapAssets.VerifySourceCreature(project, source.Visual.Client, stop) : player
+                ? MobileBootstrapAssets.VerifySourceCreature(project, source.PresentationDescriptor, stop) : player
                 ? MobileBootstrapAssets.VerifyActor(project, true, stop, femaleHero:female)
                 : MobileBootstrapAssets.VerifyOrdinaryCreature(project, load.Asset, stop,visualOverride), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
@@ -113,7 +113,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             if (QuarantineUnsupportedPresentation(load.Entry, projection)) return;
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (load.Source?.Visual.Client.Scene ?? visualOverride?.ModelPath ?? presentation!.ModelPath),
+                female ? MobileBootstrapPresentation.FemaleHeroModelPath : player ? TrainingAssets.Model : (load.Source?.PresentationDescriptor.Scene ?? visualOverride?.ModelPath ?? presentation!.ModelPath),
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
             if (player) candidate.ConfigureDirectSourceLocomotion();
             if (presentation?.RightProp is { } prop) candidate.SetSourceProps(null, new NativeModelState {
@@ -126,8 +126,8 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
                 Modulate = player ? Colors.White : Colors.LightGreen, OutlineSize = 2,
                 VerticalAlignment = VerticalAlignment.Bottom, Position = ActorOverheadHealthBar.NameAnchor };
             candidate.AddChild(label);
-            candidate.SetSourceScale((float)(load.Source?.Visual.Client.ModelScale ?? 1));
-            if (load.Source is { } sourceBinding) MobileBootstrapAssets.VerifyLoadedSource(candidate, closure, sourceBinding.Visual.Client);
+            candidate.SetSourceScale((float)(load.Source?.PresentationDescriptor.ModelScale ?? 1));
+            if (load.Source is { } sourceBinding) MobileBootstrapAssets.VerifyLoadedSource(candidate, closure, sourceBinding.PresentationDescriptor);
             else MobileBootstrapAssets.VerifyLoaded(candidate, closure);
             if (BeforePublish is { } gate) await gate(load.Entry.Guid, stop);
             if (!IsInsideTree()) return;
@@ -186,7 +186,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
         actor.SetSourceHeading(RemoteCombatHeading(value) ?? value.HeadingDegrees ?? (value.Asset is OrdinaryAssetContract.Male1011 or OrdinaryAssetContract.Female10212 ? 0 : OrdinaryNpcPresentations.Require(value.Asset).FallbackHeading));
-        actor.SetSourceScale((float)(value.SourcePresentation?.Visual.Client.ModelScale ?? 1));
+        actor.SetSourceScale((float)(value.SourcePresentation?.PresentationDescriptor.ModelScale ?? 1));
     }
     private bool QuarantineUnsupportedPresentation(New_OrdinaryObject entry, New_OrdinaryRenderProjection value)
     {
@@ -207,7 +207,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     }
 
     private static bool IsFixedIdleSource(New_OrdinaryRenderProjection value) =>
-        value.SourcePresentation?.Visual.Client.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
+        value.SourcePresentation?.PresentationDescriptor.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly;
 
     private void ApplyReceivedOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
     {

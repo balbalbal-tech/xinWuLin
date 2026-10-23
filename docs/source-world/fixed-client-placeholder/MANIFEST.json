@@ -1,0 +1,202 @@
+{
+  "kind": "atomic-fixed-origin-and-client-placeholder-v2",
+  "requiredTogether": true,
+  "defaultLaunchChanged": false,
+  "baseVerifiedThrough": "de4ef996cb7d740a58bcb61da9f4fe59e5beb25e (individual path pins; build provenance separately documented)",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileNpcInput.cs",
+      "bytes": 8585,
+      "sha256": "0ff04c3e1a1992d93ce5675960757066722c6e3e7aeb75799b5b675905f20c37",
+      "baselineGitBlob": "497a53ffae96a3eb60b944c15bac46aa3db31120"
+    },
+    {
+      "path": "client/Business/OrdinaryObjectActorAdapter.cs",
+      "bytes": 17180,
+      "sha256": "7ad6e8e8a8897f3f5ff1a8e12f4a4abc7fdb72544fa2f2dd96ec032cefe440ef",
+      "baselineGitBlob": "8699dd550503b4be1cf4818181d0be60be5060b5"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FixedShopPreview.cs",
+      "bytes": 8182,
+      "sha256": "09770afc874c60804814f327e07314cb0da7cddb76e7e7c31c573664a67ed239",
+      "baselineGitBlob": "0480115c80b8aad29c57953e0345b722906a9dca"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileSourceFixedLaunchOptions.cs",
+      "bytes": 3331,
+      "sha256": "1c489cccbc99e31c8dd9e01d5a2327e5a1276a0061205175ae989f95c0c74369",
+      "baselineGitBlob": "81dc76b231fa037057aacca1368830a258eb34a5"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/ISourceNpcPresentation.cs",
+      "bytes": 728,
+      "sha256": "43a05f2ca8f0ca9e55f1322465dfd979892d5e8ad4ad48ab999b74153b6494e1",
+      "baselineGitBlob": "ccfbcbcb73d553a23407a780ab4110ce7f26ec0b"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "bytes": 43245,
+      "sha256": "1aac8e22e22ca1886fe18cc0683fc563baf453b916dc47f8349ba631bc7633d4",
+      "baselineGitBlob": "16a6843ba592a03769c0c9da7074c56871c6d09a"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/SourceFixedRoster.cs",
+      "bytes": 13547,
+      "sha256": "b9e3259a0586feed8d4529b2057940771cf6fcd8214e50e150006aeeb0a09e67",
+      "baselineGitBlob": "d8241499939136741d543028bd8acb39e4df558c"
+    },
+    {
+      "path": "docs/source-world/fixed-client-placeholder/CLIENT.md",
+      "bytes": 3067,
+      "sha256": "f573099392f92e98ee5c76c5c883f51ccbd18b221d76a1cca21525414a2b44f6",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/source-world/fixed-client-placeholder/README.md",
+      "bytes": 7102,
+      "sha256": "263fd9c661aa1851e6958421c1e6d2cbd81c74b39d4501454a988a9da94da607",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/source-world/fixed-client-placeholder/client-verification.json",
+      "bytes": 1831,
+      "sha256": "2ccc4e4787f0ed27dafabd1b3e042f32684601289cf0b3aa6bfdfd109627755a",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "docs/source-world/fixed-client-placeholder/verification.json",
+      "bytes": 2883,
+      "sha256": "d7e09ca604bedea450cd6084e6d72809fce797f3d745ae9d6e6d6283635082fd",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "server-business/Online/New_CanonicalCreatureState.Fixed.cs",
+      "bytes": 3328,
+      "sha256": "c7eee76934a5d2e7cd608f189613f1b78b577b458c6408c0df1c42ecffb7b044",
+      "baselineGitBlob": "16b79be89716b43ebc51be7c89ebaa6071216332"
+    },
+    {
+      "path": "server-business/Online/SourceFixedPopulationPlan.cs",
+      "bytes": 10913,
+      "sha256": "1c7fc97d17be266bfb42d700a50c57c33e8ea3b18fe4087052fed7b2a60a2c50",
+      "baselineGitBlob": "ff2cb5d97b0c7c2bf1f4430eaac1488c855c1d31"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.Fixed.cs",
+      "bytes": 3113,
+      "sha256": "ec94d7ced3750a3c5a9b6eda9b091beec251e59b31604e0c1faaa96f90403555",
+      "baselineGitBlob": "4153a3245063298395ad1beeeb216cec00e03df0"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 21895,
+      "sha256": "2f424000b88d70fd621a5519238be3422aa1900adb05608681c5f6568dc06b97",
+      "baselineGitBlob": "d79cf5f78074d7aad1d93413fecf4e7bd88d2305"
+    },
+    {
+      "path": "shared/SourceVisuals/SourceFixedOriginVisualCatalog.cs",
+      "bytes": 16396,
+      "sha256": "7ec7d9b32b9c9e6f006a5b222d0734e70208cdeeb64d8948ee841d46161ccfd6",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+      "bytes": 20392,
+      "sha256": "4d7626c5973a94ecd89da3de45eaee89ec9aaa02ed2ce241c03811547a000797",
+      "baselineGitBlob": "dbe52cac5ae3e6e2029e59b2a7415b1affda82a1"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedRosterV1.cs",
+      "bytes": 19433,
+      "sha256": "531d00d7b78eb9199f7fa02341ef6060218299493431d039dcd598d047ecade9",
+      "baselineGitBlob": "176362bd293e033c98e19f7c8c2b6f7ce58f9fbe"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedTemplate.cs",
+      "bytes": 7788,
+      "sha256": "90b0d1c9fc26582643bcea01747de9faeaf697189686218fc64fd1af7c39f2d6",
+      "baselineGitBlob": "6e28c540a10b95d31b80c08bf97bc65b3fd5acbc"
+    },
+    {
+      "path": "shared/SourceWorld/SourceTypedFixedPlan.cs",
+      "bytes": 8216,
+      "sha256": "b3eecd22848b0f942a12b969b726aa2e6d8e4fc4130b34cc599f9de82de0a2b5",
+      "baselineGitBlob": "cbd4a6e010f73c933cb875a471cbc85f11129532"
+    },
+    {
+      "path": "tests/SourceFixedClientPlaceholder/Program.cs",
+      "bytes": 11213,
+      "sha256": "f83619f0a47a980fc8cf3e589db1b5d34227e6e881e8253dc0e330ac8fff0aa0",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedClientPlaceholder/SourceFixedClientPlaceholder.Tests.csproj",
+      "bytes": 722,
+      "sha256": "1a83fddb7a151225aab81db03f8128842a723330e5ae3b82ea4a69f3688f8f4e",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedOriginScope/Program.cs",
+      "bytes": 17106,
+      "sha256": "9ced8540f195d21dabaee93be0eff055d76c743c6e36911d2569af06e0286aa1",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedOriginScope/SourceFixedOriginScope.Tests.csproj",
+      "bytes": 912,
+      "sha256": "200c96fbb2f53eb766ea434db3520714698acd7f67c6b6328f2d7e016be6a090",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedOriginScope/legacy-v1-contract.json",
+      "bytes": 1003,
+      "sha256": "46c4386f6d968136524e05482c71a5e0a308cfdcfcf9d993efc553d5fcaf672c",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedPlaceholderPreparation/Program.cs",
+      "bytes": 5289,
+      "sha256": "d86245d137c955df5a7b2d22692824d8c4705cf1015e6d5085a29777be24264d",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceFixedPlaceholderPreparation/SourceFixedPlaceholderPreparation.csproj",
+      "bytes": 428,
+      "sha256": "078f0268f9d8499a4aeda288e7138a63afe5062b9ca71180672f37d5cd4dcce3",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tests/SourceTypedFixed/SourceTypedFixed.Tests.csproj",
+      "bytes": 1070,
+      "sha256": "87966f69db52adb58d7c05b736836d6ff1385e9884410c7f86bd74d478ed4594",
+      "baselineGitBlob": "4450f46c6e82f8f3525e3708da722fcff86e64f0"
+    },
+    {
+      "path": "tests/SourceVisualCapabilities/SourceVisualCapabilities.Tests.csproj",
+      "bytes": 520,
+      "sha256": "6a2a7745ab706889c918c099ab9baf5533ce3aab43c3d84cafe7c91d54224fba",
+      "baselineGitBlob": "31e00b8e4d09f64493759ea9a2c345d0312db232"
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-client-placeholder.prepare.template.json",
+      "bytes": 3133,
+      "sha256": "2aa15189f5e02c9eefdd381549b679b5e5ab60cac02641f8539d80da4612b1e7",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-empty-mappings-client-placeholder.v3.json",
+      "bytes": 1591,
+      "sha256": "7c55cf269c99f0fa23904c1b15cbec276f90699160f867d634f0b33ec45a288d",
+      "baselineGitBlob": null
+    },
+    {
+      "path": "tools/typed-fixed-runtime/configuration/gs100-placeholder-source-evidence.v3.json",
+      "bytes": 14188,
+      "sha256": "36c5dfd01817a29569039b4d856c2a9cf36b24180a32ccaa6ecfb5d8679310fa",
+      "baselineGitBlob": null
+    }
+  ],
+  "clientCodeManifestSha256": "048cd3190857cc59e47546012917fd5a82a1129a6c4231025efe22e45f931cf2",
+  "patchSha256": "51260bd01802ebb765b2b1094cd76f66b7e62980ba1c3edfb52d3954283f2440"
+}

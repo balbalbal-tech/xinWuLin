@@ -28,7 +28,7 @@ public partial class BusinessMain
         if (!MobileFixedNpcSelectionReady(owner) || owner.OrdinaryScope is not { } scope ||
             !scope.Current(target) || !target.Alive || owner.SourceFixedRoster!.Find(target.Guid) is not { Current:true } source ||
             !ReferenceEquals(scope.FindSourcePresentation(target.Guid),source) || source.OwnerInstance != scope.Instance ||
-            source.Visual.Client.PresentationKind != Jianxia2.Shared.SourceVisuals.SourceVisualPresentationKind.FixedIdleOnly) return false;
+            source.PresentationDescriptor.PresentationKind != Jianxia2.Shared.SourceVisuals.SourceVisualPresentationKind.FixedIdleOnly) return false;
         var unit = target.Snapshot().Body.Unit;
         return !unit.IsDead && !unit.Move.IsMoving;
     }

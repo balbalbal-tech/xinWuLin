@@ -192,7 +192,7 @@ public sealed partial class SourceWorldStartup
                 throw new InvalidDataException("fixed_population_absolute_visual_paths");
             // Independent catalog: never add fixed mappings to the old dynamic wire catalog,
             // whose exact template-count closure remains unchanged for old receivers.
-            var fixedVisuals=SourceVisualCatalog.Load(ReadBounded(fixedConfig.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes),
+            var fixedVisuals=SourceVisualCatalog.LoadForFixedPopulation(ReadBounded(fixedConfig.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes),
                 ReadBounded(fixedConfig.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes),fixedConfig.VisualEvidenceSha256);
             if(fixedVisuals.Bindings.Any(b=>b.Client.PresentationKind!=SourceVisualPresentationKind.FixedIdleOnly))
                 throw new InvalidDataException("fixed_population_catalog_capability");

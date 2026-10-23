@@ -1,0 +1,53 @@
+{
+  "kind": "fixed-placeholder-code-verification-v1",
+  "hostBuildErrors": 0,
+  "hostBuildWarnings": 0,
+  "syntheticScopeChecks": 65,
+  "legacyChecks": [
+    12,
+    14,
+    13
+  ],
+  "actualGs100": {
+    "checks": 199,
+    "sourceRecords": 38,
+    "ready": 38,
+    "templates": 20,
+    "placeholderRecords": 38,
+    "recoveredManagedRootsCreated": 38,
+    "recoveredManagedRootsRetired": 38,
+    "worldMembershipActivated": false,
+    "syntheticTransportUids": true,
+    "sourceIdentityUnchanged": true,
+    "shopGranted": false,
+    "gameRun": false,
+    "deployed": false,
+    "Identity": {
+      "Version": 2,
+      "Profile": "NEW-fixed-region-presentation-v2",
+      "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+      "FixedPlanSha256": "dbb59135f04b8c944c57f24e83fe4e62aa248cca66e2cb5ddf807fc85f4f18a9",
+      "VisualCatalogSha256": "7c55cf269c99f0fa23904c1b15cbec276f90699160f867d634f0b33ec45a288d",
+      "InitializationPolicySha256": "c5d8756ba932ba3cf8c6b43e9a689d9dd8d33e9f3c2db395e70404008ed34516",
+      "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+      "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    }
+  },
+  "buildProvenance": "Independent spacing-integrated-1915 source copy plus exact independently verified changed production paths and candidate overlays; not claimed a complete latest-main snapshot. Client full build and independent review recorded separately.",
+  "evidenceSha256": {
+    "r2-root-build.log": "56f72709feebc141181b751050e18545de09f9b8981cc70e320aa3c83e1c3dd9",
+    "r2-root-result.log": "b8509f326768f975662407483c215029f73d22083d3c2d8e28d7405117d3ee01",
+    "r2-scope-build.log": "30d32e4121c13158cc73a82eccd58a2e06295abc494660ced43c1b386be69656",
+    "r2-scope-result.log": "008d1322b1cd457caa15d57829cc7a322291d56e8c32acd49579c7905d0b26fb",
+    "legacy-wire-oracle.log": "af6cabe258170bca279834bc9460c6ff89087e53e1d562d03a7f6da254809b1d",
+    "r2-legacy-SourceVisualCapabilities-build.log": "257e7edf4620743626314085f8021021eb1e6331de8aa78ba3c3ea6c1d0aaf27",
+    "r2-legacy-SourceVisualCapabilities-run.log": "60b1d55997a7d1e4f1b8f9e9c9b9681c0f851a3991ae1ca5ed52f9e47b8b82cc",
+    "r2-legacy-SourceTypedFixed-build.log": "7949ec4ba78464d1fffc8973a4ceb53163c261756e72d132a92ec7688a93de0f",
+    "r2-legacy-SourceTypedFixed-run.log": "c0c38d5199f234e399ece34e05fd38606fc2a9fea1159a62509872a74e4d3443",
+    "r2-legacy-SourceFixedSharedVisual-build.log": "f4a811bb656a6586d5241877c5ae3ff958811d087faea93b564f62fd534999a8",
+    "r2-legacy-SourceFixedSharedVisual-run.log": "53136e19b9c69034c7725700b42a9a2b897442de446da0a9dadfb4e56c292386"
+  },
+  "originalAssetsIncluded": false,
+  "defaultConfigurationChanged": false,
+  "revision": "r2 adds public admission anti-downgrade independent of Host binding order"
+}

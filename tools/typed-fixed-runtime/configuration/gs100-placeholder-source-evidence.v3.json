@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 3,
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "sourceTemplates": [
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原储物柜",
+      "sourceTemplateLookupHash": 1638078857,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "290bb63c39aef3614a274f37d68156f240e88ef90fc770a3d034e6e75702b58c",
+      "templatePhysicalLine": 238,
+      "rawRowIncludingNewlineSha256": "1e6f243e9e5beefadf8c270b013d046256e2455773af5f1cb5c6bbbcffa4354e",
+      "npcResType": "中原储物柜"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原当铺老板",
+      "sourceTemplateLookupHash": 3644431387,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "02d84fac8e24ff008d9b6a2febb271904ec28594f10b403d187c2b6149fad5e0",
+      "templatePhysicalLine": 235,
+      "rawRowIncludingNewlineSha256": "a127cee813f13372d4e10ee41c99d7491401298653f58b5011c04f81bd8afb99",
+      "npcResType": "中原当铺老板"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原武器店老板",
+      "sourceTemplateLookupHash": 4243281151,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "387f501afec74765d158686ce8292a911784340b6f2e8c6c451fd4f88ac13444",
+      "templatePhysicalLine": 220,
+      "rawRowIncludingNewlineSha256": "611d743558f4720aa1ebcd2cd361805132aaf5f741311ab77717370dcd27b690",
+      "npcResType": "中原武器店老板"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原玉器老板",
+      "sourceTemplateLookupHash": 2350784985,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403",
+      "templatePhysicalLine": 223,
+      "rawRowIncludingNewlineSha256": "a09ca04f958c32b9dc0867de508e6414418dd78ff6dbf06da1611af03692ae18",
+      "npcResType": "中原玉器老板"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原绸缎庄老板",
+      "sourceTemplateLookupHash": 138834290,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "a64737080825886f1b725be42990a84ad0fa909493dc19d0b7784a6c71a87be8",
+      "templatePhysicalLine": 226,
+      "rawRowIncludingNewlineSha256": "5b881a4b449b295fd64cc939557f9425c173457ad59466593c562b7e4f43cdb6",
+      "npcResType": "中原绸缎庄老板"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原药店掌柜",
+      "sourceTemplateLookupHash": 832286847,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "3989fc7e7fa5706fee947835e807aea6b4d6dad7d8ea8b880aad42fab7bfc3c3",
+      "templatePhysicalLine": 214,
+      "rawRowIncludingNewlineSha256": "3245e72151f9c6adc63c96c2ac963bcd9a1f0d5c711118842fa9e2b5c4c94717",
+      "npcResType": "中原药店掌柜"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原铁匠师傅",
+      "sourceTemplateLookupHash": 3806457234,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "33b2272946ea80243429f4047d0a5164d78222a204a27293a65a8265921abaa1",
+      "templatePhysicalLine": 232,
+      "rawRowIncludingNewlineSha256": "5f73f4e1155d636b87d84c2620652c301a9881d8948f590f8dafd8ad50e33eab",
+      "npcResType": "中原铁匠师傅"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中原马车船夫",
+      "sourceTemplateLookupHash": 1512747514,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "ea3478a77c6120a3695108231467b4590c372a192cccb737b7665b10b75ad2fb",
+      "templatePhysicalLine": 229,
+      "rawRowIncludingNewlineSha256": "1e3c0f0b03c897eae79249e83e55c232bd423beaaa77b12021fc50adfa64dcf8",
+      "npcResType": "中原马车船夫"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "中年瘦官吏1",
+      "sourceTemplateLookupHash": 3925949489,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "6c93e0fbdafd913a4d7bb38a1d16574fa4009a5e06e10760e62966be28e30ec2",
+      "templatePhysicalLine": 447,
+      "rawRowIncludingNewlineSha256": "278a6e495be05f97fb52b3c289c03c7ca9b2c30fda509667f0bf3573aa8c3797",
+      "npcResType": "中年瘦官吏1"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "书生",
+      "sourceTemplateLookupHash": 3984915827,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "0c26ab33f99dd3cddb42fd2220c71515e5a82b90f8da4bf27a82b5857e88653e",
+      "templatePhysicalLine": 452,
+      "rawRowIncludingNewlineSha256": "b5c0af7698e9a0e9769507aba6076d94e1f4ce47dc0b953e96969e767454309d",
+      "npcResType": "书生"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "城市流氓",
+      "sourceTemplateLookupHash": 2291492456,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "000fb8a31889d0fe9410be92fb689b6dfeb417813fa083e9c332499842d75bfd",
+      "templatePhysicalLine": 411,
+      "rawRowIncludingNewlineSha256": "a078d2cd02629b9a0ca920e82a21fddaa7d7fb13e33e8be0a134c2992e779035",
+      "npcResType": "城市流氓"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "城门卫兵",
+      "sourceTemplateLookupHash": 2461702692,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "b4d4e43f779d1cbcfd2662bf197cd90022d380803b85da42a72937764a20d3ff",
+      "templatePhysicalLine": 410,
+      "rawRowIncludingNewlineSha256": "0d2739903c35aa4dbd92cadc883eaffbe486254cf0ad77c4a788785126aeb469",
+      "npcResType": "城门卫兵"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "官府衙役",
+      "sourceTemplateLookupHash": 890818584,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "07c3d39e1ce204fd942a7911940659524c1dc9af83f198af795f6b0cea90d523",
+      "templatePhysicalLine": 412,
+      "rawRowIncludingNewlineSha256": "cc015818ad8c60b0e90b5b053fa85790cf7c637f9bb0066cf4738723223f4a41",
+      "npcResType": "官府衙役"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "江湖俊杰",
+      "sourceTemplateLookupHash": 1778379078,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "d790b5d1a49a561c47113e82624596d82d6585528dd4e0fbbfc22617828ce6d8",
+      "templatePhysicalLine": 414,
+      "rawRowIncludingNewlineSha256": "e8f88b99a3b8689fb119c7bbb765b8471a490472f597a0d18ce0c8a831e88e7d",
+      "npcResType": "江湖俊杰"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "江湖豪杰",
+      "sourceTemplateLookupHash": 1772726067,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "345636bd4bc94d11d4fb8fb1fc44e27d24456a839df5d0cdb8740d3458fae49e",
+      "templatePhysicalLine": 415,
+      "rawRowIncludingNewlineSha256": "53920dd8123d6ff5a3b44bab174fc5db1c2526dc71dcf426e1fa835c0501e13d",
+      "npcResType": "江湖豪杰"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "王安石",
+      "sourceTemplateLookupHash": 3126502827,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "aacd8ccb23617f9556540badb31902605ddcef6dba6a409a1e2fc0f17c5626db",
+      "templatePhysicalLine": 246,
+      "rawRowIncludingNewlineSha256": "3907f0d0f97056aced84387cdfd747aba6cfd59b015fb1c766201586c81c70cc",
+      "npcResType": "王安石"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "童女1",
+      "sourceTemplateLookupHash": 2522552584,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "2da46fb3f514ab77cc869f9ed184c0c3440ab7215f03ad2caf978183ca3e8cd2",
+      "templatePhysicalLine": 277,
+      "rawRowIncludingNewlineSha256": "e0b58d9acbc6c185d0ad99ec370d99d1ba6d29f30277f0810ce2dbd5152f0371",
+      "npcResType": "童女1"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "职能武林盟主1",
+      "sourceTemplateLookupHash": 2750908553,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "b4268739d1fe4fffe15e13337841b95d4f4a9ea8abd5fb788d55bdd16225162d",
+      "templatePhysicalLine": 450,
+      "rawRowIncludingNewlineSha256": "29661175fa2f043785d594ebb49c0b7b44ffd341f5724abc7b2b1aa78b95f881",
+      "npcResType": "职能武林盟主1"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "谪臣",
+      "sourceTemplateLookupHash": 3992139755,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "7f42ced8c2d626f62bc25ca398b5cefba301f3577496b03bc73f435b97f76902",
+      "templatePhysicalLine": 248,
+      "rawRowIncludingNewlineSha256": "1c2119604d974c314d7e1a39d777d9e4f24a63fce36626bfa1113621b3756069",
+      "npcResType": "谪臣"
+    },
+    {
+      "sourceGsMapId": 100,
+      "sourceTemplateKey": "邵雍",
+      "sourceTemplateLookupHash": 3984975740,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "3ba357b48e2e40dff101148cd3078cf9db890acd0bd02e0fb3b574fccae6cebf",
+      "templatePhysicalLine": 242,
+      "rawRowIncludingNewlineSha256": "0b9d995cde7c18e0635016af6c81711dd639581b30696e541b2d299886b4be3c",
+      "npcResType": "邵雍"
+    }
+  ],
+  "clientDescriptors": [
+    {
+      "descriptorId": "NEW-gs100-npc_10070-body-idle-v2",
+      "mobileMapId": 25,
+      "prototypeId": 1439,
+      "modelId": 4116,
+      "clientName": "药店老板",
+      "prototypeRowSha256": "c3d1790a19140e9169bb1015f21644386b5907ee1ab51328ba6866903577148d",
+      "modelRowSha256": "73d2fa007c3e4f68e81ed9f4b9554d5953a1d87f60b490a0720fa529857c69ee",
+      "resourceName": "npc_10070",
+      "modelScale": 1,
+      "scene": "res://assets/characters/npc_10070.gltf",
+      "sceneGitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6",
+      "bufferPath": "res://assets/characters/npc_10070.bin",
+      "bufferGitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1",
+      "bufferByteLength": 88016,
+      "texturePath": "res://assets/characters/textures/158eccdb9efa506b.png",
+      "textureGitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/NPC/npc_10070.prefab",
+          "gitBlob": "2a9e2c1e36fe02128b5bf3745d2d5fb83b62146d"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/npc_10070.mat",
+          "gitBlob": "4577d2c7471275bc69f7ebff819b80b283f9b0bf"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/npc_10070_2.asset",
+          "gitBlob": "e0b91503354b5be24d84a5cbba098b2a625caaad"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/npc_10070.png",
+          "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_156.anim",
+          "gitBlob": "2fa80a510d0d8a3eda0eb1f8e956c8fe91b1e27a"
+        }
+      ],
+      "animations": [
+        "idle"
+      ],
+      "presentationKind": "FixedIdleOnly"
+    }
+  ],
+  "fixedOrigins": []
+}
