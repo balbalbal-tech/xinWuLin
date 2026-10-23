@@ -20,7 +20,8 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     string SourceInventorySha256,string MapsPackageSha256,string NavigationSha256,string ExpectedPlanSha256,
     string VisualCatalogPath,string VisualEvidencePath,SourceWorldLooseInput[] LooseFiles,
     int? LaunchSchemaVersion=null,SourceRuntimeMapBindingReference? RuntimeMapBinding=null,
-    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null,SourceWorldPopulationLimitsConfiguration? PopulationLimits=null,string? DynamicCatalogMode=null,string? InputPinMode=null);
+    SourcePopulationCatalogReference? PopulationCatalog=null,string? VisualEvidenceSha256=null,SourceFixedPopulationConfiguration? FixedPopulation=null,int? PlanVersion=null,SourceWorldPopulationLimitsConfiguration? PopulationLimits=null,string? DynamicCatalogMode=null,string? InputPinMode=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedShopPreviewConfiguration? ShopPreview=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed partial class SourceWorldStartup
@@ -38,6 +39,7 @@ public sealed partial class SourceWorldStartup
     public SourcePopulationCatalog? PopulationCatalog {get;}
     public SourceFixedPopulationPlan? FixedPopulation {get;}
     public SourceRuntimeMapBinding RuntimeMapBinding=>RuntimeMapBindings.ActiveSourceDisplayBinding;
+    public SourceFixedShopPreviewCatalog? ShopPreview {get;}
     public SourceWorldIdentity Identity {get;}
     public SourceWorldPublicContract PublicContract {get;}
     private readonly string mapsPath,navigationPath;
@@ -55,6 +57,11 @@ public sealed partial class SourceWorldStartup
         SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
         FixedPublicContract=CreateFixedPublicContract();
         if(fixedWorldV2&&FixedPublicContract is null)throw new InvalidDataException("fixed_world_v2_contract_required");
+        if(configuration.ShopPreview is not null)
+        {
+            if(planV2 is null||fixedPopulation is null||FixedPublicContract is null)throw new InvalidDataException("fixed_shop_preview_requires_fixed_v2");
+            ShopPreview=SourceFixedShopPreviewCatalog.Compile(configuration.ShopPreview,fixedPopulation,FixedPublicContract);
+        }
     }
     public NewMobilePopulationBudget Budget()
     {
@@ -66,7 +73,7 @@ public sealed partial class SourceWorldStartup
     {
         if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
         var current=Load(ConfigurationPath,maps,nav);
-        if(current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
+        if(current.ShopPreview?.Identity!=ShopPreview?.Identity||current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
         return current;
     }
     public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)

@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "stage": "startup-source-preview-compiler-no-live-interaction",
+  "requiresWireManifest": "1203b7a611a27448d90c155cf626a122d0153af9045431774e01e54b73709844",
+  "csharpExecuted": false,
+  "files": [
+    {
+      "path": "docs/SourceFixedShopPreview/SOURCE_INPUT.md",
+      "bytes": 4940,
+      "sha256": "b6747c81f6eaa8bb295754c6f3d46047270dc6408ef8bbd181ae7649b284f46f",
+      "change": "new"
+    },
+    {
+      "path": "server-business/Online/SourceFixedShopPreviewCatalog.cs",
+      "bytes": 12165,
+      "sha256": "d220ac9fbfc73174a38687cebe2d2bf38e87c83f5fbefa8a827e2e32e24c61bf",
+      "change": "new"
+    },
+    {
+      "path": "server-business/Online/SourceWorldStartup.cs",
+      "bytes": 19569,
+      "sha256": "2934b98db2337656e70c1ab915ddafa087805a52ec66232405824567c8cd1b36",
+      "change": "modify",
+      "baselineGitBlob": "695c183dec4301770294f059fde3d791bbbdfc79"
+    },
+    {
+      "path": "tests/test_fixed_shop_preview_source_model.py",
+      "bytes": 1955,
+      "sha256": "91c2328e44c3812fcc662f179b0fa076dfb142bd6623d411a3926b7499bdb6ce",
+      "change": "new"
+    }
+  ],
+  "supersedesManifest": "b76e15be8e9422d85fa561119e0b35882745fe5605281d4cf93163dd46c6c2ce"
+}

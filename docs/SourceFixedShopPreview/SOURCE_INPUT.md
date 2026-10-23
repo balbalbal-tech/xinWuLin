@@ -1,0 +1,24 @@
+# Optional startup source preview compiler, stage 2
+
+Dependency: SourceFixedShopPreviewWire.cs from the separately reviewed stage1. This batch actually consumes optional SourceWorldLaunchConfiguration.ShopPreview at validated startup and Revalidate; it is not a detached diagnostic importer. It still grants no live interaction or network action. Host proof/dispatch, client public-contract export and UI are subsequent stages.
+
+Default ShopPreview=null preserves the existing path, plan/identity and omitted serialization. Enabling it requires the actual fixed-v2 population and full fixed public contract. Compiler compares all six fixed identity digests with population, then each configured OriginIdentity against the real typed fixed plan. No NPC name, map ID branch or SourceSpawnId substitution is involved. Existing blocked preallocations remain blocked and contribute their precise blocker to preview catalog identity; no source missing mapping/navigation/projection becomes ready through preview.
+
+ShopPreview configuration fields:
+- version:1
+- sourceRevisionSha1:5988037fa7f800370581c30c23d3b12a37655a9c
+- nativeSemantics:GS-ecc28850-static-sale-index-v1
+- buySell and goods: each {path:absolute explicit input file,sha256:expected actual bytes}
+- bindings: at most64 entries, each {originIdentitySha256,scriptVirtualPath,script:{path:absolute explicit file,sha256},saleArgument}
+
+The first audited semantics profile pins buysell SHA73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee and goods SHAb368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56. It supports all source Sale rows under these tables and binary, not only30. It is deliberately not a claim that a changed binary/table revision has the same semantics. A new revision requires an explicit reviewed semantics profile, not one C# branch per merchant/map. Actual bytes are bounded to1MiB/table and64KiB/script and verified before parsing. No shell/native/Lua evaluation occurs.
+
+Each binding decodes the exact plan.ScriptRawHex using strict GBK. Only canonical backslash script paths are allowed; traversal, control characters and nonzero hidden NUL suffix are rejected. It must equal configured scriptVirtualPath. Script file actual SHA must match its explicit pin. Accepted executable script shape is only a main function containing one literal Sale(positiveInteger) call, optional semicolons and ordinary line comments. Other instructions, function calls, arithmetic, conditions, long comments/strings or non-ASCII syntax whitespace are rejected. The actual parsed Sale value must equal configuration. This is a narrow statically supported script capability, not a general Lua interpreter or proof of arbitrary script conditions.
+
+Native index rules: Sale-1 internal index becomes table row+2; source buySell physical row Sale+1 is retained with its original CRLF digest. Positive goods reference resolves physical goods line reference+1. Empty/-1 slots stay absent; zero and other nonpositive references are explicitly unsupported, not silently interpreted as empty. Source columns1–4, nullable source level cell, col7 source quantity parameter and original annotation are retained. Blank col7 receives the observed getter default1. Source quantity is NOT available inventory or buyable stock; annotations are NOT verified client item names. FinalPrice/Currency remain null. No Unity itemTypeId/uiType, icon or fallback name is invented.
+
+Source bytes, origin/script/stock identities, exact fixed plan identity, ready origin subset and blocked reasons participate in catalog identity. Revalidate reloads actual source snapshots and rejects identity changes. Catalog exposes defensive array copies. File paths are deployment inputs, not exported source identity; the script byte pin and canonical region script reference remain authoritative. Native binary files are neither loaded nor shipped by the compiler.
+
+The actual compiler has not run because C# SDK is unavailable. Five Python parser/index boundary models passed, and the actual pinned241-byte drugstore script parsed to30 under that model. These are not C# integration tests. No final GS100 preview public contract, ready-count or live menu is claimed. Empty/default configuration does not send any2990 traffic. Explicit new preview clients require the paired new server version; accepting fixed visuals alone is not server shop capability discovery. The forthcoming new server must recognize2990 and locally refuse absent configuration rather than treat it as unknown opcode.
+
+Correction v2: canonical script path uses the exact verbatim C# prefix @"\script\". Script lexical preparation converts both CRLF and bare CR to LF before removing line comments, so a bare CR cannot hide an extra active statement. The negative -- comment\rAddItem(1);\nfunction main() Sale(30) end case is explicitly rejected; ordinary CR-only and original CRLF literal scripts remain accepted.
