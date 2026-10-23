@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "adapterPolicy": "NEW",
+  "adapterId": "NEW-gs100-selected-original-body-idle-v2",
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "ordinaryWorldActivation": false,
+  "matchingPolicy": "explicit-source-identity-only",
+  "missingMappingPolicy": "fail-closed",
+  "evidenceSha256": "021cf57347dea3732d40286243ae0d9b869173ac53e50af480083c21a411e90b",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "mappings": [
+    {
+      "source": {
+        "sourceGsMapId": 100,
+        "sourceTemplateKey": "中原药店掌柜",
+        "sourceTemplateLookupHash": 832286847,
+        "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+        "templateRowSha256": "3989fc7e7fa5706fee947835e807aea6b4d6dad7d8ea8b880aad42fab7bfc3c3",
+        "templatePhysicalLine": 214,
+        "rawRowIncludingNewlineSha256": "3245e72151f9c6adc63c96c2ac963bcd9a1f0d5c711118842fa9e2b5c4c94717",
+        "npcResType": "中原药店掌柜"
+      },
+      "client": {
+        "descriptorId": "NEW-gs100-npc_10070-body-idle-v2",
+        "mobileMapId": 25,
+        "prototypeId": 1439,
+        "modelId": 4116,
+        "resourceName": "npc_10070"
+      }
+    }
+  ]
+}

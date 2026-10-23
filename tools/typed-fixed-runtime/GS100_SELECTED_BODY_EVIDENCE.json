@@ -1,0 +1,164 @@
+{
+  "kind": "NEW-selected-original-body-idle-only",
+  "originalHistoricalGsForeignKey": "UNKNOWN",
+  "existingConvertedAssetBytesReverified": true,
+  "originalPrefabAllAnimationsRecovered": false,
+  "rendererExecuted": false,
+  "manifestRow": {
+    "id": "npc_10070",
+    "scene": "res://assets/characters/npc_10070.gltf",
+    "vertices": 341,
+    "triangles": 426,
+    "skin_count": 1,
+    "animations": {
+      "idle": {
+        "source": "Assets/Resources/stand_156.anim",
+        "duration": 1.0,
+        "tracks": 90,
+        "unmatched_paths": [],
+        "loop": true
+      }
+    },
+    "warnings": [],
+    "source_files": [
+      "Assets/AssetUse/NPC/npc_10070.prefab",
+      "Assets/Material/npc_10070.mat",
+      "Assets/Mesh/npc_10070_2.asset",
+      "Assets/Resources/stand_156.anim",
+      "Assets/Texture2D/npc_10070.png"
+    ],
+    "buffer_bytes": 88016,
+    "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
+    "kind": "skinned_prefab"
+  },
+  "verifiedFiles": [
+    {
+      "key": "unity/Assets/Material/npc_10070.mat.meta",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Material/npc_10070.mat.meta",
+      "byteCount": 227,
+      "gitBlob": "9fe4cbab569008461f1366723a580b09c6fee4dc",
+      "sha256": "8521cc78989ea2a38c114c8b82d96282d2be5b75a9d833ca7c6333a622e693b1"
+    },
+    {
+      "key": "unity/Assets/Material/npc_10070.mat",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Material/npc_10070.mat",
+      "byteCount": 1220,
+      "gitBlob": "4577d2c7471275bc69f7ebff819b80b283f9b0bf",
+      "sha256": "bf22e5d65f83419e188d637b9cd9634ff6db013b50f23f3b5117483b9d1a0492"
+    },
+    {
+      "key": "unity/Assets/Texture2D/npc_10070.png.meta",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Texture2D/npc_10070.png.meta",
+      "byteCount": 2519,
+      "gitBlob": "8639ce26811c98fb10a9d79e47d6d50a11b9a8e5",
+      "sha256": "34920a5d450c359219812de033f0f33dd9b545474ed5dd3d250fad69f9ca35ba"
+    },
+    {
+      "key": "unity/Assets/Mesh/npc_10070_2.asset.meta",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Mesh/npc_10070_2.asset.meta",
+      "byteCount": 227,
+      "gitBlob": "10c7eecbcf8cfd522d58d3849b5315acf8fb5eba",
+      "sha256": "9c8014b7f5d32a069e69e4c1bf20780357868d14e83f91acf28487574cc58718"
+    },
+    {
+      "key": "unity/Assets/Mesh/npc_10070_2.asset",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Mesh/npc_10070_2.asset",
+      "byteCount": 72246,
+      "gitBlob": "e0b91503354b5be24d84a5cbba098b2a625caaad",
+      "sha256": "adbac9bf146ff3cf48d16724d98456d7ec5f6a95208842a31d5b5b6c1b5cb5f3"
+    },
+    {
+      "key": "unity/Assets/Resources/stand_156.anim.meta",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Resources/stand_156.anim.meta",
+      "byteCount": 227,
+      "gitBlob": "18122b4f2956b609523becac0269166823c0574d",
+      "sha256": "f3809a7cc681f996c7e703082a86362866d07035281cd941de3507ecbe0301ca"
+    },
+    {
+      "key": "unity/Assets/Resources/stand_156.anim",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Resources/stand_156.anim",
+      "byteCount": 132129,
+      "gitBlob": "2fa80a510d0d8a3eda0eb1f8e956c8fe91b1e27a",
+      "sha256": "d60936d3755c479b595d61c07c469a268ff653f9a916abc1c1aa06c6854316ed"
+    },
+    {
+      "key": "unity/Assets/AssetUse/NPC/npc_10070.prefab.meta",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/AssetUse/NPC/npc_10070.prefab.meta",
+      "byteCount": 321,
+      "gitBlob": "40ced48acf4e7812b3e7b3cdcf307e836e13abde",
+      "sha256": "2c6aa794bbb9191c563692fb1b3c61dca8059aae6b24e3d7cc394cd9c63bc716"
+    },
+    {
+      "key": "unity/Assets/AssetUse/NPC/npc_10070.prefab",
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/AssetUse/NPC/npc_10070.prefab",
+      "byteCount": 33372,
+      "gitBlob": "2a9e2c1e36fe02128b5bf3745d2d5fb83b62146d",
+      "sha256": "435fbe94da1a3ae1d8119ca6e6d066b55a509df335039c20f13c5ab6a3ef37f0"
+    },
+    {
+      "key": "xin/client/assets/characters/manifest.json",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+      "path": "client/assets/characters/manifest.json",
+      "byteCount": 1668151,
+      "gitBlob": "048f41359d6f356e250687a5ec260afea2e28e82",
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+    },
+    {
+      "key": "xin/client/assets/characters/npc_10070.gltf",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+      "path": "client/assets/characters/npc_10070.gltf",
+      "byteCount": 42169,
+      "gitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6",
+      "sha256": "ee5e927a59ce44dcfeaafbf51d83c69e347414ffcc84fcc78bbe45c612dea182"
+    },
+    {
+      "key": "xin/client/assets/characters/npc_10070.bin",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+      "path": "client/assets/characters/npc_10070.bin",
+      "byteCount": 88016,
+      "gitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1",
+      "sha256": "6fc7e8d028f1b7ecc6aeabf5393b3d6f13aa720d2d7df6085f5dcfbe4e069d31"
+    },
+    {
+      "key": "xin/client/assets/characters/textures/158eccdb9efa506b.png",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+      "path": "client/assets/characters/textures/158eccdb9efa506b.png",
+      "byteCount": 19891,
+      "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+      "sha256": "158eccdb9efa506bcd34fc6c773f4051e0b88143fa7ec797ec73e1eefcbaf3d8"
+    }
+  ],
+  "sourceRowEvidence": "docs/source-world/fixed-visual-original-row-evidence.json",
+  "gsRowIdentity": {
+    "sourceGsMapId": 100,
+    "templateKey": "中原药店掌柜",
+    "lookupHash": 832286847,
+    "physicalLine": 214,
+    "templateRowSha256": "3989fc7e7fa5706fee947835e807aea6b4d6dad7d8ea8b880aad42fab7bfc3c3",
+    "rawRowIncludingNewlineSha256": "3245e72151f9c6adc63c96c2ac963bcd9a1f0d5c711118842fa9e2b5c4c94717"
+  },
+  "worldReady": false,
+  "remainingGate": "GS100 to mobile25 projection/navigation must be independently configured and verified; this visual catalog does not authorize placement or instances."
+}
