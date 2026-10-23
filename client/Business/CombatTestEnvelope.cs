@@ -110,7 +110,7 @@ internal static class CombatTestEnvelope
         if(s.Map==105&&s.Combat is null)return false;
         return s.Combat is null||Combat(s.Combat,s.Map);
     }
-    internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","travel-out"];
+    internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","grant-configured-equipment","travel-out"];
     private static readonly string[] FieldActions=["travel-return","reset-monsters"];
     private static bool Skill(CombatTestSkillSnapshot? s) => s is not null&&s.SkillId>0&&Text(s.Name,256,false)&&s.Faction>=0&&s.Route>=0&&
         s.Level>0&&s.MaxLevel>=s.Level&&s.MaxLevel<=10000&&s.Type>=0&&Text(s.Classification)&&Text(s.ExecutionKind,128,false)&&

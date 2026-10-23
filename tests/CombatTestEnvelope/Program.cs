@@ -11,6 +11,11 @@ var reply=new CombatTestReply{RequestId=new string('1',32),RequestOpcode=CombatT
 bool Read(CombatTestReply value)=>CombatTestEnvelope.TryReply(new Packet(CombatTestOp.Reply,WireJson.Encode(value)),out _);
 bool Json(JsonObject value)=>CombatTestEnvelope.TryReply(new Packet(CombatTestOp.Reply,Encoding.UTF8.GetBytes(value.ToJsonString())),out _);
 Check(Read(reply),"fresh_test_player_without_grants");
+Check(CombatTestEnvelope.TownActions.Contains("grant-configured-equipment",StringComparer.Ordinal),"configured_batch_action_reaches_controller_town_gate");
+Check(state.Menu.Count==7,"actual_seven_option_host_menu_shape");
+Check(!Read(reply with{State=state with{Menu=state.Menu.Where(m=>m.Action!="grant-configured-equipment").ToArray()}}),"missing_configured_batch_option_rejected");
+Check(!Read(reply with{State=state with{Menu=state.Menu.Select(m=>m.Action=="grant-configured-equipment"?m with{Action="grant-configured-anything"}:m).ToArray()}}),"unknown_configured_action_rejected");
+Check(!Read(reply with{State=state with{Menu=state.Menu.Append(state.Menu.Single(m=>m.Action=="grant-configured-equipment")).ToArray()}}),"duplicate_configured_batch_option_rejected");
 Check(Read(reply with{Accepted=false,Saved=false,State=null,Code="combat_test_recovery_required"}),"matched_recovery_shape_preserved_for_controller");
 Check(Read(reply with{State=null}),"accepted_null_preserved_for_controller_recovery_not_success");
 Check(Read(reply with{Saved=false}),"accepted_unsaved_preserved_for_controller_recovery");

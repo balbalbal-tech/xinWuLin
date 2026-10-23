@@ -1,0 +1,17 @@
+{
+  "baseCommit": "30b93108f784d1a2ee9905eb8cc8b74a87c48784",
+  "files": [
+    {
+      "path": "client/Business/CombatTestEnvelope.cs",
+      "baselineBlob": "975ba85c618497a672436425b5f3e93f6ca9a256",
+      "sha256": "895e1e09da3170219ddae05d3c4dc9e47ca58e0a5354952bb9afe9961dde1e73"
+    },
+    {
+      "path": "tests/CombatTestEnvelope/Program.cs",
+      "baselineBlob": "49494c05aa14bb6d9bed870d6fe325b30e932f5d",
+      "sha256": "5774cb7ca5e1f5bed3b04989539a096100779cb87ec662ad97987b5cdce2bdc9"
+    }
+  ],
+  "validation": "Static seven-menu parity and existing three controller TownActions consumers checked; C# tests prepared but not run. No gameplay acceptance.",
+  "scope": "Fix missing batch action in strict client transport/menu/controller whitelist. Selected-item actions not enabled in this batch."
+}
