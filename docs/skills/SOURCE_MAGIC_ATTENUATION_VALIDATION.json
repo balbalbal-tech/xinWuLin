@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "b2e23b85f6744c290c300432f86ba18317ddf7ba59c6ae14e6857d5337d5204d"
+  },
+  "run": {
+    "checks": 132141,
+    "logSha256": "3b1db4f835991f2d1fff6a4ecd9091882a5804a00fb0d6239bc9b3a5dace2ba5",
+    "scope": "Actual isolated pure C# model; not GS, Host, client, NPC, network or game execution"
+  },
+  "compiledInputs": [
+    {
+      "path": "server/GS/SourceMagicAttenuation/Recovered.GsSourceMagicAttenuation.csproj",
+      "sha256": "81a11b71aab9b5efa3bac5ca5b868b594f03ba4b3f72c7c07e62725968b91b78"
+    },
+    {
+      "path": "server/GS/SourceMagicAttenuation/Recovered_MagicAttenuation.cs",
+      "sha256": "f56451f2dbfec09556309dc49993f688848a7ee0003496700c0a15dde7d13f55"
+    },
+    {
+      "path": "tests/SourceMagicAttenuation/Program.cs",
+      "sha256": "4a869540160e188f2a87cea2a0f72923f082e81f7bcd36c5c87fc3cfceed65bf"
+    },
+    {
+      "path": "tests/SourceMagicAttenuation/SourceMagicAttenuation.csproj",
+      "sha256": "90d0879ee9c8aa5c842e93a614ed88f91d45c43ff8c4b8422c4372b8076d297f"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "Recovered.GsSourceMagicAttenuation.dll",
+      "sha256": "09794716f9ff616181568dd89113861711d184edb9668d9c5d96e31196f27010"
+    },
+    {
+      "name": "SourceMagicAttenuation.dll",
+      "sha256": "e054221900cc9b21902971b4540650456177716b465ac76b75b5c5f61c4ef926"
+    }
+  ]
+}

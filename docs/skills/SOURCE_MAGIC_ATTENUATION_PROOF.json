@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceTable": {
+    "path": "settings/skill/magic_attenuation.txt",
+    "gitBlob": "faceac7ae6f7f35213e7c1edc3748ee0b5cb9ee4",
+    "bytes": 455,
+    "tableSha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea",
+    "rowSha256": "290c71f542f43ab04bc1098ce25d4481f51d8f7922af69fc359f4ac74824ae8b",
+    "physicalLine": 5
+  },
+  "ranges": [
+    {
+      "purpose": "table_loader",
+      "startVirtualAddress": "0x70ef04",
+      "endExclusiveVirtualAddress": "0x70f234",
+      "fileOffset": 3206916,
+      "bytes": 816,
+      "sha256": "9e825cb42b6369a4e20c2a63739033576ff975b993b150394e4c9b0300693a29"
+    },
+    {
+      "purpose": "attenuation_tail",
+      "startVirtualAddress": "0x712aee",
+      "endExclusiveVirtualAddress": "0x712dff",
+      "fileOffset": 3222254,
+      "bytes": 785,
+      "sha256": "30fd5b9c17d51c816830cfd7ee423b47514317898f2519514595b8d0f0796f87"
+    },
+    {
+      "purpose": "post_handler_repeat_write",
+      "startVirtualAddress": "0x7108b8",
+      "endExclusiveVirtualAddress": "0x7109f5",
+      "fileOffset": 3213496,
+      "bytes": 317,
+      "sha256": "682f24708e5978e1cc5ab41bb8475bc4beb098324bacc068cc0ef3a60033b726"
+    },
+    {
+      "purpose": "repeat_aging",
+      "startVirtualAddress": "0x60d865",
+      "endExclusiveVirtualAddress": "0x60d92f",
+      "fileOffset": 2152549,
+      "bytes": 202,
+      "sha256": "d82395b5c5cec7d69f11be4d6aaeae923776d7206a6251a54dd7ddb760a6e060"
+    },
+    {
+      "purpose": "repeat_reset",
+      "startVirtualAddress": "0x61662e",
+      "endExclusiveVirtualAddress": "0x61664e",
+      "fileOffset": 2188846,
+      "bytes": 32,
+      "sha256": "13e1c4933d5be32fdce140ca7a00ca9bb4ccef793bd507beefcc9dfbde6ac39b"
+    }
+  ],
+  "disclosure": "Derived addresses, hashes and semantics only; no instruction bytes or complete source table. Ranges are selected semantic blocks, not a claim to cover every caller.",
+  "unimplemented": [
+    "Fetter immunity attribute 246 and its RNG draw",
+    "attribute 317 integer and 480 float modifiers",
+    "redirect attributes 489-493 and recursive installation",
+    "timed-state replacement, death, logout and notification lifecycle",
+    "original global clock advancement and complete skill consumer integration"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "315c144012ae9e26c05c32d93dca5ad1818cbd8a",
+  "scope": "Pure pinned Fetter103 attenuation and repeat-counter model; no production consumers or state activation",
+  "files": [
+    {
+      "path": "docs/skills/SOURCE_MAGIC_ATTENUATION.md",
+      "status": "added",
+      "bytes": 3778,
+      "sha256": "cdcf7775315a12c09917bef1db3f0534a77890086856d8641de2e9b4c219f33b",
+      "gitBlob": "0619f5f60b148290e3e96631a7d3d30420d82ff2"
+    },
+    {
+      "path": "docs/skills/SOURCE_MAGIC_ATTENUATION_PROOF.json",
+      "status": "added",
+      "bytes": 2420,
+      "sha256": "32836d25711b63f7b48a4ca8c33a25fbb8d7638e821ea128c4fcf0e6ddc0c992",
+      "gitBlob": "d075163a30ad705fda27be33413fda2a3d212766"
+    },
+    {
+      "path": "docs/skills/SOURCE_MAGIC_ATTENUATION_VALIDATION.json",
+      "status": "added",
+      "bytes": 1506,
+      "sha256": "4dd4028118aee7602be433a3c21c3f45cda246727671b51ba46c6466affa3589",
+      "gitBlob": "10d3828a814628b733b714a4e320e67b1630ddc4"
+    },
+    {
+      "path": "server/GS/SourceMagicAttenuation/Recovered.GsSourceMagicAttenuation.csproj",
+      "status": "added",
+      "bytes": 324,
+      "sha256": "81a11b71aab9b5efa3bac5ca5b868b594f03ba4b3f72c7c07e62725968b91b78",
+      "gitBlob": "86e65240999d84e8533c94abe17363f979045ea9"
+    },
+    {
+      "path": "server/GS/SourceMagicAttenuation/Recovered_MagicAttenuation.cs",
+      "status": "added",
+      "bytes": 8143,
+      "sha256": "f56451f2dbfec09556309dc49993f688848a7ee0003496700c0a15dde7d13f55",
+      "gitBlob": "85332d8ea1b11d0b5078204a41798058a8c14094"
+    },
+    {
+      "path": "tests/SourceMagicAttenuation/Program.cs",
+      "status": "added",
+      "bytes": 6693,
+      "sha256": "4a869540160e188f2a87cea2a0f72923f082e81f7bcd36c5c87fc3cfceed65bf",
+      "gitBlob": "46efa9c28933b961797014e18db4d51ae77b02df"
+    },
+    {
+      "path": "tests/SourceMagicAttenuation/SourceMagicAttenuation.csproj",
+      "status": "added",
+      "bytes": 479,
+      "sha256": "90d0879ee9c8aa5c842e93a614ed88f91d45c43ff8c4b8422c4372b8076d297f",
+      "gitBlob": "b5db01075823f9c387522b1920b459fe32d99461"
+    }
+  ]
+}
