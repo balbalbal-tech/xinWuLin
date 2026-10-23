@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "2e8f9e5db772317e9d76303364093e6daf5cdb0e",
+  "scope": "offline-pinned-six-entry-Type1-authoring-no-runtime-no-deploy",
+  "files": [
+    {
+      "path": "tools/type1-profile-authoring/README.md",
+      "status": "new",
+      "bytes": 5441,
+      "sha256": "8647692fe4558faa987f304da494af5053cd5ce00df5c7b90d6dc36f0b418853",
+      "gitBlob": "58cc2589f841b9d4f8aa82ff30d263d9931d6c12"
+    },
+    {
+      "path": "tools/type1-profile-authoring/author.py",
+      "status": "new",
+      "bytes": 14244,
+      "sha256": "c3180add837e195db79b64de34ab82eb8c5a7e80e59b6ff88e6d1abd6ce0ed89",
+      "gitBlob": "0dabae13b9f9c726212782c0873739a17983efcf"
+    },
+    {
+      "path": "tools/type1-profile-authoring/check.py",
+      "status": "new",
+      "bytes": 5695,
+      "sha256": "8a6150f5893124b017724cde3c411392c5668487128f9902311940ce69344bb4",
+      "gitBlob": "069d2c7db7d24ad9513814f51475ee12c20782ae"
+    },
+    {
+      "path": "tools/type1-profile-authoring/pinned-inputs.json",
+      "status": "new",
+      "bytes": 3792,
+      "sha256": "2c07566b8e0e73465f987a8bbaf03439c4af3ed6aa24baa1a3b21d70f72e27a8",
+      "gitBlob": "ac2f5aace584104d256e1f390cedd87f95338d30"
+    }
+  ],
+  "tests": {
+    "checks": 71,
+    "reproducedOutputSha256": "e015b912ba42a1a760f44470f6c52f553f5a25943bccbcfba890f8643f022d77",
+    "luaExecuted": false,
+    "compiled": false,
+    "gameTested": false
+  },
+  "originalSourceFilesIncluded": false,
+  "productionConsumerChanged": false,
+  "compiled": false,
+  "luaExecuted": false
+}
