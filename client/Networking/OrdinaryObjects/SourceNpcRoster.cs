@@ -40,6 +40,15 @@ public sealed class SourceNpcClientConfiguration
         Templates = Array.AsReadOnly(templates);
     }
     internal SourceVisualBinding Visual(int ordinal) => visuals[ordinal];
+    // Only descriptors bound to this exact public contract, never unrelated catalog entries.
+    internal bool HasVisualForMap(InstGuid instance) => visuals.Any(visual => visual.Client.MobileMapId == instance.MapId);
+    internal SourceVisualBinding VisualForMap(int ordinal, InstGuid instance)
+    {
+        if (ordinal < 0 || ordinal >= visuals.Length) throw Bad("visual_ordinal");
+        var visual = visuals[ordinal];
+        if (visual.Client.MobileMapId != instance.MapId) throw Bad("visual_map");
+        return visual;
+    }
     internal bool Matches(SourceNpcWireTemplate[] value) => value is not null && templates.SequenceEqual(value);
     internal static InvalidDataException Bad(string reason) => new("source_npc_" + reason);
 }
@@ -99,7 +108,7 @@ public sealed class SourceNpcRoster
                     if (!configuration.Matches(incoming.Templates) || !acceptEpoch(incoming.WorldEpoch, incoming.SelectionEpoch)) throw Bad("template_or_epoch");
                     // No client position-to-native reconstruction, and no local plan
                     // count is used here. InstanceCount is the server actual count.
-                    if (Instance.MapId != 8 && incoming.InstanceCount != 0) throw Bad("source_map");
+                    if (incoming.InstanceCount != 0 && !configuration.HasVisualForMap(Instance)) throw Bad("source_map");
                     begin = incoming with { Templates = (SourceNpcWireTemplate[])incoming.Templates.Clone() };
                     return false;
                 case SourceWorldWire.RosterChunk:
@@ -108,6 +117,7 @@ public sealed class SourceNpcRoster
                     SourceWorldWire.ValidateChunk(chunk, begin, chunks);
                     foreach (var row in chunk.Instances)
                     {
+                        _ = configuration.VisualForMap(row.TemplateOrdinal, Instance);
                         // First display policy fixes native direction0. Never treat
                         // native0 as +X or derive a GS identity from displayed floats.
                         if (row.NativeDirection64 != 0 || !pendingUids.Add(row.RuntimeUid) || !pendingAttempts.Add(row.AttemptIdentitySha256)) throw Bad("duplicate_or_direction");
@@ -122,8 +132,7 @@ public sealed class SourceNpcRoster
                     var result = new Dictionary<ObjGuid, SourceNpcPresentation>();
                     foreach (var row in pending)
                     {
-                        var visual = configuration.Visual(row.TemplateOrdinal);
-                        if (visual.Client.MobileMapId != Instance.MapId) throw Bad("visual_map");
+                        var visual = configuration.VisualForMap(row.TemplateOrdinal, Instance);
                         var item = new SourceNpcPresentation(this, begin.Templates[row.TemplateOrdinal], row, visual);
                         result.Add(item.Guid, item);
                     }
