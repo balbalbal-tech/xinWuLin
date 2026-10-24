@@ -7,8 +7,9 @@ public sealed class SkillConfigurationCoverage
  public const string Authority="source-config-coverage-only-not-runtime-admission";
  public JsonElement Document {get;}
  public SkillConfigurationRelations Relations {get;}
+ public SkillConfigurationParameters Parameters {get;}
  private readonly IReadOnlyDictionary<int,JsonElement> rows;
- private SkillConfigurationCoverage(JsonElement document){Relations=SkillConfigurationRelations.Build(document);Document=document;rows=document.GetProperty("skills").EnumerateArray().ToDictionary(x=>x.GetProperty("sourceSkillId").GetInt32());}
+ private SkillConfigurationCoverage(JsonElement document){Relations=SkillConfigurationRelations.Build(document);Parameters=SkillConfigurationParameters.Build(document);Document=document;rows=document.GetProperty("skills").EnumerateArray().ToDictionary(x=>x.GetProperty("sourceSkillId").GetInt32());}
  public JsonElement Require(int sourceSkillId)=>rows.TryGetValue(sourceSkillId,out var row)?row:throw new KeyNotFoundException("source_skill_not_configured");
  public static SkillConfigurationCoverage Load(Stream input,ReadOnlySpan<byte> trustedDocumentSha256)
  {
@@ -39,3 +40,4 @@ public sealed class SkillConfigurationCoverage
  }
  static bool Hex(string? value,int size)=>value?.Length==size&&value.All(char.IsAsciiHexDigit);
 }
+

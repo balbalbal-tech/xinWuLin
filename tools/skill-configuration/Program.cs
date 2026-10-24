@@ -7,6 +7,7 @@ if(args.Length==1&&args[0]=="--verify-embedded")
 {
  var actual=SourceSkillConfiguration.Current;
  if(actual.Coverage is null||actual.Skills.Count!=2895)throw new InvalidDataException("actual_embedded_consumer_missing");
+ ParameterIntegrity.Verify(actual.Coverage);
  Console.WriteLine(JsonSerializer.Serialize(new{status="ACTUAL_CATALOG_CONSUMER_SCHEMA_PASS",rows=actual.Skills.Count,coverageRows=actual.Coverage.Document.GetProperty("skills").GetArrayLength(),positiveNumericReferenceCandidates=actual.Coverage.Relations.PositiveReferenceCount,learnListDeclaredEdges=actual.Coverage.Relations.LearnListDeclaredEdgeCount,unresolvedNumericCandidates=actual.Coverage.Relations.UnresolvedNumericReferences.Count,runtimeAdmissionChanged=false}));return;
 }
 if(args.Length!=2)throw new ArgumentException("Usage: SkillConfiguration <repository-root> <new-output-json>");
@@ -46,3 +47,4 @@ Directory.CreateDirectory(Path.GetDirectoryName(output)!);
 if(output.EndsWith(".gz",StringComparison.Ordinal)){using var encoded=new MemoryStream();using(var gzip=new System.IO.Compression.GZipStream(encoded,System.IO.Compression.CompressionLevel.SmallestSize,true))gzip.Write(bytes);var payload=encoded.ToArray();if(payload.Length>2*1024*1024||payload[3]!=0||payload.AsSpan(4,4).ToArray().Any(x=>x!=0))throw new InvalidDataException("gzip_budget_or_nondeterministic_header");payload[9]=255;File.WriteAllBytes(output,payload);}
 else File.WriteAllBytes(output,bytes);
 Console.WriteLine(JsonSerializer.Serialize(new{status="CONFIGURATION_SCHEMA_INTEGRITY_PASS_NOT_FUNCTIONAL_TEST",masterRows=all.Length,learnListRows=learnRows.Count,rootCandidates=learnRows.Values.Count(x=>x.Classification=="root-candidate"),derivedStages=learnRows.Values.Count(x=>x.Classification=="derived-stage"),configuredCostRecords=costRows.Length,sourceRowHashesVerified=all.Length,configurationImportedRows=all.Length,sha256=Hash(bytes),bytes=bytes.Length,runtimeAdmissionChanged=false,functionalRegressionExecuted=false},options));
+
