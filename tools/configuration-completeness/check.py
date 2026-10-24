@@ -9,14 +9,14 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 def require(ok,reason):
  if not ok:raise ValueError(reason)
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,required=True);p.add_argument('--dotnet',required=True);p.add_argument('--probe',required=True);p.add_argument('--map-verifier',required=True);p.add_argument('--map-definitions',required=True);p.add_argument('--map-binding-index',required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();root=a.root.resolve()
+ p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,required=True);p.add_argument('--dotnet',required=True);p.add_argument('--probe',required=True);p.add_argument('--map-verifier',required=True);p.add_argument('--map-definitions',required=True);p.add_argument('--map-binding-index',required=True);p.add_argument('--include-items',action='store_true');p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();root=a.root.resolve()
  def unique(pairs):
   result={}
   for k,value in pairs:
    require(k not in result,'duplicate_json_property:'+k);result[k]=value
   return result
  lock=json.loads(pathlib.Path(__file__).with_name('inputs.lock.json').read_text(),object_pairs_hook=unique);require(lock['schemaVersion']==1,'lock_schema');seen_paths=set()
- for entry in lock['files']:
+ for entry in lock['files']+(lock['optionalItemFiles'] if a.include_items else []):
   relative=pathlib.PurePosixPath(entry['path']);require(not relative.is_absolute() and '..' not in relative.parts and str(relative)==entry['path'] and str(relative) not in seen_paths,'lock_path_or_duplicate');seen_paths.add(str(relative))
   f=root/relative;require(f.is_file() and not f.is_symlink() and f.stat().st_size==entry['bytes'],'missing_or_wrong_size:'+str(relative));require(digest(f.read_bytes())==entry['sha256'],'pin:'+str(relative))
  spec=importlib.util.spec_from_file_location('monster_verify',root/'tools/source-monster-authoring/verify_configuration.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
@@ -33,7 +33,7 @@ def main():
   require(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==pin['gitBlob'],'task_source_git_blob')
  with tempfile.TemporaryDirectory(prefix='config-completeness-') as temporary:
   probe=pathlib.Path(temporary)/'probe.json';npc_manifest=root/'config/source-npc-presentation/manifest.json'
-  subprocess.run([a.dotnet,a.probe,str(root),digest(npc_manifest.read_bytes()),lock['skillDecodedSha256'],str(probe)],check=True,capture_output=True,text=True);summary=v.load(probe)
+  subprocess.run([a.dotnet,a.probe,str(root),digest(npc_manifest.read_bytes()),lock['skillDecodedSha256'],str(probe)]+(['--include-items'] if a.include_items else []),check=True,capture_output=True,text=True);summary=v.load(probe)
  revision=lock['sourceRevisionSha1'];maps=v.load(root/'config/source-map-authoring/maps.v1.json.gz');map_ids={}
  require(maps['sourceRevisionSha1']==revision and not maps['runtimeActivation'],'map_revision_or_activation')
  for m in maps['maps']:
@@ -74,11 +74,12 @@ def main():
     require(all(c[k]==val for k,val in n.items()),'contact_source_row_drift');require(c['displayName']==e['rawNpcName'],'contact_name_evidence');require(c['sourceLinkStatus']==('UNLINKED_SOURCE_RECORDS' if is_unlinked else 'STRICT_SOURCE_MAP_IMPORTED'),'contact_link_status');occurrences+=1
  require(seen_tasks==task_ids and len(fixed)==contacts['combinedFixedSourceRecords'],'contact_coverage')
  skill_ids=summary['skill']['sourceIds'];require(len(skill_ids)==len(set(skill_ids)) and all(type(i)is int and i>0 for i in skill_ids),'skill_source_ids')
+ if a.include_items:require(summary['items']['sourceRevisionSha1']==revision,'item_source_revision')
  report={'schemaVersion':1,'status':'configuration-integrity-complete-not-runtime-acceptance','sourceRevisionSha1':revision,'catalogs':{
   'maps':{'imported':len(map_ids),'unknownClientAssociations':maps['blockedUnknownClientBindings'],'blockedRuntimeMaps':len(map_ids),'runtimeAdmissionGranted':False},
   'npc':{k:v for k,v in summary['npc'].items() if k not in ('sourceRowIds','source')},
   'monster':{'importedMaps':len(placements),'strictMaps':len(placements)-unlinked['unlinkedMaps'],'unlinkedBlockedMaps':unlinked['unlinkedMaps'],'dynamicRecords':monsters['dynamicRecords']+unlinked['dynamicRecords'],'nativeCandidateAnchors':monsters['nativeCandidateAnchors']+unlinked['nativeCandidateAnchors'],'fixedRecords':len(fixed),'runtimeAdmissionGranted':False},
   'task':{**{k:v for k,v in summary['task'].items() if k!='sourceIds'},'contactCandidateOccurrences':occurrences,'explicitContactsAdmitted':0},
-  'skill':{k:v for k,v in summary['skill'].items() if k not in ('sourceIds','source')}},'crossReferences':'exact revision/map IDs, template row IDs, fixed origin records and task IDs verified; unresolved semantics retained','optionalItems':'not-in-this-command','functionalTestsRun':False}
+  'skill':{k:v for k,v in summary['skill'].items() if k not in ('sourceIds','source')}},'crossReferences':'exact revision/map IDs, template row IDs, fixed origin records and task IDs verified; unresolved semantics retained','optionalItems':summary['items'] if a.include_items else 'not-requested-not-checked','functionalTestsRun':False}
  a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -4,4 +4,7 @@
 <Compile Include="../../shared/SourceSkills/SkillConfigurationRelations.cs" Link="SkillConfigurationRelations.cs" />
 <Compile Include="../../server-business/Online/StarterStory/SourceTaskConfiguration.cs" Link="SourceTaskConfiguration.cs" />
 <Compile Include="../../server-business/Online/StarterStory/GsTaskReferenceIndex.cs" Link="GsTaskReferenceIndex.cs" />
+<Compile Include="../../server-business/Online/SourceItems/SourceItemConfiguration.cs" Link="SourceItemConfiguration.cs" />
+<EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+<EmbeddedResource Include="../../config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" />
 </ItemGroup></Project>

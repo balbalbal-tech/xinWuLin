@@ -61,6 +61,27 @@
     }
   },
   "crossReferences": "exact revision/map IDs, template row IDs, fixed origin records and task IDs verified; unresolved semantics retained",
-  "optionalItems": "not-in-this-command",
+  "optionalItems": {
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "coverage": {
+      "inventoriedFiles": 195,
+      "exactByteFiles": 193,
+      "decodedFiles": 179,
+      "opaqueByteFiles": 14,
+      "unavailableFiles": 2,
+      "physicalRowsIncludingHeaders": 94395,
+      "numericDescriptorRows": 38339,
+      "missingSources": [
+        "settings/item/item_use_add.ini",
+        "settings/item/pet_summon.txt"
+      ]
+    },
+    "numericDescriptors": 38339,
+    "uniqueDescriptorKeys": 30247,
+    "ambiguousDescriptorKeys": 7646,
+    "unknownClientAssets": "source presentation strings are not resolved asset grants",
+    "runtimeAdmissionGranted": false,
+    "issuancePlanChanged": false
+  },
   "functionalTestsRun": false
 }
