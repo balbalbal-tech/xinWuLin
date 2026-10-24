@@ -45,7 +45,7 @@ public sealed partial class BusinessServer
             !ReferenceEquals(receipt.Root,root.RootLifetime)||!ReferenceEquals(receipt.Fifo,root.FifoLifetime)||
             !ReferenceEquals(receipt.Creation,entry.CreationIdentity)||!ReferenceEquals(state.CreationIdentity,entry.CreationIdentity)||
             !ReferenceEquals(receipt.WorldOwner,entry.LoadedWorld)||entry.LoadedWorld is not{IsRetired:false} world||
-            !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||!ReferenceEquals(root.PrivateShimOwner,entry.RegionOwner)||
+            !ReferenceEquals(entry.PlayerRegistry,scope.Registry)||
             !scope.OrdinaryEntries.Contains(entry)||!scope.Knows(target.RuntimeUid,entry.CreationIdentity)||
             !root.PoolResolvesSame||!root.SameFifo||!root.AttributeOwnerIsSelf||root.PoolIndex!=receipt.PoolIndex||
             root.RuntimeUid!=target.RuntimeUid||state.Guid!=ObjGuid.Create(target.RuntimeUid,10)||state.Instance!=scope.Instance||
@@ -53,6 +53,7 @@ public sealed partial class BusinessServer
             checked(loc.BaseX+(loc.OffsetX>>10))!=admission.Plan.Native.X||checked(loc.BaseY+(loc.OffsetY>>10))!=admission.Plan.Native.Y||
             loc.Direction!=0||world.Descriptor.MapId!=admission.Plan.Template.Map.SourceGsMapId||
             !world.Navigation.Contains(new(admission.Display.X,admission.Display.Z)))throw new InvalidOperationException("fixed_shop_target_changed");
+        _sourceWorldPopulation.RequireFixedInteractionMembership(entry,receipt);
         var player=scope.Registry.CaptureMetric(scope.Runtime!);
         double dx=player.State.Position.X-state.Position.X,dz=player.State.Position.Z-state.Position.Z;
         if(player.Resources.Hp<=0||!scope.Registry.IsMetricSpatialTransferReady(scope.Runtime!)||

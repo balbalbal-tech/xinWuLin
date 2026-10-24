@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "redChecks": 18,
+  "greenChecks": 23,
+  "redActualNearContactWronglyRefused": true,
+  "greenFarRefusedNearAccepted": true,
+  "readOnlySourceOffersConsumed": 24,
+  "pagesConsumed": 2,
+  "canTransact": false,
+  "hostAndProtocolFacade": true,
+  "listenerOpened": false,
+  "guiRun": false,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "pdb": {
+    "redTest": 153,
+    "redHost": 587,
+    "greenTest": 153,
+    "greenHost": 587,
+    "allMatched": true
+  },
+  "preimage": {
+    "main": "5796748803e88989d5baa368e1bdab805bd65e6f",
+    "path": "server-business/Online/BusinessServer.SourceFixedShopPreview.cs",
+    "gitBlob": "f8bfd659978e189aa02c4da76c8efa72c2db7516",
+    "sha256": "0016873a2202ade14a5cfae24459230611bdcc274e6582cfe262dcee78b1a378",
+    "verifiedRemoteBlob": true
+  },
+  "dependencyStatus": "Requires unpublished text and owned-stream candidates; excludes B1/C1/C2. Not standalone main."
+}
