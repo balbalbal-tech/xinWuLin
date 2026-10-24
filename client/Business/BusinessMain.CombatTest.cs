@@ -38,13 +38,15 @@ public partial class BusinessMain
         CombatTestLegacyWorldSync=OS.GetCmdlineUserArgs().Contains("--combat-test-legacy-world-sync",StringComparer.Ordinal);
         _ui.CombatTestNpcActionRequested+=CombatTestNpcAction;
         _ui.CombatTestNpcCloseRequested+=CancelCombatTestNpc;
+        _ui.EquipmentDirectoryPageRequested+=RequestEquipmentDirectory;
+        _ui.EquipmentDirectoryClosed+=CancelEquipmentDirectory;
         InitializeCombatTestAdditionalUi();InitializeCombatTestTravel();
     }
     private void RetireCombatTest(bool preserveSkills = false)
     {
         if(_pendingCombatTest is{} id)_pending.Remove(id);
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
-        _combatTestWorldSync.Clear();
+        _combatTestWorldSync.Clear();_equipmentDirectoryWanted=false;_equipmentDirectoryOwner=null;_equipmentDirectoryQueued=null;
         _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=_combatTestNextStateRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
         ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi(preserveSkills);
@@ -59,6 +61,7 @@ public partial class BusinessMain
     }
     private void CancelCombatTestNpc()
     {
+        CancelEquipmentDirectory();
         _combatTestNpcWanted=false;
         if(CombatTestUiAlive)_ui.ResetCombatTestNpcMenu();
     }
@@ -189,7 +192,9 @@ public partial class BusinessMain
         {RecoverCombatTestWorld("world_sync_full_metadata_invalid");return;}
         else if(state is not null&&(!CombatTestEnvelope.Valid(state,reply.SkillsDetached)||WorldSyncEnabled&&!CombatTestItemGate.ValidInventory(state)))
         {if(WorldSyncEnabled)RecoverCombatTestWorld("world_sync_full_invalid");return;}
-        _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_ui.SetCombatTestNpcBusy(false);
+        if(!DirectoryReplyMatches(pending,reply))return;
+        _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_ui.SetCombatTestNpcBusy(false);_ui.SetEquipmentDirectoryBusy(false);
+        if(pending.Request is CombatTestStateRequest{EquipmentDirectory:not null}&&!reply.Accepted){_equipmentDirectoryOwner=null;_ui.ResetEquipmentDirectory();}
         if(pending.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
         _combatTestNextRead=Time.GetTicksMsec()+500;
         if(state is not null&&state.Map!=pending.Map)
@@ -219,6 +224,7 @@ public partial class BusinessMain
             }
             _ui.ObserveCombatTestStatus(state,reply.Saved);
             ObserveCombatTestAdditionalState(state,reply.Saved,_combatTestIntentResolved);
+            ObserveEquipmentDirectoryState(state,reply.Saved);
             if(reply.Saved)_combatTestIntentResolved=false;
         }
         else _combatTestSaved=false;
@@ -258,10 +264,12 @@ public partial class BusinessMain
             if(_combatTestWorldSync.Recovering){ConnectionLost("世界同步完整恢复超时，请重新登录");return;}
             if(pending.Opcode==CombatTestOp.Command){ConnectionLost("未收到测试操作确认，请重新登录核对服务器存档");return;}
             _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;
+            if(pending.Request is CombatTestStateRequest{EquipmentDirectory:not null}){_equipmentDirectoryOwner=null;_ui.ResetEquipmentDirectory();}
             if(pending.Opcode==CombatTestOp.Open)CancelCombatTestNpc();
         }
         ProcessCombatTestAdditionalUi();
         ProcessCombatTestClickAttack();
+        ProcessEquipmentDirectory();
         if(_pendingCombatTest is null&&Time.GetTicksMsec()>=_combatTestNextRead)RequestCombatTestState();
         if(_ui.CombatTestNpcOpen)_ui.SetCombatTestNpcBusy(_combatTestRequest is {Opcode:not CombatTestOp.StateRequest}||!CombatTestSnapshotCurrent(out _));
     }

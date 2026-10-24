@@ -19,6 +19,7 @@ public partial class GameUi
     private string _combatTestNpcNotice="",_combatTestNpcHeader="";
     public void ResetCombatTestNpcMenu()
     {
+        ResetEquipmentDirectory();
         _combatTestNpcRender++;_combatTestNpcState=null;_combatTestNpcPanel=null;_combatTestNpcButtons.Clear();_combatTestNpcLabels.Clear();_combatTestNpcBusy=false;_combatTestNpcNotice=_combatTestNpcHeader="";
         if(CombatTestNpcOpen)CloseModal();
     }
@@ -29,7 +30,7 @@ public partial class GameUi
         {
             var option=_combatTestNpcState?.Menu.SingleOrDefault(m=>m.Action==action);
             bool complete=option?.Code is "combat_test_already_level60" or "combat_test_already_learned" or "combat_test_appearance_weapons_already_owned" or "combat_test_configured_equipment_already_owned" or "combat_test_configured_item_already_owned" or "combat_test_configured_consumable_already_owned";
-            bool enabled=action=="close"||option?.Enabled==true&&(action!="travel-out"||_combatTestTravelAvailable&&CombatTestTrainingPresentation.Ready(_combatTestNpcState!));
+            bool enabled=action=="close"||action=="browse-equipment-directory"&&_combatTestNpcState is{MenuToken.Length:32}||option?.Enabled==true&&(action!="travel-out"||_combatTestTravelAvailable&&CombatTestTrainingPresentation.Ready(_combatTestNpcState!));
             if(option is not null&&_combatTestNpcLabels.TryGetValue(action,out var label)&&GodotObject.IsInstanceValid(label))
             {
                 string text=option.Label+(complete?"（已完成）":!enabled?"（暂不可用）":"");
@@ -85,7 +86,7 @@ public partial class GameUi
             // Put this test-only list last for native scrollbar hit testing.
             grid.GetParent().MoveChild(grid,-1);
             float row=panel.GridCell(grid).Y;
-            var options=state.Menu.Select(m=>(m.Action,m.Label)).Append(("close","离开")).ToArray();
+            var options=state.Menu.Select(m=>(m.Action,m.Label)).Append(("browse-equipment-directory","查看配置装备目录（只读）")).Append(("close","离开")).ToArray();
             for(int index=0;index<options.Length;index++)
             {
                 var option=options[index];var slot=panel.CloneSubtree(template,grid);slot.Position=template.Position+new Vector2(0,index*row);
@@ -100,6 +101,7 @@ public partial class GameUi
                     button.Pressed+=()=>
                     {
                         if(rendered!=_combatTestNpcRender||!CombatTestNpcOpen||!ReferenceEquals(_sourcePanel,panel)||!ReferenceEquals(_combatTestNpcPanel,panel))return;
+                        if(option.Item1=="browse-equipment-directory"){if(!_combatTestNpcBusy)EquipmentDirectoryPageRequested?.Invoke(0,"");return;}
                         if(option.Item1=="close"){ResetCombatTestNpcMenu();CombatTestNpcCloseRequested?.Invoke();return;}
                         if(_combatTestNpcBusy||_combatTestNpcState is not{} shown||option.Item1=="travel-out"&&(!_combatTestTravelAvailable||!CombatTestTrainingPresentation.Ready(shown))||shown.Menu.SingleOrDefault(m=>m.Action==option.Item1) is not{Enabled:true})return;
                         SetCombatTestNpcNotice("正在提交“"+option.Item2+"”…");SetCombatTestNpcBusy(true);CombatTestNpcActionRequested?.Invoke(shown,option.Item1);

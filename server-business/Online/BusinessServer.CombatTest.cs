@@ -63,8 +63,13 @@ public sealed partial class BusinessServer
             {
                 var stateRequest = Read<CombatTestStateRequest>(packet);
                 page = stateRequest.SkillPage; worldRequest = stateRequest.WorldSync;
+                // A read-only directory still uses the full NPC authority gate.
+                // Bind only this dispatch to the server-owned movement session;
+                // the enclosing finally restores the prior request context.
+                if (stateRequest.EquipmentDirectory is not null)
+                    _combatTestMovementSession = _adventureMovement?.State(caller.CharacterId, caller.PeerId)?.Session ?? "";
                 bool detached = CombatTestSkillsDetached(peer, caller);
-                queriedState = page >= 0 ? _combatTest.View(caller, page, detached) : null;
+                queriedState = page >= 0 ? _combatTest.ViewEquipmentDirectory(caller, page, detached, stateRequest.EquipmentDirectory) : null;
                 bool validWorld = worldRequest is null || CombatTestWorldSyncCodec.ValidRequest(worldRequest) && detached;
                 bool validPage = queriedState is not null;
                 result = new(validWorld && validPage, AllBusinessSaved,

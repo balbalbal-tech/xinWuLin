@@ -18,6 +18,8 @@ public sealed record CombatTestStateRequest : Versioned
 {
     public int SkillPage { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestEquipmentDirectoryRequest? EquipmentDirectory { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public CombatTestWorldSyncRequest? WorldSync { get; init; }
 }
 public sealed record CombatTestOpenRequest : Versioned { public string NpcKey { get; init; } = CombatTestContract.NpcKey; public string MovementSession { get; init; } = ""; }
@@ -91,6 +93,8 @@ public sealed record CombatTestState
     public string LearnedSkillsSha256 { get; init; } = "";
     public IReadOnlyList<CombatTestSkillSnapshot> Skills { get; init; } = [];
     public IReadOnlyList<CombatTestMenuOption> Menu { get; init; } = [];
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestEquipmentDirectoryPage? EquipmentDirectory { get; init; }
     public IReadOnlyList<CombatTestItemSnapshot> Items { get; init; } = [];
     public int EquippedWeaponType { get; init; } = -1;
     public int InventoryFreeCells { get; init; }
