@@ -1,0 +1,9 @@
+# Complete task source lookup index
+
+GsTaskSourceCatalog.SourceReferences exposes a read-only source lookup built from the authenticated full table configuration. It is not an evaluator and does not grant task admission. FindRows(table,id) returns every matching source row (including duplicates); FindDialogRows(taskId,kind) preserves all matching rows. Tasks retain their complete main row and every dialog row, including unrecognized kinds if future pinned sources contain them.
+
+For accept/finish conditions, accept actions, finish rewards and cancellation actions, the index retains the exact raw expression (null means absent source cell, empty means present empty cell). Every numeric token retains its original substring and character offset/length, candidate rows, and missing/ambiguous/invalid status. OR and parentheses are not evaluated or normalized; tokens are indexed even when execution grammar is unsupported. A lexical match is not a semantics claim. Other main metadata and every condition/prize/dialog field remain accessible in the original full rows. No task-ID special case exists.
+
+Current pinned integrity: 1272 main tasks, 6360 expression slots, 6930 lexical references, 22 missing source references, 38 uninterpreted expressions, zero ambiguous references. Both dialog kinds contain1878 rows, with no duplicate task/kind keys; 52 main rows lack get_talk and 52 lack finish_talk. Absence is returned as an empty candidate set, never replaced with invented text. All 146862 raw cells across four tables matched the independent original-source decode. Orphan dialog rows remain in FindRows even when no main task uses them.
+
+Validation is source schema/integrity and compilation only. The actual Host built with the task reader, this index and the concurrent skill reader with zero warnings/errors. No GUI/listener/functional regression was run. Existing whole-task runtime compiler still decides executable readiness and is unchanged.
