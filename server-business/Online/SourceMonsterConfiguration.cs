@@ -30,6 +30,7 @@ public sealed class SourceMonsterConfiguration
     public const int MaximumDecodedFileBytes=32*1024*1024;
     private readonly ReadOnlyDictionary<string,SourceMonsterTemplateConfiguration> templates;
     private readonly ReadOnlyDictionary<int,SourceMonsterMapConfiguration> maps;
+    public IReadOnlyList<string> TemplateHeaders {get;}
     public string SourceRevisionSha1 {get;}
     public string ManifestSha256 {get;}
     public string SupplementSha256 {get;}
@@ -37,8 +38,8 @@ public sealed class SourceMonsterConfiguration
     public IReadOnlyDictionary<int,SourceMonsterMapConfiguration> Maps=>maps;
     public bool RuntimeEnabled=>false;
     private SourceMonsterConfiguration(string revision,string manifestHash,string supplementHash,
-        Dictionary<string,SourceMonsterTemplateConfiguration> rows,Dictionary<int,SourceMonsterMapConfiguration> mapRows)
-    {SourceRevisionSha1=revision;ManifestSha256=manifestHash;SupplementSha256=supplementHash;templates=new(rows);maps=new(mapRows);}
+        Dictionary<string,SourceMonsterTemplateConfiguration> rows,Dictionary<int,SourceMonsterMapConfiguration> mapRows,string[] headers)
+    {TemplateHeaders=Array.AsReadOnly(headers);SourceRevisionSha1=revision;ManifestSha256=manifestHash;SupplementSha256=supplementHash;templates=new(rows);maps=new(mapRows);}
     public SourceMonsterMapConfiguration RequireMap(int sourceGsMapId)=>maps.TryGetValue(sourceGsMapId,out var map)?map:throw Bad("unknown_map");
     public SourceMonsterTemplateConfiguration RequireTemplate(string sourceRowId)=>templates.TryGetValue(sourceRowId,out var row)?row:throw Bad("unknown_template");
     public IReadOnlyList<SourceMonsterPlacementConfiguration> FindDisplayNameCandidates(string name)=>
@@ -69,9 +70,14 @@ public sealed class SourceMonsterConfiguration
             Require(documents.TryAdd(name,value.Clone()),"duplicate_chunk");
         }
         var rows=new Dictionary<string,SourceMonsterTemplateConfiguration>(StringComparer.Ordinal);
+        string[]? templateHeaders=null;string? templateTable=null;
         foreach(var document in documents.Where(p=>p.Key.StartsWith("templates-",StringComparison.Ordinal)))
         {
-            var value=document.Value;string table=Text(value,"sourceTableSha256");Hex(table,64);Require(value.GetProperty("headers").GetArrayLength()==54,"template_headers");
+            var value=document.Value;string table=Text(value,"sourceTableSha256");Hex(table,64);
+            string[] headers=value.GetProperty("headers").EnumerateArray().Select(x=>x.GetString()??throw Bad("template_header_null")).ToArray();
+            Require(headers.Length==54,"template_headers");
+            if(templateHeaders is null){templateHeaders=headers;templateTable=table;}
+            else Require(templateTable==table&&templateHeaders.SequenceEqual(headers,StringComparer.Ordinal),"template_schema_mismatch");
             foreach(var row in value.GetProperty("templates").EnumerateArray())
             {
                 string id=Text(row,"templateKey"),name=Text(row,"rawTemplateName"),rowHash=Text(row,"rawRowSha256"),nameHex=Text(row,"rawNameGbkHex");Hex(rowHash,64);
@@ -116,7 +122,8 @@ public sealed class SourceMonsterConfiguration
         var extra=placements.Values.SelectMany(x=>x).Where(p=>p.Status==SourceMonsterConfigurationStatus.Unlinked).ToArray();
         Require(extra.Count(p=>!p.IsFixed)==u.GetProperty("dynamicRecords").GetInt32()&&extra.Where(p=>!p.IsFixed).Sum(p=>p.NativePoints.Count)==u.GetProperty("nativeCandidateAnchors").GetInt32()&&extra.Count(p=>p.IsFixed)==u.GetProperty("fixedRecords").GetInt32(),"supplement_counts");
         var maps=mapSources.ToDictionary(p=>p.Key,p=>new SourceMonsterMapConfiguration(p.Key,revision+":"+p.Key,Text(p.Value,"sourceStem"),blockedIds.Contains(p.Key)?SourceMonsterConfigurationStatus.Blocked:SourceMonsterConfigurationStatus.Imported,blockedIds.Contains(p.Key)?Text(p.Value,"reason"):null,Array.AsReadOnly(placements[p.Key].ToArray()),p.Value));
-        return new(revision,reference.ManifestSha256,supplementHash,rows,maps);
+        Require(templateHeaders is not null,"template_headers_missing");
+        return new(revision,reference.ManifestSha256,supplementHash,rows,maps,templateHeaders!);
 
         void Add(JsonElement row,int id,bool fixedRecord,SourceMonsterConfigurationStatus status)
         {
@@ -145,3 +152,4 @@ public sealed class SourceMonsterConfiguration
     private static void Require(bool ok,string code){if(!ok)throw Bad(code);}
     private static InvalidDataException Bad(string code)=>new("source_monster_configuration_"+code);
 }
+
