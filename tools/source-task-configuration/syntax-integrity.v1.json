@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "7a1078e5fdb2a885f19682b75ee886b817460034",
+  "classification": "source-syntax-integrity-not-runtime-admission",
+  "syntax": {
+    "tasks": 1272,
+    "expressions": 6360,
+    "structured": 4404,
+    "empty": 1930,
+    "missing": 26,
+    "legacyUninterpreted": 38,
+    "syntaxTokens": 9524,
+    "groups": 34,
+    "operators": 2526,
+    "diagnostics": 0,
+    "sourceSpansVerified": true,
+    "lexicalReferencesUnchanged": true,
+    "runtimeAdmissionChanged": false,
+    "functionalTestsExecuted": false
+  },
+  "source": {
+    "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "counts": {
+      "main": 1272,
+      "condition": 1870,
+      "prize": 1648,
+      "dialog": 3756
+    },
+    "allRawCellsPreserved": 146862,
+    "independentOriginalBytePinsVerified": true,
+    "transport": "GitHub fetch_file UTF-8 text re-encoded CP936; exact size, SHA256 and Git blob match required"
+  },
+  "compile": {
+    "scope": "real parser and reference index with isolated immutable row record",
+    "warnings": 0,
+    "errors": 0,
+    "fullHostCompiled": false
+  },
+  "functionalTestsExecuted": false,
+  "listenerOpened": false
+}

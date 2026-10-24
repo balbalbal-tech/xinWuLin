@@ -6,7 +6,12 @@ namespace Jianxia2.BusinessHost.StarterStory;
 internal sealed record GsTaskReferenceToken(string RawToken,int CharacterOffset,int CharacterLength,
     int? SourceId,string Resolution,IReadOnlyList<GsTaskSourceRow> CandidateRows);
 internal sealed record GsTaskReferenceExpression(string Phase,string TargetTable,string? RawExpression,
-    string SyntaxStatus,IReadOnlyList<GsTaskReferenceToken> Tokens);
+    string SyntaxStatus,IReadOnlyList<GsTaskReferenceToken> Tokens)
+{
+    // Zero-based original main-row cell; -1 only for callers constructing legacy records.
+    internal int SourceColumn {get;init;} = -1;
+    internal GsTaskExpressionSyntax SyntaxTree {get;init;} = GsTaskExpressionSyntax.Parse(RawExpression);
+}
 internal sealed record GsTaskReferenceEntry(GsTaskSourceRow MainRow,
     IReadOnlyList<GsTaskReferenceExpression> Expressions,IReadOnlyList<GsTaskSourceRow> DialogRows);
 
@@ -44,10 +49,11 @@ internal sealed class GsTaskReferenceIndex
                     string resolution=id is null?"invalid-id":found.Count==0?"missing-source-row":found.Count==1?"one-source-row-not-admission":"ambiguous-source-rows";
                     tokens.Add(new(token.Value,token.Index,token.Length,id,resolution,found));
                 }
-                expressions.Add(new(phase,target,raw,syntax,tokens.AsReadOnly()));
+                expressions.Add(new(phase,target,raw,syntax,tokens.AsReadOnly()) { SourceColumn=column });
             }
             tasks.Add(new(main,expressions.AsReadOnly(),FindRows("dialog",main.Id)));
         }
         Tasks=tasks.AsReadOnly();
     }
 }
+
