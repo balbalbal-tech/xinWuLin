@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "baseCommit": "3d671cd33d8394c15e60e2a446385a8ac5e9f433",
+  "productionLeaves": 2,
+  "checksAggregate": 29871,
+  "matrixCombinations": 29232,
+  "actualConsumer": "ActiveSkillService PrepareWholeQa -> Cast -> AdvanceWholeTransition -> isolated canonical target HP -> Validate -> JSON coldread and replay; selected/unselected/selected-but-rejected",
+  "pdbDocuments": {
+    "Host": 586,
+    "test": 5
+  },
+  "type1Regression": 28348,
+  "type1PdbDocuments": {
+    "Host": 586,
+    "test": 6
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "limits": "In-process isolated existing service save callbacks, NOT durable full BusinessStore reopen, TCP, original GS/native execution, client or deployment. No new skill admission or default profile change. Count includes PDB checks."
+}
