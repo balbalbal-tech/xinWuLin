@@ -38,6 +38,7 @@ internal sealed partial class OnlineState
     [JsonRequired]public Dictionary<string,LocalAccount> Accounts{get;set;}=[];[JsonRequired]public Dictionary<uint,OwnedCharacter> Characters{get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.SourceWorld.SourceSingleMapPlanIdentity? SingleMapIdentity {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerIdentity? SingleMapPlayerIdentity {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public string? SingleMapPersistenceSchema {get;set;}
     [JsonIgnore]internal MobileMapDefinition? SingleMapPlayerMap {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public SourceSingleMapPopulationIdentity? SingleMapPopulationIdentity {get;set;}
     [JsonRequired]public LearningState Gameplay{get;set;}=new(){Parties=[],WorldProfile=TransferWorldCatalog.PackageSha256};
@@ -104,6 +105,8 @@ internal sealed partial class BusinessStore:IDisposable
         _singleMapFresh=singleMap is not null;
         openedSubSkillProfile=jingangSubSkillProfile;
         if(_singleMapFresh&&jingangSubSkillProfile)throw new InvalidDataException("single_map_subskill_profile_forbidden");
+        _singleMapPersistent=Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerContract.IsPersistent(singleMapPlayer);
+        _singleMapExpectedPopulation=singleMap?.Population?.Identity;
         if(singleMapPlayer is not null){Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerContract.Validate(singleMapPlayer);if(singleMap is null||singleMap.Plan.Identity!=singleMapPlayer.Domain||singleMap.Population?.Identity.PreparationSha256!=singleMapPlayer.PopulationPreparationSha256)throw new InvalidDataException("single_map_player_store_identity");_singleMapPlayerIdentity=singleMapPlayer;_singleMapPlayerMap=singleMap.Plan.Definition;}
         openedNpcLifecycleDomain=npcLifecycleDomain;openedRegisteredTargets=registeredSkillTargets;
         _mobileTaskFlowCatalog=mobileTaskFlowCatalog;
@@ -115,16 +118,31 @@ internal sealed partial class BusinessStore:IDisposable
             if(!_permittedWorlds.SetEquals([singleMap.Plan.Definition.SourceGsMapId]) ||
                 !ReferenceEquals(freshMobileNavigation,singleMap.Prepared.Navigation))throw new InvalidDataException("single_map_store_domain");
             RequireSafeFreshDirectory(directory);
-            if(Directory.Exists(directory)&&Directory.EnumerateFileSystemEntries(directory).Any())throw new InvalidDataException("single_map_store_fresh_required");
+            if(Directory.Exists(directory)&&Directory.EnumerateFileSystemEntries(directory).Any())
+            {
+                if(!_singleMapPersistent)throw new InvalidDataException("single_map_store_fresh_required");
+                var entries=Directory.EnumerateFileSystemEntries(directory).Take(3).ToArray();
+                if(entries.Length!=2||entries.Any(p=>Path.GetFileName(p) is not ("business-world.json" or "business-world.lock")||!File.Exists(p)||(File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0))
+                    throw new InvalidDataException("single_map_persistent_directory_shape");
+                _singleMapReopened=true;
+            }
         }
         else if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
-        _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),_singleMapFresh?FileMode.CreateNew:FileMode.OpenOrCreate,FileAccess.ReadWrite,_singleMapFresh?FileShare.Read|FileShare.Delete:FileShare.None);
+        _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),_singleMapReopened?FileMode.Open:_singleMapFresh?FileMode.CreateNew:FileMode.OpenOrCreate,FileAccess.ReadWrite,_singleMapFresh?FileShare.Read|FileShare.Delete:FileShare.None);
         try{
-            if(_singleMapFresh){_singleMapLockIdentity=FreshFileIdentity(_lease);_singleMapLockToken=Guid.NewGuid().ToByteArray();_lease.Write(_singleMapLockToken);_lease.Flush(true);}
-            if(_singleMapFresh&&File.Exists(_file))throw new InvalidDataException("single_map_store_existing_world");
-            State=_singleMapFresh?new(){SingleMapIdentity=singleMap!.Plan.Identity,SingleMapPopulationIdentity=singleMap.Population?.Identity,SingleMapPlayerIdentity=singleMapPlayer}:File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
-            if(!_singleMapFresh&&(State.SingleMapIdentity is not null||State.SingleMapPopulationIdentity is not null||State.SingleMapPlayerIdentity is not null))throw new InvalidDataException("single_map_save_not_legacy_domain");
+            if(_singleMapFresh)
+            {
+                _singleMapLockIdentity=FreshFileIdentity(_lease);
+                // FileShare.Read does not reject another writer on Linux. Hold an actual exclusive flock.
+                if(_singleMapPersistent&&OperatingSystem.IsLinux()&&PersistentFlock(_lease.SafeFileHandle.DangerousGetHandle().ToInt32(),6)!=0)
+                    throw new IOException("single_map_persistent_writer_lease_busy");
+                if(_singleMapReopened){if(_lease.Length!=16)throw new InvalidDataException("single_map_persistent_lock_shape");_singleMapLockToken=new byte[16];_lease.ReadExactly(_singleMapLockToken);}
+                else{_singleMapLockToken=Guid.NewGuid().ToByteArray();_lease.Write(_singleMapLockToken);_lease.Flush(true);}
+            }
+            if(_singleMapFresh&&!_singleMapReopened&&File.Exists(_file))throw new InvalidDataException("single_map_store_existing_world");
+            State=_singleMapReopened?ReadPersistentSingleMapWorld():_singleMapFresh?new(){SingleMapIdentity=singleMap!.Plan.Identity,SingleMapPopulationIdentity=singleMap.Population?.Identity,SingleMapPlayerIdentity=singleMapPlayer,SingleMapPersistenceSchema=_singleMapPersistent?Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerContract.PersistenceSchema:null}:File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
+            if(!_singleMapFresh&&(State.SingleMapIdentity is not null||State.SingleMapPopulationIdentity is not null||State.SingleMapPlayerIdentity is not null||State.SingleMapPersistenceSchema is not null))throw new InvalidDataException("single_map_save_not_legacy_domain");
             NpcLifecyclePersistence.Open(State,openedNpcLifecycleDomain,File.Exists(_file));
             RegisteredSkillTargetStore.Open(State,registeredSkillTargets,File.Exists(_file));
             MobileTaskFlowPolicy.Open(State,_mobileTaskFlowCatalog,File.Exists(_file));
@@ -143,7 +161,7 @@ internal sealed partial class BusinessStore:IDisposable
             if(State.CombatTestWorld is not null&&!combatTestEnabled)throw new InvalidDataException("combat_test_mode_required_for_existing_save");
             if(combatTestEnabled&&State.CombatTestWorld is null&&(State.Characters is {Count:>0}||State.AdventurePlayers is {Count:>0}||State.Gameplay?.Actors is {Count:>0}))
                 throw new InvalidDataException("combat_test_empty_save_required");
-            BindSingleMapPlayerContext(State);Validate(State);ValidateMobileTaskFlow(State);ValidateHeldDomain(State);if(_singleMapFresh||!File.Exists(_file))Save();}catch{Dispose();throw;}
+            BindSingleMapPlayerContext(State);Validate(State);ValidateMobileTaskFlow(State);ValidateHeldDomain(State);if(_singleMapFresh&&!_singleMapReopened||!File.Exists(_file))Save();}catch{Dispose();throw;}
     }
     internal static string NormalizeAccount(string s)=>s.Trim().ToLowerInvariant();
     internal static bool AccountNameValid(string s)=>s.Length is >=3 and <=32&&s.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.')&&s==NormalizeAccount(s);
@@ -196,20 +214,78 @@ internal sealed partial class BusinessStore:IDisposable
         CombatTestItems.CombatTestItemPolicy.Validate(s);
     }
     private readonly bool _singleMapFresh;
+    private readonly bool _singleMapPersistent,_singleMapReopened;
+    private readonly SourceSingleMapPopulationIdentity? _singleMapExpectedPopulation;
     private readonly Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerIdentity? _singleMapPlayerIdentity;
     private readonly MobileMapDefinition? _singleMapPlayerMap;
     internal AdventurePosition CreationSpawn=>_singleMapPlayerMap is{} map?MobileMetricStorePolicy.Mirror(new(map.SpawnX,map.SpawnZ),map):AdventureInitialPolicy.Spawn;
     private void BindSingleMapPlayerContext(OnlineState state)
     {
         if(state.SingleMapPlayerIdentity!=_singleMapPlayerIdentity||_singleMapPlayerIdentity is not null&&state.SingleMapIdentity!=_singleMapPlayerIdentity.Domain)throw new InvalidDataException("single_map_player_store_scope_changed");
+        if(state.SingleMapPersistenceSchema!=(_singleMapPersistent?Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerContract.PersistenceSchema:null)||
+            _singleMapFresh&&state.SingleMapPopulationIdentity!=_singleMapExpectedPopulation)throw new InvalidDataException("single_map_persistent_schema_or_population");
+        if(_singleMapPersistent&&(state.Characters.Count>1||state.AdventurePlayers.Count!=state.Characters.Count||
+            state.AdventurePlayers.Keys.Any(id=>!state.Characters.ContainsKey(id))||
+            state.MobileMetricRecords.Count!=state.Characters.Count||state.MobileMetricRecords.Keys.Any(id=>!state.Characters.ContainsKey(id))))throw new InvalidDataException("single_map_persistent_single_character_binding");
         state.SingleMapPlayerMap=_singleMapPlayerMap;
         foreach(var record in state.MobileMetricRecords.Values)record.PreparedSingleMap=_singleMapPlayerMap;
+    }
+    private OnlineState ReadPersistentSingleMapWorld()
+    {
+        if(!_singleMapPersistent||!_singleMapReopened||(File.GetAttributes(_file)&FileAttributes.ReparsePoint)!=0)
+            throw new InvalidDataException("single_map_persistent_open_scope");
+        _singleMapOwnedWorldHandle=new FileStream(_file,FileMode.Open,FileAccess.Read,FileShare.Read|FileShare.Delete);
+        _singleMapWorldIdentity=FreshFileIdentity(_singleMapOwnedWorldHandle);
+        if(_singleMapOwnedWorldHandle.Length is <1 or >OnlineSnapshotCapacity.MaximumBytes)throw new InvalidDataException("single_map_persistent_world_budget");
+        byte[] bytes=new byte[(int)_singleMapOwnedWorldHandle.Length];_singleMapOwnedWorldHandle.ReadExactly(bytes);
+        if(_singleMapOwnedWorldHandle.ReadByte()!=-1)throw new InvalidDataException("single_map_persistent_world_changed");
+        _singleMapWrittenSha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+        using(var document=JsonDocument.Parse(bytes))
+        {
+            var root=document.RootElement;
+            static void Unique(JsonElement value)
+            {
+                if(value.ValueKind==JsonValueKind.Object){var names=new HashSet<string>(StringComparer.Ordinal);foreach(var property in value.EnumerateObject()){if(!names.Add(property.Name))throw new InvalidDataException("single_map_persistent_duplicate_json_field");if(property.Name is "SingleMapPlayerMap" or "PreparedSingleMap")throw new InvalidDataException("single_map_persistent_map_DTO_forbidden");Unique(property.Value);}}
+                else if(value.ValueKind==JsonValueKind.Array)foreach(var item in value.EnumerateArray())Unique(item);
+            }
+            Unique(root);
+            if(root.ValueKind!=JsonValueKind.Object||root.EnumerateObject().Select(p=>p.Name).Distinct(StringComparer.Ordinal).Count()!=root.EnumerateObject().Count()||
+                !root.TryGetProperty(nameof(OnlineState.SingleMapPersistenceSchema),out var schema)||schema.ValueKind!=JsonValueKind.String||schema.GetString()!=Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerContract.PersistenceSchema||
+                !root.TryGetProperty(nameof(OnlineState.SingleMapIdentity),out var domain)||domain.Deserialize<Jianxia2.Shared.SourceWorld.SourceSingleMapPlanIdentity>(Json)!=_singleMapPlayerIdentity!.Domain||
+                !root.TryGetProperty(nameof(OnlineState.SingleMapPlayerIdentity),out var player)||player.Deserialize<Jianxia2.Shared.SourceWorld.SourceSingleMapPlayerIdentity>(Json)!=_singleMapPlayerIdentity||
+                !root.TryGetProperty(nameof(OnlineState.SingleMapPopulationIdentity),out var population)||population.Deserialize<SourceSingleMapPopulationIdentity>(Json)!=_singleMapExpectedPopulation)
+                throw new InvalidDataException("single_map_persistent_header_identity");
+        }
+        RequireOwnedSingleMapReplacement();
+        return JsonSerializer.Deserialize<OnlineState>(bytes,Json)??throw new InvalidDataException("single_map_persistent_empty_world");
+    }
+    private void RequirePersistentLease()
+    {
+        RequireSafeFreshDirectory(Path.GetDirectoryName(_file)!);
+        if(_singleMapPersistent)
+        {
+            string lockPath=Path.Combine(Path.GetDirectoryName(_file)!,"business-world.lock");
+            if((File.GetAttributes(lockPath)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("single_map_persistent_lock_link");
+            if(OperatingSystem.IsLinux())
+            {
+                if(PersistentLinuxPathIdentity(lockPath)!=_singleMapLockIdentity||!PersistentHeldLockMatches())
+                    throw new InvalidDataException("single_map_persistent_lock_replaced");
+            }
+            else
+            {
+                using var currentLock=new FileStream(lockPath,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);
+                if(FreshFileIdentity(currentLock)!=_singleMapLockIdentity||currentLock.Length!=16||_singleMapLockToken is null||
+                    Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(currentLock))!=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(_singleMapLockToken)))
+                    throw new InvalidDataException("single_map_persistent_lock_replaced");
+            }
+        }
     }
     private void RequireOwnedSingleMapReplacement()
     {
         RequireSafeFreshDirectory(Path.GetDirectoryName(_file)!);
+        RequirePersistentLease();
         if((File.GetAttributes(_file)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("single_map_player_world_link");
-        using var current=new FileStream(_file,FileMode.Open,FileAccess.Read,FileShare.Read|FileShare.Delete);
+        using var current=new FileStream(_file,FileMode.Open,FileAccess.Read,_singleMapPersistent&&OperatingSystem.IsWindows()?FileShare.ReadWrite|FileShare.Delete:FileShare.Read|FileShare.Delete);
         if(FreshFileIdentity(current)!=_singleMapWorldIdentity||current.Length>OnlineSnapshotCapacity.MaximumBytes||Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(current))!=_singleMapWrittenSha)throw new InvalidDataException("single_map_player_world_replaced");
     }
     private byte[]? _singleMapLockToken;
@@ -245,6 +321,7 @@ internal sealed partial class BusinessStore:IDisposable
                 if(secondLessonWriting)secondLessonReplacementAttempted=true;
                 bool ownedReplacement=_singleMapFresh&&_singleMapWrittenSha is not null;
                 if(ownedReplacement)RequireOwnedSingleMapReplacement();
+                else if(_singleMapPersistent)RequirePersistentLease();
                 File.Move(temp,_file,!_singleMapFresh||ownedReplacement);
                 if(ownedReplacement){_singleMapOwnedWorldHandle?.Dispose();_singleMapOwnedWorldHandle=null;}
                 if(_singleMapFresh){_singleMapOwnedWorldHandle=ownedStream;ownedStream=null;_singleMapWorldIdentity=ownedIdentity;_singleMapWrittenSha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));}}finally{try{if(_singleMapFresh)DeleteFreshOwnedFile(temp,ownedIdentity,Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)),OnlineSnapshotCapacity.MaximumBytes);else if(File.Exists(temp))File.Delete(temp);}finally{ownedStream?.Dispose();}}
@@ -287,6 +364,9 @@ internal sealed partial class BusinessStore:IDisposable
     }
     private void ValidateHeldDomain(OnlineState state)
     {
+        if(_singleMapPersistent&&(_freshMobileNavigation is null||!ReferenceEquals(_freshMobileNavigation.Map,_singleMapPlayerMap)||
+            state.MobileMetricRecords.Values.Any(record=>!_freshMobileNavigation.Contains(MobileMetricStorePolicy.Point(record)))))
+            throw new InvalidDataException("single_map_persistent_saved_navigation");
         NpcLifecyclePersistence.RequireExpected(state,openedNpcLifecycleDomain);
         RegisteredSkillTargetStore.Open(state,openedRegisteredTargets,true);
         MobileSubSkillProfile.Open(state,openedSubSkillProfile,true);
@@ -344,6 +424,30 @@ internal sealed partial class BusinessStore:IDisposable
         }
         catch(InvalidDataException){/* A replacement/link is not ours; leave it untouched. */}
     }
+    [System.Runtime.InteropServices.DllImport("libc",EntryPoint="flock",SetLastError=true)]
+    private static extern int PersistentFlock(int fd,int operation);
+    [System.Runtime.InteropServices.DllImport("libc",EntryPoint="lstat",SetLastError=true)]
+    private static extern int PersistentLStat(string path,IntPtr output);
+    private static string PersistentLinuxPathIdentity(string path)
+    {
+        if(!OperatingSystem.IsLinux()||System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture!=System.Runtime.InteropServices.Architecture.X64)
+            throw new PlatformNotSupportedException("single_map_persistent_path_identity_platform");
+        IntPtr memory=System.Runtime.InteropServices.Marshal.AllocHGlobal(256);
+        try{if(PersistentLStat(path,memory)!=0)throw new IOException("single_map_persistent_path_identity_failed");return $"linux-x64:{System.Runtime.InteropServices.Marshal.ReadInt64(memory,0)}:{System.Runtime.InteropServices.Marshal.ReadInt64(memory,8)}";}
+        finally{System.Runtime.InteropServices.Marshal.FreeHGlobal(memory);}
+    }
+    private bool PersistentHeldLockMatches()
+    {
+        if(_singleMapLockToken is null||_lease.Length!=16||FreshFileIdentity(_lease)!=_singleMapLockIdentity)return false;
+        _lease.Position=0;byte[] bytes=new byte[16];_lease.ReadExactly(bytes);return bytes.AsSpan().SequenceEqual(_singleMapLockToken);
+    }
+    private void DeletePersistentOwnedLock()
+    {
+        string path=Path.Combine(Path.GetDirectoryName(_file)!,"business-world.lock");
+        RequireSafeFreshDirectory(Path.GetDirectoryName(_file)!);
+        if(_singleMapLockIdentity is null||_singleMapLockToken is null||!File.Exists(path)||(File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)return;
+        if(PersistentLinuxPathIdentity(path)==_singleMapLockIdentity&&PersistentHeldLockMatches())File.Delete(path);
+    }
     [System.Runtime.InteropServices.DllImport("libc",EntryPoint="fstat",SetLastError=true)]
     private static extern int FreshFStat(int fd,IntPtr output);
     [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -373,10 +477,11 @@ internal sealed partial class BusinessStore:IDisposable
     }
     public void Dispose()
     {
-        if(!_singleMapFresh||_singleMapCommitted){_singleMapOwnedWorldHandle?.Dispose();_singleMapOwnedWorldHandle=null;_lease.Dispose();return;}
+        if(!_singleMapFresh||_singleMapCommitted||_singleMapReopened){_singleMapOwnedWorldHandle?.Dispose();_singleMapOwnedWorldHandle=null;_lease.Dispose();return;}
         // Content equality is not ownership. A replaced file (even identical bytes) or any link is retained.
         DeleteFreshOwnedFile(_file,_singleMapWorldIdentity,_singleMapWrittenSha,OnlineSnapshotCapacity.MaximumBytes);_singleMapWorldIdentity=null;_singleMapWrittenSha=null;
-        DeleteFreshOwnedFile(Path.Combine(Path.GetDirectoryName(_file)!,"business-world.lock"),_singleMapLockIdentity,
+        if(_singleMapPersistent&&OperatingSystem.IsLinux())DeletePersistentOwnedLock();
+        else DeleteFreshOwnedFile(Path.Combine(Path.GetDirectoryName(_file)!,"business-world.lock"),_singleMapLockIdentity,
             _singleMapLockToken is null?null:Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(_singleMapLockToken)),16);
         _singleMapLockIdentity=null;_singleMapLockToken=null;
         _singleMapOwnedWorldHandle?.Dispose();_singleMapOwnedWorldHandle=null;_lease.Dispose();

@@ -140,7 +140,7 @@ internal static class MobileMetricStorePolicy
         }
     }
     private static bool ValidPolicy(StoredMobileMetric r) =>
-        r.PreparedSingleMap is{} prepared?r.Migration==SingleMapPlayerStorePolicy.Migration&&r.Policy==NewMobileRepeatedMetricProfile.PolicyId&&r.PolicySha256==NewMobileMetricProfile.HashFor(prepared,true):
+        r.PreparedSingleMap is{} prepared?r.Migration is (SingleMapPlayerStorePolicy.Migration or SingleMapPlayerStorePolicy.PersistentMigration)&&r.Policy==NewMobileRepeatedMetricProfile.PolicyId&&r.PolicySha256==NewMobileMetricProfile.HashFor(prepared,true):
         r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),false) && MapOf(r).MobileMapId==25 ||
         r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),true) && r.Migration is ("fresh-fixed1e6-v1" or "fresh-map8-binary64-v1" or "fresh-portal25-8-v1");
     internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false,MobileMapDefinition? map=null)
@@ -157,7 +157,7 @@ internal static class MobileMetricStorePolicy
         if(s.SingleMapPlayerIdentity is not null)
         {
             if(!repeated||!ReferenceEquals(map,s.SingleMapPlayerMap)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("single_map_player_fresh_metric");
-            point=new(map.SpawnX,map.SpawnZ);resources=new(100,100,100,100,100,100);migration=SingleMapPlayerStorePolicy.Migration;
+            point=new(map.SpawnX,map.SpawnZ);resources=new(100,100,100,100,100,100);migration=SingleMapPlayerStorePolicy.MigrationFor(s.SingleMapPlayerIdentity);
         }
         else if(map.MobileMapId==8)
         {

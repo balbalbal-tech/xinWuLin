@@ -9,13 +9,15 @@ namespace Jianxia2.BusinessHost;
 internal static class SingleMapPlayerStorePolicy
 {
     internal const string Migration="NEW-fresh-single-map-player-metric-v1";
+    internal const string PersistentMigration="NEW-persistent-single-map-player-metric-v1";
+    internal static string MigrationFor(SourceSingleMapPlayerIdentity? identity)=>SourceSingleMapPlayerContract.IsPersistent(identity)?PersistentMigration:Migration;
     internal static bool Binding(OnlineState state,uint id)
     {
         var identity=state.SingleMapPlayerIdentity;var map=state.SingleMapPlayerMap;
         if(identity is null||map is null||identity.Domain!=state.SingleMapIdentity||map.WorldPolicy!=SourceSingleMapDisplayProfile.Profile+":"+identity.Domain.PlanSha256||
             !MobileRuntimePolicy.BaseEligible(state,id,preserveActualHp:true)||!state.AdventurePlayers.TryGetValue(id,out var player)||player.MovementProfileId!=map.WorldPolicy||player.MovementProfileRevision!=1||player.Position.Map!=map.SourceGsMapId)return false;
         if(!state.MobileMetricRecords.TryGetValue(id,out var metric))return player.Position==MobileMetricStorePolicy.Mirror(new(map.SpawnX,map.SpawnZ),map);
-        return ReferenceEquals(metric.PreparedSingleMap,map)&&metric.WorldPolicy==map.WorldPolicy&&metric.Migration==Migration&&
+        return ReferenceEquals(metric.PreparedSingleMap,map)&&metric.WorldPolicy==map.WorldPolicy&&metric.Migration==MigrationFor(identity)&&
             MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(metric),map)==player.Position;
     }
 }
@@ -33,6 +35,13 @@ public sealed partial class BusinessServer
         if(!SingleMapPlayerEnabled)return;
         RequireMobileQueuedSuffixRegistry(_mobileRegistry!);
         _singleMapPlayerSourcePoint=Jianxia2.MobileWorldRegions.New_MobileSourcePointProjection.CreateFiniteNewPolicy(_mobileTypedMembers[_singleMapStartup!.Plan.Definition.MobileMapId].World);
+        if(SourceSingleMapPlayerContract.IsPersistent(_mobileOptions!.SingleMapPlayer))
+            foreach(var (id,player) in _store.State.AdventurePlayers)
+            {
+                if(!SingleMapPlayerStorePolicy.Binding(_store.State,id))throw new InvalidDataException("single_map_persistent_loaded_binding");
+                var point=_store.State.MobileMetricRecords.TryGetValue(id,out var record)?MobileMetricStorePolicy.Point(record):new MetricPoint(_singleMapStartup.Plan.Definition.SpawnX,_singleMapStartup.Plan.Definition.SpawnZ);
+                if(!SingleMapPlayerSegmentAllowed(point,point))throw new InvalidDataException("single_map_persistent_loaded_entry_occupied_or_invalid");
+            }
         _mobileClock=CreateMobileFrameClock(_mobileOptions!);
         _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this),enableSourceBaselineReset:true,sourceGate:_mobileSourceClock);
         _mobileCore.Init(); // Component-owned deterministic polling only; never Start/loop/listener.
@@ -58,6 +67,16 @@ public sealed partial class BusinessServer
     private bool SingleMapCreationPositionAllowed(AdventurePosition position)
     {
         var map=_singleMapStartup!.Plan.Definition;var point=new MetricPoint(map.SpawnX,map.SpawnZ);
+        // Constructor-only preflight of already validated durable records. No runtime is admitted here.
+        // InitializeSingleMapPlayerCore subsequently checks every entry against the actual typed world and live NPC roots.
+        if(SourceSingleMapPlayerContract.IsPersistent(_store.State.SingleMapPlayerIdentity)&&_singleMapPlayerSourcePoint is null)
+        {
+            // This profile admits exactly one durable character, not a match against an arbitrary other record.
+            if(_store.State.Characters.Count!=1||_store.State.AdventurePlayers.Count!=1)return false;
+            var entry=_store.State.AdventurePlayers.Single();
+            return _store.State.Characters.ContainsKey(entry.Key)&&entry.Value.Position==position&&SingleMapPlayerStorePolicy.Binding(_store.State,entry.Key)&&
+                _singleMapStartup.Prepared.Navigation.Contains(_store.State.MobileMetricRecords.TryGetValue(entry.Key,out var record)?MobileMetricStorePolicy.Point(record):point);
+        }
         return position==MobileMetricStorePolicy.Mirror(point,map)&&SingleMapPlayerSegmentAllowed(point,point);
     }
     internal object InspectSingleMapPlayerComponent()
