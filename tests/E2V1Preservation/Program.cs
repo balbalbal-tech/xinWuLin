@@ -1,0 +1,10 @@
+using System.Text.Json;
+using Jianxia2.Shared;
+using Jianxia2.Shared.SourceWorld;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Client.Networking.MobileBootstrap;
+var origin=new Vector3f(16.06f,0,10.29f);var hero=ObjGuid.Create(1,11);var scope=new SourceOwnerMotionScope(Guid.NewGuid(),hero.Raw,1,1,1);
+var s=new MobileRepeatedPathState(hero,origin,new(1,0,0));s.SetNavigation(NavigationMesh.Load(args[0]));s.InstallSourceOwnerMotion(scope,2,false);s.Install(new(1,1,4));s.DrainActions();s.AcknowledgmentQueued();var op=s.TryWalk(new(origin.X+.1f,0,origin.Z))!;s.DrainActions();s.Advance(op,.0125);var predicted=s.Motion;
+if(!s.RequestStop())throw new Exception("stop not requested");s.DrainActions();if(!s.ApplySourceOwnerTerminal(new(scope,1,SourceOwnerTerminalReason.ExplicitStopCommandConsumed,new(origin.X,origin.Z),1,1)))throw new Exception("v1 terminal refused");
+if(s.Motion.Position!=origin||predicted.Position==origin||SourceOwnerMotionCodec.Version!=1)throw new Exception("v1 behavior changed");
+Console.WriteLine(JsonSerializer.Serialize(new{status="v1_behavior_unchanged",predicted,terminal=s.Motion,rollback=predicted.Position.X-s.Motion.Position.X,oldV1StopIssueRetained=true}));

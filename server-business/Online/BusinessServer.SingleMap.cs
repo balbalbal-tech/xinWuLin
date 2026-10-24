@@ -18,8 +18,9 @@ public sealed partial class BusinessServer
         var mobile=options.MobileBootstrap??throw new InvalidDataException("single_map_mobile_required");
         var startup=mobile.SingleMap??throw new InvalidDataException("single_map_startup_required");
         var plan=startup.Plan;
+        if(mobile.SingleMapPlayer is{} player){SourceSingleMapPlayerContract.Validate(player);if(player.Domain!=plan.Identity||startup.Population?.Identity.PreparationSha256!=player.PopulationPreparationSha256||plan.Projection.MetricUnitsPerScriptX!=0.32||plan.Projection.MetricUnitsPerScriptY!=-0.16)throw new InvalidDataException("single_map_player_profile_domain");}
         // A complete allowlist, including newly added flags: no accidental capability inheritance.
-        if(mobile!=new MobileBootstrapOptions(mobile.Projection,MobileMapId:plan.Definition.MobileMapId,SingleMap:startup) ||
+        if(mobile!=new MobileBootstrapOptions(mobile.Projection,MobileMapId:plan.Definition.MobileMapId,SingleMap:startup,SingleMapPlayer:mobile.SingleMapPlayer) ||
            options!=new BusinessServerOptions(options.ScriptData,options.SaveDirectory,options.MapsPackage,Port:0,MobileBootstrap:mobile))
             throw new InvalidDataException("single_map_host_options_scope");
         if(!Path.IsPathFullyQualified(options.SaveDirectory)||plan.PlayerCapacity!=1||plan.RetainedFixtureCount!=0||
@@ -86,6 +87,7 @@ public sealed partial class BusinessServer
         }
         // Source roots remain unpublished: no retained fixture, scheduler, observer or game loop.
         _mobileSampler=_mobileOrdinaryMaps?.Find(startup.Plan.Definition.MobileMapId)?.Sampler??new StableCurrentRegionSampler(0,0,0,0,0,Array.Empty<StableSourceSubject>());
+        InitializeSingleMapPlayerCore();
     }
     public object InspectSingleMapInitialization()
     {

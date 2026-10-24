@@ -28,6 +28,7 @@ internal sealed record StoredMobileMetricResources
 // NEW lossless canonical record; route/FIFO/frame/lifetime are deliberately session-local.
 internal sealed record StoredMobileMetric
 {
+    [JsonIgnore]internal MobileMapDefinition? PreparedSingleMap {get;set;}
     [JsonRequired] public required uint CharacterId { get; init; }
     [JsonRequired] public required long CharacterGeneration { get; init; }
     [JsonRequired] public required int Version { get; init; }
@@ -88,7 +89,7 @@ internal static class MobileMetricStorePolicy
     }
     internal static MetricPoint Point(StoredMobileMetric r)=>new(Number(r.XBits),Number(r.ZBits));
     internal static MetricFacing Facing(StoredMobileMetric r)=>new(Number(r.FacingXBits),Number(r.FacingZBits));
-    internal static MobileMapDefinition MapOf(StoredMobileMetric r) => new[]{MobileMapDefinition.Default,MobileMapDefinition.Resolve(8),MobileMapDefinition.Resolve(25,true),MobileMapDefinition.Resolve(8,true)}.FirstOrDefault(m=>m.WorldPolicy==r.WorldPolicy)??throw new InvalidDataException("metric_world_policy");
+    internal static MobileMapDefinition MapOf(StoredMobileMetric r) => r.PreparedSingleMap is{} prepared&&r.WorldPolicy==prepared.WorldPolicy?prepared:new[]{MobileMapDefinition.Default,MobileMapDefinition.Resolve(8),MobileMapDefinition.Resolve(25,true),MobileMapDefinition.Resolve(8,true)}.FirstOrDefault(m=>m.WorldPolicy==r.WorldPolicy)??throw new InvalidDataException("metric_world_policy");
     internal static bool PortalBinding(OnlineState s,uint id) => s.MobileMetricRecords is not null && s.MobileMetricRecords.TryGetValue(id,out var r) && r is not null &&
         r.WorldPolicy is "new-mobile-owned-navmesh10025-portal25-8-radius2-v1" or "new-mobile-owned-navmesh10008-portal25-8-radius2-v1" &&
         r.Migration=="fresh-portal25-8-v1" && s.AdventurePlayers.TryGetValue(id,out var p) && p.MovementProfileId==r.WorldPolicy && p.MovementProfileRevision==1 &&
@@ -105,6 +106,7 @@ internal static class MobileMetricStorePolicy
         if(p.XQ16<65536||p.YQ16<65536||p.XQ16>100000L*65536||p.YQ16>100000L*65536)throw new InvalidDataException("metric_business_position_domain");return p;
     }
     internal static bool Eligible(OnlineState s,uint id)=>
+        s.SingleMapPlayerIdentity is not null?SingleMapPlayerStorePolicy.Binding(s,id):
         s.AdventurePlayers.TryGetValue(id,out var taskPlayer)&&taskPlayer.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Eligible(s,id) :
         s.MobileTumoWorld is not null ? MobileTumoDemoPolicy.Eligible(s,id) :
         s.MobileFemaleProfile is not null ? MobileFemaleProfilePolicy.Eligible(s,id) :
@@ -131,13 +133,14 @@ internal static class MobileMetricStorePolicy
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
             var p=s.AdventurePlayers[id];var v=r.Resources;var map=MapOf(r);
             if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=map.WorldPolicy||
-                r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.AllowsPortalTravel ? !PortalBinding(s,id) : map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
+                r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(s.SingleMapPlayerIdentity is not null?!SingleMapPlayerStorePolicy.Binding(s,id):map.AllowsPortalTravel ? !PortalBinding(s,id) : map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
                 r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r),map)!=p.Position||v is null||
                 v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||!(r.RootEnemyCombat is not null?MobileRootEnemyCombatPolicy.ValidHealth(r,v.Hp,v.MaxHp):MobilePlayerDeathPolicy.ValidHealth(r,v.Hp,v.MaxHp))||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
         }
     }
     private static bool ValidPolicy(StoredMobileMetric r) =>
+        r.PreparedSingleMap is{} prepared?r.Migration==SingleMapPlayerStorePolicy.Migration&&r.Policy==NewMobileRepeatedMetricProfile.PolicyId&&r.PolicySha256==NewMobileMetricProfile.HashFor(prepared,true):
         r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),false) && MapOf(r).MobileMapId==25 ||
         r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),true) && r.Migration is ("fresh-fixed1e6-v1" or "fresh-map8-binary64-v1" or "fresh-portal25-8-v1");
     internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false,MobileMapDefinition? map=null)
@@ -151,7 +154,12 @@ internal static class MobileMetricStorePolicy
         int freshMaxHp=passive?.MaxHp??100,freshMaxMp=passive?.MaxMp??100;
         if(passive is not null&&(!repeated||!map.AllowsPortalTravel||s.MobileRuntimeRecords.ContainsKey(id)||s.MobileMetricRecords.ContainsKey(id)))
             throw new InvalidDataException("dacheng_fresh_metric_scope");
-        if(map.MobileMapId==8)
+        if(s.SingleMapPlayerIdentity is not null)
+        {
+            if(!repeated||!ReferenceEquals(map,s.SingleMapPlayerMap)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("single_map_player_fresh_metric");
+            point=new(map.SpawnX,map.SpawnZ);resources=new(100,100,100,100,100,100);migration=SingleMapPlayerStorePolicy.Migration;
+        }
+        else if(map.MobileMapId==8)
         {
             if(!repeated||s.MobileRuntimeRecords.ContainsKey(id)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=freshMaxHp)throw new InvalidDataException("metric_map8_fresh_required");
             point=new(map.SpawnX,map.SpawnZ);resources=new(100,freshMaxHp,100,freshMaxMp,100,100);migration="fresh-map8-binary64-v1";
@@ -168,14 +176,14 @@ internal static class MobileMetricStorePolicy
             resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,freshMaxMp,100,100);migration="fresh-fixed1e6-v1";
         }
         if(map.AllowsPortalTravel)migration="fresh-portal25-8-v1";
-        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.HashFor(map,repeated),GlobalR=18,WorldPolicy=map.WorldPolicy,
+        return new(){PreparedSingleMap=s.SingleMapPlayerMap,CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.HashFor(map,repeated),GlobalR=18,WorldPolicy=map.WorldPolicy,
             Scene=map.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
             XBits=Bits(point.X),ZBits=Bits(point.Z),FacingXBits=Bits(0),FacingZBits=Bits(1),Resources=StoredMobileMetricResources.From(resources)};
     }
 }
 internal sealed partial class BusinessStore
 {
-    private OnlineState CloneMetricState()=>JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+    private OnlineState CloneMetricState(){var next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;BindSingleMapPlayerContext(next);return next;}
     private void CommitMetricRecord(uint id,StoredMobileMetric record)
     {
         var next=CloneMetricState();next.MobileRuntimeRecords.Remove(id);next.MobileMetricRecords[id]=record;

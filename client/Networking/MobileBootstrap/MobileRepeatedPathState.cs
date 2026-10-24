@@ -44,6 +44,16 @@ public sealed class MobileRepeatedPathState
     private readonly Queue<MobilePathWriterAction> _outbox = new();
     private const int MaximumPendingActions = 256; // NEW local backpressure, not GS capacity5.
     private SourceOwnerMotionClient? _ownerMotion;
+    // NEW v2: only interpolate adjacent committed samples; no velocity extrapolation.
+    private bool _confirmedProgress;
+    private readonly Queue<(SourceOwnerPoint Point,SourceOwnerPoint Facing,double Seconds)> _confirmedEdges=new();
+    private SourceOwnerMotionProgress? _lastProgress;
+    private ulong _closedProgressOperation; // NEW v2 terminal seals this operation, not its render buffer.
+    private double _confirmedEdgeRemaining;
+    public bool SourceOwnerPresentationSettled { get { AssertThread(); return _confirmedEdges.Count==0; } }
+    public int ConfirmedSampleCount { get { AssertThread(); return _confirmedEdges.Count; } }
+    public SourceOwnerMotionProgress? LastConfirmedProgress { get { AssertThread(); return _lastProgress; } }
+
     private SourceOwnerMotionScope _ownerScope;
     private ulong _ownerOperation;
     private object? _ownerGoalIdentity, _ownerStartGoal, _ownerStopGoal;
@@ -86,7 +96,7 @@ public sealed class MobileRepeatedPathState
     public MobilePathOperation? ActiveOperation { get { AssertThread(); return _active; } }
     /// <summary>Local proof of exact natural endpoint completion; never a server ACK.</summary>
     public MobilePathOperation? ReachedOperation { get; private set; }
-    public MobileRepeatedMotion Motion { get { AssertThread(); return new(Position, _direction, _active is not null); } }
+    public MobileRepeatedMotion Motion { get { AssertThread(); return new(Position, _direction, _confirmedProgress ? _confirmedEdges.Count>0 || _ownerGoalLive&&!_ownerGoalEnded : _active is not null); } }
     public bool CanClick { get { AssertThread(); return !_retired && _ready && _navigation is not null; } }
     public bool IsRetired { get { AssertThread(); return _retired; } }
     private Vector3f Position => new((float)_x, 0, (float)_z);
@@ -215,6 +225,7 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
+        if(_confirmedProgress){AdvanceConfirmed(seconds);return;}
         _timing?.Advance(operation,Stopwatch.GetTimestamp(),seconds);
         if (_route is not null) { AdvanceRoute(seconds); return; }
         EnsureRoom(2); // includes proof room when enabled, before changing P/D
@@ -259,12 +270,12 @@ public sealed class MobileRepeatedPathState
         AssertThread();if(_retired)return;
         if(_proof is not null)throw new InvalidOperationException("death_stop_proof_domain");
         if(_active is {} timingOperation)_timing?.Retire(timingOperation);
-        _ownerMotion?.Retire();RetireOwnerGoal();ReachedOperation=null;ClearActive();_outbox.Clear();
+        _ownerMotion?.Retire();RetireOwnerGoal();_confirmedEdges.Clear();_lastProgress=null;_confirmedEdgeRemaining=0;ReachedOperation=null;ClearActive();_outbox.Clear();
     }
     public void Retire()
     {
         AssertThread();if(_active is {} timingOperation)_timing?.Retire(timingOperation);
-        _ownerMotion?.Retire();RetireOwnerGoal();
+        _ownerMotion?.Retire();RetireOwnerGoal();_confirmedEdges.Clear();_lastProgress=null;_confirmedEdgeRemaining=0;
         _retired = true; _ready = false; ReachedOperation = null; ClearActive(); _navigation = null;
         _settings = null; _proof?.Retire(); _outbox.Clear(); // old scope's untransferred packets must never reach new selection
     }
@@ -282,11 +293,13 @@ public sealed class MobileRepeatedPathState
         ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
     }
     public void InstallSourceOwnerMotion(SourceOwnerMotionScope scope, double segmentMetres = SourceOwnerMotionClient.DefaultSegmentMetres)
+        => InstallSourceOwnerMotion(scope,segmentMetres,false);
+    public void InstallSourceOwnerMotion(SourceOwnerMotionScope scope,double segmentMetres,bool confirmedProgress)
     {
         AssertThread();
         if(_retired||_hasStarted||_settings is not null||_ownerMotion is not null||_multiCornerPath||_proof is not null||scope.Hero!=_hero.Raw)
             throw new InvalidDataException("owner_motion_predictor_scope");
-        _ownerScope=scope;_ownerMotion=new(scope,new(_x,_z),segmentMetres);
+        _ownerScope=scope;_ownerMotion=new(scope,new(_x,_z),segmentMetres);_confirmedProgress=confirmedProgress;
         _ownerGoalLive=true;_ownerGoalEnded=true;_ownerGoalSettled=true;
     }
     public bool ApplySourceOwnerTerminal(SourceOwnerMotionTerminal terminal)
@@ -302,13 +315,56 @@ public sealed class MobileRepeatedPathState
         // Stop ACK belongs to the Stop goal; a natural terminal still belongs to
         // the old Start goal, even when a newer Click/Stop was accepted meanwhile.
         object? commandGoal=terminal.Reason==SourceOwnerTerminalReason.ExplicitStopCommandConsumed?_ownerStopGoal:_ownerStartGoal;
+        if(_confirmedProgress && terminal.Scope==_ownerScope && terminal.Operation==_ownerOperation &&
+            (_lastProgress is not {} progress || progress.Operation!=terminal.Operation || progress.Position!=terminal.Position ||
+             progress.RuntimeRevision!=terminal.RuntimeRevision || progress.DurableRevision!=terminal.DurableRevision))
+            throw new InvalidDataException("owner_terminal_without_confirmed_sample");
         if(!_ownerMotion.ApplyTerminal(terminal,out var next,CanStart))return false;
-        _x=terminal.Position.X;_z=terminal.Position.Z;ClearActive();ReachedOperation=null;
+        if(_confirmedProgress)_closedProgressOperation=terminal.Operation;
+        if(!_confirmedProgress){_x=terminal.Position.X;_z=terminal.Position.Z;}
+        ClearActive();ReachedOperation=null;
         _ownerGoalEnded=next is null;
         _ownerGoalSettled=_ownerGoalEnded&&_ownerGoalIdentity is not null&&ReferenceEquals(commandGoal,_ownerGoalIdentity);
         _ownerStartGoal=_ownerStopGoal=null;
         if(next is { } intent)AppendOwnerIntent(intent);
         return true;
+    }
+    public bool ApplySourceOwnerProgress(SourceOwnerMotionProgress sample)
+    {
+        AssertThread();
+        if(!_confirmedProgress||_retired||_ownerMotion is null||_settings is null)return false;
+        if(!sample.IsValid)throw new InvalidDataException("owner_progress_invalid");
+        if(sample.Scope!=_ownerScope||sample.Operation!=_ownerOperation||sample.Operation<=_closedProgressOperation)return false;
+        if(_lastProgress is {} old && sample.Sequence<=old.Sequence)return false;
+        ulong expected=_lastProgress is {} last?checked(last.Sequence+1):1;
+        if(sample.Sequence!=expected || _lastProgress is {} previous &&
+            (sample.Frame<=previous.Frame||sample.ServerElapsedMilliseconds<previous.ServerElapsedMilliseconds||
+             sample.RuntimeRevision<previous.RuntimeRevision||sample.DurableRevision<=previous.DurableRevision))
+            throw new InvalidDataException("owner_progress_order");
+        var origin=_lastProgress?.Position??new SourceOwnerPoint(_x,_z);
+        double distance=Math.Sqrt(Math.Pow(sample.Position.X-origin.X,2)+Math.Pow(sample.Position.Z-origin.Z,2));
+        double bound=_lastProgress is {} prior?4d/18*(sample.Frame-prior.Frame)+.02:SourceSingleMapPlayerContract.AuthoritativeSegmentMetres+.02;
+        if(distance>bound||_navigation is null||!_navigation.ContainsSegment(new((float)origin.X,0,(float)origin.Z),new((float)sample.Position.X,0,(float)sample.Position.Z)))
+            throw new InvalidDataException("owner_progress_spatial");
+        if(_confirmedEdges.Count>=64)throw new InvalidDataException("owner_progress_backpressure");
+        double duration=_lastProgress is {} timed?Math.Clamp((sample.ServerElapsedMilliseconds-timed.ServerElapsedMilliseconds)/1000d,.001,.125):1d/18;
+        _confirmedEdges.Enqueue((sample.Position,sample.Facing,duration));_lastProgress=sample;
+        return true;
+    }
+    public void AdvanceConfirmed(double seconds)
+    {
+        AssertThread();
+        if(!_confirmedProgress||_retired||!double.IsFinite(seconds)||seconds<0)return;
+        double remaining=Math.Min(seconds,.125);
+        while(remaining>0&&_confirmedEdges.TryPeek(out var edge))
+        {
+            if(_confirmedEdgeRemaining<=0)_confirmedEdgeRemaining=edge.Seconds;
+            double take=Math.Min(remaining,_confirmedEdgeRemaining),fraction=take/_confirmedEdgeRemaining;
+            _x+=(edge.Point.X-_x)*fraction;_z+=(edge.Point.Z-_z)*fraction;
+            _direction=new((float)edge.Facing.X,0,(float)edge.Facing.Z);
+            remaining-=take;_confirmedEdgeRemaining-=take;
+            if(_confirmedEdgeRemaining<=0){_x=edge.Point.X;_z=edge.Point.Z;_confirmedEdges.Dequeue();}
+        }
     }
     private MobilePathOperation? TryOwnerWalk(Vector3f target)
     {
@@ -329,7 +385,9 @@ public sealed class MobileRepeatedPathState
         {
             _ownerStartGoal=_ownerGoalIdentity??throw new InvalidOperationException("owner_start_without_goal");_ownerStopGoal=null;
             _ownerOperation=intent.Operation;_target=new((float)target.X,0,(float)target.Z);
-            packet=MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch,Position,_direction,_target,0,0,new[]{_target}));
+            var authority=_ownerMotion!.Position;
+            var observation=_confirmedProgress?new Vector3f((float)authority.X,0,(float)authority.Z):Position;
+            packet=MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch,observation,_direction,_target,0,0,new[]{_target}));
             _active=new MobilePathOperation();ReachedOperation=null;_hasStarted=true;
             double dx=_target.X-_x,dz=_target.Z-_z,distance=Math.Sqrt(dx*dx+dz*dz);
             if(distance>0)_direction=new((float)(dx/distance),0,(float)(dz/distance));

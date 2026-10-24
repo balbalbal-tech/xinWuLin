@@ -11,11 +11,13 @@ public sealed partial class BusinessServer
     // Negotiation must set this only after authenticated, source-only version acceptance.
     // Default false keeps every existing client's movement behavior unchanged.
     private readonly bool _sourceOwnerMotionRequested = Environment.GetEnvironmentVariable("SOURCE_OWNER_MOTION_V1") == "1";
-    private bool SourceOwnerMotionEnabled => SourceWorldEnabled && _sourceOwnerMotionRequested;
-    private bool ValidateSourceOwnerMotionVersion(int version) => version == 0 || version == 1 && SourceWorldEnabled;
+    private bool SourceOwnerMotionEnabled => SingleMapPlayerEnabled ? SingleMapOwnerMotionEnabled : SourceWorldEnabled && _sourceOwnerMotionRequested;
+    private int SourceOwnerMotionProtocolVersion=>SingleMapOwnerProgressEnabled?2:1;
+    private bool ValidateSourceOwnerMotionVersion(int version) => SingleMapPlayerEnabled ? version==(SingleMapOwnerMotionEnabled?SourceOwnerMotionProtocolVersion:0) : version == 0 || version == 1 && SourceWorldEnabled;
     private sealed partial class Peer
     {
         internal bool SourceOwnerMotionAccepted = false;
+        internal int SourceOwnerMotionVersion;
         private readonly Queue<SourceOwnerMotionScope> _retiredOwnerMotionScopes=new();
         internal bool RetiredOwnerMotionScope(SourceOwnerMotionScope scope)=>_retiredOwnerMotionScopes.Contains(scope);
         internal void RememberRetiredOwnerMotion(SourceOwnerMotionScope scope)
@@ -27,7 +29,7 @@ public sealed partial class BusinessServer
         private MobileSelection? _sourceOwnerAuthorizedSelection;
         private bool SourceOwnerFrameAuthorized(byte[] frame) => SourceOwnerMotionAccepted &&
             ReferenceEquals(frame,_sourceOwnerAuthorizedFrame) && ReferenceEquals(MobileWorld,_sourceOwnerAuthorizedSelection) &&
-            MobileWorld is {Ready:true} && System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)) is SourceOwnerMotionWire.Scope or SourceOwnerMotionWire.Terminal;
+            MobileWorld is {Ready:true} && (System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)) is SourceOwnerMotionWire.Scope or SourceOwnerMotionWire.Terminal || SourceOwnerMotionVersion==2&&System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))==SourceOwnerProgressCodec.Opcode);
         internal bool EnqueueSourceOwner(byte[] frame, MobileSelection selected)
         {
             if(!SourceOwnerMotionAccepted||!ReferenceEquals(MobileWorld,selected)||!selected.Ready)return false;
@@ -67,6 +69,7 @@ public sealed partial class BusinessServer
         internal readonly SourceOwnerMotionLedger Ledger = new(scope);
         internal ulong ActiveOperation, StartToken;
         internal ulong? StopToken;
+        internal ulong ProgressSequence,ProgressFrame;
     }
     // ObjGuid / InstGuid are full ulong Raw identities: MobileWorldProtocol/Common.cs:6,14.
     private SourceOwnerMotionScope BeginSourceOwnerMotion(Peer peer, MobileSelection selection)
@@ -120,7 +123,12 @@ public sealed partial class BusinessServer
         if (command.Kind == SourceOwnerMotionKind.Start)
         {
             var origin = selection.Registry.CaptureMetric(binding.Runtime).State.Position;
-            if (MetricPoint.Distance(origin, target) > SourceOwnerMotionClient.MaximumSegmentMetres + .02 || !selection.Navigation.ContainsSegment(origin, target))
+            // An E2 start cannot queue behind a still-moving root: the previous exact
+            // command must be consumed/idle. A pending goal stays client-side until its terminal.
+            if(SingleMapOwnerMotionEnabled&&(!selection.Registry.IsMetricSpatialTransferReady(binding.Runtime)||
+                !SingleMapPlayerSegmentAllowed(origin,target)))
+                throw new InvalidDataException("single_map_owner_motion_actual_origin_or_collision");
+            if (MetricPoint.Distance(origin, target) > (SingleMapOwnerMotionEnabled?SourceSingleMapPlayerContract.AuthoritativeSegmentMetres:SourceOwnerMotionClient.MaximumSegmentMetres) + .02 || !selection.Navigation.ContainsSegment(origin, target))
                 throw new InvalidDataException("owner_motion_navigation");
         }
         ulong before = selection.Registry.InspectMetricQueue(binding.Runtime).LastToken;
@@ -138,6 +146,28 @@ public sealed partial class BusinessServer
         { binding.ActiveOperation = command.Operation; binding.StartToken = token; binding.StopToken = null; selection.PathAccepted = true; }
         else { binding.StopToken = token; selection.StopQueued = true; }
         return decision;
+    }
+    // No additional persistence work: this receives the already committed heartbeat snapshot.
+    private void PublishSourceOwnerProgress(Peer peer,MobileSelection selection,NewMobileMetricSnapshot snapshot,StoredMobileMetric saved,long frame)
+    {
+        RequireSourceOwnerGate();
+        if(!SingleMapOwnerProgressEnabled||peer.SourceOwnerMotionVersion!=2||!_sourceOwnerMotions.TryGetValue(selection,out var binding)||
+            !SourceOwnerBindingCurrent(peer,binding)||binding.ActiveOperation==0)return;
+        if(!ReferenceEquals(_store.State.MobileMetricRecords[selection.Character],saved)||saved.Revision<=0||
+            saved.XBits!=MobileMetricStorePolicy.Bits(snapshot.State.Position.X)||saved.ZBits!=MobileMetricStorePolicy.Bits(snapshot.State.Position.Z)||
+            saved.FacingXBits!=MobileMetricStorePolicy.Bits(snapshot.State.Facing.X)||saved.FacingZBits!=MobileMetricStorePolicy.Bits(snapshot.State.Facing.Z))
+            throw new InvalidOperationException("owner_progress_durable_snapshot");
+        var queue=selection.Registry.InspectMetricQueue(binding.Runtime);
+        if(queue.CurrentToken!=binding.StartToken && !(binding.StopToken is {} stopToken && queue.CurrentToken==stopToken))return;
+        var current=selection.Registry.CaptureMetric(binding.Runtime);
+        if(!ReferenceEquals(current.State,snapshot.State)||current.RootRevision!=snapshot.RootRevision||current.WorldRevision!=snapshot.WorldRevision||
+            frame<=0||checked((ulong)frame)<=binding.ProgressFrame)throw new InvalidOperationException("owner_progress_current_frame");
+        ulong sequence=checked(binding.ProgressSequence+1);
+        var progress=new SourceOwnerMotionProgress(binding.Scope,binding.ActiveOperation,sequence,checked((ulong)frame),_mobileClock!.ElapsedMilliseconds,
+            new(snapshot.State.Position.X,snapshot.State.Position.Z),new(snapshot.State.Facing.X,snapshot.State.Facing.Z),snapshot.State.Revision,checked((ulong)saved.Revision));
+        byte[] payload=SourceOwnerProgressCodec.Encode(progress);
+        SendSourceOwnerControl(peer,selection,SourceOwnerProgressCodec.Opcode,payload);
+        binding.ProgressSequence=sequence;binding.ProgressFrame=checked((ulong)frame);
     }
     // Call ONLY after SaveMobileMetric has returned successfully for this heartbeat.
     // The returned object must be the exact current store entry, not a boolean saved flag.

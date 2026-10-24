@@ -29,8 +29,8 @@ public sealed partial class MobileBootstrapClient
     {
         if (opcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return value;
         return value switch {
-            AuthRequest auth when (auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity) && (auth.SourceFixed is null || auth.SourceFixed == SourceFixedConfiguration?.Identity) => auth with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
-            ResumeRequest resume when (resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity) && (resume.SourceFixed is null || resume.SourceFixed == SourceFixedConfiguration?.Identity) => resume with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestSourceOwnerMotion ? 1 : 0 },
+            AuthRequest auth when (auth.SourceWorld is null || auth.SourceWorld == SourceWorldConfiguration?.Identity) && (auth.SourceFixed is null || auth.SourceFixed == SourceFixedConfiguration?.Identity) => auth with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestedSourceOwnerMotionVersion },
+            ResumeRequest resume when (resume.SourceWorld is null || resume.SourceWorld == SourceWorldConfiguration?.Identity) && (resume.SourceFixed is null || resume.SourceFixed == SourceFixedConfiguration?.Identity) => resume with { SourceWorld = SourceWorldConfiguration?.Identity, SourceFixed = SourceFixedConfiguration?.Identity, SourceOwnerMotionVersion = RequestedSourceOwnerMotionVersion },
             _ => throw new InvalidDataException("source_world_auth_request")
         };
     }
@@ -40,12 +40,13 @@ public sealed partial class MobileBootstrapClient
         if (result.SourceFixedAccepted is { } fixedIdentity) SourceFixedWire.ValidateIdentity(fixedIdentity);
         if (result.SourceWorldAccepted != SourceWorldConfiguration?.Identity) throw new InvalidDataException("source_world_not_accepted");
         if (result.SourceWorldAccepted is { } identity) SourceWorldWire.ValidateIdentity(identity);
-        if(result.SourceOwnerMotionVersionAccepted is not (0 or 1)||result.SourceOwnerMotionVersionAccepted==1&&!RequestSourceOwnerMotion)
+        if(result.SourceOwnerMotionVersionAccepted is not (0 or 1 or 2)||result.SourceOwnerMotionVersionAccepted>0&&result.SourceOwnerMotionVersionAccepted!=RequestedSourceOwnerMotionVersion)
             throw new InvalidDataException("owner_motion_unrequested_version");
-        _sourceOwnerMotionAccepted=result.SourceOwnerMotionVersionAccepted==1;
+        _sourceOwnerMotionAccepted=result.SourceOwnerMotionVersionAccepted>0;
+        _sourceOwnerMotionAcceptedVersion=result.SourceOwnerMotionVersionAccepted;
     }
     private void ResetSourceWorldAuthentication()
-    { SourceFixedAccepted = false; _fixedWorldEpoch = null; _fixedSelectionHighWater = -1; _sourceOwnerMotionAccepted=false; SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
+    { SourceFixedAccepted = false; _fixedWorldEpoch = null; _fixedSelectionHighWater = -1; _sourceOwnerMotionAccepted=false; _sourceOwnerMotionAcceptedVersion=0; SourceWorldAccepted = false; _sourceWorldEpoch = null; _sourceSelectionHighWater = -1; _sourceGenerationHighWater.Clear(); }
     private bool AcceptSourceEpoch(string world, long selection)
     {
         if ((_sourceWorldEpoch is not null && _sourceWorldEpoch != world) || selection <= _sourceSelectionHighWater) return false;

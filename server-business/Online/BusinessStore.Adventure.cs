@@ -18,6 +18,7 @@ internal sealed partial class BusinessStore
         if(MobileFemaleProfileEnabled && (appearanceId!=AdventureInitialPolicy.FemaleAppearanceId||gender!="female"))throw new InvalidDataException("mobile_female_creation_identity_required");
         if(MobileWeaponSupplyEnabled&&State.NextCharacterId>=Jianxia2.Shared.MobileWeaponSupplyCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_weapon_supply_character_domain");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
+        BindSingleMapPlayerContext(next);
         uint id = next.NextCharacterId, nextId = checked(id + 1);
         if(MobileFemaleEquipmentEnabled&&id>=Jianxia2.Shared.MobileFemaleEquipmentCatalog.CharacterLimitExclusive)throw new InvalidDataException("mobile_female_equipment_character_domain");
         var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.ProvenanceFor(gender), []);
@@ -25,6 +26,7 @@ internal sealed partial class BusinessStore
             Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
             Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] }, Travel = new() { FightState = 0, PartyId = null, InteractionDomain = "owned-npc-only" } };
         var player = AdventureInitialPolicy.NewPlayer(id, now, appearanceId, gender);
+        if(_singleMapPlayerMap is{} singleMap){player.Position=CreationSpawn;player.MovementProfileId=singleMap.WorldPolicy;player.MovementProfileRevision=1;actor.Map=player.Position.Map;actor.X=player.Position.ScriptX;actor.Y=player.Position.ScriptY;}
         // Only this future fresh-creation transaction originates the zero-domain policy.
         player.TaskInitializationVersion = 1;
         var receipt = new StoredAdventureCreation { Account = account, NonceSha256 = nonceHash, RequestSha256 = requestHash, Name = name,
@@ -48,7 +50,12 @@ internal sealed partial class BusinessStore
             State.MobileTumoCasts!.EnsureCapacity(State.MobileTumoCasts.Count+1);
             State.MobileTumoWeapons!.EnsureCapacity(State.MobileTumoWeapons.Count+1);
         }
-        if(_freshMobileNavigation?.Map is { } freshMap && (MobileFemaleProfileEnabled || freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
+        if(_singleMapPlayerMap is{} singlePlayerMap)
+        {
+            if(!_freshMobileNavigation!.Contains(new(singlePlayerMap.SpawnX,singlePlayerMap.SpawnZ)))throw new InvalidDataException("single_map_player_spawn_not_walkable");
+            next.MobileMetricRecords.Add(id,MobileMetricStorePolicy.Create(next,id,true,singlePlayerMap));State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
+        }
+        else if(_freshMobileNavigation?.Map is { } freshMap && (MobileFemaleProfileEnabled || freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
         {
             var map=_freshMobileNavigation.Map;var oldMetric=MobileRuntimePolicy.Metric(player.Position);
             var point=map.MobileMapId==25?Jianxia2.MobileMetric.MetricProjection.ImportInitialFixedMillion(oldMetric.X,oldMetric.Z):new Jianxia2.MobileMetric.MetricPoint(map.SpawnX,map.SpawnZ);

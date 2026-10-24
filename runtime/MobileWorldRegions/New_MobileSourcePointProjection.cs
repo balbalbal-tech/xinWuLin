@@ -35,6 +35,22 @@ public sealed class New_MobileSourcePointProjection
     public static New_MobileSourcePointProjection CreateFiniteNewPolicy(New_MobileWorldRegionOwner world)
     {
         ArgumentNullException.ThrowIfNull(world);
+        const string singlePrefix=Jianxia2.Shared.SourceWorld.SourceSingleMapDisplayProfile.Profile+":";
+        if(world.Map.IsSingleMapDomain)
+        {
+            var map=world.Map;
+            string policy=map.WorldPolicy;
+            if(!ReferenceEquals(world.Navigation.Map,map)||map.AllowsPortalTravel||
+                !policy.StartsWith(singlePrefix,StringComparison.Ordinal)||policy.Length!=singlePrefix.Length+64||
+                policy[singlePrefix.Length..].Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f')))
+                throw new InvalidOperationException("single_map_source_point_domain_identity");
+            // The private immutable map was produced only by the strict domain compiler.
+            // Its fresh-entry pair is distinct from any projection-reference NPC anchor.
+            return new(world,new(map.BusinessAnchorX,map.BusinessAnchorZ),map.BusinessAnchorGsX,map.BusinessAnchorGsY,
+                policy+"/NEW-compiled-fresh-entry-source-point-v1");
+        }
+        if(world.Map.WorldPolicy.StartsWith(singlePrefix,StringComparison.Ordinal))
+            throw new InvalidOperationException("single_map_source_point_compiler_marker_required");
         if (world.Map.MobileMapId == 25 && world.Map.SourceGsMapId == 100)
             return new(world, new(world.Map.BusinessAnchorX, world.Map.BusinessAnchorZ),
                 1607, 2970, "NEW-map25-existing-affine-source-anchor-v1");

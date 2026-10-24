@@ -39,10 +39,11 @@ internal sealed class AdventureCreationService
         if (!_npc.IsSaved || _store.PendingWantedMapEntry is not null) return new(false, false, "adventure_existing_save_pending");
         if (_store.State.Characters.Values.Count(c => c.Account == account) >= AdventureInitialPolicy.MaximumCharactersPerAccount)
             return new(false, true, "adventure_character_slots_full");
+        if (_store.State.SingleMapPlayerIdentity is not null&&_store.State.Characters.Count>=1)return new(false,true,"single_map_player_character_capacity");
         if (_store.State.Characters.Count >= AdventureInitialPolicy.MaximumPlayers || _store.State.NextCharacterId == uint.MaxValue)
             return new(false, true, "adventure_character_capacity");
         if (_store.State.Characters.Values.Any(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase))) return new(false, true, "adventure_character_name_taken");
-        if (!_validPosition(AdventureInitialPolicy.Spawn)) return new(false, true, "adventure_spawn_not_on_navigation");
+        if (!_validPosition(_store.CreationSpawn)) return new(false, true, "adventure_spawn_not_on_navigation");
         var now = _clock.GetUtcNow();
         if (now.Offset != TimeSpan.Zero || now < DateTimeOffset.UnixEpoch) return new(false, true, "adventure_creation_clock_unsupported");
         _executing = true;
@@ -78,7 +79,7 @@ internal sealed class AdventureCreationService
                 actor.Economy is not { Cash: not null, ForgetTask1941: not null, Skill3Recipes: not null } || actor.Travel is null ||
                 !(state.CombatTestWorld?.Players.ContainsKey(id) == true
                     ? CombatTestMap.CombatTestPositionBinding.Valid(state, id)
-                    : MobileMetricStorePolicy.PortalBinding(state,id)||MobileMetricStorePolicy.Map8Binding(state,id)||FactionTravel.FactionTravelPolicy.CurrentBindingValid(p)) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
+                    : SingleMapPlayerStorePolicy.Binding(state,id)||MobileMetricStorePolicy.PortalBinding(state,id)||MobileMetricStorePolicy.Map8Binding(state,id)||FactionTravel.FactionTravelPolicy.CurrentBindingValid(p)) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
                 p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p) ||
                 p.Tasks.Values.Any(value => value is < int.MinValue or > int.MaxValue))
                 throw new InvalidDataException("adventure_player_schema");
@@ -90,7 +91,7 @@ internal sealed class AdventureCreationService
             {
                 if (!CombatTestMap.CombatTestPositionBinding.Valid(state, id)) throw new InvalidDataException("combat_test_position_binding");
             }
-            else FactionTravel.FactionTravelPolicy.Validate(p, actor);
+            else if(!SingleMapPlayerStorePolicy.Binding(state,id))FactionTravel.FactionTravelPolicy.Validate(p, actor);
             if (state.CombatTestWorld?.Players.TryGetValue(id, out var testPlayer) == true)
             {
                 if (CombatTest.CombatTestService.FreshProfileCode(state, id).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");

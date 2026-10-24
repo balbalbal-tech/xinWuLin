@@ -46,9 +46,20 @@ public sealed partial class BusinessServer
                     !MetricInputDomain(walk.Target)||walk.Points.Any(p=>!MetricInputDomain(p))) {RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 // The original opt-in onepath latch remains isolated; repeated preserves every admitted command.
                 if(!MobileRepeatedEnabled&&scope.PathAccepted)return true;
-                var origin=scope.Registry.CaptureMetric(runtime).State.Position;
+                var captured=scope.Registry.CaptureMetric(runtime);
+                if(SingleMapPlayerEnabled)
+                {
+                    var queued=scope.Registry.InspectMetricQueue(runtime);
+                    if(captured.State.Moving||queued.PendingCount!=0||queued.RouteToken is not null)
+                    {
+                        SingleMapRejectedInputForTest?.Invoke(captured,queued);
+                        RefuseMetricInput(peer,"single_map_player_target_already_in_flight",SourceMovementDiagnosticReason.WalkAdmission);return true;
+                    }
+                }
+                var origin=captured.State.Position;
                 ObserveSourceWalkInput(peer,walk,origin);
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
+                if(SingleMapPlayerEnabled&&!SingleMapPlayerSegmentAllowed(origin,target)){RefuseMetricInput(peer,"single_map_player_segment_occupied_or_invalid",SourceMovementDiagnosticReason.SegmentInvalid);return true;}
                 NewMobileQueueResult result;
                 bool isolatedTimingStart=false;
                 if(MobileMultiCornerPathEnabled&&!peer.MultiCornerPathAccepted&&!MobileMultiCornerPathMixedAudience)
@@ -139,6 +150,7 @@ public sealed partial class BusinessServer
             if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             var savedMetric=_store.SaveMobileMetric(scope.Character,result.Snapshot);
+            PublishSourceOwnerProgress(peer,scope,result.Snapshot,savedMetric,sourceFrame);
             var ownerTerminal=CompleteSourceOwnerMotion(peer,scope,result.Snapshot,savedMetric);
             if(ownerTerminal is not null)SendSourceOwnerControl(peer,scope,SourceOwnerMotionWire.Terminal,SourceOwnerMotionCodec.EncodeTerminal(ownerTerminal));
             foreach(var terminal in terminals)ObserveSourceMovementStopped(peer,scope,beforeMetric.State.Position,terminal.Position,sourceFrame);

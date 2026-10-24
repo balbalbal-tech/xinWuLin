@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
+using Jianxia2.Shared.SourceWorld;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
@@ -9,7 +10,9 @@ public sealed record MobileMapPresentation(Guid FacadeId, long ConnectionGenerat
     ObjGuid HeroGuid, InstGuid InstanceGuid, Vector3f LoadPosition)
 {
     public bool PortalTravel { get; init; }
-    public MobileMapDefinition Definition => MobileMapDefinition.Resolve(InstanceGuid.MapId, PortalTravel);
+    internal SourceSingleMapDisplayPlan? PreparedSingleMapPlan { get; init; }
+    public SourceSingleMapPlanIdentity? SingleMapDomainIdentity => PreparedSingleMapPlan?.Identity;
+    public MobileMapDefinition Definition => PreparedSingleMapPlan?.Definition ?? MobileMapDefinition.Resolve(InstanceGuid.MapId, PortalTravel);
     public uint ResourceMapId => Definition.ResourceMapId;
     public uint SourceGsMapId => checked((uint)Definition.SourceGsMapId);
 }
@@ -125,14 +128,15 @@ public static class MobileBootstrapPresentation
     public static Vector3f NpcSourcePosition => new(74.41600036621094f, 0, 79.4822998046875f);
 
     public static MobileMapPresentation ProjectMap(Guid facadeId, long connectionGeneration, long scopeEpoch,
-        PlayerLoadMap load, uint selectedCharacter)
+        PlayerLoadMap load, uint selectedCharacter, SourceSingleMapDisplayPlan? singleMapPlan = null)
     {
         if (load.HeroGuid != ObjGuid.Create(selectedCharacter, 11) || selectedCharacter == 0 ||
-            !SupportedInstance(load.InstanceGuid))
+            !SupportedInstance(load.InstanceGuid, singleMapPlan))
             throw Invalid("map_identity");
         var p = load.LoadPosition;
         if (!Finite(new(p.X, p.Y, p.Z)) || !float.IsFinite(p.W)) throw Invalid("map_position");
-        return new(facadeId, connectionGeneration, scopeEpoch, load.HeroGuid, load.InstanceGuid, new(p.X, p.Y, p.Z));
+        return new(facadeId, connectionGeneration, scopeEpoch, load.HeroGuid, load.InstanceGuid, new(p.X, p.Y, p.Z))
+        { PreparedSingleMapPlan = singleMapPlan };
     }
 
     public static void ValidateEnter(MobileMapPresentation map, PlayerEnterMap enter)
@@ -142,7 +146,7 @@ public static class MobileBootstrapPresentation
             throw Invalid("enter_identity_or_position");
     }
 
-    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null,bool configuredSourceAccepted=false,IReadOnlyList<MobileTaskCashCapability>? taskCashCapabilities=null)
+    public static MobileHeroPresentation ProjectHero(PlayerEnterMap entered, CreateObjectMessage message, bool allowEquipment = false, bool allowMetricMp = false, IReadOnlyList<ItemInSlot>? inventoryBag = null, bool allowIronSpear = false, bool allowWeaponSupply = false, bool femaleProfile = false, bool femaleEquipment = false, bool tumoDemo = false, bool luohanRoot = false, bool rootWeaponExtension = false,ConfiguredWeaponViewV2? configuredEquipment = null,bool configuredSourceAccepted=false,IReadOnlyList<MobileTaskCashCapability>? taskCashCapabilities=null,SourceSingleMapDisplayPlan? singleMapPlan=null)
     {
         if(luohanRoot&&!tumoDemo)throw Invalid("luohan_equipment_requires_root_domain");
         if(tumoDemo&&(!allowEquipment||femaleProfile||femaleEquipment||allowIronSpear||allowWeaponSupply))throw Invalid("tumo_equipment_profile_required");
@@ -150,7 +154,7 @@ public static class MobileBootstrapPresentation
         if (femaleProfile && (allowEquipment && !femaleEquipment || allowIronSpear || allowWeaponSupply)) throw Invalid("female_profile_basic_only");
         if (message.Guid != entered.HeroGuid || message.Guid.TypeId != 11 || message.Guid.Uid == 0 || message.Guid.ServerId != 0 ||
             message.Body is not HeroCreateBody body) throw Invalid("hero_identity");
-        ValidateCommon(body, entered.InstanceGuid);
+        ValidateCommon(body, entered.InstanceGuid, singleMapPlan);
         if (body.Locatable.ModelId != 0 || body.Unit.CharPrototypeId == 0 || body.Player.CreateConfigId != (femaleProfile ? 10212u : 1011u) ||
             femaleProfile && entered.InstanceGuid.MapId != 25 ||
             body.Locatable.Position != entered.Position) throw Invalid("hero_appearance_or_position");
@@ -213,10 +217,10 @@ public static class MobileBootstrapPresentation
         return new(message.Guid, entered.InstanceGuid, body.Locatable.Position, "野叟", body.Values32[4]);
     }
 
-    private static void ValidateCommon(ObjectCreateBody body, InstGuid instance)
+    private static void ValidateCommon(ObjectCreateBody body, InstGuid instance, SourceSingleMapDisplayPlan? singleMapPlan = null)
     {
         var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
-        if (!SupportedInstance(instance) || loc.InstanceGuidConsumedDiscarded != instance)
+        if (!SupportedInstance(instance, singleMapPlan) || loc.InstanceGuidConsumedDiscarded != instance)
             throw Invalid("object_instance");
         if (!Finite(loc.Position) || !Finite(loc.Direction)) throw Invalid("object_position");
         if (loc.SpawnElapsedMilliseconds != 0 || loc.LifeTimeMilliseconds != 0 || loc.MasterGuid != default ||
@@ -228,6 +232,10 @@ public static class MobileBootstrapPresentation
     }
     internal static bool SupportedInstance(InstGuid instance) => instance.MapId is 25 or 8 &&
         instance == InstGuid.Create(1, instance.MapId, MobileMapDefinition.Resolve(instance.MapId).InstanceType);
+    // An explicit prepared domain is exact; it does not union its map with the legacy set.
+    internal static bool SupportedInstance(InstGuid instance, SourceSingleMapDisplayPlan? singleMapPlan) => singleMapPlan is null
+        ? SupportedInstance(instance)
+        : instance == InstGuid.Create(1, checked((ushort)singleMapPlan.Definition.MobileMapId), singleMapPlan.Definition.InstanceType);
     private static bool Empty(CooldownGroups groups) => groups.Groups.Length == 3 && groups.Groups.All(g => g.Cooldowns.Count == 0);
     private static bool Finite(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z);
     private static string BoundedName(string? name) => name is { Length: > 0 and <= 32 } && !name.Any(char.IsControl)

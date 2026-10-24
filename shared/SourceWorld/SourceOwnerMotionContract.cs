@@ -106,3 +106,37 @@ public static class SourceOwnerMotionCodec
         BinaryPrimitives.ReadUInt64LittleEndian(bytes[16..]), BinaryPrimitives.ReadUInt64LittleEndian(bytes[24..]),
         BinaryPrimitives.ReadInt64LittleEndian(bytes[32..]), BinaryPrimitives.ReadUInt32LittleEndian(bytes[40..]));
 }
+
+// Explicit NEW v2 extension. Existing v1 codec constants, packet bytes and semantics remain unchanged.
+public sealed record SourceOwnerMotionProgress(SourceOwnerMotionScope Scope,ulong Operation,ulong Sequence,ulong Frame,
+    long ServerElapsedMilliseconds,SourceOwnerPoint Position,SourceOwnerPoint Facing,ulong RuntimeRevision,ulong DurableRevision)
+{
+    public bool IsValid=>Scope.IsValid&&Operation>0&&Sequence>0&&Frame>0&&ServerElapsedMilliseconds>=0&&Position.IsValid&&Facing.IsValid&&
+        Facing.X*Facing.X+Facing.Z*Facing.Z is >= .9999 and <= 1.0001&&RuntimeRevision>0&&DurableRevision>0;
+}
+public static class SourceOwnerProgressCodec
+{
+    public const byte Version=2;
+    public const ushort Opcode=2976;
+    public const int Size=125;
+    public static byte[] Encode(SourceOwnerMotionProgress value)
+    {
+        if(!value.IsValid)throw new InvalidDataException("owner_progress_value");
+        byte[] b=new byte[Size];b[0]=Version;SourceOwnerMotionCodec.EncodeScope(value.Scope).AsSpan(1).CopyTo(b.AsSpan(1));
+        void U(int o,ulong v)=>BinaryPrimitives.WriteUInt64LittleEndian(b.AsSpan(o),v);
+        void D(int o,double v)=>BinaryPrimitives.WriteInt64LittleEndian(b.AsSpan(o),BitConverter.DoubleToInt64Bits(v));
+        U(45,value.Operation);U(53,value.Sequence);U(61,value.Frame);BinaryPrimitives.WriteInt64LittleEndian(b.AsSpan(69),value.ServerElapsedMilliseconds);
+        D(77,value.Position.X);D(85,value.Position.Z);D(93,value.Facing.X);D(101,value.Facing.Z);U(109,value.RuntimeRevision);U(117,value.DurableRevision);return b;
+    }
+    public static SourceOwnerMotionProgress Decode(ReadOnlySpan<byte> b)
+    {
+        if(b.Length!=Size||b[0]!=Version)throw new InvalidDataException("owner_progress_frame");
+        byte[] scope=new byte[45];scope[0]=SourceOwnerMotionCodec.Version;b.Slice(1,44).CopyTo(scope.AsSpan(1));
+        var value=new SourceOwnerMotionProgress(SourceOwnerMotionCodec.DecodeScope(scope),BinaryPrimitives.ReadUInt64LittleEndian(b[45..]),
+            BinaryPrimitives.ReadUInt64LittleEndian(b[53..]),BinaryPrimitives.ReadUInt64LittleEndian(b[61..]),BinaryPrimitives.ReadInt64LittleEndian(b[69..]),
+            new(BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(b[77..])),BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(b[85..]))),
+            new(BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(b[93..])),BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(b[101..]))),
+            BinaryPrimitives.ReadUInt64LittleEndian(b[109..]),BinaryPrimitives.ReadUInt64LittleEndian(b[117..]));
+        if(!value.IsValid)throw new InvalidDataException("owner_progress_value");return value;
+    }
+}

@@ -21,7 +21,7 @@ public sealed partial class BusinessServer
     // NEW bounded deployment only. No packet recipient selection uses this state.
     private void InitializeMobileTypedRegions(string packagePath)
     {
-        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled&&!SingleMapPlayerEnabled)return;
         byte[] bytes=File.ReadAllBytes(packagePath);
         if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=TransferWorldCatalog.PackageSha256)
             throw new InvalidDataException("typed_region_package_identity");
@@ -80,7 +80,7 @@ public sealed partial class BusinessServer
     }
     private void AttachMobileTypedRegion(MobileSelection scope)
     {
-        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled&&!SingleMapPlayerEnabled)return;
         if(!_mobileTypedStates.TryGetValue(scope,out var state)){state=new();_mobileTypedStates.Add(scope,state);}
         if(state.Lease is not null||state.Unsupported is not null)throw new InvalidOperationException("typed_region_scope_not_attachable");
         state.Lease=_mobileTypedMembers[scope.Instance.MapId].Attach(scope.Runtime??throw new InvalidOperationException("typed_region_runtime_missing"),state.Ticket);
@@ -88,7 +88,7 @@ public sealed partial class BusinessServer
     }
     private void RefreshMobileTypedRegions()
     {
-        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled&&!SingleMapPlayerEnabled)return;
         foreach(var (scope,state) in _mobileTypedStates.ToArray())
         {
             if(!scope.Ready||state.Lease is null||state.Unsupported is not null)continue;
@@ -105,7 +105,7 @@ public sealed partial class BusinessServer
     }
     private void ValidateMobileTypedRegionForTransfer(MobileSelection scope)
     {
-        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
+        if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled&&!SingleMapPlayerEnabled)return;
         if(!_mobileTypedStates.TryGetValue(scope,out var state)||state.Lease is null||state.Unsupported is not null)
             throw new NotSupportedException("typed_region_transfer_source_unavailable");
         _=state.Lease.Inspect();
