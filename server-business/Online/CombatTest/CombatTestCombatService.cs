@@ -25,17 +25,18 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         if(request.Action=="reset-monsters"&&request.TargetMap!=0)return "combat_test_unused_fields";
         if(test.Combat?.Resolutions.Count >= CombatTestService.MaximumReceipts-(request.Action=="travel-return"?0:1))return "combat_test_history_capacity";
         var position=p.Position;var equipment=p.Inventory.Equipment.ToDictionary(x=>x.Key,x=>x.Value);
+        CombatTestSourcePrimaryAccepted? sourceAccepted=null;
         string? code=request.Action switch
         {
             "travel-out"=>Depart(state,id,request,now),
             "travel-return"=>Return(state,id,request),
             "reset-monsters"=>Reset(state,id,request,now),
-            "cast-skill"=>Cast(state,id,request,now),
+            "cast-skill"=>Cast(state,id,request,now,out sourceAccepted),
             _=>null
         };
         if(code==""&&test.Combat is{} combat)
         {
-            var row=new StoredCombatTestResolution{Intent=request with{RequestId="",MenuToken="",MovementSession=""},UnixMs=now,Position=position,Equipment=equipment,
+            var row=new StoredCombatTestResolution{SourcePrimary=sourceAccepted,Intent=request with{RequestId="",MenuToken="",MovementSession=""},UnixMs=now,Position=position,Equipment=equipment,
                 DeploymentId=request.Action is "travel-out" or "reset-monsters"?combat.DeploymentId:null,
                 AreaPolicyId=request.Action=="cast-skill"&&request.SkillId==CombatTestAreaPolicy.SkillId?CombatTestAreaPolicy.LedgerId:null};
             if(request.Action=="travel-return"&&System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(row,BusinessStore.Json).Length>4096)
@@ -109,8 +110,9 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         "小白兔"=>"monster_10025","小灰兔"=>"monster_10026","小黑兔"=>"monster_10027","无赖"=>"monster_10019","小野猪"=>"monster_10023",
         _=>throw new InvalidDataException("combat_test_visual_template_unbound")
     };
-    private string Cast(OnlineState state,uint id,CombatTestActionRequest request,long now)
+    private string Cast(OnlineState state,uint id,CombatTestActionRequest request,long now,out CombatTestSourcePrimaryAccepted? sourceAccepted)
     {
+        sourceAccepted=null;
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var test=state.CombatTestWorld!.Players[id];
         if(p.Position.Map!=CombatTestMapProfile.GsMap||test.Combat is not{} combat)return "combat_test_field_required";
         if(combat.RulesSha256!=rules.Sha256)return "combat_test_rules_changed";
@@ -130,6 +132,13 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             !map.Navigation.ContainsSegment(p.Position,target.Position))return "combat_test_out_of_range";
         if(test.Resources.Mana<rules.ManaCost||test.Resources.Stamina<rules.StaminaCost)return "combat_test_resource_insufficient";
         if(combat.LastEventId>AdventureInitialPolicy.MaximumRevision-6||target.Revision>=AdventureInitialPolicy.MaximumRevision-1)return "combat_test_history_capacity";
+        if(test.SourcePrimary is{} profile&&CombatTestSourcePrimaryPolicy.Supports(request.SkillId,request.SkillLevel))
+        {
+            var snapshot=CombatTestSourcePrimaryProducer.Capture(state,id,p.Inventory.Equipment.ToDictionary(x=>x.Key,x=>x.Value),target);
+            int hp=p.Hp,mana=test.Resources.Mana,stamina=test.Resources.Stamina;
+            sourceAccepted=ApplySourcePrimary(combat,request,now,profile,snapshot,equipped,ref hp,ref mana,ref stamina);
+            p.Hp=hp;test.Resources.Mana=mana;test.Resources.Stamina=stamina;return "";
+        }
         if(request.SkillId==CombatTestAreaPolicy.SkillId)
         {
             int hp=p.Hp,mana=test.Resources.Mana,stamina=test.Resources.Stamina;
@@ -186,6 +195,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
     internal void Validate(OnlineState state,uint id)
     {
         var p=state.AdventurePlayers[id];var test=state.CombatTestWorld!.Players[id];
+        if(test.SourcePrimary is not null&&SourcePrimaryRulesCode!="")throw new InvalidDataException(SourcePrimaryRulesCode);
         ValidateLedger(state,id);
         if(test.Combat is not{} combat){if(p.Position.Map!=100)throw new InvalidDataException("combat_test_missing_travel");return;}
         if(combat.PolicyId!=PolicyId||!CombatTestDeployment.Known(combat.DeploymentId)||combat.Epoch.Length!=32||!combat.Epoch.All(char.IsAsciiHexDigit)||combat.RandomSeed==0||

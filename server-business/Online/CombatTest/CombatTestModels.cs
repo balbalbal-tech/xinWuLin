@@ -21,6 +21,7 @@ internal sealed class StoredCombatTestPlayer
     public StoredCombatTestGrowth? Growth { get; set; }
     public Jianxia2.BusinessHost.CombatTestItems.StoredCombatTestItems? Items { get; set; }
     public StoredCombatTestCombat? Combat { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTestSourcePrimaryProfile? SourcePrimary { get; set; }
 }
 internal sealed class StoredCombatTestResources
 {

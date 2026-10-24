@@ -5,7 +5,7 @@ namespace Jianxia2.Shared;
 public static class CombatTestSkillSyncCodec
 {
     public const int RecordSize = 16, MaximumCount = 2048;
-    private static readonly string[] Capabilities = ["", "combat_test_derived_not_castable", "combat_test_passive_not_implemented", "combat_test_target_mode_not_implemented", "combat_test_skill_family_not_implemented", "combat_test_executor_unimplemented", ""];
+    private static readonly string[] Capabilities = ["", "combat_test_derived_not_castable", "combat_test_passive_not_implemented", "combat_test_target_mode_not_implemented", "combat_test_skill_family_not_implemented", "combat_test_executor_unimplemented", "", ""];
     private static readonly string[] Visuals = ["unbound", "original-chant-channel-ready-go-hit-missile-empty", "original-chant-channel-damage-sound-ready-hit-empty-go-unbound", "original-chant-ready-channel-go-alias-unbound-hit-mesh-unbound", "original-chant-ready-go-hit-missile-sound-empty", "original-chant-ready-hit-damage-sound-go-unbound", "original-chant-ready-channel-go-hit-unbound", "original-chant-ready-go-hit-empty-missile-unbound", "original-main-stage-only"];
     public static string Hash(byte[] data) => Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
     public static bool IsHash(string? value) => value is {Length:64} && value.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
@@ -19,11 +19,12 @@ public static class CombatTestSkillSyncCodec
         {
             var row=ordered[i]; var dst=data.AsSpan(i*RecordSize,RecordSize);
             if(row.SkillId<=previous || row.Level is <=0 or >ushort.MaxValue || row.SourceClientSkillId is <=0 || row.CooldownMs is <0) throw Invalid("record");
-            int capability=row.ExecutionKind=="test-proxy-circle-pulse"?6:Array.IndexOf(Capabilities,row.UnavailableCode), visual=Array.IndexOf(Visuals,row.VisualCoverage);
+            int capability=row.ExecutionKind=="new-level60-source-type1-primary"?7:row.ExecutionKind=="test-proxy-circle-pulse"?6:Array.IndexOf(Capabilities,row.UnavailableCode), visual=Array.IndexOf(Visuals,row.VisualCoverage);
             if(capability<0) throw Invalid("unknown_capability:"+row.UnavailableCode);
             if(visual<0) throw Invalid("unknown_visual:"+row.VisualCoverage);
             if(capability==6&&(row.SkillId!=2439||row.SourceClientSkillId!=11392||row.UnavailableCode!="")) throw Invalid("area_identity");
-            if(row.Executable!=(capability is 0 or 6) || row.ExecutionKind!=(capability==6?"test-proxy-circle-pulse":capability==0?"test-proxy-single-impact":"unsupported")) throw Invalid("capability_mismatch");
+            if(capability==7&&(row.SkillId is not(35 or 36 or 38 or 39 or 41 or 46)||row.Level!=1||row.UnavailableCode!=""))throw Invalid("source_primary_identity");
+            if(row.Executable!=(capability is 0 or 6 or 7) || row.ExecutionKind!=(capability==7?"new-level60-source-type1-primary":capability==6?"test-proxy-circle-pulse":capability==0?"test-proxy-single-impact":"unsupported")) throw Invalid("capability_mismatch");
             BinaryPrimitives.WriteInt32LittleEndian(dst,row.SkillId);
             BinaryPrimitives.WriteUInt16LittleEndian(dst[4..],(ushort)row.Level);
             dst[6]=(byte)capability; dst[7]=(byte)visual;
@@ -45,7 +46,8 @@ public static class CombatTestSkillSyncCodec
             if(id<=previous || cap>=Capabilities.Length || visual>=Visuals.Length || source<0 || cooldown < -1 || level==0&&!allowDeletes) throw Invalid("record");
             if(level==0 && (cap!=0 || visual!=0 || source!=0 || cooldown!=0)) throw Invalid("delete_record");
             if(cap==6&&(id!=2439||source!=11392||level==0))throw Invalid("area_identity");
-            rows[i]=new(){SkillId=id,Level=level,Executable=cap is 0 or 6,ExecutionKind=cap==6?"test-proxy-circle-pulse":cap==0?"test-proxy-single-impact":"unsupported",UnavailableCode=Capabilities[cap],VisualCoverage=Visuals[visual],SourceClientSkillId=source==0?null:source,CooldownMs=cooldown==-1?null:cooldown};
+            if(cap==7&&(id is not(35 or 36 or 38 or 39 or 41 or 46)||level!=1))throw Invalid("source_primary_identity");
+            rows[i]=new(){SkillId=id,Level=level,Executable=cap is 0 or 6 or 7,ExecutionKind=cap==7?"new-level60-source-type1-primary":cap==6?"test-proxy-circle-pulse":cap==0?"test-proxy-single-impact":"unsupported",UnavailableCode=Capabilities[cap],VisualCoverage=Visuals[visual],SourceClientSkillId=source==0?null:source,CooldownMs=cooldown==-1?null:cooldown};
             previous=id;
         }
         return rows;

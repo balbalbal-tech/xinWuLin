@@ -16,6 +16,7 @@ internal sealed partial class CombatTestCombatService
         var byOperation=resolutions.ToDictionary(r=>r.Intent.OperationId,StringComparer.Ordinal);
         if(byOperation.Count!=resolutions.Count||resolutions.Count>CombatTestService.MaximumReceipts)throw new InvalidDataException("combat_test_resolution_capacity");
         var projection=new StoredCombatTestCombat();bool hasCombat=false,learned=false;int level=1,hp=100,maxHp=100,mana=0,maxMana=0,stamina=0,maxStamina=0,currentMap=100;
+        bool sourceActive=false;
         int resolutionCount=0;HashSet<long> issuedBefore=[];
         void Require(bool okay){if(!okay)throw new InvalidDataException("combat_test_resolution_replay_mismatch");}
         var respawns=actual?.Respawns??[];var upgrade=actual?.PopulationUpgrade;bool upgraded=false;int system=0,cursor=0;
@@ -40,6 +41,8 @@ internal sealed partial class CombatTestCombatService
                 var grant=test.Items?.Grants.SingleOrDefault(g=>g.OperationId==receipt.OperationId);Require(grant is not null);
                 foreach(var delta in grant!.Deltas)issuedBefore.Add(delta.InstanceId);continue;
             }
+            if(receipt.Action==CombatTestSourcePrimaryPolicy.Action)
+            {Require(!sourceActive&&level==60&&learned&&currentMap==100&&test.SourcePrimary is{} profile&&profile.OperationId==receipt.OperationId&&profile.ReceiptCursor==cursor-1);sourceActive=true;continue;}
             if(receipt.Action=="level-60"){Require(level==1);level=60;hp+=2900;maxHp=3000;mana=maxMana=70;stamina=maxStamina=100;continue;}
             if(receipt.Action=="learn-all-skills"){Require(!learned);learned=true;continue;}
             if(receipt.Action=="use-potion")
@@ -53,6 +56,7 @@ internal sealed partial class CombatTestCombatService
             Require(q.RequestId==""&&q.MenuToken==""&&q.MovementSession==""&&q.Action==receipt.Action&&q.Generation==test.Generation&&
                 q.ExpectedTestRevision==receipt.TestRevision-1&&q.ExpectedPlayerRevision==receipt.PlayerRevision-1&&q.ExpectedActorRevision==receipt.ActorRevision-1&&
                 row.UnixMs==receipt.AcceptedUnixMs&&AdventureInitialPolicy.Digest(JsonSerializer.Serialize(q,BusinessStore.Json))==receipt.IntentSha256&&row.Position.Map==currentMap);
+            Require((row.SourcePrimary is not null)==(sourceActive&&q.Action=="cast-skill"&&CombatTestSourcePrimaryPolicy.Supports(q.SkillId,q.SkillLevel)));
             Require(CombatTestDeployment.Known(row.DeploymentId)&&
                 (q.Action is "travel-out" or "reset-monsters"||row.DeploymentId is null));
             Require(row.AreaPolicyId is null||row.AreaPolicyId==CombatTestAreaPolicy.LedgerId&&
@@ -85,6 +89,14 @@ internal sealed partial class CombatTestCombatService
             Require(WeaponAllowed(skill.WeaponRequirement,equipment.WeaponType)&&map.Navigation.Contains(row.Position)&&
                 AdventureNavigation.Distance(CombatTestMapProfile.Project(row.Position),CombatTestMapProfile.Project(target.Position))<=Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12)&&
                 map.Navigation.ContainsSegment(row.Position,target.Position));
+            if(row.SourcePrimary is{} accepted)
+            {
+                Require(row.AreaPolicyId is null);
+                var snapshot=CombatTestSourcePrimaryProducer.Capture(state,id,row.Equipment,target,row.Position);
+                Require(JsonSerializer.Serialize(snapshot,BusinessStore.Json)==JsonSerializer.Serialize(accepted.Snapshot,BusinessStore.Json));
+                var rebuilt=ApplySourcePrimary(projection,q,row.UnixMs,test.SourcePrimary!,snapshot,equipment,ref hp,ref mana,ref stamina);
+                Require(JsonSerializer.Serialize(rebuilt,BusinessStore.Json)==JsonSerializer.Serialize(accepted,BusinessStore.Json));continue;
+            }
             if(row.AreaPolicyId==CombatTestAreaPolicy.LedgerId)
             {
                 Require(ApplyArea(projection,q,row.UnixMs,level,equipment,ref hp,ref mana,ref stamina)=="");
@@ -110,6 +122,7 @@ internal sealed partial class CombatTestCombatService
         RespawnAtCursor();Require(system==respawns.Count&&(upgrade is not null)==upgraded);
         Require(resolutionCount==resolutions.Count&&currentMap==player.Position.Map&&hp==player.Hp&&maxHp==player.MaxHp&&mana==test.Resources.Mana&&
             maxMana==test.Resources.MaxMana&&stamina==test.Resources.Stamina&&maxStamina==test.Resources.MaxStamina&&hasCombat==(actual is not null));
+        Require(sourceActive==(test.SourcePrimary is not null));
         if(actual is null)return;
         Require(actual.DeploymentId==projection.DeploymentId&&actual.Epoch==projection.Epoch&&actual.ReturnPosition==projection.ReturnPosition&&actual.SpawnGeneration==projection.SpawnGeneration&&
             actual.RandomSeed==projection.RandomSeed&&actual.CooldownUntilMs==projection.CooldownUntilMs&&actual.LastEventId==projection.LastEventId&&

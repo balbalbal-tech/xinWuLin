@@ -29,6 +29,8 @@ internal sealed partial class CombatTestService
     internal Func<OnlineState, uint, CombatTestActionRequest, (Action Validate, Action Publish)>? PrepareExtraPublication { get; set; }
     internal Func<OnlineState, uint, CombatTestSkillSnapshot, CombatTestSkillSnapshot>? DecorateSkill { get; set; }
     internal Func<OnlineState, uint, CombatTestState, CombatTestState>? DecorateState { get; set; }
+    internal Func<string>? SourcePrimaryAdmission { get; set; }
+    private string SourcePrimaryAdmissionCode()=>SourcePrimaryAdmission?.Invoke()??"combat_test_source_executor_unavailable";
     internal Action<string>? BeforeStageForTest { get; set; }
     internal CombatTestService(BusinessStore store, bool enabled, Func<CombatTestCaller, bool, string?> authorize,
         Func<CombatTestCaller, string?> contact, Func<bool> otherSaved, TimeProvider? clock = null)
@@ -96,6 +98,8 @@ internal sealed partial class CombatTestService
             Skills = skills, MenuToken = menuValid ? menu!.Token : "", MenuExpiresUnixMs = menuValid ? menu!.Expires : 0,
             Menu = [new("level-60", "提升到60级", ready && a.Level < 60, a.Level >= 60 ? "combat_test_already_level60" : denied),
                 new("learn-all-skills", "学习所有门派技能（1级）", ready && count == 0, count > 0 ? "combat_test_already_learned" : denied),
+                new(CombatTestSourcePrimaryPolicy.Action,"NEW：均衡分配当前潜能并启用六族主伤害",ready&&a.Level==60&&a.Potential==333&&count>0&&row?.SourcePrimary is null&&SourcePrimaryAdmissionCode()=="",
+                    row?.SourcePrimary is not null?"combat_test_source_already_enabled":SourcePrimaryAdmissionCode()!=""?SourcePrimaryAdmissionCode():a.Level!=60||count==0?"combat_test_training_required":denied),
                 new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
                 new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
                     row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
@@ -214,17 +218,24 @@ internal sealed partial class CombatTestService
         }
         finally { executing = false; }
     }
-    internal static bool RequiresNpc(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "travel-out";
-    internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
+    internal static bool RequiresNpc(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills" or "travel-out";
+    internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
         if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)||CombatTestItemPolicy.TryConfiguredConsumable(request.Action,out _)) && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
-        if (request.Action is not ("level-60" or "learn-all-skills")) return null;
+        if (request.Action is not (CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills")) return null;
         if (request.ItemInstanceId != 0 || request.ItemGeneration != 0 || request.EquipmentSlot != 0 || request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != "") return "combat_test_extraneous_fields";
         var a = next.Gameplay.Actors[id]; var p = next.AdventurePlayers[id]; var t = next.CombatTestWorld!.Players[id];
+        if(request.Action==CombatTestSourcePrimaryPolicy.Action)
+        {
+            if(t.SourcePrimary is not null)return "combat_test_source_already_enabled";
+            string admission=SourcePrimaryAdmissionCode();if(admission!="")return admission;
+            if(a.Level!=60||a.Potential!=333||p.Position.Map!=100||t.Learned.Count==0)return "combat_test_source_activation_required";
+            t.SourcePrimary=CombatTestSourcePrimaryPolicy.Create(next,id,request.OperationId);a.Potential=0;return "";
+        }
         if (request.Action == "learn-all-skills")
         {
             if (t.Learned.Count != 0) return "combat_test_already_learned";

@@ -45,6 +45,7 @@ internal sealed record CombatTestMonsterSeed(string SourceKey,string TemplateKey
 
 internal sealed class StoredCombatTestResolution
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTestSourcePrimaryAccepted? SourcePrimary { get; set; }
     // Null/absent is historical SINGLE impact, including skill 2439. Never
     // infer the policy from SkillId while replaying old committed rows.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? AreaPolicyId { get; set; }

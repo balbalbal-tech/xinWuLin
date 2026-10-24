@@ -88,6 +88,7 @@ internal sealed partial class CombatTestService
             if(system!=respawns.Count||(upgrade is not null)!=upgraded||revision!=t.Revision)throw new InvalidDataException("combat_test_respawn_cursor");
             if ((t.Learned.Count != 0 ? 1 : 0) != t.Receipts.Count(r => r.Action == "learn-all-skills"))
                 throw new InvalidDataException("combat_test_learning_receipt_required");
+            CombatTestSourcePrimaryPolicy.Validate(t);
             var resources = t.Resources;
             if (resources.Mana < 0 || resources.Mana > resources.MaxMana || resources.Stamina < 0 || resources.Stamina > resources.MaxStamina)
                 throw new InvalidDataException("combat_test_resource_bounds");
@@ -96,7 +97,7 @@ internal sealed partial class CombatTestService
                 if (g.PolicyId != "new-source-level60-unallocated-potential-v1" || g.FromLevel != 1 || g.PotentialBefore != 0 || g.PotentialGain != 333 ||
                     g.PotentialGain != CombatTestCatalog.EarnedPotential(1, 60) || g.UpLevelSha256 != CombatTestCatalog.UpLevelSha256 ||
                     g.LifeLevelSha256 != CombatTestCatalog.LifeLevelSha256 || g.MaxHpBefore != AdventureInitialPolicy.InitialHp || g.HpGain != 2900 ||
-                    a.Level != 60 || a.Potential != 333 || p.MaxHp != 3000 || resources.MaxMana != 70 || resources.MaxStamina != 100 ||
+                    a.Level != 60 || a.Potential != (t.SourcePrimary is null?333:0) || p.MaxHp != 3000 || resources.MaxMana != 70 || resources.MaxStamina != 100 ||
                     t.Receipts.Count(r => r.Action == "level-60") != 1 || !t.Receipts.Any(r => r.Action == "level-60" && r.OperationId == g.OperationId))
                     throw new InvalidDataException("combat_test_growth_receipt_invalid");
             }

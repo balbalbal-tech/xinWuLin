@@ -133,49 +133,14 @@ internal static class LuohanRootCombatArithmetic
         var projected=Project(s);
         if(s.Physical!=projected.Physical||s.Magic!=projected.Magic)throw new InvalidDataException("luohan_magic_projection");
         int accuracy=BladeRootCombatArithmetic.DachengAccuracy(grant);
-        int rate=TrainingArithmetic.HitRate(new(accuracy,0,0,0,10,10,5,95));
-        var hit=TrainingArithmetic.DrawProbability(probabilitySeed,rate);
-        uint probability=hit.NextSeed,external=externalSeed;int draws=1,externalDraws=0;
-        int? actorDraw=null,weaponDraw=null,attack=null,weapon=null,raw=null;
-        ProbabilityDraw? factor=null,maximum=null,midpoint=null;ActiveDamageTrace? type1=null;BladeRootCombatSettlement? settlement=null;
-        var parameters=SourceType1PrimaryParameters.Current.Require(plan.SourceId,1);
-        int factorProbability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
-        ProbabilityDraw? amplifier=null;int groupPercent=0;
-        if(!hit.Passed)return Trace("miss");
-        if(daxumi)
-        {
-            // Original ID4 precedes ID10; this is a separate probability draw.
-            amplifier=TrainingArithmetic.DrawProbability(probability,100);probability=amplifier.Value.NextSeed;draws++;
-            if(amplifier.Value.Passed)groupPercent=DaxumiSource.AddEnemyDefensePercent(0,2,targetDefense!.ExternalPercent9e,targetDefense!.InternalPercent9d);
-        }
-        factor=TrainingArithmetic.DrawProbability(probability,factorProbability);probability=factor.Value.NextSeed;draws++;
-        if(!factor.Value.Passed)return Trace("factor_miss");
-        int Rand()
-        {
-            external=unchecked(external*1664525u+1013904223u);int value=(int)(external>>1);externalDraws++;
-            if(externalDraws==1&&s.Magic.Minimum!=s.Magic.Maximum)actorDraw=value;else weaponDraw=value;return value;
-        }
-        uint Lcg(uint limit)
-        {
-            if(limit!=100)throw new NotSupportedException("luohan_override_limit");
-            var next=TrainingArithmetic.DrawProbability(probability,0);probability=next.NextSeed;draws++;
-            if(maximum is null)maximum=next;else if(midpoint is null)midpoint=next;else throw new InvalidDataException("luohan_override_count");
-            return (uint)next.Draw;
-        }
-        var sample=SourceAttack.Sample(projected,Domain(),1,0,Rand,Lcg);
-        if(sample.ProbabilityLcgDraws!=2||sample.Values.ExternalRandDraws!=externalDraws)throw new InvalidDataException("luohan_sample_count");
-        attack=sample.Values.Attack;weapon=sample.Values.Weapon;
-        uint criticalSeed=probability;
-        type1=ActiveSkillArithmetic.ResolveFactor(attack.Value,hp,criticalSeed,parameters.Coefficients.X,targetDefense!.FixedDefense1a,targetDefense.InternalPercent9d,10,groupPercent:groupPercent,sourceZ:parameters.Coefficients.Z,sampledWeapon:weapon);
-        var critical=TrainingArithmetic.DrawProbability(criticalSeed,type1.CriticalChance);
-        if(type1.NextSeed!=critical.NextSeed||type1.CriticalDraw!=critical.Draw||type1.SeriesFactor!=100)
-            throw new InvalidDataException("luohan_type1_critical_series");
-        probability=type1.NextSeed;draws++;raw=type1.Factor;
-        settlement=new(type1.PreDefense,type1.Defense.Fixed,type1.Defense.Percent,type1.Defense.Applied,checked((int)type1.Defense.Residual),
-            type1.SeriesFactor,type1.CriticalChance,critical,type1.CriticalBonus,type1.Destiny,type1.Damage,type1.HpBefore,type1.HpAfter);
-        return Trace("hit");
-        BladeRootCombatTrace Trace(string outcome)=>new(plan.Contract,plan.SourceId,plan.DisplayId,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,raw,factorProbability,rate,
-            probabilitySeed,probability,draws,hit,factor,settlement,hp,settlement?.HpAfter??hp,settlement?.Damage??0,outcome)
-            {DachengPassive=grant,MagicAttack=new(s,externalSeed,external,externalDraws,actorDraw,weaponDraw,maximum,midpoint,attack,weapon,type1){DaxumiAmplifier=daxumi?new(targetDefense!,4,2,amplifier,groupPercent):null}};
+        var k=Type1PrimaryKernel.Resolve(plan,projected,Domain(),hp,probabilitySeed,externalSeed,
+            new(accuracy,0,0,0,10,10,5,95),targetDefense!.FixedDefense1a,
+            targetDefense.InternalPercent9d,targetDefense.ExternalPercent9e,10);
+        return new(plan.Contract,plan.SourceId,plan.DisplayId,1,s.PlayerLevel,s.PlayerRoute,s.Attributes,
+            k.RawFactor,k.FactorProbability,k.HitRate,probabilitySeed,k.ProbabilitySeedAfter,k.ProbabilityDrawCount,
+            k.Hit,k.Factor,k.Settlement,hp,k.Settlement?.HpAfter??hp,k.Settlement?.Damage??0,k.Outcome)
+            {DachengPassive=grant,MagicAttack=new(s,externalSeed,k.ExternalSeedAfter,k.ExternalDrawCount,
+                k.ActorDraw,k.WeaponDraw,k.MaximumOverride,k.MidpointOverride,k.SampledAttack,k.SampledWeapon,k.Damage)
+                {DaxumiAmplifier=daxumi?new(targetDefense!,4,2,k.AmplifierDraw,k.AmplifierPercent):null}};
     }
 }

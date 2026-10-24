@@ -21,7 +21,7 @@ internal static class CombatTestDefaultAttack
             completeSkills.Select(s => s.SkillId).Distinct().Count() != completeSkills.Count) return false;
         reason = "当前没有与已装备武器相容的可执行主动技能";
         bool Eligible(CombatTestSkillView s, int level) => s.Supported && !s.Passive &&
-            s.ExecutionKind == "test-proxy-single-impact" && level >= 1 && level <= s.Level &&
+            CombatTestSkillBook.IsSingleImpact(s.SkillId,s.ExecutionKind) && CombatTestSkillBook.SupportsLevel(s.SkillId,s.ExecutionKind,level) && level >= 1 && level <= s.Level &&
             level <= s.MaximumExecutableLevel && WeaponAllowed(s.WeaponRequirementMask, weaponType);
         var byId = completeSkills.ToDictionary(s => s.SkillId);
         foreach (var binding in bindings)

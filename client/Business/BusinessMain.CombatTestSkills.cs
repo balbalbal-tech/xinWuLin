@@ -59,10 +59,8 @@ public partial class BusinessMain
         }
         ApplyCombatTestSkillBook(state, session);
     }
-    private static CombatTestSkillView ToCombatTestSkillView(Jianxia2.Shared.CombatTestSkillSnapshot skill) => new(skill.SkillId, skill.Name,
-        skill.Faction, skill.Route, skill.Level, skill.MaxLevel, skill.Executable && (skill.ExecutionKind == "test-proxy-single-impact" || skill.SkillId == 2439 && skill.ExecutionKind == "test-proxy-circle-pulse"), skill.Executable && !(skill.ExecutionKind == "test-proxy-single-impact" || skill.SkillId == 2439 && skill.ExecutionKind == "test-proxy-circle-pulse") ? "execution_contract_unknown:" + skill.ExecutionKind : skill.UnavailableCode,
-        CombatTestWeaponRequirement(skill.WeaponRequirement), skill.SourceClientSkillId ?? 0, skill.Type == 3,
-        Math.Max(1, skill.Level), skill.WeaponRequirement, skill.ExecutionKind, skill.VisualCoverage);
+    private static CombatTestSkillView ToCombatTestSkillView(Jianxia2.Shared.CombatTestSkillSnapshot skill)
+        =>CombatTestSkillBook.FromSnapshot(skill,CombatTestWeaponRequirement(skill.WeaponRequirement));
     // NEW display names for the tested GS category bits. Original equipment
     // catalogue sourceCells[21] supplies the category/art identifiers; this does
     // not change bit matching, and equipped gloves (0) differ from no weapon (-1).

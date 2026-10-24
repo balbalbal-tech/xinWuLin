@@ -16,6 +16,16 @@ public sealed record CombatTestSkillBinding(int SkillId, int Level);
 public sealed class CombatTestSkillBook
 {
     public const int SlotCount = 9, PageSize = 24;
+    internal static bool IsSourcePrimary(int id,string kind)=>kind=="new-level60-source-type1-primary"&&id is 35 or 36 or 38 or 39 or 41 or 46;
+    internal static bool IsSingleImpact(int id,string kind)=>kind=="test-proxy-single-impact"||IsSourcePrimary(id,kind);
+    internal static bool SupportsExecution(int id,string kind)=>IsSingleImpact(id,kind)||id==2439&&kind=="test-proxy-circle-pulse";
+    internal static bool SupportsLevel(int id,string kind,int level)=>SupportsExecution(id,kind)&&(!IsSourcePrimary(id,kind)||level==1);
+    // Actual controller conversion, shared with shortcut/default-attack admission.
+    // A server capability is still necessary; these helpers grant no learned status.
+    internal static CombatTestSkillView FromSnapshot(Jianxia2.Shared.CombatTestSkillSnapshot skill,string weaponRequirement)=>new(skill.SkillId,skill.Name,
+        skill.Faction,skill.Route,skill.Level,skill.MaxLevel,skill.Executable&&SupportsLevel(skill.SkillId,skill.ExecutionKind,skill.Level),
+        skill.Executable&&!SupportsLevel(skill.SkillId,skill.ExecutionKind,skill.Level)?"execution_contract_unknown:"+skill.ExecutionKind:skill.UnavailableCode,
+        weaponRequirement,skill.SourceClientSkillId??0,skill.Type==3,Math.Max(1,skill.Level),skill.WeaponRequirement,skill.ExecutionKind,skill.VisualCoverage);
     private readonly CombatTestSkillBinding?[] _bindings = new CombatTestSkillBinding?[SlotCount];
     private readonly Dictionary<int, CombatTestSkillView> _skills = [];
     private readonly Dictionary<int, CombatTestSkillGate> _gates = [];
@@ -98,7 +108,8 @@ public sealed class CombatTestSkillBook
         if (!_skills.TryGetValue(id, out var s)) return new(id, false, "服务器未学习此技能");
         if (s.Passive) return new(id, false, "被动技能，不能主动施放");
         if (!s.Supported) return new(id, false, "仅已学习，施放尚未实现：" + s.UnavailableCode);
-        if (s.ExecutionKind != "test-proxy-single-impact" && !(s.SkillId == 2439 && s.ExecutionKind == "test-proxy-circle-pulse")) return new(id, false, "执行规则未确认：" + s.ExecutionKind);
+        if (!SupportsExecution(s.SkillId,s.ExecutionKind)) return new(id, false, "执行规则未确认：" + s.ExecutionKind);
+        if(IsSourcePrimary(s.SkillId,s.ExecutionKind)&&level!=1)return new(id,false,"六族源主伤害当前仅技能1级");
         if (level < 1 || level > s.MaximumExecutableLevel) return new(id, false, $"执行器当前开放1至{s.MaximumExecutableLevel}级，所选{level}级未实现");
         if (_pending) return new(id, false, "等待服务器确认；不会重复施放");
         if (!_gates.TryGetValue(id, out var gate)) return new(id, false, "等待当前武器、目标与战斗状态同步");
