@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_GAPS_AND_CUMULATIVE_COMPILE_PASS",
+  "asOfUtc": "2026-10-24T07:36:00Z",
+  "meaning": {
+    "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
+    "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
+    "functionalTested": "Functional regression and GUI/gameplay acceptance are deferred under the requested configuration-first sequence. Compile and bounded resource/schema integrity are completed."
+  },
+  "source": {
+    "repository": "balbalbal-tech/gs",
+    "revisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c"
+  },
+  "systems": {
+    "skills": {
+      "masterRows": 2895,
+      "learnListRows": 1245,
+      "relationFieldSlots": 14475,
+      "positiveNumericCandidates": 952,
+      "resolvedNumericCandidates": 949,
+      "unresolvedNumericCandidates": 3,
+      "learnListDeclaredEdges": 604,
+      "runtimeAdmissionChanged": false,
+      "existingLimitedProfile": {
+        "type1PrimaryFamilies": 6,
+        "visualReceiptFamilies": 5,
+        "note": "Scoped existing profile counts, not a claim about total executable game skills."
+      },
+      "gaps": [
+        "Three numeric relation candidates remain unresolved.",
+        "Level scripts, targets, costs, effects and visual execution are not inferred from catalog membership."
+      ],
+      "evidence": [
+        "config/skill-configuration/all-source-skills.v1.json.gz",
+        "docs/skill-configuration/COVERAGE.json",
+        "docs/skill-configuration/RELATION_COVERAGE.json",
+        "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+        "shared/SourceSkills/SkillConfigurationRelations.cs"
+      ]
+    },
+    "items": {
+      "inventoriedFiles": 195,
+      "exactByteFiles": 193,
+      "decodedFiles": 179,
+      "opaqueByteFiles": 14,
+      "unavailableFiles": 2,
+      "physicalRowsIncludingHeaders": 94395,
+      "numericDescriptorRows": 38339,
+      "missingSources": [
+        "settings/item/item_use_add.ini",
+        "settings/item/pet_summon.txt"
+      ],
+      "resourceParts": 32,
+      "maximumPartBytes": 204800,
+      "compressedBytes": 6493197,
+      "expandedBytes": 50460324,
+      "runtimeAdmissionChanged": false,
+      "existingEquipmentDefinitions": 87,
+      "existingGrantPlanEntries": 28,
+      "gaps": [
+        "Fourteen exact-byte files remain opaque because text decoding is unsupported.",
+        "Two source files are unavailable to this snapshot; this does not establish repository absence.",
+        "Imported item descriptors do not become grants, equipment capabilities or executable effects."
+      ],
+      "evidence": [
+        "config/item-configuration/all-source-items.v1.parts.json",
+        "config/item-configuration/source-inventory.v1.json",
+        "docs/item-configuration/COVERAGE.json",
+        "server-business/Online/SourceItems/SourceItemConfiguration.cs"
+      ]
+    },
+    "tasks": {
+      "mainRows": 1272,
+      "conditionRows": 1870,
+      "prizeRows": 1648,
+      "dialogRows": 3756,
+      "rawCellsPreserved": 146862,
+      "expressionsIndexed": 6360,
+      "tokensIndexed": 6930,
+      "missingReferences": 22,
+      "uninterpretedExpressions": 38,
+      "ambiguousReferences": 0,
+      "missingGetTalk": 52,
+      "missingFinishTalk": 52,
+      "runtimeAdmissionChanged": false,
+      "existingSelectedTaskSlice": [
+        261,
+        262,
+        263
+      ],
+      "gaps": [
+        "Missing references and uninterpreted expressions stay explicit; whole-task execution admission is unchanged.",
+        "NPC-name matches are candidates, not automatic source-contact selection."
+      ],
+      "evidence": [
+        "server-business/Online/StarterStory/Resources/source-task-configuration.v1.json.gz",
+        "server-business/Online/StarterStory/Resources/source-task-provenance.v1.json.gz",
+        "tools/source-task-configuration/reference-integrity.v1.json",
+        "server-business/Online/StarterStory/GsTaskReferenceIndex.cs"
+      ]
+    },
+    "maps": {
+      "sourceMapDefinitions": 693,
+      "selectedByServer1": 318,
+      "existingExplicitNewBindings": 2,
+      "definitionsWithoutNewRuntimeBinding": 691,
+      "newlyEnabledByAuthoringBatch": 0,
+      "sourceKey": "sourceRevisionSha1 + \":\" + sourceGsMapId",
+      "gaps": [
+        "A GS map ID, Unity client map ID and resource scene ID are distinct namespaces.",
+        "The two existing explicit bindings do not establish renderer/navigation/entry readiness for all maps.",
+        "Client-scene and rendering-asset completeness is not claimed by this compile receipt."
+      ],
+      "evidence": [
+        "config/source-map-authoring/maps.v1.json.gz",
+        "config/source-map-authoring/maps.schema.json",
+        "tools/source-map-authoring/README.md"
+      ]
+    },
+    "npcAndMonster": {
+      "physicalTemplateRows": 4952,
+      "nonemptyNameRows": 4945,
+      "distinctNonemptyNames": 4672,
+      "presentationLookupStates": {
+        "AmbiguousSourceName": 299,
+        "EmptySourceName": 7,
+        "UniqueSourceName": 4646
+      },
+      "sourceModelMappingsNull": 4952,
+      "explicitNewFallbackRows": 4952,
+      "mapsCovered": 693,
+      "strictImportedMaps": 632,
+      "blockedMaps": 61,
+      "strictImportedRecords": {
+        "dynamicRecords": 443,
+        "nativeCandidatePoints": 32261,
+        "fixedRecords": 3716
+      },
+      "unlinkedSupplement": {
+        "dynamicRecords": 18,
+        "nativeCandidatePoints": 672,
+        "fixedRecords": 98
+      },
+      "combinedRecords": {
+        "dynamicRecords": 461,
+        "nativeCandidatePoints": 32933,
+        "fixedRecords": 3814
+      },
+      "blockerClasses": {
+        "missingIniObservations": 39,
+        "missingDatObservations": 17,
+        "missingSortNameFields": 3,
+        "duplicateIniSections": 1,
+        "datSizeMismatches": 1
+      },
+      "recoveredLooseWitnesses": 61,
+      "newlyEnabledMaps": 0,
+      "gaps": [
+        "Unlinked records preserve original bytes/coordinates but do not constitute a valid spawn plan.",
+        "Missing observations describe supplied fixed sources, not global repository absence.",
+        "Every global Unity model mapping remains unknown/null. NEW fallback presentation is not an original source mapping."
+      ],
+      "evidence": [
+        "config/source-monster-authoring/manifest.json",
+        "config/source-monster-unlinked/unlinked-components.v1.json.gz",
+        "config/source-monster-unlinked/unlinked-components.v1.receipt.json",
+        "config/source-npc-presentation/manifest.json",
+        "server-business/Online/SourceMonsterConfiguration.cs",
+        "server-business/Online/SourcePopulationAudit.cs",
+        "shared/SourceVisuals/SourceNpcPresentationConfiguration.cs"
+      ]
+    }
+  },
+  "compileReceipt": {
+    "status": "PASS",
+    "includes": [
+      "published portable preparation",
+      "published performance leaf",
+      "skills and skill relations",
+      "tasks and reference index",
+      "monster typed consumer",
+      "NPC presentation loader",
+      "final 42-leaf sharded item configuration"
+    ],
+    "shared": {
+      "sha256": "0dbfbd00da81cb5e77b8f6d0ac9da142607ac9bb41ec0ab7c2b1945b0d03ca66",
+      "pdbSha256": "79d6e99adacde121f59bc561d484732d6961446d4a80b7e5b87894f55787eed4",
+      "warnings": 0,
+      "errors": 0,
+      "physicalSourceDocuments": 170,
+      "sourceMismatches": 0
+    },
+    "host": {
+      "sha256": "20861f1b2a3f279bf0e1214244ba622764cdceebf7071ff717b3cfc4ce3ad96a",
+      "pdbSha256": "39a3372526dbdb3b6297d2204d0297514b33cac722234dffa8bc9d27cddccc3b",
+      "warnings": 0,
+      "errors": 0,
+      "physicalSourceDocuments": 610,
+      "sourceMismatches": 0
+    },
+    "hostReferencesThisShared": true,
+    "embeddedResources": 49,
+    "frozenSelectedLeavesVerified": 112,
+    "itemParts": 32,
+    "itemEncodedAndDecodedPinsVerified": true,
+    "skillEmbeddedCoveragePinVerified": true,
+    "taskContentPinsVerified": true,
+    "functionalTestsExecutedInClosure": false,
+    "assemblyInitializersExecutedInClosure": false,
+    "listenerOpened": false,
+    "defaultLaunchChanged": false
+  },
+  "supersession": {
+    "scope": "Final cumulative compilation/resource linkage only",
+    "supersedesOlderPendingCompileTextIn": [
+      "docs/item-configuration/COVERAGE.json",
+      "docs/item-configuration/README.md"
+    ],
+    "explanation": "The final 32-part item resources and actual production consumers compiled together with Shared and Host. Earlier pending cumulative-compile wording is historical; source gaps and deferred functional-test claims remain unchanged."
+  },
+  "sourceDataRevision": {
+    "sourceGsMapId": 813,
+    "repositoryPath": "maps/世界地图/天机搂.ini",
+    "gitBlob": "c2f34e00d3c5f0d10fff580a5af413d43489dd6e",
+    "bytes": 141,
+    "sha256": "990b81f0a461abc65512fa1bd1808270766268108a28debd73e323ce3f65b985",
+    "strictSourceParserAccepted": true,
+    "productionConfigurationSchemaAccepted": true,
+    "runtimeAdmissionChanged": false,
+    "remainingMissingObservations": 56,
+    "remainingUniquePathsAbsentFromExactCompleteParents": 38,
+    "evidence": "config/source-monster-overlays/map813-source-witness.v1.json"
+  }
+}
