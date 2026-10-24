@@ -1,0 +1,53 @@
+{
+  "status": "CANDIDATE_TESTED_PENDING_INDEPENDENT_REVIEW",
+  "baseCommit": "2960cf39d75b7c96875fb4a5a9939756dc54a73e",
+  "newDefaultEnabled": false,
+  "newRootSkillCount": 0,
+  "newOptionalChildDispatches": [
+    2380
+  ],
+  "productionLeaves": 11,
+  "dedicatedStoreChecks": 106,
+  "dedicatedHostPdbDocuments": 588,
+  "dedicatedTestPdbDocuments": 4,
+  "freshPositiveFlows": [
+    "unselected2376",
+    "selected2380",
+    "unchanged-default2376",
+    "cancel-before-cleanup"
+  ],
+  "realConsumers": [
+    "BusinessStore constructor",
+    "CreateAdventurePlayer",
+    "CommitMobileTumoEquipment/StageSwap",
+    "StageAccept",
+    "StageJingangCleanupImpact",
+    "CommitMobileTumoCastProposal",
+    "New_CanonicalCreatureState.PrepareCombatHealth/ApplyCombatDamage",
+    "StageEnd",
+    "BusinessStore cold constructor"
+  ],
+  "limits": [
+    "No original GS execution, socket/listener, graphical client, deployment, old save or unpublished map candidate",
+    "Only endurance world exercised end-to-end;61/62 fences compiled but no positive full-store claim",
+    "Explicit component timestamps, frames, target-generation77 mapping and no-op external membership callback",
+    "Retained selector contract, not fresh original ELF verification",
+    "Explicit NEW zero modifier/byte seed/finite target and arithmetic policies; not native actor-state recovery"
+  ],
+  "inputProvenance": {
+    "originalMapPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "navigation25PinBlob": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+    "navigation8PinBlob": "659a24e356cd5d15a1c1ca29884da38781f14921",
+    "navigationPin": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32",
+    "rebuiltLuaBridgeSha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+  },
+  "remotePreimages": "all nine existing production leaves freshly verified against2960cf GitHub blobs; two new production leaves",
+  "build": "final production and dedicated test Release builds each 0 warnings,0 errors; failed initial attempts not counted",
+  "actualClientUsable": false,
+  "clientGap": "No client startup/auth/resume producer leaves. Existing game clients cannot opt in. Shared fields and server gates are wired; direct production gate tests only, no owned-stream auth/selection proof.",
+  "regressions": {
+    "SubSkillSelection": 29873,
+    "Type1PrimaryExecutionPlan": 28348,
+    "LiuheRegisteredWorldRepair": 85
+  }
+}

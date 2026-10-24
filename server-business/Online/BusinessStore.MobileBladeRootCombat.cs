@@ -425,7 +425,7 @@ internal static class MobileBladeRootCombatPolicy
                     bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId);
                     bool lieyang=MobileLieyangTwoPolicy.Is(cast);
                     bool followup=!triple&&!lieyang&&ordinal==2;
-                    int source=lieyang?LieyangSource.CandidateImpact(ordinal).SourceSkillId:triple?MobileWuyingThreePolicy.SourceFor(ordinal):followup?FollowupFor(state,cast)!.SourceSkillId:definition.SourceSkillId;
+                    int source=cast.SubSkillAcceptance is not null?MobileSubSkillProfile.Selection(cast).SelectedSkill:lieyang?LieyangSource.CandidateImpact(ordinal).SourceSkillId:triple?MobileWuyingThreePolicy.SourceFor(ordinal):followup?FollowupFor(state,cast)!.SourceSkillId:definition.SourceSkillId;
                     if(impact.Trace is not{} trace||impact.ResolvedMs<cast.AcceptedMs||
                        (cast.Status!="pending"&&impact.ResolvedMs>cast.EndedMs)||
                        impact.TargetSessionEpoch!=cast.TargetSessionEpoch||!IsEpoch(impact.TargetSessionEpoch)||
@@ -538,6 +538,7 @@ internal static class MobileBladeRootCombatPolicy
         }
         else if(ordinaryTargetPoint is not null||ordinaryCoreFrame is not null)throw new InvalidOperationException("ordinary_root_collision_forbidden");
         var trace=ResolveCast(next,id,cast,hpBefore,owner.ProbabilitySeed,owner.ExternalSeed.Value,health,followup,tripleOrdinal,lieyangOrdinal);
+        cast=MobileSubSkillProfile.SelectForImpact(next,id,cast);
         var impact=new StoredMobileBladeRootImpact{OrdinaryCollision=ordinaryCollision,ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
@@ -614,7 +615,8 @@ internal static class MobileBladeRootCombatPolicy
         {
             if(followup)throw new InvalidDataException("jingang_primary_only");
             MobileJingangRootPolicy.ValidateAccepted(state,id,cast);
-            return JingangRootCombatArithmetic.Resolve(cast.JingangSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
+            MobileSubSkillProfile.ValidateAccepted(state,id,cast);
+            return cast.SubSkillAcceptance is not null?MobileSubSkillProfile.Resolve(cast,hp,probabilitySeed,externalSeed,health):JingangRootCombatArithmetic.Resolve(cast.JingangSnapshot!,true,hp,probabilitySeed,externalSeed,health,cast.DachengPassive).Combat;
         }
         if(MobileAggregatedQiRecoveryContract.IsMeihuaFamily(cast.DefinitionId))
         {

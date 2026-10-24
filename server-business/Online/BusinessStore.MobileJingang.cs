@@ -85,8 +85,7 @@ internal static class MobileJingangRootPolicy
         }
         if(c.JingangCleanup is not{Version:1,PolicyId:CleanupPolicy,SourcePhase:3,Ordinal:1} stage||
            stage.ElapsedFromAcceptanceMs<MobileAggregatedQiExtensionContract.JingangCleanupMilliseconds||c.RootImpact.AcceptedCoreFrame is not null||
-           c.RootImpact.OrdinaryCollision is not null||c.RootImpact.Trace.SourceSkillId!=2376||c.RootImpact.Trace.DisplaySkillId!=11065||
-           c.RootImpact.Trace.Contract!=JingangRootCombatArithmetic.Contract||c.RootImpact.ResolvedMs<c.AcceptedMs)
+           c.RootImpact.OrdinaryCollision is not null||!MobileSubSkillProfile.ValidTrace(c)||c.RootImpact.Trace.DisplaySkillId!=11065||c.RootImpact.ResolvedMs<c.AcceptedMs)
             throw new InvalidDataException("jingang_cleanup_phase_or_timing");
     }
     internal static StoredMobileTumoCast AppendCleanup(StoredMobileTumoCast c,long elapsed,StoredMobileBladeRootImpact impact)

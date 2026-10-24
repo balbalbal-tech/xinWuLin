@@ -93,12 +93,15 @@ internal sealed partial class BusinessStore:IDisposable
     internal Func<bool>? HasIncompleteSourceSlice{get;set;}
     internal Func<bool>? HasUnpublishedDurableSnapshot{get;set;}
     internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
+    private readonly bool openedSubSkillProfile;
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
     private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false,StarterStory.StarterStoryMobileV2Catalog? mobileTaskFlowCatalog=null,MobileNpcLifecycleDomainV1? npcLifecycleDomain=null,bool registeredSkillTargets=false,SourceSingleMapStartup? singleMap=null)
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null,bool weaponSupplyEnabled=false,bool weaponInstanceEnabled=false,bool equipmentCombatEnabled=false,bool femaleProfileEnabled=false,bool femaleEquipmentEnabled=false,bool femaleTwoPlayersEnabled=false,bool tumoDemoEnabled=false,bool bladeRootCombatEnabled=false,bool bladeRootFieldEnabled=false,bool bladeRootEnduranceEnabled=false,StarterStory.StarterStoryMobileV2Catalog? mobileTaskFlowCatalog=null,MobileNpcLifecycleDomainV1? npcLifecycleDomain=null,bool registeredSkillTargets=false,SourceSingleMapStartup? singleMap=null,bool jingangSubSkillProfile=false)
     {
         _singleMapFresh=singleMap is not null;
+        openedSubSkillProfile=jingangSubSkillProfile;
+        if(_singleMapFresh&&jingangSubSkillProfile)throw new InvalidDataException("single_map_subskill_profile_forbidden");
         openedNpcLifecycleDomain=npcLifecycleDomain;openedRegisteredTargets=registeredSkillTargets;
         _mobileTaskFlowCatalog=mobileTaskFlowCatalog;
         MobileTumoDemoEnabled=tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled;MobileFemaleProfileEnabled=femaleProfileEnabled;MobileFemaleEquipmentEnabled=femaleEquipmentEnabled;_travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;MobileWeaponSupplyEnabled=weaponSupplyEnabled;MobileWeaponInstanceEnabled=weaponInstanceEnabled;MobileEquipmentCombatEnabled=equipmentCombatEnabled;
@@ -124,6 +127,7 @@ internal sealed partial class BusinessStore:IDisposable
             MobileTaskFlowPolicy.Open(State,_mobileTaskFlowCatalog,File.Exists(_file));
             MobileFemaleProfilePolicy.Open(State,femaleProfileEnabled,File.Exists(_file),femaleEquipmentEnabled,femaleTwoPlayersEnabled);
             MobileTumoDemoPolicy.Open(State,tumoDemoEnabled||bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,File.Exists(_file),bladeRootCombatEnabled||bladeRootFieldEnabled||bladeRootEnduranceEnabled,bladeRootFieldEnabled,bladeRootEnduranceEnabled);
+            MobileSubSkillProfile.Open(State,jingangSubSkillProfile,File.Exists(_file));
             // NEW opt-in24-bit domain is read-validated before any save or service initialization.
             if(weaponSupplyEnabled&&State.Characters is not null)MobileWeaponSupplyCatalog.RequireCharacterDomain(State.Characters.Keys,State.NextCharacterId);
             if(State.MobileWeaponSupplies is not null&&!weaponSupplyEnabled)throw new InvalidDataException("mobile_weapon_supply_capability_required_for_save");
@@ -149,6 +153,7 @@ internal sealed partial class BusinessStore:IDisposable
         ConfiguredWeaponPolicy.ValidateWorld(s);
         NpcLifecyclePersistence.Validate(s);
         RegisteredSkillTargetStore.Validate(s);
+        MobileSubSkillProfile.Validate(s);
         if(s.Version!=1||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
         NpcLearningService.Validate(s.Gameplay,true);
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
@@ -262,6 +267,7 @@ internal sealed partial class BusinessStore:IDisposable
     {
         NpcLifecyclePersistence.RequireExpected(state,openedNpcLifecycleDomain);
         RegisteredSkillTargetStore.Open(state,openedRegisteredTargets,true);
+        MobileSubSkillProfile.Open(state,openedSubSkillProfile,true);
         if(MobileFemaleProfileEnabled)
         {
             if(_freshMobileNavigation is not {Map.MobileMapId:25,Map.AllowsPortalTravel:false})throw new InvalidDataException("mobile_female_map25_navigation_required");

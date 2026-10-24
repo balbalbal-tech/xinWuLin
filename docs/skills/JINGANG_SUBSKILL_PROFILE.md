@@ -1,0 +1,38 @@
+# NEW opt-in 2376 / 2380 substitution profile
+
+## Status and evidence boundary
+
+This is a fresh-only, explicitly NEW finite gameplay profile, not a claim that original GS actor modifier initialization, native child inheritance, RNG initialization, target admission or missile timing has been recovered. Original GS binaries are not run. Existing 2376 remains the default and remains an already-connected skill, not a newly added root.
+
+The retained pinned `docs/active-skill/whole-cast/RECOVERED_CONTRACT.md` contract and the existing Luohan selector establish the implemented selection arithmetic: factor contributes to probability, byte RNG chooses Sub1/Sub2 order, zero-probability absent Sub2 still consumes a draw, and selected child replaces the stage dispatch. Those earlier native extracts themselves were not restored in this recovery. This batch reuses the independently tested generic `SubSkillSelection`; it does not pretend to re-disassemble the original ELF.
+
+Pinned source closure is `JingangSource.ValidateSource`: original 2376 Lua SHA256 `203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60`, 2380 Lua `8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a`, native skill functions and skills table. These original inputs are unchanged.
+
+## Explicit rules
+
+- Separate startup capability: `--mobile-jingang-subskill-profile true`, or `MobileBootstrapOptions.EnableJingangSubSkillProfile`. Only existing root combat/field/endurance profiles are accepted; registered-target mode is not admitted in this batch. This is not enabled by default.
+- A fresh world's `SubSkillProfile` carries the NEW ID and SHA256. Existing worlds cannot turn it on or off. A live store revalidates the opened capability during each whole-save proposal. Authentication and resume must explicitly provide the same `JingangSubSkillProfileSha256`; old clients are rejected by the new profile, and new capability hashes are rejected by old profiles. There are NO client-side changes in this batch. Existing game clients do not produce this capability hash, so they cannot choose or authenticate to the new opt-in profile yet. This is a server/Store component closure, not a playable-client rollout. Default server/client2376 remains unchanged.
+- Existing world versions 61/62/63, canonical action definition IDs, original source/producer/arithmetic hashes and cost rules are not broadened or rewritten. The new execution identity is the pair of base definition and explicit profile/stamp, not a reinterpretation of an unstamped receipt.
+- Every 2376 receipt in the new world must carry `SubSkillAcceptance`; all other roots and all default worlds forbid it. The stamp includes profile ID/hash, execution-definition hash, complete immutable acceptance-envelope hash, explicit required nullable zero modifier fields and a 24-bit seed. Missing/null/unknown/nonzero modifiers fail. These zeros are a NEW rule, not an inference about native actor values.
+- Existing SelfSupport, Wuxiang and Chanyuan state ledgers are disallowed, including inactive histories. Unknown JSON state/modifier fields are rejected by strict Store decoding. Existing eligibility gates continue to reject unsupported actor domains. This batch does not implement state 2369/2378, Next chains or arbitrary child IDs.
+- Probability uses the source 30 + trunc0(0 * factor20 / 100) + 0 + 0 + 0 + 0 = 30. Factor20 is not damage amplification. Child availability is fixed to the exact admitted 2380 descriptor; no missing-child fallback or arbitrary admission input is introduced.
+- NEW independent selector seed: SHA256 of a named domain, profile, execution definition, world identity, character/generation, sequence/operation/request/serial/time, resource/cooldown/weapon/target snapshots, accepted Jingang/Dacheng snapshots, stable qi acceptance stamp and explicit modifiers. The first three digest bytes form the little-endian packed seed. The full digest is also persisted and recomputed; 24-bit collisions do not erase acceptance identity. It is separate from the existing primary LCG and is not advanced on acceptance, cancellation or replay.
+- At the existing NEW Cleanup3 >= 866 ms boundary, unselected means original 2376 arithmetic. Selected means one 2380 dispatch instead: five source coefficients350, probability100, UseAR0. There is no parent-plus-child sum. The generic finite descriptor executor rejects every descriptor except its exact currently admitted source closure.
+- The child bypasses accuracy without an accuracy RNG draw. The mandatory legacy trace container uses `HitDraw.Draw = -1`, unchanged seed and passed=true as an explicit bypass witness, not a fabricated sampled value. Factor100 and critical0 each still consume the existing primary LCG draw. Other finite defense/series/critical/destiny rules remain explicitly NEW. No weapon attack sample or extra resource charge is introduced.
+- Source cost2 remains the existing real accepted transaction; cleanup never pays again. No Next, state, AOE, native missile timer or additional audio behavior is silently accepted.
+
+## Consumer and persistence path
+
+BusinessStore fresh Open -> actual CreateAdventurePlayer -> real weapon grant and durable StageSwap -> current cost-profile Meihua primary earns qi -> StageAccept 2376 with one cost2 -> accepted profile stamp -> StageJingangCleanupImpact -> generic selector -> original root or finite selected descriptor -> same existing impact ledger / primary LCG revision -> whole-store replacement -> existing canonical creature health lease applies resolved damage once -> StageEnd -> actual BusinessStore constructor cold read validates profile, acceptance, selection, arithmetic and resource chain.
+
+BusinessServer's existing held-target, session, epoch, weapon and health checks, durable commit and canonical HP publication remain the consumer. Only the startup capability and auth/resume hooks change there. No listener is started by this batch's tests.
+
+## Test limits
+
+The dedicated regression uses actual Host policy and BusinessStore production classes, fresh component-created characters, exact pinned navigation/map package data, and actual New_CanonicalCreatureState health leases. Explicit component timestamps, frames, target-generation mapping and a no-op external membership callback are test inputs; this is not a TCP client, real-time source-loop, graphical or deployment test. It does not execute original GS, read old player saves or depend on unpublished map candidates. Full fresh transactions currently cover the endurance root world; other mode fences are compiled and retain existing validators but are not claimed as end-to-end exercised.
+
+Request IDs are enumerated to obtain both deterministic selector branches. No source, actor attribute, receipt, saved balance or seed is rewritten to make a positive case pass. Negative cases deliberately corrupt copied fresh test JSON and assert cold rejection without byte rewriting. Earlier failed attempts are retained outside the publish payload and are not counted as final passes.
+
+## Remaining actual-client integration
+
+The shared AuthRequest/AuthResume/AuthResult fields and server auth/resume gates are wired, but the dedicated handshake regression calls the production RequireHandshake gate directly. It does NOT prove an owned-stream authentication or character-selection exchange. No test-generated request is presented as a production client producer. A subsequent scoped change must add a client startup parameter and explicit auth/resume producer, then exercise real owned-stream authentication, selection and receipt handling before claiming the opt-in is usable from a game client.
